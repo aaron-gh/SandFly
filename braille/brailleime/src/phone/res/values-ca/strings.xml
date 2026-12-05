@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Actualitza les posicions dels punts mentre escrius</string>
     <string name="title_pref_return_to_previous_keyboard">Torna al teclat anterior</string>
     <string name="title_pref_keep_open_after_sending">Mantén el teclat obert després d\'enviar</string>
+    <string name="title_pref_one_dot_at_a_time">Forma les cel·les punt a punt</string>
+    <string name="one_handed_gestures_title">Gestos amb una mà</string>
+    <string name="title_pref_orientation_lock_screen_away">Bloqueig de l\'orientació en el mode amb pantalla allunyada</string>
+    <string name="title_pref_orientation_lock_tabletop">Bloqueig de l\'orientació en el mode de taula</string>
+    <string name="orientation_lock_unlocked">Desbloquejada</string>
+    <string name="orientation_lock_rotation">Rotació de la pantalla %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anuncia els suggeriments d\'emplenament automàtic</string>
+    <string name="no_field_suggestions_announcement">Cap suggeriment d\'emplenament automàtic</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggeriment d\'emplenament automàtic</item>
+        <item quantity="other">%d suggeriments d\'emplenament automàtic</item>
+        <item quantity="many">%d suggeriments d\'emplenament automàtic</item>
+    </plurals>
 </resources>

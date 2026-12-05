@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Texta var breytt. Ekki skipt út.</string>
   <string name="translation_field_too_long">Texti er of langur til að þýða. Veldu allt að <xliff:g id="count" example="5,000">%1$s</xliff:g> stafi.</string>
   <string name="title_pref_dictation_languages">Tungumál talinnsláttar</string>
+    <string name="title_list_reading">Lesa ný atriði í listum</string>
+    <string name="list_reading_action_on">Lesa ný atriði í þessum lista</string>
+    <string name="list_reading_action_off">Hætta að lesa ný atriði í þessum lista</string>
+    <string name="list_reading_turned_on">Ný atriði í þessum lista eru lesin</string>
+    <string name="list_reading_turned_off">Ný atriði í þessum lista eru ekki lengur lesin</string>
+    <string name="list_reading_empty">Engir listar</string>
+    <string name="list_reading_remove">Fjarlægja</string>
+    <string name="list_reading_remove_all">Fjarlægja alla lista</string>
+    <string name="list_reading_removed">Listi fjarlægður</string>
+    <string name="label_dialog_text_position">Sláðu inn textann sem á að nota sem merki fyrir þessa einingu\nEkkert innra yfirlitsheiti. Staðsetning: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Aðgengisstillingar Android</string>
+    <string name="title_pref_handwriting_gestures">Bendingar rithandarlyklaborðs</string>
+    <string name="handwriting_action_none">Engin aðgerð</string>
+    <string name="handwriting_action_space">Slá inn bil</string>
+    <string name="handwriting_action_delete">Eyða stafnum á undan bendlinum</string>
+    <string name="handwriting_action_new_line">Ný lína eða aðgerð reitsins</string>
+    <string name="handwriting_action_next_reading">Næsti lestur síðustu skriftar</string>
+    <string name="handwriting_action_read_before_cursor">Lesa textann á undan bendlinum</string>
+    <string name="handwriting_action_read_all">Lesa allan texta</string>
+    <string name="handwriting_action_next_character">Fara í næsta staf</string>
+    <string name="handwriting_action_previous_character">Fara í fyrri staf</string>
+    <string name="handwriting_action_next_word">Fara í næsta orð</string>
+    <string name="handwriting_action_previous_word">Fara í fyrra orð</string>
+    <string name="handwriting_action_next_sentence">Fara í næstu setningu</string>
+    <string name="handwriting_action_previous_sentence">Fara í fyrri setningu</string>
+    <string name="handwriting_action_next_paragraph">Fara í næstu málsgrein</string>
+    <string name="handwriting_action_previous_paragraph">Fara í fyrri málsgrein</string>
+    <string name="handwriting_action_start_of_text">Fara í upphaf textans</string>
+    <string name="handwriting_action_end_of_text">Fara í lok textans</string>
+    <string name="handwriting_action_selection_mode">Kveikja eða slökkva á valstillingu</string>
+    <string name="handwriting_action_select_all">Velja allt</string>
+    <string name="handwriting_action_cut">Klippa</string>
+    <string name="handwriting_action_copy">Afrita</string>
+    <string name="handwriting_action_paste">Líma</string>
+    <string name="handwriting_action_delete_all">Velja allt og eyða</string>
+    <string name="handwriting_action_tutorial">Opna leiðsögn</string>
+    <string name="handwriting_action_hide">Fela lyklaborðið</string>
+    <string name="handwriting_action_next_keyboard">Næsta lyklaborð</string>
+    <string name="handwriting_action_previous_keyboard">Fyrra lyklaborð</string>
+    <string name="command_perform_gesture_timeout">Engin bending í <xliff:g id="seconds" example="10">%1$d</xliff:g> sekúndur</string>
+    <string name="script_builder_recording_started">Upptaka í gangi. Ýttu á atriðið, síðan á hvert atriði á eftir því, til dæmis valmyndaratriði, og opnaðu svo tilkynninguna „Tekur upp aðgerð“.</string>
+    <string name="script_builder_recording_unnamed">Ýtingar á atriði án auðkennis eða merkis voru ekki teknar upp.</string>
+    <string name="hide_screen_turned_off_after_stop">Slökkt á Fela skjá. Slökkt var á SandFly strax eftir að skjárinn var falinn.</string>
+    <string name="title_pref_window_names_on_app_change">Glugganöfn aðeins þegar skipt er um forrit</string>
+    <string name="directory_rights_message">Hladdu aðeins upp efni sem þú hefur rétt til að dreifa: efni sem þú bjóst til eða hefur leyfi til að deila. Þetta á við um allt í upphleðslunni, til dæmis kóða og hljóð.</string>
+    <string name="directory_rights_agree">Samþykkja og hlaða upp</string>
+    <string name="directory_version_removed">SandFly fjarlægði útgáfu <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Blindraletursinnsláttur</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Ýtingar á blindraleturslykla</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Blindraleturslyklar</string>
+    <string name="braille_input_on">Kveikt á blindraletursinnslætti</string>
+    <string name="braille_input_off">Slökkt á blindraletursinnslætti</string>
+    <string name="braille_input_no_dots">Engir punktar</string>
+    <string name="shortcut_toggle_braille_input">Kveikja eða slökkva á blindraletursinnslætti</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB-styttingar</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Skammstafanir</string>
+    <string name="abbreviation_add">Bæta við skammstöfun</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Skammstöfun</string>
+    <string name="abbreviation_text">Texti</string>
+    <string name="abbreviation_enter_abbreviation">Sláðu inn 1 til 32 bókstafi</string>
+    <string name="abbreviation_enter_text">Sláðu inn 1 til 500 stafi í einni línu</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, útvíkkun afturkölluð</string>
+    <string name="title_pref_category_spelling">Stafsetning</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Stafsetningarvilluleit</string>
+    <string name="value_spell_checker_android">Stafsetningarvilluleit Android</string>
+    <string name="value_spell_checker_dictionary">Sótt orðabók</string>
+    <string name="value_spell_checker_off">Slökkt</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Tungumál stafsetningarvilluleitar</string>
+    <string name="value_spell_language_word_list">Tungumál orðalista</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Sækja orðabók</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Sækir orðabók</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Eyða orðabók</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Orðabók sótt</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Ekki tókst að sækja orðabók</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Orðabók eytt</string>
+    <string name="directory_reviews">Umsagnir</string>
+    <string name="directory_reviews_of">Umsagnir um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Umsögn</string>
+    <string name="directory_review_of">Umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Engar umsagnir</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">breytt <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly fjarlægði: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Ástæða: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Umsögn þín</string>
+    <string name="directory_review_write">Skrifa umsögn</string>
+    <string name="directory_review_write_title">Umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Breyta umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Einkunn</string>
+    <string name="directory_review_text">Texti umsagnar</string>
+    <string name="directory_review_report_title">Tilkynna umsögn frá <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Tilkynna svar frá <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Eyða umsögn þinni og fyrri útgáfum hennar?</string>
+    <string name="directory_response_delete_message">Eyða svari þínu og fyrri útgáfum þess?</string>
+    <string name="directory_response_from">Svar frá <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Svar</string>
+    <string name="directory_response_by">Svar frá <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Svara</string>
+    <string name="directory_review_revisions">Útgáfur umsagnar</string>
+    <string name="directory_response_revisions">Útgáfur svars</string>
+    <string name="directory_review_edited_by_sandfly">SandFly breytti</string>
+    <string name="directory_review_edit">Breyta umsögn</string>
+    <string name="directory_review_delete">Eyða umsögn</string>
+    <string name="directory_response_edit">Breyta svari</string>
+    <string name="directory_response_delete">Eyða svari</string>
+    <string name="directory_response_title">Svar til <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Tilkynningar um umsagnir</string>
+    <string name="directory_no_notifications">Engar tilkynningar</string>
+    <string name="directory_notification_unread">Ólesið</string>
+    <string name="directory_notification_review_new">Ný umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> breytt</string>
+    <string name="directory_notification_review_deleted">SandFly eyddi umsögn þinni um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly endurheimti umsögn þína um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly breytti umsögn þinni um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly eyddi fyrri útgáfu af umsögn þinni um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Svar við umsögn þinni um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Svari við umsögn þinni um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> breytt</string>
+    <string name="directory_notification_response_deleted">SandFly eyddi svari þínu við umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly endurheimti svar þitt við umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly breytti svari þínu við umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly eyddi fyrri útgáfu af svari þínu við umsögn um <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Ekki er hægt að gefa eigin upphleðslum umsögn.</string>
+    <string name="directory_review_error_owner">Aðeins sá sem hlóð upp getur svarað.</string>
+    <string name="directory_review_error_removed">SandFly fjarlægði þetta. Ekki er hægt að breyta því.</string>
+    <string name="directory_review_error_text">Mest 2000 stafir.</string>
+    <string name="directory_review_error_revisions">Breytt of oft.</string>
+    <string name="directory_review_error_not_found">Fannst ekki. Því gæti hafa verið eytt.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> stjarna</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> stjörnur</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Einkunn <xliff:g id="rating" example="4.5">%1$s</xliff:g> af 5, <xliff:g id="count" example="1">%2$d</xliff:g> umsögn</item>
+        <item quantity="other">Einkunn <xliff:g id="rating" example="4.5">%1$s</xliff:g> af 5, <xliff:g id="count" example="12">%2$d</xliff:g> umsagnir</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ný tilkynning um umsagnir</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> nýjar tilkynningar um umsagnir</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (rússneska)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, þarf sótt líkan</string>
+    <string name="title_pref_gigaam_models">GigaAM-líkön (rússneska)</string>
+    <string name="title_pref_one_finger_tap_time">Lengsta ýting með einum fingri</string>
+    <string name="title_pref_volume_keys_during_calls">Skipanir hljóðstyrkstakka í símtölum</string>
+    <string name="shortcut_toggle_keep_screen_on">Halda kveikt á skjá eða leyfa tímamörk skjásins</string>
+    <string name="keep_screen_on_now_on">Kveikt áfram á skjá</string>
+    <string name="keep_screen_on_now_off">Tímamörk skjásins leyfð</string>
+    <string name="title_pref_ai_descriptions_service">Gervigreindarþjónusta fyrir lýsingar</string>
+    <string name="title_pref_ai_translation_service">Gervigreindarþjónusta fyrir þýðingar</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Líkan í stillingum <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android hætti við snertinguna áður en fingri var lyft, eins og gert er við snertingu sem er talin lófi.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Fingurinn er of lengi á skjánum við ýtingu. Lengra gildi fyrir <xliff:g id="setting">%1$s</xliff:g> leyfir lengri ýtingar.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android hættir við snertingar með stórum eða ójöfnum snertifleti. Snertu með minni snertifleti.</string>
+    <string name="item_detail_description">Lýsing</string>
+    <string name="shortcut_toggle_explore_by_touch">Kveikja eða slökkva á snertikönnun</string>
+    <string name="explore_by_touch_now_on">Kveikt á snertikönnun</string>
+    <string name="explore_by_touch_now_off">Slökkt á snertikönnun. Til að kveikja á henni skaltu keyra þessa skipun með lykli eða slökkva og kveikja á SandFly.</string>
+    <string name="live_recognition_torch">Vasaljós</string>
+    <string name="shortcut_list_gestures">Sýna bendingar</string>
+    <string name="shortcut_list_app_gestures">Sýna bendingar í þessu forriti</string>
+    <string name="list_gestures_profile_title">Bendingar: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Engar bendingar</string>
+    <string name="list_app_gestures_none">Engar bendingar í þessu forriti</string>
+    <string name="directory_kind_macro">Fjölvi</string>
+    <string name="directory_kind_gesture_profile">Bendingasnið</string>
+    <string name="directory_kind_keymap">Lyklaskipan</string>
+    <string name="directory_kind_app">Bendingar og flýtilyklar í forriti</string>
+    <string name="directory_upload_title">Hlaða upp <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Lýsing</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, útgáfu <xliff:g id="version" example="2">%2$s</xliff:g> hlaðið upp.</string>
+    <string name="directory_error_unchanged">Eins og útgáfan í safninu.</string>
+    <string name="directory_replaces">Kemur í stað á þessum síma: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Skipta út</string>
+    <string name="directory_updates_category">Uppfærslur</string>
+    <string name="directory_version">Útgáfa <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Útgáfa <xliff:g id="version" example="2">%1$s</xliff:g>, uppsett</string>
+    <string name="directory_update_available">Útgáfa <xliff:g id="version" example="3">%1$s</xliff:g> í boði, útgáfa <xliff:g id="installed" example="2">%2$s</xliff:g> uppsett</string>
+    <string name="account_error_banned">Þessi SandFly-aðgangur hefur verið bannaður.</string>
+    <string name="account_title">SandFly-aðgangur</string>
+    <string name="account_not_signed_in">Ekki skráð inn</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Skrá inn á SandFly-aðgang</string>
+    <string name="account_sign_in_message">Kóði er sendur á þetta netfang í hvert sinn sem þú skráir þig inn. Netfangið er ekki sýnt öðrum.</string>
+    <string name="account_email">Netfang</string>
+    <string name="account_code">Kóði</string>
+    <string name="account_code_message">Sláðu inn kóðann sem var sendur á <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Nafn sem birtist á upphleðslum</string>
+    <string name="account_name_message">2 til 40 stafir.</string>
+    <string name="account_sign_out">Skrá út</string>
+    <string name="account_failed">Mistókst: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Of margar beiðnir. Reyndu aftur síðar.</string>
+    <string name="account_error_email">Ekki gilt netfang.</string>
+    <string name="account_error_code">Rangur eða útrunninn kóði.</string>
+    <string name="account_error_name">Nafnið verður að vera 2 til 40 stafir.</string>
+    <string name="account_error_unavailable">Ekki er hægt að senda innskráningarpósta núna. Reyndu aftur síðar.</string>
+    <string name="account_error_token">Útskráð. Skráðu þig inn aftur.</string>
+    <string name="sandfly_directory">SandFly-safnið</string>
+    <string name="script_from_directory">Úr SandFly-safninu.</string>
+    <string name="directory_upload">Hlaða upp í SandFly-safnið</string>
+    <string name="directory_uploading">Hleður upp</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> hlaðið upp.</string>
+    <string name="directory_uploaded_script">Uppsett afrit uppfærast sjálfkrafa í þessa útgáfu aðeins eftir að SandFly hefur undirritað hana.</string>
+    <string name="directory_theme_needs_version">Upphleðslur í SandFly-safnið þurfa útgáfu.</string>
+    <string name="sound_theme_version">Útgáfa</string>
+    <string name="sound_theme_set_version">Stilla útgáfu</string>
+    <string name="sound_theme_version_value">Útgáfa <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Þessi aðgangur getur ekki hlaðið upp í SandFly-safnið.</string>
+    <string name="directory_error_taken">Annar aðgangur hlóð upp skriftu með þessu auðkenni eða þema með þessu nafni.</string>
+    <string name="directory_error_removed">SandFly fjarlægði þetta atriði úr safninu.</string>
+    <string name="directory_error_version">Útgáfan verður að vera hærri en <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Eins og <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> í safninu.</string>
+    <string name="directory_error_large">Skráin er of stór.</string>
+    <string name="directory_error_invalid">Ekki hægt að hlaða upp: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Leita</string>
+    <string name="directory_empty">Engu hlaðið upp enn</string>
+    <string name="directory_none_found">Ekkert fannst</string>
+    <string name="directory_more">Sýna meira</string>
+    <string name="directory_uploads_category">Upphleðslur</string>
+    <string name="directory_your_uploads">Upphleðslur þínar</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Hlaðið upp af <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Setja upp</string>
+    <string name="directory_report">Tilkynna</string>
+    <string name="directory_report_title">Tilkynna <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Sent til þróunaraðila SandFly.</string>
+    <string name="directory_report_reason">Ástæða</string>
+    <string name="directory_reported">Tilkynning send</string>
+    <string name="directory_no_uploads">Engar upphleðslur</string>
+    <string name="directory_kind_script">Skrifta</string>
+    <string name="directory_kind_theme">Hljóðþema</string>
+    <string name="directory_removed_by_sandfly">SandFly fjarlægði</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> niðurhal</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> niðurhöl</item>
+    </plurals>
+    <string name="directory_delete_title">Eyða <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Það er fjarlægt úr SandFly-safninu. Uppsett afrit haldast.</string>
+    <string name="directory_delete">Eyða</string>
+    <string name="sound_themes_updates_category">Uppfærslur</string>
+    <string name="sound_themes_auto_update">Uppfæra hljóðþemu sjálfkrafa</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> hljóðþema uppfært: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> hljóðþemu uppfærð: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Öll hljóðþemu eru uppfærð</string>
+    <string name="title_pref_resume_volume_key">Ýting á hljóðstyrkstakka til að halda áfram</string>
+    <string name="value_resume_volume_key_none">Engin</string>
+    <string name="message_resume_keyguard_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“, ýta <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eða læsa símanum og vekja hann svo lásskjárinn birtist.</string>
+    <string name="message_resume_screen_on_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“, ýta <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eða slökkva á skjánum og kveikja aftur.</string>
+    <string name="message_resume_manual_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“ eða ýta <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“ eða læsa símanum og vekja hann svo lásskjárinn birtist.</string>
+    <string name="message_resume_screen_on_no_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“ eða slökkva á skjánum og kveikja aftur.</string>
+    <string name="message_resume_manual_no_key">Til að halda áfram skaltu ýta á tilkynninguna „Hlé er á SandFly“.</string>
+    <string name="resume_press_volume_down_triple">hratt þrisvar á lækkunarhnapp hljóðstyrks</string>
+    <string name="resume_press_volume_down_double">hratt tvisvar á lækkunarhnapp hljóðstyrks</string>
+    <string name="resume_press_volume_down_long">lengi á lækkunarhnapp hljóðstyrks</string>
+    <string name="resume_press_volume_up_triple">hratt þrisvar á hækkunarhnapp hljóðstyrks</string>
+    <string name="resume_press_volume_up_double">hratt tvisvar á hækkunarhnapp hljóðstyrks</string>
+    <string name="resume_press_volume_up_long">lengi á hækkunarhnapp hljóðstyrks</string>
+    <string name="picture_description_take">Taka mynd</string>
+    <string name="title_pref_picture_framing_guidance">Leiðsögn um myndramma</string>
+    <string name="title_pref_picture_framing_torch">Kveikja á vasaljósi í myrkri</string>
+    <string name="picture_framing_point">Beindu myndavélinni að textanum</string>
+    <string name="picture_framing_move_left">Færðu til vinstri</string>
+    <string name="picture_framing_move_right">Færðu til hægri</string>
+    <string name="picture_framing_move_up">Færðu upp</string>
+    <string name="picture_framing_move_down">Færðu niður</string>
+    <string name="picture_framing_move_closer">Færðu nær</string>
+    <string name="picture_framing_move_farther">Færðu fjær</string>
+    <string name="picture_framing_hold_still">Haltu kyrru</string>
+    <string name="picture_framing_no_text">Enginn texti fannst</string>
+    <string name="title_pref_caller_voice">Rödd fyrir þann sem hringir</string>
+    <string name="title_pref_caller_stream">Hljóðstyrkur fyrir þann sem hringir</string>
+    <string name="caller_stream_speech">Sami og styrkur tals</string>
+    <string name="title_pref_command_feedback_queue">Setja svörun skipana í biðröð</string>
+    <string name="title_place_markers">Staðarmerki</string>
+    <string name="summary_selector_place_markers">Fara í næsta eða fyrra staðarmerki á skjánum</string>
+    <string name="shortcut_go_to_place_marker">Fara í staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Setja staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Næsta staðarmerki</string>
+    <string name="shortcut_previous_place_marker">Fyrra staðarmerki</string>
+    <string name="shortcut_set_place_marker">Setja staðarmerki</string>
+    <string name="shortcut_delete_place_marker">Eyða staðarmerki</string>
+    <string name="shortcut_delete_screen_place_markers">Eyða öllum staðarmerkjum á þessum skjá</string>
+    <string name="place_marker_set">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> sett</string>
+    <string name="place_marker_number">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Staðarmerki <xliff:g id="old_number" example="2">%1$d</xliff:g> er nú staðarmerki <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> fært hingað frá <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> fært hingað</string>
+    <string name="place_marker_not_found">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> fannst ekki</string>
+    <string name="place_marker_none_numbered">Ekkert staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> á þessum skjá</string>
+    <string name="place_markers_none">Engin staðarmerki á þessum skjá</string>
+    <string name="place_markers_not_found">Engin staðarmerki fundust á þessum skjá</string>
+    <string name="place_marker_screen_unknown">Óþekktur skjár</string>
+    <string name="place_marker_deleted">Staðarmerki <xliff:g id="number" example="3">%1$d</xliff:g> eytt</string>
+    <string name="place_marker_none_here">Ekkert staðarmerki hér</string>
+    <string name="place_markers_locked">Taktu tækið úr lás til að nota staðarmerki</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> staðarmerki eytt</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> staðarmerkjum eytt</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Stjórna staðarmerkjum</string>
+    <string name="place_markers_this_screen">Þessi skjár</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> staðarmerki</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> staðarmerki</item>
+    </plurals>
+    <string name="place_markers_page">Síða</string>
+    <string name="place_marker_no_text">Enginn texti</string>
+    <string name="place_markers_delete_all">Eyða öllum staðarmerkjum</string>
+    <string name="place_markers_delete_all_title">Eyða öllum staðarmerkjum á öllum skjám?</string>
+    <string name="place_markers_delete">Eyða</string>
+    <string name="place_markers_empty">Engin staðarmerki</string>
+    <string name="shortcut_return_from_marker">Fara til baka frá staðarmerki</string>
+    <string name="place_marker_no_return_position">Engin staða til að fara aftur í á þessum skjá</string>
+    <string name="place_marker_return_position_not_found">Staða til að fara aftur í fannst ekki</string>
 </resources>

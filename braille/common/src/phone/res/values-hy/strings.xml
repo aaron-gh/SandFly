@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Ինդոնեզերեն</string>
     <string name="code_user_facing_name_afrikaans">աֆրիկաանս</string>
     <string name="bk_gesture_dictate">Թելադրել</string>
+    <string name="slate_and_stylus">Տախտակի և գրիչի ռեժիմ</string>
+    <string name="slate_and_stylus_detail">Պահեք սարքը ուղղահայաց՝ դեպի ձեզ, 4 5 6 կետերը ձախ, 1 2 3 կետերը աջ (տախտակի և գրիչի ռեժիմ)</string>
+    <string name="reverse_slate_and_stylus">Տախտակի և գրիչի հակադարձ ռեժիմ</string>
+    <string name="reverse_slate_and_stylus_detail">Պահեք սարքը ուղղահայաց՝ դեպի ձեզ, 1 2 3 կետերը ձախ, 4 5 6 կետերը աջ (տախտակի և գրիչի հակադարձ ռեժիմ)</string>
+    <string name="braille_cell_no_dots">Կետեր չկան</string>
+    <string name="bk_gesture_previous_field_suggestion">Նախորդ ինքնալրացման առաջարկ</string>
+    <string name="bk_gesture_next_field_suggestion">Հաջորդ ինքնալրացման առաջարկ</string>
+    <string name="bk_gesture_choose_field_suggestion">Ընտրել ինքնալրացման առաջարկը</string>
 </resources>

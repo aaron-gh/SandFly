@@ -3062,4 +3062,316 @@
   <string name="translation_field_changed">စာသား ပြောင်းသွားသည်။ မအစားထိုးပါ။</string>
   <string name="translation_field_too_long">စာသား ရှည်လွန်း၍ ဘာသာမပြန်နိုင်ပါ။ စာလုံး <xliff:g id="count" example="5,000">%1$s</xliff:g> အထိ ရွေးပါ။</string>
   <string name="title_pref_dictation_languages">နှုတ်တိုက်ချရေးဘာသာစကားများ</string>
+    <string name="title_list_reading">စာရင်းများရှိ အရာအသစ်များကို ဖတ်ရန်</string>
+    <string name="list_reading_action_on">ဤစာရင်းရှိ အရာအသစ်များကို ဖတ်ရန်</string>
+    <string name="list_reading_action_off">ဤစာရင်းရှိ အရာအသစ်များကို ဖတ်ခြင်း ရပ်ရန်</string>
+    <string name="list_reading_turned_on">ဤစာရင်းရှိ အရာအသစ်များကို ဖတ်နေသည်</string>
+    <string name="list_reading_turned_off">ဤစာရင်းရှိ အရာအသစ်များကို ဖတ်ခြင်း ရပ်လိုက်သည်</string>
+    <string name="list_reading_empty">စာရင်းများ မရှိပါ</string>
+    <string name="list_reading_remove">ဖယ်ရှားရန်</string>
+    <string name="list_reading_remove_all">စာရင်းအားလုံး ဖယ်ရှားရန်</string>
+    <string name="list_reading_removed">စာရင်းကို ဖယ်ရှားလိုက်သည်</string>
+    <string name="label_dialog_text_position">ဤအစိတ်အပိုင်းအတွက် အညွှန်းအဖြစ် သုံးမည့် စာသားကို ထည့်ပါ\nအတွင်းပိုင်း view အမည် မရှိပါ။ နေရာ- <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android အများသုံးနိုင်မှု ဆက်တင်များ</string>
+    <string name="title_pref_handwriting_gestures">လက်ရေးကီးဘုတ် လက်ဟန်များ</string>
+    <string name="handwriting_action_none">လုပ်ဆောင်ချက် မရှိ</string>
+    <string name="handwriting_action_space">နေရာလွတ် ရိုက်ရန်</string>
+    <string name="handwriting_action_delete">ကာဆာရှေ့ရှိ အက္ခရာကို ဖျက်ရန်</string>
+    <string name="handwriting_action_new_line">စာကြောင်းအသစ် သို့မဟုတ် အကွက်၏ လုပ်ဆောင်ချက်</string>
+    <string name="handwriting_action_next_reading">နောက်ဆုံးရေးချက်၏ နောက်ထပ်ဖတ်ပုံ</string>
+    <string name="handwriting_action_read_before_cursor">ကာဆာရှေ့ရှိ စာသားကို ဖတ်ရန်</string>
+    <string name="handwriting_action_read_all">စာသားအားလုံး ဖတ်ရန်</string>
+    <string name="handwriting_action_next_character">နောက်အက္ခရာသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_previous_character">ယခင်အက္ခရာသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_next_word">နောက်စကားလုံးသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_previous_word">ယခင်စကားလုံးသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_next_sentence">နောက်ဝါကျသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_previous_sentence">ယခင်ဝါကျသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_next_paragraph">နောက်စာပိုဒ်သို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_previous_paragraph">ယခင်စာပိုဒ်သို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_start_of_text">စာသား၏ အစသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_end_of_text">စာသား၏ အဆုံးသို့ ရွှေ့ရန်</string>
+    <string name="handwriting_action_selection_mode">ရွေးချယ်မုဒ်ကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
+    <string name="handwriting_action_select_all">အားလုံး ရွေးရန်</string>
+    <string name="handwriting_action_cut">ဖြတ်ရန်</string>
+    <string name="handwriting_action_copy">မိတ္တူကူးရန်</string>
+    <string name="handwriting_action_paste">ကူးထည့်ရန်</string>
+    <string name="handwriting_action_delete_all">အားလုံးရွေးပြီး ဖျက်ရန်</string>
+    <string name="handwriting_action_tutorial">သင်ခန်းစာကို ဖွင့်ရန်</string>
+    <string name="handwriting_action_hide">ကီးဘုတ်ကို ဝှက်ရန်</string>
+    <string name="handwriting_action_next_keyboard">နောက်ကီးဘုတ်</string>
+    <string name="handwriting_action_previous_keyboard">ယခင်ကီးဘုတ်</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> စက္ကန့်အတွင်း လက်ဟန် မရှိပါ</string>
+    <string name="script_builder_recording_started">မှတ်တမ်းတင်နေသည်။ အရာကို နှိပ်ပါ၊ ထို့နောက် ၎င်းနောက်ရှိ အရာတစ်ခုစီကို (မီနူးထည့်သွင်းချက်များကဲ့သို့) နှိပ်ပါ၊ ထို့နောက် လုပ်ဆောင်ချက်ကို မှတ်တမ်းတင်နေသည် အကြောင်းကြားချက်ကို ဖွင့်ပါ။</string>
+    <string name="script_builder_recording_unnamed">ID သို့မဟုတ် အညွှန်း မရှိသော အရာများပေါ်ရှိ နှိပ်ချက်များကို မှတ်တမ်းမတင်ခဲ့ပါ။</string>
+    <string name="hide_screen_turned_off_after_stop">ဖန်သားပြင် ဝှက်ရန် ပိတ်ထားသည်။ ဖန်သားပြင်ကို ဝှက်ပြီးချက်ချင်း SandFly ကို ပိတ်ခဲ့သည်။</string>
+    <string name="title_pref_window_names_on_app_change">အက်ပ်ပြောင်းသည့်အခါမှသာ ဝင်းဒိုး အမည်များ</string>
+    <string name="directory_rights_message">ဖြန့်ဝေခွင့်ရှိသော အကြောင်းအရာကိုသာ အပ်လုဒ်လုပ်ပါ- သင်ပြုလုပ်ထားသော သို့မဟုတ် မျှဝေခွင့်ရှိသော အကြောင်းအရာ။ ၎င်းသည် ကုဒ်နှင့် အသံများကဲ့သို့ အပ်လုဒ်ရှိ အရာအားလုံးနှင့် သက်ဆိုင်သည်။</string>
+    <string name="directory_rights_agree">သဘောတူပြီး အပ်လုဒ်လုပ်ရန်</string>
+    <string name="directory_version_removed">ဗားရှင်း <xliff:g id="version" example="1.2">%1$s</xliff:g> ကို SandFly က ဖယ်ရှားခဲ့သည်- <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">ဘရေးလ် ထည့်သွင်းမှု</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">ဘရေးလ် ကီး နှိပ်ချက်များ</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">ဘရေးလ် ကီးများ</string>
+    <string name="braille_input_on">ဘရေးလ် ထည့်သွင်းမှု ဖွင့်ထားသည်</string>
+    <string name="braille_input_off">ဘရေးလ် ထည့်သွင်းမှု ပိတ်ထားသည်</string>
+    <string name="braille_input_no_dots">အစက် မရှိ</string>
+    <string name="shortcut_toggle_braille_input">ဘရေးလ် ထည့်သွင်းမှုကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB အတိုကောက်ပုံစံများ</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">အတိုကောက်များ</string>
+    <string name="abbreviation_add">အတိုကောက် ထည့်ရန်</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">အတိုကောက်</string>
+    <string name="abbreviation_text">စာသား</string>
+    <string name="abbreviation_enter_abbreviation">စာလုံး 1 မှ 32 လုံး ထည့်ပါ</string>
+    <string name="abbreviation_enter_text">စာကြောင်းတစ်ကြောင်းတွင် အက္ခရာ 1 မှ 500 ထည့်ပါ</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>၊ ချဲ့ထွင်မှုကို ပြန်ဖျက်လိုက်သည်</string>
+    <string name="title_pref_category_spelling">စာလုံးပေါင်း</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">စာလုံးပေါင်း စစ်ဆေးစနစ်</string>
+    <string name="value_spell_checker_android">Android စာလုံးပေါင်း စစ်ဆေးစနစ်</string>
+    <string name="value_spell_checker_dictionary">ဒေါင်းလုဒ်လုပ်ထားသော အဘိဓာန်</string>
+    <string name="value_spell_checker_off">ပိတ်</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">စာလုံးပေါင်း စစ်ဆေးစနစ် ဘာသာစကား</string>
+    <string name="value_spell_language_word_list">စကားလုံးစာရင်း ဘာသာစကား</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">အဘိဓာန် ဒေါင်းလုဒ်လုပ်ရန်</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">အဘိဓာန် ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">အဘိဓာန် ဖျက်ရန်</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>၊ <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">အဘိဓာန် ဒေါင်းလုဒ်လုပ်ပြီးပြီ</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">အဘိဓာန် ဒေါင်းလုဒ်လုပ်ခြင်း မအောင်မြင်ပါ</string>
+    <string name="sandfly_keyboard_dictionary_deleted">အဘိဓာန် ဖျက်လိုက်သည်</string>
+    <string name="directory_reviews">သုံးသပ်ချက်များ</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ သုံးသပ်ချက်များ</string>
+    <string name="directory_review">သုံးသပ်ချက်</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ သုံးသပ်ချက်</string>
+    <string name="directory_no_reviews">သုံးသပ်ချက် မရှိပါ</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>၊ <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited"><xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g> တွင် တည်းဖြတ်ထားသည်</string>
+    <string name="directory_review_removed_reason">SandFly က ဖယ်ရှားခဲ့သည်- <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">အကြောင်းရင်း- <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">သင့်သုံးသပ်ချက်</string>
+    <string name="directory_review_write">သုံးသပ်ချက် ရေးရန်</string>
+    <string name="directory_review_write_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ကို သုံးသပ်ရန်</string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ သုံးသပ်ချက်ကို တည်းဖြတ်ရန်</string>
+    <string name="directory_review_rating">အဆင့်သတ်မှတ်ချက်</string>
+    <string name="directory_review_text">သုံးသပ်ချက် စာသား</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> ၏ သုံးသပ်ချက်ကို တိုင်ကြားရန်</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> ၏ တုံ့ပြန်ချက်ကို တိုင်ကြားရန်</string>
+    <string name="directory_review_delete_message">သင့်သုံးသပ်ချက်နှင့် ၎င်း၏ ယခင်ဗားရှင်းများကို ဖျက်မလား။</string>
+    <string name="directory_response_delete_message">သင့်တုံ့ပြန်ချက်နှင့် ၎င်း၏ ယခင်ဗားရှင်းများကို ဖျက်မလား။</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> ၏ တုံ့ပြန်ချက်- <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">တုံ့ပြန်ချက်</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> ၏ တုံ့ပြန်ချက်</string>
+    <string name="directory_respond">တုံ့ပြန်ရန်</string>
+    <string name="directory_review_revisions">သုံးသပ်ချက် ပြင်ဆင်မှုများ</string>
+    <string name="directory_response_revisions">တုံ့ပြန်ချက် ပြင်ဆင်မှုများ</string>
+    <string name="directory_review_edited_by_sandfly">SandFly က တည်းဖြတ်ထားသည်</string>
+    <string name="directory_review_edit">သုံးသပ်ချက်ကို တည်းဖြတ်ရန်</string>
+    <string name="directory_review_delete">သုံးသပ်ချက်ကို ဖျက်ရန်</string>
+    <string name="directory_response_edit">တုံ့ပြန်ချက်ကို တည်းဖြတ်ရန်</string>
+    <string name="directory_response_delete">တုံ့ပြန်ချက်ကို ဖျက်ရန်</string>
+    <string name="directory_response_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> ထံ တုံ့ပြန်ချက်</string>
+    <string name="directory_notifications">သုံးသပ်ချက် အကြောင်းကြားချက်များ</string>
+    <string name="directory_no_notifications">အကြောင်းကြားချက် မရှိပါ</string>
+    <string name="directory_notification_unread">မဖတ်ရသေး</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ သုံးသပ်ချက်အသစ်</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ၏ သုံးသပ်ချက်ကို တည်းဖြတ်ထားသည်</string>
+    <string name="directory_notification_review_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်ကို SandFly က ဖျက်လိုက်သည်</string>
+    <string name="directory_notification_review_restored"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်ကို SandFly က ပြန်ယူထားသည်</string>
+    <string name="directory_notification_review_support_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်ကို SandFly က တည်းဖြတ်ထားသည်</string>
+    <string name="directory_notification_review_revision_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်၏ ယခင်ဗားရှင်းတစ်ခုကို SandFly က ဖျက်လိုက်သည်</string>
+    <string name="directory_notification_response_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်ကို တုံ့ပြန်ချက်</string>
+    <string name="directory_notification_response_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သင့်သုံးသပ်ချက်ကို တုံ့ပြန်ချက် တည်းဖြတ်ထားသည်</string>
+    <string name="directory_notification_response_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သုံးသပ်ချက်တစ်ခုကို သင့်တုံ့ပြန်ချက်အား SandFly က ဖျက်လိုက်သည်</string>
+    <string name="directory_notification_response_restored"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သုံးသပ်ချက်တစ်ခုကို သင့်တုံ့ပြန်ချက်အား SandFly က ပြန်ယူထားသည်</string>
+    <string name="directory_notification_response_support_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သုံးသပ်ချက်တစ်ခုကို သင့်တုံ့ပြန်ချက်အား SandFly က တည်းဖြတ်ထားသည်</string>
+    <string name="directory_notification_response_revision_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> အတွက် သုံးသပ်ချက်တစ်ခုကို သင့်တုံ့ပြန်ချက်၏ ယခင်ဗားရှင်းတစ်ခုကို SandFly က ဖျက်လိုက်သည်</string>
+    <string name="directory_review_error_own">သင့်ကိုယ်ပိုင် အပ်လုဒ်များကို သုံးသပ်၍ မရပါ။</string>
+    <string name="directory_review_error_owner">အပ်လုဒ်လုပ်သူသာ တုံ့ပြန်နိုင်သည်။</string>
+    <string name="directory_review_error_removed">SandFly က ၎င်းကို ဖယ်ရှားခဲ့သည်။ ၎င်းကို ပြောင်း၍ မရပါ။</string>
+    <string name="directory_review_error_text">အများဆုံး အက္ခရာ 2000။</string>
+    <string name="directory_review_error_revisions">အကြိမ်များလွန်းစွာ တည်းဖြတ်ထားသည်။</string>
+    <string name="directory_review_error_not_found">မတွေ့ပါ။ ၎င်းကို ဖျက်ထားနိုင်သည်။</string>
+    <plurals name="directory_stars">
+        <item quantity="other">ကြယ် <xliff:g id="count" example="4">%1$d</xliff:g> ပွင့်</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">5 တွင် <xliff:g id="rating" example="4.5">%1$s</xliff:g> အဆင့်၊ သုံးသပ်ချက် <xliff:g id="count" example="12">%2$d</xliff:g> ခု</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other">သုံးသပ်ချက် အကြောင်းကြားချက်အသစ် <xliff:g id="count" example="6">%1$d</xliff:g> ခု</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ရုရှား)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM၊ ဒေါင်းလုဒ်လုပ်ထားသော မော်ဒယ် လိုအပ်သည်</string>
+    <string name="title_pref_gigaam_models">GigaAM မော်ဒယ်များ (ရုရှား)</string>
+    <string name="title_pref_one_finger_tap_time">အရှည်ဆုံး လက်တစ်ချောင်း တို့ချက်</string>
+    <string name="title_pref_volume_keys_during_calls">ဖုန်းခေါ်ဆိုစဉ် အသံကီး ညွှန်ကြားချက်များ</string>
+    <string name="shortcut_toggle_keep_screen_on">ဖန်သားပြင်ကို ဖွင့်ထားရန် သို့မဟုတ် ဖန်သားပြင် အချိန်ကုန်ခွင့်ပြုရန်</string>
+    <string name="keep_screen_on_now_on">ဖန်သားပြင်ကို ဖွင့်ထားသည်</string>
+    <string name="keep_screen_on_now_off">ဖန်သားပြင် အချိန်ကုန်ခွင့်ပြုထားသည်</string>
+    <string name="title_pref_ai_descriptions_service">ရှင်းလင်းချက်များအတွက် AI ဝန်ဆောင်မှု</string>
+    <string name="title_pref_ai_translation_service">ဘာသာပြန်ရန်အတွက် AI ဝန်ဆောင်မှု</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>၊ <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> ဆက်တင်များရှိ မော်ဒယ်</string>
+    <string name="gesture_trainer_finding_touch_cancelled">တို့ထိမှုကို မကြွမီ Android က ပယ်ဖျက်လိုက်သည်၊ လက်ဖဝါးဟု ယူဆသော တို့ထိမှုအတွက် ပြုလုပ်သကဲ့သို့။</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">တို့ချက်တွင် လက်ချောင်း အချိန်ကြာလွန်းစွာ ထိနေသည်။ <xliff:g id="setting">%1$s</xliff:g> ကို တိုးပါက ပိုရှည်သော တို့ချက်များကို ခွင့်ပြုသည်။</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android သည် ကြီးသော သို့မဟုတ် မညီညာသော ထိတွေ့ဧရိယာရှိ တို့ထိမှုများကို ပယ်ဖျက်သည်။ ထိတွေ့ဧရိယာ ပိုသေးစွာဖြင့် ထိပါ။</string>
+    <string name="item_detail_description">ဖော်ပြချက်</string>
+    <string name="shortcut_toggle_explore_by_touch">တို့ထိလျက် စူးစမ်းခြင်းကို ဖွင့်ရန် သို့မဟုတ် ပိတ်ရန်</string>
+    <string name="explore_by_touch_now_on">တို့ထိလျက် စူးစမ်းခြင်း ဖွင့်ထားသည်</string>
+    <string name="explore_by_touch_now_off">တို့ထိလျက် စူးစမ်းခြင်း ပိတ်ထားသည်။ ၎င်းကို ဖွင့်ရန် ဤညွှန်ကြားချက်ကို ကီးတစ်ခုဖြင့် လုပ်ဆောင်ပါ၊ သို့မဟုတ် SandFly ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</string>
+    <string name="live_recognition_torch">ဓာတ်မီး</string>
+    <string name="shortcut_list_gestures">လက်ဟန်များကို စာရင်းပြရန်</string>
+    <string name="shortcut_list_app_gestures">ဤအက်ပ်ရှိ လက်ဟန်များကို စာရင်းပြရန်</string>
+    <string name="list_gestures_profile_title">လက်ဟန်များ- <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">လက်ဟန် မရှိပါ</string>
+    <string name="list_app_gestures_none">ဤအက်ပ်တွင် လက်ဟန် မရှိပါ</string>
+    <string name="directory_kind_macro">မက်ခရို</string>
+    <string name="directory_kind_gesture_profile">လက်ဟန် ပရိုဖိုင်</string>
+    <string name="directory_kind_keymap">ကီးမြေပုံ</string>
+    <string name="directory_kind_app">အက်ပ်တစ်ခုရှိ လက်ဟန်များနှင့် ကီးဘုတ် ဖြတ်လမ်းများ</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> ကို အပ်လုဒ်လုပ်ရန်</string>
+    <string name="directory_description">ဖော်ပြချက်</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> ကို အပ်လုဒ်လုပ်ပြီးပြီ၊ ဗားရှင်း <xliff:g id="version" example="2">%2$s</xliff:g>။</string>
+    <string name="directory_error_unchanged">လမ်းညွှန်ရှိ ဗားရှင်းနှင့် တူညီသည်။</string>
+    <string name="directory_replaces">ဤဖုန်းတွင် အစားထိုးမည့်အရာများ- <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">အစားထိုးရန်</string>
+    <string name="directory_updates_category">အပ်ဒိတ်များ</string>
+    <string name="directory_version">ဗားရှင်း <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">ဗားရှင်း <xliff:g id="version" example="2">%1$s</xliff:g>၊ ထည့်သွင်းထားသည်</string>
+    <string name="directory_update_available">ဗားရှင်း <xliff:g id="version" example="3">%1$s</xliff:g> ရနိုင်သည်၊ ဗားရှင်း <xliff:g id="installed" example="2">%2$s</xliff:g> ထည့်သွင်းထားသည်</string>
+    <string name="account_error_banned">ဤ SandFly အကောင့်ကို ပိတ်ပင်ထားသည်။</string>
+    <string name="account_title">SandFly အကောင့်</string>
+    <string name="account_not_signed_in">လက်မှတ်မထိုးဝင်ထားပါ</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>၊ <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly အကောင့်သို့ လက်မှတ်ထိုးဝင်ရန်</string>
+    <string name="account_sign_in_message">လက်မှတ်ထိုးဝင်သည့်အခါတိုင်း ဤလိပ်စာသို့ ကုဒ်တစ်ခု ပို့သည်။ လိပ်စာကို အခြားသူများအား မပြပါ။</string>
+    <string name="account_email">အီးမေးလ်လိပ်စာ</string>
+    <string name="account_code">ကုဒ်</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> သို့ ပို့ထားသော ကုဒ်ကို ထည့်ပါ။</string>
+    <string name="account_name">အပ်လုဒ်များတွင် ပြသမည့် အမည်</string>
+    <string name="account_name_message">အက္ခရာ 2 မှ 40။</string>
+    <string name="account_sign_out">လက်မှတ်ထိုးထွက်ရန်</string>
+    <string name="account_failed">မအောင်မြင်ပါ- <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">တောင်းဆိုမှု များလွန်းသည်။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="account_error_email">မှန်ကန်သော အီးမေးလ်လိပ်စာ မဟုတ်ပါ။</string>
+    <string name="account_error_code">မှားယွင်းသော သို့မဟုတ် သက်တမ်းကုန်သော ကုဒ်။</string>
+    <string name="account_error_name">အမည်သည် အက္ခရာ 2 မှ 40 ဖြစ်ရမည်။</string>
+    <string name="account_error_unavailable">လက်မှတ်ထိုးဝင်ရန် အီးမေးလ်များကို ယခု ပို့၍ မရပါ။ နောက်မှ ထပ်စမ်းကြည့်ပါ။</string>
+    <string name="account_error_token">လက်မှတ်ထိုးထွက်ပြီးပြီ။ ပြန်လည် လက်မှတ်ထိုးဝင်ပါ။</string>
+    <string name="sandfly_directory">SandFly လမ်းညွှန်</string>
+    <string name="script_from_directory">SandFly လမ်းညွှန်မှ။</string>
+    <string name="directory_upload">SandFly လမ်းညွှန်သို့ အပ်လုဒ်လုပ်ရန်</string>
+    <string name="directory_uploading">အပ်လုဒ်လုပ်နေသည်</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> ကို အပ်လုဒ်လုပ်ပြီးပြီ။</string>
+    <string name="directory_uploaded_script">SandFly က လက်မှတ်ထိုးပြီးမှသာ ထည့်သွင်းထားသော မိတ္တူများသည် ဤဗားရှင်းသို့ အလိုအလျောက် အပ်ဒိတ်ဖြစ်မည်။</string>
+    <string name="directory_theme_needs_version">SandFly လမ်းညွှန်သို့ အပ်လုဒ်လုပ်ရန် ဗားရှင်း လိုအပ်သည်။</string>
+    <string name="sound_theme_version">ဗားရှင်း</string>
+    <string name="sound_theme_set_version">ဗားရှင်း သတ်မှတ်ရန်</string>
+    <string name="sound_theme_version_value">ဗားရှင်း <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">ဤအကောင့်သည် SandFly လမ်းညွှန်သို့ အပ်လုဒ်လုပ်၍ မရပါ။</string>
+    <string name="directory_error_taken">အခြားအကောင့်တစ်ခုက ဤ ID ပါသော စခရစ် သို့မဟုတ် ဤအမည်ပါသော အပြင်အဆင်ကို အပ်လုဒ်လုပ်ထားသည်။</string>
+    <string name="directory_error_removed">SandFly က ဤအရာကို လမ်းညွှန်မှ ဖယ်ရှားခဲ့သည်။</string>
+    <string name="directory_error_version">ဗားရှင်းသည် <xliff:g id="version" example="1.2">%1$s</xliff:g> ထက် မြင့်ရမည်။</string>
+    <string name="directory_error_duplicate">လမ်းညွှန်ရှိ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> နှင့် တူညီသည်။</string>
+    <string name="directory_error_large">ဖိုင် ကြီးလွန်းသည်။</string>
+    <string name="directory_error_invalid">အပ်လုဒ်လုပ်၍ မရပါ- <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">ရှာရန်</string>
+    <string name="directory_empty">မည်သည့်အရာမျှ အပ်လုဒ်မလုပ်ရသေးပါ</string>
+    <string name="directory_none_found">ဘာမျှ မတွေ့ပါ</string>
+    <string name="directory_more">ထပ်ပြရန်</string>
+    <string name="directory_uploads_category">အပ်လုဒ်များ</string>
+    <string name="directory_your_uploads">သင့်အပ်လုဒ်များ</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> က အပ်လုဒ်လုပ်ထားသည်</string>
+    <string name="directory_install">ထည့်သွင်းရန်</string>
+    <string name="directory_report">တိုင်ကြားရန်</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ကို တိုင်ကြားရန်</string>
+    <string name="directory_report_message">SandFly ဆော့ဖ်ဝဲရေးသူထံ ပို့သည်။</string>
+    <string name="directory_report_reason">အကြောင်းရင်း</string>
+    <string name="directory_reported">တိုင်ကြားချက် ပို့ပြီးပြီ</string>
+    <string name="directory_no_uploads">အပ်လုဒ် မရှိပါ</string>
+    <string name="directory_kind_script">စခရစ်</string>
+    <string name="directory_kind_theme">အသံအပြင်အဆင်</string>
+    <string name="directory_removed_by_sandfly">SandFly က ဖယ်ရှားခဲ့သည်</string>
+    <plurals name="directory_downloads">
+        <item quantity="other">ဒေါင်းလုဒ် <xliff:g id="count" example="2">%1$d</xliff:g> ကြိမ်</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ကို ဖျက်မလား။</string>
+    <string name="directory_delete_message">၎င်းကို SandFly လမ်းညွှန်မှ ဖယ်ရှားမည်။ ထည့်သွင်းထားသော မိတ္တူများ ကျန်ရှိမည်။</string>
+    <string name="directory_delete">ဖျက်ရန်</string>
+    <string name="sound_themes_updates_category">အပ်ဒိတ်များ</string>
+    <string name="sound_themes_auto_update">အသံအပြင်အဆင်များကို အလိုအလျောက် အပ်ဒိတ်လုပ်ရန်</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other">အသံအပြင်အဆင် <xliff:g id="count" example="2">%1$d</xliff:g> ခု အပ်ဒိတ်လုပ်ပြီးပြီ- <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">အသံအပြင်အဆင်အားလုံး နောက်ဆုံးပေါ် ဖြစ်သည်</string>
+    <string name="title_pref_resume_volume_key">ပြန်စရန် အသံကီး နှိပ်ချက်</string>
+    <string name="value_resume_volume_key_none">မရှိ</string>
+    <string name="message_resume_keyguard_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ၊ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> နှိပ်ပါ၊ သို့မဟုတ် လော့ခ်မျက်နှာပြင် ပေါ်လာစေရန် ဖုန်းကို လော့ခ်ချပြီး နိုးပါ။</string>
+    <string name="message_resume_screen_on_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ၊ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> နှိပ်ပါ၊ သို့မဟုတ် ဖန်သားပြင်ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</string>
+    <string name="message_resume_manual_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ သို့မဟုတ် <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> နှိပ်ပါ။</string>
+    <string name="message_resume_keyguard_no_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ၊ သို့မဟုတ် လော့ခ်မျက်နှာပြင် ပေါ်လာစေရန် ဖုန်းကို လော့ခ်ချပြီး နိုးပါ။</string>
+    <string name="message_resume_screen_on_no_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ၊ သို့မဟုတ် ဖန်သားပြင်ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</string>
+    <string name="message_resume_manual_no_key">ပြန်စရန် SandFly ကို ခေတ္တရပ်ထားသည် အကြောင်းကြားချက်ကို တို့ပါ။</string>
+    <string name="resume_press_volume_down_triple">အသံလျှော့ကီးကို 3 ကြိမ် အမြန်</string>
+    <string name="resume_press_volume_down_double">အသံလျှော့ကီးကို 2 ကြိမ် အမြန်</string>
+    <string name="resume_press_volume_down_long">အသံလျှော့ကီးကို ကြာကြာ</string>
+    <string name="resume_press_volume_up_triple">အသံချဲ့ကီးကို 3 ကြိမ် အမြန်</string>
+    <string name="resume_press_volume_up_double">အသံချဲ့ကီးကို 2 ကြိမ် အမြန်</string>
+    <string name="resume_press_volume_up_long">အသံချဲ့ကီးကို ကြာကြာ</string>
+    <string name="picture_description_take">ဓာတ်ပုံရိုက်ရန်</string>
+    <string name="title_pref_picture_framing_guidance">ဘောင်ချိန် လမ်းညွှန်ချက်</string>
+    <string name="title_pref_picture_framing_torch">မှောင်သည့်အခါ ဓာတ်မီး ဖွင့်ရန်</string>
+    <string name="picture_framing_point">ကင်မရာကို စာသားဆီ ချိန်ပါ</string>
+    <string name="picture_framing_move_left">ဘယ်ဘက်သို့ ရွှေ့ပါ</string>
+    <string name="picture_framing_move_right">ညာဘက်သို့ ရွှေ့ပါ</string>
+    <string name="picture_framing_move_up">အပေါ်သို့ ရွှေ့ပါ</string>
+    <string name="picture_framing_move_down">အောက်သို့ ရွှေ့ပါ</string>
+    <string name="picture_framing_move_closer">ပိုနီးအောင် ရွှေ့ပါ</string>
+    <string name="picture_framing_move_farther">ပိုဝေးအောင် ရွှေ့ပါ</string>
+    <string name="picture_framing_hold_still">မလှုပ်ဘဲ ကိုင်ထားပါ</string>
+    <string name="picture_framing_no_text">စာသား မတွေ့ပါ</string>
+    <string name="title_pref_caller_voice">ခေါ်ဆိုသူ အသံ</string>
+    <string name="title_pref_caller_stream">ခေါ်ဆိုသူ အသံအတိုးအကျယ်</string>
+    <string name="caller_stream_speech">စကားပြော အသံအတိုးအကျယ်နှင့် တူညီ</string>
+    <string name="title_pref_command_feedback_queue">ညွှန်ကြားချက် တုံ့ပြန်ချက်ကို တန်းစီရန်</string>
+    <string name="title_place_markers">နေရာ အမှတ်အသားများ</string>
+    <string name="summary_selector_place_markers">မျက်နှာပြင်ပေါ်ရှိ နောက် သို့မဟုတ် ယခင် အမှတ်အသားသို့ ရွှေ့ရန်</string>
+    <string name="shortcut_go_to_place_marker">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> သို့ သွားရန်</string>
+    <string name="shortcut_set_place_marker_number">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> သတ်မှတ်ရန်</string>
+    <string name="shortcut_next_place_marker">နောက်အမှတ်အသား</string>
+    <string name="shortcut_previous_place_marker">ယခင်အမှတ်အသား</string>
+    <string name="shortcut_set_place_marker">အမှတ်အသား သတ်မှတ်ရန်</string>
+    <string name="shortcut_delete_place_marker">အမှတ်အသား ဖျက်ရန်</string>
+    <string name="shortcut_delete_screen_place_markers">ဤမျက်နှာပြင်ရှိ အမှတ်အသားအားလုံး ဖျက်ရန်</string>
+    <string name="place_marker_set">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> သတ်မှတ်ပြီးပြီ</string>
+    <string name="place_marker_number">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">အမှတ်အသား <xliff:g id="old_number" example="2">%1$d</xliff:g> သည် ယခု အမှတ်အသား <xliff:g id="new_number" example="5">%2$d</xliff:g> ဖြစ်သည်</string>
+    <string name="place_marker_moved_here_from">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> ကို <xliff:g id="item" example="Inbox">%2$s</xliff:g> မှ ဤနေရာသို့ ရွှေ့လိုက်သည်</string>
+    <string name="place_marker_moved_here">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> ကို ဤနေရာသို့ ရွှေ့လိုက်သည်</string>
+    <string name="place_marker_not_found">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> မတွေ့ပါ</string>
+    <string name="place_marker_none_numbered">ဤမျက်နှာပြင်တွင် အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> မရှိပါ</string>
+    <string name="place_markers_none">ဤမျက်နှာပြင်တွင် အမှတ်အသား မရှိပါ</string>
+    <string name="place_markers_not_found">ဤမျက်နှာပြင်တွင် အမှတ်အသား မတွေ့ပါ</string>
+    <string name="place_marker_screen_unknown">မျက်နှာပြင် မသိပါ</string>
+    <string name="place_marker_deleted">အမှတ်အသား <xliff:g id="number" example="3">%1$d</xliff:g> ဖျက်လိုက်သည်</string>
+    <string name="place_marker_none_here">ဤနေရာတွင် အမှတ်အသား မရှိပါ</string>
+    <string name="place_markers_locked">အမှတ်အသားများ သုံးရန် စက်ကို လော့ခ်ဖွင့်ပါ</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other">အမှတ်အသား <xliff:g id="count" example="3">%1$d</xliff:g> ခု ဖျက်လိုက်သည်</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">နေရာ အမှတ်အသားများ စီမံရန်</string>
+    <string name="place_markers_this_screen">ဤမျက်နှာပြင်</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>၊ အမှတ်အသား <xliff:g id="count" example="3">%2$d</xliff:g> ခု</item>
+    </plurals>
+    <string name="place_markers_page">စာမျက်နှာ</string>
+    <string name="place_marker_no_text">စာသား မရှိ</string>
+    <string name="place_markers_delete_all">အမှတ်အသားအားလုံး ဖျက်ရန်</string>
+    <string name="place_markers_delete_all_title">မျက်နှာပြင်တိုင်းရှိ အမှတ်အသားအားလုံးကို ဖျက်မလား။</string>
+    <string name="place_markers_delete">ဖျက်ရန်</string>
+    <string name="place_markers_empty">အမှတ်အသား မရှိပါ</string>
+    <string name="shortcut_return_from_marker">အမှတ်အသားမှ ပြန်သွားရန်</string>
+    <string name="place_marker_no_return_position">ဤမျက်နှာပြင်တွင် ပြန်သွားရန် နေရာ မရှိပါ</string>
+    <string name="place_marker_return_position_not_found">ပြန်သွားရမည့် နေရာ မတွေ့ပါ</string>
 </resources>

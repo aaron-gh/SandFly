@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indoneesia</string>
     <string name="code_user_facing_name_afrikaans">Afrikaani</string>
     <string name="bk_gesture_dictate">Dikteeri</string>
+    <string name="slate_and_stylus">Tahvli ja pulga režiim</string>
+    <string name="slate_and_stylus_detail">Hoidke seadet püsti enda poole, punktid 4 5 6 vasakul ja 1 2 3 paremal (tahvli ja pulga režiim)</string>
+    <string name="reverse_slate_and_stylus">Tahvli ja pulga pööratud režiim</string>
+    <string name="reverse_slate_and_stylus_detail">Hoidke seadet püsti enda poole, punktid 1 2 3 vasakul ja 4 5 6 paremal (tahvli ja pulga pööratud režiim)</string>
+    <string name="braille_cell_no_dots">Punkte pole</string>
+    <string name="bk_gesture_previous_field_suggestion">Eelmine täitmise soovitus</string>
+    <string name="bk_gesture_next_field_suggestion">Järgmine täitmise soovitus</string>
+    <string name="bk_gesture_choose_field_suggestion">Vali täitmise soovitus</string>
 </resources>

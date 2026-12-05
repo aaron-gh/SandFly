@@ -3058,4 +3058,316 @@
   <string name="translation_field_changed">Văn bản đã thay đổi. Chưa thay thế.</string>
   <string name="translation_field_too_long">Văn bản quá dài để dịch. Chọn tối đa <xliff:g id="count" example="5,000">%1$s</xliff:g> ký tự.</string>
   <string name="title_pref_dictation_languages">Ngôn ngữ nhập bằng giọng nói</string>
+    <string name="title_list_reading">Đọc mục mới trong danh sách</string>
+    <string name="list_reading_action_on">Đọc mục mới trong danh sách này</string>
+    <string name="list_reading_action_off">Dừng đọc mục mới trong danh sách này</string>
+    <string name="list_reading_turned_on">Đang đọc mục mới trong danh sách này</string>
+    <string name="list_reading_turned_off">Đã dừng đọc mục mới trong danh sách này</string>
+    <string name="list_reading_empty">Không có danh sách nào</string>
+    <string name="list_reading_remove">Xoá</string>
+    <string name="list_reading_remove_all">Xoá tất cả danh sách</string>
+    <string name="list_reading_removed">Đã xoá danh sách</string>
+    <string name="label_dialog_text_position">Nhập văn bản dùng làm nhãn cho phần tử này\nKhông có tên chế độ xem nội bộ. Vị trí: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Cài đặt hỗ trợ tiếp cận của Android</string>
+    <string name="title_pref_handwriting_gestures">Cử chỉ của bàn phím viết tay</string>
+    <string name="handwriting_action_none">Không có thao tác</string>
+    <string name="handwriting_action_space">Nhập dấu cách</string>
+    <string name="handwriting_action_delete">Xoá ký tự trước con trỏ</string>
+    <string name="handwriting_action_new_line">Dòng mới hoặc thao tác của trường</string>
+    <string name="handwriting_action_next_reading">Kết quả nhận dạng tiếp theo của nét viết cuối</string>
+    <string name="handwriting_action_read_before_cursor">Đọc văn bản trước con trỏ</string>
+    <string name="handwriting_action_read_all">Đọc toàn bộ văn bản</string>
+    <string name="handwriting_action_next_character">Chuyển đến ký tự tiếp theo</string>
+    <string name="handwriting_action_previous_character">Chuyển đến ký tự trước</string>
+    <string name="handwriting_action_next_word">Chuyển đến từ tiếp theo</string>
+    <string name="handwriting_action_previous_word">Chuyển đến từ trước</string>
+    <string name="handwriting_action_next_sentence">Chuyển đến câu tiếp theo</string>
+    <string name="handwriting_action_previous_sentence">Chuyển đến câu trước</string>
+    <string name="handwriting_action_next_paragraph">Chuyển đến đoạn văn tiếp theo</string>
+    <string name="handwriting_action_previous_paragraph">Chuyển đến đoạn văn trước</string>
+    <string name="handwriting_action_start_of_text">Chuyển đến đầu văn bản</string>
+    <string name="handwriting_action_end_of_text">Chuyển đến cuối văn bản</string>
+    <string name="handwriting_action_selection_mode">Bật hoặc tắt chế độ chọn</string>
+    <string name="handwriting_action_select_all">Chọn tất cả</string>
+    <string name="handwriting_action_cut">Cắt</string>
+    <string name="handwriting_action_copy">Sao chép</string>
+    <string name="handwriting_action_paste">Dán</string>
+    <string name="handwriting_action_delete_all">Chọn tất cả và xoá</string>
+    <string name="handwriting_action_tutorial">Mở hướng dẫn</string>
+    <string name="handwriting_action_hide">Ẩn bàn phím</string>
+    <string name="handwriting_action_next_keyboard">Bàn phím tiếp theo</string>
+    <string name="handwriting_action_previous_keyboard">Bàn phím trước</string>
+    <string name="command_perform_gesture_timeout">Không có cử chỉ trong <xliff:g id="seconds" example="10">%1$d</xliff:g> giây</string>
+    <string name="script_builder_recording_started">Đang ghi. Nhấn vào mục, rồi từng mục sau nó, chẳng hạn như các mục trong menu, sau đó mở thông báo Đang ghi thao tác.</string>
+    <string name="script_builder_recording_unnamed">Các lần nhấn vào mục không có ID hoặc nhãn đã không được ghi.</string>
+    <string name="hide_screen_turned_off_after_stop">Ẩn màn hình đang tắt. SandFly đã bị tắt ngay sau khi màn hình bị ẩn.</string>
+    <string name="title_pref_window_names_on_app_change">Tên cửa sổ chỉ khi ứng dụng thay đổi</string>
+    <string name="directory_rights_message">Chỉ tải lên nội dung bạn có quyền phân phối: nội dung bạn tạo, hoặc nội dung bạn được phép chia sẻ. Điều này áp dụng cho mọi thứ trong bản tải lên, chẳng hạn như mã và âm thanh.</string>
+    <string name="directory_rights_agree">Đồng ý và tải lên</string>
+    <string name="directory_version_removed">SandFly đã xoá phiên bản <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Nhập chữ nổi</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Cách nhấn phím chữ nổi</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Phím chữ nổi</string>
+    <string name="braille_input_on">Đã bật nhập chữ nổi</string>
+    <string name="braille_input_off">Đã tắt nhập chữ nổi</string>
+    <string name="braille_input_no_dots">Không có chấm</string>
+    <string name="shortcut_toggle_braille_input">Bật hoặc tắt nhập chữ nổi</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Chữ viết tắt UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Từ viết tắt</string>
+    <string name="abbreviation_add">Thêm từ viết tắt</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Từ viết tắt</string>
+    <string name="abbreviation_text">Văn bản</string>
+    <string name="abbreviation_enter_abbreviation">Nhập 1 đến 32 chữ cái</string>
+    <string name="abbreviation_enter_text">Nhập 1 đến 500 ký tự trên một dòng</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, đã huỷ mở rộng</string>
+    <string name="title_pref_category_spelling">Chính tả</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Trình kiểm tra chính tả</string>
+    <string name="value_spell_checker_android">Trình kiểm tra chính tả của Android</string>
+    <string name="value_spell_checker_dictionary">Từ điển đã tải xuống</string>
+    <string name="value_spell_checker_off">Tắt</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Ngôn ngữ kiểm tra chính tả</string>
+    <string name="value_spell_language_word_list">Ngôn ngữ danh sách từ</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Tải từ điển xuống</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Đang tải từ điển xuống</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Xoá từ điển</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Đã tải từ điển xuống</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Không tải được từ điển xuống</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Đã xoá từ điển</string>
+    <string name="directory_reviews">Bài đánh giá</string>
+    <string name="directory_reviews_of">Bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Bài đánh giá</string>
+    <string name="directory_review_of">Bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Không có bài đánh giá nào</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">đã chỉnh sửa <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly đã xoá: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Lý do: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Bài đánh giá của bạn</string>
+    <string name="directory_review_write">Viết bài đánh giá</string>
+    <string name="directory_review_write_title">Đánh giá <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Chỉnh sửa bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Xếp hạng</string>
+    <string name="directory_review_text">Nội dung đánh giá</string>
+    <string name="directory_review_report_title">Báo cáo bài đánh giá của <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Báo cáo phản hồi của <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Xoá bài đánh giá của bạn và các phiên bản trước của nó?</string>
+    <string name="directory_response_delete_message">Xoá phản hồi của bạn và các phiên bản trước của nó?</string>
+    <string name="directory_response_from">Phản hồi từ <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Phản hồi</string>
+    <string name="directory_response_by">Phản hồi từ <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Phản hồi</string>
+    <string name="directory_review_revisions">Các bản sửa đổi bài đánh giá</string>
+    <string name="directory_response_revisions">Các bản sửa đổi phản hồi</string>
+    <string name="directory_review_edited_by_sandfly">SandFly đã chỉnh sửa</string>
+    <string name="directory_review_edit">Chỉnh sửa bài đánh giá</string>
+    <string name="directory_review_delete">Xoá bài đánh giá</string>
+    <string name="directory_response_edit">Chỉnh sửa phản hồi</string>
+    <string name="directory_response_delete">Xoá phản hồi</string>
+    <string name="directory_response_title">Phản hồi <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Thông báo về bài đánh giá</string>
+    <string name="directory_no_notifications">Không có thông báo nào</string>
+    <string name="directory_notification_unread">Chưa đọc</string>
+    <string name="directory_notification_review_new">Bài đánh giá mới về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> đã được chỉnh sửa</string>
+    <string name="directory_notification_review_deleted">SandFly đã xoá bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly đã khôi phục bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly đã chỉnh sửa bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly đã xoá một phiên bản trước của bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Phản hồi cho bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Phản hồi cho bài đánh giá của bạn về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> đã được chỉnh sửa</string>
+    <string name="directory_notification_response_deleted">SandFly đã xoá phản hồi của bạn cho một bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly đã khôi phục phản hồi của bạn cho một bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly đã chỉnh sửa phản hồi của bạn cho một bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly đã xoá một phiên bản trước của phản hồi của bạn cho một bài đánh giá về <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Không thể đánh giá nội dung do chính bạn tải lên.</string>
+    <string name="directory_review_error_owner">Chỉ người tải lên mới có thể phản hồi.</string>
+    <string name="directory_review_error_removed">SandFly đã xoá nội dung này. Không thể thay đổi.</string>
+    <string name="directory_review_error_text">Tối đa 2000 ký tự.</string>
+    <string name="directory_review_error_revisions">Đã chỉnh sửa quá nhiều lần.</string>
+    <string name="directory_review_error_not_found">Không tìm thấy. Có thể nội dung đã bị xoá.</string>
+    <plurals name="directory_stars">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> sao</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">Xếp hạng <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="12">%2$d</xliff:g> bài đánh giá</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> thông báo mới về bài đánh giá</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (tiếng Nga)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, cần tải mô hình xuống</string>
+    <string name="title_pref_gigaam_models">Mô hình GigaAM (tiếng Nga)</string>
+    <string name="title_pref_one_finger_tap_time">Thời gian nhấn một ngón tay dài nhất</string>
+    <string name="title_pref_volume_keys_during_calls">Lệnh phím âm lượng trong cuộc gọi</string>
+    <string name="shortcut_toggle_keep_screen_on">Giữ màn hình luôn bật hoặc cho phép thời gian chờ khoá màn hình</string>
+    <string name="keep_screen_on_now_on">Đã giữ màn hình luôn bật</string>
+    <string name="keep_screen_on_now_off">Đã cho phép thời gian chờ khoá màn hình</string>
+    <string name="title_pref_ai_descriptions_service">Dịch vụ AI cho nội dung mô tả</string>
+    <string name="title_pref_ai_translation_service">Dịch vụ AI cho bản dịch</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Mô hình trong cài đặt <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android đã huỷ thao tác chạm trước khi nhấc ngón tay, như với thao tác chạm được coi là lòng bàn tay.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Ngón tay giữ quá lâu khi nhấn. Đặt <xliff:g id="setting">%1$s</xliff:g> dài hơn để cho phép nhấn lâu hơn.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android huỷ thao tác chạm có diện tích tiếp xúc lớn hoặc không đều. Hãy chạm với diện tích tiếp xúc nhỏ hơn.</string>
+    <string name="item_detail_description">Nội dung mô tả</string>
+    <string name="shortcut_toggle_explore_by_touch">Bật hoặc tắt Khám phá bằng cách chạm</string>
+    <string name="explore_by_touch_now_on">Đã bật Khám phá bằng cách chạm</string>
+    <string name="explore_by_touch_now_off">Đã tắt Khám phá bằng cách chạm. Để bật, hãy chạy lệnh này bằng một phím, hoặc tắt rồi bật SandFly.</string>
+    <string name="live_recognition_torch">Đèn pin</string>
+    <string name="shortcut_list_gestures">Liệt kê cử chỉ</string>
+    <string name="shortcut_list_app_gestures">Liệt kê cử chỉ trong ứng dụng này</string>
+    <string name="list_gestures_profile_title">Cử chỉ: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Không có cử chỉ nào</string>
+    <string name="list_app_gestures_none">Không có cử chỉ nào trong ứng dụng này</string>
+    <string name="directory_kind_macro">Macro</string>
+    <string name="directory_kind_gesture_profile">Hồ sơ cử chỉ</string>
+    <string name="directory_kind_keymap">Sơ đồ bàn phím</string>
+    <string name="directory_kind_app">Cử chỉ và phím tắt trong một ứng dụng</string>
+    <string name="directory_upload_title">Tải lên <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Nội dung mô tả</string>
+    <string name="directory_uploaded_item">Đã tải lên <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, phiên bản <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Giống với phiên bản trong thư mục.</string>
+    <string name="directory_replaces">Thay thế trên điện thoại này: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Thay thế</string>
+    <string name="directory_updates_category">Bản cập nhật</string>
+    <string name="directory_version">Phiên bản <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Phiên bản <xliff:g id="version" example="2">%1$s</xliff:g>, đã cài đặt</string>
+    <string name="directory_update_available">Có phiên bản <xliff:g id="version" example="3">%1$s</xliff:g>, đã cài đặt phiên bản <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Tài khoản SandFly này đã bị cấm.</string>
+    <string name="account_title">Tài khoản SandFly</string>
+    <string name="account_not_signed_in">Chưa đăng nhập</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Đăng nhập vào tài khoản SandFly</string>
+    <string name="account_sign_in_message">Mỗi lần bạn đăng nhập, một mã sẽ được gửi đến địa chỉ này. Người khác không thấy địa chỉ này.</string>
+    <string name="account_email">Địa chỉ email</string>
+    <string name="account_code">Mã</string>
+    <string name="account_code_message">Nhập mã đã gửi đến <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Tên hiển thị trên bản tải lên</string>
+    <string name="account_name_message">2 đến 40 ký tự.</string>
+    <string name="account_sign_out">Đăng xuất</string>
+    <string name="account_failed">Không thành công: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Quá nhiều yêu cầu. Hãy thử lại sau.</string>
+    <string name="account_error_email">Địa chỉ email không hợp lệ.</string>
+    <string name="account_error_code">Mã sai hoặc đã hết hạn.</string>
+    <string name="account_error_name">Tên phải có 2 đến 40 ký tự.</string>
+    <string name="account_error_unavailable">Hiện không gửi được email đăng nhập. Hãy thử lại sau.</string>
+    <string name="account_error_token">Đã đăng xuất. Hãy đăng nhập lại.</string>
+    <string name="sandfly_directory">Thư mục SandFly</string>
+    <string name="script_from_directory">Từ thư mục SandFly.</string>
+    <string name="directory_upload">Tải lên thư mục SandFly</string>
+    <string name="directory_uploading">Đang tải lên</string>
+    <string name="directory_uploaded">Đã tải lên <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Các bản sao đã cài đặt chỉ tự động cập nhật lên phiên bản này sau khi SandFly ký.</string>
+    <string name="directory_theme_needs_version">Bản tải lên thư mục SandFly cần có phiên bản.</string>
+    <string name="sound_theme_version">Phiên bản</string>
+    <string name="sound_theme_set_version">Đặt phiên bản</string>
+    <string name="sound_theme_version_value">Phiên bản <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Tài khoản này không thể tải lên thư mục SandFly.</string>
+    <string name="directory_error_taken">Một tài khoản khác đã tải lên tập lệnh có ID này hoặc chủ đề có tên này.</string>
+    <string name="directory_error_removed">SandFly đã xoá mục này khỏi thư mục.</string>
+    <string name="directory_error_version">Phiên bản phải cao hơn <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Giống với <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> trong thư mục.</string>
+    <string name="directory_error_large">Tệp quá lớn.</string>
+    <string name="directory_error_invalid">Không thể tải lên: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Tìm kiếm</string>
+    <string name="directory_empty">Chưa có nội dung nào được tải lên</string>
+    <string name="directory_none_found">Không tìm thấy gì</string>
+    <string name="directory_more">Hiển thị thêm</string>
+    <string name="directory_uploads_category">Bản tải lên</string>
+    <string name="directory_your_uploads">Bản tải lên của bạn</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Người tải lên: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Cài đặt</string>
+    <string name="directory_report">Báo cáo</string>
+    <string name="directory_report_title">Báo cáo <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Được gửi đến nhà phát triển SandFly.</string>
+    <string name="directory_report_reason">Lý do</string>
+    <string name="directory_reported">Đã gửi báo cáo</string>
+    <string name="directory_no_uploads">Không có bản tải lên nào</string>
+    <string name="directory_kind_script">Tập lệnh</string>
+    <string name="directory_kind_theme">Chủ đề âm thanh</string>
+    <string name="directory_removed_by_sandfly">SandFly đã xoá</string>
+    <plurals name="directory_downloads">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> lượt tải xuống</item>
+    </plurals>
+    <string name="directory_delete_title">Xoá <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Mục này sẽ bị xoá khỏi thư mục SandFly. Các bản sao đã cài đặt vẫn được giữ lại.</string>
+    <string name="directory_delete">Xoá</string>
+    <string name="sound_themes_updates_category">Bản cập nhật</string>
+    <string name="sound_themes_auto_update">Tự động cập nhật chủ đề âm thanh</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other">Đã cập nhật <xliff:g id="count" example="2">%1$d</xliff:g> chủ đề âm thanh: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Tất cả chủ đề âm thanh đều đã được cập nhật</string>
+    <string name="title_pref_resume_volume_key">Thao tác nhấn phím âm lượng để tiếp tục</string>
+    <string name="value_resume_volume_key_none">Không có</string>
+    <string name="message_resume_keyguard_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng, nhấn <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, hoặc khoá rồi đánh thức điện thoại để hiện màn hình khoá.</string>
+    <string name="message_resume_screen_on_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng, nhấn <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, hoặc tắt rồi bật lại màn hình.</string>
+    <string name="message_resume_manual_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng hoặc nhấn <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng, hoặc khoá rồi đánh thức điện thoại để hiện màn hình khoá.</string>
+    <string name="message_resume_screen_on_no_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng, hoặc tắt rồi bật lại màn hình.</string>
+    <string name="message_resume_manual_no_key">Để tiếp tục, hãy nhấn vào thông báo SandFly đang tạm dừng.</string>
+    <string name="resume_press_volume_down_triple">nút giảm âm lượng 3 lần thật nhanh</string>
+    <string name="resume_press_volume_down_double">nút giảm âm lượng 2 lần thật nhanh</string>
+    <string name="resume_press_volume_down_long">và giữ nút giảm âm lượng</string>
+    <string name="resume_press_volume_up_triple">nút tăng âm lượng 3 lần thật nhanh</string>
+    <string name="resume_press_volume_up_double">nút tăng âm lượng 2 lần thật nhanh</string>
+    <string name="resume_press_volume_up_long">và giữ nút tăng âm lượng</string>
+    <string name="picture_description_take">Chụp ảnh</string>
+    <string name="title_pref_picture_framing_guidance">Hướng dẫn căn khung hình</string>
+    <string name="title_pref_picture_framing_torch">Bật đèn pin khi trời tối</string>
+    <string name="picture_framing_point">Hướng máy ảnh vào văn bản</string>
+    <string name="picture_framing_move_left">Di chuyển sang trái</string>
+    <string name="picture_framing_move_right">Di chuyển sang phải</string>
+    <string name="picture_framing_move_up">Di chuyển lên</string>
+    <string name="picture_framing_move_down">Di chuyển xuống</string>
+    <string name="picture_framing_move_closer">Đưa lại gần hơn</string>
+    <string name="picture_framing_move_farther">Đưa ra xa hơn</string>
+    <string name="picture_framing_hold_still">Giữ yên</string>
+    <string name="picture_framing_no_text">Không tìm thấy văn bản</string>
+    <string name="title_pref_caller_voice">Giọng nói cho người gọi</string>
+    <string name="title_pref_caller_stream">Âm lượng cho người gọi</string>
+    <string name="caller_stream_speech">Giống với âm lượng lời nói</string>
+    <string name="title_pref_command_feedback_queue">Xếp hàng phản hồi của lệnh</string>
+    <string name="title_place_markers">Điểm đánh dấu vị trí</string>
+    <string name="summary_selector_place_markers">Chuyển đến điểm đánh dấu tiếp theo hoặc trước trên màn hình</string>
+    <string name="shortcut_go_to_place_marker">Đi tới điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Đặt điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Điểm đánh dấu tiếp theo</string>
+    <string name="shortcut_previous_place_marker">Điểm đánh dấu trước</string>
+    <string name="shortcut_set_place_marker">Đặt điểm đánh dấu</string>
+    <string name="shortcut_delete_place_marker">Xoá điểm đánh dấu</string>
+    <string name="shortcut_delete_screen_place_markers">Xoá tất cả điểm đánh dấu trên màn hình này</string>
+    <string name="place_marker_set">Đã đặt điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_number">Điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Điểm đánh dấu <xliff:g id="old_number" example="2">%1$d</xliff:g> giờ là điểm đánh dấu <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Đã chuyển điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g> đến đây từ <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Đã chuyển điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g> đến đây</string>
+    <string name="place_marker_not_found">Không tìm thấy điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_numbered">Không có điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g> trên màn hình này</string>
+    <string name="place_markers_none">Không có điểm đánh dấu nào trên màn hình này</string>
+    <string name="place_markers_not_found">Không tìm thấy điểm đánh dấu nào trên màn hình này</string>
+    <string name="place_marker_screen_unknown">Không xác định được màn hình</string>
+    <string name="place_marker_deleted">Đã xoá điểm đánh dấu <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_here">Không có điểm đánh dấu ở đây</string>
+    <string name="place_markers_locked">Mở khoá thiết bị để dùng điểm đánh dấu</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other">Đã xoá <xliff:g id="count" example="3">%1$d</xliff:g> điểm đánh dấu</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Quản lý điểm đánh dấu vị trí</string>
+    <string name="place_markers_this_screen">Màn hình này</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> điểm đánh dấu</item>
+    </plurals>
+    <string name="place_markers_page">Trang</string>
+    <string name="place_marker_no_text">Không có văn bản</string>
+    <string name="place_markers_delete_all">Xoá tất cả điểm đánh dấu</string>
+    <string name="place_markers_delete_all_title">Xoá điểm đánh dấu trên mọi màn hình?</string>
+    <string name="place_markers_delete">Xoá</string>
+    <string name="place_markers_empty">Không có điểm đánh dấu nào</string>
+    <string name="shortcut_return_from_marker">Quay lại từ điểm đánh dấu</string>
+    <string name="place_marker_no_return_position">Không có vị trí để quay lại trên màn hình này</string>
+    <string name="place_marker_return_position_not_found">Không tìm thấy vị trí để quay lại</string>
 </resources>

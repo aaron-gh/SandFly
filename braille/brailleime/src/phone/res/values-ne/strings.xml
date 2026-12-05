@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">टाइप गर्दा डटको स्थिति अपडेट गर्नुहोस्</string>
     <string name="title_pref_return_to_previous_keyboard">अघिल्लो किबोर्डमा फर्कनुहोस्</string>
     <string name="title_pref_keep_open_after_sending">पठाएपछि किबोर्ड खुला राख्नुहोस्</string>
+    <string name="title_pref_one_dot_at_a_time">एक पटकमा एउटा डट गरी सेलहरू बनाउनुहोस्</string>
+    <string name="one_handed_gestures_title">एक हाते जेस्चरहरू</string>
+    <string name="title_pref_orientation_lock_screen_away">स्क्रिन टाढा मोडमा ओरिएन्टेसन लक</string>
+    <string name="title_pref_orientation_lock_tabletop">टेबलटप मोडमा ओरिएन्टेसन लक</string>
+    <string name="orientation_lock_unlocked">अनलक गरिएको</string>
+    <string name="orientation_lock_rotation">स्क्रिन रोटेसन %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">स्वतः पूर्ण सुझावहरू घोषणा गर्नुहोस्</string>
+    <string name="no_field_suggestions_announcement">कुनै स्वतः पूर्ण सुझाव छैन</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d स्वतः पूर्ण सुझाव</item>
+        <item quantity="other">%d स्वतः पूर्ण सुझावहरू</item>
+    </plurals>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">အင်ဒိုနီးရှား</string>
     <string name="code_user_facing_name_afrikaans">အာဖရိကန်း</string>
     <string name="bk_gesture_dictate">နှုတ်တိုက်ချပေးရန်</string>
+    <string name="slate_and_stylus">စလိတ်နှင့် စတိုင်လပ်စ် မုဒ်</string>
+    <string name="slate_and_stylus_detail">စက်ကို သင့်ဘက်လှည့်၍ ထောင်ကိုင်ပါ၊ အစက် 4 5 6 ဘယ်ဘက်တွင်၊ 1 2 3 ညာဘက်တွင် (စလိတ်နှင့် စတိုင်လပ်စ် မုဒ်)</string>
+    <string name="reverse_slate_and_stylus">ပြောင်းပြန် စလိတ်နှင့် စတိုင်လပ်စ် မုဒ်</string>
+    <string name="reverse_slate_and_stylus_detail">စက်ကို သင့်ဘက်လှည့်၍ ထောင်ကိုင်ပါ၊ အစက် 1 2 3 ဘယ်ဘက်တွင်၊ 4 5 6 ညာဘက်တွင် (ပြောင်းပြန် စလိတ်နှင့် စတိုင်လပ်စ် မုဒ်)</string>
+    <string name="braille_cell_no_dots">အစက် မရှိ</string>
+    <string name="bk_gesture_previous_field_suggestion">ယခင် အလိုအလျောက်ဖြည့် အကြံပြုချက်</string>
+    <string name="bk_gesture_next_field_suggestion">နောက် အလိုအလျောက်ဖြည့် အကြံပြုချက်</string>
+    <string name="bk_gesture_choose_field_suggestion">အလိုအလျောက်ဖြည့် အကြံပြုချက်ကို ရွေးရန်</string>
 </resources>

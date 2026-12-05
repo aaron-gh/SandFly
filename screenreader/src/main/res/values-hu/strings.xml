@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">A szöveg megváltozott. Nincs lecserélve.</string>
   <string name="translation_field_too_long">A szöveg túl hosszú a fordításhoz. Legfeljebb <xliff:g id="count" example="5,000">%1$s</xliff:g> karaktert jelöljön ki.</string>
   <string name="title_pref_dictation_languages">Diktálási nyelvek</string>
+    <string name="title_list_reading">Listák új elemeinek felolvasása</string>
+    <string name="list_reading_action_on">A lista új elemeinek felolvasása</string>
+    <string name="list_reading_action_off">A lista új elemei felolvasásának leállítása</string>
+    <string name="list_reading_turned_on">A lista új elemeinek felolvasása bekapcsolva</string>
+    <string name="list_reading_turned_off">A lista új elemeinek felolvasása leállítva</string>
+    <string name="list_reading_empty">Nincsenek listák</string>
+    <string name="list_reading_remove">Eltávolítás</string>
+    <string name="list_reading_remove_all">Az összes lista eltávolítása</string>
+    <string name="list_reading_removed">Lista eltávolítva</string>
+    <string name="label_dialog_text_position">Írja be az elem címkéjeként használni kívánt szöveget\nNincs belső nézetnév. Pozíció: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android kisegítő lehetőségek beállításai</string>
+    <string name="title_pref_handwriting_gestures">Kézírásos billentyűzet kézmozdulatai</string>
+    <string name="handwriting_action_none">Nincs művelet</string>
+    <string name="handwriting_action_space">Szóköz beírása</string>
+    <string name="handwriting_action_delete">A kurzor előtti karakter törlése</string>
+    <string name="handwriting_action_new_line">Új sor vagy mezőművelet</string>
+    <string name="handwriting_action_next_reading">Az utolsó írás következő felismerési változata</string>
+    <string name="handwriting_action_read_before_cursor">A kurzor előtti szöveg felolvasása</string>
+    <string name="handwriting_action_read_all">Teljes szöveg felolvasása</string>
+    <string name="handwriting_action_next_character">Ugrás a következő karakterre</string>
+    <string name="handwriting_action_previous_character">Ugrás az előző karakterre</string>
+    <string name="handwriting_action_next_word">Ugrás a következő szóra</string>
+    <string name="handwriting_action_previous_word">Ugrás az előző szóra</string>
+    <string name="handwriting_action_next_sentence">Ugrás a következő mondatra</string>
+    <string name="handwriting_action_previous_sentence">Ugrás az előző mondatra</string>
+    <string name="handwriting_action_next_paragraph">Ugrás a következő bekezdésre</string>
+    <string name="handwriting_action_previous_paragraph">Ugrás az előző bekezdésre</string>
+    <string name="handwriting_action_start_of_text">Ugrás a szöveg elejére</string>
+    <string name="handwriting_action_end_of_text">Ugrás a szöveg végére</string>
+    <string name="handwriting_action_selection_mode">Kijelölési mód be- vagy kikapcsolása</string>
+    <string name="handwriting_action_select_all">Összes kijelölése</string>
+    <string name="handwriting_action_cut">Kivágás</string>
+    <string name="handwriting_action_copy">Másolás</string>
+    <string name="handwriting_action_paste">Beillesztés</string>
+    <string name="handwriting_action_delete_all">Összes kijelölése és törlése</string>
+    <string name="handwriting_action_tutorial">Útmutató megnyitása</string>
+    <string name="handwriting_action_hide">Billentyűzet elrejtése</string>
+    <string name="handwriting_action_next_keyboard">Következő billentyűzet</string>
+    <string name="handwriting_action_previous_keyboard">Előző billentyűzet</string>
+    <string name="command_perform_gesture_timeout">Nem érkezett kézmozdulat <xliff:g id="seconds" example="10">%1$d</xliff:g> másodpercen belül</string>
+    <string name="script_builder_recording_started">Rögzítés. Nyomja meg az elemet, majd az utána következő elemeket, például a menüpontokat, végül nyissa meg a „Művelet rögzítése” értesítést.</string>
+    <string name="script_builder_recording_unnamed">Az azonosító és címke nélküli elemek megnyomásai nem lettek rögzítve.</string>
+    <string name="hide_screen_turned_off_after_stop">A Képernyő elrejtése ki van kapcsolva. A SandFly közvetlenül a képernyő elrejtése után ki lett kapcsolva.</string>
+    <string name="title_pref_window_names_on_app_change">Ablaknevek csak alkalmazásváltáskor</string>
+    <string name="directory_rights_message">Csak olyan tartalmat töltsön fel, amelynek terjesztésére jogosult: amelyet Ön készített, vagy amelynek megosztására engedélye van. Ez a feltöltés minden részére vonatkozik, például a kódra és a hangokra.</string>
+    <string name="directory_rights_agree">Elfogadás és feltöltés</string>
+    <string name="directory_version_removed">A(z) <xliff:g id="version" example="1.2">%1$s</xliff:g> verziót a SandFly eltávolította: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille-bevitel</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille-billentyűk lenyomása</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille-billentyűk</string>
+    <string name="braille_input_on">Braille-bevitel bekapcsolva</string>
+    <string name="braille_input_off">Braille-bevitel kikapcsolva</string>
+    <string name="braille_input_no_dots">Nincsenek pontok</string>
+    <string name="shortcut_toggle_braille_input">Braille-bevitel be- vagy kikapcsolása</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB-összevonások</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Rövidítések</string>
+    <string name="abbreviation_add">Rövidítés hozzáadása</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Rövidítés</string>
+    <string name="abbreviation_text">Szöveg</string>
+    <string name="abbreviation_enter_abbreviation">Adjon meg 1–32 betűt</string>
+    <string name="abbreviation_enter_text">Adjon meg 1–500 karaktert egy sorban</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, kibontás visszavonva</string>
+    <string name="title_pref_category_spelling">Helyesírás</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Helyesírás-ellenőrző</string>
+    <string name="value_spell_checker_android">Android helyesírás-ellenőrző</string>
+    <string name="value_spell_checker_dictionary">Letöltött szótár</string>
+    <string name="value_spell_checker_off">Ki</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Helyesírás-ellenőrző nyelve</string>
+    <string name="value_spell_language_word_list">Szólista nyelve</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Szótár letöltése</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Szótár letöltése folyamatban</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Szótár törlése</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Szótár letöltve</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Nem sikerült letölteni a szótárt</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Szótár törölve</string>
+    <string name="directory_reviews">Értékelések</string>
+    <string name="directory_reviews_of">Értékelések: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Értékelés</string>
+    <string name="directory_review_of">Értékelés: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Nincsenek értékelések</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">szerkesztve: <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">A SandFly eltávolította: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Ok: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Az Ön értékelése</string>
+    <string name="directory_review_write">Értékelés írása</string>
+    <string name="directory_review_write_title">Értékelés: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Értékelés szerkesztése: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Pontszám</string>
+    <string name="directory_review_text">Értékelés szövege</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> értékelésének jelentése</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> válaszának jelentése</string>
+    <string name="directory_review_delete_message">Törli az értékelését és annak korábbi verzióit?</string>
+    <string name="directory_response_delete_message">Törli a válaszát és annak korábbi verzióit?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> válasza: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Válasz</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> válasza</string>
+    <string name="directory_respond">Válaszadás</string>
+    <string name="directory_review_revisions">Az értékelés verziói</string>
+    <string name="directory_response_revisions">A válasz verziói</string>
+    <string name="directory_review_edited_by_sandfly">a SandFly szerkesztette</string>
+    <string name="directory_review_edit">Értékelés szerkesztése</string>
+    <string name="directory_review_delete">Értékelés törlése</string>
+    <string name="directory_response_edit">Válasz szerkesztése</string>
+    <string name="directory_response_delete">Válasz törlése</string>
+    <string name="directory_response_title">Válasz <xliff:g id="name" example="Alex">%1$s</xliff:g> részére</string>
+    <string name="directory_notifications">Értékelési értesítések</string>
+    <string name="directory_no_notifications">Nincsenek értesítések</string>
+    <string name="directory_notification_unread">Olvasatlan</string>
+    <string name="directory_notification_review_new">Új értékelés: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Szerkesztett értékelés: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">A SandFly törölte a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelését</string>
+    <string name="directory_notification_review_restored">A SandFly visszaállította a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelését</string>
+    <string name="directory_notification_review_support_edited">A SandFly szerkesztette a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelését</string>
+    <string name="directory_notification_review_revision_deleted">A SandFly törölte a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésének egy korábbi verzióját</string>
+    <string name="directory_notification_response_new">Válasz a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésére</string>
+    <string name="directory_notification_response_edited">Szerkesztett válasz a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésére</string>
+    <string name="directory_notification_response_deleted">A SandFly törölte a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésre adott válaszát</string>
+    <string name="directory_notification_response_restored">A SandFly visszaállította a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésre adott válaszát</string>
+    <string name="directory_notification_response_support_edited">A SandFly szerkesztette a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésre adott válaszát</string>
+    <string name="directory_notification_response_revision_deleted">A SandFly törölte a(z) <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> elemről írt értékelésre adott válaszának egy korábbi verzióját</string>
+    <string name="directory_review_error_own">A saját feltöltései nem értékelhetők.</string>
+    <string name="directory_review_error_owner">Csak a feltöltő válaszolhat.</string>
+    <string name="directory_review_error_removed">Ezt a SandFly eltávolította. Nem módosítható.</string>
+    <string name="directory_review_error_text">Legfeljebb 2000 karakter.</string>
+    <string name="directory_review_error_revisions">Túl sokszor szerkesztve.</string>
+    <string name="directory_review_error_not_found">Nem található. Lehet, hogy törölték.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> csillag</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> csillag</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Értékelés: <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="1">%2$d</xliff:g> értékelés</item>
+        <item quantity="other">Értékelés: <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="12">%2$d</xliff:g> értékelés</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> új értékelési értesítés</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> új értékelési értesítés</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (orosz)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, letöltött modell szükséges</string>
+    <string name="title_pref_gigaam_models">GigaAM-modellek (orosz)</string>
+    <string name="title_pref_one_finger_tap_time">Leghosszabb egyujjas koppintás</string>
+    <string name="title_pref_volume_keys_during_calls">Hangerőgomb-parancsok hívások közben</string>
+    <string name="shortcut_toggle_keep_screen_on">Képernyő bekapcsolva tartása vagy automatikus kikapcsolás engedélyezése</string>
+    <string name="keep_screen_on_now_on">Képernyő bekapcsolva tartva</string>
+    <string name="keep_screen_on_now_off">Képernyő automatikus kikapcsolása engedélyezve</string>
+    <string name="title_pref_ai_descriptions_service">AI-szolgáltatás leírásokhoz</string>
+    <string name="title_pref_ai_translation_service">AI-szolgáltatás fordításhoz</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">A(z) <xliff:g id="service" example="Claude">%1$s</xliff:g> beállításaiban megadott modell</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Az Android a felemelés előtt megszakította az érintést, ahogy a tenyérként érzékelt érintéseknél.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Az ujj túl sokáig marad lent egy koppintásnál. A(z) <xliff:g id="setting">%1$s</xliff:g> hosszabb értéke hosszabb koppintásokat enged.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Az Android megszakítja a nagy vagy egyenetlen felületű érintéseket. Kisebb felülettel érintsen.</string>
+    <string name="item_detail_description">Leírás</string>
+    <string name="shortcut_toggle_explore_by_touch">Felfedezés érintéssel be- vagy kikapcsolása</string>
+    <string name="explore_by_touch_now_on">Felfedezés érintéssel bekapcsolva</string>
+    <string name="explore_by_touch_now_off">Felfedezés érintéssel kikapcsolva. A bekapcsolásához futtassa ezt a parancsot egy billentyűvel, vagy kapcsolja ki, majd be a SandFlyt.</string>
+    <string name="live_recognition_torch">Zseblámpa</string>
+    <string name="shortcut_list_gestures">Kézmozdulatok listája</string>
+    <string name="shortcut_list_app_gestures">Az alkalmazás kézmozdulatainak listája</string>
+    <string name="list_gestures_profile_title">Kézmozdulatok: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Nincsenek kézmozdulatok</string>
+    <string name="list_app_gestures_none">Az alkalmazásnak nincsenek saját kézmozdulatai</string>
+    <string name="directory_kind_macro">Makró</string>
+    <string name="directory_kind_gesture_profile">Kézmozdulat-profil</string>
+    <string name="directory_kind_keymap">Billentyűzetkiosztás</string>
+    <string name="directory_kind_app">Kézmozdulatok és billentyűparancsok egy alkalmazásban</string>
+    <string name="directory_upload_title">Feltöltés: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Leírás</string>
+    <string name="directory_uploaded_item">Feltöltve: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, verzió: <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Megegyezik a katalógusban lévő verzióval.</string>
+    <string name="directory_replaces">Lecseréli ezen a telefonon: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Csere</string>
+    <string name="directory_updates_category">Frissítések</string>
+    <string name="directory_version">Verzió: <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Verzió: <xliff:g id="version" example="2">%1$s</xliff:g>, telepítve</string>
+    <string name="directory_update_available">Elérhető verzió: <xliff:g id="version" example="3">%1$s</xliff:g>, telepített verzió: <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Ez a SandFly-fiók ki van tiltva.</string>
+    <string name="account_title">SandFly-fiók</string>
+    <string name="account_not_signed_in">Nincs bejelentkezve</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Bejelentkezés SandFly-fiókba</string>
+    <string name="account_sign_in_message">Minden bejelentkezéskor kód érkezik erre a címre. A cím mások számára nem jelenik meg.</string>
+    <string name="account_email">E-mail-cím</string>
+    <string name="account_code">Kód</string>
+    <string name="account_code_message">Írja be a(z) <xliff:g id="email" example="name@example.com">%1$s</xliff:g> címre küldött kódot.</string>
+    <string name="account_name">Feltöltéseken megjelenő név</string>
+    <string name="account_name_message">2–40 karakter.</string>
+    <string name="account_sign_out">Kijelentkezés</string>
+    <string name="account_failed">Sikertelen: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Túl sok kérés. Próbálja újra később.</string>
+    <string name="account_error_email">Érvénytelen e-mail-cím.</string>
+    <string name="account_error_code">Hibás vagy lejárt kód.</string>
+    <string name="account_error_name">A névnek 2–40 karakterből kell állnia.</string>
+    <string name="account_error_unavailable">Bejelentkezési e-mailek most nem küldhetők. Próbálja újra később.</string>
+    <string name="account_error_token">Kijelentkezett. Jelentkezzen be újra.</string>
+    <string name="sandfly_directory">SandFly-katalógus</string>
+    <string name="script_from_directory">A SandFly-katalógusból.</string>
+    <string name="directory_upload">Feltöltés a SandFly-katalógusba</string>
+    <string name="directory_uploading">Feltöltés folyamatban</string>
+    <string name="directory_uploaded">Feltöltve: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">A telepített példányok csak azután frissülnek automatikusan erre a verzióra, hogy a SandFly aláírta.</string>
+    <string name="directory_theme_needs_version">A SandFly-katalógusba csak verzióval rendelkező téma tölthető fel.</string>
+    <string name="sound_theme_version">Verzió</string>
+    <string name="sound_theme_set_version">Verzió beállítása</string>
+    <string name="sound_theme_version_value">Verzió: <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Ez a fiók nem tölthet fel a SandFly-katalógusba.</string>
+    <string name="directory_error_taken">Egy másik fiók már feltöltött egy ilyen azonosítójú szkriptet vagy ilyen nevű témát.</string>
+    <string name="directory_error_removed">A SandFly eltávolította ezt az elemet a katalógusból.</string>
+    <string name="directory_error_version">A verziónak magasabbnak kell lennie, mint <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Megegyezik a katalógusban lévő elemmel: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_large">A fájl túl nagy.</string>
+    <string name="directory_error_invalid">Nem tölthető fel: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Keresés</string>
+    <string name="directory_empty">Még nincs feltöltés</string>
+    <string name="directory_none_found">Nincs találat</string>
+    <string name="directory_more">Továbbiak</string>
+    <string name="directory_uploads_category">Feltöltések</string>
+    <string name="directory_your_uploads">Az Ön feltöltései</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Feltöltő: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Telepítés</string>
+    <string name="directory_report">Jelentés</string>
+    <string name="directory_report_title">Jelentés: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">A SandFly fejlesztőjének lesz elküldve.</string>
+    <string name="directory_report_reason">Ok</string>
+    <string name="directory_reported">Jelentés elküldve</string>
+    <string name="directory_no_uploads">Nincsenek feltöltések</string>
+    <string name="directory_kind_script">Szkript</string>
+    <string name="directory_kind_theme">Hangtéma</string>
+    <string name="directory_removed_by_sandfly">A SandFly eltávolította</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> letöltés</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> letöltés</item>
+    </plurals>
+    <string name="directory_delete_title">Törli: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Az elem törlődik a SandFly-katalógusból. A telepített példányok megmaradnak.</string>
+    <string name="directory_delete">Törlés</string>
+    <string name="sound_themes_updates_category">Frissítések</string>
+    <string name="sound_themes_auto_update">Hangtémák automatikus frissítése</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> hangtéma frissítve: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> hangtéma frissítve: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Minden hangtéma naprakész</string>
+    <string name="title_pref_resume_volume_key">Hangerőgomb-lenyomás a folytatáshoz</string>
+    <string name="value_resume_volume_key_none">Nincs</string>
+    <string name="message_resume_keyguard_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre, nyomja meg <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, vagy zárolja, majd ébressze fel a telefont, hogy megjelenjen a lezárási képernyő.</string>
+    <string name="message_resume_screen_on_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre, nyomja meg <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, vagy kapcsolja ki, majd újra be a képernyőt.</string>
+    <string name="message_resume_manual_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre, vagy nyomja meg <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre, vagy zárolja, majd ébressze fel a telefont, hogy megjelenjen a lezárási képernyő.</string>
+    <string name="message_resume_screen_on_no_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre, vagy kapcsolja ki, majd újra be a képernyőt.</string>
+    <string name="message_resume_manual_no_key">A folytatáshoz koppintson a(z) „A SandFly szüneteltetve van” értesítésre.</string>
+    <string name="resume_press_volume_down_triple">gyorsan háromszor a hangerő-csökkentő gombot</string>
+    <string name="resume_press_volume_down_double">gyorsan kétszer a hangerő-csökkentő gombot</string>
+    <string name="resume_press_volume_down_long">és tartsa lenyomva a hangerő-csökkentő gombot</string>
+    <string name="resume_press_volume_up_triple">gyorsan háromszor a hangerő-növelő gombot</string>
+    <string name="resume_press_volume_up_double">gyorsan kétszer a hangerő-növelő gombot</string>
+    <string name="resume_press_volume_up_long">és tartsa lenyomva a hangerő-növelő gombot</string>
+    <string name="picture_description_take">Fénykép készítése</string>
+    <string name="title_pref_picture_framing_guidance">Képkivágási útmutatás</string>
+    <string name="title_pref_picture_framing_torch">Zseblámpa bekapcsolása sötétben</string>
+    <string name="picture_framing_point">Irányítsa a kamerát a szövegre</string>
+    <string name="picture_framing_move_left">Mozgassa balra</string>
+    <string name="picture_framing_move_right">Mozgassa jobbra</string>
+    <string name="picture_framing_move_up">Mozgassa felfelé</string>
+    <string name="picture_framing_move_down">Mozgassa lefelé</string>
+    <string name="picture_framing_move_closer">Vigye közelebb</string>
+    <string name="picture_framing_move_farther">Vigye távolabb</string>
+    <string name="picture_framing_hold_still">Tartsa mozdulatlanul</string>
+    <string name="picture_framing_no_text">Nem található szöveg</string>
+    <string name="title_pref_caller_voice">Hívó bemondásának hangja</string>
+    <string name="title_pref_caller_stream">Hívó bemondásának hangereje</string>
+    <string name="caller_stream_speech">Ugyanaz, mint a beszéd hangereje</string>
+    <string name="title_pref_command_feedback_queue">Parancsvisszajelzések sorba állítása</string>
+    <string name="title_place_markers">Helyjelölők</string>
+    <string name="summary_selector_place_markers">Ugrás a képernyő következő vagy előző jelölőjére</string>
+    <string name="shortcut_go_to_place_marker">Ugrás a(z) <xliff:g id="number" example="3">%1$d</xliff:g>. jelölőre</string>
+    <string name="shortcut_set_place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>. jelölő beállítása</string>
+    <string name="shortcut_next_place_marker">Következő jelölő</string>
+    <string name="shortcut_previous_place_marker">Előző jelölő</string>
+    <string name="shortcut_set_place_marker">Jelölő beállítása</string>
+    <string name="shortcut_delete_place_marker">Jelölő törlése</string>
+    <string name="shortcut_delete_screen_place_markers">A képernyő összes jelölőjének törlése</string>
+    <string name="place_marker_set"><xliff:g id="number" example="3">%1$d</xliff:g>. jelölő beállítva</string>
+    <string name="place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>. jelölő</string>
+    <string name="place_marker_renumbered">A(z) <xliff:g id="old_number" example="2">%1$d</xliff:g>. jelölő mostantól a(z) <xliff:g id="new_number" example="5">%2$d</xliff:g>. jelölő</string>
+    <string name="place_marker_moved_here_from">A(z) <xliff:g id="number" example="3">%1$d</xliff:g>. jelölő ide került innen: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">A(z) <xliff:g id="number" example="3">%1$d</xliff:g>. jelölő ide került</string>
+    <string name="place_marker_not_found">A(z) <xliff:g id="number" example="3">%1$d</xliff:g>. jelölő nem található</string>
+    <string name="place_marker_none_numbered">Nincs <xliff:g id="number" example="3">%1$d</xliff:g>. jelölő ezen a képernyőn</string>
+    <string name="place_markers_none">Nincsenek jelölők ezen a képernyőn</string>
+    <string name="place_markers_not_found">Egyik jelölő sem található ezen a képernyőn</string>
+    <string name="place_marker_screen_unknown">Ismeretlen képernyő</string>
+    <string name="place_marker_deleted"><xliff:g id="number" example="3">%1$d</xliff:g>. jelölő törölve</string>
+    <string name="place_marker_none_here">Itt nincs jelölő</string>
+    <string name="place_markers_locked">A jelölők használatához oldja fel az eszközt</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> jelölő törölve</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> jelölő törölve</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Helyjelölők kezelése</string>
+    <string name="place_markers_this_screen">Ez a képernyő</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> jelölő</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> jelölő</item>
+    </plurals>
+    <string name="place_markers_page">Oldal</string>
+    <string name="place_marker_no_text">Nincs szöveg</string>
+    <string name="place_markers_delete_all">Összes jelölő törlése</string>
+    <string name="place_markers_delete_all_title">Törli az összes képernyő összes jelölőjét?</string>
+    <string name="place_markers_delete">Törlés</string>
+    <string name="place_markers_empty">Nincsenek jelölők</string>
+    <string name="shortcut_return_from_marker">Visszatérés a jelölőről</string>
+    <string name="place_marker_no_return_position">Ezen a képernyőn nincs visszatérési pozíció</string>
+    <string name="place_marker_return_position_not_found">A visszatérési pozíció nem található</string>
 </resources>

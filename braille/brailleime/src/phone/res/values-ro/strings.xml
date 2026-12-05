@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Actualizează pozițiile punctelor în timpul tastării</string>
     <string name="title_pref_return_to_previous_keyboard">Revino la tastatura anterioară</string>
     <string name="title_pref_keep_open_after_sending">Păstrează tastatura deschisă după trimitere</string>
+    <string name="title_pref_one_dot_at_a_time">Construiește celulele punct cu punct</string>
+    <string name="one_handed_gestures_title">Gesturi cu o mână</string>
+    <string name="title_pref_orientation_lock_screen_away">Blocarea orientării în modul cu ecranul spre exterior</string>
+    <string name="title_pref_orientation_lock_tabletop">Blocarea orientării în modul pe masă</string>
+    <string name="orientation_lock_unlocked">Deblocată</string>
+    <string name="orientation_lock_rotation">Rotirea ecranului %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anunță sugestiile de completare automată</string>
+    <string name="no_field_suggestions_announcement">Nicio sugestie de completare automată</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d sugestie de completare automată</item>
+        <item quantity="few">%d sugestii de completare automată</item>
+        <item quantity="other">%d de sugestii de completare automată</item>
+    </plurals>
 </resources>

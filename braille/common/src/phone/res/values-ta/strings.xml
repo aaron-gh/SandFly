@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">இந்தோனேசியன்</string>
     <string name="code_user_facing_name_afrikaans">ஆஃப்ரிகான்ஸ்</string>
     <string name="bk_gesture_dictate">சொல்லி எழுதவும்</string>
+    <string name="slate_and_stylus">ஸ்லேட் மற்றும் ஸ்டைலஸ் பயன்முறை</string>
+    <string name="slate_and_stylus_detail">சாதனத்தை உங்களை நோக்கி நிமிர்த்திப் பிடிக்கவும், புள்ளிகள் 4 5 6 இடதுபுறம், 1 2 3 வலதுபுறம் (ஸ்லேட் மற்றும் ஸ்டைலஸ் பயன்முறை)</string>
+    <string name="reverse_slate_and_stylus">தலைகீழ் ஸ்லேட் மற்றும் ஸ்டைலஸ் பயன்முறை</string>
+    <string name="reverse_slate_and_stylus_detail">சாதனத்தை உங்களை நோக்கி நிமிர்த்திப் பிடிக்கவும், புள்ளிகள் 1 2 3 இடதுபுறம், 4 5 6 வலதுபுறம் (தலைகீழ் ஸ்லேட் மற்றும் ஸ்டைலஸ் பயன்முறை)</string>
+    <string name="braille_cell_no_dots">புள்ளிகள் இல்லை</string>
+    <string name="bk_gesture_previous_field_suggestion">முந்தைய தானியங்கு நிரப்புப் பரிந்துரை</string>
+    <string name="bk_gesture_next_field_suggestion">அடுத்த தானியங்கு நிரப்புப் பரிந்துரை</string>
+    <string name="bk_gesture_choose_field_suggestion">தானியங்கு நிரப்புப் பரிந்துரையைத் தேர்ந்தெடு</string>
 </resources>

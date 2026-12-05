@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">인도네시아어</string>
     <string name="code_user_facing_name_afrikaans">아프리칸스어</string>
     <string name="bk_gesture_dictate">받아쓰기</string>
+    <string name="slate_and_stylus">점판 및 점필 모드</string>
+    <string name="slate_and_stylus_detail">기기를 세로로 들고 화면이 나를 향하게 하며, 왼쪽에 점 4 5 6, 오른쪽에 점 1 2 3 (점판 및 점필 모드)</string>
+    <string name="reverse_slate_and_stylus">역방향 점판 및 점필 모드</string>
+    <string name="reverse_slate_and_stylus_detail">기기를 세로로 들고 화면이 나를 향하게 하며, 왼쪽에 점 1 2 3, 오른쪽에 점 4 5 6 (역방향 점판 및 점필 모드)</string>
+    <string name="braille_cell_no_dots">점 없음</string>
+    <string name="bk_gesture_previous_field_suggestion">이전 자동 완성 추천</string>
+    <string name="bk_gesture_next_field_suggestion">다음 자동 완성 추천</string>
+    <string name="bk_gesture_choose_field_suggestion">자동 완성 추천 선택</string>
 </resources>

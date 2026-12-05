@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Oppdater punktposisjoner under skriving</string>
     <string name="title_pref_return_to_previous_keyboard">Gå tilbake til forrige tastatur</string>
     <string name="title_pref_keep_open_after_sending">La tastaturet være åpent etter sending</string>
+    <string name="title_pref_one_dot_at_a_time">Bygg celler ett punkt om gangen</string>
+    <string name="one_handed_gestures_title">Enhåndsbevegelser</string>
+    <string name="title_pref_orientation_lock_screen_away">Retningslås i skjerm vendt bort-modus</string>
+    <string name="title_pref_orientation_lock_tabletop">Retningslås i skjerm vendt opp-modus</string>
+    <string name="orientation_lock_unlocked">Ulåst</string>
+    <string name="orientation_lock_rotation">Skjermrotasjon %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Les opp forslag til autofullføring</string>
+    <string name="no_field_suggestions_announcement">Ingen forslag til autofullføring</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d forslag til autofullføring</item>
+        <item quantity="other">%d forslag til autofullføring</item>
+    </plurals>
 </resources>

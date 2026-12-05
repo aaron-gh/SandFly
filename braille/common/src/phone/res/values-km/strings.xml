@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ឥណ្ឌូនេស៊ី</string>
     <string name="code_user_facing_name_afrikaans">អាហ្វ្រិកាន</string>
     <string name="bk_gesture_dictate">សរសេរតាមការប្រាប់</string>
+    <string name="slate_and_stylus">របៀបក្ដារ និងប៊ិច</string>
+    <string name="slate_and_stylus_detail">កាន់ឧបករណ៍បញ្ឈរបែរមករកអ្នក ចំណុច 4 5 6 នៅខាងឆ្វេង និង 1 2 3 នៅខាងស្ដាំ (របៀបក្ដារ និងប៊ិច)</string>
+    <string name="reverse_slate_and_stylus">របៀបក្ដារ និងប៊ិចបញ្ច្រាស</string>
+    <string name="reverse_slate_and_stylus_detail">កាន់ឧបករណ៍បញ្ឈរបែរមករកអ្នក ចំណុច 1 2 3 នៅខាងឆ្វេង និង 4 5 6 នៅខាងស្ដាំ (របៀបក្ដារ និងប៊ិចបញ្ច្រាស)</string>
+    <string name="braille_cell_no_dots">គ្មានចំណុច</string>
+    <string name="bk_gesture_previous_field_suggestion">ការណែនាំបំពេញស្វ័យប្រវត្តិមុន</string>
+    <string name="bk_gesture_next_field_suggestion">ការណែនាំបំពេញស្វ័យប្រវត្តិបន្ទាប់</string>
+    <string name="bk_gesture_choose_field_suggestion">ជ្រើសការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
 </resources>

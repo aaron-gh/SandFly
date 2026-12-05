@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Teksten er ændret. Ikke erstattet.</string>
   <string name="translation_field_too_long">Teksten er for lang til at blive oversat. Markér op til <xliff:g id="count" example="5,000">%1$s</xliff:g> tegn.</string>
   <string name="title_pref_dictation_languages">Dikteringssprog</string>
+    <string name="title_list_reading">Læs nye elementer i lister op</string>
+    <string name="list_reading_action_on">Læs nye elementer i denne liste op</string>
+    <string name="list_reading_action_off">Stop oplæsning af nye elementer i denne liste</string>
+    <string name="list_reading_turned_on">Nye elementer i denne liste læses op</string>
+    <string name="list_reading_turned_off">Nye elementer i denne liste læses ikke længere op</string>
+    <string name="list_reading_empty">Ingen lister</string>
+    <string name="list_reading_remove">Fjern</string>
+    <string name="list_reading_remove_all">Fjern alle lister</string>
+    <string name="list_reading_removed">Listen er fjernet</string>
+    <string name="label_dialog_text_position">Angiv den tekst, der skal bruges som etiket for dette element\nIntet internt visningsnavn. Position: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android-hjælpefunktioner</string>
+    <string name="title_pref_handwriting_gestures">Bevægelser på håndskriftstastaturet</string>
+    <string name="handwriting_action_none">Ingen handling</string>
+    <string name="handwriting_action_space">Skriv et mellemrum</string>
+    <string name="handwriting_action_delete">Slet tegnet før markøren</string>
+    <string name="handwriting_action_new_line">Ny linje eller felthandling</string>
+    <string name="handwriting_action_next_reading">Næste tolkning af det sidst skrevne</string>
+    <string name="handwriting_action_read_before_cursor">Læs teksten før markøren</string>
+    <string name="handwriting_action_read_all">Læs al tekst</string>
+    <string name="handwriting_action_next_character">Gå til næste tegn</string>
+    <string name="handwriting_action_previous_character">Gå til forrige tegn</string>
+    <string name="handwriting_action_next_word">Gå til næste ord</string>
+    <string name="handwriting_action_previous_word">Gå til forrige ord</string>
+    <string name="handwriting_action_next_sentence">Gå til næste sætning</string>
+    <string name="handwriting_action_previous_sentence">Gå til forrige sætning</string>
+    <string name="handwriting_action_next_paragraph">Gå til næste afsnit</string>
+    <string name="handwriting_action_previous_paragraph">Gå til forrige afsnit</string>
+    <string name="handwriting_action_start_of_text">Gå til starten af teksten</string>
+    <string name="handwriting_action_end_of_text">Gå til slutningen af teksten</string>
+    <string name="handwriting_action_selection_mode">Slå markeringstilstand til eller fra</string>
+    <string name="handwriting_action_select_all">Markér alle</string>
+    <string name="handwriting_action_cut">Klip</string>
+    <string name="handwriting_action_copy">Kopiér</string>
+    <string name="handwriting_action_paste">Indsæt</string>
+    <string name="handwriting_action_delete_all">Markér alle og slet</string>
+    <string name="handwriting_action_tutorial">Åbn vejledningen</string>
+    <string name="handwriting_action_hide">Skjul tastaturet</string>
+    <string name="handwriting_action_next_keyboard">Næste tastatur</string>
+    <string name="handwriting_action_previous_keyboard">Forrige tastatur</string>
+    <string name="command_perform_gesture_timeout">Ingen bevægelse på <xliff:g id="seconds" example="10">%1$d</xliff:g> sekunder</string>
+    <string name="script_builder_recording_started">Optager. Tryk på elementet og derefter på hvert element efter det, f.eks. menupunkter, og åbn så notifikationen Optager en handling.</string>
+    <string name="script_builder_recording_unnamed">Tryk på elementer uden id eller etiket blev ikke optaget.</string>
+    <string name="hide_screen_turned_off_after_stop">Skjul skærm er slået fra. SandFly blev deaktiveret lige efter, at skærmen blev skjult.</string>
+    <string name="title_pref_window_names_on_app_change">Vinduesnavne kun ved skift af app</string>
+    <string name="directory_rights_message">Upload kun indhold, som du har ret til at distribuere: indhold, du har lavet, eller som du har tilladelse til at dele. Det gælder alt i uploaden, f.eks. kode og lyde.</string>
+    <string name="directory_rights_agree">Accepter og upload</string>
+    <string name="directory_version_removed">Version <xliff:g id="version" example="1.2">%1$s</xliff:g> fjernet af SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Brailleinput</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Tryk på brailletaster</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Brailletaster</string>
+    <string name="braille_input_on">Brailleinput til</string>
+    <string name="braille_input_off">Brailleinput fra</string>
+    <string name="braille_input_no_dots">Ingen punkter</string>
+    <string name="shortcut_toggle_braille_input">Slå brailleinput til eller fra</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB-forkortelser</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Forkortelser</string>
+    <string name="abbreviation_add">Tilføj en forkortelse</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Forkortelse</string>
+    <string name="abbreviation_text">Tekst</string>
+    <string name="abbreviation_enter_abbreviation">Angiv 1 til 32 bogstaver</string>
+    <string name="abbreviation_enter_text">Angiv 1 til 500 tegn på én linje</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, udvidelse fortrudt</string>
+    <string name="title_pref_category_spelling">Stavning</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Stavekontrol</string>
+    <string name="value_spell_checker_android">Android-stavekontrol</string>
+    <string name="value_spell_checker_dictionary">Downloadet ordbog</string>
+    <string name="value_spell_checker_off">Fra</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Sprog for stavekontrol</string>
+    <string name="value_spell_language_word_list">Ordlistesprog</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Download ordbog</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Downloader ordbog</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Slet ordbog</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Ordbogen er downloadet</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Download af ordbog mislykkedes</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Ordbogen er slettet</string>
+    <string name="directory_reviews">Anmeldelser</string>
+    <string name="directory_reviews_of">Anmeldelser af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Anmeldelse</string>
+    <string name="directory_review_of">Anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Ingen anmeldelser</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">redigeret <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Fjernet af SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Årsag: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Din anmeldelse</string>
+    <string name="directory_review_write">Skriv en anmeldelse</string>
+    <string name="directory_review_write_title">Anmeld <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Rediger anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Bedømmelse</string>
+    <string name="directory_review_text">Anmeldelsestekst</string>
+    <string name="directory_review_report_title">Rapportér anmeldelse fra <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Rapportér svar fra <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Vil du slette din anmeldelse og dens tidligere versioner?</string>
+    <string name="directory_response_delete_message">Vil du slette dit svar og dets tidligere versioner?</string>
+    <string name="directory_response_from">Svar fra <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Svar</string>
+    <string name="directory_response_by">Svar fra <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Svar</string>
+    <string name="directory_review_revisions">Versioner af anmeldelsen</string>
+    <string name="directory_response_revisions">Versioner af svaret</string>
+    <string name="directory_review_edited_by_sandfly">redigeret af SandFly</string>
+    <string name="directory_review_edit">Rediger anmeldelse</string>
+    <string name="directory_review_delete">Slet anmeldelse</string>
+    <string name="directory_response_edit">Rediger svar</string>
+    <string name="directory_response_delete">Slet svar</string>
+    <string name="directory_response_title">Svar til <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Notifikationer om anmeldelser</string>
+    <string name="directory_no_notifications">Ingen notifikationer</string>
+    <string name="directory_notification_unread">Ulæst</string>
+    <string name="directory_notification_review_new">Ny anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redigeret</string>
+    <string name="directory_notification_review_deleted">SandFly slettede din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly gendannede din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly redigerede din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly slettede en tidligere version af din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Svar på din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Svar på din anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redigeret</string>
+    <string name="directory_notification_response_deleted">SandFly slettede dit svar på en anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly gendannede dit svar på en anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly redigerede dit svar på en anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly slettede en tidligere version af dit svar på en anmeldelse af <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Dine egne uploads kan ikke anmeldes.</string>
+    <string name="directory_review_error_owner">Kun den, der har uploadet, kan svare.</string>
+    <string name="directory_review_error_removed">SandFly har fjernet dette. Det kan ikke ændres.</string>
+    <string name="directory_review_error_text">Højst 2000 tegn.</string>
+    <string name="directory_review_error_revisions">Redigeret for mange gange.</string>
+    <string name="directory_review_error_not_found">Ikke fundet. Det er muligvis slettet.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> stjerne</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> stjerner</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Bedømt <xliff:g id="rating" example="4.5">%1$s</xliff:g> ud af 5, <xliff:g id="count" example="1">%2$d</xliff:g> anmeldelse</item>
+        <item quantity="other">Bedømt <xliff:g id="rating" example="4.5">%1$s</xliff:g> ud af 5, <xliff:g id="count" example="12">%2$d</xliff:g> anmeldelser</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ny notifikation om anmeldelser</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> nye notifikationer om anmeldelser</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (russisk)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, kræver en downloadet model</string>
+    <string name="title_pref_gigaam_models">GigaAM-modeller (russisk)</string>
+    <string name="title_pref_one_finger_tap_time">Længste tryk med én finger</string>
+    <string name="title_pref_volume_keys_during_calls">Kommandoer for lydstyrketaster under opkald</string>
+    <string name="shortcut_toggle_keep_screen_on">Hold skærmen tændt eller tillad timeout for skærm</string>
+    <string name="keep_screen_on_now_on">Skærmen holdes tændt</string>
+    <string name="keep_screen_on_now_off">Timeout for skærm tilladt</string>
+    <string name="title_pref_ai_descriptions_service">AI-tjeneste til beskrivelser</string>
+    <string name="title_pref_ai_translation_service">AI-tjeneste til oversættelse</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model i indstillingerne for <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android annullerede berøringen, før fingeren blev løftet, som ved en berøring, der opfattes som en håndflade.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Fingeren bliver for længe på skærmen ved et tryk. En længere værdi for <xliff:g id="setting">%1$s</xliff:g> tillader længere tryk.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android annullerer berøringer med et stort eller ujævnt kontaktområde. Berør med et mindre kontaktområde.</string>
+    <string name="item_detail_description">Beskrivelse</string>
+    <string name="shortcut_toggle_explore_by_touch">Slå Udforsk ved berøring til eller fra</string>
+    <string name="explore_by_touch_now_on">Udforsk ved berøring til</string>
+    <string name="explore_by_touch_now_off">Udforsk ved berøring fra. Du kan slå det til ved at køre denne kommando med en tast eller ved at slå SandFly fra og til.</string>
+    <string name="live_recognition_torch">Lommelygte</string>
+    <string name="shortcut_list_gestures">Vis bevægelser</string>
+    <string name="shortcut_list_app_gestures">Vis bevægelser i denne app</string>
+    <string name="list_gestures_profile_title">Bevægelser: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Ingen bevægelser</string>
+    <string name="list_app_gestures_none">Ingen bevægelser i denne app</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Bevægelsesprofil</string>
+    <string name="directory_kind_keymap">Tastaturoversigt</string>
+    <string name="directory_kind_app">Bevægelser og tastaturgenveje i en app</string>
+    <string name="directory_upload_title">Upload <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Beskrivelse</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, version <xliff:g id="version" example="2">%2$s</xliff:g> er uploadet.</string>
+    <string name="directory_error_unchanged">Det samme som versionen i kataloget.</string>
+    <string name="directory_replaces">Erstatter på denne telefon: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Erstat</string>
+    <string name="directory_updates_category">Opdateringer</string>
+    <string name="directory_version">Version <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Version <xliff:g id="version" example="2">%1$s</xliff:g>, installeret</string>
+    <string name="directory_update_available">Version <xliff:g id="version" example="3">%1$s</xliff:g> tilgængelig, version <xliff:g id="installed" example="2">%2$s</xliff:g> installeret</string>
+    <string name="account_error_banned">Denne SandFly-konto er udelukket.</string>
+    <string name="account_title">SandFly-konto</string>
+    <string name="account_not_signed_in">Ikke logget ind</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Log ind på en SandFly-konto</string>
+    <string name="account_sign_in_message">Der sendes en kode til denne adresse, hver gang du logger ind. Adressen vises ikke for andre.</string>
+    <string name="account_email">Mailadresse</string>
+    <string name="account_code">Kode</string>
+    <string name="account_code_message">Angiv koden, der blev sendt til <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Navn vist på uploads</string>
+    <string name="account_name_message">2 til 40 tegn.</string>
+    <string name="account_sign_out">Log ud</string>
+    <string name="account_failed">Mislykkedes: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">For mange anmodninger. Prøv igen senere.</string>
+    <string name="account_error_email">Ikke en gyldig mailadresse.</string>
+    <string name="account_error_code">Forkert eller udløbet kode.</string>
+    <string name="account_error_name">Navnet skal være på 2 til 40 tegn.</string>
+    <string name="account_error_unavailable">Login-mails kan ikke sendes lige nu. Prøv igen senere.</string>
+    <string name="account_error_token">Logget ud. Log ind igen.</string>
+    <string name="sandfly_directory">SandFly-katalog</string>
+    <string name="script_from_directory">Fra SandFly-kataloget.</string>
+    <string name="directory_upload">Upload til SandFly-kataloget</string>
+    <string name="directory_uploading">Uploader</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> er uploadet.</string>
+    <string name="directory_uploaded_script">Installerede kopier opdateres først automatisk til denne version, når SandFly har signeret den.</string>
+    <string name="directory_theme_needs_version">Uploads til SandFly-kataloget skal have en version.</string>
+    <string name="sound_theme_version">Version</string>
+    <string name="sound_theme_set_version">Angiv version</string>
+    <string name="sound_theme_version_value">Version <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Denne konto kan ikke uploade til SandFly-kataloget.</string>
+    <string name="directory_error_taken">En anden konto har uploadet et script med dette id eller et tema med dette navn.</string>
+    <string name="directory_error_removed">SandFly har fjernet dette element fra kataloget.</string>
+    <string name="directory_error_version">Versionen skal være højere end <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Det samme som <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> i kataloget.</string>
+    <string name="directory_error_large">Filen er for stor.</string>
+    <string name="directory_error_invalid">Kan ikke uploades: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Søg</string>
+    <string name="directory_empty">Intet uploadet endnu</string>
+    <string name="directory_none_found">Intet fundet</string>
+    <string name="directory_more">Vis flere</string>
+    <string name="directory_uploads_category">Uploads</string>
+    <string name="directory_your_uploads">Dine uploads</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Uploadet af <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Installer</string>
+    <string name="directory_report">Rapportér</string>
+    <string name="directory_report_title">Rapportér <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Sendes til SandFlys udvikler.</string>
+    <string name="directory_report_reason">Årsag</string>
+    <string name="directory_reported">Rapport sendt</string>
+    <string name="directory_no_uploads">Ingen uploads</string>
+    <string name="directory_kind_script">Script</string>
+    <string name="directory_kind_theme">Lydtema</string>
+    <string name="directory_removed_by_sandfly">Fjernet af SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> download</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> downloads</item>
+    </plurals>
+    <string name="directory_delete_title">Vil du slette <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Det fjernes fra SandFly-kataloget. Installerede kopier bevares.</string>
+    <string name="directory_delete">Slet</string>
+    <string name="sound_themes_updates_category">Opdateringer</string>
+    <string name="sound_themes_auto_update">Opdater lydtemaer automatisk</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> lydtema opdateret: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> lydtemaer opdateret: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Alle lydtemaer er opdaterede</string>
+    <string name="title_pref_resume_volume_key">Tryk på lydstyrketast for at genoptage</string>
+    <string name="value_resume_volume_key_none">Ingen</string>
+    <string name="message_resume_keyguard_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause, trykke <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eller låse telefonen og vække den, så låseskærmen vises.</string>
+    <string name="message_resume_screen_on_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause, trykke <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eller slukke og tænde skærmen igen.</string>
+    <string name="message_resume_manual_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause eller trykke <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause eller låse telefonen og vække den, så låseskærmen vises.</string>
+    <string name="message_resume_screen_on_no_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause eller slukke og tænde skærmen igen.</string>
+    <string name="message_resume_manual_no_key">Du kan genoptage ved at trykke på notifikationen SandFly er sat på pause.</string>
+    <string name="resume_press_volume_down_triple">hurtigt 3 gange på tasten til lydstyrke ned</string>
+    <string name="resume_press_volume_down_double">hurtigt 2 gange på tasten til lydstyrke ned</string>
+    <string name="resume_press_volume_down_long">længe på tasten til lydstyrke ned</string>
+    <string name="resume_press_volume_up_triple">hurtigt 3 gange på tasten til lydstyrke op</string>
+    <string name="resume_press_volume_up_double">hurtigt 2 gange på tasten til lydstyrke op</string>
+    <string name="resume_press_volume_up_long">længe på tasten til lydstyrke op</string>
+    <string name="picture_description_take">Tag billede</string>
+    <string name="title_pref_picture_framing_guidance">Vejledning i billedudsnit</string>
+    <string name="title_pref_picture_framing_torch">Tænd lommelygten, når det er mørkt</string>
+    <string name="picture_framing_point">Ret kameraet mod teksten</string>
+    <string name="picture_framing_move_left">Flyt til venstre</string>
+    <string name="picture_framing_move_right">Flyt til højre</string>
+    <string name="picture_framing_move_up">Flyt op</string>
+    <string name="picture_framing_move_down">Flyt ned</string>
+    <string name="picture_framing_move_closer">Flyt tættere på</string>
+    <string name="picture_framing_move_farther">Flyt længere væk</string>
+    <string name="picture_framing_hold_still">Hold stille</string>
+    <string name="picture_framing_no_text">Ingen tekst fundet</string>
+    <string name="title_pref_caller_voice">Stemme for opkalder</string>
+    <string name="title_pref_caller_stream">Lydstyrke for opkalder</string>
+    <string name="caller_stream_speech">Samme som talelydstyrken</string>
+    <string name="title_pref_command_feedback_queue">Sæt feedback fra kommandoer i kø</string>
+    <string name="title_place_markers">Positionsmarkører</string>
+    <string name="summary_selector_place_markers">Gå til næste eller forrige markør på skærmen</string>
+    <string name="shortcut_go_to_place_marker">Gå til markør <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Sæt markør <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Næste markør</string>
+    <string name="shortcut_previous_place_marker">Forrige markør</string>
+    <string name="shortcut_set_place_marker">Sæt markør</string>
+    <string name="shortcut_delete_place_marker">Slet markør</string>
+    <string name="shortcut_delete_screen_place_markers">Slet alle markører på denne skærm</string>
+    <string name="place_marker_set">Markør <xliff:g id="number" example="3">%1$d</xliff:g> sat</string>
+    <string name="place_marker_number">Markør <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Markør <xliff:g id="old_number" example="2">%1$d</xliff:g> er nu markør <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Markør <xliff:g id="number" example="3">%1$d</xliff:g> flyttet hertil fra <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Markør <xliff:g id="number" example="3">%1$d</xliff:g> flyttet hertil</string>
+    <string name="place_marker_not_found">Markør <xliff:g id="number" example="3">%1$d</xliff:g> ikke fundet</string>
+    <string name="place_marker_none_numbered">Ingen markør <xliff:g id="number" example="3">%1$d</xliff:g> på denne skærm</string>
+    <string name="place_markers_none">Ingen markører på denne skærm</string>
+    <string name="place_markers_not_found">Ingen markører fundet på denne skærm</string>
+    <string name="place_marker_screen_unknown">Ukendt skærm</string>
+    <string name="place_marker_deleted">Markør <xliff:g id="number" example="3">%1$d</xliff:g> slettet</string>
+    <string name="place_marker_none_here">Ingen markør her</string>
+    <string name="place_markers_locked">Lås enheden op for at bruge markører</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> markør slettet</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> markører slettet</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Administrer positionsmarkører</string>
+    <string name="place_markers_this_screen">Denne skærm</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> markør</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> markører</item>
+    </plurals>
+    <string name="place_markers_page">Side</string>
+    <string name="place_marker_no_text">Ingen tekst</string>
+    <string name="place_markers_delete_all">Slet alle markører</string>
+    <string name="place_markers_delete_all_title">Vil du slette alle markører på alle skærme?</string>
+    <string name="place_markers_delete">Slet</string>
+    <string name="place_markers_empty">Ingen markører</string>
+    <string name="shortcut_return_from_marker">Vend tilbage fra markør</string>
+    <string name="place_marker_no_return_position">Ingen position at vende tilbage til på denne skærm</string>
+    <string name="place_marker_return_position_not_found">Position at vende tilbage til ikke fundet</string>
 </resources>

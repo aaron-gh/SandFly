@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Индонез</string>
     <string name="code_user_facing_name_afrikaans">Африкаанс хэл</string>
     <string name="bk_gesture_dictate">Хэлж бичүүлэх</string>
+    <string name="slate_and_stylus">Самбар ба зүүний горим</string>
+    <string name="slate_and_stylus_detail">Төхөөрөмжийг өөр лүүгээ харуулан босоогоор барина уу, 4 5 6 цэг зүүн талд, 1 2 3 цэг баруун талд (самбар ба зүүний горим)</string>
+    <string name="reverse_slate_and_stylus">Урвуу самбар ба зүүний горим</string>
+    <string name="reverse_slate_and_stylus_detail">Төхөөрөмжийг өөр лүүгээ харуулан босоогоор барина уу, 1 2 3 цэг зүүн талд, 4 5 6 цэг баруун талд (урвуу самбар ба зүүний горим)</string>
+    <string name="braille_cell_no_dots">Цэг байхгүй</string>
+    <string name="bk_gesture_previous_field_suggestion">Өмнөх автоматаар бөглөх санал</string>
+    <string name="bk_gesture_next_field_suggestion">Дараагийн автоматаар бөглөх санал</string>
+    <string name="bk_gesture_choose_field_suggestion">Автоматаар бөглөх саналыг сонгох</string>
 </resources>

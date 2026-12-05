@@ -166,4 +166,12 @@
     <string name="code_user_facing_name_indonesian">Indonēziešu</string>
     <string name="code_user_facing_name_afrikaans">Afrikandu</string>
     <string name="bk_gesture_dictate">Diktēt</string>
+    <string name="slate_and_stylus">Plāksnītes un irbuļa režīms</string>
+    <string name="slate_and_stylus_detail">Turiet ierīci vertikāli ar ekrānu pret sevi, punkti 4 5 6 pa kreisi un 1 2 3 pa labi (plāksnītes un irbuļa režīms)</string>
+    <string name="reverse_slate_and_stylus">Apgrieztais plāksnītes un irbuļa režīms</string>
+    <string name="reverse_slate_and_stylus_detail">Turiet ierīci vertikāli ar ekrānu pret sevi, punkti 1 2 3 pa kreisi un 4 5 6 pa labi (apgrieztais plāksnītes un irbuļa režīms)</string>
+    <string name="braille_cell_no_dots">Nav punktu</string>
+    <string name="bk_gesture_previous_field_suggestion">Iepriekšējais automātiskās pabeigšanas ieteikums</string>
+    <string name="bk_gesture_next_field_suggestion">Nākamais automātiskās pabeigšanas ieteikums</string>
+    <string name="bk_gesture_choose_field_suggestion">Izvēlēties automātiskās pabeigšanas ieteikumu</string>
 </resources>

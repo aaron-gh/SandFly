@@ -250,4 +250,20 @@
     <string name="title_pref_dot_tracking">تعديل موضع النقاط أثناء الكتابة</string>
     <string name="title_pref_return_to_previous_keyboard">الرجوع إلى لوحة المفاتيح السابقة</string>
     <string name="title_pref_keep_open_after_sending">إبقاء لوحة المفاتيح مفتوحة بعد الإرسال</string>
+    <string name="title_pref_one_dot_at_a_time">إنشاء الخلايا نقطة تلو الأخرى</string>
+    <string name="one_handed_gestures_title">إيماءات اليد الواحدة</string>
+    <string name="title_pref_orientation_lock_screen_away">قفل الاتجاه في وضع الشاشة البعيدة</string>
+    <string name="title_pref_orientation_lock_tabletop">قفل الاتجاه في وضع الشاشة المسطحة</string>
+    <string name="orientation_lock_unlocked">غير مقفل</string>
+    <string name="orientation_lock_rotation">تدوير الشاشة %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">الإعلان عن اقتراحات الإكمال التلقائي</string>
+    <string name="no_field_suggestions_announcement">لا توجد اقتراحات إكمال تلقائي</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="zero">%d اقتراح إكمال تلقائي</item>
+        <item quantity="one">اقتراح إكمال تلقائي واحد (%d)</item>
+        <item quantity="two">اقتراحا إكمال تلقائي (%d)</item>
+        <item quantity="few">%d اقتراحات إكمال تلقائي</item>
+        <item quantity="many">%d اقتراح إكمال تلقائي</item>
+        <item quantity="other">%d اقتراح إكمال تلقائي</item>
+    </plurals>
 </resources>

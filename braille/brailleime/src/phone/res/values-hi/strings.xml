@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">टाइप करते समय बिंदु की जगह को बदलें</string>
     <string name="title_pref_return_to_previous_keyboard">पिछले कीबोर्ड पर वापस जाएं</string>
     <string name="title_pref_keep_open_after_sending">भेजने के बाद कीबोर्ड खुला रखें</string>
+    <string name="title_pref_one_dot_at_a_time">एक बार में एक बिंदु से सेल बनाएं</string>
+    <string name="one_handed_gestures_title">एक हाथ वाले जेस्चर</string>
+    <string name="title_pref_orientation_lock_screen_away">स्क्रीन-अवे मोड में ओरिएंटेशन लॉक</string>
+    <string name="title_pref_orientation_lock_tabletop">टेबलटॉप मोड में ओरिएंटेशन लॉक</string>
+    <string name="orientation_lock_unlocked">अनलॉक</string>
+    <string name="orientation_lock_rotation">स्क्रीन रोटेशन %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ऑटोकंप्लीट सुझाव बोलें</string>
+    <string name="no_field_suggestions_announcement">कोई ऑटोकंप्लीट सुझाव नहीं</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ऑटोकंप्लीट सुझाव</item>
+        <item quantity="other">%d ऑटोकंप्लीट सुझाव</item>
+    </plurals>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ইন্দোনেশীয়</string>
     <string name="code_user_facing_name_afrikaans">আফ্রিকান্স</string>
     <string name="bk_gesture_dictate">ডিকটেট করুন</string>
+    <string name="slate_and_stylus">স্লেট ও স্টাইলাস মোড</string>
+    <string name="slate_and_stylus_detail">ডিভাইস সোজা করে আপনার দিকে ধরুন, ডট 4 5 6 বাঁদিকে ও 1 2 3 ডানদিকে (স্লেট ও স্টাইলাস মোড)</string>
+    <string name="reverse_slate_and_stylus">উল্টো স্লেট ও স্টাইলাস মোড</string>
+    <string name="reverse_slate_and_stylus_detail">ডিভাইস সোজা করে আপনার দিকে ধরুন, ডট 1 2 3 বাঁদিকে ও 4 5 6 ডানদিকে (উল্টো স্লেট ও স্টাইলাস মোড)</string>
+    <string name="braille_cell_no_dots">কোনও ডট নেই</string>
+    <string name="bk_gesture_previous_field_suggestion">আগের অটোকমপ্লিট সাজেশন</string>
+    <string name="bk_gesture_next_field_suggestion">পরের অটোকমপ্লিট সাজেশন</string>
+    <string name="bk_gesture_choose_field_suggestion">অটোকমপ্লিট সাজেশন বেছে নিন</string>
 </resources>

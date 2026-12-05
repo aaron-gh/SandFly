@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">indonesiska</string>
     <string name="code_user_facing_name_afrikaans">afrikaans</string>
     <string name="bk_gesture_dictate">Diktera</string>
+    <string name="slate_and_stylus">Läge för tavla och griffel</string>
+    <string name="slate_and_stylus_detail">Håll enheten upprätt mot dig, punkt 4 5 6 till vänster och 1 2 3 till höger (läge för tavla och griffel)</string>
+    <string name="reverse_slate_and_stylus">Omvänt läge för tavla och griffel</string>
+    <string name="reverse_slate_and_stylus_detail">Håll enheten upprätt mot dig, punkt 1 2 3 till vänster och 4 5 6 till höger (omvänt läge för tavla och griffel)</string>
+    <string name="braille_cell_no_dots">Inga punkter</string>
+    <string name="bk_gesture_previous_field_suggestion">Föregående förslag för autokomplettering</string>
+    <string name="bk_gesture_next_field_suggestion">Nästa förslag för autokomplettering</string>
+    <string name="bk_gesture_choose_field_suggestion">Välj förslag för autokomplettering</string>
 </resources>

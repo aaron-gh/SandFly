@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonésien</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dicter</string>
+    <string name="slate_and_stylus">Mode tablette et poinçon</string>
+    <string name="slate_and_stylus_detail">Tenez l\'appareil droit face à vous, points 4 5 6 à gauche et 1 2 3 à droite (mode tablette et poinçon)</string>
+    <string name="reverse_slate_and_stylus">Mode tablette et poinçon inversé</string>
+    <string name="reverse_slate_and_stylus_detail">Tenez l\'appareil droit face à vous, points 1 2 3 à gauche et 4 5 6 à droite (mode tablette et poinçon inversé)</string>
+    <string name="braille_cell_no_dots">Aucun point</string>
+    <string name="bk_gesture_previous_field_suggestion">Suggestion de saisie automatique précédente</string>
+    <string name="bk_gesture_next_field_suggestion">Suggestion de saisie automatique suivante</string>
+    <string name="bk_gesture_choose_field_suggestion">Choisir la suggestion de saisie automatique</string>
 </resources>

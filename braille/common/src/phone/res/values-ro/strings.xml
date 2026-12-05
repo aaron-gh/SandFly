@@ -166,4 +166,12 @@
     <string name="code_user_facing_name_indonesian">Indoneziană</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dictează</string>
+    <string name="slate_and_stylus">Modul tăbliță și punctator</string>
+    <string name="slate_and_stylus_detail">Ține dispozitivul vertical, cu fața spre tine, punctele 4 5 6 la stânga și 1 2 3 la dreapta (tăbliță)</string>
+    <string name="reverse_slate_and_stylus">Modul tăbliță și punctator inversat</string>
+    <string name="reverse_slate_and_stylus_detail">Ține dispozitivul vertical, cu fața spre tine, punctele 1 2 3 la stânga și 4 5 6 la dreapta (tăbliță inversată)</string>
+    <string name="braille_cell_no_dots">Niciun punct</string>
+    <string name="bk_gesture_previous_field_suggestion">Sugestia de completare anterioară</string>
+    <string name="bk_gesture_next_field_suggestion">Sugestia de completare următoare</string>
+    <string name="bk_gesture_choose_field_suggestion">Alege sugestia de completare</string>
 </resources>

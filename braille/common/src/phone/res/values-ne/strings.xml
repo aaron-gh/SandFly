@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">इन्डोनेसियाली</string>
     <string name="code_user_facing_name_afrikaans">अफ्रिकान्स</string>
     <string name="bk_gesture_dictate">बोलेर लेख्नुहोस्</string>
+    <string name="slate_and_stylus">स्लेट र स्टाइलस मोड</string>
+    <string name="slate_and_stylus_detail">डिभाइस आफूतिर फर्काएर ठाडो समात्नुहोस्, डट 4 5 6 बायाँ र 1 2 3 दायाँ (स्लेट र स्टाइलस मोड)</string>
+    <string name="reverse_slate_and_stylus">उल्टो स्लेट र स्टाइलस मोड</string>
+    <string name="reverse_slate_and_stylus_detail">डिभाइस आफूतिर फर्काएर ठाडो समात्नुहोस्, डट 1 2 3 बायाँ र 4 5 6 दायाँ (उल्टो स्लेट र स्टाइलस मोड)</string>
+    <string name="braille_cell_no_dots">कुनै डट छैन</string>
+    <string name="bk_gesture_previous_field_suggestion">अघिल्लो स्वतः पूर्ण सुझाव</string>
+    <string name="bk_gesture_next_field_suggestion">अर्को स्वतः पूर्ण सुझाव</string>
+    <string name="bk_gesture_choose_field_suggestion">स्वतः पूर्ण सुझाव छान्नुहोस्</string>
 </resources>

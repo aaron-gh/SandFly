@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">ტექსტი შეიცვალა. არ ჩანაცვლდა.</string>
   <string name="translation_field_too_long">ტექსტი ძალიან გრძელია თარგმნისთვის. აირჩიეთ მაქსიმუმ <xliff:g id="count" example="5,000">%1$s</xliff:g> სიმბოლო.</string>
   <string name="title_pref_dictation_languages">კარნახის ენები</string>
+    <string name="title_list_reading">სიებში ახალი ელემენტების წაკითხვა</string>
+    <string name="list_reading_action_on">ამ სიაში ახალი ელემენტების წაკითხვა</string>
+    <string name="list_reading_action_off">ამ სიაში ახალი ელემენტების წაკითხვის შეწყვეტა</string>
+    <string name="list_reading_turned_on">ამ სიაში ახალი ელემენტები იკითხება</string>
+    <string name="list_reading_turned_off">ამ სიაში ახალი ელემენტების წაკითხვა შეწყდა</string>
+    <string name="list_reading_empty">სიები არ არის</string>
+    <string name="list_reading_remove">ამოღება</string>
+    <string name="list_reading_remove_all">ყველა სიის ამოღება</string>
+    <string name="list_reading_removed">სია ამოღებულია</string>
+    <string name="label_dialog_text_position">შეიყვანეთ ტექსტი, რომელიც ამ ელემენტის ლეიბლად გამოიყენება\nშიდა ხედის სახელი არ არის. პოზიცია: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android-ის მარტივი წვდომის პარამეტრები</string>
+    <string name="title_pref_handwriting_gestures">ხელნაწერის კლავიატურის ჟესტები</string>
+    <string name="handwriting_action_none">მოქმედება არ არის</string>
+    <string name="handwriting_action_space">ჰარის აკრეფა</string>
+    <string name="handwriting_action_delete">კურსორის წინა სიმბოლოს წაშლა</string>
+    <string name="handwriting_action_new_line">ახალი ხაზი ან ველის მოქმედება</string>
+    <string name="handwriting_action_next_reading">ბოლო ნაწერის შემდეგი ამოცნობის ვარიანტი</string>
+    <string name="handwriting_action_read_before_cursor">კურსორის წინა ტექსტის წაკითხვა</string>
+    <string name="handwriting_action_read_all">მთელი ტექსტის წაკითხვა</string>
+    <string name="handwriting_action_next_character">შემდეგ სიმბოლოზე გადასვლა</string>
+    <string name="handwriting_action_previous_character">წინა სიმბოლოზე გადასვლა</string>
+    <string name="handwriting_action_next_word">შემდეგ სიტყვაზე გადასვლა</string>
+    <string name="handwriting_action_previous_word">წინა სიტყვაზე გადასვლა</string>
+    <string name="handwriting_action_next_sentence">შემდეგ წინადადებაზე გადასვლა</string>
+    <string name="handwriting_action_previous_sentence">წინა წინადადებაზე გადასვლა</string>
+    <string name="handwriting_action_next_paragraph">შემდეგ აბზაცზე გადასვლა</string>
+    <string name="handwriting_action_previous_paragraph">წინა აბზაცზე გადასვლა</string>
+    <string name="handwriting_action_start_of_text">ტექსტის დასაწყისზე გადასვლა</string>
+    <string name="handwriting_action_end_of_text">ტექსტის ბოლოში გადასვლა</string>
+    <string name="handwriting_action_selection_mode">არჩევის რეჟიმის ჩართვა ან გამორთვა</string>
+    <string name="handwriting_action_select_all">ყველას არჩევა</string>
+    <string name="handwriting_action_cut">ამოჭრა</string>
+    <string name="handwriting_action_copy">კოპირება</string>
+    <string name="handwriting_action_paste">ჩასმა</string>
+    <string name="handwriting_action_delete_all">ყველას არჩევა და წაშლა</string>
+    <string name="handwriting_action_tutorial">სახელმძღვანელოს გახსნა</string>
+    <string name="handwriting_action_hide">კლავიატურის დამალვა</string>
+    <string name="handwriting_action_next_keyboard">შემდეგი კლავიატურა</string>
+    <string name="handwriting_action_previous_keyboard">წინა კლავიატურა</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> წამის განმავლობაში ჟესტი არ შესრულებულა</string>
+    <string name="script_builder_recording_started">მიმდინარეობს ჩაწერა. დააჭირეთ ელემენტს, შემდეგ მის შემდეგ თითოეულ ელემენტს, მაგალითად მენიუს პუნქტებს, შემდეგ გახსენით შეტყობინება „მოქმედების ჩაწერა“.</string>
+    <string name="script_builder_recording_unnamed">დაჭერები ელემენტებზე ID-ის ან ლეიბლის გარეშე არ ჩაიწერა.</string>
+    <string name="hide_screen_turned_off_after_stop">ეკრანის დამალვა გამორთულია. SandFly გამოირთო ეკრანის დამალვისთანავე.</string>
+    <string name="title_pref_window_names_on_app_change">ფანჯრების სახელები მხოლოდ აპის შეცვლისას</string>
+    <string name="directory_rights_message">ატვირთეთ მხოლოდ კონტენტი, რომლის გავრცელების უფლებაც გაქვთ: თქვენ მიერ შექმნილი ან ისეთი, რომლის გაზიარების ნებართვაც გაქვთ. ეს ეხება ატვირთვის ყველა ნაწილს, მაგალითად კოდსა და ხმებს.</string>
+    <string name="directory_rights_agree">ვეთანხმები და ატვირთვა</string>
+    <string name="directory_version_removed">ვერსია <xliff:g id="version" example="1.2">%1$s</xliff:g> წაშალა SandFly-მ: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">ბრაილის შეყვანა</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">ბრაილის კლავიშების დაჭერა</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">ბრაილის კლავიშები</string>
+    <string name="braille_input_on">ბრაილის შეყვანა ჩართულია</string>
+    <string name="braille_input_off">ბრაილის შეყვანა გამორთულია</string>
+    <string name="braille_input_no_dots">წერტილები არ არის</string>
+    <string name="shortcut_toggle_braille_input">ბრაილის შეყვანის ჩართვა ან გამორთვა</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB შემოკლებები</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">აბრევიატურები</string>
+    <string name="abbreviation_add">აბრევიატურის დამატება</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">აბრევიატურა</string>
+    <string name="abbreviation_text">ტექსტი</string>
+    <string name="abbreviation_enter_abbreviation">შეიყვანეთ 1-დან 32-მდე ასო</string>
+    <string name="abbreviation_enter_text">შეიყვანეთ 1-დან 500-მდე სიმბოლო ერთ ხაზზე</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, გაშლა გაუქმდა</string>
+    <string name="title_pref_category_spelling">მართლწერა</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">მართლწერის შემმოწმებელი</string>
+    <string name="value_spell_checker_android">Android-ის მართლწერის შემმოწმებელი</string>
+    <string name="value_spell_checker_dictionary">ჩამოტვირთული ლექსიკონი</string>
+    <string name="value_spell_checker_off">გამორთული</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">მართლწერის შემმოწმებლის ენა</string>
+    <string name="value_spell_language_word_list">სიტყვების სიის ენა</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">ლექსიკონის ჩამოტვირთვა</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">ლექსიკონი იტვირთება</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">ლექსიკონის წაშლა</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">ლექსიკონი ჩამოიტვირთა</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">ლექსიკონის ჩამოტვირთვა ვერ მოხერხდა</string>
+    <string name="sandfly_keyboard_dictionary_deleted">ლექსიკონი წაიშალა</string>
+    <string name="directory_reviews">მიმოხილვები</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ის მიმოხილვები</string>
+    <string name="directory_review">მიმოხილვა</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ის მიმოხილვა</string>
+    <string name="directory_no_reviews">მიმოხილვები არ არის</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">რედაქტირებულია <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">წაშალა SandFly-მ: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">მიზეზი: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">თქვენი მიმოხილვა</string>
+    <string name="directory_review_write">მიმოხილვის დაწერა</string>
+    <string name="directory_review_write_title">მიმოხილვა: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ის მიმოხილვის რედაქტირება</string>
+    <string name="directory_review_rating">შეფასება</string>
+    <string name="directory_review_text">მიმოხილვის ტექსტი</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>-ის მიმოხილვის შესახებ მოხსენება</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>-ის პასუხის შესახებ მოხსენება</string>
+    <string name="directory_review_delete_message">წაიშალოს თქვენი მიმოხილვა და მისი წინა ვერსიები?</string>
+    <string name="directory_response_delete_message">წაიშალოს თქვენი პასუხი და მისი წინა ვერსიები?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g>-ის პასუხი: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">პასუხი</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g>-ის პასუხი</string>
+    <string name="directory_respond">პასუხის გაცემა</string>
+    <string name="directory_review_revisions">მიმოხილვის ვერსიები</string>
+    <string name="directory_response_revisions">პასუხის ვერსიები</string>
+    <string name="directory_review_edited_by_sandfly">რედაქტირებულია SandFly-ის მიერ</string>
+    <string name="directory_review_edit">მიმოხილვის რედაქტირება</string>
+    <string name="directory_review_delete">მიმოხილვის წაშლა</string>
+    <string name="directory_response_edit">პასუხის რედაქტირება</string>
+    <string name="directory_response_delete">პასუხის წაშლა</string>
+    <string name="directory_response_title">პასუხი <xliff:g id="name" example="Alex">%1$s</xliff:g>-ს</string>
+    <string name="directory_notifications">მიმოხილვების შეტყობინებები</string>
+    <string name="directory_no_notifications">შეტყობინებები არ არის</string>
+    <string name="directory_notification_unread">წაუკითხავი</string>
+    <string name="directory_notification_review_new">ახალი მიმოხილვა: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ის მიმოხილვა რედაქტირებულია</string>
+    <string name="directory_notification_review_deleted">SandFly-მ წაშალა თქვენი მიმოხილვა: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly-მ აღადგინა თქვენი მიმოხილვა: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly-მ შეცვალა თქვენი მიმოხილვა: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly-მ წაშალა თქვენი მიმოხილვის წინა ვერსია: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">პასუხი თქვენს მიმოხილვაზე: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">პასუხი თქვენს მიმოხილვაზე რედაქტირებულია: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly-მ წაშალა თქვენი პასუხი მიმოხილვაზე: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly-მ აღადგინა თქვენი პასუხი მიმოხილვაზე: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly-მ შეცვალა თქვენი პასუხი მიმოხილვაზე: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly-მ წაშალა თქვენი პასუხის წინა ვერსია მიმოხილვაზე: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">საკუთარ ატვირთვებზე მიმოხილვის დაწერა შეუძლებელია.</string>
+    <string name="directory_review_error_owner">პასუხის გაცემა მხოლოდ ამტვირთავს შეუძლია.</string>
+    <string name="directory_review_error_removed">SandFly-მ ეს წაშალა. მისი შეცვლა შეუძლებელია.</string>
+    <string name="directory_review_error_text">მაქსიმუმ 2000 სიმბოლო.</string>
+    <string name="directory_review_error_revisions">ძალიან ბევრჯერ რედაქტირდა.</string>
+    <string name="directory_review_error_not_found">ვერ მოიძებნა. შესაძლოა წაშლილია.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ვარსკვლავი</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> ვარსკვლავი</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">შეფასება <xliff:g id="rating" example="4.5">%1$s</xliff:g> 5-დან, <xliff:g id="count" example="1">%2$d</xliff:g> მიმოხილვა</item>
+        <item quantity="other">შეფასება <xliff:g id="rating" example="4.5">%1$s</xliff:g> 5-დან, <xliff:g id="count" example="12">%2$d</xliff:g> მიმოხილვა</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ახალი შეტყობინება მიმოხილვების შესახებ</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> ახალი შეტყობინება მიმოხილვების შესახებ</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (რუსული)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, საჭიროა ჩამოტვირთული მოდელი</string>
+    <string name="title_pref_gigaam_models">GigaAM მოდელები (რუსული)</string>
+    <string name="title_pref_one_finger_tap_time">ერთი თითით შეხების მაქსიმალური ხანგრძლივობა</string>
+    <string name="title_pref_volume_keys_during_calls">ხმის კლავიშების ბრძანებები ზარების დროს</string>
+    <string name="shortcut_toggle_keep_screen_on">ეკრანის ჩართულად დატოვება ან ეკრანის დროის ამოწურვის დაშვება</string>
+    <string name="keep_screen_on_now_on">ეკრანი ჩართული რჩება</string>
+    <string name="keep_screen_on_now_off">ეკრანის დროის ამოწურვა დაშვებულია</string>
+    <string name="title_pref_ai_descriptions_service">AI სერვისი აღწერილობებისთვის</string>
+    <string name="title_pref_ai_translation_service">AI სერვისი თარგმანისთვის</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">მოდელი <xliff:g id="service" example="Claude">%1$s</xliff:g>-ის პარამეტრებში</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android-მა შეხება გააუქმა თითის აწევამდე, როგორც ხელისგულად მიჩნეული შეხებისას.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">შეხებისას თითი ძალიან დიდხანს რჩება ეკრანზე. <xliff:g id="setting">%1$s</xliff:g>-ის გაზრდა უფრო ხანგრძლივ შეხებებს უშვებს.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android აუქმებს შეხებებს დიდი ან არათანაბარი კონტაქტის ფართობით. შეეხეთ უფრო მცირე ფართობით.</string>
+    <string name="item_detail_description">აღწერა</string>
+    <string name="shortcut_toggle_explore_by_touch">შეხებით დათვალიერების ჩართვა ან გამორთვა</string>
+    <string name="explore_by_touch_now_on">შეხებით დათვალიერება ჩართულია</string>
+    <string name="explore_by_touch_now_off">შეხებით დათვალიერება გამორთულია. ჩასართავად გაუშვით ეს ბრძანება კლავიშით, ან გამორთეთ და ჩართეთ SandFly.</string>
+    <string name="live_recognition_torch">ფანარი</string>
+    <string name="shortcut_list_gestures">ჟესტების სია</string>
+    <string name="shortcut_list_app_gestures">ამ აპის ჟესტების სია</string>
+    <string name="list_gestures_profile_title">ჟესტები: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">ჟესტები არ არის</string>
+    <string name="list_app_gestures_none">ამ აპში ჟესტები არ არის</string>
+    <string name="directory_kind_macro">მაკრო</string>
+    <string name="directory_kind_gesture_profile">ჟესტების პროფილი</string>
+    <string name="directory_kind_keymap">კლავიშთა განლაგება</string>
+    <string name="directory_kind_app">ჟესტები და კლავიატურის მალსახმობები აპში</string>
+    <string name="directory_upload_title">ატვირთვა: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">აღწერა</string>
+    <string name="directory_uploaded_item">ატვირთულია <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, ვერსია <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">იგივეა, რაც დირექტორიაში არსებული ვერსია.</string>
+    <string name="directory_replaces">ჩაანაცვლებს ამ ტელეფონზე: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">ჩანაცვლება</string>
+    <string name="directory_updates_category">განახლებები</string>
+    <string name="directory_version">ვერსია <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">ვერსია <xliff:g id="version" example="2">%1$s</xliff:g>, დაინსტალირებულია</string>
+    <string name="directory_update_available">ხელმისაწვდომია ვერსია <xliff:g id="version" example="3">%1$s</xliff:g>, დაინსტალირებულია ვერსია <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">ეს SandFly ანგარიში დაბლოკილია.</string>
+    <string name="account_title">SandFly ანგარიში</string>
+    <string name="account_not_signed_in">შესული არ ხართ</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly ანგარიშში შესვლა</string>
+    <string name="account_sign_in_message">ყოველი შესვლისას ამ მისამართზე კოდი იგზავნება. მისამართი სხვებს არ უჩანთ.</string>
+    <string name="account_email">ელფოსტის მისამართი</string>
+    <string name="account_code">კოდი</string>
+    <string name="account_code_message">შეიყვანეთ <xliff:g id="email" example="name@example.com">%1$s</xliff:g>-ზე გაგზავნილი კოდი.</string>
+    <string name="account_name">ატვირთვებზე ნაჩვენები სახელი</string>
+    <string name="account_name_message">2-დან 40-მდე სიმბოლო.</string>
+    <string name="account_sign_out">გასვლა</string>
+    <string name="account_failed">ვერ მოხერხდა: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">ძალიან ბევრი მოთხოვნა. სცადეთ მოგვიანებით.</string>
+    <string name="account_error_email">ელფოსტის მისამართი არასწორია.</string>
+    <string name="account_error_code">კოდი არასწორია ან ვადაგასულია.</string>
+    <string name="account_error_name">სახელი უნდა იყოს 2-დან 40-მდე სიმბოლო.</string>
+    <string name="account_error_unavailable">შესვლის ელფოსტების გაგზავნა ახლა შეუძლებელია. სცადეთ მოგვიანებით.</string>
+    <string name="account_error_token">სესია დასრულდა. შედით ხელახლა.</string>
+    <string name="sandfly_directory">SandFly დირექტორია</string>
+    <string name="script_from_directory">SandFly დირექტორიიდან.</string>
+    <string name="directory_upload">SandFly დირექტორიაში ატვირთვა</string>
+    <string name="directory_uploading">იტვირთება</string>
+    <string name="directory_uploaded">ატვირთულია <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">დაინსტალირებული ასლები ამ ვერსიამდე ავტომატურად განახლდება მხოლოდ მას შემდეგ, რაც SandFly მას ხელს მოაწერს.</string>
+    <string name="directory_theme_needs_version">SandFly დირექტორიაში ატვირთვას ვერსია სჭირდება.</string>
+    <string name="sound_theme_version">ვერსია</string>
+    <string name="sound_theme_set_version">ვერსიის დაყენება</string>
+    <string name="sound_theme_version_value">ვერსია <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">ამ ანგარიშს SandFly დირექტორიაში ატვირთვა არ შეუძლია.</string>
+    <string name="directory_error_taken">სხვა ანგარიშმა უკვე ატვირთა სკრიპტი ამ ID-ით ან თემა ამ სახელით.</string>
+    <string name="directory_error_removed">SandFly-მ ეს ელემენტი დირექტორიიდან ამოიღო.</string>
+    <string name="directory_error_version">ვერსია უნდა იყოს <xliff:g id="version" example="1.2">%1$s</xliff:g>-ზე მაღალი.</string>
+    <string name="directory_error_duplicate">იგივეა, რაც <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> დირექტორიაში.</string>
+    <string name="directory_error_large">ფაილი ძალიან დიდია.</string>
+    <string name="directory_error_invalid">ატვირთვა შეუძლებელია: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">ძიება</string>
+    <string name="directory_empty">ჯერ არაფერია ატვირთული</string>
+    <string name="directory_none_found">არაფერი მოიძებნა</string>
+    <string name="directory_more">მეტის ჩვენება</string>
+    <string name="directory_uploads_category">ატვირთვები</string>
+    <string name="directory_your_uploads">თქვენი ატვირთვები</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">ატვირთა: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">ინსტალაცია</string>
+    <string name="directory_report">მოხსენება</string>
+    <string name="directory_report_title">მოხსენება: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">ეგზავნება SandFly-ის დეველოპერს.</string>
+    <string name="directory_report_reason">მიზეზი</string>
+    <string name="directory_reported">მოხსენება გაიგზავნა</string>
+    <string name="directory_no_uploads">ატვირთვები არ არის</string>
+    <string name="directory_kind_script">სკრიპტი</string>
+    <string name="directory_kind_theme">ხმოვანი თემა</string>
+    <string name="directory_removed_by_sandfly">ამოღებულია SandFly-ის მიერ</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ჩამოტვირთვა</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ჩამოტვირთვა</item>
+    </plurals>
+    <string name="directory_delete_title">წაიშალოს <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">ის წაიშლება SandFly დირექტორიიდან. დაინსტალირებული ასლები რჩება.</string>
+    <string name="directory_delete">წაშლა</string>
+    <string name="sound_themes_updates_category">განახლებები</string>
+    <string name="sound_themes_auto_update">ხმოვანი თემების ავტომატური განახლება</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">განახლდა <xliff:g id="count" example="1">%1$d</xliff:g> ხმოვანი თემა: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other">განახლდა <xliff:g id="count" example="2">%1$d</xliff:g> ხმოვანი თემა: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">ყველა ხმოვანი თემა განახლებულია</string>
+    <string name="title_pref_resume_volume_key">ხმის კლავიშის დაჭერა გასაგრძელებლად</string>
+    <string name="value_resume_volume_key_none">არცერთი</string>
+    <string name="message_resume_keyguard_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“, დააჭირეთ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, ან ჩაკეტეთ და გამოაღვიძეთ ტელეფონი, რომ ჩაკეტილი ეკრანი გამოჩნდეს.</string>
+    <string name="message_resume_screen_on_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“, დააჭირეთ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, ან გამორთეთ და ხელახლა ჩართეთ ეკრანი.</string>
+    <string name="message_resume_manual_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“ ან დააჭირეთ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“, ან ჩაკეტეთ და გამოაღვიძეთ ტელეფონი, რომ ჩაკეტილი ეკრანი გამოჩნდეს.</string>
+    <string name="message_resume_screen_on_no_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“, ან გამორთეთ და ხელახლა ჩართეთ ეკრანი.</string>
+    <string name="message_resume_manual_no_key">გასაგრძელებლად შეეხეთ შეტყობინებას „SandFly შეჩერებულია“.</string>
+    <string name="resume_press_volume_down_triple">ხმის შემცირებას სწრაფად 3-ჯერ</string>
+    <string name="resume_press_volume_down_double">ხმის შემცირებას სწრაფად 2-ჯერ</string>
+    <string name="resume_press_volume_down_long">და დააყოვნეთ ხმის შემცირება</string>
+    <string name="resume_press_volume_up_triple">ხმის გაზრდას სწრაფად 3-ჯერ</string>
+    <string name="resume_press_volume_up_double">ხმის გაზრდას სწრაფად 2-ჯერ</string>
+    <string name="resume_press_volume_up_long">და დააყოვნეთ ხმის გაზრდა</string>
+    <string name="picture_description_take">სურათის გადაღება</string>
+    <string name="title_pref_picture_framing_guidance">კადრის მითითებები</string>
+    <string name="title_pref_picture_framing_torch">ფანრის ჩართვა სიბნელეში</string>
+    <string name="picture_framing_point">მიმართეთ კამერა ტექსტისკენ</string>
+    <string name="picture_framing_move_left">გადაწიეთ მარცხნივ</string>
+    <string name="picture_framing_move_right">გადაწიეთ მარჯვნივ</string>
+    <string name="picture_framing_move_up">გადაწიეთ ზემოთ</string>
+    <string name="picture_framing_move_down">გადაწიეთ ქვემოთ</string>
+    <string name="picture_framing_move_closer">მიუახლოვდით</string>
+    <string name="picture_framing_move_farther">დაშორდით</string>
+    <string name="picture_framing_hold_still">არ გაანძრიოთ</string>
+    <string name="picture_framing_no_text">ტექსტი ვერ მოიძებნა</string>
+    <string name="title_pref_caller_voice">აბონენტის ხმა</string>
+    <string name="title_pref_caller_stream">აბონენტის ხმის დონე</string>
+    <string name="caller_stream_speech">იგივე, რაც წარმოთქმის ხმის დონე</string>
+    <string name="title_pref_command_feedback_queue">ბრძანების უკუკავშირის რიგი</string>
+    <string name="title_place_markers">ადგილის მარკერები</string>
+    <string name="summary_selector_place_markers">ეკრანზე შემდეგ ან წინა მარკერზე გადასვლა</string>
+    <string name="shortcut_go_to_place_marker">მარკერ <xliff:g id="number" example="3">%1$d</xliff:g>-ზე გადასვლა</string>
+    <string name="shortcut_set_place_marker_number">მარკერ <xliff:g id="number" example="3">%1$d</xliff:g>-ის დაყენება</string>
+    <string name="shortcut_next_place_marker">შემდეგი მარკერი</string>
+    <string name="shortcut_previous_place_marker">წინა მარკერი</string>
+    <string name="shortcut_set_place_marker">მარკერის დაყენება</string>
+    <string name="shortcut_delete_place_marker">მარკერის წაშლა</string>
+    <string name="shortcut_delete_screen_place_markers">ამ ეკრანზე ყველა მარკერის წაშლა</string>
+    <string name="place_marker_set">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> დაყენებულია</string>
+    <string name="place_marker_number">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">მარკერი <xliff:g id="old_number" example="2">%1$d</xliff:g> ახლა არის მარკერი <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> გადმოვიდა აქ ელემენტიდან: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> გადმოვიდა აქ</string>
+    <string name="place_marker_not_found">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> ვერ მოიძებნა</string>
+    <string name="place_marker_none_numbered">ამ ეკრანზე მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> არ არის</string>
+    <string name="place_markers_none">ამ ეკრანზე მარკერები არ არის</string>
+    <string name="place_markers_not_found">ამ ეკრანზე მარკერები ვერ მოიძებნა</string>
+    <string name="place_marker_screen_unknown">ეკრანი უცნობია</string>
+    <string name="place_marker_deleted">მარკერი <xliff:g id="number" example="3">%1$d</xliff:g> წაიშალა</string>
+    <string name="place_marker_none_here">აქ მარკერი არ არის</string>
+    <string name="place_markers_locked">მარკერების გამოსაყენებლად განბლოკეთ მოწყობილობა</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">წაიშალა <xliff:g id="count" example="1">%1$d</xliff:g> მარკერი</item>
+        <item quantity="other">წაიშალა <xliff:g id="count" example="3">%1$d</xliff:g> მარკერი</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">ადგილის მარკერების მართვა</string>
+    <string name="place_markers_this_screen">ეს ეკრანი</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> მარკერი</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> მარკერი</item>
+    </plurals>
+    <string name="place_markers_page">გვერდი</string>
+    <string name="place_marker_no_text">ტექსტი არ არის</string>
+    <string name="place_markers_delete_all">ყველა მარკერის წაშლა</string>
+    <string name="place_markers_delete_all_title">წაიშალოს ყველა მარკერი ყველა ეკრანზე?</string>
+    <string name="place_markers_delete">წაშლა</string>
+    <string name="place_markers_empty">მარკერები არ არის</string>
+    <string name="shortcut_return_from_marker">მარკერიდან დაბრუნება</string>
+    <string name="place_marker_no_return_position">ამ ეკრანზე დასაბრუნებელი პოზიცია არ არის</string>
+    <string name="place_marker_return_position_not_found">დასაბრუნებელი პოზიცია ვერ მოიძებნა</string>
 </resources>

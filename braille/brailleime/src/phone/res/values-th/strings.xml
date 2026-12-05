@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">อัปเดตตำแหน่งจุดขณะพิมพ์</string>
     <string name="title_pref_return_to_previous_keyboard">กลับไปใช้แป้นพิมพ์ก่อนหน้า</string>
     <string name="title_pref_keep_open_after_sending">เปิดแป้นพิมพ์ค้างไว้หลังจากส่ง</string>
+    <string name="title_pref_one_dot_at_a_time">สร้างเซลล์ทีละจุด</string>
+    <string name="one_handed_gestures_title">ท่าทางสัมผัสมือเดียว</string>
+    <string name="title_pref_orientation_lock_screen_away">การล็อกการวางแนวในโหมดหันหน้าจอออก</string>
+    <string name="title_pref_orientation_lock_tabletop">การล็อกการวางแนวในโหมดวางบนโต๊ะ</string>
+    <string name="orientation_lock_unlocked">ปลดล็อกแล้ว</string>
+    <string name="orientation_lock_rotation">การหมุนหน้าจอ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ประกาศคำแนะนำการเติมข้อความอัตโนมัติ</string>
+    <string name="no_field_suggestions_announcement">ไม่มีคำแนะนำการเติมข้อความอัตโนมัติ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">คำแนะนำการเติมข้อความอัตโนมัติ %d รายการ</item>
+    </plurals>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesiano</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Detta</string>
+    <string name="slate_and_stylus">Modalità tavoletta e punteruolo</string>
+    <string name="slate_and_stylus_detail">Tieni il dispositivo in verticale rivolto verso di te, punti 4 5 6 a sinistra e 1 2 3 a destra (modalità tavoletta e punteruolo)</string>
+    <string name="reverse_slate_and_stylus">Modalità tavoletta e punteruolo invertita</string>
+    <string name="reverse_slate_and_stylus_detail">Tieni il dispositivo in verticale rivolto verso di te, punti 1 2 3 a sinistra e 4 5 6 a destra (modalità tavoletta e punteruolo invertita)</string>
+    <string name="braille_cell_no_dots">Nessun punto</string>
+    <string name="bk_gesture_previous_field_suggestion">Suggerimento di completamento automatico precedente</string>
+    <string name="bk_gesture_next_field_suggestion">Suggerimento di completamento automatico successivo</string>
+    <string name="bk_gesture_choose_field_suggestion">Scegli il suggerimento di completamento automatico</string>
 </resources>

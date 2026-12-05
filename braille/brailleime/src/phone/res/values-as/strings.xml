@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">টাইপ কৰোঁতে বিন্দুৰ স্থানসমূহ আপডে’ট কৰক</string>
     <string name="title_pref_return_to_previous_keyboard">আগৰ কীব’ৰ্ডলৈ উভতি যাওক</string>
     <string name="title_pref_keep_open_after_sending">পঠিওৱাৰ পিছত কীব’ৰ্ড খোলা ৰাখক</string>
+    <string name="title_pref_one_dot_at_a_time">এবাৰত এটা বিন্দুৰে চেল গঠন কৰক</string>
+    <string name="one_handed_gestures_title">এখন হাতৰ নিৰ্দেশ</string>
+    <string name="title_pref_orientation_lock_screen_away">স্ক্ৰীন-বাহিৰমুখী ম’ডত দিশ লক</string>
+    <string name="title_pref_orientation_lock_tabletop">টেবুলটপ ম’ডত দিশ লক</string>
+    <string name="orientation_lock_unlocked">আনলক কৰা</string>
+    <string name="orientation_lock_rotation">স্ক্ৰীনৰ ঘূৰ্ণন %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">স্বয়ংসম্পূৰ্ণ পৰামৰ্শ ঘোষণা কৰক</string>
+    <string name="no_field_suggestions_announcement">কোনো স্বয়ংসম্পূৰ্ণ পৰামৰ্শ নাই</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%dটা স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</item>
+        <item quantity="other">%dটা স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</item>
+    </plurals>
 </resources>

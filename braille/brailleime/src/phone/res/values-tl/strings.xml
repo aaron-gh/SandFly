@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">I-update ang mga posisyon ng dot habang nagta-type</string>
     <string name="title_pref_return_to_previous_keyboard">Bumalik sa dating keyboard</string>
     <string name="title_pref_keep_open_after_sending">Panatilihing bukas ang keyboard pagkatapos magpadala</string>
+    <string name="title_pref_one_dot_at_a_time">Bumuo ng mga cell nang isang tuldok sa bawat pagkakataon</string>
+    <string name="one_handed_gestures_title">Mga galaw na isang kamay</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientation lock sa screen-away mode</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientation lock sa tabletop mode</string>
+    <string name="orientation_lock_unlocked">Naka-unlock</string>
+    <string name="orientation_lock_rotation">Pag-rotate ng screen %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">I-anunsyo ang mga suhestyon sa autocomplete</string>
+    <string name="no_field_suggestions_announcement">Walang suhestyon sa autocomplete</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suhestyon sa autocomplete</item>
+        <item quantity="other">%d na suhestyon sa autocomplete</item>
+    </plurals>
 </resources>

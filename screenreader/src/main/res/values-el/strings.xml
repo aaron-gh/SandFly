@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Το κείμενο άλλαξε. Δεν αντικαταστάθηκε.</string>
   <string name="translation_field_too_long">Το κείμενο είναι πολύ μεγάλο για μετάφραση. Επιλέξτε έως <xliff:g id="count" example="5,000">%1$s</xliff:g> χαρακτήρες.</string>
   <string name="title_pref_dictation_languages">Γλώσσες υπαγόρευσης</string>
+    <string name="title_list_reading">Ανάγνωση νέων στοιχείων σε λίστες</string>
+    <string name="list_reading_action_on">Ανάγνωση νέων στοιχείων σε αυτήν τη λίστα</string>
+    <string name="list_reading_action_off">Διακοπή ανάγνωσης νέων στοιχείων σε αυτήν τη λίστα</string>
+    <string name="list_reading_turned_on">Γίνεται ανάγνωση νέων στοιχείων σε αυτήν τη λίστα</string>
+    <string name="list_reading_turned_off">Η ανάγνωση νέων στοιχείων σε αυτήν τη λίστα διακόπηκε</string>
+    <string name="list_reading_empty">Καμία λίστα</string>
+    <string name="list_reading_remove">Κατάργηση</string>
+    <string name="list_reading_remove_all">Κατάργηση όλων των λιστών</string>
+    <string name="list_reading_removed">Η λίστα καταργήθηκε</string>
+    <string name="label_dialog_text_position">Εισαγάγετε το κείμενο που θα χρησιμοποιηθεί ως ετικέτα για αυτό το στοιχείο\nΔεν υπάρχει όνομα εσωτερικής προβολής. Θέση: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Ρυθμίσεις προσβασιμότητας Android</string>
+    <string name="title_pref_handwriting_gestures">Κινήσεις πληκτρολογίου χειρογράφου</string>
+    <string name="handwriting_action_none">Καμία ενέργεια</string>
+    <string name="handwriting_action_space">Πληκτρολόγηση διαστήματος</string>
+    <string name="handwriting_action_delete">Διαγραφή του χαρακτήρα πριν από τον δρομέα</string>
+    <string name="handwriting_action_new_line">Νέα γραμμή ή ενέργεια πεδίου</string>
+    <string name="handwriting_action_next_reading">Επόμενη ερμηνεία της τελευταίας γραφής</string>
+    <string name="handwriting_action_read_before_cursor">Ανάγνωση του κειμένου πριν από τον δρομέα</string>
+    <string name="handwriting_action_read_all">Ανάγνωση όλου του κειμένου</string>
+    <string name="handwriting_action_next_character">Μετάβαση στον επόμενο χαρακτήρα</string>
+    <string name="handwriting_action_previous_character">Μετάβαση στον προηγούμενο χαρακτήρα</string>
+    <string name="handwriting_action_next_word">Μετάβαση στην επόμενη λέξη</string>
+    <string name="handwriting_action_previous_word">Μετάβαση στην προηγούμενη λέξη</string>
+    <string name="handwriting_action_next_sentence">Μετάβαση στην επόμενη πρόταση</string>
+    <string name="handwriting_action_previous_sentence">Μετάβαση στην προηγούμενη πρόταση</string>
+    <string name="handwriting_action_next_paragraph">Μετάβαση στην επόμενη παράγραφο</string>
+    <string name="handwriting_action_previous_paragraph">Μετάβαση στην προηγούμενη παράγραφο</string>
+    <string name="handwriting_action_start_of_text">Μετάβαση στην αρχή του κειμένου</string>
+    <string name="handwriting_action_end_of_text">Μετάβαση στο τέλος του κειμένου</string>
+    <string name="handwriting_action_selection_mode">Ενεργοποίηση ή απενεργοποίηση λειτουργίας επιλογής</string>
+    <string name="handwriting_action_select_all">Επιλογή όλων</string>
+    <string name="handwriting_action_cut">Αποκοπή</string>
+    <string name="handwriting_action_copy">Αντιγραφή</string>
+    <string name="handwriting_action_paste">Επικόλληση</string>
+    <string name="handwriting_action_delete_all">Επιλογή όλων και διαγραφή</string>
+    <string name="handwriting_action_tutorial">Άνοιγμα οδηγού</string>
+    <string name="handwriting_action_hide">Απόκρυψη πληκτρολογίου</string>
+    <string name="handwriting_action_next_keyboard">Επόμενο πληκτρολόγιο</string>
+    <string name="handwriting_action_previous_keyboard">Προηγούμενο πληκτρολόγιο</string>
+    <string name="command_perform_gesture_timeout">Καμία κίνηση σε <xliff:g id="seconds" example="10">%1$d</xliff:g> δευτερόλεπτα</string>
+    <string name="script_builder_recording_started">Εγγραφή. Πατήστε το στοιχείο, μετά κάθε στοιχείο που ακολουθεί, όπως καταχωρίσεις μενού, και μετά ανοίξτε την ειδοποίηση «Εγγραφή ενέργειας».</string>
+    <string name="script_builder_recording_unnamed">Τα πατήματα σε στοιχεία χωρίς αναγνωριστικό ή ετικέτα δεν καταγράφηκαν.</string>
+    <string name="hide_screen_turned_off_after_stop">Η απόκρυψη οθόνης είναι ανενεργή. Το SandFly απενεργοποιήθηκε αμέσως μετά την απόκρυψη της οθόνης.</string>
+    <string name="title_pref_window_names_on_app_change">Ονόματα παραθύρων μόνο όταν αλλάζει η εφαρμογή</string>
+    <string name="directory_rights_message">Μεταφορτώνετε μόνο περιεχόμενο που έχετε δικαίωμα να διανέμετε: περιεχόμενο που δημιουργήσατε ή που έχετε άδεια να μοιραστείτε. Αυτό ισχύει για όλα όσα περιέχει η μεταφόρτωση, όπως κώδικα και ήχους.</string>
+    <string name="directory_rights_agree">Αποδοχή και μεταφόρτωση</string>
+    <string name="directory_version_removed">Η έκδοση <xliff:g id="version" example="1.2">%1$s</xliff:g> καταργήθηκε από το SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Εισαγωγή μπράιγ</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Πατήματα πλήκτρων μπράιγ</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Πλήκτρα μπράιγ</string>
+    <string name="braille_input_on">Εισαγωγή μπράιγ ενεργή</string>
+    <string name="braille_input_off">Εισαγωγή μπράιγ ανενεργή</string>
+    <string name="braille_input_no_dots">Καμία κουκκίδα</string>
+    <string name="shortcut_toggle_braille_input">Ενεργοποίηση ή απενεργοποίηση εισαγωγής μπράιγ</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Συντμήσεις UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Συντομογραφίες</string>
+    <string name="abbreviation_add">Προσθήκη συντομογραφίας</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Συντομογραφία</string>
+    <string name="abbreviation_text">Κείμενο</string>
+    <string name="abbreviation_enter_abbreviation">Εισαγάγετε 1 έως 32 γράμματα</string>
+    <string name="abbreviation_enter_text">Εισαγάγετε 1 έως 500 χαρακτήρες σε μία γραμμή</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, η ανάπτυξη αναιρέθηκε</string>
+    <string name="title_pref_category_spelling">Ορθογραφία</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Ορθογραφικός έλεγχος</string>
+    <string name="value_spell_checker_android">Ορθογραφικός έλεγχος Android</string>
+    <string name="value_spell_checker_dictionary">Λεξικό που λήφθηκε</string>
+    <string name="value_spell_checker_off">Ανενεργός</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Γλώσσα ορθογραφικού ελέγχου</string>
+    <string name="value_spell_language_word_list">Γλώσσα λίστας λέξεων</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Λήψη λεξικού</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Λήψη λεξικού σε εξέλιξη</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Διαγραφή λεξικού</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Το λεξικό λήφθηκε</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Η λήψη του λεξικού απέτυχε</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Το λεξικό διαγράφηκε</string>
+    <string name="directory_reviews">Κριτικές</string>
+    <string name="directory_reviews_of">Κριτικές για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Κριτική</string>
+    <string name="directory_review_of">Κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Καμία κριτική</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">επεξεργάστηκε <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Καταργήθηκε από το SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Αιτία: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Η κριτική σας</string>
+    <string name="directory_review_write">Σύνταξη κριτικής</string>
+    <string name="directory_review_write_title">Κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Επεξεργασία κριτικής για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Βαθμολογία</string>
+    <string name="directory_review_text">Κείμενο κριτικής</string>
+    <string name="directory_review_report_title">Αναφορά κριτικής από <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Αναφορά απάντησης από <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Διαγραφή της κριτικής σας και των προηγούμενων εκδόσεών της;</string>
+    <string name="directory_response_delete_message">Διαγραφή της απάντησής σας και των προηγούμενων εκδόσεών της;</string>
+    <string name="directory_response_from">Απάντηση από <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Απάντηση</string>
+    <string name="directory_response_by">Απάντηση από <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Απάντηση</string>
+    <string name="directory_review_revisions">Εκδόσεις κριτικής</string>
+    <string name="directory_response_revisions">Εκδόσεις απάντησης</string>
+    <string name="directory_review_edited_by_sandfly">επεξεργασία από το SandFly</string>
+    <string name="directory_review_edit">Επεξεργασία κριτικής</string>
+    <string name="directory_review_delete">Διαγραφή κριτικής</string>
+    <string name="directory_response_edit">Επεξεργασία απάντησης</string>
+    <string name="directory_response_delete">Διαγραφή απάντησης</string>
+    <string name="directory_response_title">Απάντηση σε <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Ειδοποιήσεις κριτικών</string>
+    <string name="directory_no_notifications">Καμία ειδοποίηση</string>
+    <string name="directory_notification_unread">Μη αναγνωσμένη</string>
+    <string name="directory_notification_review_new">Νέα κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Η κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> επεξεργάστηκε</string>
+    <string name="directory_notification_review_deleted">Το SandFly διέγραψε την κριτική σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">Το SandFly επανέφερε την κριτική σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">Το SandFly επεξεργάστηκε την κριτική σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">Το SandFly διέγραψε μια προηγούμενη έκδοση της κριτικής σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Απάντηση στην κριτική σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Η απάντηση στην κριτική σας για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> επεξεργάστηκε</string>
+    <string name="directory_notification_response_deleted">Το SandFly διέγραψε την απάντησή σας σε μια κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">Το SandFly επανέφερε την απάντησή σας σε μια κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">Το SandFly επεξεργάστηκε την απάντησή σας σε μια κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">Το SandFly διέγραψε μια προηγούμενη έκδοση της απάντησής σας σε μια κριτική για <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Δεν είναι δυνατή η κριτική των δικών σας μεταφορτώσεων.</string>
+    <string name="directory_review_error_owner">Μόνο ο χρήστης που έκανε τη μεταφόρτωση μπορεί να απαντήσει.</string>
+    <string name="directory_review_error_removed">Το SandFly το κατάργησε. Δεν είναι δυνατή η αλλαγή του.</string>
+    <string name="directory_review_error_text">Έως 2000 χαρακτήρες.</string>
+    <string name="directory_review_error_revisions">Υπερβολικά πολλές επεξεργασίες.</string>
+    <string name="directory_review_error_not_found">Δεν βρέθηκε. Ίσως έχει διαγραφεί.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> αστέρι</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> αστέρια</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Βαθμολογία <xliff:g id="rating" example="4.5">%1$s</xliff:g> από 5, <xliff:g id="count" example="1">%2$d</xliff:g> κριτική</item>
+        <item quantity="other">Βαθμολογία <xliff:g id="rating" example="4.5">%1$s</xliff:g> από 5, <xliff:g id="count" example="12">%2$d</xliff:g> κριτικές</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> νέα ειδοποίηση κριτικής</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> νέες ειδοποιήσεις κριτικών</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (Ρωσικά)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, απαιτείται μοντέλο που έχει ληφθεί</string>
+    <string name="title_pref_gigaam_models">Μοντέλα GigaAM (Ρωσικά)</string>
+    <string name="title_pref_one_finger_tap_time">Μέγιστη διάρκεια πατήματος με ένα δάχτυλο</string>
+    <string name="title_pref_volume_keys_during_calls">Εντολές πλήκτρων έντασης κατά τις κλήσεις</string>
+    <string name="shortcut_toggle_keep_screen_on">Διατήρηση οθόνης ενεργής ή χρήση χρονικού ορίου οθόνης</string>
+    <string name="keep_screen_on_now_on">Η οθόνη παραμένει ενεργή</string>
+    <string name="keep_screen_on_now_off">Το χρονικό όριο οθόνης επιτρέπεται</string>
+    <string name="title_pref_ai_descriptions_service">Υπηρεσία AI για περιγραφές</string>
+    <string name="title_pref_ai_translation_service">Υπηρεσία AI για μετάφραση</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Μοντέλο στις ρυθμίσεις <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Το Android ακύρωσε την αφή πριν από την ανύψωση του δαχτύλου, όπως κάνει για αφή που θεωρεί παλάμη.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Το δάχτυλο μένει πολύ ώρα σε ένα πάτημα. Μεγαλύτερη τιμή στη ρύθμιση «<xliff:g id="setting">%1$s</xliff:g>» επιτρέπει μεγαλύτερα πατήματα.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Το Android ακυρώνει αφές με μεγάλη ή ανομοιόμορφη επιφάνεια επαφής. Αγγίξτε με μικρότερη επιφάνεια επαφής.</string>
+    <string name="item_detail_description">Περιγραφή</string>
+    <string name="shortcut_toggle_explore_by_touch">Ενεργοποίηση ή απενεργοποίηση εξερεύνησης μέσω αφής</string>
+    <string name="explore_by_touch_now_on">Εξερεύνηση μέσω αφής ενεργή</string>
+    <string name="explore_by_touch_now_off">Εξερεύνηση μέσω αφής ανενεργή. Για ενεργοποίηση, εκτελέστε αυτήν την εντολή με ένα πλήκτρο ή απενεργοποιήστε και ενεργοποιήστε το SandFly.</string>
+    <string name="live_recognition_torch">Φακός</string>
+    <string name="shortcut_list_gestures">Λίστα κινήσεων</string>
+    <string name="shortcut_list_app_gestures">Λίστα κινήσεων σε αυτήν την εφαρμογή</string>
+    <string name="list_gestures_profile_title">Κινήσεις: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Καμία κίνηση</string>
+    <string name="list_app_gestures_none">Καμία κίνηση σε αυτήν την εφαρμογή</string>
+    <string name="directory_kind_macro">Μακροεντολή</string>
+    <string name="directory_kind_gesture_profile">Προφίλ κινήσεων</string>
+    <string name="directory_kind_keymap">Διάταξη πληκτρολογίου</string>
+    <string name="directory_kind_app">Κινήσεις και συντομεύσεις πληκτρολογίου σε μια εφαρμογή</string>
+    <string name="directory_upload_title">Μεταφόρτωση <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Περιγραφή</string>
+    <string name="directory_uploaded_item">Μεταφορτώθηκε: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, έκδοση <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Ίδιο με την έκδοση στον κατάλογο.</string>
+    <string name="directory_replaces">Αντικαθιστά σε αυτό το τηλέφωνο: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Αντικατάσταση</string>
+    <string name="directory_updates_category">Ενημερώσεις</string>
+    <string name="directory_version">Έκδοση <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Έκδοση <xliff:g id="version" example="2">%1$s</xliff:g>, εγκατεστημένη</string>
+    <string name="directory_update_available">Διαθέσιμη έκδοση <xliff:g id="version" example="3">%1$s</xliff:g>, εγκατεστημένη έκδοση <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Αυτός ο λογαριασμός SandFly έχει αποκλειστεί.</string>
+    <string name="account_title">Λογαριασμός SandFly</string>
+    <string name="account_not_signed_in">Δεν έχετε συνδεθεί</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Σύνδεση σε λογαριασμό SandFly</string>
+    <string name="account_sign_in_message">Σε κάθε σύνδεση αποστέλλεται ένας κωδικός σε αυτήν τη διεύθυνση. Η διεύθυνση δεν εμφανίζεται σε άλλους.</string>
+    <string name="account_email">Διεύθυνση email</string>
+    <string name="account_code">Κωδικός</string>
+    <string name="account_code_message">Εισαγάγετε τον κωδικό που στάλθηκε στη διεύθυνση <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Όνομα στις μεταφορτώσεις</string>
+    <string name="account_name_message">2 έως 40 χαρακτήρες.</string>
+    <string name="account_sign_out">Αποσύνδεση</string>
+    <string name="account_failed">Αποτυχία: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Υπερβολικά πολλά αιτήματα. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="account_error_email">Μη έγκυρη διεύθυνση email.</string>
+    <string name="account_error_code">Λάθος ή ληγμένος κωδικός.</string>
+    <string name="account_error_name">Το όνομα πρέπει να έχει 2 έως 40 χαρακτήρες.</string>
+    <string name="account_error_unavailable">Δεν είναι δυνατή η αποστολή email σύνδεσης αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.</string>
+    <string name="account_error_token">Έχετε αποσυνδεθεί. Συνδεθείτε ξανά.</string>
+    <string name="sandfly_directory">Κατάλογος SandFly</string>
+    <string name="script_from_directory">Από τον κατάλογο SandFly.</string>
+    <string name="directory_upload">Μεταφόρτωση στον κατάλογο SandFly</string>
+    <string name="directory_uploading">Μεταφόρτωση σε εξέλιξη</string>
+    <string name="directory_uploaded">Μεταφορτώθηκε: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Τα εγκατεστημένα αντίγραφα ενημερώνονται αυτόματα σε αυτήν την έκδοση μόνο αφού το SandFly την υπογράψει.</string>
+    <string name="directory_theme_needs_version">Οι μεταφορτώσεις στον κατάλογο SandFly απαιτούν έκδοση.</string>
+    <string name="sound_theme_version">Έκδοση</string>
+    <string name="sound_theme_set_version">Ορισμός έκδοσης</string>
+    <string name="sound_theme_version_value">Έκδοση <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Αυτός ο λογαριασμός δεν μπορεί να μεταφορτώσει στον κατάλογο SandFly.</string>
+    <string name="directory_error_taken">Άλλος λογαριασμός μεταφόρτωσε σενάριο με αυτό το αναγνωριστικό ή θέμα με αυτό το όνομα.</string>
+    <string name="directory_error_removed">Το SandFly κατάργησε αυτό το στοιχείο από τον κατάλογο.</string>
+    <string name="directory_error_version">Η έκδοση πρέπει να είναι μεγαλύτερη από <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Ίδιο με το <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> στον κατάλογο.</string>
+    <string name="directory_error_large">Το αρχείο είναι υπερβολικά μεγάλο.</string>
+    <string name="directory_error_invalid">Δεν είναι δυνατή η μεταφόρτωση: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Αναζήτηση</string>
+    <string name="directory_empty">Δεν έχει μεταφορτωθεί τίποτα ακόμα</string>
+    <string name="directory_none_found">Δεν βρέθηκε τίποτα</string>
+    <string name="directory_more">Εμφάνιση περισσότερων</string>
+    <string name="directory_uploads_category">Μεταφορτώσεις</string>
+    <string name="directory_your_uploads">Οι μεταφορτώσεις σας</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Μεταφόρτωση από <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Εγκατάσταση</string>
+    <string name="directory_report">Αναφορά</string>
+    <string name="directory_report_title">Αναφορά <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Αποστέλλεται στον προγραμματιστή του SandFly.</string>
+    <string name="directory_report_reason">Αιτία</string>
+    <string name="directory_reported">Η αναφορά στάλθηκε</string>
+    <string name="directory_no_uploads">Καμία μεταφόρτωση</string>
+    <string name="directory_kind_script">Σενάριο</string>
+    <string name="directory_kind_theme">Θέμα ήχου</string>
+    <string name="directory_removed_by_sandfly">Καταργήθηκε από το SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> λήψη</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> λήψεις</item>
+    </plurals>
+    <string name="directory_delete_title">Διαγραφή <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>;</string>
+    <string name="directory_delete_message">Καταργείται από τον κατάλογο SandFly. Τα εγκατεστημένα αντίγραφα παραμένουν.</string>
+    <string name="directory_delete">Διαγραφή</string>
+    <string name="sound_themes_updates_category">Ενημερώσεις</string>
+    <string name="sound_themes_auto_update">Αυτόματη ενημέρωση θεμάτων ήχου</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> θέμα ήχου ενημερώθηκε: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> θέματα ήχου ενημερώθηκαν: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Όλα τα θέματα ήχου είναι ενημερωμένα</string>
+    <string name="title_pref_resume_volume_key">Πάτημα πλήκτρου έντασης για συνέχιση</string>
+    <string name="value_resume_volume_key_none">Κανένα</string>
+    <string name="message_resume_keyguard_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση», πατήστε <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ή κλειδώστε και ξυπνήστε το τηλέφωνο ώστε να εμφανιστεί η οθόνη κλειδώματος.</string>
+    <string name="message_resume_screen_on_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση», πατήστε <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ή απενεργοποιήστε και ενεργοποιήστε ξανά την οθόνη.</string>
+    <string name="message_resume_manual_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση» ή πατήστε <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση» ή κλειδώστε και ξυπνήστε το τηλέφωνο ώστε να εμφανιστεί η οθόνη κλειδώματος.</string>
+    <string name="message_resume_screen_on_no_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση» ή απενεργοποιήστε και ενεργοποιήστε ξανά την οθόνη.</string>
+    <string name="message_resume_manual_no_key">Για συνέχιση, πατήστε την ειδοποίηση «Το SandFly είναι σε παύση».</string>
+    <string name="resume_press_volume_down_triple">γρήγορα 3 φορές το κουμπί μείωσης έντασης</string>
+    <string name="resume_press_volume_down_double">γρήγορα 2 φορές το κουμπί μείωσης έντασης</string>
+    <string name="resume_press_volume_down_long">παρατεταμένα το κουμπί μείωσης έντασης</string>
+    <string name="resume_press_volume_up_triple">γρήγορα 3 φορές το κουμπί αύξησης έντασης</string>
+    <string name="resume_press_volume_up_double">γρήγορα 2 φορές το κουμπί αύξησης έντασης</string>
+    <string name="resume_press_volume_up_long">παρατεταμένα το κουμπί αύξησης έντασης</string>
+    <string name="picture_description_take">Λήψη φωτογραφίας</string>
+    <string name="title_pref_picture_framing_guidance">Οδηγίες καδραρίσματος</string>
+    <string name="title_pref_picture_framing_torch">Ενεργοποίηση φακού στο σκοτάδι</string>
+    <string name="picture_framing_point">Στρέψτε την κάμερα στο κείμενο</string>
+    <string name="picture_framing_move_left">Μετακίνηση αριστερά</string>
+    <string name="picture_framing_move_right">Μετακίνηση δεξιά</string>
+    <string name="picture_framing_move_up">Μετακίνηση πάνω</string>
+    <string name="picture_framing_move_down">Μετακίνηση κάτω</string>
+    <string name="picture_framing_move_closer">Πιο κοντά</string>
+    <string name="picture_framing_move_farther">Πιο μακριά</string>
+    <string name="picture_framing_hold_still">Κρατήστε σταθερά</string>
+    <string name="picture_framing_no_text">Δεν βρέθηκε κείμενο</string>
+    <string name="title_pref_caller_voice">Φωνή καλούντος</string>
+    <string name="title_pref_caller_stream">Ένταση καλούντος</string>
+    <string name="caller_stream_speech">Ίδια με την ένταση ομιλίας</string>
+    <string name="title_pref_command_feedback_queue">Απόκριση εντολών σε ουρά</string>
+    <string name="title_place_markers">Δείκτες θέσης</string>
+    <string name="summary_selector_place_markers">Μετάβαση στον επόμενο ή προηγούμενο δείκτη στην οθόνη</string>
+    <string name="shortcut_go_to_place_marker">Μετάβαση στον δείκτη <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Ορισμός δείκτη <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Επόμενος δείκτης</string>
+    <string name="shortcut_previous_place_marker">Προηγούμενος δείκτης</string>
+    <string name="shortcut_set_place_marker">Ορισμός δείκτη</string>
+    <string name="shortcut_delete_place_marker">Διαγραφή δείκτη</string>
+    <string name="shortcut_delete_screen_place_markers">Διαγραφή όλων των δεικτών σε αυτήν την οθόνη</string>
+    <string name="place_marker_set">Ο δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> ορίστηκε</string>
+    <string name="place_marker_number">Δείκτης <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Ο δείκτης <xliff:g id="old_number" example="2">%1$d</xliff:g> είναι τώρα ο δείκτης <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Ο δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> μετακινήθηκε εδώ από: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Ο δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> μετακινήθηκε εδώ</string>
+    <string name="place_marker_not_found">Ο δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> δεν βρέθηκε</string>
+    <string name="place_marker_none_numbered">Δεν υπάρχει δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> σε αυτήν την οθόνη</string>
+    <string name="place_markers_none">Δεν υπάρχουν δείκτες σε αυτήν την οθόνη</string>
+    <string name="place_markers_not_found">Δεν βρέθηκαν δείκτες σε αυτήν την οθόνη</string>
+    <string name="place_marker_screen_unknown">Άγνωστη οθόνη</string>
+    <string name="place_marker_deleted">Ο δείκτης <xliff:g id="number" example="3">%1$d</xliff:g> διαγράφηκε</string>
+    <string name="place_marker_none_here">Κανένας δείκτης εδώ</string>
+    <string name="place_markers_locked">Ξεκλειδώστε τη συσκευή για να χρησιμοποιήσετε δείκτες</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> δείκτης διαγράφηκε</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> δείκτες διαγράφηκαν</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Διαχείριση δεικτών θέσης</string>
+    <string name="place_markers_this_screen">Αυτή η οθόνη</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> δείκτης</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> δείκτες</item>
+    </plurals>
+    <string name="place_markers_page">Σελίδα</string>
+    <string name="place_marker_no_text">Χωρίς κείμενο</string>
+    <string name="place_markers_delete_all">Διαγραφή όλων των δεικτών</string>
+    <string name="place_markers_delete_all_title">Διαγραφή όλων των δεικτών σε κάθε οθόνη;</string>
+    <string name="place_markers_delete">Διαγραφή</string>
+    <string name="place_markers_empty">Κανένας δείκτης</string>
+    <string name="shortcut_return_from_marker">Επιστροφή από δείκτη</string>
+    <string name="place_marker_no_return_position">Καμία θέση επιστροφής σε αυτήν την οθόνη</string>
+    <string name="place_marker_return_position_not_found">Η θέση επιστροφής δεν βρέθηκε</string>
 </resources>

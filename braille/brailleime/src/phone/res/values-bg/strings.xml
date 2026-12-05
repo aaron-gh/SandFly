@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Актуализиране на позициите на точките по време на въвеждане</string>
     <string name="title_pref_return_to_previous_keyboard">Връщане към предишната клавиатура</string>
     <string name="title_pref_keep_open_after_sending">Оставяне на клавиатурата отворена след изпращане</string>
+    <string name="title_pref_one_dot_at_a_time">Съставяне на клетки точка по точка</string>
+    <string name="one_handed_gestures_title">Жестове с една ръка</string>
+    <string name="title_pref_orientation_lock_screen_away">Заключване на ориентацията в режим на обърнат екран</string>
+    <string name="title_pref_orientation_lock_tabletop">Заключване на ориентацията в настолен режим</string>
+    <string name="orientation_lock_unlocked">Отключено</string>
+    <string name="orientation_lock_rotation">Завъртане на екрана %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Обявяване на предложенията за автоматично попълване</string>
+    <string name="no_field_suggestions_announcement">Няма предложения за автоматично попълване</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d предложение за автоматично попълване</item>
+        <item quantity="other">%d предложения за автоматично попълване</item>
+    </plurals>
 </resources>

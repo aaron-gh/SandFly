@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">İndoneziya</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Diktə edin</string>
+    <string name="slate_and_stylus">Lövhə və qələm rejimi</string>
+    <string name="slate_and_stylus_detail">Cihazı dik və üzü sizə tərəf tutun, 4 5 6 nöqtələri solda, 1 2 3 sağda (lövhə və qələm rejimi)</string>
+    <string name="reverse_slate_and_stylus">Tərs lövhə və qələm rejimi</string>
+    <string name="reverse_slate_and_stylus_detail">Cihazı dik və üzü sizə tərəf tutun, 1 2 3 nöqtələri solda, 4 5 6 sağda (tərs lövhə və qələm rejimi)</string>
+    <string name="braille_cell_no_dots">Nöqtə yoxdur</string>
+    <string name="bk_gesture_previous_field_suggestion">Əvvəlki avtomatik tamamlama təklifi</string>
+    <string name="bk_gesture_next_field_suggestion">Növbəti avtomatik tamamlama təklifi</string>
+    <string name="bk_gesture_choose_field_suggestion">Avtomatik tamamlama təklifini seçin</string>
 </resources>

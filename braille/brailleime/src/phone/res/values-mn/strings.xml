@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Бичих үед цэгийн байрлалыг шинэчлэх</string>
     <string name="title_pref_return_to_previous_keyboard">Өмнөх гар руу буцах</string>
     <string name="title_pref_keep_open_after_sending">Илгээсний дараа гарыг нээлттэй байлгах</string>
+    <string name="title_pref_one_dot_at_a_time">Нүдийг нэг нэг цэгээр бүтээх</string>
+    <string name="one_handed_gestures_title">Нэг гарын зангаа</string>
+    <string name="title_pref_orientation_lock_screen_away">Дэлгэц гадагш харсан горимын чиглэлийн түгжээ</string>
+    <string name="title_pref_orientation_lock_tabletop">Ширээний горимын чиглэлийн түгжээ</string>
+    <string name="orientation_lock_unlocked">Түгжээгүй</string>
+    <string name="orientation_lock_rotation">Дэлгэцийн эргэлт %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Автоматаар бөглөх саналыг зарлах</string>
+    <string name="no_field_suggestions_announcement">Автоматаар бөглөх санал байхгүй</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d автоматаар бөглөх санал</item>
+        <item quantity="other">%d автоматаар бөглөх санал</item>
+    </plurals>
 </resources>

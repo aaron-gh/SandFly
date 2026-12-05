@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">ጽሑፉ ተቀይሯል። አልተተካም።</string>
   <string name="translation_field_too_long">ጽሑፉ ለመተርጎም በጣም ረጅም ነው። እስከ <xliff:g id="count" example="5,000">%1$s</xliff:g> ቁምፊዎችን ይምረጡ።</string>
   <string name="title_pref_dictation_languages">በቃል ለማስጻፍ ቋንቋዎች</string>
+    <string name="title_list_reading">በዝርዝሮች ውስጥ አዲስ ንጥሎችን አንብብ</string>
+    <string name="list_reading_action_on">በዚህ ዝርዝር ውስጥ አዲስ ንጥሎችን አንብብ</string>
+    <string name="list_reading_action_off">በዚህ ዝርዝር ውስጥ አዲስ ንጥሎችን ማንበብ አቁም</string>
+    <string name="list_reading_turned_on">በዚህ ዝርዝር ውስጥ አዲስ ንጥሎች እየተነበቡ ነው</string>
+    <string name="list_reading_turned_off">በዚህ ዝርዝር ውስጥ አዲስ ንጥሎችን ማንበብ ቆሟል</string>
+    <string name="list_reading_empty">ምንም ዝርዝሮች የሉም</string>
+    <string name="list_reading_remove">አስወግድ</string>
+    <string name="list_reading_remove_all">ሁሉንም ዝርዝሮች አስወግድ</string>
+    <string name="list_reading_removed">ዝርዝሩ ተወግዷል</string>
+    <string name="label_dialog_text_position">ለዚህ አባል እንደ መሰየሚያ የሚያገለግለውን ጽሑፍ ያስገቡ\nውስጣዊ የview ስም የለም። አቀማመጥ፦ <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">የAndroid ተደራሽነት ቅንብሮች</string>
+    <string name="title_pref_handwriting_gestures">የእጅ ጽሑፍ ቁልፍ ሰሌዳ የእጅ ምልክቶች</string>
+    <string name="handwriting_action_none">ምንም እርምጃ የለም</string>
+    <string name="handwriting_action_space">ክፍተት ተይብ</string>
+    <string name="handwriting_action_delete">ከጠቋሚው በፊት ያለውን ቁምፊ ሰርዝ</string>
+    <string name="handwriting_action_new_line">አዲስ መስመር ወይም የመስኩ እርምጃ</string>
+    <string name="handwriting_action_next_reading">የመጨረሻው ጽሑፍ ቀጣይ የማወቂያ አማራጭ</string>
+    <string name="handwriting_action_read_before_cursor">ከጠቋሚው በፊት ያለውን ጽሑፍ አንብብ</string>
+    <string name="handwriting_action_read_all">ሁሉንም ጽሑፍ አንብብ</string>
+    <string name="handwriting_action_next_character">ወደ ቀጣዩ ቁምፊ ሂድ</string>
+    <string name="handwriting_action_previous_character">ወደ ቀዳሚው ቁምፊ ሂድ</string>
+    <string name="handwriting_action_next_word">ወደ ቀጣዩ ቃል ሂድ</string>
+    <string name="handwriting_action_previous_word">ወደ ቀዳሚው ቃል ሂድ</string>
+    <string name="handwriting_action_next_sentence">ወደ ቀጣዩ ዓረፍተ ነገር ሂድ</string>
+    <string name="handwriting_action_previous_sentence">ወደ ቀዳሚው ዓረፍተ ነገር ሂድ</string>
+    <string name="handwriting_action_next_paragraph">ወደ ቀጣዩ አንቀጽ ሂድ</string>
+    <string name="handwriting_action_previous_paragraph">ወደ ቀዳሚው አንቀጽ ሂድ</string>
+    <string name="handwriting_action_start_of_text">ወደ ጽሑፉ መጀመሪያ ሂድ</string>
+    <string name="handwriting_action_end_of_text">ወደ ጽሑፉ መጨረሻ ሂድ</string>
+    <string name="handwriting_action_selection_mode">የመምረጫ ሁነታን አብራ ወይም አጥፋ</string>
+    <string name="handwriting_action_select_all">ሁሉንም ምረጥ</string>
+    <string name="handwriting_action_cut">ቁረጥ</string>
+    <string name="handwriting_action_copy">ቅዳ</string>
+    <string name="handwriting_action_paste">ለጥፍ</string>
+    <string name="handwriting_action_delete_all">ሁሉንም ምረጥ እና ሰርዝ</string>
+    <string name="handwriting_action_tutorial">መማሪያውን ክፈት</string>
+    <string name="handwriting_action_hide">ቁልፍ ሰሌዳውን ደብቅ</string>
+    <string name="handwriting_action_next_keyboard">ቀጣይ ቁልፍ ሰሌዳ</string>
+    <string name="handwriting_action_previous_keyboard">ቀዳሚ ቁልፍ ሰሌዳ</string>
+    <string name="command_perform_gesture_timeout">በ<xliff:g id="seconds" example="10">%1$d</xliff:g> ሰከንዶች ውስጥ ምንም የእጅ ምልክት የለም</string>
+    <string name="script_builder_recording_started">በመቅዳት ላይ። ንጥሉን ይጫኑ፣ ከዚያ ከእሱ በኋላ ያለውን እያንዳንዱን ንጥል፣ ለምሳሌ የምናሌ ግቤቶችን ይጫኑ፣ ከዚያ «እርምጃ በመቅዳት ላይ» የሚለውን ማሳወቂያ ይክፈቱ።</string>
+    <string name="script_builder_recording_unnamed">መታወቂያ (ID) ወይም መሰየሚያ በሌላቸው ንጥሎች ላይ የተደረጉ ጫናዎች አልተቀዱም።</string>
+    <string name="hide_screen_turned_off_after_stop">ማያ ገጽ መደበቅ ጠፍቷል። SandFly ማያ ገጹ ከተደበቀ በኋላ ወዲያውኑ ጠፍቶ ነበር።</string>
+    <string name="title_pref_window_names_on_app_change">የመስኮት ስሞች መተግበሪያው ሲቀየር ብቻ</string>
+    <string name="directory_rights_message">የማሰራጨት መብት ያለዎትን ይዘት ብቻ ይስቀሉ፦ እርስዎ የሠሩትን ወይም ለማጋራት ፈቃድ ያለዎትን ይዘት። ይህ በሰቀላው ውስጥ ያለውን ሁሉ፣ ለምሳሌ ኮድ እና ድምፆችን ይመለከታል።</string>
+    <string name="directory_rights_agree">ተስማማ እና ስቀል</string>
+    <string name="directory_version_removed">ስሪት <xliff:g id="version" example="1.2">%1$s</xliff:g> በSandFly ተወግዷል፦ <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">የብሬይል ግቤት</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">የብሬይል ቁልፍ ጫናዎች</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">የብሬይል ቁልፎች</string>
+    <string name="braille_input_on">የብሬይል ግቤት በርቷል</string>
+    <string name="braille_input_off">የብሬይል ግቤት ጠፍቷል</string>
+    <string name="braille_input_no_dots">ምንም ነጥቦች የሉም</string>
+    <string name="shortcut_toggle_braille_input">የብሬይል ግቤትን አብራ ወይም አጥፋ</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">የUEB አህጽሮቶች</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">ምህጻረ ቃላት</string>
+    <string name="abbreviation_add">ምህጻረ ቃል አክል</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>፦ <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">ምህጻረ ቃል</string>
+    <string name="abbreviation_text">ጽሑፍ</string>
+    <string name="abbreviation_enter_abbreviation">ከ1 እስከ 32 ፊደሎች ያስገቡ</string>
+    <string name="abbreviation_enter_text">በአንድ መስመር ላይ ከ1 እስከ 500 ቁምፊዎች ያስገቡ</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>፣ ማስፋፊያው ተቀልብሷል</string>
+    <string name="title_pref_category_spelling">የፊደል አጻጻፍ</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">የፊደል አራሚ</string>
+    <string name="value_spell_checker_android">የAndroid ፊደል አራሚ</string>
+    <string name="value_spell_checker_dictionary">የወረደ መዝገበ ቃላት</string>
+    <string name="value_spell_checker_off">ጠፍቷል</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">የፊደል አራሚ ቋንቋ</string>
+    <string name="value_spell_language_word_list">የቃል ዝርዝር ቋንቋ</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">መዝገበ ቃላት አውርድ</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">መዝገበ ቃላት በማውረድ ላይ</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">መዝገበ ቃላት ሰርዝ</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>፣ <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">መዝገበ ቃላቱ ወርዷል</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">መዝገበ ቃላቱን ማውረድ አልተሳካም</string>
+    <string name="sandfly_keyboard_dictionary_deleted">መዝገበ ቃላቱ ተሰርዟል</string>
+    <string name="directory_reviews">ግምገማዎች</string>
+    <string name="directory_reviews_of">የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎች</string>
+    <string name="directory_review">ግምገማ</string>
+    <string name="directory_review_of">የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ</string>
+    <string name="directory_no_reviews">ምንም ግምገማዎች የሉም</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>፣ <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">የተስተካከለው <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">በSandFly ተወግዷል፦ <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">ምክንያት፦ <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">የእርስዎ ግምገማ</string>
+    <string name="directory_review_write">ግምገማ ጻፍ</string>
+    <string name="directory_review_write_title">ግምገማ፦ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማን አርትዕ</string>
+    <string name="directory_review_rating">ደረጃ</string>
+    <string name="directory_review_text">የግምገማ ጽሑፍ</string>
+    <string name="directory_review_report_title">የ<xliff:g id="name" example="Alex">%1$s</xliff:g> ግምገማን ሪፖርት አድርግ</string>
+    <string name="directory_response_report_title">የ<xliff:g id="name" example="Alex">%1$s</xliff:g> ምላሽን ሪፖርት አድርግ</string>
+    <string name="directory_review_delete_message">ግምገማዎ እና የቀድሞ ስሪቶቹ ይሰረዙ?</string>
+    <string name="directory_response_delete_message">ምላሽዎ እና የቀድሞ ስሪቶቹ ይሰረዙ?</string>
+    <string name="directory_response_from">ምላሽ ከ<xliff:g id="name" example="Alex">%1$s</xliff:g>፦ <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">ምላሽ</string>
+    <string name="directory_response_by">ምላሽ ከ<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">ምላሽ ስጥ</string>
+    <string name="directory_review_revisions">የግምገማ ክለሳዎች</string>
+    <string name="directory_response_revisions">የምላሽ ክለሳዎች</string>
+    <string name="directory_review_edited_by_sandfly">በSandFly የተስተካከለ</string>
+    <string name="directory_review_edit">ግምገማ አርትዕ</string>
+    <string name="directory_review_delete">ግምገማ ሰርዝ</string>
+    <string name="directory_response_edit">ምላሽ አርትዕ</string>
+    <string name="directory_response_delete">ምላሽ ሰርዝ</string>
+    <string name="directory_response_title">ምላሽ ለ<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">የግምገማ ማሳወቂያዎች</string>
+    <string name="directory_no_notifications">ምንም ማሳወቂያዎች የሉም</string>
+    <string name="directory_notification_unread">ያልተነበበ</string>
+    <string name="directory_notification_review_new">አዲስ የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ</string>
+    <string name="directory_notification_review_edited">የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ ተስተካክሏል</string>
+    <string name="directory_notification_review_deleted">SandFly የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎን ሰርዟል</string>
+    <string name="directory_notification_review_restored">SandFly የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎን መልሷል</string>
+    <string name="directory_notification_review_support_edited">SandFly የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎን አስተካክሏል</string>
+    <string name="directory_notification_review_revision_deleted">SandFly የ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎን የቀድሞ ስሪት ሰርዟል</string>
+    <string name="directory_notification_response_new">ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎ ምላሽ</string>
+    <string name="directory_notification_response_edited">ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማዎ የተሰጠው ምላሽ ተስተካክሏል</string>
+    <string name="directory_notification_response_deleted">SandFly ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ የሰጡትን ምላሽ ሰርዟል</string>
+    <string name="directory_notification_response_restored">SandFly ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ የሰጡትን ምላሽ መልሷል</string>
+    <string name="directory_notification_response_support_edited">SandFly ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ የሰጡትን ምላሽ አስተካክሏል</string>
+    <string name="directory_notification_response_revision_deleted">SandFly ለ<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ግምገማ የሰጡትን ምላሽ የቀድሞ ስሪት ሰርዟል</string>
+    <string name="directory_review_error_own">የራስዎን ሰቀላዎች መገምገም አይቻልም።</string>
+    <string name="directory_review_error_owner">ምላሽ መስጠት የሚችለው ሰቃዩ ብቻ ነው።</string>
+    <string name="directory_review_error_removed">SandFly ይህን አስወግዷል። ሊቀየር አይችልም።</string>
+    <string name="directory_review_error_text">ቢበዛ 2000 ቁምፊዎች።</string>
+    <string name="directory_review_error_revisions">በጣም ብዙ ጊዜ ተስተካክሏል።</string>
+    <string name="directory_review_error_not_found">አልተገኘም። ተሰርዞ ሊሆን ይችላል።</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ኮከብ</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> ኮከቦች</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">ደረጃ <xliff:g id="rating" example="4.5">%1$s</xliff:g> ከ5፣ <xliff:g id="count" example="1">%2$d</xliff:g> ግምገማ</item>
+        <item quantity="other">ደረጃ <xliff:g id="rating" example="4.5">%1$s</xliff:g> ከ5፣ <xliff:g id="count" example="12">%2$d</xliff:g> ግምገማዎች</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> አዲስ የግምገማ ማሳወቂያ</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> አዲስ የግምገማ ማሳወቂያዎች</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ሩሲያኛ)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM፣ የወረደ ሞዴል ያስፈልገዋል</string>
+    <string name="title_pref_gigaam_models">GigaAM ሞዴሎች (ሩሲያኛ)</string>
+    <string name="title_pref_one_finger_tap_time">ረጅሙ የአንድ ጣት መታ ማድረግ</string>
+    <string name="title_pref_volume_keys_during_calls">በጥሪዎች ጊዜ የድምፅ ቁልፍ ትዕዛዞች</string>
+    <string name="shortcut_toggle_keep_screen_on">ማያ ገጽን እንደበራ አቆይ ወይም የማያ ገጽ ጊዜ ማብቂያን ፍቀድ</string>
+    <string name="keep_screen_on_now_on">ማያ ገጽ እንደበራ ይቆያል</string>
+    <string name="keep_screen_on_now_off">የማያ ገጽ ጊዜ ማብቂያ ተፈቅዷል</string>
+    <string name="title_pref_ai_descriptions_service">ለመግለጫዎች የAI አገልግሎት</string>
+    <string name="title_pref_ai_translation_service">ለትርጉም የAI አገልግሎት</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>፣ <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">በ<xliff:g id="service" example="Claude">%1$s</xliff:g> ቅንብሮች ውስጥ ያለው ሞዴል</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android ጣቱ ከመነሳቱ በፊት ንክኪውን ሰርዞታል፤ እንደ መዳፍ ለሚቆጥረው ንክኪ እንዲህ ያደርጋል።</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">በመታ ማድረግ ላይ ጣቱ በጣም ረጅም ጊዜ ይቆያል። ረዘም ያለ <xliff:g id="setting">%1$s</xliff:g> ረዘም ያሉ መታ ማድረጎችን ይፈቅዳል።</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android ትልቅ ወይም ያልተስተካከለ የመገናኛ ቦታ ያላቸውን ንክኪዎች ይሰርዛል። በትንሽ የመገናኛ ቦታ ይንኩ።</string>
+    <string name="item_detail_description">መግለጫ</string>
+    <string name="shortcut_toggle_explore_by_touch">በመንካት ማሰስን አብራ ወይም አጥፋ</string>
+    <string name="explore_by_touch_now_on">በመንካት ማሰስ በርቷል</string>
+    <string name="explore_by_touch_now_off">በመንካት ማሰስ ጠፍቷል። ለማብራት ይህን ትዕዛዝ በቁልፍ ያሂዱ ወይም SandFlyን አጥፍተው ያብሩ።</string>
+    <string name="live_recognition_torch">የእጅ ባትሪ</string>
+    <string name="shortcut_list_gestures">የእጅ ምልክቶችን ዘርዝር</string>
+    <string name="shortcut_list_app_gestures">በዚህ መተግበሪያ ውስጥ ያሉ የእጅ ምልክቶችን ዘርዝር</string>
+    <string name="list_gestures_profile_title">የእጅ ምልክቶች፦ <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">ምንም የእጅ ምልክቶች የሉም</string>
+    <string name="list_app_gestures_none">በዚህ መተግበሪያ ውስጥ ምንም የእጅ ምልክቶች የሉም</string>
+    <string name="directory_kind_macro">ማክሮ</string>
+    <string name="directory_kind_gesture_profile">የእጅ ምልክት መገለጫ</string>
+    <string name="directory_kind_keymap">የቁልፍ ካርታ</string>
+    <string name="directory_kind_app">በመተግበሪያ ውስጥ ያሉ የእጅ ምልክቶች እና የቁልፍ ሰሌዳ አቋራጮች</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>ን ስቀል</string>
+    <string name="directory_description">መግለጫ</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> ተሰቅሏል፣ ስሪት <xliff:g id="version" example="2">%2$s</xliff:g>።</string>
+    <string name="directory_error_unchanged">በማውጫው ውስጥ ካለው ስሪት ጋር ተመሳሳይ ነው።</string>
+    <string name="directory_replaces">በዚህ ስልክ ላይ የሚተካው፦ <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">ተካ</string>
+    <string name="directory_updates_category">ዝማኔዎች</string>
+    <string name="directory_version">ስሪት <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">ስሪት <xliff:g id="version" example="2">%1$s</xliff:g>፣ ተጭኗል</string>
+    <string name="directory_update_available">ስሪት <xliff:g id="version" example="3">%1$s</xliff:g> ይገኛል፣ ስሪት <xliff:g id="installed" example="2">%2$s</xliff:g> ተጭኗል</string>
+    <string name="account_error_banned">ይህ የSandFly መለያ ታግዷል።</string>
+    <string name="account_title">የSandFly መለያ</string>
+    <string name="account_not_signed_in">አልገቡም</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>፣ <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">ወደ SandFly መለያ ይግቡ</string>
+    <string name="account_sign_in_message">በገቡ ቁጥር ወደዚህ አድራሻ ኮድ ይላካል። አድራሻው ለሌሎች አይታይም።</string>
+    <string name="account_email">የኢሜይል አድራሻ</string>
+    <string name="account_code">ኮድ</string>
+    <string name="account_code_message">ወደ <xliff:g id="email" example="name@example.com">%1$s</xliff:g> የተላከውን ኮድ ያስገቡ።</string>
+    <string name="account_name">በሰቀላዎች ላይ የሚታይ ስም</string>
+    <string name="account_name_message">ከ2 እስከ 40 ቁምፊዎች።</string>
+    <string name="account_sign_out">ውጣ</string>
+    <string name="account_failed">አልተሳካም፦ <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">በጣም ብዙ ጥያቄዎች። ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="account_error_email">ልክ ያልሆነ የኢሜይል አድራሻ።</string>
+    <string name="account_error_code">የተሳሳተ ወይም ጊዜው ያለፈበት ኮድ።</string>
+    <string name="account_error_name">ስሙ ከ2 እስከ 40 ቁምፊዎች መሆን አለበት።</string>
+    <string name="account_error_unavailable">የመግቢያ ኢሜይሎች አሁን ሊላኩ አይችሉም። ቆይተው እንደገና ይሞክሩ።</string>
+    <string name="account_error_token">ወጥተዋል። እንደገና ይግቡ።</string>
+    <string name="sandfly_directory">የSandFly ማውጫ</string>
+    <string name="script_from_directory">ከSandFly ማውጫ።</string>
+    <string name="directory_upload">ወደ SandFly ማውጫ ስቀል</string>
+    <string name="directory_uploading">በመስቀል ላይ</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> ተሰቅሏል።</string>
+    <string name="directory_uploaded_script">የተጫኑ ቅጂዎች ወደዚህ ስሪት በራስ-ሰር የሚዘመኑት SandFly ከፈረመው በኋላ ብቻ ነው።</string>
+    <string name="directory_theme_needs_version">ወደ SandFly ማውጫ የሚሰቀሉ ስሪት ያስፈልጋቸዋል።</string>
+    <string name="sound_theme_version">ስሪት</string>
+    <string name="sound_theme_set_version">ስሪት አቀናብር</string>
+    <string name="sound_theme_version_value">ስሪት <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">ይህ መለያ ወደ SandFly ማውጫ መስቀል አይችልም።</string>
+    <string name="directory_error_taken">ሌላ መለያ በዚህ መታወቂያ (ID) ስክሪፕት ወይም በዚህ ስም ገጽታ ሰቅሏል።</string>
+    <string name="directory_error_removed">SandFly ይህን ንጥል ከማውጫው አስወግዷል።</string>
+    <string name="directory_error_version">ስሪቱ ከ<xliff:g id="version" example="1.2">%1$s</xliff:g> ከፍ ያለ መሆን አለበት።</string>
+    <string name="directory_error_duplicate">በማውጫው ውስጥ ካለው <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ጋር ተመሳሳይ ነው።</string>
+    <string name="directory_error_large">ፋይሉ በጣም ትልቅ ነው።</string>
+    <string name="directory_error_invalid">መስቀል አይቻልም፦ <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">ፍለጋ</string>
+    <string name="directory_empty">እስካሁን ምንም አልተሰቀለም</string>
+    <string name="directory_none_found">ምንም አልተገኘም</string>
+    <string name="directory_more">ተጨማሪ አሳይ</string>
+    <string name="directory_uploads_category">ሰቀላዎች</string>
+    <string name="directory_your_uploads">የእርስዎ ሰቀላዎች</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">የሰቀለው፦ <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">ጫን</string>
+    <string name="directory_report">ሪፖርት አድርግ</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>ን ሪፖርት አድርግ</string>
+    <string name="directory_report_message">ወደ SandFly ገንቢ ይላካል።</string>
+    <string name="directory_report_reason">ምክንያት</string>
+    <string name="directory_reported">ሪፖርት ተልኳል</string>
+    <string name="directory_no_uploads">ምንም ሰቀላዎች የሉም</string>
+    <string name="directory_kind_script">ስክሪፕት</string>
+    <string name="directory_kind_theme">የድምፅ ገጽታ</string>
+    <string name="directory_removed_by_sandfly">በSandFly ተወግዷል</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ውርድ</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ውርዶች</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ይሰረዝ?</string>
+    <string name="directory_delete_message">ከSandFly ማውጫ ይወገዳል። የተጫኑ ቅጂዎች ይቀራሉ።</string>
+    <string name="directory_delete">ሰርዝ</string>
+    <string name="sound_themes_updates_category">ዝማኔዎች</string>
+    <string name="sound_themes_auto_update">የድምፅ ገጽታዎችን በራስ-ሰር አዘምን</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> የድምፅ ገጽታ ተዘምኗል፦ <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> የድምፅ ገጽታዎች ተዘምነዋል፦ <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">ሁሉም የድምፅ ገጽታዎች የተዘመኑ ናቸው</string>
+    <string name="title_pref_resume_volume_key">ለመቀጠል የድምፅ ቁልፍ መጫን</string>
+    <string name="value_resume_volume_key_none">ምንም</string>
+    <string name="message_resume_keyguard_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ፣ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ይጫኑ፣ ወይም የማያ ገጽ ቁልፉ እንዲታይ ስልኩን ቆልፈው ያንቁት።</string>
+    <string name="message_resume_screen_on_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ፣ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ይጫኑ፣ ወይም ማያ ገጹን አጥፍተው እንደገና ያብሩ።</string>
+    <string name="message_resume_manual_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ ወይም <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ይጫኑ።</string>
+    <string name="message_resume_keyguard_no_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ፣ ወይም የማያ ገጽ ቁልፉ እንዲታይ ስልኩን ቆልፈው ያንቁት።</string>
+    <string name="message_resume_screen_on_no_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ፣ ወይም ማያ ገጹን አጥፍተው እንደገና ያብሩ።</string>
+    <string name="message_resume_manual_no_key">ለመቀጠል «SandFly ለአፍታ ቆሟል» የሚለውን ማሳወቂያ መታ ያድርጉ።</string>
+    <string name="resume_press_volume_down_triple">የድምፅ መቀነሻውን 3 ጊዜ በፍጥነት</string>
+    <string name="resume_press_volume_down_double">የድምፅ መቀነሻውን 2 ጊዜ በፍጥነት</string>
+    <string name="resume_press_volume_down_long">የድምፅ መቀነሻውን ረዘም አድርገው</string>
+    <string name="resume_press_volume_up_triple">የድምፅ መጨመሪያውን 3 ጊዜ በፍጥነት</string>
+    <string name="resume_press_volume_up_double">የድምፅ መጨመሪያውን 2 ጊዜ በፍጥነት</string>
+    <string name="resume_press_volume_up_long">የድምፅ መጨመሪያውን ረዘም አድርገው</string>
+    <string name="picture_description_take">ፎቶ አንሳ</string>
+    <string name="title_pref_picture_framing_guidance">የፍሬም መመሪያ</string>
+    <string name="title_pref_picture_framing_torch">ሲጨልም የእጅ ባትሪውን አብራ</string>
+    <string name="picture_framing_point">ካሜራውን ወደ ጽሑፉ ያዙሩ</string>
+    <string name="picture_framing_move_left">ወደ ግራ ያንቀሳቅሱ</string>
+    <string name="picture_framing_move_right">ወደ ቀኝ ያንቀሳቅሱ</string>
+    <string name="picture_framing_move_up">ወደ ላይ ያንቀሳቅሱ</string>
+    <string name="picture_framing_move_down">ወደ ታች ያንቀሳቅሱ</string>
+    <string name="picture_framing_move_closer">ያቅርቡ</string>
+    <string name="picture_framing_move_farther">ያርቁ</string>
+    <string name="picture_framing_hold_still">ሳያንቀሳቅሱ ይያዙ</string>
+    <string name="picture_framing_no_text">ምንም ጽሑፍ አልተገኘም</string>
+    <string name="title_pref_caller_voice">የደዋይ ድምፅ</string>
+    <string name="title_pref_caller_stream">የደዋይ ድምፅ መጠን</string>
+    <string name="caller_stream_speech">ከንግግር ድምፅ መጠን ጋር ተመሳሳይ</string>
+    <string name="title_pref_command_feedback_queue">የትዕዛዝ ግብረመልስን ወረፋ አስይዝ</string>
+    <string name="title_place_markers">የቦታ ማርከሮች</string>
+    <string name="summary_selector_place_markers">በማያ ገጹ ላይ ወደ ቀጣዩ ወይም ቀዳሚው ማርከር ሂድ</string>
+    <string name="shortcut_go_to_place_marker">ወደ ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> ሂድ</string>
+    <string name="shortcut_set_place_marker_number">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g>ን አቀናብር</string>
+    <string name="shortcut_next_place_marker">ቀጣይ ማርከር</string>
+    <string name="shortcut_previous_place_marker">ቀዳሚ ማርከር</string>
+    <string name="shortcut_set_place_marker">ማርከር አቀናብር</string>
+    <string name="shortcut_delete_place_marker">ማርከር ሰርዝ</string>
+    <string name="shortcut_delete_screen_place_markers">በዚህ ማያ ገጽ ላይ ያሉ ሁሉንም ማርከሮች ሰርዝ</string>
+    <string name="place_marker_set">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> ተቀናብሯል</string>
+    <string name="place_marker_number">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">ማርከር <xliff:g id="old_number" example="2">%1$d</xliff:g> አሁን ማርከር <xliff:g id="new_number" example="5">%2$d</xliff:g> ነው</string>
+    <string name="place_marker_moved_here_from">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> ከ<xliff:g id="item" example="Inbox">%2$s</xliff:g> ወደዚህ ተንቀሳቅሷል</string>
+    <string name="place_marker_moved_here">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> ወደዚህ ተንቀሳቅሷል</string>
+    <string name="place_marker_not_found">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> አልተገኘም</string>
+    <string name="place_marker_none_numbered">በዚህ ማያ ገጽ ላይ ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> የለም</string>
+    <string name="place_markers_none">በዚህ ማያ ገጽ ላይ ምንም ማርከሮች የሉም</string>
+    <string name="place_markers_not_found">በዚህ ማያ ገጽ ላይ ምንም ማርከሮች አልተገኙም</string>
+    <string name="place_marker_screen_unknown">ያልታወቀ ማያ ገጽ</string>
+    <string name="place_marker_deleted">ማርከር <xliff:g id="number" example="3">%1$d</xliff:g> ተሰርዟል</string>
+    <string name="place_marker_none_here">እዚህ ምንም ማርከር የለም</string>
+    <string name="place_markers_locked">ማርከሮችን ለመጠቀም መሣሪያውን ይክፈቱ</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ማርከር ተሰርዟል</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ማርከሮች ተሰርዘዋል</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">የቦታ ማርከሮችን አስተዳድር</string>
+    <string name="place_markers_this_screen">ይህ ማያ ገጽ</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>፣ <xliff:g id="count" example="1">%2$d</xliff:g> ማርከር</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>፣ <xliff:g id="count" example="3">%2$d</xliff:g> ማርከሮች</item>
+    </plurals>
+    <string name="place_markers_page">ገጽ</string>
+    <string name="place_marker_no_text">ምንም ጽሑፍ የለም</string>
+    <string name="place_markers_delete_all">ሁሉንም ማርከሮች ሰርዝ</string>
+    <string name="place_markers_delete_all_title">በሁሉም ማያ ገጾች ላይ ያሉ ሁሉም ማርከሮች ይሰረዙ?</string>
+    <string name="place_markers_delete">ሰርዝ</string>
+    <string name="place_markers_empty">ምንም ማርከሮች የሉም</string>
+    <string name="shortcut_return_from_marker">ከማርከር ተመለስ</string>
+    <string name="place_marker_no_return_position">በዚህ ማያ ገጽ ላይ የሚመለሱበት ቦታ የለም</string>
+    <string name="place_marker_return_position_not_found">የሚመለሱበት ቦታ አልተገኘም</string>
 </resources>

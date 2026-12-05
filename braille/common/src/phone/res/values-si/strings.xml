@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ඉන්දුනීසියානු</string>
     <string name="code_user_facing_name_afrikaans">ඇෆ්‍රිකාන්ස්</string>
     <string name="bk_gesture_dictate">කියමින් ලියවන්න</string>
+    <string name="slate_and_stylus">ස්ලේට් සහ ස්ටයිලස් ප්‍රකාරය</string>
+    <string name="slate_and_stylus_detail">උපාංගය ඔබ දෙසට මුහුණලා කෙළින් අල්ලා ගන්න, තිත් 4 5 6 වමේ සහ 1 2 3 දකුණේ (ස්ලේට් සහ ස්ටයිලස් ප්‍රකාරය)</string>
+    <string name="reverse_slate_and_stylus">ප්‍රතිලෝම ස්ලේට් සහ ස්ටයිලස් ප්‍රකාරය</string>
+    <string name="reverse_slate_and_stylus_detail">උපාංගය ඔබ දෙසට මුහුණලා කෙළින් අල්ලා ගන්න, තිත් 1 2 3 වමේ සහ 4 5 6 දකුණේ (ප්‍රතිලෝම ස්ලේට් සහ ස්ටයිලස් ප්‍රකාරය)</string>
+    <string name="braille_cell_no_dots">තිත් නැත</string>
+    <string name="bk_gesture_previous_field_suggestion">පෙර ස්වයං සම්පූර්ණ යෝජනාව</string>
+    <string name="bk_gesture_next_field_suggestion">ඊළඟ ස්වයං සම්පූර්ණ යෝජනාව</string>
+    <string name="bk_gesture_choose_field_suggestion">ස්වයං සම්පූර්ණ යෝජනාව තෝරන්න</string>
 </resources>

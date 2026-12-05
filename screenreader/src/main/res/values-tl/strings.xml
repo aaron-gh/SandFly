@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Nagbago ang text. Hindi pinalitan.</string>
   <string name="translation_field_too_long">Masyadong mahaba ang text para isalin. Pumili ng hanggang <xliff:g id="count" example="5,000">%1$s</xliff:g> character.</string>
   <string name="title_pref_dictation_languages">Mga wika sa pagdidikta</string>
+    <string name="title_list_reading">Basahin ang mga bagong item sa mga listahan</string>
+    <string name="list_reading_action_on">Basahin ang mga bagong item sa listahang ito</string>
+    <string name="list_reading_action_off">Ihinto ang pagbasa ng mga bagong item sa listahang ito</string>
+    <string name="list_reading_turned_on">Binabasa ang mga bagong item sa listahang ito</string>
+    <string name="list_reading_turned_off">Inihinto ang pagbasa ng mga bagong item sa listahang ito</string>
+    <string name="list_reading_empty">Walang listahan</string>
+    <string name="list_reading_remove">Alisin</string>
+    <string name="list_reading_remove_all">Alisin ang lahat ng listahan</string>
+    <string name="list_reading_removed">Inalis ang listahan</string>
+    <string name="label_dialog_text_position">Ilagay ang text na gagamiting label para sa element na ito\nWalang internal na pangalan ng view. Posisyon: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Mga setting ng accessibility ng Android</string>
+    <string name="title_pref_handwriting_gestures">Mga galaw ng handwriting keyboard</string>
+    <string name="handwriting_action_none">Walang pagkilos</string>
+    <string name="handwriting_action_space">Mag-type ng space</string>
+    <string name="handwriting_action_delete">I-delete ang character bago ang cursor</string>
+    <string name="handwriting_action_new_line">Bagong linya o pagkilos ng field</string>
+    <string name="handwriting_action_next_reading">Susunod na pagkilala sa huling isinulat</string>
+    <string name="handwriting_action_read_before_cursor">Basahin ang text bago ang cursor</string>
+    <string name="handwriting_action_read_all">Basahin ang lahat ng text</string>
+    <string name="handwriting_action_next_character">Pumunta sa susunod na character</string>
+    <string name="handwriting_action_previous_character">Pumunta sa nakaraang character</string>
+    <string name="handwriting_action_next_word">Pumunta sa susunod na salita</string>
+    <string name="handwriting_action_previous_word">Pumunta sa nakaraang salita</string>
+    <string name="handwriting_action_next_sentence">Pumunta sa susunod na pangungusap</string>
+    <string name="handwriting_action_previous_sentence">Pumunta sa nakaraang pangungusap</string>
+    <string name="handwriting_action_next_paragraph">Pumunta sa susunod na talata</string>
+    <string name="handwriting_action_previous_paragraph">Pumunta sa nakaraang talata</string>
+    <string name="handwriting_action_start_of_text">Pumunta sa simula ng text</string>
+    <string name="handwriting_action_end_of_text">Pumunta sa dulo ng text</string>
+    <string name="handwriting_action_selection_mode">I-on o i-off ang selection mode</string>
+    <string name="handwriting_action_select_all">Piliin lahat</string>
+    <string name="handwriting_action_cut">I-cut</string>
+    <string name="handwriting_action_copy">Kopyahin</string>
+    <string name="handwriting_action_paste">I-paste</string>
+    <string name="handwriting_action_delete_all">Piliin lahat at i-delete</string>
+    <string name="handwriting_action_tutorial">Buksan ang tutorial</string>
+    <string name="handwriting_action_hide">Itago ang keyboard</string>
+    <string name="handwriting_action_next_keyboard">Susunod na keyboard</string>
+    <string name="handwriting_action_previous_keyboard">Nakaraang keyboard</string>
+    <string name="command_perform_gesture_timeout">Walang galaw sa loob ng <xliff:g id="seconds" example="10">%1$d</xliff:g> segundo</string>
+    <string name="script_builder_recording_started">Nagre-record. Pindutin ang item, pagkatapos ang bawat item pagkatapos nito, gaya ng mga entry sa menu, at pagkatapos ay buksan ang notification na Nire-record ang isang pagkilos.</string>
+    <string name="script_builder_recording_unnamed">Hindi na-record ang mga pagpindot sa mga item na walang ID o label.</string>
+    <string name="hide_screen_turned_off_after_stop">Naka-off ang Itago ang screen. Na-off ang SandFly kaagad pagkatapos maitago ang screen.</string>
+    <string name="title_pref_window_names_on_app_change">Mga pangalan ng window kapag nagbago lang ang app</string>
+    <string name="directory_rights_message">Mag-upload lang ng content na may karapatan kang ipamahagi: content na ginawa mo, o na may pahintulot kang ibahagi. Nalalapat ito sa lahat ng nasa upload, gaya ng code at mga tunog.</string>
+    <string name="directory_rights_agree">Sumang-ayon at i-upload</string>
+    <string name="directory_version_removed">Inalis ng SandFly ang bersyon <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille input</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Mga pagpindot ng braille key</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Mga braille key</string>
+    <string name="braille_input_on">Naka-on ang braille input</string>
+    <string name="braille_input_off">Naka-off ang braille input</string>
+    <string name="braille_input_no_dots">Walang tuldok</string>
+    <string name="shortcut_toggle_braille_input">I-on o i-off ang braille input</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Mga UEB contraction</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Mga abbreviation</string>
+    <string name="abbreviation_add">Magdagdag ng abbreviation</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Abbreviation</string>
+    <string name="abbreviation_text">Text</string>
+    <string name="abbreviation_enter_abbreviation">Maglagay ng 1 hanggang 32 titik</string>
+    <string name="abbreviation_enter_text">Maglagay ng 1 hanggang 500 character sa isang linya</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, na-undo ang expansion</string>
+    <string name="title_pref_category_spelling">Pagbaybay</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Spell checker</string>
+    <string name="value_spell_checker_android">Spell checker ng Android</string>
+    <string name="value_spell_checker_dictionary">Na-download na diksyunaryo</string>
+    <string name="value_spell_checker_off">Naka-off</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Wika ng spell checker</string>
+    <string name="value_spell_language_word_list">Wika ng listahan ng salita</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">I-download ang diksyunaryo</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Dina-download ang diksyunaryo</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">I-delete ang diksyunaryo</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Na-download ang diksyunaryo</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Hindi na-download ang diksyunaryo</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Na-delete ang diksyunaryo</string>
+    <string name="directory_reviews">Mga review</string>
+    <string name="directory_reviews_of">Mga review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Review</string>
+    <string name="directory_review_of">Review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Walang review</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">na-edit <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Inalis ng SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Dahilan: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Ang iyong review</string>
+    <string name="directory_review_write">Magsulat ng review</string>
+    <string name="directory_review_write_title">I-review ang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">I-edit ang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Rating</string>
+    <string name="directory_review_text">Text ng review</string>
+    <string name="directory_review_report_title">I-report ang review ni <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">I-report ang tugon ni <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">I-delete ang iyong review at ang mga naunang bersyon nito?</string>
+    <string name="directory_response_delete_message">I-delete ang iyong tugon at ang mga naunang bersyon nito?</string>
+    <string name="directory_response_from">Tugon mula kay <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Tugon</string>
+    <string name="directory_response_by">Tugon mula kay <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Tumugon</string>
+    <string name="directory_review_revisions">Mga rebisyon ng review</string>
+    <string name="directory_response_revisions">Mga rebisyon ng tugon</string>
+    <string name="directory_review_edited_by_sandfly">na-edit ng SandFly</string>
+    <string name="directory_review_edit">I-edit ang review</string>
+    <string name="directory_review_delete">I-delete ang review</string>
+    <string name="directory_response_edit">I-edit ang tugon</string>
+    <string name="directory_response_delete">I-delete ang tugon</string>
+    <string name="directory_response_title">Tugon kay <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Mga notification ng review</string>
+    <string name="directory_no_notifications">Walang notification</string>
+    <string name="directory_notification_unread">Hindi pa nababasa</string>
+    <string name="directory_notification_review_new">Bagong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Na-edit ang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">Na-delete ng SandFly ang iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">Na-restore ng SandFly ang iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">Na-edit ng SandFly ang iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">Na-delete ng SandFly ang isang naunang bersyon ng iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Tugon sa iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Na-edit ang tugon sa iyong review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">Na-delete ng SandFly ang iyong tugon sa isang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">Na-restore ng SandFly ang iyong tugon sa isang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">Na-edit ng SandFly ang iyong tugon sa isang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">Na-delete ng SandFly ang isang naunang bersyon ng iyong tugon sa isang review ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Hindi mare-review ang sarili mong mga upload.</string>
+    <string name="directory_review_error_owner">Ang nag-upload lang ang puwedeng tumugon.</string>
+    <string name="directory_review_error_removed">Inalis ito ng SandFly. Hindi ito mababago.</string>
+    <string name="directory_review_error_text">Hanggang 2000 character lang.</string>
+    <string name="directory_review_error_revisions">Masyadong maraming beses na na-edit.</string>
+    <string name="directory_review_error_not_found">Hindi nahanap. Posibleng na-delete na ito.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> star</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> na star</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">May rating na <xliff:g id="rating" example="4.5">%1$s</xliff:g> sa 5, <xliff:g id="count" example="1">%2$d</xliff:g> review</item>
+        <item quantity="other">May rating na <xliff:g id="rating" example="4.5">%1$s</xliff:g> sa 5, <xliff:g id="count" example="12">%2$d</xliff:g> na review</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> bagong notification ng review</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> na bagong notification ng review</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (Russian)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, kailangan ng na-download na model</string>
+    <string name="title_pref_gigaam_models">Mga GigaAM model (Russian)</string>
+    <string name="title_pref_one_finger_tap_time">Pinakamatagal na tap gamit ang isang daliri</string>
+    <string name="title_pref_volume_keys_during_calls">Mga command ng volume key habang may tawag</string>
+    <string name="shortcut_toggle_keep_screen_on">Panatilihing naka-on ang screen o payagan ang timeout ng screen</string>
+    <string name="keep_screen_on_now_on">Pinapanatiling naka-on ang screen</string>
+    <string name="keep_screen_on_now_off">Pinayagan ang timeout ng screen</string>
+    <string name="title_pref_ai_descriptions_service">Serbisyo ng AI para sa mga paglalarawan</string>
+    <string name="title_pref_ai_translation_service">Serbisyo ng AI para sa pagsasalin</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model sa mga setting ng <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Kinansela ng Android ang pagpindot bago ito naiangat, gaya ng ginagawa nito sa pagpindot na itinuturing nitong palad.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Masyadong matagal na nakadikit ang daliri sa isang tap. Nagbibigay-daan ang mas mahabang <xliff:g id="setting">%1$s</xliff:g> sa mas mahahabang tap.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Kinakansela ng Android ang mga pagpindot na may malaki o hindi pantay na contact area. Pumindot gamit ang mas maliit na contact area.</string>
+    <string name="item_detail_description">Paglalarawan</string>
+    <string name="shortcut_toggle_explore_by_touch">I-on o i-off ang Explore by touch</string>
+    <string name="explore_by_touch_now_on">Naka-on ang Explore by touch</string>
+    <string name="explore_by_touch_now_off">Naka-off ang Explore by touch. Para i-on ito, patakbuhin ang command na ito gamit ang isang key, o i-off at i-on ang SandFly.</string>
+    <string name="live_recognition_torch">Flashlight</string>
+    <string name="shortcut_list_gestures">Ilista ang mga galaw</string>
+    <string name="shortcut_list_app_gestures">Ilista ang mga galaw sa app na ito</string>
+    <string name="list_gestures_profile_title">Mga galaw: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Walang galaw</string>
+    <string name="list_app_gestures_none">Walang galaw sa app na ito</string>
+    <string name="directory_kind_macro">Macro</string>
+    <string name="directory_kind_gesture_profile">Profile ng galaw</string>
+    <string name="directory_kind_keymap">Keymap</string>
+    <string name="directory_kind_app">Mga galaw at keyboard shortcut sa isang app</string>
+    <string name="directory_upload_title">I-upload ang <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Paglalarawan</string>
+    <string name="directory_uploaded_item">Na-upload ang <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, bersyon <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Kapareho ng bersyon sa direktoryo.</string>
+    <string name="directory_replaces">Papalitan sa teleponong ito: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Palitan</string>
+    <string name="directory_updates_category">Mga update</string>
+    <string name="directory_version">Bersyon <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Bersyon <xliff:g id="version" example="2">%1$s</xliff:g>, naka-install</string>
+    <string name="directory_update_available">Available ang bersyon <xliff:g id="version" example="3">%1$s</xliff:g>, naka-install ang bersyon <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Naka-ban ang SandFly account na ito.</string>
+    <string name="account_title">SandFly account</string>
+    <string name="account_not_signed_in">Hindi naka-sign in</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Mag-sign in sa isang SandFly account</string>
+    <string name="account_sign_in_message">May ipinapadalang code sa address na ito sa tuwing magsa-sign in ka. Hindi ipinapakita sa iba ang address.</string>
+    <string name="account_email">Email address</string>
+    <string name="account_code">Code</string>
+    <string name="account_code_message">Ilagay ang code na ipinadala sa <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Pangalang ipinapakita sa mga upload</string>
+    <string name="account_name_message">2 hanggang 40 character.</string>
+    <string name="account_sign_out">Mag-sign out</string>
+    <string name="account_failed">Hindi nagtagumpay: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Masyadong maraming kahilingan. Subukan ulit mamaya.</string>
+    <string name="account_error_email">Hindi valid na email address.</string>
+    <string name="account_error_code">Mali o nag-expire na code.</string>
+    <string name="account_error_name">Dapat ay 2 hanggang 40 character ang pangalan.</string>
+    <string name="account_error_unavailable">Hindi maipadala ang mga sign-in email ngayon. Subukan ulit mamaya.</string>
+    <string name="account_error_token">Na-sign out. Mag-sign in ulit.</string>
+    <string name="sandfly_directory">Direktoryo ng SandFly</string>
+    <string name="script_from_directory">Mula sa direktoryo ng SandFly.</string>
+    <string name="directory_upload">I-upload sa direktoryo ng SandFly</string>
+    <string name="directory_uploading">Nag-a-upload</string>
+    <string name="directory_uploaded">Na-upload ang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Awtomatikong maa-update sa bersyong ito ang mga naka-install na kopya pagkatapos lang itong i-sign ng SandFly.</string>
+    <string name="directory_theme_needs_version">Kailangan ng bersyon ang mga upload sa direktoryo ng SandFly.</string>
+    <string name="sound_theme_version">Bersyon</string>
+    <string name="sound_theme_set_version">Itakda ang bersyon</string>
+    <string name="sound_theme_version_value">Bersyon <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Hindi makakapag-upload ang account na ito sa direktoryo ng SandFly.</string>
+    <string name="directory_error_taken">Nag-upload na ang ibang account ng script na may ganitong ID o tema na may ganitong pangalan.</string>
+    <string name="directory_error_removed">Inalis ng SandFly ang item na ito sa direktoryo.</string>
+    <string name="directory_error_version">Dapat ay mas mataas ang bersyon kaysa sa <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Kapareho ng <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> sa direktoryo.</string>
+    <string name="directory_error_large">Masyadong malaki ang file.</string>
+    <string name="directory_error_invalid">Hindi ma-upload: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Maghanap</string>
+    <string name="directory_empty">Wala pang na-upload</string>
+    <string name="directory_none_found">Walang nahanap</string>
+    <string name="directory_more">Magpakita pa</string>
+    <string name="directory_uploads_category">Mga upload</string>
+    <string name="directory_your_uploads">Ang iyong mga upload</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">In-upload ni <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">I-install</string>
+    <string name="directory_report">I-report</string>
+    <string name="directory_report_title">I-report ang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Ipapadala sa developer ng SandFly.</string>
+    <string name="directory_report_reason">Dahilan</string>
+    <string name="directory_reported">Naipadala ang report</string>
+    <string name="directory_no_uploads">Walang upload</string>
+    <string name="directory_kind_script">Script</string>
+    <string name="directory_kind_theme">Tema ng tunog</string>
+    <string name="directory_removed_by_sandfly">Inalis ng SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> download</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> na download</item>
+    </plurals>
+    <string name="directory_delete_title">I-delete ang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Aalisin ito sa direktoryo ng SandFly. Mananatili ang mga naka-install na kopya.</string>
+    <string name="directory_delete">I-delete</string>
+    <string name="sound_themes_updates_category">Mga update</string>
+    <string name="sound_themes_auto_update">Awtomatikong i-update ang mga tema ng tunog</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Na-update ang <xliff:g id="count" example="1">%1$d</xliff:g> tema ng tunog: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other">Na-update ang <xliff:g id="count" example="2">%1$d</xliff:g> na tema ng tunog: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Up to date ang lahat ng tema ng tunog</string>
+    <string name="title_pref_resume_volume_key">Pagpindot sa volume key para magpatuloy</string>
+    <string name="value_resume_volume_key_none">Wala</string>
+    <string name="message_resume_keyguard_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly, pindutin <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, o i-lock at i-wake ang telepono para lumabas ang lock screen.</string>
+    <string name="message_resume_screen_on_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly, pindutin <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, o i-off at i-on ulit ang screen.</string>
+    <string name="message_resume_manual_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly o pindutin <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly, o i-lock at i-wake ang telepono para lumabas ang lock screen.</string>
+    <string name="message_resume_screen_on_no_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly, o i-off at i-on ulit ang screen.</string>
+    <string name="message_resume_manual_no_key">Para ipagpatuloy, i-tap ang notification na Naka-pause ang SandFly.</string>
+    <string name="resume_press_volume_down_triple">ang pababang volume nang 3 beses nang mabilis</string>
+    <string name="resume_press_volume_down_double">ang pababang volume nang 2 beses nang mabilis</string>
+    <string name="resume_press_volume_down_long">nang matagal ang pababang volume</string>
+    <string name="resume_press_volume_up_triple">ang pataas na volume nang 3 beses nang mabilis</string>
+    <string name="resume_press_volume_up_double">ang pataas na volume nang 2 beses nang mabilis</string>
+    <string name="resume_press_volume_up_long">nang matagal ang pataas na volume</string>
+    <string name="picture_description_take">Kumuha ng larawan</string>
+    <string name="title_pref_picture_framing_guidance">Gabay sa pag-frame</string>
+    <string name="title_pref_picture_framing_torch">I-on ang flashlight kapag madilim</string>
+    <string name="picture_framing_point">Itutok ang camera sa text</string>
+    <string name="picture_framing_move_left">Umusog pakaliwa</string>
+    <string name="picture_framing_move_right">Umusog pakanan</string>
+    <string name="picture_framing_move_up">Umusog pataas</string>
+    <string name="picture_framing_move_down">Umusog pababa</string>
+    <string name="picture_framing_move_closer">Lumapit</string>
+    <string name="picture_framing_move_farther">Lumayo</string>
+    <string name="picture_framing_hold_still">Huwag gumalaw</string>
+    <string name="picture_framing_no_text">Walang nahanap na text</string>
+    <string name="title_pref_caller_voice">Boses ng tumatawag</string>
+    <string name="title_pref_caller_stream">Volume ng tumatawag</string>
+    <string name="caller_stream_speech">Kapareho ng volume ng pagsasalita</string>
+    <string name="title_pref_command_feedback_queue">I-queue ang feedback ng command</string>
+    <string name="title_place_markers">Mga place marker</string>
+    <string name="summary_selector_place_markers">Pumunta sa susunod o nakaraang marker sa screen</string>
+    <string name="shortcut_go_to_place_marker">Pumunta sa marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Itakda ang marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Susunod na marker</string>
+    <string name="shortcut_previous_place_marker">Nakaraang marker</string>
+    <string name="shortcut_set_place_marker">Magtakda ng marker</string>
+    <string name="shortcut_delete_place_marker">I-delete ang marker</string>
+    <string name="shortcut_delete_screen_place_markers">I-delete ang lahat ng marker sa screen na ito</string>
+    <string name="place_marker_set">Naitakda ang marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_number">Marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Ang marker <xliff:g id="old_number" example="2">%1$d</xliff:g> ay marker <xliff:g id="new_number" example="5">%2$d</xliff:g> na ngayon</string>
+    <string name="place_marker_moved_here_from">Inilipat dito ang marker <xliff:g id="number" example="3">%1$d</xliff:g> mula sa <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Inilipat dito ang marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_not_found">Hindi nahanap ang marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_numbered">Walang marker <xliff:g id="number" example="3">%1$d</xliff:g> sa screen na ito</string>
+    <string name="place_markers_none">Walang marker sa screen na ito</string>
+    <string name="place_markers_not_found">Walang nahanap na marker sa screen na ito</string>
+    <string name="place_marker_screen_unknown">Hindi alam ang screen</string>
+    <string name="place_marker_deleted">Na-delete ang marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_here">Walang marker dito</string>
+    <string name="place_markers_locked">I-unlock ang device para magamit ang mga marker</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Na-delete ang <xliff:g id="count" example="1">%1$d</xliff:g> marker</item>
+        <item quantity="other">Na-delete ang <xliff:g id="count" example="3">%1$d</xliff:g> na marker</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Pamahalaan ang mga place marker</string>
+    <string name="place_markers_this_screen">Screen na ito</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> marker</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> na marker</item>
+    </plurals>
+    <string name="place_markers_page">Page</string>
+    <string name="place_marker_no_text">Walang text</string>
+    <string name="place_markers_delete_all">I-delete ang lahat ng marker</string>
+    <string name="place_markers_delete_all_title">I-delete ang mga marker sa lahat ng screen?</string>
+    <string name="place_markers_delete">I-delete</string>
+    <string name="place_markers_empty">Walang marker</string>
+    <string name="shortcut_return_from_marker">Bumalik mula sa marker</string>
+    <string name="place_marker_no_return_position">Walang posisyong mababalikan sa screen na ito</string>
+    <string name="place_marker_return_position_not_found">Hindi nahanap ang posisyong babalikan</string>
 </resources>

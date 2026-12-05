@@ -2917,4 +2917,337 @@
   <string name="translation_field_changed">Text se změnil. Nenahrazeno.</string>
   <string name="translation_field_too_long">Text je příliš dlouhý k překladu. Vyberte nejvýše <xliff:g id="count" example="5,000">%1$s</xliff:g> znaků.</string>
   <string name="title_pref_dictation_languages">Jazyky diktování</string>
+    <string name="title_list_reading">Čtení nových položek v seznamech</string>
+    <string name="list_reading_action_on">Číst nové položky v tomto seznamu</string>
+    <string name="list_reading_action_off">Přestat číst nové položky v tomto seznamu</string>
+    <string name="list_reading_turned_on">Čtení nových položek v tomto seznamu zapnuto</string>
+    <string name="list_reading_turned_off">Čtení nových položek v tomto seznamu vypnuto</string>
+    <string name="list_reading_empty">Žádné seznamy</string>
+    <string name="list_reading_remove">Odstranit</string>
+    <string name="list_reading_remove_all">Odstranit všechny seznamy</string>
+    <string name="list_reading_removed">Seznam odstraněn</string>
+    <string name="label_dialog_text_position">Zadejte text, který bude sloužit jako štítek tohoto prvku\nBez interního názvu zobrazení. Pozice: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Nastavení přístupnosti Android</string>
+    <string name="title_pref_handwriting_gestures">Gesta klávesnice pro psaní rukou</string>
+    <string name="handwriting_action_none">Žádná akce</string>
+    <string name="handwriting_action_space">Napsat mezeru</string>
+    <string name="handwriting_action_delete">Smazat znak před kurzorem</string>
+    <string name="handwriting_action_new_line">Nový řádek nebo akce pole</string>
+    <string name="handwriting_action_next_reading">Další varianta rozpoznání posledního zápisu</string>
+    <string name="handwriting_action_read_before_cursor">Přečíst text před kurzorem</string>
+    <string name="handwriting_action_read_all">Přečíst celý text</string>
+    <string name="handwriting_action_next_character">Přejít na další znak</string>
+    <string name="handwriting_action_previous_character">Přejít na předchozí znak</string>
+    <string name="handwriting_action_next_word">Přejít na další slovo</string>
+    <string name="handwriting_action_previous_word">Přejít na předchozí slovo</string>
+    <string name="handwriting_action_next_sentence">Přejít na další větu</string>
+    <string name="handwriting_action_previous_sentence">Přejít na předchozí větu</string>
+    <string name="handwriting_action_next_paragraph">Přejít na další odstavec</string>
+    <string name="handwriting_action_previous_paragraph">Přejít na předchozí odstavec</string>
+    <string name="handwriting_action_start_of_text">Přejít na začátek textu</string>
+    <string name="handwriting_action_end_of_text">Přejít na konec textu</string>
+    <string name="handwriting_action_selection_mode">Zapnout nebo vypnout režim výběru</string>
+    <string name="handwriting_action_select_all">Vybrat vše</string>
+    <string name="handwriting_action_cut">Vyjmout</string>
+    <string name="handwriting_action_copy">Kopírovat</string>
+    <string name="handwriting_action_paste">Vložit</string>
+    <string name="handwriting_action_delete_all">Vybrat vše a smazat</string>
+    <string name="handwriting_action_tutorial">Otevřít výukový program</string>
+    <string name="handwriting_action_hide">Skrýt klávesnici</string>
+    <string name="handwriting_action_next_keyboard">Další klávesnice</string>
+    <string name="handwriting_action_previous_keyboard">Předchozí klávesnice</string>
+    <string name="command_perform_gesture_timeout">Žádné gesto během <xliff:g id="seconds" example="10">%1$d</xliff:g> s</string>
+    <string name="script_builder_recording_started">Nahrávání. Stiskněte položku, pak každou další položku, například položky nabídky, a potom otevřete oznámení Nahrávání akce.</string>
+    <string name="script_builder_recording_unnamed">Stisknutí položek bez ID nebo štítku nebyla nahrána.</string>
+    <string name="hide_screen_turned_off_after_stop">Skrýt obrazovku je vypnuto. SandFly byl vypnut hned po skrytí obrazovky.</string>
+    <string name="title_pref_window_names_on_app_change">Názvy oken jen při změně aplikace</string>
+    <string name="directory_rights_message">Nahrávejte jen obsah, který máte právo šířit: obsah, který jste vytvořili, nebo který smíte sdílet. Platí to pro vše, co nahráváte, například kód a zvuky.</string>
+    <string name="directory_rights_agree">Souhlasit a nahrát</string>
+    <string name="directory_version_removed">Verzi <xliff:g id="version" example="1.2">%1$s</xliff:g> odstranil SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braillský vstup</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Stisky braillských kláves</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braillské klávesy</string>
+    <string name="braille_input_on">Braillský vstup zapnut</string>
+    <string name="braille_input_off">Braillský vstup vypnut</string>
+    <string name="braille_input_no_dots">Žádné body</string>
+    <string name="shortcut_toggle_braille_input">Zapnout nebo vypnout braillský vstup</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Zkratky UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Zkratky</string>
+    <string name="abbreviation_add">Přidat zkratku</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Zkratka</string>
+    <string name="abbreviation_text">Text</string>
+    <string name="abbreviation_enter_abbreviation">Zadejte 1 až 32 písmen</string>
+    <string name="abbreviation_enter_text">Zadejte 1 až 500 znaků na jednom řádku</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, rozvinutí vráceno</string>
+    <string name="title_pref_category_spelling">Pravopis</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Kontrola pravopisu</string>
+    <string name="value_spell_checker_android">Kontrola pravopisu Android</string>
+    <string name="value_spell_checker_dictionary">Stažený slovník</string>
+    <string name="value_spell_checker_off">Vypnuto</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Jazyk kontroly pravopisu</string>
+    <string name="value_spell_language_word_list">Jazyk seznamu slov</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Stáhnout slovník</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Stahování slovníku</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Smazat slovník</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Slovník stažen</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Stažení slovníku se nezdařilo</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Slovník smazán</string>
+    <string name="directory_reviews">Recenze</string>
+    <string name="directory_reviews_of">Recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Recenze</string>
+    <string name="directory_review_of">Recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Žádné recenze</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">upraveno <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Odstraněno službou SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Důvod: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Vaše recenze</string>
+    <string name="directory_review_write">Napsat recenzi</string>
+    <string name="directory_review_write_title">Recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Upravit recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Hodnocení</string>
+    <string name="directory_review_text">Text recenze</string>
+    <string name="directory_review_report_title">Nahlásit recenzi od uživatele <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Nahlásit odpověď od uživatele <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Smazat vaši recenzi a její starší verze?</string>
+    <string name="directory_response_delete_message">Smazat vaši odpověď a její starší verze?</string>
+    <string name="directory_response_from">Odpověď od uživatele <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Odpověď</string>
+    <string name="directory_response_by">Odpověď od uživatele <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Odpovědět</string>
+    <string name="directory_review_revisions">Verze recenze</string>
+    <string name="directory_response_revisions">Verze odpovědi</string>
+    <string name="directory_review_edited_by_sandfly">upraveno službou SandFly</string>
+    <string name="directory_review_edit">Upravit recenzi</string>
+    <string name="directory_review_delete">Smazat recenzi</string>
+    <string name="directory_response_edit">Upravit odpověď</string>
+    <string name="directory_response_delete">Smazat odpověď</string>
+    <string name="directory_response_title">Odpověď uživateli <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Oznámení o recenzích</string>
+    <string name="directory_no_notifications">Žádná oznámení</string>
+    <string name="directory_notification_unread">Nepřečteno</string>
+    <string name="directory_notification_review_new">Nová recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> upravena</string>
+    <string name="directory_notification_review_deleted">SandFly smazal vaši recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly obnovil vaši recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly upravil vaši recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly smazal starší verzi vaší recenze položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Odpověď na vaši recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Odpověď na vaši recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> upravena</string>
+    <string name="directory_notification_response_deleted">SandFly smazal vaši odpověď na recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly obnovil vaši odpověď na recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly upravil vaši odpověď na recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly smazal starší verzi vaší odpovědi na recenzi položky <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Vlastní nahrané položky nelze recenzovat.</string>
+    <string name="directory_review_error_owner">Odpovědět může jen ten, kdo položku nahrál.</string>
+    <string name="directory_review_error_removed">SandFly tento obsah odstranil. Nelze ho změnit.</string>
+    <string name="directory_review_error_text">Nejvýše 2000 znaků.</string>
+    <string name="directory_review_error_revisions">Příliš mnoho úprav.</string>
+    <string name="directory_review_error_not_found">Nenalezeno. Možná bylo smazáno.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> hvězdička</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> hvězdičky</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> hvězdičky</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> hvězdiček</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Hodnocení <xliff:g id="rating" example="4.5">%1$s</xliff:g> z 5, <xliff:g id="count" example="1">%2$d</xliff:g> recenze</item>
+        <item quantity="few">Hodnocení <xliff:g id="rating" example="4.5">%1$s</xliff:g> z 5, <xliff:g id="count" example="12">%2$d</xliff:g> recenze</item>
+        <item quantity="many">Hodnocení <xliff:g id="rating" example="4.5">%1$s</xliff:g> z 5, <xliff:g id="count" example="12">%2$d</xliff:g> recenze</item>
+        <item quantity="other">Hodnocení <xliff:g id="rating" example="4.5">%1$s</xliff:g> z 5, <xliff:g id="count" example="12">%2$d</xliff:g> recenzí</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> nové oznámení o recenzi</item>
+        <item quantity="few"><xliff:g id="count" example="6">%1$d</xliff:g> nová oznámení o recenzích</item>
+        <item quantity="many"><xliff:g id="count" example="6">%1$d</xliff:g> nového oznámení o recenzích</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> nových oznámení o recenzích</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ruština)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, vyžaduje stažený model</string>
+    <string name="title_pref_gigaam_models">Modely GigaAM (ruština)</string>
+    <string name="title_pref_one_finger_tap_time">Nejdelší klepnutí jedním prstem</string>
+    <string name="title_pref_volume_keys_during_calls">Příkazy tlačítek hlasitosti během hovorů</string>
+    <string name="shortcut_toggle_keep_screen_on">Ponechat obrazovku zapnutou nebo povolit časový limit obrazovky</string>
+    <string name="keep_screen_on_now_on">Obrazovka zůstane zapnutá</string>
+    <string name="keep_screen_on_now_off">Časový limit obrazovky povolen</string>
+    <string name="title_pref_ai_descriptions_service">Služba AI pro popisy</string>
+    <string name="title_pref_ai_translation_service">Služba AI pro překlad</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model v nastavení služby <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android zrušil dotyk před zvednutím prstu, jak to dělá u dotyku, který vyhodnotí jako dlaň.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Prst zůstává při klepnutí na displeji příliš dlouho. Delší hodnota nastavení <xliff:g id="setting">%1$s</xliff:g> umožňuje delší klepnutí.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android ruší dotyky s velkou nebo nerovnoměrnou plochou kontaktu. Dotýkejte se menší plochou.</string>
+    <string name="item_detail_description">Popis</string>
+    <string name="shortcut_toggle_explore_by_touch">Zapnout nebo vypnout prozkoumání dotykem</string>
+    <string name="explore_by_touch_now_on">Prozkoumání dotykem zapnuto</string>
+    <string name="explore_by_touch_now_off">Prozkoumání dotykem vypnuto. Zapnete ho spuštěním tohoto příkazu klávesou nebo vypnutím a zapnutím SandFly.</string>
+    <string name="live_recognition_torch">Svítilna</string>
+    <string name="shortcut_list_gestures">Seznam gest</string>
+    <string name="shortcut_list_app_gestures">Seznam gest v této aplikaci</string>
+    <string name="list_gestures_profile_title">Gesta: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Žádná gesta</string>
+    <string name="list_app_gestures_none">Žádná gesta v této aplikaci</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profil gest</string>
+    <string name="directory_kind_keymap">Mapování kláves</string>
+    <string name="directory_kind_app">Gesta a klávesové zkratky v aplikaci</string>
+    <string name="directory_upload_title">Nahrát <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Popis</string>
+    <string name="directory_uploaded_item">Nahráno: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, verze <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Stejné jako verze v katalogu.</string>
+    <string name="directory_replaces">Nahradí v tomto telefonu: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Nahradit</string>
+    <string name="directory_updates_category">Aktualizace</string>
+    <string name="directory_version">Verze <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Verze <xliff:g id="version" example="2">%1$s</xliff:g>, nainstalováno</string>
+    <string name="directory_update_available">K dispozici verze <xliff:g id="version" example="3">%1$s</xliff:g>, nainstalována verze <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Tento účet SandFly je zablokován.</string>
+    <string name="account_title">Účet SandFly</string>
+    <string name="account_not_signed_in">Nepřihlášeno</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Přihlásit se k účtu SandFly</string>
+    <string name="account_sign_in_message">Při každém přihlášení se na tuto adresu odešle kód. Adresa se ostatním nezobrazuje.</string>
+    <string name="account_email">E-mailová adresa</string>
+    <string name="account_code">Kód</string>
+    <string name="account_code_message">Zadejte kód odeslaný na adresu <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Jméno zobrazené u nahraných položek</string>
+    <string name="account_name_message">2 až 40 znaků.</string>
+    <string name="account_sign_out">Odhlásit se</string>
+    <string name="account_failed">Nezdařilo se: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Příliš mnoho požadavků. Zkuste to později.</string>
+    <string name="account_error_email">Neplatná e-mailová adresa.</string>
+    <string name="account_error_code">Nesprávný nebo prošlý kód.</string>
+    <string name="account_error_name">Jméno musí mít 2 až 40 znaků.</string>
+    <string name="account_error_unavailable">Přihlašovací e-maily teď nelze odeslat. Zkuste to později.</string>
+    <string name="account_error_token">Odhlášeno. Přihlaste se znovu.</string>
+    <string name="sandfly_directory">Katalog SandFly</string>
+    <string name="script_from_directory">Z katalogu SandFly.</string>
+    <string name="directory_upload">Nahrát do katalogu SandFly</string>
+    <string name="directory_uploading">Nahrávání</string>
+    <string name="directory_uploaded">Nahráno: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Nainstalované kopie se na tuto verzi aktualizují automaticky až poté, co ji SandFly podepíše.</string>
+    <string name="directory_theme_needs_version">Položky nahrávané do katalogu SandFly musí mít verzi.</string>
+    <string name="sound_theme_version">Verze</string>
+    <string name="sound_theme_set_version">Nastavit verzi</string>
+    <string name="sound_theme_version_value">Verze <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Tento účet nemůže nahrávat do katalogu SandFly.</string>
+    <string name="directory_error_taken">Jiný účet nahrál skript s tímto ID nebo motiv s tímto názvem.</string>
+    <string name="directory_error_removed">SandFly tuto položku z katalogu odstranil.</string>
+    <string name="directory_error_version">Verze musí být vyšší než <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Stejné jako <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> v katalogu.</string>
+    <string name="directory_error_large">Soubor je příliš velký.</string>
+    <string name="directory_error_invalid">Nelze nahrát: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Hledat</string>
+    <string name="directory_empty">Zatím nic nenahráno</string>
+    <string name="directory_none_found">Nic nenalezeno</string>
+    <string name="directory_more">Zobrazit další</string>
+    <string name="directory_uploads_category">Nahrané položky</string>
+    <string name="directory_your_uploads">Vaše nahrané položky</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Nahrál(a) <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Instalovat</string>
+    <string name="directory_report">Nahlásit</string>
+    <string name="directory_report_title">Nahlásit <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Odešle se vývojáři SandFly.</string>
+    <string name="directory_report_reason">Důvod</string>
+    <string name="directory_reported">Hlášení odesláno</string>
+    <string name="directory_no_uploads">Žádné nahrané položky</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Zvukový motiv</string>
+    <string name="directory_removed_by_sandfly">Odstraněno službou SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> stažení</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> stažení</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> stažení</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> stažení</item>
+    </plurals>
+    <string name="directory_delete_title">Smazat <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Položka se odstraní z katalogu SandFly. Nainstalované kopie zůstanou.</string>
+    <string name="directory_delete">Smazat</string>
+    <string name="sound_themes_updates_category">Aktualizace</string>
+    <string name="sound_themes_auto_update">Automaticky aktualizovat zvukové motivy</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> zvukový motiv aktualizován: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> zvukové motivy aktualizovány: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> zvukového motivu aktualizováno: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> zvukových motivů aktualizováno: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Všechny zvukové motivy jsou aktuální</string>
+    <string name="title_pref_resume_volume_key">Stisk tlačítka hlasitosti pro obnovení</string>
+    <string name="value_resume_volume_key_none">Žádný</string>
+    <string name="message_resume_keyguard_key">Pro obnovení klepněte na oznámení SandFly je pozastaven, stiskněte <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> nebo telefon zamkněte a probuďte, aby se zobrazila obrazovka uzamčení.</string>
+    <string name="message_resume_screen_on_key">Pro obnovení klepněte na oznámení SandFly je pozastaven, stiskněte <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> nebo obrazovku vypněte a znovu zapněte.</string>
+    <string name="message_resume_manual_key">Pro obnovení klepněte na oznámení SandFly je pozastaven nebo stiskněte <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Pro obnovení klepněte na oznámení SandFly je pozastaven nebo telefon zamkněte a probuďte, aby se zobrazila obrazovka uzamčení.</string>
+    <string name="message_resume_screen_on_no_key">Pro obnovení klepněte na oznámení SandFly je pozastaven nebo obrazovku vypněte a znovu zapněte.</string>
+    <string name="message_resume_manual_no_key">Pro obnovení klepněte na oznámení SandFly je pozastaven.</string>
+    <string name="resume_press_volume_down_triple">třikrát rychle tlačítko snížení hlasitosti</string>
+    <string name="resume_press_volume_down_double">dvakrát rychle tlačítko snížení hlasitosti</string>
+    <string name="resume_press_volume_down_long">a podržte tlačítko snížení hlasitosti</string>
+    <string name="resume_press_volume_up_triple">třikrát rychle tlačítko zvýšení hlasitosti</string>
+    <string name="resume_press_volume_up_double">dvakrát rychle tlačítko zvýšení hlasitosti</string>
+    <string name="resume_press_volume_up_long">a podržte tlačítko zvýšení hlasitosti</string>
+    <string name="picture_description_take">Vyfotit</string>
+    <string name="title_pref_picture_framing_guidance">Navádění záběru</string>
+    <string name="title_pref_picture_framing_torch">Při tmě zapnout svítilnu</string>
+    <string name="picture_framing_point">Namiřte fotoaparát na text</string>
+    <string name="picture_framing_move_left">Posuňte doleva</string>
+    <string name="picture_framing_move_right">Posuňte doprava</string>
+    <string name="picture_framing_move_up">Posuňte nahoru</string>
+    <string name="picture_framing_move_down">Posuňte dolů</string>
+    <string name="picture_framing_move_closer">Přibližte</string>
+    <string name="picture_framing_move_farther">Oddalte</string>
+    <string name="picture_framing_hold_still">Držte nehybně</string>
+    <string name="picture_framing_no_text">Nenalezen žádný text</string>
+    <string name="title_pref_caller_voice">Hlas volajícího</string>
+    <string name="title_pref_caller_stream">Hlasitost volajícího</string>
+    <string name="caller_stream_speech">Stejná jako hlasitost řeči</string>
+    <string name="title_pref_command_feedback_queue">Řadit odezvu příkazů do fronty</string>
+    <string name="title_place_markers">Značky míst</string>
+    <string name="summary_selector_place_markers">Přejít na další nebo předchozí značku na obrazovce</string>
+    <string name="shortcut_go_to_place_marker">Přejít na značku <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Nastavit značku <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Další značka</string>
+    <string name="shortcut_previous_place_marker">Předchozí značka</string>
+    <string name="shortcut_set_place_marker">Nastavit značku</string>
+    <string name="shortcut_delete_place_marker">Smazat značku</string>
+    <string name="shortcut_delete_screen_place_markers">Smazat všechny značky na této obrazovce</string>
+    <string name="place_marker_set">Značka <xliff:g id="number" example="3">%1$d</xliff:g> nastavena</string>
+    <string name="place_marker_number">Značka <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Značka <xliff:g id="old_number" example="2">%1$d</xliff:g> je nyní značka <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Značka <xliff:g id="number" example="3">%1$d</xliff:g> přesunuta sem z položky <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Značka <xliff:g id="number" example="3">%1$d</xliff:g> přesunuta sem</string>
+    <string name="place_marker_not_found">Značka <xliff:g id="number" example="3">%1$d</xliff:g> nenalezena</string>
+    <string name="place_marker_none_numbered">Na této obrazovce není značka <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">Na této obrazovce nejsou žádné značky</string>
+    <string name="place_markers_not_found">Na této obrazovce nebyly nalezeny žádné značky</string>
+    <string name="place_marker_screen_unknown">Neznámá obrazovka</string>
+    <string name="place_marker_deleted">Značka <xliff:g id="number" example="3">%1$d</xliff:g> smazána</string>
+    <string name="place_marker_none_here">Zde není žádná značka</string>
+    <string name="place_markers_locked">Pro použití značek odemkněte zařízení</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> značka smazána</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> značky smazány</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> značky smazáno</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> značek smazáno</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Spravovat značky míst</string>
+    <string name="place_markers_this_screen">Tato obrazovka</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> značka</item>
+        <item quantity="few"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> značky</item>
+        <item quantity="many"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> značky</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> značek</item>
+    </plurals>
+    <string name="place_markers_page">Stránka</string>
+    <string name="place_marker_no_text">Bez textu</string>
+    <string name="place_markers_delete_all">Smazat všechny značky</string>
+    <string name="place_markers_delete_all_title">Smazat všechny značky na všech obrazovkách?</string>
+    <string name="place_markers_delete">Smazat</string>
+    <string name="place_markers_empty">Žádné značky</string>
+    <string name="shortcut_return_from_marker">Vrátit se ze značky</string>
+    <string name="place_marker_no_return_position">Na této obrazovce není pozice pro návrat</string>
+    <string name="place_marker_return_position_not_found">Pozice pro návrat nenalezena</string>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">انڈونیشیائی</string>
     <string name="code_user_facing_name_afrikaans">افریکانز</string>
     <string name="bk_gesture_dictate">لکھوائیں</string>
+    <string name="slate_and_stylus">سلیٹ اور اسٹائلس موڈ</string>
+    <string name="slate_and_stylus_detail">آلے کو سیدھا اپنی طرف رخ کر کے پکڑیں، ڈاٹس 4 5 6 بائیں اور 1 2 3 دائیں (سلیٹ اور اسٹائلس موڈ)</string>
+    <string name="reverse_slate_and_stylus">الٹا سلیٹ اور اسٹائلس موڈ</string>
+    <string name="reverse_slate_and_stylus_detail">آلے کو سیدھا اپنی طرف رخ کر کے پکڑیں، ڈاٹس 1 2 3 بائیں اور 4 5 6 دائیں (الٹا سلیٹ اور اسٹائلس موڈ)</string>
+    <string name="braille_cell_no_dots">کوئی ڈاٹ نہیں</string>
+    <string name="bk_gesture_previous_field_suggestion">پچھلی خودکار تکمیل کی تجویز</string>
+    <string name="bk_gesture_next_field_suggestion">اگلی خودکار تکمیل کی تجویز</string>
+    <string name="bk_gesture_choose_field_suggestion">خودکار تکمیل کی تجویز منتخب کریں</string>
 </resources>

@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ಟೈಪ್ ಮಾಡುವಾಗ ಡಾಟ್ ಸ್ಥಾನಗಳನ್ನು ಅಪ್‌ಡೇಟ್ ಮಾಡಿ</string>
     <string name="title_pref_return_to_previous_keyboard">ಹಿಂದಿನ ಕೀಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
     <string name="title_pref_keep_open_after_sending">ಕಳುಹಿಸಿದ ನಂತರ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆದಿಡಿ</string>
+    <string name="title_pref_one_dot_at_a_time">ಒಂದು ಬಾರಿಗೆ ಒಂದು ಚುಕ್ಕೆಯಂತೆ ಸೆಲ್‌ಗಳನ್ನು ರಚಿಸಿ</string>
+    <string name="one_handed_gestures_title">ಒಂದು ಕೈಯ ಜೆಸ್ಚರ್‌ಗಳು</string>
+    <string name="title_pref_orientation_lock_screen_away">ಸ್ಕ್ರೀನ್-ದೂರ ಮೋಡ್‌ನಲ್ಲಿ ಓರಿಯಂಟೇಶನ್ ಲಾಕ್</string>
+    <string name="title_pref_orientation_lock_tabletop">ಟೇಬಲ್‌ಟಾಪ್ ಮೋಡ್‌ನಲ್ಲಿ ಓರಿಯಂಟೇಶನ್ ಲಾಕ್</string>
+    <string name="orientation_lock_unlocked">ಅನ್‌ಲಾಕ್ ಆಗಿದೆ</string>
+    <string name="orientation_lock_rotation">ಸ್ಕ್ರೀನ್ ತಿರುಗುವಿಕೆ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆಗಳನ್ನು ಘೋಷಿಸಿ</string>
+    <string name="no_field_suggestions_announcement">ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆಗಳಿಲ್ಲ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆ</item>
+        <item quantity="other">%d ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆಗಳು</item>
+    </plurals>
 </resources>

@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ਟਾਈਪ ਕਰਨ ਦੌਰਾਨ ਬਿੰਦੂ ਦੀ ਸਥਿਤੀ ਨੂੰ ਅੱਪਡੇਟ ਕਰੋ</string>
     <string name="title_pref_return_to_previous_keyboard">ਪਿਛਲੇ ਕੀ-ਬੋਰਡ ’ਤੇ ਵਾਪਸ ਜਾਓ</string>
     <string name="title_pref_keep_open_after_sending">ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਕੀ-ਬੋਰਡ ਖੁੱਲ੍ਹਾ ਰੱਖੋ</string>
+    <string name="title_pref_one_dot_at_a_time">ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਬਿੰਦੂ ਨਾਲ ਸੈੱਲ ਬਣਾਓ</string>
+    <string name="one_handed_gestures_title">ਇੱਕ ਹੱਥ ਵਾਲੇ ਇਸ਼ਾਰੇ</string>
+    <string name="title_pref_orientation_lock_screen_away">ਸਕ੍ਰੀਨ-ਦੂਰ ਮੋਡ ਵਿੱਚ ਦਿਸ਼ਾ ਲਾਕ</string>
+    <string name="title_pref_orientation_lock_tabletop">ਟੇਬਲਟੌਪ ਮੋਡ ਵਿੱਚ ਦਿਸ਼ਾ ਲਾਕ</string>
+    <string name="orientation_lock_unlocked">ਅਨਲਾਕ</string>
+    <string name="orientation_lock_rotation">ਸਕ੍ਰੀਨ ਘੁਮਾਅ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ਸਵੈ-ਪੂਰਨ ਸੁਝਾਵਾਂ ਦੀ ਘੋਸ਼ਣਾ ਕਰੋ</string>
+    <string name="no_field_suggestions_announcement">ਕੋਈ ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ ਨਹੀਂ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</item>
+        <item quantity="other">%d ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</item>
+    </plurals>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ఇండోనేషియన్</string>
     <string name="code_user_facing_name_afrikaans">ఆఫ్రికాన్స్</string>
     <string name="bk_gesture_dictate">మాట్లాడి టైప్ చేయడానికి</string>
+    <string name="slate_and_stylus">స్లేట్ మరియు స్టైలస్ మోడ్</string>
+    <string name="slate_and_stylus_detail">పరికరాన్ని మీ వైపు నిటారుగా పట్టుకోండి, చుక్కలు 4 5 6 ఎడమవైపు, 1 2 3 కుడివైపు (స్లేట్ మరియు స్టైలస్ మోడ్)</string>
+    <string name="reverse_slate_and_stylus">రివర్స్ స్లేట్ మరియు స్టైలస్ మోడ్</string>
+    <string name="reverse_slate_and_stylus_detail">పరికరాన్ని మీ వైపు నిటారుగా పట్టుకోండి, చుక్కలు 1 2 3 ఎడమవైపు, 4 5 6 కుడివైపు (రివర్స్ స్లేట్ మరియు స్టైలస్ మోడ్)</string>
+    <string name="braille_cell_no_dots">చుక్కలు లేవు</string>
+    <string name="bk_gesture_previous_field_suggestion">మునుపటి ఆటోకంప్లీట్ సూచన</string>
+    <string name="bk_gesture_next_field_suggestion">తర్వాతి ఆటోకంప్లీట్ సూచన</string>
+    <string name="bk_gesture_choose_field_suggestion">ఆటోకంప్లీట్ సూచనను ఎంచుకో</string>
 </resources>

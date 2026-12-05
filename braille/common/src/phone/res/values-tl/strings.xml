@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesian</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Mag-dictate</string>
+    <string name="slate_and_stylus">Slate and stylus mode</string>
+    <string name="slate_and_stylus_detail">Hawakan nang patayo ang device nang nakaharap sa iyo, tuldok 4 5 6 sa kaliwa at 1 2 3 sa kanan (slate and stylus mode)</string>
+    <string name="reverse_slate_and_stylus">Reverse slate and stylus mode</string>
+    <string name="reverse_slate_and_stylus_detail">Hawakan nang patayo ang device nang nakaharap sa iyo, tuldok 1 2 3 sa kaliwa at 4 5 6 sa kanan (reverse slate and stylus mode)</string>
+    <string name="braille_cell_no_dots">Walang tuldok</string>
+    <string name="bk_gesture_previous_field_suggestion">Nakaraang suhestyon sa autocomplete</string>
+    <string name="bk_gesture_next_field_suggestion">Susunod na suhestyon sa autocomplete</string>
+    <string name="bk_gesture_choose_field_suggestion">Piliin ang suhestyon sa autocomplete</string>
 </resources>

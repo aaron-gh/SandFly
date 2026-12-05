@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Tiếng Indonesia</string>
     <string name="code_user_facing_name_afrikaans">Tiếng Afrikaans</string>
     <string name="bk_gesture_dictate">Nhập bằng giọng nói</string>
+    <string name="slate_and_stylus">Chế độ bảng và bút chữ nổi</string>
+    <string name="slate_and_stylus_detail">Cầm thiết bị thẳng đứng hướng về phía bạn, chấm 4 5 6 ở bên trái và 1 2 3 ở bên phải (chế độ bảng và bút chữ nổi)</string>
+    <string name="reverse_slate_and_stylus">Chế độ bảng và bút chữ nổi đảo ngược</string>
+    <string name="reverse_slate_and_stylus_detail">Cầm thiết bị thẳng đứng hướng về phía bạn, chấm 1 2 3 ở bên trái và 4 5 6 ở bên phải (chế độ bảng và bút chữ nổi đảo ngược)</string>
+    <string name="braille_cell_no_dots">Không có chấm</string>
+    <string name="bk_gesture_previous_field_suggestion">Đề xuất tự động hoàn thành trước</string>
+    <string name="bk_gesture_next_field_suggestion">Đề xuất tự động hoàn thành tiếp theo</string>
+    <string name="bk_gesture_choose_field_suggestion">Chọn đề xuất tự động hoàn thành</string>
 </resources>

@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Sasisha nafasi za nukta wakati wa kuandika</string>
     <string name="title_pref_return_to_previous_keyboard">Rudi kwenye kibodi iliyotangulia</string>
     <string name="title_pref_keep_open_after_sending">Acha kibodi wazi baada ya kutuma</string>
+    <string name="title_pref_one_dot_at_a_time">Unda visanduku nukta moja baada ya nyingine</string>
+    <string name="one_handed_gestures_title">Ishara za mkono mmoja</string>
+    <string name="title_pref_orientation_lock_screen_away">Kufunga mkao katika hali ya skrini kuelekea nje</string>
+    <string name="title_pref_orientation_lock_tabletop">Kufunga mkao katika hali ya mezani</string>
+    <string name="orientation_lock_unlocked">Haijafungwa</string>
+    <string name="orientation_lock_rotation">Mzunguko wa skrini %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Tangaza mapendekezo ya kujaza kiotomatiki</string>
+    <string name="no_field_suggestions_announcement">Hakuna mapendekezo ya kujaza kiotomatiki</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">Pendekezo %d la kujaza kiotomatiki</item>
+        <item quantity="other">Mapendekezo %d ya kujaza kiotomatiki</item>
+    </plurals>
 </resources>

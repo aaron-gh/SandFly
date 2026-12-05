@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">indonéz</string>
     <string name="code_user_facing_name_afrikaans">afrikaans</string>
     <string name="bk_gesture_dictate">Diktálás</string>
+    <string name="slate_and_stylus">Braille-tábla és pontozó mód</string>
+    <string name="slate_and_stylus_detail">Eszköz állítva, kijelzővel Ön felé: 4 5 6 pont balra, 1 2 3 jobbra (braille-tábla és pontozó mód)</string>
+    <string name="reverse_slate_and_stylus">Fordított braille-tábla és pontozó mód</string>
+    <string name="reverse_slate_and_stylus_detail">Eszköz állítva, kijelzővel Ön felé: 1 2 3 pont balra, 4 5 6 jobbra (fordított tábla és pontozó mód)</string>
+    <string name="braille_cell_no_dots">Nincsenek pontok</string>
+    <string name="bk_gesture_previous_field_suggestion">Előző automatikus kiegészítési javaslat</string>
+    <string name="bk_gesture_next_field_suggestion">Következő automatikus kiegészítési javaslat</string>
+    <string name="bk_gesture_choose_field_suggestion">Automatikus kiegészítési javaslat kiválasztása</string>
 </resources>

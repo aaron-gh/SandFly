@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesio</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Ditar</string>
+    <string name="slate_and_stylus">Modo pauta e punzón</string>
+    <string name="slate_and_stylus_detail">Suxeita o dispositivo en vertical diante de ti, puntos 4 5 6 á esquerda e 1 2 3 á dereita (modo pauta e punzón)</string>
+    <string name="reverse_slate_and_stylus">Modo pauta e punzón invertido</string>
+    <string name="reverse_slate_and_stylus_detail">Suxeita o dispositivo en vertical diante de ti, puntos 1 2 3 á esquerda e 4 5 6 á dereita (modo pauta e punzón invertido)</string>
+    <string name="braille_cell_no_dots">Sen puntos</string>
+    <string name="bk_gesture_previous_field_suggestion">Suxestión de autocompletado anterior</string>
+    <string name="bk_gesture_next_field_suggestion">Suxestión de autocompletado seguinte</string>
+    <string name="bk_gesture_choose_field_suggestion">Escoller suxestión de autocompletado</string>
 </resources>

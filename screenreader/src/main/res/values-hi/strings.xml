@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">टेक्स्ट बदल गया. बदला नहीं गया.</string>
   <string name="translation_field_too_long">अनुवाद के लिए टेक्स्ट बहुत लंबा है. ज़्यादा से ज़्यादा <xliff:g id="count" example="5,000">%1$s</xliff:g> वर्ण चुनें.</string>
   <string name="title_pref_dictation_languages">बोलकर लिखने की भाषाएँ</string>
+    <string name="title_list_reading">सूचियों में नए आइटम पढ़ें</string>
+    <string name="list_reading_action_on">इस सूची में नए आइटम पढ़ें</string>
+    <string name="list_reading_action_off">इस सूची में नए आइटम पढ़ना बंद करें</string>
+    <string name="list_reading_turned_on">इस सूची में नए आइटम पढ़े जा रहे हैं</string>
+    <string name="list_reading_turned_off">इस सूची में नए आइटम पढ़ना बंद किया गया</string>
+    <string name="list_reading_empty">कोई सूची नहीं</string>
+    <string name="list_reading_remove">हटाएं</string>
+    <string name="list_reading_remove_all">सभी सूचियां हटाएं</string>
+    <string name="list_reading_removed">सूची हटाई गई</string>
+    <string name="label_dialog_text_position">इस एलिमेंट के लेबल के तौर पर इस्तेमाल होने वाला टेक्स्ट डालें\nकोई अंदरूनी व्यू नाम नहीं है. जगह: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android की सुलभता सेटिंग</string>
+    <string name="title_pref_handwriting_gestures">लिखावट कीबोर्ड के जेस्चर</string>
+    <string name="handwriting_action_none">कोई कार्रवाई नहीं</string>
+    <string name="handwriting_action_space">स्पेस टाइप करें</string>
+    <string name="handwriting_action_delete">कर्सर से पहले का वर्ण मिटाएं</string>
+    <string name="handwriting_action_new_line">नई लाइन या फ़ील्ड की कार्रवाई</string>
+    <string name="handwriting_action_next_reading">आखिरी लिखावट की अगली पहचान</string>
+    <string name="handwriting_action_read_before_cursor">कर्सर से पहले का टेक्स्ट पढ़ें</string>
+    <string name="handwriting_action_read_all">पूरा टेक्स्ट पढ़ें</string>
+    <string name="handwriting_action_next_character">अगले वर्ण पर जाएं</string>
+    <string name="handwriting_action_previous_character">पिछले वर्ण पर जाएं</string>
+    <string name="handwriting_action_next_word">अगले शब्द पर जाएं</string>
+    <string name="handwriting_action_previous_word">पिछले शब्द पर जाएं</string>
+    <string name="handwriting_action_next_sentence">अगले वाक्य पर जाएं</string>
+    <string name="handwriting_action_previous_sentence">पिछले वाक्य पर जाएं</string>
+    <string name="handwriting_action_next_paragraph">अगले पैराग्राफ़ पर जाएं</string>
+    <string name="handwriting_action_previous_paragraph">पिछले पैराग्राफ़ पर जाएं</string>
+    <string name="handwriting_action_start_of_text">टेक्स्ट की शुरुआत पर जाएं</string>
+    <string name="handwriting_action_end_of_text">टेक्स्ट के आखिर पर जाएं</string>
+    <string name="handwriting_action_selection_mode">टेक्स्ट चुनने वाला मोड चालू या बंद करें</string>
+    <string name="handwriting_action_select_all">सभी चुनें</string>
+    <string name="handwriting_action_cut">काटें</string>
+    <string name="handwriting_action_copy">कॉपी करें</string>
+    <string name="handwriting_action_paste">चिपकाएं</string>
+    <string name="handwriting_action_delete_all">सभी चुनें और मिटाएं</string>
+    <string name="handwriting_action_tutorial">ट्यूटोरियल खोलें</string>
+    <string name="handwriting_action_hide">कीबोर्ड छिपाएं</string>
+    <string name="handwriting_action_next_keyboard">अगला कीबोर्ड</string>
+    <string name="handwriting_action_previous_keyboard">पिछला कीबोर्ड</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> सेकंड में कोई जेस्चर नहीं</string>
+    <string name="script_builder_recording_started">रिकॉर्ड हो रहा है. आइटम दबाएं, फिर उसके बाद का हर आइटम, जैसे मेन्यू की एंट्री, फिर \'कार्रवाई रिकॉर्ड हो रही है\' सूचना खोलें.</string>
+    <string name="script_builder_recording_unnamed">जिन आइटम का कोई आईडी या लेबल नहीं है, उन्हें दबाना रिकॉर्ड नहीं किया गया.</string>
+    <string name="hide_screen_turned_off_after_stop">\'स्क्रीन की रोशनी कम करें\' बंद है. स्क्रीन छिपाने के तुरंत बाद SandFly बंद हो गया था.</string>
+    <string name="title_pref_window_names_on_app_change">विंडो के नाम सिर्फ़ ऐप्लिकेशन बदलने पर</string>
+    <string name="directory_rights_message">सिर्फ़ वही कॉन्टेंट अपलोड करें जिसे बांटने का अधिकार आपके पास है: आपका बनाया कॉन्टेंट, या जिसे शेयर करने की आपको अनुमति है. यह अपलोड की हर चीज़ पर लागू होता है, जैसे कोड और साउंड.</string>
+    <string name="directory_rights_agree">सहमत हों और अपलोड करें</string>
+    <string name="directory_version_removed">वर्शन <xliff:g id="version" example="1.2">%1$s</xliff:g> को SandFly ने हटाया: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">ब्रेल इनपुट</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">ब्रेल बटन दबाने का तरीका</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">ब्रेल बटन</string>
+    <string name="braille_input_on">ब्रेल इनपुट चालू</string>
+    <string name="braille_input_off">ब्रेल इनपुट बंद</string>
+    <string name="braille_input_no_dots">कोई बिंदु नहीं</string>
+    <string name="shortcut_toggle_braille_input">ब्रेल इनपुट चालू या बंद करें</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB संक्षिप्त रूप</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">संक्षिप्त शब्द</string>
+    <string name="abbreviation_add">संक्षिप्त शब्द जोड़ें</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">संक्षिप्त शब्द</string>
+    <string name="abbreviation_text">टेक्स्ट</string>
+    <string name="abbreviation_enter_abbreviation">1 से 32 अक्षर डालें</string>
+    <string name="abbreviation_enter_text">एक लाइन में 1 से 500 वर्ण डालें</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, पूरा रूप वापस लिया गया</string>
+    <string name="title_pref_category_spelling">स्पेलिंग</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">स्पेल चेकर</string>
+    <string name="value_spell_checker_android">Android स्पेल चेकर</string>
+    <string name="value_spell_checker_dictionary">डाउनलोड की गई डिक्शनरी</string>
+    <string name="value_spell_checker_off">बंद</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">स्पेल चेकर की भाषा</string>
+    <string name="value_spell_language_word_list">शब्द सूची की भाषा</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">डिक्शनरी डाउनलोड करें</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">डिक्शनरी डाउनलोड हो रही है</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">डिक्शनरी मिटाएं</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">डिक्शनरी डाउनलोड हो गई</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">डिक्शनरी डाउनलोड नहीं हो सकी</string>
+    <string name="sandfly_keyboard_dictionary_deleted">डिक्शनरी मिटाई गई</string>
+    <string name="directory_reviews">समीक्षाएं</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की समीक्षाएं</string>
+    <string name="directory_review">समीक्षा</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की समीक्षा</string>
+    <string name="directory_no_reviews">कोई समीक्षा नहीं</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited"><xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g> को बदला गया</string>
+    <string name="directory_review_removed_reason">SandFly ने हटाया: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">वजह: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">आपकी समीक्षा</string>
+    <string name="directory_review_write">समीक्षा लिखें</string>
+    <string name="directory_review_write_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की समीक्षा करें</string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की समीक्षा में बदलाव करें</string>
+    <string name="directory_review_rating">रेटिंग</string>
+    <string name="directory_review_text">समीक्षा का टेक्स्ट</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> की समीक्षा की शिकायत करें</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> के जवाब की शिकायत करें</string>
+    <string name="directory_review_delete_message">अपनी समीक्षा और उसके पिछले वर्शन मिटाएं?</string>
+    <string name="directory_response_delete_message">अपना जवाब और उसके पिछले वर्शन मिटाएं?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> का जवाब: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">जवाब</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> का जवाब</string>
+    <string name="directory_respond">जवाब दें</string>
+    <string name="directory_review_revisions">समीक्षा के वर्शन</string>
+    <string name="directory_response_revisions">जवाब के वर्शन</string>
+    <string name="directory_review_edited_by_sandfly">SandFly ने बदलाव किया</string>
+    <string name="directory_review_edit">समीक्षा में बदलाव करें</string>
+    <string name="directory_review_delete">समीक्षा मिटाएं</string>
+    <string name="directory_response_edit">जवाब में बदलाव करें</string>
+    <string name="directory_response_delete">जवाब मिटाएं</string>
+    <string name="directory_response_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> को जवाब</string>
+    <string name="directory_notifications">समीक्षा की सूचनाएं</string>
+    <string name="directory_no_notifications">कोई सूचना नहीं</string>
+    <string name="directory_notification_unread">नहीं पढ़ी गई</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की नई समीक्षा</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की समीक्षा में बदलाव किया गया</string>
+    <string name="directory_notification_review_deleted">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा मिटा दी</string>
+    <string name="directory_notification_review_restored">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा वापस ला दी</string>
+    <string name="directory_notification_review_support_edited">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा में बदलाव किया</string>
+    <string name="directory_notification_review_revision_deleted">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा का एक पिछला वर्शन मिटा दिया</string>
+    <string name="directory_notification_response_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा का जवाब</string>
+    <string name="directory_notification_response_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की आपकी समीक्षा के जवाब में बदलाव किया गया</string>
+    <string name="directory_notification_response_deleted">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की एक समीक्षा का आपका जवाब मिटा दिया</string>
+    <string name="directory_notification_response_restored">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की एक समीक्षा का आपका जवाब वापस ला दिया</string>
+    <string name="directory_notification_response_support_edited">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की एक समीक्षा के आपके जवाब में बदलाव किया</string>
+    <string name="directory_notification_response_revision_deleted">SandFly ने <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की एक समीक्षा के आपके जवाब का एक पिछला वर्शन मिटा दिया</string>
+    <string name="directory_review_error_own">अपने अपलोड की समीक्षा नहीं की जा सकती.</string>
+    <string name="directory_review_error_owner">सिर्फ़ अपलोड करने वाला जवाब दे सकता है.</string>
+    <string name="directory_review_error_removed">SandFly ने इसे हटा दिया है. इसे बदला नहीं जा सकता.</string>
+    <string name="directory_review_error_text">ज़्यादा से ज़्यादा 2000 वर्ण.</string>
+    <string name="directory_review_error_revisions">बहुत बार बदलाव किया गया.</string>
+    <string name="directory_review_error_not_found">नहीं मिला. हो सकता है इसे मिटा दिया गया हो.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> स्टार</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> स्टार</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">5 में से <xliff:g id="rating" example="4.5">%1$s</xliff:g> रेटिंग, <xliff:g id="count" example="1">%2$d</xliff:g> समीक्षा</item>
+        <item quantity="other">5 में से <xliff:g id="rating" example="4.5">%1$s</xliff:g> रेटिंग, <xliff:g id="count" example="12">%2$d</xliff:g> समीक्षाएं</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">समीक्षा की <xliff:g id="count" example="1">%1$d</xliff:g> नई सूचना</item>
+        <item quantity="other">समीक्षा की <xliff:g id="count" example="6">%1$d</xliff:g> नई सूचनाएं</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (रूसी)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, डाउनलोड किया गया मॉडल ज़रूरी है</string>
+    <string name="title_pref_gigaam_models">GigaAM मॉडल (रूसी)</string>
+    <string name="title_pref_one_finger_tap_time">एक उंगली से सबसे लंबा टैप</string>
+    <string name="title_pref_volume_keys_during_calls">कॉल के दौरान वॉल्यूम बटन के निर्देश</string>
+    <string name="shortcut_toggle_keep_screen_on">स्क्रीन चालू रखें या स्क्रीन टाइमआउट होने दें</string>
+    <string name="keep_screen_on_now_on">स्क्रीन चालू रखी गई</string>
+    <string name="keep_screen_on_now_off">स्क्रीन टाइमआउट की अनुमति है</string>
+    <string name="title_pref_ai_descriptions_service">जानकारी के लिए एआई सेवा</string>
+    <string name="title_pref_ai_translation_service">अनुवाद के लिए एआई सेवा</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> की सेटिंग में चुना गया मॉडल</string>
+    <string name="gesture_trainer_finding_touch_cancelled">उंगली उठने से पहले Android ने टच रद्द कर दिया, जैसा हथेली माने गए टच के लिए होता है.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">टैप पर उंगली बहुत देर तक रहती है. \'<xliff:g id="setting">%1$s</xliff:g>\' बढ़ाने पर लंबे टैप माने जाते हैं.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android बड़े या असमान संपर्क क्षेत्र वाले टच रद्द करता है. स्क्रीन को कम हिस्से से छुएं.</string>
+    <string name="item_detail_description">ब्यौरा</string>
+    <string name="shortcut_toggle_explore_by_touch">कॉन्टेंट को छूकर, उसे सुनने की सुविधा चालू या बंद करें</string>
+    <string name="explore_by_touch_now_on">कॉन्टेंट को छूकर, उसे सुनने की सुविधा चालू</string>
+    <string name="explore_by_touch_now_off">कॉन्टेंट को छूकर, उसे सुनने की सुविधा बंद. इसे चालू करने के लिए, यह निर्देश किसी बटन से चलाएं, या SandFly बंद करके फिर से चालू करें.</string>
+    <string name="live_recognition_torch">टॉर्च</string>
+    <string name="shortcut_list_gestures">जेस्चर की सूची</string>
+    <string name="shortcut_list_app_gestures">इस ऐप्लिकेशन के जेस्चर की सूची</string>
+    <string name="list_gestures_profile_title">जेस्चर: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">कोई जेस्चर नहीं</string>
+    <string name="list_app_gestures_none">इस ऐप्लिकेशन में कोई जेस्चर नहीं</string>
+    <string name="directory_kind_macro">मैक्रो</string>
+    <string name="directory_kind_gesture_profile">जेस्चर प्रोफ़ाइल</string>
+    <string name="directory_kind_keymap">कीमैप</string>
+    <string name="directory_kind_app">किसी ऐप्लिकेशन में जेस्चर और कीबोर्ड शॉर्टकट</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> अपलोड करें</string>
+    <string name="directory_description">ब्यौरा</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> अपलोड किया गया, वर्शन <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">डायरेक्ट्री में मौजूद वर्शन जैसा ही है.</string>
+    <string name="directory_replaces">इस फ़ोन पर इन्हें बदलता है: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">बदलें</string>
+    <string name="directory_updates_category">अपडेट</string>
+    <string name="directory_version">वर्शन <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">वर्शन <xliff:g id="version" example="2">%1$s</xliff:g>, इंस्टॉल है</string>
+    <string name="directory_update_available">वर्शन <xliff:g id="version" example="3">%1$s</xliff:g> उपलब्ध है, वर्शन <xliff:g id="installed" example="2">%2$s</xliff:g> इंस्टॉल है</string>
+    <string name="account_error_banned">इस SandFly खाते पर पाबंदी लगी है.</string>
+    <string name="account_title">SandFly खाता</string>
+    <string name="account_not_signed_in">साइन इन नहीं किया गया</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly खाते में साइन इन करें</string>
+    <string name="account_sign_in_message">हर बार साइन इन करने पर इस पते पर एक कोड भेजा जाता है. यह पता दूसरों को नहीं दिखाया जाता.</string>
+    <string name="account_email">ईमेल पता</string>
+    <string name="account_code">कोड</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> पर भेजा गया कोड डालें.</string>
+    <string name="account_name">अपलोड पर दिखाया जाने वाला नाम</string>
+    <string name="account_name_message">2 से 40 वर्ण.</string>
+    <string name="account_sign_out">साइन आउट करें</string>
+    <string name="account_failed">नहीं हो सका: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">बहुत ज़्यादा अनुरोध. बाद में फिर से कोशिश करें.</string>
+    <string name="account_error_email">मान्य ईमेल पता नहीं है.</string>
+    <string name="account_error_code">गलत या समय-सीमा खत्म हो चुका कोड.</string>
+    <string name="account_error_name">नाम 2 से 40 वर्णों का होना चाहिए.</string>
+    <string name="account_error_unavailable">अभी साइन-इन ईमेल नहीं भेजे जा सकते. बाद में फिर से कोशिश करें.</string>
+    <string name="account_error_token">साइन आउट हो गया. फिर से साइन इन करें.</string>
+    <string name="sandfly_directory">SandFly डायरेक्ट्री</string>
+    <string name="script_from_directory">SandFly डायरेक्ट्री से.</string>
+    <string name="directory_upload">SandFly डायरेक्ट्री पर अपलोड करें</string>
+    <string name="directory_uploading">अपलोड हो रहा है</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> अपलोड किया गया.</string>
+    <string name="directory_uploaded_script">SandFly के हस्ताक्षर करने के बाद ही इंस्टॉल की गई कॉपियां अपने-आप इस वर्शन पर अपडेट होती हैं.</string>
+    <string name="directory_theme_needs_version">SandFly डायरेक्ट्री पर अपलोड के लिए वर्शन ज़रूरी है.</string>
+    <string name="sound_theme_version">वर्शन</string>
+    <string name="sound_theme_set_version">वर्शन सेट करें</string>
+    <string name="sound_theme_version_value">वर्शन <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">यह खाता SandFly डायरेक्ट्री पर अपलोड नहीं कर सकता.</string>
+    <string name="directory_error_taken">किसी दूसरे खाते ने इस आईडी वाली स्क्रिप्ट या इस नाम वाली थीम अपलोड की है.</string>
+    <string name="directory_error_removed">SandFly ने यह आइटम डायरेक्ट्री से हटा दिया है.</string>
+    <string name="directory_error_version">वर्शन <xliff:g id="version" example="1.2">%1$s</xliff:g> से ज़्यादा होना चाहिए.</string>
+    <string name="directory_error_duplicate">डायरेक्ट्री में मौजूद <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> जैसा ही है.</string>
+    <string name="directory_error_large">फ़ाइल बहुत बड़ी है.</string>
+    <string name="directory_error_invalid">अपलोड नहीं किया जा सकता: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">खोजें</string>
+    <string name="directory_empty">अभी तक कुछ अपलोड नहीं किया गया</string>
+    <string name="directory_none_found">कुछ नहीं मिला</string>
+    <string name="directory_more">और दिखाएं</string>
+    <string name="directory_uploads_category">अपलोड</string>
+    <string name="directory_your_uploads">आपके अपलोड</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> ने अपलोड किया</string>
+    <string name="directory_install">इंस्टॉल करें</string>
+    <string name="directory_report">शिकायत करें</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> की शिकायत करें</string>
+    <string name="directory_report_message">SandFly के डेवलपर को भेजा जाता है.</string>
+    <string name="directory_report_reason">वजह</string>
+    <string name="directory_reported">शिकायत भेजी गई</string>
+    <string name="directory_no_uploads">कोई अपलोड नहीं</string>
+    <string name="directory_kind_script">स्क्रिप्ट</string>
+    <string name="directory_kind_theme">साउंड थीम</string>
+    <string name="directory_removed_by_sandfly">SandFly ने हटाया</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> डाउनलोड</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> डाउनलोड</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> मिटाएं?</string>
+    <string name="directory_delete_message">इसे SandFly डायरेक्ट्री से हटा दिया जाता है. इंस्टॉल की गई कॉपियां बनी रहती हैं.</string>
+    <string name="directory_delete">मिटाएं</string>
+    <string name="sound_themes_updates_category">अपडेट</string>
+    <string name="sound_themes_auto_update">साउंड थीम अपने-आप अपडेट करें</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> साउंड थीम अपडेट की गई: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> साउंड थीम अपडेट की गईं: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">सभी साउंड थीम अप-टू-डेट हैं</string>
+    <string name="title_pref_resume_volume_key">फिर से शुरू करने के लिए वॉल्यूम बटन दबाना</string>
+    <string name="value_resume_volume_key_none">कोई नहीं</string>
+    <string name="message_resume_keyguard_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> दबाएं, या फ़ोन लॉक करके चालू करें ताकि लॉक स्क्रीन दिखे.</string>
+    <string name="message_resume_screen_on_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> दबाएं, या स्क्रीन बंद करके फिर से चालू करें.</string>
+    <string name="message_resume_manual_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें या <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> दबाएं.</string>
+    <string name="message_resume_keyguard_no_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें, या फ़ोन लॉक करके चालू करें ताकि लॉक स्क्रीन दिखे.</string>
+    <string name="message_resume_screen_on_no_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें, या स्क्रीन बंद करके फिर से चालू करें.</string>
+    <string name="message_resume_manual_no_key">फिर से शुरू करने के लिए, \'SandFly रुका हुआ है\' सूचना पर टैप करें.</string>
+    <string name="resume_press_volume_down_triple">आवाज़ कम करने वाला बटन तीन बार जल्दी-जल्दी</string>
+    <string name="resume_press_volume_down_double">आवाज़ कम करने वाला बटन दो बार जल्दी-जल्दी</string>
+    <string name="resume_press_volume_down_long">आवाज़ कम करने वाला बटन देर तक</string>
+    <string name="resume_press_volume_up_triple">आवाज़ बढ़ाने वाला बटन तीन बार जल्दी-जल्दी</string>
+    <string name="resume_press_volume_up_double">आवाज़ बढ़ाने वाला बटन दो बार जल्दी-जल्दी</string>
+    <string name="resume_press_volume_up_long">आवाज़ बढ़ाने वाला बटन देर तक</string>
+    <string name="picture_description_take">फ़ोटो लें</string>
+    <string name="title_pref_picture_framing_guidance">फ़्रेमिंग के निर्देश</string>
+    <string name="title_pref_picture_framing_torch">अंधेरा होने पर टॉर्च चालू करें</string>
+    <string name="picture_framing_point">कैमरे को टेक्स्ट की ओर करें</string>
+    <string name="picture_framing_move_left">बाईं ओर ले जाएं</string>
+    <string name="picture_framing_move_right">दाईं ओर ले जाएं</string>
+    <string name="picture_framing_move_up">ऊपर ले जाएं</string>
+    <string name="picture_framing_move_down">नीचे ले जाएं</string>
+    <string name="picture_framing_move_closer">पास ले जाएं</string>
+    <string name="picture_framing_move_farther">दूर ले जाएं</string>
+    <string name="picture_framing_hold_still">स्थिर रखें</string>
+    <string name="picture_framing_no_text">कोई टेक्स्ट नहीं मिला</string>
+    <string name="title_pref_caller_voice">कॉल करने वाले के नाम की वॉइस</string>
+    <string name="title_pref_caller_stream">कॉल करने वाले के नाम का वॉल्यूम</string>
+    <string name="caller_stream_speech">बोली के वॉल्यूम जैसा</string>
+    <string name="title_pref_command_feedback_queue">निर्देशों के नतीजे कतार में रखें</string>
+    <string name="title_place_markers">जगह के मार्कर</string>
+    <string name="summary_selector_place_markers">स्क्रीन पर अगले या पिछले मार्कर पर जाएं</string>
+    <string name="shortcut_go_to_place_marker">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> पर जाएं</string>
+    <string name="shortcut_set_place_marker_number">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> सेट करें</string>
+    <string name="shortcut_next_place_marker">अगला मार्कर</string>
+    <string name="shortcut_previous_place_marker">पिछला मार्कर</string>
+    <string name="shortcut_set_place_marker">मार्कर सेट करें</string>
+    <string name="shortcut_delete_place_marker">मार्कर मिटाएं</string>
+    <string name="shortcut_delete_screen_place_markers">इस स्क्रीन के सभी मार्कर मिटाएं</string>
+    <string name="place_marker_set">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> सेट किया गया</string>
+    <string name="place_marker_number">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">मार्कर <xliff:g id="old_number" example="2">%1$d</xliff:g> अब मार्कर <xliff:g id="new_number" example="5">%2$d</xliff:g> है</string>
+    <string name="place_marker_moved_here_from">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> को <xliff:g id="item" example="Inbox">%2$s</xliff:g> से यहां ले जाया गया</string>
+    <string name="place_marker_moved_here">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> को यहां ले जाया गया</string>
+    <string name="place_marker_not_found">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> नहीं मिला</string>
+    <string name="place_marker_none_numbered">इस स्क्रीन पर मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> नहीं है</string>
+    <string name="place_markers_none">इस स्क्रीन पर कोई मार्कर नहीं</string>
+    <string name="place_markers_not_found">इस स्क्रीन पर कोई मार्कर नहीं मिला</string>
+    <string name="place_marker_screen_unknown">स्क्रीन की पहचान नहीं हुई</string>
+    <string name="place_marker_deleted">मार्कर <xliff:g id="number" example="3">%1$d</xliff:g> मिटाया गया</string>
+    <string name="place_marker_none_here">यहां कोई मार्कर नहीं</string>
+    <string name="place_markers_locked">मार्कर इस्तेमाल करने के लिए डिवाइस अनलॉक करें</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> मार्कर मिटाया गया</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> मार्कर मिटाए गए</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">जगह के मार्कर मैनेज करें</string>
+    <string name="place_markers_this_screen">यह स्क्रीन</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> मार्कर</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> मार्कर</item>
+    </plurals>
+    <string name="place_markers_page">पेज</string>
+    <string name="place_marker_no_text">कोई टेक्स्ट नहीं</string>
+    <string name="place_markers_delete_all">सभी मार्कर मिटाएं</string>
+    <string name="place_markers_delete_all_title">हर स्क्रीन के सभी मार्कर मिटाएं?</string>
+    <string name="place_markers_delete">मिटाएं</string>
+    <string name="place_markers_empty">कोई मार्कर नहीं</string>
+    <string name="shortcut_return_from_marker">मार्कर से वापस जाएं</string>
+    <string name="place_marker_no_return_position">इस स्क्रीन पर वापस जाने के लिए कोई जगह नहीं</string>
+    <string name="place_marker_return_position_not_found">वापस जाने की जगह नहीं मिली</string>
 </resources>

@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Atnaujinti taškų padėtį rašant</string>
     <string name="title_pref_return_to_previous_keyboard">Grįžti į ankstesnę klaviatūrą</string>
     <string name="title_pref_keep_open_after_sending">Palikti klaviatūrą atidarytą po siuntimo</string>
+    <string name="title_pref_one_dot_at_a_time">Kurti langelius po vieną tašką</string>
+    <string name="one_handed_gestures_title">Gestai viena ranka</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientacijos užraktas, kai ekranas nukreiptas nuo jūsų</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientacijos užraktas stalo režimu</string>
+    <string name="orientation_lock_unlocked">Atrakinta</string>
+    <string name="orientation_lock_rotation">Ekrano pasukimas %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Pranešti apie automatinio užbaigimo pasiūlymus</string>
+    <string name="no_field_suggestions_announcement">Nėra automatinio užbaigimo pasiūlymų</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d automatinio užbaigimo pasiūlymas</item>
+        <item quantity="few">%d automatinio užbaigimo pasiūlymai</item>
+        <item quantity="many">%d automatinio užbaigimo pasiūlymo</item>
+        <item quantity="other">%d automatinio užbaigimo pasiūlymų</item>
+    </plurals>
 </resources>

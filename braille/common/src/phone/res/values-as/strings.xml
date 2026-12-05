@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ইণ্ডোনেচিয়ান</string>
     <string name="code_user_facing_name_afrikaans">আফ্ৰিকান</string>
     <string name="bk_gesture_dictate">শ্ৰুতিলিখন</string>
+    <string name="slate_and_stylus">শ্লেট আৰু ষ্টাইলাছ ম’ড</string>
+    <string name="slate_and_stylus_detail">ডিভাইচটো আপোনাৰ ফালে মুখ কৰি থিয়কৈ ধৰক, বাওঁফালে বিন্দু 4 5 6 আৰু সোঁফালে 1 2 3 (শ্লেট আৰু ষ্টাইলাছ ম’ড)</string>
+    <string name="reverse_slate_and_stylus">ওলোটা শ্লেট আৰু ষ্টাইলাছ ম’ড</string>
+    <string name="reverse_slate_and_stylus_detail">ডিভাইচটো আপোনাৰ ফালে মুখ কৰি থিয়কৈ ধৰক, বাওঁফালে বিন্দু 1 2 3 আৰু সোঁফালে 4 5 6 (ওলোটা শ্লেট আৰু ষ্টাইলাছ ম’ড)</string>
+    <string name="braille_cell_no_dots">কোনো বিন্দু নাই</string>
+    <string name="bk_gesture_previous_field_suggestion">পূৰ্বৱৰ্তী স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</string>
+    <string name="bk_gesture_next_field_suggestion">পৰৱৰ্তী স্বয়ংসম্পূৰ্ণ পৰামৰ্শ</string>
+    <string name="bk_gesture_choose_field_suggestion">স্বয়ংসম্পূৰ্ণ পৰামৰ্শ বাছনি কৰক</string>
 </resources>

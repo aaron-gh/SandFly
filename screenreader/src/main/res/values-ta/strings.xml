@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">உரை மாறியது. மாற்றப்படவில்லை.</string>
   <string name="translation_field_too_long">மொழிபெயர்க்க உரை மிக நீளமாக உள்ளது. அதிகபட்சம் <xliff:g id="count" example="5,000">%1$s</xliff:g> எழுத்துகளைத் தேர்ந்தெடுக்கவும்.</string>
   <string name="title_pref_dictation_languages">சொல்வதை எழுதும் மொழிகள்</string>
+    <string name="title_list_reading">பட்டியல்களில் புதிய உருப்படிகளைப் படி</string>
+    <string name="list_reading_action_on">இந்தப் பட்டியலில் புதிய உருப்படிகளைப் படி</string>
+    <string name="list_reading_action_off">இந்தப் பட்டியலில் புதிய உருப்படிகளைப் படிப்பதை நிறுத்து</string>
+    <string name="list_reading_turned_on">இந்தப் பட்டியலில் புதிய உருப்படிகள் படிக்கப்படுகின்றன</string>
+    <string name="list_reading_turned_off">இந்தப் பட்டியலில் புதிய உருப்படிகளைப் படிப்பது நிறுத்தப்பட்டது</string>
+    <string name="list_reading_empty">பட்டியல்கள் இல்லை</string>
+    <string name="list_reading_remove">அகற்று</string>
+    <string name="list_reading_remove_all">எல்லாப் பட்டியல்களையும் அகற்று</string>
+    <string name="list_reading_removed">பட்டியல் அகற்றப்பட்டது</string>
+    <string name="label_dialog_text_position">இந்த உறுப்புக்கான லேபிளாகப் பயன்படுத்த வேண்டிய உரையை உள்ளிடவும்\nஉள் view பெயர் இல்லை. நிலை: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android அணுகல்தன்மை அமைப்புகள்</string>
+    <string name="title_pref_handwriting_gestures">கையெழுத்து விசைப்பலகை சைகைகள்</string>
+    <string name="handwriting_action_none">செயல் இல்லை</string>
+    <string name="handwriting_action_space">இடைவெளியை டைப் செய்</string>
+    <string name="handwriting_action_delete">கர்சருக்கு முன் உள்ள எழுத்தை நீக்கு</string>
+    <string name="handwriting_action_new_line">புதிய வரி அல்லது புலச் செயல்</string>
+    <string name="handwriting_action_next_reading">கடைசி எழுத்தின் அடுத்த வாசிப்பு</string>
+    <string name="handwriting_action_read_before_cursor">கர்சருக்கு முன் உள்ள உரையைப் படி</string>
+    <string name="handwriting_action_read_all">எல்லா உரையையும் படி</string>
+    <string name="handwriting_action_next_character">அடுத்த எழுத்துக்குச் செல்</string>
+    <string name="handwriting_action_previous_character">முந்தைய எழுத்துக்குச் செல்</string>
+    <string name="handwriting_action_next_word">அடுத்த சொல்லுக்குச் செல்</string>
+    <string name="handwriting_action_previous_word">முந்தைய சொல்லுக்குச் செல்</string>
+    <string name="handwriting_action_next_sentence">அடுத்த வாக்கியத்துக்குச் செல்</string>
+    <string name="handwriting_action_previous_sentence">முந்தைய வாக்கியத்துக்குச் செல்</string>
+    <string name="handwriting_action_next_paragraph">அடுத்த பத்திக்குச் செல்</string>
+    <string name="handwriting_action_previous_paragraph">முந்தைய பத்திக்குச் செல்</string>
+    <string name="handwriting_action_start_of_text">உரையின் தொடக்கத்துக்குச் செல்</string>
+    <string name="handwriting_action_end_of_text">உரையின் இறுதிக்குச் செல்</string>
+    <string name="handwriting_action_selection_mode">தேர்ந்தெடுத்தல் பயன்முறையை இயக்கு அல்லது முடக்கு</string>
+    <string name="handwriting_action_select_all">எல்லாம் தேர்ந்தெடு</string>
+    <string name="handwriting_action_cut">வெட்டு</string>
+    <string name="handwriting_action_copy">நகலெடு</string>
+    <string name="handwriting_action_paste">ஒட்டு</string>
+    <string name="handwriting_action_delete_all">எல்லாம் தேர்ந்தெடுத்து நீக்கு</string>
+    <string name="handwriting_action_tutorial">பயிற்சியைத் திற</string>
+    <string name="handwriting_action_hide">விசைப்பலகையை மறை</string>
+    <string name="handwriting_action_next_keyboard">அடுத்த விசைப்பலகை</string>
+    <string name="handwriting_action_previous_keyboard">முந்தைய விசைப்பலகை</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> வினாடிகளில் சைகை இல்லை</string>
+    <string name="script_builder_recording_started">பதிவுசெய்கிறது. உருப்படியை அழுத்தவும், பிறகு அதற்குப் பின் வரும் ஒவ்வொரு உருப்படியையும் (மெனு உள்ளீடுகள் போன்றவை) அழுத்தவும், பிறகு செயலைப் பதிவுசெய்கிறது அறிவிப்பைத் திறக்கவும்.</string>
+    <string name="script_builder_recording_unnamed">ID அல்லது லேபிள் இல்லாத உருப்படிகளின் அழுத்தங்கள் பதிவுசெய்யப்படவில்லை.</string>
+    <string name="hide_screen_turned_off_after_stop">திரையை மறை முடக்கப்பட்டுள்ளது. திரை மறைக்கப்பட்ட உடனேயே SandFly முடக்கப்பட்டது.</string>
+    <string name="title_pref_window_names_on_app_change">ஆப்ஸ் மாறும்போது மட்டும் சாளரப் பெயர்கள்</string>
+    <string name="directory_rights_message">விநியோகிக்க உங்களுக்கு உரிமை உள்ள உள்ளடக்கத்தை மட்டும் பதிவேற்றவும்: நீங்கள் உருவாக்கிய அல்லது பகிர அனுமதி உள்ள உள்ளடக்கம். இது பதிவேற்றத்தில் உள்ள குறியீடு, ஒலிகள் போன்ற அனைத்துக்கும் பொருந்தும்.</string>
+    <string name="directory_rights_agree">ஏற்றுப் பதிவேற்று</string>
+    <string name="directory_version_removed">பதிப்பு <xliff:g id="version" example="1.2">%1$s</xliff:g> SandFly-ஆல் அகற்றப்பட்டது: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">பிரெய்ல் உள்ளீடு</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">பிரெய்ல் விசை அழுத்தங்கள்</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">பிரெய்ல் விசைகள்</string>
+    <string name="braille_input_on">பிரெய்ல் உள்ளீடு இயக்கத்தில்</string>
+    <string name="braille_input_off">பிரெய்ல் உள்ளீடு முடக்கத்தில்</string>
+    <string name="braille_input_no_dots">புள்ளிகள் இல்லை</string>
+    <string name="shortcut_toggle_braille_input">பிரெய்ல் உள்ளீட்டை இயக்கு அல்லது முடக்கு</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB சுருக்கங்கள்</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">சுருக்கெழுத்துகள்</string>
+    <string name="abbreviation_add">சுருக்கெழுத்தைச் சேர்</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">சுருக்கெழுத்து</string>
+    <string name="abbreviation_text">உரை</string>
+    <string name="abbreviation_enter_abbreviation">1 முதல் 32 எழுத்துகளை உள்ளிடவும்</string>
+    <string name="abbreviation_enter_text">ஒரே வரியில் 1 முதல் 500 எழுத்துக்குறிகளை உள்ளிடவும்</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, விரிவாக்கம் செயல்தவிர்க்கப்பட்டது</string>
+    <string name="title_pref_category_spelling">எழுத்துப்பிழை</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">எழுத்துப்பிழை சரிபார்ப்பான்</string>
+    <string name="value_spell_checker_android">Android எழுத்துப்பிழை சரிபார்ப்பான்</string>
+    <string name="value_spell_checker_dictionary">பதிவிறக்கிய அகராதி</string>
+    <string name="value_spell_checker_off">முடக்கு</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">எழுத்துப்பிழை சரிபார்ப்பான் மொழி</string>
+    <string name="value_spell_language_word_list">சொல் பட்டியல் மொழி</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">அகராதியைப் பதிவிறக்கு</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">அகராதி பதிவிறக்கப்படுகிறது</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">அகராதியை நீக்கு</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">அகராதி பதிவிறக்கப்பட்டது</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">அகராதி பதிவிறக்கம் தோல்வியடைந்தது</string>
+    <string name="sandfly_keyboard_dictionary_deleted">அகராதி நீக்கப்பட்டது</string>
+    <string name="directory_reviews">மதிப்பாய்வுகள்</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-இன் மதிப்பாய்வுகள்</string>
+    <string name="directory_review">மதிப்பாய்வு</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-இன் மதிப்பாய்வு</string>
+    <string name="directory_no_reviews">மதிப்பாய்வுகள் இல்லை</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited"><xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g> அன்று திருத்தப்பட்டது</string>
+    <string name="directory_review_removed_reason">SandFly-ஆல் அகற்றப்பட்டது: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">காரணம்: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">உங்கள் மதிப்பாய்வு</string>
+    <string name="directory_review_write">மதிப்பாய்வு எழுது</string>
+    <string name="directory_review_write_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ஐ மதிப்பாய்வு செய்</string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> மதிப்பாய்வைத் திருத்து</string>
+    <string name="directory_review_rating">மதிப்பீடு</string>
+    <string name="directory_review_text">மதிப்பாய்வு உரை</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> எழுதிய மதிப்பாய்வைப் புகாரளி</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> எழுதிய பதிலைப் புகாரளி</string>
+    <string name="directory_review_delete_message">உங்கள் மதிப்பாய்வையும் அதன் முந்தைய பதிப்புகளையும் நீக்கவா?</string>
+    <string name="directory_response_delete_message">உங்கள் பதிலையும் அதன் முந்தைய பதிப்புகளையும் நீக்கவா?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> அளித்த பதில்: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">பதில்</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> அளித்த பதில்</string>
+    <string name="directory_respond">பதிலளி</string>
+    <string name="directory_review_revisions">மதிப்பாய்வுத் திருத்தங்கள்</string>
+    <string name="directory_response_revisions">பதில் திருத்தங்கள்</string>
+    <string name="directory_review_edited_by_sandfly">SandFly திருத்தியது</string>
+    <string name="directory_review_edit">மதிப்பாய்வைத் திருத்து</string>
+    <string name="directory_review_delete">மதிப்பாய்வை நீக்கு</string>
+    <string name="directory_response_edit">பதிலைத் திருத்து</string>
+    <string name="directory_response_delete">பதிலை நீக்கு</string>
+    <string name="directory_response_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>க்குப் பதில்</string>
+    <string name="directory_notifications">மதிப்பாய்வு அறிவிப்புகள்</string>
+    <string name="directory_no_notifications">அறிவிப்புகள் இல்லை</string>
+    <string name="directory_notification_unread">படிக்காதது</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>க்குப் புதிய மதிப்பாய்வு</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> மதிப்பாய்வு திருத்தப்பட்டது</string>
+    <string name="directory_notification_review_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வை SandFly நீக்கியது</string>
+    <string name="directory_notification_review_restored"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வை SandFly மீட்டெடுத்தது</string>
+    <string name="directory_notification_review_support_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வை SandFly திருத்தியது</string>
+    <string name="directory_notification_review_revision_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வின் முந்தைய பதிப்பை SandFly நீக்கியது</string>
+    <string name="directory_notification_response_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வுக்குப் பதில்</string>
+    <string name="directory_notification_response_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய உங்கள் மதிப்பாய்வுக்கான பதில் திருத்தப்பட்டது</string>
+    <string name="directory_notification_response_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய ஒரு மதிப்பாய்வுக்கான உங்கள் பதிலை SandFly நீக்கியது</string>
+    <string name="directory_notification_response_restored"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய ஒரு மதிப்பாய்வுக்கான உங்கள் பதிலை SandFly மீட்டெடுத்தது</string>
+    <string name="directory_notification_response_support_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய ஒரு மதிப்பாய்வுக்கான உங்கள் பதிலை SandFly திருத்தியது</string>
+    <string name="directory_notification_response_revision_deleted"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> பற்றிய ஒரு மதிப்பாய்வுக்கான உங்கள் பதிலின் முந்தைய பதிப்பை SandFly நீக்கியது</string>
+    <string name="directory_review_error_own">உங்கள் சொந்தப் பதிவேற்றங்களை மதிப்பாய்வு செய்ய முடியாது.</string>
+    <string name="directory_review_error_owner">பதிவேற்றியவர் மட்டுமே பதிலளிக்க முடியும்.</string>
+    <string name="directory_review_error_removed">SandFly இதை அகற்றியது. இதை மாற்ற முடியாது.</string>
+    <string name="directory_review_error_text">அதிகபட்சம் 2000 எழுத்துக்குறிகள்.</string>
+    <string name="directory_review_error_revisions">அதிக முறை திருத்தப்பட்டது.</string>
+    <string name="directory_review_error_not_found">கண்டறியப்படவில்லை. இது நீக்கப்பட்டிருக்கலாம்.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> நட்சத்திரம்</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> நட்சத்திரங்கள்</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">5-க்கு <xliff:g id="rating" example="4.5">%1$s</xliff:g> மதிப்பீடு, <xliff:g id="count" example="1">%2$d</xliff:g> மதிப்பாய்வு</item>
+        <item quantity="other">5-க்கு <xliff:g id="rating" example="4.5">%1$s</xliff:g> மதிப்பீடு, <xliff:g id="count" example="12">%2$d</xliff:g> மதிப்பாய்வுகள்</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> புதிய மதிப்பாய்வு அறிவிப்பு</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> புதிய மதிப்பாய்வு அறிவிப்புகள்</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ரஷ்யன்)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, பதிவிறக்கிய மாடல் தேவை</string>
+    <string name="title_pref_gigaam_models">GigaAM மாடல்கள் (ரஷ்யன்)</string>
+    <string name="title_pref_one_finger_tap_time">அதிகபட்ச ஒரு விரல் தட்டல்</string>
+    <string name="title_pref_volume_keys_during_calls">அழைப்புகளின்போது ஒலியளவு விசைக் கட்டளைகள்</string>
+    <string name="shortcut_toggle_keep_screen_on">திரையை இயக்கத்தில் வை அல்லது திரை நேர முடிவை அனுமதி</string>
+    <string name="keep_screen_on_now_on">திரை இயக்கத்தில் வைக்கப்பட்டுள்ளது</string>
+    <string name="keep_screen_on_now_off">திரை நேர முடிவு அனுமதிக்கப்பட்டது</string>
+    <string name="title_pref_ai_descriptions_service">விளக்கங்களுக்கான AI சேவை</string>
+    <string name="title_pref_ai_translation_service">மொழிபெயர்ப்புக்கான AI சேவை</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> அமைப்புகளில் உள்ள மாடல்</string>
+    <string name="gesture_trainer_finding_touch_cancelled">தொடுதல் உயர்த்தப்படும் முன் Android அதை ரத்துசெய்தது, உள்ளங்கை என்று கருதும் தொடுதலுக்கு அது செய்வது போல.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">தட்டலில் விரல் அதிக நேரம் கீழே இருக்கிறது. <xliff:g id="setting">%1$s</xliff:g> அமைப்பை அதிகரித்தால் நீளமான தட்டல்கள் அனுமதிக்கப்படும்.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">பெரிய அல்லது சீரற்ற தொடு பரப்புள்ள தொடுதல்களை Android ரத்துசெய்கிறது. சிறிய தொடு பரப்புடன் தொடவும்.</string>
+    <string name="item_detail_description">விளக்கம்</string>
+    <string name="shortcut_toggle_explore_by_touch">தொடுவதன் மூலம் அறிதலை இயக்கு அல்லது முடக்கு</string>
+    <string name="explore_by_touch_now_on">தொடுவதன் மூலம் அறிதல் இயக்கத்தில்</string>
+    <string name="explore_by_touch_now_off">தொடுவதன் மூலம் அறிதல் முடக்கத்தில். இதை இயக்க, இந்தக் கட்டளையை ஒரு விசையால் இயக்கவும், அல்லது SandFly-ஐ முடக்கி மீண்டும் இயக்கவும்.</string>
+    <string name="live_recognition_torch">டார்ச்</string>
+    <string name="shortcut_list_gestures">சைகைகளைப் பட்டியலிடு</string>
+    <string name="shortcut_list_app_gestures">இந்த ஆப்ஸில் உள்ள சைகைகளைப் பட்டியலிடு</string>
+    <string name="list_gestures_profile_title">சைகைகள்: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">சைகைகள் இல்லை</string>
+    <string name="list_app_gestures_none">இந்த ஆப்ஸில் சைகைகள் இல்லை</string>
+    <string name="directory_kind_macro">மேக்ரோ</string>
+    <string name="directory_kind_gesture_profile">சைகை சுயவிவரம்</string>
+    <string name="directory_kind_keymap">கீ-மேப்</string>
+    <string name="directory_kind_app">ஒரு ஆப்ஸில் உள்ள சைகைகளும் கீபோர்டு ஷார்ட்கட்களும்</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>-ஐப் பதிவேற்று</string>
+    <string name="directory_description">விளக்கம்</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> பதிவேற்றப்பட்டது, பதிப்பு <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">கோப்பகத்தில் உள்ள பதிப்பைப் போலவே உள்ளது.</string>
+    <string name="directory_replaces">இந்த ஃபோனில் மாற்றப்படுபவை: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">மாற்று</string>
+    <string name="directory_updates_category">புதுப்பிப்புகள்</string>
+    <string name="directory_version">பதிப்பு <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">பதிப்பு <xliff:g id="version" example="2">%1$s</xliff:g>, நிறுவப்பட்டது</string>
+    <string name="directory_update_available">பதிப்பு <xliff:g id="version" example="3">%1$s</xliff:g> கிடைக்கிறது, பதிப்பு <xliff:g id="installed" example="2">%2$s</xliff:g> நிறுவப்பட்டுள்ளது</string>
+    <string name="account_error_banned">இந்த SandFly கணக்கு தடைசெய்யப்பட்டுள்ளது.</string>
+    <string name="account_title">SandFly கணக்கு</string>
+    <string name="account_not_signed_in">உள்நுழையவில்லை</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly கணக்கில் உள்நுழை</string>
+    <string name="account_sign_in_message">ஒவ்வொரு முறை உள்நுழையும்போதும் இந்த முகவரிக்கு ஒரு குறியீடு அனுப்பப்படும். முகவரி மற்றவர்களுக்குக் காட்டப்படாது.</string>
+    <string name="account_email">மின்னஞ்சல் முகவரி</string>
+    <string name="account_code">குறியீடு</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g>க்கு அனுப்பப்பட்ட குறியீட்டை உள்ளிடவும்.</string>
+    <string name="account_name">பதிவேற்றங்களில் காட்டப்படும் பெயர்</string>
+    <string name="account_name_message">2 முதல் 40 எழுத்துக்குறிகள்.</string>
+    <string name="account_sign_out">வெளியேறு</string>
+    <string name="account_failed">தோல்வி: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">அதிகமான கோரிக்கைகள். பிறகு மீண்டும் முயலவும்.</string>
+    <string name="account_error_email">சரியான மின்னஞ்சல் முகவரி அல்ல.</string>
+    <string name="account_error_code">தவறான அல்லது காலாவதியான குறியீடு.</string>
+    <string name="account_error_name">பெயர் 2 முதல் 40 எழுத்துக்குறிகள் இருக்க வேண்டும்.</string>
+    <string name="account_error_unavailable">உள்நுழைவு மின்னஞ்சல்களை இப்போது அனுப்ப முடியாது. பிறகு மீண்டும் முயலவும்.</string>
+    <string name="account_error_token">வெளியேற்றப்பட்டது. மீண்டும் உள்நுழையவும்.</string>
+    <string name="sandfly_directory">SandFly கோப்பகம்</string>
+    <string name="script_from_directory">SandFly கோப்பகத்திலிருந்து.</string>
+    <string name="directory_upload">SandFly கோப்பகத்தில் பதிவேற்று</string>
+    <string name="directory_uploading">பதிவேற்றுகிறது</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> பதிவேற்றப்பட்டது.</string>
+    <string name="directory_uploaded_script">SandFly கையொப்பமிட்ட பிறகே நிறுவப்பட்ட நகல்கள் இந்தப் பதிப்புக்குத் தானாகப் புதுப்பிக்கப்படும்.</string>
+    <string name="directory_theme_needs_version">SandFly கோப்பகத்தில் பதிவேற்ற ஒரு பதிப்பு தேவை.</string>
+    <string name="sound_theme_version">பதிப்பு</string>
+    <string name="sound_theme_set_version">பதிப்பை அமை</string>
+    <string name="sound_theme_version_value">பதிப்பு <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">இந்தக் கணக்கு SandFly கோப்பகத்தில் பதிவேற்ற முடியாது.</string>
+    <string name="directory_error_taken">வேறொரு கணக்கு இந்த ID உள்ள ஸ்கிரிப்டையோ இந்தப் பெயருள்ள தீமையோ பதிவேற்றியுள்ளது.</string>
+    <string name="directory_error_removed">SandFly இந்த உருப்படியைக் கோப்பகத்திலிருந்து அகற்றியது.</string>
+    <string name="directory_error_version">பதிப்பு <xliff:g id="version" example="1.2">%1$s</xliff:g>-ஐ விட உயர்வாக இருக்க வேண்டும்.</string>
+    <string name="directory_error_duplicate">கோப்பகத்தில் உள்ள <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> போலவே உள்ளது.</string>
+    <string name="directory_error_large">கோப்பு மிகப் பெரியது.</string>
+    <string name="directory_error_invalid">பதிவேற்ற முடியாது: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">தேடு</string>
+    <string name="directory_empty">இதுவரை எதுவும் பதிவேற்றப்படவில்லை</string>
+    <string name="directory_none_found">எதுவும் கண்டறியப்படவில்லை</string>
+    <string name="directory_more">மேலும் காட்டு</string>
+    <string name="directory_uploads_category">பதிவேற்றங்கள்</string>
+    <string name="directory_your_uploads">உங்கள் பதிவேற்றங்கள்</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">பதிவேற்றியவர்: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">நிறுவு</string>
+    <string name="directory_report">புகாரளி</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ஐப் புகாரளி</string>
+    <string name="directory_report_message">SandFly டெவலப்பருக்கு அனுப்பப்படும்.</string>
+    <string name="directory_report_reason">காரணம்</string>
+    <string name="directory_reported">புகார் அனுப்பப்பட்டது</string>
+    <string name="directory_no_uploads">பதிவேற்றங்கள் இல்லை</string>
+    <string name="directory_kind_script">ஸ்கிரிப்ட்</string>
+    <string name="directory_kind_theme">ஒலி தீம்</string>
+    <string name="directory_removed_by_sandfly">SandFly-ஆல் அகற்றப்பட்டது</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> பதிவிறக்கம்</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> பதிவிறக்கங்கள்</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-ஐ நீக்கவா?</string>
+    <string name="directory_delete_message">இது SandFly கோப்பகத்திலிருந்து அகற்றப்படும். நிறுவப்பட்ட நகல்கள் அப்படியே இருக்கும்.</string>
+    <string name="directory_delete">நீக்கு</string>
+    <string name="sound_themes_updates_category">புதுப்பிப்புகள்</string>
+    <string name="sound_themes_auto_update">ஒலி தீம்களைத் தானாகப் புதுப்பி</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ஒலி தீம் புதுப்பிக்கப்பட்டது: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ஒலி தீம்கள் புதுப்பிக்கப்பட்டன: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">எல்லா ஒலி தீம்களும் புதுப்பித்த நிலையில் உள்ளன</string>
+    <string name="title_pref_resume_volume_key">மீண்டும் தொடங்குவதற்கான ஒலியளவு விசை அழுத்தம்</string>
+    <string name="value_resume_volume_key_none">ஏதுமில்லை</string>
+    <string name="message_resume_keyguard_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும், <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> அழுத்தவும், அல்லது பூட்டுத் திரை காட்டப்படும்படி ஃபோனைப் பூட்டி எழுப்பவும்.</string>
+    <string name="message_resume_screen_on_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும், <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> அழுத்தவும், அல்லது திரையை முடக்கி மீண்டும் இயக்கவும்.</string>
+    <string name="message_resume_manual_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும் அல்லது <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> அழுத்தவும்.</string>
+    <string name="message_resume_keyguard_no_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும், அல்லது பூட்டுத் திரை காட்டப்படும்படி ஃபோனைப் பூட்டி எழுப்பவும்.</string>
+    <string name="message_resume_screen_on_no_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும், அல்லது திரையை முடக்கி மீண்டும் இயக்கவும்.</string>
+    <string name="message_resume_manual_no_key">மீண்டும் தொடங்க, SandFly இடைநிறுத்தப்பட்டது அறிவிப்பைத் தட்டவும்.</string>
+    <string name="resume_press_volume_down_triple">ஒலியளவைக் குறைக்கும் விசையை விரைவாக 3 முறை</string>
+    <string name="resume_press_volume_down_double">ஒலியளவைக் குறைக்கும் விசையை விரைவாக 2 முறை</string>
+    <string name="resume_press_volume_down_long">ஒலியளவைக் குறைக்கும் விசையை நீண்ட நேரம்</string>
+    <string name="resume_press_volume_up_triple">ஒலியளவைக் கூட்டும் விசையை விரைவாக 3 முறை</string>
+    <string name="resume_press_volume_up_double">ஒலியளவைக் கூட்டும் விசையை விரைவாக 2 முறை</string>
+    <string name="resume_press_volume_up_long">ஒலியளவைக் கூட்டும் விசையை நீண்ட நேரம்</string>
+    <string name="picture_description_take">படம் எடு</string>
+    <string name="title_pref_picture_framing_guidance">சட்டகம் அமைக்கும் வழிகாட்டல்</string>
+    <string name="title_pref_picture_framing_torch">இருட்டாக இருக்கும்போது டார்ச்சை இயக்கு</string>
+    <string name="picture_framing_point">கேமராவை உரையை நோக்கிக் காட்டவும்</string>
+    <string name="picture_framing_move_left">இடதுபுறம் நகர்த்தவும்</string>
+    <string name="picture_framing_move_right">வலதுபுறம் நகர்த்தவும்</string>
+    <string name="picture_framing_move_up">மேலே நகர்த்தவும்</string>
+    <string name="picture_framing_move_down">கீழே நகர்த்தவும்</string>
+    <string name="picture_framing_move_closer">அருகில் கொண்டு செல்லவும்</string>
+    <string name="picture_framing_move_farther">தொலைவில் கொண்டு செல்லவும்</string>
+    <string name="picture_framing_hold_still">அசையாமல் பிடிக்கவும்</string>
+    <string name="picture_framing_no_text">உரை கண்டறியப்படவில்லை</string>
+    <string name="title_pref_caller_voice">அழைப்பவர் குரல்</string>
+    <string name="title_pref_caller_stream">அழைப்பவர் ஒலியளவு</string>
+    <string name="caller_stream_speech">பேச்சு ஒலியளவைப் போலவே</string>
+    <string name="title_pref_command_feedback_queue">கட்டளைப் பின்னூட்டத்தை வரிசைப்படுத்து</string>
+    <string name="title_place_markers">இடக் குறிப்பான்கள்</string>
+    <string name="summary_selector_place_markers">திரையில் அடுத்த அல்லது முந்தைய குறிப்பானுக்குச் செல்</string>
+    <string name="shortcut_go_to_place_marker">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g>-க்குச் செல்</string>
+    <string name="shortcut_set_place_marker_number">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g>-ஐ அமை</string>
+    <string name="shortcut_next_place_marker">அடுத்த குறிப்பான்</string>
+    <string name="shortcut_previous_place_marker">முந்தைய குறிப்பான்</string>
+    <string name="shortcut_set_place_marker">குறிப்பானை அமை</string>
+    <string name="shortcut_delete_place_marker">குறிப்பானை நீக்கு</string>
+    <string name="shortcut_delete_screen_place_markers">இந்தத் திரையில் உள்ள எல்லாக் குறிப்பான்களையும் நீக்கு</string>
+    <string name="place_marker_set">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> அமைக்கப்பட்டது</string>
+    <string name="place_marker_number">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">குறிப்பான் <xliff:g id="old_number" example="2">%1$d</xliff:g> இப்போது குறிப்பான் <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> <xliff:g id="item" example="Inbox">%2$s</xliff:g>-இலிருந்து இங்கே நகர்த்தப்பட்டது</string>
+    <string name="place_marker_moved_here">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> இங்கே நகர்த்தப்பட்டது</string>
+    <string name="place_marker_not_found">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> கண்டறியப்படவில்லை</string>
+    <string name="place_marker_none_numbered">இந்தத் திரையில் குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> இல்லை</string>
+    <string name="place_markers_none">இந்தத் திரையில் குறிப்பான்கள் இல்லை</string>
+    <string name="place_markers_not_found">இந்தத் திரையில் குறிப்பான்கள் எதுவும் கண்டறியப்படவில்லை</string>
+    <string name="place_marker_screen_unknown">திரை தெரியவில்லை</string>
+    <string name="place_marker_deleted">குறிப்பான் <xliff:g id="number" example="3">%1$d</xliff:g> நீக்கப்பட்டது</string>
+    <string name="place_marker_none_here">இங்கே குறிப்பான் இல்லை</string>
+    <string name="place_markers_locked">குறிப்பான்களைப் பயன்படுத்தச் சாதனத்தின் பூட்டைத் திறக்கவும்</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> குறிப்பான் நீக்கப்பட்டது</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> குறிப்பான்கள் நீக்கப்பட்டன</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">இடக் குறிப்பான்களை நிர்வகி</string>
+    <string name="place_markers_this_screen">இந்தத் திரை</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> குறிப்பான்</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> குறிப்பான்கள்</item>
+    </plurals>
+    <string name="place_markers_page">பக்கம்</string>
+    <string name="place_marker_no_text">உரை இல்லை</string>
+    <string name="place_markers_delete_all">எல்லாக் குறிப்பான்களையும் நீக்கு</string>
+    <string name="place_markers_delete_all_title">எல்லாத் திரைகளிலும் உள்ள எல்லாக் குறிப்பான்களையும் நீக்கவா?</string>
+    <string name="place_markers_delete">நீக்கு</string>
+    <string name="place_markers_empty">குறிப்பான்கள் இல்லை</string>
+    <string name="shortcut_return_from_marker">குறிப்பானிலிருந்து திரும்பு</string>
+    <string name="place_marker_no_return_position">இந்தத் திரையில் திரும்புவதற்கான நிலை இல்லை</string>
+    <string name="place_marker_return_position_not_found">திரும்புவதற்கான நிலை கண்டறியப்படவில்லை</string>
 </resources>

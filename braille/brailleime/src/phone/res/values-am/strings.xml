@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">በሚተይቡበት ጊዜ የነጥብ አቀማመጦችን ያዘምኑ</string>
     <string name="title_pref_return_to_previous_keyboard">ወደ ቀዳሚው የቁልፍ ሰሌዳ ተመለስ</string>
     <string name="title_pref_keep_open_after_sending">ከመላክ በኋላ የቁልፍ ሰሌዳውን ክፍት አቆይ</string>
+    <string name="title_pref_one_dot_at_a_time">ሕዋሶችን በአንድ ነጥብ በአንድ ጊዜ ገንባ</string>
+    <string name="one_handed_gestures_title">የአንድ እጅ የእጅ ምልክቶች</string>
+    <string name="title_pref_orientation_lock_screen_away">በማያ ገጽ-ወደ-ውጭ ሁነታ የአቅጣጫ ቁልፍ</string>
+    <string name="title_pref_orientation_lock_tabletop">በጠረጴዛ ላይ ሁነታ የአቅጣጫ ቁልፍ</string>
+    <string name="orientation_lock_unlocked">አልተቆለፈም</string>
+    <string name="orientation_lock_rotation">የማያ ገጽ ማሽከርከር %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">የራስ-ሙላ አስተያየቶችን አሳውቅ</string>
+    <string name="no_field_suggestions_announcement">ምንም የራስ-ሙላ አስተያየቶች የሉም</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d የራስ-ሙላ አስተያየት</item>
+        <item quantity="other">%d የራስ-ሙላ አስተያየቶች</item>
+    </plurals>
 </resources>

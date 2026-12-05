@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">इंडोनेशियाई</string>
     <string name="code_user_facing_name_afrikaans">अफ़्रीकांस</string>
     <string name="bk_gesture_dictate">बोलकर लिखें</string>
+    <string name="slate_and_stylus">स्लेट और स्टायलस मोड</string>
+    <string name="slate_and_stylus_detail">डिवाइस को सीधा अपनी ओर रखें, बिंदु 4 5 6 बाईं ओर और 1 2 3 दाईं ओर (स्लेट और स्टायलस मोड)</string>
+    <string name="reverse_slate_and_stylus">उल्टा स्लेट और स्टायलस मोड</string>
+    <string name="reverse_slate_and_stylus_detail">डिवाइस को सीधा अपनी ओर रखें, बिंदु 1 2 3 बाईं ओर और 4 5 6 दाईं ओर (उल्टा स्लेट और स्टायलस मोड)</string>
+    <string name="braille_cell_no_dots">कोई बिंदु नहीं</string>
+    <string name="bk_gesture_previous_field_suggestion">पिछला ऑटोकंप्लीट सुझाव</string>
+    <string name="bk_gesture_next_field_suggestion">अगला ऑटोकंप्लीट सुझाव</string>
+    <string name="bk_gesture_choose_field_suggestion">ऑटोकंप्लीट सुझाव चुनें</string>
 </resources>

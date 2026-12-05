@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Yozayotganda nuqta joylashuvini yangilash</string>
     <string name="title_pref_return_to_previous_keyboard">Avvalgi klaviaturaga qaytish</string>
     <string name="title_pref_keep_open_after_sending">Yuborgandan keyin klaviaturani ochiq qoldirish</string>
+    <string name="title_pref_one_dot_at_a_time">Kataklarni bittadan nuqta bilan yaratish</string>
+    <string name="one_handed_gestures_title">Bir qoʻl uchun imo-ishoralar</string>
+    <string name="title_pref_orientation_lock_screen_away">Ekran tashqariga qaragan rejimda yoʻnalish qulfi</string>
+    <string name="title_pref_orientation_lock_tabletop">Stol rejimida yoʻnalish qulfi</string>
+    <string name="orientation_lock_unlocked">Qulflanmagan</string>
+    <string name="orientation_lock_rotation">Ekran burilishi %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Avtomatik toʻldirish takliflarini eʼlon qilish</string>
+    <string name="no_field_suggestions_announcement">Avtomatik toʻldirish takliflari yoʻq</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ta avtomatik toʻldirish taklifi</item>
+        <item quantity="other">%d ta avtomatik toʻldirish taklifi</item>
+    </plurals>
 </resources>

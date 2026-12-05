@@ -3105,4 +3105,337 @@
   <string name="translation_field_changed">Текст изменился. Не заменён.</string>
   <string name="translation_field_too_long">Текст слишком длинный для перевода. Выберите не более <xliff:g id="count" example="5,000">%1$s</xliff:g> символов.</string>
   <string name="title_pref_dictation_languages">Языки диктовки</string>
+    <string name="title_list_reading">Чтение новых элементов в списках</string>
+    <string name="list_reading_action_on">Читать новые элементы в этом списке</string>
+    <string name="list_reading_action_off">Не читать новые элементы в этом списке</string>
+    <string name="list_reading_turned_on">Новые элементы в этом списке читаются</string>
+    <string name="list_reading_turned_off">Новые элементы в этом списке не читаются</string>
+    <string name="list_reading_empty">Нет списков</string>
+    <string name="list_reading_remove">Удалить</string>
+    <string name="list_reading_remove_all">Удалить все списки</string>
+    <string name="list_reading_removed">Список удалён</string>
+    <string name="label_dialog_text_position">Введите текст ярлыка для этого элемента\nНет внутреннего имени представления. Позиция: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Настройки специальных возможностей Android</string>
+    <string name="title_pref_handwriting_gestures">Жесты рукописной клавиатуры</string>
+    <string name="handwriting_action_none">Нет действия</string>
+    <string name="handwriting_action_space">Ввести пробел</string>
+    <string name="handwriting_action_delete">Удалить символ перед курсором</string>
+    <string name="handwriting_action_new_line">Новая строка или действие поля</string>
+    <string name="handwriting_action_next_reading">Следующий вариант распознавания последнего написанного</string>
+    <string name="handwriting_action_read_before_cursor">Прочитать текст перед курсором</string>
+    <string name="handwriting_action_read_all">Прочитать весь текст</string>
+    <string name="handwriting_action_next_character">Перейти к следующему символу</string>
+    <string name="handwriting_action_previous_character">Перейти к предыдущему символу</string>
+    <string name="handwriting_action_next_word">Перейти к следующему слову</string>
+    <string name="handwriting_action_previous_word">Перейти к предыдущему слову</string>
+    <string name="handwriting_action_next_sentence">Перейти к следующему предложению</string>
+    <string name="handwriting_action_previous_sentence">Перейти к предыдущему предложению</string>
+    <string name="handwriting_action_next_paragraph">Перейти к следующему абзацу</string>
+    <string name="handwriting_action_previous_paragraph">Перейти к предыдущему абзацу</string>
+    <string name="handwriting_action_start_of_text">Перейти в начало текста</string>
+    <string name="handwriting_action_end_of_text">Перейти в конец текста</string>
+    <string name="handwriting_action_selection_mode">Включить или выключить режим выделения</string>
+    <string name="handwriting_action_select_all">Выделить всё</string>
+    <string name="handwriting_action_cut">Вырезать</string>
+    <string name="handwriting_action_copy">Копировать</string>
+    <string name="handwriting_action_paste">Вставить</string>
+    <string name="handwriting_action_delete_all">Выделить всё и удалить</string>
+    <string name="handwriting_action_tutorial">Открыть руководство</string>
+    <string name="handwriting_action_hide">Скрыть клавиатуру</string>
+    <string name="handwriting_action_next_keyboard">Следующая клавиатура</string>
+    <string name="handwriting_action_previous_keyboard">Предыдущая клавиатура</string>
+    <string name="command_perform_gesture_timeout">Нет жеста в течение <xliff:g id="seconds" example="10">%1$d</xliff:g> с</string>
+    <string name="script_builder_recording_started">Запись. Нажмите элемент, затем каждый следующий за ним элемент, например пункты меню, затем откройте уведомление «Запись действия».</string>
+    <string name="script_builder_recording_unnamed">Нажатия на элементы без идентификатора или ярлыка не записаны.</string>
+    <string name="hide_screen_turned_off_after_stop">Функция «Защитить экран» выключена. SandFly был выключен сразу после защиты экрана.</string>
+    <string name="title_pref_window_names_on_app_change">Названия окон только при смене приложения</string>
+    <string name="directory_rights_message">Загружайте только контент, который вы вправе распространять: созданный вами или тот, на распространение которого у вас есть разрешение. Это относится ко всему содержимому загрузки, например к коду и звукам.</string>
+    <string name="directory_rights_agree">Принять и загрузить</string>
+    <string name="directory_version_removed">Версия <xliff:g id="version" example="1.2">%1$s</xliff:g> удалена SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Ввод шрифтом Брайля</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Нажатия клавиш Брайля</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Клавиши Брайля</string>
+    <string name="braille_input_on">Ввод шрифтом Брайля включён</string>
+    <string name="braille_input_off">Ввод шрифтом Брайля выключен</string>
+    <string name="braille_input_no_dots">Нет точек</string>
+    <string name="shortcut_toggle_braille_input">Включить или выключить ввод шрифтом Брайля</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Сокращения UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Аббревиатуры</string>
+    <string name="abbreviation_add">Добавить аббревиатуру</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Аббревиатура</string>
+    <string name="abbreviation_text">Текст</string>
+    <string name="abbreviation_enter_abbreviation">Введите от 1 до 32 букв</string>
+    <string name="abbreviation_enter_text">Введите от 1 до 500 символов в одной строке</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, расшифровка отменена</string>
+    <string name="title_pref_category_spelling">Правописание</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Проверка орфографии</string>
+    <string name="value_spell_checker_android">Проверка орфографии Android</string>
+    <string name="value_spell_checker_dictionary">Загруженный словарь</string>
+    <string name="value_spell_checker_off">Выкл.</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Язык проверки орфографии</string>
+    <string name="value_spell_language_word_list">Язык списка слов</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Скачать словарь</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Скачивание словаря</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Удалить словарь</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Словарь скачан</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Не удалось скачать словарь</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Словарь удалён</string>
+    <string name="directory_reviews">Отзывы</string>
+    <string name="directory_reviews_of">Отзывы о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Отзыв</string>
+    <string name="directory_review_of">Отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Нет отзывов</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">изменено <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Удалено SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Причина: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Ваш отзыв</string>
+    <string name="directory_review_write">Написать отзыв</string>
+    <string name="directory_review_write_title">Отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Изменить отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Оценка</string>
+    <string name="directory_review_text">Текст отзыва</string>
+    <string name="directory_review_report_title">Пожаловаться на отзыв пользователя <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Пожаловаться на ответ пользователя <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Удалить ваш отзыв и его предыдущие версии?</string>
+    <string name="directory_response_delete_message">Удалить ваш ответ и его предыдущие версии?</string>
+    <string name="directory_response_from">Ответ от <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Ответ</string>
+    <string name="directory_response_by">Ответ от <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Ответить</string>
+    <string name="directory_review_revisions">Версии отзыва</string>
+    <string name="directory_response_revisions">Версии ответа</string>
+    <string name="directory_review_edited_by_sandfly">изменено SandFly</string>
+    <string name="directory_review_edit">Изменить отзыв</string>
+    <string name="directory_review_delete">Удалить отзыв</string>
+    <string name="directory_response_edit">Изменить ответ</string>
+    <string name="directory_response_delete">Удалить ответ</string>
+    <string name="directory_response_title">Ответ пользователю <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Уведомления об отзывах</string>
+    <string name="directory_no_notifications">Нет уведомлений</string>
+    <string name="directory_notification_unread">Не прочитано</string>
+    <string name="directory_notification_review_new">Новый отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> изменён</string>
+    <string name="directory_notification_review_deleted">SandFly удалил ваш отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly восстановил ваш отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly изменил ваш отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly удалил предыдущую версию вашего отзыва о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Ответ на ваш отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Ответ на ваш отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> изменён</string>
+    <string name="directory_notification_response_deleted">SandFly удалил ваш ответ на отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly восстановил ваш ответ на отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly изменил ваш ответ на отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly удалил предыдущую версию вашего ответа на отзыв о <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Нельзя оставлять отзывы о своих загрузках.</string>
+    <string name="directory_review_error_owner">Отвечать может только автор загрузки.</string>
+    <string name="directory_review_error_removed">Удалено SandFly. Изменить нельзя.</string>
+    <string name="directory_review_error_text">Не более 2000 символов.</string>
+    <string name="directory_review_error_revisions">Слишком много изменений.</string>
+    <string name="directory_review_error_not_found">Не найдено. Возможно, удалено.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> звезда</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> звезды</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> звёзд</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> звезды</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> из 5, <xliff:g id="count" example="1">%2$d</xliff:g> отзыв</item>
+        <item quantity="few">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> из 5, <xliff:g id="count" example="12">%2$d</xliff:g> отзыва</item>
+        <item quantity="many">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> из 5, <xliff:g id="count" example="12">%2$d</xliff:g> отзывов</item>
+        <item quantity="other">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> из 5, <xliff:g id="count" example="12">%2$d</xliff:g> отзыва</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> новое уведомление об отзывах</item>
+        <item quantity="few"><xliff:g id="count" example="6">%1$d</xliff:g> новых уведомления об отзывах</item>
+        <item quantity="many"><xliff:g id="count" example="6">%1$d</xliff:g> новых уведомлений об отзывах</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> нового уведомления об отзывах</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (русский)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, нужна загруженная модель</string>
+    <string name="title_pref_gigaam_models">Модели GigaAM (русский)</string>
+    <string name="title_pref_one_finger_tap_time">Максимальная длительность касания одним пальцем</string>
+    <string name="title_pref_volume_keys_during_calls">Команды клавиш громкости во время звонков</string>
+    <string name="shortcut_toggle_keep_screen_on">Не выключать экран или разрешить тайм-аут экрана</string>
+    <string name="keep_screen_on_now_on">Экран не выключается</string>
+    <string name="keep_screen_on_now_off">Тайм-аут экрана разрешён</string>
+    <string name="title_pref_ai_descriptions_service">ИИ-сервис для описаний</string>
+    <string name="title_pref_ai_translation_service">ИИ-сервис для перевода</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Модель из настроек <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android отменил касание до отрыва пальца, как он делает с касанием, принятым за ладонь.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Палец слишком долго остаётся на экране при касании. Большее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более долгие касания.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android отменяет касания с большой или неровной площадью контакта. Касайтесь меньшей площадью.</string>
+    <string name="item_detail_description">Описание</string>
+    <string name="shortcut_toggle_explore_by_touch">Включить или выключить изучение касанием</string>
+    <string name="explore_by_touch_now_on">Изучение касанием включено</string>
+    <string name="explore_by_touch_now_off">Изучение касанием выключено. Чтобы включить его, выполните эту команду клавишей или выключите и включите SandFly.</string>
+    <string name="live_recognition_torch">Фонарик</string>
+    <string name="shortcut_list_gestures">Список жестов</string>
+    <string name="shortcut_list_app_gestures">Список жестов в этом приложении</string>
+    <string name="list_gestures_profile_title">Жесты: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Нет жестов</string>
+    <string name="list_app_gestures_none">Нет жестов в этом приложении</string>
+    <string name="directory_kind_macro">Макрос</string>
+    <string name="directory_kind_gesture_profile">Профиль жестов</string>
+    <string name="directory_kind_keymap">Раскладка клавиш</string>
+    <string name="directory_kind_app">Жесты и быстрые клавиши в приложении</string>
+    <string name="directory_upload_title">Загрузить <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Описание</string>
+    <string name="directory_uploaded_item">Загружено: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, версия <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Совпадает с версией в каталоге.</string>
+    <string name="directory_replaces">Заменяет на этом телефоне: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Заменить</string>
+    <string name="directory_updates_category">Обновления</string>
+    <string name="directory_version">Версия <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Версия <xliff:g id="version" example="2">%1$s</xliff:g>, установлена</string>
+    <string name="directory_update_available">Доступна версия <xliff:g id="version" example="3">%1$s</xliff:g>, установлена версия <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Этот аккаунт SandFly заблокирован.</string>
+    <string name="account_title">Аккаунт SandFly</string>
+    <string name="account_not_signed_in">Вход не выполнен</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Вход в аккаунт SandFly</string>
+    <string name="account_sign_in_message">При каждом входе на этот адрес отправляется код. Адрес не показывается другим пользователям.</string>
+    <string name="account_email">Адрес электронной почты</string>
+    <string name="account_code">Код</string>
+    <string name="account_code_message">Введите код, отправленный на адрес <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Имя в загрузках</string>
+    <string name="account_name_message">От 2 до 40 символов.</string>
+    <string name="account_sign_out">Выйти</string>
+    <string name="account_failed">Ошибка: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Слишком много запросов. Повторите попытку позже.</string>
+    <string name="account_error_email">Недействительный адрес электронной почты.</string>
+    <string name="account_error_code">Неверный код или срок его действия истёк.</string>
+    <string name="account_error_name">Имя должно содержать от 2 до 40 символов.</string>
+    <string name="account_error_unavailable">Сейчас невозможно отправить письма для входа. Повторите попытку позже.</string>
+    <string name="account_error_token">Выполнен выход. Войдите снова.</string>
+    <string name="sandfly_directory">Каталог SandFly</string>
+    <string name="script_from_directory">Из каталога SandFly.</string>
+    <string name="directory_upload">Загрузить в каталог SandFly</string>
+    <string name="directory_uploading">Загрузка</string>
+    <string name="directory_uploaded">Загружено: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Установленные копии обновляются до этой версии автоматически только после подписания SandFly.</string>
+    <string name="directory_theme_needs_version">Для загрузки в каталог SandFly нужна версия.</string>
+    <string name="sound_theme_version">Версия</string>
+    <string name="sound_theme_set_version">Указать версию</string>
+    <string name="sound_theme_version_value">Версия <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Этот аккаунт не может загружать в каталог SandFly.</string>
+    <string name="directory_error_taken">Другой аккаунт загрузил скрипт с этим идентификатором или тему с этим названием.</string>
+    <string name="directory_error_removed">SandFly удалил этот элемент из каталога.</string>
+    <string name="directory_error_version">Версия должна быть выше <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Совпадает с <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> в каталоге.</string>
+    <string name="directory_error_large">Файл слишком большой.</string>
+    <string name="directory_error_invalid">Невозможно загрузить: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Поиск</string>
+    <string name="directory_empty">Пока ничего не загружено</string>
+    <string name="directory_none_found">Ничего не найдено</string>
+    <string name="directory_more">Показать ещё</string>
+    <string name="directory_uploads_category">Загрузки</string>
+    <string name="directory_your_uploads">Ваши загрузки</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Загрузил: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Установить</string>
+    <string name="directory_report">Пожаловаться</string>
+    <string name="directory_report_title">Пожаловаться на <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Отправляется разработчику SandFly.</string>
+    <string name="directory_report_reason">Причина</string>
+    <string name="directory_reported">Жалоба отправлена</string>
+    <string name="directory_no_uploads">Нет загрузок</string>
+    <string name="directory_kind_script">Скрипт</string>
+    <string name="directory_kind_theme">Звуковая тема</string>
+    <string name="directory_removed_by_sandfly">Удалено SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> скачивание</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> скачивания</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> скачиваний</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> скачивания</item>
+    </plurals>
+    <string name="directory_delete_title">Удалить <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Элемент удаляется из каталога SandFly. Установленные копии сохраняются.</string>
+    <string name="directory_delete">Удалить</string>
+    <string name="sound_themes_updates_category">Обновления</string>
+    <string name="sound_themes_auto_update">Обновлять звуковые темы автоматически</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Обновлена <xliff:g id="count" example="1">%1$d</xliff:g> звуковая тема: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="few">Обновлено <xliff:g id="count" example="2">%1$d</xliff:g> звуковые темы: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many">Обновлено <xliff:g id="count" example="2">%1$d</xliff:g> звуковых тем: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other">Обновлено <xliff:g id="count" example="2">%1$d</xliff:g> звуковой темы: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Все звуковые темы обновлены</string>
+    <string name="title_pref_resume_volume_key">Нажатие клавиши громкости для возобновления</string>
+    <string name="value_resume_volume_key_none">Нет</string>
+    <string name="message_resume_keyguard_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен», нажмите <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> или заблокируйте и выведите телефон из спящего режима, чтобы показался экран блокировки.</string>
+    <string name="message_resume_screen_on_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен», нажмите <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> или выключите и снова включите экран.</string>
+    <string name="message_resume_manual_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен» или нажмите <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен» или заблокируйте и выведите телефон из спящего режима, чтобы показался экран блокировки.</string>
+    <string name="message_resume_screen_on_no_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен» или выключите и снова включите экран.</string>
+    <string name="message_resume_manual_no_key">Чтобы возобновить работу, нажмите уведомление «SandFly приостановлен».</string>
+    <string name="resume_press_volume_down_triple">клавишу уменьшения громкости 3 раза быстро</string>
+    <string name="resume_press_volume_down_double">клавишу уменьшения громкости 2 раза быстро</string>
+    <string name="resume_press_volume_down_long">и удерживайте клавишу уменьшения громкости</string>
+    <string name="resume_press_volume_up_triple">клавишу увеличения громкости 3 раза быстро</string>
+    <string name="resume_press_volume_up_double">клавишу увеличения громкости 2 раза быстро</string>
+    <string name="resume_press_volume_up_long">и удерживайте клавишу увеличения громкости</string>
+    <string name="picture_description_take">Сфотографировать</string>
+    <string name="title_pref_picture_framing_guidance">Подсказки по кадрированию</string>
+    <string name="title_pref_picture_framing_torch">Включать фонарик в темноте</string>
+    <string name="picture_framing_point">Наведите камеру на текст</string>
+    <string name="picture_framing_move_left">Сдвиньте влево</string>
+    <string name="picture_framing_move_right">Сдвиньте вправо</string>
+    <string name="picture_framing_move_up">Сдвиньте вверх</string>
+    <string name="picture_framing_move_down">Сдвиньте вниз</string>
+    <string name="picture_framing_move_closer">Приблизьте</string>
+    <string name="picture_framing_move_farther">Отдалите</string>
+    <string name="picture_framing_hold_still">Не двигайте</string>
+    <string name="picture_framing_no_text">Текст не найден</string>
+    <string name="title_pref_caller_voice">Голос для звонящего</string>
+    <string name="title_pref_caller_stream">Громкость для звонящего</string>
+    <string name="caller_stream_speech">Как громкость речи</string>
+    <string name="title_pref_command_feedback_queue">Очередь ответов на команды</string>
+    <string name="title_place_markers">Метки</string>
+    <string name="summary_selector_place_markers">Перейти к следующей или предыдущей метке на экране</string>
+    <string name="shortcut_go_to_place_marker">Перейти к метке <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Поставить метку <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Следующая метка</string>
+    <string name="shortcut_previous_place_marker">Предыдущая метка</string>
+    <string name="shortcut_set_place_marker">Поставить метку</string>
+    <string name="shortcut_delete_place_marker">Удалить метку</string>
+    <string name="shortcut_delete_screen_place_markers">Удалить все метки на этом экране</string>
+    <string name="place_marker_set">Метка <xliff:g id="number" example="3">%1$d</xliff:g> поставлена</string>
+    <string name="place_marker_number">Метка <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Метка <xliff:g id="old_number" example="2">%1$d</xliff:g> теперь метка <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Метка <xliff:g id="number" example="3">%1$d</xliff:g> перемещена сюда с элемента <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Метка <xliff:g id="number" example="3">%1$d</xliff:g> перемещена сюда</string>
+    <string name="place_marker_not_found">Метка <xliff:g id="number" example="3">%1$d</xliff:g> не найдена</string>
+    <string name="place_marker_none_numbered">Нет метки <xliff:g id="number" example="3">%1$d</xliff:g> на этом экране</string>
+    <string name="place_markers_none">Нет меток на этом экране</string>
+    <string name="place_markers_not_found">На этом экране метки не найдены</string>
+    <string name="place_marker_screen_unknown">Экран неизвестен</string>
+    <string name="place_marker_deleted">Метка <xliff:g id="number" example="3">%1$d</xliff:g> удалена</string>
+    <string name="place_marker_none_here">Здесь нет метки</string>
+    <string name="place_markers_locked">Разблокируйте устройство, чтобы использовать метки</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Удалена <xliff:g id="count" example="1">%1$d</xliff:g> метка</item>
+        <item quantity="few">Удалено <xliff:g id="count" example="3">%1$d</xliff:g> метки</item>
+        <item quantity="many">Удалено <xliff:g id="count" example="3">%1$d</xliff:g> меток</item>
+        <item quantity="other">Удалено <xliff:g id="count" example="3">%1$d</xliff:g> метки</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Управление метками</string>
+    <string name="place_markers_this_screen">Этот экран</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> метка</item>
+        <item quantity="few"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> метки</item>
+        <item quantity="many"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> меток</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> метки</item>
+    </plurals>
+    <string name="place_markers_page">Страница</string>
+    <string name="place_marker_no_text">Нет текста</string>
+    <string name="place_markers_delete_all">Удалить все метки</string>
+    <string name="place_markers_delete_all_title">Удалить все метки на всех экранах?</string>
+    <string name="place_markers_delete">Удалить</string>
+    <string name="place_markers_empty">Нет меток</string>
+    <string name="shortcut_return_from_marker">Вернуться от метки</string>
+    <string name="place_marker_no_return_position">Нет позиции для возврата на этом экране</string>
+    <string name="place_marker_return_position_not_found">Позиция для возврата не найдена</string>
 </resources>

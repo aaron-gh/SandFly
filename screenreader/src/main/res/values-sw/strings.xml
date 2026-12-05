@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Maandishi yamebadilika. Hayajabadilishwa.</string>
   <string name="translation_field_too_long">Maandishi ni marefu mno kutafsiriwa. Chagua hadi herufi <xliff:g id="count" example="5,000">%1$s</xliff:g>.</string>
   <string name="title_pref_dictation_languages">Lugha za imla</string>
+    <string name="title_list_reading">Soma vipengee vipya katika orodha</string>
+    <string name="list_reading_action_on">Soma vipengee vipya katika orodha hii</string>
+    <string name="list_reading_action_off">Acha kusoma vipengee vipya katika orodha hii</string>
+    <string name="list_reading_turned_on">Inasoma vipengee vipya katika orodha hii</string>
+    <string name="list_reading_turned_off">Imeacha kusoma vipengee vipya katika orodha hii</string>
+    <string name="list_reading_empty">Hakuna orodha</string>
+    <string name="list_reading_remove">Ondoa</string>
+    <string name="list_reading_remove_all">Ondoa orodha zote</string>
+    <string name="list_reading_removed">Orodha imeondolewa</string>
+    <string name="label_dialog_text_position">Weka maandishi yatakayotumika kama lebo ya kipengee hiki\nHakuna jina la ndani la view. Nafasi: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Mipangilio ya ufikivu ya Android</string>
+    <string name="title_pref_handwriting_gestures">Ishara za kibodi ya mwandiko</string>
+    <string name="handwriting_action_none">Hakuna kitendo</string>
+    <string name="handwriting_action_space">Andika nafasi</string>
+    <string name="handwriting_action_delete">Futa herufi iliyo kabla ya kiteuzi</string>
+    <string name="handwriting_action_new_line">Mstari mpya au kitendo cha sehemu</string>
+    <string name="handwriting_action_next_reading">Utambuzi unaofuata wa maandishi ya mwisho</string>
+    <string name="handwriting_action_read_before_cursor">Soma maandishi yaliyo kabla ya kiteuzi</string>
+    <string name="handwriting_action_read_all">Soma maandishi yote</string>
+    <string name="handwriting_action_next_character">Nenda kwenye herufi inayofuata</string>
+    <string name="handwriting_action_previous_character">Nenda kwenye herufi iliyotangulia</string>
+    <string name="handwriting_action_next_word">Nenda kwenye neno linalofuata</string>
+    <string name="handwriting_action_previous_word">Nenda kwenye neno lililotangulia</string>
+    <string name="handwriting_action_next_sentence">Nenda kwenye sentensi inayofuata</string>
+    <string name="handwriting_action_previous_sentence">Nenda kwenye sentensi iliyotangulia</string>
+    <string name="handwriting_action_next_paragraph">Nenda kwenye aya inayofuata</string>
+    <string name="handwriting_action_previous_paragraph">Nenda kwenye aya iliyotangulia</string>
+    <string name="handwriting_action_start_of_text">Nenda mwanzo wa maandishi</string>
+    <string name="handwriting_action_end_of_text">Nenda mwisho wa maandishi</string>
+    <string name="handwriting_action_selection_mode">Washa au zima hali ya kuchagua</string>
+    <string name="handwriting_action_select_all">Chagua yote</string>
+    <string name="handwriting_action_cut">Kata</string>
+    <string name="handwriting_action_copy">Nakili</string>
+    <string name="handwriting_action_paste">Bandika</string>
+    <string name="handwriting_action_delete_all">Chagua yote na ufute</string>
+    <string name="handwriting_action_tutorial">Fungua mafunzo</string>
+    <string name="handwriting_action_hide">Ficha kibodi</string>
+    <string name="handwriting_action_next_keyboard">Kibodi inayofuata</string>
+    <string name="handwriting_action_previous_keyboard">Kibodi iliyotangulia</string>
+    <string name="command_perform_gesture_timeout">Hakuna ishara ndani ya sekunde <xliff:g id="seconds" example="10">%1$d</xliff:g></string>
+    <string name="script_builder_recording_started">Inarekodi. Bonyeza kipengee, kisha kila kipengee baada yake, kama vile vipengee vya menyu, kisha ufungue arifa ya Kurekodi kitendo.</string>
+    <string name="script_builder_recording_unnamed">Mibonyezo kwenye vipengee visivyo na kitambulisho (ID) wala lebo haikurekodiwa.</string>
+    <string name="hide_screen_turned_off_after_stop">Ficha skrini imezimwa. SandFly ilizimwa mara tu baada ya skrini kufichwa.</string>
+    <string name="title_pref_window_names_on_app_change">Majina ya madirisha tu programu inapobadilika</string>
+    <string name="directory_rights_message">Pakia tu maudhui ambayo una haki ya kuyasambaza: maudhui uliyotengeneza, au ambayo una ruhusa ya kuyashiriki. Hii inahusu kila kitu kwenye upakiaji, kama vile msimbo na sauti.</string>
+    <string name="directory_rights_agree">Kubali na upakie</string>
+    <string name="directory_version_removed">Toleo <xliff:g id="version" example="1.2">%1$s</xliff:g> limeondolewa na SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Uingizaji wa nukta nundu</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Mibonyezo ya vitufe vya nukta nundu</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Vitufe vya nukta nundu</string>
+    <string name="braille_input_on">Uingizaji wa nukta nundu umewashwa</string>
+    <string name="braille_input_off">Uingizaji wa nukta nundu umezimwa</string>
+    <string name="braille_input_no_dots">Hakuna nukta</string>
+    <string name="shortcut_toggle_braille_input">Washa au zima uingizaji wa nukta nundu</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Vifupisho vya UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Vifupisho</string>
+    <string name="abbreviation_add">Ongeza kifupisho</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Kifupisho</string>
+    <string name="abbreviation_text">Maandishi</string>
+    <string name="abbreviation_enter_abbreviation">Weka herufi 1 hadi 32</string>
+    <string name="abbreviation_enter_text">Weka herufi 1 hadi 500 kwenye mstari mmoja</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, upanuzi umetenduliwa</string>
+    <string name="title_pref_category_spelling">Tahajia</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Kikagua tahajia</string>
+    <string name="value_spell_checker_android">Kikagua tahajia cha Android</string>
+    <string name="value_spell_checker_dictionary">Kamusi iliyopakuliwa</string>
+    <string name="value_spell_checker_off">Kimezimwa</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Lugha ya kikagua tahajia</string>
+    <string name="value_spell_language_word_list">Lugha ya orodha ya maneno</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Pakua kamusi</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Inapakua kamusi</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Futa kamusi</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Kamusi imepakuliwa</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Imeshindwa kupakua kamusi</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Kamusi imefutwa</string>
+    <string name="directory_reviews">Maoni</string>
+    <string name="directory_reviews_of">Maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Maoni</string>
+    <string name="directory_review_of">Maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Hakuna maoni</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">yalihaririwa <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Yameondolewa na SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Sababu: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Maoni yako</string>
+    <string name="directory_review_write">Andika maoni</string>
+    <string name="directory_review_write_title">Toa maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Hariri maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Ukadiriaji</string>
+    <string name="directory_review_text">Maandishi ya maoni</string>
+    <string name="directory_review_report_title">Ripoti maoni ya <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Ripoti jibu la <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Ungependa kufuta maoni yako na matoleo yake ya awali?</string>
+    <string name="directory_response_delete_message">Ungependa kufuta jibu lako na matoleo yake ya awali?</string>
+    <string name="directory_response_from">Jibu kutoka kwa <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Jibu</string>
+    <string name="directory_response_by">Jibu kutoka kwa <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Jibu</string>
+    <string name="directory_review_revisions">Matoleo ya maoni</string>
+    <string name="directory_response_revisions">Matoleo ya jibu</string>
+    <string name="directory_review_edited_by_sandfly">limehaririwa na SandFly</string>
+    <string name="directory_review_edit">Hariri maoni</string>
+    <string name="directory_review_delete">Futa maoni</string>
+    <string name="directory_response_edit">Hariri jibu</string>
+    <string name="directory_response_delete">Futa jibu</string>
+    <string name="directory_response_title">Jibu kwa <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Arifa za maoni</string>
+    <string name="directory_no_notifications">Hakuna arifa</string>
+    <string name="directory_notification_unread">Haijasomwa</string>
+    <string name="directory_notification_review_new">Maoni mapya kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> yamehaririwa</string>
+    <string name="directory_notification_review_deleted">SandFly imefuta maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly imerejesha maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly imehariri maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly imefuta toleo la awali la maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Jibu kwa maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Jibu kwa maoni yako kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> limehaririwa</string>
+    <string name="directory_notification_response_deleted">SandFly imefuta jibu lako kwa maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly imerejesha jibu lako kwa maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly imehariri jibu lako kwa maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly imefuta toleo la awali la jibu lako kwa maoni kuhusu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Upakiaji wako mwenyewe hauwezi kutolewa maoni.</string>
+    <string name="directory_review_error_owner">Aliyepakia pekee ndiye anayeweza kujibu.</string>
+    <string name="directory_review_error_removed">SandFly imeondoa hiki. Hakiwezi kubadilishwa.</string>
+    <string name="directory_review_error_text">Herufi 2000 kwa upeo.</string>
+    <string name="directory_review_error_revisions">Imehaririwa mara nyingi mno.</string>
+    <string name="directory_review_error_not_found">Haikupatikana. Huenda imefutwa.</string>
+    <plurals name="directory_stars">
+        <item quantity="one">Nyota <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Nyota <xliff:g id="count" example="4">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Ukadiriaji <xliff:g id="rating" example="4.5">%1$s</xliff:g> kati ya 5, maoni <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other">Ukadiriaji <xliff:g id="rating" example="4.5">%1$s</xliff:g> kati ya 5, maoni <xliff:g id="count" example="12">%2$d</xliff:g></item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">Arifa <xliff:g id="count" example="1">%1$d</xliff:g> mpya ya maoni</item>
+        <item quantity="other">Arifa <xliff:g id="count" example="6">%1$d</xliff:g> mpya za maoni</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (Kirusi)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, inahitaji muundo uliopakuliwa</string>
+    <string name="title_pref_gigaam_models">Miundo ya GigaAM (Kirusi)</string>
+    <string name="title_pref_one_finger_tap_time">Mguso mrefu zaidi wa kidole kimoja</string>
+    <string name="title_pref_volume_keys_during_calls">Amri za vitufe vya sauti wakati wa simu</string>
+    <string name="shortcut_toggle_keep_screen_on">Weka skrini ikiwa imewashwa au ruhusu muda wa skrini kuisha</string>
+    <string name="keep_screen_on_now_on">Skrini inabaki ikiwa imewashwa</string>
+    <string name="keep_screen_on_now_off">Muda wa skrini kuisha umeruhusiwa</string>
+    <string name="title_pref_ai_descriptions_service">Huduma ya AI ya maelezo</string>
+    <string name="title_pref_ai_translation_service">Huduma ya AI ya tafsiri</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Muundo katika mipangilio ya <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android ilighairi mguso kabla kidole hakijainuliwa, kama inavyofanya kwa mguso inaouchukulia kuwa kiganja.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Kidole kinakaa chini muda mrefu mno kwenye mguso. <xliff:g id="setting">%1$s</xliff:g> ndefu zaidi inaruhusu miguso mirefu zaidi.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android hughairi miguso yenye eneo kubwa au lisilo sawa la mgusano. Gusa kwa eneo dogo zaidi la mgusano.</string>
+    <string name="item_detail_description">Maelezo</string>
+    <string name="shortcut_toggle_explore_by_touch">Washa au zima Chunguza kwa kugusa</string>
+    <string name="explore_by_touch_now_on">Chunguza kwa kugusa imewashwa</string>
+    <string name="explore_by_touch_now_off">Chunguza kwa kugusa imezimwa. Ili kuiwasha, tekeleza amri hii kwa kitufe, au zima SandFly kisha uiwashe.</string>
+    <string name="live_recognition_torch">Tochi</string>
+    <string name="shortcut_list_gestures">Orodhesha ishara</string>
+    <string name="shortcut_list_app_gestures">Orodhesha ishara katika programu hii</string>
+    <string name="list_gestures_profile_title">Ishara: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Hakuna ishara</string>
+    <string name="list_app_gestures_none">Hakuna ishara katika programu hii</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Wasifu wa ishara</string>
+    <string name="directory_kind_keymap">Ramani ya vitufe</string>
+    <string name="directory_kind_app">Ishara na mikato ya kibodi katika programu</string>
+    <string name="directory_upload_title">Pakia <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Maelezo</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> imepakiwa, toleo <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Sawa na toleo lililo kwenye saraka.</string>
+    <string name="directory_replaces">Inabadilisha kwenye simu hii: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Badilisha</string>
+    <string name="directory_updates_category">Masasisho</string>
+    <string name="directory_version">Toleo <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Toleo <xliff:g id="version" example="2">%1$s</xliff:g>, limesakinishwa</string>
+    <string name="directory_update_available">Toleo <xliff:g id="version" example="3">%1$s</xliff:g> linapatikana, toleo <xliff:g id="installed" example="2">%2$s</xliff:g> limesakinishwa</string>
+    <string name="account_error_banned">Akaunti hii ya SandFly imepigwa marufuku.</string>
+    <string name="account_title">Akaunti ya SandFly</string>
+    <string name="account_not_signed_in">Hujaingia</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Ingia katika akaunti ya SandFly</string>
+    <string name="account_sign_in_message">Msimbo hutumwa kwa anwani hii kila unapoingia. Anwani haionyeshwi kwa wengine.</string>
+    <string name="account_email">Anwani ya barua pepe</string>
+    <string name="account_code">Msimbo</string>
+    <string name="account_code_message">Weka msimbo uliotumwa kwa <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Jina linaloonyeshwa kwenye upakiaji</string>
+    <string name="account_name_message">Herufi 2 hadi 40.</string>
+    <string name="account_sign_out">Ondoka</string>
+    <string name="account_failed">Imeshindwa: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Maombi mengi mno. Jaribu tena baadaye.</string>
+    <string name="account_error_email">Si anwani sahihi ya barua pepe.</string>
+    <string name="account_error_code">Msimbo si sahihi au umeisha muda.</string>
+    <string name="account_error_name">Jina lazima liwe na herufi 2 hadi 40.</string>
+    <string name="account_error_unavailable">Barua pepe za kuingia haziwezi kutumwa sasa. Jaribu tena baadaye.</string>
+    <string name="account_error_token">Umeondolewa. Ingia tena.</string>
+    <string name="sandfly_directory">Saraka ya SandFly</string>
+    <string name="script_from_directory">Kutoka saraka ya SandFly.</string>
+    <string name="directory_upload">Pakia kwenye saraka ya SandFly</string>
+    <string name="directory_uploading">Inapakia</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> imepakiwa.</string>
+    <string name="directory_uploaded_script">Nakala zilizosakinishwa zinasasishwa kiotomatiki hadi toleo hili tu baada ya SandFly kulitia sahihi.</string>
+    <string name="directory_theme_needs_version">Upakiaji kwenye saraka ya SandFly unahitaji toleo.</string>
+    <string name="sound_theme_version">Toleo</string>
+    <string name="sound_theme_set_version">Weka toleo</string>
+    <string name="sound_theme_version_value">Toleo <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Akaunti hii haiwezi kupakia kwenye saraka ya SandFly.</string>
+    <string name="directory_error_taken">Akaunti nyingine ilipakia skripti yenye kitambulisho (ID) hiki au mandhari yenye jina hili.</string>
+    <string name="directory_error_removed">SandFly imeondoa kipengee hiki kwenye saraka.</string>
+    <string name="directory_error_version">Toleo lazima liwe juu kuliko <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Sawa na <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> kwenye saraka.</string>
+    <string name="directory_error_large">Faili ni kubwa mno.</string>
+    <string name="directory_error_invalid">Haiwezi kupakiwa: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Tafuta</string>
+    <string name="directory_empty">Bado hakuna kilichopakiwa</string>
+    <string name="directory_none_found">Hakuna kilichopatikana</string>
+    <string name="directory_more">Onyesha zaidi</string>
+    <string name="directory_uploads_category">Upakiaji</string>
+    <string name="directory_your_uploads">Upakiaji wako</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Imepakiwa na <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Sakinisha</string>
+    <string name="directory_report">Ripoti</string>
+    <string name="directory_report_title">Ripoti <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Hutumwa kwa msanidi programu wa SandFly.</string>
+    <string name="directory_report_reason">Sababu</string>
+    <string name="directory_reported">Ripoti imetumwa</string>
+    <string name="directory_no_uploads">Hakuna upakiaji</string>
+    <string name="directory_kind_script">Skripti</string>
+    <string name="directory_kind_theme">Mandhari ya sauti</string>
+    <string name="directory_removed_by_sandfly">Imeondolewa na SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one">Upakuaji <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Upakuaji <xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <string name="directory_delete_title">Ungependa kufuta <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Inaondolewa kwenye saraka ya SandFly. Nakala zilizosakinishwa zinabaki.</string>
+    <string name="directory_delete">Futa</string>
+    <string name="sound_themes_updates_category">Masasisho</string>
+    <string name="sound_themes_auto_update">Sasisha mandhari za sauti kiotomatiki</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Mandhari <xliff:g id="count" example="1">%1$d</xliff:g> ya sauti imesasishwa: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other">Mandhari <xliff:g id="count" example="2">%1$d</xliff:g> za sauti zimesasishwa: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Mandhari zote za sauti zimesasishwa</string>
+    <string name="title_pref_resume_volume_key">Kubonyeza kitufe cha sauti ili kuendelea</string>
+    <string name="value_resume_volume_key_none">Hakuna</string>
+    <string name="message_resume_keyguard_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa, bonyeza <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, au funga na uamshe simu ili skrini iliyofungwa ionyeshwe.</string>
+    <string name="message_resume_screen_on_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa, bonyeza <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, au zima skrini kisha uiwashe tena.</string>
+    <string name="message_resume_manual_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa au bonyeza <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa, au funga na uamshe simu ili skrini iliyofungwa ionyeshwe.</string>
+    <string name="message_resume_screen_on_no_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa, au zima skrini kisha uiwashe tena.</string>
+    <string name="message_resume_manual_no_key">Ili kuendelea, gusa arifa ya SandFly imesitishwa.</string>
+    <string name="resume_press_volume_down_triple">kitufe cha kupunguza sauti mara 3 haraka</string>
+    <string name="resume_press_volume_down_double">kitufe cha kupunguza sauti mara 2 haraka</string>
+    <string name="resume_press_volume_down_long">na ushikilie kitufe cha kupunguza sauti</string>
+    <string name="resume_press_volume_up_triple">kitufe cha kuongeza sauti mara 3 haraka</string>
+    <string name="resume_press_volume_up_double">kitufe cha kuongeza sauti mara 2 haraka</string>
+    <string name="resume_press_volume_up_long">na ushikilie kitufe cha kuongeza sauti</string>
+    <string name="picture_description_take">Piga picha</string>
+    <string name="title_pref_picture_framing_guidance">Mwongozo wa kupanga picha</string>
+    <string name="title_pref_picture_framing_torch">Washa tochi kukiwa na giza</string>
+    <string name="picture_framing_point">Elekeza kamera kwenye maandishi</string>
+    <string name="picture_framing_move_left">Sogeza kushoto</string>
+    <string name="picture_framing_move_right">Sogeza kulia</string>
+    <string name="picture_framing_move_up">Sogeza juu</string>
+    <string name="picture_framing_move_down">Sogeza chini</string>
+    <string name="picture_framing_move_closer">Sogeza karibu</string>
+    <string name="picture_framing_move_farther">Sogeza mbali</string>
+    <string name="picture_framing_hold_still">Shikilia bila kusogeza</string>
+    <string name="picture_framing_no_text">Hakuna maandishi yaliyopatikana</string>
+    <string name="title_pref_caller_voice">Sauti ya anayepiga simu</string>
+    <string name="title_pref_caller_stream">Kiwango cha sauti cha anayepiga simu</string>
+    <string name="caller_stream_speech">Sawa na sauti ya utamkaji</string>
+    <string name="title_pref_command_feedback_queue">Panga mrejesho wa amri kwenye foleni</string>
+    <string name="title_place_markers">Alama za mahali</string>
+    <string name="summary_selector_place_markers">Nenda kwenye alama inayofuata au iliyotangulia kwenye skrini</string>
+    <string name="shortcut_go_to_place_marker">Nenda kwenye alama <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Weka alama <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Alama inayofuata</string>
+    <string name="shortcut_previous_place_marker">Alama iliyotangulia</string>
+    <string name="shortcut_set_place_marker">Weka alama</string>
+    <string name="shortcut_delete_place_marker">Futa alama</string>
+    <string name="shortcut_delete_screen_place_markers">Futa alama zote kwenye skrini hii</string>
+    <string name="place_marker_set">Alama <xliff:g id="number" example="3">%1$d</xliff:g> imewekwa</string>
+    <string name="place_marker_number">Alama <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Alama <xliff:g id="old_number" example="2">%1$d</xliff:g> sasa ni alama <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Alama <xliff:g id="number" example="3">%1$d</xliff:g> imehamishwa hapa kutoka <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Alama <xliff:g id="number" example="3">%1$d</xliff:g> imehamishwa hapa</string>
+    <string name="place_marker_not_found">Alama <xliff:g id="number" example="3">%1$d</xliff:g> haikupatikana</string>
+    <string name="place_marker_none_numbered">Hakuna alama <xliff:g id="number" example="3">%1$d</xliff:g> kwenye skrini hii</string>
+    <string name="place_markers_none">Hakuna alama kwenye skrini hii</string>
+    <string name="place_markers_not_found">Hakuna alama zilizopatikana kwenye skrini hii</string>
+    <string name="place_marker_screen_unknown">Skrini haijulikani</string>
+    <string name="place_marker_deleted">Alama <xliff:g id="number" example="3">%1$d</xliff:g> imefutwa</string>
+    <string name="place_marker_none_here">Hakuna alama hapa</string>
+    <string name="place_markers_locked">Fungua kifaa ili utumie alama</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Alama <xliff:g id="count" example="1">%1$d</xliff:g> imefutwa</item>
+        <item quantity="other">Alama <xliff:g id="count" example="3">%1$d</xliff:g> zimefutwa</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Dhibiti alama za mahali</string>
+    <string name="place_markers_this_screen">Skrini hii</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, alama <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, alama <xliff:g id="count" example="3">%2$d</xliff:g></item>
+    </plurals>
+    <string name="place_markers_page">Ukurasa</string>
+    <string name="place_marker_no_text">Hakuna maandishi</string>
+    <string name="place_markers_delete_all">Futa alama zote</string>
+    <string name="place_markers_delete_all_title">Ungependa kufuta alama zote kwenye kila skrini?</string>
+    <string name="place_markers_delete">Futa</string>
+    <string name="place_markers_empty">Hakuna alama</string>
+    <string name="shortcut_return_from_marker">Rudi kutoka kwenye alama</string>
+    <string name="place_marker_no_return_position">Hakuna mahali pa kurudi kwenye skrini hii</string>
+    <string name="place_marker_return_position_not_found">Mahali pa kurudi hapakupatikana</string>
 </resources>

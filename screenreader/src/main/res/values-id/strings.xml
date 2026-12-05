@@ -3171,4 +3171,51 @@
   <string name="translation_field_changed">Teks berubah. Tidak diganti.</string>
   <string name="translation_field_too_long">Teks terlalu panjang untuk diterjemahkan. Pilih maksimal <xliff:g id="count" example="5,000">%1$s</xliff:g> karakter.</string>
   <string name="title_pref_dictation_languages">Bahasa dikte</string>
+    <string name="title_list_reading">Baca item baru dalam daftar</string>
+    <string name="list_reading_action_on">Baca item baru dalam daftar ini</string>
+    <string name="list_reading_action_off">Berhenti membaca item baru dalam daftar ini</string>
+    <string name="list_reading_turned_on">Membaca item baru dalam daftar ini</string>
+    <string name="list_reading_turned_off">Berhenti membaca item baru dalam daftar ini</string>
+    <string name="list_reading_empty">Tidak ada daftar</string>
+    <string name="list_reading_remove">Hapus</string>
+    <string name="list_reading_remove_all">Hapus semua daftar</string>
+    <string name="list_reading_removed">Daftar dihapus</string>
+    <string name="label_dialog_text_position">Masukkan teks yang akan digunakan sebagai label untuk elemen ini\nTidak ada nama tampilan internal. Posisi: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Setelan aksesibilitas Android</string>
+    <string name="title_pref_handwriting_gestures">Gerakan keyboard tulisan tangan</string>
+    <string name="handwriting_action_none">Tidak ada tindakan</string>
+    <string name="handwriting_action_space">Ketik spasi</string>
+    <string name="handwriting_action_delete">Hapus karakter sebelum kursor</string>
+    <string name="handwriting_action_new_line">Baris baru atau tindakan kolom</string>
+    <string name="handwriting_action_next_reading">Hasil pengenalan berikutnya untuk tulisan terakhir</string>
+    <string name="handwriting_action_read_before_cursor">Baca teks sebelum kursor</string>
+    <string name="handwriting_action_read_all">Baca semua teks</string>
+    <string name="handwriting_action_next_character">Pindah ke karakter berikutnya</string>
+    <string name="handwriting_action_previous_character">Pindah ke karakter sebelumnya</string>
+    <string name="handwriting_action_next_word">Pindah ke kata berikutnya</string>
+    <string name="handwriting_action_previous_word">Pindah ke kata sebelumnya</string>
+    <string name="handwriting_action_next_sentence">Pindah ke kalimat berikutnya</string>
+    <string name="handwriting_action_previous_sentence">Pindah ke kalimat sebelumnya</string>
+    <string name="handwriting_action_next_paragraph">Pindah ke paragraf berikutnya</string>
+    <string name="handwriting_action_previous_paragraph">Pindah ke paragraf sebelumnya</string>
+    <string name="handwriting_action_start_of_text">Pindah ke awal teks</string>
+    <string name="handwriting_action_end_of_text">Pindah ke akhir teks</string>
+    <string name="handwriting_action_selection_mode">Aktifkan atau nonaktifkan mode pemilihan</string>
+    <string name="handwriting_action_select_all">Pilih semua</string>
+    <string name="handwriting_action_cut">Potong</string>
+    <string name="handwriting_action_copy">Salin</string>
+    <string name="handwriting_action_paste">Tempel</string>
+    <string name="handwriting_action_delete_all">Pilih semua dan hapus</string>
+    <string name="handwriting_action_tutorial">Buka tutorial</string>
+    <string name="handwriting_action_hide">Sembunyikan keyboard</string>
+    <string name="handwriting_action_next_keyboard">Keyboard berikutnya</string>
+    <string name="handwriting_action_previous_keyboard">Keyboard sebelumnya</string>
+    <string name="command_perform_gesture_timeout">Tidak ada gerakan dalam <xliff:g id="seconds" example="10">%1$d</xliff:g> detik</string>
+    <string name="script_builder_recording_started">Merekam. Tekan item, lalu setiap item setelahnya, seperti entri menu, lalu buka notifikasi Merekam tindakan.</string>
+    <string name="script_builder_recording_unnamed">Penekanan pada item tanpa ID atau label tidak direkam.</string>
+    <string name="hide_screen_turned_off_after_stop">Sembunyikan layar nonaktif. SandFly dinonaktifkan tepat setelah layar disembunyikan.</string>
+    <string name="title_pref_window_names_on_app_change">Nama jendela hanya saat aplikasi berganti</string>
+    <string name="directory_rights_message">Hanya unggah konten yang berhak Anda distribusikan: konten yang Anda buat, atau yang boleh Anda bagikan. Ini berlaku untuk semua isi unggahan, seperti kode dan suara.</string>
+    <string name="directory_rights_agree">Setuju dan unggah</string>
+    <string name="directory_version_removed">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g> dihapus oleh SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
 </resources>

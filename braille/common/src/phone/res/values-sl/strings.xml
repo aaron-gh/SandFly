@@ -167,4 +167,12 @@
     <string name="code_user_facing_name_indonesian">indonezijščina</string>
     <string name="code_user_facing_name_afrikaans">afrikanščina</string>
     <string name="bk_gesture_dictate">Narekuj</string>
+    <string name="slate_and_stylus">Način »Tablica in pisalo«</string>
+    <string name="slate_and_stylus_detail">Držite napravo pokonci, obrnjeno proti sebi, pike 4 5 6 levo in 1 2 3 desno (način »Tablica in pisalo«)</string>
+    <string name="reverse_slate_and_stylus">Obratni način »Tablica in pisalo«</string>
+    <string name="reverse_slate_and_stylus_detail">Držite napravo pokonci, obrnjeno proti sebi, pike 1 2 3 levo in 4 5 6 desno (obratni način »Tablica in pisalo«)</string>
+    <string name="braille_cell_no_dots">Ni pik</string>
+    <string name="bk_gesture_previous_field_suggestion">Prejšnji predlog za samodokončanje</string>
+    <string name="bk_gesture_next_field_suggestion">Naslednji predlog za samodokončanje</string>
+    <string name="bk_gesture_choose_field_suggestion">Izberi predlog za samodokončanje</string>
 </resources>

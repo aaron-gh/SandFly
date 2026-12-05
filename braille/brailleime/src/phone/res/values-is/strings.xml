@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Uppfæra staðsetningu punkta við innslátt</string>
     <string name="title_pref_return_to_previous_keyboard">Fara aftur í fyrra lyklaborð</string>
     <string name="title_pref_keep_open_after_sending">Halda lyklaborðinu opnu eftir sendingu</string>
+    <string name="title_pref_one_dot_at_a_time">Byggja sellur einn punkt í einu</string>
+    <string name="one_handed_gestures_title">Einhentar bendingar</string>
+    <string name="title_pref_orientation_lock_screen_away">Stefnulás í stillingunni Skjá snúið frá</string>
+    <string name="title_pref_orientation_lock_tabletop">Stefnulás í borðstillingu</string>
+    <string name="orientation_lock_unlocked">Ólæst</string>
+    <string name="orientation_lock_rotation">Skjásnúningur %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Tilkynna tillögur að sjálfvirkri útfyllingu</string>
+    <string name="no_field_suggestions_announcement">Engar tillögur að sjálfvirkri útfyllingu</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d tillaga að sjálfvirkri útfyllingu</item>
+        <item quantity="other">%d tillögur að sjálfvirkri útfyllingu</item>
+    </plurals>
 </resources>

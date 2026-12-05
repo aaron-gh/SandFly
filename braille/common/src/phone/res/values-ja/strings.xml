@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">インドネシア語</string>
     <string name="code_user_facing_name_afrikaans">アフリカーンス語</string>
     <string name="bk_gesture_dictate">音声入力</string>
+    <string name="slate_and_stylus">点字盤モード</string>
+    <string name="slate_and_stylus_detail">デバイスを縦向きで正面に持ち、左側に点 4 5 6、右側に点 1 2 3 (点字盤モード)</string>
+    <string name="reverse_slate_and_stylus">逆点字盤モード</string>
+    <string name="reverse_slate_and_stylus_detail">デバイスを縦向きで正面に持ち、左側に点 1 2 3、右側に点 4 5 6 (逆点字盤モード)</string>
+    <string name="braille_cell_no_dots">点なし</string>
+    <string name="bk_gesture_previous_field_suggestion">前のオートコンプリート候補</string>
+    <string name="bk_gesture_next_field_suggestion">次のオートコンプリート候補</string>
+    <string name="bk_gesture_choose_field_suggestion">オートコンプリート候補を選択</string>
 </resources>

@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Teksti ndryshoi. Nuk u zëvendësua.</string>
   <string name="translation_field_too_long">Teksti është shumë i gjatë për përkthim. Zgjidh deri në <xliff:g id="count" example="5,000">%1$s</xliff:g> karaktere.</string>
   <string name="title_pref_dictation_languages">Gjuhët e diktimit</string>
+    <string name="title_list_reading">Lexo artikujt e rinj në lista</string>
+    <string name="list_reading_action_on">Lexo artikujt e rinj në këtë listë</string>
+    <string name="list_reading_action_off">Ndalo leximin e artikujve të rinj në këtë listë</string>
+    <string name="list_reading_turned_on">Po lexohen artikujt e rinj në këtë listë</string>
+    <string name="list_reading_turned_off">U ndal leximi i artikujve të rinj në këtë listë</string>
+    <string name="list_reading_empty">Nuk ka lista</string>
+    <string name="list_reading_remove">Hiq</string>
+    <string name="list_reading_remove_all">Hiq të gjitha listat</string>
+    <string name="list_reading_removed">Lista u hoq</string>
+    <string name="label_dialog_text_position">Fut tekstin që do të përdoret si etiketë për këtë element\nNuk ka emër të pamjes së brendshme. Pozicioni: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Cilësimet e qasshmërisë së Android</string>
+    <string name="title_pref_handwriting_gestures">Gjestet e tastierës me shkrim dore</string>
+    <string name="handwriting_action_none">Asnjë veprim</string>
+    <string name="handwriting_action_space">Shkruaj një hapësirë</string>
+    <string name="handwriting_action_delete">Fshi karakterin para kursorit</string>
+    <string name="handwriting_action_new_line">Rresht i ri ose veprimi i fushës</string>
+    <string name="handwriting_action_next_reading">Interpretimi tjetër i shkrimit të fundit</string>
+    <string name="handwriting_action_read_before_cursor">Lexo tekstin para kursorit</string>
+    <string name="handwriting_action_read_all">Lexo të gjithë tekstin</string>
+    <string name="handwriting_action_next_character">Shko te karakteri tjetër</string>
+    <string name="handwriting_action_previous_character">Shko te karakteri i mëparshëm</string>
+    <string name="handwriting_action_next_word">Shko te fjala tjetër</string>
+    <string name="handwriting_action_previous_word">Shko te fjala e mëparshme</string>
+    <string name="handwriting_action_next_sentence">Shko te fjalia tjetër</string>
+    <string name="handwriting_action_previous_sentence">Shko te fjalia e mëparshme</string>
+    <string name="handwriting_action_next_paragraph">Shko te paragrafi tjetër</string>
+    <string name="handwriting_action_previous_paragraph">Shko te paragrafi i mëparshëm</string>
+    <string name="handwriting_action_start_of_text">Shko në fillim të tekstit</string>
+    <string name="handwriting_action_end_of_text">Shko në fund të tekstit</string>
+    <string name="handwriting_action_selection_mode">Aktivizo ose çaktivizo modalitetin e zgjedhjes</string>
+    <string name="handwriting_action_select_all">Zgjidh të gjitha</string>
+    <string name="handwriting_action_cut">Prit</string>
+    <string name="handwriting_action_copy">Kopjo</string>
+    <string name="handwriting_action_paste">Ngjit</string>
+    <string name="handwriting_action_delete_all">Zgjidh të gjitha dhe fshi</string>
+    <string name="handwriting_action_tutorial">Hap udhëzuesin</string>
+    <string name="handwriting_action_hide">Fshih tastierën</string>
+    <string name="handwriting_action_next_keyboard">Tastiera tjetër</string>
+    <string name="handwriting_action_previous_keyboard">Tastiera e mëparshme</string>
+    <string name="command_perform_gesture_timeout">Asnjë gjest brenda <xliff:g id="seconds" example="10">%1$d</xliff:g> sekondave</string>
+    <string name="script_builder_recording_started">Po regjistrohet. Shtyp artikullin, pastaj çdo artikull pas tij, si hyrjet e menysë, dhe më pas hap njoftimin “Po regjistrohet një veprim”.</string>
+    <string name="script_builder_recording_unnamed">Shtypjet mbi artikujt pa ID ose etiketë nuk u regjistruan.</string>
+    <string name="hide_screen_turned_off_after_stop">“Fshih ekranin” është joaktiv. SandFly u çaktivizua menjëherë pasi u fsheh ekrani.</string>
+    <string name="title_pref_window_names_on_app_change">Emrat e dritareve vetëm kur ndryshon aplikacioni</string>
+    <string name="directory_rights_message">Ngarko vetëm përmbajtje që ke të drejtë ta shpërndash: përmbajtje që e ke krijuar vetë ose që ke leje ta ndash. Kjo vlen për gjithçka në ngarkim, si kodi dhe tingujt.</string>
+    <string name="directory_rights_agree">Prano dhe ngarko</string>
+    <string name="directory_version_removed">Versioni <xliff:g id="version" example="1.2">%1$s</xliff:g> u hoq nga SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Hyrja breil</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Shtypjet e tasteve breil</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Tastet breil</string>
+    <string name="braille_input_on">Hyrja breil aktive</string>
+    <string name="braille_input_off">Hyrja breil joaktive</string>
+    <string name="braille_input_no_dots">Nuk ka pika</string>
+    <string name="shortcut_toggle_braille_input">Aktivizo ose çaktivizo hyrjen breil</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Kontraktimet UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Shkurtesat</string>
+    <string name="abbreviation_add">Shto një shkurtesë</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Shkurtesa</string>
+    <string name="abbreviation_text">Teksti</string>
+    <string name="abbreviation_enter_abbreviation">Fut 1 deri në 32 shkronja</string>
+    <string name="abbreviation_enter_text">Fut 1 deri në 500 karaktere në një rresht</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, zgjerimi u anulua</string>
+    <string name="title_pref_category_spelling">Drejtshkrimi</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Kontrolluesi drejtshkrimor</string>
+    <string name="value_spell_checker_android">Kontrolluesi drejtshkrimor i Android</string>
+    <string name="value_spell_checker_dictionary">Fjalor i shkarkuar</string>
+    <string name="value_spell_checker_off">Joaktiv</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Gjuha e kontrolluesit drejtshkrimor</string>
+    <string name="value_spell_language_word_list">Gjuha e listës së fjalëve</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Shkarko fjalorin</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Po shkarkohet fjalori</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Fshi fjalorin</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Fjalori u shkarkua</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Shkarkimi i fjalorit dështoi</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Fjalori u fshi</string>
+    <string name="directory_reviews">Vlerësimet</string>
+    <string name="directory_reviews_of">Vlerësimet për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Vlerësimi</string>
+    <string name="directory_review_of">Vlerësim për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Nuk ka vlerësime</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">redaktuar më <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Hequr nga SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Arsyeja: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Vlerësimi yt</string>
+    <string name="directory_review_write">Shkruaj një vlerësim</string>
+    <string name="directory_review_write_title">Vlerëso <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Redakto vlerësimin për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Yjet</string>
+    <string name="directory_review_text">Teksti i vlerësimit</string>
+    <string name="directory_review_report_title">Raporto vlerësimin nga <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Raporto përgjigjen nga <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Të fshihet vlerësimi yt dhe versionet e tij të mëparshme?</string>
+    <string name="directory_response_delete_message">Të fshihet përgjigjja jote dhe versionet e saj të mëparshme?</string>
+    <string name="directory_response_from">Përgjigje nga <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Përgjigjja</string>
+    <string name="directory_response_by">Përgjigje nga <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Përgjigju</string>
+    <string name="directory_review_revisions">Versionet e vlerësimit</string>
+    <string name="directory_response_revisions">Versionet e përgjigjes</string>
+    <string name="directory_review_edited_by_sandfly">redaktuar nga SandFly</string>
+    <string name="directory_review_edit">Redakto vlerësimin</string>
+    <string name="directory_review_delete">Fshi vlerësimin</string>
+    <string name="directory_response_edit">Redakto përgjigjen</string>
+    <string name="directory_response_delete">Fshi përgjigjen</string>
+    <string name="directory_response_title">Përgjigje për <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Njoftimet e vlerësimeve</string>
+    <string name="directory_no_notifications">Nuk ka njoftime</string>
+    <string name="directory_notification_unread">I palexuar</string>
+    <string name="directory_notification_review_new">Vlerësim i ri për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Vlerësimi për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> u redaktua</string>
+    <string name="directory_notification_review_deleted">SandFly fshiu vlerësimin tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly riktheu vlerësimin tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly redaktoi vlerësimin tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly fshiu një version të mëparshëm të vlerësimit tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Përgjigje për vlerësimin tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Përgjigjja për vlerësimin tënd për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> u redaktua</string>
+    <string name="directory_notification_response_deleted">SandFly fshiu përgjigjen tënde për një vlerësim për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly riktheu përgjigjen tënde për një vlerësim për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly redaktoi përgjigjen tënde për një vlerësim për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly fshiu një version të mëparshëm të përgjigjes tënde për një vlerësim për <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Ngarkimet e tua nuk mund të vlerësohen.</string>
+    <string name="directory_review_error_owner">Vetëm ai që e ka ngarkuar mund të përgjigjet.</string>
+    <string name="directory_review_error_removed">SandFly e hoqi këtë. Nuk mund të ndryshohet.</string>
+    <string name="directory_review_error_text">Maksimumi 2000 karaktere.</string>
+    <string name="directory_review_error_revisions">Redaktuar shumë herë.</string>
+    <string name="directory_review_error_not_found">Nuk u gjet. Mund të jetë fshirë.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> yll</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> yje</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Vlerësuar <xliff:g id="rating" example="4.5">%1$s</xliff:g> nga 5, <xliff:g id="count" example="1">%2$d</xliff:g> vlerësim</item>
+        <item quantity="other">Vlerësuar <xliff:g id="rating" example="4.5">%1$s</xliff:g> nga 5, <xliff:g id="count" example="12">%2$d</xliff:g> vlerësime</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> njoftim i ri vlerësimi</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> njoftime të reja vlerësimesh</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (rusisht)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, kërkon një model të shkarkuar</string>
+    <string name="title_pref_gigaam_models">Modelet GigaAM (rusisht)</string>
+    <string name="title_pref_one_finger_tap_time">Trokitja më e gjatë me një gisht</string>
+    <string name="title_pref_volume_keys_during_calls">Komandat e tasteve të volumit gjatë telefonatave</string>
+    <string name="shortcut_toggle_keep_screen_on">Mbaje ekranin ndezur ose lejo fikjen e ekranit</string>
+    <string name="keep_screen_on_now_on">Ekrani mbahet ndezur</string>
+    <string name="keep_screen_on_now_off">Fikja e ekranit lejohet</string>
+    <string name="title_pref_ai_descriptions_service">Shërbimi i AI për përshkrimet</string>
+    <string name="title_pref_ai_translation_service">Shërbimi i AI për përkthimin</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Modeli në cilësimet e <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android e anuloi prekjen para se gishti të ngrihej, siç bën me një prekje që e merr për pëllëmbë.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Gishti qëndron shumë gjatë në një trokitje. Një vlerë më e madhe te “<xliff:g id="setting">%1$s</xliff:g>” lejon trokitje më të gjata.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android anulon prekjet me sipërfaqe kontakti të madhe ose të parregullt. Prek me një sipërfaqe kontakti më të vogël.</string>
+    <string name="item_detail_description">Përshkrimi</string>
+    <string name="shortcut_toggle_explore_by_touch">Aktivizo ose çaktivizo “Eksploro me prekje”</string>
+    <string name="explore_by_touch_now_on">“Eksploro me prekje” aktiv</string>
+    <string name="explore_by_touch_now_off">“Eksploro me prekje” joaktiv. Për ta aktivizuar, ekzekuto këtë komandë me një tast ose çaktivizo dhe aktivizo SandFly.</string>
+    <string name="live_recognition_torch">Elektrik dore</string>
+    <string name="shortcut_list_gestures">Listo gjestet</string>
+    <string name="shortcut_list_app_gestures">Listo gjestet në këtë aplikacion</string>
+    <string name="list_gestures_profile_title">Gjestet: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Nuk ka gjeste</string>
+    <string name="list_app_gestures_none">Nuk ka gjeste në këtë aplikacion</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profili i gjesteve</string>
+    <string name="directory_kind_keymap">Harta e tasteve</string>
+    <string name="directory_kind_app">Gjestet dhe shkurtoret e tastierës në një aplikacion</string>
+    <string name="directory_upload_title">Ngarko <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Përshkrimi</string>
+    <string name="directory_uploaded_item">U ngarkua <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, versioni <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Njëlloj si versioni në direktori.</string>
+    <string name="directory_replaces">Zëvendëson në këtë telefon: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Zëvendëso</string>
+    <string name="directory_updates_category">Përditësimet</string>
+    <string name="directory_version">Versioni <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versioni <xliff:g id="version" example="2">%1$s</xliff:g>, i instaluar</string>
+    <string name="directory_update_available">Ofrohet versioni <xliff:g id="version" example="3">%1$s</xliff:g>, i instaluar versioni <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Kjo llogari SandFly është bllokuar.</string>
+    <string name="account_title">Llogaria SandFly</string>
+    <string name="account_not_signed_in">Nuk je identifikuar</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Identifikohu në një llogari SandFly</string>
+    <string name="account_sign_in_message">Një kod dërgohet në këtë adresë sa herë që identifikohesh. Adresa nuk u shfaqet të tjerëve.</string>
+    <string name="account_email">Adresa e emailit</string>
+    <string name="account_code">Kodi</string>
+    <string name="account_code_message">Fut kodin e dërguar te <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Emri që shfaqet në ngarkime</string>
+    <string name="account_name_message">2 deri në 40 karaktere.</string>
+    <string name="account_sign_out">Dil</string>
+    <string name="account_failed">Dështoi: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Shumë kërkesa. Provo përsëri më vonë.</string>
+    <string name="account_error_email">Adresë emaili e pavlefshme.</string>
+    <string name="account_error_code">Kod i gabuar ose i skaduar.</string>
+    <string name="account_error_name">Emri duhet të ketë 2 deri në 40 karaktere.</string>
+    <string name="account_error_unavailable">Emailet e identifikimit nuk mund të dërgohen tani. Provo përsëri më vonë.</string>
+    <string name="account_error_token">Je shkëputur. Identifikohu përsëri.</string>
+    <string name="sandfly_directory">Direktoria e SandFly</string>
+    <string name="script_from_directory">Nga direktoria e SandFly.</string>
+    <string name="directory_upload">Ngarko në direktorinë e SandFly</string>
+    <string name="directory_uploading">Po ngarkohet</string>
+    <string name="directory_uploaded">U ngarkua <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Kopjet e instaluara përditësohen automatikisht në këtë version vetëm pasi SandFly ta nënshkruajë.</string>
+    <string name="directory_theme_needs_version">Ngarkimet në direktorinë e SandFly kërkojnë një version.</string>
+    <string name="sound_theme_version">Versioni</string>
+    <string name="sound_theme_set_version">Cakto versionin</string>
+    <string name="sound_theme_version_value">Versioni <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Kjo llogari nuk mund të ngarkojë në direktorinë e SandFly.</string>
+    <string name="directory_error_taken">Një llogari tjetër ka ngarkuar një skript me këtë ID ose një temë me këtë emër.</string>
+    <string name="directory_error_removed">SandFly e hoqi këtë artikull nga direktoria.</string>
+    <string name="directory_error_version">Versioni duhet të jetë më i lartë se <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Njëlloj si <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> në direktori.</string>
+    <string name="directory_error_large">Skedari është shumë i madh.</string>
+    <string name="directory_error_invalid">Nuk mund të ngarkohet: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Kërko</string>
+    <string name="directory_empty">Ende nuk është ngarkuar asgjë</string>
+    <string name="directory_none_found">Nuk u gjet asgjë</string>
+    <string name="directory_more">Shfaq më shumë</string>
+    <string name="directory_uploads_category">Ngarkimet</string>
+    <string name="directory_your_uploads">Ngarkimet e tua</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Ngarkuar nga <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Instalo</string>
+    <string name="directory_report">Raporto</string>
+    <string name="directory_report_title">Raporto <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Dërgohet te zhvilluesi i SandFly.</string>
+    <string name="directory_report_reason">Arsyeja</string>
+    <string name="directory_reported">Raporti u dërgua</string>
+    <string name="directory_no_uploads">Nuk ka ngarkime</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Temë zëri</string>
+    <string name="directory_removed_by_sandfly">Hequr nga SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> shkarkim</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> shkarkime</item>
+    </plurals>
+    <string name="directory_delete_title">Të fshihet <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Hiqet nga direktoria e SandFly. Kopjet e instaluara mbeten.</string>
+    <string name="directory_delete">Fshi</string>
+    <string name="sound_themes_updates_category">Përditësimet</string>
+    <string name="sound_themes_auto_update">Përditëso automatikisht temat e zërit</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> temë zëri u përditësua: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tema zëri u përditësuan: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Të gjitha temat e zërit janë të përditësuara</string>
+    <string name="title_pref_resume_volume_key">Shtypja e tastit të volumit për të vazhduar</string>
+    <string name="value_resume_volume_key_none">Asnjë</string>
+    <string name="message_resume_keyguard_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë”, shtypni <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ose kyçni dhe zgjoni telefonin që të shfaqet ekrani i kyçjes.</string>
+    <string name="message_resume_screen_on_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë”, shtypni <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ose fikni dhe ndizni sërish ekranin.</string>
+    <string name="message_resume_manual_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë” ose shtypni <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë” ose kyçni dhe zgjoni telefonin që të shfaqet ekrani i kyçjes.</string>
+    <string name="message_resume_screen_on_no_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë” ose fikni dhe ndizni sërish ekranin.</string>
+    <string name="message_resume_manual_no_key">Për të vazhduar, trokitni te njoftimi “SandFly është ndërprerë”.</string>
+    <string name="resume_press_volume_down_triple">shpejt 3 herë butonin e uljes së volumit</string>
+    <string name="resume_press_volume_down_double">shpejt 2 herë butonin e uljes së volumit</string>
+    <string name="resume_press_volume_down_long">dhe mbani shtypur butonin e uljes së volumit</string>
+    <string name="resume_press_volume_up_triple">shpejt 3 herë butonin e rritjes së volumit</string>
+    <string name="resume_press_volume_up_double">shpejt 2 herë butonin e rritjes së volumit</string>
+    <string name="resume_press_volume_up_long">dhe mbani shtypur butonin e rritjes së volumit</string>
+    <string name="picture_description_take">Bëj fotografinë</string>
+    <string name="title_pref_picture_framing_guidance">Udhëzimi për kuadrimin</string>
+    <string name="title_pref_picture_framing_torch">Ndiz elektrikun e dorës kur është errët</string>
+    <string name="picture_framing_point">Drejtoje kamerën te teksti</string>
+    <string name="picture_framing_move_left">Lëviz majtas</string>
+    <string name="picture_framing_move_right">Lëviz djathtas</string>
+    <string name="picture_framing_move_up">Lëviz lart</string>
+    <string name="picture_framing_move_down">Lëviz poshtë</string>
+    <string name="picture_framing_move_closer">Afroje më shumë</string>
+    <string name="picture_framing_move_farther">Largoje më shumë</string>
+    <string name="picture_framing_hold_still">Mbaje të palëvizur</string>
+    <string name="picture_framing_no_text">Nuk u gjet tekst</string>
+    <string name="title_pref_caller_voice">Zëri i telefonuesit</string>
+    <string name="title_pref_caller_stream">Volumi i telefonuesit</string>
+    <string name="caller_stream_speech">Njëlloj si volumi i ligjërimit</string>
+    <string name="title_pref_command_feedback_queue">Vendos në radhë reagimin e komandave</string>
+    <string name="title_place_markers">Shënuesit e vendndodhjes</string>
+    <string name="summary_selector_place_markers">Shko te shënuesi tjetër ose i mëparshëm në ekran</string>
+    <string name="shortcut_go_to_place_marker">Shko te shënuesi <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Vendos shënuesin <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Shënuesi tjetër</string>
+    <string name="shortcut_previous_place_marker">Shënuesi i mëparshëm</string>
+    <string name="shortcut_set_place_marker">Vendos shënues</string>
+    <string name="shortcut_delete_place_marker">Fshi shënuesin</string>
+    <string name="shortcut_delete_screen_place_markers">Fshi të gjithë shënuesit në këtë ekran</string>
+    <string name="place_marker_set">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g> u vendos</string>
+    <string name="place_marker_number">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Shënuesi <xliff:g id="old_number" example="2">%1$d</xliff:g> tani është shënuesi <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g> u zhvendos këtu nga <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g> u zhvendos këtu</string>
+    <string name="place_marker_not_found">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g> nuk u gjet</string>
+    <string name="place_marker_none_numbered">Nuk ka shënues <xliff:g id="number" example="3">%1$d</xliff:g> në këtë ekran</string>
+    <string name="place_markers_none">Nuk ka shënues në këtë ekran</string>
+    <string name="place_markers_not_found">Nuk u gjet asnjë shënues në këtë ekran</string>
+    <string name="place_marker_screen_unknown">Ekran i panjohur</string>
+    <string name="place_marker_deleted">Shënuesi <xliff:g id="number" example="3">%1$d</xliff:g> u fshi</string>
+    <string name="place_marker_none_here">Nuk ka shënues këtu</string>
+    <string name="place_markers_locked">Shkyç pajisjen për të përdorur shënuesit</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> shënues u fshi</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> shënues u fshinë</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Menaxho shënuesit e vendndodhjes</string>
+    <string name="place_markers_this_screen">Ky ekran</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> shënues</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> shënues</item>
+    </plurals>
+    <string name="place_markers_page">Faqja</string>
+    <string name="place_marker_no_text">Pa tekst</string>
+    <string name="place_markers_delete_all">Fshi të gjithë shënuesit</string>
+    <string name="place_markers_delete_all_title">Të fshihen të gjithë shënuesit në çdo ekran?</string>
+    <string name="place_markers_delete">Fshi</string>
+    <string name="place_markers_empty">Nuk ka shënues</string>
+    <string name="shortcut_return_from_marker">Kthehu nga shënuesi</string>
+    <string name="place_marker_no_return_position">Nuk ka pozicion për t\'u kthyer në këtë ekran</string>
+    <string name="place_marker_return_position_not_found">Pozicioni për t\'u kthyer nuk u gjet</string>
 </resources>

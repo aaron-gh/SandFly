@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Ενημέρωση θέσεων κουκκίδων κατά την πληκτρολόγηση</string>
     <string name="title_pref_return_to_previous_keyboard">Επιστροφή στο προηγούμενο πληκτρολόγιο</string>
     <string name="title_pref_keep_open_after_sending">Διατήρηση του πληκτρολογίου ανοιχτού μετά την αποστολή</string>
+    <string name="title_pref_one_dot_at_a_time">Δημιουργία κελιών μία κουκκίδα τη φορά</string>
+    <string name="one_handed_gestures_title">Κινήσεις με ένα χέρι</string>
+    <string name="title_pref_orientation_lock_screen_away">Κλείδωμα προσανατολισμού, οθόνη προς τα έξω</string>
+    <string name="title_pref_orientation_lock_tabletop">Κλείδωμα προσανατολισμού σε επιτραπέζια λειτουργία</string>
+    <string name="orientation_lock_unlocked">Ξεκλείδωτο</string>
+    <string name="orientation_lock_rotation">Περιστροφή οθόνης %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Ανακοίνωση προτάσεων αυτόματης συμπλήρωσης</string>
+    <string name="no_field_suggestions_announcement">Καμία πρόταση αυτόματης συμπλήρωσης</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d πρόταση αυτόματης συμπλήρωσης</item>
+        <item quantity="other">%d προτάσεις αυτόματης συμπλήρωσης</item>
+    </plurals>
 </resources>

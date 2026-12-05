@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonez</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Ovoz bilan yozish</string>
+    <string name="slate_and_stylus">Taxta va stilus rejimi</string>
+    <string name="slate_and_stylus_detail">Qurilmani oʻzingizga qaratib tik ushlang, 4 5 6 nuqtalari chapda, 1 2 3 nuqtalari oʻngda (taxta va stilus rejimi)</string>
+    <string name="reverse_slate_and_stylus">Teskari taxta va stilus rejimi</string>
+    <string name="reverse_slate_and_stylus_detail">Qurilmani oʻzingizga qaratib tik ushlang, 1 2 3 nuqtalari chapda, 4 5 6 nuqtalari oʻngda (teskari taxta va stilus rejimi)</string>
+    <string name="braille_cell_no_dots">Nuqtalar yoʻq</string>
+    <string name="bk_gesture_previous_field_suggestion">Oldingi avtomatik toʻldirish taklifi</string>
+    <string name="bk_gesture_next_field_suggestion">Keyingi avtomatik toʻldirish taklifi</string>
+    <string name="bk_gesture_choose_field_suggestion">Avtomatik toʻldirish taklifini tanlash</string>
 </resources>

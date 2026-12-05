@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesi</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dicta</string>
+    <string name="slate_and_stylus">Mode pauta i punxó</string>
+    <string name="slate_and_stylus_detail">Subjecta el dispositiu en vertical davant teu, punts 4 5 6 a l\'esquerra i 1 2 3 a la dreta (mode pauta i punxó)</string>
+    <string name="reverse_slate_and_stylus">Mode pauta i punxó invertit</string>
+    <string name="reverse_slate_and_stylus_detail">Subjecta el dispositiu en vertical davant teu, punts 1 2 3 a l\'esquerra i 4 5 6 a la dreta (mode pauta i punxó invertit)</string>
+    <string name="braille_cell_no_dots">Cap punt</string>
+    <string name="bk_gesture_previous_field_suggestion">Suggeriment d\'emplenament automàtic anterior</string>
+    <string name="bk_gesture_next_field_suggestion">Suggeriment d\'emplenament automàtic següent</string>
+    <string name="bk_gesture_choose_field_suggestion">Tria el suggeriment d\'emplenament automàtic</string>
 </resources>

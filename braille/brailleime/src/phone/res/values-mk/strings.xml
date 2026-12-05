@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Ажурирај ги позициите на точките при пишување</string>
     <string name="title_pref_return_to_previous_keyboard">Врати се на претходната тастатура</string>
     <string name="title_pref_keep_open_after_sending">Задржи ја тастатурата отворена по испраќањето</string>
+    <string name="title_pref_one_dot_at_a_time">Градење ќелии точка по точка</string>
+    <string name="one_handed_gestures_title">Движења со една рака</string>
+    <string name="title_pref_orientation_lock_screen_away">Заклучување на ориентацијата во режим на екран свртен обратно</string>
+    <string name="title_pref_orientation_lock_tabletop">Заклучување на ориентацијата во режим за на маса</string>
+    <string name="orientation_lock_unlocked">Отклучено</string>
+    <string name="orientation_lock_rotation">Ротација на екранот %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Најавувај предлози за автоматско пополнување</string>
+    <string name="no_field_suggestions_announcement">Нема предлози за автоматско пополнување</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d предлог за автоматско пополнување</item>
+        <item quantity="other">%d предлози за автоматско пополнување</item>
+    </plurals>
 </resources>

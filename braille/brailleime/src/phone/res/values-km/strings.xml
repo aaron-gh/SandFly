@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">ធ្វើបច្ចុប្បន្នភាព​ទីតាំងចំណុចពេលកំពុងវាយ</string>
     <string name="title_pref_return_to_previous_keyboard">ត្រឡប់ទៅក្ដារចុចមុនវិញ</string>
     <string name="title_pref_keep_open_after_sending">ទុកក្ដារចុចឱ្យបើកបន្ទាប់ពីផ្ញើ</string>
+    <string name="title_pref_one_dot_at_a_time">បង្កើតក្រឡាម្ដងមួយចំណុច</string>
+    <string name="one_handed_gestures_title">ចលនាដៃម្ខាង</string>
+    <string name="title_pref_orientation_lock_screen_away">ការចាក់សោទិសក្នុងរបៀបអេក្រង់បែរចេញ</string>
+    <string name="title_pref_orientation_lock_tabletop">ការចាក់សោទិសក្នុងរបៀបលើតុ</string>
+    <string name="orientation_lock_unlocked">មិនបានចាក់សោ</string>
+    <string name="orientation_lock_rotation">ការបង្វិលអេក្រង់ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ប្រកាសការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
+    <string name="no_field_suggestions_announcement">គ្មានការណែនាំបំពេញស្វ័យប្រវត្តិ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">ការណែនាំបំពេញស្វ័យប្រវត្តិ %d</item>
+    </plurals>
 </resources>
