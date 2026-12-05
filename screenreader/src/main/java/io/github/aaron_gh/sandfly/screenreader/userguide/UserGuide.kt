@@ -51,10 +51,13 @@ object UserGuide {
     val folders = languageFolders(context, context.resources.configuration.locales[0])
     val names = context.assets.list("$ROOT/$ENGLISH").orEmpty().filter { it.endsWith(".md") }.sorted()
     val chapters =
-      names.map { name ->
-        val (folder, text) = read(context, folders, name) ?: (ENGLISH to "")
-        GuideMarkdown.Chapter(name, text, langOf(folder))
-      }
+      GuideMarkdown.withSection(
+        names.map { name ->
+          val (folder, text) = read(context, folders, name) ?: (ENGLISH to "")
+          GuideMarkdown.Chapter(name, text, langOf(folder))
+        },
+        section,
+      ) { name -> asset(context, "$ROOT/$ENGLISH/$name") }
     val sources =
       object : GuideMarkdown.Sources {
         override fun include(name: String): String? =

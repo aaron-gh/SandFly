@@ -96,6 +96,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.commands.AppShortcutsFragment" to "gestures-app-shortcuts",
       "$SANDFLY.commands.EdgeMenuFragment" to "gestures-edge-menus",
       "$SANDFLY.commands.EdgeMenuAddCommandFragment" to "gestures-edge-menus",
+      "$SANDFLY.commands.GestureListFragment" to "gestures-list",
       // Keyboard shortcuts.
       "$SANDFLY.preference.base.SandFlyKeyboardShortcutPreferenceFragment" to "keyboards-settings",
       // Volume keys.
@@ -122,6 +123,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.actor.voicecommands.VoiceCommandsFragment" to "voice-commands",
       // Navigation.
       "$SANDFLY.preference.base.NavigationPrefFragment" to "reading-navigation-settings",
+      "$SANDFLY.placemarkers.PlaceMarkersFragment" to "reading-place-markers-manage",
+      "$SANDFLY.placemarkers.PlaceMarkerScreenFragment" to "reading-place-markers-manage",
       // Typing.
       "$SANDFLY.preference.base.TypingFragment" to "typing-settings",
       "$SANDFLY.keyboardecho.KeyboardEchoFragment" to "typing-keyboard-echo",
@@ -185,6 +188,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.actor.gemini.AiProviderFragment" to "descriptions-set-up-service",
       "$SANDFLY.actor.gemini.local.OnDeviceAiFragment" to "descriptions-on-device",
       "$SANDFLY.actor.gemini.local.ManageModelsFragment" to "descriptions-on-device-settings",
+      "$SANDFLY.textrecognition.CyrillicTextRecognitionFragment" to "descriptions-cyrillic-text",
       // Scripts and custom labels.
       "$SANDFLY.scripting.ScriptsFragment" to "scripts",
       "$SANDFLY.scripting.ScriptSourcesFragment" to "scripts-sources",
@@ -200,6 +204,10 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.scripting.ScriptReadFragment" to "scripts-builder-rules",
       "$SANDFLY.scripting.ScriptBuiltCommandFragment" to "scripts-builder-commands",
       "$SANDFLY.scripting.ScriptSpeechChangeFragment" to "scripts-builder-speech",
+      "$SANDFLY.scripting.DirectoryUploadsFragment" to "scripts-directory",
+      "$SANDFLY.scripting.DirectoryReviewsFragment" to "scripts-directory-reviews",
+      "$SANDFLY.scripting.DirectoryReviewFragment" to "scripts-directory-reviews",
+      "$SANDFLY.scripting.DirectoryNotificationsFragment" to "scripts-directory-reviews",
       "$SANDFLY.labeling.LabelManagerSummaryActivity" to "scripts-labels-manage",
       "$SANDFLY.labeling.LabelManagerPackageActivity" to "scripts-labels-manage",
       // Pause, profiles, backup.
@@ -207,6 +215,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.backup.SettingsProfilesFragment" to "profiles-settings-profiles",
       "$SANDFLY.backup.SettingsProfileFragment" to "profiles-change-settings",
       "$SANDFLY.preference.base.BackupFragment" to "profiles-backup",
+      "$SANDFLY.backup.ItemDirectoryFragment" to "profiles-item-directory",
       // Updates, Shizuku and root.
       "$SANDFLY.preference.base.UpdatesFragment" to "updates",
       "$SANDFLY.preference.base.ShizukuRootFragment" to "updates-shizuku",

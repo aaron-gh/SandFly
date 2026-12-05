@@ -27,6 +27,23 @@ object GuideMarkdown {
   /** One chapter file. [name] is its file name, [lang] the language its text is in. */
   class Chapter(val name: String, val text: String, val lang: String)
 
+  /**
+   * When no chapter has the heading [section], as when a translated guide is older than the English
+   * one, replaces the chapters whose English version, from [english] by file name, has it.
+   */
+  fun withSection(chapters: List<Chapter>, section: String?, english: (String) -> String?): List<Chapter> {
+    if (section == null) return chapters
+    val marker = "{#$section}"
+    if (chapters.any { marker in it.text }) return chapters
+    return chapters.map { chapter ->
+      if (chapter.lang == "en") {
+        chapter
+      } else {
+        english(chapter.name)?.takeIf { marker in it }?.let { Chapter(chapter.name, it, "en") } ?: chapter
+      }
+    }
+  }
+
   /** Texts of the page itself, in the language of the guide. */
   class Strings(
     val title: String,
