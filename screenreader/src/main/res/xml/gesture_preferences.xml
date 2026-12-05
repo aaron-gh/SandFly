@@ -2,6 +2,11 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="@string/pref_category_manage_gestures_key">
+  <!-- Opens the row of the gesture performed -->
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_perform_gesture"
+      android:persistent="false"
+      android:title="@string/command_perform_gesture" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:title="@string/practice_gestures_title"
       android:key="@string/pref_practice_gestures_entry_point_key" />

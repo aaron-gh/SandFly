@@ -200,11 +200,25 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
   /** The gesture's key on the Gestures screen, without the gesture set. */
   private fun baseKey(slot: CommandBindings.GestureSlot): String = slot.baseKey
 
+  /** Lists the gestures to choose, with Perform gesture first while the screen reader is on. */
   private fun chooseGesture() {
     val context = requireContext()
-    val names = slots.map { "${it.name}: ${label(it.value(context, prefs))}" }
+    val perform = PerformGesture.isAvailable()
+    val names =
+      listOfNotNull(if (perform) getString(R.string.command_perform_gesture) else null) +
+        slots.map { "${it.name}: ${label(it.value(context, prefs))}" }
     choose(getString(R.string.command_choose_gesture), names) { index ->
-      chooseCommand { assignGesture(slots[index], it) }
+      if (perform && index == 0) {
+        PerformGesture.start(this, slots.map { it.baseKey }) { baseKey ->
+          slots.firstOrNull { it.baseKey == baseKey }?.let { slot ->
+            // Named by the gesture performed, to choose its command or cancel.
+            chooseCommand(slot.name) { assignGesture(slot, it) }
+          }
+        }
+        return@choose
+      }
+      val slot = slots[if (perform) index - 1 else index]
+      chooseCommand { assignGesture(slot, it) }
     }
   }
 
@@ -222,12 +236,17 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
     dialog.showRecordDialog()
   }
 
-  /** Asks for a command, first its group, and gives its value to [then]. */
-  private fun chooseCommand(then: (String) -> Unit) {
+  /**
+   * Asks for a command, first its group in a list titled [title], and gives its value to [then].
+   */
+  private fun chooseCommand(
+    title: CharSequence = getString(R.string.app_gestures_choose_command),
+    then: (String) -> Unit,
+  ) {
     val context = requireContext()
     val categories = Commands.categories(context)
     val groups = listOf(getString(R.string.keycombo_unassigned)) + categories.map { getString(it.titleRes) }
-    choose(getString(R.string.app_gestures_choose_command), groups) { group ->
+    choose(title, groups) { group ->
       if (group == 0) {
         then(getString(R.string.shortcut_value_unassigned))
         return@choose

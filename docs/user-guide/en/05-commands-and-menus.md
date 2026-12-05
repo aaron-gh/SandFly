@@ -85,10 +85,8 @@ Phone calls are answered and ended through Android. The first time, SandFly requ
 
 1. In SandFly settings, choose **Commands**.
 2. Choose a category, then a command.
-3. Under **Gestures**, choose **Add gesture**, then a gesture. A gesture that runs another command shows that command after its name. Or choose **Perform gesture**, make the gesture, then choose **Assign**. **Perform gesture** works only while SandFly is on.
+3. Under **Gestures**, choose **Add gesture**, then a gesture. A gesture that runs another command shows that command after its name. Or choose **Perform gesture**, at the top of the list, make the gesture, then choose **Assign**. See [](#gestures-perform).
 4. If the gesture already runs another command, SandFly asks whether to use it for this command instead. Choose **Replace**.
-
-While **Perform gesture** waits, the next gesture is taken for the command and doesn't run its own command. Some gestures still run their own command, such as those that the gesture profile in use gives a command. A gesture that can't be assigned on this screen isn't assigned; SandFly says "Can't assign" and the name of the gesture.
 
 The command screen has these items and groups:
 

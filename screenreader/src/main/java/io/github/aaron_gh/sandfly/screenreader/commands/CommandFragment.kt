@@ -44,7 +44,6 @@ import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUti
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
-import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
@@ -81,9 +80,6 @@ class CommandFragment : SandFlyBaseFragment() {
   private var sections: List<Section> = emptyList()
 
   private val brailleCells by lazy { BrailleCellAssigner(this) { fill() } }
-
-  /** The dialog shown while Perform gesture waits for the gesture. */
-  private var waiting: AlertDialog? = null
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
@@ -135,12 +131,6 @@ class CommandFragment : SandFlyBaseFragment() {
   override fun onResume() {
     super.onResume()
     fill()
-  }
-
-  override fun onPause() {
-    // Stops waiting for a gesture, which would otherwise be taken from whatever is shown next.
-    waiting?.dismiss()
-    super.onPause()
   }
 
   private fun fill() {
@@ -220,27 +210,11 @@ class CommandFragment : SandFlyBaseFragment() {
         isIconSpaceReserved = false
         title = getString(section.add)
         setOnPreferenceClickListener {
-          chooseGesture(command, section.groups, section.choose)
+          chooseGesture(command, section)
           true
         }
       }
     )
-    if (section.name == GESTURES) {
-      category.addPreference(
-        AccessibilitySuitePreference(context).apply {
-          key = "pref_command_perform_gesture"
-          isPersistent = false
-          isIconSpaceReserved = false
-          title = getString(R.string.command_perform_gesture)
-          // The screen reader recognizes the gesture.
-          isEnabled = SandFlyService.isServiceActive()
-          setOnPreferenceClickListener {
-            performGesture(command, section.slots)
-            true
-          }
-        }
-      )
-    }
   }
 
   /** Adds Run command, which leaves SandFly settings and runs [command] in the app shown before. */
@@ -332,56 +306,13 @@ class CommandFragment : SandFlyBaseFragment() {
       else R.string.command_add_to_sandfly_menu
     )
 
-  /** Waits for a gesture, then asks to assign it to [command]. */
-  private fun performGesture(
-    command: Commands.Command,
-    gestures: List<CommandBindings.GestureSlot>,
-  ) {
-    waiting?.dismiss()
-    val dialog =
-      AlertDialog.Builder(requireContext())
-        .setTitle(R.string.command_perform_gesture)
-        .setMessage(R.string.command_perform_gesture_message)
-        .setNegativeButton(android.R.string.cancel, null)
-        .create()
-    dialog.setOnDismissListener {
-      Scripts.captureNext(null)
-      if (waiting === dialog) {
-        waiting = null
-      }
-    }
-    waiting = dialog
-    dialog.show()
-    Scripts.captureNext { binding ->
-      view?.post { onGesturePerformed(dialog, binding, command, gestures) }
-    }
-  }
-
-  private fun onGesturePerformed(
-    dialog: AlertDialog,
-    binding: String,
-    command: Commands.Command,
-    gestures: List<CommandBindings.GestureSlot>,
-  ) {
-    // Cancelled, or the screen closed, before the gesture.
-    if (!dialog.isShowing || !isAdded) {
-      return
-    }
-    dialog.dismiss()
+  /**
+   * Asks to assign [gesture], the gesture performed, to [command]: says so when it runs [command]
+   * already, otherwise asks to assign it, or to replace the command it runs.
+   */
+  private fun onGesturePerformed(gesture: CommandBindings.GestureSlot, command: Commands.Command) {
     val context = requireContext()
-    val gesture = CommandBindings.performedGesture(context, gestures, binding)
-    if (gesture == null) {
-      PreferencesActivityUtils.announceText(
-        getString(
-          R.string.command_gesture_not_assignable,
-          CommandBindings.performedTitle(context, binding),
-        ),
-        context,
-      )
-      return
-    }
-    val current = gesture.value(context, prefs)
-    when (current) {
+    when (val current = gesture.value(context, prefs)) {
       command.value ->
         PreferencesActivityUtils.announceText(
           getString(R.string.command_gesture_assigned, gesture.name, command.label),
@@ -502,15 +433,18 @@ class CommandFragment : SandFlyBaseFragment() {
       .show()
   }
 
-  private fun chooseGesture(
-    command: Commands.Command,
-    groups: List<Pair<String?, List<CommandBindings.GestureSlot>>>,
-    @StringRes chooseTitle: Int,
-  ) {
+  /**
+   * Lists the gestures or keys of [section] to assign to [command], with Perform gesture first for
+   * gestures while the screen reader is on.
+   */
+  private fun chooseGesture(command: Commands.Command, section: Section) {
     val context = requireContext()
     val unassigned = getString(R.string.shortcut_value_unassigned)
     val rows = ArrayList<GestureRow>()
-    for ((title, slots) in groups) {
+    if (section.name in PERFORMED && PerformGesture.isAvailable()) {
+      rows += GestureRow(getString(R.string.command_perform_gesture), null, perform = true)
+    }
+    for ((title, slots) in section.groups) {
       val choices = slots.filter { it.value(context, prefs) != command.value }
       if (choices.isEmpty()) continue
       title?.let { rows += GestureRow(it, null) }
@@ -523,8 +457,14 @@ class CommandFragment : SandFlyBaseFragment() {
       }
     }
     AlertDialog.Builder(context)
-      .setTitle(chooseTitle)
+      .setTitle(section.choose)
       .setAdapter(GestureAdapter(context, rows)) { _, which ->
+        if (rows[which].perform) {
+          PerformGesture.start(this, section.slots.map { it.baseKey }) { baseKey ->
+            section.slots.firstOrNull { it.baseKey == baseKey }?.let { onGesturePerformed(it, command) }
+          }
+          return@setAdapter
+        }
         val gesture = rows[which].gesture ?: return@setAdapter
         val current = gesture.value(context, prefs)
         if (current == unassigned) {
@@ -537,8 +477,18 @@ class CommandFragment : SandFlyBaseFragment() {
       .show()
   }
 
-  /** A gesture in the list of gestures to assign, or the heading of a group of them for null. */
-  private class GestureRow(val text: CharSequence, val gesture: CommandBindings.GestureSlot?)
+  /**
+   * A gesture in the list of gestures to assign, Perform gesture for [perform], or else the heading
+   * of a group of them for null.
+   */
+  private class GestureRow(
+    val text: CharSequence,
+    val gesture: CommandBindings.GestureSlot?,
+    val perform: Boolean = false,
+  ) {
+    val isHeading: Boolean
+      get() = gesture == null && !perform
+  }
 
   private class GestureAdapter(context: Context, private val rows: List<GestureRow>) :
     ArrayAdapter<GestureRow>(context, 0, rows) {
@@ -546,17 +496,17 @@ class CommandFragment : SandFlyBaseFragment() {
 
     override fun getViewTypeCount(): Int = 2
 
-    override fun getItemViewType(position: Int): Int = if (rows[position].gesture == null) 1 else 0
+    override fun getItemViewType(position: Int): Int = if (rows[position].isHeading) 1 else 0
 
     override fun areAllItemsEnabled(): Boolean = false
 
-    override fun isEnabled(position: Int): Boolean = rows[position].gesture != null
+    override fun isEnabled(position: Int): Boolean = !rows[position].isHeading
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
       val row = rows[position]
       val view =
         convertView
-          ?: if (row.gesture == null) {
+          ?: if (row.isHeading) {
             inflater.inflate(R.layout.list_item_category, parent, false).also {
               ViewCompat.setAccessibilityHeading(it, true)
             }
@@ -607,6 +557,9 @@ class CommandFragment : SandFlyBaseFragment() {
 
     private const val GESTURES = "gestures"
     private const val QUICK_TASKS = "quick_tasks"
+
+    // The sections whose gestures can be chosen by performing them.
+    private val PERFORMED = setOf(GESTURES, QUICK_TASKS)
   }
 }
 

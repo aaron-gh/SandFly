@@ -25,6 +25,7 @@ import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.PerformGesture
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroFragment
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
@@ -2113,12 +2114,21 @@ class ScriptBuiltCommandFragment : ScriptBuilderBaseFragment() {
       gesture?.let { ScriptInput.gestureTitle(context, it) } ?: notSet(),
     ) {
       val names = ScriptInput.gestureNames
+      // Perform gesture first while the screen reader is on, then Not set.
+      val first = listOfNotNull(
+        if (PerformGesture.isAvailable()) getString(R.string.command_perform_gesture) else null,
+        notSet(),
+      )
       choose(
         getString(R.string.script_builder_command_gesture),
-        listOf(notSet()) + names.map { ScriptInput.gestureTitle(context, it) },
-        names.indexOf(gesture) + 1,
+        first + names.map { ScriptInput.gestureTitle(context, it) },
+        names.indexOf(gesture) + first.size,
       ) {
-        change("gesture", names.getOrNull(it - 1))
+        if (it < first.size - 1) {
+          performGesture(names, command.optString("title"))
+        } else {
+          change("gesture", names.getOrNull(it - first.size))
+        }
       }
     }
     val keys = command.optString("keys").ifEmpty { null }
@@ -2138,6 +2148,26 @@ class ScriptBuiltCommandFragment : ScriptBuilderBaseFragment() {
       confirm(getString(R.string.macro_delete_confirm, command.optString("title")), R.string.menu_delete) {
         edit { it.getJSONArray(BuiltScriptMacros.COMMANDS).removeAt(index) }
         parentFragmentManager.popBackStack()
+      }
+    }
+  }
+
+  /** Takes the next gesture of [names] and asks to make it the default gesture of [title]. */
+  private fun performGesture(names: List<String>, title: String) {
+    PerformGesture.start(
+      this,
+      names,
+      { gestureId, fingerprint ->
+        if (fingerprint) ScriptInput.fingerprintGestureName(gestureId)
+        else ScriptInput.gestureName(gestureId)
+      },
+    ) { name ->
+      val gestureTitle = ScriptInput.gestureTitle(requireContext(), name)
+      confirm(
+        getString(R.string.script_binding_assign_title, gestureTitle, title),
+        R.string.script_binding_assign,
+      ) {
+        change("gesture", name)
       }
     }
   }

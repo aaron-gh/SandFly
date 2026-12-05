@@ -2347,6 +2347,9 @@ public class GestureController {
    * perform an equivalent logic(by interruptGentle) to interrupt feedback when CRM is inactive.
    */
   public void onFingerprintGesture(int fingerprintGestureId, EventId eventId) {
+    if (GestureTrainerHooks.onFingerprintGesture(fingerprintGestureId)) {
+      return;
+    }
     if (gestureHandledByTraining(fingerprintGestureId, /* isFingerprintGesture= */ true)) {
       return;
     }

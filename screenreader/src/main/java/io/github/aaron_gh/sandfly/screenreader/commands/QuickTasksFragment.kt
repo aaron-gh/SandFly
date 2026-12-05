@@ -45,6 +45,10 @@ class QuickTasksFragment : NotificationCodeFragment(R.string.shortcut_quick_task
   }
 
   override fun build(screen: PreferenceGroup) {
+    // Opens the row of the gesture performed.
+    screen.action(getString(R.string.command_perform_gesture)) {
+      PerformGesture.chooseRow(this) { QuickTasks.rowGestureKey(it.key) }
+    }.isEnabled = PerformGesture.isAvailable()
     screen.action(getString(R.string.title_pref_reset_quick_tasks)) {
       confirm(getString(R.string.quick_tasks_reset_confirm), R.string.reset_button_in_reset_gesture_settings_confirm_dialog) {
         QuickTasks.reset(prefs)
