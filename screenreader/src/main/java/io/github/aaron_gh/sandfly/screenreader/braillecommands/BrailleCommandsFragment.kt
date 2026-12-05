@@ -171,8 +171,7 @@ abstract class BrailleCellsFragment(title: Int) : NotificationCodeFragment(title
         then(getString(R.string.shortcut_value_unassigned))
         return@choose
       }
-      val commands = categories[index].commands
-      choose(groups[group], commands.map { it.label }) { then(commands[it].value) }
+      chooseCommandIn(categories[index], groups[group]) { then(it.value) }
     }
   }
 }

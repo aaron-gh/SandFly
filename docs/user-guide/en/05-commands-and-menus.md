@@ -39,7 +39,7 @@ The list holds only the commands that the device supports. For example, commands
 
 These categories list what you add yourself, and are shown only when they have commands:
 
-- **Scripts**: the commands that installed scripts add. See [](#scripts).
+- **Scripts**: the commands that installed scripts add, listed by script. See [](#scripts).
 - **Custom menus**: one command for each custom menu, which opens it. See [](#commands-custom-menus).
 - **Macros**: one command for each macro, **Stop macro**, and **Record a macro**. See [](#macros).
 - **Gesture profiles**, **Braille command profiles** and **Voice profiles**: one command for each profile, which puts it in use.

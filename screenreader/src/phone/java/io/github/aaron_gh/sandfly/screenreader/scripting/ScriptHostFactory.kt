@@ -40,6 +40,9 @@ object ScriptHostFactory {
         ScriptCommandEntry(
           ScriptCommands.valueOf(script.id, it.id),
           "${script.manifest.name}: ${it.title}",
+          script.id,
+          script.manifest.name,
+          it.title,
         )
       }
     }

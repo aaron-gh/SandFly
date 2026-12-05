@@ -232,8 +232,7 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
         then(getString(R.string.shortcut_value_unassigned))
         return@choose
       }
-      val commands = categories[group - 1].commands
-      choose(groups[group], commands.map { it.label }) { then(commands[it].value) }
+      chooseCommandIn(categories[group - 1], groups[group]) { then(it.value) }
     }
   }
 

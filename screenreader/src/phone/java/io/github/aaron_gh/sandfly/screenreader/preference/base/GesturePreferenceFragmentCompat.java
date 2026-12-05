@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_ACTION_ITEM;
+import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_GROUP;
 import static io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference.TYPE_TITLE;
 
 import android.content.Context;
@@ -141,8 +142,9 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
         category = item.text;
       } else if (item.viewType == TYPE_ACTION_ITEM) {
         actions.add(item);
+        // A command of a group, such as a script's, is found by its name with the group's.
         candidates.add(
-            new SettingsSearch.Candidate(item.text, Collections.singletonList(category)));
+            new SettingsSearch.Candidate(item.fullText, Collections.singletonList(category)));
       }
     }
     SettingsSearch.search(
@@ -292,7 +294,11 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
       category.addPreference(tryGesture);
     }
     @Nullable AccessibilitySuitePreferenceCategory selectedCategory = null;
+    @Nullable AccessibilitySuitePreferenceCategory selectedTitled = null;
+    // The category of the last title, which holds the categories of its groups.
+    @Nullable AccessibilitySuitePreferenceCategory titled = null;
     List<AccessibilitySuitePreferenceCategory> titledCategories = new ArrayList<>();
+    List<AccessibilitySuitePreferenceCategory> groupCategories = new ArrayList<>();
     ActionItem item;
     for (int order = 0; order < items.length; order++) {
       item = (ActionItem) items[order];
@@ -302,6 +308,17 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
           category.setTitle(item.text);
           preferenceScreen.addPreference(category);
           titledCategories.add(category);
+          titled = category;
+        }
+        case TYPE_GROUP -> {
+          category = new AccessibilitySuitePreferenceCategory(getContext());
+          category.setTitle(item.text);
+          if (titled != null) {
+            titled.addPreference(category);
+          } else {
+            preferenceScreen.addPreference(category);
+          }
+          groupCategories.add(category);
         }
         case TYPE_ACTION_ITEM -> {
           AccessibilitySuiteRadioButtonPreference radioButtonPreference =
@@ -323,6 +340,7 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
           category.addPreference(radioButtonPreference);
           if (checked) {
             selectedCategory = category;
+            selectedTitled = titled;
           }
           radioButtonPreference.setRequestInitialAccessibilityFocus(checked);
         }
@@ -330,13 +348,22 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
       }
     }
 
-    // Each category of actions starts collapsed, except the one with the action in use.
-    for (AccessibilitySuitePreferenceCategory titled : titledCategories) {
-      titled.setCollapsible(
+    // Each category and group of actions starts collapsed, except those with the action in use.
+    // Groups first: a category hides the groups in it while it is collapsed.
+    for (AccessibilitySuitePreferenceCategory group : groupCategories) {
+      group.setCollapsible(
           context.getString(R.string.category_collapsed),
           context.getString(R.string.category_expanded));
-      if (titled == selectedCategory) {
-        titled.setCollapsed(false);
+      if (group == selectedCategory) {
+        group.setCollapsed(false);
+      }
+    }
+    for (AccessibilitySuitePreferenceCategory titledCategory : titledCategories) {
+      titledCategory.setCollapsible(
+          context.getString(R.string.category_collapsed),
+          context.getString(R.string.category_expanded));
+      if (titledCategory == selectedCategory || titledCategory == selectedTitled) {
+        titledCategory.setCollapsed(false);
       }
     }
     selectedPosition = findSelectedPosition(preferenceScreen);
@@ -369,26 +396,30 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
 
   /** Returns the position in the list of the action in use, among the rows shown, or 0. */
   private static int findSelectedPosition(PreferenceScreen preferenceScreen) {
-    int position = 0;
-    for (int i = 0; i < preferenceScreen.getPreferenceCount(); i++) {
-      Preference category = preferenceScreen.getPreference(i);
-      position++;
-      if (!(category instanceof PreferenceGroup group)) {
+    int[] position = {0};
+    return findSelected(preferenceScreen, position) ? position[0] : 0;
+  }
+
+  /**
+   * Counts in {@code position} the rows shown in {@code group}, also those of the groups in it, up
+   * to the action in use. Returns whether the action is in {@code group}.
+   */
+  private static boolean findSelected(PreferenceGroup group, int[] position) {
+    for (int i = 0; i < group.getPreferenceCount(); i++) {
+      Preference preference = group.getPreference(i);
+      if (!preference.isVisible()) {
         continue;
       }
-      for (int j = 0; j < group.getPreferenceCount(); j++) {
-        Preference preference = group.getPreference(j);
-        if (!preference.isVisible()) {
-          continue;
-        }
-        if (preference instanceof AccessibilitySuiteRadioButtonPreference radioButton
-            && radioButton.isChecked()) {
-          return position;
-        }
-        position++;
+      if (preference instanceof AccessibilitySuiteRadioButtonPreference radioButton
+          && radioButton.isChecked()) {
+        return true;
+      }
+      position[0]++;
+      if (preference instanceof PreferenceGroup child && findSelected(child, position)) {
+        return true;
       }
     }
-    return 0;
+    return false;
   }
 
   private int getSelectedPositionInAdapter() {

@@ -16,8 +16,17 @@
 
 package io.github.aaron_gh.sandfly.screenreader.scripting
 
-/** A script's command as listed in Commands. */
-class ScriptCommandEntry(val value: String, val label: String)
+/**
+ * A script's command as listed in Commands: [title] in the list of the script's commands, [label]
+ * with the script's name elsewhere.
+ */
+class ScriptCommandEntry(
+  val value: String,
+  val label: String,
+  val scriptId: String,
+  val scriptName: String,
+  val title: String,
+)
 
 /** The values under which script commands are saved in gestures, shortcuts and menus. */
 object ScriptCommands {

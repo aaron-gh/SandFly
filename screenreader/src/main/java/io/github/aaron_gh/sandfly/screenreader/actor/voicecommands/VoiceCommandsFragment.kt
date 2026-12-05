@@ -177,8 +177,7 @@ class VoiceCommandsFragment : NotificationCodeFragment(R.string.title_pref_voice
         .map { category -> Commands.Category(category.titleRes, category.commands.filter { it.value != own }) }
         .filter { it.commands.isNotEmpty() }
     choose(getString(R.string.app_gestures_choose_command), categories.map { getString(it.titleRes) }) { group ->
-      val commands = categories[group].commands
-      choose(getString(categories[group].titleRes), commands.map { it.label }) { then(commands[it].value) }
+      chooseCommandIn(categories[group], getString(categories[group].titleRes)) { then(it.value) }
     }
   }
 

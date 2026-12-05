@@ -311,8 +311,14 @@ object SettingsSearch {
   }
 
   /**
-   * Searches the rows of [fragment]'s screen that [include] accepts, by title and summary, and
-   * calls [open] with the row chosen.
+   * The extra of a row that names it in [searchRows] in place of its title, such as the name of a
+   * script's command with the script's name, where the row is in the script's group.
+   */
+  const val EXTRA_SEARCH_NAME = "search_name"
+
+  /**
+   * Searches the rows of [fragment]'s screen that [include] accepts, by title, or
+   * [EXTRA_SEARCH_NAME], and summary, and calls [open] with the row chosen.
    */
   @JvmStatic
   fun searchRows(
@@ -327,7 +333,7 @@ object SettingsSearch {
       {
         rows.map { row ->
           Candidate(
-            row.title ?: "",
+            row.peekExtras()?.getString(EXTRA_SEARCH_NAME) ?: row.title ?: "",
             listOf(row.summary),
             alwaysShowDetails = true,
           )
