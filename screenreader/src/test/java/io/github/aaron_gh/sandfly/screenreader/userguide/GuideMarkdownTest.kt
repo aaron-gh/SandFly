@@ -249,7 +249,10 @@ class GuideMarkdownTest {
     assertTrue(html.contains("<h3 id=\"a-b\">"))
   }
 
-  /** Every section that the Help action of a settings screen opens is in each guide. */
+  /**
+   * Every section that the Help action of a settings screen opens is in the English guide. A
+   * translated guide without it shows the English chapter.
+   */
   @Test
   fun settingsHelpSectionsExistInTheGuides() {
     val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
@@ -258,7 +261,7 @@ class GuideMarkdownTest {
         SettingsGuideSections.PRO_SETTINGS +
         SettingsGuideSections.PRO_SYNC +
         SettingsGuideSections.APP_KEYBOARD_SHORTCUTS
-    for (language in listOf("en", "id", "nl", "pl")) {
+    for (language in listOf("en")) {
       val ids =
         File(root, "user-guide/$language").listFiles { file -> file.name.endsWith(".md") }.orEmpty().flatMap {
           Regex("""\{#([A-Za-z0-9_-]+)\}""").findAll(it.readText()).map { match -> match.groupValues[1] }.toList()
@@ -266,6 +269,21 @@ class GuideMarkdownTest {
       assertTrue(ids.isNotEmpty())
       assertEquals("$language guide", emptyList<String>(), sections.filter { it !in ids }.sorted())
     }
+  }
+
+  @Test
+  fun aSectionMissingInATranslationShowsTheEnglishChapter() {
+    val chapters =
+      listOf(
+        GuideMarkdown.Chapter("01-a.md", "## A {#a}", "nl"),
+        GuideMarkdown.Chapter("02-b.md", "## B {#b}", "nl"),
+      )
+    val english = mapOf("01-a.md" to "## A {#a}", "02-b.md" to "## B {#b}\n### New {#b-new}")
+    val shown = GuideMarkdown.withSection(chapters, "b-new") { english[it] }
+    assertEquals(listOf("nl", "en"), shown.map { it.lang })
+    assertTrue(shown[1].text.contains("{#b-new}"))
+    assertEquals(chapters, GuideMarkdown.withSection(chapters, "b") { english[it] })
+    assertEquals(chapters, GuideMarkdown.withSection(chapters, null) { english[it] })
   }
 
   @Test
