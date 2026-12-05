@@ -41,6 +41,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_NAME
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardFirstClose
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.text.Normalizer
@@ -262,13 +263,15 @@ object SettingsSearch {
       if (found.isEmpty()) {
         edit.error = activity.getString(R.string.keyboard_shortcuts_no_results)
       } else {
-        dialog.dismiss()
-        val labels = found.map { label(candidates[it], words) }.toTypedArray()
-        MaterialAlertDialogBuilder(activity)
-          .setTitle(query)
-          .setItems(labels) { _, which -> onChoose.choose(found[which]) }
-          .setNegativeButton(android.R.string.cancel, null)
-          .show()
+        KeyboardFirstClose.run(edit) {
+          dialog.dismiss()
+          val labels = found.map { label(candidates[it], words) }.toTypedArray()
+          MaterialAlertDialogBuilder(activity)
+            .setTitle(query)
+            .setItems(labels) { _, which -> onChoose.choose(found[which]) }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+        }
       }
     }
     dialog.setOnShowListener {
