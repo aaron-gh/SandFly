@@ -122,6 +122,10 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
     }
     val all = GestureProfiles.read(prefs)
     val index = all.indexOfFirst { it.id == id }
+    // Opens the row of the gesture performed.
+    screen.action(getString(R.string.command_perform_gesture)) {
+      PerformGesture.chooseRow(this) { GestureProfiles.rowGestureKey(it.key) }
+    }.isEnabled = PerformGesture.isAvailable()
     screen.action(getString(R.string.voice_profile_rename)) { rename() }
     if (index > 0) {
       screen.action(getString(R.string.voice_profile_move_up)) { move(-1) }

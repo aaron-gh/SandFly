@@ -34,7 +34,6 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
-import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptInput
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
@@ -282,34 +281,6 @@ object CommandBindings {
           else -> emptyList()
         }
       }
-
-  /**
-   * Returns the gesture of [slots] that [binding] names, a gesture performed while one is chosen by
-   * performing it, or null for keys or a gesture that none of [slots] is.
-   */
-  @JvmStatic
-  fun performedGesture(context: Context, slots: List<GestureSlot>, binding: String): GestureSlot? {
-    if (!binding.startsWith(ScriptInput.GESTURE_BINDING)) {
-      return null
-    }
-    val baseKey =
-      ScriptInput.gestureBaseKey(context, binding.removePrefix(ScriptInput.GESTURE_BINDING))
-        ?: return null
-    return slots.firstOrNull { it.baseKey == baseKey }
-  }
-
-  /** Returns the name of the gesture or keys that [binding] names, as performed. */
-  @JvmStatic
-  fun performedTitle(context: Context, binding: String): String =
-    when {
-      binding.startsWith(ScriptInput.GESTURE_BINDING) ->
-        ScriptInput.gestureTitle(context, binding.removePrefix(ScriptInput.GESTURE_BINDING))
-      binding.startsWith(ScriptInput.KEYS_BINDING) ->
-        ScriptInput.keysFromId(binding.removePrefix(ScriptInput.KEYS_BINDING))?.let {
-          ScriptInput.keysTitle(context, it)
-        } ?: binding
-      else -> binding
-    }
 
   /** Returns the arrow keys of arrow key navigation, each of which runs a command. */
   @JvmStatic

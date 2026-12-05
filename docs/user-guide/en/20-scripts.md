@@ -263,7 +263,7 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 
 - **Steps**: the steps the command runs, made in the same editor as the steps of a macro. See [](#macros).
 - **Gestures and keyboard shortcut**: assigns the command on this phone. See [](#scripts-commands).
-- **Defaults when shared**: the gesture, keys, **In the SandFly menu** and **As a reading control** that the command has where the script is installed.
+- **Defaults when shared**: the gesture, keys, **In the SandFly menu** and **As a reading control** that the command has where the script is installed. **Perform gesture**, at the top of the list of **Gesture**, chooses the gesture you make; see [](#gestures-perform).
 - **Rename** and **Delete**.
 
 #### Triggers {#scripts-builder-triggers}

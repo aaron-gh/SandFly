@@ -3093,8 +3093,8 @@ public class TouchInteractionMonitor
   }
 
   /**
-   * Returns whether the gesture runs a command, is a gesture of Quick Tasks while they are on, or a
-   * running script binds it.
+   * Returns whether the gesture runs a command, is a gesture of Quick Tasks while they are on, a
+   * running script binds it, or the gesture trainer or Perform gesture takes it.
    */
   private boolean isGestureAssigned(int gestureId) {
     GestureShortcutMapping mapping = service.getGestureShortcutMapping();
@@ -3102,7 +3102,7 @@ public class TouchInteractionMonitor
             && (mapping.isAssigned(gestureId)
                 || QuickTasks.takesGesture(mapping.getGestureKey(gestureId))))
         || Scripts.bindsGesture(gestureId)
-        || GestureTrainerHooks.isPractised(gestureId);
+        || GestureTrainerHooks.recognizes(gestureId);
   }
 
   private final EdgeSwipeTracker.Listener edgeSwipeListener =

@@ -111,6 +111,11 @@ object QuickTasks {
   /** Returns the key of the row of the gesture of preference key [gestureKey] on the Quick Tasks screen. */
   @JvmStatic fun rowKey(gestureKey: String): String = ROW_PREFIX + gestureKey
 
+  /** Returns the gesture key of the row [key] of Gestures > Quick Tasks, or null for another key. */
+  @JvmStatic
+  fun rowGestureKey(key: String?): String? =
+    key?.takeIf { it.startsWith(ROW_PREFIX) }?.removePrefix(ROW_PREFIX)
+
   /** Returns whether [key] is the key of a gesture's row on the Quick Tasks screen. */
   @JvmStatic fun isRowKey(key: String?): Boolean = key != null && key.startsWith(ROW_PREFIX)
 

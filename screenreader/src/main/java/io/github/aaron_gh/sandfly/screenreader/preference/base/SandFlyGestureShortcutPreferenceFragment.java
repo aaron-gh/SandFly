@@ -38,6 +38,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActi
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles;
+import io.github.aaron_gh.sandfly.screenreader.commands.PerformGesture;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
@@ -71,6 +72,7 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
   private boolean shouldUpdatePreferenceOnResume = false;
 
   private static final String EXPORT_KEY = "pref_export_gesture_layout";
+  private static final String PERFORM_GESTURE_KEY = "pref_perform_gesture";
   private static final String IMPORT_KEY = "pref_import_gesture_layout";
 
   // Import from file gives a file's gesture profile to the gestures of this screen.
@@ -154,6 +156,15 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
         findPreference(getString(R.string.pref_practice_gestures_entry_point_key));
     if (practiceGesturesPreference != null) {
       practiceGesturesPreference.setIntent(TutorialInitiator.createPracticeGesturesIntent(context));
+    }
+    @Nullable Preference perform = findPreference(PERFORM_GESTURE_KEY);
+    if (perform != null) {
+      perform.setEnabled(PerformGesture.isAvailable());
+      perform.setOnPreferenceClickListener(
+          preference -> {
+            PerformGesture.chooseRow(this, GestureListPreference::getBaseKey);
+            return true;
+          });
     }
     @Nullable Preference trainer = findPreference("pref_gesture_trainer_gestures");
     if (trainer != null) {

@@ -20,9 +20,9 @@ import android.view.MotionEvent
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 
 /**
- * What the service tells the gesture trainer, which runs in the service's process: every touch on
- * the screen and every gesture recognized, while the trainer waits for attempts. All calls are on
- * the main thread.
+ * What the service tells the gesture trainer and Perform gesture ([GestureCapture]), which run in
+ * the service's process: every touch on the screen and every gesture recognized, while one of them
+ * waits for gestures. Calls are on the main thread, except [recognizes].
  */
 object GestureTrainerHooks {
   interface Listener {
@@ -37,6 +37,15 @@ object GestureTrainerHooks {
     /** Returns true to take the gesture, so that its command isn't performed. */
     fun onGesture(gestureId: Int): Boolean
 
+    /**
+     * Whether [gestureId] is recognized as if it had a command: the practised gesture by default.
+     * Called also off the main thread.
+     */
+    fun recognizes(gestureId: Int): Boolean = gestureId == practisedGestureId
+
+    /** Returns true to take the fingerprint gesture, so that its command isn't performed. */
+    fun onFingerprintGesture(gestureId: Int): Boolean = false
+
     /** Names of sample items for practising the menu along [edge] when it has none, or null. */
     fun practiceMenuItems(edge: MenuEdge): List<String>? = null
 
@@ -44,13 +53,16 @@ object GestureTrainerHooks {
     fun onEdgeMenuChoice(edge: MenuEdge, item: Int) {}
   }
 
-  /** The trainer while it waits for attempts, or null. */
-  @JvmStatic var listener: Listener? = null
+  /** The trainer while it waits for attempts, Perform gesture while it waits, or null. */
+  @JvmStatic @Volatile var listener: Listener? = null
 
   @JvmStatic fun isWaitingForAttempts(): Boolean = listener != null
 
   @JvmStatic
   fun isPractised(gestureId: Int): Boolean = listener?.practisedGestureId == gestureId
+
+  /** Whether [gestureId] is recognized as if it had a command while gestures are taken. */
+  @JvmStatic fun recognizes(gestureId: Int): Boolean = listener?.recognizes(gestureId) == true
 
   @JvmStatic
   fun onTouch(event: MotionEvent) {
@@ -63,6 +75,10 @@ object GestureTrainerHooks {
   }
 
   @JvmStatic fun onGesture(gestureId: Int): Boolean = listener?.onGesture(gestureId) ?: false
+
+  @JvmStatic
+  fun onFingerprintGesture(gestureId: Int): Boolean =
+    listener?.onFingerprintGesture(gestureId) ?: false
 
   @JvmStatic fun practiceMenuItems(edge: MenuEdge): List<String>? = listener?.practiceMenuItems(edge)
 
