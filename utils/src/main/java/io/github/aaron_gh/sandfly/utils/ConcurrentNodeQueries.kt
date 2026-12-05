@@ -99,12 +99,34 @@ object ConcurrentNodeQueries {
 
   private fun walk(root: AccessibilityNodeInfoCompat, recurse: Boolean, stopAfter: Int,
     maxWaitMs: Long, flags: Int = FLAGS, descend: (AccessibilityNodeInfoCompat) -> Boolean = { true },
+    maxReads: Int = 5000,
     accepts: (AccessibilityNodeInfoCompat) -> Boolean): BoundedNodeWalk.Result<AccessibilityNodeInfoCompat> {
     val end = SystemClock.uptimeMillis() + maxWaitMs.coerceIn(0, TREE_WAIT_MS)
     return BoundedNodeWalk<AccessibilityNodeInfoCompat>(executor, { (end - SystemClock.uptimeMillis()).coerceAtLeast(0) },
       { it.childCount }, { AccessibilityNodeInfoCompat.obtain(it) },
       { parent, index -> parent.getChild(index, flags) }, accepts,
-      { recurse && descend(it) }, stopAfter).run(root)
+      { recurse && descend(it) }, stopAfter, maxReads = maxReads).run(root)
+  }
+
+  /**
+   * Whether a descendant of [root] shown on the screen matches [filter], reading at most [maxNodes]
+   * nodes, on worker threads for at most [maxWaitMs]. An app busy drawing, such as One UI Home as
+   * it shows its pages again, answers each read late; the main thread then waits only [maxWaitMs].
+   * Not found in time counts as no match.
+   */
+  @JvmStatic
+  fun hasMatchingVisibleDescendant(root: AccessibilityNodeInfoCompat, filter: Filter<AccessibilityNodeInfoCompat>,
+    maxNodes: Int, maxWaitMs: Long): Boolean {
+    if (!eligible(root) || !executor.isAccepting) {
+      return AccessibilityNodeInfoUtils.hasMatchingVisibleDescendant(root, filter, maxNodes)
+    }
+    val result = walk(root, true, 1, maxWaitMs, descend = { it.isVisibleToUser }, maxReads = maxNodes) {
+      it.isVisibleToUser && filter.accept(it)
+    }
+    if (!result.complete && result.matches == 0) {
+      Log.d(TAG, "Visible descendant search stopped after %d ms".format(maxWaitMs))
+    }
+    return result.matches > 0
   }
 
   @JvmStatic
