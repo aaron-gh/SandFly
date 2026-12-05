@@ -56,6 +56,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardFirstClose
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.util.Date
@@ -483,11 +484,11 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
         edit.setOnEditorActionListener { _, actionId, event ->
           when {
             actionId == EditorInfo.IME_ACTION_DONE -> {
-              ok?.performClick()
+              ok?.let { KeyboardFirstClose.click(it) }
               true
             }
             event?.keyCode == KeyEvent.KEYCODE_ENTER -> {
-              if (event.action == KeyEvent.ACTION_DOWN) ok?.performClick()
+              if (event.action == KeyEvent.ACTION_DOWN) ok?.let { KeyboardFirstClose.click(it) }
               true
             }
             else -> false

@@ -51,6 +51,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
 import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.LogDepth;
 import io.github.aaron_gh.sandfly.utils.Performance;
@@ -1531,9 +1532,20 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   /**
    * Returns the package of the root of a window that is on screen. The window's app is asked the
    * first time, which waits for its main thread, and the answer is kept until the window closes.
+   *
+   * <p>For a keyboard window, the package of the input method in use is returned and the keyboard
+   * isn't asked: while a field in another window loses its connection, a keyboard such as SwiftKey
+   * answers only after Android's 2 s input connection timeouts.
    */
   public @Nullable CharSequence getRootPackageName(AccessibilityWindowInfo window) {
     int windowId = window.getId();
+    if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD
+        && !isAlertDialog(windowId)) {
+      @Nullable String inputMethodPackage = KeyboardUtils.getCurrentInputMethodPackage(service);
+      if (inputMethodPackage != null) {
+        return inputMethodPackage;
+      }
+    }
     @Nullable CharSequence packageName = rootPackageNames.get(windowId);
     if (packageName == null) {
       AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(window);

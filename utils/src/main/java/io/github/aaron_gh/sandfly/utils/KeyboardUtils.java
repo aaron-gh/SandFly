@@ -20,12 +20,14 @@ import android.accessibilityservice.AccessibilityService;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.provider.Settings;
 import android.text.TextUtils;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import java.util.ArrayList;
 import java.util.List;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Helper class for keyboard utility functions */
 public class KeyboardUtils {
@@ -152,6 +154,37 @@ public class KeyboardUtils {
       }
     }
     return new ArrayList<>();
+  }
+
+  /**
+   * Returns the package of the input method in use, or null. Asks the system, not the keyboard's
+   * app, so it doesn't wait for the keyboard's main thread.
+   */
+  public static @Nullable String getCurrentInputMethodPackage(Context context) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      InputMethodManager inputMethodManager = context.getSystemService(InputMethodManager.class);
+      InputMethodInfo info =
+          (inputMethodManager == null) ? null : inputMethodManager.getCurrentInputMethodInfo();
+      if (info != null) {
+        return info.getPackageName();
+      }
+    }
+    try {
+      return packageOfInputMethodId(
+          Settings.Secure.getString(
+              context.getContentResolver(), Settings.Secure.DEFAULT_INPUT_METHOD));
+    } catch (SecurityException e) {
+      return null;
+    }
+  }
+
+  /** Returns the package of an input method ID such as {@code com.example/.Keyboard}, or null. */
+  public static @Nullable String packageOfInputMethodId(@Nullable String id) {
+    if (TextUtils.isEmpty(id)) {
+      return null;
+    }
+    ComponentName component = ComponentName.unflattenFromString(id);
+    return (component == null) ? null : component.getPackageName();
   }
 
   /** Returns current input method. */

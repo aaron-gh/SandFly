@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A dialog button that waits for the keyboard to be hidden before it runs. -->
+    <item name="keyboard_first_close_installed" type="id" />
+    <!-- A window whose keyboard is being hidden before a dialog button runs. -->
+    <item name="keyboard_first_close_pending" type="id" />
+</resources>

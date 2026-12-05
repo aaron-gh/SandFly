@@ -31,7 +31,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.EditorInfo;
-import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -40,6 +39,8 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.SliderSteps;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardFirstClose;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -56,7 +57,7 @@ public class SliderValueDialog extends BaseDialog {
   private final float min;
   private final float max;
   private final float current;
-  private @Nullable EditText valueField;
+  private @Nullable KeyboardSafeEditText valueField;
 
   /** {@code slider} has a valid range: see {@link SliderSteps#isValidRange}. */
   public SliderValueDialog(
@@ -106,7 +107,7 @@ public class SliderValueDialog extends BaseDialog {
             SliderSteps.format(min, type),
             SliderSteps.format(max, type)));
 
-    EditText field = new EditText(context);
+    KeyboardSafeEditText field = new KeyboardSafeEditText(context);
     field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
     field.setContentDescription(context.getString(R.string.title_slider_enter_value));
     int inputType = InputType.TYPE_CLASS_NUMBER;
@@ -141,10 +142,18 @@ public class SliderValueDialog extends BaseDialog {
             return false;
           }
           if (typedValue() != null) {
-            setValue();
-            // As OK does.
-            pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(RESTORE_ON_NEXT_WINDOW));
-            dismissDialog();
+            KeyboardFirstClose.run(
+                view,
+                () -> {
+                  if (typedValue() == null) {
+                    return;
+                  }
+                  setValue();
+                  // As OK does.
+                  pipeline.returnFeedback(
+                      EVENT_ID_UNTRACKED, Feedback.focus(RESTORE_ON_NEXT_WINDOW));
+                  dismissDialog();
+                });
           }
           return true;
         });
@@ -161,7 +170,7 @@ public class SliderValueDialog extends BaseDialog {
   }
 
   private @Nullable Float typedValue() {
-    EditText field = valueField;
+    KeyboardSafeEditText field = valueField;
     return field == null ? null : SliderSteps.parseTyped(field.getText(), type, min, max);
   }
 

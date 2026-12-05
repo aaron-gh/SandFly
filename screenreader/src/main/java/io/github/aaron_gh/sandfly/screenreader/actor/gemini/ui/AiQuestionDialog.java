@@ -28,13 +28,14 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
 import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardFirstClose;
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -46,7 +47,7 @@ public class AiQuestionDialog extends BaseDialog {
   private final Pipeline.FeedbackReturner pipeline;
   private final boolean wholeScreen;
   private byte[] imageBytes;
-  private @Nullable EditText questionField;
+  private @Nullable KeyboardSafeEditText questionField;
 
   public AiQuestionDialog(
       Context context,
@@ -92,7 +93,7 @@ public class AiQuestionDialog extends BaseDialog {
   @Override
   public View getCustomizedView(LayoutInflater inflater) {
     Context context = inflater.getContext();
-    EditText field = new EditText(context);
+    KeyboardSafeEditText field = new KeyboardSafeEditText(context);
     field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
     field.setHint(R.string.ai_question_hint);
     field.setInputType(
@@ -124,7 +125,7 @@ public class AiQuestionDialog extends BaseDialog {
             return false;
           }
           if (ask()) {
-            dismissDialog();
+            KeyboardFirstClose.run(view, this::dismissDialog);
           }
           return true;
         });
@@ -140,7 +141,7 @@ public class AiQuestionDialog extends BaseDialog {
 
   /** Sends the question, if there is one. Returns whether it was sent. */
   private boolean ask() {
-    EditText field = questionField;
+    KeyboardSafeEditText field = questionField;
     byte[] image = imageBytes;
     if (field == null || image == null) {
       return false;

@@ -26,12 +26,11 @@ import android.os.Build
 import android.os.Bundle
 import android.text.InputType
 import android.util.Log
-import android.view.View
 import android.view.WindowManager
-import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /**
  * Asks for the text of a reply to a notification and sends it. It runs in a process of its own: a
@@ -51,8 +50,7 @@ class NotificationReplyActivity : AppCompatActivity() {
       return
     }
     val field =
-      EditText(this).apply {
-        importantForAutofill = View.IMPORTANT_FOR_AUTOFILL_NO
+      KeyboardSafeEditText(this).apply {
         hint = input.label ?: action.title
         inputType =
           InputType.TYPE_CLASS_TEXT or
@@ -64,8 +62,9 @@ class NotificationReplyActivity : AppCompatActivity() {
         .setTitle(action.title)
         .setView(field)
         .setPositiveButton(R.string.notification_list_send) { _, _ ->
-          if (field.text.isNotBlank()) {
-            reply(this, action, input, field.text.toString())
+          val text = field.text?.toString().orEmpty()
+          if (text.isNotBlank()) {
+            reply(this, action, input, text)
           }
         }
         .setNegativeButton(android.R.string.cancel, null)

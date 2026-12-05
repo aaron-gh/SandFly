@@ -35,6 +35,7 @@ import android.content.pm.PackageInfo;
 import android.graphics.Rect;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.provider.Settings;
 import android.text.TextUtils;
 import android.util.SparseArray;
 import android.view.Display;
@@ -153,6 +154,7 @@ public class WindowEventInterpreterTest {
   private static final String SETTINGS_PACKAGE = "com.android.settings";
   private static final String NOTES_PACKAGE = "com.example.notes";
   private static final String SYSTEM_UI_PACKAGE = "com.android.systemui";
+  private static final String SWIFTKEY_PACKAGE = "com.touchtype.swiftkey";
   private static final String VOLUME_DIALOG_CLASS =
       "com.android.systemui.volume.VolumeDialogImpl$CustomDialog";
 
@@ -467,6 +469,40 @@ public class WindowEventInterpreterTest {
 
     assertEquals(NOTES_PACKAGE, interpreter.getRootPackageName(notes).toString());
     assertEquals(NOTES_PACKAGE, interpreter.getRootPackageName(notes).toString());
+    assertEquals(1, RootsShadow.rootRequests);
+  }
+
+  @Test
+  public void keyboardWindowPackageComesFromTheInputMethodInUse() {
+    installApp(SWIFTKEY_PACKAGE, "SwiftKey");
+    Settings.Secure.putString(
+        service.getContentResolver(),
+        Settings.Secure.DEFAULT_INPUT_METHOD,
+        SWIFTKEY_PACKAGE + "/com.touchtype.KeyboardService");
+    AccessibilityWindowInfo keyboard =
+        window(KEYBOARD, AccessibilityWindowInfo.TYPE_INPUT_METHOD, null)
+            .rootPackage("com.example.other")
+            .layer(3)
+            .bounds(BOTTOM_HALF)
+            .build();
+    setWindows(statusBar(), navigationBar(), app(NOTES, "Notes").active().build(), keyboard);
+
+    assertEquals(SWIFTKEY_PACKAGE, interpreter.getRootPackageName(keyboard).toString());
+    assertEquals(SWIFTKEY_PACKAGE, interpreter.getWindowPackageName(KEYBOARD).toString());
+    assertEquals("SwiftKey", interpreter.getWindowTitleForFeedback(KEYBOARD).toString());
+    // The keyboard's app, which can take seconds to answer, isn't asked.
+    assertEquals(0, RootsShadow.rootRequests);
+  }
+
+  @Test
+  public void keyboardWindowRootIsAskedWithoutAnInputMethodInUse() {
+    AccessibilityWindowInfo keyboard =
+        window(KEYBOARD, AccessibilityWindowInfo.TYPE_INPUT_METHOD, null)
+            .rootPackage(SWIFTKEY_PACKAGE)
+            .build();
+    setWindows(statusBar(), navigationBar(), keyboard);
+
+    assertEquals(SWIFTKEY_PACKAGE, interpreter.getRootPackageName(keyboard).toString());
     assertEquals(1, RootsShadow.rootRequests);
   }
 

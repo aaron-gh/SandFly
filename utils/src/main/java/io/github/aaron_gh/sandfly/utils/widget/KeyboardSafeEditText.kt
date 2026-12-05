@@ -16,17 +16,14 @@
 
 package io.github.aaron_gh.sandfly.utils.widget
 
-import android.content.ComponentName
 import android.content.Context
-import android.os.Build
-import android.provider.Settings
 import android.util.AttributeSet
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
-import android.view.inputmethod.InputMethodManager
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.widget.AppCompatEditText
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils
 import io.github.aaron_gh.sandfly.utils.input.KeyboardCalls
 
 /**
@@ -39,6 +36,9 @@ import io.github.aaron_gh.sandfly.utils.input.KeyboardCalls
  * deleting a word did nothing.
  *
  * Autofill is off, so that autofill services such as password managers offer nothing in the field.
+ *
+ * In a dialog, the dialog's buttons hide the keyboard before they run, as [KeyboardFirstClose]
+ * describes.
  */
 open class KeyboardSafeEditText
 @JvmOverloads
@@ -54,6 +54,11 @@ constructor(
 
   override fun getAutofillType(): Int = View.AUTOFILL_TYPE_NONE
 
+  override fun onAttachedToWindow() {
+    super.onAttachedToWindow()
+    KeyboardFirstClose.installOnButtons(this)
+  }
+
   override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? {
     val connection = super.onCreateInputConnection(outAttrs)
     return if (isOwnKeyboard(context)) connection else KeyboardCalls.wrap(connection)
@@ -62,20 +67,7 @@ constructor(
   companion object {
     /** Whether the keyboard in use belongs to this app, and so runs in its process. */
     @VisibleForTesting
-    fun isOwnKeyboard(context: Context): Boolean = keyboardPackage(context) == context.packageName
-
-    private fun keyboardPackage(context: Context): String? {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        context.getSystemService(InputMethodManager::class.java)?.currentInputMethodInfo?.let {
-          return it.packageName
-        }
-      }
-      return try {
-        Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-          ?.let { ComponentName.unflattenFromString(it)?.packageName }
-      } catch (e: SecurityException) {
-        null
-      }
-    }
+    fun isOwnKeyboard(context: Context): Boolean =
+      KeyboardUtils.getCurrentInputMethodPackage(context) == context.packageName
   }
 }
