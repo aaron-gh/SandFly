@@ -69,18 +69,46 @@ object Commands {
   const val SHORTCUT_KEY_PREFIX = "command_shortcut_"
 
   /** A titled group of commands. */
-  class Category(@StringRes val titleRes: Int, val commands: List<Command>)
+  class Category(@StringRes val titleRes: Int, val commands: List<Command>) {
+    /**
+     * The commands by [Command.group], in the order of each group's first command, when every
+     * command has a group, such as the scripts of Scripts. Otherwise empty: command lists show the
+     * commands without groups.
+     */
+    val groups: List<GroupCommands> by lazy {
+      if (commands.isEmpty() || commands.any { it.group == null }) {
+        emptyList()
+      } else {
+        commands
+          .groupBy { it.group!!.id }
+          .values
+          .map { GroupCommands(it.first().group!!, it) }
+      }
+    }
+  }
+
+  /**
+   * A part of a category that command lists show as a list of its own, such as one script's
+   * commands in Scripts. [id] tells groups with the same [title] apart.
+   */
+  class Group(val id: String, val title: String)
+
+  /** The commands of [group] in a category. */
+  class GroupCommands(val group: Group, val commands: List<Command>)
 
   /**
    * One command. [keyboardAction] is the keyboard action that performs the same thing, if there is
    * one. [secondKeyboardAction] performs it too, with a keyboard shortcut of its own, which only
-   * keyboard shortcut lists show.
+   * keyboard shortcut lists show. In a list of its [group]'s commands, the command is named
+   * [labelInGroup]; elsewhere [label], which also names the group.
    */
   class Command(
     val value: String,
     val label: String,
     val keyboardAction: SandFlyPhysicalKeyboardShortcut?,
     val secondKeyboardAction: SandFlyPhysicalKeyboardShortcut? = null,
+    val group: Group? = null,
+    val labelInGroup: String = label,
   ) {
     /** Returns the key under which the key combo model keeps this command's keyboard shortcut. */
     fun keyboardKey(context: Context): String =
@@ -1451,7 +1479,15 @@ object Commands {
     private fun scripts() =
       category(R.string.title_pref_scripts) {
         for (entry in ScriptHostFactory.commands(context, all = false)) {
-          commands.add(Command(entry.value, entry.label, keyboardAction = null))
+          commands.add(
+            Command(
+              entry.value,
+              entry.label,
+              keyboardAction = null,
+              group = Group(entry.scriptId, entry.scriptName),
+              labelInGroup = entry.title,
+            )
+          )
         }
       }
 

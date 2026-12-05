@@ -29,8 +29,10 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.LinearLayout
 import androidx.core.widget.doAfterTextChanged
 import androidx.preference.Preference
+import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceScreen
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
@@ -237,13 +239,32 @@ class CommandCategoryFragment : SandFlyBaseFragment() {
 
   /**
    * Adds a row for each command the first time, and updates what runs each command after. Rows of
-   * commands no longer in the category, such as a removed app shortcut, are removed.
+   * commands no longer in the category, such as a removed app shortcut, are removed. A category
+   * with groups, such as Scripts, lists a collapsible group for each, with its commands.
    */
   private fun fill() {
     val context = requireContext()
     val screen = preferenceScreen
-    val commands =
-      Commands.categories(context).firstOrNull { it.titleRes == categoryTitle }?.commands.orEmpty()
+    val category = Commands.categories(context).firstOrNull { it.titleRes == categoryTitle }
+    val commands = category?.commands.orEmpty()
+    val parents = HashMap<String, PreferenceGroup>()
+    val groupKeys = HashSet<String>()
+    val newGroups = mutableListOf<AccessibilitySuitePreferenceCategory>()
+    for ((index, part) in category?.groups.orEmpty().withIndex()) {
+      val key = "pref_command_group_${part.group.id}"
+      val group: PreferenceGroup =
+        screen.findPreference<PreferenceGroup>(key)
+          ?: AccessibilitySuitePreferenceCategory(context).apply {
+            this.key = key
+            isIconSpaceReserved = false
+            screen.addPreference(this)
+            newGroups += this
+          }
+      group.title = part.group.title
+      group.order = index
+      groupKeys += key
+      part.commands.forEach { parents[it.value] = group }
+    }
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val manager = CommandBindings.keyComboManager(context)
     val model = manager.keyComboModel
@@ -259,24 +280,36 @@ class CommandCategoryFragment : SandFlyBaseFragment() {
         }
       val summary = (names + listOfNotNull(shortcut)).joinToString(", ").ifEmpty { null }
       val key = "pref_command_${command.value}"
+      val parent = parents[command.value] ?: screen
       val row: Preference =
         screen.findPreference(key)
           ?: AccessibilitySuitePreference(context).apply {
             this.key = key
             isPersistent = false
             isIconSpaceReserved = false
-            title = command.label
             fragment = CommandFragment::class.java.name
             extras.putString(CommandFragment.ARG_COMMAND, command.value)
-            screen.addPreference(this)
+            parent.addPreference(this)
           }
+      row.title = if (parent === screen) command.label else command.labelInGroup
       row.summary = summary
       row.order = index
       keys += key
     }
-    for (i in screen.preferenceCount - 1 downTo 0) {
-      val row = screen.getPreference(i)
-      if (row.key !in keys) screen.removePreference(row)
+    remove(screen, keys, groupKeys)
+    for (group in newGroups) {
+      group.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
+    }
+  }
+
+  /** Removes the rows of [group] whose keys aren't in [keys], and groups not in [groupKeys]. */
+  private fun remove(group: PreferenceGroup, keys: Set<String>, groupKeys: Set<String>) {
+    for (i in group.preferenceCount - 1 downTo 0) {
+      val row = group.getPreference(i)
+      when {
+        row is PreferenceGroup && row.key in groupKeys -> remove(row, keys, groupKeys)
+        row.key !in keys -> group.removePreference(row)
+      }
     }
   }
 

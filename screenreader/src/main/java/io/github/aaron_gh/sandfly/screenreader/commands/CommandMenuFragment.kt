@@ -470,20 +470,22 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
           isIconSpaceReserved = false
         }
       screen.addPreference(group)
-      for (command in category.commands) {
-        if (command.value in leftOut) continue
-        group.addPreference(
-          Preference(context).apply {
-            key = "pref_menu_add_row_${command.value}"
-            isPersistent = false
-            isIconSpaceReserved = false
-            title = command.label
-            setOnPreferenceClickListener {
-              add(group, this, command)
-              true
+      if (category.groups.isEmpty()) {
+        addRows(group, category.commands, leftOut, inGroup = false)
+      } else {
+        // A category with groups, such as Scripts, lists a collapsible group for each.
+        for (part in category.groups) {
+          if (part.commands.all { it.value in leftOut }) continue
+          val sub =
+            AccessibilitySuitePreferenceCategory(context).apply {
+              key = "pref_menu_add_${category.titleRes}_${part.group.id}"
+              title = part.group.title
+              isIconSpaceReserved = false
             }
-          }
-        )
+          group.addPreference(sub)
+          addRows(sub, part.commands, leftOut, inGroup = true)
+          sub.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
+        }
       }
       group.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
     }
@@ -494,6 +496,37 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
       ) { row ->
         row.onPreferenceClickListener?.onPreferenceClick(row)
       }
+    }
+  }
+
+  /**
+   * Adds a row to [group] for each of [commands] not in [leftOut], named
+   * [Commands.Command.labelInGroup] when [inGroup]. Search finds each row by
+   * [Commands.Command.label].
+   */
+  private fun addRows(
+    group: PreferenceGroup,
+    commands: List<Commands.Command>,
+    leftOut: Set<String>,
+    inGroup: Boolean,
+  ) {
+    for (command in commands) {
+      if (command.value in leftOut) continue
+      group.addPreference(
+        Preference(group.context).apply {
+          key = "pref_menu_add_row_${command.value}"
+          isPersistent = false
+          isIconSpaceReserved = false
+          title = if (inGroup) command.labelInGroup else command.label
+          if (inGroup) {
+            extras.putString(SettingsSearch.EXTRA_SEARCH_NAME, command.label)
+          }
+          setOnPreferenceClickListener {
+            add(group, this, command)
+            true
+          }
+        }
+      )
     }
   }
 }

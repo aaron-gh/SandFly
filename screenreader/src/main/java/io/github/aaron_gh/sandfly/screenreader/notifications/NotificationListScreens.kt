@@ -51,6 +51,8 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandPicker
+import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
@@ -299,6 +301,22 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     }
     builder.setNegativeButton(android.R.string.cancel, null).show()
   }
+
+  /**
+   * Asks for one of the commands of [category], titled [title], first its group in a category with
+   * groups, such as Scripts, and calls [then] with it.
+   */
+  protected fun chooseCommandIn(
+    category: Commands.Category,
+    title: CharSequence,
+    then: (Commands.Command) -> Unit,
+  ) =
+    CommandPicker.choose(
+      category,
+      title,
+      { listTitle, items, onChoose -> choose(listTitle, items, onChoose = onChoose) },
+      then,
+    )
 
   /**
    * Asks for one of the installed apps, and calls [then] with its package name and name. The first

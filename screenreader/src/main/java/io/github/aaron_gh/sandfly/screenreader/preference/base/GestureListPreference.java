@@ -58,7 +58,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
   private static final String TAG = "GestureListPreference";
 
   /** Type of view style for the action list. */
-  @IntDef({TYPE_TITLE, TYPE_ACTION_ITEM})
+  @IntDef({TYPE_TITLE, TYPE_ACTION_ITEM, TYPE_GROUP})
   @Retention(RetentionPolicy.SOURCE)
   private @interface ActionViewType {}
 
@@ -67,6 +67,12 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /** A supported action. */
   static final int TYPE_ACTION_ITEM = 1;
+
+  /**
+   * A group of the actions of a category, such as one script's commands in Scripts. The actions
+   * after it, up to the next title or group, are in the group.
+   */
+  static final int TYPE_GROUP = 2;
 
   // Every item in the page, contains titles and actions.
   private ImmutableList<ActionItem> items;
@@ -322,12 +328,36 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
             context.getResources().getString(R.string.shortcut_value_unassigned),
             TYPE_ACTION_ITEM));
     for (Commands.Category category : Commands.categories(context)) {
-      builder.add(new ActionItem(context.getString(category.getTitleRes()), TYPE_TITLE));
+      addCategory(context, builder, category);
+    }
+    return builder.build();
+  }
+
+  /**
+   * Adds the title of {@code category}, then its commands, after the title of their group in a
+   * category with groups, such as Scripts.
+   */
+  private static void addCategory(
+      Context context, ImmutableList.Builder<ActionItem> builder, Commands.Category category) {
+    builder.add(new ActionItem(context.getString(category.getTitleRes()), TYPE_TITLE));
+    List<Commands.GroupCommands> groups = category.getGroups();
+    if (groups.isEmpty()) {
       for (Commands.Command command : category.getCommands()) {
         builder.add(new ActionItem(command.getLabel(), command.getValue(), TYPE_ACTION_ITEM));
       }
+      return;
     }
-    return builder.build();
+    for (Commands.GroupCommands group : groups) {
+      builder.add(new ActionItem(group.getGroup().getTitle(), TYPE_GROUP));
+      for (Commands.Command command : group.getCommands()) {
+        builder.add(
+            new ActionItem(
+                command.getLabelInGroup(),
+                command.getValue(),
+                TYPE_ACTION_ITEM,
+                command.getLabel()));
+      }
+    }
   }
 
   /**
@@ -348,10 +378,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
         new ActionItem(
             context.getString(R.string.shortcut_unassigned), /* value= */ "", TYPE_ACTION_ITEM));
     for (Commands.Category category : categories) {
-      builder.add(new ActionItem(context.getString(category.getTitleRes()), TYPE_TITLE));
-      for (Commands.Command command : category.getCommands()) {
-        builder.add(new ActionItem(command.getLabel(), command.getValue(), TYPE_ACTION_ITEM));
-      }
+      addCategory(context, builder, category);
     }
     return builder.build();
   }
@@ -368,7 +395,8 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
             String text = in.readString();
             String value = in.readString();
             int viewType = in.readInt();
-            return new ActionItem(text, value, viewType);
+            String fullText = in.readString();
+            return new ActionItem(text, value, viewType, fullText);
           }
 
           @Override
@@ -382,14 +410,22 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     final String value;
     @ActionViewType final int viewType;
 
+    // The name of the action outside its group, such as "Script name: command", for search.
+    final String fullText;
+
     ActionItem(String text, @ActionViewType int viewType) {
       this(text, ACTION_NO_VALUE, viewType);
     }
 
     ActionItem(String text, String value, @ActionViewType int viewType) {
+      this(text, value, viewType, text);
+    }
+
+    ActionItem(String text, String value, @ActionViewType int viewType, String fullText) {
       this.text = text;
       this.value = value;
       this.viewType = viewType;
+      this.fullText = fullText;
     }
 
     @Override
@@ -402,6 +438,7 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
       dest.writeString(text);
       dest.writeString(value);
       dest.writeInt(viewType);
+      dest.writeString(fullText);
     }
 
     private static ImmutableList<ActionItem> createItemsFromArray(String[] texts, String[] values) {

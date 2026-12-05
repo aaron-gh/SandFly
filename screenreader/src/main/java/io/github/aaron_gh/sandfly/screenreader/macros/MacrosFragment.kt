@@ -795,9 +795,8 @@ class MacroFragment : MacroEditorFragment() {
     val context = requireContext()
     val categories = Commands.categories(context).filter { it.titleRes != R.string.title_pref_macros }
     choose(getString(R.string.app_gestures_choose_command), categories.map { getString(it.titleRes) }) { group ->
-      val commands = categories[group].commands
-      choose(getString(categories[group].titleRes), commands.map { it.label }) {
-        then(Macros.RunCommand(commands[it].value))
+      chooseCommandIn(categories[group], getString(categories[group].titleRes)) {
+        then(Macros.RunCommand(it.value))
       }
     }
   }

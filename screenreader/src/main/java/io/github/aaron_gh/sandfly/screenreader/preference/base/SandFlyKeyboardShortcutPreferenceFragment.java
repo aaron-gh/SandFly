@@ -64,6 +64,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -486,35 +487,89 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
       group.setTitle(category.getTitleRes());
       group.setIconSpaceReserved(false);
       getPreferenceScreen().addPreference(group);
-      for (Commands.Command command : category.getCommands()) {
-        String key = CommandBindings.keyboardKey(context, model, command);
-        if (findPreference(key) != null) {
-          // A keymap without a key of its own for this command keeps it under the command.
-          continue;
-        }
-        addShortcutPreference(
-            context, group, key, command.getLabel(), browseModeOnlyCommands, browseModeTitle);
-        // A second key of the command, such as P for Next paragraph in the NVDA keymap.
-        @Nullable SandFlyPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
-        if (second != null) {
-          String secondKey = second.getKey(context.getResources());
-          if (model.getKeyComboMap().containsKey(secondKey) && findPreference(secondKey) == null) {
-            addShortcutPreference(
-                context,
-                group,
-                secondKey,
-                second.getDescription(context.getResources()),
-                browseModeOnlyCommands,
-                browseModeTitle);
-          }
-        }
+      List<Commands.GroupCommands> parts = category.getGroups();
+      if (parts.isEmpty()) {
+        addShortcutPreferences(
+            context,
+            model,
+            group,
+            category.getCommands(),
+            /* inGroup= */ false,
+            browseModeOnlyCommands,
+            browseModeTitle);
+        continue;
+      }
+      // A category with groups, such as Scripts, lists a collapsible group for each.
+      for (Commands.GroupCommands part : parts) {
+        AccessibilitySuitePreferenceCategory sub = new AccessibilitySuitePreferenceCategory(context);
+        sub.setKey(
+            "pref_keyboard_commands_" + category.getTitleRes() + "_" + part.getGroup().getId());
+        sub.setTitle(part.getGroup().getTitle());
+        sub.setIconSpaceReserved(false);
+        group.addPreference(sub);
+        addShortcutPreferences(
+            context,
+            model,
+            sub,
+            part.getCommands(),
+            /* inGroup= */ true,
+            browseModeOnlyCommands,
+            browseModeTitle);
       }
     }
     collapseCategories();
   }
 
+  /**
+   * Adds the shortcuts of {@code commands} to {@code group}, named {@link
+   * Commands.Command#getLabelInGroup} when {@code inGroup}.
+   */
+  private void addShortcutPreferences(
+      Context context,
+      KeyComboModel model,
+      AccessibilitySuitePreferenceCategory group,
+      List<Commands.Command> commands,
+      boolean inGroup,
+      Set<String> browseModeOnlyCommands,
+      String browseModeTitle) {
+    for (Commands.Command command : commands) {
+      String key = CommandBindings.keyboardKey(context, model, command);
+      if (findPreference(key) != null) {
+        // A keymap without a key of its own for this command keeps it under the command.
+        continue;
+      }
+      KeyboardShortcutDialogPreference preference =
+          addShortcutPreference(
+              context,
+              group,
+              key,
+              inGroup ? command.getLabelInGroup() : command.getLabel(),
+              browseModeOnlyCommands,
+              browseModeTitle);
+      if (inGroup) {
+        // Search finds it by its name with the group's.
+        preference.getExtras().putString(SettingsSearch.EXTRA_SEARCH_NAME, command.getLabel());
+      }
+      // A second key of the command, such as P for Next paragraph in the NVDA keymap.
+      @Nullable SandFlyPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
+      if (second != null) {
+        String secondKey = second.getKey(context.getResources());
+        if (model.getKeyComboMap().containsKey(secondKey) && findPreference(secondKey) == null) {
+          addShortcutPreference(
+              context,
+              group,
+              secondKey,
+              second.getDescription(context.getResources()),
+              browseModeOnlyCommands,
+              browseModeTitle);
+        }
+      }
+    }
+  }
+
   /** Adds the shortcut kept under {@code key}, titled {@code label}, to {@code group}. */
-  private void addShortcutPreference(
+  @CanIgnoreReturnValue
+  private KeyboardShortcutDialogPreference addShortcutPreference(
       Context context,
       AccessibilitySuitePreferenceCategory group,
       String key,
@@ -528,6 +583,7 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     preference.setIconSpaceReserved(false);
     preference.setOnPreferenceChangeListener(preferenceChangeListener);
     group.addPreference(preference);
+    return preference;
   }
 
   /**
