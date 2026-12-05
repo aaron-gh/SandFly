@@ -115,6 +115,9 @@ public class CollectionState {
   /** The nodes searched for a collection inside a collection, in apps. */
   private static final int MAX_NESTED_COLLECTION_NODES = 150;
 
+  /** How long the main thread waits for that search, in milliseconds. */
+  private static final long MAX_NESTED_COLLECTION_WAIT_MS = 50;
+
   private static final String ROTARY_CONTAINER = "com.android.car.ui.utils.ROTARY_CONTAINER";
   private static final String ROTARY_HORIZONTALLY_SCROLLABLE =
       "com.android.car.ui.utils.HORIZONTALLY_SCROLLABLE";
@@ -1011,14 +1014,17 @@ public class CollectionState {
     // If the collection is flat and contains other flat collections, then we discard it.
     // We only announce hierarchies of collections if they are explicitly marked hierarchical.
     // Otherwise we announce only the innermost collection.
-    // In apps, only the part shown is searched, and only so far: a launcher keeps all its pages
-    // attached, and walking them each time focus returns to it held the main thread 0.4 to 0.75
-    // seconds.
+    // In apps, only the part shown is searched, only so far and only so long: a launcher keeps all
+    // its pages attached, and One UI Home answers late while it shows them again, so the search
+    // held the main thread 0.4 to 0.75 seconds each time focus returned to it.
     if (FILTER_FLAT_COLLECTION.accept(collectionRoot)
         && (WebInterfaceUtils.supportsWebActions(collectionRoot)
             ? ConcurrentNodeQueries.hasMatchingDescendant(collectionRoot, FILTER_FLAT_COLLECTION)
-            : AccessibilityNodeInfoUtils.hasMatchingVisibleDescendant(
-                collectionRoot, FILTER_FLAT_COLLECTION, MAX_NESTED_COLLECTION_NODES))) {
+            : ConcurrentNodeQueries.hasMatchingVisibleDescendant(
+                collectionRoot,
+                FILTER_FLAT_COLLECTION,
+                MAX_NESTED_COLLECTION_NODES,
+                MAX_NESTED_COLLECTION_WAIT_MS))) {
       return false;
     }
 
