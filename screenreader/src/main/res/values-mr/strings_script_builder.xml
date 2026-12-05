@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">कृती: %1$s</string>
     <string name="script_builder_choose_read">काय वाचले जाते ते निवडा</string>
     <string name="script_builder_record_action">कृती रेकॉर्ड करा</string>
-    <string name="script_builder_recording_toast">रेकॉर्डिंग सुरू आहे. एका आयटमवर पायऱ्या करा, नंतर “कृती रेकॉर्ड करत आहे” सूचना उघडा.</string>
     <string name="script_builder_recording_notification">कृती रेकॉर्ड करत आहे: %1$s</string>
     <string name="script_builder_recording_notification_text">पायऱ्या सेव्ह करण्यासाठी उघडा.</string>
     <string name="script_builder_save">सेव्ह करा</string>

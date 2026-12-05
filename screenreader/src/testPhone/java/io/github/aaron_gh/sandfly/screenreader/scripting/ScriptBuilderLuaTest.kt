@@ -82,6 +82,57 @@ class ScriptBuilderLuaTest {
   }
 
   @Test
+  fun triggers_leaveARunningMacroAlone_commandsAndButtonsDont() {
+    val macro = JSONObject(BuiltScriptMacros.macroJson(Macros.Macro("m", "", listOf(Macros.SpeakText("Hi")))))
+    val draft =
+      JSONObject()
+        .put("commands", JSONArray().put(JSONObject().put("id", "c1").put("title", "Hi").put("macro", macro)))
+        .put(
+          "triggers",
+          JSONArray()
+            .put(JSONObject().put("id", "t1").put("when", "window").put("macro", macro))
+            .put(JSONObject().put("id", "t2").put("when", "click").put("macro", macro))
+            .put(JSONObject().put("id", "b").put("when", "button").put("setting", "s1").put("macro", macro)),
+        )
+    val host = Host()
+    val engine = LuaEngine(host, false)
+    engine.start(prelude, 32L * 1024 * 1024)
+    engine.runMain("local manifest = {}\n" + ScriptBuilder.code(draft), "main.lua")
+
+    fun dispatch(type: String, data: JSONObject) = engine.dispatch(JSONObject().put("type", type).put("data", data).toString())
+    dispatch("command", JSONObject().put("id", "c1").put("user", true))
+    dispatch("windowChange", JSONObject().put("package", "com.example").put("window", "Menu"))
+    dispatch("click", JSONObject().put("package", "com.example"))
+    dispatch("button", JSONObject().put("key", "s1"))
+    engine.close()
+
+    assertEquals(emptyList<String>(), host.errors)
+    val runs = host.calls.filter { it.first == "macros.run" }.map { it.second!! }
+    assertEquals(
+      listOf("macros/c1.json" to false, "macros/t1.json" to true, "macros/t2.json" to true, "macros/b.json" to false),
+      runs.map { it.getString("file") to it.optBoolean("ifNoneRunning") },
+    )
+  }
+
+  @Test
+  fun macrosRun_passesIfNoneRunningOnlyWhenTrue() {
+    val host = Host()
+    val engine = LuaEngine(host, false)
+    engine.start(prelude, 32L * 1024 * 1024)
+    engine.runMain(
+      "local manifest = {}\n" +
+        "sf.macros.run('a.json')\nsf.macros.run('b.json', nil, { ifNoneRunning = true })\n" +
+        "sf.macros.run('c.json', {}, { ifNoneRunning = 'yes' })",
+      "main.lua",
+    )
+    engine.close()
+
+    assertEquals(emptyList<String>(), host.errors)
+    val runs = host.calls.filter { it.first == "macros.run" }.map { it.second!! }
+    assertEquals(listOf(false, true, false), runs.map { it.has("ifNoneRunning") })
+  }
+
+  @Test
   fun everyTriggerAndSpeechChangeRuns_andSpeechChangesChangeSpeech() {
     val macro = JSONObject(BuiltScriptMacros.macroJson(Macros.Macro("m", "", listOf(Macros.SpeakText("Hi")))))
     val triggers = JSONArray()

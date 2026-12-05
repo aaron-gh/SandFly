@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Үйлдлүүд: %1$s</string>
     <string name="script_builder_choose_read">Юу уншихыг сонгох</string>
     <string name="script_builder_record_action">Үйлдэл бичих</string>
-    <string name="script_builder_recording_toast">Бичиж байна. Нэг зүйл дээр алхмуудыг хийгээд, дараа нь «Үйлдэл бичиж байна» мэдэгдлийг нээнэ үү.</string>
     <string name="script_builder_recording_notification">Үйлдэл бичиж байна: %1$s</string>
     <string name="script_builder_recording_notification_text">Алхмуудыг хадгалахын тулд нээнэ үү.</string>
     <string name="script_builder_save">Хадгалах</string>

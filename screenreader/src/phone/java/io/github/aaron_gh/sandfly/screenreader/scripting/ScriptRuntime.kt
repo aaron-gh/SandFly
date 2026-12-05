@@ -312,9 +312,19 @@ class ScriptRuntime(
       val values =
         given?.keys()?.asSequence()?.filter { Macros.VALUE_NAME.matches(it) }?.take(Macros.MAX_VALUES)
           ?.associateWith { given.opt(it)?.toString().orEmpty().take(Macros.MAX_VALUE_CHARS) }.orEmpty()
-      // The macro runs on the main thread, after the script carries on.
+      // A trigger leaves a running macro alone: its first step can open a window or move focus,
+      // which runs the trigger again, and would stop the macro after that step.
+      val ifNoneRunning = args.optBoolean("ifNoneRunning")
+      if (ifNoneRunning && MacroRunner.isRunning()) {
+        ScriptLog.add(id, ScriptLog.Level.INFO, "$path not run: a macro is running")
+        return@on false
+      }
+      // The macro runs on the main thread, after the script carries on. MacroRunner checks again
+      // there for a macro started in between.
       val scriptMacro = macro.copy(id = Macros.EXTERNAL_PREFIX + id + ":" + path)
-      android.os.Handler(android.os.Looper.getMainLooper()).post { MacroRunner.runMacro(scriptMacro, values) }
+      android.os.Handler(android.os.Looper.getMainLooper()).post {
+        MacroRunner.runMacro(scriptMacro, values, ifNoneRunning)
+      }
       true
     }
     on("macros.stop") {

@@ -754,9 +754,10 @@ sf.message('Keys go to the game')
 
 ## Macros
 
-*Version 6.* **`sf.macros.run(file, values)`** runs the macro in a file of the script, such as `'macros/reply.json'`, as SandFly runs the macros of the user. The file is up to 1 MB, in the format of the macros in **Export to file**, and SandFly runs the first macro in it. See Macros in the [item files reference](reference/item-files.md#macros).
+*Version 6.* **`sf.macros.run(file, values, opts)`** runs the macro in a file of the script, such as `'macros/reply.json'`, as SandFly runs the macros of the user. The file is up to 1 MB, in the format of the macros in **Export to file**, and SandFly runs the first macro in it. See Macros in the [item files reference](reference/item-files.md#macros).
 
 *   It stops the macro that is running, if any, and gives `true` at once. The steps run after the script carries on, so it can be called from any hook.
+*   *Version 8.* With `opts.ifNoneRunning = true` and a macro running, it leaves that macro running, runs nothing and gives `false`. Use it in hooks that a step can cause, such as `sf.onFocus` and `sf.onWindowChange`: without it, a step that moves focus or opens a window runs the hook, which stops the macro after that step.
 *   `values` is a record of texts the steps use as `{name}`, such as `{ text = item.text }`: up to 200 names of letters, digits, `.`, `-` and `_`, up to 64 characters each, with values up to 10,000 characters. The macro also has the values that macros of the script kept with **Set value**, **Fetch link** and **Translate text**.
 *   It raises an error on SandFly screens, for a file that holds no macro, and for a macro that runs **Turn all scripts on or off** or **Turn SandFly keyboard input on or off**.
 
@@ -764,7 +765,7 @@ The script needs the permissions of the steps: `screen` for steps and tests that
 
 **`sf.macros.stop()`** stops a macro this script started.
 
-The script builder keeps the steps of each command and trigger in a file in `macros/`, and runs it with `sf.macros.run`.
+The script builder keeps the steps of each command and trigger in a file in `macros/`, and runs it with `sf.macros.run`. Triggers, other than a button setting, run it with `ifNoneRunning`.
 
 ## Run SandFly commands
 

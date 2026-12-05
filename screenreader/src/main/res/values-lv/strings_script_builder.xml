@@ -253,7 +253,6 @@
     <string name="script_builder_actions_value">Darbības: %1$s</string>
     <string name="script_builder_choose_read">Izvēlēties, kas tiek lasīts</string>
     <string name="script_builder_record_action">Ierakstīt darbību</string>
-    <string name="script_builder_recording_toast">Notiek ierakstīšana. Veiciet soļus ar vienu vienumu, pēc tam atveriet paziņojumu “Notiek darbības ierakstīšana”.</string>
     <string name="script_builder_recording_notification">Notiek darbības ierakstīšana: %1$s</string>
     <string name="script_builder_recording_notification_text">Atveriet, lai saglabātu soļus.</string>
     <string name="script_builder_save">Saglabāt</string>

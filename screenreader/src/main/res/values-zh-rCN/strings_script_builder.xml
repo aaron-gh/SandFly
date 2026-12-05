@@ -241,7 +241,6 @@
     <string name="script_builder_actions_value">操作：%1$s</string>
     <string name="script_builder_choose_read">选择朗读的内容</string>
     <string name="script_builder_record_action">录制操作</string>
-    <string name="script_builder_recording_toast">正在录制。在一个项目上完成各步骤，然后打开“正在录制操作”通知。</string>
     <string name="script_builder_recording_notification">正在录制操作：%1$s</string>
     <string name="script_builder_recording_notification_text">打开以保存步骤。</string>
     <string name="script_builder_save">保存</string>

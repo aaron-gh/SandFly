@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Vitendo: %1$s</string>
     <string name="script_builder_choose_read">Chagua kinachosomwa</string>
     <string name="script_builder_record_action">Rekodi kitendo</string>
-    <string name="script_builder_recording_toast">Inarekodi. Fanya hatua kwenye kipengee kimoja, kisha fungua arifa ya “Inarekodi kitendo”.</string>
     <string name="script_builder_recording_notification">Inarekodi kitendo: %1$s</string>
     <string name="script_builder_recording_notification_text">Fungua ili kuhifadhi hatua.</string>
     <string name="script_builder_save">Hifadhi</string>

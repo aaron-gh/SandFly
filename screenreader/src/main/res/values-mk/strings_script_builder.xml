@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Дејства: %1$s</string>
     <string name="script_builder_choose_read">Избери што се чита</string>
     <string name="script_builder_record_action">Сними дејство</string>
-    <string name="script_builder_recording_toast">Се снима. Направете ги чекорите на една ставка, потоа отворете го известувањето „Снимање дејство“.</string>
     <string name="script_builder_recording_notification">Снимање дејство: %1$s</string>
     <string name="script_builder_recording_notification_text">Отворете за да ги зачувате чекорите.</string>
     <string name="script_builder_save">Зачувај</string>

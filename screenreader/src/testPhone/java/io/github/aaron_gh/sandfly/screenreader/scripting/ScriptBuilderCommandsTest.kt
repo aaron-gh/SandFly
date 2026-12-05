@@ -88,7 +88,7 @@ class ScriptBuilderCommandsTest {
     val main = store.readFile(id, ScriptPackage.MAIN)!!.decodeToString()
     assertTrue(main, main.contains("""sf.onCommand("c1", function(e) __sf_brun("macros/c1.json","""))
     assertFalse(main, main.contains("sf.onCommand(\"c2\""))
-    assertTrue(main, main.contains("sf.onFocus(function(item) if item:find(query) then __sf_brun(\"macros/t1.json\""))
+    assertTrue(main, main.contains("sf.onFocus(function(item) if item:find(query) then __sf_btrun(\"macros/t1.json\""))
     assertTrue(main, main.contains("__sf_bhas(a.text, \"sent\")"))
     // The script ID is random and can contain "t3" itself.
     assertFalse(main, main.contains("macros/t3.json"))

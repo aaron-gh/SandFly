@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.Handler
 import android.os.SystemClock
+import android.util.Log
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
@@ -164,7 +165,7 @@ class ScriptItemActions(
   /**
    * Does the steps of [action] in order. A step waits up to [STEP_WAIT_MS] for its item, such as an
    * entry of the menu the step before opened. When one isn't found, what the steps opened is closed
-   * with Back.
+   * with Back, and the step is logged at warning level, which problem reports include.
    */
   private fun runSteps(runtime: ScriptRuntime, action: RuleItemAction, node: AccessibilityNodeInfoCompat) {
     // SandFly's Actions menu closes first; a long click under it would not reach the app.
@@ -173,13 +174,15 @@ class ScriptItemActions(
       val deadline = SystemClock.uptimeMillis() + STEP_WAIT_MS
       var found: AccessibilityNodeInfoCompat?
       while (true) {
-        found = step.targets.firstNotNullOfOrNull { query -> findForStep(node, step, query) }
+        found = step.targets.firstNotNullOfOrNull { query -> findForStep(node, step, index, query) }
         if (found != null || SystemClock.uptimeMillis() >= deadline) break
         Thread.sleep(STEP_POLL_MS)
       }
       val target = found
       if (target == null) {
         ScriptLog.add(runtime.id, ScriptLog.Level.WARN, "${action.title}: step ${index + 1} found no ${step.targets.joinToString(" or ")}")
+        // Without texts, which the script log has, so that problem reports show it at any log level.
+        Log.w(TAG, "Action of a rule stopped at step ${index + 1} of ${action.steps.size}: no ${if (step.onScreen) "screen" else "item"} target")
         feedback.playSound(R.raw.complete)
         if (index > 0) back()
         return
@@ -201,15 +204,10 @@ class ScriptItemActions(
   private fun findForStep(
     node: AccessibilityNodeInfoCompat,
     step: RuleItemAction.Step,
+    index: Int,
     query: NodeQuery,
-  ): AccessibilityNodeInfoCompat? {
-    val deadline = SystemClock.uptimeMillis() + FIND_LIMIT_MS
-    if (!step.onScreen) {
-      node.refresh()
-      return query.firstIn(node, deadline)
-    }
-    return windowRoots().firstNotNullOfOrNull { root -> query.firstIn(root, deadline) }
-  }
+  ): AccessibilityNodeInfoCompat? =
+    findStepTarget(node, step.onScreen, index, query, windowRoots, SystemClock.uptimeMillis() + FIND_LIMIT_MS)
 
   /**
    * [node], or the nearest item around it, up to [MAX_PARENTS] levels up, that has the action [id]:
@@ -237,6 +235,7 @@ class ScriptItemActions(
   }
 
   private companion object {
+    const val TAG = "ScriptItemActions"
     const val HOOK = "actions"
     const val WAIT_MS = 50L
     const val LIMIT_MS = 250L
@@ -247,6 +246,27 @@ class ScriptItemActions(
     const val STEP_WAIT_MS = 2000L
     const val STEP_POLL_MS = 100L
   }
+}
+
+/**
+ * The item step [index] of an action acts on: found by [query] in the action's [item], or with
+ * [onScreen] in the windows [roots] gives. When the item is gone, as after the step before opened
+ * another screen, a step after the first looks on screen too. The first step and a step on the item
+ * itself don't: another item on screen can be another row.
+ */
+internal fun findStepTarget(
+  item: AccessibilityNodeInfoCompat,
+  onScreen: Boolean,
+  index: Int,
+  query: NodeQuery,
+  roots: () -> List<AccessibilityNodeInfoCompat>,
+  deadline: Long,
+): AccessibilityNodeInfoCompat? {
+  if (!onScreen) {
+    if (item.refresh()) return query.firstIn(item, deadline)
+    if (index == 0 || query == NodeQuery()) return null
+  }
+  return roots().firstNotNullOfOrNull { root -> query.firstIn(root, deadline) }
 }
 
 /** The buttons in [node], in reading order, outermost only: a button in a button is pressed by it. */

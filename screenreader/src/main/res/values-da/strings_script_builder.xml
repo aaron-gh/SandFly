@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Handlinger: %1$s</string>
     <string name="script_builder_choose_read">Vælg, hvad der læses</string>
     <string name="script_builder_record_action">Optag en handling</string>
-    <string name="script_builder_recording_toast">Optager. Udfør trinnene på ét element, og åbn derefter notifikationen Optager en handling.</string>
     <string name="script_builder_recording_notification">Optager en handling: %1$s</string>
     <string name="script_builder_recording_notification_text">Åbn for at gemme trinnene.</string>
     <string name="script_builder_save">Gem</string>

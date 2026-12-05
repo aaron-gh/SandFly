@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Әрекеттер: %1$s</string>
     <string name="script_builder_choose_read">Не оқылатынын таңдау</string>
     <string name="script_builder_record_action">Әрекетті жазу</string>
-    <string name="script_builder_recording_toast">Жазылып жатыр. Қадамдарды бір элементте орындаңыз, содан кейін «Әрекет жазылып жатыр» хабарландыруын ашыңыз.</string>
     <string name="script_builder_recording_notification">Әрекет жазылып жатыр: %1$s</string>
     <string name="script_builder_recording_notification_text">Қадамдарды сақтау үшін ашыңыз.</string>
     <string name="script_builder_save">Сақтау</string>

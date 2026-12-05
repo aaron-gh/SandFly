@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">Accións: %1$s</string>
     <string name="script_builder_choose_read">Escolle o que se le</string>
     <string name="script_builder_record_action">Gravar unha acción</string>
-    <string name="script_builder_recording_toast">Gravando. Fai os pasos nun elemento e, despois, abre a notificación Gravando unha acción.</string>
     <string name="script_builder_recording_notification">Gravando unha acción: %1$s</string>
     <string name="script_builder_recording_notification_text">Abre para gardar os pasos.</string>
     <string name="script_builder_save">Gardar</string>

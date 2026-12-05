@@ -250,7 +250,6 @@
     <string name="script_builder_actions_value">Ações: %1$s</string>
     <string name="script_builder_choose_read">Escolher o que é lido</string>
     <string name="script_builder_record_action">Gravar uma ação</string>
-    <string name="script_builder_recording_toast">Gravando. Faça as etapas em um item e depois abra a notificação “Gravando uma ação”.</string>
     <string name="script_builder_recording_notification">Gravando uma ação: %1$s</string>
     <string name="script_builder_recording_notification_text">Abra para salvar as etapas.</string>
     <string name="script_builder_save">Salvar</string>

@@ -241,7 +241,6 @@
     <string name="script_builder_actions_value">လုပ်ဆောင်ချက်များ: %1$s</string>
     <string name="script_builder_choose_read">ဖတ်မည့်အရာကို ရွေးရန်</string>
     <string name="script_builder_record_action">လုပ်ဆောင်ချက် မှတ်တမ်းတင်ရန်</string>
-    <string name="script_builder_recording_toast">မှတ်တမ်းတင်နေသည်။ အရာတစ်ခုပေါ်တွင် အဆင့်များကို လုပ်ဆောင်ပြီးနောက် “လုပ်ဆောင်ချက် မှတ်တမ်းတင်နေသည်” အကြောင်းကြားချက်ကို ဖွင့်ပါ။</string>
     <string name="script_builder_recording_notification">လုပ်ဆောင်ချက် မှတ်တမ်းတင်နေသည်: %1$s</string>
     <string name="script_builder_recording_notification_text">အဆင့်များကို သိမ်းရန် ဖွင့်ပါ။</string>
     <string name="script_builder_save">သိမ်းရန်</string>

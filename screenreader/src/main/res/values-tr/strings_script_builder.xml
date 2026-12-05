@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">İşlemler: %1$s</string>
     <string name="script_builder_choose_read">Neyin okunacağını seç</string>
     <string name="script_builder_record_action">Bir işlem kaydet</string>
-    <string name="script_builder_recording_toast">Kaydediliyor. Adımları tek bir öğe üzerinde yapın, ardından “İşlem kaydediliyor” bildirimini açın.</string>
     <string name="script_builder_recording_notification">İşlem kaydediliyor: %1$s</string>
     <string name="script_builder_recording_notification_text">Adımları kaydetmek için açın.</string>
     <string name="script_builder_save">Kaydet</string>

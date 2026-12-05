@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">कारबाहीहरू: %1$s</string>
     <string name="script_builder_choose_read">के पढिन्छ छान्नुहोस्</string>
     <string name="script_builder_record_action">कारबाही रेकर्ड गर्नुहोस्</string>
-    <string name="script_builder_recording_toast">रेकर्ड हुँदैछ। एउटा वस्तुमा चरणहरू गर्नुहोस्, त्यसपछि “कारबाही रेकर्ड हुँदैछ” नोटिफिकेसन खोल्नुहोस्।</string>
     <string name="script_builder_recording_notification">कारबाही रेकर्ड हुँदैछ: %1$s</string>
     <string name="script_builder_recording_notification_text">चरणहरू सेभ गर्न खोल्नुहोस्।</string>
     <string name="script_builder_save">सेभ गर्नुहोस्</string>

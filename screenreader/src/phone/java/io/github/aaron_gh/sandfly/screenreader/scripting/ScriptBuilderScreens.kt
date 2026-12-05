@@ -1321,14 +1321,17 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     // Coming back from the app ends a recording of one of this rule's actions.
     val recording = ScriptActionRecorder.recordingFor(scriptId, index) ?: return
     val steps = ScriptActionRecorder.stop(requireContext())
+    // Presses that couldn't be kept are named, so that a missing step isn't a surprise.
+    val unnamed = if (recording.unnamed > 0) getString(R.string.script_builder_recording_unnamed) else null
     if (steps.isEmpty()) {
-      Toast.makeText(requireContext(), R.string.script_builder_nothing_recorded, Toast.LENGTH_LONG).show()
+      val text = listOfNotNull(getString(R.string.script_builder_nothing_recorded), unnamed).joinToString("\n")
+      Toast.makeText(requireContext(), text, Toast.LENGTH_LONG).show()
       return
     }
     val title = recording.title
     dialog()
       .setTitle(title)
-      .setMessage(steps.joinToString("\n") { stepText(requireContext(), it) })
+      .setMessage(steps.joinToString("\n") { stepText(requireContext(), it) } + unnamed?.let { "\n\n$it" }.orEmpty())
       .setPositiveButton(R.string.script_builder_save) { _, _ ->
         edit { draft ->
           draft.getJSONArray("rules").getJSONObject(index).getOrPutArray("actions")
@@ -1353,7 +1356,7 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
       Toast.makeText(context, getString(R.string.script_builder_save_failed, e.message), Toast.LENGTH_LONG).show()
       return
     }
-    Toast.makeText(context, R.string.script_builder_recording_toast, Toast.LENGTH_LONG).show()
+    Toast.makeText(context, R.string.script_builder_recording_started, Toast.LENGTH_LONG).show()
     val apps = draft()?.optJSONArray("apps")
     val app = apps?.opt(0)?.let { (it as? JSONObject)?.optString("package") ?: it.toString() }?.ifEmpty { null } ?: return
     context.packageManager.getLaunchIntentForPackage(app)?.let { startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }

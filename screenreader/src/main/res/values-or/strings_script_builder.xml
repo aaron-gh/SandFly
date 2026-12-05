@@ -247,7 +247,6 @@
     <string name="script_builder_actions_value">କାର୍ଯ୍ୟଗୁଡ଼ିକ: %1$s</string>
     <string name="script_builder_choose_read">କ\'ଣ ପଢ଼ାଯାଏ ବାଛନ୍ତୁ</string>
     <string name="script_builder_record_action">ଏକ କାର୍ଯ୍ୟ ରେକର୍ଡ କରନ୍ତୁ</string>
-    <string name="script_builder_recording_toast">ରେକର୍ଡ ହେଉଛି। ଗୋଟିଏ ଆଇଟମରେ ଧାପଗୁଡ଼ିକ କରନ୍ତୁ, ତାପରେ “ଏକ କାର୍ଯ୍ୟ ରେକର୍ଡ ହେଉଛି” ବିଜ୍ଞପ୍ତି ଖୋଲନ୍ତୁ।</string>
     <string name="script_builder_recording_notification">ଏକ କାର୍ଯ୍ୟ ରେକର୍ଡ ହେଉଛି: %1$s</string>
     <string name="script_builder_recording_notification_text">ଧାପଗୁଡ଼ିକ ସେଭ କରିବାକୁ ଖୋଲନ୍ତୁ।</string>
     <string name="script_builder_save">ସେଭ କରନ୍ତୁ</string>

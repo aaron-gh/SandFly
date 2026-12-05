@@ -259,7 +259,6 @@
     <string name="script_builder_actions_value">Дії: %1$s</string>
     <string name="script_builder_choose_read">Вибрати, що читається</string>
     <string name="script_builder_record_action">Записати дію</string>
-    <string name="script_builder_recording_toast">Триває запис. Виконайте кроки на одному елементі, потім відкрийте сповіщення «Запис дії».</string>
     <string name="script_builder_recording_notification">Запис дії: %1$s</string>
     <string name="script_builder_recording_notification_text">Відкрийте, щоб зберегти кроки.</string>
     <string name="script_builder_save">Зберегти</string>

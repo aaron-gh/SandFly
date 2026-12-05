@@ -241,7 +241,6 @@
     <string name="script_builder_actions_value">작업: %1$s</string>
     <string name="script_builder_choose_read">읽을 내용 선택</string>
     <string name="script_builder_record_action">작업 기록</string>
-    <string name="script_builder_recording_toast">기록 중입니다. 항목 하나에서 단계를 실행한 다음 \'작업 기록 중\' 알림을 여세요.</string>
     <string name="script_builder_recording_notification">작업 기록 중: %1$s</string>
     <string name="script_builder_recording_notification_text">단계를 저장하려면 여세요.</string>
     <string name="script_builder_save">저장</string>
