@@ -92,18 +92,4 @@ class DefaultGestureProfilesTest {
       assertTrue(GestureProfiles.valueOf("") in profile.gestures.values)
     }
   }
-
-  @Test
-  fun navigateByTextOfTheFirstBuildsIsUpdatedOnce() {
-    val old = DefaultGestureProfiles.profiles(context).first()
-    val end = "pref_shortcut_down_and_up"
-    fun save(value: String) = GestureProfiles.write(prefs, listOf(old.copy(gestures = mapOf(end to value))))
-    save("MOVE_CURSOR_TO_END")
-    prefs.edit().putBoolean(DefaultGestureProfiles.ADDED_KEY, true).apply()
-    DefaultGestureProfiles.add(context, prefs)
-    assertEquals(mapOf(end to "TEXT_END"), GestureProfiles.read(prefs).single().gestures)
-    save("MOVE_CURSOR_TO_END")
-    DefaultGestureProfiles.add(context, prefs)
-    assertEquals(mapOf(end to "MOVE_CURSOR_TO_END"), GestureProfiles.read(prefs).single().gestures)
-  }
 }

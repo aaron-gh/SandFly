@@ -947,14 +947,6 @@ object Commands {
           R.string.title_edittext_breakout_start_selection_mode,
           Key.TOGGLE_SELECTION,
         )
-        gesture(
-          R.string.shortcut_value_move_cursor_to_beginning,
-          R.string.title_edittext_breakout_move_to_beginning,
-        )
-        gesture(
-          R.string.shortcut_value_move_cursor_to_end,
-          R.string.title_edittext_breakout_move_to_end,
-        )
         gesture(R.string.shortcut_value_select_all, android.R.string.selectAll)
         gesture(R.string.shortcut_value_clear_selection, R.string.title_clear_selection)
         gesture(R.string.shortcut_value_copy, android.R.string.copy)

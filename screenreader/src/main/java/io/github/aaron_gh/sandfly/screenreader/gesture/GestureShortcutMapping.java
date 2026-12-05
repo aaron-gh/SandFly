@@ -2793,11 +2793,6 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.title_edittext_breakout_start_selection_mode),
     TEXT_START(R.string.shortcut_value_text_start, R.string.shortcut_text_start),
     TEXT_END(R.string.shortcut_value_text_end, R.string.shortcut_text_end),
-    MOVE_CURSOR_TO_BEGINNING(
-        R.string.shortcut_value_move_cursor_to_beginning,
-        R.string.title_edittext_breakout_move_to_beginning),
-    MOVE_CURSOR_TO_END(
-        R.string.shortcut_value_move_cursor_to_end, R.string.title_edittext_breakout_move_to_end),
     SELECT_ALL(R.string.shortcut_value_select_all, android.R.string.selectAll),
     CLEAR_SELECTION(
         R.string.shortcut_value_clear_selection, R.string.title_clear_selection),

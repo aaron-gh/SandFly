@@ -1204,14 +1204,14 @@ These commands are in the **Text editing** category:
 - **Add to clipboard** adds the selected text, or the text of the focused item, to the end of the text on the clipboard, on a new line.
 - **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
-- **Paste**, **Cut**, **Clear text**, **Move cursor to beginning** and **Move cursor to end** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
-- With focus on an item that isn't a text field, these commands, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. TalkBack announces "Not editable".
+- **Paste**, **Cut**, **Clear text**, **Start of text** and **End of text** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
+- With focus on an item that isn't a text field, **Paste**, **Cut**, **Clear text**, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. So do **Start of text** and **End of text** when the item has no text. TalkBack announces "Not editable".
 
 The actions of a text field also include **Granular editing**, except in password fields.
 
 ### Selection in text that isn't editable
 
-The **Start of text** and **End of text** commands, in **Navigate by text**, move to the start or end of the focused item's text, also outside text fields. In selection mode, they select the text up to there.
+The **Start of text** and **End of text** commands, in **Navigate by text**, replace TalkBack's **Move cursor to beginning** and **Move cursor to end** commands, whose gestures and keyboard shortcuts move to them. They also move to the start or end of the focused item's text outside text fields. In selection mode, they select the text up to there.
 
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 

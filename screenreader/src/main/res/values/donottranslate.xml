@@ -2856,8 +2856,8 @@
     <!-- Shortcut preference value of text editing -->
     <string-array name="shortcut_value_text_editing">
         <item>@string/shortcut_value_start_selection_mode</item>
-        <item>@string/shortcut_value_move_cursor_to_beginning</item>
-        <item>@string/shortcut_value_move_cursor_to_end</item>
+        <item>@string/shortcut_value_text_start</item>
+        <item>@string/shortcut_value_text_end</item>
         <item>@string/shortcut_value_select_all</item>
         <item>@string/shortcut_value_clear_selection</item>
         <item>@string/shortcut_value_copy</item>

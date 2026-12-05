@@ -69,6 +69,22 @@ class RemovedCommandsTest {
   }
 
   @Test
+  fun cursorCommandsMoveToStartAndEndOfText() {
+    prefs.edit {
+      putString("pref_gesture_profiles", """[{"id":"a","gestures":{"pref_shortcut_up":"MOVE_CURSOR_TO_END"}}]""")
+      putString("pref_shortcut_down_and_up", "MOVE_CURSOR_TO_BEGINNING")
+    }
+    RemovedCommands.migrate(prefs)
+    assertEquals(
+      """[{"id":"a","gestures":{"pref_shortcut_up":"TEXT_END"}}]""",
+      prefs.getString("pref_gesture_profiles", null),
+    )
+    assertEquals("TEXT_START", prefs.getString("pref_shortcut_down_and_up", null))
+    assertEquals("TEXT_END", RemovedCommands.current("MOVE_CURSOR_TO_END"))
+    assertEquals("COPY", RemovedCommands.current("COPY"))
+  }
+
+  @Test
   fun runsOnce() {
     RemovedCommands.migrate(prefs)
     prefs.edit { putString("pref_shortcut_2finger_2tap", "VOICE_INPUT") }

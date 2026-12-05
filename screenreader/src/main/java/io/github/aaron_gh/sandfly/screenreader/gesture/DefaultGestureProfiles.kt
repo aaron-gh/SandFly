@@ -33,8 +33,6 @@ object DefaultGestureProfiles {
   /** Whether the profiles were added. Synced with the profiles. */
   const val ADDED_KEY = "pref_default_gesture_profiles_added"
 
-  private const val UPDATED_KEY = "pref_default_gesture_profiles_updated"
-
   // The same on every phone, so that sync doesn't add the profiles twice.
   private const val TEXT_ID = "default_text"
   private const val OBJECTS_ID = "default_objects"
@@ -42,10 +40,7 @@ object DefaultGestureProfiles {
   /** Adds the profiles after those in [prefs], unless they were added before. */
   @JvmStatic
   fun add(context: Context, prefs: SharedPreferences) {
-    if (prefs.getBoolean(ADDED_KEY, false)) {
-      update(prefs)
-      return
-    }
+    if (prefs.getBoolean(ADDED_KEY, false)) return
     if (FormFactorUtils.isAndroidWear() || FormFactorUtils.isAndroidTv()) return
     val existing = GestureProfiles.read(prefs)
     val added =
@@ -58,23 +53,7 @@ object DefaultGestureProfiles {
       // The reading control was on by default for people with profiles.
       if (existing.isNotEmpty() && !prefs.contains(readingControl)) putBoolean(readingControl, true)
       putBoolean(ADDED_KEY, true)
-      putBoolean(UPDATED_KEY, true)
     }
-  }
-
-  /** Replaces the commands for text fields that the first builds with Navigate by text gave it. */
-  private fun update(prefs: SharedPreferences) {
-    if (prefs.getBoolean(UPDATED_KEY, false)) return
-    val replaced =
-      mapOf("MOVE_CURSOR_TO_BEGINNING" to "TEXT_START", "MOVE_CURSOR_TO_END" to "TEXT_END")
-    GestureProfiles.write(
-      prefs,
-      GestureProfiles.read(prefs).map { profile ->
-        if (profile.id != TEXT_ID) profile
-        else profile.copy(gestures = profile.gestures.mapValues { replaced[it.value] ?: it.value })
-      },
-    )
-    prefs.edit { putBoolean(UPDATED_KEY, true) }
   }
 
   internal fun profiles(context: Context): List<GestureProfiles.Profile> {
