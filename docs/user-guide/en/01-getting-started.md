@@ -128,6 +128,8 @@ To open the SandFly settings, do one of the following:
 
 The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, SandFly menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, SandFly Pro, Scripts, Custom labels, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
 
+**Android accessibility settings**, after **Shizuku and root**, opens **Accessibility** in the Android settings. Back returns to the SandFly settings.
+
 #### Search the settings {#getting-started-search}
 
 **Search**, at the top of the main settings screen, finds settings and commands on every settings screen.

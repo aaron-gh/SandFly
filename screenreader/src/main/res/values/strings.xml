@@ -1194,6 +1194,8 @@
     <string name="title_pref_manage_keyboard_shortcuts">Keyboard shortcuts</string>
     <!-- Label for the button to export custom labels data as a file. [CHAR LIMIT=40] -->
     <string name="title_pref_export_custom_labels">Export custom labels</string>
+    <!-- Item on the main SandFly settings screen that opens the Accessibility screen of the Android settings. [CHAR LIMIT=60] -->
+    <string name="title_pref_android_accessibility_settings">Android accessibility settings</string>
     <!-- The preference title of Help & feedback [CHAR_LIMIT=NONE]-->
     <string name="title_pref_help_and_feedback">Help &#38; feedback</string>
     <!-- Help & feedback item that opens the list of SandFly releases and their changes in the browser. [CHAR LIMIT=40] -->
