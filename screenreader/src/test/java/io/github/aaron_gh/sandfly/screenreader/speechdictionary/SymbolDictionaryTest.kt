@@ -283,15 +283,22 @@ class SymbolDictionaryTest {
   }
 
   @Test
-  fun characterInSandFlyWindowsKeepsItsName() {
+  fun characterOnADictionaryScreenKeepsItsName() {
     val context = RuntimeEnvironment.getApplication()
     SymbolDictionary.write(prefs, listOf(entry("#", "hashmark")))
     prefs.edit().commit()
     SymbolDictionary.load(prefs)
     SpeechDictionary.load(context, prefs)
     SpeechDictionary.onWindowShown(context.packageName)
+    assertEquals("hashmark", SpeechCleanupUtils.getCleanValueFor(context, '#'))
 
-    assertTrue(SpeechCleanupUtils.getCleanValueFor(context, '#') != "#")
+    SpeechDictionary.setDictionaryScreenShown(true)
+    try {
+      val name = SpeechCleanupUtils.getCleanValueFor(context, '#')
+      assertTrue(name != "hashmark" && name != "#")
+    } finally {
+      SpeechDictionary.setDictionaryScreenShown(false)
+    }
   }
 
   @Test

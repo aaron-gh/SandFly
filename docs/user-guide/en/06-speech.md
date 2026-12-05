@@ -213,7 +213,7 @@ The two phonetic letter settings each have four choices:
 
 ### Speech dictionary {#speech-dictionary}
 
-**Speech** > **Speech dictionary** changes how text is spoken in all speech, such as a word said as another word, or a symbol said as a space. Entries apply in order, each to the text that the one before it left. SandFly settings screens are read as written.
+**Speech** > **Speech dictionary** changes how text is spoken in all speech, such as a word said as another word, or a symbol said as a space. Entries apply in order, each to the text that the one before it left. They apply in SandFly settings too, except on the speech, symbol and braille dictionary screens and their dialogs, which are read as written.
 
 To add an entry:
 

@@ -115,6 +115,47 @@ class SpeechDictionaryTest {
   }
 
   @Test
+  fun entriesApplyInSandFlyWindowsExceptOnDictionaryScreens() {
+    assertTrue(SpeechDictionary.appliesIn("com.example", "own", dictionaryScreenShown = false))
+    assertTrue(SpeechDictionary.appliesIn("com.example", "own", dictionaryScreenShown = true))
+    assertTrue(SpeechDictionary.appliesIn("own", "own", dictionaryScreenShown = false))
+    assertFalse(SpeechDictionary.appliesIn("own", "own", dictionaryScreenShown = true))
+  }
+
+  @Test
+  fun dictionaryScreenLeavesSandFlyWindowsAsTheyAre() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = context.getSharedPreferences("speech-dictionary-own-windows", Context.MODE_PRIVATE)
+    try {
+      SpeechDictionary.write(prefs, listOf(entry("SandFly", "Sand Fly")))
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown(context.packageName)
+      assertEquals("Sand Fly settings", SpeechDictionary.apply("SandFly settings")?.toString())
+
+      // One screen's onStop can come after the next one's onStart.
+      SpeechDictionary.setDictionaryScreenShown(true)
+      SpeechDictionary.setDictionaryScreenShown(true)
+      SpeechDictionary.setDictionaryScreenShown(false)
+      assertNull(SpeechDictionary.apply("SandFly settings"))
+
+      SpeechDictionary.onWindowShown("com.example")
+      assertEquals("Sand Fly", SpeechDictionary.apply("SandFly")?.toString())
+
+      SpeechDictionary.onWindowShown(context.packageName)
+      SpeechDictionary.setDictionaryScreenShown(false)
+      assertEquals("Sand Fly", SpeechDictionary.apply("SandFly")?.toString())
+
+      // An extra onStop leaves the count at none.
+      SpeechDictionary.setDictionaryScreenShown(false)
+      assertEquals("Sand Fly", SpeechDictionary.apply("SandFly")?.toString())
+    } finally {
+      prefs.edit().clear().commit()
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("")
+    }
+  }
+
+  @Test
   fun spansOfTheTextAroundAreKept() {
     val text = SpannableString("one lol two")
     text.setSpan(LocaleSpan(Locale.FRENCH), 8, 11, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)

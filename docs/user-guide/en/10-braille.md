@@ -359,6 +359,6 @@ For developers, the API is described in [](#api-braille-display).
 3. Choose **Whole words only** or **Regular expression** if needed.
 4. Choose **All apps** or **Choose an app**.
 
-Entries apply in order. Text being typed and the screens of SandFly are shown as they are. **Export to file** and **Import from file** save and read the list.
+Entries apply in order. Text being typed and the speech, symbol and braille dictionary screens are shown as they are. **Export to file** and **Import from file** save and read the list.
 
 **Braille** > **Symbol dictionary** opens the same list as **Speech** > **Symbol dictionary**: symbols or sequences of symbols to replace in speech and on a braille display, such as a period replaced by a space. An entry matches its exact text anywhere, including directly after a word, and applies after the braille dictionary. See [](#speech).

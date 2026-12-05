@@ -53,7 +53,6 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationReplyActivity.Companion.keepButtonCase
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsActivity
-import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
 /**
@@ -159,7 +158,6 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
 
   override fun onStart() {
     super.onStart()
-    SpeechDictionary.setAppliesInOwnWindows(true)
     NotificationList.addListener(this)
     opening = true
     val enabledParts = NotificationParts.enabledParts(SharedPreferencesUtils.getSharedPreferences(this))
@@ -176,7 +174,6 @@ class NotificationListActivity : AppCompatActivity(), NotificationList.Listener 
     NotificationList.removeListener(this)
     mediaControllers.values.forEach { it.unregisterCallback(playbackListener) }
     mediaControllers.clear()
-    SpeechDictionary.setAppliesInOwnWindows(false)
     super.onStop()
     // Like the system's shade, the list closes when the user leaves it.
     if (!isChangingConfigurations) {
