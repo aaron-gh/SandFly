@@ -943,6 +943,30 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
   }
 
+  @Test
+  fun doubleTapWhoseTapsOutlastAShortFocusDelayRunsTheDoubleTapCommand() {
+    // No delay: applied as 10 ms. Each tap reports its finger still after the delay, as touch
+    // screens do, and the first is explored then.
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
+      .commit()
+    mainLooper.idle()
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_MOVE, 160f, 200f, 60)
+    stateChangeAt(STATE_TOUCH_EXPLORING, 65)
+    stateChangeAt(STATE_CLEAR, 80)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 180)
+    touchAt(ACTION_DOWN, 160f, 200f, 180)
+    touchAt(ACTION_MOVE, 160f, 200f, 250)
+    touchAt(ACTION_UP, 160f, 200f, 260)
+    runUntil(700)
+
+    assertEquals(1, reporter.requests.size)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
   /**
    * With Single-tap to activate, two quick taps at the same place. The first is explored as it
    * lifts. The focus event of its item comes after [focusEventMs], or not at all if that is null.
