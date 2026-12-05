@@ -156,6 +156,10 @@
         android:key="@string/pref_allow_frequent_content_change_announcement_key"
         android:title="@string/pref_allow_frequent_content_change_announcement_title"
         android:summary="@string/summary_pref_allow_frequent_content_change_announcement" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:key="pref_list_reading"
+        android:title="@string/title_list_reading"
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.listreading.ListReadingFragment" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_announce_full_charge_default"
         android:key="@string/pref_announce_full_charge_key"

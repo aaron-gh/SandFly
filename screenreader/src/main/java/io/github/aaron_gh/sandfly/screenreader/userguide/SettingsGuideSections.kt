@@ -70,6 +70,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.preference.base.TextFormattingAnnouncementModeFragment" to "verbosity-text-formatting",
       "$SANDFLY.preference.base.ScreenAnnouncementsFragment" to "verbosity-screen-on-off",
       "$SANDFLY.status.StatusReadoutFragment" to "verbosity-status-readout",
+      // Its section, Read new items in a list, is under Lists and tables, which every guide has.
+      "$SANDFLY.listreading.ListReadingFragment" to "reading-lists-tables",
       "$SANDFLY.feedbackpolicy.SpeakUserFocusAppsFragment" to "verbosity-own-speech",
       "$SANDFLY.feedbackpolicy.KeyboardsWithOwnSpeechFragment" to "verbosity-own-speech",
       // Sound and vibration, Audio output.
