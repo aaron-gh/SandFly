@@ -12,6 +12,8 @@ For gestures and gesture profiles, see [](#gestures). For keyboard shortcuts and
 
 The list holds only the commands that the device supports. For example, commands that need Android 11 or later, a vibrator or a braille display aren't listed on devices without them.
 
+Commands and SandFly menu items that open a settings screen, such as **Speech history**, **List gestures** or **Verbosity**, open it over the SandFly settings screen in front. Back returns to that screen. From another app, Back from the opened screen leaves the SandFly settings.
+
 #### Command categories {#commands-categories}
 
 - **Navigation**: next and previous item, the item above, below, left and right, first and last item on the screen, containers, windows, and **Focus text inside items separately**.

@@ -91,6 +91,7 @@ import android.content.Intent;
 import android.text.TextUtils;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
@@ -601,7 +602,7 @@ public class VoiceCommandProcessor {
     if (sandflySettingCommand >= 0 && SettingsUtils.allowLinksOutOfSettings(service)) {
       Intent intent = new Intent(service, SandFlyPreferencesActivity.class);
       intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      service.startActivity(intent);
+      SettingsScreenLauncher.start(service, intent);
       handleVoiceCommandRecognized(VOICE_COMMAND_TYPE_SANDFLY_SETTING);
       return true;
     }

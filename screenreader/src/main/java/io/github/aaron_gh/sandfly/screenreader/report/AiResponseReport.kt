@@ -21,6 +21,7 @@ import android.content.Intent
 import android.os.Bundle
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 
 /**
@@ -56,7 +57,8 @@ object AiResponseReport {
         description = context.getString(R.string.report_ai_response_description, response),
       )
     ReportStore.get(context).putDraft(draft)
-    context.startActivity(
+    SettingsScreenLauncher.start(
+      context,
       Intent(context, SandFlyPreferencesActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
         .putExtra(BasePreferencesActivity.FRAGMENT_NAME, ProblemReportFragment::class.java.name)

@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.CrashLog;
 import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
 import io.github.aaron_gh.sandfly.screenreader.migration.SettingsImporter;
 import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.training.PageConfigMapperImpl;
 import io.github.aaron_gh.sandfly.screenreader.training.SandFlyDisabledWarmingDialogImpl;
 import io.github.aaron_gh.sandfly.screenreader.training.TrainingConfigMapperImpl;
@@ -75,5 +76,7 @@ public class SandFlyApplication extends Application {
     ScreenReaderCommands.Provider.set(BrailleDisplayCommands.INSTANCE);
     // The Help action of settings screens opens their section of the user guide.
     SettingsHelp.setProvider(SettingsGuideSections.INSTANCE);
+    // Settings screens opened by commands stack on a settings screen in front.
+    SettingsScreenLauncher.install(this);
   }
 }

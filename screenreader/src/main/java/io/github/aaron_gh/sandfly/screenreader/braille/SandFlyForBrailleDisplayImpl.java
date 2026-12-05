@@ -14,6 +14,7 @@ import android.view.inputmethod.InputMethodManager;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay;
@@ -149,7 +150,7 @@ public class SandFlyForBrailleDisplayImpl implements SandFlyForBrailleDisplay {
     Intent intent = new Intent(service, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     intent.putExtra(FRAGMENT_NAME, SandFlyKeyboardShortcutPreferenceFragment.class.getName());
-    service.startActivity(intent);
+    SettingsScreenLauncher.start(service, intent);
   }
 
   @Override
