@@ -86,6 +86,17 @@ abstract class DictionaryFragment(
 
   protected abstract fun write(entries: List<DictionaryEntry>)
 
+  // The entries and their editors are read as written.
+  override fun onStart() {
+    super.onStart()
+    SpeechDictionary.setDictionaryScreenShown(true)
+  }
+
+  override fun onStop() {
+    SpeechDictionary.setDictionaryScreenShown(false)
+    super.onStop()
+  }
+
   override fun build(screen: PreferenceGroup) {
     val entries = read()
     if (entries.size < maxEntries) {

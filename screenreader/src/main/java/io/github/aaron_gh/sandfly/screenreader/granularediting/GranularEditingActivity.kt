@@ -40,7 +40,6 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import io.github.aaron_gh.sandfly.screenreader.R
-import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
@@ -129,16 +128,6 @@ class GranularEditingActivity : AppCompatActivity() {
       },
     )
     refresh()
-  }
-
-  override fun onStart() {
-    super.onStart()
-    SpeechDictionary.setAppliesInOwnWindows(true)
-  }
-
-  override fun onStop() {
-    SpeechDictionary.setAppliesInOwnWindows(false)
-    super.onStop()
   }
 
   override fun onSaveInstanceState(outState: Bundle) {

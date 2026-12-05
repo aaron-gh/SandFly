@@ -1594,7 +1594,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       // keyboard, the volume panel and the notification shade send this event too, and closing
       // them sends none for the app under them.
       int windowType = AccessibilityEventUtils.getWindowType(event);
-      if (isAppWindowType(windowType, lastWindowPackage) && showsWindow(event)) {
+      if (showsWindow(event) && isAppWindowType(windowType, event)) {
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
         // An event from SandFly whose window can't be told may be one of its overlays; the window
@@ -7132,25 +7132,25 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether [event] comes from an app's window, or from SandFly's own overlays, rather than from
-   * the keyboard or a system window. When its window can't be told, only the system UI's events
-   * count as not an app's.
+   * Whether [event] comes from an app's window, or from an accessibility overlay, rather than from
+   * the keyboard, a system window or a System UI window over the app. When its window can't be
+   * told, only the system UI's events count as not an app's.
    */
   private static boolean isAppWindowEvent(AccessibilityEvent event) {
-    return isAppWindowType(AccessibilityEventUtils.getWindowType(event), event.getPackageName());
+    return isAppWindowType(AccessibilityEventUtils.getWindowType(event), event);
   }
 
-  /** Whether a window of [windowType] from [packageName] counts as an app's window. */
-  private static boolean isAppWindowType(int windowType, @Nullable CharSequence packageName) {
-    switch (windowType) {
-      case AccessibilityWindowInfo.TYPE_APPLICATION:
-      case AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY:
-        return true;
-      case AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE:
-        return !"com.android.systemui".contentEquals(String.valueOf(packageName));
-      default:
-        return false;
-    }
+  /** Whether [event], from a window of [windowType], counts as from an app's window. */
+  private static boolean isAppWindowType(int windowType, AccessibilityEvent event) {
+    return FrontAppWindows.countsAsApp(
+        windowType, event.getPackageName(), () -> isSourceWindowFocused(event));
+  }
+
+  /** Whether the window of [event]'s source has input focus. */
+  private static boolean isSourceWindowFocused(AccessibilityEvent event) {
+    @Nullable AccessibilityNodeInfo source = event.getSource();
+    @Nullable AccessibilityWindowInfo window = source == null ? null : source.getWindow();
+    return window != null && window.isFocused();
   }
 
   /**
@@ -7224,13 +7224,14 @@ public class SandFlyService extends AccessibilityServiceCompat
    * SandFly's own overlays, else the focused app window. Null when neither is shown, or when
    * nothing changed: the window in front is the one the app in use was taken from, or the one last
    * found while the window of a later window state change is not yet listed or still shown. An
-   * unknown window decides only until the next windows change. Recognized screen elements and
-   * other services' overlays are over the app, which stays the app in front.
+   * unknown window decides only until the next windows change. Recognized screen elements, other
+   * services' overlays and System UI's application windows without input focus, such as for
+   * magnification, are over the app, which stays the app in front.
    */
   @Nullable
   private CharSequence frontAppPackage() {
     @Nullable AccessibilityWindowInfo front = null;
-    // The root of an overlay in front, already asked for to check its package.
+    // The root of the window in front, when already asked for to check its package.
     @Nullable AccessibilityNodeInfo frontRoot = null;
     List<AccessibilityWindowInfo> windows = AccessibilityServiceCompatUtils.getWindows(this);
     boolean appWindowShown = false;
@@ -7250,19 +7251,26 @@ public class SandFlyService extends AccessibilityServiceCompat
       if (!candidate) {
         continue;
       }
-      @Nullable AccessibilityNodeInfo overlayRoot = null;
+      @Nullable AccessibilityNodeInfo candidateRoot = null;
       if (type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
         if (ScreenElements.isElementWindow(window.getId())) {
           continue;
         }
-        overlayRoot = window.getRoot();
-        if (overlayRoot == null
-            || !TextUtils.equals(overlayRoot.getPackageName(), getPackageName())) {
+        candidateRoot = window.getRoot();
+        if (candidateRoot == null
+            || !TextUtils.equals(candidateRoot.getPackageName(), getPackageName())) {
+          continue;
+        }
+      } else if (!window.isFocused()) {
+        // System UI's windows that take no input, such as for magnification, are over the app.
+        candidateRoot = window.getRoot();
+        if (candidateRoot != null
+            && !FrontAppWindows.countsAsApp(type, candidateRoot.getPackageName(), () -> false)) {
           continue;
         }
       }
       front = window;
-      frontRoot = overlayRoot;
+      frontRoot = candidateRoot;
       if (window.isActive()) {
         break;
       }

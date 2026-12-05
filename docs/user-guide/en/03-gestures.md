@@ -280,7 +280,7 @@ You can also give a command a gesture from the **Commands** screen; see [](#comm
 
 ### Gestures in apps {#gestures-in-apps}
 
-A gesture or keyboard shortcut can run a different command in one app, while that app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply.
+A gesture or keyboard shortcut can run a different command in one app, while that app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. Magnification and other System UI windows over an app that take no input leave that app in front.
 
 To add gestures for an app:
 

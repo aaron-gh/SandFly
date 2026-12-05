@@ -42,8 +42,8 @@ data class DictionaryEntry(val replacement: Replacement, val app: String = "", v
 /**
  * Settings > Speech > Speech dictionary: text that all speech says differently, such as a word as
  * another word, or a symbol as a space. Entries apply in order, each to the text the one before it
- * left, and those of one app only while that app's window is the last one shown. SandFly's own
- * windows are left as they are, so that the entries are read as written.
+ * left, and those of one app only while that app's window is the last one shown. SandFly's
+ * dictionary screens are left as they are, so that the entries are read as written.
  *
  * The replaced text keeps the spans of the text around it, such as its language.
  */
@@ -62,24 +62,32 @@ object SpeechDictionary {
 
   private var ownPackage: String = ""
 
-  // How many of SandFly's screens whose text is changed, such as the notification list, are
-  // started. One screen's onStop can come after the next one's onStart.
-  private var ownWindowScreens = 0
+  // How many of SandFly's dictionary screens are started. One screen's onStop can come after the
+  // next one's onStart.
+  private var dictionaryScreens = 0
 
-  // Whether text in SandFly's own windows is changed.
-  @Volatile private var appliesInOwnWindows: Boolean = false
+  // Whether a dictionary screen is started, where SandFly's own windows are left as they are.
+  @Volatile private var dictionaryScreenShown: Boolean = false
 
   /**
-   * Sets whether entries apply in SandFly's own windows, which the notification list and granular
-   * editing need: true from a screen's onStart, false from its onStop. Called on the main thread.
+   * Sets whether one of the speech, symbol or braille dictionary screens is shown: true from the
+   * screen's onStart, false from its onStop. While one is, entries don't apply in SandFly's own
+   * windows, which include the screen's entry editors. Called on the main thread.
    */
   @JvmStatic
-  fun setAppliesInOwnWindows(applies: Boolean) {
-    ownWindowScreens = if (applies) ownWindowScreens + 1 else maxOf(0, ownWindowScreens - 1)
-    val now = ownWindowScreens > 0
-    if (appliesInOwnWindows != now) replacedCharacters.clear()
-    appliesInOwnWindows = now
+  fun setDictionaryScreenShown(shown: Boolean) {
+    dictionaryScreens = if (shown) dictionaryScreens + 1 else maxOf(0, dictionaryScreens - 1)
+    val now = dictionaryScreens > 0
+    if (dictionaryScreenShown != now) replacedCharacters.clear()
+    dictionaryScreenShown = now
   }
+
+  /**
+   * Whether entries apply to text in [app]: in every app, and in SandFly's own windows unless a
+   * dictionary screen is shown.
+   */
+  internal fun appliesIn(app: String, ownPackage: String, dictionaryScreenShown: Boolean): Boolean =
+    app != ownPackage || !dictionaryScreenShown
 
   /**
    * Reads the entries from [prefs], and applies them to speech while there are any and Use speech
@@ -150,7 +158,7 @@ object SpeechDictionary {
     replacedCharacters
       .getOrPut(key) {
         val app = app
-        if (app == ownPackage && !appliesInOwnWindows) ""
+        if (!appliesIn(app, ownPackage, dictionaryScreenShown)) ""
         else SymbolDictionary.apply(key.toString(), app)?.toString()?.takeIf { it.isNotBlank() }.orEmpty()
       }
       .ifEmpty { null }
@@ -162,7 +170,7 @@ object SpeechDictionary {
   /**
    * Returns [text] with [entries], such as the braille dictionary's, and then the symbol dictionary
    * applied for the app shown last, or null when none changed it. Text in SandFly's own windows is
-   * left as it is.
+   * left as it is while a dictionary screen is shown.
    */
   fun applyInCurrentApp(
     text: CharSequence,
@@ -170,7 +178,7 @@ object SpeechDictionary {
     forSpeech: Boolean = false,
   ): CharSequence? {
     val app = app
-    if (app == ownPackage && !appliesInOwnWindows) return null
+    if (!appliesIn(app, ownPackage, dictionaryScreenShown)) return null
     val changed = apply(text, entries, app)
     return SymbolDictionary.apply(changed ?: text, app, forSpeech) ?: changed
   }
