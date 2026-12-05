@@ -93,22 +93,24 @@ public class SandFlyForBrailleDisplayImpl implements SandFlyForBrailleDisplay {
     if (action == CustomLabelAction.ADD_LABEL) {
       return LabelDialogManager.addLabel(
           SandFlyService.getInstance(),
-          node.getViewIdResourceName(),
+          SandFlyLabelManager.labelResourceName(node),
           /* needToRestoreFocus= */ true,
           feedbackReturner);
     } else if (action == CustomLabelAction.EDIT_LABEL) {
-      return LabelDialogManager.editLabel(
-          SandFlyService.getInstance(),
-          labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName()).getId(),
-          /* needToRestoreFocus= */ true,
-          feedbackReturner);
+      Label label = labelManager.getLabelForNode(node);
+      return label != null
+          && LabelDialogManager.editLabel(
+              SandFlyService.getInstance(),
+              label.getId(),
+              /* needToRestoreFocus= */ true,
+              feedbackReturner);
     }
     return false;
   }
 
   @Override
   public @Nullable String getCustomLabelText(AccessibilityNodeInfoCompat node) {
-    Label label = labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName());
+    Label label = labelManager.getLabelForNode(node);
     if (label != null) {
       return label.getText();
     }

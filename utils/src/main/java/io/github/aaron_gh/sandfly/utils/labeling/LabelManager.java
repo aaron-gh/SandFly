@@ -37,6 +37,14 @@ public interface LabelManager {
    */
   Label getLabelForViewIdFromCache(String resourceName);
 
+  /**
+   * Retrieves the {@link Label} of {@code node} from the label cache: by its view ID, and for
+   * managers that keep labels of nodes without one, by the position of the node.
+   */
+  default Label getLabelForNode(AccessibilityNodeInfoCompat node) {
+    return node == null ? null : getLabelForViewIdFromCache(node.getViewIdResourceName());
+  }
+
   /** Read-only interface to pull state information. */
   interface State {
     public long getLabelIdForNode(AccessibilityNodeInfoCompat node);

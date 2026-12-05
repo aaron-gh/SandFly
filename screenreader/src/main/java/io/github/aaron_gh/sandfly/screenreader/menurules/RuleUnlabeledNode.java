@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.utils.labeling.Label;
 import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
 import java.util.ArrayList;
@@ -73,7 +74,6 @@ class RuleUnlabeledNode extends NodeMenuRule {
       Context context, AccessibilityNodeInfoCompat node, boolean includeAncestors) {
     final long viewLabelId = actorState.getLabelManagerState().getLabelIdForNode(node);
     List<ContextMenuItem> menuList = new ArrayList<>();
-    String resourceName = node.getViewIdResourceName();
     ContextMenuItem item;
 
     if (viewLabelId == Label.NO_ID) {
@@ -87,7 +87,10 @@ class RuleUnlabeledNode extends NodeMenuRule {
       item.setOnMenuItemClickListener(
           (menuItem) -> {
             LabelDialogManager.addLabel(
-                context, resourceName, /* needToRestoreFocus= */ true, pipeline);
+                context,
+                SandFlyLabelManager.labelResourceName(node),
+                /* needToRestoreFocus= */ true,
+                pipeline);
             analytics.onLocalContextMenuAction(MENU_TYPE_LABELING, item.getItemId());
             return true;
           });

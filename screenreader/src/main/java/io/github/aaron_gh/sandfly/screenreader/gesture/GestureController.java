@@ -203,6 +203,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.CharacterChooser;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
+import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard;
 import io.github.aaron_gh.sandfly.screenreader.overview.PreviousApp;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
@@ -2114,7 +2115,10 @@ public class GestureController {
     long labelId = labels.getLabelIdForNode(node);
     return labelId == Label.NO_ID
         ? LabelDialogManager.addLabel(
-            service, node.getViewIdResourceName(), /* needToRestoreFocus= */ true, pipeline)
+            service,
+            SandFlyLabelManager.labelResourceName(node),
+            /* needToRestoreFocus= */ true,
+            pipeline)
         : LabelDialogManager.editLabel(service, labelId, /* needToRestoreFocus= */ true, pipeline);
   }
 

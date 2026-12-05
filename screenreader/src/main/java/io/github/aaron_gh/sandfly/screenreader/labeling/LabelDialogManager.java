@@ -29,6 +29,7 @@ import android.content.pm.PackageManager.NameNotFoundException;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.util.Pair;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -94,7 +95,7 @@ public class LabelDialogManager {
       boolean needToRestoreFocus,
       @Nullable Pipeline.FeedbackReturner pipeline,
       @Nullable LabelChangeListener labelChangeListener) {
-    if (context == null) {
+    if (context == null || TextUtils.isEmpty(resourceName)) {
       return false;
     }
 
@@ -321,13 +322,26 @@ public class LabelDialogManager {
 
     @Override
     protected String getCustomizedMessage() {
-      return context.getString(R.string.label_dialog_text, resourceName);
+      @Nullable Pair<String, String> parsed = CustomLabelManager.splitResourceName(resourceName);
+      return parsed != null && NodePathKey.isPathKey(parsed.second)
+          ? message(context, parsed.second)
+          : context.getString(R.string.label_dialog_text, resourceName);
     }
 
     @Override
     public String getMessageString() {
       return null;
     }
+  }
+
+  /**
+   * The message of the dialog for a label kept under {@code viewName}: the view name, or the
+   * position of a node without one ({@link NodePathKey}).
+   */
+  private static String message(Context context, String viewName) {
+    return NodePathKey.isPathKey(viewName)
+        ? context.getString(R.string.label_dialog_text_position, NodePathKey.describe(viewName))
+        : context.getString(R.string.label_dialog_text, viewName);
   }
 
   /** Dialog class to edit label. */
@@ -366,7 +380,7 @@ public class LabelDialogManager {
 
     @Override
     protected String getCustomizedMessage() {
-      return context.getString(R.string.label_dialog_text, existing.getViewName());
+      return message(context, existing.getViewName());
     }
 
     @Override

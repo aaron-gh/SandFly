@@ -46,7 +46,7 @@ public class ImageContents {
     if (labelManager == null) {
       return null;
     }
-    final Label label = labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName());
+    final Label label = labelManager.getLabelForNode(node);
     return (label == null || label.getText() == null) ? null : label.getText();
   }
 

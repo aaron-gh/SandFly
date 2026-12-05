@@ -5259,6 +5259,8 @@
     <string name="label_dialog_confirm_label_remove">Label removed</string>
     <!-- Text that appears in the alert shown when a user adds or edits a custom label for an unlabeled view. -->
     <string name="label_dialog_text">Enter the text to be used as a label for this element\nInternal view name: <xliff:g id="view_resource_name">%1$s</xliff:g></string>
+    <!-- Text in the alert shown when a user adds or edits a custom label for an unlabeled view that has no view name. The label is kept by the position of the view, shown as classes and indexes such as "android:id/content/FrameLayout[0]/ImageView[1]". -->
+    <string name="label_dialog_text_position">Enter the text to be used as a label for this element\nNo internal view name. Position: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
     <!-- Hint text that appears in the edit box within the alert shown when a user adds or edits a custom label for an unlabeled view. [CHAR_LIMIT=80] -->
     <string name="label_dialog_edit_hint">Label text</string>
     <!-- Text that appears in the label management menu item, that allow user to import custom labels to TalkBack -->
