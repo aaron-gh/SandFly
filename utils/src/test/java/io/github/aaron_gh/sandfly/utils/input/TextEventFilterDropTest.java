@@ -141,6 +141,39 @@ public class TextEventFilterDropTest {
   }
 
   @Test
+  public void cursorMoveIsDroppedWhileTheHandwritingKeyboardIsOpen() {
+    filter.setEchoSuppressor(time -> true);
+    selection(
+        START,
+        AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED,
+        TextEventInterpretation.SELECTION_MOVE_CURSOR_WITH_SELECTION);
+    assertEquals(0, sent.size());
+  }
+
+  @Test
+  public void removalIsDroppedWhileTheHandwritingKeyboardIsOpen() {
+    filter.setEchoSuppressor(time -> true);
+    change(START, TextEventInterpretation.TEXT_REMOVE, "");
+    change(START + 500, TextEventInterpretation.TEXT_CLEAR, "");
+    assertEquals(0, sent.size());
+  }
+
+  @Test
+  public void removalIsSentWhileTheHandwritingKeyboardIsClosed() {
+    filter.setEchoSuppressor(time -> false);
+    change(START, TextEventInterpretation.TEXT_REMOVE, "");
+    assertEquals(1, sent.size());
+  }
+
+  @Test
+  public void physicalKeyboardRemovalIsSentWhileTheHandwritingKeyboardIsOpen() {
+    filter.setEchoSuppressor(time -> true);
+    filter.setLastKeyEventTime(START - 10);
+    change(START, TextEventInterpretation.TEXT_REMOVE, "");
+    assertEquals(1, sent.size());
+  }
+
+  @Test
   public void changeOfTextSandFlySpokeIsDropped() {
     filter.setTextChangeSuppressor(time -> time == START);
     change(START, TextEventInterpretation.TEXT_ADD, "");

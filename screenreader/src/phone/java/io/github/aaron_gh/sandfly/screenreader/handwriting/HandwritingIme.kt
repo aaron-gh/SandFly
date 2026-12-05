@@ -25,6 +25,7 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.inputmethod.EditorInfo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlySpelling
 import io.github.aaron_gh.sandfly.screenreader.Feedback
@@ -46,8 +47,10 @@ import kotlin.math.hypot
 /**
  * A keyboard that types what is written on the screen with one finger, recognized on the device.
  * It fills the screen, and while SandFly is on, touches on it go straight to it instead of through
- * touch exploration. Two- and three-finger gestures type a space, delete, start a new line, choose
- * another reading of the last writing, read the text, and close or switch the keyboard.
+ * touch exploration. Gestures with two to four fingers run the actions set for them in Typing >
+ * Handwriting keyboard gestures: by default, they type a space, delete, start a new line, choose
+ * another reading of the last writing, read the text, and close or switch the keyboard. Other
+ * actions move the cursor, select, cut, copy and paste.
  */
 open class HandwritingIme : InputMethodService() {
   private val handler = Handler(Looper.getMainLooper())
@@ -66,6 +69,19 @@ open class HandwritingIme : InputMethodService() {
 
   /** Where the cursor is, from the app's selection updates. */
   private var cursor = -1
+
+  /** Where the selection starts, from the app's selection updates, or -1. */
+  private var selectionStart = -1
+
+  /** The action of each gesture, read as the keyboard opens. */
+  private var actions: Map<HandwritingGesture, HandwritingAction> = HandwritingGestures.DEFAULTS
+
+  /** Taps of [tapFingers] fingers that wait for another tap, as a double or triple tap has an action. */
+  private var tapFingers = 0
+  private var tapCount = 0
+  private val runTaps = Runnable { runTaps() }
+
+  private val editor by lazy { HandwritingEditor(this) }
 
   /** The word typed so far, for word echo. */
   private val word = StringBuilder()
@@ -133,6 +149,10 @@ open class HandwritingIme : InputMethodService() {
     lastWriting = null
     word.setLength(0)
     cursor = if (info.initialSelStart == info.initialSelEnd) info.initialSelEnd else -1
+    selectionStart = minOf(info.initialSelStart, info.initialSelEnd)
+    actions = HandwritingGestures.read(prefs)
+    editor.stopSelecting()
+    clearTaps()
     val metrics = resources.displayMetrics
     HandwritingKeyboardHost.feedback?.returnFeedback(
       EVENT_ID_UNTRACKED,
@@ -155,6 +175,7 @@ open class HandwritingIme : InputMethodService() {
     HandwritingKeyboardHost.isTyping = false
     tutorial.cancel()
     handler.removeCallbacks(recognizeNow)
+    clearTaps()
     strokes.clear()
     lastWriting = null
     HandwritingKeyboardHost.feedback?.returnFeedback(
@@ -174,6 +195,7 @@ open class HandwritingIme : InputMethodService() {
   ) {
     super.onUpdateSelection(oldSelStart, oldSelEnd, newSelStart, newSelEnd, candidatesStart, candidatesEnd)
     cursor = if (newSelStart == newSelEnd) newSelEnd else -1
+    selectionStart = minOf(newSelStart, newSelEnd)
     // Another reading can only replace the last writing while the cursor is right after it.
     val writing = lastWriting ?: return
     if (cursor < 0 || cursor != writing.cursor) lastWriting = null
@@ -186,6 +208,8 @@ open class HandwritingIme : InputMethodService() {
     when (event.actionMasked) {
       MotionEvent.ACTION_DOWN -> {
         handler.removeCallbacks(recognizeNow)
+        // Taps waiting for another tap wait for the end of this touch.
+        handler.removeCallbacks(runTaps)
         maxPointers = 1
         downX = event.x
         downY = event.y
@@ -217,12 +241,15 @@ open class HandwritingIme : InputMethodService() {
           onGesture(maxPointers, lastX - downX, lastY - downY, event.eventTime - downTime)
           return
         }
+        // Writing after taps: the taps run first.
+        runTaps()
         // A tap is a stroke too: a dot, such as on an i, or a full stop.
         if (strokes.isNotEmpty()) handler.postDelayed(recognizeNow, HandwritingSettings.waitMs(this))
       }
       MotionEvent.ACTION_CANCEL -> {
         strokes.clear()
         maxPointers = 0
+        clearTaps()
       }
     }
   }
@@ -241,14 +268,12 @@ open class HandwritingIme : InputMethodService() {
     }
     val distance = hypot(dx, dy)
     val tap = distance < swipeDistance / 2
-    if (tap && duration >= TAP_MS) return
-    if (tap && fingers == 3) {
-      tutorial.start()
-      return
-    }
     val horizontal = abs(dx) > abs(dy)
+    // The tutorial teaches the default gestures, whatever the actions set for them.
     if (tutorial.isActive) {
       when {
+        tap && duration >= TAP_MS -> {}
+        tap && fingers == 3 -> tutorial.start()
         fingers == 3 && !horizontal && dy > 0 -> tutorial.finish()
         fingers != 2 -> {}
         tap -> tutorial.onGesture(HandwritingTutorial.Gesture.READ_BACK)
@@ -259,28 +284,90 @@ open class HandwritingIme : InputMethodService() {
       }
       return
     }
-    if (tap) {
-      if (fingers == 2) readBack()
+    if (tap && duration >= TAP_MS) {
+      runTaps()
       return
     }
-    when (fingers) {
-      2 ->
-        when {
-          horizontal && dx > 0 -> typeSpace()
-          horizontal -> deleteBack()
-          dy > 0 -> newLine()
-          else -> nextReading()
-        }
-      3 ->
-        when {
-          // SandFly says that the keyboard is hidden.
-          !horizontal && dy > 0 -> requestHideSelf(0)
-          // Before Android 9, the system's keyboard switcher does it.
-          Build.VERSION.SDK_INT < Build.VERSION_CODES.P -> {}
-          horizontal && dx > 0 -> switchToNextInputMethod(/* onlyCurrentIme= */ false)
-          horizontal -> switchToPreviousInputMethod()
-        }
+    if (tap) {
+      onTap(fingers)
+      return
     }
+    runTaps()
+    val direction =
+      when {
+        horizontal && dx > 0 -> HandwritingGesture.Direction.RIGHT
+        horizontal -> HandwritingGesture.Direction.LEFT
+        dy > 0 -> HandwritingGesture.Direction.DOWN
+        else -> HandwritingGesture.Direction.UP
+      }
+    HandwritingGesture.swipe(fingers, direction)?.let { run(actions[it] ?: HandwritingAction.NONE) }
+  }
+
+  /**
+   * Counts a tap of [fingers] fingers. Its action runs at once, unless a double or triple tap of as
+   * many fingers has an action: then it waits for the next tap for as long as a double tap takes.
+   */
+  private fun onTap(fingers: Int) {
+    if (tapCount > 0 && tapFingers != fingers) runTaps()
+    handler.removeCallbacks(runTaps)
+    tapFingers = fingers
+    tapCount++
+    if (tapCount >= HandwritingGesture.MAX_TAPS || !HandwritingGestures.hasMoreTaps(actions, fingers, tapCount)) {
+      runTaps()
+    } else {
+      handler.postDelayed(runTaps, ViewConfiguration.getDoubleTapTimeout().toLong())
+    }
+  }
+
+  /** Runs the action of the taps that wait for another tap, if any. */
+  private fun runTaps() {
+    handler.removeCallbacks(runTaps)
+    val count = tapCount
+    tapCount = 0
+    if (count == 0) return
+    HandwritingGesture.tap(tapFingers, count)?.let { run(actions[it] ?: HandwritingAction.NONE) }
+  }
+
+  private fun clearTaps() {
+    handler.removeCallbacks(runTaps)
+    tapCount = 0
+  }
+
+  private fun run(action: HandwritingAction) {
+    when (action) {
+      HandwritingAction.NONE -> {}
+      HandwritingAction.SPACE -> typeSpace()
+      HandwritingAction.DELETE -> deleteBack()
+      HandwritingAction.NEW_LINE -> newLine()
+      HandwritingAction.NEXT_READING -> nextReading()
+      HandwritingAction.READ_BEFORE_CURSOR -> readBack()
+      HandwritingAction.TUTORIAL -> tutorial.start()
+      // SandFly says that the keyboard is hidden.
+      HandwritingAction.HIDE -> requestHideSelf(0)
+      // Before Android 9, the system's keyboard switcher does it.
+      HandwritingAction.NEXT_KEYBOARD ->
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+          switchToNextInputMethod(/* onlyCurrentIme= */ false)
+        }
+      HandwritingAction.PREVIOUS_KEYBOARD ->
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) switchToPreviousInputMethod()
+      else -> edit(action)
+    }
+  }
+
+  /** Moves the cursor, selects, uses the clipboard or reads the text, as [HandwritingEditor] does. */
+  private fun edit(action: HandwritingAction) {
+    val connection = currentInputConnection ?: return
+    if (action != HandwritingAction.READ_ALL && action != HandwritingAction.COPY && action != HandwritingAction.SELECTION_MODE) {
+      // The cursor moves away from the last writing and the word typed.
+      lastWriting = null
+      word.setLength(0)
+    }
+    if (isOwnField()) {
+      editor.performInOwnField(action, connection)
+      return
+    }
+    editor.perform(action, connection, selectionStart)?.let { speak(it) }
   }
 
   private fun recognize(then: (() -> Unit)? = null) {
@@ -351,6 +438,8 @@ open class HandwritingIme : InputMethodService() {
   }
 
   private fun commit(text: String) {
+    // Typing replaces the selection, and ends selection mode.
+    editor.stopSelecting()
     currentInputConnection?.commitText(text, 1)
   }
 
@@ -382,6 +471,7 @@ open class HandwritingIme : InputMethodService() {
   /** Deletes the character before the cursor. SandFly says what was deleted, as for any keyboard. */
   private fun deleteBack() {
     lastWriting = null
+    editor.stopSelecting()
     val connection = currentInputConnection ?: return
     val selected = if (isOwnField()) null else connection.getSelectedText(0)
     val deleted =

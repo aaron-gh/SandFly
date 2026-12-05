@@ -12,7 +12,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan SandFly. Layar ini 
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
 - **Keyboard virtual**: **Metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
-- **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, dan **Tunggu setelah menulis**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
+- **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Handwriting keyboard gestures**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
 ### Mengetik di keyboard di layar {#typing-on-screen-keyboard}
 
@@ -308,6 +308,14 @@ Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Gor
 **Mengetik** > **Gema keyboard** > **Keyboard tulisan tangan** mengatur apa yang dibacakan keyboard saat Anda mengetik: setiap tulisan, setiap kata saat diakhiri spasi atau baris baru, keduanya, atau tidak sama sekali. Karakter yang dihapus dan hasil bacaan yang mengganti tulisan terakhir selalu dibacakan apa pun setelan gemanya. Di kolom teks SandFly, teks sebelum kursor tidak dibacakan, dan penghapusan hanya dibacakan sebagai "Dihapus".
 
 Saat keyboard tulisan tangan ditampilkan, hanya perintah yang tidak membuka jendela yang dapat dijalankan, seperti navigasi dan kontrol pembacaan.
+
+#### Mengubah gerakan keyboard tulisan tangan {#typing-handwriting-gestures}
+
+Satu jari menulis; gerakan dengan dua hingga empat jari menjalankan tindakan. **Mengetik** > **Handwriting keyboard gestures** mengatur tindakan setiap gerakan: ketuk, ketuk dua kali, atau ketuk tiga kali, atau geser ke atas, bawah, kiri, atau kanan, dengan dua, tiga, atau empat jari. Gerakan yang tidak ada dalam tabel di atas memiliki **No action** secara default. Keyboard membaca gerakan saat terbuka. Jika ketuk dua kali atau ketuk tiga kali memiliki tindakan, ketukan dengan jumlah jari yang sama menunggu ketukan berikutnya sebelum tindakannya dijalankan.
+
+Tindakannya adalah: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+
+Gerakan kursor membacakan karakter, kata, kalimat, atau paragraf yang dilewati, atau "Awal kolom" atau "Akhir kolom". Paragraf berakhir pada jeda baris. Saat mode pilihan aktif, gerakan kursor memilih teks. Mengetik, menghapus, memotong, menyalin, dan menempel menonaktifkan mode pilihan. **Select all** mengaktifkan mode pilihan. Memotong dan menyalin menyimpan teks di histori papan klip. Lihat [](#typing-clipboard-history). Tutorial mengajarkan gerakan default. Di bidang teks SandFly, hanya **Select all**, **Cut**, **Copy**, **Paste**, dan **Select all and delete** yang berjalan, dan tidak ada yang dibacakan.
 
 ### Keyboard fisik {#typing-physical-keyboard}
 

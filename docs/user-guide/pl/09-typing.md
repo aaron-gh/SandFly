@@ -12,7 +12,7 @@ W ustawieniach SandFly otwórz ekran **Pisanie**. Znajdziesz tam poniższe opcje
 - **Dwukrotne kliknięcie przenosi kursor na początek lub koniec** zmienia działanie stuknięcia w edytowanym polu. Zobacz [](#typing-double-tap-cursor).
 - W grupie **Klawiatura ekranowa** znajdziesz **Metoda pisania**, **Opóźnienie podczas naciskania i przytrzymywania w czasie pisania**, **Utrzymuj wciśnięcie klawisza po upływie opóźnienia dotknięcia i przytrzymania**, **Opóźnienie fokusu podczas pisania** i **Szybciej odczytuj przyciski klawiatury ekranowej**. Zobacz [](#typing-on-screen-keyboard).
 - **Klawiatura fizyczna** pojawia się po podłączeniu klawiatury. Zobacz [](#typing-physical-keyboard).
-- W grupie **Inne sposoby pisania** znajdziesz **Dyktowanie**, **Klawiatura pisma ręcznego** oraz **Oczekiwanie po napisaniu**. Zobacz [](#typing-dictation) i [](#typing-handwriting).
+- W grupie **Inne sposoby pisania** znajdziesz **Dyktowanie**, **Klawiatura pisma ręcznego**, **Oczekiwanie po napisaniu** oraz **Handwriting keyboard gestures**. Zobacz [](#typing-dictation) i [](#typing-handwriting).
 
 ### Pisz na klawiaturze ekranowej {#typing-on-screen-keyboard}
 
@@ -286,6 +286,14 @@ Napisz literę, kilka liter lub całe słowo w dowolnym miejscu ekranu. Ruchy wy
 W menu **Pisanie** > **Echo klawiatury** > **Klawiatura pisma ręcznego** wybierzesz, co słyszysz w trakcie pisania. Może to być każdy zapis, całe słowo zakończone spacją lub nowym wierszem, oba albo cisza. Usunięte znaki i wyniki zastępujące ostatni zapis są odczytywane niezależnie od echa. W polach tekstowych SandFly tekst przed kursorem jest pomijany, a przy usunięciu usłyszysz tylko „Usunięto”.
 
 Gdy klawiatura pisma ręcznego jest widoczna, działają tylko polecenia bez otwierania okna, np. nawigacja i sterowanie czytaniem.
+
+#### Zmień gesty klawiatury pisma ręcznego {#typing-handwriting-gestures}
+
+Jeden palec pisze, a gesty dwoma do czterech palców wykonują działania. **Pisanie** > **Handwriting keyboard gestures** określa działanie każdego gestu: dotknięcia, dwukrotnego lub trzykrotnego dotknięcia albo przesunięcia w górę, w dół, w lewo lub w prawo dwoma, trzema lub czterema palcami. Gesty spoza powyższej tabeli mają domyślnie ustawione **No action**. Klawiatura odczytuje gesty przy otwarciu. Gdy dwukrotne lub trzykrotne dotknięcie ma działanie, dotknięcie tą samą liczbą palców czeka na kolejne dotknięcie, zanim wykona swoje działanie.
+
+Dostępne działania: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+
+Przy ruchach kursora SandFly odczytuje pominięty znak, słowo, zdanie lub akapit albo „Początek pola” lub „Koniec pola”. Akapit kończy się na podziale wiersza. Gdy tryb zaznaczania jest włączony, ruchy kursora zaznaczają tekst. Pisanie, usuwanie, wycinanie, kopiowanie i wklejanie wyłączają tryb zaznaczania. **Select all** włącza tryb zaznaczania. Wycięty i skopiowany tekst trafia do historii schowka. Zobacz [](#typing-clipboard-history). Samouczek uczy domyślnych gestów. W polach tekstowych SandFly działają tylko **Select all**, **Cut**, **Copy**, **Paste** i **Select all and delete**, a SandFly niczego nie odczytuje.
 
 ### Klawiatury fizyczne {#typing-physical-keyboard}
 

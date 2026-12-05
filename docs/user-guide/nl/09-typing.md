@@ -12,7 +12,7 @@ Om de typinstellingen te openen, ga je naar **Typen** in de instellingen van San
 - **Dubbeltikken verplaatst cursor naar begin of einde**. Zie [](#typing-double-tap-cursor).
 - **Schermtoetsenbord**: **Typemethode**, **Vertraging voor tikken en vasthouden tijdens het typen**, **Toetsen ingedrukt houden na de vertraging voor tikken en vasthouden**, **Focusvertraging bij typen** en **Toetsenbordtoetsen sneller aankondigen**. Zie [](#typing-on-screen-keyboard).
 - **Fysiek toetsenbord**: alleen getoond terwijl een fysiek toetsenbord is verbonden. Zie [](#typing-physical-keyboard).
-- **Andere manieren om te typen**: **Dicteren**, **Handschrifttoetsenbord** en **Wachttijd na schrijven**. Zie [](#typing-dictation) en [](#typing-handwriting).
+- **Andere manieren om te typen**: **Dicteren**, **Handschrifttoetsenbord**, **Wachttijd na schrijven** en **Handwriting keyboard gestures**. Zie [](#typing-dictation) en [](#typing-handwriting).
 
 ### Typ op het schermtoetsenbord {#typing-on-screen-keyboard}
 
@@ -294,6 +294,14 @@ Schrijf een letter, meerdere letters of een heel woord ergens op het scherm. Str
 **Typen** > **Toetsenbordecho** > **Handschrifttoetsenbord** bepaalt wat het toetsenbord voorleest terwijl je typt: elk stuk schrift, elk woord wanneer een spatie of nieuwe regel het afsluit, beide, of niets. Verwijderde tekens en de lezingen die het laatste geschreven stuk vervangen, worden altijd voorgelezen, wat de echo ook is. In tekstvelden van SandFly wordt de tekst voor de cursor niet voorgelezen, en een verwijdering wordt alleen voorgelezen als "Verwijderd".
 
 Terwijl het handschrifttoetsenbord wordt getoond, werken alleen opdrachten die geen venster openen, zoals navigatie en leesinstellingen.
+
+#### Wijzig de gebaren van het handschrifttoetsenbord {#typing-handwriting-gestures}
+
+Eén vinger schrijft; gebaren met twee tot vier vingers voeren acties uit. **Typen** > **Handwriting keyboard gestures** bepaalt de actie van elk gebaar: een tik, dubbeltik of drievoudige tik, of een swipe omhoog, omlaag, naar links of naar rechts, met twee, drie of vier vingers. Gebaren die niet in de tabel hierboven staan, hebben standaard **No action**. Het toetsenbord leest de gebaren wanneer het opent. Wanneer een dubbeltik of drievoudige tik een actie heeft, wacht een tik met evenveel vingers op de volgende tik voordat de actie wordt uitgevoerd.
+
+De acties zijn: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+
+Cursorbewegingen lezen het teken, woord, de zin of alinea voor die is gepasseerd, of "Begin van het veld" of "Einde van het veld". Een alinea eindigt bij een regeleinde. Terwijl de selectiemodus aan staat, selecteren cursorbewegingen tekst. Typen, verwijderen, knippen, kopiëren en plakken zetten de selectiemodus uit. **Select all** zet de selectiemodus aan. Knippen en kopiëren zetten de tekst in de klembordgeschiedenis. Zie [](#typing-clipboard-history). De handleiding leert de standaardgebaren. In tekstvelden van SandFly werken alleen **Select all**, **Cut**, **Copy**, **Paste** en **Select all and delete**, en wordt niets voorgelezen.
 
 ### Fysieke toetsenborden {#typing-physical-keyboard}
 

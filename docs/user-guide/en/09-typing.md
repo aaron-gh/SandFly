@@ -12,7 +12,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
 - **On-screen keyboard**: **Typing method**, **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
-- **Other ways to type**: **Dictation**, **Handwriting keyboard** and **Wait after writing**. See [](#typing-dictation) and [](#typing-handwriting).
+- **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
 
 ### Type on the on-screen keyboard {#typing-on-screen-keyboard}
 
@@ -310,6 +310,8 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 
 **Typing** > **Wait after writing** sets the wait, from 0.2 to 1 second; the default is 0.6 seconds. A shorter wait types sooner, but each stroke of a letter with several strokes, such as H, must start within it. The setting also applies to the commands **Write the letter of a reading control** and **Write an app's name to open it**. See [](#commands).
 
+One finger writes. Gestures with two to four fingers run actions. These are the default gestures; to change them, see [](#typing-handwriting-gestures).
+
 | Gesture | Action |
 | --- | --- |
 | Two-finger swipe right | Type a space |
@@ -324,6 +326,24 @@ Write a letter, several letters or a whole word anywhere on the screen. Strokes 
 **Typing** > **Keyboard echo** > **Handwriting keyboard** sets what the keyboard reads as you type: each piece of writing, each word when a space or new line ends it, both, or nothing. Deleted characters and the readings that replace the last writing are read whatever the echo. In text fields of SandFly, the text before the cursor isn't read, and a deletion is read only as "Deleted".
 
 While the handwriting keyboard is shown, only commands that open no window run, such as navigation and reading controls.
+
+#### Change the handwriting keyboard gestures {#typing-handwriting-gestures}
+
+**Typing** > **Handwriting keyboard gestures** sets the action of each gesture: a tap, double-tap or triple-tap, or a swipe up, down, left or right, with two, three or four fingers. Gestures that aren't in the table above have **No action** by default. The keyboard reads the gestures when it opens.
+
+When a double-tap or triple-tap has an action, a tap with as many fingers waits for the next tap before its action runs.
+
+The actions are:
+
+- **Type a space**, **Delete the character before the cursor**, **New line or field action** and **Next reading of the last writing**.
+- **Read the text before the cursor** and **Read all text**.
+- **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph** and **Move to the previous paragraph**. SandFly reads the character, word, sentence or paragraph passed, or "Beginning of field" or "End of field". A paragraph ends at a line break.
+- **Move to the start of the text** and **Move to the end of the text**.
+- **Turn selection mode on or off**. While selection mode is on, cursor moves select text, and SandFly reads the text selected or unselected. Typing, deleting, cut, copy and paste turn selection mode off.
+- **Select all**, which also turns selection mode on, **Cut**, **Copy**, **Paste** and **Select all and delete**. Cut and copy put the text in the clipboard history. See [](#typing-clipboard-history).
+- **Open the tutorial**, **Hide the keyboard**, **Next keyboard** and **Previous keyboard**.
+
+The tutorial teaches the default gestures. In text fields of SandFly, only **Select all**, **Cut**, **Copy**, **Paste** and **Select all and delete** run, and nothing is read.
 
 ### Physical keyboards {#typing-physical-keyboard}
 

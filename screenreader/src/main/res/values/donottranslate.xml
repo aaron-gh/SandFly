@@ -3002,6 +3002,66 @@
     <item>@string/value_handwriting_wait_800</item>
     <item>@string/value_handwriting_wait_1000</item>
   </string-array>
+  <string name="pref_handwriting_gestures_key" translatable="false">pref_handwriting_gestures</string>
+  <!-- The actions of the handwriting keyboard gestures, as HandwritingAction has them. -->
+  <string-array name="pref_handwriting_gesture_action_entries">
+    <item>@string/handwriting_action_none</item>
+    <item>@string/handwriting_action_space</item>
+    <item>@string/handwriting_action_delete</item>
+    <item>@string/handwriting_action_new_line</item>
+    <item>@string/handwriting_action_next_reading</item>
+    <item>@string/handwriting_action_read_before_cursor</item>
+    <item>@string/handwriting_action_read_all</item>
+    <item>@string/handwriting_action_next_character</item>
+    <item>@string/handwriting_action_previous_character</item>
+    <item>@string/handwriting_action_next_word</item>
+    <item>@string/handwriting_action_previous_word</item>
+    <item>@string/handwriting_action_next_sentence</item>
+    <item>@string/handwriting_action_previous_sentence</item>
+    <item>@string/handwriting_action_next_paragraph</item>
+    <item>@string/handwriting_action_previous_paragraph</item>
+    <item>@string/handwriting_action_start_of_text</item>
+    <item>@string/handwriting_action_end_of_text</item>
+    <item>@string/handwriting_action_selection_mode</item>
+    <item>@string/handwriting_action_select_all</item>
+    <item>@string/handwriting_action_cut</item>
+    <item>@string/handwriting_action_copy</item>
+    <item>@string/handwriting_action_paste</item>
+    <item>@string/handwriting_action_delete_all</item>
+    <item>@string/handwriting_action_tutorial</item>
+    <item>@string/handwriting_action_hide</item>
+    <item>@string/handwriting_action_next_keyboard</item>
+    <item>@string/handwriting_action_previous_keyboard</item>
+  </string-array>
+  <string-array name="pref_handwriting_gesture_action_values" translatable="false">
+    <item>none</item>
+    <item>space</item>
+    <item>delete</item>
+    <item>new_line</item>
+    <item>next_reading</item>
+    <item>read_before_cursor</item>
+    <item>read_all</item>
+    <item>next_character</item>
+    <item>previous_character</item>
+    <item>next_word</item>
+    <item>previous_word</item>
+    <item>next_sentence</item>
+    <item>previous_sentence</item>
+    <item>next_paragraph</item>
+    <item>previous_paragraph</item>
+    <item>start_of_text</item>
+    <item>end_of_text</item>
+    <item>selection_mode</item>
+    <item>select_all</item>
+    <item>cut</item>
+    <item>copy</item>
+    <item>paste</item>
+    <item>delete_all</item>
+    <item>tutorial</item>
+    <item>hide</item>
+    <item>next_keyboard</item>
+    <item>previous_keyboard</item>
+  </string-array>
   <string-array name="pref_handwriting_wait_values">
     <item>200</item>
     <item>300</item>

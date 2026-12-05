@@ -189,5 +189,9 @@
         android:key="@string/pref_handwriting_wait_key"
         android:summary="%s"
         android:title="@string/title_pref_handwriting_wait" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingGesturesFragment"
+        android:key="@string/pref_handwriting_gestures_key"
+        android:title="@string/title_pref_handwriting_gestures" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
 </PreferenceScreen>

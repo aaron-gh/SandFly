@@ -133,6 +133,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.keyboard.DoublePressCharactersFragment" to "keyboards-double-press",
       "$SANDFLY.keyboard.AbbreviationsFragment" to "keyboards-abbreviations",
       "$SANDFLY.dictation.DictationFragment" to "typing-dictation",
+      "$SANDFLY.handwriting.HandwritingGesturesFragment" to "typing-handwriting-gestures",
       // Braille.
       "$SANDFLY.preference.base.BrailleFragment" to "braille",
       "$SANDFLY.braillecommands.BrailleCommandsFragment" to "braille-commands",
