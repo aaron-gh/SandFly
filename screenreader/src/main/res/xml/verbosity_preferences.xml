@@ -143,6 +143,10 @@
         android:summary="%s"
         android:title="@string/title_pref_window_names" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_window_names_on_app_change_default"
+        android:key="@string/pref_window_names_on_app_change_key"
+        android:title="@string/title_pref_window_names_on_app_change" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_verbose_scroll_announcement_default"
         android:key="@string/pref_verbose_scroll_announcement_key"
         android:summary="@string/summary_pref_verbose_scroll_announcement"

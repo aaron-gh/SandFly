@@ -56,6 +56,22 @@ class RepeatedWindowNamesTest {
     assertFalse(names.isRepeated(null, "Settings", 100))
   }
 
+  @Test
+  fun appChangesOnlyLeavesOutEveryNameOfTheSameApp() {
+    assertFalse(names.isRepeated(YOUTUBE, "YouTube", 0, appChangesOnly = true))
+    assertTrue(names.isRepeated(YOUTUBE, "YouTube", 5_000, appChangesOnly = true))
+    assertTrue(names.isRepeated(YOUTUBE, "Subscriptions", 14_700, appChangesOnly = true))
+  }
+
+  @Test
+  fun appChangesOnlyNamesAnotherApp() {
+    assertFalse(names.isRepeated(YOUTUBE, "YouTube", 0, appChangesOnly = true))
+    assertFalse(names.isRepeated(LAUNCHER, "Home", 500, appChangesOnly = true))
+    assertFalse(names.isRepeated(YOUTUBE, "YouTube", 1_000, appChangesOnly = true))
+    assertFalse(names.isRepeated(null, "Settings", 1_500, appChangesOnly = true))
+    assertFalse(names.isRepeated(null, "Settings", 1_600, appChangesOnly = true))
+  }
+
   private companion object {
     const val YOUTUBE = "com.google.android.youtube"
     const val SANDFLY = "io.github.aaron_gh.sandfly"

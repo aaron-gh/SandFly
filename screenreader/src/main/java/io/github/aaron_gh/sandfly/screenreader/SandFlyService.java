@@ -5263,6 +5263,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     WindowEventInterpreter.setReduceWindowDelay(reduceDelayPref);
     String windowNames = WindowNamesSetting.read(prefs, res);
     ScreenFeedbackManager.setWindowNames(windowNames);
+    ScreenFeedbackManager.setWindowNamesOnAppChange(
+        getBooleanPref(
+            R.string.pref_window_names_on_app_change_key,
+            R.bool.pref_window_names_on_app_change_default));
     AppSpeechFilter.load(this, prefs);
     ScreenFeedbackManager.setKeyboardShownOrHiddenSpoken(
         getBooleanPref(

@@ -143,6 +143,12 @@ public class ScreenFeedbackManager
    */
   private static volatile boolean windowNamesSpoken = true;
 
+  /**
+   * Set from the Window names only when the app changes switch: a window name from the app of the
+   * last window name is not spoken.
+   */
+  private static volatile boolean windowNamesOnAppChange;
+
   private final RepeatedWindowNames repeatedWindowNames = new RepeatedWindowNames();
 
   private static volatile boolean keyboardShownOrHiddenSpoken = true;
@@ -162,6 +168,11 @@ public class ScreenFeedbackManager
   public static void setWindowNames(String windowNames) {
     firstItemInterruptsWindowName = windowNames.equals(WindowNamesSetting.UNTIL_FIRST_ITEM);
     windowNamesSpoken = !windowNames.equals(WindowNamesSetting.NEVER);
+  }
+
+  /** Sets the Window names only when the app changes switch. */
+  public static void setWindowNamesOnAppChange(boolean onAppChange) {
+    windowNamesOnAppChange = onAppChange;
   }
 
   public static boolean firstItemInterruptsWindowName() {
@@ -375,13 +386,16 @@ public class ScreenFeedbackManager
                 && repeatedWindowNames.isRepeated(
                     windowSpeechPackage(interpretation, feedbackPart),
                     feedbackPart.getSpeech(),
-                    SystemClock.uptimeMillis());
+                    SystemClock.uptimeMillis(),
+                    windowNamesOnAppChange);
         noteWindowSpeech(interpretation, feedbackPart, appSpeechLeftUnsaid || repeated);
         if (appSpeechLeftUnsaid || repeated) {
           LogUtils.d(
               TAG,
               repeated
-                  ? "Window name not spoken, repeated by its app"
+                  ? (windowNamesOnAppChange
+                      ? "Window name not spoken, same app as the last name"
+                      : "Window name not spoken, repeated by its app")
                   : "Window speech not spoken, from an app with its own speech");
           droppedWindowName = true;
           continue;
@@ -402,6 +416,13 @@ public class ScreenFeedbackManager
           feedbackPart.getForceFeedbackEvenIfSsbActive(),
           sourceIsVolumeControl,
           queueMode);
+      if (feedbackPart.isWindowName()) {
+        SpokenWindowName.spoken(
+            windowSpeechWindowId(interpretation),
+            windowSpeechPackage(interpretation, feedbackPart),
+            feedbackPart.getSpeech(),
+            SystemClock.uptimeMillis());
+      }
       firstPart = false;
     }
     // The window name was the only speech: still play the window sound and vibration.
