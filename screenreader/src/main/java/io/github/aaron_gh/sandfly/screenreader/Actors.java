@@ -779,6 +779,8 @@ class Actors {
         case SELECTION_MODE_ON ->
             directionNavigator.setSelectionModeActive(direction.targetNode(), eventId);
         case SELECTION_MODE_OFF -> directionNavigator.setSelectionModeInactive();
+        case TEXT_START -> success &= directionNavigator.moveToTextEdge(/* end= */ false, eventId);
+        case TEXT_END -> success &= directionNavigator.moveToTextEdge(/* end= */ true, eventId);
         case NAVIGATE -> {
           // In case when the user changes granularity linearly with gesture, or change setting with
           // selector, we cannot confirm the change until the user performs a navigation action.

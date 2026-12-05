@@ -2791,6 +2791,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     START_SELECTION_MODE(
         R.string.shortcut_value_start_selection_mode,
         R.string.title_edittext_breakout_start_selection_mode),
+    TEXT_START(R.string.shortcut_value_text_start, R.string.shortcut_text_start),
+    TEXT_END(R.string.shortcut_value_text_end, R.string.shortcut_text_end),
     MOVE_CURSOR_TO_BEGINNING(
         R.string.shortcut_value_move_cursor_to_beginning,
         R.string.title_edittext_breakout_move_to_beginning),

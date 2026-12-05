@@ -410,6 +410,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
     AccessibilityNodeInfoCompat currentFocus = focusForMove();
     if (isNavigatingWithMicroGranularity(currentFocus)) {
+      // The focused item's hint would be spoken after the text moved to, or over it.
+      pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
       // Navigate with character, word, line, or paragraph granularity.
       final int result = navigateWithMicroGranularity(direction, currentFocus, eventId);
       if (result == CursorGranularityManager.SUCCESS) {
@@ -877,6 +879,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
   // Usage: TextEditActor
   public void setSelectionModeActive(AccessibilityNodeInfoCompat node, EventId eventId) {
+    pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+    cursorGranularityManager.forgetPositionIfFocusLeft();
     if (!cursorGranularityManager.isLockedToNodeOrEditingNode(node)) {
       // If we're not navigating with micro granularity at node, use the granularity of the reading
       // control when it moves through text, and CHARACTER otherwise. And pass in the node to clear
@@ -892,14 +896,35 @@ public class DirectionNavigationActor implements UserInputEventListener {
     }
 
     cursorGranularityManager.setSelectionModeActive(/* active= */ true);
-    if (node != null
-        && !AccessibilityNodeInfoUtils.keepsAppSelection(node)
-        && !node.isPassword()) {
-      // The app keeps no selection in this text, so Backtalk keeps it.
+    if (CursorGranularityManager.selectsForCopy(node)) {
+      // Moves through this text select nothing in the app, so SandFly keeps the selection.
       cursorGranularityManager.getCopySelection().start();
     }
   }
 
+
+  /**
+   * Moves to the start or end of the text of the focused item, for moves by character, word, line
+   * and paragraph from there, and says so.
+   */
+  public boolean moveToTextEdge(boolean end, EventId eventId) {
+    @Nullable AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (node == null) {
+      return false;
+    }
+    pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
+    boolean selecting = cursorGranularityManager.getCopySelection().isActive();
+    if (!cursorGranularityManager.moveToTextEdge(node, end, eventId)) {
+      return false;
+    }
+    if (!selecting) {
+      pipeline.returnFeedback(
+          eventId,
+          Feedback.speech(service.getString(end ? R.string.shortcut_text_end : R.string.shortcut_text_start)));
+    }
+    return true;
+  }
 
   public void setSelectionModeInactive() {
     cursorGranularityManager.setSelectionModeActive(/* active= */ false);

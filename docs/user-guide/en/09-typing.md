@@ -117,6 +117,8 @@ In the NVDA keymap, **Start or end selection mode** is SandFly key + F9. In the 
 
 **Select all** selects all the text in the field, and **Clear selection** removes the selection.
 
+**Start of text** and **End of text**, in the **Navigate by text** group of **Commands**, move to the start or end of the text of the focused item, also outside text fields. In selection mode, they select the text up to there.
+
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 
 #### Copy, cut and paste {#typing-copy-cut-paste}

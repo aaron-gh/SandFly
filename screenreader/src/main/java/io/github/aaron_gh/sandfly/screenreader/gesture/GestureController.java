@@ -47,6 +47,8 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.CLIC
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_GRANULARITY;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_GRANULARITY;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.TEXT_END;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.TEXT_START;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.SCROLL_DOWN;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.SCROLL_LEFT;
@@ -572,6 +574,8 @@ public class GestureController {
     R.string.shortcut_value_read_last_notification,
     R.string.shortcut_value_stop_notification,
     R.string.shortcut_value_start_selection_mode,
+    R.string.shortcut_value_text_start,
+    R.string.shortcut_value_text_end,
     R.string.shortcut_value_move_cursor_to_beginning,
     R.string.shortcut_value_move_cursor_to_end,
     R.string.shortcut_value_select_all,
@@ -1394,6 +1398,10 @@ public class GestureController {
         // Editable or non-editable selectable text found.
         result = node != null && pipeline.returnFeedback(eventId, Feedback.edit(node, START_SELECT));
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_text_start))) {
+      result = moveToTextEdge(/* end= */ false, eventId);
+    } else if (action.equals(service.getString(R.string.shortcut_value_text_end))) {
+      result = moveToTextEdge(/* end= */ true, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_move_cursor_to_beginning))) {
       AccessibilityNodeInfoCompat node = getEditTextFocus();
       if (node == null) {
@@ -2432,6 +2440,22 @@ public class GestureController {
       speak(service.getString(R.string.not_selectable));
     }
     return null;
+  }
+
+  /**
+   * Moves to the start or end of the focused item's text, or of the text in the text field that is
+   * focused or that the keyboard in focus types into.
+   */
+  private boolean moveToTextEdge(boolean end, EventId eventId) {
+    @Nullable AccessibilityNodeInfoCompat field =
+        accessibilityFocusMonitor.getNodeForEditingActions(
+            accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true));
+    if (field != null && field.isFocused()) {
+      return pipeline.returnFeedback(
+          eventId, Feedback.edit(field, end ? CURSOR_TO_END : CURSOR_TO_BEGINNING));
+    }
+    return pipeline.returnFeedback(
+        eventId, Feedback.focusDirection(end ? TEXT_END : TEXT_START));
   }
 
   /**

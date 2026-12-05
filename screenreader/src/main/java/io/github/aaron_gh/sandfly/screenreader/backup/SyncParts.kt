@@ -111,6 +111,7 @@ object SyncParts {
    */
   private val SKIPPED_KEYS =
     setOf(
+      "pref_default_gesture_profiles_updated",
       // Written each time the sound theme or its sounds change, which sync itself does.
       SoundThemes.PREF_CHANGED,
       GestureProfiles.ACTIVE_KEY,

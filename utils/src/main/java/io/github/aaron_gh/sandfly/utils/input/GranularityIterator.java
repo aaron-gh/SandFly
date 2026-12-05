@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.utils.input;
 
+import android.content.res.Resources;
 import android.graphics.Rect;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -120,12 +121,37 @@ public final class GranularityIterator {
    */
   public static TextSegmentIterator getLineIterator(
       LineIteratorMode mode, AccessibilityNodeInfoCompat node, CharSequence text) {
-    LineTextSegmentIterator iterator =
-        mode.equals(LineIteratorMode.INCLUDE_NEWLINE)
-            ? LineTextSegmentIterator.getInstance()
-            : NativeLineTextSegmentIterator.getInstance();
+    if (mode.equals(LineIteratorMode.EXCLUDE_NEWLINE)) {
+      return new TextLines(text.toString(), characterTops(node, text));
+    }
+    LineTextSegmentIterator iterator = LineTextSegmentIterator.getInstance();
     iterator.initialize(node, text);
     return iterator;
+  }
+
+  /** The position of each character of {@code text} from the top, for {@link TextLines}. */
+  private static int[] characterTops(AccessibilityNodeInfoCompat node, CharSequence text) {
+    List<Rect> locations = characterLocations(node, text);
+    if (locations == null) {
+      // A text view can leave them out of its first answer after its selection is cleared.
+      locations = characterLocations(node, text);
+    }
+    if (locations == null) {
+      locations = new ArrayList<>();
+    }
+    Rect bounds = new Rect();
+    node.getBoundsInScreen(bounds);
+    Resources resources = Resources.getSystem();
+    float scale =
+        resources.getDisplayMetrics().density * resources.getConfiguration().fontScale;
+    return TextLines.tops(text.toString(), locations, bounds.width(), bounds.height(), scale);
+  }
+
+  @Nullable
+  private static List<Rect> characterLocations(
+      AccessibilityNodeInfoCompat node, CharSequence text) {
+    return AccessibilityNodeInfoUtils.getCharacterLocations(
+        node, text, /* fromCharIndex= */ 0, text.length(), /* useWindowBound= */ false);
   }
 
   /** Top level class for Talkback iterators */
@@ -585,49 +611,6 @@ public final class GranularityIterator {
       }
       // Finally, use the top of the text location to determine if the index is a boundary.
       return textLocations.get(locationIndex - 1).top < textLocations.get(locationIndex).top;
-    }
-  }
-
-  private static class NativeLineTextSegmentIterator extends LineTextSegmentIterator {
-    private static class LazyHolder {
-      static final NativeLineTextSegmentIterator INSTANCE = new NativeLineTextSegmentIterator();
-    }
-
-    private static NativeLineTextSegmentIterator getInstance() {
-      return NativeLineTextSegmentIterator.LazyHolder.INSTANCE;
-    }
-
-    private NativeLineTextSegmentIterator() {}
-
-    @Override
-    protected boolean isStartBoundary(
-        int textIndex,
-        CharSequence text,
-        int locationIndex,
-        List<Rect> textLocations,
-        Rect nodeScreenBounds) {
-      return locationIndex <= 0
-          || textLocations.get(locationIndex - 1).top < textLocations.get(locationIndex).top;
-    }
-
-    @Override
-    protected boolean isEndBoundary(
-        int textIndex,
-        CharSequence text,
-        int locationIndex,
-        List<Rect> textLocations,
-        Rect nodeScreenBounds) {
-      int size = textLocations.size();
-      if (locationIndex < 0) {
-        return false;
-      } else if (textIndex < text.length() && text.charAt(textIndex) == '\n') {
-        return true;
-      } else if (locationIndex >= size) {
-        return true;
-      } else if (locationIndex == size - 1) {
-        return false;
-      }
-      return textLocations.get(locationIndex).top < textLocations.get(locationIndex + 1).top;
     }
   }
 

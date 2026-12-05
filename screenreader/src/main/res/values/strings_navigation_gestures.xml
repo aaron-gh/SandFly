@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Gesture settings: title of the group of actions that move by character, word, line or paragraph. [CHAR LIMIT=40] -->
     <string name="shortcut_title_navigate_by_text">Navigate by text</string>
     <!-- Gesture settings: title of the group of actions that move to the next heading, link, control or other kind of item. [CHAR LIMIT=40] -->
@@ -11,6 +11,10 @@
     <string name="shortcut_previous_character">Previous character</string>
     <!-- Gesture action: move forward one character. [CHAR LIMIT=40] -->
     <string name="shortcut_next_character">Next character</string>
+    <!-- Command that moves to the start of the focused item's text, also spoken when it does. [CHAR_LIMIT=40] -->
+    <string name="shortcut_text_start" tools:ignore="MissingTranslation">Start of text</string>
+    <!-- Command that moves to the end of the focused item's text, also spoken when it does. [CHAR_LIMIT=40] -->
+    <string name="shortcut_text_end" tools:ignore="MissingTranslation">End of text</string>
     <!-- Gesture action: move back one word. [CHAR LIMIT=40] -->
     <string name="shortcut_previous_word">Previous word</string>
     <!-- Gesture action: move forward one word. [CHAR LIMIT=40] -->

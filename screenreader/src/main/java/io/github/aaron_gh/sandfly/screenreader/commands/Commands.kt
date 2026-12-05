@@ -646,7 +646,11 @@ object Commands {
       }
 
     private fun textNavigation() =
-      category(R.string.shortcut_title_navigate_by_text) { navigationActions(0) }
+      category(R.string.shortcut_title_navigate_by_text) {
+        navigationActions(0)
+        gesture(R.string.shortcut_value_text_start, R.string.shortcut_text_start)
+        gesture(R.string.shortcut_value_text_end, R.string.shortcut_text_end)
+      }
 
     private fun elementNavigation() =
       category(R.string.shortcut_title_navigate_by_element) {

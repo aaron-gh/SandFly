@@ -1211,6 +1211,8 @@ The actions of a text field also include **Granular editing**, except in passwor
 
 ### Selection in text that isn't editable
 
+The **Start of text** and **End of text** commands, in **Navigate by text**, move to the start or end of the focused item's text, also outside text fields. In selection mode, they select the text up to there.
+
 Selection mode also works in text that isn't in a text field, such as a message or a web page, and across items. SandFly keeps this selection itself: only the text that the cursor passes is selected, and moving to another item starts another range there. **Copy** then copies all the ranges, one range to a line.
 
 ### Clipboard history

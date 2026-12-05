@@ -99,6 +99,22 @@ class WebGranularityTest {
   }
 
   @Test
+  fun webTextIsMovedThroughBySandFlyAfterMovingToItsEnd() {
+    val paragraph = webNode {
+      text = "Rockstar showed the map"
+      movementGranularities = chromeGranularities
+    }
+    val traversal = GranularityTraversal(null, CopySelection(), null)
+    assertFalse(traversal.handles(paragraph))
+    assertTrue(traversal.moveCursorTo(paragraph, paragraph.text.length))
+    assertTrue(traversal.handles(paragraph))
+    assertTrue(traversal.traverseAtGranularity(paragraph, CursorGranularity.WORD.value, false, null))
+    assertEquals(20, traversal.getCursorPosition(paragraph))
+    traversal.clearAllCursors()
+    assertFalse(traversal.handles(paragraph))
+  }
+
+  @Test
   fun selectableWebTextWithoutGranularitiesIsMovedThroughBySandFly() {
     val paragraph = webNode {
       text = "Rockstar showed the map"

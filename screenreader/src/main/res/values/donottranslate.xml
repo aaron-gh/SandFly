@@ -3041,6 +3041,8 @@
   <string name="shortcut_value_toggle_color_inversion">TOGGLE_COLOR_INVERSION</string>
   <string name="shortcut_long_press_sandfly_exit" translatable="false">LONG_PRESS_TALKBACK_EXIT</string>
   <string name="shortcut_value_start_selection_mode" translatable="false">START_SELECTION_MODE</string>
+  <string name="shortcut_value_text_start" translatable="false">TEXT_START</string>
+  <string name="shortcut_value_text_end" translatable="false">TEXT_END</string>
   <string name="shortcut_value_move_cursor_to_beginning" translatable="false">MOVE_CURSOR_TO_BEGINNING</string>
   <string name="shortcut_value_move_cursor_to_end" translatable="false">MOVE_CURSOR_TO_END</string>
   <string name="shortcut_value_toggle_voice_feedback" translatable="false">TOGGLE_VOICE_FEEDBACK</string>
