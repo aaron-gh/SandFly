@@ -24,6 +24,7 @@ import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MOD
 import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE;
 
 import android.content.Context;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.text.style.AbsoluteSizeSpan;
 import android.view.accessibility.AccessibilityEvent;
@@ -50,6 +51,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNo
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SpokenWindowName;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ColumnWrap;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -208,6 +210,18 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
                   treeNodesDescription);
     } finally {
       globalVariables.setRoleSoundOfFocus(0);
+    }
+
+    // The first item an app focuses in a new window, saying only the window name just spoken, as
+    // YouTube's toolbar heading does: its sounds play without the name again.
+    if (!isEventNavigateByUser
+        && SpokenWindowName.repeatedBy(
+            srcNode.getWindowId(),
+            srcNode.getPackageName(),
+            ttsOutput,
+            SystemClock.uptimeMillis())) {
+      LogUtils.d(TAG, "Focused item not spoken, same as the window name just spoken");
+      ttsOutput = "";
     }
 
     LogUtils.v(

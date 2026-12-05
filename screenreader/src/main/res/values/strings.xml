@@ -4856,6 +4856,8 @@
     <string name="window_names_window_opens">Only when a window opens</string>
     <!-- Window names choice: speak no window names. [CHAR LIMIT=NONE] -->
     <string name="window_names_never">Never</string>
+    <!-- Title of the switch that leaves out a window name when the window is from the same app as the last window name spoken, so that moving between an app's own screens doesn't repeat the app's name. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_window_names_on_app_change">Window names only when the app changes</string>
     <!-- Title of the switch that removes Links and Controls from the reading controls when the focused item is not in web content. [CHAR LIMIT=NONE] -->
     <string name="title_pref_selector_links_controls_web_only">Links and Controls only in web content</string>
     <!-- Title of the switch that lets focus moving onto an item with actions, a slider, a table or a spelling mistake change the reading control to the one for that item, such as Actions or Adjust slider. [CHAR_LIMIT=60] -->

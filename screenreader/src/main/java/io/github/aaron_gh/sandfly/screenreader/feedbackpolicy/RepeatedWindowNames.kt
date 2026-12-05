@@ -21,7 +21,8 @@ package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
  * several window events within a few seconds, each with the name just spoken.
  *
  * Another name in between, or another app, starts a new row. Only a short time apart counts, so
- * that a dialog opened again is named again.
+ * that a dialog opened again is named again. With [appChangesOnly], any name from the app of the
+ * last name counts as repeated, at any time apart.
  */
 class RepeatedWindowNames {
   private var lastPackage: String? = null
@@ -29,15 +30,20 @@ class RepeatedWindowNames {
   private var lastMs = 0L
 
   /** Records the name, and returns whether it repeats the last one. */
-  fun isRepeated(packageName: CharSequence?, name: CharSequence?, nowMs: Long): Boolean {
+  @JvmOverloads
+  fun isRepeated(
+    packageName: CharSequence?,
+    name: CharSequence?,
+    nowMs: Long,
+    appChangesOnly: Boolean = false,
+  ): Boolean {
     val app = packageName?.toString()
     val text = name?.toString()?.trim()?.lowercase()
     val repeated =
       app != null &&
         !text.isNullOrEmpty() &&
         app == lastPackage &&
-        text == lastName &&
-        nowMs - lastMs < REPEAT_MS
+        (appChangesOnly || (text == lastName && nowMs - lastMs < REPEAT_MS))
     lastPackage = app
     lastName = text
     lastMs = nowMs
