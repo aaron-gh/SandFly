@@ -504,7 +504,8 @@ public class AccessibilityNodeFeedbackUtils {
    */
   public static CharSequence getReplacingLabelText(
       AccessibilityNodeInfoCompat node, @Nullable ImageContents imageContents) {
-    if (node.isEditable()) {
+    // A node without a resource ID has no label that replaces its text.
+    if (node.isEditable() || node.getViewIdResourceName() == null) {
       return "";
     }
     CharSequence label = getNodeLabelText(node, imageContents);

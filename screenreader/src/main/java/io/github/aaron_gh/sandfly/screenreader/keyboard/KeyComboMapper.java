@@ -68,6 +68,7 @@ import android.util.Patterns;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection;
@@ -991,13 +992,13 @@ public class KeyComboMapper {
     Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
     intent.putExtra(FRAGMENT_NAME, SandFlyKeyboardShortcutPreferenceFragment.class.getName());
-    accessibilityService.startActivity(intent);
+    SettingsScreenLauncher.start(accessibilityService, intent);
   }
 
   private void openSandFlySettings() {
     Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-    accessibilityService.startActivity(intent);
+    SettingsScreenLauncher.start(accessibilityService, intent);
   }
 
   private void openTtsSettings() {
@@ -1024,7 +1025,7 @@ public class KeyComboMapper {
     Intent intent = new Intent(accessibilityService, SandFlyPreferencesActivity.class);
     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
     intent.putExtra(FRAGMENT_NAME, ReportsFragment.class.getName());
-    accessibilityService.startActivity(intent);
+    SettingsScreenLauncher.start(accessibilityService, intent);
   }
 
   private void resetSpeechSettings() {

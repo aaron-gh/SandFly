@@ -42,9 +42,11 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableSet;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -87,8 +89,7 @@ public class CustomLabelManager extends SandFlyLabelManager {
   public class State implements LabelManager.State {
     @Override
     public long getLabelIdForNode(AccessibilityNodeInfoCompat node) {
-      Label label =
-          (node == null) ? null : getLabelForViewIdFromCache(node.getViewIdResourceName());
+      Label label = getLabelForNode(node);
       if (label == null) {
         return Label.NO_ID;
       }
@@ -98,6 +99,11 @@ public class CustomLabelManager extends SandFlyLabelManager {
 
     @Override
     public boolean supportsLabel(@Nullable AccessibilityNodeInfoCompat node) {
+      if (node != null && node.getViewIdResourceName() == null) {
+        // Without a resource ID, a label is kept by the position of the node, and only for a
+        // control without text, or one labelled before. The path is computed last.
+        return (needsLabel(node) || getLabelForNode(node) != null) && canAddLabel(node);
+      }
       // A label replaces the text of a control whose resource ID names only it; one added before
       // stays editable.
       return canAddLabel(node)
@@ -148,6 +154,9 @@ public class CustomLabelManager extends SandFlyLabelManager {
               return first.getViewName().compareTo(second.getViewName());
             }
           });
+
+  /** Packages with labels in {@link #labelCache} kept by path ({@link NodePathKey}). */
+  private final Set<String> pathLabelPackages = new HashSet<>();
 
   private final CacheRefreshReceiver refreshReceiver = new CacheRefreshReceiver();
   private final LocaleChangedReceiver localeChangedReceiver = new LocaleChangedReceiver();
@@ -351,9 +360,40 @@ public class CustomLabelManager extends SandFlyLabelManager {
     task.execute();
   }
 
-  /** Returns whether the manager can store a label for the given node. */
+  /**
+   * Returns whether the manager can store a label for the given node: by its view ID, or for a node
+   * without one, by its path ({@link NodePathKey}).
+   */
   @Override
   public boolean canAddLabel(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      return false;
+    }
+    if (node.getViewIdResourceName() != null) {
+      return canAddLabelByViewId(node);
+    }
+    @Nullable CharSequence packageName = node.getPackageName();
+    return packageName != null
+        && isInstalled(packageName.toString())
+        && pathKeyOf(node) != null;
+  }
+
+  private boolean isInstalled(String packageName) {
+    try {
+      context.getPackageManager().getPackageInfo(packageName, 0);
+      return true;
+    } catch (NameNotFoundException e) {
+      return false;
+    }
+  }
+
+  @Override
+  protected boolean hasPathLabels(String packageName) {
+    return pathLabelPackages.contains(packageName);
+  }
+
+  @Override
+  protected boolean canAddLabelByViewId(@Nullable AccessibilityNodeInfoCompat node) {
     if (node == null) {
       return false;
     }
@@ -385,7 +425,7 @@ public class CustomLabelManager extends SandFlyLabelManager {
       return false;
     }
 
-    @Nullable String resourceName = node.getViewIdResourceName();
+    @Nullable String resourceName = labelResourceNameOf(node);
     if (resourceName == null) {
       return false;
     }
@@ -401,6 +441,20 @@ public class CustomLabelManager extends SandFlyLabelManager {
       updateLabel(oldLabel);
     }
     return true;
+  }
+
+  /**
+   * Returns the resource name under which the label of {@code node} is kept, as {@link
+   * #labelResourceName}, with the path key from the cache.
+   */
+  private @Nullable String labelResourceNameOf(AccessibilityNodeInfoCompat node) {
+    @Nullable String resourceName = node.getViewIdResourceName();
+    if (resourceName != null) {
+      return resourceName;
+    }
+    @Nullable CharSequence packageName = node.getPackageName();
+    @Nullable String key = packageName == null ? null : pathKeyOf(node);
+    return key == null ? null : NodePathKey.resourceName(packageName, key);
   }
 
   /**
@@ -590,11 +644,16 @@ public class CustomLabelManager extends SandFlyLabelManager {
           @Override
           public void onLabelsFetched(List<Label> results) {
             labelCache.clear();
+            pathLabelPackages.clear();
             String currentLocale = LocaleUtils.getDefaultLocale();
             for (Label newLabel : results) {
               String locale = newLabel.getLocale();
               if (locale != null && locale.startsWith(currentLocale)) {
                 labelCache.add(newLabel);
+                if (NodePathKey.isPathKey(newLabel.getViewName())
+                    && newLabel.getPackageName() != null) {
+                  pathLabelPackages.add(newLabel.getPackageName());
+                }
               }
             }
           }

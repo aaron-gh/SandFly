@@ -68,6 +68,7 @@ import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 import io.github.aaron_gh.sandfly.screenreader.selector.AiActions
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport
@@ -419,6 +420,13 @@ object SettingsIndex {
     )
     // During setup.
     hideIf(!SettingsUtils.allowLinksOutOfSettings(context), R.string.pref_manage_labels_key)
+    hideIf(
+      !SandFlyPreferenceFragment.isAccessibilitySettingsAvailable(
+        context,
+        TrainingUtils.getAccessibilitySettingsAndHighLightSandFlyIntent(),
+      ),
+      SandFlyPreferenceFragment.KEY_ANDROID_ACCESSIBILITY_SETTINGS,
+    )
 
     // NotificationXmlFragment: shown until access is granted.
     hideIf(NotificationList.isAccessGranted(context), NotificationXmlFragment.KEY_ACCESS)

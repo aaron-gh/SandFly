@@ -323,7 +323,9 @@ SandFly says "No item has focus" when there is no item to inspect.
 
 ### Custom labels {#scripts-labels}
 
-A custom label replaces the name of an item, such as an unlabeled button in an app. SandFly reads the label each time it reads the item. You can label items that have a resource ID in the app.
+A custom label replaces the name of an item, such as an unlabeled button in an app. SandFly reads the label each time it reads the item. You can label items that have a resource ID in the app, and unlabeled controls without one.
+
+A label for a control without a resource ID is kept by the position of the control: the path from the nearest item above it that has a resource ID, or from the top of the window, with the type of each item on the way and its place among items of the same type. The **Add label** dialog shows this position. SandFly reads such a label only while the control has no text of its own. The label is no longer read when the app changes the items between the control and that item, and is read for another control when the app adds or removes items of the same type before the control, or shows another control at the same position. Controls in web pages can't be labeled this way.
 
 #### Add or edit a label {#scripts-labels-add}
 

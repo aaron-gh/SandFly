@@ -31,6 +31,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -294,7 +295,8 @@ class AppGestureFragment : NotificationCodeFragment(R.string.title_pref_app_gest
       ) {
         return false
       }
-      context.startActivity(
+      SettingsScreenLauncher.start(
+        context,
         Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(BasePreferencesActivity.FRAGMENT_NAME, AppGestureFragment::class.java.name)

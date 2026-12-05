@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.ActionRow
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity.FRAGMENT_NAME
 
@@ -99,7 +100,8 @@ class PlaceMarkersFragment : NotificationCodeFragment(R.string.title_place_marke
     /** Opens the list of markers from the service, with the screen with [current] first. */
     @JvmStatic
     fun open(context: Context, current: ScreenKey?) {
-      context.startActivity(
+      SettingsScreenLauncher.start(
+        context,
         Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(FRAGMENT_NAME, PlaceMarkersFragment::class.java.name)

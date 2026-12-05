@@ -1194,6 +1194,8 @@
     <string name="title_pref_manage_keyboard_shortcuts">Keyboard shortcuts</string>
     <!-- Label for the button to export custom labels data as a file. [CHAR LIMIT=40] -->
     <string name="title_pref_export_custom_labels">Export custom labels</string>
+    <!-- Item on the main SandFly settings screen that opens the Accessibility screen of the Android settings. [CHAR LIMIT=60] -->
+    <string name="title_pref_android_accessibility_settings">Android accessibility settings</string>
     <!-- The preference title of Help & feedback [CHAR_LIMIT=NONE]-->
     <string name="title_pref_help_and_feedback">Help &#38; feedback</string>
     <!-- Help & feedback item that opens the list of SandFly releases and their changes in the browser. [CHAR LIMIT=40] -->
@@ -5313,6 +5315,8 @@
     <string name="label_dialog_confirm_label_remove">Label removed</string>
     <!-- Text that appears in the alert shown when a user adds or edits a custom label for an unlabeled view. -->
     <string name="label_dialog_text">Enter the text to be used as a label for this element\nInternal view name: <xliff:g id="view_resource_name">%1$s</xliff:g></string>
+    <!-- Text in the alert shown when a user adds or edits a custom label for an unlabeled view that has no view name. The label is kept by the position of the view, shown as classes and indexes such as "android:id/content/FrameLayout[0]/ImageView[1]". -->
+    <string name="label_dialog_text_position">Enter the text to be used as a label for this element\nNo internal view name. Position: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
     <!-- Hint text that appears in the edit box within the alert shown when a user adds or edits a custom label for an unlabeled view. [CHAR_LIMIT=80] -->
     <string name="label_dialog_edit_hint">Label text</string>
     <!-- Text that appears in the label management menu item, that allow user to import custom labels to TalkBack -->

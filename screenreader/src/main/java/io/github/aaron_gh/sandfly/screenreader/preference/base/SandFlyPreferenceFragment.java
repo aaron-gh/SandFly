@@ -49,6 +49,7 @@ import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAiFeatures;
 import io.github.aaron_gh.sandfly.screenreader.training.OnboardingInitiator;
 import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
+import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.TvTutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.tv.VendorConfigReader;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference;
@@ -63,6 +64,10 @@ import java.util.Optional;
 
 /** Fragment that holds the preference of Talkback settings. */
 public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
+  /** The item that opens the Accessibility screen of the Android settings. */
+  public static final String KEY_ANDROID_ACCESSIBILITY_SETTINGS =
+      "pref_android_accessibility_settings";
+
   private Context context;
   private SharedPreferences prefs;
   private SettingsMetricStore settingsMetricStore;
@@ -129,6 +134,8 @@ public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
       hidePreference(R.string.pref_manage_labels_key);
     }
 
+    setUpAccessibilitySettings();
+
     if (!ImageCaptioner.supportsImageCaption(context)) {
       hidePreference(R.string.pref_auto_image_captioning_key);
     }
@@ -142,6 +149,26 @@ public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
     }
     addSandflyAi();
     SettingsSearch.addSearchItem(getPreferenceScreen(), () -> SettingsSearch.searchSettings(this));
+  }
+
+  /** Opens the Accessibility screen of the Android settings, where the device has one. */
+  private void setUpAccessibilitySettings() {
+    Preference preference = findPreference(KEY_ANDROID_ACCESSIBILITY_SETTINGS);
+    if (preference == null) {
+      return;
+    }
+    Intent intent = TrainingUtils.getAccessibilitySettingsAndHighLightSandFlyIntent();
+    if (!isAccessibilitySettingsAvailable(context, intent)) {
+      preference.setVisible(false);
+      return;
+    }
+    preference.setIntent(intent);
+  }
+
+  /** Whether {@link #KEY_ANDROID_ACCESSIBILITY_SETTINGS} is shown: not during setup. */
+  public static boolean isAccessibilitySettingsAvailable(Context context, Intent intent) {
+    return SettingsUtils.allowLinksOutOfSettings(context)
+        && PreferenceSettingsUtils.canHandleIntent(context, intent);
   }
 
   /** Adds SandFly AI's screen after AI services, in builds that include it. */

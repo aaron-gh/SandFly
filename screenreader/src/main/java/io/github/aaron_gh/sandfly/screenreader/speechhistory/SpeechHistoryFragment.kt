@@ -25,6 +25,7 @@ import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import io.github.aaron_gh.sandfly.utils.output.SpeechHistory
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity.FRAGMENT_ARGS
@@ -107,7 +108,8 @@ class SpeechHistoryFragment : NotificationCodeFragment(R.string.title_speech_his
     fun open(context: Context): Boolean {
       val token = UUID.randomUUID().toString()
       openToken = token
-      context.startActivity(
+      SettingsScreenLauncher.start(
+        context,
         Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(FRAGMENT_NAME, SpeechHistoryFragment::class.java.name)

@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -149,7 +150,8 @@ class GestureListFragment : NotificationCodeFragment(R.string.title_pref_categor
       ) {
         return false
       }
-      context.startActivity(
+      SettingsScreenLauncher.start(
+        context,
         Intent(context, SandFlyPreferencesActivity::class.java)
           .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
           .putExtra(BasePreferencesActivity.FRAGMENT_NAME, GestureListFragment::class.java.name)

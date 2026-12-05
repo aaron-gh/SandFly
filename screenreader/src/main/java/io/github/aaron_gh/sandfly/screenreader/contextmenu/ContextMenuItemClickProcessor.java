@@ -37,6 +37,7 @@ import android.view.MenuItem;
 import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
@@ -140,7 +141,7 @@ public class ContextMenuItemClickProcessor {
     } else if (itemId == R.id.verbosity) {
       Intent intent = createSettingsIntent();
       intent.putExtra(FRAGMENT_NAME, VerbosityPrefFragment.class.getName());
-      service.startActivity(intent);
+      SettingsScreenLauncher.start(service, intent);
     } else if (itemId == R.id.audio_ducking) {
       switchValueAndEcho(
           R.string.audio_focus_state,
@@ -158,15 +159,15 @@ public class ContextMenuItemClickProcessor {
           R.bool.pref_vibration_default);
     } else if (itemId == R.id.sandfly_settings) {
       final Intent settingsIntent = createSettingsIntent();
-      service.startActivity(settingsIntent);
+      SettingsScreenLauncher.start(service, settingsIntent);
     } else if (itemId == R.id.send_feedback) {
       Intent intent = createSettingsIntent();
       intent.putExtra(FRAGMENT_NAME, ReportsFragment.class.getName());
-      service.startActivity(intent);
+      SettingsScreenLauncher.start(service, intent);
     } else if (itemId == R.id.tts_settings) {
       Intent intent = createSettingsIntent();
       intent.putExtra(FRAGMENT_NAME, TextToSpeechSettingsFragment.class.getName());
-      service.startActivity(intent);
+      SettingsScreenLauncher.start(service, intent);
     } else if (itemId == R.id.enable_dimming) {
       pipeline.returnFeedback(eventId, Feedback.dimScreen(DIM));
     } else if (itemId == R.id.disable_dimming) {

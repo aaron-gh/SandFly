@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.labeling;
 
 import android.content.Context;
+import android.os.Looper;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -28,6 +29,8 @@ import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.labeling.Label;
 import io.github.aaron_gh.sandfly.utils.labeling.LabelManager;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -36,17 +39,121 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * <p>The former requires to keep track of the most recent accessibility focus event.
  */
 public abstract class SandFlyLabelManager implements LabelManager, AccessibilityEventListener {
+  /** Path keys kept for the nodes asked for most recently, as {@link NodePathKey#of}. */
+  private static final int PATH_KEY_CACHE_SIZE = 32;
+
+  /** Stands for a node without a path key in {@link #pathKeys}. */
+  private static final String NO_KEY = "";
+
+  /**
+   * Events after which nodes can be at other positions, so path keys are computed again: a new
+   * window or screen, a scroll, which reuses views for other rows, and changes of a subtree.
+   */
+  private static final int POSITION_CHANGE_EVENTS =
+      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+          | AccessibilityEvent.TYPE_WINDOWS_CHANGED
+          | AccessibilityEvent.TYPE_VIEW_SCROLLED
+          | AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED;
+
   private boolean hasFocusedEventText = false;
+
+  /** The path keys of nodes, used and changed on the main thread only. */
+  private final Map<AccessibilityNodeInfoCompat, String> pathKeys =
+      new LinkedHashMap<AccessibilityNodeInfoCompat, String>(
+          PATH_KEY_CACHE_SIZE, 0.75f, /* accessOrder= */ true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<AccessibilityNodeInfoCompat, String> eldest) {
+          return size() > PATH_KEY_CACHE_SIZE;
+        }
+      };
 
   @Override
   public int getEventTypes() {
-    return AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED;
+    return AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED | POSITION_CHANGE_EVENTS;
   }
 
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event, EventId eventId) {
-    hasFocusedEventText =
-        !TextUtils.isEmpty(AccessibilityEventUtils.getEventTextOrDescription(event));
+    if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
+      hasFocusedEventText =
+          !TextUtils.isEmpty(AccessibilityEventUtils.getEventTextOrDescription(event));
+      return;
+    }
+    if (pathKeys.isEmpty()) {
+      return;
+    }
+    if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+      int types = event.getContentChangeTypes();
+      // Changes of text, descriptions and states leave nodes where they are.
+      if (types != AccessibilityEvent.CONTENT_CHANGE_TYPE_UNDEFINED
+          && (types & AccessibilityEvent.CONTENT_CHANGE_TYPE_SUBTREE) == 0) {
+        return;
+      }
+    }
+    pathKeys.clear();
+  }
+
+  /**
+   * Returns the custom label of {@code node}: by its view ID, or for a node without one, by its
+   * path key ({@link NodePathKey}). The path is computed only for apps with labels kept by path,
+   * and kept until nodes may have moved.
+   */
+  @Override
+  public @Nullable Label getLabelForNode(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      return null;
+    }
+    @Nullable String resourceName = node.getViewIdResourceName();
+    if (resourceName != null) {
+      return getLabelForViewIdFromCache(resourceName);
+    }
+    @Nullable CharSequence packageName = node.getPackageName();
+    if (packageName == null || !hasPathLabels(packageName.toString())) {
+      return null;
+    }
+    @Nullable String key = pathKeyOf(node);
+    return key == null
+        ? null
+        : getLabelForViewIdFromCache(NodePathKey.resourceName(packageName, key));
+  }
+
+  /** Returns the path key of {@code node}, from the cache when it was computed before. */
+  protected @Nullable String pathKeyOf(AccessibilityNodeInfoCompat node) {
+    if (Looper.myLooper() != Looper.getMainLooper()) {
+      return null;
+    }
+    @Nullable String cached = pathKeys.get(node);
+    if (cached != null) {
+      return cached.isEmpty() ? null : cached;
+    }
+    @Nullable String key = NodePathKey.of(node);
+    pathKeys.put(node, key == null ? NO_KEY : key);
+    return key;
+  }
+
+  /** Whether labels kept by path ({@link NodePathKey}) exist for {@code packageName}. */
+  protected boolean hasPathLabels(String packageName) {
+    return false;
+  }
+
+  /**
+   * Returns the resource name under which a label for {@code node} is kept: its view ID, or for a
+   * node without one, the package and path key ({@link NodePathKey}). Null when neither is known.
+   */
+  public static @Nullable String labelResourceName(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null) {
+      return null;
+    }
+    @Nullable String resourceName = node.getViewIdResourceName();
+    if (resourceName != null) {
+      return resourceName;
+    }
+    @Nullable CharSequence packageName = node.getPackageName();
+    if (packageName == null) {
+      return null;
+    }
+    @Nullable String key = NodePathKey.of(node);
+    return key == null ? null : NodePathKey.resourceName(packageName, key);
   }
 
   /**
@@ -74,7 +181,7 @@ public abstract class SandFlyLabelManager implements LabelManager, Accessibility
     return node.isEnabled()
         && (AccessibilityNodeInfoUtils.isClickable(node)
             || AccessibilityNodeInfoUtils.isLongClickable(node)
-            || (AccessibilityNodeInfoUtils.isFocusable(node) && canAddLabel(node)))
+            || (AccessibilityNodeInfoUtils.isFocusable(node) && canAddLabelByViewId(node)))
         && (node.getChildCount() == 0
             || AccessibilityNodeInfoUtils.isClickableWithOnlyDecorativeChild(node))
         && TextUtils.isEmpty(AccessibilityNodeInfoUtils.getNodeText(node));
@@ -141,7 +248,7 @@ public abstract class SandFlyLabelManager implements LabelManager, Accessibility
       AccessibilityNodeInfoCompat node, SandFlyLabelManager labelManager) {
     @Nullable Label label =
         (labelManager != null && labelManager.isInitialized())
-            ? labelManager.getLabelForViewIdFromCache(node.getViewIdResourceName())
+            ? labelManager.getLabelForNode(node)
             : null;
     if (label != null
         && !TextUtils.isEmpty(label.getText())
@@ -193,4 +300,12 @@ public abstract class SandFlyLabelManager implements LabelManager, Accessibility
 
   /** Returns whether the manager can store a label for the given node. */
   public abstract boolean canAddLabel(@Nullable AccessibilityNodeInfoCompat node);
+
+  /**
+   * Returns whether the manager can store a label for the node by its view ID. Focusable items
+   * that aren't controls need a label only then.
+   */
+  protected boolean canAddLabelByViewId(@Nullable AccessibilityNodeInfoCompat node) {
+    return canAddLabel(node);
+  }
 }

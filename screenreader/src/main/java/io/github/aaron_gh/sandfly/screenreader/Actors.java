@@ -40,6 +40,7 @@ import android.widget.Toast;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustValue;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.BrailleDisplay;
@@ -473,6 +474,7 @@ class Actors {
     @Nullable TriggerIntent triggerIntent = part.triggerIntent();
     if (triggerIntent != null) {
       Intent intent = null;
+      boolean settingsScreen = false;
       switch (triggerIntent.action()) {
         case TRIGGER_TUTORIAL -> intent = TutorialInitiator.createTutorialIntent(context);
         case TRIGGER_PRACTICE_GESTURE ->
@@ -493,10 +495,13 @@ class Actors {
           intent = new Intent(context, SandFlyPreferencesActivity.class);
           intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
           intent.putExtra(FRAGMENT_NAME, AutomaticDescriptionsFragment.class.getName());
+          settingsScreen = true;
         }
       }
       try {
-        if (intent != null) {
+        if (intent != null && settingsScreen) {
+          SettingsScreenLauncher.start(context, intent);
+        } else if (intent != null) {
           context.startActivity(intent);
         }
       } catch (ActivityNotFoundException exception) {
