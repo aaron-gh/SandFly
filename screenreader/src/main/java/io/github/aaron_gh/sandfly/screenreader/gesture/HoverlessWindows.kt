@@ -22,6 +22,7 @@ import android.text.TextUtils
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
+import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
@@ -116,6 +117,18 @@ object HoverlessWindows {
       KeyboardExploration.nodeUnder(root, startX, startY)?.takeIf { it != touched }
         ?: KeyboardExploration.nodeUnder(touched, startX, startY)
     if (item == null || item == touched) {
+      return null
+    }
+    // Gemini's chat has a status item, "Response completed", that an empty touch found this way. An
+    // item with no action that is a live region or as large as the window is not under the finger
+    // in particular.
+    val actionable = item.isClickable || item.isLongClickable || item.isFocusable
+    if (
+      !actionable &&
+        (item.liveRegion != ViewCompat.ACCESSIBILITY_LIVE_REGION_NONE ||
+          coversMostOf(Rect().also(item::getBoundsInScreen), windowBounds))
+    ) {
+      LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is a status or backdrop", x, y)
       return null
     }
     LogUtils.d(TAG, "Hover entered an empty container; the item at %d, %d is focused", x, y)

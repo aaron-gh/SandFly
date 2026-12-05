@@ -102,6 +102,31 @@ class HoverlessWindowsTest {
   }
 
   @Test
+  fun aStatusItemUnderAnEmptyTouchIsNotFocused() {
+    // Gemini: a touch on an empty part of the chat found its "Response completed" status.
+    val status =
+      node(Rect(0, 1500, 1080, 1600)).apply {
+        text = "Response completed"
+        liveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+      }
+    val container = node(SCREEN).apply { isFocusable = true }
+    shadowOf(container).addChild(status)
+    shadowOf(root).addChild(container)
+    HoverlessWindows.onTouchExplorationRequested(500f, 1550f)
+    assertNull(itemFor(container))
+  }
+
+  @Test
+  fun aBackdropAsLargeAsTheWindowIsNotFocused() {
+    val backdrop = node(Rect(0, 100, 1080, 2300)).apply { text = "Chat" }
+    val container = node(SCREEN).apply { isFocusable = true }
+    shadowOf(container).addChild(backdrop)
+    shadowOf(root).addChild(container)
+    HoverlessWindows.onTouchExplorationRequested(500f, 1700f)
+    assertNull(itemFor(container))
+  }
+
+  @Test
   fun withoutAFingerPositionNothingIsFound() {
     assertNull(itemFor(overlay))
     HoverlessWindows.onTouchExplorationRequested(500f, 1200f)
