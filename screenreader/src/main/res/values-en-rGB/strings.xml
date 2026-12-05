@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Text changed. Not replaced.</string>
   <string name="translation_field_too_long">Text too long to translate. Select up to <xliff:g id="count" example="5,000">%1$s</xliff:g> characters.</string>
   <string name="title_pref_dictation_languages">Dictation languages</string>
+    <string name="title_list_reading">Read new items in lists</string>
+    <string name="list_reading_action_on">Read new items in this list</string>
+    <string name="list_reading_action_off">Stop reading new items in this list</string>
+    <string name="list_reading_turned_on">Reading new items in this list</string>
+    <string name="list_reading_turned_off">Stopped reading new items in this list</string>
+    <string name="list_reading_empty">No lists</string>
+    <string name="list_reading_remove">Remove</string>
+    <string name="list_reading_remove_all">Remove all lists</string>
+    <string name="list_reading_removed">List removed</string>
+    <string name="label_dialog_text_position">Enter the text to be used as a label for this element\nNo internal view name. Position: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android accessibility settings</string>
+    <string name="title_pref_handwriting_gestures">Handwriting keyboard gestures</string>
+    <string name="handwriting_action_none">No action</string>
+    <string name="handwriting_action_space">Type a space</string>
+    <string name="handwriting_action_delete">Delete the character before the cursor</string>
+    <string name="handwriting_action_new_line">New line or field action</string>
+    <string name="handwriting_action_next_reading">Next reading of the last writing</string>
+    <string name="handwriting_action_read_before_cursor">Read the text before the cursor</string>
+    <string name="handwriting_action_read_all">Read all text</string>
+    <string name="handwriting_action_next_character">Move to the next character</string>
+    <string name="handwriting_action_previous_character">Move to the previous character</string>
+    <string name="handwriting_action_next_word">Move to the next word</string>
+    <string name="handwriting_action_previous_word">Move to the previous word</string>
+    <string name="handwriting_action_next_sentence">Move to the next sentence</string>
+    <string name="handwriting_action_previous_sentence">Move to the previous sentence</string>
+    <string name="handwriting_action_next_paragraph">Move to the next paragraph</string>
+    <string name="handwriting_action_previous_paragraph">Move to the previous paragraph</string>
+    <string name="handwriting_action_start_of_text">Move to the start of the text</string>
+    <string name="handwriting_action_end_of_text">Move to the end of the text</string>
+    <string name="handwriting_action_selection_mode">Turn selection mode on or off</string>
+    <string name="handwriting_action_select_all">Select all</string>
+    <string name="handwriting_action_cut">Cut</string>
+    <string name="handwriting_action_copy">Copy</string>
+    <string name="handwriting_action_paste">Paste</string>
+    <string name="handwriting_action_delete_all">Select all and delete</string>
+    <string name="handwriting_action_tutorial">Open the tutorial</string>
+    <string name="handwriting_action_hide">Hide the keyboard</string>
+    <string name="handwriting_action_next_keyboard">Next keyboard</string>
+    <string name="handwriting_action_previous_keyboard">Previous keyboard</string>
+    <string name="command_perform_gesture_timeout">No gesture in <xliff:g id="seconds" example="10">%1$d</xliff:g> seconds</string>
+    <string name="script_builder_recording_started">Recording. Press the item, then each item after it, such as menu entries, then open the Recording an action notification.</string>
+    <string name="script_builder_recording_unnamed">Presses on items without an ID or a label were not recorded.</string>
+    <string name="hide_screen_turned_off_after_stop">Hide screen is off. SandFly was turned off right after the screen was hidden.</string>
+    <string name="title_pref_window_names_on_app_change">Window names only when the app changes</string>
+    <string name="directory_rights_message">Only upload content that you have the right to distribute: content that you made, or that you have permission to share. This applies to everything in the upload, such as code and sounds.</string>
+    <string name="directory_rights_agree">Agree and upload</string>
+    <string name="directory_version_removed">Version <xliff:g id="version" example="1.2">%1$s</xliff:g> removed by SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille input</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille key presses</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille keys</string>
+    <string name="braille_input_on">Braille input on</string>
+    <string name="braille_input_off">Braille input off</string>
+    <string name="braille_input_no_dots">No dots</string>
+    <string name="shortcut_toggle_braille_input">Turn braille input on or off</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB contractions</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Abbreviations</string>
+    <string name="abbreviation_add">Add an abbreviation</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Abbreviation</string>
+    <string name="abbreviation_text">Text</string>
+    <string name="abbreviation_enter_abbreviation">Enter 1 to 32 letters</string>
+    <string name="abbreviation_enter_text">Enter 1 to 500 characters on one line</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, expansion undone</string>
+    <string name="title_pref_category_spelling">Spelling</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Spell checker</string>
+    <string name="value_spell_checker_android">Android spell checker</string>
+    <string name="value_spell_checker_dictionary">Downloaded dictionary</string>
+    <string name="value_spell_checker_off">Off</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Spell checker language</string>
+    <string name="value_spell_language_word_list">Word list language</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Download dictionary</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Downloading dictionary</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Delete dictionary</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Dictionary downloaded</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Dictionary download failed</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Dictionary deleted</string>
+    <string name="directory_reviews">Reviews</string>
+    <string name="directory_reviews_of">Reviews of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Review</string>
+    <string name="directory_review_of">Review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">No reviews</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">edited <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Removed by SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Reason: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Your review</string>
+    <string name="directory_review_write">Write a review</string>
+    <string name="directory_review_write_title">Review <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Edit review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Rating</string>
+    <string name="directory_review_text">Review text</string>
+    <string name="directory_review_report_title">Report review by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Report response by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Delete your review and its earlier versions?</string>
+    <string name="directory_response_delete_message">Delete your response and its earlier versions?</string>
+    <string name="directory_response_from">Response from <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Response</string>
+    <string name="directory_response_by">Response from <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Respond</string>
+    <string name="directory_review_revisions">Review revisions</string>
+    <string name="directory_response_revisions">Response revisions</string>
+    <string name="directory_review_edited_by_sandfly">edited by SandFly</string>
+    <string name="directory_review_edit">Edit review</string>
+    <string name="directory_review_delete">Delete review</string>
+    <string name="directory_response_edit">Edit response</string>
+    <string name="directory_response_delete">Delete response</string>
+    <string name="directory_response_title">Response to <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Review notifications</string>
+    <string name="directory_no_notifications">No notifications</string>
+    <string name="directory_notification_unread">Unread</string>
+    <string name="directory_notification_review_new">New review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> edited</string>
+    <string name="directory_notification_review_deleted">SandFly deleted your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly restored your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly edited your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly deleted an earlier version of your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Response to your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Response to your review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> edited</string>
+    <string name="directory_notification_response_deleted">SandFly deleted your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly restored your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly edited your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly deleted an earlier version of your response to a review of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Your own uploads can\'t be reviewed.</string>
+    <string name="directory_review_error_owner">Only the uploader can respond.</string>
+    <string name="directory_review_error_removed">SandFly removed this. It can\'t be changed.</string>
+    <string name="directory_review_error_text">At most 2000 characters.</string>
+    <string name="directory_review_error_revisions">Edited too many times.</string>
+    <string name="directory_review_error_not_found">Not found. It may have been deleted.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> star</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> stars</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Rated <xliff:g id="rating" example="4.5">%1$s</xliff:g> of 5, <xliff:g id="count" example="1">%2$d</xliff:g> review</item>
+        <item quantity="other">Rated <xliff:g id="rating" example="4.5">%1$s</xliff:g> of 5, <xliff:g id="count" example="12">%2$d</xliff:g> reviews</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> new review notification</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> new review notifications</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (Russian)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, needs a downloaded model</string>
+    <string name="title_pref_gigaam_models">GigaAM models (Russian)</string>
+    <string name="title_pref_one_finger_tap_time">Longest one-finger tap</string>
+    <string name="title_pref_volume_keys_during_calls">Volume key commands during calls</string>
+    <string name="shortcut_toggle_keep_screen_on">Keep screen on or allow screen timeout</string>
+    <string name="keep_screen_on_now_on">Screen kept on</string>
+    <string name="keep_screen_on_now_off">Screen timeout allowed</string>
+    <string name="title_pref_ai_descriptions_service">AI service for descriptions</string>
+    <string name="title_pref_ai_translation_service">AI service for translation</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model in <xliff:g id="service" example="Claude">%1$s</xliff:g> settings</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android cancelled the touch before it lifted, as it does for a touch it takes for a palm.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">The finger stays down too long on a tap. A longer <xliff:g id="setting">%1$s</xliff:g> allows longer taps.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android cancels touches with a large or uneven contact area. Touch with a smaller area of contact.</string>
+    <string name="item_detail_description">Description</string>
+    <string name="shortcut_toggle_explore_by_touch">Turn explore by touch on or off</string>
+    <string name="explore_by_touch_now_on">Explore by touch on</string>
+    <string name="explore_by_touch_now_off">Explore by touch off. To turn it on, run this command with a key, or turn SandFly off and on.</string>
+    <string name="live_recognition_torch">Torch</string>
+    <string name="shortcut_list_gestures">List gestures</string>
+    <string name="shortcut_list_app_gestures">List gestures in this app</string>
+    <string name="list_gestures_profile_title">Gestures: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">No gestures</string>
+    <string name="list_app_gestures_none">No gestures in this app</string>
+    <string name="directory_kind_macro">Macro</string>
+    <string name="directory_kind_gesture_profile">Gesture profile</string>
+    <string name="directory_kind_keymap">Keymap</string>
+    <string name="directory_kind_app">Gestures and keyboard shortcuts in an app</string>
+    <string name="directory_upload_title">Upload <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Description</string>
+    <string name="directory_uploaded_item">Uploaded <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, version <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">The same as the version in the directory.</string>
+    <string name="directory_replaces">Replaces on this phone: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Replace</string>
+    <string name="directory_updates_category">Updates</string>
+    <string name="directory_version">Version <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Version <xliff:g id="version" example="2">%1$s</xliff:g>, installed</string>
+    <string name="directory_update_available">Version <xliff:g id="version" example="3">%1$s</xliff:g> available, version <xliff:g id="installed" example="2">%2$s</xliff:g> installed</string>
+    <string name="account_error_banned">This SandFly account is banned.</string>
+    <string name="account_title">SandFly account</string>
+    <string name="account_not_signed_in">Not signed in</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Sign in to a SandFly account</string>
+    <string name="account_sign_in_message">A code is sent to this address each time you sign in. The address is not shown to others.</string>
+    <string name="account_email">Email address</string>
+    <string name="account_code">Code</string>
+    <string name="account_code_message">Enter the code sent to <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Name shown on uploads</string>
+    <string name="account_name_message">2 to 40 characters.</string>
+    <string name="account_sign_out">Sign out</string>
+    <string name="account_failed">Failed: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Too many requests. Try again later.</string>
+    <string name="account_error_email">Not a valid email address.</string>
+    <string name="account_error_code">Wrong or expired code.</string>
+    <string name="account_error_name">The name must be 2 to 40 characters.</string>
+    <string name="account_error_unavailable">Sign-in emails can\'t be sent now. Try again later.</string>
+    <string name="account_error_token">Signed out. Sign in again.</string>
+    <string name="sandfly_directory">SandFly directory</string>
+    <string name="script_from_directory">From the SandFly directory.</string>
+    <string name="directory_upload">Upload to the SandFly directory</string>
+    <string name="directory_uploading">Uploading</string>
+    <string name="directory_uploaded">Uploaded <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Installed copies update to this version automatically only after SandFly signs it.</string>
+    <string name="directory_theme_needs_version">Uploads to the SandFly directory need a version.</string>
+    <string name="sound_theme_version">Version</string>
+    <string name="sound_theme_set_version">Set version</string>
+    <string name="sound_theme_version_value">Version <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">This account can\'t upload to the SandFly directory.</string>
+    <string name="directory_error_taken">Another account uploaded a script with this ID or a theme with this name.</string>
+    <string name="directory_error_removed">SandFly removed this item from the directory.</string>
+    <string name="directory_error_version">The version must be higher than <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">The same as <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> in the directory.</string>
+    <string name="directory_error_large">The file is too large.</string>
+    <string name="directory_error_invalid">Can\'t be uploaded: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Search</string>
+    <string name="directory_empty">Nothing uploaded yet</string>
+    <string name="directory_none_found">Nothing found</string>
+    <string name="directory_more">Show more</string>
+    <string name="directory_uploads_category">Uploads</string>
+    <string name="directory_your_uploads">Your uploads</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Uploaded by <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Install</string>
+    <string name="directory_report">Report</string>
+    <string name="directory_report_title">Report <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Sent to SandFly\'s developer.</string>
+    <string name="directory_report_reason">Reason</string>
+    <string name="directory_reported">Report sent</string>
+    <string name="directory_no_uploads">No uploads</string>
+    <string name="directory_kind_script">Script</string>
+    <string name="directory_kind_theme">Sound theme</string>
+    <string name="directory_removed_by_sandfly">Removed by SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> download</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> downloads</item>
+    </plurals>
+    <string name="directory_delete_title">Delete <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">It is removed from the SandFly directory. Installed copies stay.</string>
+    <string name="directory_delete">Delete</string>
+    <string name="sound_themes_updates_category">Updates</string>
+    <string name="sound_themes_auto_update">Update sound themes automatically</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> sound theme updated: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> sound themes updated: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">All sound themes are up to date</string>
+    <string name="title_pref_resume_volume_key">Volume key press to resume</string>
+    <string name="value_resume_volume_key_none">None</string>
+    <string name="message_resume_keyguard_key">To resume, tap the SandFly is paused notification, press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, or lock and wake the phone so the lock screen shows.</string>
+    <string name="message_resume_screen_on_key">To resume, tap the SandFly is paused notification, press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, or turn the screen off and on again.</string>
+    <string name="message_resume_manual_key">To resume, tap the SandFly is paused notification or press <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">To resume, tap the SandFly is paused notification, or lock and wake the phone so the lock screen shows.</string>
+    <string name="message_resume_screen_on_no_key">To resume, tap the SandFly is paused notification, or turn the screen off and on again.</string>
+    <string name="message_resume_manual_no_key">To resume, tap the SandFly is paused notification.</string>
+    <string name="resume_press_volume_down_triple">volume down 3 times quickly</string>
+    <string name="resume_press_volume_down_double">volume down 2 times quickly</string>
+    <string name="resume_press_volume_down_long">and hold volume down</string>
+    <string name="resume_press_volume_up_triple">volume up 3 times quickly</string>
+    <string name="resume_press_volume_up_double">volume up 2 times quickly</string>
+    <string name="resume_press_volume_up_long">and hold volume up</string>
+    <string name="picture_description_take">Take picture</string>
+    <string name="title_pref_picture_framing_guidance">Framing guidance</string>
+    <string name="title_pref_picture_framing_torch">Turn on the torch when dark</string>
+    <string name="picture_framing_point">Point the camera at the text</string>
+    <string name="picture_framing_move_left">Move left</string>
+    <string name="picture_framing_move_right">Move right</string>
+    <string name="picture_framing_move_up">Move up</string>
+    <string name="picture_framing_move_down">Move down</string>
+    <string name="picture_framing_move_closer">Move closer</string>
+    <string name="picture_framing_move_farther">Move further away</string>
+    <string name="picture_framing_hold_still">Hold still</string>
+    <string name="picture_framing_no_text">No text found</string>
+    <string name="title_pref_caller_voice">Caller voice</string>
+    <string name="title_pref_caller_stream">Caller volume</string>
+    <string name="caller_stream_speech">Same as the speech volume</string>
+    <string name="title_pref_command_feedback_queue">Queue command feedback</string>
+    <string name="title_place_markers">Place markers</string>
+    <string name="summary_selector_place_markers">Move to the next or previous marker on the screen</string>
+    <string name="shortcut_go_to_place_marker">Go to marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Set marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Next marker</string>
+    <string name="shortcut_previous_place_marker">Previous marker</string>
+    <string name="shortcut_set_place_marker">Set marker</string>
+    <string name="shortcut_delete_place_marker">Delete marker</string>
+    <string name="shortcut_delete_screen_place_markers">Delete all markers on this screen</string>
+    <string name="place_marker_set">Marker <xliff:g id="number" example="3">%1$d</xliff:g> set</string>
+    <string name="place_marker_number">Marker <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Marker <xliff:g id="old_number" example="2">%1$d</xliff:g> is now marker <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Marker <xliff:g id="number" example="3">%1$d</xliff:g> moved here from <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Marker <xliff:g id="number" example="3">%1$d</xliff:g> moved here</string>
+    <string name="place_marker_not_found">Marker <xliff:g id="number" example="3">%1$d</xliff:g> not found</string>
+    <string name="place_marker_none_numbered">No marker <xliff:g id="number" example="3">%1$d</xliff:g> on this screen</string>
+    <string name="place_markers_none">No markers on this screen</string>
+    <string name="place_markers_not_found">No markers found on this screen</string>
+    <string name="place_marker_screen_unknown">Screen unknown</string>
+    <string name="place_marker_deleted">Marker <xliff:g id="number" example="3">%1$d</xliff:g> deleted</string>
+    <string name="place_marker_none_here">No marker here</string>
+    <string name="place_markers_locked">Unlock the device to use markers</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> marker deleted</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> markers deleted</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Manage place markers</string>
+    <string name="place_markers_this_screen">This screen</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> marker</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> markers</item>
+    </plurals>
+    <string name="place_markers_page">Page</string>
+    <string name="place_marker_no_text">No text</string>
+    <string name="place_markers_delete_all">Delete all markers</string>
+    <string name="place_markers_delete_all_title">Delete all markers on every screen?</string>
+    <string name="place_markers_delete">Delete</string>
+    <string name="place_markers_empty">No markers</string>
+    <string name="shortcut_return_from_marker">Return from marker</string>
+    <string name="place_marker_no_return_position">No position to return to on this screen</string>
+    <string name="place_marker_return_position_not_found">Position to return to not found</string>
 </resources>

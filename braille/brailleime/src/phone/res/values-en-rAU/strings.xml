@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Update dot positions while typing</string>
     <string name="title_pref_return_to_previous_keyboard">Return to the previous keyboard</string>
     <string name="title_pref_keep_open_after_sending">Keep the keyboard open after sending</string>
+    <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
+    <string name="one_handed_gestures_title">One-handed gestures</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientation lock in screen-away mode</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientation lock in tabletop mode</string>
+    <string name="orientation_lock_unlocked">Unlocked</string>
+    <string name="orientation_lock_rotation">Screen rotation %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Announce autocomplete suggestions</string>
+    <string name="no_field_suggestions_announcement">No autocomplete suggestions</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d autocomplete suggestion</item>
+        <item quantity="other">%d autocomplete suggestions</item>
+    </plurals>
 </resources>

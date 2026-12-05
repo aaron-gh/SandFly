@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">עדכון מיקומי הנקודות בזמן ההקלדה</string>
     <string name="title_pref_return_to_previous_keyboard">חזרה למקלדת הקודמת</string>
     <string name="title_pref_keep_open_after_sending">השארת המקלדת פתוחה אחרי השליחה</string>
+    <string name="title_pref_one_dot_at_a_time">בניית תאים נקודה אחר נקודה</string>
+    <string name="one_handed_gestures_title">תנועות ביד אחת</string>
+    <string name="title_pref_orientation_lock_screen_away">נעילת כיוון במצב מסך הפוך</string>
+    <string name="title_pref_orientation_lock_tabletop">נעילת כיוון במצב שולחני</string>
+    <string name="orientation_lock_unlocked">לא נעול</string>
+    <string name="orientation_lock_rotation">סיבוב מסך %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">הכרזה על הצעות להשלמה אוטומטית</string>
+    <string name="no_field_suggestions_announcement">אין הצעות להשלמה אוטומטית</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">הצעה אחת להשלמה אוטומטית (%d)</item>
+        <item quantity="two">%d הצעות להשלמה אוטומטית</item>
+        <item quantity="other">%d הצעות להשלמה אוטומטית</item>
+    </plurals>
 </resources>

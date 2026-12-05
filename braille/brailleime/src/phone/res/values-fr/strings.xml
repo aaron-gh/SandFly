@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Modifier la position des points pendant la saisie</string>
     <string name="title_pref_return_to_previous_keyboard">Revenir au clavier précédent</string>
     <string name="title_pref_keep_open_after_sending">Garder le clavier ouvert après l\'envoi</string>
+    <string name="title_pref_one_dot_at_a_time">Former les cellules un point à la fois</string>
+    <string name="one_handed_gestures_title">Gestes à une main</string>
+    <string name="title_pref_orientation_lock_screen_away">Verrouillage de l\'orientation en mode Écran retourné</string>
+    <string name="title_pref_orientation_lock_tabletop">Verrouillage de l\'orientation en mode Écran à plat</string>
+    <string name="orientation_lock_unlocked">Déverrouillé</string>
+    <string name="orientation_lock_rotation">Rotation de l\'écran %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Annoncer les suggestions de saisie automatique</string>
+    <string name="no_field_suggestions_announcement">Aucune suggestion de saisie automatique</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggestion de saisie automatique</item>
+        <item quantity="other">%d suggestions de saisie automatique</item>
+        <item quantity="many">%d suggestions de saisie automatique</item>
+    </plurals>
 </resources>

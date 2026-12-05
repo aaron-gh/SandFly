@@ -167,4 +167,12 @@
     <string name="code_user_facing_name_indonesian">Indoneziečių</string>
     <string name="code_user_facing_name_afrikaans">Afrikanų</string>
     <string name="bk_gesture_dictate">Diktuoti</string>
+    <string name="slate_and_stylus">Lentelės ir grifelio režimas</string>
+    <string name="slate_and_stylus_detail">Laikykite įrenginį stačiai ekranu į save, taškai 4 5 6 kairėje, o 1 2 3 dešinėje (lentelės ir grifelio režimas)</string>
+    <string name="reverse_slate_and_stylus">Atvirkštinis lentelės ir grifelio režimas</string>
+    <string name="reverse_slate_and_stylus_detail">Laikykite įrenginį stačiai ekranu į save, taškai 1 2 3 kairėje, o 4 5 6 dešinėje (atvirkštinis lentelės ir grifelio režimas)</string>
+    <string name="braille_cell_no_dots">Nėra taškų</string>
+    <string name="bk_gesture_previous_field_suggestion">Ankstesnis automatinio užbaigimo pasiūlymas</string>
+    <string name="bk_gesture_next_field_suggestion">Kitas automatinio užbaigimo pasiūlymas</string>
+    <string name="bk_gesture_choose_field_suggestion">Pasirinkti automatinio užbaigimo pasiūlymą</string>
 </resources>

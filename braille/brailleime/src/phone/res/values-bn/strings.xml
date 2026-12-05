@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">টাইপ করার সময় ডটের অবস্থান আপডেট করুন</string>
     <string name="title_pref_return_to_previous_keyboard">আগের কীবোর্ডে ফিরে যান</string>
     <string name="title_pref_keep_open_after_sending">পাঠানোর পরে কীবোর্ড খোলা রাখুন</string>
+    <string name="title_pref_one_dot_at_a_time">একবারে একটি ডট দিয়ে সেল তৈরি করুন</string>
+    <string name="one_handed_gestures_title">এক হাতের জেসচার</string>
+    <string name="title_pref_orientation_lock_screen_away">স্ক্রিন-দূরে মোডে ওরিয়েন্টেশন লক</string>
+    <string name="title_pref_orientation_lock_tabletop">টেবিলটপ মোডে ওরিয়েন্টেশন লক</string>
+    <string name="orientation_lock_unlocked">আনলক করা</string>
+    <string name="orientation_lock_rotation">স্ক্রিন ঘোরানো %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">অটোকমপ্লিট সাজেশন ঘোষণা করুন</string>
+    <string name="no_field_suggestions_announcement">কোনও অটোকমপ্লিট সাজেশন নেই</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%dটি অটোকমপ্লিট সাজেশন</item>
+        <item quantity="other">%dটি অটোকমপ্লিট সাজেশন</item>
+    </plurals>
 </resources>

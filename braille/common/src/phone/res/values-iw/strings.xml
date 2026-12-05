@@ -166,4 +166,12 @@
     <string name="code_user_facing_name_indonesian">אינדונזית</string>
     <string name="code_user_facing_name_afrikaans">אפריקאנס</string>
     <string name="bk_gesture_dictate">הכתבה</string>
+    <string name="slate_and_stylus">מצב לוח ומחורר</string>
+    <string name="slate_and_stylus_detail">החזקת המכשיר זקוף מולך, נקודות 4 5 6 משמאל ו-1 2 3 מימין (מצב לוח ומחורר)</string>
+    <string name="reverse_slate_and_stylus">מצב לוח ומחורר הפוך</string>
+    <string name="reverse_slate_and_stylus_detail">החזקת המכשיר זקוף מולך, נקודות 1 2 3 משמאל ו-4 5 6 מימין (מצב לוח ומחורר הפוך)</string>
+    <string name="braille_cell_no_dots">אין נקודות</string>
+    <string name="bk_gesture_previous_field_suggestion">ההצעה הקודמת להשלמה אוטומטית</string>
+    <string name="bk_gesture_next_field_suggestion">ההצעה הבאה להשלמה אוטומטית</string>
+    <string name="bk_gesture_choose_field_suggestion">בחירת הצעה להשלמה אוטומטית</string>
 </resources>

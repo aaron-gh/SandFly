@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">ອັບເດດຕຳແໜ່ງດັອດໃນຂະນະພິມ</string>
     <string name="title_pref_return_to_previous_keyboard">ກັບໄປຫາແປ້ນພິມກ່ອນໜ້າ</string>
     <string name="title_pref_keep_open_after_sending">ເປີດແປ້ນພິມໄວ້ຫຼັງຈາກສົ່ງ</string>
+    <string name="title_pref_one_dot_at_a_time">ສ້າງເຊວເທື່ອລະຈຸດ</string>
+    <string name="one_handed_gestures_title">ທ່າທາງມືດຽວ</string>
+    <string name="title_pref_orientation_lock_screen_away">ການລັອກທິດທາງໃນໂໝດຫັນໜ້າຈໍອອກ</string>
+    <string name="title_pref_orientation_lock_tabletop">ການລັອກທິດທາງໃນໂໝດວາງເທິງໂຕະ</string>
+    <string name="orientation_lock_unlocked">ບໍ່ໄດ້ລັອກ</string>
+    <string name="orientation_lock_rotation">ການໝຸນໜ້າຈໍ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ປະກາດຄຳແນະນຳການຕື່ມອັດຕະໂນມັດ</string>
+    <string name="no_field_suggestions_announcement">ບໍ່ມີຄຳແນະນຳການຕື່ມອັດຕະໂນມັດ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d ຄຳແນະນຳການຕື່ມອັດຕະໂນມັດ</item>
+    </plurals>
 </resources>

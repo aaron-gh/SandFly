@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonezisht</string>
     <string name="code_user_facing_name_afrikaans">Afrikanisht</string>
     <string name="bk_gesture_dictate">Dikto</string>
+    <string name="slate_and_stylus">Modaliteti pllakë dhe stilus</string>
+    <string name="slate_and_stylus_detail">Mbaje pajisjen drejt përballë teje, pikat 4 5 6 majtas, 1 2 3 djathtas (modaliteti pllakë dhe stilus)</string>
+    <string name="reverse_slate_and_stylus">Pllakë dhe stilus i kundërt</string>
+    <string name="reverse_slate_and_stylus_detail">Mbaje pajisjen drejt përballë teje, pikat 1 2 3 majtas, 4 5 6 djathtas (pllakë dhe stilus i kundërt)</string>
+    <string name="braille_cell_no_dots">Nuk ka pika</string>
+    <string name="bk_gesture_previous_field_suggestion">Sugjerimi i mëparshëm i plotësimit automatik</string>
+    <string name="bk_gesture_next_field_suggestion">Sugjerimi tjetër i plotësimit automatik</string>
+    <string name="bk_gesture_choose_field_suggestion">Zgjidh sugjerimin e plotësimit automatik</string>
 </resources>

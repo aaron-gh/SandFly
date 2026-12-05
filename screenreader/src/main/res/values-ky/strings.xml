@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Текст өзгөрдү. Алмаштырылган жок.</string>
   <string name="translation_field_too_long">Текст которууга өтө узун. Эң көбү <xliff:g id="count" example="5,000">%1$s</xliff:g> символ тандаңыз.</string>
   <string name="title_pref_dictation_languages">Айтып жаздыруу тилдери</string>
+    <string name="title_list_reading">Тизмелердеги жаңы элементтерди окуу</string>
+    <string name="list_reading_action_on">Бул тизмедеги жаңы элементтерди окуу</string>
+    <string name="list_reading_action_off">Бул тизмедеги жаңы элементтерди окууну токтотуу</string>
+    <string name="list_reading_turned_on">Бул тизмедеги жаңы элементтер окулууда</string>
+    <string name="list_reading_turned_off">Бул тизмедеги жаңы элементтерди окуу токтотулду</string>
+    <string name="list_reading_empty">Тизмелер жок</string>
+    <string name="list_reading_remove">Алып салуу</string>
+    <string name="list_reading_remove_all">Бардык тизмелерди алып салуу</string>
+    <string name="list_reading_removed">Тизме алып салынды</string>
+    <string name="label_dialog_text_position">Бул элементтин энбелгиси катары колдонула турган текстти киргизиңиз\nИчки view аталышы жок. Орду: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android атайын мүмкүнчүлүктөр параметрлери</string>
+    <string name="title_pref_handwriting_gestures">Колжазма клавиатурасынын жаңсоолору</string>
+    <string name="handwriting_action_none">Аракет жок</string>
+    <string name="handwriting_action_space">Боштук терүү</string>
+    <string name="handwriting_action_delete">Курсордун алдындагы символду өчүрүү</string>
+    <string name="handwriting_action_new_line">Жаңы сап же талаа аракети</string>
+    <string name="handwriting_action_next_reading">Акыркы жазуунун кийинки таануу варианты</string>
+    <string name="handwriting_action_read_before_cursor">Курсордун алдындагы текстти окуу</string>
+    <string name="handwriting_action_read_all">Бардык текстти окуу</string>
+    <string name="handwriting_action_next_character">Кийинки символго өтүү</string>
+    <string name="handwriting_action_previous_character">Мурунку символго өтүү</string>
+    <string name="handwriting_action_next_word">Кийинки сөзгө өтүү</string>
+    <string name="handwriting_action_previous_word">Мурунку сөзгө өтүү</string>
+    <string name="handwriting_action_next_sentence">Кийинки сүйлөмгө өтүү</string>
+    <string name="handwriting_action_previous_sentence">Мурунку сүйлөмгө өтүү</string>
+    <string name="handwriting_action_next_paragraph">Кийинки абзацка өтүү</string>
+    <string name="handwriting_action_previous_paragraph">Мурунку абзацка өтүү</string>
+    <string name="handwriting_action_start_of_text">Тексттин башына өтүү</string>
+    <string name="handwriting_action_end_of_text">Тексттин аягына өтүү</string>
+    <string name="handwriting_action_selection_mode">Тандоо режимин күйгүзүү же өчүрүү</string>
+    <string name="handwriting_action_select_all">Баарын тандоо</string>
+    <string name="handwriting_action_cut">Кесүү</string>
+    <string name="handwriting_action_copy">Көчүрүү</string>
+    <string name="handwriting_action_paste">Чаптоо</string>
+    <string name="handwriting_action_delete_all">Баарын тандап, өчүрүү</string>
+    <string name="handwriting_action_tutorial">Окутууну ачуу</string>
+    <string name="handwriting_action_hide">Клавиатураны жашыруу</string>
+    <string name="handwriting_action_next_keyboard">Кийинки клавиатура</string>
+    <string name="handwriting_action_previous_keyboard">Мурунку клавиатура</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> секунд ичинде жаңсоо аткарылган жок</string>
+    <string name="script_builder_recording_started">Жазылууда. Элементти, андан кийин анын артындагы ар бир элементти (мисалы, меню пункттарын) басып, андан соң «Аракет жазылууда» билдирмесин ачыңыз.</string>
+    <string name="script_builder_recording_unnamed">ID же энбелгиси жок элементтерди басуулар жазылган жок.</string>
+    <string name="hide_screen_turned_off_after_stop">Экранды жашыруу өчүк. SandFly экран жашырылгандан кийин дароо өчүрүлгөн.</string>
+    <string name="title_pref_window_names_on_app_change">Терезе аттары колдонмо алмашканда гана</string>
+    <string name="directory_rights_message">Таратууга укугуңуз бар мазмунду гана жүктөп бериңиз: өзүңүз түзгөн же бөлүшүүгө уруксатыңыз бар мазмун. Бул жүктөлүүчү нерсенин баарына, мисалы, кодго жана үндөргө тиешелүү.</string>
+    <string name="directory_rights_agree">Макулмун, жүктөп берүү</string>
+    <string name="directory_version_removed"><xliff:g id="version" example="1.2">%1$s</xliff:g> версиясын SandFly алып салды: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Брайль киргизүү</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Брайль баскычтарын басуу</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Брайль баскычтары</string>
+    <string name="braille_input_on">Брайль киргизүү күйүк</string>
+    <string name="braille_input_off">Брайль киргизүү өчүк</string>
+    <string name="braille_input_no_dots">Чекиттер жок</string>
+    <string name="shortcut_toggle_braille_input">Брайль киргизүүнү күйгүзүү же өчүрүү</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB кыскартуулары</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Аббревиатуралар</string>
+    <string name="abbreviation_add">Аббревиатура кошуу</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Аббревиатура</string>
+    <string name="abbreviation_text">Текст</string>
+    <string name="abbreviation_enter_abbreviation">1ден 32ге чейин тамга киргизиңиз</string>
+    <string name="abbreviation_enter_text">Бир сапка 1ден 500гө чейин символ киргизиңиз</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, кеңейтүү жокко чыгарылды</string>
+    <string name="title_pref_category_spelling">Орфография</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Орфография текшергич</string>
+    <string name="value_spell_checker_android">Android орфография текшергичи</string>
+    <string name="value_spell_checker_dictionary">Жүктөлүп алынган сөздүк</string>
+    <string name="value_spell_checker_off">Өчүк</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Орфография текшергичтин тили</string>
+    <string name="value_spell_language_word_list">Сөздүк тили</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Сөздүктү жүктөп алуу</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Сөздүк жүктөлүп алынууда</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Сөздүктү өчүрүү</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Сөздүк жүктөлүп алынды</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Сөздүк жүктөлүп алынган жок</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Сөздүк өчүрүлдү</string>
+    <string name="directory_reviews">Пикирлер</string>
+    <string name="directory_reviews_of">Пикирлер: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Пикир</string>
+    <string name="directory_review_of">Пикир: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Пикирлер жок</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">түзөтүлдү: <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly алып салды: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Себеби: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Сиздин пикириңиз</string>
+    <string name="directory_review_write">Пикир жазуу</string>
+    <string name="directory_review_write_title">Пикир: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Пикирди түзөтүү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Баа</string>
+    <string name="directory_review_text">Пикирдин тексти</string>
+    <string name="directory_review_report_title">Пикир боюнча даттануу, автору: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Жооп боюнча даттануу, автору: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Пикириңизди жана анын мурунку версияларын өчүрөсүзбү?</string>
+    <string name="directory_response_delete_message">Жообуңузду жана анын мурунку версияларын өчүрөсүзбү?</string>
+    <string name="directory_response_from">Жооп, автору <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Жооп</string>
+    <string name="directory_response_by">Жооп, автору: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Жооп берүү</string>
+    <string name="directory_review_revisions">Пикирдин версиялары</string>
+    <string name="directory_response_revisions">Жооптун версиялары</string>
+    <string name="directory_review_edited_by_sandfly">SandFly түзөттү</string>
+    <string name="directory_review_edit">Пикирди түзөтүү</string>
+    <string name="directory_review_delete">Пикирди өчүрүү</string>
+    <string name="directory_response_edit">Жоопту түзөтүү</string>
+    <string name="directory_response_delete">Жоопту өчүрүү</string>
+    <string name="directory_response_title">Жооп, кимге: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Пикир билдирмелери</string>
+    <string name="directory_no_notifications">Билдирмелер жок</string>
+    <string name="directory_notification_unread">Окулган эмес</string>
+    <string name="directory_notification_review_new">Жаңы пикир: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Пикир түзөтүлдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">SandFly сиздин пикириңизди өчүрдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly сиздин пикириңизди калыбына келтирди: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly сиздин пикириңизди түзөттү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly сиздин пикириңиздин мурунку версиясын өчүрдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Пикириңизге жооп: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Пикириңизге жооп түзөтүлдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly пикирге берген жообуңузду өчүрдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly пикирге берген жообуңузду калыбына келтирди: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly пикирге берген жообуңузду түзөттү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly пикирге берген жообуңуздун мурунку версиясын өчүрдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Өзүңүз жүктөгөндөргө пикир калтырууга болбойт.</string>
+    <string name="directory_review_error_owner">Жүктөгөн адам гана жооп бере алат.</string>
+    <string name="directory_review_error_removed">Муну SandFly алып салган. Аны өзгөртүүгө болбойт.</string>
+    <string name="directory_review_error_text">Эң көп 2000 символ.</string>
+    <string name="directory_review_error_revisions">Өтө көп жолу түзөтүлдү.</string>
+    <string name="directory_review_error_not_found">Табылган жок. Өчүрүлгөн болушу мүмкүн.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> жылдыз</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> жылдыз</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Баасы: 5тен <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> пикир</item>
+        <item quantity="other">Баасы: 5тен <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="12">%2$d</xliff:g> пикир</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> жаңы пикир билдирмеси</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> жаңы пикир билдирмеси</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (орусча)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, жүктөлүп алынган модель керек</string>
+    <string name="title_pref_gigaam_models">GigaAM моделдери (орусча)</string>
+    <string name="title_pref_one_finger_tap_time">Бир манжа менен таптоонун эң узак убактысы</string>
+    <string name="title_pref_volume_keys_during_calls">Чалуу учурунда үн баскычтарынын буйруктары</string>
+    <string name="shortcut_toggle_keep_screen_on">Экранды күйүк кармоо же экрандын күтүү убактысына уруксат берүү</string>
+    <string name="keep_screen_on_now_on">Экран күйүк кармалууда</string>
+    <string name="keep_screen_on_now_off">Экрандын күтүү убактысына уруксат берилди</string>
+    <string name="title_pref_ai_descriptions_service">Сүрөттөөлөр үчүн AI кызматы</string>
+    <string name="title_pref_ai_translation_service">Которуу үчүн AI кызматы</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> параметрлериндеги модель</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android таптоону манжа көтөрүлгөнгө чейин жокко чыгарды, алакан деп эсептеген таптоолордо ушундай кылат.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Таптоодо манжа өтө узак турат. <xliff:g id="setting">%1$s</xliff:g> параметрин узартсаңыз, узунураак таптоого болот.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android тийүү аянты чоң же бирдей эмес таптоолорду жокко чыгарат. Кичирээк аянт менен тийиңиз.</string>
+    <string name="item_detail_description">Сүрөттөмө</string>
+    <string name="shortcut_toggle_explore_by_touch">Тийип изилдөөнү күйгүзүү же өчүрүү</string>
+    <string name="explore_by_touch_now_on">Тийип изилдөө күйүк</string>
+    <string name="explore_by_touch_now_off">Тийип изилдөө өчүк. Күйгүзүү үчүн бул буйрукту баскыч менен аткарыңыз же SandFly\'ды өчүрүп, кайра күйгүзүңүз.</string>
+    <string name="live_recognition_torch">Кол чырак</string>
+    <string name="shortcut_list_gestures">Жаңсоолордун тизмеси</string>
+    <string name="shortcut_list_app_gestures">Бул колдонмодогу жаңсоолордун тизмеси</string>
+    <string name="list_gestures_profile_title">Жаңсоолор: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Жаңсоолор жок</string>
+    <string name="list_app_gestures_none">Бул колдонмодо жаңсоолор жок</string>
+    <string name="directory_kind_macro">Макрос</string>
+    <string name="directory_kind_gesture_profile">Жаңсоо профили</string>
+    <string name="directory_kind_keymap">Баскычтардын жайгашуусу</string>
+    <string name="directory_kind_app">Колдонмодогу жаңсоолор жана ыкчам баскычтар</string>
+    <string name="directory_upload_title">Жүктөп берүү: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Сүрөттөмө</string>
+    <string name="directory_uploaded_item">Жүктөлдү: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, <xliff:g id="version" example="2">%2$s</xliff:g> версиясы.</string>
+    <string name="directory_error_unchanged">Каталогдогу версия менен бирдей.</string>
+    <string name="directory_replaces">Бул телефондо алмаштырат: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Алмаштыруу</string>
+    <string name="directory_updates_category">Жаңыртуулар</string>
+    <string name="directory_version"><xliff:g id="version" example="2">%1$s</xliff:g> версиясы</string>
+    <string name="directory_installed_version"><xliff:g id="version" example="2">%1$s</xliff:g> версиясы, орнотулган</string>
+    <string name="directory_update_available"><xliff:g id="version" example="3">%1$s</xliff:g> версиясы жеткиликтүү, <xliff:g id="installed" example="2">%2$s</xliff:g> версиясы орнотулган</string>
+    <string name="account_error_banned">Бул SandFly аккаунту бөгөттөлгөн.</string>
+    <string name="account_title">SandFly аккаунту</string>
+    <string name="account_not_signed_in">Аккаунтка кирген эмессиз</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly аккаунтуна кирүү</string>
+    <string name="account_sign_in_message">Ар бир киргенде бул дарекке код жөнөтүлөт. Дарек башкаларга көрсөтүлбөйт.</string>
+    <string name="account_email">Электрондук почта дареги</string>
+    <string name="account_code">Код</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> дарегине жөнөтүлгөн кодду киргизиңиз.</string>
+    <string name="account_name">Жүктөлгөндөрдө көрсөтүлүүчү ат</string>
+    <string name="account_name_message">2ден 40ка чейин символ.</string>
+    <string name="account_sign_out">Чыгуу</string>
+    <string name="account_failed">Ишке ашкан жок: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Суроо-талаптар өтө көп. Кийинчерээк кайталаңыз.</string>
+    <string name="account_error_email">Электрондук почта дареги жараксыз.</string>
+    <string name="account_error_code">Код туура эмес же мөөнөтү өткөн.</string>
+    <string name="account_error_name">Ат 2ден 40ка чейин символдон турушу керек.</string>
+    <string name="account_error_unavailable">Кирүү каттарын азыр жөнөтүүгө болбойт. Кийинчерээк кайталаңыз.</string>
+    <string name="account_error_token">Аккаунттан чыктыңыз. Кайра кириңиз.</string>
+    <string name="sandfly_directory">SandFly каталогу</string>
+    <string name="script_from_directory">SandFly каталогунан.</string>
+    <string name="directory_upload">SandFly каталогуна жүктөп берүү</string>
+    <string name="directory_uploading">Жүктөлүүдө</string>
+    <string name="directory_uploaded">Жүктөлдү: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Орнотулган көчүрмөлөр бул версияга SandFly ага кол койгондон кийин гана автоматтык түрдө жаңырат.</string>
+    <string name="directory_theme_needs_version">SandFly каталогуна жүктөө үчүн версия керек.</string>
+    <string name="sound_theme_version">Версия</string>
+    <string name="sound_theme_set_version">Версияны коюу</string>
+    <string name="sound_theme_version_value"><xliff:g id="version" example="1.2">%1$s</xliff:g> версиясы</string>
+    <string name="directory_error_banned">Бул аккаунт SandFly каталогуна жүктөй албайт.</string>
+    <string name="directory_error_taken">Бул ID менен скриптти же бул ат менен теманы башка аккаунт жүктөгөн.</string>
+    <string name="directory_error_removed">SandFly бул элементти каталогдон алып салды.</string>
+    <string name="directory_error_version">Версия <xliff:g id="version" example="1.2">%1$s</xliff:g> версиясынан жогору болушу керек.</string>
+    <string name="directory_error_duplicate">Каталогдогу <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> менен бирдей.</string>
+    <string name="directory_error_large">Файл өтө чоң.</string>
+    <string name="directory_error_invalid">Жүктөөгө болбойт: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Издөө</string>
+    <string name="directory_empty">Азырынча эч нерсе жүктөлгөн жок</string>
+    <string name="directory_none_found">Эч нерсе табылган жок</string>
+    <string name="directory_more">Дагы көрсөтүү</string>
+    <string name="directory_uploads_category">Жүктөлгөндөр</string>
+    <string name="directory_your_uploads">Сиз жүктөгөндөр</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Жүктөгөн: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Орнотуу</string>
+    <string name="directory_report">Даттануу</string>
+    <string name="directory_report_title">Даттануу: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">SandFly иштеп чыгуучусуна жөнөтүлөт.</string>
+    <string name="directory_report_reason">Себеби</string>
+    <string name="directory_reported">Даттануу жөнөтүлдү</string>
+    <string name="directory_no_uploads">Жүктөлгөндөр жок</string>
+    <string name="directory_kind_script">Скрипт</string>
+    <string name="directory_kind_theme">Үн темасы</string>
+    <string name="directory_removed_by_sandfly">SandFly алып салган</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> жүктөп алуу</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> жүктөп алуу</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> өчүрүлсүнбү?</string>
+    <string name="directory_delete_message">Ал SandFly каталогунан алынып салынат. Орнотулган көчүрмөлөр калат.</string>
+    <string name="directory_delete">Өчүрүү</string>
+    <string name="sound_themes_updates_category">Жаңыртуулар</string>
+    <string name="sound_themes_auto_update">Үн темаларын автоматтык түрдө жаңыртуу</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> үн темасы жаңыртылды: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> үн темасы жаңыртылды: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Бардык үн темалары жаңыртылган</string>
+    <string name="title_pref_resume_volume_key">Улантуу үчүн үн баскычын басуу</string>
+    <string name="value_resume_volume_key_none">Жок</string>
+    <string name="message_resume_keyguard_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> басыңыз же кулпуланган экран көрүнүшү үчүн телефонду кулпулап, кайра ойготуңуз.</string>
+    <string name="message_resume_screen_on_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> басыңыз же экранды өчүрүп, кайра күйгүзүңүз.</string>
+    <string name="message_resume_manual_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз же <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> басыңыз.</string>
+    <string name="message_resume_keyguard_no_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз же кулпуланган экран көрүнүшү үчүн телефонду кулпулап, кайра ойготуңуз.</string>
+    <string name="message_resume_screen_on_no_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз же экранды өчүрүп, кайра күйгүзүңүз.</string>
+    <string name="message_resume_manual_no_key">Улантуу үчүн «SandFly тындырылды» билдирмесин таптаңыз.</string>
+    <string name="resume_press_volume_down_triple">үндү төмөндөтүү баскычын 3 жолу тез</string>
+    <string name="resume_press_volume_down_double">үндү төмөндөтүү баскычын 2 жолу тез</string>
+    <string name="resume_press_volume_down_long">үндү төмөндөтүү баскычын узак</string>
+    <string name="resume_press_volume_up_triple">үндү жогорулатуу баскычын 3 жолу тез</string>
+    <string name="resume_press_volume_up_double">үндү жогорулатуу баскычын 2 жолу тез</string>
+    <string name="resume_press_volume_up_long">үндү жогорулатуу баскычын узак</string>
+    <string name="picture_description_take">Сүрөткө тартуу</string>
+    <string name="title_pref_picture_framing_guidance">Кадрга алуу көрсөтмөлөрү</string>
+    <string name="title_pref_picture_framing_torch">Караңгыда кол чыракты күйгүзүү</string>
+    <string name="picture_framing_point">Камераны текстке багыттаңыз</string>
+    <string name="picture_framing_move_left">Солго жылдырыңыз</string>
+    <string name="picture_framing_move_right">Оңго жылдырыңыз</string>
+    <string name="picture_framing_move_up">Өйдө жылдырыңыз</string>
+    <string name="picture_framing_move_down">Ылдый жылдырыңыз</string>
+    <string name="picture_framing_move_closer">Жакындатыңыз</string>
+    <string name="picture_framing_move_farther">Алыстатыңыз</string>
+    <string name="picture_framing_hold_still">Кыймылдатпаңыз</string>
+    <string name="picture_framing_no_text">Текст табылган жок</string>
+    <string name="title_pref_caller_voice">Чалуучунун үнү</string>
+    <string name="title_pref_caller_stream">Чалуучунун катуулугу</string>
+    <string name="caller_stream_speech">Кептин катуулугу менен бирдей</string>
+    <string name="title_pref_command_feedback_queue">Буйрук жыйынтыктарын кезекке коюу</string>
+    <string name="title_place_markers">Орун маркерлери</string>
+    <string name="summary_selector_place_markers">Экрандагы кийинки же мурунку маркерге өтүү</string>
+    <string name="shortcut_go_to_place_marker"><xliff:g id="number" example="3">%1$d</xliff:g> маркерине өтүү</string>
+    <string name="shortcut_set_place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g> маркерин коюу</string>
+    <string name="shortcut_next_place_marker">Кийинки маркер</string>
+    <string name="shortcut_previous_place_marker">Мурунку маркер</string>
+    <string name="shortcut_set_place_marker">Маркер коюу</string>
+    <string name="shortcut_delete_place_marker">Маркерди өчүрүү</string>
+    <string name="shortcut_delete_screen_place_markers">Бул экрандагы бардык маркерлерди өчүрүү</string>
+    <string name="place_marker_set"><xliff:g id="number" example="3">%1$d</xliff:g> маркери коюлду</string>
+    <string name="place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g> маркери</string>
+    <string name="place_marker_renumbered"><xliff:g id="old_number" example="2">%1$d</xliff:g> маркери эми <xliff:g id="new_number" example="5">%2$d</xliff:g> маркери</string>
+    <string name="place_marker_moved_here_from"><xliff:g id="number" example="3">%1$d</xliff:g> маркери бул жерге төмөнкүдөн жылдырылды: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here"><xliff:g id="number" example="3">%1$d</xliff:g> маркери бул жерге жылдырылды</string>
+    <string name="place_marker_not_found"><xliff:g id="number" example="3">%1$d</xliff:g> маркери табылган жок</string>
+    <string name="place_marker_none_numbered">Бул экранда <xliff:g id="number" example="3">%1$d</xliff:g> маркери жок</string>
+    <string name="place_markers_none">Бул экранда маркерлер жок</string>
+    <string name="place_markers_not_found">Бул экранда маркерлер табылган жок</string>
+    <string name="place_marker_screen_unknown">Экран белгисиз</string>
+    <string name="place_marker_deleted"><xliff:g id="number" example="3">%1$d</xliff:g> маркери өчүрүлдү</string>
+    <string name="place_marker_none_here">Бул жерде маркер жок</string>
+    <string name="place_markers_locked">Маркерлерди колдонуу үчүн түзмөктүн кулпусун ачыңыз</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> маркер өчүрүлдү</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> маркер өчүрүлдү</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Орун маркерлерин башкаруу</string>
+    <string name="place_markers_this_screen">Бул экран</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> маркер</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> маркер</item>
+    </plurals>
+    <string name="place_markers_page">Барак</string>
+    <string name="place_marker_no_text">Текст жок</string>
+    <string name="place_markers_delete_all">Бардык маркерлерди өчүрүү</string>
+    <string name="place_markers_delete_all_title">Бардык экрандардагы бардык маркерлер өчүрүлсүнбү?</string>
+    <string name="place_markers_delete">Өчүрүү</string>
+    <string name="place_markers_empty">Маркерлер жок</string>
+    <string name="shortcut_return_from_marker">Маркерден кайтуу</string>
+    <string name="place_marker_no_return_position">Бул экранда кайтып бара турган орун жок</string>
+    <string name="place_marker_return_position_not_found">Кайтып бара турган орун табылган жок</string>
 </resources>

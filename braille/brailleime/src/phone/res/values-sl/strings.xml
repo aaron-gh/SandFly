@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Posodobitev položaja pik med tipkanjem</string>
     <string name="title_pref_return_to_previous_keyboard">Vrnitev na prejšnjo tipkovnico</string>
     <string name="title_pref_keep_open_after_sending">Ohranitev odprte tipkovnice po pošiljanju</string>
+    <string name="title_pref_one_dot_at_a_time">Sestavljanje celic po eno piko</string>
+    <string name="one_handed_gestures_title">Poteze z eno roko</string>
+    <string name="title_pref_orientation_lock_screen_away">Zaklep usmerjenosti v načinu s proč obrnjenim zaslonom</string>
+    <string name="title_pref_orientation_lock_tabletop">Zaklep usmerjenosti v namiznem načinu</string>
+    <string name="orientation_lock_unlocked">Odklenjeno</string>
+    <string name="orientation_lock_rotation">Sukanje zaslona %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Napovej predloge za samodokončanje</string>
+    <string name="no_field_suggestions_announcement">Ni predlogov za samodokončanje</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d predlog za samodokončanje</item>
+        <item quantity="two">%d predloga za samodokončanje</item>
+        <item quantity="few">%d predlogi za samodokončanje</item>
+        <item quantity="other">%d predlogov za samodokončanje</item>
+    </plurals>
 </resources>

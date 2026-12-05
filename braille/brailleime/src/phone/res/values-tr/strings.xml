@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Yazarken nokta konumlarını güncelle</string>
     <string name="title_pref_return_to_previous_keyboard">Önceki klavyeye dön</string>
     <string name="title_pref_keep_open_after_sending">Gönderdikten sonra klavyeyi açık tut</string>
+    <string name="title_pref_one_dot_at_a_time">Hücreleri nokta nokta oluştur</string>
+    <string name="one_handed_gestures_title">Tek elle kullanım hareketleri</string>
+    <string name="title_pref_orientation_lock_screen_away">Ekran karşıda modunda yön kilidi</string>
+    <string name="title_pref_orientation_lock_tabletop">Masa üstü modunda yön kilidi</string>
+    <string name="orientation_lock_unlocked">Kilitli değil</string>
+    <string name="orientation_lock_rotation">Ekran döndürme %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Otomatik tamamlama önerilerini bildir</string>
+    <string name="no_field_suggestions_announcement">Otomatik tamamlama önerisi yok</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d otomatik tamamlama önerisi</item>
+        <item quantity="other">%d otomatik tamamlama önerisi</item>
+    </plurals>
 </resources>

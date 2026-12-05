@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ინდონეზიური</string>
     <string name="code_user_facing_name_afrikaans">აფრიკაანსი</string>
     <string name="bk_gesture_dictate">კარნახი</string>
+    <string name="slate_and_stylus">დაფისა და სტილუსის რეჟიმი</string>
+    <string name="slate_and_stylus_detail">დაიჭირეთ მოწყობილობა ვერტიკალურად თქვენკენ, წერტილები 4 5 6 მარცხნივ და 1 2 3 მარჯვნივ (დაფისა და სტილუსის რეჟიმი)</string>
+    <string name="reverse_slate_and_stylus">დაფისა და სტილუსის შებრუნებული რეჟიმი</string>
+    <string name="reverse_slate_and_stylus_detail">დაიჭირეთ მოწყობილობა ვერტიკალურად თქვენკენ, წერტილები 1 2 3 მარცხნივ და 4 5 6 მარჯვნივ (დაფისა და სტილუსის შებრუნებული რეჟიმი)</string>
+    <string name="braille_cell_no_dots">წერტილები არ არის</string>
+    <string name="bk_gesture_previous_field_suggestion">წინა ავტომატური შევსების შემოთავაზება</string>
+    <string name="bk_gesture_next_field_suggestion">შემდეგი ავტომატური შევსების შემოთავაზება</string>
+    <string name="bk_gesture_choose_field_suggestion">ავტომატური შევსების შემოთავაზების არჩევა</string>
 </resources>

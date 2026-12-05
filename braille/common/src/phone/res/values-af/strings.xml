@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesies</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dikteer</string>
+    <string name="slate_and_stylus">Lei-en-stilus-modus</string>
+    <string name="slate_and_stylus_detail">Hou toestel regop na jou toe, kolletjies 4 5 6 links en 1 2 3 regs (lei-en-stilus-modus)</string>
+    <string name="reverse_slate_and_stylus">Omgekeerde lei-en-stilus-modus</string>
+    <string name="reverse_slate_and_stylus_detail">Hou toestel regop na jou toe, kolletjies 1 2 3 links en 4 5 6 regs (omgekeerde lei-en-stilus-modus)</string>
+    <string name="braille_cell_no_dots">Geen kolletjies nie</string>
+    <string name="bk_gesture_previous_field_suggestion">Vorige outovoltooi-voorstel</string>
+    <string name="bk_gesture_next_field_suggestion">Volgende outovoltooi-voorstel</string>
+    <string name="bk_gesture_choose_field_suggestion">Kies outovoltooi-voorstel</string>
 </resources>

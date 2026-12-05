@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ଟାଇପ କରିବା ସମୟରେ ଡଟର ଅବସ୍ଥିତି ଅପଡେଟ କରନ୍ତୁ</string>
     <string name="title_pref_return_to_previous_keyboard">ପୂର୍ବ କୀବୋର୍ଡକୁ ଫେରନ୍ତୁ</string>
     <string name="title_pref_keep_open_after_sending">ପଠାଇବା ପରେ କୀବୋର୍ଡ ଖୋଲା ରଖନ୍ତୁ</string>
+    <string name="title_pref_one_dot_at_a_time">ଥରକେ ଗୋଟିଏ ବିନ୍ଦୁ କରି ସେଲ ତିଆରି କରନ୍ତୁ</string>
+    <string name="one_handed_gestures_title">ଏକ ହାତର ଜେଶ୍ଚର</string>
+    <string name="title_pref_orientation_lock_screen_away">ସ୍କ୍ରିନ-ଦୂର ମୋଡରେ ଦିଗ ଲକ</string>
+    <string name="title_pref_orientation_lock_tabletop">ଟେବୁଲଟପ ମୋଡରେ ଦିଗ ଲକ</string>
+    <string name="orientation_lock_unlocked">ଅନଲକ</string>
+    <string name="orientation_lock_rotation">ସ୍କ୍ରିନ ଘୂର୍ଣ୍ଣନ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ ଘୋଷଣା କରନ୍ତୁ</string>
+    <string name="no_field_suggestions_announcement">କୌଣସି ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ ନାହିଁ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%dଟି ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</item>
+        <item quantity="other">%dଟି ସ୍ୱତଃପୂରଣ ପରାମର୍ଶ</item>
+    </plurals>
 </resources>

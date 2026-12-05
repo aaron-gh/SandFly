@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Ινδονησιακά</string>
     <string name="code_user_facing_name_afrikaans">Αφρικάανς</string>
     <string name="bk_gesture_dictate">Υπαγόρευση</string>
+    <string name="slate_and_stylus">Λειτουργία πλάκας και γραφίδας</string>
+    <string name="slate_and_stylus_detail">Κρατήστε τη συσκευή όρθια προς εσάς, κουκκίδες 4 5 6 αριστερά, 1 2 3 δεξιά (πλάκα και γραφίδα)</string>
+    <string name="reverse_slate_and_stylus">Αντίστροφη πλάκα και γραφίδα</string>
+    <string name="reverse_slate_and_stylus_detail">Κρατήστε τη συσκευή όρθια προς εσάς, κουκκίδες 1 2 3 αριστερά, 4 5 6 δεξιά (αντίστροφη πλάκα και γραφίδα)</string>
+    <string name="braille_cell_no_dots">Καμία κουκκίδα</string>
+    <string name="bk_gesture_previous_field_suggestion">Προηγούμενη πρόταση αυτόματης συμπλήρωσης</string>
+    <string name="bk_gesture_next_field_suggestion">Επόμενη πρόταση αυτόματης συμπλήρωσης</string>
+    <string name="bk_gesture_choose_field_suggestion">Επιλογή πρότασης αυτόματης συμπλήρωσης</string>
 </resources>

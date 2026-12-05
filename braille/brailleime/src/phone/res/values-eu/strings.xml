@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Eguneratu puntuen posizioak idatzi bitartean</string>
     <string name="title_pref_return_to_previous_keyboard">Itzuli aurreko teklatura</string>
     <string name="title_pref_keep_open_after_sending">Mantendu teklatua irekita bidali ondoren</string>
+    <string name="title_pref_one_dot_at_a_time">Osatu gelaxkak puntuz puntu</string>
+    <string name="one_handed_gestures_title">Esku bakarreko keinuak</string>
+    <string name="title_pref_orientation_lock_screen_away">Orientazio-blokeoa pantaila urrunduaren moduan</string>
+    <string name="title_pref_orientation_lock_tabletop">Orientazio-blokeoa mahaigaineko moduan</string>
+    <string name="orientation_lock_unlocked">Desblokeatuta</string>
+    <string name="orientation_lock_rotation">Pantailaren biraketa: %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Iragarri osatze automatikoko iradokizunak</string>
+    <string name="no_field_suggestions_announcement">Ez dago osatze automatikoko iradokizunik</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">Osatze automatikoko %d iradokizun</item>
+        <item quantity="other">Osatze automatikoko %d iradokizun</item>
+    </plurals>
 </resources>

@@ -3088,4 +3088,330 @@
   <string name="translation_field_changed">הטקסט השתנה. לא הוחלף.</string>
   <string name="translation_field_too_long">הטקסט ארוך מדי לתרגום. יש לבחור עד <xliff:g id="count" example="5,000">%1$s</xliff:g> תווים.</string>
   <string name="title_pref_dictation_languages">שפות הכתבה</string>
+    <string name="title_list_reading">הקראת פריטים חדשים ברשימות</string>
+    <string name="list_reading_action_on">הקראת פריטים חדשים ברשימה הזו</string>
+    <string name="list_reading_action_off">הפסקת ההקראה של פריטים חדשים ברשימה הזו</string>
+    <string name="list_reading_turned_on">פריטים חדשים ברשימה הזו מוקראים</string>
+    <string name="list_reading_turned_off">ההקראה של פריטים חדשים ברשימה הזו הופסקה</string>
+    <string name="list_reading_empty">אין רשימות</string>
+    <string name="list_reading_remove">הסרה</string>
+    <string name="list_reading_remove_all">הסרת כל הרשימות</string>
+    <string name="list_reading_removed">הרשימה הוסרה</string>
+    <string name="label_dialog_text_position">יש להזין את הטקסט שישמש כתווית לרכיב הזה\nאין שם פנימי לתצוגה. מיקום: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">הגדרות הנגישות של Android</string>
+    <string name="title_pref_handwriting_gestures">תנועות של מקלדת כתב יד</string>
+    <string name="handwriting_action_none">ללא פעולה</string>
+    <string name="handwriting_action_space">הקלדת רווח</string>
+    <string name="handwriting_action_delete">מחיקת התו שלפני הסמן</string>
+    <string name="handwriting_action_new_line">שורה חדשה או פעולת השדה</string>
+    <string name="handwriting_action_next_reading">הזיהוי הבא של הכתיבה האחרונה</string>
+    <string name="handwriting_action_read_before_cursor">הקראת הטקסט שלפני הסמן</string>
+    <string name="handwriting_action_read_all">הקראת כל הטקסט</string>
+    <string name="handwriting_action_next_character">מעבר לתו הבא</string>
+    <string name="handwriting_action_previous_character">מעבר לתו הקודם</string>
+    <string name="handwriting_action_next_word">מעבר למילה הבאה</string>
+    <string name="handwriting_action_previous_word">מעבר למילה הקודמת</string>
+    <string name="handwriting_action_next_sentence">מעבר למשפט הבא</string>
+    <string name="handwriting_action_previous_sentence">מעבר למשפט הקודם</string>
+    <string name="handwriting_action_next_paragraph">מעבר לפסקה הבאה</string>
+    <string name="handwriting_action_previous_paragraph">מעבר לפסקה הקודמת</string>
+    <string name="handwriting_action_start_of_text">מעבר לתחילת הטקסט</string>
+    <string name="handwriting_action_end_of_text">מעבר לסוף הטקסט</string>
+    <string name="handwriting_action_selection_mode">הפעלה או השבתה של מצב בחירה</string>
+    <string name="handwriting_action_select_all">בחירת הכול</string>
+    <string name="handwriting_action_cut">גזירה</string>
+    <string name="handwriting_action_copy">העתקה</string>
+    <string name="handwriting_action_paste">הדבקה</string>
+    <string name="handwriting_action_delete_all">בחירת הכול ומחיקה</string>
+    <string name="handwriting_action_tutorial">פתיחת המדריך</string>
+    <string name="handwriting_action_hide">הסתרת המקלדת</string>
+    <string name="handwriting_action_next_keyboard">המקלדת הבאה</string>
+    <string name="handwriting_action_previous_keyboard">המקלדת הקודמת</string>
+    <string name="command_perform_gesture_timeout">לא בוצעה תנועה תוך <xliff:g id="seconds" example="10">%1$d</xliff:g> שניות</string>
+    <string name="script_builder_recording_started">ההקלטה פועלת. יש ללחוץ על הפריט ואז על כל פריט שאחריו, כמו פריטים בתפריט, ואז לפתוח את ההתראה ״הקלטת פעולה״.</string>
+    <string name="script_builder_recording_unnamed">לחיצות על פריטים ללא מזהה או תווית לא הוקלטו.</string>
+    <string name="hide_screen_turned_off_after_stop">״הסתרת המסך״ מושבתת. SandFly הושבת מיד אחרי שהמסך הוסתר.</string>
+    <string name="title_pref_window_names_on_app_change">שמות חלונות רק כשהאפליקציה משתנה</string>
+    <string name="directory_rights_message">יש להעלות רק תוכן שיש לך זכות להפיץ: תוכן שיצרת או שיש לך הרשאה לשתף. הדבר חל על כל מה שבהעלאה, כמו קוד וצלילים.</string>
+    <string name="directory_rights_agree">הסכמה והעלאה</string>
+    <string name="directory_version_removed">גרסה <xliff:g id="version" example="1.2">%1$s</xliff:g> הוסרה על ידי SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">קלט ברייל</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">לחיצות על מקשי ברייל</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">מקשי ברייל</string>
+    <string name="braille_input_on">קלט ברייל מופעל</string>
+    <string name="braille_input_off">קלט ברייל מושבת</string>
+    <string name="braille_input_no_dots">אין נקודות</string>
+    <string name="shortcut_toggle_braille_input">הפעלה או השבתה של קלט ברייל</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">קיצורי UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">קיצורים</string>
+    <string name="abbreviation_add">הוספת קיצור</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">קיצור</string>
+    <string name="abbreviation_text">טקסט</string>
+    <string name="abbreviation_enter_abbreviation">יש להזין 1 עד 32 אותיות</string>
+    <string name="abbreviation_enter_text">יש להזין 1 עד 500 תווים בשורה אחת</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, ההרחבה בוטלה</string>
+    <string name="title_pref_category_spelling">איות</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">בודק איות</string>
+    <string name="value_spell_checker_android">בודק האיות של Android</string>
+    <string name="value_spell_checker_dictionary">מילון שהורד</string>
+    <string name="value_spell_checker_off">מושבת</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">שפת בודק האיות</string>
+    <string name="value_spell_language_word_list">שפת רשימת המילים</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">הורדת מילון</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">המילון בהורדה</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">מחיקת מילון</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">המילון הורד</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">הורדת המילון נכשלה</string>
+    <string name="sandfly_keyboard_dictionary_deleted">המילון נמחק</string>
+    <string name="directory_reviews">ביקורות</string>
+    <string name="directory_reviews_of">ביקורות על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">ביקורת</string>
+    <string name="directory_review_of">ביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">אין ביקורות</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">נערך ב-<xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">הוסר על ידי SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">סיבה: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">הביקורת שלך</string>
+    <string name="directory_review_write">כתיבת ביקורת</string>
+    <string name="directory_review_write_title">ביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">עריכת הביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">דירוג</string>
+    <string name="directory_review_text">טקסט הביקורת</string>
+    <string name="directory_review_report_title">דיווח על ביקורת של <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">דיווח על תגובה של <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">למחוק את הביקורת שלך ואת הגרסאות הקודמות שלה?</string>
+    <string name="directory_response_delete_message">למחוק את התגובה שלך ואת הגרסאות הקודמות שלה?</string>
+    <string name="directory_response_from">תגובה מאת <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">תגובה</string>
+    <string name="directory_response_by">תגובה מאת <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">הגבה</string>
+    <string name="directory_review_revisions">גרסאות הביקורת</string>
+    <string name="directory_response_revisions">גרסאות התגובה</string>
+    <string name="directory_review_edited_by_sandfly">נערך על ידי SandFly</string>
+    <string name="directory_review_edit">עריכת הביקורת</string>
+    <string name="directory_review_delete">מחיקת הביקורת</string>
+    <string name="directory_response_edit">עריכת התגובה</string>
+    <string name="directory_response_delete">מחיקת התגובה</string>
+    <string name="directory_response_title">תגובה ל<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">התראות על ביקורות</string>
+    <string name="directory_no_notifications">אין התראות</string>
+    <string name="directory_notification_unread">לא נקראה</string>
+    <string name="directory_notification_review_new">ביקורת חדשה על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">הביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> נערכה</string>
+    <string name="directory_notification_review_deleted">SandFly מחק את הביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly שחזר את הביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly ערך את הביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly מחק גרסה קודמת של הביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">תגובה לביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">התגובה לביקורת שלך על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> נערכה</string>
+    <string name="directory_notification_response_deleted">SandFly מחק את התגובה שלך לביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly שחזר את התגובה שלך לביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly ערך את התגובה שלך לביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly מחק גרסה קודמת של התגובה שלך לביקורת על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">אי אפשר לכתוב ביקורת על ההעלאות שלך.</string>
+    <string name="directory_review_error_owner">רק מי שהעלה את הפריט יכול להגיב.</string>
+    <string name="directory_review_error_removed">SandFly הסיר את התוכן הזה. אי אפשר לשנות אותו.</string>
+    <string name="directory_review_error_text">עד 2000 תווים.</string>
+    <string name="directory_review_error_revisions">נערך יותר מדי פעמים.</string>
+    <string name="directory_review_error_not_found">לא נמצא. ייתכן שנמחק.</string>
+    <plurals name="directory_stars">
+        <item quantity="one">כוכב <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two"><xliff:g id="count" example="4">%1$d</xliff:g> כוכבים</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> כוכבים</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">דירוג <xliff:g id="rating" example="4.5">%1$s</xliff:g> מתוך 5, ביקורת <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="two">דירוג <xliff:g id="rating" example="4.5">%1$s</xliff:g> מתוך 5, <xliff:g id="count" example="12">%2$d</xliff:g> ביקורות</item>
+        <item quantity="other">דירוג <xliff:g id="rating" example="4.5">%1$s</xliff:g> מתוך 5, <xliff:g id="count" example="12">%2$d</xliff:g> ביקורות</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">התראה חדשה <xliff:g id="count" example="1">%1$d</xliff:g> על ביקורת</item>
+        <item quantity="two"><xliff:g id="count" example="6">%1$d</xliff:g> התראות חדשות על ביקורות</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> התראות חדשות על ביקורות</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (רוסית)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, נדרש מודל שהורד</string>
+    <string name="title_pref_gigaam_models">מודלים של GigaAM (רוסית)</string>
+    <string name="title_pref_one_finger_tap_time">הקשה ארוכה ביותר באצבע אחת</string>
+    <string name="title_pref_volume_keys_during_calls">פקודות של מקשי עוצמת הקול במהלך שיחות</string>
+    <string name="shortcut_toggle_keep_screen_on">השארת המסך פועל או מתן פסק זמן מסך</string>
+    <string name="keep_screen_on_now_on">המסך נשאר פועל</string>
+    <string name="keep_screen_on_now_off">פסק זמן מסך מותר</string>
+    <string name="title_pref_ai_descriptions_service">שירות AI לתיאורים</string>
+    <string name="title_pref_ai_translation_service">שירות AI לתרגום</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">המודל בהגדרות של <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android ביטל את המגע לפני ההרמה, כפי שהוא עושה למגע שמזוהה ככף יד.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">האצבע נשארת על המסך זמן רב מדי בהקשה. ערך ארוך יותר של <xliff:g id="setting">%1$s</xliff:g> מאפשר הקשות ארוכות יותר.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android מבטל מגעים עם שטח מגע גדול או לא אחיד. יש לגעת בשטח מגע קטן יותר.</string>
+    <string name="item_detail_description">תיאור</string>
+    <string name="shortcut_toggle_explore_by_touch">הפעלה או השבתה של גילוי באמצעות מגע</string>
+    <string name="explore_by_touch_now_on">גילוי באמצעות מגע מופעל</string>
+    <string name="explore_by_touch_now_off">גילוי באמצעות מגע מושבת. כדי להפעיל אותו, יש להפעיל את הפקודה הזו באמצעות מקש, או להשבית את SandFly ולהפעיל אותו מחדש.</string>
+    <string name="live_recognition_torch">פנס</string>
+    <string name="shortcut_list_gestures">רשימת התנועות</string>
+    <string name="shortcut_list_app_gestures">רשימת התנועות באפליקציה הזו</string>
+    <string name="list_gestures_profile_title">תנועות: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">אין תנועות</string>
+    <string name="list_app_gestures_none">אין תנועות באפליקציה הזו</string>
+    <string name="directory_kind_macro">מאקרו</string>
+    <string name="directory_kind_gesture_profile">פרופיל תנועות</string>
+    <string name="directory_kind_keymap">מפת מקשים</string>
+    <string name="directory_kind_app">תנועות ומקשי קיצור באפליקציה</string>
+    <string name="directory_upload_title">העלאת <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">תיאור</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> הועלה, גרסה <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">זהה לגרסה שבספרייה.</string>
+    <string name="directory_replaces">מחליף בטלפון הזה: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">החלפה</string>
+    <string name="directory_updates_category">עדכונים</string>
+    <string name="directory_version">גרסה <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">גרסה <xliff:g id="version" example="2">%1$s</xliff:g>, מותקנת</string>
+    <string name="directory_update_available">גרסה <xliff:g id="version" example="3">%1$s</xliff:g> זמינה, גרסה <xliff:g id="installed" example="2">%2$s</xliff:g> מותקנת</string>
+    <string name="account_error_banned">חשבון SandFly הזה חסום.</string>
+    <string name="account_title">חשבון SandFly</string>
+    <string name="account_not_signed_in">לא מחובר</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">כניסה לחשבון SandFly</string>
+    <string name="account_sign_in_message">קוד נשלח לכתובת הזו בכל כניסה. הכתובת לא מוצגת לאחרים.</string>
+    <string name="account_email">כתובת אימייל</string>
+    <string name="account_code">קוד</string>
+    <string name="account_code_message">יש להזין את הקוד שנשלח אל <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">השם שמוצג בהעלאות</string>
+    <string name="account_name_message">2 עד 40 תווים.</string>
+    <string name="account_sign_out">יציאה</string>
+    <string name="account_failed">נכשל: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">יותר מדי בקשות. יש לנסות שוב מאוחר יותר.</string>
+    <string name="account_error_email">כתובת האימייל לא תקינה.</string>
+    <string name="account_error_code">הקוד שגוי או שתוקפו פג.</string>
+    <string name="account_error_name">השם חייב להכיל 2 עד 40 תווים.</string>
+    <string name="account_error_unavailable">לא ניתן לשלוח כרגע אימיילים לכניסה. יש לנסות שוב מאוחר יותר.</string>
+    <string name="account_error_token">בוצעה יציאה מהחשבון. יש להיכנס שוב.</string>
+    <string name="sandfly_directory">ספריית SandFly</string>
+    <string name="script_from_directory">מספריית SandFly.</string>
+    <string name="directory_upload">העלאה לספריית SandFly</string>
+    <string name="directory_uploading">בהעלאה</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> הועלה.</string>
+    <string name="directory_uploaded_script">עותקים מותקנים מתעדכנים לגרסה הזו באופן אוטומטי רק אחרי ש-SandFly חותם עליה.</string>
+    <string name="directory_theme_needs_version">העלאות לספריית SandFly צריכות מספר גרסה.</string>
+    <string name="sound_theme_version">גרסה</string>
+    <string name="sound_theme_set_version">הגדרת גרסה</string>
+    <string name="sound_theme_version_value">גרסה <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">החשבון הזה לא יכול להעלות לספריית SandFly.</string>
+    <string name="directory_error_taken">חשבון אחר העלה סקריפט עם המזהה הזה או ערכת נושא עם השם הזה.</string>
+    <string name="directory_error_removed">SandFly הסיר את הפריט הזה מהספרייה.</string>
+    <string name="directory_error_version">הגרסה חייבת להיות גבוהה מ-<xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">זהה ל-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> שבספרייה.</string>
+    <string name="directory_error_large">הקובץ גדול מדי.</string>
+    <string name="directory_error_invalid">לא ניתן להעלות: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">חיפוש</string>
+    <string name="directory_empty">עדיין לא הועלה דבר</string>
+    <string name="directory_none_found">לא נמצאו תוצאות</string>
+    <string name="directory_more">הצגת עוד</string>
+    <string name="directory_uploads_category">העלאות</string>
+    <string name="directory_your_uploads">ההעלאות שלך</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">הועלה על ידי <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">התקנה</string>
+    <string name="directory_report">דיווח</string>
+    <string name="directory_report_title">דיווח על <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">נשלח למפתח של SandFly.</string>
+    <string name="directory_report_reason">סיבה</string>
+    <string name="directory_reported">הדיווח נשלח</string>
+    <string name="directory_no_uploads">אין העלאות</string>
+    <string name="directory_kind_script">סקריפט</string>
+    <string name="directory_kind_theme">ערכת נושא של צלילים</string>
+    <string name="directory_removed_by_sandfly">הוסר על ידי SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one">הורדה <xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="two"><xliff:g id="count" example="2">%1$d</xliff:g> הורדות</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> הורדות</item>
+    </plurals>
+    <string name="directory_delete_title">למחוק את <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">הפריט יוסר מספריית SandFly. עותקים מותקנים יישארו.</string>
+    <string name="directory_delete">מחיקה</string>
+    <string name="sound_themes_updates_category">עדכונים</string>
+    <string name="sound_themes_auto_update">עדכון אוטומטי של ערכות נושא של צלילים</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">ערכת נושא של צלילים עודכנה (<xliff:g id="count" example="1">%1$d</xliff:g>): <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="two"><xliff:g id="count" example="2">%1$d</xliff:g> ערכות נושא של צלילים עודכנו: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ערכות נושא של צלילים עודכנו: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">כל ערכות הנושא של הצלילים מעודכנות</string>
+    <string name="title_pref_resume_volume_key">לחיצה על מקש עוצמת הקול להמשך</string>
+    <string name="value_resume_volume_key_none">ללא</string>
+    <string name="message_resume_keyguard_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״, ללחוץ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> או לנעול את הטלפון ולהעיר אותו כך שמסך הנעילה יוצג.</string>
+    <string name="message_resume_screen_on_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״, ללחוץ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> או לכבות את המסך ולהדליק אותו שוב.</string>
+    <string name="message_resume_manual_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״ או ללחוץ <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״ או לנעול את הטלפון ולהעיר אותו כך שמסך הנעילה יוצג.</string>
+    <string name="message_resume_screen_on_no_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״ או לכבות את המסך ולהדליק אותו שוב.</string>
+    <string name="message_resume_manual_no_key">כדי להמשיך, יש להקיש על ההתראה ״SandFly מושהה״.</string>
+    <string name="resume_press_volume_down_triple">3 פעמים במהירות על מקש החלשת עוצמת הקול</string>
+    <string name="resume_press_volume_down_double">2 פעמים במהירות על מקש החלשת עוצמת הקול</string>
+    <string name="resume_press_volume_down_long">לחיצה ארוכה על מקש החלשת עוצמת הקול</string>
+    <string name="resume_press_volume_up_triple">3 פעמים במהירות על מקש הגברת עוצמת הקול</string>
+    <string name="resume_press_volume_up_double">2 פעמים במהירות על מקש הגברת עוצמת הקול</string>
+    <string name="resume_press_volume_up_long">לחיצה ארוכה על מקש הגברת עוצמת הקול</string>
+    <string name="picture_description_take">צילום תמונה</string>
+    <string name="title_pref_picture_framing_guidance">הנחיות למיסגור</string>
+    <string name="title_pref_picture_framing_torch">הפעלת הפנס בחושך</string>
+    <string name="picture_framing_point">יש לכוון את המצלמה אל הטקסט</string>
+    <string name="picture_framing_move_left">שמאלה</string>
+    <string name="picture_framing_move_right">ימינה</string>
+    <string name="picture_framing_move_up">למעלה</string>
+    <string name="picture_framing_move_down">למטה</string>
+    <string name="picture_framing_move_closer">קרוב יותר</string>
+    <string name="picture_framing_move_farther">רחוק יותר</string>
+    <string name="picture_framing_hold_still">לא לזוז</string>
+    <string name="picture_framing_no_text">לא נמצא טקסט</string>
+    <string name="title_pref_caller_voice">קול המתקשר</string>
+    <string name="title_pref_caller_stream">עוצמת הקול של המתקשר</string>
+    <string name="caller_stream_speech">כמו עוצמת קול הדיבור</string>
+    <string name="title_pref_command_feedback_queue">תור למשוב פקודות</string>
+    <string name="title_place_markers">סימניות מיקום</string>
+    <string name="summary_selector_place_markers">מעבר לסימנייה הבאה או הקודמת במסך</string>
+    <string name="shortcut_go_to_place_marker">מעבר לסימנייה <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">הגדרת סימנייה <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">הסימנייה הבאה</string>
+    <string name="shortcut_previous_place_marker">הסימנייה הקודמת</string>
+    <string name="shortcut_set_place_marker">הגדרת סימנייה</string>
+    <string name="shortcut_delete_place_marker">מחיקת סימנייה</string>
+    <string name="shortcut_delete_screen_place_markers">מחיקת כל הסימניות במסך הזה</string>
+    <string name="place_marker_set">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> הוגדרה</string>
+    <string name="place_marker_number">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">סימנייה <xliff:g id="old_number" example="2">%1$d</xliff:g> היא עכשיו סימנייה <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> הועברה לכאן מ-<xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> הועברה לכאן</string>
+    <string name="place_marker_not_found">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> לא נמצאה</string>
+    <string name="place_marker_none_numbered">אין סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> במסך הזה</string>
+    <string name="place_markers_none">אין סימניות במסך הזה</string>
+    <string name="place_markers_not_found">לא נמצאו סימניות במסך הזה</string>
+    <string name="place_marker_screen_unknown">המסך לא ידוע</string>
+    <string name="place_marker_deleted">סימנייה <xliff:g id="number" example="3">%1$d</xliff:g> נמחקה</string>
+    <string name="place_marker_none_here">אין כאן סימנייה</string>
+    <string name="place_markers_locked">יש לבטל את נעילת המכשיר כדי להשתמש בסימניות</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">סימנייה <xliff:g id="count" example="1">%1$d</xliff:g> נמחקה</item>
+        <item quantity="two"><xliff:g id="count" example="3">%1$d</xliff:g> סימניות נמחקו</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> סימניות נמחקו</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">ניהול סימניות מיקום</string>
+    <string name="place_markers_this_screen">המסך הזה</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, סימנייה <xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="two"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> סימניות</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> סימניות</item>
+    </plurals>
+    <string name="place_markers_page">דף</string>
+    <string name="place_marker_no_text">אין טקסט</string>
+    <string name="place_markers_delete_all">מחיקת כל הסימניות</string>
+    <string name="place_markers_delete_all_title">למחוק את כל הסימניות בכל המסכים?</string>
+    <string name="place_markers_delete">מחיקה</string>
+    <string name="place_markers_empty">אין סימניות</string>
+    <string name="shortcut_return_from_marker">חזרה מהסימנייה</string>
+    <string name="place_marker_no_return_position">אין מיקום לחזור אליו במסך הזה</string>
+    <string name="place_marker_return_position_not_found">המיקום לחזרה לא נמצא</string>
 </resources>

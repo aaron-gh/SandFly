@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Atualizar posições dos pontos durante a escrita</string>
     <string name="title_pref_return_to_previous_keyboard">Voltar ao teclado anterior</string>
     <string name="title_pref_keep_open_after_sending">Manter o teclado aberto após o envio</string>
+    <string name="title_pref_one_dot_at_a_time">Formar celas um ponto de cada vez</string>
+    <string name="one_handed_gestures_title">Gestos com uma mão</string>
+    <string name="title_pref_orientation_lock_screen_away">Bloqueio de orientação no modo de ecrã afastado</string>
+    <string name="title_pref_orientation_lock_tabletop">Bloqueio de orientação no modo de mesa</string>
+    <string name="orientation_lock_unlocked">Desbloqueada</string>
+    <string name="orientation_lock_rotation">Rotação do ecrã %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Anunciar sugestões de preenchimento automático</string>
+    <string name="no_field_suggestions_announcement">Nenhuma sugestão de preenchimento automático</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d sugestão de preenchimento automático</item>
+        <item quantity="other">%d sugestões de preenchimento automático</item>
+        <item quantity="many">%d sugestões de preenchimento automático</item>
+    </plurals>
 </resources>

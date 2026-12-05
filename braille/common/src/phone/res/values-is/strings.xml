@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indónesíska</string>
     <string name="code_user_facing_name_afrikaans">Afríkanska</string>
     <string name="bk_gesture_dictate">Lesa fyrir</string>
+    <string name="slate_and_stylus">Spjald og stíll</string>
+    <string name="slate_and_stylus_detail">Haltu tækinu uppréttu að þér, punktar 4 5 6 vinstra megin og 1 2 3 hægra megin (spjald og stíll)</string>
+    <string name="reverse_slate_and_stylus">Öfugt spjald og stíll</string>
+    <string name="reverse_slate_and_stylus_detail">Haltu tækinu uppréttu að þér, punktar 1 2 3 vinstra megin og 4 5 6 hægra megin (öfugt spjald og stíll)</string>
+    <string name="braille_cell_no_dots">Engir punktar</string>
+    <string name="bk_gesture_previous_field_suggestion">Fyrri tillaga að útfyllingu</string>
+    <string name="bk_gesture_next_field_suggestion">Næsta tillaga að útfyllingu</string>
+    <string name="bk_gesture_choose_field_suggestion">Velja tillögu að útfyllingu</string>
 </resources>

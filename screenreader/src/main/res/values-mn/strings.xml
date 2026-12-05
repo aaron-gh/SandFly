@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Текст өөрчлөгдсөн. Солиогүй.</string>
   <string name="translation_field_too_long">Текст орчуулахад хэт урт. <xliff:g id="count" example="5,000">%1$s</xliff:g> хүртэлх тэмдэгт сонгоно уу.</string>
   <string name="title_pref_dictation_languages">Хэлж бичүүлэх хэлүүд</string>
+    <string name="title_list_reading">Жагсаалтын шинэ зүйлсийг унших</string>
+    <string name="list_reading_action_on">Энэ жагсаалтын шинэ зүйлсийг унших</string>
+    <string name="list_reading_action_off">Энэ жагсаалтын шинэ зүйлсийг уншихыг зогсоох</string>
+    <string name="list_reading_turned_on">Энэ жагсаалтын шинэ зүйлсийг уншиж байна</string>
+    <string name="list_reading_turned_off">Энэ жагсаалтын шинэ зүйлсийг уншихыг зогсоосон</string>
+    <string name="list_reading_empty">Жагсаалт байхгүй</string>
+    <string name="list_reading_remove">Хасах</string>
+    <string name="list_reading_remove_all">Бүх жагсаалтыг хасах</string>
+    <string name="list_reading_removed">Жагсаалтыг хассан</string>
+    <string name="label_dialog_text_position">Энэ элементийн шошго болгон ашиглах текстийг оруулна уу\nДотоод view нэр байхгүй. Байрлал: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android-н хүртээмжийн тохиргоо</string>
+    <string name="title_pref_handwriting_gestures">Гар бичмэлийн гарын зангаа</string>
+    <string name="handwriting_action_none">Үйлдэл байхгүй</string>
+    <string name="handwriting_action_space">Зай бичих</string>
+    <string name="handwriting_action_delete">Курсорын өмнөх тэмдэгтийг устгах</string>
+    <string name="handwriting_action_new_line">Шинэ мөр эсвэл талбарын үйлдэл</string>
+    <string name="handwriting_action_next_reading">Сүүлийн бичвэрийн дараагийн таних хувилбар</string>
+    <string name="handwriting_action_read_before_cursor">Курсорын өмнөх текстийг унших</string>
+    <string name="handwriting_action_read_all">Бүх текстийг унших</string>
+    <string name="handwriting_action_next_character">Дараагийн тэмдэгт рүү шилжих</string>
+    <string name="handwriting_action_previous_character">Өмнөх тэмдэгт рүү шилжих</string>
+    <string name="handwriting_action_next_word">Дараагийн үг рүү шилжих</string>
+    <string name="handwriting_action_previous_word">Өмнөх үг рүү шилжих</string>
+    <string name="handwriting_action_next_sentence">Дараагийн өгүүлбэр рүү шилжих</string>
+    <string name="handwriting_action_previous_sentence">Өмнөх өгүүлбэр рүү шилжих</string>
+    <string name="handwriting_action_next_paragraph">Дараагийн догол мөр рүү шилжих</string>
+    <string name="handwriting_action_previous_paragraph">Өмнөх догол мөр рүү шилжих</string>
+    <string name="handwriting_action_start_of_text">Текстийн эхэнд шилжих</string>
+    <string name="handwriting_action_end_of_text">Текстийн төгсгөлд шилжих</string>
+    <string name="handwriting_action_selection_mode">Сонголтын горимыг асаах эсвэл унтраах</string>
+    <string name="handwriting_action_select_all">Бүгдийг сонгох</string>
+    <string name="handwriting_action_cut">Таслах</string>
+    <string name="handwriting_action_copy">Хуулах</string>
+    <string name="handwriting_action_paste">Буулгах</string>
+    <string name="handwriting_action_delete_all">Бүгдийг сонгоод устгах</string>
+    <string name="handwriting_action_tutorial">Зааварчилгааг нээх</string>
+    <string name="handwriting_action_hide">Гарыг нуух</string>
+    <string name="handwriting_action_next_keyboard">Дараагийн гар</string>
+    <string name="handwriting_action_previous_keyboard">Өмнөх гар</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> секундын дотор зангаа хийгдээгүй</string>
+    <string name="script_builder_recording_started">Бичлэг хийж байна. Зүйлийг, дараа нь түүний дараах зүйл бүрийг (жишээ нь цэсийн зүйлс) дарж, дараа нь «Үйлдэл бичиж байна» мэдэгдлийг нээнэ үү.</string>
+    <string name="script_builder_recording_unnamed">ID эсвэл шошгогүй зүйлс дээрх даралтыг бичээгүй.</string>
+    <string name="hide_screen_turned_off_after_stop">Дэлгэцийг нуух унтраалттай. SandFly дэлгэцийг нуусны дараа шууд унтарсан.</string>
+    <string name="title_pref_window_names_on_app_change">Цонхны нэрийг зөвхөн апп солигдоход</string>
+    <string name="directory_rights_message">Зөвхөн түгээх эрхтэй контентоо байршуулна уу: өөрийн хийсэн, эсвэл хуваалцах зөвшөөрөлтэй контент. Энэ нь байршуулж буй бүх зүйлд, жишээ нь код болон дуунд хамаарна.</string>
+    <string name="directory_rights_agree">Зөвшөөрөөд байршуулах</string>
+    <string name="directory_version_removed"><xliff:g id="version" example="1.2">%1$s</xliff:g> хувилбарыг SandFly хассан: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Брайл оруулга</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Брайл товч дарах</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Брайл товчнууд</string>
+    <string name="braille_input_on">Брайл оруулга асаалттай</string>
+    <string name="braille_input_off">Брайл оруулга унтраалттай</string>
+    <string name="braille_input_no_dots">Цэг байхгүй</string>
+    <string name="shortcut_toggle_braille_input">Брайл оруулгыг асаах эсвэл унтраах</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB товчлолууд</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Товчилсон үгс</string>
+    <string name="abbreviation_add">Товчилсон үг нэмэх</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Товчилсон үг</string>
+    <string name="abbreviation_text">Текст</string>
+    <string name="abbreviation_enter_abbreviation">1-ээс 32 үсэг оруулна уу</string>
+    <string name="abbreviation_enter_text">Нэг мөрөнд 1-ээс 500 тэмдэгт оруулна уу</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, задаргааг буцаасан</string>
+    <string name="title_pref_category_spelling">Үсгийн алдаа</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Үсгийн алдаа шалгагч</string>
+    <string name="value_spell_checker_android">Android-н үсгийн алдаа шалгагч</string>
+    <string name="value_spell_checker_dictionary">Татаж авсан толь бичиг</string>
+    <string name="value_spell_checker_off">Унтраалттай</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Үсгийн алдаа шалгагчийн хэл</string>
+    <string name="value_spell_language_word_list">Үгийн жагсаалтын хэл</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Толь бичиг татах</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Толь бичгийг татаж байна</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Толь бичгийг устгах</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Толь бичгийг татаж авлаа</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Толь бичгийг татаж чадсангүй</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Толь бичгийг устгасан</string>
+    <string name="directory_reviews">Сэтгэгдлүүд</string>
+    <string name="directory_reviews_of">Сэтгэгдлүүд: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Сэтгэгдэл</string>
+    <string name="directory_review_of">Сэтгэгдэл: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Сэтгэгдэл байхгүй</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">засварласан: <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly хассан: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Шалтгаан: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Таны сэтгэгдэл</string>
+    <string name="directory_review_write">Сэтгэгдэл бичих</string>
+    <string name="directory_review_write_title">Сэтгэгдэл: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Сэтгэгдэл засах: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Үнэлгээ</string>
+    <string name="directory_review_text">Сэтгэгдлийн текст</string>
+    <string name="directory_review_report_title">Сэтгэгдлийн талаар мэдээлэх, зохиогч: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Хариултын талаар мэдээлэх, зохиогч: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Сэтгэгдэл болон түүний өмнөх хувилбаруудыг устгах уу?</string>
+    <string name="directory_response_delete_message">Хариулт болон түүний өмнөх хувилбаруудыг устгах уу?</string>
+    <string name="directory_response_from">Хариулт, зохиогч <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Хариулт</string>
+    <string name="directory_response_by">Хариулт, зохиогч: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Хариулах</string>
+    <string name="directory_review_revisions">Сэтгэгдлийн хувилбарууд</string>
+    <string name="directory_response_revisions">Хариултын хувилбарууд</string>
+    <string name="directory_review_edited_by_sandfly">SandFly засварласан</string>
+    <string name="directory_review_edit">Сэтгэгдэл засах</string>
+    <string name="directory_review_delete">Сэтгэгдэл устгах</string>
+    <string name="directory_response_edit">Хариулт засах</string>
+    <string name="directory_response_delete">Хариулт устгах</string>
+    <string name="directory_response_title">Хариулт, хэнд: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Сэтгэгдлийн мэдэгдлүүд</string>
+    <string name="directory_no_notifications">Мэдэгдэл байхгүй</string>
+    <string name="directory_notification_unread">Уншаагүй</string>
+    <string name="directory_notification_review_new">Шинэ сэтгэгдэл: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Сэтгэгдлийг засварласан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">SandFly таны сэтгэгдлийг устгасан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly таны сэтгэгдлийг сэргээсэн: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly таны сэтгэгдлийг засварласан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly таны сэтгэгдлийн өмнөх хувилбарыг устгасан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Таны сэтгэгдэлд ирсэн хариулт: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Таны сэтгэгдэлд ирсэн хариултыг засварласан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly сэтгэгдэлд өгсөн таны хариултыг устгасан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly сэтгэгдэлд өгсөн таны хариултыг сэргээсэн: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly сэтгэгдэлд өгсөн таны хариултыг засварласан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly сэтгэгдэлд өгсөн таны хариултын өмнөх хувилбарыг устгасан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Өөрийн байршуулсан зүйлд сэтгэгдэл бичих боломжгүй.</string>
+    <string name="directory_review_error_owner">Зөвхөн байршуулагч хариулах боломжтой.</string>
+    <string name="directory_review_error_removed">Үүнийг SandFly хассан. Өөрчлөх боломжгүй.</string>
+    <string name="directory_review_error_text">Хамгийн ихдээ 2000 тэмдэгт.</string>
+    <string name="directory_review_error_revisions">Хэт олон удаа засварласан.</string>
+    <string name="directory_review_error_not_found">Олдсонгүй. Устгагдсан байж магадгүй.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> од</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> од</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Үнэлгээ: 5-аас <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> сэтгэгдэл</item>
+        <item quantity="other">Үнэлгээ: 5-аас <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="12">%2$d</xliff:g> сэтгэгдэл</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> шинэ сэтгэгдлийн мэдэгдэл</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> шинэ сэтгэгдлийн мэдэгдэл</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (орос)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, татаж авсан загвар шаардлагатай</string>
+    <string name="title_pref_gigaam_models">GigaAM загварууд (орос)</string>
+    <string name="title_pref_one_finger_tap_time">Нэг хуруугаар товших хамгийн урт хугацаа</string>
+    <string name="title_pref_volume_keys_during_calls">Дуудлагын үеэр дууны товчны тушаалууд</string>
+    <string name="shortcut_toggle_keep_screen_on">Дэлгэцийг асаалттай байлгах эсвэл дэлгэцийн хугацаа дуусахыг зөвшөөрөх</string>
+    <string name="keep_screen_on_now_on">Дэлгэцийг асаалттай байлгаж байна</string>
+    <string name="keep_screen_on_now_off">Дэлгэцийн хугацаа дуусахыг зөвшөөрсөн</string>
+    <string name="title_pref_ai_descriptions_service">Тайлбарын AI үйлчилгээ</string>
+    <string name="title_pref_ai_translation_service">Орчуулгын AI үйлчилгээ</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> тохиргоон дахь загвар</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android хүрэлтийг хуруу өргөгдөхөөс өмнө цуцалсан, алга гэж үзсэн хүрэлтэд ингэдэг.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Товшихдоо хуруу хэт удаан хүрсэн хэвээр байна. <xliff:g id="setting">%1$s</xliff:g> тохиргоог уртасгавал илүү урт товшилт зөвшөөрөгдөнө.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android том эсвэл жигд бус хүрэлцэх талбайтай хүрэлтийг цуцалдаг. Жижиг талбайгаар хүрнэ үү.</string>
+    <string name="item_detail_description">Тайлбар</string>
+    <string name="shortcut_toggle_explore_by_touch">Хүрэлтээр судлахыг асаах эсвэл унтраах</string>
+    <string name="explore_by_touch_now_on">Хүрэлтээр судлах асаалттай</string>
+    <string name="explore_by_touch_now_off">Хүрэлтээр судлах унтраалттай. Асаахын тулд энэ тушаалыг товчоор ажиллуулах эсвэл SandFly-г унтрааж дахин асаана уу.</string>
+    <string name="live_recognition_torch">Гар чийдэн</string>
+    <string name="shortcut_list_gestures">Зангааны жагсаалт</string>
+    <string name="shortcut_list_app_gestures">Энэ апп дахь зангааны жагсаалт</string>
+    <string name="list_gestures_profile_title">Зангаа: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Зангаа байхгүй</string>
+    <string name="list_app_gestures_none">Энэ апп-д зангаа байхгүй</string>
+    <string name="directory_kind_macro">Макро</string>
+    <string name="directory_kind_gesture_profile">Зангааны профайл</string>
+    <string name="directory_kind_keymap">Гарны зураглал</string>
+    <string name="directory_kind_app">Апп дахь зангаа болон гарын товчлол</string>
+    <string name="directory_upload_title">Байршуулах: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Тайлбар</string>
+    <string name="directory_uploaded_item">Байршуулсан: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, хувилбар <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Каталог дахь хувилбартай ижил.</string>
+    <string name="directory_replaces">Энэ утсан дээр орлуулна: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Орлуулах</string>
+    <string name="directory_updates_category">Шинэчлэлт</string>
+    <string name="directory_version">Хувилбар <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Хувилбар <xliff:g id="version" example="2">%1$s</xliff:g>, суулгасан</string>
+    <string name="directory_update_available">Хувилбар <xliff:g id="version" example="3">%1$s</xliff:g> боломжтой, хувилбар <xliff:g id="installed" example="2">%2$s</xliff:g> суулгасан</string>
+    <string name="account_error_banned">Энэ SandFly бүртгэлийг хориглосон.</string>
+    <string name="account_title">SandFly бүртгэл</string>
+    <string name="account_not_signed_in">Нэвтрээгүй</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly бүртгэлд нэвтрэх</string>
+    <string name="account_sign_in_message">Нэвтрэх бүрд энэ хаяг руу код илгээнэ. Хаягийг бусдад харуулахгүй.</string>
+    <string name="account_email">Имэйл хаяг</string>
+    <string name="account_code">Код</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> руу илгээсэн кодыг оруулна уу.</string>
+    <string name="account_name">Байршуулалт дээр харагдах нэр</string>
+    <string name="account_name_message">2-оос 40 тэмдэгт.</string>
+    <string name="account_sign_out">Гарах</string>
+    <string name="account_failed">Амжилтгүй: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Хэт олон хүсэлт. Дараа дахин оролдоно уу.</string>
+    <string name="account_error_email">Имэйл хаяг буруу байна.</string>
+    <string name="account_error_code">Код буруу эсвэл хугацаа дууссан.</string>
+    <string name="account_error_name">Нэр 2-оос 40 тэмдэгттэй байх ёстой.</string>
+    <string name="account_error_unavailable">Нэвтрэх имэйлийг одоо илгээх боломжгүй. Дараа дахин оролдоно уу.</string>
+    <string name="account_error_token">Бүртгэлээс гарсан. Дахин нэвтэрнэ үү.</string>
+    <string name="sandfly_directory">SandFly каталог</string>
+    <string name="script_from_directory">SandFly каталогоос.</string>
+    <string name="directory_upload">SandFly каталогт байршуулах</string>
+    <string name="directory_uploading">Байршуулж байна</string>
+    <string name="directory_uploaded">Байршуулсан: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Суулгасан хуулбарууд SandFly үүнд гарын үсэг зурсны дараа л энэ хувилбар руу автоматаар шинэчлэгдэнэ.</string>
+    <string name="directory_theme_needs_version">SandFly каталогт байршуулахад хувилбар шаардлагатай.</string>
+    <string name="sound_theme_version">Хувилбар</string>
+    <string name="sound_theme_set_version">Хувилбар тохируулах</string>
+    <string name="sound_theme_version_value">Хувилбар <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Энэ бүртгэл SandFly каталогт байршуулах боломжгүй.</string>
+    <string name="directory_error_taken">Энэ ID-тай скрипт эсвэл энэ нэртэй загварыг өөр бүртгэл байршуулсан.</string>
+    <string name="directory_error_removed">SandFly энэ зүйлийг каталогоос хассан.</string>
+    <string name="directory_error_version">Хувилбар <xliff:g id="version" example="1.2">%1$s</xliff:g>-ээс өндөр байх ёстой.</string>
+    <string name="directory_error_duplicate">Каталог дахь <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-тэй ижил.</string>
+    <string name="directory_error_large">Файл хэт том байна.</string>
+    <string name="directory_error_invalid">Байршуулах боломжгүй: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Хайх</string>
+    <string name="directory_empty">Одоогоор юу ч байршуулаагүй</string>
+    <string name="directory_none_found">Юу ч олдсонгүй</string>
+    <string name="directory_more">Илүүг харуулах</string>
+    <string name="directory_uploads_category">Байршуулалт</string>
+    <string name="directory_your_uploads">Таны байршуулалт</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Байршуулсан: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Суулгах</string>
+    <string name="directory_report">Мэдээлэх</string>
+    <string name="directory_report_title">Мэдээлэх: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">SandFly-н хөгжүүлэгч рүү илгээнэ.</string>
+    <string name="directory_report_reason">Шалтгаан</string>
+    <string name="directory_reported">Мэдээллийг илгээсэн</string>
+    <string name="directory_no_uploads">Байршуулалт байхгүй</string>
+    <string name="directory_kind_script">Скрипт</string>
+    <string name="directory_kind_theme">Дууны загвар</string>
+    <string name="directory_removed_by_sandfly">SandFly хассан</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> татан авалт</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> татан авалт</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>-г устгах уу?</string>
+    <string name="directory_delete_message">Үүнийг SandFly каталогоос хасна. Суулгасан хуулбарууд хэвээр үлдэнэ.</string>
+    <string name="directory_delete">Устгах</string>
+    <string name="sound_themes_updates_category">Шинэчлэлт</string>
+    <string name="sound_themes_auto_update">Дууны загваруудыг автоматаар шинэчлэх</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> дууны загварыг шинэчилсэн: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> дууны загварыг шинэчилсэн: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Бүх дууны загвар шинэчлэгдсэн</string>
+    <string name="title_pref_resume_volume_key">Үргэлжлүүлэх дууны товч дарах</string>
+    <string name="value_resume_volume_key_none">Байхгүй</string>
+    <string name="message_resume_keyguard_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товшиж, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> дарж, эсвэл түгжигдсэн дэлгэц гарч ирэхээр утсаа түгжиж сэрээнэ үү.</string>
+    <string name="message_resume_screen_on_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товшиж, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> дарж, эсвэл дэлгэцийг унтрааж дахин асаана уу.</string>
+    <string name="message_resume_manual_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товших эсвэл <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> дарна уу.</string>
+    <string name="message_resume_keyguard_no_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товших эсвэл түгжигдсэн дэлгэц гарч ирэхээр утсаа түгжиж сэрээнэ үү.</string>
+    <string name="message_resume_screen_on_no_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товших эсвэл дэлгэцийг унтрааж дахин асаана уу.</string>
+    <string name="message_resume_manual_no_key">Үргэлжлүүлэхийн тулд «SandFly түр зогссон» мэдэгдлийг товшино уу.</string>
+    <string name="resume_press_volume_down_triple">дуу багасгах товчийг 3 удаа хурдан</string>
+    <string name="resume_press_volume_down_double">дуу багасгах товчийг 2 удаа хурдан</string>
+    <string name="resume_press_volume_down_long">дуу багасгах товчийг удаан</string>
+    <string name="resume_press_volume_up_triple">дуу нэмэх товчийг 3 удаа хурдан</string>
+    <string name="resume_press_volume_up_double">дуу нэмэх товчийг 2 удаа хурдан</string>
+    <string name="resume_press_volume_up_long">дуу нэмэх товчийг удаан</string>
+    <string name="picture_description_take">Зураг авах</string>
+    <string name="title_pref_picture_framing_guidance">Кадр тааруулах заавар</string>
+    <string name="title_pref_picture_framing_torch">Харанхуйд гар чийдэн асаах</string>
+    <string name="picture_framing_point">Камерыг текст рүү чиглүүлнэ үү</string>
+    <string name="picture_framing_move_left">Зүүн тийш хөдөлгө</string>
+    <string name="picture_framing_move_right">Баруун тийш хөдөлгө</string>
+    <string name="picture_framing_move_up">Дээш хөдөлгө</string>
+    <string name="picture_framing_move_down">Доош хөдөлгө</string>
+    <string name="picture_framing_move_closer">Ойртуул</string>
+    <string name="picture_framing_move_farther">Холдуул</string>
+    <string name="picture_framing_hold_still">Хөдөлгөөнгүй барь</string>
+    <string name="picture_framing_no_text">Текст олдсонгүй</string>
+    <string name="title_pref_caller_voice">Дуудлага хийгчийн хоолой</string>
+    <string name="title_pref_caller_stream">Дуудлага хийгчийн дууны түвшин</string>
+    <string name="caller_stream_speech">Ярианы дууны түвшинтэй ижил</string>
+    <string name="title_pref_command_feedback_queue">Тушаалын хариуг дараалалд оруулах</string>
+    <string name="title_place_markers">Байршлын тэмдэглэгээ</string>
+    <string name="summary_selector_place_markers">Дэлгэц дээрх дараагийн эсвэл өмнөх тэмдэглэгээ рүү шилжих</string>
+    <string name="shortcut_go_to_place_marker"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээ рүү очих</string>
+    <string name="shortcut_set_place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээг тохируулах</string>
+    <string name="shortcut_next_place_marker">Дараагийн тэмдэглэгээ</string>
+    <string name="shortcut_previous_place_marker">Өмнөх тэмдэглэгээ</string>
+    <string name="shortcut_set_place_marker">Тэмдэглэгээ тохируулах</string>
+    <string name="shortcut_delete_place_marker">Тэмдэглэгээ устгах</string>
+    <string name="shortcut_delete_screen_place_markers">Энэ дэлгэцийн бүх тэмдэглэгээг устгах</string>
+    <string name="place_marker_set"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээг тохируулсан</string>
+    <string name="place_marker_number">Тэмдэглэгээ <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered"><xliff:g id="old_number" example="2">%1$d</xliff:g>-р тэмдэглэгээ одоо <xliff:g id="new_number" example="5">%2$d</xliff:g>-р тэмдэглэгээ боллоо</string>
+    <string name="place_marker_moved_here_from"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээг энд шилжүүлсэн, өмнөх байрлал: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээг энд шилжүүлсэн</string>
+    <string name="place_marker_not_found"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээ олдсонгүй</string>
+    <string name="place_marker_none_numbered">Энэ дэлгэцэд <xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээ байхгүй</string>
+    <string name="place_markers_none">Энэ дэлгэцэд тэмдэглэгээ байхгүй</string>
+    <string name="place_markers_not_found">Энэ дэлгэцэд тэмдэглэгээ олдсонгүй</string>
+    <string name="place_marker_screen_unknown">Дэлгэц тодорхойгүй</string>
+    <string name="place_marker_deleted"><xliff:g id="number" example="3">%1$d</xliff:g>-р тэмдэглэгээг устгасан</string>
+    <string name="place_marker_none_here">Энд тэмдэглэгээ байхгүй</string>
+    <string name="place_markers_locked">Тэмдэглэгээ ашиглахын тулд төхөөрөмжийн түгжээг тайлна уу</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> тэмдэглэгээг устгасан</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> тэмдэглэгээг устгасан</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Байршлын тэмдэглэгээг удирдах</string>
+    <string name="place_markers_this_screen">Энэ дэлгэц</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> тэмдэглэгээ</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> тэмдэглэгээ</item>
+    </plurals>
+    <string name="place_markers_page">Хуудас</string>
+    <string name="place_marker_no_text">Текст байхгүй</string>
+    <string name="place_markers_delete_all">Бүх тэмдэглэгээг устгах</string>
+    <string name="place_markers_delete_all_title">Бүх дэлгэцийн бүх тэмдэглэгээг устгах уу?</string>
+    <string name="place_markers_delete">Устгах</string>
+    <string name="place_markers_empty">Тэмдэглэгээ байхгүй</string>
+    <string name="shortcut_return_from_marker">Тэмдэглэгээнээс буцах</string>
+    <string name="place_marker_no_return_position">Энэ дэлгэцэд буцах байрлал байхгүй</string>
+    <string name="place_marker_return_position_not_found">Буцах байрлал олдсонгүй</string>
 </resources>

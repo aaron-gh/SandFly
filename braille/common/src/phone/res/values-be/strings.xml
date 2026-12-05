@@ -167,4 +167,12 @@
     <string name="code_user_facing_name_indonesian">Інданезійская</string>
     <string name="code_user_facing_name_afrikaans">Афрыкаанс</string>
     <string name="bk_gesture_dictate">Дыктаваць</string>
+    <string name="slate_and_stylus">Рэжым «Прыбор і грыфель»</string>
+    <string name="slate_and_stylus_detail">Трымайце прыладу вертыкальна экранам да сябе, кропкі 4 5 6 злева і 1 2 3 справа (рэжым «Прыбор і грыфель»)</string>
+    <string name="reverse_slate_and_stylus">Адваротны рэжым «Прыбор і грыфель»</string>
+    <string name="reverse_slate_and_stylus_detail">Трымайце прыладу вертыкальна экранам да сябе, кропкі 1 2 3 злева і 4 5 6 справа (адваротны рэжым «Прыбор і грыфель»)</string>
+    <string name="braille_cell_no_dots">Няма кропак</string>
+    <string name="bk_gesture_previous_field_suggestion">Папярэдняя прапанова аўтазапаўнення</string>
+    <string name="bk_gesture_next_field_suggestion">Наступная прапанова аўтазапаўнення</string>
+    <string name="bk_gesture_choose_field_suggestion">Выбраць прапанову аўтазапаўнення</string>
 </resources>

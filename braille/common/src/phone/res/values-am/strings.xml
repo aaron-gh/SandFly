@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ኢንዶኔዥያኛ</string>
     <string name="code_user_facing_name_afrikaans">አፍሪካንስ</string>
     <string name="bk_gesture_dictate">በቃል አስጽፍ</string>
+    <string name="slate_and_stylus">የሰሌዳ እና ብዕር ሁነታ</string>
+    <string name="slate_and_stylus_detail">መሣሪያውን ወደ እርስዎ አዙረው ቀጥ አድርገው ይያዙ፣ ነጥቦች 4 5 6 በግራ እና 1 2 3 በቀኝ (የሰሌዳ እና ብዕር ሁነታ)</string>
+    <string name="reverse_slate_and_stylus">የተገለበጠ የሰሌዳ እና ብዕር ሁነታ</string>
+    <string name="reverse_slate_and_stylus_detail">መሣሪያውን ወደ እርስዎ አዙረው ቀጥ አድርገው ይያዙ፣ ነጥቦች 1 2 3 በግራ እና 4 5 6 በቀኝ (የተገለበጠ የሰሌዳ እና ብዕር ሁነታ)</string>
+    <string name="braille_cell_no_dots">ምንም ነጥቦች የሉም</string>
+    <string name="bk_gesture_previous_field_suggestion">ቀዳሚ የራስ-ሙላ አስተያየት</string>
+    <string name="bk_gesture_next_field_suggestion">ቀጣይ የራስ-ሙላ አስተያየት</string>
+    <string name="bk_gesture_choose_field_suggestion">የራስ-ሙላ አስተያየት ምረጥ</string>
 </resources>

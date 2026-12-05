@@ -169,4 +169,12 @@
     <string name="code_user_facing_name_indonesian">الإندونيسية</string>
     <string name="code_user_facing_name_afrikaans">الأفريقانية</string>
     <string name="bk_gesture_dictate">الإملاء الصوتي</string>
+    <string name="slate_and_stylus">وضع اللوح والمخرز</string>
+    <string name="slate_and_stylus_detail">أمسِك الجهاز عموديًا مواجهًا لك، النقاط 4 5 6 على اليسار و1 2 3 على اليمين (وضع اللوح والمخرز)</string>
+    <string name="reverse_slate_and_stylus">وضع اللوح والمخرز المعكوس</string>
+    <string name="reverse_slate_and_stylus_detail">أمسِك الجهاز عموديًا مواجهًا لك، النقاط 1 2 3 على اليسار و4 5 6 على اليمين (وضع اللوح والمخرز المعكوس)</string>
+    <string name="braille_cell_no_dots">لا توجد نقاط</string>
+    <string name="bk_gesture_previous_field_suggestion">اقتراح الإكمال التلقائي السابق</string>
+    <string name="bk_gesture_next_field_suggestion">اقتراح الإكمال التلقائي التالي</string>
+    <string name="bk_gesture_choose_field_suggestion">اختيار اقتراح الإكمال التلقائي</string>
 </resources>

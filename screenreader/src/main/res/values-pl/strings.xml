@@ -2974,4 +2974,112 @@
   <string name="translation_field_changed">Tekst się zmienił. Nie zastąpiono.</string>
   <string name="translation_field_too_long">Tekst jest za długi do przetłumaczenia. Zaznacz do <xliff:g id="count" example="5,000">%1$s</xliff:g> znaków.</string>
   <string name="title_pref_dictation_languages">Języki dyktowania</string>
+    <string name="title_list_reading">Odczytywanie nowych elementów list</string>
+    <string name="list_reading_action_on">Odczytuj nowe elementy tej listy</string>
+    <string name="list_reading_action_off">Przestań odczytywać nowe elementy tej listy</string>
+    <string name="list_reading_turned_on">Odczytywanie nowych elementów tej listy włączone</string>
+    <string name="list_reading_turned_off">Odczytywanie nowych elementów tej listy wyłączone</string>
+    <string name="list_reading_empty">Brak list</string>
+    <string name="list_reading_remove">Usuń</string>
+    <string name="list_reading_remove_all">Usuń wszystkie listy</string>
+    <string name="list_reading_removed">Lista usunięta</string>
+    <string name="label_dialog_text_position">Wpisz tekst, który będzie etykietą tego elementu\nBrak wewnętrznej nazwy widoku. Pozycja: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Ustawienia ułatwień dostępu Androida</string>
+    <string name="title_pref_handwriting_gestures">Gesty klawiatury pisma ręcznego</string>
+    <string name="handwriting_action_none">Brak działania</string>
+    <string name="handwriting_action_space">Wpisz spację</string>
+    <string name="handwriting_action_delete">Usuń znak przed kursorem</string>
+    <string name="handwriting_action_new_line">Nowy wiersz lub działanie pola</string>
+    <string name="handwriting_action_next_reading">Następny wariant rozpoznania ostatniego zapisu</string>
+    <string name="handwriting_action_read_before_cursor">Odczytaj tekst przed kursorem</string>
+    <string name="handwriting_action_read_all">Odczytaj cały tekst</string>
+    <string name="handwriting_action_next_character">Przejdź do następnego znaku</string>
+    <string name="handwriting_action_previous_character">Przejdź do poprzedniego znaku</string>
+    <string name="handwriting_action_next_word">Przejdź do następnego słowa</string>
+    <string name="handwriting_action_previous_word">Przejdź do poprzedniego słowa</string>
+    <string name="handwriting_action_next_sentence">Przejdź do następnego zdania</string>
+    <string name="handwriting_action_previous_sentence">Przejdź do poprzedniego zdania</string>
+    <string name="handwriting_action_next_paragraph">Przejdź do następnego akapitu</string>
+    <string name="handwriting_action_previous_paragraph">Przejdź do poprzedniego akapitu</string>
+    <string name="handwriting_action_start_of_text">Przejdź na początek tekstu</string>
+    <string name="handwriting_action_end_of_text">Przejdź na koniec tekstu</string>
+    <string name="handwriting_action_selection_mode">Włącz lub wyłącz tryb zaznaczania</string>
+    <string name="handwriting_action_select_all">Zaznacz wszystko</string>
+    <string name="handwriting_action_cut">Wytnij</string>
+    <string name="handwriting_action_copy">Kopiuj</string>
+    <string name="handwriting_action_paste">Wklej</string>
+    <string name="handwriting_action_delete_all">Zaznacz wszystko i usuń</string>
+    <string name="handwriting_action_tutorial">Otwórz samouczek</string>
+    <string name="handwriting_action_hide">Ukryj klawiaturę</string>
+    <string name="handwriting_action_next_keyboard">Następna klawiatura</string>
+    <string name="handwriting_action_previous_keyboard">Poprzednia klawiatura</string>
+    <string name="command_perform_gesture_timeout">Brak gestu w ciągu <xliff:g id="seconds" example="10">%1$d</xliff:g> s</string>
+    <string name="script_builder_recording_started">Nagrywanie. Kliknij element, potem każdy kolejny element, np. pozycje menu, a następnie otwórz powiadomienie „Nagrywanie czynności”.</string>
+    <string name="script_builder_recording_unnamed">Nie nagrano kliknięć elementów bez identyfikatora lub etykiety.</string>
+    <string name="hide_screen_turned_off_after_stop">Ukrywanie ekranu wyłączone. SandFly został wyłączony zaraz po ukryciu ekranu.</string>
+    <string name="title_pref_window_names_on_app_change">Nazwy okien tylko przy zmianie aplikacji</string>
+    <string name="directory_rights_message">Publikuj tylko treści, do których rozpowszechniania masz prawo: treści utworzone przez Ciebie lub takie, które możesz udostępniać za zgodą. Dotyczy to wszystkiego w publikacji, np. kodu i dźwięków.</string>
+    <string name="directory_rights_agree">Zgadzam się i publikuję</string>
+    <string name="directory_version_removed">Wersja <xliff:g id="version" example="1.2">%1$s</xliff:g> usunięta przez SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Wprowadzanie brajlem</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Naciśnięcia klawiszy brajlowskich</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Klawisze brajlowskie</string>
+    <string name="braille_input_on">Wprowadzanie brajlem włączone</string>
+    <string name="braille_input_off">Wprowadzanie brajlem wyłączone</string>
+    <string name="braille_input_no_dots">Brak punktów</string>
+    <string name="shortcut_toggle_braille_input">Włącz lub wyłącz wprowadzanie brajlem</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Skróty UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Skróty</string>
+    <string name="abbreviation_add">Dodaj skrót</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Skrót</string>
+    <string name="abbreviation_text">Tekst</string>
+    <string name="abbreviation_enter_abbreviation">Wpisz od 1 do 32 liter</string>
+    <string name="abbreviation_enter_text">Wpisz od 1 do 500 znaków w jednym wierszu</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, rozwinięcie cofnięte</string>
+    <string name="title_place_markers">Znaczniki miejsc</string>
+    <string name="summary_selector_place_markers">Przechodzenie do następnego lub poprzedniego znacznika na ekranie</string>
+    <string name="shortcut_go_to_place_marker">Przejdź do znacznika <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Ustaw znacznik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Następny znacznik</string>
+    <string name="shortcut_previous_place_marker">Poprzedni znacznik</string>
+    <string name="shortcut_set_place_marker">Ustaw znacznik</string>
+    <string name="shortcut_delete_place_marker">Usuń znacznik</string>
+    <string name="shortcut_delete_screen_place_markers">Usuń wszystkie znaczniki na tym ekranie</string>
+    <string name="place_marker_set">Ustawiono znacznik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_number">Znacznik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Znacznik <xliff:g id="old_number" example="2">%1$d</xliff:g> to teraz znacznik <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Znacznik <xliff:g id="number" example="3">%1$d</xliff:g> przeniesiony tutaj z elementu <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Znacznik <xliff:g id="number" example="3">%1$d</xliff:g> przeniesiony tutaj</string>
+    <string name="place_marker_not_found">Nie znaleziono znacznika <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_numbered">Brak znacznika <xliff:g id="number" example="3">%1$d</xliff:g> na tym ekranie</string>
+    <string name="place_markers_none">Brak znaczników na tym ekranie</string>
+    <string name="place_markers_not_found">Nie znaleziono znaczników na tym ekranie</string>
+    <string name="place_marker_screen_unknown">Nieznany ekran</string>
+    <string name="place_marker_deleted">Usunięto znacznik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_here">Brak znacznika w tym miejscu</string>
+    <string name="place_markers_locked">Odblokuj urządzenie, aby używać znaczników</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Usunięto <xliff:g id="count" example="1">%1$d</xliff:g> znacznik</item>
+        <item quantity="few">Usunięto <xliff:g id="count" example="3">%1$d</xliff:g> znaczniki</item>
+        <item quantity="many">Usunięto <xliff:g id="count" example="3">%1$d</xliff:g> znaczników</item>
+        <item quantity="other">Usunięto <xliff:g id="count" example="3">%1$d</xliff:g> znacznika</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Zarządzaj znacznikami miejsc</string>
+    <string name="place_markers_this_screen">Ten ekran</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> znacznik</item>
+        <item quantity="few"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> znaczniki</item>
+        <item quantity="many"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> znaczników</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> znacznika</item>
+    </plurals>
+    <string name="place_markers_page">Strona</string>
+    <string name="place_marker_no_text">Brak tekstu</string>
+    <string name="place_markers_delete_all">Usuń wszystkie znaczniki</string>
+    <string name="place_markers_delete_all_title">Usunąć wszystkie znaczniki na wszystkich ekranach?</string>
+    <string name="place_markers_delete">Usuń</string>
+    <string name="place_markers_empty">Brak znaczników</string>
+    <string name="shortcut_return_from_marker">Wróć ze znacznika</string>
+    <string name="place_marker_no_return_position">Brak pozycji do powrotu na tym ekranie</string>
+    <string name="place_marker_return_position_not_found">Nie znaleziono pozycji do powrotu</string>
 </resources>

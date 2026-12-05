@@ -166,4 +166,12 @@
     <string name="code_user_facing_name_indonesian">индонежански</string>
     <string name="code_user_facing_name_afrikaans">африканс</string>
     <string name="bk_gesture_dictate">Диктирање</string>
+    <string name="slate_and_stylus">Режим „Таблица и шиљак“</string>
+    <string name="slate_and_stylus_detail">Држите уређај усправно окренут ка вама, тачке 4 5 6 лево и 1 2 3 десно (режим „Таблица и шиљак“)</string>
+    <string name="reverse_slate_and_stylus">Обрнути режим „Таблица и шиљак“</string>
+    <string name="reverse_slate_and_stylus_detail">Држите уређај усправно окренут ка вама, тачке 1 2 3 лево и 4 5 6 десно (обрнути режим „Таблица и шиљак“)</string>
+    <string name="braille_cell_no_dots">Нема тачака</string>
+    <string name="bk_gesture_previous_field_suggestion">Претходни предлог за аутоматско довршавање</string>
+    <string name="bk_gesture_next_field_suggestion">Следећи предлог за аутоматско довршавање</string>
+    <string name="bk_gesture_choose_field_suggestion">Изабери предлог за аутоматско довршавање</string>
 </resources>

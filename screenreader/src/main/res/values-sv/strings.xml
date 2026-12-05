@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Texten ändrades. Inte ersatt.</string>
   <string name="translation_field_too_long">Texten är för lång för att översättas. Markera upp till <xliff:g id="count" example="5,000">%1$s</xliff:g> tecken.</string>
   <string name="title_pref_dictation_languages">Dikteringsspråk</string>
+    <string name="title_list_reading">Läs upp nya objekt i listor</string>
+    <string name="list_reading_action_on">Läs upp nya objekt i den här listan</string>
+    <string name="list_reading_action_off">Sluta läsa upp nya objekt i den här listan</string>
+    <string name="list_reading_turned_on">Nya objekt i den här listan läses upp</string>
+    <string name="list_reading_turned_off">Nya objekt i den här listan läses inte längre upp</string>
+    <string name="list_reading_empty">Inga listor</string>
+    <string name="list_reading_remove">Ta bort</string>
+    <string name="list_reading_remove_all">Ta bort alla listor</string>
+    <string name="list_reading_removed">Listan har tagits bort</string>
+    <string name="label_dialog_text_position">Ange texten som ska användas som etikett för det här elementet\nInget internt vynamn. Position: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Androids tillgänglighetsinställningar</string>
+    <string name="title_pref_handwriting_gestures">Rörelser för handskriftstangentbordet</string>
+    <string name="handwriting_action_none">Ingen åtgärd</string>
+    <string name="handwriting_action_space">Skriv ett blanksteg</string>
+    <string name="handwriting_action_delete">Radera tecknet före markören</string>
+    <string name="handwriting_action_new_line">Ny rad eller fältåtgärd</string>
+    <string name="handwriting_action_next_reading">Nästa tolkning av det senast skrivna</string>
+    <string name="handwriting_action_read_before_cursor">Läs texten före markören</string>
+    <string name="handwriting_action_read_all">Läs all text</string>
+    <string name="handwriting_action_next_character">Gå till nästa tecken</string>
+    <string name="handwriting_action_previous_character">Gå till föregående tecken</string>
+    <string name="handwriting_action_next_word">Gå till nästa ord</string>
+    <string name="handwriting_action_previous_word">Gå till föregående ord</string>
+    <string name="handwriting_action_next_sentence">Gå till nästa mening</string>
+    <string name="handwriting_action_previous_sentence">Gå till föregående mening</string>
+    <string name="handwriting_action_next_paragraph">Gå till nästa stycke</string>
+    <string name="handwriting_action_previous_paragraph">Gå till föregående stycke</string>
+    <string name="handwriting_action_start_of_text">Gå till början av texten</string>
+    <string name="handwriting_action_end_of_text">Gå till slutet av texten</string>
+    <string name="handwriting_action_selection_mode">Aktivera eller inaktivera markeringsläget</string>
+    <string name="handwriting_action_select_all">Markera alla</string>
+    <string name="handwriting_action_cut">Klipp ut</string>
+    <string name="handwriting_action_copy">Kopiera</string>
+    <string name="handwriting_action_paste">Klistra in</string>
+    <string name="handwriting_action_delete_all">Markera alla och radera</string>
+    <string name="handwriting_action_tutorial">Öppna guiden</string>
+    <string name="handwriting_action_hide">Dölj tangentbordet</string>
+    <string name="handwriting_action_next_keyboard">Nästa tangentbord</string>
+    <string name="handwriting_action_previous_keyboard">Föregående tangentbord</string>
+    <string name="command_perform_gesture_timeout">Ingen rörelse på <xliff:g id="seconds" example="10">%1$d</xliff:g> sekunder</string>
+    <string name="script_builder_recording_started">Spelar in. Tryck på objektet och sedan på varje objekt efter det, till exempel menyalternativ, och öppna sedan aviseringen ”Spelar in en åtgärd”.</string>
+    <string name="script_builder_recording_unnamed">Tryck på objekt utan id eller etikett spelades inte in.</string>
+    <string name="hide_screen_turned_off_after_stop">Dölj skärm är av. SandFly stängdes av direkt efter att skärmen dolts.</string>
+    <string name="title_pref_window_names_on_app_change">Fönsternamn bara när appen byts</string>
+    <string name="directory_rights_message">Ladda bara upp innehåll som du har rätt att sprida: innehåll som du har skapat eller har tillåtelse att dela. Detta gäller allt i uppladdningen, till exempel kod och ljud.</string>
+    <string name="directory_rights_agree">Godkänn och ladda upp</string>
+    <string name="directory_version_removed">Version <xliff:g id="version" example="1.2">%1$s</xliff:g> borttagen av SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Punktskriftsinmatning</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Tryck på punktskriftstangenter</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Punktskriftstangenter</string>
+    <string name="braille_input_on">Punktskriftsinmatning på</string>
+    <string name="braille_input_off">Punktskriftsinmatning av</string>
+    <string name="braille_input_no_dots">Inga punkter</string>
+    <string name="shortcut_toggle_braille_input">Aktivera eller inaktivera punktskriftsinmatning</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB-förkortningar</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Förkortningar</string>
+    <string name="abbreviation_add">Lägg till en förkortning</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Förkortning</string>
+    <string name="abbreviation_text">Text</string>
+    <string name="abbreviation_enter_abbreviation">Ange 1 till 32 bokstäver</string>
+    <string name="abbreviation_enter_text">Ange 1 till 500 tecken på en rad</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, expansion ångrad</string>
+    <string name="title_pref_category_spelling">Stavning</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Stavningskontroll</string>
+    <string name="value_spell_checker_android">Androids stavningskontroll</string>
+    <string name="value_spell_checker_dictionary">Nedladdad ordlista</string>
+    <string name="value_spell_checker_off">Av</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Språk för stavningskontroll</string>
+    <string name="value_spell_language_word_list">Språk för ordlista</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Ladda ned ordlista</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Laddar ned ordlista</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Radera ordlista</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Ordlistan har laddats ned</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Det gick inte att ladda ned ordlistan</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Ordlistan har raderats</string>
+    <string name="directory_reviews">Recensioner</string>
+    <string name="directory_reviews_of">Recensioner av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Recension</string>
+    <string name="directory_review_of">Recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Inga recensioner</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">redigerad <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Borttagen av SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Anledning: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Din recension</string>
+    <string name="directory_review_write">Skriv en recension</string>
+    <string name="directory_review_write_title">Recensera <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Redigera recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Betyg</string>
+    <string name="directory_review_text">Recensionstext</string>
+    <string name="directory_review_report_title">Rapportera recension från <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Rapportera svar från <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Vill du radera din recension och dess tidigare versioner?</string>
+    <string name="directory_response_delete_message">Vill du radera ditt svar och dess tidigare versioner?</string>
+    <string name="directory_response_from">Svar från <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Svar</string>
+    <string name="directory_response_by">Svar från <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Svara</string>
+    <string name="directory_review_revisions">Versioner av recensionen</string>
+    <string name="directory_response_revisions">Versioner av svaret</string>
+    <string name="directory_review_edited_by_sandfly">redigerad av SandFly</string>
+    <string name="directory_review_edit">Redigera recension</string>
+    <string name="directory_review_delete">Radera recension</string>
+    <string name="directory_response_edit">Redigera svar</string>
+    <string name="directory_response_delete">Radera svar</string>
+    <string name="directory_response_title">Svar till <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Aviseringar om recensioner</string>
+    <string name="directory_no_notifications">Inga aviseringar</string>
+    <string name="directory_notification_unread">Oläst</string>
+    <string name="directory_notification_review_new">Ny recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redigerad</string>
+    <string name="directory_notification_review_deleted">SandFly raderade din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly återställde din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly redigerade din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly raderade en tidigare version av din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Svar på din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Svar på din recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redigerat</string>
+    <string name="directory_notification_response_deleted">SandFly raderade ditt svar på en recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly återställde ditt svar på en recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly redigerade ditt svar på en recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly raderade en tidigare version av ditt svar på en recension av <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Dina egna uppladdningar kan inte recenseras.</string>
+    <string name="directory_review_error_owner">Bara den som laddade upp kan svara.</string>
+    <string name="directory_review_error_removed">SandFly har tagit bort detta. Det kan inte ändras.</string>
+    <string name="directory_review_error_text">Högst 2000 tecken.</string>
+    <string name="directory_review_error_revisions">Redigerad för många gånger.</string>
+    <string name="directory_review_error_not_found">Hittades inte. Det kan ha raderats.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> stjärna</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> stjärnor</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Betyg <xliff:g id="rating" example="4.5">%1$s</xliff:g> av 5, <xliff:g id="count" example="1">%2$d</xliff:g> recension</item>
+        <item quantity="other">Betyg <xliff:g id="rating" example="4.5">%1$s</xliff:g> av 5, <xliff:g id="count" example="12">%2$d</xliff:g> recensioner</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ny avisering om recensioner</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> nya aviseringar om recensioner</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ryska)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, kräver en nedladdad modell</string>
+    <string name="title_pref_gigaam_models">GigaAM-modeller (ryska)</string>
+    <string name="title_pref_one_finger_tap_time">Längsta tryck med ett finger</string>
+    <string name="title_pref_volume_keys_during_calls">Volymknappskommandon under samtal</string>
+    <string name="shortcut_toggle_keep_screen_on">Håll skärmen på eller tillåt timeout för skärm</string>
+    <string name="keep_screen_on_now_on">Skärmen hålls på</string>
+    <string name="keep_screen_on_now_off">Timeout för skärm tillåten</string>
+    <string name="title_pref_ai_descriptions_service">AI-tjänst för beskrivningar</string>
+    <string name="title_pref_ai_translation_service">AI-tjänst för översättning</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Modell i inställningarna för <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android avbröt beröringen innan fingret lyftes, som för en beröring som tolkas som en handflata.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Fingret ligger kvar för länge vid ett tryck. Ett längre värde för <xliff:g id="setting">%1$s</xliff:g> tillåter längre tryck.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android avbryter beröringar med en stor eller ojämn kontaktyta. Rör vid skärmen med en mindre kontaktyta.</string>
+    <string name="item_detail_description">Beskrivning</string>
+    <string name="shortcut_toggle_explore_by_touch">Aktivera eller inaktivera Upptäck genom beröring</string>
+    <string name="explore_by_touch_now_on">Upptäck genom beröring på</string>
+    <string name="explore_by_touch_now_off">Upptäck genom beröring av. Aktivera det genom att köra det här kommandot med en tangent, eller stäng av och slå på SandFly.</string>
+    <string name="live_recognition_torch">Ficklampa</string>
+    <string name="shortcut_list_gestures">Visa rörelser</string>
+    <string name="shortcut_list_app_gestures">Visa rörelser i den här appen</string>
+    <string name="list_gestures_profile_title">Rörelser: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Inga rörelser</string>
+    <string name="list_app_gestures_none">Inga rörelser i den här appen</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Rörelseprofil</string>
+    <string name="directory_kind_keymap">Tangentbordslayout</string>
+    <string name="directory_kind_app">Rörelser och kortkommandon i en app</string>
+    <string name="directory_upload_title">Ladda upp <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Beskrivning</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, version <xliff:g id="version" example="2">%2$s</xliff:g> har laddats upp.</string>
+    <string name="directory_error_unchanged">Samma som versionen i katalogen.</string>
+    <string name="directory_replaces">Ersätter på den här telefonen: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Ersätt</string>
+    <string name="directory_updates_category">Uppdateringar</string>
+    <string name="directory_version">Version <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Version <xliff:g id="version" example="2">%1$s</xliff:g>, installerad</string>
+    <string name="directory_update_available">Version <xliff:g id="version" example="3">%1$s</xliff:g> tillgänglig, version <xliff:g id="installed" example="2">%2$s</xliff:g> installerad</string>
+    <string name="account_error_banned">Det här SandFly-kontot är avstängt.</string>
+    <string name="account_title">SandFly-konto</string>
+    <string name="account_not_signed_in">Inte inloggad</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Logga in på ett SandFly-konto</string>
+    <string name="account_sign_in_message">En kod skickas till den här adressen varje gång du loggar in. Adressen visas inte för andra.</string>
+    <string name="account_email">E-postadress</string>
+    <string name="account_code">Kod</string>
+    <string name="account_code_message">Ange koden som skickades till <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Namn som visas på uppladdningar</string>
+    <string name="account_name_message">2 till 40 tecken.</string>
+    <string name="account_sign_out">Logga ut</string>
+    <string name="account_failed">Misslyckades: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">För många förfrågningar. Försök igen senare.</string>
+    <string name="account_error_email">Ogiltig e-postadress.</string>
+    <string name="account_error_code">Fel eller utgången kod.</string>
+    <string name="account_error_name">Namnet måste vara 2 till 40 tecken.</string>
+    <string name="account_error_unavailable">Inloggningsmejl kan inte skickas just nu. Försök igen senare.</string>
+    <string name="account_error_token">Utloggad. Logga in igen.</string>
+    <string name="sandfly_directory">SandFly-katalogen</string>
+    <string name="script_from_directory">Från SandFly-katalogen.</string>
+    <string name="directory_upload">Ladda upp till SandFly-katalogen</string>
+    <string name="directory_uploading">Laddar upp</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> har laddats upp.</string>
+    <string name="directory_uploaded_script">Installerade kopior uppdateras automatiskt till den här versionen först när SandFly har signerat den.</string>
+    <string name="directory_theme_needs_version">Uppladdningar till SandFly-katalogen måste ha en version.</string>
+    <string name="sound_theme_version">Version</string>
+    <string name="sound_theme_set_version">Ange version</string>
+    <string name="sound_theme_version_value">Version <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Det här kontot kan inte ladda upp till SandFly-katalogen.</string>
+    <string name="directory_error_taken">Ett annat konto har laddat upp ett skript med det här id:t eller ett tema med det här namnet.</string>
+    <string name="directory_error_removed">SandFly har tagit bort det här objektet från katalogen.</string>
+    <string name="directory_error_version">Versionen måste vara högre än <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Samma som <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> i katalogen.</string>
+    <string name="directory_error_large">Filen är för stor.</string>
+    <string name="directory_error_invalid">Kan inte laddas upp: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Sök</string>
+    <string name="directory_empty">Inget uppladdat än</string>
+    <string name="directory_none_found">Inget hittades</string>
+    <string name="directory_more">Visa fler</string>
+    <string name="directory_uploads_category">Uppladdningar</string>
+    <string name="directory_your_uploads">Dina uppladdningar</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Uppladdad av <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Installera</string>
+    <string name="directory_report">Rapportera</string>
+    <string name="directory_report_title">Rapportera <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Skickas till SandFlys utvecklare.</string>
+    <string name="directory_report_reason">Anledning</string>
+    <string name="directory_reported">Rapporten har skickats</string>
+    <string name="directory_no_uploads">Inga uppladdningar</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Ljudtema</string>
+    <string name="directory_removed_by_sandfly">Borttagen av SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> nedladdning</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> nedladdningar</item>
+    </plurals>
+    <string name="directory_delete_title">Vill du radera <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Det tas bort från SandFly-katalogen. Installerade kopior finns kvar.</string>
+    <string name="directory_delete">Radera</string>
+    <string name="sound_themes_updates_category">Uppdateringar</string>
+    <string name="sound_themes_auto_update">Uppdatera ljudteman automatiskt</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ljudtema uppdaterat: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ljudteman uppdaterade: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Alla ljudteman är uppdaterade</string>
+    <string name="title_pref_resume_volume_key">Tryck på volymknapp för att fortsätta</string>
+    <string name="value_resume_volume_key_none">Inget</string>
+    <string name="message_resume_keyguard_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad”, tryck <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eller lås och väck telefonen så att låsskärmen visas.</string>
+    <string name="message_resume_screen_on_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad”, tryck <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> eller stäng av och slå på skärmen igen.</string>
+    <string name="message_resume_manual_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad” eller tryck <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad” eller lås och väck telefonen så att låsskärmen visas.</string>
+    <string name="message_resume_screen_on_no_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad” eller stäng av och slå på skärmen igen.</string>
+    <string name="message_resume_manual_no_key">Fortsätt genom att trycka på aviseringen ”SandFly är pausad”.</string>
+    <string name="resume_press_volume_down_triple">snabbt tre gånger på volym ned-knappen</string>
+    <string name="resume_press_volume_down_double">snabbt två gånger på volym ned-knappen</string>
+    <string name="resume_press_volume_down_long">och håll ned volym ned-knappen</string>
+    <string name="resume_press_volume_up_triple">snabbt tre gånger på volym upp-knappen</string>
+    <string name="resume_press_volume_up_double">snabbt två gånger på volym upp-knappen</string>
+    <string name="resume_press_volume_up_long">och håll ned volym upp-knappen</string>
+    <string name="picture_description_take">Ta bild</string>
+    <string name="title_pref_picture_framing_guidance">Vägledning för bildutsnitt</string>
+    <string name="title_pref_picture_framing_torch">Tänd ficklampan när det är mörkt</string>
+    <string name="picture_framing_point">Rikta kameran mot texten</string>
+    <string name="picture_framing_move_left">Flytta åt vänster</string>
+    <string name="picture_framing_move_right">Flytta åt höger</string>
+    <string name="picture_framing_move_up">Flytta uppåt</string>
+    <string name="picture_framing_move_down">Flytta nedåt</string>
+    <string name="picture_framing_move_closer">Flytta närmare</string>
+    <string name="picture_framing_move_farther">Flytta längre bort</string>
+    <string name="picture_framing_hold_still">Håll still</string>
+    <string name="picture_framing_no_text">Ingen text hittades</string>
+    <string name="title_pref_caller_voice">Röst för uppringare</string>
+    <string name="title_pref_caller_stream">Volym för uppringare</string>
+    <string name="caller_stream_speech">Samma som talvolymen</string>
+    <string name="title_pref_command_feedback_queue">Köa feedback från kommandon</string>
+    <string name="title_place_markers">Platsmarkörer</string>
+    <string name="summary_selector_place_markers">Gå till nästa eller föregående markör på skärmen</string>
+    <string name="shortcut_go_to_place_marker">Gå till markör <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Sätt markör <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Nästa markör</string>
+    <string name="shortcut_previous_place_marker">Föregående markör</string>
+    <string name="shortcut_set_place_marker">Sätt markör</string>
+    <string name="shortcut_delete_place_marker">Radera markör</string>
+    <string name="shortcut_delete_screen_place_markers">Radera alla markörer på den här skärmen</string>
+    <string name="place_marker_set">Markör <xliff:g id="number" example="3">%1$d</xliff:g> satt</string>
+    <string name="place_marker_number">Markör <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Markör <xliff:g id="old_number" example="2">%1$d</xliff:g> är nu markör <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Markör <xliff:g id="number" example="3">%1$d</xliff:g> flyttad hit från <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Markör <xliff:g id="number" example="3">%1$d</xliff:g> flyttad hit</string>
+    <string name="place_marker_not_found">Markör <xliff:g id="number" example="3">%1$d</xliff:g> hittades inte</string>
+    <string name="place_marker_none_numbered">Ingen markör <xliff:g id="number" example="3">%1$d</xliff:g> på den här skärmen</string>
+    <string name="place_markers_none">Inga markörer på den här skärmen</string>
+    <string name="place_markers_not_found">Inga markörer hittades på den här skärmen</string>
+    <string name="place_marker_screen_unknown">Okänd skärm</string>
+    <string name="place_marker_deleted">Markör <xliff:g id="number" example="3">%1$d</xliff:g> raderad</string>
+    <string name="place_marker_none_here">Ingen markör här</string>
+    <string name="place_markers_locked">Lås upp enheten för att använda markörer</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> markör raderad</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> markörer raderade</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Hantera platsmarkörer</string>
+    <string name="place_markers_this_screen">Den här skärmen</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> markör</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> markörer</item>
+    </plurals>
+    <string name="place_markers_page">Sida</string>
+    <string name="place_marker_no_text">Ingen text</string>
+    <string name="place_markers_delete_all">Radera alla markörer</string>
+    <string name="place_markers_delete_all_title">Vill du radera alla markörer på alla skärmar?</string>
+    <string name="place_markers_delete">Radera</string>
+    <string name="place_markers_empty">Inga markörer</string>
+    <string name="shortcut_return_from_marker">Återgå från markör</string>
+    <string name="place_marker_no_return_position">Ingen position att återgå till på den här skärmen</string>
+    <string name="place_marker_return_position_not_found">Positionen att återgå till hittades inte</string>
 </resources>

@@ -167,4 +167,12 @@
     <string name="code_user_facing_name_indonesian">Индонезийский</string>
     <string name="code_user_facing_name_afrikaans">Африкаанс</string>
     <string name="bk_gesture_dictate">Начать диктовку</string>
+    <string name="slate_and_stylus">Режим «Прибор и грифель»</string>
+    <string name="slate_and_stylus_detail">Держите устройство вертикально экраном к себе, точки 4 5 6 слева и 1 2 3 справа (режим «Прибор и грифель»)</string>
+    <string name="reverse_slate_and_stylus">Обратный режим «Прибор и грифель»</string>
+    <string name="reverse_slate_and_stylus_detail">Держите устройство вертикально экраном к себе, точки 1 2 3 слева и 4 5 6 справа (обратный режим «Прибор и грифель»)</string>
+    <string name="braille_cell_no_dots">Нет точек</string>
+    <string name="bk_gesture_previous_field_suggestion">Предыдущая подсказка автозаполнения</string>
+    <string name="bk_gesture_next_field_suggestion">Следующая подсказка автозаполнения</string>
+    <string name="bk_gesture_choose_field_suggestion">Выбрать подсказку автозаполнения</string>
 </resources>

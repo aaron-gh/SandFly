@@ -3103,4 +3103,337 @@
   <string name="translation_field_changed">Besedilo se je spremenilo. Ni zamenjano.</string>
   <string name="translation_field_too_long">Besedilo je predolgo za prevod. Izberite do <xliff:g id="count" example="5,000">%1$s</xliff:g> znakov.</string>
   <string name="title_pref_dictation_languages">Jeziki narekovanja</string>
+    <string name="title_list_reading">Branje novih elementov na seznamih</string>
+    <string name="list_reading_action_on">Beri nove elemente na tem seznamu</string>
+    <string name="list_reading_action_off">Ustavi branje novih elementov na tem seznamu</string>
+    <string name="list_reading_turned_on">Novi elementi na tem seznamu se berejo</string>
+    <string name="list_reading_turned_off">Novi elementi na tem seznamu se ne berejo več</string>
+    <string name="list_reading_empty">Ni seznamov</string>
+    <string name="list_reading_remove">Odstrani</string>
+    <string name="list_reading_remove_all">Odstrani vse sezname</string>
+    <string name="list_reading_removed">Seznam je odstranjen</string>
+    <string name="label_dialog_text_position">Vnesite besedilo, ki bo uporabljeno kot oznaka za ta element\nNi notranjega imena pogleda. Položaj: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Nastavitve dostopnosti za Android</string>
+    <string name="title_pref_handwriting_gestures">Poteze tipkovnice za rokopis</string>
+    <string name="handwriting_action_none">Brez dejanja</string>
+    <string name="handwriting_action_space">Vnesi presledek</string>
+    <string name="handwriting_action_delete">Izbriši znak pred kazalcem</string>
+    <string name="handwriting_action_new_line">Nova vrstica ali dejanje polja</string>
+    <string name="handwriting_action_next_reading">Naslednje branje zadnjega zapisa</string>
+    <string name="handwriting_action_read_before_cursor">Preberi besedilo pred kazalcem</string>
+    <string name="handwriting_action_read_all">Preberi vse besedilo</string>
+    <string name="handwriting_action_next_character">Pomik na naslednji znak</string>
+    <string name="handwriting_action_previous_character">Pomik na prejšnji znak</string>
+    <string name="handwriting_action_next_word">Pomik na naslednjo besedo</string>
+    <string name="handwriting_action_previous_word">Pomik na prejšnjo besedo</string>
+    <string name="handwriting_action_next_sentence">Pomik na naslednji stavek</string>
+    <string name="handwriting_action_previous_sentence">Pomik na prejšnji stavek</string>
+    <string name="handwriting_action_next_paragraph">Pomik na naslednji odstavek</string>
+    <string name="handwriting_action_previous_paragraph">Pomik na prejšnji odstavek</string>
+    <string name="handwriting_action_start_of_text">Pomik na začetek besedila</string>
+    <string name="handwriting_action_end_of_text">Pomik na konec besedila</string>
+    <string name="handwriting_action_selection_mode">Vklopi ali izklopi način izbiranja</string>
+    <string name="handwriting_action_select_all">Izberi vse</string>
+    <string name="handwriting_action_cut">Izreži</string>
+    <string name="handwriting_action_copy">Kopiraj</string>
+    <string name="handwriting_action_paste">Prilepi</string>
+    <string name="handwriting_action_delete_all">Izberi vse in izbriši</string>
+    <string name="handwriting_action_tutorial">Odpri vadnico</string>
+    <string name="handwriting_action_hide">Skrij tipkovnico</string>
+    <string name="handwriting_action_next_keyboard">Naslednja tipkovnica</string>
+    <string name="handwriting_action_previous_keyboard">Prejšnja tipkovnica</string>
+    <string name="command_perform_gesture_timeout">Ni poteze v <xliff:g id="seconds" example="10">%1$d</xliff:g> s</string>
+    <string name="script_builder_recording_started">Snemanje. Pritisnite element, nato vsak element za njim, na primer elemente menija, nato odprite obvestilo »Snemanje dejanja«.</string>
+    <string name="script_builder_recording_unnamed">Pritiski na elemente brez ID-ja ali oznake niso posneti.</string>
+    <string name="hide_screen_turned_off_after_stop">»Zatemnitev zaslona« je izklopljena. SandFly je bil izklopljen takoj po zatemnitvi zaslona.</string>
+    <string name="title_pref_window_names_on_app_change">Imena oken samo ob menjavi aplikacije</string>
+    <string name="directory_rights_message">Nalagajte samo vsebino, ki jo imate pravico distribuirati: vsebino, ki ste jo ustvarili, ali vsebino, za deljenje katere imate dovoljenje. To velja za vse v nalaganju, na primer za kodo in zvoke.</string>
+    <string name="directory_rights_agree">Strinjam se in naloži</string>
+    <string name="directory_version_removed">SandFly je odstranil različico <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Vnos v Braillovi pisavi</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Pritiski Braillovih tipk</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braillove tipke</string>
+    <string name="braille_input_on">Vnos v Braillovi pisavi vklopljen</string>
+    <string name="braille_input_off">Vnos v Braillovi pisavi izklopljen</string>
+    <string name="braille_input_no_dots">Ni pik</string>
+    <string name="shortcut_toggle_braille_input">Vklopi ali izklopi vnos v Braillovi pisavi</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Okrajšave UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Okrajšave</string>
+    <string name="abbreviation_add">Dodaj okrajšavo</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Okrajšava</string>
+    <string name="abbreviation_text">Besedilo</string>
+    <string name="abbreviation_enter_abbreviation">Vnesite od 1 do 32 črk</string>
+    <string name="abbreviation_enter_text">Vnesite od 1 do 500 znakov v eni vrstici</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, razširitev razveljavljena</string>
+    <string name="title_pref_category_spelling">Črkovanje</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Črkovalnik</string>
+    <string name="value_spell_checker_android">Črkovalnik sistema Android</string>
+    <string name="value_spell_checker_dictionary">Preneseni slovar</string>
+    <string name="value_spell_checker_off">Izklopljeno</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Jezik črkovalnika</string>
+    <string name="value_spell_language_word_list">Jezik seznama besed</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Prenesi slovar</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Prenašanje slovarja</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Izbriši slovar</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Slovar je prenesen</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Prenos slovarja ni uspel</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Slovar je izbrisan</string>
+    <string name="directory_reviews">Mnenja</string>
+    <string name="directory_reviews_of">Mnenja o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Mnenje</string>
+    <string name="directory_review_of">Mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Ni mnenj</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">urejeno <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Odstranil SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Razlog: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Vaše mnenje</string>
+    <string name="directory_review_write">Napiši mnenje</string>
+    <string name="directory_review_write_title">Mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Uredi mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Ocena</string>
+    <string name="directory_review_text">Besedilo mnenja</string>
+    <string name="directory_review_report_title">Prijavi mnenje uporabnika <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Prijavi odgovor uporabnika <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Želite izbrisati svoje mnenje in njegove prejšnje različice?</string>
+    <string name="directory_response_delete_message">Želite izbrisati svoj odgovor in njegove prejšnje različice?</string>
+    <string name="directory_response_from">Odgovor uporabnika <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Odgovor</string>
+    <string name="directory_response_by">Odgovor uporabnika <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Odgovori</string>
+    <string name="directory_review_revisions">Različice mnenja</string>
+    <string name="directory_response_revisions">Različice odgovora</string>
+    <string name="directory_review_edited_by_sandfly">uredil SandFly</string>
+    <string name="directory_review_edit">Uredi mnenje</string>
+    <string name="directory_review_delete">Izbriši mnenje</string>
+    <string name="directory_response_edit">Uredi odgovor</string>
+    <string name="directory_response_delete">Izbriši odgovor</string>
+    <string name="directory_response_title">Odgovor uporabniku <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Obvestila o mnenjih</string>
+    <string name="directory_no_notifications">Ni obvestil</string>
+    <string name="directory_notification_unread">Neprebrano</string>
+    <string name="directory_notification_review_new">Novo mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> je urejeno</string>
+    <string name="directory_notification_review_deleted">SandFly je izbrisal vaše mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly je obnovil vaše mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly je uredil vaše mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly je izbrisal prejšnjo različico vašega mnenja o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Odgovor na vaše mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Odgovor na vaše mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> je urejen</string>
+    <string name="directory_notification_response_deleted">SandFly je izbrisal vaš odgovor na mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly je obnovil vaš odgovor na mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly je uredil vaš odgovor na mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly je izbrisal prejšnjo različico vašega odgovora na mnenje o <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Za svoje naložene vsebine ne morete pisati mnenj.</string>
+    <string name="directory_review_error_owner">Odgovori lahko samo uporabnik, ki je vsebino naložil.</string>
+    <string name="directory_review_error_removed">SandFly je to odstranil. Ni mogoče spremeniti.</string>
+    <string name="directory_review_error_text">Največ 2000 znakov.</string>
+    <string name="directory_review_error_revisions">Preveč urejanj.</string>
+    <string name="directory_review_error_not_found">Ni najdeno. Morda je bilo izbrisano.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> zvezdica</item>
+        <item quantity="two"><xliff:g id="count" example="4">%1$d</xliff:g> zvezdici</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> zvezdice</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> zvezdic</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> od 5, <xliff:g id="count" example="1">%2$d</xliff:g> mnenje</item>
+        <item quantity="two">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> od 5, <xliff:g id="count" example="12">%2$d</xliff:g> mnenji</item>
+        <item quantity="few">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> od 5, <xliff:g id="count" example="12">%2$d</xliff:g> mnenja</item>
+        <item quantity="other">Ocena <xliff:g id="rating" example="4.5">%1$s</xliff:g> od 5, <xliff:g id="count" example="12">%2$d</xliff:g> mnenj</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> novo obvestilo o mnenjih</item>
+        <item quantity="two"><xliff:g id="count" example="6">%1$d</xliff:g> novi obvestili o mnenjih</item>
+        <item quantity="few"><xliff:g id="count" example="6">%1$d</xliff:g> nova obvestila o mnenjih</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> novih obvestil o mnenjih</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ruščina)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, potreben je prenesen model</string>
+    <string name="title_pref_gigaam_models">Modeli GigaAM (ruščina)</string>
+    <string name="title_pref_one_finger_tap_time">Najdaljši dotik z enim prstom</string>
+    <string name="title_pref_volume_keys_during_calls">Ukazi tipk za glasnost med klici</string>
+    <string name="shortcut_toggle_keep_screen_on">Ohrani zaslon vklopljen ali dovoli časovno omejitev zaslona</string>
+    <string name="keep_screen_on_now_on">Zaslon ostane vklopljen</string>
+    <string name="keep_screen_on_now_off">Časovna omejitev zaslona dovoljena</string>
+    <string name="title_pref_ai_descriptions_service">Storitev UI za opise</string>
+    <string name="title_pref_ai_translation_service">Storitev UI za prevajanje</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model v nastavitvah storitve <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android je preklical dotik pred dvigom prsta, kot to stori z dotikom, ki ga ima za dlan.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Prst ostane predolgo na zaslonu pri dotiku. Daljša vrednost nastavitve »<xliff:g id="setting">%1$s</xliff:g>« dovoli daljše dotike.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android prekliče dotike z veliko ali neenakomerno površino stika. Dotikajte se z manjšo površino.</string>
+    <string name="item_detail_description">Opis</string>
+    <string name="shortcut_toggle_explore_by_touch">Vklopi ali izklopi raziskovanje z dotikom</string>
+    <string name="explore_by_touch_now_on">Raziskovanje z dotikom vklopljeno</string>
+    <string name="explore_by_touch_now_off">Raziskovanje z dotikom izklopljeno. Če ga želite vklopiti, zaženite ta ukaz s tipko ali izklopite in vklopite SandFly.</string>
+    <string name="live_recognition_torch">Svetilka</string>
+    <string name="shortcut_list_gestures">Seznam potez</string>
+    <string name="shortcut_list_app_gestures">Seznam potez v tej aplikaciji</string>
+    <string name="list_gestures_profile_title">Poteze: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Ni potez</string>
+    <string name="list_app_gestures_none">Ni potez v tej aplikaciji</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profil potez</string>
+    <string name="directory_kind_keymap">Razporeditev tipk</string>
+    <string name="directory_kind_app">Poteze in bližnjične tipke v aplikaciji</string>
+    <string name="directory_upload_title">Naloži <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Opis</string>
+    <string name="directory_uploaded_item">Naloženo: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, različica <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Enako kot različica v imeniku.</string>
+    <string name="directory_replaces">Zamenja v tem telefonu: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Zamenjaj</string>
+    <string name="directory_updates_category">Posodobitve</string>
+    <string name="directory_version">Različica <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Različica <xliff:g id="version" example="2">%1$s</xliff:g>, nameščeno</string>
+    <string name="directory_update_available">Na voljo je različica <xliff:g id="version" example="3">%1$s</xliff:g>, nameščena je različica <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Ta račun SandFly je blokiran.</string>
+    <string name="account_title">Račun SandFly</string>
+    <string name="account_not_signed_in">Niste prijavljeni</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Prijava v račun SandFly</string>
+    <string name="account_sign_in_message">Ob vsaki prijavi je na ta naslov poslana koda. Naslov ni prikazan drugim.</string>
+    <string name="account_email">E-poštni naslov</string>
+    <string name="account_code">Koda</string>
+    <string name="account_code_message">Vnesite kodo, poslano na <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Ime, prikazano pri naloženih vsebinah</string>
+    <string name="account_name_message">Od 2 do 40 znakov.</string>
+    <string name="account_sign_out">Odjava</string>
+    <string name="account_failed">Ni uspelo: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Preveč zahtev. Poskusite znova pozneje.</string>
+    <string name="account_error_email">E-poštni naslov ni veljaven.</string>
+    <string name="account_error_code">Napačna ali potekla koda.</string>
+    <string name="account_error_name">Ime mora imeti od 2 do 40 znakov.</string>
+    <string name="account_error_unavailable">E-poštnih sporočil za prijavo trenutno ni mogoče poslati. Poskusite znova pozneje.</string>
+    <string name="account_error_token">Odjavljeni ste. Znova se prijavite.</string>
+    <string name="sandfly_directory">Imenik SandFly</string>
+    <string name="script_from_directory">Iz imenika SandFly.</string>
+    <string name="directory_upload">Naloži v imenik SandFly</string>
+    <string name="directory_uploading">Nalaganje</string>
+    <string name="directory_uploaded">Naloženo: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Nameščene kopije se samodejno posodobijo na to različico šele, ko jo SandFly podpiše.</string>
+    <string name="directory_theme_needs_version">Za nalaganje v imenik SandFly je potrebna različica.</string>
+    <string name="sound_theme_version">Različica</string>
+    <string name="sound_theme_set_version">Nastavi različico</string>
+    <string name="sound_theme_version_value">Različica <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Ta račun ne more nalagati v imenik SandFly.</string>
+    <string name="directory_error_taken">Drug račun je naložil skript s tem ID-jem ali temo s tem imenom.</string>
+    <string name="directory_error_removed">SandFly je ta element odstranil iz imenika.</string>
+    <string name="directory_error_version">Različica mora biti višja od <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Enako kot <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> v imeniku.</string>
+    <string name="directory_error_large">Datoteka je prevelika.</string>
+    <string name="directory_error_invalid">Ni mogoče naložiti: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Iskanje</string>
+    <string name="directory_empty">Nič še ni naloženo</string>
+    <string name="directory_none_found">Nič ni najdeno</string>
+    <string name="directory_more">Pokaži več</string>
+    <string name="directory_uploads_category">Naložene vsebine</string>
+    <string name="directory_your_uploads">Vaše naložene vsebine</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Naložil(-a): <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Namesti</string>
+    <string name="directory_report">Prijavi</string>
+    <string name="directory_report_title">Prijavi <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Poslano razvijalcu aplikacije SandFly.</string>
+    <string name="directory_report_reason">Razlog</string>
+    <string name="directory_reported">Prijava poslana</string>
+    <string name="directory_no_uploads">Ni naloženih vsebin</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Zvočna tema</string>
+    <string name="directory_removed_by_sandfly">Odstranil SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> prenos</item>
+        <item quantity="two"><xliff:g id="count" example="2">%1$d</xliff:g> prenosa</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> prenosi</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> prenosov</item>
+    </plurals>
+    <string name="directory_delete_title">Želite izbrisati <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Odstrani se iz imenika SandFly. Nameščene kopije ostanejo.</string>
+    <string name="directory_delete">Izbriši</string>
+    <string name="sound_themes_updates_category">Posodobitve</string>
+    <string name="sound_themes_auto_update">Samodejno posodabljaj zvočne teme</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Posodobljena je <xliff:g id="count" example="1">%1$d</xliff:g> zvočna tema: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="two">Posodobljeni sta <xliff:g id="count" example="2">%1$d</xliff:g> zvočni temi: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="few">Posodobljene so <xliff:g id="count" example="2">%1$d</xliff:g> zvočne teme: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other">Posodobljenih je <xliff:g id="count" example="2">%1$d</xliff:g> zvočnih tem: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Vse zvočne teme so posodobljene</string>
+    <string name="title_pref_resume_volume_key">Pritisk tipke za glasnost za nadaljevanje</string>
+    <string name="value_resume_volume_key_none">Brez</string>
+    <string name="message_resume_keyguard_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen«, pritisnite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ali zaklenite in prebudite telefon, da se prikaže zaklenjen zaslon.</string>
+    <string name="message_resume_screen_on_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen«, pritisnite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> ali izklopite in znova vklopite zaslon.</string>
+    <string name="message_resume_manual_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen« ali pritisnite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen« ali zaklenite in prebudite telefon, da se prikaže zaklenjen zaslon.</string>
+    <string name="message_resume_screen_on_no_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen« ali izklopite in znova vklopite zaslon.</string>
+    <string name="message_resume_manual_no_key">Za nadaljevanje se dotaknite obvestila »SandFly je zaustavljen«.</string>
+    <string name="resume_press_volume_down_triple">tipko za zmanjšanje glasnosti 3-krat hitro</string>
+    <string name="resume_press_volume_down_double">tipko za zmanjšanje glasnosti 2-krat hitro</string>
+    <string name="resume_press_volume_down_long">in pridržite tipko za zmanjšanje glasnosti</string>
+    <string name="resume_press_volume_up_triple">tipko za povečanje glasnosti 3-krat hitro</string>
+    <string name="resume_press_volume_up_double">tipko za povečanje glasnosti 2-krat hitro</string>
+    <string name="resume_press_volume_up_long">in pridržite tipko za povečanje glasnosti</string>
+    <string name="picture_description_take">Posnemi sliko</string>
+    <string name="title_pref_picture_framing_guidance">Navodila za kadriranje</string>
+    <string name="title_pref_picture_framing_torch">Vklopi svetilko v temi</string>
+    <string name="picture_framing_point">Usmerite kamero proti besedilu</string>
+    <string name="picture_framing_move_left">Premaknite levo</string>
+    <string name="picture_framing_move_right">Premaknite desno</string>
+    <string name="picture_framing_move_up">Premaknite navzgor</string>
+    <string name="picture_framing_move_down">Premaknite navzdol</string>
+    <string name="picture_framing_move_closer">Približajte</string>
+    <string name="picture_framing_move_farther">Oddaljite</string>
+    <string name="picture_framing_hold_still">Ne premikajte</string>
+    <string name="picture_framing_no_text">Besedilo ni najdeno</string>
+    <string name="title_pref_caller_voice">Glas za klicatelja</string>
+    <string name="title_pref_caller_stream">Glasnost za klicatelja</string>
+    <string name="caller_stream_speech">Enako kot glasnost govora</string>
+    <string name="title_pref_command_feedback_queue">Čakalna vrsta za odzive ukazov</string>
+    <string name="title_place_markers">Označevalniki mest</string>
+    <string name="summary_selector_place_markers">Pomik na naslednji ali prejšnji označevalnik na zaslonu</string>
+    <string name="shortcut_go_to_place_marker">Pojdi na označevalnik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Nastavi označevalnik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Naslednji označevalnik</string>
+    <string name="shortcut_previous_place_marker">Prejšnji označevalnik</string>
+    <string name="shortcut_set_place_marker">Nastavi označevalnik</string>
+    <string name="shortcut_delete_place_marker">Izbriši označevalnik</string>
+    <string name="shortcut_delete_screen_place_markers">Izbriši vse označevalnike na tem zaslonu</string>
+    <string name="place_marker_set">Označevalnik <xliff:g id="number" example="3">%1$d</xliff:g> nastavljen</string>
+    <string name="place_marker_number">Označevalnik <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Označevalnik <xliff:g id="old_number" example="2">%1$d</xliff:g> je zdaj označevalnik <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Označevalnik <xliff:g id="number" example="3">%1$d</xliff:g> premaknjen sem z elementa <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Označevalnik <xliff:g id="number" example="3">%1$d</xliff:g> premaknjen sem</string>
+    <string name="place_marker_not_found">Označevalnika <xliff:g id="number" example="3">%1$d</xliff:g> ni mogoče najti</string>
+    <string name="place_marker_none_numbered">Na tem zaslonu ni označevalnika <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">Na tem zaslonu ni označevalnikov</string>
+    <string name="place_markers_not_found">Na tem zaslonu ni najdenih označevalnikov</string>
+    <string name="place_marker_screen_unknown">Neznan zaslon</string>
+    <string name="place_marker_deleted">Označevalnik <xliff:g id="number" example="3">%1$d</xliff:g> izbrisan</string>
+    <string name="place_marker_none_here">Tukaj ni označevalnika</string>
+    <string name="place_markers_locked">Za uporabo označevalnikov odklenite napravo</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Izbrisan je <xliff:g id="count" example="1">%1$d</xliff:g> označevalnik</item>
+        <item quantity="two">Izbrisana sta <xliff:g id="count" example="3">%1$d</xliff:g> označevalnika</item>
+        <item quantity="few">Izbrisani so <xliff:g id="count" example="3">%1$d</xliff:g> označevalniki</item>
+        <item quantity="other">Izbrisanih je <xliff:g id="count" example="3">%1$d</xliff:g> označevalnikov</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Upravljanje označevalnikov mest</string>
+    <string name="place_markers_this_screen">Ta zaslon</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> označevalnik</item>
+        <item quantity="two"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> označevalnika</item>
+        <item quantity="few"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> označevalniki</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> označevalnikov</item>
+    </plurals>
+    <string name="place_markers_page">Stran</string>
+    <string name="place_marker_no_text">Ni besedila</string>
+    <string name="place_markers_delete_all">Izbriši vse označevalnike</string>
+    <string name="place_markers_delete_all_title">Želite izbrisati vse označevalnike na vseh zaslonih?</string>
+    <string name="place_markers_delete">Izbriši</string>
+    <string name="place_markers_empty">Ni označevalnikov</string>
+    <string name="shortcut_return_from_marker">Vrni se z označevalnika</string>
+    <string name="place_marker_no_return_position">Na tem zaslonu ni položaja za vrnitev</string>
+    <string name="place_marker_return_position_not_found">Položaja za vrnitev ni mogoče najti</string>
 </resources>

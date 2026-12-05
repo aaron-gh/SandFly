@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Терүү учурунда чекиттердин ордун жаңыртуу</string>
     <string name="title_pref_return_to_previous_keyboard">Мурунку баскычтопко кайтуу</string>
     <string name="title_pref_keep_open_after_sending">Жөнөткөндөн кийин баскычтопту ачык калтыруу</string>
+    <string name="title_pref_one_dot_at_a_time">Уячаларды бир-бир чекиттен түзүү</string>
+    <string name="one_handed_gestures_title">Бир колдук жаңсоолор</string>
+    <string name="title_pref_orientation_lock_screen_away">Экран сыртка каратылган режимдеги багыт кулпусу</string>
+    <string name="title_pref_orientation_lock_tabletop">Үстөл режиминдеги багыт кулпусу</string>
+    <string name="orientation_lock_unlocked">Кулпуланган эмес</string>
+    <string name="orientation_lock_rotation">Экрандын бурулушу %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Автотолтуруу сунуштарын айтуу</string>
+    <string name="no_field_suggestions_announcement">Автотолтуруу сунуштары жок</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d автотолтуруу сунушу</item>
+        <item quantity="other">%d автотолтуруу сунушу</item>
+    </plurals>
 </resources>

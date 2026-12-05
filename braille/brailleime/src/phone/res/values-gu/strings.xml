@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ટાઇપ કરતી વખતે ડોટની સ્થિતિ અપડેટ કરો</string>
     <string name="title_pref_return_to_previous_keyboard">પાછલા કીબોર્ડ પર પાછા જાઓ</string>
     <string name="title_pref_keep_open_after_sending">મોકલ્યા પછી કીબોર્ડ ખુલ્લું રાખો</string>
+    <string name="title_pref_one_dot_at_a_time">એક સમયે એક ડોટથી સેલ બનાવો</string>
+    <string name="one_handed_gestures_title">એક હાથના સંકેતો</string>
+    <string name="title_pref_orientation_lock_screen_away">સ્ક્રીન-અવે મોડમાં ઓરિએન્ટેશન લૉક</string>
+    <string name="title_pref_orientation_lock_tabletop">ટેબલટૉપ મોડમાં ઓરિએન્ટેશન લૉક</string>
+    <string name="orientation_lock_unlocked">અનલૉક</string>
+    <string name="orientation_lock_rotation">સ્ક્રીન રોટેશન %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ઑટોકમ્પ્લીટ સૂચનોની જાહેરાત કરો</string>
+    <string name="no_field_suggestions_announcement">કોઈ ઑટોકમ્પ્લીટ સૂચન નથી</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ઑટોકમ્પ્લીટ સૂચન</item>
+        <item quantity="other">%d ઑટોકમ્પ્લીટ સૂચનો</item>
+    </plurals>
 </resources>

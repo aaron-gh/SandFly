@@ -3071,4 +3071,330 @@
   <string name="translation_field_changed">Teksts mainījies. Nav aizstāts.</string>
   <string name="translation_field_too_long">Teksts ir pārāk garš tulkošanai. Atlasiet ne vairāk kā <xliff:g id="count" example="5,000">%1$s</xliff:g> rakstzīmes.</string>
   <string name="title_pref_dictation_languages">Diktēšanas valodas</string>
+    <string name="title_list_reading">Lasīt jaunus vienumus sarakstos</string>
+    <string name="list_reading_action_on">Lasīt jaunus vienumus šajā sarakstā</string>
+    <string name="list_reading_action_off">Pārtraukt jaunu vienumu lasīšanu šajā sarakstā</string>
+    <string name="list_reading_turned_on">Tiek lasīti jauni vienumi šajā sarakstā</string>
+    <string name="list_reading_turned_off">Jaunu vienumu lasīšana šajā sarakstā pārtraukta</string>
+    <string name="list_reading_empty">Nav sarakstu</string>
+    <string name="list_reading_remove">Noņemt</string>
+    <string name="list_reading_remove_all">Noņemt visus sarakstus</string>
+    <string name="list_reading_removed">Saraksts noņemts</string>
+    <string name="label_dialog_text_position">Ievadiet tekstu, kas tiks izmantots kā šī elementa iezīme\nNav iekšējā skata nosaukuma. Pozīcija: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android pieejamības iestatījumi</string>
+    <string name="title_pref_handwriting_gestures">Rokraksta tastatūras žesti</string>
+    <string name="handwriting_action_none">Nav darbības</string>
+    <string name="handwriting_action_space">Ievadīt atstarpi</string>
+    <string name="handwriting_action_delete">Dzēst rakstzīmi pirms kursora</string>
+    <string name="handwriting_action_new_line">Jauna rinda vai lauka darbība</string>
+    <string name="handwriting_action_next_reading">Nākamais pēdējā rakstījuma atpazīšanas variants</string>
+    <string name="handwriting_action_read_before_cursor">Lasīt tekstu pirms kursora</string>
+    <string name="handwriting_action_read_all">Lasīt visu tekstu</string>
+    <string name="handwriting_action_next_character">Pāriet uz nākamo rakstzīmi</string>
+    <string name="handwriting_action_previous_character">Pāriet uz iepriekšējo rakstzīmi</string>
+    <string name="handwriting_action_next_word">Pāriet uz nākamo vārdu</string>
+    <string name="handwriting_action_previous_word">Pāriet uz iepriekšējo vārdu</string>
+    <string name="handwriting_action_next_sentence">Pāriet uz nākamo teikumu</string>
+    <string name="handwriting_action_previous_sentence">Pāriet uz iepriekšējo teikumu</string>
+    <string name="handwriting_action_next_paragraph">Pāriet uz nākamo rindkopu</string>
+    <string name="handwriting_action_previous_paragraph">Pāriet uz iepriekšējo rindkopu</string>
+    <string name="handwriting_action_start_of_text">Pāriet uz teksta sākumu</string>
+    <string name="handwriting_action_end_of_text">Pāriet uz teksta beigām</string>
+    <string name="handwriting_action_selection_mode">Ieslēgt vai izslēgt atlases režīmu</string>
+    <string name="handwriting_action_select_all">Atlasīt visu</string>
+    <string name="handwriting_action_cut">Izgriezt</string>
+    <string name="handwriting_action_copy">Kopēt</string>
+    <string name="handwriting_action_paste">Ielīmēt</string>
+    <string name="handwriting_action_delete_all">Atlasīt visu un dzēst</string>
+    <string name="handwriting_action_tutorial">Atvērt pamācību</string>
+    <string name="handwriting_action_hide">Paslēpt tastatūru</string>
+    <string name="handwriting_action_next_keyboard">Nākamā tastatūra</string>
+    <string name="handwriting_action_previous_keyboard">Iepriekšējā tastatūra</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> sekunžu laikā nav saņemts neviens žests</string>
+    <string name="script_builder_recording_started">Notiek ierakstīšana. Nospiediet vienumu, pēc tam katru nākamo vienumu, piemēram, izvēlnes ierakstus, un pēc tam atveriet paziņojumu “Notiek darbības ierakstīšana”.</string>
+    <string name="script_builder_recording_unnamed">Nospiešanas uz vienumiem bez ID vai iezīmes netika ierakstītas.</string>
+    <string name="hide_screen_turned_off_after_stop">Ekrāna paslēpšana ir izslēgta. SandFly tika izslēgta uzreiz pēc ekrāna paslēpšanas.</string>
+    <string name="title_pref_window_names_on_app_change">Logu nosaukumi tikai tad, kad mainās lietotne</string>
+    <string name="directory_rights_message">Augšupielādējiet tikai saturu, kuru jums ir tiesības izplatīt: saturu, ko izveidojāt pats, vai saturu, kuru jums ir atļauts kopīgot. Tas attiecas uz visu augšupielādēto, piemēram, kodu un skaņām.</string>
+    <string name="directory_rights_agree">Piekrist un augšupielādēt</string>
+    <string name="directory_version_removed">SandFly noņēma versiju <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braila raksta ievade</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braila taustiņu nospiešana</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braila taustiņi</string>
+    <string name="braille_input_on">Braila raksta ievade ieslēgta</string>
+    <string name="braille_input_off">Braila raksta ievade izslēgta</string>
+    <string name="braille_input_no_dots">Nav punktu</string>
+    <string name="shortcut_toggle_braille_input">Ieslēgt vai izslēgt Braila raksta ievadi</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB kontrakcijas</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Saīsinājumi</string>
+    <string name="abbreviation_add">Pievienot saīsinājumu</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Saīsinājums</string>
+    <string name="abbreviation_text">Teksts</string>
+    <string name="abbreviation_enter_abbreviation">Ievadiet 1 līdz 32 burtus</string>
+    <string name="abbreviation_enter_text">Ievadiet 1 līdz 500 rakstzīmes vienā rindā</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, izvēršana atsaukta</string>
+    <string name="title_pref_category_spelling">Pareizrakstība</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Pareizrakstības pārbaudītājs</string>
+    <string name="value_spell_checker_android">Android pareizrakstības pārbaudītājs</string>
+    <string name="value_spell_checker_dictionary">Lejupielādēta vārdnīca</string>
+    <string name="value_spell_checker_off">Izslēgts</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Pareizrakstības pārbaudītāja valoda</string>
+    <string name="value_spell_language_word_list">Vārdu saraksta valoda</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Lejupielādēt vārdnīcu</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Notiek vārdnīcas lejupielāde</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Dzēst vārdnīcu</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Vārdnīca lejupielādēta</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Vārdnīcas lejupielāde neizdevās</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Vārdnīca izdzēsta</string>
+    <string name="directory_reviews">Atsauksmes</string>
+    <string name="directory_reviews_of">Atsauksmes par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Atsauksme</string>
+    <string name="directory_review_of">Atsauksme par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Nav atsauksmju</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">rediģēts <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly noņēma: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Iemesls: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Jūsu atsauksme</string>
+    <string name="directory_review_write">Rakstīt atsauksmi</string>
+    <string name="directory_review_write_title">Atsauksme par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Rediģēt atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Vērtējums</string>
+    <string name="directory_review_text">Atsauksmes teksts</string>
+    <string name="directory_review_report_title">Ziņot par lietotāja <xliff:g id="name" example="Alex">%1$s</xliff:g> atsauksmi</string>
+    <string name="directory_response_report_title">Ziņot par lietotāja <xliff:g id="name" example="Alex">%1$s</xliff:g> atbildi</string>
+    <string name="directory_review_delete_message">Vai dzēst jūsu atsauksmi un tās iepriekšējās versijas?</string>
+    <string name="directory_response_delete_message">Vai dzēst jūsu atbildi un tās iepriekšējās versijas?</string>
+    <string name="directory_response_from">Atbilde no <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Atbilde</string>
+    <string name="directory_response_by">Atbilde no <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Atbildēt</string>
+    <string name="directory_review_revisions">Atsauksmes versijas</string>
+    <string name="directory_response_revisions">Atbildes versijas</string>
+    <string name="directory_review_edited_by_sandfly">rediģēja SandFly</string>
+    <string name="directory_review_edit">Rediģēt atsauksmi</string>
+    <string name="directory_review_delete">Dzēst atsauksmi</string>
+    <string name="directory_response_edit">Rediģēt atbildi</string>
+    <string name="directory_response_delete">Dzēst atbildi</string>
+    <string name="directory_response_title">Atbilde lietotājam <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Paziņojumi par atsauksmēm</string>
+    <string name="directory_no_notifications">Nav paziņojumu</string>
+    <string name="directory_notification_unread">Nelasīts</string>
+    <string name="directory_notification_review_new">Jauna atsauksme par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Atsauksme par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> rediģēta</string>
+    <string name="directory_notification_review_deleted">SandFly izdzēsa jūsu atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly atjaunoja jūsu atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly rediģēja jūsu atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly izdzēsa iepriekšējo versiju jūsu atsauksmei par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Atbilde uz jūsu atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Atbilde uz jūsu atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> rediģēta</string>
+    <string name="directory_notification_response_deleted">SandFly izdzēsa jūsu atbildi uz atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly atjaunoja jūsu atbildi uz atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly rediģēja jūsu atbildi uz atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly izdzēsa iepriekšējo versiju jūsu atbildei uz atsauksmi par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Savus augšupielādētos vienumus nevar novērtēt.</string>
+    <string name="directory_review_error_owner">Atbildēt var tikai augšupielādētājs.</string>
+    <string name="directory_review_error_removed">SandFly to noņēma. To nevar mainīt.</string>
+    <string name="directory_review_error_text">Ne vairāk kā 2000 rakstzīmes.</string>
+    <string name="directory_review_error_revisions">Rediģēts pārāk daudz reižu.</string>
+    <string name="directory_review_error_not_found">Nav atrasts. Iespējams, tas ir izdzēsts.</string>
+    <plurals name="directory_stars">
+        <item quantity="zero"><xliff:g id="count" example="4">%1$d</xliff:g> zvaigznes</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> zvaigzne</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> zvaigznes</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="zero">Vērtējums: <xliff:g id="rating" example="4.5">%1$s</xliff:g> no 5, <xliff:g id="count" example="12">%2$d</xliff:g> atsauksmes</item>
+        <item quantity="one">Vērtējums: <xliff:g id="rating" example="4.5">%1$s</xliff:g> no 5, <xliff:g id="count" example="1">%2$d</xliff:g> atsauksme</item>
+        <item quantity="other">Vērtējums: <xliff:g id="rating" example="4.5">%1$s</xliff:g> no 5, <xliff:g id="count" example="12">%2$d</xliff:g> atsauksmes</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="zero"><xliff:g id="count" example="6">%1$d</xliff:g> jauni paziņojumi par atsauksmēm</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> jauns paziņojums par atsauksmēm</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> jauni paziņojumi par atsauksmēm</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (krievu valoda)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, nepieciešams lejupielādēts modelis</string>
+    <string name="title_pref_gigaam_models">GigaAM modeļi (krievu valoda)</string>
+    <string name="title_pref_one_finger_tap_time">Garākais pieskāriens ar vienu pirkstu</string>
+    <string name="title_pref_volume_keys_during_calls">Skaļuma taustiņu komandas zvanu laikā</string>
+    <string name="shortcut_toggle_keep_screen_on">Turēt ekrānu ieslēgtu vai atļaut ekrāna noildzi</string>
+    <string name="keep_screen_on_now_on">Ekrāns tiek turēts ieslēgts</string>
+    <string name="keep_screen_on_now_off">Ekrāna noildze atļauta</string>
+    <string name="title_pref_ai_descriptions_service">AI pakalpojums aprakstiem</string>
+    <string name="title_pref_ai_translation_service">AI pakalpojums tulkošanai</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Modelis <xliff:g id="service" example="Claude">%1$s</xliff:g> iestatījumos</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android atcēla pieskārienu, pirms pirksts tika pacelts, kā tas notiek ar pieskārienu, ko Android uzskata par plaukstu.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Pieskāriena laikā pirksts pārāk ilgi paliek uz ekrāna. Lielāka iestatījuma “<xliff:g id="setting">%1$s</xliff:g>” vērtība ļauj ilgākus pieskārienus.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android atceļ pieskārienus ar lielu vai nevienmērīgu saskares laukumu. Pieskarieties ar mazāku saskares laukumu.</string>
+    <string name="item_detail_description">Apraksts</string>
+    <string name="shortcut_toggle_explore_by_touch">Ieslēgt vai izslēgt funkciju “Pārlūkot pieskaroties”</string>
+    <string name="explore_by_touch_now_on">Pārlūkot pieskaroties: ieslēgts</string>
+    <string name="explore_by_touch_now_off">Pārlūkot pieskaroties: izslēgts. Lai to ieslēgtu, izpildiet šo komandu ar taustiņu vai izslēdziet un atkal ieslēdziet SandFly.</string>
+    <string name="live_recognition_torch">Lukturis</string>
+    <string name="shortcut_list_gestures">Žestu saraksts</string>
+    <string name="shortcut_list_app_gestures">Šīs lietotnes žestu saraksts</string>
+    <string name="list_gestures_profile_title">Žesti: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Nav žestu</string>
+    <string name="list_app_gestures_none">Šajā lietotnē nav žestu</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Žestu profils</string>
+    <string name="directory_kind_keymap">Taustiņu piesaiste</string>
+    <string name="directory_kind_app">Lietotnes žesti un īsinājumtaustiņi</string>
+    <string name="directory_upload_title">Augšupielādēt <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Apraksts</string>
+    <string name="directory_uploaded_item">Augšupielādēts: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, versija <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Tāda pati kā katalogā esošā versija.</string>
+    <string name="directory_replaces">Aizstāj šajā tālrunī: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Aizstāt</string>
+    <string name="directory_updates_category">Atjauninājumi</string>
+    <string name="directory_version">Versija <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versija <xliff:g id="version" example="2">%1$s</xliff:g>, instalēta</string>
+    <string name="directory_update_available">Pieejama versija <xliff:g id="version" example="3">%1$s</xliff:g>, instalēta versija <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Šis SandFly konts ir bloķēts.</string>
+    <string name="account_title">SandFly konts</string>
+    <string name="account_not_signed_in">Nav pierakstīts</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Pierakstīties SandFly kontā</string>
+    <string name="account_sign_in_message">Uz šo adresi tiek nosūtīts kods katru reizi, kad pierakstāties. Adrese citiem netiek rādīta.</string>
+    <string name="account_email">E-pasta adrese</string>
+    <string name="account_code">Kods</string>
+    <string name="account_code_message">Ievadiet kodu, kas nosūtīts uz <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Pie augšupielādēm rādītais vārds</string>
+    <string name="account_name_message">No 2 līdz 40 rakstzīmēm.</string>
+    <string name="account_sign_out">Izrakstīties</string>
+    <string name="account_failed">Neizdevās: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Pārāk daudz pieprasījumu. Vēlāk mēģiniet vēlreiz.</string>
+    <string name="account_error_email">Nederīga e-pasta adrese.</string>
+    <string name="account_error_code">Nepareizs kods vai koda derīgums beidzies.</string>
+    <string name="account_error_name">Vārdā jābūt no 2 līdz 40 rakstzīmēm.</string>
+    <string name="account_error_unavailable">Pierakstīšanās e-pasta ziņojumus pašlaik nevar nosūtīt. Vēlāk mēģiniet vēlreiz.</string>
+    <string name="account_error_token">Izrakstīts. Pierakstieties vēlreiz.</string>
+    <string name="sandfly_directory">SandFly katalogs</string>
+    <string name="script_from_directory">No SandFly kataloga.</string>
+    <string name="directory_upload">Augšupielādēt SandFly katalogā</string>
+    <string name="directory_uploading">Notiek augšupielāde</string>
+    <string name="directory_uploaded">Augšupielādēts: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Instalētās kopijas automātiski atjauninās uz šo versiju tikai pēc tam, kad SandFly to paraksta.</string>
+    <string name="directory_theme_needs_version">Augšupielādēm SandFly katalogā nepieciešama versija.</string>
+    <string name="sound_theme_version">Versija</string>
+    <string name="sound_theme_set_version">Iestatīt versiju</string>
+    <string name="sound_theme_version_value">Versija <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Šis konts nevar augšupielādēt SandFly katalogā.</string>
+    <string name="directory_error_taken">Cits konts augšupielādēja skriptu ar šo ID vai motīvu ar šo nosaukumu.</string>
+    <string name="directory_error_removed">SandFly noņēma šo vienumu no kataloga.</string>
+    <string name="directory_error_version">Versijai jābūt augstākai par <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Tāds pats kā katalogā esošais vienums <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_large">Fails ir pārāk liels.</string>
+    <string name="directory_error_invalid">Nevar augšupielādēt: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Meklēt</string>
+    <string name="directory_empty">Vēl nekas nav augšupielādēts</string>
+    <string name="directory_none_found">Nekas nav atrasts</string>
+    <string name="directory_more">Rādīt vairāk</string>
+    <string name="directory_uploads_category">Augšupielādes</string>
+    <string name="directory_your_uploads">Jūsu augšupielādes</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Augšupielādēja <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Instalēt</string>
+    <string name="directory_report">Ziņot</string>
+    <string name="directory_report_title">Ziņot par <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Tiek nosūtīts SandFly izstrādātājam.</string>
+    <string name="directory_report_reason">Iemesls</string>
+    <string name="directory_reported">Ziņojums nosūtīts</string>
+    <string name="directory_no_uploads">Nav augšupielāžu</string>
+    <string name="directory_kind_script">Skripts</string>
+    <string name="directory_kind_theme">Skaņu motīvs</string>
+    <string name="directory_removed_by_sandfly">SandFly noņēma</string>
+    <plurals name="directory_downloads">
+        <item quantity="zero"><xliff:g id="count" example="2">%1$d</xliff:g> lejupielādes</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> lejupielāde</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> lejupielādes</item>
+    </plurals>
+    <string name="directory_delete_title">Vai dzēst <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Vienums tiek noņemts no SandFly kataloga. Instalētās kopijas paliek.</string>
+    <string name="directory_delete">Dzēst</string>
+    <string name="sound_themes_updates_category">Atjauninājumi</string>
+    <string name="sound_themes_auto_update">Automātiski atjaunināt skaņu motīvus</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="zero"><xliff:g id="count" example="2">%1$d</xliff:g> skaņu motīvi atjaunināti: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> skaņu motīvs atjaunināts: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> skaņu motīvi atjaunināti: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Visi skaņu motīvi ir atjaunināti</string>
+    <string name="title_pref_resume_volume_key">Skaļuma taustiņa nospiešana atsākšanai</string>
+    <string name="value_resume_volume_key_none">Nav</string>
+    <string name="message_resume_keyguard_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta”, nospiediet <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> vai bloķējiet un pamodiniet tālruni, lai tiktu parādīts bloķēšanas ekrāns.</string>
+    <string name="message_resume_screen_on_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta”, nospiediet <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> vai izslēdziet un atkal ieslēdziet ekrānu.</string>
+    <string name="message_resume_manual_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta” vai nospiediet <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta” vai bloķējiet un pamodiniet tālruni, lai tiktu parādīts bloķēšanas ekrāns.</string>
+    <string name="message_resume_screen_on_no_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta” vai izslēdziet un atkal ieslēdziet ekrānu.</string>
+    <string name="message_resume_manual_no_key">Lai turpinātu, pieskarieties paziņojumam “SandFly ir apturēta”.</string>
+    <string name="resume_press_volume_down_triple">skaļuma samazināšanas pogu 3 reizes ātri</string>
+    <string name="resume_press_volume_down_double">skaļuma samazināšanas pogu 2 reizes ātri</string>
+    <string name="resume_press_volume_down_long">un turiet skaļuma samazināšanas pogu</string>
+    <string name="resume_press_volume_up_triple">skaļuma palielināšanas pogu 3 reizes ātri</string>
+    <string name="resume_press_volume_up_double">skaļuma palielināšanas pogu 2 reizes ātri</string>
+    <string name="resume_press_volume_up_long">un turiet skaļuma palielināšanas pogu</string>
+    <string name="picture_description_take">Uzņemt attēlu</string>
+    <string name="title_pref_picture_framing_guidance">Kadrēšanas norādes</string>
+    <string name="title_pref_picture_framing_torch">Ieslēgt lukturi, kad ir tumšs</string>
+    <string name="picture_framing_point">Pavērsiet kameru pret tekstu</string>
+    <string name="picture_framing_move_left">Pārvietojiet pa kreisi</string>
+    <string name="picture_framing_move_right">Pārvietojiet pa labi</string>
+    <string name="picture_framing_move_up">Pārvietojiet uz augšu</string>
+    <string name="picture_framing_move_down">Pārvietojiet uz leju</string>
+    <string name="picture_framing_move_closer">Pārvietojiet tuvāk</string>
+    <string name="picture_framing_move_farther">Pārvietojiet tālāk</string>
+    <string name="picture_framing_hold_still">Turiet nekustīgi</string>
+    <string name="picture_framing_no_text">Teksts nav atrasts</string>
+    <string name="title_pref_caller_voice">Zvanītāja balss</string>
+    <string name="title_pref_caller_stream">Zvanītāja skaļums</string>
+    <string name="caller_stream_speech">Tāds pats kā runas skaļums</string>
+    <string name="title_pref_command_feedback_queue">Komandu rezultātus likt rindā</string>
+    <string name="title_place_markers">Vietas atzīmes</string>
+    <string name="summary_selector_place_markers">Pāriet uz nākamo vai iepriekšējo atzīmi ekrānā</string>
+    <string name="shortcut_go_to_place_marker">Pāriet uz atzīmi <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Iestatīt atzīmi <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Nākamā atzīme</string>
+    <string name="shortcut_previous_place_marker">Iepriekšējā atzīme</string>
+    <string name="shortcut_set_place_marker">Iestatīt atzīmi</string>
+    <string name="shortcut_delete_place_marker">Dzēst atzīmi</string>
+    <string name="shortcut_delete_screen_place_markers">Dzēst visas atzīmes šajā ekrānā</string>
+    <string name="place_marker_set">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g> iestatīta</string>
+    <string name="place_marker_number">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Atzīme <xliff:g id="old_number" example="2">%1$d</xliff:g> tagad ir atzīme <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g> pārvietota šeit no <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g> pārvietota šeit</string>
+    <string name="place_marker_not_found">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g> nav atrasta</string>
+    <string name="place_marker_none_numbered">Šajā ekrānā nav atzīmes <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">Šajā ekrānā nav atzīmju</string>
+    <string name="place_markers_not_found">Šajā ekrānā nav atrasta neviena atzīme</string>
+    <string name="place_marker_screen_unknown">Ekrāns nav zināms</string>
+    <string name="place_marker_deleted">Atzīme <xliff:g id="number" example="3">%1$d</xliff:g> izdzēsta</string>
+    <string name="place_marker_none_here">Šeit nav atzīmes</string>
+    <string name="place_markers_locked">Atbloķējiet ierīci, lai izmantotu atzīmes</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="zero"><xliff:g id="count" example="3">%1$d</xliff:g> atzīmes izdzēstas</item>
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> atzīme izdzēsta</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> atzīmes izdzēstas</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Pārvaldīt vietas atzīmes</string>
+    <string name="place_markers_this_screen">Šis ekrāns</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="zero"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> atzīmes</item>
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> atzīme</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> atzīmes</item>
+    </plurals>
+    <string name="place_markers_page">Lapa</string>
+    <string name="place_marker_no_text">Nav teksta</string>
+    <string name="place_markers_delete_all">Dzēst visas atzīmes</string>
+    <string name="place_markers_delete_all_title">Vai dzēst visas atzīmes visos ekrānos?</string>
+    <string name="place_markers_delete">Dzēst</string>
+    <string name="place_markers_empty">Nav atzīmju</string>
+    <string name="shortcut_return_from_marker">Atgriezties no atzīmes</string>
+    <string name="place_marker_no_return_position">Šajā ekrānā nav pozīcijas, uz kuru atgriezties</string>
+    <string name="place_marker_return_position_not_found">Pozīcija, uz kuru atgriezties, nav atrasta</string>
 </resources>

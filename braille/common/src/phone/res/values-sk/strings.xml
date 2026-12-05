@@ -167,4 +167,12 @@
     <string name="code_user_facing_name_indonesian">indonézčina</string>
     <string name="code_user_facing_name_afrikaans">afrikánčina</string>
     <string name="bk_gesture_dictate">Diktovať</string>
+    <string name="slate_and_stylus">Režim tabuľky a rydla</string>
+    <string name="slate_and_stylus_detail">Držte zariadenie zvisle obrazovkou k sebe, body 4 5 6 vľavo a 1 2 3 vpravo (režim tabuľky a rydla)</string>
+    <string name="reverse_slate_and_stylus">Obrátený režim tabuľky a rydla</string>
+    <string name="reverse_slate_and_stylus_detail">Držte zariadenie zvisle obrazovkou k sebe, body 1 2 3 vľavo a 4 5 6 vpravo (obrátený režim tabuľky a rydla)</string>
+    <string name="braille_cell_no_dots">Žiadne body</string>
+    <string name="bk_gesture_previous_field_suggestion">Predchádzajúci návrh automatického dopĺňania</string>
+    <string name="bk_gesture_next_field_suggestion">Ďalší návrh automatického dopĺňania</string>
+    <string name="bk_gesture_choose_field_suggestion">Vybrať návrh automatického dopĺňania</string>
 </resources>

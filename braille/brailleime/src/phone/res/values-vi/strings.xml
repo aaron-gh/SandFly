@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">Cập nhật vị trí dấu chấm khi nhập</string>
     <string name="title_pref_return_to_previous_keyboard">Quay lại bàn phím trước đó</string>
     <string name="title_pref_keep_open_after_sending">Giữ bàn phím mở sau khi gửi</string>
+    <string name="title_pref_one_dot_at_a_time">Tạo ô từng chấm một</string>
+    <string name="one_handed_gestures_title">Cử chỉ một tay</string>
+    <string name="title_pref_orientation_lock_screen_away">Khoá hướng ở chế độ úp màn hình</string>
+    <string name="title_pref_orientation_lock_tabletop">Khoá hướng ở chế độ đặt trên bàn</string>
+    <string name="orientation_lock_unlocked">Đã mở khoá</string>
+    <string name="orientation_lock_rotation">Xoay màn hình %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Thông báo đề xuất tự động hoàn thành</string>
+    <string name="no_field_suggestions_announcement">Không có đề xuất tự động hoàn thành</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d đề xuất tự động hoàn thành</item>
+    </plurals>
 </resources>

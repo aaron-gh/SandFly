@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">წერტილების პოზიციების განახლება აკრეფისას</string>
     <string name="title_pref_return_to_previous_keyboard">წინა კლავიატურაზე დაბრუნება</string>
     <string name="title_pref_keep_open_after_sending">გაგზავნის შემდეგ კლავიატურის ღიად დატოვება</string>
+    <string name="title_pref_one_dot_at_a_time">უჯრის შექმნა თითო წერტილით</string>
+    <string name="one_handed_gestures_title">ცალი ხელის ჟესტები</string>
+    <string name="title_pref_orientation_lock_screen_away">ორიენტაციის ჩაკეტვა ეკრანით გარეთ რეჟიმში</string>
+    <string name="title_pref_orientation_lock_tabletop">ორიენტაციის ჩაკეტვა მაგიდის რეჟიმში</string>
+    <string name="orientation_lock_unlocked">განბლოკილი</string>
+    <string name="orientation_lock_rotation">ეკრანის როტაცია %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ავტომატური შევსების შემოთავაზებების გამოცხადება</string>
+    <string name="no_field_suggestions_announcement">ავტომატური შევსების შემოთავაზებები არ არის</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ავტომატური შევსების შემოთავაზება</item>
+        <item quantity="other">%d ავტომატური შევსების შემოთავაზება</item>
+    </plurals>
 </resources>

@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ٹائپ کرتے وقت ڈاٹ پوزیشنز کو اپ ڈیٹ کریں</string>
     <string name="title_pref_return_to_previous_keyboard">پچھلے کی بورڈ پر واپس جائیں</string>
     <string name="title_pref_keep_open_after_sending">بھیجنے کے بعد کی بورڈ کھلا رکھیں</string>
+    <string name="title_pref_one_dot_at_a_time">ایک وقت میں ایک ڈاٹ سے سیل بنائیں</string>
+    <string name="one_handed_gestures_title">ایک ہاتھ والے اشارے</string>
+    <string name="title_pref_orientation_lock_screen_away">اسکرین سے دور موڈ میں سمت کا لاک</string>
+    <string name="title_pref_orientation_lock_tabletop">ٹیبل ٹاپ موڈ میں سمت کا لاک</string>
+    <string name="orientation_lock_unlocked">غیر مقفل</string>
+    <string name="orientation_lock_rotation">اسکرین کی گردش %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">خودکار تکمیل کی تجاویز کا اعلان کریں</string>
+    <string name="no_field_suggestions_announcement">خودکار تکمیل کی کوئی تجویز نہیں</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">خودکار تکمیل کی %d تجویز</item>
+        <item quantity="other">خودکار تکمیل کی %d تجاویز</item>
+    </plurals>
 </resources>

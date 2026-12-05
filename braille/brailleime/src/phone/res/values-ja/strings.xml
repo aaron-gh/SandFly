@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">入力中にドットの位置を更新</string>
     <string name="title_pref_return_to_previous_keyboard">前のキーボードに戻る</string>
     <string name="title_pref_keep_open_after_sending">送信後もキーボードを開いたままにする</string>
+    <string name="title_pref_one_dot_at_a_time">1 点ずつマスを作成</string>
+    <string name="one_handed_gestures_title">片手用ジェスチャー</string>
+    <string name="title_pref_orientation_lock_screen_away">スクリーンアウェイ モードの向きのロック</string>
+    <string name="title_pref_orientation_lock_tabletop">テーブルトップ モードの向きのロック</string>
+    <string name="orientation_lock_unlocked">ロック解除</string>
+    <string name="orientation_lock_rotation">画面の回転 %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">オートコンプリートの候補を読み上げる</string>
+    <string name="no_field_suggestions_announcement">オートコンプリートの候補はありません</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">オートコンプリートの候補 %d 件</item>
+    </plurals>
 </resources>

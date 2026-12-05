@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Ажурирај положаје тачака током куцања</string>
     <string name="title_pref_return_to_previous_keyboard">Врати се на претходну тастатуру</string>
     <string name="title_pref_keep_open_after_sending">Задржи тастатуру отвореном након слања</string>
+    <string name="title_pref_one_dot_at_a_time">Прављење ћелија тачку по тачку</string>
+    <string name="one_handed_gestures_title">Покрети једном руком</string>
+    <string name="title_pref_orientation_lock_screen_away">Закључавање оријентације у режиму рада са екраном надоле</string>
+    <string name="title_pref_orientation_lock_tabletop">Закључавање оријентације у стоном режиму</string>
+    <string name="orientation_lock_unlocked">Откључано</string>
+    <string name="orientation_lock_rotation">Ротација екрана %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Најављуј предлоге за аутоматско довршавање</string>
+    <string name="no_field_suggestions_announcement">Нема предлога за аутоматско довршавање</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d предлог за аутоматско довршавање</item>
+        <item quantity="few">%d предлога за аутоматско довршавање</item>
+        <item quantity="other">%d предлога за аутоматско довршавање</item>
+    </plurals>
 </resources>

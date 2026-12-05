@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Uppdatera punktpositionerna vid inmatning</string>
     <string name="title_pref_return_to_previous_keyboard">Återgå till föregående tangentbord</string>
     <string name="title_pref_keep_open_after_sending">Håll tangentbordet öppet efter sändning</string>
+    <string name="title_pref_one_dot_at_a_time">Bygg celler en punkt i taget</string>
+    <string name="one_handed_gestures_title">Enhandsrörelser</string>
+    <string name="title_pref_orientation_lock_screen_away">Orienteringslås i bortvänt läge</string>
+    <string name="title_pref_orientation_lock_tabletop">Orienteringslås i bordsläge</string>
+    <string name="orientation_lock_unlocked">Olåst</string>
+    <string name="orientation_lock_rotation">Skärmrotation %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Meddela förslag för autokomplettering</string>
+    <string name="no_field_suggestions_announcement">Inga förslag för autokomplettering</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d förslag för autokomplettering</item>
+        <item quantity="other">%d förslag för autokomplettering</item>
+    </plurals>
 </resources>

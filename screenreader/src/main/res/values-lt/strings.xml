@@ -3103,4 +3103,337 @@
   <string name="translation_field_changed">Tekstas pasikeitė. Nepakeista.</string>
   <string name="translation_field_too_long">Tekstas per ilgas vertimui. Pasirinkite iki <xliff:g id="count" example="5,000">%1$s</xliff:g> simbolių.</string>
   <string name="title_pref_dictation_languages">Diktavimo kalbos</string>
+    <string name="title_list_reading">Skaityti naujus sąrašų elementus</string>
+    <string name="list_reading_action_on">Skaityti naujus šio sąrašo elementus</string>
+    <string name="list_reading_action_off">Nebeskaityti naujų šio sąrašo elementų</string>
+    <string name="list_reading_turned_on">Skaitomi nauji šio sąrašo elementai</string>
+    <string name="list_reading_turned_off">Nebeskaitomi nauji šio sąrašo elementai</string>
+    <string name="list_reading_empty">Nėra sąrašų</string>
+    <string name="list_reading_remove">Pašalinti</string>
+    <string name="list_reading_remove_all">Pašalinti visus sąrašus</string>
+    <string name="list_reading_removed">Sąrašas pašalintas</string>
+    <string name="label_dialog_text_position">Įveskite tekstą, kuris bus naudojamas kaip šio elemento etiketė\nNėra vidinio rodinio pavadinimo. Padėtis: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android pritaikymo neįgaliesiems nustatymai</string>
+    <string name="title_pref_handwriting_gestures">Rašymo ranka klaviatūros gestai</string>
+    <string name="handwriting_action_none">Jokio veiksmo</string>
+    <string name="handwriting_action_space">Įvesti tarpą</string>
+    <string name="handwriting_action_delete">Ištrinti simbolį prieš žymeklį</string>
+    <string name="handwriting_action_new_line">Nauja eilutė arba lauko veiksmas</string>
+    <string name="handwriting_action_next_reading">Kitas paskutinio užrašo atpažinimo variantas</string>
+    <string name="handwriting_action_read_before_cursor">Skaityti tekstą prieš žymeklį</string>
+    <string name="handwriting_action_read_all">Skaityti visą tekstą</string>
+    <string name="handwriting_action_next_character">Pereiti prie kito simbolio</string>
+    <string name="handwriting_action_previous_character">Pereiti prie ankstesnio simbolio</string>
+    <string name="handwriting_action_next_word">Pereiti prie kito žodžio</string>
+    <string name="handwriting_action_previous_word">Pereiti prie ankstesnio žodžio</string>
+    <string name="handwriting_action_next_sentence">Pereiti prie kito sakinio</string>
+    <string name="handwriting_action_previous_sentence">Pereiti prie ankstesnio sakinio</string>
+    <string name="handwriting_action_next_paragraph">Pereiti prie kitos pastraipos</string>
+    <string name="handwriting_action_previous_paragraph">Pereiti prie ankstesnės pastraipos</string>
+    <string name="handwriting_action_start_of_text">Pereiti į teksto pradžią</string>
+    <string name="handwriting_action_end_of_text">Pereiti į teksto pabaigą</string>
+    <string name="handwriting_action_selection_mode">Įjungti arba išjungti pasirinkimo režimą</string>
+    <string name="handwriting_action_select_all">Pasirinkti viską</string>
+    <string name="handwriting_action_cut">Iškirpti</string>
+    <string name="handwriting_action_copy">Kopijuoti</string>
+    <string name="handwriting_action_paste">Įklijuoti</string>
+    <string name="handwriting_action_delete_all">Pasirinkti viską ir ištrinti</string>
+    <string name="handwriting_action_tutorial">Atidaryti mokymo programą</string>
+    <string name="handwriting_action_hide">Paslėpti klaviatūrą</string>
+    <string name="handwriting_action_next_keyboard">Kita klaviatūra</string>
+    <string name="handwriting_action_previous_keyboard">Ankstesnė klaviatūra</string>
+    <string name="command_perform_gesture_timeout">Per <xliff:g id="seconds" example="10">%1$d</xliff:g> sek. negautas joks gestas</string>
+    <string name="script_builder_recording_started">Įrašoma. Paspauskite elementą, tada kiekvieną paskesnį elementą, pvz., meniu įrašus, tada atidarykite pranešimą „Įrašomas veiksmas“.</string>
+    <string name="script_builder_recording_unnamed">Elementų be ID ar etiketės paspaudimai neįrašyti.</string>
+    <string name="hide_screen_turned_off_after_stop">Ekrano slėpimas išjungtas. SandFly buvo išjungta iškart po to, kai ekranas buvo paslėptas.</string>
+    <string name="title_pref_window_names_on_app_change">Langų pavadinimai tik pasikeitus programai</string>
+    <string name="directory_rights_message">Įkelkite tik turinį, kurį turite teisę platinti: turinį, kurį sukūrėte patys arba kurį turite leidimą bendrinti. Tai taikoma viskam, kas įkeliama, pvz., kodui ir garsams.</string>
+    <string name="directory_rights_agree">Sutikti ir įkelti</string>
+    <string name="directory_version_removed">Versiją <xliff:g id="version" example="1.2">%1$s</xliff:g> pašalino SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Brailio rašto įvestis</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Brailio klavišų paspaudimai</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Brailio klavišai</string>
+    <string name="braille_input_on">Brailio rašto įvestis įjungta</string>
+    <string name="braille_input_off">Brailio rašto įvestis išjungta</string>
+    <string name="braille_input_no_dots">Nėra taškų</string>
+    <string name="shortcut_toggle_braille_input">Įjungti arba išjungti Brailio rašto įvestį</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB sutrumpinimai</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Santrumpos</string>
+    <string name="abbreviation_add">Pridėti santrumpą</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Santrumpa</string>
+    <string name="abbreviation_text">Tekstas</string>
+    <string name="abbreviation_enter_abbreviation">Įveskite nuo 1 iki 32 raidžių</string>
+    <string name="abbreviation_enter_text">Įveskite nuo 1 iki 500 simbolių vienoje eilutėje</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, išplėtimas atšauktas</string>
+    <string name="title_pref_category_spelling">Rašyba</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Rašybos tikrintuvas</string>
+    <string name="value_spell_checker_android">Android rašybos tikrintuvas</string>
+    <string name="value_spell_checker_dictionary">Atsisiųstas žodynas</string>
+    <string name="value_spell_checker_off">Išjungta</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Rašybos tikrintuvo kalba</string>
+    <string name="value_spell_language_word_list">Žodyno kalba</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Atsisiųsti žodyną</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Atsisiunčiamas žodynas</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Ištrinti žodyną</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Žodynas atsisiųstas</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Nepavyko atsisiųsti žodyno</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Žodynas ištrintas</string>
+    <string name="directory_reviews">Atsiliepimai</string>
+    <string name="directory_reviews_of">Atsiliepimai apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Atsiliepimas</string>
+    <string name="directory_review_of">Atsiliepimas apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Nėra atsiliepimų</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">redaguota <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Pašalino SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Priežastis: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Jūsų atsiliepimas</string>
+    <string name="directory_review_write">Parašyti atsiliepimą</string>
+    <string name="directory_review_write_title">Atsiliepimas apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Redaguoti atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Įvertinimas</string>
+    <string name="directory_review_text">Atsiliepimo tekstas</string>
+    <string name="directory_review_report_title">Pranešti apie naudotojo <xliff:g id="name" example="Alex">%1$s</xliff:g> atsiliepimą</string>
+    <string name="directory_response_report_title">Pranešti apie naudotojo <xliff:g id="name" example="Alex">%1$s</xliff:g> atsakymą</string>
+    <string name="directory_review_delete_message">Ištrinti jūsų atsiliepimą ir ankstesnes jo versijas?</string>
+    <string name="directory_response_delete_message">Ištrinti jūsų atsakymą ir ankstesnes jo versijas?</string>
+    <string name="directory_response_from">Atsakymas nuo <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Atsakymas</string>
+    <string name="directory_response_by">Atsakymas nuo <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Atsakyti</string>
+    <string name="directory_review_revisions">Atsiliepimo versijos</string>
+    <string name="directory_response_revisions">Atsakymo versijos</string>
+    <string name="directory_review_edited_by_sandfly">redagavo SandFly</string>
+    <string name="directory_review_edit">Redaguoti atsiliepimą</string>
+    <string name="directory_review_delete">Ištrinti atsiliepimą</string>
+    <string name="directory_response_edit">Redaguoti atsakymą</string>
+    <string name="directory_response_delete">Ištrinti atsakymą</string>
+    <string name="directory_response_title">Atsakymas naudotojui <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Pranešimai apie atsiliepimus</string>
+    <string name="directory_no_notifications">Nėra pranešimų</string>
+    <string name="directory_notification_unread">Neperskaityta</string>
+    <string name="directory_notification_review_new">Naujas atsiliepimas apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Atsiliepimas apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redaguotas</string>
+    <string name="directory_notification_review_deleted">SandFly ištrynė jūsų atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly atkūrė jūsų atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly redagavo jūsų atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly ištrynė ankstesnę jūsų atsiliepimo apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> versiją</string>
+    <string name="directory_notification_response_new">Atsakymas į jūsų atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Atsakymas į jūsų atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> redaguotas</string>
+    <string name="directory_notification_response_deleted">SandFly ištrynė jūsų atsakymą į atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly atkūrė jūsų atsakymą į atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly redagavo jūsų atsakymą į atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly ištrynė ankstesnę jūsų atsakymo į atsiliepimą apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> versiją</string>
+    <string name="directory_review_error_own">Savo įkeltų elementų vertinti negalima.</string>
+    <string name="directory_review_error_owner">Atsakyti gali tik įkėlėjas.</string>
+    <string name="directory_review_error_removed">SandFly tai pašalino. To pakeisti negalima.</string>
+    <string name="directory_review_error_text">Daugiausia 2000 simbolių.</string>
+    <string name="directory_review_error_revisions">Redaguota per daug kartų.</string>
+    <string name="directory_review_error_not_found">Nerasta. Galbūt ištrinta.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> žvaigždutė</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> žvaigždutės</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> žvaigždutės</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> žvaigždučių</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Įvertinimas <xliff:g id="rating" example="4.5">%1$s</xliff:g> iš 5, <xliff:g id="count" example="1">%2$d</xliff:g> atsiliepimas</item>
+        <item quantity="few">Įvertinimas <xliff:g id="rating" example="4.5">%1$s</xliff:g> iš 5, <xliff:g id="count" example="12">%2$d</xliff:g> atsiliepimai</item>
+        <item quantity="many">Įvertinimas <xliff:g id="rating" example="4.5">%1$s</xliff:g> iš 5, <xliff:g id="count" example="12">%2$d</xliff:g> atsiliepimo</item>
+        <item quantity="other">Įvertinimas <xliff:g id="rating" example="4.5">%1$s</xliff:g> iš 5, <xliff:g id="count" example="12">%2$d</xliff:g> atsiliepimų</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> naujas pranešimas apie atsiliepimus</item>
+        <item quantity="few"><xliff:g id="count" example="6">%1$d</xliff:g> nauji pranešimai apie atsiliepimus</item>
+        <item quantity="many"><xliff:g id="count" example="6">%1$d</xliff:g> naujo pranešimo apie atsiliepimus</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> naujų pranešimų apie atsiliepimus</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (rusų k.)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, reikia atsisiųsti modelį</string>
+    <string name="title_pref_gigaam_models">GigaAM modeliai (rusų k.)</string>
+    <string name="title_pref_one_finger_tap_time">Ilgiausias vieno piršto bakstelėjimas</string>
+    <string name="title_pref_volume_keys_during_calls">Garsumo klavišų komandos skambučių metu</string>
+    <string name="shortcut_toggle_keep_screen_on">Laikyti ekraną įjungtą arba leisti skirtąjį laiką</string>
+    <string name="keep_screen_on_now_on">Ekranas laikomas įjungtas</string>
+    <string name="keep_screen_on_now_off">Ekrano skirtasis laikas leidžiamas</string>
+    <string name="title_pref_ai_descriptions_service">AI paslauga aprašams</string>
+    <string name="title_pref_ai_translation_service">AI paslauga vertimui</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Modelis <xliff:g id="service" example="Claude">%1$s</xliff:g> nustatymuose</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android atšaukė prisilietimą prieš pakeliant pirštą, kaip daro su prisilietimu, kurį laiko delnu.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Bakstelint pirštas per ilgai lieka prie ekrano. Ilgesnis nustatymas „<xliff:g id="setting">%1$s</xliff:g>“ leidžia ilgesnius bakstelėjimus.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android atšaukia prisilietimus su dideliu arba netolygiu sąlyčio plotu. Lieskite mažesniu sąlyčio plotu.</string>
+    <string name="item_detail_description">Aprašas</string>
+    <string name="shortcut_toggle_explore_by_touch">Įjungti arba išjungti naršymą paliečiant</string>
+    <string name="explore_by_touch_now_on">Naršymas paliečiant įjungtas</string>
+    <string name="explore_by_touch_now_off">Naršymas paliečiant išjungtas. Norėdami jį įjungti, paleiskite šią komandą klavišu arba išjunkite ir vėl įjunkite SandFly.</string>
+    <string name="live_recognition_torch">Žibintuvėlis</string>
+    <string name="shortcut_list_gestures">Gestų sąrašas</string>
+    <string name="shortcut_list_app_gestures">Šios programos gestų sąrašas</string>
+    <string name="list_gestures_profile_title">Gestai: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Nėra gestų</string>
+    <string name="list_app_gestures_none">Šioje programoje nėra gestų</string>
+    <string name="directory_kind_macro">Makrokomanda</string>
+    <string name="directory_kind_gesture_profile">Gestų profilis</string>
+    <string name="directory_kind_keymap">Klavišų schema</string>
+    <string name="directory_kind_app">Programos gestai ir spartieji klavišai</string>
+    <string name="directory_upload_title">Įkelti <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Aprašas</string>
+    <string name="directory_uploaded_item">Įkelta: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, versija <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Tokia pati kaip kataloge esanti versija.</string>
+    <string name="directory_replaces">Pakeičia šiame telefone: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Pakeisti</string>
+    <string name="directory_updates_category">Naujiniai</string>
+    <string name="directory_version">Versija <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versija <xliff:g id="version" example="2">%1$s</xliff:g>, įdiegta</string>
+    <string name="directory_update_available">Pasiekiama versija <xliff:g id="version" example="3">%1$s</xliff:g>, įdiegta versija <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Ši SandFly paskyra užblokuota.</string>
+    <string name="account_title">SandFly paskyra</string>
+    <string name="account_not_signed_in">Neprisijungta</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Prisijungti prie SandFly paskyros</string>
+    <string name="account_sign_in_message">Kodas siunčiamas šiuo adresu kaskart prisijungiant. Adresas kitiems nerodomas.</string>
+    <string name="account_email">El. pašto adresas</string>
+    <string name="account_code">Kodas</string>
+    <string name="account_code_message">Įveskite kodą, išsiųstą adresu <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Prie įkeltų elementų rodomas vardas</string>
+    <string name="account_name_message">Nuo 2 iki 40 simbolių.</string>
+    <string name="account_sign_out">Atsijungti</string>
+    <string name="account_failed">Nepavyko: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Per daug užklausų. Bandykite vėliau.</string>
+    <string name="account_error_email">Netinkamas el. pašto adresas.</string>
+    <string name="account_error_code">Neteisingas arba nebegaliojantis kodas.</string>
+    <string name="account_error_name">Vardas turi būti nuo 2 iki 40 simbolių.</string>
+    <string name="account_error_unavailable">Šiuo metu negalima išsiųsti prisijungimo el. laiškų. Bandykite vėliau.</string>
+    <string name="account_error_token">Atsijungta. Prisijunkite iš naujo.</string>
+    <string name="sandfly_directory">SandFly katalogas</string>
+    <string name="script_from_directory">Iš SandFly katalogo.</string>
+    <string name="directory_upload">Įkelti į SandFly katalogą</string>
+    <string name="directory_uploading">Įkeliama</string>
+    <string name="directory_uploaded">Įkelta: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Įdiegtos kopijos automatiškai atnaujinamos į šią versiją tik tada, kai SandFly ją pasirašo.</string>
+    <string name="directory_theme_needs_version">Į SandFly katalogą įkeliamiems elementams reikia versijos.</string>
+    <string name="sound_theme_version">Versija</string>
+    <string name="sound_theme_set_version">Nustatyti versiją</string>
+    <string name="sound_theme_version_value">Versija <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Ši paskyra negali įkelti į SandFly katalogą.</string>
+    <string name="directory_error_taken">Kita paskyra jau įkėlė scenarijų su šiuo ID arba temą šiuo pavadinimu.</string>
+    <string name="directory_error_removed">SandFly pašalino šį elementą iš katalogo.</string>
+    <string name="directory_error_version">Versija turi būti aukštesnė nei <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Toks pats kaip kataloge esantis elementas <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_large">Failas per didelis.</string>
+    <string name="directory_error_invalid">Negalima įkelti: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Ieškoti</string>
+    <string name="directory_empty">Kol kas nieko neįkelta</string>
+    <string name="directory_none_found">Nieko nerasta</string>
+    <string name="directory_more">Rodyti daugiau</string>
+    <string name="directory_uploads_category">Įkelti elementai</string>
+    <string name="directory_your_uploads">Jūsų įkelti elementai</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Įkėlė <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Įdiegti</string>
+    <string name="directory_report">Pranešti</string>
+    <string name="directory_report_title">Pranešti apie <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Siunčiama SandFly kūrėjui.</string>
+    <string name="directory_report_reason">Priežastis</string>
+    <string name="directory_reported">Pranešimas išsiųstas</string>
+    <string name="directory_no_uploads">Nėra įkeltų elementų</string>
+    <string name="directory_kind_script">Scenarijus</string>
+    <string name="directory_kind_theme">Garso tema</string>
+    <string name="directory_removed_by_sandfly">Pašalino SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> atsisiuntimas</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> atsisiuntimai</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> atsisiuntimo</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> atsisiuntimų</item>
+    </plurals>
+    <string name="directory_delete_title">Ištrinti <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Elementas pašalinamas iš SandFly katalogo. Įdiegtos kopijos lieka.</string>
+    <string name="directory_delete">Ištrinti</string>
+    <string name="sound_themes_updates_category">Naujiniai</string>
+    <string name="sound_themes_auto_update">Automatiškai atnaujinti garso temas</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> garso tema atnaujinta: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> garso temos atnaujintos: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> garso temos atnaujinta: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> garso temų atnaujinta: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Visos garso temos naujausios</string>
+    <string name="title_pref_resume_volume_key">Garsumo klavišo paspaudimas tęsti</string>
+    <string name="value_resume_volume_key_none">Joks</string>
+    <string name="message_resume_keyguard_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“, paspauskite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> arba užrakinkite ir pažadinkite telefoną, kad būtų rodomas užrakinimo ekranas.</string>
+    <string name="message_resume_screen_on_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“, paspauskite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> arba išjunkite ir vėl įjunkite ekraną.</string>
+    <string name="message_resume_manual_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“ arba paspauskite <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“ arba užrakinkite ir pažadinkite telefoną, kad būtų rodomas užrakinimo ekranas.</string>
+    <string name="message_resume_screen_on_no_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“ arba išjunkite ir vėl įjunkite ekraną.</string>
+    <string name="message_resume_manual_no_key">Norėdami tęsti, bakstelėkite pranešimą „SandFly yra pristabdytas“.</string>
+    <string name="resume_press_volume_down_triple">garsumo mažinimo mygtuką greitai 3 kartus</string>
+    <string name="resume_press_volume_down_double">garsumo mažinimo mygtuką greitai 2 kartus</string>
+    <string name="resume_press_volume_down_long">ir palaikykite garsumo mažinimo mygtuką</string>
+    <string name="resume_press_volume_up_triple">garsumo didinimo mygtuką greitai 3 kartus</string>
+    <string name="resume_press_volume_up_double">garsumo didinimo mygtuką greitai 2 kartus</string>
+    <string name="resume_press_volume_up_long">ir palaikykite garsumo didinimo mygtuką</string>
+    <string name="picture_description_take">Fotografuoti</string>
+    <string name="title_pref_picture_framing_guidance">Kadravimo nurodymai</string>
+    <string name="title_pref_picture_framing_torch">Įjungti žibintuvėlį, kai tamsu</string>
+    <string name="picture_framing_point">Nukreipkite kamerą į tekstą</string>
+    <string name="picture_framing_move_left">Pastumkite į kairę</string>
+    <string name="picture_framing_move_right">Pastumkite į dešinę</string>
+    <string name="picture_framing_move_up">Pastumkite aukštyn</string>
+    <string name="picture_framing_move_down">Pastumkite žemyn</string>
+    <string name="picture_framing_move_closer">Priartinkite</string>
+    <string name="picture_framing_move_farther">Atitolinkite</string>
+    <string name="picture_framing_hold_still">Laikykite nejudindami</string>
+    <string name="picture_framing_no_text">Teksto nerasta</string>
+    <string name="title_pref_caller_voice">Skambintojo balsas</string>
+    <string name="title_pref_caller_stream">Skambintojo garsumas</string>
+    <string name="caller_stream_speech">Toks pat kaip kalbos garsumas</string>
+    <string name="title_pref_command_feedback_queue">Komandų rezultatus įtraukti į eilę</string>
+    <string name="title_place_markers">Vietos žymės</string>
+    <string name="summary_selector_place_markers">Pereiti prie kitos arba ankstesnės žymės ekrane</string>
+    <string name="shortcut_go_to_place_marker">Eiti į žymę <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Nustatyti žymę <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Kita žymė</string>
+    <string name="shortcut_previous_place_marker">Ankstesnė žymė</string>
+    <string name="shortcut_set_place_marker">Nustatyti žymę</string>
+    <string name="shortcut_delete_place_marker">Ištrinti žymę</string>
+    <string name="shortcut_delete_screen_place_markers">Ištrinti visas šio ekrano žymes</string>
+    <string name="place_marker_set">Žymė <xliff:g id="number" example="3">%1$d</xliff:g> nustatyta</string>
+    <string name="place_marker_number">Žymė <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Žymė <xliff:g id="old_number" example="2">%1$d</xliff:g> dabar yra žymė <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Žymė <xliff:g id="number" example="3">%1$d</xliff:g> perkelta čia iš <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Žymė <xliff:g id="number" example="3">%1$d</xliff:g> perkelta čia</string>
+    <string name="place_marker_not_found">Žymė <xliff:g id="number" example="3">%1$d</xliff:g> nerasta</string>
+    <string name="place_marker_none_numbered">Šiame ekrane nėra žymės <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">Šiame ekrane nėra žymių</string>
+    <string name="place_markers_not_found">Šiame ekrane nerasta žymių</string>
+    <string name="place_marker_screen_unknown">Ekranas nežinomas</string>
+    <string name="place_marker_deleted">Žymė <xliff:g id="number" example="3">%1$d</xliff:g> ištrinta</string>
+    <string name="place_marker_none_here">Čia nėra žymės</string>
+    <string name="place_markers_locked">Atrakinkite įrenginį, kad galėtumėte naudoti žymes</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> žymė ištrinta</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> žymės ištrintos</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> žymės ištrinta</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> žymių ištrinta</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Tvarkyti vietos žymes</string>
+    <string name="place_markers_this_screen">Šis ekranas</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> žymė</item>
+        <item quantity="few"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> žymės</item>
+        <item quantity="many"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> žymės</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> žymių</item>
+    </plurals>
+    <string name="place_markers_page">Puslapis</string>
+    <string name="place_marker_no_text">Nėra teksto</string>
+    <string name="place_markers_delete_all">Ištrinti visas žymes</string>
+    <string name="place_markers_delete_all_title">Ištrinti visas žymes visuose ekranuose?</string>
+    <string name="place_markers_delete">Ištrinti</string>
+    <string name="place_markers_empty">Nėra žymių</string>
+    <string name="shortcut_return_from_marker">Grįžti nuo žymės</string>
+    <string name="place_marker_no_return_position">Šiame ekrane nėra padėties, į kurią būtų galima grįžti</string>
+    <string name="place_marker_return_position_not_found">Padėtis, į kurią reikia grįžti, nerasta</string>
 </resources>

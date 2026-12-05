@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">ටයිප් කරන අතරතුර තිත් ස්ථාන යාවත්කාලීන කරන්න</string>
     <string name="title_pref_return_to_previous_keyboard">පෙර යතුරු පුවරුවට ආපසු යන්න</string>
     <string name="title_pref_keep_open_after_sending">යැවීමෙන් පසු යතුරු පුවරුව විවෘතව තබන්න</string>
+    <string name="title_pref_one_dot_at_a_time">වරකට එක් තිතක් බැගින් කොටු සාදන්න</string>
+    <string name="one_handed_gestures_title">තනි අත් ඉංගිත</string>
+    <string name="title_pref_orientation_lock_screen_away">තිරයෙන්-ඈත් ප්‍රකාරයේ දිශානති අගුල</string>
+    <string name="title_pref_orientation_lock_tabletop">මේස මතුපිට ප්‍රකාරයේ දිශානති අගුල</string>
+    <string name="orientation_lock_unlocked">අගුළු හැර ඇත</string>
+    <string name="orientation_lock_rotation">තිර භ්‍රමණය %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ස්වයං සම්පූර්ණ යෝජනා නිවේදනය කරන්න</string>
+    <string name="no_field_suggestions_announcement">ස්වයං සම්පූර්ණ යෝජනා නැත</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">ස්වයං සම්පූර්ණ යෝජනා %d</item>
+        <item quantity="other">ස්වයං සම්පූර්ණ යෝජනා %d</item>
+    </plurals>
 </resources>

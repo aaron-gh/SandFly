@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Positie van punten updaten tijdens het typen</string>
     <string name="title_pref_return_to_previous_keyboard">Terug naar het vorige toetsenbord</string>
     <string name="title_pref_keep_open_after_sending">Toetsenbord open laten na verzenden</string>
+    <string name="title_pref_one_dot_at_a_time">Cellen punt voor punt opbouwen</string>
+    <string name="one_handed_gestures_title">Gebaren met één hand</string>
+    <string name="title_pref_orientation_lock_screen_away">Oriëntatievergrendeling in scherm weg-modus</string>
+    <string name="title_pref_orientation_lock_tabletop">Oriëntatievergrendeling in tafelbladmodus</string>
+    <string name="orientation_lock_unlocked">Ontgrendeld</string>
+    <string name="orientation_lock_rotation">Schermrotatie %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Suggesties voor automatisch aanvullen aankondigen</string>
+    <string name="no_field_suggestions_announcement">Geen suggesties voor automatisch aanvullen</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggestie voor automatisch aanvullen</item>
+        <item quantity="other">%d suggesties voor automatisch aanvullen</item>
+    </plurals>
 </resources>

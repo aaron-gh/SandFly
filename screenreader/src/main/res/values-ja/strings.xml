@@ -3060,4 +3060,316 @@
   <string name="translation_field_changed">テキストが変更されたため、置き換えませんでした。</string>
   <string name="translation_field_too_long">テキストが長すぎて翻訳できません。<xliff:g id="count" example="5,000">%1$s</xliff:g> 文字まで選択してください。</string>
   <string name="title_pref_dictation_languages">音声入力の言語</string>
+    <string name="title_list_reading">リストの新しい項目を読み上げる</string>
+    <string name="list_reading_action_on">このリストの新しい項目を読み上げる</string>
+    <string name="list_reading_action_off">このリストの新しい項目の読み上げを停止</string>
+    <string name="list_reading_turned_on">このリストの新しい項目を読み上げます</string>
+    <string name="list_reading_turned_off">このリストの新しい項目の読み上げを停止しました</string>
+    <string name="list_reading_empty">リストはありません</string>
+    <string name="list_reading_remove">削除</string>
+    <string name="list_reading_remove_all">すべてのリストを削除</string>
+    <string name="list_reading_removed">リストを削除しました</string>
+    <string name="label_dialog_text_position">この要素のラベルとして使用するテキストを入力してください\n内部ビュー名がありません。位置: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android のユーザー補助設定</string>
+    <string name="title_pref_handwriting_gestures">手書きキーボードのジェスチャー</string>
+    <string name="handwriting_action_none">操作なし</string>
+    <string name="handwriting_action_space">スペースを入力</string>
+    <string name="handwriting_action_delete">カーソルの前の文字を削除</string>
+    <string name="handwriting_action_new_line">改行またはフィールドの操作</string>
+    <string name="handwriting_action_next_reading">最後に書いた文字の次の認識候補</string>
+    <string name="handwriting_action_read_before_cursor">カーソルの前のテキストを読み上げる</string>
+    <string name="handwriting_action_read_all">すべてのテキストを読み上げる</string>
+    <string name="handwriting_action_next_character">次の文字に移動</string>
+    <string name="handwriting_action_previous_character">前の文字に移動</string>
+    <string name="handwriting_action_next_word">次の単語に移動</string>
+    <string name="handwriting_action_previous_word">前の単語に移動</string>
+    <string name="handwriting_action_next_sentence">次の文に移動</string>
+    <string name="handwriting_action_previous_sentence">前の文に移動</string>
+    <string name="handwriting_action_next_paragraph">次の段落に移動</string>
+    <string name="handwriting_action_previous_paragraph">前の段落に移動</string>
+    <string name="handwriting_action_start_of_text">テキストの先頭に移動</string>
+    <string name="handwriting_action_end_of_text">テキストの末尾に移動</string>
+    <string name="handwriting_action_selection_mode">選択モードのオン / オフを切り替える</string>
+    <string name="handwriting_action_select_all">すべて選択</string>
+    <string name="handwriting_action_cut">切り取り</string>
+    <string name="handwriting_action_copy">コピー</string>
+    <string name="handwriting_action_paste">貼り付け</string>
+    <string name="handwriting_action_delete_all">すべて選択して削除</string>
+    <string name="handwriting_action_tutorial">チュートリアルを開く</string>
+    <string name="handwriting_action_hide">キーボードを非表示にする</string>
+    <string name="handwriting_action_next_keyboard">次のキーボード</string>
+    <string name="handwriting_action_previous_keyboard">前のキーボード</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> 秒間ジェスチャーがありませんでした</string>
+    <string name="script_builder_recording_started">記録中です。項目を押し、続けてその後の各項目 (メニューの項目など) を押してから、「操作を記録中」の通知を開いてください。</string>
+    <string name="script_builder_recording_unnamed">ID またはラベルのない項目を押した操作は記録されませんでした。</string>
+    <string name="hide_screen_turned_off_after_stop">「画面を非表示」はオフです。画面を非表示にした直後に SandFly がオフになりました。</string>
+    <string name="title_pref_window_names_on_app_change">アプリが変わったときのみウィンドウ名を読み上げる</string>
+    <string name="directory_rights_message">配布する権利のあるコンテンツのみをアップロードしてください。自分で作成したコンテンツ、または共有の許可を得たコンテンツです。これはコードやサウンドなど、アップロードに含まれるすべてのものに適用されます。</string>
+    <string name="directory_rights_agree">同意してアップロード</string>
+    <string name="directory_version_removed">バージョン <xliff:g id="version" example="1.2">%1$s</xliff:g> は SandFly によって削除されました: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">点字入力</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">点字キーの押し方</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">点字キー</string>
+    <string name="braille_input_on">点字入力オン</string>
+    <string name="braille_input_off">点字入力オフ</string>
+    <string name="braille_input_no_dots">点なし</string>
+    <string name="shortcut_toggle_braille_input">点字入力のオン / オフを切り替える</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB 縮約</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">略語</string>
+    <string name="abbreviation_add">略語を追加</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">略語</string>
+    <string name="abbreviation_text">テキスト</string>
+    <string name="abbreviation_enter_abbreviation">1～32 文字のアルファベットを入力してください</string>
+    <string name="abbreviation_enter_text">1 行で 1～500 文字を入力してください</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>、展開を元に戻しました</string>
+    <string name="title_pref_category_spelling">スペル</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">スペルチェッカー</string>
+    <string name="value_spell_checker_android">Android のスペルチェッカー</string>
+    <string name="value_spell_checker_dictionary">ダウンロードした辞書</string>
+    <string name="value_spell_checker_off">オフ</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">スペルチェッカーの言語</string>
+    <string name="value_spell_language_word_list">単語リストの言語</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">辞書をダウンロード</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">辞書をダウンロード中</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">辞書を削除</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>、<xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">辞書をダウンロードしました</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">辞書をダウンロードできませんでした</string>
+    <string name="sandfly_keyboard_dictionary_deleted">辞書を削除しました</string>
+    <string name="directory_reviews">レビュー</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビュー</string>
+    <string name="directory_review">レビュー</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビュー</string>
+    <string name="directory_no_reviews">レビューはありません</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>、<xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited"><xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g> に編集</string>
+    <string name="directory_review_removed_reason">SandFly によって削除されました: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">理由: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">あなたのレビュー</string>
+    <string name="directory_review_write">レビューを書く</string>
+    <string name="directory_review_write_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> をレビュー</string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューを編集</string>
+    <string name="directory_review_rating">評価</string>
+    <string name="directory_review_text">レビューのテキスト</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> さんのレビューを報告</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> さんの返信を報告</string>
+    <string name="directory_review_delete_message">レビューとその以前のバージョンを削除しますか？</string>
+    <string name="directory_response_delete_message">返信とその以前のバージョンを削除しますか？</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> さんからの返信: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">返信</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> さんからの返信</string>
+    <string name="directory_respond">返信する</string>
+    <string name="directory_review_revisions">レビューの変更履歴</string>
+    <string name="directory_response_revisions">返信の変更履歴</string>
+    <string name="directory_review_edited_by_sandfly">SandFly が編集</string>
+    <string name="directory_review_edit">レビューを編集</string>
+    <string name="directory_review_delete">レビューを削除</string>
+    <string name="directory_response_edit">返信を編集</string>
+    <string name="directory_response_delete">返信を削除</string>
+    <string name="directory_response_title"><xliff:g id="name" example="Alex">%1$s</xliff:g> さんへの返信</string>
+    <string name="directory_notifications">レビューの通知</string>
+    <string name="directory_no_notifications">通知はありません</string>
+    <string name="directory_notification_unread">未読</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> の新しいレビュー</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューが編集されました</string>
+    <string name="directory_notification_review_deleted">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューを削除しました</string>
+    <string name="directory_notification_review_restored">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューを復元しました</string>
+    <string name="directory_notification_review_support_edited">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューを編集しました</string>
+    <string name="directory_notification_review_revision_deleted">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューの以前のバージョンを削除しました</string>
+    <string name="directory_notification_response_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューへの返信</string>
+    <string name="directory_notification_response_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のあなたのレビューへの返信が編集されました</string>
+    <string name="directory_notification_response_deleted">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューへのあなたの返信を削除しました</string>
+    <string name="directory_notification_response_restored">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューへのあなたの返信を復元しました</string>
+    <string name="directory_notification_response_support_edited">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューへのあなたの返信を編集しました</string>
+    <string name="directory_notification_response_revision_deleted">SandFly が <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> のレビューへのあなたの返信の以前のバージョンを削除しました</string>
+    <string name="directory_review_error_own">自分のアップロードはレビューできません。</string>
+    <string name="directory_review_error_owner">返信できるのはアップロードした人のみです。</string>
+    <string name="directory_review_error_removed">SandFly によって削除されました。変更できません。</string>
+    <string name="directory_review_error_text">2000 文字以内で入力してください。</string>
+    <string name="directory_review_error_revisions">編集回数が上限に達しました。</string>
+    <string name="directory_review_error_not_found">見つかりません。削除された可能性があります。</string>
+    <plurals name="directory_stars">
+        <item quantity="other">星 <xliff:g id="count" example="4">%1$d</xliff:g> 個</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">評価 <xliff:g id="rating" example="4.5">%1$s</xliff:g> / 5、レビュー <xliff:g id="count" example="12">%2$d</xliff:g> 件</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other">新しいレビューの通知 <xliff:g id="count" example="6">%1$d</xliff:g> 件</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (ロシア語)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM (モデルのダウンロードが必要)</string>
+    <string name="title_pref_gigaam_models">GigaAM モデル (ロシア語)</string>
+    <string name="title_pref_one_finger_tap_time">1 本指タップの最長時間</string>
+    <string name="title_pref_volume_keys_during_calls">通話中の音量ボタンのコマンド</string>
+    <string name="shortcut_toggle_keep_screen_on">画面をオンのままにする / 画面のタイムアウトを許可する</string>
+    <string name="keep_screen_on_now_on">画面をオンのままにします</string>
+    <string name="keep_screen_on_now_off">画面のタイムアウトを許可しました</string>
+    <string name="title_pref_ai_descriptions_service">説明用の AI サービス</string>
+    <string name="title_pref_ai_translation_service">翻訳用の AI サービス</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>、<xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> の設定のモデル</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android は指が離れる前にタッチをキャンセルしました。手のひらと判断したタッチと同じ扱いです。</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">タップで指を置いている時間が長すぎます。<xliff:g id="setting">%1$s</xliff:g>を長くすると、より長いタップが認識されます。</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android は接触面が大きいタッチや不均一なタッチをキャンセルします。接触面を小さくしてタッチしてください。</string>
+    <string name="item_detail_description">説明</string>
+    <string name="shortcut_toggle_explore_by_touch">タッチガイドのオン / オフを切り替える</string>
+    <string name="explore_by_touch_now_on">タッチガイド オン</string>
+    <string name="explore_by_touch_now_off">タッチガイド オフ。オンにするには、キーでこのコマンドを実行するか、SandFly をオフにしてから再度オンにしてください。</string>
+    <string name="live_recognition_torch">ライト</string>
+    <string name="shortcut_list_gestures">ジェスチャーの一覧</string>
+    <string name="shortcut_list_app_gestures">このアプリのジェスチャーの一覧</string>
+    <string name="list_gestures_profile_title">ジェスチャー: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">ジェスチャーはありません</string>
+    <string name="list_app_gestures_none">このアプリのジェスチャーはありません</string>
+    <string name="directory_kind_macro">マクロ</string>
+    <string name="directory_kind_gesture_profile">ジェスチャー プロファイル</string>
+    <string name="directory_kind_keymap">キーマップ</string>
+    <string name="directory_kind_app">アプリのジェスチャーとキーボード ショートカット</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> をアップロード</string>
+    <string name="directory_description">説明</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> (バージョン <xliff:g id="version" example="2">%2$s</xliff:g>) をアップロードしました。</string>
+    <string name="directory_error_unchanged">ディレクトリにあるバージョンと同じです。</string>
+    <string name="directory_replaces">このスマートフォンで置き換えられるもの: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">置き換える</string>
+    <string name="directory_updates_category">アップデート</string>
+    <string name="directory_version">バージョン <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">バージョン <xliff:g id="version" example="2">%1$s</xliff:g>、インストール済み</string>
+    <string name="directory_update_available">バージョン <xliff:g id="version" example="3">%1$s</xliff:g> を利用可能、バージョン <xliff:g id="installed" example="2">%2$s</xliff:g> をインストール済み</string>
+    <string name="account_error_banned">この SandFly アカウントは利用停止されています。</string>
+    <string name="account_title">SandFly アカウント</string>
+    <string name="account_not_signed_in">ログインしていません</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>、<xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly アカウントにログイン</string>
+    <string name="account_sign_in_message">ログインのたびにこのアドレスにコードが送信されます。このアドレスは他のユーザーには表示されません。</string>
+    <string name="account_email">メールアドレス</string>
+    <string name="account_code">コード</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> に送信されたコードを入力してください。</string>
+    <string name="account_name">アップロードに表示される名前</string>
+    <string name="account_name_message">2～40 文字。</string>
+    <string name="account_sign_out">ログアウト</string>
+    <string name="account_failed">失敗しました: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">リクエストが多すぎます。しばらくしてからもう一度お試しください。</string>
+    <string name="account_error_email">有効なメールアドレスではありません。</string>
+    <string name="account_error_code">コードが間違っているか、有効期限が切れています。</string>
+    <string name="account_error_name">名前は 2～40 文字にしてください。</string>
+    <string name="account_error_unavailable">現在ログイン用のメールを送信できません。しばらくしてからもう一度お試しください。</string>
+    <string name="account_error_token">ログアウトしました。もう一度ログインしてください。</string>
+    <string name="sandfly_directory">SandFly ディレクトリ</string>
+    <string name="script_from_directory">SandFly ディレクトリから。</string>
+    <string name="directory_upload">SandFly ディレクトリにアップロード</string>
+    <string name="directory_uploading">アップロード中</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> をアップロードしました。</string>
+    <string name="directory_uploaded_script">インストール済みのコピーがこのバージョンに自動更新されるのは、SandFly が署名した後のみです。</string>
+    <string name="directory_theme_needs_version">SandFly ディレクトリへのアップロードにはバージョンが必要です。</string>
+    <string name="sound_theme_version">バージョン</string>
+    <string name="sound_theme_set_version">バージョンを設定</string>
+    <string name="sound_theme_version_value">バージョン <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">このアカウントは SandFly ディレクトリにアップロードできません。</string>
+    <string name="directory_error_taken">この ID のスクリプトまたはこの名前のテーマは、別のアカウントがアップロードしています。</string>
+    <string name="directory_error_removed">SandFly がこの項目をディレクトリから削除しました。</string>
+    <string name="directory_error_version">バージョンは <xliff:g id="version" example="1.2">%1$s</xliff:g> より大きくする必要があります。</string>
+    <string name="directory_error_duplicate">ディレクトリ内の <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> と同じです。</string>
+    <string name="directory_error_large">ファイルが大きすぎます。</string>
+    <string name="directory_error_invalid">アップロードできません: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">検索</string>
+    <string name="directory_empty">まだ何もアップロードされていません</string>
+    <string name="directory_none_found">見つかりませんでした</string>
+    <string name="directory_more">さらに表示</string>
+    <string name="directory_uploads_category">アップロード</string>
+    <string name="directory_your_uploads">あなたのアップロード</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">アップロード者: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">インストール</string>
+    <string name="directory_report">報告</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> を報告</string>
+    <string name="directory_report_message">SandFly の開発者に送信されます。</string>
+    <string name="directory_report_reason">理由</string>
+    <string name="directory_reported">報告を送信しました</string>
+    <string name="directory_no_uploads">アップロードはありません</string>
+    <string name="directory_kind_script">スクリプト</string>
+    <string name="directory_kind_theme">サウンドテーマ</string>
+    <string name="directory_removed_by_sandfly">SandFly によって削除されました</string>
+    <plurals name="directory_downloads">
+        <item quantity="other">ダウンロード <xliff:g id="count" example="2">%1$d</xliff:g> 回</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> を削除しますか？</string>
+    <string name="directory_delete_message">SandFly ディレクトリから削除されます。インストール済みのコピーは残ります。</string>
+    <string name="directory_delete">削除</string>
+    <string name="sound_themes_updates_category">アップデート</string>
+    <string name="sound_themes_auto_update">サウンドテーマを自動的に更新</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 個のサウンドテーマを更新しました: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">すべてのサウンドテーマは最新です</string>
+    <string name="title_pref_resume_volume_key">再開用の音量ボタン操作</string>
+    <string name="value_resume_volume_key_none">なし</string>
+    <string name="message_resume_keyguard_key">再開するには、「SandFlyは一時停止中です」の通知をタップするか、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>押すか、スマートフォンをロックしてから画面を点けてロック画面を表示してください。</string>
+    <string name="message_resume_screen_on_key">再開するには、「SandFlyは一時停止中です」の通知をタップするか、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>押すか、画面をオフにしてから再度オンにしてください。</string>
+    <string name="message_resume_manual_key">再開するには、「SandFlyは一時停止中です」の通知をタップするか、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>押してください。</string>
+    <string name="message_resume_keyguard_no_key">再開するには、「SandFlyは一時停止中です」の通知をタップするか、スマートフォンをロックしてから画面を点けてロック画面を表示してください。</string>
+    <string name="message_resume_screen_on_no_key">再開するには、「SandFlyは一時停止中です」の通知をタップするか、画面をオフにしてから再度オンにしてください。</string>
+    <string name="message_resume_manual_no_key">再開するには、「SandFlyは一時停止中です」の通知をタップしてください。</string>
+    <string name="resume_press_volume_down_triple">音量小ボタンをすばやく 3 回</string>
+    <string name="resume_press_volume_down_double">音量小ボタンをすばやく 2 回</string>
+    <string name="resume_press_volume_down_long">音量小ボタンを長く</string>
+    <string name="resume_press_volume_up_triple">音量大ボタンをすばやく 3 回</string>
+    <string name="resume_press_volume_up_double">音量大ボタンをすばやく 2 回</string>
+    <string name="resume_press_volume_up_long">音量大ボタンを長く</string>
+    <string name="picture_description_take">写真を撮る</string>
+    <string name="title_pref_picture_framing_guidance">フレーミング ガイド</string>
+    <string name="title_pref_picture_framing_torch">暗いときにライトをオンにする</string>
+    <string name="picture_framing_point">カメラをテキストに向けてください</string>
+    <string name="picture_framing_move_left">左に移動</string>
+    <string name="picture_framing_move_right">右に移動</string>
+    <string name="picture_framing_move_up">上に移動</string>
+    <string name="picture_framing_move_down">下に移動</string>
+    <string name="picture_framing_move_closer">近づける</string>
+    <string name="picture_framing_move_farther">離す</string>
+    <string name="picture_framing_hold_still">そのまま動かさないでください</string>
+    <string name="picture_framing_no_text">テキストが見つかりません</string>
+    <string name="title_pref_caller_voice">発信者の音声</string>
+    <string name="title_pref_caller_stream">発信者の音量</string>
+    <string name="caller_stream_speech">読み上げの音量と同じ</string>
+    <string name="title_pref_command_feedback_queue">コマンドのフィードバックをキューに入れる</string>
+    <string name="title_place_markers">場所マーカー</string>
+    <string name="summary_selector_place_markers">画面上の次または前のマーカーに移動</string>
+    <string name="shortcut_go_to_place_marker">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> に移動</string>
+    <string name="shortcut_set_place_marker_number">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> を設定</string>
+    <string name="shortcut_next_place_marker">次のマーカー</string>
+    <string name="shortcut_previous_place_marker">前のマーカー</string>
+    <string name="shortcut_set_place_marker">マーカーを設定</string>
+    <string name="shortcut_delete_place_marker">マーカーを削除</string>
+    <string name="shortcut_delete_screen_place_markers">この画面のマーカーをすべて削除</string>
+    <string name="place_marker_set">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> を設定しました</string>
+    <string name="place_marker_number">マーカー <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">マーカー <xliff:g id="old_number" example="2">%1$d</xliff:g> はマーカー <xliff:g id="new_number" example="5">%2$d</xliff:g> になりました</string>
+    <string name="place_marker_moved_here_from">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> を <xliff:g id="item" example="Inbox">%2$s</xliff:g> からここに移動しました</string>
+    <string name="place_marker_moved_here">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> をここに移動しました</string>
+    <string name="place_marker_not_found">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> が見つかりません</string>
+    <string name="place_marker_none_numbered">この画面にマーカー <xliff:g id="number" example="3">%1$d</xliff:g> はありません</string>
+    <string name="place_markers_none">この画面にマーカーはありません</string>
+    <string name="place_markers_not_found">この画面でマーカーが見つかりません</string>
+    <string name="place_marker_screen_unknown">画面が不明です</string>
+    <string name="place_marker_deleted">マーカー <xliff:g id="number" example="3">%1$d</xliff:g> を削除しました</string>
+    <string name="place_marker_none_here">ここにマーカーはありません</string>
+    <string name="place_markers_locked">マーカーを使用するにはデバイスのロックを解除してください</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 個のマーカーを削除しました</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">場所マーカーを管理</string>
+    <string name="place_markers_this_screen">この画面</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>、マーカー <xliff:g id="count" example="3">%2$d</xliff:g> 個</item>
+    </plurals>
+    <string name="place_markers_page">ページ</string>
+    <string name="place_marker_no_text">テキストなし</string>
+    <string name="place_markers_delete_all">すべてのマーカーを削除</string>
+    <string name="place_markers_delete_all_title">すべての画面のマーカーを削除しますか？</string>
+    <string name="place_markers_delete">削除</string>
+    <string name="place_markers_empty">マーカーはありません</string>
+    <string name="shortcut_return_from_marker">マーカーから戻る</string>
+    <string name="place_marker_no_return_position">この画面には戻る位置がありません</string>
+    <string name="place_marker_return_position_not_found">戻る位置が見つかりません</string>
 </resources>

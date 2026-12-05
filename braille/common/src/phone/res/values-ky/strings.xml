@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Индонезия тили</string>
     <string name="code_user_facing_name_afrikaans">Африкаанча</string>
     <string name="bk_gesture_dictate">Айтып жаздыруу</string>
+    <string name="slate_and_stylus">Такта жана стилус режими</string>
+    <string name="slate_and_stylus_detail">Түзмөктү өзүңүзгө каратып тик кармаңыз, 4 5 6 чекиттери сол жакта, 1 2 3 чекиттери оң жакта (такта жана стилус режими)</string>
+    <string name="reverse_slate_and_stylus">Тескери такта жана стилус режими</string>
+    <string name="reverse_slate_and_stylus_detail">Түзмөктү өзүңүзгө каратып тик кармаңыз, 1 2 3 чекиттери сол жакта, 4 5 6 чекиттери оң жакта (тескери такта жана стилус режими)</string>
+    <string name="braille_cell_no_dots">Чекиттер жок</string>
+    <string name="bk_gesture_previous_field_suggestion">Мурунку автотолтуруу сунушу</string>
+    <string name="bk_gesture_next_field_suggestion">Кийинки автотолтуруу сунушу</string>
+    <string name="bk_gesture_choose_field_suggestion">Автотолтуруу сунушун тандоо</string>
 </resources>

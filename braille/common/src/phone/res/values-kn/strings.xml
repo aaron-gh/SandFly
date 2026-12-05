@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ಇಂಡೋನೇಷ್ಯನ್</string>
     <string name="code_user_facing_name_afrikaans">ಆಫ್ರಿಕಾನ್ಸ್</string>
     <string name="bk_gesture_dictate">ಹೇಳಿ ಬರೆಸಿ</string>
+    <string name="slate_and_stylus">ಸ್ಲೇಟ್ ಮತ್ತು ಸ್ಟೈಲಸ್ ಮೋಡ್</string>
+    <string name="slate_and_stylus_detail">ಸಾಧನವನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ನೇರವಾಗಿ ಹಿಡಿಯಿರಿ, ಚುಕ್ಕೆಗಳು 4 5 6 ಎಡಭಾಗದಲ್ಲಿ ಮತ್ತು 1 2 3 ಬಲಭಾಗದಲ್ಲಿ (ಸ್ಲೇಟ್ ಮತ್ತು ಸ್ಟೈಲಸ್ ಮೋಡ್)</string>
+    <string name="reverse_slate_and_stylus">ರಿವರ್ಸ್ ಸ್ಲೇಟ್ ಮತ್ತು ಸ್ಟೈಲಸ್ ಮೋಡ್</string>
+    <string name="reverse_slate_and_stylus_detail">ಸಾಧನವನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ನೇರವಾಗಿ ಹಿಡಿಯಿರಿ, ಚುಕ್ಕೆಗಳು 1 2 3 ಎಡಭಾಗದಲ್ಲಿ ಮತ್ತು 4 5 6 ಬಲಭಾಗದಲ್ಲಿ (ರಿವರ್ಸ್ ಸ್ಲೇಟ್ ಮತ್ತು ಸ್ಟೈಲಸ್ ಮೋಡ್)</string>
+    <string name="braille_cell_no_dots">ಚುಕ್ಕೆಗಳಿಲ್ಲ</string>
+    <string name="bk_gesture_previous_field_suggestion">ಹಿಂದಿನ ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆ</string>
+    <string name="bk_gesture_next_field_suggestion">ಮುಂದಿನ ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆ</string>
+    <string name="bk_gesture_choose_field_suggestion">ಸ್ವಯಂಪೂರ್ಣ ಸಲಹೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</string>
 </resources>

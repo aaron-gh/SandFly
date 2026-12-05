@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">อินโดนีเซีย</string>
     <string name="code_user_facing_name_afrikaans">แอฟริกานส์</string>
     <string name="bk_gesture_dictate">พิมพ์ตามเสียงพูด</string>
+    <string name="slate_and_stylus">โหมดสเลทและสไตลัส</string>
+    <string name="slate_and_stylus_detail">ถืออุปกรณ์ตั้งตรงโดยหันหน้าจอเข้าหาตัว จุด 4 5 6 อยู่ทางซ้าย และ 1 2 3 อยู่ทางขวา (โหมดสเลทและสไตลัส)</string>
+    <string name="reverse_slate_and_stylus">โหมดสเลทและสไตลัสแบบกลับด้าน</string>
+    <string name="reverse_slate_and_stylus_detail">ถืออุปกรณ์ตั้งตรงโดยหันหน้าจอเข้าหาตัว จุด 1 2 3 อยู่ทางซ้าย และ 4 5 6 อยู่ทางขวา (โหมดสเลทและสไตลัสแบบกลับด้าน)</string>
+    <string name="braille_cell_no_dots">ไม่มีจุด</string>
+    <string name="bk_gesture_previous_field_suggestion">คำแนะนำการเติมข้อความอัตโนมัติก่อนหน้า</string>
+    <string name="bk_gesture_next_field_suggestion">คำแนะนำการเติมข้อความอัตโนมัติถัดไป</string>
+    <string name="bk_gesture_choose_field_suggestion">เลือกคำแนะนำการเติมข้อความอัตโนมัติ</string>
 </resources>

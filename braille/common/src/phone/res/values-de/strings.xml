@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesisch</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Diktieren</string>
+    <string name="slate_and_stylus">Tafel-und-Griffel-Modus</string>
+    <string name="slate_and_stylus_detail">Gerät aufrecht zu dir halten, Punkte 4 5 6 links und 1 2 3 rechts (Tafel-und-Griffel-Modus)</string>
+    <string name="reverse_slate_and_stylus">Umgekehrter Tafel-und-Griffel-Modus</string>
+    <string name="reverse_slate_and_stylus_detail">Gerät aufrecht zu dir halten, Punkte 1 2 3 links und 4 5 6 rechts (umgekehrter Tafel-und-Griffel-Modus)</string>
+    <string name="braille_cell_no_dots">Keine Punkte</string>
+    <string name="bk_gesture_previous_field_suggestion">Vorheriger Vervollständigungsvorschlag</string>
+    <string name="bk_gesture_next_field_suggestion">Nächster Vervollständigungsvorschlag</string>
+    <string name="bk_gesture_choose_field_suggestion">Vervollständigungsvorschlag auswählen</string>
 </resources>

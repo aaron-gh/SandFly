@@ -3061,4 +3061,316 @@
   <string name="translation_field_changed">文字已變更。未取代。</string>
   <string name="translation_field_too_long">文字太長，無法翻譯。最多可選取 <xliff:g id="count" example="5,000">%1$s</xliff:g> 個字元。</string>
   <string name="title_pref_dictation_languages">口述語言</string>
+    <string name="title_list_reading">朗讀清單中的新項目</string>
+    <string name="list_reading_action_on">朗讀這份清單中的新項目</string>
+    <string name="list_reading_action_off">停止朗讀這份清單中的新項目</string>
+    <string name="list_reading_turned_on">正在朗讀這份清單中的新項目</string>
+    <string name="list_reading_turned_off">已停止朗讀這份清單中的新項目</string>
+    <string name="list_reading_empty">沒有清單</string>
+    <string name="list_reading_remove">移除</string>
+    <string name="list_reading_remove_all">移除所有清單</string>
+    <string name="list_reading_removed">已移除清單</string>
+    <string name="label_dialog_text_position">輸入要做為這個元素標籤的文字\n沒有內部檢視名稱。位置：<xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android 無障礙設定</string>
+    <string name="title_pref_handwriting_gestures">手寫鍵盤手勢</string>
+    <string name="handwriting_action_none">不執行任何動作</string>
+    <string name="handwriting_action_space">輸入空格</string>
+    <string name="handwriting_action_delete">刪除游標前的字元</string>
+    <string name="handwriting_action_new_line">換行或輸入欄位動作</string>
+    <string name="handwriting_action_next_reading">上次手寫的下一個辨識結果</string>
+    <string name="handwriting_action_read_before_cursor">朗讀游標前的文字</string>
+    <string name="handwriting_action_read_all">朗讀所有文字</string>
+    <string name="handwriting_action_next_character">移至下一個字元</string>
+    <string name="handwriting_action_previous_character">移至上一個字元</string>
+    <string name="handwriting_action_next_word">移至下一個字詞</string>
+    <string name="handwriting_action_previous_word">移至上一個字詞</string>
+    <string name="handwriting_action_next_sentence">移至下一個句子</string>
+    <string name="handwriting_action_previous_sentence">移至上一個句子</string>
+    <string name="handwriting_action_next_paragraph">移至下一個段落</string>
+    <string name="handwriting_action_previous_paragraph">移至上一個段落</string>
+    <string name="handwriting_action_start_of_text">移至文字開頭</string>
+    <string name="handwriting_action_end_of_text">移至文字結尾</string>
+    <string name="handwriting_action_selection_mode">開啟或關閉選取模式</string>
+    <string name="handwriting_action_select_all">全選</string>
+    <string name="handwriting_action_cut">剪下</string>
+    <string name="handwriting_action_copy">複製</string>
+    <string name="handwriting_action_paste">貼上</string>
+    <string name="handwriting_action_delete_all">全選並刪除</string>
+    <string name="handwriting_action_tutorial">開啟教學課程</string>
+    <string name="handwriting_action_hide">隱藏鍵盤</string>
+    <string name="handwriting_action_next_keyboard">下一個鍵盤</string>
+    <string name="handwriting_action_previous_keyboard">上一個鍵盤</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> 秒內沒有手勢</string>
+    <string name="script_builder_recording_started">正在錄製。請按下該項目，再按下其後的每個項目 (例如選單項目)，然後開啟「正在錄製動作」通知。</string>
+    <string name="script_builder_recording_unnamed">未錄製按下沒有 ID 或標籤的項目的操作。</string>
+    <string name="hide_screen_turned_off_after_stop">「隱藏螢幕」已關閉。螢幕隱藏後，SandFly 隨即被關閉。</string>
+    <string name="title_pref_window_names_on_app_change">僅在應用程式變更時朗讀視窗名稱</string>
+    <string name="directory_rights_message">請只上傳你有權發佈的內容：你製作的內容，或你已獲准分享的內容。這適用於上傳中的所有內容，例如程式碼和音效。</string>
+    <string name="directory_rights_agree">同意並上傳</string>
+    <string name="directory_version_removed">SandFly 已移除版本 <xliff:g id="version" example="1.2">%1$s</xliff:g>：<xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">點字輸入</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">點字按鍵方式</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">點字按鍵</string>
+    <string name="braille_input_on">點字輸入已開啟</string>
+    <string name="braille_input_off">點字輸入已關閉</string>
+    <string name="braille_input_no_dots">沒有點</string>
+    <string name="shortcut_toggle_braille_input">開啟或關閉點字輸入</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB 縮寫</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">縮寫</string>
+    <string name="abbreviation_add">新增縮寫</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>：<xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">縮寫</string>
+    <string name="abbreviation_text">文字</string>
+    <string name="abbreviation_enter_abbreviation">請輸入 1 到 32 個字母</string>
+    <string name="abbreviation_enter_text">請在一行中輸入 1 到 500 個字元</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>，已復原展開</string>
+    <string name="title_pref_category_spelling">拼字</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">拼字檢查工具</string>
+    <string name="value_spell_checker_android">Android 拼字檢查工具</string>
+    <string name="value_spell_checker_dictionary">已下載的字典</string>
+    <string name="value_spell_checker_off">關閉</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">拼字檢查語言</string>
+    <string name="value_spell_language_word_list">字詞清單語言</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">下載字典</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">正在下載字典</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">刪除字典</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>，<xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">字典已下載</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">字典下載失敗</string>
+    <string name="sandfly_keyboard_dictionary_deleted">字典已刪除</string>
+    <string name="directory_reviews">評論</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_review">評論</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_no_reviews">沒有評論</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>，<xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">編輯於 <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">已被 SandFly 移除：<xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">原因：<xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">你的評論</string>
+    <string name="directory_review_write">撰寫評論</string>
+    <string name="directory_review_write_title">評論<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">編輯對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_review_rating">評分</string>
+    <string name="directory_review_text">評論內容</string>
+    <string name="directory_review_report_title">舉報 <xliff:g id="name" example="Alex">%1$s</xliff:g> 的評論</string>
+    <string name="directory_response_report_title">舉報 <xliff:g id="name" example="Alex">%1$s</xliff:g> 的回覆</string>
+    <string name="directory_review_delete_message">要刪除你的評論及其先前版本嗎？</string>
+    <string name="directory_response_delete_message">要刪除你的回覆及其先前版本嗎？</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> 的回覆：<xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">回覆</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> 的回覆</string>
+    <string name="directory_respond">回覆</string>
+    <string name="directory_review_revisions">評論修訂記錄</string>
+    <string name="directory_response_revisions">回覆修訂記錄</string>
+    <string name="directory_review_edited_by_sandfly">已由 SandFly 編輯</string>
+    <string name="directory_review_edit">編輯評論</string>
+    <string name="directory_review_delete">刪除評論</string>
+    <string name="directory_response_edit">編輯回覆</string>
+    <string name="directory_response_delete">刪除回覆</string>
+    <string name="directory_response_title">回覆 <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">評論通知</string>
+    <string name="directory_no_notifications">沒有通知</string>
+    <string name="directory_notification_unread">未讀</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>有新評論</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論已編輯</string>
+    <string name="directory_notification_review_deleted">SandFly 刪除了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_notification_review_restored">SandFly 還原了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_notification_review_support_edited">SandFly 編輯了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論</string>
+    <string name="directory_notification_review_revision_deleted">SandFly 刪除了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論的一個先前版本</string>
+    <string name="directory_notification_response_new">你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論有新回覆</string>
+    <string name="directory_notification_response_edited">你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的評論的回覆已編輯</string>
+    <string name="directory_notification_response_deleted">SandFly 刪除了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的一則評論的回覆</string>
+    <string name="directory_notification_response_restored">SandFly 還原了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的一則評論的回覆</string>
+    <string name="directory_notification_response_support_edited">SandFly 編輯了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的一則評論的回覆</string>
+    <string name="directory_notification_response_revision_deleted">SandFly 刪除了你對<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>的一則評論的回覆的一個先前版本</string>
+    <string name="directory_review_error_own">無法評論自己上傳的內容。</string>
+    <string name="directory_review_error_owner">只有上傳者可以回覆。</string>
+    <string name="directory_review_error_removed">SandFly 已移除這項內容，無法變更。</string>
+    <string name="directory_review_error_text">最多 2000 個字元。</string>
+    <string name="directory_review_error_revisions">編輯次數過多。</string>
+    <string name="directory_review_error_not_found">找不到，可能已被刪除。</string>
+    <plurals name="directory_stars">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> 顆星</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">評分 <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5，<xliff:g id="count" example="12">%2$d</xliff:g> 則評論</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> 則新評論通知</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (俄文)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM，需要下載模型</string>
+    <string name="title_pref_gigaam_models">GigaAM 模型 (俄文)</string>
+    <string name="title_pref_one_finger_tap_time">單指輕按最長時間</string>
+    <string name="title_pref_volume_keys_during_calls">通話期間的音量鍵命令</string>
+    <string name="shortcut_toggle_keep_screen_on">讓螢幕保持開啟或允許螢幕超時</string>
+    <string name="keep_screen_on_now_on">螢幕保持開啟</string>
+    <string name="keep_screen_on_now_off">已允許螢幕超時</string>
+    <string name="title_pref_ai_descriptions_service">用於描述的 AI 服務</string>
+    <string name="title_pref_ai_translation_service">用於翻譯的 AI 服務</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>，<xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> 設定中的模型</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android 在手指離開前取消了這次觸控，就像處理被判定為手掌的觸控一樣。</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">輕按時手指停留太久。將「<xliff:g id="setting">%1$s</xliff:g>」設得更長可允許更長的輕按。</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android 會取消接觸面積大或不均勻的觸控。請用較小的接觸面積觸控。</string>
+    <string name="item_detail_description">描述</string>
+    <string name="shortcut_toggle_explore_by_touch">開啟或關閉輕觸探索</string>
+    <string name="explore_by_touch_now_on">輕觸探索已開啟</string>
+    <string name="explore_by_touch_now_off">輕觸探索已關閉。如要開啟，請用按鍵執行這個命令，或關閉 SandFly 後再開啟。</string>
+    <string name="live_recognition_torch">手電筒</string>
+    <string name="shortcut_list_gestures">列出手勢</string>
+    <string name="shortcut_list_app_gestures">列出這個應用程式中的手勢</string>
+    <string name="list_gestures_profile_title">手勢：<xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">沒有手勢</string>
+    <string name="list_app_gestures_none">這個應用程式中沒有手勢</string>
+    <string name="directory_kind_macro">巨集</string>
+    <string name="directory_kind_gesture_profile">手勢設定檔</string>
+    <string name="directory_kind_keymap">按鍵配置</string>
+    <string name="directory_kind_app">應用程式中的手勢和鍵盤快速鍵</string>
+    <string name="directory_upload_title">上傳<xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">描述</string>
+    <string name="directory_uploaded_item">已上傳<xliff:g id="name" example="WhatsApp">%1$s</xliff:g>，版本 <xliff:g id="version" example="2">%2$s</xliff:g>。</string>
+    <string name="directory_error_unchanged">與目錄中的版本相同。</string>
+    <string name="directory_replaces">將取代這支手機上的：<xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">取代</string>
+    <string name="directory_updates_category">更新</string>
+    <string name="directory_version">版本 <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">版本 <xliff:g id="version" example="2">%1$s</xliff:g>，已安裝</string>
+    <string name="directory_update_available">版本 <xliff:g id="version" example="3">%1$s</xliff:g> 可供使用，已安裝版本 <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">這個 SandFly 帳戶已被停權。</string>
+    <string name="account_title">SandFly 帳戶</string>
+    <string name="account_not_signed_in">未登入</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>，<xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">登入 SandFly 帳戶</string>
+    <string name="account_sign_in_message">每次登入時都會傳送驗證碼至這個地址。這個地址不會向他人顯示。</string>
+    <string name="account_email">電子郵件地址</string>
+    <string name="account_code">驗證碼</string>
+    <string name="account_code_message">請輸入傳送至 <xliff:g id="email" example="name@example.com">%1$s</xliff:g> 的驗證碼。</string>
+    <string name="account_name">上傳內容中顯示的名稱</string>
+    <string name="account_name_message">2 到 40 個字元。</string>
+    <string name="account_sign_out">登出</string>
+    <string name="account_failed">失敗：<xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">要求過多。請稍後再試。</string>
+    <string name="account_error_email">電子郵件地址無效。</string>
+    <string name="account_error_code">驗證碼錯誤或已過期。</string>
+    <string name="account_error_name">名稱必須為 2 到 40 個字元。</string>
+    <string name="account_error_unavailable">目前無法傳送登入電子郵件。請稍後再試。</string>
+    <string name="account_error_token">已登出。請重新登入。</string>
+    <string name="sandfly_directory">SandFly 目錄</string>
+    <string name="script_from_directory">來自 SandFly 目錄。</string>
+    <string name="directory_upload">上傳至 SandFly 目錄</string>
+    <string name="directory_uploading">正在上傳</string>
+    <string name="directory_uploaded">已上傳<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>。</string>
+    <string name="directory_uploaded_script">SandFly 簽署後，已安裝的副本才會自動更新至這個版本。</string>
+    <string name="directory_theme_needs_version">上傳至 SandFly 目錄需要版本號碼。</string>
+    <string name="sound_theme_version">版本</string>
+    <string name="sound_theme_set_version">設定版本</string>
+    <string name="sound_theme_version_value">版本 <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">這個帳戶無法上傳至 SandFly 目錄。</string>
+    <string name="directory_error_taken">另一個帳戶已上傳具有這個 ID 的腳本或具有這個名稱的主題。</string>
+    <string name="directory_error_removed">SandFly 已從目錄中移除這個項目。</string>
+    <string name="directory_error_version">版本必須高於 <xliff:g id="version" example="1.2">%1$s</xliff:g>。</string>
+    <string name="directory_error_duplicate">與目錄中的<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>相同。</string>
+    <string name="directory_error_large">檔案過大。</string>
+    <string name="directory_error_invalid">無法上傳：<xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">搜尋</string>
+    <string name="directory_empty">尚未上傳任何內容</string>
+    <string name="directory_none_found">找不到任何內容</string>
+    <string name="directory_more">顯示更多</string>
+    <string name="directory_uploads_category">上傳</string>
+    <string name="directory_your_uploads">你的上傳內容</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">上傳者：<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">安裝</string>
+    <string name="directory_report">舉報</string>
+    <string name="directory_report_title">舉報<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">將傳送給 SandFly 的開發人員。</string>
+    <string name="directory_report_reason">原因</string>
+    <string name="directory_reported">已送出舉報</string>
+    <string name="directory_no_uploads">沒有上傳內容</string>
+    <string name="directory_kind_script">腳本</string>
+    <string name="directory_kind_theme">聲音主題</string>
+    <string name="directory_removed_by_sandfly">已被 SandFly 移除</string>
+    <plurals name="directory_downloads">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> 次下載</item>
+    </plurals>
+    <string name="directory_delete_title">要刪除<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>嗎？</string>
+    <string name="directory_delete_message">它將從 SandFly 目錄中移除。已安裝的副本會保留。</string>
+    <string name="directory_delete">刪除</string>
+    <string name="sound_themes_updates_category">更新</string>
+    <string name="sound_themes_auto_update">自動更新聲音主題</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other">已更新 <xliff:g id="count" example="2">%1$d</xliff:g> 個聲音主題：<xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">所有聲音主題都已是最新版本</string>
+    <string name="title_pref_resume_volume_key">用於繼續的音量鍵操作</string>
+    <string name="value_resume_volume_key_none">無</string>
+    <string name="message_resume_keyguard_key">如要繼續，請輕按「SandFly 已暫停」通知、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>，或鎖定並喚醒手機以顯示鎖定畫面。</string>
+    <string name="message_resume_screen_on_key">如要繼續，請輕按「SandFly 已暫停」通知、<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>，或關閉螢幕後再重新開啟。</string>
+    <string name="message_resume_manual_key">如要繼續，請輕按「SandFly 已暫停」通知，或<xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>。</string>
+    <string name="message_resume_keyguard_no_key">如要繼續，請輕按「SandFly 已暫停」通知，或鎖定並喚醒手機以顯示鎖定畫面。</string>
+    <string name="message_resume_screen_on_no_key">如要繼續，請輕按「SandFly 已暫停」通知，或關閉螢幕後再重新開啟。</string>
+    <string name="message_resume_manual_no_key">如要繼續，請輕按「SandFly 已暫停」通知。</string>
+    <string name="resume_press_volume_down_triple">快速按三下調低音量按鈕</string>
+    <string name="resume_press_volume_down_double">快速按兩下調低音量按鈕</string>
+    <string name="resume_press_volume_down_long">按住調低音量按鈕</string>
+    <string name="resume_press_volume_up_triple">快速按三下調高音量按鈕</string>
+    <string name="resume_press_volume_up_double">快速按兩下調高音量按鈕</string>
+    <string name="resume_press_volume_up_long">按住調高音量按鈕</string>
+    <string name="picture_description_take">拍照</string>
+    <string name="title_pref_picture_framing_guidance">取景指引</string>
+    <string name="title_pref_picture_framing_torch">光線暗時開啟手電筒</string>
+    <string name="picture_framing_point">將相機對準文字</string>
+    <string name="picture_framing_move_left">向左移動</string>
+    <string name="picture_framing_move_right">向右移動</string>
+    <string name="picture_framing_move_up">向上移動</string>
+    <string name="picture_framing_move_down">向下移動</string>
+    <string name="picture_framing_move_closer">靠近一點</string>
+    <string name="picture_framing_move_farther">遠離一點</string>
+    <string name="picture_framing_hold_still">保持不動</string>
+    <string name="picture_framing_no_text">找不到文字</string>
+    <string name="title_pref_caller_voice">來電者語音</string>
+    <string name="title_pref_caller_stream">來電者音量</string>
+    <string name="caller_stream_speech">與語音音量相同</string>
+    <string name="title_pref_command_feedback_queue">命令回饋排隊</string>
+    <string name="title_place_markers">位置標記</string>
+    <string name="summary_selector_place_markers">移至螢幕上的下一個或上一個標記</string>
+    <string name="shortcut_go_to_place_marker">前往標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">設定標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">下一個標記</string>
+    <string name="shortcut_previous_place_marker">上一個標記</string>
+    <string name="shortcut_set_place_marker">設定標記</string>
+    <string name="shortcut_delete_place_marker">刪除標記</string>
+    <string name="shortcut_delete_screen_place_markers">刪除這個畫面上的所有標記</string>
+    <string name="place_marker_set">已設定標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_number">標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">標記 <xliff:g id="old_number" example="2">%1$d</xliff:g> 現在是標記 <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">標記 <xliff:g id="number" example="3">%1$d</xliff:g> 已從 <xliff:g id="item" example="Inbox">%2$s</xliff:g> 移至這裡</string>
+    <string name="place_marker_moved_here">標記 <xliff:g id="number" example="3">%1$d</xliff:g> 已移至這裡</string>
+    <string name="place_marker_not_found">找不到標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_numbered">這個畫面上沒有標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">這個畫面上沒有標記</string>
+    <string name="place_markers_not_found">在這個畫面上找不到標記</string>
+    <string name="place_marker_screen_unknown">畫面不明</string>
+    <string name="place_marker_deleted">已刪除標記 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_none_here">這裡沒有標記</string>
+    <string name="place_markers_locked">請解鎖裝置以使用標記</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other">已刪除 <xliff:g id="count" example="3">%1$d</xliff:g> 個標記</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">管理位置標記</string>
+    <string name="place_markers_this_screen">這個畫面</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>，<xliff:g id="count" example="3">%2$d</xliff:g> 個標記</item>
+    </plurals>
+    <string name="place_markers_page">網頁</string>
+    <string name="place_marker_no_text">沒有文字</string>
+    <string name="place_markers_delete_all">刪除所有標記</string>
+    <string name="place_markers_delete_all_title">要刪除所有畫面上的標記嗎？</string>
+    <string name="place_markers_delete">刪除</string>
+    <string name="place_markers_empty">沒有標記</string>
+    <string name="shortcut_return_from_marker">從標記返回</string>
+    <string name="place_marker_no_return_position">這個畫面上沒有可返回的位置</string>
+    <string name="place_marker_return_position_not_found">找不到要返回的位置</string>
 </resources>

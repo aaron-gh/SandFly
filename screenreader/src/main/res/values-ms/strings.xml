@@ -3062,4 +3062,316 @@
   <string name="translation_field_changed">Teks berubah. Tidak diganti.</string>
   <string name="translation_field_too_long">Teks terlalu panjang untuk diterjemah. Pilih sehingga <xliff:g id="count" example="5,000">%1$s</xliff:g> aksara.</string>
   <string name="title_pref_dictation_languages">Bahasa imlak</string>
+    <string name="title_list_reading">Baca item baharu dalam senarai</string>
+    <string name="list_reading_action_on">Baca item baharu dalam senarai ini</string>
+    <string name="list_reading_action_off">Berhenti membaca item baharu dalam senarai ini</string>
+    <string name="list_reading_turned_on">Membaca item baharu dalam senarai ini</string>
+    <string name="list_reading_turned_off">Berhenti membaca item baharu dalam senarai ini</string>
+    <string name="list_reading_empty">Tiada senarai</string>
+    <string name="list_reading_remove">Alih keluar</string>
+    <string name="list_reading_remove_all">Alih keluar semua senarai</string>
+    <string name="list_reading_removed">Senarai dialih keluar</string>
+    <string name="label_dialog_text_position">Masukkan teks untuk digunakan sebagai label bagi elemen ini\nTiada nama paparan dalaman. Kedudukan: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Tetapan kebolehaksesan Android</string>
+    <string name="title_pref_handwriting_gestures">Gerak isyarat papan kekunci tulisan tangan</string>
+    <string name="handwriting_action_none">Tiada tindakan</string>
+    <string name="handwriting_action_space">Taip ruang</string>
+    <string name="handwriting_action_delete">Padam aksara sebelum kursor</string>
+    <string name="handwriting_action_new_line">Baris baharu atau tindakan medan</string>
+    <string name="handwriting_action_next_reading">Hasil pengecaman seterusnya bagi tulisan terakhir</string>
+    <string name="handwriting_action_read_before_cursor">Baca teks sebelum kursor</string>
+    <string name="handwriting_action_read_all">Baca semua teks</string>
+    <string name="handwriting_action_next_character">Beralih ke aksara seterusnya</string>
+    <string name="handwriting_action_previous_character">Beralih ke aksara sebelumnya</string>
+    <string name="handwriting_action_next_word">Beralih ke perkataan seterusnya</string>
+    <string name="handwriting_action_previous_word">Beralih ke perkataan sebelumnya</string>
+    <string name="handwriting_action_next_sentence">Beralih ke ayat seterusnya</string>
+    <string name="handwriting_action_previous_sentence">Beralih ke ayat sebelumnya</string>
+    <string name="handwriting_action_next_paragraph">Beralih ke perenggan seterusnya</string>
+    <string name="handwriting_action_previous_paragraph">Beralih ke perenggan sebelumnya</string>
+    <string name="handwriting_action_start_of_text">Beralih ke permulaan teks</string>
+    <string name="handwriting_action_end_of_text">Beralih ke penghujung teks</string>
+    <string name="handwriting_action_selection_mode">Hidupkan atau matikan mod pemilihan</string>
+    <string name="handwriting_action_select_all">Pilih semua</string>
+    <string name="handwriting_action_cut">Potong</string>
+    <string name="handwriting_action_copy">Salin</string>
+    <string name="handwriting_action_paste">Tampal</string>
+    <string name="handwriting_action_delete_all">Pilih semua dan padam</string>
+    <string name="handwriting_action_tutorial">Buka tutorial</string>
+    <string name="handwriting_action_hide">Sembunyikan papan kekunci</string>
+    <string name="handwriting_action_next_keyboard">Papan kekunci seterusnya</string>
+    <string name="handwriting_action_previous_keyboard">Papan kekunci sebelumnya</string>
+    <string name="command_perform_gesture_timeout">Tiada gerak isyarat dalam <xliff:g id="seconds" example="10">%1$d</xliff:g> saat</string>
+    <string name="script_builder_recording_started">Merakam. Tekan item, kemudian setiap item selepasnya, seperti entri menu, kemudian buka pemberitahuan Merakam tindakan.</string>
+    <string name="script_builder_recording_unnamed">Tekanan pada item tanpa ID atau label tidak dirakam.</string>
+    <string name="hide_screen_turned_off_after_stop">Sembunyikan skrin dimatikan. SandFly dimatikan sejurus selepas skrin disembunyikan.</string>
+    <string name="title_pref_window_names_on_app_change">Nama tetingkap hanya apabila apl bertukar</string>
+    <string name="directory_rights_message">Muat naik kandungan yang anda berhak edarkan sahaja: kandungan yang anda buat, atau yang anda dibenarkan kongsi. Ini terpakai pada semua kandungan dalam muat naik, seperti kod dan bunyi.</string>
+    <string name="directory_rights_agree">Setuju dan muat naik</string>
+    <string name="directory_version_removed">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g> dialih keluar oleh SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Input braille</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Tekanan kekunci braille</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Kekunci braille</string>
+    <string name="braille_input_on">Input braille dihidupkan</string>
+    <string name="braille_input_off">Input braille dimatikan</string>
+    <string name="braille_input_no_dots">Tiada titik</string>
+    <string name="shortcut_toggle_braille_input">Hidupkan atau matikan input braille</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Singkatan UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Singkatan</string>
+    <string name="abbreviation_add">Tambah singkatan</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Singkatan</string>
+    <string name="abbreviation_text">Teks</string>
+    <string name="abbreviation_enter_abbreviation">Masukkan 1 hingga 32 huruf</string>
+    <string name="abbreviation_enter_text">Masukkan 1 hingga 500 aksara pada satu baris</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, pengembangan dibuat asal</string>
+    <string name="title_pref_category_spelling">Ejaan</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Penyemak ejaan</string>
+    <string name="value_spell_checker_android">Penyemak ejaan Android</string>
+    <string name="value_spell_checker_dictionary">Kamus yang dimuat turun</string>
+    <string name="value_spell_checker_off">Mati</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Bahasa penyemak ejaan</string>
+    <string name="value_spell_language_word_list">Bahasa senarai perkataan</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Muat turun kamus</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Memuat turun kamus</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Padam kamus</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Kamus dimuat turun</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Muat turun kamus gagal</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Kamus dipadam</string>
+    <string name="directory_reviews">Ulasan</string>
+    <string name="directory_reviews_of">Ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Ulasan</string>
+    <string name="directory_review_of">Ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Tiada ulasan</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">diedit <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Dialih keluar oleh SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Sebab: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Ulasan anda</string>
+    <string name="directory_review_write">Tulis ulasan</string>
+    <string name="directory_review_write_title">Ulas <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Edit ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Penilaian</string>
+    <string name="directory_review_text">Teks ulasan</string>
+    <string name="directory_review_report_title">Laporkan ulasan oleh <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Laporkan respons oleh <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Padam ulasan anda dan versi terdahulunya?</string>
+    <string name="directory_response_delete_message">Padam respons anda dan versi terdahulunya?</string>
+    <string name="directory_response_from">Respons daripada <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Respons</string>
+    <string name="directory_response_by">Respons daripada <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Beri respons</string>
+    <string name="directory_review_revisions">Semakan ulasan</string>
+    <string name="directory_response_revisions">Semakan respons</string>
+    <string name="directory_review_edited_by_sandfly">diedit oleh SandFly</string>
+    <string name="directory_review_edit">Edit ulasan</string>
+    <string name="directory_review_delete">Padam ulasan</string>
+    <string name="directory_response_edit">Edit respons</string>
+    <string name="directory_response_delete">Padam respons</string>
+    <string name="directory_response_title">Respons kepada <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Pemberitahuan ulasan</string>
+    <string name="directory_no_notifications">Tiada pemberitahuan</string>
+    <string name="directory_notification_unread">Belum dibaca</string>
+    <string name="directory_notification_review_new">Ulasan baharu untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> diedit</string>
+    <string name="directory_notification_review_deleted">SandFly memadamkan ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly memulihkan ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly mengedit ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly memadamkan versi terdahulu ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Respons kepada ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Respons kepada ulasan anda untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> diedit</string>
+    <string name="directory_notification_response_deleted">SandFly memadamkan respons anda kepada ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly memulihkan respons anda kepada ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly mengedit respons anda kepada ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly memadamkan versi terdahulu respons anda kepada ulasan untuk <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Muat naik anda sendiri tidak boleh diulas.</string>
+    <string name="directory_review_error_owner">Hanya pemuat naik boleh memberi respons.</string>
+    <string name="directory_review_error_removed">SandFly telah mengalih keluar ini. Ini tidak boleh diubah.</string>
+    <string name="directory_review_error_text">Paling banyak 2000 aksara.</string>
+    <string name="directory_review_error_revisions">Diedit terlalu banyak kali.</string>
+    <string name="directory_review_error_not_found">Tidak ditemui. Mungkin telah dipadam.</string>
+    <plurals name="directory_stars">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> bintang</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">Dinilai <xliff:g id="rating" example="4.5">%1$s</xliff:g> daripada 5, <xliff:g id="count" example="12">%2$d</xliff:g> ulasan</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> pemberitahuan ulasan baharu</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (bahasa Rusia)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, perlukan model yang dimuat turun</string>
+    <string name="title_pref_gigaam_models">Model GigaAM (bahasa Rusia)</string>
+    <string name="title_pref_one_finger_tap_time">Ketikan satu jari paling lama</string>
+    <string name="title_pref_volume_keys_during_calls">Perintah kekunci kelantangan semasa panggilan</string>
+    <string name="shortcut_toggle_keep_screen_on">Kekalkan skrin hidup atau benarkan tamat masa skrin</string>
+    <string name="keep_screen_on_now_on">Skrin dikekalkan hidup</string>
+    <string name="keep_screen_on_now_off">Tamat masa skrin dibenarkan</string>
+    <string name="title_pref_ai_descriptions_service">Perkhidmatan AI untuk perihalan</string>
+    <string name="title_pref_ai_translation_service">Perkhidmatan AI untuk terjemahan</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Model dalam tetapan <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android membatalkan sentuhan sebelum jari diangkat, seperti yang dilakukannya bagi sentuhan yang dianggap tapak tangan.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Jari kekal di skrin terlalu lama pada ketikan. <xliff:g id="setting">%1$s</xliff:g> yang lebih panjang membenarkan ketikan yang lebih lama.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android membatalkan sentuhan dengan kawasan sentuhan yang besar atau tidak sekata. Sentuh dengan kawasan sentuhan yang lebih kecil.</string>
+    <string name="item_detail_description">Perihalan</string>
+    <string name="shortcut_toggle_explore_by_touch">Hidupkan atau matikan Teroka melalui sentuhan</string>
+    <string name="explore_by_touch_now_on">Teroka melalui sentuhan dihidupkan</string>
+    <string name="explore_by_touch_now_off">Teroka melalui sentuhan dimatikan. Untuk menghidupkannya, jalankan perintah ini dengan kekunci, atau matikan dan hidupkan SandFly.</string>
+    <string name="live_recognition_torch">Lampu suluh</string>
+    <string name="shortcut_list_gestures">Senaraikan gerak isyarat</string>
+    <string name="shortcut_list_app_gestures">Senaraikan gerak isyarat dalam apl ini</string>
+    <string name="list_gestures_profile_title">Gerak isyarat: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Tiada gerak isyarat</string>
+    <string name="list_app_gestures_none">Tiada gerak isyarat dalam apl ini</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Profil gerak isyarat</string>
+    <string name="directory_kind_keymap">Peta kekunci</string>
+    <string name="directory_kind_app">Gerak isyarat dan pintasan papan kekunci dalam apl</string>
+    <string name="directory_upload_title">Muat naik <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Perihalan</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> dimuat naik, versi <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Sama dengan versi dalam direktori.</string>
+    <string name="directory_replaces">Menggantikan pada telefon ini: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Ganti</string>
+    <string name="directory_updates_category">Kemas kini</string>
+    <string name="directory_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versi <xliff:g id="version" example="2">%1$s</xliff:g>, dipasang</string>
+    <string name="directory_update_available">Versi <xliff:g id="version" example="3">%1$s</xliff:g> tersedia, versi <xliff:g id="installed" example="2">%2$s</xliff:g> dipasang</string>
+    <string name="account_error_banned">Akaun SandFly ini disekat.</string>
+    <string name="account_title">Akaun SandFly</string>
+    <string name="account_not_signed_in">Tidak log masuk</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Log masuk ke akaun SandFly</string>
+    <string name="account_sign_in_message">Kod dihantar ke alamat ini setiap kali anda log masuk. Alamat ini tidak ditunjukkan kepada orang lain.</string>
+    <string name="account_email">Alamat e-mel</string>
+    <string name="account_code">Kod</string>
+    <string name="account_code_message">Masukkan kod yang dihantar ke <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Nama yang ditunjukkan pada muat naik</string>
+    <string name="account_name_message">2 hingga 40 aksara.</string>
+    <string name="account_sign_out">Log keluar</string>
+    <string name="account_failed">Gagal: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Terlalu banyak permintaan. Cuba lagi nanti.</string>
+    <string name="account_error_email">Bukan alamat e-mel yang sah.</string>
+    <string name="account_error_code">Kod salah atau tamat tempoh.</string>
+    <string name="account_error_name">Nama mestilah 2 hingga 40 aksara.</string>
+    <string name="account_error_unavailable">E-mel log masuk tidak dapat dihantar sekarang. Cuba lagi nanti.</string>
+    <string name="account_error_token">Dilog keluar. Log masuk semula.</string>
+    <string name="sandfly_directory">Direktori SandFly</string>
+    <string name="script_from_directory">Daripada direktori SandFly.</string>
+    <string name="directory_upload">Muat naik ke direktori SandFly</string>
+    <string name="directory_uploading">Memuat naik</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g> dimuat naik.</string>
+    <string name="directory_uploaded_script">Salinan yang dipasang dikemas kini kepada versi ini secara automatik hanya selepas SandFly menandatanganinya.</string>
+    <string name="directory_theme_needs_version">Muat naik ke direktori SandFly memerlukan versi.</string>
+    <string name="sound_theme_version">Versi</string>
+    <string name="sound_theme_set_version">Tetapkan versi</string>
+    <string name="sound_theme_version_value">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Akaun ini tidak boleh memuat naik ke direktori SandFly.</string>
+    <string name="directory_error_taken">Akaun lain telah memuat naik skrip dengan ID ini atau tema dengan nama ini.</string>
+    <string name="directory_error_removed">SandFly telah mengalih keluar item ini daripada direktori.</string>
+    <string name="directory_error_version">Versi mestilah lebih tinggi daripada <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Sama dengan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> dalam direktori.</string>
+    <string name="directory_error_large">Fail terlalu besar.</string>
+    <string name="directory_error_invalid">Tidak boleh dimuat naik: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Cari</string>
+    <string name="directory_empty">Belum ada muat naik</string>
+    <string name="directory_none_found">Tiada apa-apa ditemui</string>
+    <string name="directory_more">Tunjukkan lagi</string>
+    <string name="directory_uploads_category">Muat naik</string>
+    <string name="directory_your_uploads">Muat naik anda</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Dimuat naik oleh <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Pasang</string>
+    <string name="directory_report">Laporkan</string>
+    <string name="directory_report_title">Laporkan <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Dihantar kepada pembangun SandFly.</string>
+    <string name="directory_report_reason">Sebab</string>
+    <string name="directory_reported">Laporan dihantar</string>
+    <string name="directory_no_uploads">Tiada muat naik</string>
+    <string name="directory_kind_script">Skrip</string>
+    <string name="directory_kind_theme">Tema bunyi</string>
+    <string name="directory_removed_by_sandfly">Dialih keluar oleh SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> muat turun</item>
+    </plurals>
+    <string name="directory_delete_title">Padam <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Item ini dialih keluar daripada direktori SandFly. Salinan yang dipasang kekal.</string>
+    <string name="directory_delete">Padam</string>
+    <string name="sound_themes_updates_category">Kemas kini</string>
+    <string name="sound_themes_auto_update">Kemas kini tema bunyi secara automatik</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> tema bunyi dikemas kini: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Semua tema bunyi adalah terkini</string>
+    <string name="title_pref_resume_volume_key">Tekanan kekunci kelantangan untuk menyambung semula</string>
+    <string name="value_resume_volume_key_none">Tiada</string>
+    <string name="message_resume_keyguard_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau kunci dan bangunkan telefon supaya skrin kunci dipaparkan.</string>
+    <string name="message_resume_screen_on_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau matikan skrin dan hidupkannya semula.</string>
+    <string name="message_resume_manual_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda” atau tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda”, atau kunci dan bangunkan telefon supaya skrin kunci dipaparkan.</string>
+    <string name="message_resume_screen_on_no_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda”, atau matikan skrin dan hidupkannya semula.</string>
+    <string name="message_resume_manual_no_key">Untuk menyambung semula, ketik pemberitahuan “SandFly dijeda”.</string>
+    <string name="resume_press_volume_down_triple">butang perlahankan kelantangan 3 kali dengan pantas</string>
+    <string name="resume_press_volume_down_double">butang perlahankan kelantangan 2 kali dengan pantas</string>
+    <string name="resume_press_volume_down_long">dan tahan butang perlahankan kelantangan</string>
+    <string name="resume_press_volume_up_triple">butang kuatkan kelantangan 3 kali dengan pantas</string>
+    <string name="resume_press_volume_up_double">butang kuatkan kelantangan 2 kali dengan pantas</string>
+    <string name="resume_press_volume_up_long">dan tahan butang kuatkan kelantangan</string>
+    <string name="picture_description_take">Ambil gambar</string>
+    <string name="title_pref_picture_framing_guidance">Panduan pembingkaian</string>
+    <string name="title_pref_picture_framing_torch">Hidupkan lampu suluh apabila gelap</string>
+    <string name="picture_framing_point">Halakan kamera pada teks</string>
+    <string name="picture_framing_move_left">Gerak ke kiri</string>
+    <string name="picture_framing_move_right">Gerak ke kanan</string>
+    <string name="picture_framing_move_up">Gerak ke atas</string>
+    <string name="picture_framing_move_down">Gerak ke bawah</string>
+    <string name="picture_framing_move_closer">Dekatkan</string>
+    <string name="picture_framing_move_farther">Jauhkan</string>
+    <string name="picture_framing_hold_still">Pegang tanpa bergerak</string>
+    <string name="picture_framing_no_text">Tiada teks ditemui</string>
+    <string name="title_pref_caller_voice">Suara pemanggil</string>
+    <string name="title_pref_caller_stream">Kelantangan pemanggil</string>
+    <string name="caller_stream_speech">Sama dengan kelantangan pertuturan</string>
+    <string name="title_pref_command_feedback_queue">Baris gilir maklum balas perintah</string>
+    <string name="title_place_markers">Penanda tempat</string>
+    <string name="summary_selector_place_markers">Beralih ke penanda seterusnya atau sebelumnya pada skrin</string>
+    <string name="shortcut_go_to_place_marker">Pergi ke penanda <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Tetapkan penanda <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Penanda seterusnya</string>
+    <string name="shortcut_previous_place_marker">Penanda sebelumnya</string>
+    <string name="shortcut_set_place_marker">Tetapkan penanda</string>
+    <string name="shortcut_delete_place_marker">Padam penanda</string>
+    <string name="shortcut_delete_screen_place_markers">Padam semua penanda pada skrin ini</string>
+    <string name="place_marker_set">Penanda <xliff:g id="number" example="3">%1$d</xliff:g> ditetapkan</string>
+    <string name="place_marker_number">Penanda <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Penanda <xliff:g id="old_number" example="2">%1$d</xliff:g> kini penanda <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Penanda <xliff:g id="number" example="3">%1$d</xliff:g> dialihkan ke sini daripada <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Penanda <xliff:g id="number" example="3">%1$d</xliff:g> dialihkan ke sini</string>
+    <string name="place_marker_not_found">Penanda <xliff:g id="number" example="3">%1$d</xliff:g> tidak ditemui</string>
+    <string name="place_marker_none_numbered">Tiada penanda <xliff:g id="number" example="3">%1$d</xliff:g> pada skrin ini</string>
+    <string name="place_markers_none">Tiada penanda pada skrin ini</string>
+    <string name="place_markers_not_found">Tiada penanda ditemui pada skrin ini</string>
+    <string name="place_marker_screen_unknown">Skrin tidak diketahui</string>
+    <string name="place_marker_deleted">Penanda <xliff:g id="number" example="3">%1$d</xliff:g> dipadam</string>
+    <string name="place_marker_none_here">Tiada penanda di sini</string>
+    <string name="place_markers_locked">Buka kunci peranti untuk menggunakan penanda</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> penanda dipadam</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Urus penanda tempat</string>
+    <string name="place_markers_this_screen">Skrin ini</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> penanda</item>
+    </plurals>
+    <string name="place_markers_page">Halaman</string>
+    <string name="place_marker_no_text">Tiada teks</string>
+    <string name="place_markers_delete_all">Padam semua penanda</string>
+    <string name="place_markers_delete_all_title">Padam semua penanda pada setiap skrin?</string>
+    <string name="place_markers_delete">Padam</string>
+    <string name="place_markers_empty">Tiada penanda</string>
+    <string name="shortcut_return_from_marker">Kembali dari penanda</string>
+    <string name="place_marker_no_return_position">Tiada kedudukan untuk kembali pada skrin ini</string>
+    <string name="place_marker_return_position_not_found">Kedudukan untuk kembali tidak ditemui</string>
 </resources>

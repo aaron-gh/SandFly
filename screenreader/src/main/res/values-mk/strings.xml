@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Текстот е променет. Не е заменет.</string>
   <string name="translation_field_too_long">Текстот е предолг за превод. Изберете до <xliff:g id="count" example="5,000">%1$s</xliff:g> знаци.</string>
   <string name="title_pref_dictation_languages">Јазици за диктирање</string>
+    <string name="title_list_reading">Читање нови ставки во списоци</string>
+    <string name="list_reading_action_on">Читај ги новите ставки во овој список</string>
+    <string name="list_reading_action_off">Запри го читањето на новите ставки во овој список</string>
+    <string name="list_reading_turned_on">Се читаат новите ставки во овој список</string>
+    <string name="list_reading_turned_off">Не се читаат новите ставки во овој список</string>
+    <string name="list_reading_empty">Нема списоци</string>
+    <string name="list_reading_remove">Отстрани</string>
+    <string name="list_reading_remove_all">Отстрани ги сите списоци</string>
+    <string name="list_reading_removed">Списокот е отстранет</string>
+    <string name="label_dialog_text_position">Внесете го текстот што ќе се користи како етикета за овој елемент\nНема внатрешно име на приказот. Позиција: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Поставки за пристапност на Android</string>
+    <string name="title_pref_handwriting_gestures">Движења на ракописната тастатура</string>
+    <string name="handwriting_action_none">Без дејство</string>
+    <string name="handwriting_action_space">Впиши празно место</string>
+    <string name="handwriting_action_delete">Избриши го знакот пред курсорот</string>
+    <string name="handwriting_action_new_line">Нов ред или дејство на полето</string>
+    <string name="handwriting_action_next_reading">Следно читање на последното напишано</string>
+    <string name="handwriting_action_read_before_cursor">Прочитај го текстот пред курсорот</string>
+    <string name="handwriting_action_read_all">Прочитај го целиот текст</string>
+    <string name="handwriting_action_next_character">Оди на следниот знак</string>
+    <string name="handwriting_action_previous_character">Оди на претходниот знак</string>
+    <string name="handwriting_action_next_word">Оди на следниот збор</string>
+    <string name="handwriting_action_previous_word">Оди на претходниот збор</string>
+    <string name="handwriting_action_next_sentence">Оди на следната реченица</string>
+    <string name="handwriting_action_previous_sentence">Оди на претходната реченица</string>
+    <string name="handwriting_action_next_paragraph">Оди на следниот пасус</string>
+    <string name="handwriting_action_previous_paragraph">Оди на претходниот пасус</string>
+    <string name="handwriting_action_start_of_text">Оди на почетокот на текстот</string>
+    <string name="handwriting_action_end_of_text">Оди на крајот на текстот</string>
+    <string name="handwriting_action_selection_mode">Вклучи или исклучи режим на избирање</string>
+    <string name="handwriting_action_select_all">Избери сè</string>
+    <string name="handwriting_action_cut">Исечи</string>
+    <string name="handwriting_action_copy">Копирај</string>
+    <string name="handwriting_action_paste">Залепи</string>
+    <string name="handwriting_action_delete_all">Избери сè и избриши</string>
+    <string name="handwriting_action_tutorial">Отвори го упатството</string>
+    <string name="handwriting_action_hide">Скриј ја тастатурата</string>
+    <string name="handwriting_action_next_keyboard">Следна тастатура</string>
+    <string name="handwriting_action_previous_keyboard">Претходна тастатура</string>
+    <string name="command_perform_gesture_timeout">Нема движење во <xliff:g id="seconds" example="10">%1$d</xliff:g> секунди</string>
+    <string name="script_builder_recording_started">Снимање. Притиснете ја ставката, па секоја ставка по неа, како ставки од мени, па отворете го известувањето „Снимање дејство“.</string>
+    <string name="script_builder_recording_unnamed">Притисоците на ставки без ID или етикета не се снимени.</string>
+    <string name="hide_screen_turned_off_after_stop">„Скриј го екранот“ е исклучено. SandFly беше исклучен веднаш откако екранот беше скриен.</string>
+    <string name="title_pref_window_names_on_app_change">Имиња на прозорци само кога се менува апликацијата</string>
+    <string name="directory_rights_message">Поставувајте само содржини што имате право да ги дистрибуирате: содржини што сте ги направиле или за чие споделување имате дозвола. Ова важи за сè во поставувањето, како код и звуци.</string>
+    <string name="directory_rights_agree">Согласи се и постави</string>
+    <string name="directory_version_removed">Верзијата <xliff:g id="version" example="1.2">%1$s</xliff:g> е отстранета од SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Внесување брајово писмо</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Притисоци на брајовите копчиња</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Брајови копчиња</string>
+    <string name="braille_input_on">Внесувањето брајово писмо е вклучено</string>
+    <string name="braille_input_off">Внесувањето брајово писмо е исклучено</string>
+    <string name="braille_input_no_dots">Нема точки</string>
+    <string name="shortcut_toggle_braille_input">Вклучи или исклучи внесување брајово писмо</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB-кратенки</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Скратеници</string>
+    <string name="abbreviation_add">Додај скратеница</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Скратеница</string>
+    <string name="abbreviation_text">Текст</string>
+    <string name="abbreviation_enter_abbreviation">Внесете од 1 до 32 букви</string>
+    <string name="abbreviation_enter_text">Внесете од 1 до 500 знаци во еден ред</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, проширувањето е поништено</string>
+    <string name="title_pref_category_spelling">Правопис</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Проверка на правопис</string>
+    <string name="value_spell_checker_android">Проверка на правопис на Android</string>
+    <string name="value_spell_checker_dictionary">Преземен речник</string>
+    <string name="value_spell_checker_off">Исклучено</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Јазик за проверка на правопис</string>
+    <string name="value_spell_language_word_list">Јазик на списокот со зборови</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Преземи речник</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Се презема речникот</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Избриши го речникот</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Речникот е преземен</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Преземањето на речникот не успеа</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Речникот е избришан</string>
+    <string name="directory_reviews">Рецензии</string>
+    <string name="directory_reviews_of">Рецензии за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Рецензија</string>
+    <string name="directory_review_of">Рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Нема рецензии</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">изменето <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Отстрането од SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Причина: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Ваша рецензија</string>
+    <string name="directory_review_write">Напиши рецензија</string>
+    <string name="directory_review_write_title">Рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Измени ја рецензијата за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Оценка</string>
+    <string name="directory_review_text">Текст на рецензијата</string>
+    <string name="directory_review_report_title">Пријави рецензија од <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Пријави одговор од <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Да се избришат вашата рецензија и нејзините претходни верзии?</string>
+    <string name="directory_response_delete_message">Да се избришат вашиот одговор и неговите претходни верзии?</string>
+    <string name="directory_response_from">Одговор од <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Одговор</string>
+    <string name="directory_response_by">Одговор од <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Одговори</string>
+    <string name="directory_review_revisions">Верзии на рецензијата</string>
+    <string name="directory_response_revisions">Верзии на одговорот</string>
+    <string name="directory_review_edited_by_sandfly">изменето од SandFly</string>
+    <string name="directory_review_edit">Измени ја рецензијата</string>
+    <string name="directory_review_delete">Избриши ја рецензијата</string>
+    <string name="directory_response_edit">Измени го одговорот</string>
+    <string name="directory_response_delete">Избриши го одговорот</string>
+    <string name="directory_response_title">Одговор на <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Известувања за рецензии</string>
+    <string name="directory_no_notifications">Нема известувања</string>
+    <string name="directory_notification_unread">Непрочитано</string>
+    <string name="directory_notification_review_new">Нова рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Рецензијата за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> е изменета</string>
+    <string name="directory_notification_review_deleted">SandFly ја избриша вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly ја врати вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly ја измени вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly избриша претходна верзија на вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Одговор на вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Одговорот на вашата рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> е изменет</string>
+    <string name="directory_notification_response_deleted">SandFly го избриша вашиот одговор на рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly го врати вашиот одговор на рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly го измени вашиот одговор на рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly избриша претходна верзија на вашиот одговор на рецензија за <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Не може да пишувате рецензии за своите поставувања.</string>
+    <string name="directory_review_error_owner">Само тој што ја поставил ставката може да одговори.</string>
+    <string name="directory_review_error_removed">SandFly го отстрани ова. Не може да се менува.</string>
+    <string name="directory_review_error_text">Најмногу 2000 знаци.</string>
+    <string name="directory_review_error_revisions">Изменето премногу пати.</string>
+    <string name="directory_review_error_not_found">Не е најдено. Можеби е избришано.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ѕвезда</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> ѕвезди</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> од 5, <xliff:g id="count" example="1">%2$d</xliff:g> рецензија</item>
+        <item quantity="other">Оценка <xliff:g id="rating" example="4.5">%1$s</xliff:g> од 5, <xliff:g id="count" example="12">%2$d</xliff:g> рецензии</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ново известување за рецензии</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> нови известувања за рецензии</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (руски)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, потребен е преземен модел</string>
+    <string name="title_pref_gigaam_models">Модели на GigaAM (руски)</string>
+    <string name="title_pref_one_finger_tap_time">Најдолг допир со еден прст</string>
+    <string name="title_pref_volume_keys_during_calls">Наредби на копчињата за јачина за време на повици</string>
+    <string name="shortcut_toggle_keep_screen_on">Задржи го екранот вклучен или дозволи истек на екранот</string>
+    <string name="keep_screen_on_now_on">Екранот останува вклучен</string>
+    <string name="keep_screen_on_now_off">Истекот на екранот е дозволен</string>
+    <string name="title_pref_ai_descriptions_service">Услуга со ВИ за описи</string>
+    <string name="title_pref_ai_translation_service">Услуга со ВИ за превод</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Модел во поставките на <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android го откажа допирот пред прстот да се крене, како што прави со допир што го смета за дланка.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Прстот останува премногу долго при допир. Подолго „<xliff:g id="setting">%1$s</xliff:g>“ дозволува подолги допири.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android откажува допири со голема или нерамна површина на контакт. Допирајте со помала површина.</string>
+    <string name="item_detail_description">Опис</string>
+    <string name="shortcut_toggle_explore_by_touch">Вклучи или исклучи Истражувај со допир</string>
+    <string name="explore_by_touch_now_on">Истражувај со допир е вклучено</string>
+    <string name="explore_by_touch_now_off">Истражувај со допир е исклучено. За да го вклучите, извршете ја оваа наредба со копче или исклучете го и вклучете го SandFly.</string>
+    <string name="live_recognition_torch">Фенерче</string>
+    <string name="shortcut_list_gestures">Список со движења</string>
+    <string name="shortcut_list_app_gestures">Список со движења во оваа апликација</string>
+    <string name="list_gestures_profile_title">Движења: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Нема движења</string>
+    <string name="list_app_gestures_none">Нема движења во оваа апликација</string>
+    <string name="directory_kind_macro">Макро</string>
+    <string name="directory_kind_gesture_profile">Профил на движења</string>
+    <string name="directory_kind_keymap">Распоред на копчињата</string>
+    <string name="directory_kind_app">Движења и кратенки на тастатурата во апликација</string>
+    <string name="directory_upload_title">Постави <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Опис</string>
+    <string name="directory_uploaded_item">Поставено: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, верзија <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Исто како верзијата во директориумот.</string>
+    <string name="directory_replaces">Заменува на овој телефон: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Замени</string>
+    <string name="directory_updates_category">Ажурирања</string>
+    <string name="directory_version">Верзија <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Верзија <xliff:g id="version" example="2">%1$s</xliff:g>, инсталирана</string>
+    <string name="directory_update_available">Достапна е верзија <xliff:g id="version" example="3">%1$s</xliff:g>, инсталирана е верзија <xliff:g id="installed" example="2">%2$s</xliff:g></string>
+    <string name="account_error_banned">Оваа сметка на SandFly е блокирана.</string>
+    <string name="account_title">Сметка на SandFly</string>
+    <string name="account_not_signed_in">Не сте најавени</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Најава на сметка на SandFly</string>
+    <string name="account_sign_in_message">При секоја најава на оваа адреса се испраќа код. Адресата не им се прикажува на другите.</string>
+    <string name="account_email">Адреса на е-пошта</string>
+    <string name="account_code">Код</string>
+    <string name="account_code_message">Внесете го кодот испратен на <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Име прикажано на поставувањата</string>
+    <string name="account_name_message">Од 2 до 40 знаци.</string>
+    <string name="account_sign_out">Одјави се</string>
+    <string name="account_failed">Неуспешно: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Премногу барања. Обидете се повторно подоцна.</string>
+    <string name="account_error_email">Неважечка адреса на е-пошта.</string>
+    <string name="account_error_code">Погрешен или истечен код.</string>
+    <string name="account_error_name">Името мора да има од 2 до 40 знаци.</string>
+    <string name="account_error_unavailable">Пораките за најава не може да се испратат сега. Обидете се повторно подоцна.</string>
+    <string name="account_error_token">Одјавени сте. Најавете се повторно.</string>
+    <string name="sandfly_directory">Директориум на SandFly</string>
+    <string name="script_from_directory">Од директориумот на SandFly.</string>
+    <string name="directory_upload">Постави во директориумот на SandFly</string>
+    <string name="directory_uploading">Се поставува</string>
+    <string name="directory_uploaded">Поставено: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Инсталираните копии автоматски се ажурираат на оваа верзија само откако SandFly ќе ја потпише.</string>
+    <string name="directory_theme_needs_version">За поставување во директориумот на SandFly потребна е верзија.</string>
+    <string name="sound_theme_version">Верзија</string>
+    <string name="sound_theme_set_version">Постави верзија</string>
+    <string name="sound_theme_version_value">Верзија <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Оваа сметка не може да поставува во директориумот на SandFly.</string>
+    <string name="directory_error_taken">Друга сметка постави скрипта со овој ID или тема со ова име.</string>
+    <string name="directory_error_removed">SandFly ја отстрани оваа ставка од директориумот.</string>
+    <string name="directory_error_version">Верзијата мора да биде повисока од <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Исто како <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> во директориумот.</string>
+    <string name="directory_error_large">Датотеката е преголема.</string>
+    <string name="directory_error_invalid">Не може да се постави: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Пребарај</string>
+    <string name="directory_empty">Сè уште ништо не е поставено</string>
+    <string name="directory_none_found">Ништо не е најдено</string>
+    <string name="directory_more">Прикажи повеќе</string>
+    <string name="directory_uploads_category">Поставувања</string>
+    <string name="directory_your_uploads">Ваши поставувања</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Поставено од <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Инсталирај</string>
+    <string name="directory_report">Пријави</string>
+    <string name="directory_report_title">Пријави <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Се испраќа до програмерот на SandFly.</string>
+    <string name="directory_report_reason">Причина</string>
+    <string name="directory_reported">Пријавата е испратена</string>
+    <string name="directory_no_uploads">Нема поставувања</string>
+    <string name="directory_kind_script">Скрипта</string>
+    <string name="directory_kind_theme">Звучна тема</string>
+    <string name="directory_removed_by_sandfly">Отстрането од SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> преземање</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> преземања</item>
+    </plurals>
+    <string name="directory_delete_title">Да се избрише <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Се отстранува од директориумот на SandFly. Инсталираните копии остануваат.</string>
+    <string name="directory_delete">Избриши</string>
+    <string name="sound_themes_updates_category">Ажурирања</string>
+    <string name="sound_themes_auto_update">Автоматски ажурирај ги звучните теми</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> звучна тема е ажурирана: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> звучни теми се ажурирани: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Сите звучни теми се ажурирани</string>
+    <string name="title_pref_resume_volume_key">Притисок на копчето за јачина за продолжување</string>
+    <string name="value_resume_volume_key_none">Ништо</string>
+    <string name="message_resume_keyguard_key">За да продолжите, допрете го известувањето „SandFly е паузиран“, притиснете <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> или заклучете го и разбудете го телефонот за да се прикаже заклучениот екран.</string>
+    <string name="message_resume_screen_on_key">За да продолжите, допрете го известувањето „SandFly е паузиран“, притиснете <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> или исклучете го и повторно вклучете го екранот.</string>
+    <string name="message_resume_manual_key">За да продолжите, допрете го известувањето „SandFly е паузиран“ или притиснете <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">За да продолжите, допрете го известувањето „SandFly е паузиран“ или заклучете го и разбудете го телефонот за да се прикаже заклучениот екран.</string>
+    <string name="message_resume_screen_on_no_key">За да продолжите, допрете го известувањето „SandFly е паузиран“ или исклучете го и повторно вклучете го екранот.</string>
+    <string name="message_resume_manual_no_key">За да продолжите, допрете го известувањето „SandFly е паузиран“.</string>
+    <string name="resume_press_volume_down_triple">го копчето за намалување на звукот 3 пати брзо</string>
+    <string name="resume_press_volume_down_double">го копчето за намалување на звукот 2 пати брзо</string>
+    <string name="resume_press_volume_down_long">и задржете го копчето за намалување на звукот</string>
+    <string name="resume_press_volume_up_triple">го копчето за зголемување на звукот 3 пати брзо</string>
+    <string name="resume_press_volume_up_double">го копчето за зголемување на звукот 2 пати брзо</string>
+    <string name="resume_press_volume_up_long">и задржете го копчето за зголемување на звукот</string>
+    <string name="picture_description_take">Сликај</string>
+    <string name="title_pref_picture_framing_guidance">Насоки за кадрирање</string>
+    <string name="title_pref_picture_framing_torch">Вклучи го фенерчето кога е темно</string>
+    <string name="picture_framing_point">Насочете ја камерата кон текстот</string>
+    <string name="picture_framing_move_left">Помести лево</string>
+    <string name="picture_framing_move_right">Помести десно</string>
+    <string name="picture_framing_move_up">Помести нагоре</string>
+    <string name="picture_framing_move_down">Помести надолу</string>
+    <string name="picture_framing_move_closer">Приближи</string>
+    <string name="picture_framing_move_farther">Оддалечи</string>
+    <string name="picture_framing_hold_still">Држете мирно</string>
+    <string name="picture_framing_no_text">Не е најден текст</string>
+    <string name="title_pref_caller_voice">Глас за повикувачот</string>
+    <string name="title_pref_caller_stream">Јачина за повикувачот</string>
+    <string name="caller_stream_speech">Иста како јачината на говорот</string>
+    <string name="title_pref_command_feedback_queue">Редица за резултати од наредби</string>
+    <string name="title_place_markers">Обележувачи</string>
+    <string name="summary_selector_place_markers">Оди на следниот или претходниот обележувач на екранот</string>
+    <string name="shortcut_go_to_place_marker">Оди на обележувач <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Постави обележувач <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Следен обележувач</string>
+    <string name="shortcut_previous_place_marker">Претходен обележувач</string>
+    <string name="shortcut_set_place_marker">Постави обележувач</string>
+    <string name="shortcut_delete_place_marker">Избриши обележувач</string>
+    <string name="shortcut_delete_screen_place_markers">Избриши ги сите обележувачи на овој екран</string>
+    <string name="place_marker_set">Обележувачот <xliff:g id="number" example="3">%1$d</xliff:g> е поставен</string>
+    <string name="place_marker_number">Обележувач <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Обележувачот <xliff:g id="old_number" example="2">%1$d</xliff:g> сега е обележувач <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Обележувачот <xliff:g id="number" example="3">%1$d</xliff:g> е преместен тука од <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Обележувачот <xliff:g id="number" example="3">%1$d</xliff:g> е преместен тука</string>
+    <string name="place_marker_not_found">Обележувачот <xliff:g id="number" example="3">%1$d</xliff:g> не е најден</string>
+    <string name="place_marker_none_numbered">Нема обележувач <xliff:g id="number" example="3">%1$d</xliff:g> на овој екран</string>
+    <string name="place_markers_none">Нема обележувачи на овој екран</string>
+    <string name="place_markers_not_found">Не се најдени обележувачи на овој екран</string>
+    <string name="place_marker_screen_unknown">Непознат екран</string>
+    <string name="place_marker_deleted">Обележувачот <xliff:g id="number" example="3">%1$d</xliff:g> е избришан</string>
+    <string name="place_marker_none_here">Нема обележувач тука</string>
+    <string name="place_markers_locked">Отклучете го уредот за да користите обележувачи</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> обележувач е избришан</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> обележувачи се избришани</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Управувај со обележувачите</string>
+    <string name="place_markers_this_screen">Овој екран</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> обележувач</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> обележувачи</item>
+    </plurals>
+    <string name="place_markers_page">Страница</string>
+    <string name="place_marker_no_text">Нема текст</string>
+    <string name="place_markers_delete_all">Избриши ги сите обележувачи</string>
+    <string name="place_markers_delete_all_title">Да се избришат сите обележувачи на сите екрани?</string>
+    <string name="place_markers_delete">Избриши</string>
+    <string name="place_markers_empty">Нема обележувачи</string>
+    <string name="shortcut_return_from_marker">Врати се од обележувач</string>
+    <string name="place_marker_no_return_position">Нема позиција за враќање на овој екран</string>
+    <string name="place_marker_return_position_not_found">Позицијата за враќање не е најдена</string>
 </resources>

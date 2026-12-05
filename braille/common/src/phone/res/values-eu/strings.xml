@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesiera</string>
     <string name="code_user_facing_name_afrikaans">Afrikaansa</string>
     <string name="bk_gesture_dictate">Diktatu</string>
+    <string name="slate_and_stylus">Arbela eta ziztatzailea modua</string>
+    <string name="slate_and_stylus_detail">Eutsi gailuari zutik zure aurrean, 4 5 6 puntuak ezkerrean eta 1 2 3 eskuinean (arbela eta ziztatzailea modua)</string>
+    <string name="reverse_slate_and_stylus">Alderantzizko arbela eta ziztatzailea modua</string>
+    <string name="reverse_slate_and_stylus_detail">Eutsi gailuari zutik zure aurrean, 1 2 3 puntuak ezkerrean eta 4 5 6 eskuinean (alderantzizko arbela eta ziztatzailea modua)</string>
+    <string name="braille_cell_no_dots">Punturik ez</string>
+    <string name="bk_gesture_previous_field_suggestion">Osatze automatikoko aurreko iradokizuna</string>
+    <string name="bk_gesture_next_field_suggestion">Osatze automatikoko hurrengo iradokizuna</string>
+    <string name="bk_gesture_choose_field_suggestion">Aukeratu osatze automatikoko iradokizuna</string>
 </resources>

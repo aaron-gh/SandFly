@@ -3062,4 +3062,316 @@
   <string name="translation_field_changed">텍스트가 변경되어 바꾸지 않았습니다.</string>
   <string name="translation_field_too_long">텍스트가 너무 길어 번역할 수 없습니다. 최대 <xliff:g id="count" example="5,000">%1$s</xliff:g>자까지 선택하세요.</string>
   <string name="title_pref_dictation_languages">받아쓰기 언어</string>
+    <string name="title_list_reading">목록의 새 항목 읽기</string>
+    <string name="list_reading_action_on">이 목록의 새 항목 읽기</string>
+    <string name="list_reading_action_off">이 목록의 새 항목 읽기 중지</string>
+    <string name="list_reading_turned_on">이 목록의 새 항목을 읽는 중</string>
+    <string name="list_reading_turned_off">이 목록의 새 항목 읽기를 중지함</string>
+    <string name="list_reading_empty">목록 없음</string>
+    <string name="list_reading_remove">삭제</string>
+    <string name="list_reading_remove_all">모든 목록 삭제</string>
+    <string name="list_reading_removed">목록 삭제됨</string>
+    <string name="label_dialog_text_position">이 요소의 라벨로 사용할 텍스트를 입력하세요.\n내부 뷰 이름이 없습니다. 위치: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android 접근성 설정</string>
+    <string name="title_pref_handwriting_gestures">필기 키보드 동작</string>
+    <string name="handwriting_action_none">작업 없음</string>
+    <string name="handwriting_action_space">공백 입력</string>
+    <string name="handwriting_action_delete">커서 앞 문자 삭제</string>
+    <string name="handwriting_action_new_line">줄바꿈 또는 입력란 작업</string>
+    <string name="handwriting_action_next_reading">마지막 필기의 다음 인식 결과</string>
+    <string name="handwriting_action_read_before_cursor">커서 앞 텍스트 읽기</string>
+    <string name="handwriting_action_read_all">모든 텍스트 읽기</string>
+    <string name="handwriting_action_next_character">다음 문자로 이동</string>
+    <string name="handwriting_action_previous_character">이전 문자로 이동</string>
+    <string name="handwriting_action_next_word">다음 단어로 이동</string>
+    <string name="handwriting_action_previous_word">이전 단어로 이동</string>
+    <string name="handwriting_action_next_sentence">다음 문장으로 이동</string>
+    <string name="handwriting_action_previous_sentence">이전 문장으로 이동</string>
+    <string name="handwriting_action_next_paragraph">다음 단락으로 이동</string>
+    <string name="handwriting_action_previous_paragraph">이전 단락으로 이동</string>
+    <string name="handwriting_action_start_of_text">텍스트 시작으로 이동</string>
+    <string name="handwriting_action_end_of_text">텍스트 끝으로 이동</string>
+    <string name="handwriting_action_selection_mode">선택 모드 사용 또는 사용 중지</string>
+    <string name="handwriting_action_select_all">모두 선택</string>
+    <string name="handwriting_action_cut">잘라내기</string>
+    <string name="handwriting_action_copy">복사</string>
+    <string name="handwriting_action_paste">붙여넣기</string>
+    <string name="handwriting_action_delete_all">모두 선택 후 삭제</string>
+    <string name="handwriting_action_tutorial">튜토리얼 열기</string>
+    <string name="handwriting_action_hide">키보드 숨기기</string>
+    <string name="handwriting_action_next_keyboard">다음 키보드</string>
+    <string name="handwriting_action_previous_keyboard">이전 키보드</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g>초 동안 동작 없음</string>
+    <string name="script_builder_recording_started">녹화 중입니다. 항목을 누른 다음 메뉴 항목 등 그 뒤의 각 항목을 누르고 \'작업 녹화 중\' 알림을 여세요.</string>
+    <string name="script_builder_recording_unnamed">ID나 라벨이 없는 항목을 누른 것은 녹화되지 않았습니다.</string>
+    <string name="hide_screen_turned_off_after_stop">\'화면 숨기기\'가 사용 중지되었습니다. 화면을 숨긴 직후 SandFly가 사용 중지되었습니다.</string>
+    <string name="title_pref_window_names_on_app_change">앱이 바뀔 때만 창 이름 읽기</string>
+    <string name="directory_rights_message">배포할 권리가 있는 콘텐츠만 업로드하세요. 직접 만든 콘텐츠나 공유 권한을 받은 콘텐츠가 해당됩니다. 코드와 사운드 등 업로드에 포함된 모든 항목에 적용됩니다.</string>
+    <string name="directory_rights_agree">동의 및 업로드</string>
+    <string name="directory_version_removed">SandFly에서 버전 <xliff:g id="version" example="1.2">%1$s</xliff:g>을(를) 삭제함: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">점자 입력</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">점자 키 누르기 방식</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">점자 키</string>
+    <string name="braille_input_on">점자 입력 사용</string>
+    <string name="braille_input_off">점자 입력 사용 중지</string>
+    <string name="braille_input_no_dots">점 없음</string>
+    <string name="shortcut_toggle_braille_input">점자 입력 사용 또는 사용 중지</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB 약자</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">약어</string>
+    <string name="abbreviation_add">약어 추가</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">약어</string>
+    <string name="abbreviation_text">텍스트</string>
+    <string name="abbreviation_enter_abbreviation">1~32자의 문자를 입력하세요</string>
+    <string name="abbreviation_enter_text">한 줄에 1~500자를 입력하세요</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, 확장 취소됨</string>
+    <string name="title_pref_category_spelling">맞춤법</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">맞춤법 검사기</string>
+    <string name="value_spell_checker_android">Android 맞춤법 검사기</string>
+    <string name="value_spell_checker_dictionary">다운로드한 사전</string>
+    <string name="value_spell_checker_off">사용 안함</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">맞춤법 검사기 언어</string>
+    <string name="value_spell_language_word_list">단어 목록 언어</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">사전 다운로드</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">사전 다운로드 중</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">사전 삭제</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">사전 다운로드됨</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">사전 다운로드 실패</string>
+    <string name="sandfly_keyboard_dictionary_deleted">사전 삭제됨</string>
+    <string name="directory_reviews">리뷰</string>
+    <string name="directory_reviews_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰</string>
+    <string name="directory_review">리뷰</string>
+    <string name="directory_review_of"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰</string>
+    <string name="directory_no_reviews">리뷰 없음</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited"><xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g>에 수정됨</string>
+    <string name="directory_review_removed_reason">SandFly에서 삭제함: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">이유: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">내 리뷰</string>
+    <string name="directory_review_write">리뷰 작성</string>
+    <string name="directory_review_write_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰 작성</string>
+    <string name="directory_review_edit_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰 수정</string>
+    <string name="directory_review_rating">평점</string>
+    <string name="directory_review_text">리뷰 텍스트</string>
+    <string name="directory_review_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>님의 리뷰 신고</string>
+    <string name="directory_response_report_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>님의 답글 신고</string>
+    <string name="directory_review_delete_message">리뷰와 이전 버전을 삭제하시겠습니까?</string>
+    <string name="directory_response_delete_message">답글과 이전 버전을 삭제하시겠습니까?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g>님의 답글: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">답글</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g>님의 답글</string>
+    <string name="directory_respond">답글 달기</string>
+    <string name="directory_review_revisions">리뷰 수정 내역</string>
+    <string name="directory_response_revisions">답글 수정 내역</string>
+    <string name="directory_review_edited_by_sandfly">SandFly에서 수정함</string>
+    <string name="directory_review_edit">리뷰 수정</string>
+    <string name="directory_review_delete">리뷰 삭제</string>
+    <string name="directory_response_edit">답글 수정</string>
+    <string name="directory_response_delete">답글 삭제</string>
+    <string name="directory_response_title"><xliff:g id="name" example="Alex">%1$s</xliff:g>님에게 답글</string>
+    <string name="directory_notifications">리뷰 알림</string>
+    <string name="directory_no_notifications">알림 없음</string>
+    <string name="directory_notification_unread">읽지 않음</string>
+    <string name="directory_notification_review_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>의 새 리뷰</string>
+    <string name="directory_notification_review_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰가 수정됨</string>
+    <string name="directory_notification_review_deleted">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰를 삭제했습니다</string>
+    <string name="directory_notification_review_restored">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰를 복원했습니다</string>
+    <string name="directory_notification_review_support_edited">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰를 수정했습니다</string>
+    <string name="directory_notification_review_revision_deleted">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰의 이전 버전을 삭제했습니다</string>
+    <string name="directory_notification_response_new"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰의 답글</string>
+    <string name="directory_notification_response_edited"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>에 대한 내 리뷰의 답글이 수정됨</string>
+    <string name="directory_notification_response_deleted">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰에 대한 내 답글을 삭제했습니다</string>
+    <string name="directory_notification_response_restored">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰에 대한 내 답글을 복원했습니다</string>
+    <string name="directory_notification_response_support_edited">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰에 대한 내 답글을 수정했습니다</string>
+    <string name="directory_notification_response_revision_deleted">SandFly에서 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 리뷰에 대한 내 답글의 이전 버전을 삭제했습니다</string>
+    <string name="directory_review_error_own">내 업로드는 리뷰할 수 없습니다.</string>
+    <string name="directory_review_error_owner">업로드한 사용자만 답글을 달 수 있습니다.</string>
+    <string name="directory_review_error_removed">SandFly에서 삭제했습니다. 변경할 수 없습니다.</string>
+    <string name="directory_review_error_text">최대 2000자입니다.</string>
+    <string name="directory_review_error_revisions">수정 횟수가 너무 많습니다.</string>
+    <string name="directory_review_error_not_found">찾을 수 없습니다. 삭제되었을 수 있습니다.</string>
+    <plurals name="directory_stars">
+        <item quantity="other">별 <xliff:g id="count" example="4">%1$d</xliff:g>개</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="other">평점 <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, 리뷰 <xliff:g id="count" example="12">%2$d</xliff:g>개</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="other">새 리뷰 알림 <xliff:g id="count" example="6">%1$d</xliff:g>개</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM(러시아어)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, 다운로드한 모델 필요</string>
+    <string name="title_pref_gigaam_models">GigaAM 모델(러시아어)</string>
+    <string name="title_pref_one_finger_tap_time">한 손가락 탭 최대 시간</string>
+    <string name="title_pref_volume_keys_during_calls">통화 중 볼륨 키 명령</string>
+    <string name="shortcut_toggle_keep_screen_on">화면 켜짐 유지 또는 화면 자동 꺼짐 허용</string>
+    <string name="keep_screen_on_now_on">화면 켜짐 유지</string>
+    <string name="keep_screen_on_now_off">화면 자동 꺼짐 허용</string>
+    <string name="title_pref_ai_descriptions_service">설명용 AI 서비스</string>
+    <string name="title_pref_ai_translation_service">번역용 AI 서비스</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> 설정의 모델</string>
+    <string name="gesture_trainer_finding_touch_cancelled">손가락을 떼기 전에 Android에서 터치를 취소했습니다. 손바닥으로 판단한 터치에 대해 이렇게 처리합니다.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">탭할 때 손가락을 너무 오래 대고 있습니다. <xliff:g id="setting">%1$s</xliff:g>을(를) 늘리면 더 긴 탭이 인식됩니다.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android는 접촉 면적이 크거나 고르지 않은 터치를 취소합니다. 더 작은 면적으로 터치하세요.</string>
+    <string name="item_detail_description">설명</string>
+    <string name="shortcut_toggle_explore_by_touch">터치하여 탐색 사용 또는 사용 중지</string>
+    <string name="explore_by_touch_now_on">터치하여 탐색 사용</string>
+    <string name="explore_by_touch_now_off">터치하여 탐색 사용 중지됨. 사용하려면 키로 이 명령을 실행하거나 SandFly를 사용 중지했다가 다시 사용하세요.</string>
+    <string name="live_recognition_torch">손전등</string>
+    <string name="shortcut_list_gestures">동작 목록</string>
+    <string name="shortcut_list_app_gestures">이 앱의 동작 목록</string>
+    <string name="list_gestures_profile_title">동작: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">동작 없음</string>
+    <string name="list_app_gestures_none">이 앱에 동작 없음</string>
+    <string name="directory_kind_macro">매크로</string>
+    <string name="directory_kind_gesture_profile">동작 프로필</string>
+    <string name="directory_kind_keymap">키맵</string>
+    <string name="directory_kind_app">앱의 동작 및 단축키</string>
+    <string name="directory_upload_title"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> 업로드</string>
+    <string name="directory_description">설명</string>
+    <string name="directory_uploaded_item"><xliff:g id="name" example="WhatsApp">%1$s</xliff:g> 버전 <xliff:g id="version" example="2">%2$s</xliff:g>을(를) 업로드했습니다.</string>
+    <string name="directory_error_unchanged">디렉터리에 있는 버전과 같습니다.</string>
+    <string name="directory_replaces">이 휴대전화에서 대체되는 항목: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">대체</string>
+    <string name="directory_updates_category">업데이트</string>
+    <string name="directory_version">버전 <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">버전 <xliff:g id="version" example="2">%1$s</xliff:g>, 설치됨</string>
+    <string name="directory_update_available">버전 <xliff:g id="version" example="3">%1$s</xliff:g> 사용 가능, 버전 <xliff:g id="installed" example="2">%2$s</xliff:g> 설치됨</string>
+    <string name="account_error_banned">이 SandFly 계정은 차단되었습니다.</string>
+    <string name="account_title">SandFly 계정</string>
+    <string name="account_not_signed_in">로그인하지 않음</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly 계정에 로그인</string>
+    <string name="account_sign_in_message">로그인할 때마다 이 주소로 코드가 전송됩니다. 이 주소는 다른 사용자에게 표시되지 않습니다.</string>
+    <string name="account_email">이메일 주소</string>
+    <string name="account_code">코드</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g>(으)로 전송된 코드를 입력하세요.</string>
+    <string name="account_name">업로드에 표시되는 이름</string>
+    <string name="account_name_message">2~40자입니다.</string>
+    <string name="account_sign_out">로그아웃</string>
+    <string name="account_failed">실패: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">요청이 너무 많습니다. 나중에 다시 시도하세요.</string>
+    <string name="account_error_email">올바른 이메일 주소가 아닙니다.</string>
+    <string name="account_error_code">코드가 잘못되었거나 만료되었습니다.</string>
+    <string name="account_error_name">이름은 2~40자여야 합니다.</string>
+    <string name="account_error_unavailable">지금은 로그인 이메일을 보낼 수 없습니다. 나중에 다시 시도하세요.</string>
+    <string name="account_error_token">로그아웃되었습니다. 다시 로그인하세요.</string>
+    <string name="sandfly_directory">SandFly 디렉터리</string>
+    <string name="script_from_directory">SandFly 디렉터리에서 가져옴</string>
+    <string name="directory_upload">SandFly 디렉터리에 업로드</string>
+    <string name="directory_uploading">업로드 중</string>
+    <string name="directory_uploaded"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>을(를) 업로드했습니다.</string>
+    <string name="directory_uploaded_script">설치된 사본은 SandFly에서 서명한 후에만 이 버전으로 자동 업데이트됩니다.</string>
+    <string name="directory_theme_needs_version">SandFly 디렉터리에 업로드하려면 버전이 필요합니다.</string>
+    <string name="sound_theme_version">버전</string>
+    <string name="sound_theme_set_version">버전 설정</string>
+    <string name="sound_theme_version_value">버전 <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">이 계정은 SandFly 디렉터리에 업로드할 수 없습니다.</string>
+    <string name="directory_error_taken">다른 계정에서 이 ID의 스크립트나 이 이름의 테마를 업로드했습니다.</string>
+    <string name="directory_error_removed">SandFly에서 이 항목을 디렉터리에서 삭제했습니다.</string>
+    <string name="directory_error_version">버전은 <xliff:g id="version" example="1.2">%1$s</xliff:g>보다 높아야 합니다.</string>
+    <string name="directory_error_duplicate">디렉터리의 <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>과(와) 같습니다.</string>
+    <string name="directory_error_large">파일이 너무 큽니다.</string>
+    <string name="directory_error_invalid">업로드할 수 없음: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">검색</string>
+    <string name="directory_empty">아직 업로드된 항목 없음</string>
+    <string name="directory_none_found">찾은 항목 없음</string>
+    <string name="directory_more">더보기</string>
+    <string name="directory_uploads_category">업로드</string>
+    <string name="directory_your_uploads">내 업로드</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">업로드한 사용자: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">설치</string>
+    <string name="directory_report">신고</string>
+    <string name="directory_report_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> 신고</string>
+    <string name="directory_report_message">SandFly 개발자에게 전송됩니다.</string>
+    <string name="directory_report_reason">이유</string>
+    <string name="directory_reported">신고 전송됨</string>
+    <string name="directory_no_uploads">업로드 없음</string>
+    <string name="directory_kind_script">스크립트</string>
+    <string name="directory_kind_theme">사운드 테마</string>
+    <string name="directory_removed_by_sandfly">SandFly에서 삭제함</string>
+    <plurals name="directory_downloads">
+        <item quantity="other">다운로드 <xliff:g id="count" example="2">%1$d</xliff:g>회</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>을(를) 삭제하시겠습니까?</string>
+    <string name="directory_delete_message">SandFly 디렉터리에서 삭제됩니다. 설치된 사본은 유지됩니다.</string>
+    <string name="directory_delete">삭제</string>
+    <string name="sound_themes_updates_category">업데이트</string>
+    <string name="sound_themes_auto_update">사운드 테마 자동 업데이트</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="other">사운드 테마 <xliff:g id="count" example="2">%1$d</xliff:g>개 업데이트됨: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">모든 사운드 테마가 최신 상태입니다</string>
+    <string name="title_pref_resume_volume_key">재개용 볼륨 키 누르기</string>
+    <string name="value_resume_volume_key_none">없음</string>
+    <string name="message_resume_keyguard_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하거나 <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> 누르거나 휴대전화를 잠갔다가 깨워 잠금 화면을 표시하세요.</string>
+    <string name="message_resume_screen_on_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하거나 <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> 누르거나 화면을 껐다가 다시 켜세요.</string>
+    <string name="message_resume_manual_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하거나 <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> 누르세요.</string>
+    <string name="message_resume_keyguard_no_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하거나 휴대전화를 잠갔다가 깨워 잠금 화면을 표시하세요.</string>
+    <string name="message_resume_screen_on_no_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하거나 화면을 껐다가 다시 켜세요.</string>
+    <string name="message_resume_manual_no_key">다시 시작하려면 \'SandFly 일시중지됨\' 알림을 탭하세요.</string>
+    <string name="resume_press_volume_down_triple">볼륨 낮추기 버튼을 빠르게 세 번</string>
+    <string name="resume_press_volume_down_double">볼륨 낮추기 버튼을 빠르게 두 번</string>
+    <string name="resume_press_volume_down_long">볼륨 낮추기 버튼을 길게</string>
+    <string name="resume_press_volume_up_triple">볼륨 높이기 버튼을 빠르게 세 번</string>
+    <string name="resume_press_volume_up_double">볼륨 높이기 버튼을 빠르게 두 번</string>
+    <string name="resume_press_volume_up_long">볼륨 높이기 버튼을 길게</string>
+    <string name="picture_description_take">사진 촬영</string>
+    <string name="title_pref_picture_framing_guidance">구도 안내</string>
+    <string name="title_pref_picture_framing_torch">어두우면 손전등 켜기</string>
+    <string name="picture_framing_point">카메라를 텍스트에 맞추세요</string>
+    <string name="picture_framing_move_left">왼쪽으로 이동</string>
+    <string name="picture_framing_move_right">오른쪽으로 이동</string>
+    <string name="picture_framing_move_up">위로 이동</string>
+    <string name="picture_framing_move_down">아래로 이동</string>
+    <string name="picture_framing_move_closer">가까이 이동</string>
+    <string name="picture_framing_move_farther">멀리 이동</string>
+    <string name="picture_framing_hold_still">움직이지 마세요</string>
+    <string name="picture_framing_no_text">텍스트를 찾을 수 없음</string>
+    <string name="title_pref_caller_voice">발신자 음성</string>
+    <string name="title_pref_caller_stream">발신자 볼륨</string>
+    <string name="caller_stream_speech">음성 볼륨과 같음</string>
+    <string name="title_pref_command_feedback_queue">명령 피드백 대기열에 추가</string>
+    <string name="title_place_markers">위치 마커</string>
+    <string name="summary_selector_place_markers">화면의 다음 또는 이전 마커로 이동</string>
+    <string name="shortcut_go_to_place_marker">마커 <xliff:g id="number" example="3">%1$d</xliff:g>(으)로 이동</string>
+    <string name="shortcut_set_place_marker_number">마커 <xliff:g id="number" example="3">%1$d</xliff:g> 설정</string>
+    <string name="shortcut_next_place_marker">다음 마커</string>
+    <string name="shortcut_previous_place_marker">이전 마커</string>
+    <string name="shortcut_set_place_marker">마커 설정</string>
+    <string name="shortcut_delete_place_marker">마커 삭제</string>
+    <string name="shortcut_delete_screen_place_markers">이 화면의 모든 마커 삭제</string>
+    <string name="place_marker_set">마커 <xliff:g id="number" example="3">%1$d</xliff:g> 설정됨</string>
+    <string name="place_marker_number">마커 <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">마커 <xliff:g id="old_number" example="2">%1$d</xliff:g>이(가) 이제 마커 <xliff:g id="new_number" example="5">%2$d</xliff:g>입니다</string>
+    <string name="place_marker_moved_here_from">마커 <xliff:g id="number" example="3">%1$d</xliff:g>을(를) <xliff:g id="item" example="Inbox">%2$s</xliff:g>에서 여기로 옮김</string>
+    <string name="place_marker_moved_here">마커 <xliff:g id="number" example="3">%1$d</xliff:g>을(를) 여기로 옮김</string>
+    <string name="place_marker_not_found">마커 <xliff:g id="number" example="3">%1$d</xliff:g>을(를) 찾을 수 없음</string>
+    <string name="place_marker_none_numbered">이 화면에 마커 <xliff:g id="number" example="3">%1$d</xliff:g> 없음</string>
+    <string name="place_markers_none">이 화면에 마커 없음</string>
+    <string name="place_markers_not_found">이 화면에서 찾은 마커 없음</string>
+    <string name="place_marker_screen_unknown">알 수 없는 화면</string>
+    <string name="place_marker_deleted">마커 <xliff:g id="number" example="3">%1$d</xliff:g> 삭제됨</string>
+    <string name="place_marker_none_here">여기에 마커 없음</string>
+    <string name="place_markers_locked">마커를 사용하려면 기기를 잠금 해제하세요</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="other">마커 <xliff:g id="count" example="3">%1$d</xliff:g>개 삭제됨</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">위치 마커 관리</string>
+    <string name="place_markers_this_screen">이 화면</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, 마커 <xliff:g id="count" example="3">%2$d</xliff:g>개</item>
+    </plurals>
+    <string name="place_markers_page">페이지</string>
+    <string name="place_marker_no_text">텍스트 없음</string>
+    <string name="place_markers_delete_all">모든 마커 삭제</string>
+    <string name="place_markers_delete_all_title">모든 화면의 마커를 삭제하시겠습니까?</string>
+    <string name="place_markers_delete">삭제</string>
+    <string name="place_markers_empty">마커 없음</string>
+    <string name="shortcut_return_from_marker">마커에서 돌아가기</string>
+    <string name="place_marker_no_return_position">이 화면에 돌아갈 위치 없음</string>
+    <string name="place_marker_return_position_not_found">돌아갈 위치를 찾을 수 없음</string>
 </resources>

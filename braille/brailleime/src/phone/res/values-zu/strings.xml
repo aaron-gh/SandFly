@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Buyekeza ukuma kwamachashazi ngenkathi uthayipha</string>
     <string name="title_pref_return_to_previous_keyboard">Buyela kukhibhodi yangaphambilini</string>
     <string name="title_pref_keep_open_after_sending">Gcina ikhibhodi ivulekile ngemva kokuthumela</string>
+    <string name="title_pref_one_dot_at_a_time">Yakha amaseli ichashazi elilodwa ngesikhathi</string>
+    <string name="one_handed_gestures_title">Ukunyakaza kwesandla esisodwa</string>
+    <string name="title_pref_orientation_lock_screen_away">Ukukhiya ukuma kwimodi yesikrini esibheke ngaphandle</string>
+    <string name="title_pref_orientation_lock_tabletop">Ukukhiya ukuma kwimodi yetafula</string>
+    <string name="orientation_lock_unlocked">Akukhiyiwe</string>
+    <string name="orientation_lock_rotation">Ukuzungeza kwesikrini %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Memezela iziphakamiso zokugcwalisa ngokuzenzakalela</string>
+    <string name="no_field_suggestions_announcement">Azikho iziphakamiso zokugcwalisa ngokuzenzakalela</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">Isiphakamiso sokugcwalisa ngokuzenzakalela esingu-%d</item>
+        <item quantity="other">Iziphakamiso zokugcwalisa ngokuzenzakalela ezingu-%d</item>
+    </plurals>
 </resources>

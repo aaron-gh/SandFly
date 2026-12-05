@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">입력하는 동안 점 위치 업데이트</string>
     <string name="title_pref_return_to_previous_keyboard">이전 키보드로 돌아가기</string>
     <string name="title_pref_keep_open_after_sending">보낸 후 키보드 열어 두기</string>
+    <string name="title_pref_one_dot_at_a_time">점을 하나씩 입력하여 셀 만들기</string>
+    <string name="one_handed_gestures_title">한 손 동작</string>
+    <string name="title_pref_orientation_lock_screen_away">화면 반대 방향 모드의 방향 잠금</string>
+    <string name="title_pref_orientation_lock_tabletop">탁상 모드의 방향 잠금</string>
+    <string name="orientation_lock_unlocked">잠금 해제됨</string>
+    <string name="orientation_lock_rotation">화면 회전 %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">자동 완성 추천 알림</string>
+    <string name="no_field_suggestions_announcement">자동 완성 추천 없음</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">자동 완성 추천 %d개</item>
+    </plurals>
 </resources>

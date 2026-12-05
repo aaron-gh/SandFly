@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ഇന്തോനേഷ്യൻ</string>
     <string name="code_user_facing_name_afrikaans">ആഫ്രിക്കാൻസ്</string>
     <string name="bk_gesture_dictate">പറഞ്ഞ് എഴുതിക്കുക</string>
+    <string name="slate_and_stylus">സ്ലേറ്റ്, സ്റ്റൈലസ് മോഡ്</string>
+    <string name="slate_and_stylus_detail">ഉപകരണം നിങ്ങൾക്ക് അഭിമുഖമായി നിവർത്തി പിടിക്കുക, ഡോട്ടുകൾ 4 5 6 ഇടതും 1 2 3 വലതും (സ്ലേറ്റ്, സ്റ്റൈലസ് മോഡ്)</string>
+    <string name="reverse_slate_and_stylus">റിവേഴ്‌സ് സ്ലേറ്റ്, സ്റ്റൈലസ് മോഡ്</string>
+    <string name="reverse_slate_and_stylus_detail">ഉപകരണം നിങ്ങൾക്ക് അഭിമുഖമായി നിവർത്തി പിടിക്കുക, ഡോട്ടുകൾ 1 2 3 ഇടതും 4 5 6 വലതും (റിവേഴ്‌സ് സ്ലേറ്റ്, സ്റ്റൈലസ് മോഡ്)</string>
+    <string name="braille_cell_no_dots">ഡോട്ടുകളില്ല</string>
+    <string name="bk_gesture_previous_field_suggestion">മുമ്പത്തെ സ്വയമേവ പൂർത്തിയാക്കൽ നിർദ്ദേശം</string>
+    <string name="bk_gesture_next_field_suggestion">അടുത്ത സ്വയമേവ പൂർത്തിയാക്കൽ നിർദ്ദേശം</string>
+    <string name="bk_gesture_choose_field_suggestion">സ്വയമേവ പൂർത്തിയാക്കൽ നിർദ്ദേശം തിരഞ്ഞെടുക്കുക</string>
 </resources>

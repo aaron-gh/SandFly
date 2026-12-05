@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Umbhalo ushintshile. Awushintshelwanga.</string>
   <string name="translation_field_too_long">Umbhalo mude kakhulu ukuthi uhunyushwe. Khetha kufike ezinhlamvwini ezingu-<xliff:g id="count" example="5,000">%1$s</xliff:g>.</string>
   <string name="title_pref_dictation_languages">Izilimi zokubhalisa ngezwi</string>
+    <string name="title_list_reading">Funda izinto ezintsha ezinhlwini</string>
+    <string name="list_reading_action_on">Funda izinto ezintsha kulolu hlu</string>
+    <string name="list_reading_action_off">Yeka ukufunda izinto ezintsha kulolu hlu</string>
+    <string name="list_reading_turned_on">Kufundwa izinto ezintsha kulolu hlu</string>
+    <string name="list_reading_turned_off">Kuyekiwe ukufunda izinto ezintsha kulolu hlu</string>
+    <string name="list_reading_empty">Azikho izinhlu</string>
+    <string name="list_reading_remove">Susa</string>
+    <string name="list_reading_remove_all">Susa zonke izinhlu</string>
+    <string name="list_reading_removed">Uhlu lususiwe</string>
+    <string name="label_dialog_text_position">Faka umbhalo ozosetshenziswa njengelebula yale nto\nAlikho igama langaphakathi le-view. Indawo: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Izilungiselelo zokufinyeleleka ze-Android</string>
+    <string name="title_pref_handwriting_gestures">Ukunyakaza kwekhibhodi yokubhala ngesandla</string>
+    <string name="handwriting_action_none">Asikho isenzo</string>
+    <string name="handwriting_action_space">Thayipha isikhala</string>
+    <string name="handwriting_action_delete">Sula uhlamvu olungaphambi kwekhesa</string>
+    <string name="handwriting_action_new_line">Umugqa omusha noma isenzo senkambu</string>
+    <string name="handwriting_action_next_reading">Okulandelayo okubonwe kokubhalwe kokugcina</string>
+    <string name="handwriting_action_read_before_cursor">Funda umbhalo ongaphambi kwekhesa</string>
+    <string name="handwriting_action_read_all">Funda wonke umbhalo</string>
+    <string name="handwriting_action_next_character">Iya ohlamvini olulandelayo</string>
+    <string name="handwriting_action_previous_character">Iya ohlamvini olwedlule</string>
+    <string name="handwriting_action_next_word">Iya egameni elilandelayo</string>
+    <string name="handwriting_action_previous_word">Iya egameni elidlule</string>
+    <string name="handwriting_action_next_sentence">Iya emushweni olandelayo</string>
+    <string name="handwriting_action_previous_sentence">Iya emushweni odlule</string>
+    <string name="handwriting_action_next_paragraph">Iya endimeni elandelayo</string>
+    <string name="handwriting_action_previous_paragraph">Iya endimeni edlule</string>
+    <string name="handwriting_action_start_of_text">Iya ekuqaleni kombhalo</string>
+    <string name="handwriting_action_end_of_text">Iya ekugcineni kombhalo</string>
+    <string name="handwriting_action_selection_mode">Vula noma vala imodi yokukhetha</string>
+    <string name="handwriting_action_select_all">Khetha konke</string>
+    <string name="handwriting_action_cut">Sika</string>
+    <string name="handwriting_action_copy">Kopisha</string>
+    <string name="handwriting_action_paste">Namathisela</string>
+    <string name="handwriting_action_delete_all">Khetha konke bese usula</string>
+    <string name="handwriting_action_tutorial">Vula isifundo</string>
+    <string name="handwriting_action_hide">Fihla ikhibhodi</string>
+    <string name="handwriting_action_next_keyboard">Ikhibhodi elandelayo</string>
+    <string name="handwriting_action_previous_keyboard">Ikhibhodi edlule</string>
+    <string name="command_perform_gesture_timeout">Akukho ukunyakaza kumasekhondi angu-<xliff:g id="seconds" example="10">%1$d</xliff:g></string>
+    <string name="script_builder_recording_started">Kuyarekhodwa. Cindezela into, bese kuba yinto ngayinye elandela yona, njengezinto zemenyu, bese uvula isaziso esithi Kurekhodwa isenzo.</string>
+    <string name="script_builder_recording_unnamed">Ukucindezela izinto ezingenayo i-ID noma ilebula akuzange kurekhodwe.</string>
+    <string name="hide_screen_turned_off_after_stop">Fihla isikrini kuvaliwe. I-SandFly ivalwe ngokushesha ngemva kokuba isikrini sifihliwe.</string>
+    <string name="title_pref_window_names_on_app_change">Amagama amawindi kuphela uma i-app ishintsha</string>
+    <string name="directory_rights_message">Layisha kuphela okuqukethwe onelungelo lokukusabalalisa: okuqukethwe okwenzile, noma onemvume yokukwabelana. Lokhu kusebenza kukho konke okulayishwayo, njengekhodi nemisindo.</string>
+    <string name="directory_rights_agree">Vuma bese ulayisha</string>
+    <string name="directory_version_removed">Inguqulo <xliff:g id="version" example="1.2">%1$s</xliff:g> isuswe yi-SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Okokufaka kwe-Braille</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Ukucindezela okhiye be-Braille</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Okhiye be-Braille</string>
+    <string name="braille_input_on">Okokufaka kwe-Braille kuvuliwe</string>
+    <string name="braille_input_off">Okokufaka kwe-Braille kuvaliwe</string>
+    <string name="braille_input_no_dots">Awekho amachashazi</string>
+    <string name="shortcut_toggle_braille_input">Vula noma vala okokufaka kwe-Braille</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">Okufushanisiwe kwe-UEB</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Izifinyezo</string>
+    <string name="abbreviation_add">Engeza isifinyezo</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Isifinyezo</string>
+    <string name="abbreviation_text">Umbhalo</string>
+    <string name="abbreviation_enter_abbreviation">Faka izinhlamvu ezingu-1 kuya kwezingu-32</string>
+    <string name="abbreviation_enter_text">Faka izinhlamvu ezingu-1 kuya kwezingu-500 emugqeni owodwa</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, ukwandiswa kuhlehlisiwe</string>
+    <string name="title_pref_category_spelling">Ukupela</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Isihloli sokupela</string>
+    <string name="value_spell_checker_android">Isihloli sokupela se-Android</string>
+    <string name="value_spell_checker_dictionary">Isichazamazwi esidawunilodiwe</string>
+    <string name="value_spell_checker_off">Kuvaliwe</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Ulimi lwesihloli sokupela</string>
+    <string name="value_spell_language_word_list">Ulimi lohlu lwamagama</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Dawuniloda isichazamazwi</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Kudawunilodwa isichazamazwi</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Susa isichazamazwi</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Isichazamazwi sidawunilodiwe</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Ukudawuniloda isichazamazwi kwehlulekile</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Isichazamazwi sisusiwe</string>
+    <string name="directory_reviews">Imibono</string>
+    <string name="directory_reviews_of">Imibono nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Umbono</string>
+    <string name="directory_review_of">Umbono nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Ayikho imibono</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">kuhlelwe ngo-<xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">Kususwe yi-SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Isizathu: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Umbono wakho</string>
+    <string name="directory_review_write">Bhala umbono</string>
+    <string name="directory_review_write_title">Umbono nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Hlela umbono nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Isilinganiso</string>
+    <string name="directory_review_text">Umbhalo wombono</string>
+    <string name="directory_review_report_title">Bika umbono ka-<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Bika impendulo ka-<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Susa umbono wakho nezinguqulo zawo zangaphambili?</string>
+    <string name="directory_response_delete_message">Susa impendulo yakho nezinguqulo zayo zangaphambili?</string>
+    <string name="directory_response_from">Impendulo evela ku-<xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Impendulo</string>
+    <string name="directory_response_by">Impendulo evela ku-<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Phendula</string>
+    <string name="directory_review_revisions">Izinguqulo zombono</string>
+    <string name="directory_response_revisions">Izinguqulo zempendulo</string>
+    <string name="directory_review_edited_by_sandfly">kuhlelwe yi-SandFly</string>
+    <string name="directory_review_edit">Hlela umbono</string>
+    <string name="directory_review_delete">Susa umbono</string>
+    <string name="directory_response_edit">Hlela impendulo</string>
+    <string name="directory_response_delete">Susa impendulo</string>
+    <string name="directory_response_title">Impendulo eya ku-<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Izaziso zemibono</string>
+    <string name="directory_no_notifications">Azikho izaziso</string>
+    <string name="directory_notification_unread">Akufundiwe</string>
+    <string name="directory_notification_review_new">Umbono omusha nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Umbono nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> uhleliwe</string>
+    <string name="directory_notification_review_deleted">I-SandFly isuse umbono wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">I-SandFly ibuyisele umbono wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">I-SandFly ihlele umbono wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">I-SandFly isuse inguqulo yangaphambili yombono wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Impendulo embonweni wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Impendulo embonweni wakho nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ihleliwe</string>
+    <string name="directory_notification_response_deleted">I-SandFly isuse impendulo yakho embonweni nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">I-SandFly ibuyisele impendulo yakho embonweni nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">I-SandFly ihlele impendulo yakho embonweni nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">I-SandFly isuse inguqulo yangaphambili yempendulo yakho embonweni nge-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Okulayishwe nguwe akukwazi ukunikwa umbono.</string>
+    <string name="directory_review_error_owner">Olayishile kuphela ongaphendula.</string>
+    <string name="directory_review_error_removed">I-SandFly isuse lokhu. Akukwazi ukushintshwa.</string>
+    <string name="directory_review_error_text">Izinhlamvu ezingeqile ku-2000.</string>
+    <string name="directory_review_error_revisions">Kuhlelwe izikhathi eziningi kakhulu.</string>
+    <string name="directory_review_error_not_found">Akutholakalanga. Kungenzeka ukuthi kususiwe.</string>
+    <plurals name="directory_stars">
+        <item quantity="one">Inkanyezi engu-<xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Izinkanyezi ezingu-<xliff:g id="count" example="4">%1$d</xliff:g></item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Isilinganiso esingu-<xliff:g id="rating" example="4.5">%1$s</xliff:g> kokungu-5, umbono ongu-<xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other">Isilinganiso esingu-<xliff:g id="rating" example="4.5">%1$s</xliff:g> kokungu-5, imibono engu-<xliff:g id="count" example="12">%2$d</xliff:g></item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">Isaziso esisha sombono esingu-<xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Izaziso ezintsha zemibono ezingu-<xliff:g id="count" example="6">%1$d</xliff:g></item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (isiRashiya)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, idinga imodeli edawunilodiwe</string>
+    <string name="title_pref_gigaam_models">Amamodeli e-GigaAM (isiRashiya)</string>
+    <string name="title_pref_one_finger_tap_time">Ukuthepha okude kakhulu kweminwe eyodwa</string>
+    <string name="title_pref_volume_keys_during_calls">Imiyalo yokhiye bevolumu ngesikhathi samakholi</string>
+    <string name="shortcut_toggle_keep_screen_on">Gcina isikrini sivuliwe noma vumela ukuphela kwesikhathi sesikrini</string>
+    <string name="keep_screen_on_now_on">Isikrini sigcinwe sivuliwe</string>
+    <string name="keep_screen_on_now_off">Ukuphela kwesikhathi sesikrini kuvunyelwe</string>
+    <string name="title_pref_ai_descriptions_service">Isevisi ye-AI yezincazelo</string>
+    <string name="title_pref_ai_translation_service">Isevisi ye-AI yokuhumusha</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Imodeli kuzilungiselelo ze-<xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">I-Android ikhansele ukuthinta ngaphambi kokuba kuphakanyiswe, njengoba yenza ekuthinteni ekuthatha njengentende.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Umunwe uhlala phansi isikhathi eside kakhulu ekuthepheni. I-<xliff:g id="setting">%1$s</xliff:g> ende ivumela ukuthepha okude.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">I-Android ikhansela ukuthinta okunendawo yokuthinta enkulu noma engalingani. Thinta ngendawo encane yokuthinta.</string>
+    <string name="item_detail_description">Incazelo</string>
+    <string name="shortcut_toggle_explore_by_touch">Vula noma vala ukuhlola ngokuthinta</string>
+    <string name="explore_by_touch_now_on">Ukuhlola ngokuthinta kuvuliwe</string>
+    <string name="explore_by_touch_now_off">Ukuhlola ngokuthinta kuvaliwe. Ukuze ukuvule, qalisa lo myalo ngokhiye, noma uvale i-SandFly bese uyivula.</string>
+    <string name="live_recognition_torch">Ithoshi</string>
+    <string name="shortcut_list_gestures">Faka ukunyakaza ohlwini</string>
+    <string name="shortcut_list_app_gestures">Faka ukunyakaza kwale app ohlwini</string>
+    <string name="list_gestures_profile_title">Ukunyakaza: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Akukho ukunyakaza</string>
+    <string name="list_app_gestures_none">Akukho ukunyakaza kule app</string>
+    <string name="directory_kind_macro">Imakhro</string>
+    <string name="directory_kind_gesture_profile">Iphrofayili yokunyakaza</string>
+    <string name="directory_kind_keymap">Imephu yokhiye</string>
+    <string name="directory_kind_app">Ukunyakaza nezinqamuleli zekhibhodi ku-app</string>
+    <string name="directory_upload_title">Layisha i-<xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Incazelo</string>
+    <string name="directory_uploaded_item">Kulayishwe i-<xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, inguqulo <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Kuyafana nenguqulo esenkombeni.</string>
+    <string name="directory_replaces">Kushintsha kule foni: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Shintsha</string>
+    <string name="directory_updates_category">Izibuyekezo</string>
+    <string name="directory_version">Inguqulo <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Inguqulo <xliff:g id="version" example="2">%1$s</xliff:g>, ifakiwe</string>
+    <string name="directory_update_available">Inguqulo <xliff:g id="version" example="3">%1$s</xliff:g> iyatholakala, inguqulo <xliff:g id="installed" example="2">%2$s</xliff:g> ifakiwe</string>
+    <string name="account_error_banned">Le akhawunti ye-SandFly ivinjiwe.</string>
+    <string name="account_title">I-akhawunti ye-SandFly</string>
+    <string name="account_not_signed_in">Awungenile</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Ngena ku-akhawunti ye-SandFly</string>
+    <string name="account_sign_in_message">Ikhodi ithunyelwa kuleli kheli njalo uma ungena. Ikheli alibonakali kwabanye.</string>
+    <string name="account_email">Ikheli le-imeyili</string>
+    <string name="account_code">Ikhodi</string>
+    <string name="account_code_message">Faka ikhodi ethunyelwe ku-<xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Igama elibonakala kokulayishiwe</string>
+    <string name="account_name_message">Izinhlamvu ezingu-2 kuya kwezingu-40.</string>
+    <string name="account_sign_out">Phuma</string>
+    <string name="account_failed">Kwehlulekile: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Izicelo eziningi kakhulu. Zama futhi emuva kwesikhathi.</string>
+    <string name="account_error_email">Akulona ikheli le-imeyili elivumelekile.</string>
+    <string name="account_error_code">Ikhodi engalungile noma ephelelwe isikhathi.</string>
+    <string name="account_error_name">Igama kufanele libe nezinhlamvu ezingu-2 kuya kwezingu-40.</string>
+    <string name="account_error_unavailable">Ama-imeyili okungena awakwazi ukuthunyelwa manje. Zama futhi emuva kwesikhathi.</string>
+    <string name="account_error_token">Uphumile. Ngena futhi.</string>
+    <string name="sandfly_directory">Inkomba ye-SandFly</string>
+    <string name="script_from_directory">Kusuka kunkomba ye-SandFly.</string>
+    <string name="directory_upload">Layisha kunkomba ye-SandFly</string>
+    <string name="directory_uploading">Kuyalayishwa</string>
+    <string name="directory_uploaded">Kulayishwe i-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Amakhophi afakiwe abuyekezeka kule nguqulo ngokuzenzakalela kuphela ngemva kokuba i-SandFly iyisayinile.</string>
+    <string name="directory_theme_needs_version">Okulayishwa kunkomba ye-SandFly kudinga inguqulo.</string>
+    <string name="sound_theme_version">Inguqulo</string>
+    <string name="sound_theme_set_version">Setha inguqulo</string>
+    <string name="sound_theme_version_value">Inguqulo <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">Le akhawunti ayikwazi ukulayisha kunkomba ye-SandFly.</string>
+    <string name="directory_error_taken">Enye i-akhawunti ilayishe iskripthi esine-ID le noma itimu enegama leli.</string>
+    <string name="directory_error_removed">I-SandFly isuse le nto enkombeni.</string>
+    <string name="directory_error_version">Inguqulo kufanele ibe ngaphezu kuka-<xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Kuyafana ne-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> esenkombeni.</string>
+    <string name="directory_error_large">Ifayela likhulu kakhulu.</string>
+    <string name="directory_error_invalid">Akukwazi ukulayishwa: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Sesha</string>
+    <string name="directory_empty">Akukho okulayishiwe okwamanje</string>
+    <string name="directory_none_found">Akukho okutholakele</string>
+    <string name="directory_more">Bonisa okwengeziwe</string>
+    <string name="directory_uploads_category">Okulayishiwe</string>
+    <string name="directory_your_uploads">Okulayishwe nguwe</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Kulayishwe ngu-<xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Faka</string>
+    <string name="directory_report">Bika</string>
+    <string name="directory_report_title">Bika i-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Kuthunyelwa kunjiniyela we-SandFly.</string>
+    <string name="directory_report_reason">Isizathu</string>
+    <string name="directory_reported">Umbiko uthunyelwe</string>
+    <string name="directory_no_uploads">Akukho okulayishiwe</string>
+    <string name="directory_kind_script">Iskripthi</string>
+    <string name="directory_kind_theme">Itimu yomsindo</string>
+    <string name="directory_removed_by_sandfly">Kususwe yi-SandFly</string>
+    <plurals name="directory_downloads">
+        <item quantity="one">Ukudawuniloda okungu-<xliff:g id="count" example="1">%1$d</xliff:g></item>
+        <item quantity="other">Ukudawuniloda okungu-<xliff:g id="count" example="2">%1$d</xliff:g></item>
+    </plurals>
+    <string name="directory_delete_title">Susa i-<xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">Kuyasuswa enkombeni ye-SandFly. Amakhophi afakiwe ayahlala.</string>
+    <string name="directory_delete">Susa</string>
+    <string name="sound_themes_updates_category">Izibuyekezo</string>
+    <string name="sound_themes_auto_update">Buyekeza amatimu omsindo ngokuzenzakalela</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one">Kubuyekezwe itimu yomsindo engu-<xliff:g id="count" example="1">%1$d</xliff:g>: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other">Kubuyekezwe amatimu omsindo angu-<xliff:g id="count" example="2">%1$d</xliff:g>: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Wonke amatimu omsindo abuyekeziwe</string>
+    <string name="title_pref_resume_volume_key">Ukucindezela ukhiye wevolumu ukuze uqhubeke</string>
+    <string name="value_resume_volume_key_none">Lutho</string>
+    <string name="message_resume_keyguard_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe, cindezela <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, noma ukhiye ifoni bese uyivusa ukuze kuvele isikrini sokukhiya.</string>
+    <string name="message_resume_screen_on_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe, cindezela <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, noma uvale bese uvula isikrini futhi.</string>
+    <string name="message_resume_manual_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe noma cindezela <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe, noma ukhiye ifoni bese uyivusa ukuze kuvele isikrini sokukhiya.</string>
+    <string name="message_resume_screen_on_no_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe, noma uvale bese uvula isikrini futhi.</string>
+    <string name="message_resume_manual_no_key">Ukuze uqhubeke, thepha isaziso esithi SandFly imisiwe.</string>
+    <string name="resume_press_volume_down_triple">ivolumu iphansi izikhathi ezi-3 ngokushesha</string>
+    <string name="resume_press_volume_down_double">ivolumu iphansi izikhathi ezi-2 ngokushesha</string>
+    <string name="resume_press_volume_down_long">bese ubamba ivolumu iphansi</string>
+    <string name="resume_press_volume_up_triple">ivolumu iphezulu izikhathi ezi-3 ngokushesha</string>
+    <string name="resume_press_volume_up_double">ivolumu iphezulu izikhathi ezi-2 ngokushesha</string>
+    <string name="resume_press_volume_up_long">bese ubamba ivolumu iphezulu</string>
+    <string name="picture_description_take">Thatha isithombe</string>
+    <string name="title_pref_picture_framing_guidance">Umhlahlandlela wokuhlela isithombe</string>
+    <string name="title_pref_picture_framing_torch">Vula ithoshi uma kumnyama</string>
+    <string name="picture_framing_point">Khomba ikhamera embhalweni</string>
+    <string name="picture_framing_move_left">Hambisa kwesobunxele</string>
+    <string name="picture_framing_move_right">Hambisa kwesokudla</string>
+    <string name="picture_framing_move_up">Hambisa phezulu</string>
+    <string name="picture_framing_move_down">Hambisa phansi</string>
+    <string name="picture_framing_move_closer">Sondeza</string>
+    <string name="picture_framing_move_farther">Qhelisa</string>
+    <string name="picture_framing_hold_still">Bamba ungazanyazanyi</string>
+    <string name="picture_framing_no_text">Awukho umbhalo otholakele</string>
+    <string name="title_pref_caller_voice">Izwi lofonayo</string>
+    <string name="title_pref_caller_stream">Ivolumu yofonayo</string>
+    <string name="caller_stream_speech">Iyafana nevolumu yenkulumo</string>
+    <string name="title_pref_command_feedback_queue">Faka impendulo yomyalo emugqeni</string>
+    <string name="title_place_markers">Omaka bendawo</string>
+    <string name="summary_selector_place_markers">Iya kumaka olandelayo noma owedlule esikrinini</string>
+    <string name="shortcut_go_to_place_marker">Iya kumaka <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Setha umaka <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Umaka olandelayo</string>
+    <string name="shortcut_previous_place_marker">Umaka owedlule</string>
+    <string name="shortcut_set_place_marker">Setha umaka</string>
+    <string name="shortcut_delete_place_marker">Susa umaka</string>
+    <string name="shortcut_delete_screen_place_markers">Susa bonke omaka kulesi sikrini</string>
+    <string name="place_marker_set">Umaka <xliff:g id="number" example="3">%1$d</xliff:g> usethiwe</string>
+    <string name="place_marker_number">Umaka <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Umaka <xliff:g id="old_number" example="2">%1$d</xliff:g> manje ungumaka <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Umaka <xliff:g id="number" example="3">%1$d</xliff:g> uhanjiswe lapha usuka ku-<xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Umaka <xliff:g id="number" example="3">%1$d</xliff:g> uhanjiswe lapha</string>
+    <string name="place_marker_not_found">Umaka <xliff:g id="number" example="3">%1$d</xliff:g> awutholakalanga</string>
+    <string name="place_marker_none_numbered">Awukho umaka <xliff:g id="number" example="3">%1$d</xliff:g> kulesi sikrini</string>
+    <string name="place_markers_none">Abekho omaka kulesi sikrini</string>
+    <string name="place_markers_not_found">Abekho omaka abatholakele kulesi sikrini</string>
+    <string name="place_marker_screen_unknown">Isikrini asaziwa</string>
+    <string name="place_marker_deleted">Umaka <xliff:g id="number" example="3">%1$d</xliff:g> usuliwe</string>
+    <string name="place_marker_none_here">Awukho umaka lapha</string>
+    <string name="place_markers_locked">Vula idivayisi ukuze usebenzise omaka</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one">Umaka ongu-<xliff:g id="count" example="1">%1$d</xliff:g> usuliwe</item>
+        <item quantity="other">Omaka abangu-<xliff:g id="count" example="3">%1$d</xliff:g> basuliwe</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Phatha omaka bendawo</string>
+    <string name="place_markers_this_screen">Lesi sikrini</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, umaka ongu-<xliff:g id="count" example="1">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, omaka abangu-<xliff:g id="count" example="3">%2$d</xliff:g></item>
+    </plurals>
+    <string name="place_markers_page">Ikhasi</string>
+    <string name="place_marker_no_text">Awukho umbhalo</string>
+    <string name="place_markers_delete_all">Susa bonke omaka</string>
+    <string name="place_markers_delete_all_title">Susa bonke omaka kuzo zonke izikrini?</string>
+    <string name="place_markers_delete">Susa</string>
+    <string name="place_markers_empty">Abekho omaka</string>
+    <string name="shortcut_return_from_marker">Buya kumaka</string>
+    <string name="place_marker_no_return_position">Ayikho indawo yokubuyela kulesi sikrini</string>
+    <string name="place_marker_return_position_not_found">Indawo yokubuyela ayitholakalanga</string>
 </resources>

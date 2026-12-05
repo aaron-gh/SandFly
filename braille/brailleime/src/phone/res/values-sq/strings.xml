@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Përditëso pozicionet e pikës gjatë shkrimit</string>
     <string name="title_pref_return_to_previous_keyboard">Kthehu te tastiera e mëparshme</string>
     <string name="title_pref_keep_open_after_sending">Mbaje tastierën të hapur pas dërgimit</string>
+    <string name="title_pref_one_dot_at_a_time">Ndërto qelizat pikë pas pike</string>
+    <string name="one_handed_gestures_title">Gjestet me një dorë</string>
+    <string name="title_pref_orientation_lock_screen_away">Kyçja e orientimit në modalitetin \"Ekranit larg\"</string>
+    <string name="title_pref_orientation_lock_tabletop">Kyçja e orientimit në modalitetin \"Në tavolinë\"</string>
+    <string name="orientation_lock_unlocked">I shkyçur</string>
+    <string name="orientation_lock_rotation">Rrotullimi i ekranit %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Njofto sugjerimet e plotësimit automatik</string>
+    <string name="no_field_suggestions_announcement">Nuk ka sugjerime të plotësimit automatik</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d sugjerim i plotësimit automatik</item>
+        <item quantity="other">%d sugjerime të plotësimit automatik</item>
+    </plurals>
 </resources>

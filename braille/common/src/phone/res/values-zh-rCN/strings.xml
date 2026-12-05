@@ -170,4 +170,12 @@
     <string name="code_user_facing_name_indonesian">印度尼西亚语</string>
     <string name="code_user_facing_name_afrikaans">南非荷兰语</string>
     <string name="bk_gesture_dictate">听写</string>
+    <string name="slate_and_stylus">盲文板和盲文笔模式</string>
+    <string name="slate_and_stylus_detail">竖直握持设备并面向自己，左侧为点 4 5 6，右侧为点 1 2 3（盲文板和盲文笔模式）</string>
+    <string name="reverse_slate_and_stylus">反向盲文板和盲文笔模式</string>
+    <string name="reverse_slate_and_stylus_detail">竖直握持设备并面向自己，左侧为点 1 2 3，右侧为点 4 5 6（反向盲文板和盲文笔模式）</string>
+    <string name="braille_cell_no_dots">无点</string>
+    <string name="bk_gesture_previous_field_suggestion">上一个自动补全建议</string>
+    <string name="bk_gesture_next_field_suggestion">下一个自动补全建议</string>
+    <string name="bk_gesture_choose_field_suggestion">选择自动补全建议</string>
 </resources>

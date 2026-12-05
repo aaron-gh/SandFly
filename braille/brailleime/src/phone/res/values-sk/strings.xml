@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Aktualizovať pozície bodiek počas písania</string>
     <string name="title_pref_return_to_previous_keyboard">Vrátiť sa na predchádzajúcu klávesnicu</string>
     <string name="title_pref_keep_open_after_sending">Ponechať klávesnicu otvorenú po odoslaní</string>
+    <string name="title_pref_one_dot_at_a_time">Skladanie znakov po jednom bode</string>
+    <string name="one_handed_gestures_title">Gestá jednou rukou</string>
+    <string name="title_pref_orientation_lock_screen_away">Uzamknutie orientácie v režime obrátenia obrazovky</string>
+    <string name="title_pref_orientation_lock_tabletop">Uzamknutie orientácie v stolovom režime</string>
+    <string name="orientation_lock_unlocked">Odomknuté</string>
+    <string name="orientation_lock_rotation">Otočenie obrazovky %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Oznamovať návrhy automatického dopĺňania</string>
+    <string name="no_field_suggestions_announcement">Žiadne návrhy automatického dopĺňania</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d návrh automatického dopĺňania</item>
+        <item quantity="few">%d návrhy automatického dopĺňania</item>
+        <item quantity="many">%d návrhu automatického dopĺňania</item>
+        <item quantity="other">%d návrhov automatického dopĺňania</item>
+    </plurals>
 </resources>

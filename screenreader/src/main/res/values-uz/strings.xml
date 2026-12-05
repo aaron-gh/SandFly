@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Matn oʻzgardi. Almashtirilmadi.</string>
   <string name="translation_field_too_long">Matn tarjima qilish uchun juda uzun. <xliff:g id="count" example="5,000">%1$s</xliff:g> tagacha belgi tanlang.</string>
   <string name="title_pref_dictation_languages">Diktovka tillari</string>
+    <string name="title_list_reading">Roʻyxatlardagi yangi elementlarni oʻqish</string>
+    <string name="list_reading_action_on">Bu roʻyxatdagi yangi elementlarni oʻqish</string>
+    <string name="list_reading_action_off">Bu roʻyxatdagi yangi elementlarni oʻqishni toʻxtatish</string>
+    <string name="list_reading_turned_on">Bu roʻyxatdagi yangi elementlar oʻqilmoqda</string>
+    <string name="list_reading_turned_off">Bu roʻyxatdagi yangi elementlarni oʻqish toʻxtatildi</string>
+    <string name="list_reading_empty">Roʻyxatlar yoʻq</string>
+    <string name="list_reading_remove">Olib tashlash</string>
+    <string name="list_reading_remove_all">Barcha roʻyxatlarni olib tashlash</string>
+    <string name="list_reading_removed">Roʻyxat olib tashlandi</string>
+    <string name="label_dialog_text_position">Bu element uchun yorliq sifatida ishlatiladigan matnni kiriting\nIchki view nomi yoʻq. Joylashuv: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android maxsus imkoniyatlar sozlamalari</string>
+    <string name="title_pref_handwriting_gestures">Qoʻlda yozish klaviaturasi imo-ishoralari</string>
+    <string name="handwriting_action_none">Amal yoʻq</string>
+    <string name="handwriting_action_space">Boʻsh joy yozish</string>
+    <string name="handwriting_action_delete">Kursordan oldingi belgini oʻchirish</string>
+    <string name="handwriting_action_new_line">Yangi qator yoki maydon amali</string>
+    <string name="handwriting_action_next_reading">Oxirgi yozuvning keyingi aniqlash varianti</string>
+    <string name="handwriting_action_read_before_cursor">Kursordan oldingi matnni oʻqish</string>
+    <string name="handwriting_action_read_all">Butun matnni oʻqish</string>
+    <string name="handwriting_action_next_character">Keyingi belgiga oʻtish</string>
+    <string name="handwriting_action_previous_character">Oldingi belgiga oʻtish</string>
+    <string name="handwriting_action_next_word">Keyingi soʻzga oʻtish</string>
+    <string name="handwriting_action_previous_word">Oldingi soʻzga oʻtish</string>
+    <string name="handwriting_action_next_sentence">Keyingi gapga oʻtish</string>
+    <string name="handwriting_action_previous_sentence">Oldingi gapga oʻtish</string>
+    <string name="handwriting_action_next_paragraph">Keyingi xatboshiga oʻtish</string>
+    <string name="handwriting_action_previous_paragraph">Oldingi xatboshiga oʻtish</string>
+    <string name="handwriting_action_start_of_text">Matn boshiga oʻtish</string>
+    <string name="handwriting_action_end_of_text">Matn oxiriga oʻtish</string>
+    <string name="handwriting_action_selection_mode">Tanlash rejimini yoqish yoki oʻchirish</string>
+    <string name="handwriting_action_select_all">Hammasini tanlash</string>
+    <string name="handwriting_action_cut">Qirqish</string>
+    <string name="handwriting_action_copy">Nusxa olish</string>
+    <string name="handwriting_action_paste">Joylash</string>
+    <string name="handwriting_action_delete_all">Hammasini tanlash va oʻchirish</string>
+    <string name="handwriting_action_tutorial">Qoʻllanmani ochish</string>
+    <string name="handwriting_action_hide">Klaviaturani berkitish</string>
+    <string name="handwriting_action_next_keyboard">Keyingi klaviatura</string>
+    <string name="handwriting_action_previous_keyboard">Oldingi klaviatura</string>
+    <string name="command_perform_gesture_timeout"><xliff:g id="seconds" example="10">%1$d</xliff:g> soniya ichida imo-ishora bajarilmadi</string>
+    <string name="script_builder_recording_started">Yozib olinmoqda. Elementni, keyin undan keyingi har bir elementni (masalan, menyu bandlarini) bosing, soʻng „Amal yozib olinmoqda“ bildirishnomasini oching.</string>
+    <string name="script_builder_recording_unnamed">ID yoki yorligʻi boʻlmagan elementlardagi bosishlar yozib olinmadi.</string>
+    <string name="hide_screen_turned_off_after_stop">Ekranni berkitish oʻchiq. SandFly ekran berkitilgandan soʻng darhol oʻchirilgan edi.</string>
+    <string name="title_pref_window_names_on_app_change">Oyna nomlari faqat ilova almashganda</string>
+    <string name="directory_rights_message">Faqat tarqatish huquqingiz bor kontentni yuklang: oʻzingiz yaratgan yoki ulashishga ruxsatingiz bor kontent. Bu yuklanadigan barcha narsaga, masalan, kod va tovushlarga taalluqli.</string>
+    <string name="directory_rights_agree">Roziman va yuklash</string>
+    <string name="directory_version_removed"><xliff:g id="version" example="1.2">%1$s</xliff:g> versiyasini SandFly olib tashladi: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Brayl kiritish</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Brayl tugmalarini bosish</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Brayl tugmalari</string>
+    <string name="braille_input_on">Brayl kiritish yoniq</string>
+    <string name="braille_input_off">Brayl kiritish oʻchiq</string>
+    <string name="braille_input_no_dots">Nuqtalar yoʻq</string>
+    <string name="shortcut_toggle_braille_input">Brayl kiritishni yoqish yoki oʻchirish</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB qisqartmalari</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Abbreviaturalar</string>
+    <string name="abbreviation_add">Abbreviatura qoʻshish</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Abbreviatura</string>
+    <string name="abbreviation_text">Matn</string>
+    <string name="abbreviation_enter_abbreviation">1 dan 32 tagacha harf kiriting</string>
+    <string name="abbreviation_enter_text">Bir qatorda 1 dan 500 tagacha belgi kiriting</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, kengaytirish bekor qilindi</string>
+    <string name="title_pref_category_spelling">Imlo</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Imlo tekshiruvi</string>
+    <string name="value_spell_checker_android">Android imlo tekshiruvi</string>
+    <string name="value_spell_checker_dictionary">Yuklab olingan lugʻat</string>
+    <string name="value_spell_checker_off">Oʻchiq</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Imlo tekshiruvi tili</string>
+    <string name="value_spell_language_word_list">Soʻzlar roʻyxati tili</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Lugʻatni yuklab olish</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Lugʻat yuklab olinmoqda</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Lugʻatni oʻchirish</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Lugʻat yuklab olindi</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Lugʻatni yuklab olib boʻlmadi</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Lugʻat oʻchirildi</string>
+    <string name="directory_reviews">Sharhlar</string>
+    <string name="directory_reviews_of">Sharhlar: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Sharh</string>
+    <string name="directory_review_of">Sharh: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Sharhlar yoʻq</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">tahrirlangan: <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly olib tashladi: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Sabab: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Sizning sharhingiz</string>
+    <string name="directory_review_write">Sharh yozish</string>
+    <string name="directory_review_write_title">Sharh: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Sharhni tahrirlash: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Baho</string>
+    <string name="directory_review_text">Sharh matni</string>
+    <string name="directory_review_report_title">Sharh haqida shikoyat, muallif: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Javob haqida shikoyat, muallif: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Sharhingiz va uning oldingi versiyalari oʻchirilsinmi?</string>
+    <string name="directory_response_delete_message">Javobingiz va uning oldingi versiyalari oʻchirilsinmi?</string>
+    <string name="directory_response_from">Javob, muallif <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Javob</string>
+    <string name="directory_response_by">Javob, muallif: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Javob berish</string>
+    <string name="directory_review_revisions">Sharh versiyalari</string>
+    <string name="directory_response_revisions">Javob versiyalari</string>
+    <string name="directory_review_edited_by_sandfly">SandFly tahrirlagan</string>
+    <string name="directory_review_edit">Sharhni tahrirlash</string>
+    <string name="directory_review_delete">Sharhni oʻchirish</string>
+    <string name="directory_response_edit">Javobni tahrirlash</string>
+    <string name="directory_response_delete">Javobni oʻchirish</string>
+    <string name="directory_response_title">Javob, kimga: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Sharh bildirishnomalari</string>
+    <string name="directory_no_notifications">Bildirishnomalar yoʻq</string>
+    <string name="directory_notification_unread">Oʻqilmagan</string>
+    <string name="directory_notification_review_new">Yangi sharh: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Sharh tahrirlandi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">SandFly sharhingizni oʻchirdi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly sharhingizni tikladi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly sharhingizni tahrirladi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly sharhingizning oldingi versiyasini oʻchirdi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Sharhingizga javob: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Sharhingizga javob tahrirlandi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly sharhga bergan javobingizni oʻchirdi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly sharhga bergan javobingizni tikladi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly sharhga bergan javobingizni tahrirladi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly sharhga bergan javobingizning oldingi versiyasini oʻchirdi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Oʻz yuklamalaringizga sharh yozib boʻlmaydi.</string>
+    <string name="directory_review_error_owner">Faqat yuklagan foydalanuvchi javob bera oladi.</string>
+    <string name="directory_review_error_removed">Buni SandFly olib tashlagan. Uni oʻzgartirib boʻlmaydi.</string>
+    <string name="directory_review_error_text">Koʻpi bilan 2000 ta belgi.</string>
+    <string name="directory_review_error_revisions">Juda koʻp marta tahrirlangan.</string>
+    <string name="directory_review_error_not_found">Topilmadi. Oʻchirilgan boʻlishi mumkin.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> yulduz</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> yulduz</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Baho: 5 dan <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> ta sharh</item>
+        <item quantity="other">Baho: 5 dan <xliff:g id="rating" example="4.5">%1$s</xliff:g>, <xliff:g id="count" example="12">%2$d</xliff:g> ta sharh</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ta yangi sharh bildirishnomasi</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> ta yangi sharh bildirishnomasi</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (rus tili)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, yuklab olingan model kerak</string>
+    <string name="title_pref_gigaam_models">GigaAM modellari (rus tili)</string>
+    <string name="title_pref_one_finger_tap_time">Bir barmoq bilan bosishning eng uzun vaqti</string>
+    <string name="title_pref_volume_keys_during_calls">Qoʻngʻiroqlar vaqtida ovoz tugmalari buyruqlari</string>
+    <string name="shortcut_toggle_keep_screen_on">Ekranni yoniq saqlash yoki ekranning kutish vaqtiga ruxsat berish</string>
+    <string name="keep_screen_on_now_on">Ekran yoniq saqlanmoqda</string>
+    <string name="keep_screen_on_now_off">Ekranning kutish vaqtiga ruxsat berildi</string>
+    <string name="title_pref_ai_descriptions_service">Tavsiflar uchun AI xizmati</string>
+    <string name="title_pref_ai_translation_service">Tarjima uchun AI xizmati</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> sozlamalaridagi model</string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android teginishni barmoq koʻtarilishidan oldin bekor qildi, kaft deb hisoblagan teginishlarda shunday qiladi.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Bosishda barmoq juda uzoq turadi. <xliff:g id="setting">%1$s</xliff:g> qiymatini uzaytirsangiz, uzunroq bosishlarga ruxsat beriladi.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android aloqa maydoni katta yoki notekis boʻlgan teginishlarni bekor qiladi. Kichikroq maydon bilan teging.</string>
+    <string name="item_detail_description">Tavsif</string>
+    <string name="shortcut_toggle_explore_by_touch">Teginib oʻrganishni yoqish yoki oʻchirish</string>
+    <string name="explore_by_touch_now_on">Teginib oʻrganish yoniq</string>
+    <string name="explore_by_touch_now_off">Teginib oʻrganish oʻchiq. Uni yoqish uchun bu buyruqni tugma bilan ishga tushiring yoki SandFly ilovasini oʻchirib, qayta yoqing.</string>
+    <string name="live_recognition_torch">Fonar</string>
+    <string name="shortcut_list_gestures">Imo-ishoralar roʻyxati</string>
+    <string name="shortcut_list_app_gestures">Bu ilovadagi imo-ishoralar roʻyxati</string>
+    <string name="list_gestures_profile_title">Imo-ishoralar: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Imo-ishoralar yoʻq</string>
+    <string name="list_app_gestures_none">Bu ilovada imo-ishoralar yoʻq</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Imo-ishora profili</string>
+    <string name="directory_kind_keymap">Tugmalar sxemasi</string>
+    <string name="directory_kind_app">Ilovadagi imo-ishoralar va tezkor tugmalar</string>
+    <string name="directory_upload_title">Yuklash: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Tavsif</string>
+    <string name="directory_uploaded_item">Yuklandi: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, <xliff:g id="version" example="2">%2$s</xliff:g>-versiya.</string>
+    <string name="directory_error_unchanged">Katalogdagi versiya bilan bir xil.</string>
+    <string name="directory_replaces">Bu telefonda almashtiradi: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Almashtirish</string>
+    <string name="directory_updates_category">Yangilanishlar</string>
+    <string name="directory_version"><xliff:g id="version" example="2">%1$s</xliff:g>-versiya</string>
+    <string name="directory_installed_version"><xliff:g id="version" example="2">%1$s</xliff:g>-versiya, oʻrnatilgan</string>
+    <string name="directory_update_available"><xliff:g id="version" example="3">%1$s</xliff:g>-versiya mavjud, <xliff:g id="installed" example="2">%2$s</xliff:g>-versiya oʻrnatilgan</string>
+    <string name="account_error_banned">Bu SandFly hisobi bloklangan.</string>
+    <string name="account_title">SandFly hisobi</string>
+    <string name="account_not_signed_in">Hisobga kirilmagan</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">SandFly hisobiga kirish</string>
+    <string name="account_sign_in_message">Har safar kirganingizda bu manzilga kod yuboriladi. Manzil boshqalarga koʻrsatilmaydi.</string>
+    <string name="account_email">Email manzili</string>
+    <string name="account_code">Kod</string>
+    <string name="account_code_message"><xliff:g id="email" example="name@example.com">%1$s</xliff:g> manziliga yuborilgan kodni kiriting.</string>
+    <string name="account_name">Yuklamalarda koʻrsatiladigan ism</string>
+    <string name="account_name_message">2 dan 40 tagacha belgi.</string>
+    <string name="account_sign_out">Chiqish</string>
+    <string name="account_failed">Bajarilmadi: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Soʻrovlar juda koʻp. Keyinroq qayta urining.</string>
+    <string name="account_error_email">Email manzili yaroqsiz.</string>
+    <string name="account_error_code">Kod notoʻgʻri yoki muddati oʻtgan.</string>
+    <string name="account_error_name">Ism 2 dan 40 tagacha belgidan iborat boʻlishi kerak.</string>
+    <string name="account_error_unavailable">Hozir kirish xatlarini yuborib boʻlmaydi. Keyinroq qayta urining.</string>
+    <string name="account_error_token">Hisobdan chiqildi. Qayta kiring.</string>
+    <string name="sandfly_directory">SandFly katalogi</string>
+    <string name="script_from_directory">SandFly katalogidan.</string>
+    <string name="directory_upload">SandFly katalogiga yuklash</string>
+    <string name="directory_uploading">Yuklanmoqda</string>
+    <string name="directory_uploaded">Yuklandi: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Oʻrnatilgan nusxalar bu versiyaga faqat SandFly uni imzolagandan keyin avtomatik yangilanadi.</string>
+    <string name="directory_theme_needs_version">SandFly katalogiga yuklash uchun versiya kerak.</string>
+    <string name="sound_theme_version">Versiya</string>
+    <string name="sound_theme_set_version">Versiyani belgilash</string>
+    <string name="sound_theme_version_value"><xliff:g id="version" example="1.2">%1$s</xliff:g>-versiya</string>
+    <string name="directory_error_banned">Bu hisob SandFly katalogiga yuklay olmaydi.</string>
+    <string name="directory_error_taken">Bu ID bilan skriptni yoki bu nom bilan mavzuni boshqa hisob yuklagan.</string>
+    <string name="directory_error_removed">SandFly bu elementni katalogdan olib tashladi.</string>
+    <string name="directory_error_version">Versiya <xliff:g id="version" example="1.2">%1$s</xliff:g> dan yuqori boʻlishi kerak.</string>
+    <string name="directory_error_duplicate">Katalogdagi <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> bilan bir xil.</string>
+    <string name="directory_error_large">Fayl juda katta.</string>
+    <string name="directory_error_invalid">Yuklab boʻlmaydi: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Qidiruv</string>
+    <string name="directory_empty">Hali hech narsa yuklanmagan</string>
+    <string name="directory_none_found">Hech narsa topilmadi</string>
+    <string name="directory_more">Yana koʻrsatish</string>
+    <string name="directory_uploads_category">Yuklamalar</string>
+    <string name="directory_your_uploads">Yuklamalaringiz</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Yuklagan: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Oʻrnatish</string>
+    <string name="directory_report">Shikoyat qilish</string>
+    <string name="directory_report_title">Shikoyat: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">SandFly dasturchisiga yuboriladi.</string>
+    <string name="directory_report_reason">Sabab</string>
+    <string name="directory_reported">Shikoyat yuborildi</string>
+    <string name="directory_no_uploads">Yuklamalar yoʻq</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Ovozli mavzu</string>
+    <string name="directory_removed_by_sandfly">SandFly olib tashlagan</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> marta yuklab olingan</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> marta yuklab olingan</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> oʻchirilsinmi?</string>
+    <string name="directory_delete_message">U SandFly katalogidan olib tashlanadi. Oʻrnatilgan nusxalar qoladi.</string>
+    <string name="directory_delete">Oʻchirish</string>
+    <string name="sound_themes_updates_category">Yangilanishlar</string>
+    <string name="sound_themes_auto_update">Ovozli mavzularni avtomatik yangilash</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ta ovozli mavzu yangilandi: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> ta ovozli mavzu yangilandi: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Barcha ovozli mavzular yangilangan</string>
+    <string name="title_pref_resume_volume_key">Davom ettirish uchun ovoz tugmasini bosish</string>
+    <string name="value_resume_volume_key_none">Hech qanday</string>
+    <string name="message_resume_keyguard_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> bosing yoki qulflangan ekran chiqishi uchun telefonni qulflab, qayta uygʻoting.</string>
+    <string name="message_resume_screen_on_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging, <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> bosing yoki ekranni oʻchirib, qayta yoqing.</string>
+    <string name="message_resume_manual_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging yoki <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> bosing.</string>
+    <string name="message_resume_keyguard_no_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging yoki qulflangan ekran chiqishi uchun telefonni qulflab, qayta uygʻoting.</string>
+    <string name="message_resume_screen_on_no_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging yoki ekranni oʻchirib, qayta yoqing.</string>
+    <string name="message_resume_manual_no_key">Davom ettirish uchun „SandFly pauza qilingan“ bildirishnomasiga teging.</string>
+    <string name="resume_press_volume_down_triple">ovozni pasaytirish tugmasini tez 3 marta</string>
+    <string name="resume_press_volume_down_double">ovozni pasaytirish tugmasini tez 2 marta</string>
+    <string name="resume_press_volume_down_long">ovozni pasaytirish tugmasini uzoq</string>
+    <string name="resume_press_volume_up_triple">ovozni balandlatish tugmasini tez 3 marta</string>
+    <string name="resume_press_volume_up_double">ovozni balandlatish tugmasini tez 2 marta</string>
+    <string name="resume_press_volume_up_long">ovozni balandlatish tugmasini uzoq</string>
+    <string name="picture_description_take">Rasmga olish</string>
+    <string name="title_pref_picture_framing_guidance">Kadrga olish koʻrsatmalari</string>
+    <string name="title_pref_picture_framing_torch">Qorongʻida fonarni yoqish</string>
+    <string name="picture_framing_point">Kamerani matnga qarating</string>
+    <string name="picture_framing_move_left">Chapga suring</string>
+    <string name="picture_framing_move_right">Oʻngga suring</string>
+    <string name="picture_framing_move_up">Yuqoriga suring</string>
+    <string name="picture_framing_move_down">Pastga suring</string>
+    <string name="picture_framing_move_closer">Yaqinroq keltiring</string>
+    <string name="picture_framing_move_farther">Uzoqroq oling</string>
+    <string name="picture_framing_hold_still">Qimirlatmang</string>
+    <string name="picture_framing_no_text">Matn topilmadi</string>
+    <string name="title_pref_caller_voice">Qoʻngʻiroq qiluvchi ovozi</string>
+    <string name="title_pref_caller_stream">Qoʻngʻiroq qiluvchi balandligi</string>
+    <string name="caller_stream_speech">Nutqning balandligi bilan bir xil</string>
+    <string name="title_pref_command_feedback_queue">Buyruq natijalarini navbatga qoʻyish</string>
+    <string name="title_place_markers">Joy markerlari</string>
+    <string name="summary_selector_place_markers">Ekrandagi keyingi yoki oldingi markerga oʻtish</string>
+    <string name="shortcut_go_to_place_marker"><xliff:g id="number" example="3">%1$d</xliff:g>-markerga oʻtish</string>
+    <string name="shortcut_set_place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>-markerni qoʻyish</string>
+    <string name="shortcut_next_place_marker">Keyingi marker</string>
+    <string name="shortcut_previous_place_marker">Oldingi marker</string>
+    <string name="shortcut_set_place_marker">Marker qoʻyish</string>
+    <string name="shortcut_delete_place_marker">Markerni oʻchirish</string>
+    <string name="shortcut_delete_screen_place_markers">Bu ekrandagi barcha markerlarni oʻchirish</string>
+    <string name="place_marker_set"><xliff:g id="number" example="3">%1$d</xliff:g>-marker qoʻyildi</string>
+    <string name="place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>-marker</string>
+    <string name="place_marker_renumbered"><xliff:g id="old_number" example="2">%1$d</xliff:g>-marker endi <xliff:g id="new_number" example="5">%2$d</xliff:g>-marker</string>
+    <string name="place_marker_moved_here_from"><xliff:g id="number" example="3">%1$d</xliff:g>-marker bu yerga koʻchirildi, avvalgi joyi: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here"><xliff:g id="number" example="3">%1$d</xliff:g>-marker bu yerga koʻchirildi</string>
+    <string name="place_marker_not_found"><xliff:g id="number" example="3">%1$d</xliff:g>-marker topilmadi</string>
+    <string name="place_marker_none_numbered">Bu ekranda <xliff:g id="number" example="3">%1$d</xliff:g>-marker yoʻq</string>
+    <string name="place_markers_none">Bu ekranda markerlar yoʻq</string>
+    <string name="place_markers_not_found">Bu ekranda markerlar topilmadi</string>
+    <string name="place_marker_screen_unknown">Ekran nomaʼlum</string>
+    <string name="place_marker_deleted"><xliff:g id="number" example="3">%1$d</xliff:g>-marker oʻchirildi</string>
+    <string name="place_marker_none_here">Bu yerda marker yoʻq</string>
+    <string name="place_markers_locked">Markerlardan foydalanish uchun qurilma qulfini oching</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> ta marker oʻchirildi</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> ta marker oʻchirildi</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Joy markerlarini boshqarish</string>
+    <string name="place_markers_this_screen">Bu ekran</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> ta marker</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> ta marker</item>
+    </plurals>
+    <string name="place_markers_page">Sahifa</string>
+    <string name="place_marker_no_text">Matn yoʻq</string>
+    <string name="place_markers_delete_all">Barcha markerlarni oʻchirish</string>
+    <string name="place_markers_delete_all_title">Barcha ekranlardagi barcha markerlar oʻchirilsinmi?</string>
+    <string name="place_markers_delete">Oʻchirish</string>
+    <string name="place_markers_empty">Markerlar yoʻq</string>
+    <string name="shortcut_return_from_marker">Markerdan qaytish</string>
+    <string name="place_marker_no_return_position">Bu ekranda qaytiladigan joy yoʻq</string>
+    <string name="place_marker_return_position_not_found">Qaytiladigan joy topilmadi</string>
 </resources>

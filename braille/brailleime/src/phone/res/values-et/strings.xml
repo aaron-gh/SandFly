@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Värskenda punktide asendeid sisestamise ajal</string>
     <string name="title_pref_return_to_previous_keyboard">Naase eelmise klaviatuuri juurde</string>
     <string name="title_pref_keep_open_after_sending">Hoia klaviatuur pärast saatmist avatuna</string>
+    <string name="title_pref_one_dot_at_a_time">Lahtrite koostamine punkt haaval</string>
+    <string name="one_handed_gestures_title">Ühe käe liigutused</string>
+    <string name="title_pref_orientation_lock_screen_away">Suuna lukk režiimis Ekraan eemal</string>
+    <string name="title_pref_orientation_lock_tabletop">Suuna lukk režiimis Laual</string>
+    <string name="orientation_lock_unlocked">Lukustamata</string>
+    <string name="orientation_lock_rotation">Ekraani pööre %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Automaatse täitmise soovituste teatamine</string>
+    <string name="no_field_suggestions_announcement">Automaatse täitmise soovitusi pole</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d automaatse täitmise soovitus</item>
+        <item quantity="other">%d automaatse täitmise soovitust</item>
+    </plurals>
 </resources>

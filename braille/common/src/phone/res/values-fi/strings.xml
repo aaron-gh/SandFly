@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">indonesia</string>
     <string name="code_user_facing_name_afrikaans">afrikaans</string>
     <string name="bk_gesture_dictate">Sanele</string>
+    <string name="slate_and_stylus">Taulu ja puikko</string>
+    <string name="slate_and_stylus_detail">Pidä laitetta pystyssä itseäsi kohti, pisteet 4 5 6 vasemmalla ja 1 2 3 oikealla (taulu ja puikko)</string>
+    <string name="reverse_slate_and_stylus">Käänteinen taulu ja puikko</string>
+    <string name="reverse_slate_and_stylus_detail">Pidä laitetta pystyssä itseäsi kohti, pisteet 1 2 3 vasemmalla ja 4 5 6 oikealla (käänteinen taulu ja puikko)</string>
+    <string name="braille_cell_no_dots">Ei pisteitä</string>
+    <string name="bk_gesture_previous_field_suggestion">Edellinen täydennysehdotus</string>
+    <string name="bk_gesture_next_field_suggestion">Seuraava täydennysehdotus</string>
+    <string name="bk_gesture_choose_field_suggestion">Valitse täydennysehdotus</string>
 </resources>

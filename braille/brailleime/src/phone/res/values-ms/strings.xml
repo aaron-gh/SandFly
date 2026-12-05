@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">Kemaskinikan kedudukan titik semasa menaip</string>
     <string name="title_pref_return_to_previous_keyboard">Kembali ke papan kekunci sebelumnya</string>
     <string name="title_pref_keep_open_after_sending">Kekalkan papan kekunci terbuka selepas menghantar</string>
+    <string name="title_pref_one_dot_at_a_time">Bina sel satu titik pada satu masa</string>
+    <string name="one_handed_gestures_title">Gerak isyarat sebelah tangan</string>
+    <string name="title_pref_orientation_lock_screen_away">Kunci orientasi dalam mod skrin menjauh</string>
+    <string name="title_pref_orientation_lock_tabletop">Kunci orientasi dalam mod atas meja</string>
+    <string name="orientation_lock_unlocked">Tidak dikunci</string>
+    <string name="orientation_lock_rotation">Putaran skrin %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Umumkan cadangan autolengkap</string>
+    <string name="no_field_suggestions_announcement">Tiada cadangan autolengkap</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d cadangan autolengkap</item>
+    </plurals>
 </resources>

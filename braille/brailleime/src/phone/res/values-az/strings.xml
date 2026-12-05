@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Yazarkən nöqtə yerlərini yeniləyin</string>
     <string name="title_pref_return_to_previous_keyboard">Əvvəlki klaviaturaya qayıt</string>
     <string name="title_pref_keep_open_after_sending">Göndərdikdən sonra klaviaturanı açıq saxla</string>
+    <string name="title_pref_one_dot_at_a_time">Xanaları nöqtə-nöqtə yığın</string>
+    <string name="one_handed_gestures_title">Bir əllə jestlər</string>
+    <string name="title_pref_orientation_lock_screen_away">\"Ekran tərsinə\" rejimində istiqamət kilidi</string>
+    <string name="title_pref_orientation_lock_tabletop">Masaüstü rejimində istiqamət kilidi</string>
+    <string name="orientation_lock_unlocked">Kilidlənməyib</string>
+    <string name="orientation_lock_rotation">Ekranın fırlanması %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Avtomatik tamamlama təkliflərini elan edin</string>
+    <string name="no_field_suggestions_announcement">Avtomatik tamamlama təklifi yoxdur</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d avtomatik tamamlama təklifi</item>
+        <item quantity="other">%d avtomatik tamamlama təklifi</item>
+    </plurals>
 </resources>

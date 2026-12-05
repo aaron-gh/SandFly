@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Kiindonesia</string>
     <string name="code_user_facing_name_afrikaans">Kiafrikana</string>
     <string name="bk_gesture_dictate">Toa imla</string>
+    <string name="slate_and_stylus">Hali ya ubao na kalamu</string>
+    <string name="slate_and_stylus_detail">Shika kifaa wima kikikuelekea, nukta 4 5 6 kushoto na 1 2 3 kulia (hali ya ubao na kalamu)</string>
+    <string name="reverse_slate_and_stylus">Hali ya ubao na kalamu iliyogeuzwa</string>
+    <string name="reverse_slate_and_stylus_detail">Shika kifaa wima kikikuelekea, nukta 1 2 3 kushoto na 4 5 6 kulia (hali ya ubao na kalamu iliyogeuzwa)</string>
+    <string name="braille_cell_no_dots">Hakuna nukta</string>
+    <string name="bk_gesture_previous_field_suggestion">Pendekezo lililotangulia la kujaza kiotomatiki</string>
+    <string name="bk_gesture_next_field_suggestion">Pendekezo linalofuata la kujaza kiotomatiki</string>
+    <string name="bk_gesture_choose_field_suggestion">Chagua pendekezo la kujaza kiotomatiki</string>
 </resources>

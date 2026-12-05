@@ -168,4 +168,9 @@
 <string name="bk_gesture_previous_field_suggestion">پیشنهاد تکمیل خودکار قبلی</string>
     <string name="bk_gesture_next_field_suggestion">پیشنهاد تکمیل خودکار بعدی</string>
     <string name="bk_gesture_choose_field_suggestion">انتخاب پیشنهاد تکمیل خودکار</string>
+    <string name="slate_and_stylus">حالت لوح و قلم</string>
+    <string name="slate_and_stylus_detail">دستگاه را عمودی و رو به خود نگه دارید، نقطه‌های ۴ ۵ ۶ در چپ و ۱ ۲ ۳ در راست (حالت لوح و قلم)</string>
+    <string name="reverse_slate_and_stylus">حالت معکوس لوح و قلم</string>
+    <string name="reverse_slate_and_stylus_detail">دستگاه را عمودی و رو به خود نگه دارید، نقطه‌های ۱ ۲ ۳ در چپ و ۴ ۵ ۶ در راست (حالت معکوس لوح و قلم)</string>
+    <string name="braille_cell_no_dots">بدون نقطه</string>
 </resources>

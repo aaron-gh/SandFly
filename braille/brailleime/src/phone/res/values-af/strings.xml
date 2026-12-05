@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">Dateer puntposisies op terwyl jy tik</string>
     <string name="title_pref_return_to_previous_keyboard">Keer terug na die vorige sleutelbord</string>
     <string name="title_pref_keep_open_after_sending">Hou die sleutelbord oop ná stuur</string>
+    <string name="title_pref_one_dot_at_a_time">Bou selle een kolletjie op ’n slag</string>
+    <string name="one_handed_gestures_title">Eenhandige gebare</string>
+    <string name="title_pref_orientation_lock_screen_away">Oriëntasieslot in skermwegmodus</string>
+    <string name="title_pref_orientation_lock_tabletop">Oriëntasieslot in tafelbladmodus</string>
+    <string name="orientation_lock_unlocked">Ontsluit</string>
+    <string name="orientation_lock_rotation">Skermrotasie %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Kondig outovoltooi-voorstelle aan</string>
+    <string name="no_field_suggestions_announcement">Geen outovoltooi-voorstelle nie</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d outovoltooi-voorstel</item>
+        <item quantity="other">%d outovoltooi-voorstelle</item>
+    </plurals>
 </resources>

@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Isi-Indonesian</string>
     <string name="code_user_facing_name_afrikaans">Isi-Afrikaans</string>
     <string name="bk_gesture_dictate">Bhala ngezwi</string>
+    <string name="slate_and_stylus">Imodi yesileyithi nesitayela</string>
+    <string name="slate_and_stylus_detail">Bamba idivayisi iqonde ibheke kuwe, amachashazi 4 5 6 kwesobunxele no-1 2 3 kwesokudla (imodi yesileyithi nesitayela)</string>
+    <string name="reverse_slate_and_stylus">Imodi yesileyithi nesitayela ehlehlisiwe</string>
+    <string name="reverse_slate_and_stylus_detail">Bamba idivayisi iqonde ibheke kuwe, amachashazi 1 2 3 kwesobunxele no-4 5 6 kwesokudla (imodi yesileyithi nesitayela ehlehlisiwe)</string>
+    <string name="braille_cell_no_dots">Awekho amachashazi</string>
+    <string name="bk_gesture_previous_field_suggestion">Isiphakamiso sokugcwalisa ngokuzenzakalela esedlule</string>
+    <string name="bk_gesture_next_field_suggestion">Isiphakamiso sokugcwalisa ngokuzenzakalela esilandelayo</string>
+    <string name="bk_gesture_choose_field_suggestion">Khetha isiphakamiso sokugcwalisa ngokuzenzakalela</string>
 </resources>

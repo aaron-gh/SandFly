@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonésio</string>
     <string name="code_user_facing_name_afrikaans">Africânder</string>
     <string name="bk_gesture_dictate">Ditar</string>
+    <string name="slate_and_stylus">Modo reglete e punção</string>
+    <string name="slate_and_stylus_detail">Segure o dispositivo na vertical, virado para si, pontos 4 5 6 à esquerda e 1 2 3 à direita (modo reglete e punção)</string>
+    <string name="reverse_slate_and_stylus">Modo reglete e punção invertido</string>
+    <string name="reverse_slate_and_stylus_detail">Segure o dispositivo na vertical, virado para si, pontos 1 2 3 à esquerda e 4 5 6 à direita (modo reglete e punção invertido)</string>
+    <string name="braille_cell_no_dots">Nenhum ponto</string>
+    <string name="bk_gesture_previous_field_suggestion">Sugestão de preenchimento automático anterior</string>
+    <string name="bk_gesture_next_field_suggestion">Sugestão de preenchimento automático seguinte</string>
+    <string name="bk_gesture_choose_field_suggestion">Escolher sugestão de preenchimento automático</string>
 </resources>

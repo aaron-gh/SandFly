@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Testua aldatu da. Ez da ordezkatu.</string>
   <string name="translation_field_too_long">Testua luzeegia da itzultzeko. Hautatu <xliff:g id="count" example="5,000">%1$s</xliff:g> karaktere arte.</string>
   <string name="title_pref_dictation_languages">Diktaketaren hizkuntzak</string>
+    <string name="title_list_reading">Irakurri zerrendetako elementu berriak</string>
+    <string name="list_reading_action_on">Irakurri zerrenda honetako elementu berriak</string>
+    <string name="list_reading_action_off">Utzi zerrenda honetako elementu berriak irakurtzeari</string>
+    <string name="list_reading_turned_on">Zerrenda honetako elementu berriak irakurtzen</string>
+    <string name="list_reading_turned_off">Zerrenda honetako elementu berriak irakurtzeari utzi zaio</string>
+    <string name="list_reading_empty">Ez dago zerrendarik</string>
+    <string name="list_reading_remove">Kendu</string>
+    <string name="list_reading_remove_all">Kendu zerrenda guztiak</string>
+    <string name="list_reading_removed">Kendu da zerrenda</string>
+    <string name="label_dialog_text_position">Idatzi elementu honen etiketa gisa erabili beharreko testua.\nEz dago ikuspegiaren barneko izenik. Posizioa: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Android-en erabilerraztasun-ezarpenak</string>
+    <string name="title_pref_handwriting_gestures">Eskuz idazteko teklatuaren keinuak</string>
+    <string name="handwriting_action_none">Ekintzarik ez</string>
+    <string name="handwriting_action_space">Idatzi zuriune bat</string>
+    <string name="handwriting_action_delete">Ezabatu kurtsorearen aurreko karakterea</string>
+    <string name="handwriting_action_new_line">Lerro berria edo eremuaren ekintza</string>
+    <string name="handwriting_action_next_reading">Azken idazketaren hurrengo interpretazioa</string>
+    <string name="handwriting_action_read_before_cursor">Irakurri kurtsorearen aurreko testua</string>
+    <string name="handwriting_action_read_all">Irakurri testu osoa</string>
+    <string name="handwriting_action_next_character">Joan hurrengo karakterera</string>
+    <string name="handwriting_action_previous_character">Joan aurreko karakterera</string>
+    <string name="handwriting_action_next_word">Joan hurrengo hitzera</string>
+    <string name="handwriting_action_previous_word">Joan aurreko hitzera</string>
+    <string name="handwriting_action_next_sentence">Joan hurrengo esaldira</string>
+    <string name="handwriting_action_previous_sentence">Joan aurreko esaldira</string>
+    <string name="handwriting_action_next_paragraph">Joan hurrengo paragrafora</string>
+    <string name="handwriting_action_previous_paragraph">Joan aurreko paragrafora</string>
+    <string name="handwriting_action_start_of_text">Joan testuaren hasierara</string>
+    <string name="handwriting_action_end_of_text">Joan testuaren amaierara</string>
+    <string name="handwriting_action_selection_mode">Aktibatu edo desaktibatu hautapen modua</string>
+    <string name="handwriting_action_select_all">Hautatu guztia</string>
+    <string name="handwriting_action_cut">Ebaki</string>
+    <string name="handwriting_action_copy">Kopiatu</string>
+    <string name="handwriting_action_paste">Itsatsi</string>
+    <string name="handwriting_action_delete_all">Hautatu guztia eta ezabatu</string>
+    <string name="handwriting_action_tutorial">Ireki tutoriala</string>
+    <string name="handwriting_action_hide">Ezkutatu teklatua</string>
+    <string name="handwriting_action_next_keyboard">Hurrengo teklatua</string>
+    <string name="handwriting_action_previous_keyboard">Aurreko teklatua</string>
+    <string name="command_perform_gesture_timeout">Ez da keinurik egin <xliff:g id="seconds" example="10">%1$d</xliff:g> segundotan</string>
+    <string name="script_builder_recording_started">Grabatzen. Sakatu elementua, gero haren ondorengo elementu bakoitza (adibidez, menuko sarrerak), eta ireki \"Ekintza bat grabatzen\" jakinarazpena.</string>
+    <string name="script_builder_recording_unnamed">IDrik edo etiketarik gabeko elementuetan egindako sakatzeak ez dira grabatu.</string>
+    <string name="hide_screen_turned_off_after_stop">Ezkutatu pantaila desaktibatuta dago. Pantaila ezkutatu eta berehala desaktibatu da SandFly.</string>
+    <string name="title_pref_window_names_on_app_change">Leihoen izenak aplikazioa aldatzean soilik</string>
+    <string name="directory_rights_message">Kargatu banatzeko eskubidea duzun edukia soilik: zuk sortutako edukia edo partekatzeko baimena duzuna. Kargako guztiari aplikatzen zaio, hala nola kodeari eta soinuei.</string>
+    <string name="directory_rights_agree">Onartu eta kargatu</string>
+    <string name="directory_version_removed">SandFly-k <xliff:g id="version" example="1.2">%1$s</xliff:g> bertsioa kendu du: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille-idazketa</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille-teklen sakatzeak</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille-teklak</string>
+    <string name="braille_input_on">Braille-idazketa aktibatuta</string>
+    <string name="braille_input_off">Braille-idazketa desaktibatuta</string>
+    <string name="braille_input_no_dots">Punturik ez</string>
+    <string name="shortcut_toggle_braille_input">Aktibatu edo desaktibatu braille-idazketa</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB laburtzapenak</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Laburdurak</string>
+    <string name="abbreviation_add">Gehitu laburdura bat</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Laburdura</string>
+    <string name="abbreviation_text">Testua</string>
+    <string name="abbreviation_enter_abbreviation">Idatzi 1 eta 32 letra artean</string>
+    <string name="abbreviation_enter_text">Idatzi 1 eta 500 karaktere artean lerro bakarrean</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, hedapena desegin da</string>
+    <string name="title_pref_category_spelling">Ortografia</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Ortografia-zuzentzailea</string>
+    <string name="value_spell_checker_android">Android-en ortografia-zuzentzailea</string>
+    <string name="value_spell_checker_dictionary">Deskargatutako hiztegia</string>
+    <string name="value_spell_checker_off">Desaktibatuta</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Ortografia-zuzentzailearen hizkuntza</string>
+    <string name="value_spell_language_word_list">Hitz-zerrendaren hizkuntza</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Deskargatu hiztegia</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Hiztegia deskargatzen</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Ezabatu hiztegia</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Deskargatu da hiztegia</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Ezin izan da deskargatu hiztegia</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Ezabatu da hiztegia</string>
+    <string name="directory_reviews">Iritziak</string>
+    <string name="directory_reviews_of">Iritziak: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Iritzia</string>
+    <string name="directory_review_of">Iritzia: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Ez dago iritzirik</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">editatze-data: <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly-k kendu du: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Arrazoia: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Zure iritzia</string>
+    <string name="directory_review_write">Idatzi iritzi bat</string>
+    <string name="directory_review_write_title">Eman iritzia: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Editatu iritzia: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Balorazioa</string>
+    <string name="directory_review_text">Iritziaren testua</string>
+    <string name="directory_review_report_title">Salatu iritzia (egilea: <xliff:g id="name" example="Alex">%1$s</xliff:g>)</string>
+    <string name="directory_response_report_title">Salatu erantzuna (egilea: <xliff:g id="name" example="Alex">%1$s</xliff:g>)</string>
+    <string name="directory_review_delete_message">Zure iritzia eta haren aurreko bertsioak ezabatu nahi dituzu?</string>
+    <string name="directory_response_delete_message">Zure erantzuna eta haren aurreko bertsioak ezabatu nahi dituzu?</string>
+    <string name="directory_response_from"><xliff:g id="name" example="Alex">%1$s</xliff:g> erabiltzailearen erantzuna: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Erantzuna</string>
+    <string name="directory_response_by"><xliff:g id="name" example="Alex">%1$s</xliff:g> erabiltzailearen erantzuna</string>
+    <string name="directory_respond">Erantzun</string>
+    <string name="directory_review_revisions">Iritziaren bertsioak</string>
+    <string name="directory_response_revisions">Erantzunaren bertsioak</string>
+    <string name="directory_review_edited_by_sandfly">SandFly-k editatua</string>
+    <string name="directory_review_edit">Editatu iritzia</string>
+    <string name="directory_review_delete">Ezabatu iritzia</string>
+    <string name="directory_response_edit">Editatu erantzuna</string>
+    <string name="directory_response_delete">Ezabatu erantzuna</string>
+    <string name="directory_response_title">Erantzuna honi: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Iritzien jakinarazpenak</string>
+    <string name="directory_no_notifications">Ez dago jakinarazpenik</string>
+    <string name="directory_notification_unread">Irakurri gabea</string>
+    <string name="directory_notification_review_new">Iritzi berria: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Iritzia editatu da: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">SandFly-k zure iritzia ezabatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly-k zure iritzia leheneratu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly-k zure iritzia editatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly-k zure iritziaren aurreko bertsio bat ezabatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Zure iritziari erantzun diote: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Zure iritziaren erantzuna editatu da: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly-k iritzi bati emandako zure erantzuna ezabatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly-k iritzi bati emandako zure erantzuna leheneratu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly-k iritzi bati emandako zure erantzuna editatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly-k iritzi bati emandako zure erantzunaren aurreko bertsio bat ezabatu du: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Ezin duzu zuk kargatutakoaren iritzirik eman.</string>
+    <string name="directory_review_error_owner">Kargatu duenak soilik erantzun dezake.</string>
+    <string name="directory_review_error_removed">SandFly-k kendu du. Ezin da aldatu.</string>
+    <string name="directory_review_error_text">Gehienez 2000 karaktere.</string>
+    <string name="directory_review_error_revisions">Gehiegitan editatu da.</string>
+    <string name="directory_review_error_not_found">Ez da aurkitu. Baliteke ezabatu izana.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> izar</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> izar</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Balorazioa: <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="1">%2$d</xliff:g> iritzi</item>
+        <item quantity="other">Balorazioa: <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="12">%2$d</xliff:g> iritzi</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one">Iritziei buruzko <xliff:g id="count" example="1">%1$d</xliff:g> jakinarazpen berri</item>
+        <item quantity="other">Iritziei buruzko <xliff:g id="count" example="6">%1$d</xliff:g> jakinarazpen berri</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (errusiera)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, eredu bat deskargatu behar da</string>
+    <string name="title_pref_gigaam_models">GigaAM ereduak (errusiera)</string>
+    <string name="title_pref_one_finger_tap_time">Hatz bakarreko sakatze luzeena</string>
+    <string name="title_pref_volume_keys_during_calls">Bolumen-botoien aginduak deietan</string>
+    <string name="shortcut_toggle_keep_screen_on">Mantendu pantaila piztuta edo baimendu pantailaren denbora-muga</string>
+    <string name="keep_screen_on_now_on">Pantaila piztuta mantentzen da</string>
+    <string name="keep_screen_on_now_off">Pantailaren denbora-muga baimenduta</string>
+    <string name="title_pref_ai_descriptions_service">Azalpenetarako adimen artifizialeko zerbitzua</string>
+    <string name="title_pref_ai_translation_service">Itzulpenetarako adimen artifizialeko zerbitzua</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Ezarpenetako eredua: <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android-ek ukipena bertan behera utzi du hatza altxatu aurretik, esku-ahurtzat hartzen duen ukipen batekin egiten duen bezala.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Hatzak denbora gehiegi ematen du pantailan sakatze batean. <xliff:g id="setting">%1$s</xliff:g> ezarpenaren balio luzeago batek sakatze luzeagoak baimentzen ditu.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android-ek bertan behera uzten ditu ukipen-eremu handia edo irregularra duten ukipenak. Ukitu pantaila ukipen-eremu txikiago batekin.</string>
+    <string name="item_detail_description">Azalpena</string>
+    <string name="shortcut_toggle_explore_by_touch">Aktibatu edo desaktibatu Arakatu sakatuta</string>
+    <string name="explore_by_touch_now_on">Arakatu sakatuta aktibatuta</string>
+    <string name="explore_by_touch_now_off">Arakatu sakatuta desaktibatuta. Aktibatzeko, exekutatu agindu hau tekla batekin, edo desaktibatu eta aktibatu berriro SandFly.</string>
+    <string name="live_recognition_torch">Linterna</string>
+    <string name="shortcut_list_gestures">Keinuen zerrenda</string>
+    <string name="shortcut_list_app_gestures">Aplikazio honetako keinuen zerrenda</string>
+    <string name="list_gestures_profile_title">Keinuak: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Ez dago keinurik</string>
+    <string name="list_app_gestures_none">Aplikazio honek ez du keinurik</string>
+    <string name="directory_kind_macro">Makroa</string>
+    <string name="directory_kind_gesture_profile">Keinu-profila</string>
+    <string name="directory_kind_keymap">Teklen mapa</string>
+    <string name="directory_kind_app">Aplikazio bateko keinuak eta lasterbideak</string>
+    <string name="directory_upload_title">Kargatu <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Azalpena</string>
+    <string name="directory_uploaded_item">Kargatu da <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, <xliff:g id="version" example="2">%2$s</xliff:g> bertsioa.</string>
+    <string name="directory_error_unchanged">Direktorioko bertsioaren berdina da.</string>
+    <string name="directory_replaces">Telefono honetan hauek ordeztuko ditu: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Ordeztu</string>
+    <string name="directory_updates_category">Eguneratzeak</string>
+    <string name="directory_version"><xliff:g id="version" example="2">%1$s</xliff:g> bertsioa</string>
+    <string name="directory_installed_version"><xliff:g id="version" example="2">%1$s</xliff:g> bertsioa, instalatuta</string>
+    <string name="directory_update_available"><xliff:g id="version" example="3">%1$s</xliff:g> bertsioa erabilgarri, <xliff:g id="installed" example="2">%2$s</xliff:g> bertsioa instalatuta</string>
+    <string name="account_error_banned">SandFly kontu hau debekatuta dago.</string>
+    <string name="account_title">SandFly kontua</string>
+    <string name="account_not_signed_in">Saioa hasi gabe</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Hasi saioa SandFly kontu batean</string>
+    <string name="account_sign_in_message">Saioa hasten duzun bakoitzean kode bat bidaltzen da helbide honetara. Helbidea ez zaie besteei erakusten.</string>
+    <string name="account_email">Helbide elektronikoa</string>
+    <string name="account_code">Kodea</string>
+    <string name="account_code_message">Idatzi helbide honetara bidalitako kodea: <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Kargetan erakusten den izena</string>
+    <string name="account_name_message">2 eta 40 karaktere artean.</string>
+    <string name="account_sign_out">Amaitu saioa</string>
+    <string name="account_failed">Huts egin du: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Eskaera gehiegi. Saiatu berriro geroago.</string>
+    <string name="account_error_email">Helbide elektronikoa ez da baliozkoa.</string>
+    <string name="account_error_code">Kodea okerra da edo iraungita dago.</string>
+    <string name="account_error_name">Izenak 2 eta 40 karaktere artean izan behar ditu.</string>
+    <string name="account_error_unavailable">Ezin da saioa hasteko mezu elektronikorik bidali orain. Saiatu berriro geroago.</string>
+    <string name="account_error_token">Saioa amaitu da. Hasi saioa berriro.</string>
+    <string name="sandfly_directory">SandFly direktorioa</string>
+    <string name="script_from_directory">SandFly direktoriotik.</string>
+    <string name="directory_upload">Kargatu SandFly direktoriora</string>
+    <string name="directory_uploading">Kargatzen</string>
+    <string name="directory_uploaded">Kargatu da <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Instalatutako kopiak automatikoki eguneratzen dira bertsio honetara SandFly-k sinatu ondoren soilik.</string>
+    <string name="directory_theme_needs_version">SandFly direktoriora kargatzeko, bertsio bat behar da.</string>
+    <string name="sound_theme_version">Bertsioa</string>
+    <string name="sound_theme_set_version">Ezarri bertsioa</string>
+    <string name="sound_theme_version_value"><xliff:g id="version" example="1.2">%1$s</xliff:g> bertsioa</string>
+    <string name="directory_error_banned">Kontu honek ezin du ezer kargatu SandFly direktoriora.</string>
+    <string name="directory_error_taken">Beste kontu batek ID hau duen script bat edo izen hau duen gai bat kargatu du.</string>
+    <string name="directory_error_removed">SandFly-k direktoriotik kendu du elementu hau.</string>
+    <string name="directory_error_version">Bertsioak <xliff:g id="version" example="1.2">%1$s</xliff:g> baino handiagoa izan behar du.</string>
+    <string name="directory_error_duplicate">Direktorioko hau bezalakoa da: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_error_large">Fitxategia handiegia da.</string>
+    <string name="directory_error_invalid">Ezin da kargatu: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Bilatu</string>
+    <string name="directory_empty">Oraindik ez da ezer kargatu</string>
+    <string name="directory_none_found">Ez da ezer aurkitu</string>
+    <string name="directory_more">Erakutsi gehiago</string>
+    <string name="directory_uploads_category">Kargak</string>
+    <string name="directory_your_uploads">Zure kargak</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Kargatzailea: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Instalatu</string>
+    <string name="directory_report">Salatu</string>
+    <string name="directory_report_title">Salatu <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">SandFly-ren garatzaileari bidaltzen zaio.</string>
+    <string name="directory_report_reason">Arrazoia</string>
+    <string name="directory_reported">Bidali da salaketa</string>
+    <string name="directory_no_uploads">Ez dago kargarik</string>
+    <string name="directory_kind_script">Scripta</string>
+    <string name="directory_kind_theme">Soinu-gaia</string>
+    <string name="directory_removed_by_sandfly">SandFly-k kendua</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> deskarga</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> deskarga</item>
+    </plurals>
+    <string name="directory_delete_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> ezabatu nahi duzu?</string>
+    <string name="directory_delete_message">SandFly direktoriotik kentzen da. Instalatutako kopiak ez dira ezabatzen.</string>
+    <string name="directory_delete">Ezabatu</string>
+    <string name="sound_themes_updates_category">Eguneratzeak</string>
+    <string name="sound_themes_auto_update">Eguneratu soinu-gaiak automatikoki</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> soinu-gai eguneratu da: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> soinu-gai eguneratu dira: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Soinu-gai guztiak eguneratuta daude</string>
+    <string name="title_pref_resume_volume_key">Berrekiteko bolumen-botoiaren sakatzea</string>
+    <string name="value_resume_volume_key_none">Bat ere ez</string>
+    <string name="message_resume_keyguard_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena, sakatu <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, edo blokeatu eta esnarazi telefonoa pantaila blokeatua ager dadin.</string>
+    <string name="message_resume_screen_on_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena, sakatu <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, edo itzali eta piztu berriro pantaila.</string>
+    <string name="message_resume_manual_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena edo sakatu <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena, edo blokeatu eta esnarazi telefonoa pantaila blokeatua ager dadin.</string>
+    <string name="message_resume_screen_on_no_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena, edo itzali eta piztu berriro pantaila.</string>
+    <string name="message_resume_manual_no_key">Berrekiteko, sakatu \"SandFly pausatuta dago\" jakinarazpena.</string>
+    <string name="resume_press_volume_down_triple">bolumena jaisteko botoia 3 aldiz bizkor</string>
+    <string name="resume_press_volume_down_double">bolumena jaisteko botoia 2 aldiz bizkor</string>
+    <string name="resume_press_volume_down_long">eta eduki sakatuta bolumena jaisteko botoia</string>
+    <string name="resume_press_volume_up_triple">bolumena igotzeko botoia 3 aldiz bizkor</string>
+    <string name="resume_press_volume_up_double">bolumena igotzeko botoia 2 aldiz bizkor</string>
+    <string name="resume_press_volume_up_long">eta eduki sakatuta bolumena igotzeko botoia</string>
+    <string name="picture_description_take">Atera argazkia</string>
+    <string name="title_pref_picture_framing_guidance">Enkoadratzeko gida</string>
+    <string name="title_pref_picture_framing_torch">Piztu linterna ilun dagoenean</string>
+    <string name="picture_framing_point">Zuzendu kamera testura</string>
+    <string name="picture_framing_move_left">Mugitu ezkerrera</string>
+    <string name="picture_framing_move_right">Mugitu eskuinera</string>
+    <string name="picture_framing_move_up">Mugitu gora</string>
+    <string name="picture_framing_move_down">Mugitu behera</string>
+    <string name="picture_framing_move_closer">Hurbildu</string>
+    <string name="picture_framing_move_farther">Urrundu</string>
+    <string name="picture_framing_hold_still">Ez mugitu</string>
+    <string name="picture_framing_no_text">Ez da testurik aurkitu</string>
+    <string name="title_pref_caller_voice">Deitzailearen ahotsa</string>
+    <string name="title_pref_caller_stream">Deitzailearen bolumena</string>
+    <string name="caller_stream_speech">Hizketaren bolumenaren berbera</string>
+    <string name="title_pref_command_feedback_queue">Jarri ilaran aginduen erantzunak</string>
+    <string name="title_place_markers">Markatzaileak</string>
+    <string name="summary_selector_place_markers">Joan pantailako hurrengo edo aurreko markatzailera</string>
+    <string name="shortcut_go_to_place_marker">Joan <xliff:g id="number" example="3">%1$d</xliff:g>. markatzailera</string>
+    <string name="shortcut_set_place_marker_number">Ezarri <xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea</string>
+    <string name="shortcut_next_place_marker">Hurrengo markatzailea</string>
+    <string name="shortcut_previous_place_marker">Aurreko markatzailea</string>
+    <string name="shortcut_set_place_marker">Ezarri markatzailea</string>
+    <string name="shortcut_delete_place_marker">Ezabatu markatzailea</string>
+    <string name="shortcut_delete_screen_place_markers">Ezabatu pantaila honetako markatzaile guztiak</string>
+    <string name="place_marker_set"><xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea ezarri da</string>
+    <string name="place_marker_number"><xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea</string>
+    <string name="place_marker_renumbered"><xliff:g id="old_number" example="2">%1$d</xliff:g>. markatzailea <xliff:g id="new_number" example="5">%2$d</xliff:g>. markatzailea da orain</string>
+    <string name="place_marker_moved_here_from"><xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea hona ekarri da hemendik: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here"><xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea hona ekarri da</string>
+    <string name="place_marker_not_found">Ez da aurkitu <xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea</string>
+    <string name="place_marker_none_numbered">Pantaila honetan ez dago <xliff:g id="number" example="3">%1$d</xliff:g>. markatzailerik</string>
+    <string name="place_markers_none">Pantaila honetan ez dago markatzailerik</string>
+    <string name="place_markers_not_found">Ez da markatzailerik aurkitu pantaila honetan</string>
+    <string name="place_marker_screen_unknown">Pantaila ezezaguna</string>
+    <string name="place_marker_deleted"><xliff:g id="number" example="3">%1$d</xliff:g>. markatzailea ezabatu da</string>
+    <string name="place_marker_none_here">Hemen ez dago markatzailerik</string>
+    <string name="place_markers_locked">Markatzaileak erabiltzeko, desblokeatu gailua</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> markatzaile ezabatu da</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> markatzaile ezabatu dira</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Kudeatu markatzaileak</string>
+    <string name="place_markers_this_screen">Pantaila hau</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> markatzaile</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> markatzaile</item>
+    </plurals>
+    <string name="place_markers_page">Orria</string>
+    <string name="place_marker_no_text">Testurik ez</string>
+    <string name="place_markers_delete_all">Ezabatu markatzaile guztiak</string>
+    <string name="place_markers_delete_all_title">Pantaila guztietako markatzaile guztiak ezabatu nahi dituzu?</string>
+    <string name="place_markers_delete">Ezabatu</string>
+    <string name="place_markers_empty">Ez dago markatzailerik</string>
+    <string name="shortcut_return_from_marker">Itzuli markatzailetik</string>
+    <string name="place_marker_no_return_position">Pantaila honetan ez dago itzultzeko posiziorik</string>
+    <string name="place_marker_return_position_not_found">Ez da aurkitu itzultzeko posizioa</string>
 </resources>

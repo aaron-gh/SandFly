@@ -250,4 +250,17 @@
     <string name="title_pref_dot_tracking">Aggiorna la posizione dei punti durante la digitazione</string>
     <string name="title_pref_return_to_previous_keyboard">Torna alla tastiera precedente</string>
     <string name="title_pref_keep_open_after_sending">Mantieni la tastiera aperta dopo l\'invio</string>
+    <string name="title_pref_one_dot_at_a_time">Componi le celle un punto alla volta</string>
+    <string name="one_handed_gestures_title">Gesti con una mano</string>
+    <string name="title_pref_orientation_lock_screen_away">Blocco dell\'orientamento in modalità schermo verso l\'esterno</string>
+    <string name="title_pref_orientation_lock_tabletop">Blocco dell\'orientamento in modalità da tavolo</string>
+    <string name="orientation_lock_unlocked">Sbloccato</string>
+    <string name="orientation_lock_rotation">Rotazione dello schermo %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Annuncia i suggerimenti di completamento automatico</string>
+    <string name="no_field_suggestions_announcement">Nessun suggerimento di completamento automatico</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d suggerimento di completamento automatico</item>
+        <item quantity="other">%d suggerimenti di completamento automatico</item>
+        <item quantity="many">%d suggerimenti di completamento automatico</item>
+    </plurals>
 </resources>

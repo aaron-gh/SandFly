@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">ਇੰਡੋਨੇਸ਼ੀਅਨ</string>
     <string name="code_user_facing_name_afrikaans">ਅਫ਼ਰੀਕਾਂਸ</string>
     <string name="bk_gesture_dictate">ਬੋਲ ਕੇ ਲਿਖਣਾ</string>
+    <string name="slate_and_stylus">ਸਲੇਟ ਅਤੇ ਸਟਾਈਲਸ ਮੋਡ</string>
+    <string name="slate_and_stylus_detail">ਡੀਵਾਈਸ ਨੂੰ ਆਪਣੇ ਵੱਲ ਸਿੱਧਾ ਖੜ੍ਹਾ ਫੜੋ, ਬਿੰਦੂ 4 5 6 ਖੱਬੇ ਅਤੇ 1 2 3 ਸੱਜੇ (ਸਲੇਟ ਅਤੇ ਸਟਾਈਲਸ ਮੋਡ)</string>
+    <string name="reverse_slate_and_stylus">ਉਲਟਾ ਸਲੇਟ ਅਤੇ ਸਟਾਈਲਸ ਮੋਡ</string>
+    <string name="reverse_slate_and_stylus_detail">ਡੀਵਾਈਸ ਨੂੰ ਆਪਣੇ ਵੱਲ ਸਿੱਧਾ ਖੜ੍ਹਾ ਫੜੋ, ਬਿੰਦੂ 1 2 3 ਖੱਬੇ ਅਤੇ 4 5 6 ਸੱਜੇ (ਉਲਟਾ ਸਲੇਟ ਅਤੇ ਸਟਾਈਲਸ ਮੋਡ)</string>
+    <string name="braille_cell_no_dots">ਕੋਈ ਬਿੰਦੂ ਨਹੀਂ</string>
+    <string name="bk_gesture_previous_field_suggestion">ਪਿਛਲਾ ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</string>
+    <string name="bk_gesture_next_field_suggestion">ਅਗਲਾ ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ</string>
+    <string name="bk_gesture_choose_field_suggestion">ਸਵੈ-ਪੂਰਨ ਸੁਝਾਅ ਚੁਣੋ</string>
 </resources>

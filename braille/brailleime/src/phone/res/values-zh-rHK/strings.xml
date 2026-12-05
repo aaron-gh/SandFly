@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">輸入時更新點的位置</string>
     <string name="title_pref_return_to_previous_keyboard">返回上一個鍵盤</string>
     <string name="title_pref_keep_open_after_sending">傳送後保持鍵盤開啟</string>
+    <string name="title_pref_one_dot_at_a_time">逐點建立點字方</string>
+    <string name="one_handed_gestures_title">單手手勢</string>
+    <string name="title_pref_orientation_lock_screen_away">螢幕背向模式的方向鎖定</string>
+    <string name="title_pref_orientation_lock_tabletop">桌面模式的方向鎖定</string>
+    <string name="orientation_lock_unlocked">未鎖定</string>
+    <string name="orientation_lock_rotation">螢幕旋轉 %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">宣佈自動完成建議</string>
+    <string name="no_field_suggestions_announcement">沒有自動完成建議</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">%d 個自動完成建議</item>
+    </plurals>
 </resources>

@@ -250,4 +250,15 @@
     <string name="title_pref_dot_tracking">စာရိုက်နေစဉ် ဒေါ့(တ်)တည်နေရာကို အပ်ဒိတ်လုပ်ရန်</string>
     <string name="title_pref_return_to_previous_keyboard">ယခင် ကီးဘုတ်သို့ ပြန်သွားရန်</string>
     <string name="title_pref_keep_open_after_sending">ပို့ပြီးနောက် ကီးဘုတ်ကို ဖွင့်ထားရန်</string>
+    <string name="title_pref_one_dot_at_a_time">တစ်ကြိမ်လျှင် အစက်တစ်စက်ဖြင့် ဆဲလ်များ တည်ဆောက်ရန်</string>
+    <string name="one_handed_gestures_title">လက်တစ်ဖက်သုံး လက်ဟန်များ</string>
+    <string name="title_pref_orientation_lock_screen_away">ဖန်သားပြင်-အဝေး မုဒ်တွင် လှည့်ပုံ လော့ခ်</string>
+    <string name="title_pref_orientation_lock_tabletop">စားပွဲပေါ် မုဒ်တွင် လှည့်ပုံ လော့ခ်</string>
+    <string name="orientation_lock_unlocked">လော့ခ်ဖွင့်ထားသည်</string>
+    <string name="orientation_lock_rotation">ဖန်သားပြင် လှည့်မှု %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">အလိုအလျောက်ဖြည့် အကြံပြုချက်များကို ကြေညာရန်</string>
+    <string name="no_field_suggestions_announcement">အလိုအလျောက်ဖြည့် အကြံပြုချက် မရှိပါ</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="other">အလိုအလျောက်ဖြည့် အကြံပြုချက် %d ခု</item>
+    </plurals>
 </resources>

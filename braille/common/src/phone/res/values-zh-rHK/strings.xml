@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">印尼文點字</string>
     <string name="code_user_facing_name_afrikaans">南非荷蘭文</string>
     <string name="bk_gesture_dictate">口述</string>
+    <string name="slate_and_stylus">點字板和點字筆模式</string>
+    <string name="slate_and_stylus_detail">將裝置直立並面向自己，左側為點 4 5 6，右側為點 1 2 3 (點字板和點字筆模式)</string>
+    <string name="reverse_slate_and_stylus">反向點字板和點字筆模式</string>
+    <string name="reverse_slate_and_stylus_detail">將裝置直立並面向自己，左側為點 1 2 3，右側為點 4 5 6 (反向點字板和點字筆模式)</string>
+    <string name="braille_cell_no_dots">沒有點</string>
+    <string name="bk_gesture_previous_field_suggestion">上一個自動完成建議</string>
+    <string name="bk_gesture_next_field_suggestion">下一個自動完成建議</string>
+    <string name="bk_gesture_choose_field_suggestion">選擇自動完成建議</string>
 </resources>

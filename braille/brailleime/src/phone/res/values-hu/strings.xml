@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">A pontok helyzetének módosítása gépelés közben</string>
     <string name="title_pref_return_to_previous_keyboard">Visszatérés az előző billentyűzetre</string>
     <string name="title_pref_keep_open_after_sending">Billentyűzet nyitva tartása küldés után</string>
+    <string name="title_pref_one_dot_at_a_time">Cellák összeállítása pontonként</string>
+    <string name="one_handed_gestures_title">Egykezes kézmozdulatok</string>
+    <string name="title_pref_orientation_lock_screen_away">Tájolás zárolása elfelé néző kijelzős módban</string>
+    <string name="title_pref_orientation_lock_tabletop">Tájolás zárolása asztali módban</string>
+    <string name="orientation_lock_unlocked">Feloldva</string>
+    <string name="orientation_lock_rotation">Képernyő-elforgatás: %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Automatikus kiegészítési javaslatok bejelentése</string>
+    <string name="no_field_suggestions_announcement">Nincsenek automatikus kiegészítési javaslatok</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d automatikus kiegészítési javaslat</item>
+        <item quantity="other">%d automatikus kiegészítési javaslat</item>
+    </plurals>
 </resources>

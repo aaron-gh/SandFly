@@ -169,4 +169,9 @@
   <string name="bk_gesture_previous_field_suggestion">Poprzednia podpowiedź autouzupełniania</string>
   <string name="bk_gesture_next_field_suggestion">Następna podpowiedź autouzupełniania</string>
   <string name="bk_gesture_choose_field_suggestion">Wybierz podpowiedź autouzupełniania</string>
+    <string name="slate_and_stylus">Tryb tabliczki i rylca</string>
+    <string name="slate_and_stylus_detail">Trzymaj urządzenie pionowo ekranem do siebie, punkty 4 5 6 po lewej, a 1 2 3 po prawej (tryb tabliczki i rylca)</string>
+    <string name="reverse_slate_and_stylus">Odwrócony tryb tabliczki i rylca</string>
+    <string name="reverse_slate_and_stylus_detail">Trzymaj urządzenie pionowo ekranem do siebie, punkty 1 2 3 po lewej, a 4 5 6 po prawej (odwrócony tryb tabliczki i rylca)</string>
+    <string name="braille_cell_no_dots">Brak punktów</string>
 </resources>

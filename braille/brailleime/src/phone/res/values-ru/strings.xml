@@ -250,4 +250,18 @@
     <string name="title_pref_dot_tracking">Обновлять положение точек во время ввода</string>
     <string name="title_pref_return_to_previous_keyboard">Возвращаться к предыдущей клавиатуре</string>
     <string name="title_pref_keep_open_after_sending">Оставлять клавиатуру открытой после отправки</string>
+    <string name="title_pref_one_dot_at_a_time">Набор клетки по одной точке</string>
+    <string name="one_handed_gestures_title">Жесты для одной руки</string>
+    <string name="title_pref_orientation_lock_screen_away">Фиксация ориентации в режиме «Экран от себя»</string>
+    <string name="title_pref_orientation_lock_tabletop">Фиксация ориентации в настольном режиме</string>
+    <string name="orientation_lock_unlocked">Не зафиксирована</string>
+    <string name="orientation_lock_rotation">Поворот экрана %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">Сообщать о подсказках автозаполнения</string>
+    <string name="no_field_suggestions_announcement">Нет подсказок автозаполнения</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d подсказка автозаполнения</item>
+        <item quantity="few">%d подсказки автозаполнения</item>
+        <item quantity="many">%d подсказок автозаполнения</item>
+        <item quantity="other">%d подсказки автозаполнения</item>
+    </plurals>
 </resources>

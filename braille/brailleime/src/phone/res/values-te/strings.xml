@@ -250,4 +250,16 @@
     <string name="title_pref_dot_tracking">టైప్ చేస్తున్నప్పుడు డాట్ స్థానాలను అప్‌డేట్ చేయండి</string>
     <string name="title_pref_return_to_previous_keyboard">మునుపటి కీబోర్డ్‌కు తిరిగి వెళ్లు</string>
     <string name="title_pref_keep_open_after_sending">పంపిన తర్వాత కీబోర్డ్‌ను తెరిచి ఉంచు</string>
+    <string name="title_pref_one_dot_at_a_time">ఒకసారి ఒక చుక్క చొప్పున సెల్‌లను రూపొందించు</string>
+    <string name="one_handed_gestures_title">ఒంటి చేతి సంజ్ఞలు</string>
+    <string name="title_pref_orientation_lock_screen_away">స్క్రీన్-దూర మోడ్‌లో ఓరియంటేషన్ లాక్</string>
+    <string name="title_pref_orientation_lock_tabletop">టేబుల్‌టాప్ మోడ్‌లో ఓరియంటేషన్ లాక్</string>
+    <string name="orientation_lock_unlocked">అన్‌లాక్ చేయబడింది</string>
+    <string name="orientation_lock_rotation">స్క్రీన్ రొటేషన్ %1$d°</string>
+    <string name="title_pref_announce_field_suggestions">ఆటోకంప్లీట్ సూచనలను ప్రకటించు</string>
+    <string name="no_field_suggestions_announcement">ఆటోకంప్లీట్ సూచనలు లేవు</string>
+    <plurals name="field_suggestions_announcement">
+        <item quantity="one">%d ఆటోకంప్లీట్ సూచన</item>
+        <item quantity="other">%d ఆటోకంప్లీట్ సూచనలు</item>
+    </plurals>
 </resources>

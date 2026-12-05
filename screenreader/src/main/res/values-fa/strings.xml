@@ -3269,4 +3269,59 @@
   <string name="translation_field_changed">نوشتار تغییر کرد. جایگزین نشد.</string>
   <string name="translation_field_too_long">نوشتار برای ترجمه خیلی طولانی است. حداکثر <xliff:g id="count" example="5,000">%1$s</xliff:g> نویسه را انتخاب کنید.</string>
   <string name="title_pref_dictation_languages">زبان‌های دیکته</string>
+    <string name="title_list_reading">خواندن موارد جدید در فهرست‌ها</string>
+    <string name="list_reading_action_on">خواندن موارد جدید در این فهرست</string>
+    <string name="list_reading_action_off">توقف خواندن موارد جدید در این فهرست</string>
+    <string name="list_reading_turned_on">موارد جدید در این فهرست خوانده می‌شود</string>
+    <string name="list_reading_turned_off">خواندن موارد جدید در این فهرست متوقف شد</string>
+    <string name="list_reading_empty">فهرستی وجود ندارد</string>
+    <string name="list_reading_remove">حذف</string>
+    <string name="list_reading_remove_all">حذف همه فهرست‌ها</string>
+    <string name="list_reading_removed">فهرست حذف شد</string>
+    <string name="label_dialog_text_position">‏نوشتاری را که به‌عنوان برچسب برای این عنصر استفاده می‌شود وارد کنید\nنام نمای داخلی وجود ندارد. موقعیت: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">‏تنظیمات دسترس‌پذیری Android</string>
+    <string name="title_pref_handwriting_gestures">اشاره‌های صفحه کلید دست خط</string>
+    <string name="handwriting_action_none">بدون کنش</string>
+    <string name="handwriting_action_space">تایپ فاصله</string>
+    <string name="handwriting_action_delete">حذف نویسه پیش از مکان‌نما</string>
+    <string name="handwriting_action_new_line">خط جدید یا کنش فیلد</string>
+    <string name="handwriting_action_next_reading">تشخیص بعدی آخرین نوشته</string>
+    <string name="handwriting_action_read_before_cursor">خواندن نوشتار پیش از مکان‌نما</string>
+    <string name="handwriting_action_read_all">خواندن همه نوشتار</string>
+    <string name="handwriting_action_next_character">رفتن به نویسه بعدی</string>
+    <string name="handwriting_action_previous_character">رفتن به نویسه قبلی</string>
+    <string name="handwriting_action_next_word">رفتن به کلمه بعدی</string>
+    <string name="handwriting_action_previous_word">رفتن به کلمه قبلی</string>
+    <string name="handwriting_action_next_sentence">رفتن به جمله بعدی</string>
+    <string name="handwriting_action_previous_sentence">رفتن به جمله قبلی</string>
+    <string name="handwriting_action_next_paragraph">رفتن به پاراگراف بعدی</string>
+    <string name="handwriting_action_previous_paragraph">رفتن به پاراگراف قبلی</string>
+    <string name="handwriting_action_start_of_text">رفتن به ابتدای نوشتار</string>
+    <string name="handwriting_action_end_of_text">رفتن به انتهای نوشتار</string>
+    <string name="handwriting_action_selection_mode">روشن یا خاموش کردن حالت انتخاب</string>
+    <string name="handwriting_action_select_all">انتخاب همه</string>
+    <string name="handwriting_action_cut">بریدن</string>
+    <string name="handwriting_action_copy">کپی</string>
+    <string name="handwriting_action_paste">جای‌گذاری</string>
+    <string name="handwriting_action_delete_all">انتخاب همه و حذف</string>
+    <string name="handwriting_action_tutorial">باز کردن آموزش گام‌به‌گام</string>
+    <string name="handwriting_action_hide">پنهان کردن صفحه‌کلید</string>
+    <string name="handwriting_action_next_keyboard">صفحه‌کلید بعدی</string>
+    <string name="handwriting_action_previous_keyboard">صفحه‌کلید قبلی</string>
+    <string name="command_perform_gesture_timeout">در <xliff:g id="seconds" example="10">%1$d</xliff:g> ثانیه اشاره‌ای انجام نشد</string>
+    <string name="script_builder_recording_started">در حال ضبط. روی مورد فشار دهید، سپس روی هر مورد پس از آن، مانند ورودی‌های منو، و بعد اعلان «در حال ضبط کنش» را باز کنید.</string>
+    <string name="script_builder_recording_unnamed">فشارها روی مواردی که شناسه یا برچسب ندارند ضبط نشد.</string>
+    <string name="hide_screen_turned_off_after_stop">‏«پنهان کردن صفحه‌نمایش» خاموش است. SandFly بلافاصله پس از پنهان شدن صفحه‌نمایش خاموش شد.</string>
+    <string name="title_pref_window_names_on_app_change">نام پنجره‌ها فقط هنگام تغییر برنامه</string>
+    <string name="directory_rights_message">فقط محتوایی را بارگذاری کنید که حق توزیع آن را دارید: محتوایی که خودتان ساخته‌اید یا اجازه هم‌رسانی آن را دارید. این شرط برای همه بخش‌های بارگذاری، مانند کد و صداها، اعمال می‌شود.</string>
+    <string name="directory_rights_agree">موافقت و بارگذاری</string>
+    <string name="directory_version_removed">‏نسخه <xliff:g id="version" example="1.2">%1$s</xliff:g> توسط SandFly حذف شد: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> نشانگر حذف شد</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> نشانگر حذف شد</item>
+    </plurals>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>، <xliff:g id="count" example="1">%2$d</xliff:g> نشانگر</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>، <xliff:g id="count" example="3">%2$d</xliff:g> نشانگر</item>
+    </plurals>
 </resources>

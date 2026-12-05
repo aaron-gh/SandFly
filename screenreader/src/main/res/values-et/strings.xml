@@ -3073,4 +3073,323 @@
   <string name="translation_field_changed">Tekst muutus. Ei asendatud.</string>
   <string name="translation_field_too_long">Tekst on tõlkimiseks liiga pikk. Vali kuni <xliff:g id="count" example="5,000">%1$s</xliff:g> märki.</string>
   <string name="title_pref_dictation_languages">Dikteerimiskeeled</string>
+    <string name="title_list_reading">Loendite uute üksuste lugemine</string>
+    <string name="list_reading_action_on">Loe selle loendi uusi üksusi</string>
+    <string name="list_reading_action_off">Lõpeta selle loendi uute üksuste lugemine</string>
+    <string name="list_reading_turned_on">Selle loendi uusi üksusi loetakse</string>
+    <string name="list_reading_turned_off">Selle loendi uusi üksusi enam ei loeta</string>
+    <string name="list_reading_empty">Loendeid pole</string>
+    <string name="list_reading_remove">Eemalda</string>
+    <string name="list_reading_remove_all">Eemalda kõik loendid</string>
+    <string name="list_reading_removed">Loend eemaldati</string>
+    <string name="label_dialog_text_position">Sisestage tekst, mida kasutatakse selle elemendi sildina\nSisemine vaate nimi puudub. Asukoht: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="title_pref_android_accessibility_settings">Androidi juurdepääsetavuse seaded</string>
+    <string name="title_pref_handwriting_gestures">Käekirjaklaviatuuri liigutused</string>
+    <string name="handwriting_action_none">Toiming puudub</string>
+    <string name="handwriting_action_space">Sisesta tühik</string>
+    <string name="handwriting_action_delete">Kustuta kursori ees olev märk</string>
+    <string name="handwriting_action_new_line">Uus rida või välja toiming</string>
+    <string name="handwriting_action_next_reading">Viimase kirjutise järgmine tõlgendus</string>
+    <string name="handwriting_action_read_before_cursor">Loe kursori ees olevat teksti</string>
+    <string name="handwriting_action_read_all">Loe kogu teksti</string>
+    <string name="handwriting_action_next_character">Liigu järgmisele märgile</string>
+    <string name="handwriting_action_previous_character">Liigu eelmisele märgile</string>
+    <string name="handwriting_action_next_word">Liigu järgmisele sõnale</string>
+    <string name="handwriting_action_previous_word">Liigu eelmisele sõnale</string>
+    <string name="handwriting_action_next_sentence">Liigu järgmisele lausele</string>
+    <string name="handwriting_action_previous_sentence">Liigu eelmisele lausele</string>
+    <string name="handwriting_action_next_paragraph">Liigu järgmisele lõigule</string>
+    <string name="handwriting_action_previous_paragraph">Liigu eelmisele lõigule</string>
+    <string name="handwriting_action_start_of_text">Liigu teksti algusesse</string>
+    <string name="handwriting_action_end_of_text">Liigu teksti lõppu</string>
+    <string name="handwriting_action_selection_mode">Lülita valikurežiim sisse või välja</string>
+    <string name="handwriting_action_select_all">Vali kõik</string>
+    <string name="handwriting_action_cut">Lõika</string>
+    <string name="handwriting_action_copy">Kopeeri</string>
+    <string name="handwriting_action_paste">Kleebi</string>
+    <string name="handwriting_action_delete_all">Vali kõik ja kustuta</string>
+    <string name="handwriting_action_tutorial">Ava õpetus</string>
+    <string name="handwriting_action_hide">Peida klaviatuur</string>
+    <string name="handwriting_action_next_keyboard">Järgmine klaviatuur</string>
+    <string name="handwriting_action_previous_keyboard">Eelmine klaviatuur</string>
+    <string name="command_perform_gesture_timeout">Liigutust ei tehtud <xliff:g id="seconds" example="10">%1$d</xliff:g> sekundi jooksul</string>
+    <string name="script_builder_recording_started">Salvestamine. Vajutage üksust, seejärel iga sellele järgnevat üksust, näiteks menüükirjeid, ja avage siis märguanne „Toimingu salvestamine“.</string>
+    <string name="script_builder_recording_unnamed">Vajutusi üksustele, millel pole ID-d ega silti, ei salvestatud.</string>
+    <string name="hide_screen_turned_off_after_stop">Ekraanikuva peitmine on välja lülitatud. SandFly lülitati välja kohe pärast ekraanikuva peitmist.</string>
+    <string name="title_pref_window_names_on_app_change">Akende nimed ainult rakenduse vahetumisel</string>
+    <string name="directory_rights_message">Laadige üles ainult sisu, mida teil on õigus levitada: sisu, mille olete ise loonud või mille jagamiseks teil on luba. See kehtib kõigele üleslaaditavale, näiteks koodile ja helidele.</string>
+    <string name="directory_rights_agree">Nõustu ja laadi üles</string>
+    <string name="directory_version_removed">SandFly eemaldas versiooni <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <string name="title_pref_sandfly_keyboard_braille_input">Braille sisestus</string>
+    <string name="title_pref_sandfly_keyboard_braille_presses">Braille klahvide vajutused</string>
+    <string name="title_pref_sandfly_keyboard_braille_keys">Braille klahvid</string>
+    <string name="braille_input_on">Braille sisestus sees</string>
+    <string name="braille_input_off">Braille sisestus väljas</string>
+    <string name="braille_input_no_dots">Punkte pole</string>
+    <string name="shortcut_toggle_braille_input">Lülita braille sisestus sisse või välja</string>
+    <string name="title_pref_sandfly_keyboard_ueb_contractions">UEB lühendid</string>
+    <string name="title_pref_sandfly_keyboard_abbreviations">Lühendid</string>
+    <string name="abbreviation_add">Lisa lühend</string>
+    <string name="abbreviation_item"><xliff:g id="abbreviation" example="omw">%1$s</xliff:g>: <xliff:g id="text" example="on my way">%2$s</xliff:g></string>
+    <string name="abbreviation_abbreviation">Lühend</string>
+    <string name="abbreviation_text">Tekst</string>
+    <string name="abbreviation_enter_abbreviation">Sisestage 1 kuni 32 tähte</string>
+    <string name="abbreviation_enter_text">Sisestage 1 kuni 500 märki ühel real</string>
+    <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, laiendus tühistati</string>
+    <string name="title_pref_category_spelling">Õigekiri</string>
+    <string name="title_pref_sandfly_keyboard_spell_checker">Õigekirjakontroll</string>
+    <string name="value_spell_checker_android">Androidi õigekirjakontroll</string>
+    <string name="value_spell_checker_dictionary">Allalaaditud sõnastik</string>
+    <string name="value_spell_checker_off">Väljas</string>
+    <string name="title_pref_sandfly_keyboard_spell_language">Õigekirjakontrolli keel</string>
+    <string name="value_spell_language_word_list">Sõnaloendi keel</string>
+    <string name="title_pref_sandfly_keyboard_download_dictionary">Laadi sõnastik alla</string>
+    <string name="title_pref_sandfly_keyboard_downloading_dictionary">Sõnastiku allalaadimine</string>
+    <string name="title_pref_sandfly_keyboard_delete_dictionary">Kustuta sõnastik</string>
+    <string name="sandfly_keyboard_download_dictionary_message"><xliff:g id="language" example="English (UK)">%1$s</xliff:g>, <xliff:g id="size" example="555 kB">%2$s</xliff:g></string>
+    <string name="sandfly_keyboard_dictionary_downloaded">Sõnastik laaditi alla</string>
+    <string name="sandfly_keyboard_dictionary_download_failed">Sõnastiku allalaadimine ebaõnnestus</string>
+    <string name="sandfly_keyboard_dictionary_deleted">Sõnastik kustutati</string>
+    <string name="directory_reviews">Arvustused</string>
+    <string name="directory_reviews_of">Arvustused: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review">Arvustus</string>
+    <string name="directory_review_of">Arvustus: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_no_reviews">Arvustusi pole</string>
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>, <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <string name="directory_review_edited">muudetud <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <string name="directory_review_removed_reason">SandFly eemaldas: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_reason">Põhjus: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <string name="directory_review_yours">Teie arvustus</string>
+    <string name="directory_review_write">Kirjuta arvustus</string>
+    <string name="directory_review_write_title">Arvusta: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_edit_title">Muuda arvustust: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_rating">Hinnang</string>
+    <string name="directory_review_text">Arvustuse tekst</string>
+    <string name="directory_review_report_title">Teavita arvustusest, autor <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_response_report_title">Teavita vastusest, autor <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_review_delete_message">Kas kustutada teie arvustus ja selle varasemad versioonid?</string>
+    <string name="directory_response_delete_message">Kas kustutada teie vastus ja selle varasemad versioonid?</string>
+    <string name="directory_response_from">Vastus, <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <string name="directory_response">Vastus</string>
+    <string name="directory_response_by">Vastus, <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_respond">Vasta</string>
+    <string name="directory_review_revisions">Arvustuse versioonid</string>
+    <string name="directory_response_revisions">Vastuse versioonid</string>
+    <string name="directory_review_edited_by_sandfly">SandFly muudetud</string>
+    <string name="directory_review_edit">Muuda arvustust</string>
+    <string name="directory_review_delete">Kustuta arvustus</string>
+    <string name="directory_response_edit">Muuda vastust</string>
+    <string name="directory_response_delete">Kustuta vastus</string>
+    <string name="directory_response_title">Vastus arvustusele, autor <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_notifications">Arvustuste märguanded</string>
+    <string name="directory_no_notifications">Märguandeid pole</string>
+    <string name="directory_notification_unread">Lugemata</string>
+    <string name="directory_notification_review_new">Uus arvustus: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_edited">Arvustust muudeti: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_deleted">SandFly kustutas teie arvustuse: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_restored">SandFly taastas teie arvustuse: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_support_edited">SandFly muutis teie arvustust: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_review_revision_deleted">SandFly kustutas teie arvustuse varasema versiooni: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_new">Vastus teie arvustusele: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_edited">Vastust teie arvustusele muudeti: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_deleted">SandFly kustutas teie vastuse arvustusele: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_restored">SandFly taastas teie vastuse arvustusele: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_support_edited">SandFly muutis teie vastust arvustusele: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_notification_response_revision_deleted">SandFly kustutas teie arvustusele antud vastuse varasema versiooni: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_review_error_own">Oma üleslaadimisi ei saa arvustada.</string>
+    <string name="directory_review_error_owner">Vastata saab ainult üleslaadija.</string>
+    <string name="directory_review_error_removed">SandFly eemaldas selle. Seda ei saa muuta.</string>
+    <string name="directory_review_error_text">Kuni 2000 märki.</string>
+    <string name="directory_review_error_revisions">Liiga palju kordi muudetud.</string>
+    <string name="directory_review_error_not_found">Ei leitud. See võib olla kustutatud.</string>
+    <plurals name="directory_stars">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> täht</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> tähte</item>
+    </plurals>
+    <plurals name="directory_rating">
+        <item quantity="one">Hinnang <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="1">%2$d</xliff:g> arvustus</item>
+        <item quantity="other">Hinnang <xliff:g id="rating" example="4.5">%1$s</xliff:g>/5, <xliff:g id="count" example="12">%2$d</xliff:g> arvustust</item>
+    </plurals>
+    <plurals name="directory_notifications_new">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> uus arvustuste märguanne</item>
+        <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> uut arvustuste märguannet</item>
+    </plurals>
+    <string name="dictation_recognition_gigaam">GigaAM (vene)</string>
+    <string name="dictation_gigaam_needs_model">GigaAM, vajab allalaaditud mudelit</string>
+    <string name="title_pref_gigaam_models">GigaAM-i mudelid (vene)</string>
+    <string name="title_pref_one_finger_tap_time">Ühe sõrme pikim puudutus</string>
+    <string name="title_pref_volume_keys_during_calls">Helitugevuse klahvide käsud kõnede ajal</string>
+    <string name="shortcut_toggle_keep_screen_on">Hoia ekraan sees või luba ekraani ajalõpp</string>
+    <string name="keep_screen_on_now_on">Ekraani hoitakse sees</string>
+    <string name="keep_screen_on_now_off">Ekraani ajalõpp lubatud</string>
+    <string name="title_pref_ai_descriptions_service">AI-teenus kirjelduste jaoks</string>
+    <string name="title_pref_ai_translation_service">AI-teenus tõlkimiseks</string>
+    <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
+    <string name="ai_use_settings_model">Mudel teenuse seadetes: <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
+    <string name="gesture_trainer_finding_touch_cancelled">Android tühistas puudutuse enne sõrme tõstmist, nagu ta teeb puudutuse puhul, mida peetakse peopesaks.</string>
+    <string name="gesture_trainer_advice_one_finger_tap_time">Sõrm jääb puudutamisel liiga kauaks ekraanile. Seade <xliff:g id="setting">%1$s</xliff:g> pikem väärtus lubab pikemaid puudutusi.</string>
+    <string name="gesture_trainer_tip_touch_cancelled">Android tühistab suure või ebaühtlase kontaktpinnaga puudutused. Puudutage väiksema kontaktpinnaga.</string>
+    <string name="item_detail_description">Kirjeldus</string>
+    <string name="shortcut_toggle_explore_by_touch">Lülita puudutusega uurimine sisse või välja</string>
+    <string name="explore_by_touch_now_on">Puudutusega uurimine sees</string>
+    <string name="explore_by_touch_now_off">Puudutusega uurimine väljas. Sisselülitamiseks käivitage see käsk klahviga või lülitage SandFly välja ja uuesti sisse.</string>
+    <string name="live_recognition_torch">Taskulamp</string>
+    <string name="shortcut_list_gestures">Kuva liigutused</string>
+    <string name="shortcut_list_app_gestures">Kuva selle rakenduse liigutused</string>
+    <string name="list_gestures_profile_title">Liigutused: <xliff:g id="profile" example="Games">%1$s</xliff:g></string>
+    <string name="list_gestures_none">Liigutusi pole</string>
+    <string name="list_app_gestures_none">Selles rakenduses pole liigutusi</string>
+    <string name="directory_kind_macro">Makro</string>
+    <string name="directory_kind_gesture_profile">Liigutuste profiil</string>
+    <string name="directory_kind_keymap">Klahvitabel</string>
+    <string name="directory_kind_app">Rakenduse liigutused ja kiirklahvid</string>
+    <string name="directory_upload_title">Laadi üles: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_description">Kirjeldus</string>
+    <string name="directory_uploaded_item">Üles laaditud: <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>, versioon <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <string name="directory_error_unchanged">Sama mis kataloogis olev versioon.</string>
+    <string name="directory_replaces">Asendab selles telefonis: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <string name="directory_replace">Asenda</string>
+    <string name="directory_updates_category">Värskendused</string>
+    <string name="directory_version">Versioon <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <string name="directory_installed_version">Versioon <xliff:g id="version" example="2">%1$s</xliff:g>, installitud</string>
+    <string name="directory_update_available">Versioon <xliff:g id="version" example="3">%1$s</xliff:g> saadaval, versioon <xliff:g id="installed" example="2">%2$s</xliff:g> installitud</string>
+    <string name="account_error_banned">See SandFly konto on blokeeritud.</string>
+    <string name="account_title">SandFly konto</string>
+    <string name="account_not_signed_in">Pole sisse logitud</string>
+    <string name="account_signed_in_as"><xliff:g id="name" example="Alex">%1$s</xliff:g>, <xliff:g id="email" example="alex@example.com">%2$s</xliff:g></string>
+    <string name="account_sign_in">Logi SandFly kontole sisse</string>
+    <string name="account_sign_in_message">Igal sisselogimisel saadetakse sellele aadressile kood. Aadressi teistele ei näidata.</string>
+    <string name="account_email">E-posti aadress</string>
+    <string name="account_code">Kood</string>
+    <string name="account_code_message">Sisestage kood, mis saadeti aadressile <xliff:g id="email" example="name@example.com">%1$s</xliff:g>.</string>
+    <string name="account_name">Üleslaadimistel kuvatav nimi</string>
+    <string name="account_name_message">2 kuni 40 märki.</string>
+    <string name="account_sign_out">Logi välja</string>
+    <string name="account_failed">Ebaõnnestus: <xliff:g id="reason" example="HTTP 500">%1$s</xliff:g></string>
+    <string name="account_error_rate">Liiga palju päringuid. Proovige hiljem uuesti.</string>
+    <string name="account_error_email">Sobimatu e-posti aadress.</string>
+    <string name="account_error_code">Vale või aegunud kood.</string>
+    <string name="account_error_name">Nimi peab olema 2 kuni 40 märki pikk.</string>
+    <string name="account_error_unavailable">Sisselogimise e-kirju ei saa praegu saata. Proovige hiljem uuesti.</string>
+    <string name="account_error_token">Välja logitud. Logige uuesti sisse.</string>
+    <string name="sandfly_directory">SandFly kataloog</string>
+    <string name="script_from_directory">SandFly kataloogist.</string>
+    <string name="directory_upload">Laadi üles SandFly kataloogi</string>
+    <string name="directory_uploading">Üleslaadimine</string>
+    <string name="directory_uploaded">Üles laaditud: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <string name="directory_uploaded_script">Installitud koopiad värskendatakse sellele versioonile automaatselt alles pärast seda, kui SandFly on selle allkirjastanud.</string>
+    <string name="directory_theme_needs_version">SandFly kataloogi üleslaadimistel peab olema versioon.</string>
+    <string name="sound_theme_version">Versioon</string>
+    <string name="sound_theme_set_version">Määra versioon</string>
+    <string name="sound_theme_version_value">Versioon <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <string name="directory_error_banned">See konto ei saa SandFly kataloogi üles laadida.</string>
+    <string name="directory_error_taken">Teine konto on üles laadinud selle ID-ga skripti või selle nimega teema.</string>
+    <string name="directory_error_removed">SandFly eemaldas selle üksuse kataloogist.</string>
+    <string name="directory_error_version">Versioon peab olema kõrgem kui <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <string name="directory_error_duplicate">Sama mis kataloogis olev üksus: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>.</string>
+    <string name="directory_error_large">Fail on liiga suur.</string>
+    <string name="directory_error_invalid">Ei saa üles laadida: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <string name="directory_search">Otsi</string>
+    <string name="directory_empty">Midagi pole veel üles laaditud</string>
+    <string name="directory_none_found">Midagi ei leitud</string>
+    <string name="directory_more">Kuva rohkem</string>
+    <string name="directory_uploads_category">Üleslaadimised</string>
+    <string name="directory_your_uploads">Teie üleslaadimised</string>
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <string name="directory_uploaded_by">Üleslaadija: <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <string name="directory_install">Installi</string>
+    <string name="directory_report">Teavita</string>
+    <string name="directory_report_title">Teavita: <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_report_message">Saadetakse SandFly arendajale.</string>
+    <string name="directory_report_reason">Põhjus</string>
+    <string name="directory_reported">Teavitus saadeti</string>
+    <string name="directory_no_uploads">Üleslaadimisi pole</string>
+    <string name="directory_kind_script">Skript</string>
+    <string name="directory_kind_theme">Heliteema</string>
+    <string name="directory_removed_by_sandfly">SandFly eemaldas</string>
+    <plurals name="directory_downloads">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> allalaadimine</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> allalaadimist</item>
+    </plurals>
+    <string name="directory_delete_title">Kas kustutada <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>?</string>
+    <string name="directory_delete_message">See eemaldatakse SandFly kataloogist. Installitud koopiad jäävad alles.</string>
+    <string name="directory_delete">Kustuta</string>
+    <string name="sound_themes_updates_category">Värskendused</string>
+    <string name="sound_themes_auto_update">Värskenda heliteemasid automaatselt</string>
+    <plurals name="sound_themes_updated">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> heliteema värskendati: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> heliteemat värskendati: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <string name="sound_themes_up_to_date">Kõik heliteemad on ajakohased</string>
+    <string name="title_pref_resume_volume_key">Helitugevuse klahvi vajutus jätkamiseks</string>
+    <string name="value_resume_volume_key_none">Puudub</string>
+    <string name="message_resume_keyguard_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“, vajutage <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> või lukustage telefon ja äratage see, et kuvataks lukustuskuva.</string>
+    <string name="message_resume_screen_on_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“, vajutage <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g> või lülitage ekraan välja ja uuesti sisse.</string>
+    <string name="message_resume_manual_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“ või vajutage <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
+    <string name="message_resume_keyguard_no_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“ või lukustage telefon ja äratage see, et kuvataks lukustuskuva.</string>
+    <string name="message_resume_screen_on_no_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“ või lülitage ekraan välja ja uuesti sisse.</string>
+    <string name="message_resume_manual_no_key">Jätkamiseks puudutage märguannet „SandFly on peatatud“.</string>
+    <string name="resume_press_volume_down_triple">kiiresti 3 korda helitugevuse vähendamise klahvi</string>
+    <string name="resume_press_volume_down_double">kiiresti 2 korda helitugevuse vähendamise klahvi</string>
+    <string name="resume_press_volume_down_long">pikalt helitugevuse vähendamise klahvi</string>
+    <string name="resume_press_volume_up_triple">kiiresti 3 korda helitugevuse suurendamise klahvi</string>
+    <string name="resume_press_volume_up_double">kiiresti 2 korda helitugevuse suurendamise klahvi</string>
+    <string name="resume_press_volume_up_long">pikalt helitugevuse suurendamise klahvi</string>
+    <string name="picture_description_take">Pildista</string>
+    <string name="title_pref_picture_framing_guidance">Kaadri juhised</string>
+    <string name="title_pref_picture_framing_torch">Lülita pimedas taskulamp sisse</string>
+    <string name="picture_framing_point">Suunake kaamera tekstile</string>
+    <string name="picture_framing_move_left">Liigutage vasakule</string>
+    <string name="picture_framing_move_right">Liigutage paremale</string>
+    <string name="picture_framing_move_up">Liigutage üles</string>
+    <string name="picture_framing_move_down">Liigutage alla</string>
+    <string name="picture_framing_move_closer">Liigutage lähemale</string>
+    <string name="picture_framing_move_farther">Liigutage kaugemale</string>
+    <string name="picture_framing_hold_still">Hoidke paigal</string>
+    <string name="picture_framing_no_text">Teksti ei leitud</string>
+    <string name="title_pref_caller_voice">Helistaja hääl</string>
+    <string name="title_pref_caller_stream">Helistaja helitugevus</string>
+    <string name="caller_stream_speech">Sama mis kõne helitugevus</string>
+    <string name="title_pref_command_feedback_queue">Käskude tagasiside järjekorda</string>
+    <string name="title_place_markers">Kohamärgid</string>
+    <string name="summary_selector_place_markers">Liigu ekraanil järgmisele või eelmisele märgile</string>
+    <string name="shortcut_go_to_place_marker">Liigu märgile <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_set_place_marker_number">Määra märk <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="shortcut_next_place_marker">Järgmine märk</string>
+    <string name="shortcut_previous_place_marker">Eelmine märk</string>
+    <string name="shortcut_set_place_marker">Määra märk</string>
+    <string name="shortcut_delete_place_marker">Kustuta märk</string>
+    <string name="shortcut_delete_screen_place_markers">Kustuta kõik selle ekraani märgid</string>
+    <string name="place_marker_set">Märk <xliff:g id="number" example="3">%1$d</xliff:g> määratud</string>
+    <string name="place_marker_number">Märk <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_marker_renumbered">Märk <xliff:g id="old_number" example="2">%1$d</xliff:g> on nüüd märk <xliff:g id="new_number" example="5">%2$d</xliff:g></string>
+    <string name="place_marker_moved_here_from">Märk <xliff:g id="number" example="3">%1$d</xliff:g> teisaldati siia. Eelmine üksus: <xliff:g id="item" example="Inbox">%2$s</xliff:g></string>
+    <string name="place_marker_moved_here">Märk <xliff:g id="number" example="3">%1$d</xliff:g> teisaldati siia</string>
+    <string name="place_marker_not_found">Märki <xliff:g id="number" example="3">%1$d</xliff:g> ei leitud</string>
+    <string name="place_marker_none_numbered">Sellel ekraanil pole märki <xliff:g id="number" example="3">%1$d</xliff:g></string>
+    <string name="place_markers_none">Sellel ekraanil pole märke</string>
+    <string name="place_markers_not_found">Sellelt ekraanilt ei leitud märke</string>
+    <string name="place_marker_screen_unknown">Tundmatu ekraan</string>
+    <string name="place_marker_deleted">Märk <xliff:g id="number" example="3">%1$d</xliff:g> kustutati</string>
+    <string name="place_marker_none_here">Siin pole märki</string>
+    <string name="place_markers_locked">Märkide kasutamiseks avage seadme lukk</string>
+    <plurals name="place_markers_deleted">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> märk kustutati</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> märki kustutati</item>
+    </plurals>
+    <string name="shortcut_manage_place_markers">Halda kohamärke</string>
+    <string name="place_markers_this_screen">See ekraan</string>
+    <plurals name="place_markers_screen_summary">
+        <item quantity="one"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> märk</item>
+        <item quantity="other"><xliff:g id="screen" example="Conversation">%1$s</xliff:g>, <xliff:g id="count" example="3">%2$d</xliff:g> märki</item>
+    </plurals>
+    <string name="place_markers_page">Leht</string>
+    <string name="place_marker_no_text">Tekst puudub</string>
+    <string name="place_markers_delete_all">Kustuta kõik märgid</string>
+    <string name="place_markers_delete_all_title">Kas kustutada kõigi ekraanide kõik märgid?</string>
+    <string name="place_markers_delete">Kustuta</string>
+    <string name="place_markers_empty">Märke pole</string>
+    <string name="shortcut_return_from_marker">Naase märgilt</string>
+    <string name="place_marker_no_return_position">Sellel ekraanil pole asukohta, kuhu naasta</string>
+    <string name="place_marker_return_position_not_found">Naasmise asukohta ei leitud</string>
 </resources>

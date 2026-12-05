@@ -165,4 +165,12 @@
     <string name="code_user_facing_name_indonesian">Indonesian</string>
     <string name="code_user_facing_name_afrikaans">Afrikaans</string>
     <string name="bk_gesture_dictate">Dictate</string>
+    <string name="slate_and_stylus">Slate and stylus mode</string>
+    <string name="slate_and_stylus_detail">Hold device upright facing you, dots 4 5 6 on the left and 1 2 3 on the right (slate and stylus mode)</string>
+    <string name="reverse_slate_and_stylus">Reverse slate and stylus mode</string>
+    <string name="reverse_slate_and_stylus_detail">Hold device upright facing you, dots 1 2 3 on the left and 4 5 6 on the right (reverse slate and stylus mode)</string>
+    <string name="braille_cell_no_dots">No dots</string>
+    <string name="bk_gesture_previous_field_suggestion">Previous autocomplete suggestion</string>
+    <string name="bk_gesture_next_field_suggestion">Next autocomplete suggestion</string>
+    <string name="bk_gesture_choose_field_suggestion">Choose autocomplete suggestion</string>
 </resources>
