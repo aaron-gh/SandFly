@@ -22,6 +22,7 @@ import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import androidx.preference.Preference;
+import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
@@ -94,6 +95,17 @@ public class TouchActivationFragment extends SandFlyLatencyReductionPreferenceFr
                 R.string.pref_explore_by_touch_key,
                 R.bool.pref_explore_by_touch_default);
     singleTap.setEnabled(touchExploration);
+    // Focus delay can turn the setting on or off while this screen is in the back stack, and a
+    // switch keeps the state it had when the screen was created.
+    if (singleTap instanceof TwoStatePreference) {
+      ((TwoStatePreference) singleTap)
+          .setChecked(
+              SharedPreferencesUtils.getBooleanPref(
+                  SharedPreferencesUtils.getSharedPreferences(context),
+                  getResources(),
+                  R.string.pref_single_tap_key,
+                  R.bool.pref_single_tap_default));
+    }
     singleTap.setOnPreferenceChangeListener(
         (pref, newValue) -> {
           SharedPreferencesUtils.getSharedPreferences(context)
