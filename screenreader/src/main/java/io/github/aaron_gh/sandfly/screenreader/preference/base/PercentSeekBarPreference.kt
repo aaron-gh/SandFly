@@ -18,18 +18,26 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.content.Context
 import android.os.Bundle
+import android.text.InputType
 import android.util.AttributeSet
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
+import android.widget.FrameLayout
 import android.widget.SeekBar
+import androidx.appcompat.app.AlertDialog
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.preference.PreferenceViewHolder
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /**
  * A slider of a percentage. It speaks its value as a percentage, rather than its position between
- * its minimum and maximum, and swipes move it by its increment.
+ * its minimum and maximum, swipes move it to the next multiple of its increment, and activating it
+ * opens a field for an exact percentage.
  */
 class PercentSeekBarPreference
 @JvmOverloads
@@ -45,15 +53,88 @@ constructor(context: Context, attrs: AttributeSet? = null) :
       AccessibilityActionCompat.ACTION_SCROLL_BACKWARD,
       null,
     ) { _, _ ->
-      moveTo(seekBar, value - seekBarIncrement)
+      moveTo(seekBar, stepDown(value))
     }
     ViewCompat.replaceAccessibilityAction(
       seekBar,
       AccessibilityActionCompat.ACTION_SCROLL_FORWARD,
       null,
     ) { _, _ ->
-      moveTo(seekBar, value + seekBarIncrement)
+      moveTo(seekBar, stepUp(value))
     }
+    ViewCompat.replaceAccessibilityAction(seekBar, AccessibilityActionCompat.ACTION_CLICK, null) {
+      _,
+      _ ->
+      askValue()
+      true
+    }
+  }
+
+  /** The next multiple of the increment above [current], so that typed values rejoin the steps. */
+  private fun stepUp(current: Int): Int {
+    val step = seekBarIncrement.coerceAtLeast(1)
+    return Math.floorDiv(current, step) * step + step
+  }
+
+  /** The next multiple of the increment below [current]. */
+  private fun stepDown(current: Int): Int {
+    val step = seekBarIncrement.coerceAtLeast(1)
+    return Math.floorDiv(current + step - 1, step) * step - step
+  }
+
+  /** Opens a field for a whole percentage from the slider's minimum to its maximum. */
+  private fun askValue() {
+    val padding = (20 * context.resources.displayMetrics.density).toInt()
+    val edit =
+      KeyboardSafeEditText(context).apply {
+        inputType = InputType.TYPE_CLASS_NUMBER
+        imeOptions = EditorInfo.IME_ACTION_DONE
+        hint = title
+        setText(value.toString())
+        selectAll()
+      }
+    val frame =
+      FrameLayout(context).apply {
+        setPadding(padding, padding / 2, padding, 0)
+        addView(edit)
+      }
+    val dialog =
+      MaterialAlertDialogBuilder(context)
+        .setTitle(title)
+        .setView(frame)
+        .setPositiveButton(android.R.string.ok, null)
+        .setNegativeButton(android.R.string.cancel, null)
+        .create()
+    dialog.setOnShowListener {
+      val ok = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
+      ok?.setOnClickListener {
+        val entered = edit.text.toString().trim().toIntOrNull()?.takeIf { it in min..max }
+        if (entered == null) {
+          edit.error = context.getString(R.string.percent_slider_invalid, min, max)
+          return@setOnClickListener
+        }
+        dialog.dismiss()
+        // As the user's own change, so that the preference's listener runs.
+        if (callChangeListener(entered)) {
+          value = entered
+        }
+      }
+      edit.setOnEditorActionListener { _, actionId, event ->
+        when {
+          actionId == EditorInfo.IME_ACTION_DONE -> {
+            ok?.performClick()
+            true
+          }
+          event?.keyCode == KeyEvent.KEYCODE_ENTER -> {
+            if (event.action == KeyEvent.ACTION_DOWN) ok?.performClick()
+            true
+          }
+          else -> false
+        }
+      }
+    }
+    dialog.show()
+    edit.requestFocus()
   }
 
   private fun moveTo(seekBar: SeekBar, newValue: Int): Boolean {
