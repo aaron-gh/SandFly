@@ -2630,6 +2630,8 @@
       Description: This is spoken to the user. [CHAR LIMIT=NONE]
     -->
     <string name="screen_brightness_restored">Showing screen</string>
+    <!-- Spoken when SandFly starts and finds that it was turned off within seconds of hiding the screen, which some phones do, so it turned the Hide screen setting off instead of hiding the screen again. [CHAR LIMIT=NONE] -->
+    <string name="hide_screen_turned_off_after_stop">Hide screen is off. SandFly was turned off right after the screen was hidden.</string>
 
     <!--
       Text that is temporary displayed on the screen when user chose screen dimming option. [CHAR_LIMIT=NONE]

@@ -54,6 +54,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.monitor.DeviceConfigurationMonitor.OnConfigurationChangedListener;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
@@ -109,7 +110,21 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   private FeedbackReturner pipeline;
   private final SharedPreferences prefs;
   private final DimScreenNotifier dimScreenNotifier;
+  private static final String TAG = "DimScreenActor";
+
   private boolean isDimmed;
+
+  /**
+   * Set while the screen has been hidden for less than {@link #HIDDEN_CONFIRM_MS}. Some phones
+   * turn SandFly off right after the curtain appears; still set at the next start, it turns Hide
+   * screen off so that SandFly doesn't hide the screen and get turned off again at every start.
+   */
+  @VisibleForTesting static final String PREF_HIDDEN_UNCONFIRMED = "hide_screen_unconfirmed";
+
+  @VisibleForTesting static final long HIDDEN_CONFIRM_MS = 10_000;
+
+  private final Handler confirmHandler = new Handler(Looper.getMainLooper());
+  private final Runnable confirmHidden = () -> clearHiddenUnconfirmed();
   private boolean stopFeedback;
   private WindowManager windowManager;
   @Nullable private LayoutParams viewParams;
@@ -252,6 +267,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
     if (!isDimmed) {
       isDimmed = true;
+      prefs.edit().putBoolean(PREF_HIDDEN_UNCONFIRMED, true).apply();
+      confirmHandler.removeCallbacks(confirmHidden);
+      confirmHandler.postDelayed(confirmHidden, HIDDEN_CONFIRM_MS);
       initView();
       addExitInstructionView();
       FocusIndicatorUtils.setAccessibilityFocusAppearance(
@@ -408,6 +426,23 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   }
 
   public void resume() {
+    if (prefs.getBoolean(PREF_HIDDEN_UNCONFIRMED, false)) {
+      clearHiddenUnconfirmed();
+      if (isDimmingEnabled()) {
+        LogUtils.w(TAG, "Hide screen turned off: SandFly stopped right after hiding the screen");
+        SharedPreferencesUtils.putBooleanPref(
+            prefs, service.getResources(), R.string.pref_dim_when_talkback_enabled_key, false);
+        HiddenScreenBrightness.restore(service);
+        if (pipeline != null) {
+          pipeline.returnFeedback(
+              EVENT_ID_UNTRACKED,
+              Feedback.speech(
+                  service.getString(R.string.hide_screen_turned_off_after_stop),
+                  announcementOptions(SpeechController.QUEUE_MODE_QUEUE)));
+        }
+        return;
+      }
+    }
     if (isDimmingEnabled()) {
       makeScreenDim();
     } else {
@@ -440,9 +475,21 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     view = null;
   }
 
+  private void clearHiddenUnconfirmed() {
+    confirmHandler.removeCallbacks(confirmHidden);
+    prefs.edit().remove(PREF_HIDDEN_UNCONFIRMED).apply();
+  }
+
   /** Turns off screen dimming without setting the shared preference. */
   private void makeScreenBright() {
     boolean wasDimmed = isDimmed;
+    // Shown again while SandFly runs: not a turn-off. When SandFly is shutting down, the mark stays
+    // for the next start to find.
+    if (!stopFeedback) {
+      clearHiddenUnconfirmed();
+    } else {
+      confirmHandler.removeCallbacks(confirmHidden);
+    }
     if (isDimmed) {
       isDimmed = false;
       isInstructionDisplayed = false;
