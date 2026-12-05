@@ -203,6 +203,22 @@ The table reading controls appear in the list only in tables. In Google Sheets, 
 
 Whether SandFly reads row and column numbers and column headers with each cell is set by **Verbosity** > **Speak row and column numbers** and **Read column headers**. See [](#verbosity). Keyboard commands that read the row and column headers are described in [](#keyboards).
 
+#### Read new items in a list {#reading-new-list-items}
+
+SandFly can read the items an app adds to a list while you do something else, such as the messages, gifts and joins in the chat of a TikTok live stream.
+
+1. Move focus to an item in the list.
+2. Open **Actions** and choose **Read new items in this list**.
+
+SandFly then reads each item added to that list whenever its app shows the list, also after the app or the phone restarts. To stop, choose **Stop reading new items in this list** in the **Actions** of an item in the list.
+
+- New items are read after the speech in progress, one at a time and at most two a second. When more arrive than SandFly can read, the oldest waiting are left out, so that at most five wait.
+- Moving focus or other speech that you cause stops the item being read; the next new item is read after it.
+- SandFly compares the rows on the screen with the rows before. Lists that add items at the end and lists that add them at the top both work. An item whose text changes, such as a gift counter, isn't read again.
+- Rows that appear because you scroll the list aren't read.
+
+**Verbosity** > **Read new items in lists** lists the lists whose new items are read, with the name of the app of each. Double-tap a list and choose **Remove**, or use **Remove** in its **Actions**, to stop reading its new items. **Remove all lists**, at the end, removes every list.
+
 ### Windows, containers and items below {#reading-windows}
 
 - To move to the next window, swipe down with four fingers. To move to the previous window, swipe up with four fingers. These are **Next window** and **Previous window**.

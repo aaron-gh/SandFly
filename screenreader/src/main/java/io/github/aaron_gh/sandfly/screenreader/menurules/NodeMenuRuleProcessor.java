@@ -179,8 +179,12 @@ public class NodeMenuRuleProcessor implements NodeMenuProvider {
   private boolean hasMenuItems(
       MenuRules rule, NodeMenuRule nodeMenuRule, AccessibilityNodeInfoCompat node) {
     if (rule == MenuRules.RULE_CUSTOM_ACTION) {
+      // Read new items in this list, which every item in a list has, gives no hint.
       return menuItemCreator.hasActionMenuItem(
-          service, node, /* includeAncestors= */ false, (item) -> true);
+          service,
+          node,
+          /* includeAncestors= */ false,
+          (item) -> !CustomActionMenu.isListReadingItem(item));
     }
     List<ContextMenuItem> items =
         nodeMenuRule.getMenuItemsForNode(service, node, /* includeAncestors= */ false);

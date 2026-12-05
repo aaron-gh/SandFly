@@ -268,6 +268,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import io.github.aaron_gh.sandfly.screenreader.labeling.CustomLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.StoragelessLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.listreading.ListReader;
 import io.github.aaron_gh.sandfly.screenreader.logging.EventLatencyLogger;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
@@ -960,6 +961,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private DisplayMonitor displayMonitor;
   private ProcessorEventQueue processorEventQueue;
   private ProcessorPhoneticLetters processorPhoneticLetters;
+  private @Nullable ListReader listReader;
 
   /** Characters the braille keyboard said as it typed them, so the app's report isn't echoed. */
   private final SpokenTyping brailleKeyboardSpokenTyping = new SpokenTyping();
@@ -4092,6 +4094,8 @@ public class SandFlyService extends AccessibilityServiceCompat
     addEventListener(processorEventQueue);
     addEventListener(processorPhoneticLetters);
     addEventListener(new ProcessorEmojiTraversal(this, pipeline.getFeedbackReturner()));
+    listReader = new ListReader(this, pipeline.getFeedbackReturner());
+    addEventListener(listReader);
 
     // Create window event interpreter and announcer.
     windowEventInterpreter = new WindowEventInterpreter(this, displayMonitor);
@@ -4913,6 +4917,9 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     if (fullScreenReadActor != null) {
       fullScreenReadActor.shutdown();
+    }
+    if (listReader != null) {
+      listReader.shutdown();
     }
     if (numberAdjustor != null) {
       numberAdjustor.stopSkipping();
@@ -6849,6 +6856,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       unregisterGestureDetectionOnDisplay(displayIdToTouchInteractionMonitors.keyAt(0));
     }
     SyntheticTouches.setDetectionRegistered(false);
+  }
+
+  /** Reads the new items of the lists in Read new items in lists, or null before it is set up. */
+  public @Nullable ListReader getListReader() {
+    return listReader;
   }
 
   /** Public for the SandFly AI module, which runs outside this package. */
