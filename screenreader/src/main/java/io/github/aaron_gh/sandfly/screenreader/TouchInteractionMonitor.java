@@ -477,10 +477,6 @@ public class TouchInteractionMonitor
 
   private final ExploredTapDoubleTap exploredTapDoubleTap = new ExploredTapDoubleTap();
 
-  // Whether this touch may be the second tap of a double tap, so that a Focus delay shorter than a
-  // tap doesn't explore it while it is down.
-  private boolean possibleSecondTap;
-
   // Single-tap to activate: whether it is on, how far around the focused item a tap counts, and
   // whether a tap counts only within the time between taps after the touch before it.
   private boolean singleTapActivation;
@@ -1373,7 +1369,6 @@ public class TouchInteractionMonitor
           requestTouchExplorationDelayed.cancel();
         }
         requestTouchExplorationDelayed.post(event.getEventTime());
-        possibleSecondTap = false;
         singleTapCandidate = isSingleTapCandidate(event);
         if (singleTapCandidate) {
           // A tap here runs the double-tap command, and a finger held still the double-tap-and-hold
@@ -1390,7 +1385,6 @@ public class TouchInteractionMonitor
             doubleTapSlopPx)) {
           // The second tap of a double tap whose first tap was explored: it is explored only once
           // it can no longer be a tap.
-          possibleSecondTap = true;
           requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
         } else if (doubleTapAfterSwipe.waits(event.getEventTime())
             && !isLiftToType
@@ -1419,15 +1413,10 @@ public class TouchInteractionMonitor
                         + SWIPE_START_MARGIN_MS);
               } else if (event.getEventTime() - event.getDownTime()
                       >= Math.max(touchFocusUserIntentTimeout, swipeReportDelay.floorMs())
-                  && !doubleTapAfterSwipe.waits(event.getDownTime())
-                  && !possibleSecondTap) {
+                  && !doubleTapAfterSwipe.waits(event.getDownTime())) {
                 // The delay has passed by this event, which shows the finger still: explored now,
-                // rather than by a timer that can run before this event is handled. A possible
-                // second tap waits for its timer, which runs out once it can no longer be a tap.
+                // rather than by a timer that can run before this event is handled.
                 requestTouchExplorationDelayed.cancel();
-                // As when the timer runs out: the delay is shorter than a tap, so this touch can be
-                // the first tap of a double tap.
-                exploredByShortDelay = true;
                 requestTouchExploration("shortFocusDelayStill");
               }
             }
