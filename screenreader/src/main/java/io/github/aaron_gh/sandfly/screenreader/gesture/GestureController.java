@@ -204,6 +204,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelDialogManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.listreading.ListReading;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NextKeyboard;
 import io.github.aaron_gh.sandfly.screenreader.overview.PreviousApp;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
@@ -623,6 +624,7 @@ public class GestureController {
     R.string.shortcut_value_announce_phonetic_pronunciation,
     R.string.shortcut_value_speak_position,
     R.string.shortcut_value_speak_coordinates,
+    R.string.shortcut_value_toggle_list_reading,
     R.string.shortcut_value_copy_item_details,
     R.string.shortcut_value_copy_screen_tree,
     R.string.shortcut_value_repeat_last_spoken_phrase,
@@ -1751,6 +1753,10 @@ public class GestureController {
           pipeline.returnFeedback(
               eventId,
               Feedback.requestedSpeech(describePosition()));
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_list_reading))) {
+      ListReading.toggleAround(
+          service, accessibilityFocusMonitor.getAccessibilityFocus(false), pipeline);
+      result = true;
     } else if (action.equals(service.getString(R.string.shortcut_value_speak_coordinates))) {
       result =
           pipeline.returnFeedback(

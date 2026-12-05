@@ -123,6 +123,12 @@ object MenuCommands {
       R.id.viewpager_menu,
     )
     command(
+      R.string.pref_show_context_menu_list_reading_setting_key,
+      R.bool.pref_show_context_menu_list_reading_default,
+      R.string.shortcut_value_toggle_list_reading,
+      R.id.list_reading_menu,
+    )
+    command(
       R.string.pref_show_context_menu_labeling_setting_key,
       R.bool.pref_show_context_menu_labeling_default,
       R.string.shortcut_value_label,

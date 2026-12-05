@@ -41,6 +41,7 @@ public class NodeMenuRuleCreator {
     RULE_CUSTOM_ACTION(R.id.custom_action_menu),
     RULE_TEXT_ENTITIES(R.id.text_entities_menu),
     RULE_VIEWPAGER(R.id.viewpager_menu),
+    RULE_LIST_READING(R.id.list_reading_menu),
     RULE_GRANULARITY(R.id.granularity_menu),
     RULE_IMAGE_CAPTION(R.id.image_caption_menu),
     RULE_TEXT_FORMATTING(R.id.text_formatting),
@@ -64,6 +65,7 @@ public class NodeMenuRuleCreator {
   private final RuleAction ruleAction;
   private final NodeMenuRule ruleTextEntities;
   private final NodeMenuRule ruleViewPager;
+  private final NodeMenuRule ruleListReading;
   private final NodeMenuRule ruleGranularity;
   private final NodeMenuRule ruleImageCaption;
   private final NodeMenuRule ruleTextFormatting;
@@ -78,6 +80,7 @@ public class NodeMenuRuleCreator {
     ruleAction = new RuleAction(pipeline, actorState, accessibilityFocusMonitor, analytics);
     ruleTextEntities = new RuleTextEntities(pipeline);
     ruleViewPager = new RuleViewPager(pipeline, analytics);
+    ruleListReading = new RuleListReading(pipeline);
     ruleGranularity = new RuleGranularity(pipeline, actorState, analytics);
     ruleImageCaption = new RuleImageCaption(pipeline, actorState, analytics);
     ruleTextFormatting = new RuleTextFormatting(pipeline, analytics);
@@ -128,6 +131,7 @@ public class NodeMenuRuleCreator {
       case RULE_CUSTOM_ACTION -> ruleAction;
       case RULE_TEXT_ENTITIES -> ruleTextEntities;
       case RULE_VIEWPAGER -> ruleViewPager;
+      case RULE_LIST_READING -> ruleListReading;
       case RULE_GRANULARITY -> ruleGranularity;
       case RULE_IMAGE_CAPTION -> ruleImageCaption;
       case RULE_TEXT_FORMATTING -> ruleTextFormatting;

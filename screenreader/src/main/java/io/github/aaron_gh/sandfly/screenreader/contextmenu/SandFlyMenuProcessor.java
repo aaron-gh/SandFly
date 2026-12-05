@@ -190,6 +190,9 @@ public class SandFlyMenuProcessor {
     // Page Navigation
     addItemOrSubMenuForCurrentNode(
         menu, R.id.viewpager_menu, R.string.title_viewpager_controls, ORDER_PAGE_NAVIGATION);
+    // Read new items in this list
+    addItemOrSubMenuForCurrentNode(
+        menu, R.id.list_reading_menu, R.string.list_reading_action_on, ORDER_PAGE_NAVIGATION);
     // Labeling
     addItemOrSubMenuForCurrentNode(
         menu, R.id.labeling_breakout_add_label, R.string.title_labeling_controls, ORDER_LABELS);

@@ -784,6 +784,7 @@ object Commands {
         gesture(R.string.shortcut_value_announce_status, R.string.shortcut_announce_status)
         gesture(R.string.shortcut_value_speak_position, R.string.shortcut_speak_position)
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)
+        gesture(R.string.shortcut_value_toggle_list_reading, R.string.list_reading_action_on)
         gesture(
           R.string.shortcut_value_announce_current_time_and_date,
           R.string.shortcut_announce_current_time_and_date,
