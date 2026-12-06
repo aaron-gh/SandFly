@@ -6078,11 +6078,21 @@ public class FocusProcessorForLogicalNavigation {
         finishShortNativeScroll(scrollable, pivot, finish, scrollAction, eventId);
       }
       @Nullable AccessibilityNodeInfoCompat tracker = trackerFor(pivot, scrollable, contentUp);
+      boolean mayWatchItems = speakWhileScrolling && navigationAction.shouldScroll;
+      boolean sideways = (tracker != null || mayWatchItems) && scrollsSideways(scrollable);
       // Items of a sideways list come beside the pivot's, which the watch doesn't look for.
-      boolean watchItems =
-          speakWhileScrolling && navigationAction.shouldScroll && !scrollsSideways(scrollable);
+      boolean watchItems = mayWatchItems && !sideways;
       if (tracker != null || watchItems) {
         ScrollTrack track = new ScrollTrack(callback, scrollable, tracker, eventId);
+        // A list that also scrolls up and down, such as a page wider than the screen, may have
+        // moved up or down. A followed node as wide as the list stays at its sides while it moves.
+        // A pager moves a page for longer than a row of cards, so its scroll events decide. These
+        // are followed as before.
+        track.sideways =
+            sideways
+                && isNarrowerThanList(track.last, track.listBounds)
+                && !VerticalNavigation.scrollsVertically(scrollable)
+                && Role.getRole(scrollable) != Role.ROLE_PAGER;
         track.quietAtStart = scrollStartedQuiet;
         track.actionCountAtStart = scrollActionCount;
         if (watchItems) {
@@ -6295,7 +6305,16 @@ public class FocusProcessorForLogicalNavigation {
     final Rect listBounds = new Rect();
     final StringBuilder steps = new StringBuilder();
     int previousStep;
+
+    /** How far the followed node has moved up, or left when it is followed {@link #sideways}. */
     int totalShift;
+
+    /**
+     * Whether the followed node is read for its move left and right: the list, not a pager, scrolls
+     * only sideways, and the node is narrower than it.
+     */
+    boolean sideways;
+
     boolean moved;
 
     /** Whether the list was still when the scroll started. */
@@ -7311,13 +7330,15 @@ public class FocusProcessorForLogicalNavigation {
       searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
       return;
     }
-    int shift = edgeShift(track.last.top, now.top, track.last.bottom, now.bottom);
+    int shift = trackedShift(track.last, now, track.sideways);
     int step = Math.abs(shift);
     track.totalShift += shift;
     track.steps.append(' ').append(step);
     // A node cut off by the list's edge stops moving there while the list goes on, so its steps
     // only count while it is inside the list.
-    boolean clipped = touchesEdge(now, track.listBounds) || touchesEdge(track.last, track.listBounds);
+    boolean clipped =
+        touchesScrollEdge(now, track.listBounds, track.sideways)
+            || touchesScrollEdge(track.last, track.listBounds, track.sideways);
     boolean slowed = !clipped && trackerSlowed(step, track.previousStep, track.moved);
     track.moved |= step > 0;
     track.last.set(now);
@@ -7331,17 +7352,37 @@ public class FocusProcessorForLogicalNavigation {
     } else if (clipped && listStillMoving() && elapsed < TRACK_MAX_MS) {
       // The scroll events decide while the node is cut off.
     } else if (slowed || clipped || elapsed >= TRACK_MAX_MS) {
+      if (track.sideways && !slowed) {
+        // A sideways list that hasn't slowed down by TRACK_MAX_MS, or whose node is cut off, is
+        // left to its scroll events, as before it was followed sideways.
+        LogUtils.d(
+            TAG,
+            "Sideways list %s after %d ms; following scroll events.",
+            clipped ? "cut off the followed node" : "not slowed",
+            elapsed);
+        trackedCallback = null;
+        searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
+        return;
+      }
       LogUtils.d(
           TAG,
           "List %s after %d ms; steps%s; searching now.",
           slowed ? "slowed down" : clipped ? "slowed down by its scroll events" : "still moving",
           elapsed,
           track.steps);
-      listSettled = true;
+      // A sideways row may still snap to an item once it has slowed down, so the checks for a list
+      // that moves on stay.
+      listSettled = !track.sideways;
       trackedCallback = null;
       track.scrollable.refresh();
       readListAgain(track.scrollable);
-      onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, track.totalShift);
+      if (track.sideways) {
+        // A node that moved and came back still shows a scroll, as the scroll event paths say.
+        onAutoScrolled(
+            track.scrollable, track.eventId, track.totalShift != 0 ? track.totalShift : 1, 0);
+      } else {
+        onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, track.totalShift);
+      }
       return;
     }
     track.previousStep = step;
@@ -7355,6 +7396,43 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static boolean touchesEdge(Rect bounds, Rect list) {
     return Math.abs(bounds.top - list.top) <= 1 || Math.abs(bounds.bottom - list.bottom) <= 1;
+  }
+
+  /**
+   * Returns how far a followed node moved from {@code before} to {@code after}, as a scroll delta:
+   * up, or left in a list that scrolls {@code sideways}, measured as {@link #edgeShift} measures it
+   * up and down.
+   */
+  @VisibleForTesting
+  static int trackedShift(Rect before, Rect after, boolean sideways) {
+    return sideways
+        ? edgeShift(before.left, after.left, before.right, after.right)
+        : edgeShift(before.top, after.top, before.bottom, after.bottom);
+  }
+
+  /** Whether {@code edge} is at the list's side at {@code side}, within a pixel of rounding. */
+  private static boolean atSide(int edge, int side) {
+    return Math.abs(edge - side) <= 1;
+  }
+
+  /**
+   * Whether a followed node with {@code node} bounds is narrower than a list with {@code list}
+   * bounds, so that it shows the list moving sideways, rather than staying at the list's sides.
+   */
+  @VisibleForTesting
+  static boolean isNarrowerThanList(Rect node, Rect list) {
+    return !node.isEmpty() && node.width() * 10 < list.width() * 9;
+  }
+
+  /**
+   * As {@link #touchesEdge}, at the edges that a list cuts its nodes off at while it scrolls: left
+   * and right for one that scrolls {@code sideways}.
+   */
+  @VisibleForTesting
+  static boolean touchesScrollEdge(Rect bounds, Rect list, boolean sideways) {
+    return sideways
+        ? atSide(bounds.left, list.left) || atSide(bounds.right, list.right)
+        : touchesEdge(bounds, list);
   }
 
   @IntDef({LIST_MOVING, LIST_STOPPED, LIST_NOT_SCROLLED})

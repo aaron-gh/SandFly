@@ -213,6 +213,42 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun nodeOfASidewaysListMovesAndIsCutOffAtItsSides() {
+    val list = Rect(0, 474, 1080, 810)
+    // A card cut off by the list's right edge, as in a banking app's row of cards. Its top is at
+    // the list's top, which doesn't cut it off.
+    val card = Rect(480, 474, 1080, 762)
+    assertTrue(FocusProcessorForLogicalNavigation.touchesScrollEdge(card, list, true))
+    val inside = Rect(48, 474, 528, 762)
+    assertFalse(FocusProcessorForLogicalNavigation.touchesScrollEdge(inside, list, true))
+    // Moved 400 px left, measured by its left edge.
+    val moved = Rect(80, 474, 680, 762)
+    assertEquals(400, FocusProcessorForLogicalNavigation.trackedShift(card, moved, true))
+    // Cut off at the list's left, only its right edge shows it moving on.
+    val leaving = Rect(0, 474, 300, 762)
+    val gone = Rect(0, 474, 100, 762)
+    assertEquals(200, FocusProcessorForLogicalNavigation.trackedShift(leaving, gone, true))
+  }
+
+  @Test
+  fun onlyANodeNarrowerThanASidewaysListShowsItMove() {
+    val list = Rect(0, 474, 1080, 810)
+    val card = Rect(480, 474, 1080, 762)
+    assertTrue(FocusProcessorForLogicalNavigation.isNarrowerThanList(card, list))
+    // A pager's page stays at the list's sides while the pager moves.
+    assertFalse(FocusProcessorForLogicalNavigation.isNarrowerThanList(Rect(list), list))
+    assertFalse(FocusProcessorForLogicalNavigation.isNarrowerThanList(Rect(), list))
+  }
+
+  @Test
+  fun nodeOfAVerticalListThatGrowsWiderHasNotMoved() {
+    // A time label in a list that scrolls up and down, changing from 9:59 to 10:00.
+    val before = Rect(48, 900, 300, 960)
+    val after = Rect(48, 900, 312, 960)
+    assertEquals(0, FocusProcessorForLogicalNavigation.trackedShift(before, after, false))
+  }
+
+  @Test
   fun listWithoutScrollEventsWaitsBriefly() {
     assertTrue(FocusProcessorForLogicalNavigation.listStillMoving(1179, 1000, 0, 0, 0, 0))
     assertFalse(FocusProcessorForLogicalNavigation.listStillMoving(1180, 1000, 0, 0, 0, 0))
