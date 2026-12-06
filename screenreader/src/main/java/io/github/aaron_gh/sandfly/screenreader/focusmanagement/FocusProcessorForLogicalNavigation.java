@@ -326,6 +326,9 @@ public class FocusProcessorForLogicalNavigation {
   /** Where the pivot of the last auto scroll was when that scroll started. */
   private final Rect pivotBoundsAtScrollStart = new Rect();
 
+  /** Whether the pivot was shown when the last auto scroll started. */
+  private boolean pivotShownAtScrollStart;
+
   /** The list of the last auto scroll, when it is known to scroll a page in one scroll event. */
   private @Nullable AccessibilityNodeInfoCompat oneEventScrollList;
 
@@ -8010,6 +8013,39 @@ public class FocusProcessorForLogicalNavigation {
     return bits == null ? 0 : bits;
   }
 
+  /**
+   * Searches {@code list} now when its scroll moved {@code pivot}, shown when the scroll started,
+   * off the screen without any scroll event. The pages of the OnePlus launcher do that: they move
+   * sideways in a ScrollView, which a pivot followed up and down doesn't show. The scroll's timeout
+   * would take the scroll as failed and move focus past the list. As after any scroll the pivot
+   * left, the search waits for the list to stop. Returns whether it found such a scroll.
+   */
+  private boolean searchIfScrolledSilently(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
+    // A list known to send one scroll event for a page sends it when the page has moved.
+    if (scrollOfOneEventList
+        || !pivotShownAtScrollStart
+        || AccessibilityNodeInfoUtils.isVisible(pivot)
+        || !AccessibilityNodeInfoUtils.isVisible(list)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    // A pivot hidden where it was, such as an item the app collapsed, doesn't show a scroll.
+    if (now.equals(pivotBoundsAtScrollStart)
+        || !AccessibilityNodeInfoUtils.hasAncestor(pivot, list)) {
+      return false;
+    }
+    LogUtils.d(
+        TAG,
+        "The list sent no scroll event in %d ms, but the focused item left the screen; searching.",
+        SystemClock.uptimeMillis() - lastAutoScrollUptime);
+    trackedCallback = null;
+    readListAgain(list);
+    onAutoScrolled(list, EVENT_ID_UNTRACKED, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
+    return true;
+  }
+
   /** How long after a scroll a list without row numbers counts as not scrolled by it. */
   private static final long UNSCROLLED_LIST_MS = 450;
 
@@ -8018,7 +8054,8 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Ends the scroll of {@code callback} as failed when {@code scrollable} has still sent no scroll
-   * event and the pivot is where it was when the scroll started, without filling the list.
+   * event and the pivot is where it was when the scroll started, without filling the list. If the
+   * pivot left the screen instead, the list scrolled without telling, and is searched.
    */
   private void moveOnIfListStillUnscrolled(
       AutoScrollCallback callback, AccessibilityNodeInfoCompat scrollable) {
@@ -8027,7 +8064,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat pivot = AccessibilityNodeInfoCompat.obtain(callback.pivot);
     AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.obtain(scrollable);
-    if (!pivot.refresh() || !list.refresh() || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
+    if (!pivot.refresh()
+        || !list.refresh()
+        // Only the default target waits for the list to stop after the pivot left it.
+        || (callback.sourceAction.targetType == NavigationTarget.TARGET_DEFAULT
+            && searchIfScrolledSilently(list, pivot))
+        || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
       return;
     }
     Rect now = new Rect();
@@ -10210,6 +10252,7 @@ public class FocusProcessorForLogicalNavigation {
       parent.scrollActionReturnedUptime = Long.MAX_VALUE;
       noteScrollWindow(pivot.getWindowId());
       pivot.getBoundsInScreen(parent.pivotBoundsAtScrollStart);
+      parent.pivotShownAtScrollStart = AccessibilityNodeInfoUtils.isVisible(pivot);
       parent.firstItemBoundsAfterPivotLeft = null;
       parent.scrollOfOneEventList = false;
       parent.oneEventScrollList = null;
