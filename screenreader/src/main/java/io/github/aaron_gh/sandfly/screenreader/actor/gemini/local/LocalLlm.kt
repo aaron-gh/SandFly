@@ -56,10 +56,16 @@ fun interface ModelStageListener {
 
 open class LocalLlmException(message: String, cause: Throwable? = null) : Exception(message, cause)
 
+/** The model could not answer, and [spokenMessage] tells the user why. */
+open class LocalLlmSpokenException(val spokenMessage: String) : LocalLlmException(spokenMessage)
+
 /**
  * The model could not run for lack of memory: the phone had too little free to load it, or the
  * model's process stopped while it was working. [spokenMessage] tells the user what happened.
  */
-class LocalLlmMemoryException(val spokenMessage: String) : LocalLlmException(spokenMessage)
+class LocalLlmMemoryException(spokenMessage: String) : LocalLlmSpokenException(spokenMessage)
+
+/** The model is still stopping an answer that was cancelled, so it can't start another yet. */
+class LocalLlmBusyException(spokenMessage: String) : LocalLlmSpokenException(spokenMessage)
 
 class LocalLlmCancelledException : Exception("Cancelled")

@@ -21,6 +21,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPer
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlm
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmCancelledException
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmBusyException
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmMemoryException
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStageListener
@@ -128,6 +129,17 @@ class LocalGemmaRunnerTest {
     runner(llm).run(request("Describe"), recorder)
     recorder.await()
     assertEquals(listOf("Not enough free memory for Gemma"), announced)
+    assertTrue(recorder.cancelled)
+    assertNull(recorder.failure)
+  }
+
+  @Test
+  fun aModelStillStoppingIsSpokenAndEndsQuietly() {
+    val llm = FakeLlm { throw LocalLlmBusyException("Still stopping") }
+    val recorder = Recorder()
+    runner(llm).run(request("Describe"), recorder)
+    recorder.await()
+    assertEquals(listOf("Still stopping"), announced)
     assertTrue(recorder.cancelled)
     assertNull(recorder.failure)
   }

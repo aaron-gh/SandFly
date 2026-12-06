@@ -157,14 +157,18 @@ class RemoteLocalLlm(
       messenger.send(request)
       if (cancelRequested) cancel()
       val reply = future.get()
-      // A failed model is unloaded; a cancelled one stays as it was.
-      if (reply.what != LocalModelService.MSG_CANCELLED) {
+      // A failed model is unloaded; a cancelled or busy one stays as it was.
+      if (
+        reply.what != LocalModelService.MSG_CANCELLED && reply.what != LocalModelService.MSG_BUSY
+      ) {
         modelLoaded = reply.what == LocalModelService.MSG_ANSWER
       }
       return when (reply.what) {
         LocalModelService.MSG_ANSWER -> reply.text.orEmpty()
         LocalModelService.MSG_CANCELLED -> throw LocalLlmCancelledException()
         LocalModelService.MSG_LOW_MEMORY -> throw notEnoughMemory()
+        LocalModelService.MSG_BUSY ->
+          throw LocalLlmBusyException(appContext.getString(R.string.on_device_ai_still_stopping))
         MSG_STOPPED -> throw stopped()
         else -> throw LocalLlmException(reply.text ?: "The on-device model failed")
       }
