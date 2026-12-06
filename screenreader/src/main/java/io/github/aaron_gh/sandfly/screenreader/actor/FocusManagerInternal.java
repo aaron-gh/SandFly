@@ -58,6 +58,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
@@ -122,6 +123,21 @@ public class FocusManagerInternal {
   // it each time. Focus returns to the same item this many times between touches.
   private static final int MAX_SAME_ITEM_RESTORES = 3;
   private int sameItemRestores = 0;
+
+  // One UI Home answers each read 0.3 to 0.9 seconds late while it draws its Apps screen or Home
+  // screen, and the search for the item to focus read its pages on the main thread, holding up the
+  // touch that followed. Focus is then placed once the app answers again, which is checked on a
+  // worker thread for at most LATE_ANSWER_WAIT_MS.
+  private static final long LATE_ANSWER_WAIT_MS = 50;
+
+  // Late answers waited for in a row before the search reads on the main thread anyway.
+  private static final int MAX_LATE_ANSWER_WAITS = 3;
+
+  // A late answer is no longer waited for after this long. Android stops waiting after 5 seconds.
+  private static final long LATE_ANSWER_EXPIRY_MS = 6_000;
+
+  private int lateAnswerWaits = 0;
+  private long lateAnswerSinceMs = -1;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Construction methods
@@ -199,6 +215,7 @@ public class FocusManagerInternal {
   public void renewEnsureFocus() {
     skipRefocus = false;
     sameItemRestores = 0;
+    lateAnswerWaits = 0;
   }
 
   /**
@@ -396,13 +413,19 @@ public class FocusManagerInternal {
 
     if (!FocusProcessorForScreenStateChange.focusesNewWindows()) {
       // Only replace focus that was lost on this screen, such as when the focused item is removed.
-      return focusedSinceScreenChange(state) && requestA11yFocusFromLastFocusRecord(eventId);
+      return focusedSinceScreenChange(state)
+          && !waitsForLateAnswer(eventId)
+          && requestA11yFocusFromLastFocusRecord(eventId);
     }
 
     // On TV, we only try to follow input focus.
     if (FormFactorUtils.isAndroidTv()) {
       return pipeline.returnFeedback(
           Feedback.create(eventId, toFeedbackPart(INITIAL_FOCUS_FOLLOW_INPUT, state)));
+    }
+
+    if (waitsForLateAnswer(eventId)) {
+      return false;
     }
 
     // TODO: Consider to use the information of subtree change event to find the
@@ -905,6 +928,50 @@ public class FocusManagerInternal {
   private boolean isKeyboardInput() {
     return service instanceof SandFlyService sandFly
         && sandFly.getInputModeTracker().getInputMode() == InputModeTracker.INPUT_MODE_KEYBOARD;
+  }
+
+  /**
+   * Returns whether placing focus on the screen waits for the app of the last focused item, which
+   * answers late, instead of searching its nodes on the main thread now. Focus is then ensured
+   * again once the app answers. The wait is checked on a worker thread for at most {@link
+   * #LATE_ANSWER_WAIT_MS}.
+   */
+  private boolean waitsForLateAnswer(EventId eventId) {
+    long now = SystemClock.uptimeMillis();
+    if (lateAnswerSinceMs >= 0 && now - lateAnswerSinceMs < LATE_ANSWER_EXPIRY_MS) {
+      LogUtils.d(TAG, "EnsureOnScreen: Return, still waiting for the app to answer.");
+      return true;
+    }
+    lateAnswerSinceMs = -1;
+    @Nullable FocusActionRecord record = history.getLastFocusActionRecord();
+    @Nullable AccessibilityNodeInfoCompat lastFocus = record == null ? null : record.getFocusedNode();
+    if (lastFocus == null || lateAnswerWaits >= MAX_LATE_ANSWER_WAITS) {
+      lateAnswerWaits = 0;
+      return false;
+    }
+    boolean answered =
+        ConcurrentNodeQueries.answersWithin(
+            lastFocus,
+            LATE_ANSWER_WAIT_MS,
+            () -> {
+              lateAnswerSinceMs = -1;
+              if (pipeline != null && SandFlyService.isServiceActive()) {
+                pipeline.returnFeedback(
+                    eventId,
+                    Focus.builder().setAction(Focus.Action.ENSURE_ACCESSIBILITY_FOCUS_ON_SCREEN));
+              }
+            });
+    if (answered) {
+      lateAnswerWaits = 0;
+      return false;
+    }
+    lateAnswerWaits++;
+    lateAnswerSinceMs = now;
+    LogUtils.d(
+        TAG,
+        "EnsureOnScreen: Return, %s answers late; focus is placed once it answers.",
+        lastFocus.getPackageName());
+    return true;
   }
 
   /** Returns whether focus was last placed after the windows changed. */

@@ -2,12 +2,15 @@
 package io.github.aaron_gh.sandfly.utils
 
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.os.Trace
 import android.util.Log
 import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import java.util.IdentityHashMap
 import java.util.concurrent.ConcurrentLinkedQueue
@@ -16,6 +19,7 @@ import java.util.concurrent.Future
 import java.util.concurrent.RejectedExecutionException
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.Supplier
 
 /** Independent web-node reads with bounded queues and bounded joins. */
@@ -131,13 +135,72 @@ object ConcurrentNodeQueries {
 
   @JvmStatic
   fun hasExactlyOneVisibleChild(parent: AccessibilityNodeInfoCompat): Boolean {
-    if (!eligible(parent) || parent.childCount < THREADS || !WebInterfaceUtils.supportsWebActions(parent)) {
+    val web = eligible(parent) && WebInterfaceUtils.supportsWebActions(parent)
+    if (!eligible(parent) || parent.childCount < (if (web) THREADS else 2)) {
       return AccessibilityNodeInfoUtils.hasExactlyOneVisibleChild(parent)
     }
-    val result = walk(parent, false, 2, TREE_WAIT_MS, flags = 0) { it.isVisibleToUser }
+    // One UI Home's pages are the children of its pager. While it draws its Apps screen or Home
+    // screen it answers each read late, and five pages read one at a time held the main thread for
+    // 0.7 s. Not answered in time counts as more than one.
+    val result = walk(parent, false, 2, if (web) TREE_WAIT_MS else APP_CHILDREN_WAIT_MS, flags = 0) {
+      it.isVisibleToUser
+    }
     // One answer alone cannot prove that there is no second visible child.
     return result.complete && result.matches == 1
   }
+
+  /** How long the main thread waits for the children of a node outside web content. */
+  private const val APP_CHILDREN_WAIT_MS = 50L
+
+  private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+
+  /**
+   * Whether the app of [node] answers a read of [node] within [maxWaitMs], read on a worker thread.
+   * An app busy drawing, such as One UI Home as it shows its Apps screen, answers every read late,
+   * and many reads of its nodes on the main thread then hold up touches. If the answer is late,
+   * [onLateAnswer] runs on the main thread once it comes or the read fails, unless workers have
+   * been stopped. True without a read where workers don't read the node: before Android 13, in
+   * SandFly's own windows, and while workers are stopped or all busy.
+   */
+  @JvmStatic
+  fun answersWithin(node: AccessibilityNodeInfoCompat, maxWaitMs: Long, onLateAnswer: Runnable): Boolean =
+    answersWithin(node, maxWaitMs, onLateAnswer) { it.refresh() }
+
+  @VisibleForTesting
+  internal fun answersWithin(node: AccessibilityNodeInfoCompat, maxWaitMs: Long, onLateAnswer: Runnable,
+    read: (AccessibilityNodeInfoCompat) -> Unit): Boolean {
+    if (!eligible(node) || !executor.isAccepting) return true
+    val copy = AccessibilityNodeInfoCompat.obtain(node)
+    // WAITING until the read ends in time (ANSWERED) or the caller stops waiting (LATE).
+    val state = AtomicInteger(WAITING)
+    val answered = CountDownLatch(1)
+    try {
+      executor.submit {
+        try {
+          read(copy)
+        } catch (failure: RuntimeException) {
+          Log.w(TAG, "Could not read the node to check that its app answers", failure)
+        } finally {
+          answered.countDown()
+          if (!state.compareAndSet(WAITING, ANSWERED) && executor.isAccepting) {
+            mainHandler.post(onLateAnswer)
+          }
+        }
+      }
+    } catch (_: RejectedExecutionException) {
+      return true
+    }
+    try {
+      answered.await(maxWaitMs.coerceAtLeast(0), TimeUnit.MILLISECONDS)
+    } catch (_: InterruptedException) {
+      Thread.currentThread().interrupt()
+    }
+    return !state.compareAndSet(WAITING, LATE)
+  }
+
+  private const val WAITING = 0
+  private const val ANSWERED = 1
+  private const val LATE = 2
 
   @JvmStatic
   fun hasMatchingDescendant(root: AccessibilityNodeInfoCompat, filter: Filter<AccessibilityNodeInfoCompat>): Boolean {
