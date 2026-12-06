@@ -36,14 +36,16 @@ import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
  * said. The first Tab moves to the task before the current one. Escape leaves the current task in
  * front. No window is shown, so focus doesn't move until the switch.
  *
- * It takes Alt+Tab only while SandFly's overview is chosen, Shizuku allows SandFly, and Alt isn't
- * the SandFly key.
+ * It takes Alt+Tab only while SandFly's overview is chosen, Shizuku allows SandFly, Alt isn't the
+ * SandFly key, and SandFly isn't leaving keys to Android.
  */
 class AppSwitcherKeys(
   private val context: Context,
   private val pipeline: Pipeline.FeedbackReturner,
   /** Whether Alt is the SandFly key, whose shortcuts Alt+Tab may be one of. */
   private val altIsSandFlyKey: () -> Boolean,
+  /** Whether keys go to Android, as while SandFly keyboard input is off. */
+  private val keysGoToAndroid: () -> Boolean,
 ) {
   private val handler = Handler(Looper.getMainLooper())
 
@@ -142,7 +144,9 @@ class AppSwitcherKeys(
   }
 
   private fun isUsable(): Boolean =
-    RecentTasks.isEnabled(context) && RecentTasks.isAvailable(context) && !altIsSandFlyKey()
+    RecentTasks.isEnabled(context) && RecentTasks.isAvailable(context) &&
+      !altIsSandFlyKey() &&
+      !keysGoToAndroid()
 
   private fun isAlt(keyCode: Int) =
     keyCode == KeyEvent.KEYCODE_ALT_LEFT || keyCode == KeyEvent.KEYCODE_ALT_RIGHT

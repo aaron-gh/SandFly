@@ -3862,7 +3862,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             pipeline.getFeedbackReturner(),
             () ->
                 keyComboManager != null
-                    && keyComboManager.getSandFlyKey() == SandFlyKey.ALT);
+                    && keyComboManager.getSandFlyKey() == SandFlyKey.ALT,
+            () -> keyComboManager != null && keyComboManager.isPassingKeysToAndroid());
 
     accelerometerGestures =
         new AccelerometerGestures(
