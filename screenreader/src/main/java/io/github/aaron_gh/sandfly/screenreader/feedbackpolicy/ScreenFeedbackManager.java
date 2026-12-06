@@ -300,6 +300,7 @@ public class ScreenFeedbackManager
       boolean forceFeedbackEvenIfMicrophoneActive,
       boolean forceFeedbackEvenIfSsbActive,
       boolean sourceIsVolumeControl,
+      boolean windowName,
       int queueMode) {
     if ((hint != null)) {
       pipeline.returnFeedback(
@@ -318,18 +319,31 @@ public class ScreenFeedbackManager
                 ? FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_SSB_ACTIVE
                 : 0)
             | (sourceIsVolumeControl ? FeedbackItem.FLAG_SOURCE_IS_VOLUME_CONTROL : 0);
-    ;
 
-    SpeechController.SpeakOptions speakOptions =
-        SpeechController.SpeakOptions.create()
-            .setQueueMode(queueMode)
-            .setFlags(flags);
+    SpeechController.SpeakOptions speakOptions = speakOptions(queueMode, flags, windowName);
 
     pipeline.returnFeedback(
         eventId,
         io.github.aaron_gh.sandfly.screenreader.Feedback.speech(utterance, speakOptions)
             .sound(io.github.aaron_gh.sandfly.utils.R.raw.window_state)
             .vibration(io.github.aaron_gh.sandfly.utils.R.array.window_state_pattern));
+  }
+
+  /**
+   * Returns the options to speak window speech with. A window name replaces the name of an earlier
+   * window that waits to be spoken, which resists new speech with "Always" and would otherwise be
+   * said after the new window's name. A name being spoken is left to end.
+   */
+  @VisibleForTesting
+  static SpeechController.SpeakOptions speakOptions(int queueMode, int flags, boolean windowName) {
+    SpeechController.SpeakOptions options =
+        SpeechController.SpeakOptions.create().setQueueMode(queueMode).setFlags(flags);
+    if (windowName) {
+      options
+          .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_WINDOW_NAMES)
+          .setFlags(flags | FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP);
+    }
+    return options;
   }
 
   @Override
@@ -415,6 +429,7 @@ public class ScreenFeedbackManager
           feedbackPart.getForceFeedbackEvenIfMicrophoneActive(),
           feedbackPart.getForceFeedbackEvenIfSsbActive(),
           sourceIsVolumeControl,
+          feedbackPart.isWindowName(),
           queueMode);
       if (feedbackPart.isWindowName()) {
         SpokenWindowName.spoken(
