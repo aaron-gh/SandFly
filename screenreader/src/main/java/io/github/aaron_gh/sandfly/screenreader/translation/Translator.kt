@@ -267,11 +267,33 @@ class Translator(context: Context) {
     } else {
       models.detect(text) { detected, unavailable ->
         when {
+          detected != null && detected == target ->
+            withMajorityScript(models, text, detected, withSource)
           detected != null -> withSource(detected)
           unavailable -> fail(Kind.DETECTION_DOWNLOADING, "")
           else -> fail(Kind.NOT_DETECTED, "")
         }
       }
+    }
+  }
+
+  /**
+   * Gives [withSource] the language of [text], identified as [detected], the target language. Text
+   * with letters in more than one script, such as an English item with its role spoken in Arabic,
+   * can be identified by its shorter part: when most of its letters are in one script, the text of
+   * that script is identified again, and the language found for it is used if it is another one.
+   */
+  private fun withMajorityScript(
+    models: OnDeviceTranslation,
+    text: String,
+    detected: String,
+    withSource: (String) -> Unit,
+  ) {
+    val majority = MixedScripts.majorityScriptText(text) ?: return withSource(detected)
+    models.detect(majority) { language, _ ->
+      val from = language ?: detected
+      if (from != detected) LogUtils.d(TAG, "Most letters in %s, not %s", from, detected)
+      withSource(from)
     }
   }
 
