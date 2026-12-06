@@ -293,16 +293,22 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
   }
 }
 
-/** The commands that can be added to an edge menu or a submenu of one. */
+/** The commands that can be added to an edge menu or a submenu of one, without those in it. */
 class EdgeMenuAddCommandFragment : AddCommandFragment() {
 
-  // A menu can have a command more than once.
-  override fun leftOut(context: Context): Set<String> = emptySet()
+  override fun leftOut(context: Context): Set<String> {
+    val list = arguments?.getString(ARG_LIST) ?: return emptySet()
+    return EdgeMenus.items(prefs, list, context.getString(R.string.shortcut_value_unassigned)).toSet()
+  }
 
   override fun add(group: PreferenceGroup, row: Preference, command: Commands.Command) {
     val list = arguments?.getString(ARG_LIST) ?: return
-    val text = addToEdgeMenu(requireContext(), prefs, list, command)
-    listView?.let { announce(it, text) }
+    val context = requireContext()
+    if (EdgeMenus.addCommand(prefs, list, command.value, context.getString(R.string.shortcut_value_unassigned))) {
+      removeRow(group, row, context.getString(R.string.quick_settings_added, command.label))
+    } else {
+      listView?.let { announce(it, context.getString(R.string.edge_menu_full, EdgeMenus.MAX_ITEMS)) }
+    }
   }
 
   companion object {

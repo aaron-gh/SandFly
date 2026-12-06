@@ -500,6 +500,17 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
   }
 
   /**
+   * Removes [row] of [group], the row of a command just added, moves focus to the row after it, or
+   * to [group] when it was the last, and says [announcement].
+   */
+  protected fun removeRow(group: PreferenceGroup, row: Preference, announcement: String) {
+    val index = (0 until group.preferenceCount).indexOfFirst { group.getPreference(it) == row }
+    group.removePreference(row)
+    val next = group.takeIf { it.preferenceCount > 0 }?.getPreference(minOf(index, group.preferenceCount - 1))
+    listView?.let { focusAfterLayout(it, next ?: group, announcement) }
+  }
+
+  /**
    * Adds a row to [group] for each of [commands] not in [leftOut], named
    * [Commands.Command.labelInGroup] when [inGroup]. Search finds each row by
    * [Commands.Command.label].
@@ -554,11 +565,6 @@ class MenuAddCommandFragment : AddCommandFragment() {
       place,
       CommandMenus.children(context, prefs, place) + CommandMenus.Command(command.value),
     )
-    val index = (0 until group.preferenceCount).indexOfFirst { group.getPreference(it) == row }
-    group.removePreference(row)
-    val next = group.takeIf { it.preferenceCount > 0 }?.getPreference(minOf(index, group.preferenceCount - 1))
-    listView?.let {
-      focusAfterLayout(it, next ?: group, getString(R.string.quick_settings_added, command.label))
-    }
+    removeRow(group, row, getString(R.string.quick_settings_added, command.label))
   }
 }
