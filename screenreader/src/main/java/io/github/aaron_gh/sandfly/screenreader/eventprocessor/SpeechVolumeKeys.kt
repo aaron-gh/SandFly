@@ -27,8 +27,9 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
  * Volume keys > Volume keys change speech volume while speaking, on phones other than Samsung ones:
- * Android changes the media volume for a volume key press while SandFly speaks, so the press is kept
- * from Android and changes the speech volume here. One UI does that itself; see [OneUiVolumeKeys].
+ * Android may change the media volume for a volume key press while SandFly speaks, so the press is
+ * kept from Android and changes the speech volume here. One UI does that itself; see
+ * [AccessibilityAudioVolumeKeys].
  */
 class SpeechVolumeKeys(private val context: Context) {
   private val audioManager = context.getSystemService(AudioManager::class.java)
@@ -103,6 +104,7 @@ class SpeechVolumeKeys(private val context: Context) {
     /** Whether presses are taken here: speech has a volume of its own and One UI doesn't change it. */
     @JvmStatic
     fun isSupported(context: Context): Boolean =
-      !OneUiVolumeKeys.isSupported() && FeatureSupport.hasAccessibilityAudioStream(context)
+      !AccessibilityAudioVolumeKeys.isSamsung() &&
+        FeatureSupport.hasAccessibilityAudioStream(context)
   }
 }

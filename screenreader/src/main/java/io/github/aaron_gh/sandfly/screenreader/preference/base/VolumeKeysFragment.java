@@ -23,7 +23,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.SpeechVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.MuteKey;
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuGrants;
@@ -42,7 +42,7 @@ public class VolumeKeysFragment extends AdvancedSettingFragment {
     super.onCreatePreferences(savedInstanceState, rootKey);
     setVisible(
         R.string.pref_volume_keys_speech_volume_while_speaking_key,
-        OneUiVolumeKeys.isSupported() || SpeechVolumeKeys.isSupported(requireContext()));
+        AccessibilityAudioVolumeKeys.isSamsung() || SpeechVolumeKeys.isSupported(requireContext()));
     boolean muteKey = MuteKey.isAvailable();
     setVisible(R.string.pref_mute_key_dictates_key, muteKey);
     setVisible(R.string.pref_mute_key_press_key, muteKey);

@@ -18,9 +18,9 @@ package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
 import android.media.AudioManager.STREAM_MUSIC
 import android.media.AudioManager.STREAM_RING
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.isAccessibilityStreamActive
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.keepsFromAccessibilityStream
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys.Companion.streamWithoutAccessibilityAudio
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.isAccessibilityStreamActive
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.keepsFromAccessibilityStream
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.streamWithoutAccessibilityAudio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -29,7 +29,7 @@ import org.junit.runner.RunWith
 import org.junit.runners.JUnit4
 
 @RunWith(JUnit4::class)
-class OneUiVolumeKeysTest {
+class AccessibilityAudioVolumeKeysTest {
   @Test
   fun playing_isActive() {
     assertTrue(isAccessibilityStreamActive(playing = true, stoppedAt = 0L, now = 100_000L))
@@ -89,16 +89,21 @@ class OneUiVolumeKeysTest {
 
   @Test
   fun volumeKeysForMedia_adjustsMedia() {
-    assertEquals(STREAM_MUSIC, streamWithoutAccessibilityAudio(true, true))
+    assertEquals(STREAM_MUSIC, streamWithoutAccessibilityAudio(true, true, true))
   }
 
   @Test
   fun volumeKeysForMediaOff_adjustsRing() {
-    assertEquals(STREAM_RING, streamWithoutAccessibilityAudio(false, true))
+    assertEquals(STREAM_RING, streamWithoutAccessibilityAudio(true, false, true))
   }
 
   @Test
   fun noVoice_adjustsMedia() {
-    assertEquals(STREAM_MUSIC, streamWithoutAccessibilityAudio(false, false))
+    assertEquals(STREAM_MUSIC, streamWithoutAccessibilityAudio(true, false, false))
+  }
+
+  @Test
+  fun otherPhone_adjustsMedia() {
+    assertEquals(STREAM_MUSIC, streamWithoutAccessibilityAudio(false, false, true))
   }
 }
