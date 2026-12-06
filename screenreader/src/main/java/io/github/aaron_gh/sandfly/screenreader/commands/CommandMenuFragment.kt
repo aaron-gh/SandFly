@@ -450,6 +450,10 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
+    if (savedInstanceState == null) {
+      // The categories start collapsed each time the list opens, and keep their state while it is open.
+      AccessibilitySuitePreferenceCategory.forgetExpanded(requireContext(), CATEGORY_KEY_PREFIX)
+    }
     AppShortcutActions.refresh(requireContext()) { if (isAdded) rebuild() }
   }
 
@@ -465,7 +469,7 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
     for (category in Commands.categories(context)) {
       val group =
         AccessibilitySuitePreferenceCategory(context).apply {
-          key = "pref_menu_add_${category.titleRes}"
+          key = "$CATEGORY_KEY_PREFIX${category.titleRes}"
           setTitle(category.titleRes)
           isIconSpaceReserved = false
         }
@@ -478,7 +482,7 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
           if (part.commands.all { it.value in leftOut }) continue
           val sub =
             AccessibilitySuitePreferenceCategory(context).apply {
-              key = "pref_menu_add_${category.titleRes}_${part.group.id}"
+              key = "$CATEGORY_KEY_PREFIX${category.titleRes}_${part.group.id}"
               title = part.group.title
               isIconSpaceReserved = false
             }
@@ -539,6 +543,11 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
         }
       )
     }
+  }
+
+  private companion object {
+    /** The start of the keys of the categories, which the state of each is kept under. */
+    const val CATEGORY_KEY_PREFIX = "pref_menu_add_"
   }
 }
 

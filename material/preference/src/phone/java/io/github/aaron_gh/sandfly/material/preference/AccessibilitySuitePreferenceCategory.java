@@ -74,6 +74,26 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     updateSummary();
   }
 
+  /**
+   * Forgets which categories with keys starting with {@code keyPrefix} were expanded, so that they
+   * start collapsed.
+   */
+  public static void forgetExpanded(Context context, String keyPrefix) {
+    SharedPreferences store = context.getSharedPreferences(STATE_FILE, Context.MODE_PRIVATE);
+    SharedPreferences.Editor editor = null;
+    for (String key : store.getAll().keySet()) {
+      if (key.startsWith(keyPrefix)) {
+        if (editor == null) {
+          editor = store.edit();
+        }
+        editor.remove(key);
+      }
+    }
+    if (editor != null) {
+      editor.apply();
+    }
+  }
+
   public boolean isCollapsed() {
     return collapsed;
   }
