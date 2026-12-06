@@ -29,6 +29,8 @@ Declare SandFly's permission in your manifest:
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.SPEAK" />
 ```
 
+SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
+
 On Android 11 and later, also make SandFly visible to your app:
 
 ```xml

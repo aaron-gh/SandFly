@@ -20,14 +20,15 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import io.github.aaron_gh.sandfly.utils.ApiPermissions
 import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * Takes speech requests sent as broadcasts. SandFly has to know which app sent each one, to ask
  * the user about it, so a broadcast is only taken from Android 14, and only when the app shares
- * its identity with BroadcastOptions.setShareIdentityEnabled. Apps that can't can bind to
- * [SpeechControlService] instead.
+ * its identity with BroadcastOptions.setShareIdentityEnabled, and declares the SPEAK permission in
+ * its manifest; see [ApiPermissions]. Apps that can't can bind to [SpeechControlService] instead.
  */
 class SpeechControlReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
@@ -35,6 +36,10 @@ class SpeechControlReceiver : BroadcastReceiver() {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) sentFromPackage else null
     if (sender == null) {
       LogUtils.i(TAG, "Ignored %s, since the app that sent it didn't share its identity", intent.action)
+      return
+    }
+    if (!ApiPermissions.declares(context.packageManager, sender, permissionSpeak(context))) {
+      LogUtils.i(TAG, "Ignored %s from %s, since it doesn't declare the permission", intent.action, sender)
       return
     }
     val apps = listOf(sender)
@@ -63,6 +68,8 @@ class SpeechControlReceiver : BroadcastReceiver() {
 
   private companion object {
     const val TAG = "SpeechControlReceiver"
+
+    fun permissionSpeak(context: Context): String = context.packageName + ".permission.SPEAK"
 
     fun floatExtra(intent: Intent, name: String): Float =
       when (@Suppress("DEPRECATION") val value = intent.extras?.get(name)) {

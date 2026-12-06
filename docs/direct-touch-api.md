@@ -4,7 +4,7 @@ With direct touch, touches go straight to your app instead of to SandFly's explo
 
 ## What the user controls
 
-*   Direct touch is turned on for your app the first time SandFly sees it, if your app declares where it wants direct touch or holds the permission below. The user can turn it off for your app at any time in **Touch** > **Direct touch**, and nothing your app declares or asks for has any effect then.
+*   Direct touch is turned on for your app the first time SandFly sees it, if your app declares where it wants direct touch or declares the permission below. The user can turn it off for your app at any time in **Touch** > **Direct touch**, and nothing your app declares or asks for has any effect then.
 *   SandFly takes touch back when a dialog appears, another app opens on top of yours, the notification shade or quick settings open, a text field takes focus, or the screen turns off. Touch goes back to your app's areas when they're gone.
 *   System windows, such as the status bar, stay with SandFly. So does the keyboard, unless the user turns on direct typing for your app. The navigation bar takes touches directly only when the user turns on **Tap to activate navigation bar buttons**.
 *   SandFly says "Direct touch on" when your app's areas start taking touches, and "Direct touch off" when they stop, unless the user turned off **Speak when direct touch changes**.
@@ -15,7 +15,7 @@ While your app is in front, SandFly uses the first of these that applies:
 
 1.  The last request your app made while it runs, until it calls `reset`.
 2.  The rules in your manifest declaration that match the current activity and state.
-3.  No direct touch, for an app that has a declaration or holds the permission.
+3.  No direct touch, for an app that has a declaration or declares the permission.
 4.  The whole screen, for an app with neither, such as a game the user turned on in the **Apps** list or one that declares `dev.nvgt.capability.DIRECT_TOUCH`.
 
 ## Declaring areas in the manifest
@@ -100,6 +100,8 @@ Declare the permission in your manifest:
 ```xml
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.DIRECT_TOUCH" />
 ```
+
+SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
 
 On Android 11 and later, also make SandFly visible to your app:
 

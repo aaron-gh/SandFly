@@ -112,6 +112,11 @@
     <!-- Granted by the user with adb, for the speakerphone setting. -->
     <uses-permission android:name="android.permission.MANAGE_ONGOING_CALLS" />
 
+    <!-- The permissions below that other apps declare to use SandFly's APIs are checked against
+         what each app declares in its manifest, not what Android granted, and no component
+         requires them: Android grants them only to an app installed or updated after SandFly
+         defined them. See ApiPermissions. -->
+
     <!-- Named after the app ID, because Android refuses to install an app that declares a
          permission another app, signed with a different key, already declares. -->
     <permission
@@ -129,7 +134,7 @@
         android:description="@string/permission_speak_when_locked_description"
         android:protectionLevel="normal" />
 
-    <!-- Held by an app that can provide a braille display, so that it can ask to be one. SandFly
+    <!-- Declared by an app that can provide a braille display, so that it can ask to be one. SandFly
          uses it only once the user allows it in SandFly. See docs/braille-display-api.md. Named
          after the app ID, as SPEAK is. -->
     <permission
@@ -143,7 +148,7 @@
         android:protectionLevel="signature" />
     <uses-permission android:name="${applicationId}.permission.BIND_BRAILLE_DISPLAY" />
 
-    <!-- Held by an app that chooses where it gets direct touch while it runs. Direct touch is
+    <!-- Declared by an app that chooses where it gets direct touch while it runs. Direct touch is
          turned on for it the first time SandFly sees it, and the user can turn it off. See
          docs/direct-touch-api.md. Named after the app ID, as SPEAK is. -->
     <permission
@@ -152,8 +157,8 @@
         android:description="@string/permission_direct_touch_description"
         android:protectionLevel="normal" />
 
-    <!-- Held by an app that takes keys from SandFly while it runs, in front or not. Every app that
-         holds it or declares keyboard input may take keys until the user turns it off. See
+    <!-- Declared by an app that takes keys from SandFly while it runs, in front or not. Every app
+         that declares it or declares keyboard input may take keys until the user turns it off. See
          docs/keyboard-input-api.md. -->
     <permission
         android:name="${applicationId}.permission.KEYBOARD_INPUT"
@@ -695,7 +700,7 @@
         <receiver
             android:name="io.github.aaron_gh.sandfly.screenreader.speechcontrol.SpeechControlReceiver"
             android:exported="true"
-            android:permission="${applicationId}.permission.SPEAK">
+            tools:ignore="ExportedReceiver">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.SPEAK" />
                 <action android:name="io.github.aaron_gh.sandfly.action.STOP_SPEECH" />
@@ -721,7 +726,7 @@
         <service
             android:name="io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchService"
             android:exported="true"
-            android:permission="${applicationId}.permission.DIRECT_TOUCH">
+            tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.DIRECT_TOUCH" />
                 <!-- Deprecated: returns the interface under fyi.quin.backtalk. -->
@@ -737,7 +742,7 @@
         <service
             android:name="io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputService"
             android:exported="true"
-            android:permission="${applicationId}.permission.KEYBOARD_INPUT">
+            tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.KEYBOARD_INPUT" />
             </intent-filter>

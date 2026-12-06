@@ -26,6 +26,7 @@ import android.content.pm.ServiceInfo;
 import android.content.pm.Signature;
 import android.content.pm.SigningInfo;
 import android.os.Build;
+import io.github.aaron_gh.sandfly.utils.ApiPermissions;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -55,7 +56,7 @@ public final class ExternalDisplayApps {
       "fyi.quin.backtalk.action.BRAILLE_DISPLAY";
 
   /**
-   * The permission a display app holds to ask to be one. Named after the app ID, as the manifest
+   * The permission a display app declares to ask to be one; see {@link ApiPermissions}. Named after the app ID, as the manifest
    * declares it: Android refuses to install an app that declares a permission already declared by
    * an app with a different signing key.
    */
@@ -210,7 +211,7 @@ public final class ExternalDisplayApps {
   /**
    * The display services of installed apps that can be displays, by package: the service must be one
    * that only SandFly can bind, as an accessibility service must be one that only Android can bind,
-   * and the app must hold the permission. A service with {@link #ACTION_BRAILLE_DISPLAY} comes before
+   * and the app must declare the permission. A service with {@link #ACTION_BRAILLE_DISPLAY} comes before
    * one with only {@link #LEGACY_ACTION_BRAILLE_DISPLAY}. Whether the user allowed them isn't
    * checked here.
    */
@@ -232,7 +233,7 @@ public final class ExternalDisplayApps {
       ServiceInfo service = resolveInfo.serviceInfo;
       if (!services.containsKey(service.packageName)
           && permissionBindBrailleDisplay(context).equals(service.permission)
-          && holdsPermission(context, service.packageName)) {
+          && declaresPermission(context, service.packageName)) {
         services.put(
             service.packageName,
             new DisplayService(new ComponentName(service.packageName, service.name), legacy));
@@ -240,9 +241,9 @@ public final class ExternalDisplayApps {
     }
   }
 
-  static boolean holdsPermission(Context context, String app) {
-    return context.getPackageManager().checkPermission(permissionBrailleDisplay(context), app)
-        == PackageManager.PERMISSION_GRANTED;
+  static boolean declaresPermission(Context context, String app) {
+    return ApiPermissions.declares(
+        context.getPackageManager(), app, permissionBrailleDisplay(context));
   }
 
   /** The name the user knows the app by, or its package name if it has none. */

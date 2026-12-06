@@ -23,11 +23,13 @@ import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import io.github.aaron_gh.sandfly.keyboardinput.IKeyboardInput
+import io.github.aaron_gh.sandfly.utils.ApiPermissions
 
 /**
  * Takes keyboard input requests from apps that bind to it, for the app making each call, which
- * Android names. A request counts only while keyboard input isn't turned off for the app in
- * SandFly's settings.
+ * Android names. Calls from an app that doesn't declare [KeyboardInputApps.permissionName] are
+ * ignored; see [ApiPermissions]. A request counts only while keyboard input isn't turned off for
+ * the app in SandFly's settings.
  */
 class KeyboardInputService : Service() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -54,7 +56,7 @@ class KeyboardInputService : Service() {
       override fun setState(client: IBinder?, state: String?) {
         client ?: return
         val uid = Binder.getCallingUid()
-        val packages = callingApps()
+        val packages = callingApps() ?: return
         val value = state?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_STATE_LENGTH }
         mainHandler.post { KeyboardInputRequests.setState(uid, packages, client, value) }
       }
@@ -64,15 +66,22 @@ class KeyboardInputService : Service() {
   private fun setRequest(client: IBinder?, request: KeyRequest?) {
     client ?: return
     val uid = Binder.getCallingUid()
-    val packages = callingApps()
+    val packages = callingApps() ?: return
     mainHandler.post { KeyboardInputRequests.setRequest(uid, packages, client, request) }
   }
 
   override fun onBind(intent: Intent): IBinder = binder
 
-  /** The packages of the app making the current call. */
-  private fun callingApps(): List<String> =
-    packageManager.getPackagesForUid(Binder.getCallingUid())?.toList().orEmpty()
+  /**
+   * The packages of the app making the current call, or null when none declares the permission.
+   */
+  private fun callingApps(): List<String>? =
+    packageManager
+      .getPackagesForUid(Binder.getCallingUid())
+      ?.toList()
+      ?.takeIf {
+        ApiPermissions.anyDeclares(packageManager, it, KeyboardInputApps.permissionName(this))
+      }
 
   companion object {
     /** The action that binds this service. */

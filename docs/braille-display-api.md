@@ -14,7 +14,7 @@ While a display from an app is in use, SandFly shows a notification that says wh
 
 ## Your app's manifest
 
-Ask for the permission, which only lets your app ask to be a display, and provide a service that only SandFly can bind:
+Declare the permission, which only lets your app ask to be a display, and provide a service that only SandFly can bind:
 
 ```xml
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.BRAILLE_DISPLAY" />
@@ -30,6 +30,8 @@ Ask for the permission, which only lets your app ask to be a display, and provid
     </service>
 </application>
 ```
+
+SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
 
 On Android 11 and later, also make SandFly visible to your app, so that you can reach it:
 
