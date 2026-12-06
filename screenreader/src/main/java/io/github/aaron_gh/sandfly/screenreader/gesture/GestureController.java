@@ -167,6 +167,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceEditing;
 import io.github.aaron_gh.sandfly.screenreader.dictation.AiDictation;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController;
 import io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsApps;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechhistory.SpeechHistoryFragment;
@@ -636,6 +637,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_focus_text_inside_items,
     R.string.shortcut_value_toggle_direct_touch_app,
     R.string.shortcut_value_toggle_double_tap_taps_app,
+    R.string.shortcut_value_toggle_ctrl_to_app,
     R.string.shortcut_value_toggle_color_inversion,
     R.string.shortcut_value_toggle_auto_translation,
     R.string.shortcut_value_toggle_equalizer,
@@ -1374,6 +1376,15 @@ public class GestureController {
         boolean on =
             DoubleTapTapsApps.toggle(SharedPreferencesUtils.getSharedPreferences(service), pkg);
         speak(service.getString(on ? R.string.double_tap_taps_on : R.string.double_tap_taps_off));
+      }
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_ctrl_to_app))) {
+      DirectTouchController directTouch = service.getDirectTouchController();
+      String pkg = (directTouch == null) ? null : directTouch.appInFront();
+      if (pkg == null) {
+        speak(service.getString(R.string.double_tap_taps_no_app));
+      } else {
+        boolean on = CtrlToApps.toggle(SharedPreferencesUtils.getSharedPreferences(service), pkg);
+        speak(service.getString(on ? R.string.ctrl_to_app_on : R.string.ctrl_to_app_off));
       }
     } else if (action.equals(service.getString(R.string.shortcut_value_a11y_button))) {
       result =

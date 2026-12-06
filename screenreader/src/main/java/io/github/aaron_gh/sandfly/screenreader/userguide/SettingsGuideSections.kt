@@ -132,6 +132,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.keyboardecho.KeyboardEchoFragment" to "typing-keyboard-echo",
       "$SANDFLY.preference.base.TypingMethodPrefFragment" to "typing-method",
       "$SANDFLY.preference.base.TypingFocusDelayPrefFragment" to "typing-focus-delay",
+      "$SANDFLY.keyboard.CtrlToAppsFragment" to "keyboards-ctrl-in-apps",
       "$SANDFLY.keyboard.DoublePressCharactersFragment" to "keyboards-double-press",
       "$SANDFLY.keyboard.AbbreviationsFragment" to "keyboards-abbreviations",
       "$SANDFLY.dictation.DictationFragment" to "typing-dictation",

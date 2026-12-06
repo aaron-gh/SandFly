@@ -1,0 +1,86 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.keyboard
+
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.os.Bundle
+import androidx.preference.CheckBoxPreference
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.directtouch.AppEntry
+import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchApps
+import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import java.util.concurrent.Executors
+
+/** The apps with a check box each, for Ctrl in apps. */
+class CtrlToAppsFragment : SandFlyBaseFragment() {
+  private lateinit var prefs: SharedPreferences
+
+  public override fun getTitle(): CharSequence = getText(R.string.title_pref_ctrl_to_apps)
+
+  override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    val context = requireContext()
+    prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    preferenceScreen = preferenceManager.createPreferenceScreen(context)
+    loadApps(context)
+  }
+
+  /** Lists the apps on a background thread, because loading every label is slow. */
+  private fun loadApps(context: Context) {
+    val appContext = context.applicationContext
+    executor.execute {
+      val pm = appContext.packageManager
+      val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+      val entries =
+        pm.queryIntentActivities(launcher, 0)
+          .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+          .distinctBy { it.first }
+          .filter { (pkg, _) -> pkg != appContext.packageName }
+          .map { (pkg, label) -> AppEntry(pkg, label, CtrlToApps.isOn(prefs, pkg)) }
+      val sorted = DirectTouchApps.sort(entries)
+      view?.post {
+        if (!isAdded) {
+          return@post
+        }
+        val screen = preferenceScreen ?: return@post
+        screen.removeAll()
+        sorted.forEachIndexed { index, entry ->
+          screen.addPreference(appPreference(requireContext(), entry).apply { order = index })
+        }
+      }
+    }
+  }
+
+  private fun appPreference(context: Context, entry: AppEntry) =
+    CheckBoxPreference(context).apply {
+      key = entry.packageName
+      isPersistent = false
+      layoutResource = R.layout.listitem_2texts
+      title = entry.label
+      isChecked = entry.enabled
+      setOnPreferenceChangeListener { _, newValue ->
+        CtrlToApps.setOn(prefs, entry.packageName, newValue as Boolean)
+        true
+      }
+    }
+
+  private companion object {
+    val executor = Executors.newSingleThreadExecutor()
+  }
+}
