@@ -312,7 +312,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     // Generated lists come from the device; any text stands in for them.
     val sources =
@@ -331,7 +331,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gestur.", "keyboard-shortcuts" to "Pintasan."))
@@ -349,7 +349,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "reference/item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
         .associate { it.substringAfterLast('/') to File(root, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gebaren.", "keyboard-shortcuts" to "Sneltoetsen."))
@@ -368,7 +368,7 @@ class GuideMarkdownTest {
       }
     assertTrue(chapters.isNotEmpty())
     val included =
-      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "item-files.md")
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "item-files.md")
         .associateWith { File(polish, it).readText() }
     val sources =
       Files(included, mapOf("gestures" to "Gesty.", "keyboard-shortcuts" to "Skróty klawiszowe."))

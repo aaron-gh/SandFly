@@ -265,6 +265,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyFocusSync;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKeyboardHost;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
+import io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputController;
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings;
 import io.github.aaron_gh.sandfly.screenreader.labeling.CustomLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.StoragelessLabelManager;
@@ -947,6 +948,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private ScrollPositionInterpreter scrollPositionInterpreter;
   private ScreenStateMonitor screenStateMonitor;
   private DirectTouchController directTouchController;
+  private @Nullable KeyboardInputController keyboardInputController;
   private AndroidGestureNavigation.@Nullable RegionUpdater androidGestureNavigation;
   private StuckTouchController stuckTouchController;
   private @Nullable TouchExplorerReset touchExplorerReset;
@@ -1213,6 +1215,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       directTouchController.shutdown();
       directTouchController = null;
     }
+    if (keyboardInputController != null) {
+      keyboardInputController.shutdown();
+      keyboardInputController = null;
+    }
+    keysPassedToApps.clear();
     if (androidGestureNavigation != null) {
       androidGestureNavigation.shutdown();
       androidGestureNavigation = null;
@@ -1658,6 +1665,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (directTouchController != null) {
       directTouchController.onAccessibilityEvent(event);
     }
+    if (keyboardInputController != null) {
+      keyboardInputController.onAccessibilityEvent(event);
+    }
     if (splitScreen != null) {
       splitScreen.onAccessibilityEvent(event);
     }
@@ -1840,6 +1850,42 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Whether the press of Ctrl now held was kept from apps, so its release is kept from them too. */
   private boolean ctrlKeptFromApps = false;
+
+  /** Keys whose press went to an app that takes them, so that their repeats and release go too. */
+  private final Set<Integer> keysPassedToApps = new HashSet<>();
+
+  /**
+   * Returns whether the key goes to Android untouched because an app takes it from SandFly; see
+   * {@link KeyboardInputController}. A key's repeats and release go where its press went. The keys
+   * of Turn SandFly keyboard input on or off stay with SandFly, so that it can take keys back.
+   */
+  private boolean passKeyToApps(KeyEvent keyEvent) {
+    int keyCode = keyEvent.getKeyCode();
+    if (keyEvent.getAction() != KeyEvent.ACTION_DOWN || keyEvent.getRepeatCount() > 0) {
+      boolean passed =
+          keyEvent.getAction() == KeyEvent.ACTION_UP
+              ? keysPassedToApps.remove(keyCode)
+              : keysPassedToApps.contains(keyCode);
+      if (passed && keyComboManager != null) {
+        keyComboManager.trackSandFlyKey(keyEvent);
+      }
+      return passed;
+    }
+    if (keyboardInputController == null || !keyboardInputController.takesKey(keyCode)) {
+      keysPassedToApps.remove(keyCode);
+      return false;
+    }
+    if (keyComboManager != null) {
+      // A held SandFly key counts for the keys of the command.
+      keyComboManager.trackSandFlyKey(keyEvent);
+      if (keyComboManager.isKeyboardInputToggle(keyEvent)) {
+        keysPassedToApps.remove(keyCode);
+        return false;
+      }
+    }
+    keysPassedToApps.add(keyCode);
+    return true;
+  }
 
   /** Returns whether SandFly keyboard input is off, so that every key goes to Android. */
   private boolean isKeyboardInputOff() {
@@ -2048,6 +2094,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     if (ProHooks.interceptKey(keyEvent)) {
       return true;
+    }
+    // Keys an app takes go to Android untouched, before anything in SandFly sees them.
+    if (passKeyToApps(keyEvent)) {
+      return false;
     }
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
       RecentUserInput.mark();
@@ -4151,6 +4201,15 @@ public class SandFlyService extends AccessibilityServiceCompat
       windowEventInterpreter.addListener(directTouchController);
       ringerModeAndScreenMonitor.addScreenChangedListener(directTouchController);
       displayMonitor.addDisplayStateChangedListener(directTouchController);
+    }
+    if (windowEventInterpreter != null) {
+      keyboardInputController =
+          new KeyboardInputController(
+              this, prefs, pipeline.getFeedbackReturner(), windowEventInterpreter);
+      windowEventInterpreter.addListener(keyboardInputController);
+      ringerModeAndScreenMonitor.addScreenChangedListener(keyboardInputController);
+      KeyboardInputController controller = keyboardInputController;
+      ringerModeAndScreenMonitor.addDeviceUnlockedListener(controller::onDeviceUnlocked);
     }
     if (AndroidGestureNavigation.isSupported()) {
       androidGestureNavigation =

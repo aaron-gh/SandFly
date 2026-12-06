@@ -20,6 +20,7 @@
     <string name="pref_direct_touch_key" translatable="false">pref_direct_touch</string>
     <string name="pref_double_tap_taps_key" translatable="false">pref_double_tap_taps</string>
     <string name="pref_ctrl_to_apps_key" translatable="false">pref_ctrl_to_apps_screen</string>
+    <string name="pref_keyboard_input_apps_key" translatable="false">pref_keyboard_input_apps_screen</string>
     <!-- Must match SpeechControl.PREF_ENABLED. -->
     <string name="pref_speech_control_key" translatable="false">pref_speech_control</string>
     <string name="pref_check_for_updates_key" translatable="false">pref_check_for_updates</string>

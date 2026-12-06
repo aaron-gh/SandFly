@@ -135,7 +135,7 @@ abstract class UserGuideAssets extends DefaultTask {
 
 def userGuideAssets = tasks.register('userGuideAssets', UserGuideAssets) {
     guide = rootProject.layout.projectDirectory.dir('docs/user-guide')
-    included.from(['scripting.md', 'speech-api.md', 'braille-display-api.md', 'direct-touch-api.md', 'reference/item-files.md']
+    included.from(['scripting.md', 'speech-api.md', 'braille-display-api.md', 'direct-touch-api.md', 'keyboard-input-api.md', 'reference/item-files.md']
         .collect { rootProject.file("docs/$it") })
     output = layout.buildDirectory.dir('generated/userGuideAssets')
 }

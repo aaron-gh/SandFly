@@ -31,6 +31,11 @@
         android:summary="@string/summary_pref_ctrl_to_apps"
         android:title="@string/title_pref_ctrl_to_apps" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputAppsFragment"
+        android:key="@string/pref_keyboard_input_apps_key"
+        android:persistent="false"
+        android:title="@string/title_pref_keyboard_input_apps" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:key="@string/pref_key_practice_key"
         android:persistent="false"
         android:title="@string/key_practice_title"
