@@ -49,6 +49,9 @@ object SliderSteps {
   /** The most characters taken from a typed value. */
   const val MAX_TYPED_LENGTH = 32
 
+  /** The percentage of a whole range. */
+  const val PERCENT = 100.0
+
   /** Room for float rounding when a value is compared with the steps. */
   private const val EPSILON = 1e-6
 
@@ -157,6 +160,43 @@ object SliderSteps {
       if (type == RangeInfoCompat.RANGE_TYPE_INT) Math.round(number).toDouble() else number
     if (value < min.toDouble() - EPSILON || value > max.toDouble() + EPSILON) return null
     return value.coerceIn(min.toDouble(), max.toDouble()).toFloat()
+  }
+
+  /**
+   * Whether Enter value takes a percentage for a slider of this range, rather than its value: a
+   * fraction from 0 to 1 whose [spoken] value, its state description or text, is the percentage, as
+   * Jetpack Compose sliders say it ("30 percent" for 0.3). Such a slider's percentage is its value
+   * times [PERCENT].
+   */
+  @JvmStatic
+  fun isFractionPercent(type: Int, min: Float, max: Float, current: Float, spoken: CharSequence?): Boolean {
+    if (type != RangeInfoCompat.RANGE_TYPE_FLOAT || min != 0f || max != 1f) return false
+    if (spoken.isNullOrEmpty() || !current.isFinite()) return false
+    val percent = Math.round(current.toDouble().coerceIn(0.0, 1.0) * PERCENT)
+    if (percent == 0L && spoken.all { it.isDigit() || it.isWhitespace() || it in ".,-" }) {
+      // "0" is both the value and the percentage.
+      return false
+    }
+    return percent in wholeNumbers(spoken)
+  }
+
+  /** The whole numbers written in [text], in any script's digits, with at most 18 digits each. */
+  private fun wholeNumbers(text: CharSequence): Set<Long> {
+    val numbers = HashSet<Long>()
+    var number = 0L
+    var digits = 0
+    for (i in 0..text.length) {
+      val digit = if (i < text.length) Character.digit(text[i], 10) else -1
+      if (digit >= 0) {
+        if (digits < 18) number = number * 10 + digit
+        digits++
+      } else if (digits > 0) {
+        if (digits <= 18) numbers += number
+        number = 0
+        digits = 0
+      }
+    }
+    return numbers
   }
 
   /**

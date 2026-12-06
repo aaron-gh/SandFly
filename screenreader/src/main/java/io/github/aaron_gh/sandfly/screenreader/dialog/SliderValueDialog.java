@@ -46,7 +46,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /**
  * The window of Enter value, in the actions of a slider: a number field for a value from the
  * minimum to the maximum of the slider's range, shown above it. OK, which is on only while the
- * field holds such a value, sets the slider to it with ACTION_SET_PROGRESS.
+ * field holds such a value, sets the slider to it with ACTION_SET_PROGRESS. A fraction from 0 to 1
+ * spoken as a percentage is typed as the percentage: see {@link SliderSteps#isFractionPercent}.
  */
 public class SliderValueDialog extends BaseDialog {
   private static final String TAG = "SliderValueDialog";
@@ -57,6 +58,8 @@ public class SliderValueDialog extends BaseDialog {
   private final float min;
   private final float max;
   private final float current;
+  // Whether the field holds the percentage of a fraction from 0 to 1, rather than the value.
+  private final boolean percent;
   private @Nullable KeyboardSafeEditText valueField;
 
   /** {@code slider} has a valid range: see {@link SliderSteps#isValidRange}. */
@@ -70,6 +73,10 @@ public class SliderValueDialog extends BaseDialog {
     min = range == null ? 0 : range.getMin();
     max = range == null ? 0 : range.getMax();
     current = range == null ? 0 : range.getCurrent();
+    @Nullable CharSequence spoken = slider.getStateDescription();
+    percent =
+        SliderSteps.isFractionPercent(
+            type, min, max, current, spoken == null || spoken.length() == 0 ? slider.getText() : spoken);
     setSoftInputMode(true);
     setRestoreFocus(true);
   }
@@ -101,11 +108,13 @@ public class SliderValueDialog extends BaseDialog {
   public View getCustomizedView(LayoutInflater inflater) {
     Context context = inflater.getContext();
     TextView range = new TextView(context);
-    range.setText(
-        context.getString(
-            R.string.slider_value_range,
-            SliderSteps.format(min, type),
-            SliderSteps.format(max, type)));
+    String low = SliderSteps.format(shown(min), type);
+    String high = SliderSteps.format(shown(max), type);
+    if (percent) {
+      low = context.getString(R.string.tb_template_percent, low);
+      high = context.getString(R.string.tb_template_percent, high);
+    }
+    range.setText(context.getString(R.string.slider_value_range, low, high));
 
     KeyboardSafeEditText field = new KeyboardSafeEditText(context);
     field.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
@@ -120,7 +129,7 @@ public class SliderValueDialog extends BaseDialog {
     field.setInputType(inputType);
     field.setImeOptions(EditorInfo.IME_ACTION_DONE);
     field.setFilters(new InputFilter[] {new InputFilter.LengthFilter(SliderSteps.MAX_TYPED_LENGTH)});
-    String shown = SliderSteps.format(Math.max(min, Math.min(max, current)), type);
+    String shown = SliderSteps.format(shown(Math.max(min, Math.min(max, current))), type);
     field.setText(shown);
     field.setSelection(0, shown.length());
     field.addTextChangedListener(
@@ -169,9 +178,22 @@ public class SliderValueDialog extends BaseDialog {
     return layout;
   }
 
+  /** {@code value} of the slider as the field shows it. */
+  private float shown(float value) {
+    return percent ? (float) (value * SliderSteps.PERCENT) : value;
+  }
+
+  /** The value of the slider for the typed value, or null when the field holds none in the range. */
   private @Nullable Float typedValue() {
     KeyboardSafeEditText field = valueField;
-    return field == null ? null : SliderSteps.parseTyped(field.getText(), type, min, max);
+    if (field == null) {
+      return null;
+    }
+    @Nullable Float typed = SliderSteps.parseTyped(field.getText(), type, shown(min), shown(max));
+    if (typed == null || !percent) {
+      return typed;
+    }
+    return (float) Math.max(min, Math.min(max, typed / SliderSteps.PERCENT));
   }
 
   private void updateOk() {
