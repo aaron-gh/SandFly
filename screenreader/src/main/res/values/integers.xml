@@ -17,6 +17,7 @@
     <item name="window_menu" type="id"/>
     <item name="viewpager_menu" type="id"/>
     <item name="list_reading_menu" type="id"/>
+    <item name="screen_grid_name_point_menu" type="id"/>
     <item name="seekbar_menu" type="id"/>
     <item name="granularity_menu" type="id"/>
     <item name="sandfly_menu_listview" type="id"/>

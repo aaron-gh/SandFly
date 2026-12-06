@@ -637,6 +637,11 @@ object Commands {
           R.string.saved_points_title,
           available = ScreenGrid.isSupported() && !wear,
         )
+        gesture(
+          R.string.shortcut_value_name_grid_point,
+          R.string.screen_grid_name_point,
+          available = ScreenGrid.isSupported() && !wear,
+        )
         keyboard(Key.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE)
         keyboard(Key.TOGGLE_PASS_KEYS_TO_APP)
         gesture(R.string.shortcut_value_toggle_ctrl_to_app, R.string.shortcut_toggle_ctrl_to_app)

@@ -4766,6 +4766,9 @@
   <string name="selector_speak_user_focus" translatable="false">SELECTOR_SPEAK_USER_FOCUS</string>
   <string name="shortcut_value_screen_grid" translatable="false">SCREEN_GRID</string>
   <string name="shortcut_value_saved_points" translatable="false">SAVED_POINTS</string>
+  <string name="shortcut_value_name_grid_point" translatable="false">NAME_GRID_POINT</string>
+  <string name="pref_show_context_menu_name_grid_point_setting_key" translatable="false">pref_name_grid_point_menu_setting_key</string>
+  <bool name="pref_show_context_menu_name_grid_point_default">true</bool>
   <string name="pref_screen_grid_key" translatable="false">pref_screen_grid_screen</string>
   <string name="pref_screen_grid_columns_key" translatable="false">pref_screen_grid_columns</string>
   <string name="pref_screen_grid_columns_default" translatable="false">4</string>

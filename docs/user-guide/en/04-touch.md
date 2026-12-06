@@ -130,15 +130,15 @@ Some apps, such as games, draw their controls in a way that SandFly can't read, 
 2. Open the app and run **Screen grid**. SandFly says "Screen grid" and moves focus to the first cell.
 
 - Each cell reads as its row and column, such as "Row 3, column 2", followed by the names of the saved points in it. Explore by touch, or swipe to move cell by cell, left to right and top to bottom.
-- Double-tap a cell to tap the screen at the centre of the cell. The grid stays open, and focus returns to the cell.
-- Double-tap and hold a cell for **Name this point**: enter a name and choose **OK** to save the centre of the cell as a point of the app. A cell whose centre is already a point shows its name, and the new name replaces it.
+- Double-tap a cell to close the grid and tap the screen at the centre of the cell, so that you can explore what the app shows next.
+- To save a cell as a point of the app, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell. When the centre of the cell is already a point, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
 - To close the grid, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. SandFly says "Screen grid closed".
 
 The grid covers the whole screen, including the status bar and the navigation bar. It shows the lines of the cells and the text of each cell, so a sighted person can tell you which cell a control is in. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
 
 #### Tap a saved point {#touch-screen-grid-tap-point}
 
-The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the app in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the app under the grid. When the app has no points, SandFly says "No saved points in this app".
+The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the app in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the app under the grid, and the grid stays open after the tap. When the app has no points, SandFly says "No saved points in this app".
 
 A point is kept as a part of the width and the height of the screen, so it is at the same place of the screen after the screen turns or the phone unfolds. An app that places its controls differently on a screen of another shape needs points of its own for that shape.
 

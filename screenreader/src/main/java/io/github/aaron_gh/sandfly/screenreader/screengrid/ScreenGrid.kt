@@ -47,8 +47,7 @@ import android.widget.EditText
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.os.HandlerCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.Feedback
@@ -69,10 +68,12 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * The screen grid: a transparent accessibility overlay over the whole screen, divided into cells
  * of the Columns and Rows settings, for apps that show nothing to SandFly. Each cell reads as "Row
  * 3, column 2", followed by the names of the saved points in it, and is found by touch and by
- * swipes like any item. Activating a cell taps the screen at its centre, with the window made
- * untouchable for the tap so that it reaches the app, and the grid stays open. The long click of a
- * cell, "Name this point", saves its centre under a name for the app the grid was opened over (see
- * [ScreenGridPoints]); the Saved points command taps one of those points.
+ * swipes like any item. Activating a cell closes the grid and taps the screen at the centre of the
+ * cell, so that the screen the app shows next can be explored. "Name this point", a SandFly menu
+ * item shown only on a cell (RuleScreenGridPoint), saves the centre of the cell under a name for
+ * the app the grid was opened over (see [ScreenGridPoints]). The Saved points command taps one of
+ * those points; with the grid open, the window is made untouchable for the tap so that it reaches
+ * the app, and the grid stays open.
  *
  * The grid closes on Back, when the screen of another app comes in front, when the screen turns
  * off, when a call starts, and when SandFly pauses, suspends or stops. Android 11 and later, as the
@@ -344,17 +345,7 @@ object ScreenGrid {
   private fun cell(context: Context, row: Int, column: Int): CellView =
     CellView(context, row, column).apply {
       text = context.getString(R.string.quick_settings_cell, row, column)
-      setOnClickListener { startTap(this, attempt = 0) }
-      setOnLongClickListener {
-        askName(this)
-        true
-      }
-      ViewCompat.replaceAccessibilityAction(
-        this,
-        AccessibilityActionCompat.ACTION_LONG_CLICK,
-        context.getString(R.string.screen_grid_name_point),
-        null,
-      )
+      setOnClickListener { tapAndClose(this) }
     }
 
   /** Shows each cell's place and the names of the saved points in it. */
@@ -379,11 +370,12 @@ object ScreenGrid {
     }
   }
 
-  /** Taps the screen at the centre of [cell]. */
-  private fun startTap(cell: CellView, attempt: Int) {
+  /** Closes the grid and taps the screen at the centre of [cell]. */
+  private fun tapAndClose(cell: CellView) {
     val service = service ?: return
     val area = cell.screenArea() ?: return
-    tap(service, area.exactCenterX(), area.exactCenterY(), cell, attempt)
+    close()
+    tap(service, area.exactCenterX(), area.exactCenterY(), refocus = null, attempt = 0)
   }
 
   /** Taps the screen at [point], through the grid when it is open. */
@@ -466,6 +458,33 @@ object ScreenGrid {
       val cell = grid.getChildAt(i) as? CellView ?: continue
       val area = cell.screenArea() ?: continue
       if (x >= area.left && x < area.right && y >= area.top && y < area.bottom) return cell
+    }
+    return null
+  }
+
+  /**
+   * Whether [node] is a cell of the grid: one of SandFly's nodes with the bounds of a cell. For the
+   * Name this point item of the SandFly menu.
+   */
+  @JvmStatic
+  fun isCell(context: Context, node: AccessibilityNodeInfoCompat): Boolean = cellOf(context, node) != null
+
+  /** Asks for a name for the centre of the cell [node], and saves it as a point of the app. */
+  @JvmStatic
+  fun nameCell(context: Context, node: AccessibilityNodeInfoCompat): Boolean {
+    val cell = cellOf(context, node) ?: return false
+    askName(cell)
+    return true
+  }
+
+  private fun cellOf(context: Context, node: AccessibilityNodeInfoCompat): CellView? {
+    val grid = root ?: return null
+    if (!TextUtils.equals(node.packageName, context.packageName)) return null
+    val bounds = Rect()
+    node.getBoundsInScreen(bounds)
+    for (i in 0 until grid.childCount) {
+      val cell = grid.getChildAt(i) as? CellView ?: continue
+      if (cell.screenArea() == bounds) return cell
     }
     return null
   }
@@ -579,7 +598,6 @@ object ScreenGrid {
       importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
       isFocusable = true
       isClickable = true
-      isLongClickable = true
     }
 
     /** The cell's area on the screen, or null before it is laid out. */

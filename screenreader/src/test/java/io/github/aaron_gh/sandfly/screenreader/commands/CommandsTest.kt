@@ -112,6 +112,7 @@ class CommandsTest {
         R.string.shortcut_value_toggle_keep_screen_on,
         R.string.shortcut_value_screen_grid,
         R.string.shortcut_value_saved_points,
+        R.string.shortcut_value_name_grid_point,
         R.string.shortcut_value_list_gestures,
         R.string.shortcut_value_list_app_gestures,
         R.string.shortcut_value_zoom_in,

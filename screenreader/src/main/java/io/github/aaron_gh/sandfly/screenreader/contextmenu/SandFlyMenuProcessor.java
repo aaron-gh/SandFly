@@ -193,6 +193,12 @@ public class SandFlyMenuProcessor {
     // Read new items in this list
     addItemOrSubMenuForCurrentNode(
         menu, R.id.list_reading_menu, R.string.list_reading_action_on, ORDER_PAGE_NAVIGATION);
+    // Name this point, on a cell of the screen grid
+    addItemOrSubMenuForCurrentNode(
+        menu,
+        R.id.screen_grid_name_point_menu,
+        R.string.screen_grid_name_point,
+        ORDER_PAGE_NAVIGATION);
     // Labeling
     addItemOrSubMenuForCurrentNode(
         menu, R.id.labeling_breakout_add_label, R.string.title_labeling_controls, ORDER_LABELS);

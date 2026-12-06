@@ -7314,7 +7314,7 @@
   <string name="title_pref_screen_grid_rows">Rows</string>
   <!-- Name of the command that lists the named points of the app in front, saved from the screen grid, to tap one; title of the list and of the settings screen of the points. [CHAR LIMIT=NONE] -->
   <string name="saved_points_title">Saved points</string>
-  <!-- Action of a cell of the screen grid, done with a double tap and hold: asks for a name and saves the centre of the cell as a point of the app. Also the title of the dialog that asks for the name. [CHAR LIMIT=NONE] -->
+  <!-- SandFly menu item shown on a cell of the screen grid, and its command: asks for a name and saves the centre of the cell as a point of the app. Also the title of the dialog that asks for the name. [CHAR LIMIT=NONE] -->
   <string name="screen_grid_name_point">Name this point</string>
   <!-- Spoken when a point of the screen grid is saved. %1$s is its name. [CHAR LIMIT=NONE] -->
   <string name="screen_grid_point_saved"><xliff:g id="name" example="Play">%1$s</xliff:g> saved</string>
