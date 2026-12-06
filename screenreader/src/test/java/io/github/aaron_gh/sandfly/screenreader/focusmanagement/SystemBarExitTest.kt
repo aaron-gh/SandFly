@@ -65,6 +65,15 @@ class SystemBarExitTest {
   fun tearDown() {
     FocusProcessorForLogicalNavigation.setWrapAround(true)
     FocusProcessorForLogicalNavigation.setStopBeforeWrap(true)
+    FocusProcessorForLogicalNavigation.setLeaveSystemBars(false)
+  }
+
+  @Test
+  fun recognizedItemsThatReplaceTheAppsItemsLeadToOtherWindowsOnlyWithTheSetting() {
+    FocusProcessorForLogicalNavigation.setLeaveSystemBars(false)
+    assertFalse(processor.leavesReplacingElements())
+    FocusProcessorForLogicalNavigation.setLeaveSystemBars(true)
+    assertTrue(processor.leavesReplacingElements())
   }
 
   private fun stoppedAtEdge(): Boolean = ReflectionHelpers.getField(processor, "stoppedAtEdge")

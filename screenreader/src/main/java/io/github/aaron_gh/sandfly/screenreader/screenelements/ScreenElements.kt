@@ -192,7 +192,9 @@ object ScreenElements {
    * Shows [elements] over the window [windowId] of [packageName], in reading order, and the
    * [labels] for its nodes, in place of what was shown before. With [keepFocus], focus that was on
    * an element goes to the new element at the same place. With [replace], the window's own nodes
-   * take no focus while the elements are shown.
+   * take no focus while the elements are shown, and the first element takes focus when the elements
+   * are for a new screen ([keepFocus] not set), unless focus is already on an element or in another
+   * window, such as the keyboard.
    */
   @JvmStatic
   @JvmOverloads
@@ -224,6 +226,21 @@ object ScreenElements {
       packageName,
       if (replacing) ", replacing its nodes" else "",
     )
+    if (replacing && !keepFocus) {
+      // The new windows take a moment to reach accessibility services.
+      HandlerCompat.postDelayed(
+        handler,
+        {
+          val focus = current.service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+          val focusWindow = focus?.windowId
+          if (takesFocusOnShow(focusWindow, windowId, focusWindow != null && isElementWindow(focusWindow))) {
+            current.focus(0)
+          }
+        },
+        REFOCUS_TOKEN,
+        REFOCUS_DELAY_MS,
+      )
+    }
     if (focused != null) {
       // By the windows shown, which leave out elements that couldn't be.
       val index = current.elements.indexOfFirst { it.bounds.contains(focused.centerX(), focused.centerY()) }
@@ -256,6 +273,15 @@ object ScreenElements {
       AccessibilityNodeInfoUtils.setReplacedWindow(WINDOW_ID_NONE)
     }
   }
+
+  /**
+   * Whether the first element takes focus once elements that replace the nodes of window
+   * [hostWindowId] are shown for a new screen: when nothing has accessibility focus, or a node of
+   * that window has it, left from before. Not when an element ([onElement]) or another window, such
+   * as the keyboard, has it.
+   */
+  internal fun takesFocusOnShow(focusWindowId: Int?, hostWindowId: Int, onElement: Boolean): Boolean =
+    !onElement && (focusWindowId == null || focusWindowId == hostWindowId)
 
   /** The label given to the app's [node], or null. */
   @JvmStatic

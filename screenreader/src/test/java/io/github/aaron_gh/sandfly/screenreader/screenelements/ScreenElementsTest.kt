@@ -18,6 +18,8 @@ package io.github.aaron_gh.sandfly.screenreader.screenelements
 
 import android.graphics.Rect
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -81,5 +83,13 @@ class ScreenElementsTest {
         )
       }
     assertEquals(elements.size, ScreenElements.inReadingOrder(elements.shuffled(java.util.Random(1))).size)
+  }
+
+  @Test
+  fun theFirstElementTakesFocusUnlessFocusIsOnAnElementOrInAnotherWindow() {
+    assertTrue(ScreenElements.takesFocusOnShow(focusWindowId = null, hostWindowId = 5, onElement = false))
+    assertTrue(ScreenElements.takesFocusOnShow(focusWindowId = 5, hostWindowId = 5, onElement = false))
+    assertFalse(ScreenElements.takesFocusOnShow(focusWindowId = 9, hostWindowId = 5, onElement = false))
+    assertFalse(ScreenElements.takesFocusOnShow(focusWindowId = 12, hostWindowId = 5, onElement = true))
   }
 }
