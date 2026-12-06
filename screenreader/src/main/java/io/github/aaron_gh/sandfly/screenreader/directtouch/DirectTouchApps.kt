@@ -16,9 +16,26 @@
 
 package io.github.aaron_gh.sandfly.screenreader.directtouch
 
+import android.content.Intent
+import android.content.pm.PackageManager
+
 data class AppEntry(val packageName: String, val label: String, val enabled: Boolean)
 
 object DirectTouchApps {
+  /**
+   * The package and label of each app with a launcher icon and of each home screen app, which
+   * usually has no launcher icon, without [ownPackage]. Loading the labels is slow, so this runs on
+   * a background thread.
+   */
+  fun appsWithLabels(pm: PackageManager, ownPackage: String): List<Pair<String, String>> {
+    val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+    val home = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+    return (pm.queryIntentActivities(launcher, 0) + pm.queryIntentActivities(home, 0))
+      .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+      .distinctBy { it.first }
+      .filter { (pkg, _) -> pkg != ownPackage }
+  }
+
   /** Enabled apps first, then alphabetical by label ignoring case, with ties broken by package. */
   fun sort(apps: List<AppEntry>): List<AppEntry> =
     apps.sortedWith(

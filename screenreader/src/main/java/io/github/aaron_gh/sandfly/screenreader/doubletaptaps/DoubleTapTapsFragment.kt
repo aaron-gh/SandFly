@@ -17,7 +17,6 @@
 package io.github.aaron_gh.sandfly.screenreader.doubletaptaps
 
 import android.content.Context
-import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.preference.CheckBoxPreference
@@ -28,7 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragme
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.concurrent.Executors
 
-/** The apps with a check box each, for Double tap taps the screen. */
+/** The apps, home screen apps included, with a check box each, for Double tap taps the screen. */
 class DoubleTapTapsFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
 
@@ -45,13 +44,8 @@ class DoubleTapTapsFragment : SandFlyBaseFragment() {
   private fun loadApps(context: Context) {
     val appContext = context.applicationContext
     executor.execute {
-      val pm = appContext.packageManager
-      val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
       val entries =
-        pm.queryIntentActivities(launcher, 0)
-          .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
-          .distinctBy { it.first }
-          .filter { (pkg, _) -> pkg != appContext.packageName }
+        DirectTouchApps.appsWithLabels(appContext.packageManager, appContext.packageName)
           .map { (pkg, label) -> AppEntry(pkg, label, DoubleTapTapsApps.isOn(prefs, pkg)) }
       val sorted = DirectTouchApps.sort(entries)
       view?.post {
