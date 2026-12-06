@@ -28,17 +28,23 @@ import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
- * Volume key presses on One UI while accessibility audio plays. With no suggested stream, One UI
- * adjusts the accessibility stream while it is active and for 1 s after it stops, so speech and the
- * spoken volume itself keep media volume from changing. These presses are kept from Android and
- * adjust the stream One UI uses when accessibility audio is not active. With
- * [speechVolumeWhileSpeaking], presses while accessibility audio plays are left to One UI.
+ * Volume key presses while accessibility audio plays and for [ACTIVE_AFTER_STOP_MS] after it stops.
+ * One UI, and some other phones, as reported for an itel phone, adjust the accessibility stream for
+ * these presses, so speech and the spoken volume itself keep the media volume from changing. These
+ * presses are kept from Android and adjust the stream that Android uses when accessibility audio is
+ * not active: on Samsung phones the one One UI chooses, on other phones the media volume, which
+ * Android changes by default from Android 9.
+ *
+ * With [speechVolumeWhileSpeaking], presses while accessibility audio plays are left to One UI on
+ * Samsung phones. On other phones, [SpeechVolumeKeys] takes the presses while SandFly speaks before
+ * they come here.
  */
-class OneUiVolumeKeys(
+class AccessibilityAudioVolumeKeys(
   private val context: Context,
   /** Runs when a kept press changes the volume. */
   private val onVolumeAdjusted: () -> Unit,
@@ -63,7 +69,8 @@ class OneUiVolumeKeys(
 
   fun start() {
     val audio = audioManager ?: return
-    if (started || !isSupported()) return
+    // TVs have no accessibility stream; their volume keys stay with Android.
+    if (started || !FeatureSupport.hasAccessibilityAudioStream(context)) return
     started = true
     audio.registerAudioPlaybackCallback(playback, handler)
     onPlaybackChanged(audio.activePlaybackConfigurations)
@@ -110,8 +117,8 @@ class OneUiVolumeKeys(
 
   /**
    * The stream to suggest to Android for a press now: [AudioManager.USE_DEFAULT_STREAM_TYPE] unless
-   * One UI would adjust the accessibility stream because of speech and sounds, and that press is
-   * not left to it.
+   * Android may adjust the accessibility stream because of speech and sounds, and that press is not
+   * left to it.
    */
   fun suggestedStream(): Int {
     if (
@@ -121,12 +128,17 @@ class OneUiVolumeKeys(
           playing,
           stoppedAt,
           SystemClock.uptimeMillis(),
-          speechVolumeWhileSpeaking,
+          speechVolumeWhileSpeaking && isSamsung(),
         )
     ) {
       return AudioManager.USE_DEFAULT_STREAM_TYPE
     }
-    return streamWithoutAccessibilityAudio(adjustsMediaVolumeOnly(), isVoiceCapable())
+    val samsung = isSamsung()
+    return streamWithoutAccessibilityAudio(
+      samsung,
+      mediaVolumeOnly = samsung && adjustsMediaVolumeOnly(),
+      voiceCapable = isVoiceCapable(),
+    )
   }
 
   /** Whether an app call is going on, whose volume the keys are left to change. */
@@ -148,7 +160,7 @@ class OneUiVolumeKeys(
     playing = nowPlaying
   }
 
-  /** Reads Settings > Sounds and vibration > Volume > Use Volume keys for media. */
+  /** Reads One UI's Settings > Sounds and vibration > Volume > Use Volume keys for media. */
   private fun adjustsMediaVolumeOnly(): Boolean =
     try {
       Settings.System.getInt(context.contentResolver, ADJUST_MEDIA_VOLUME_ONLY, 1) > 0
@@ -167,10 +179,13 @@ class OneUiVolumeKeys(
     private const val ACTIVE_AFTER_STOP_MS = 1_500L
     private const val NEVER = Long.MIN_VALUE
 
-    /** Whether the device runs One UI, where presses are redirected. */
-    @JvmStatic fun isSupported(): Boolean = Build.MANUFACTURER.equals(SAMSUNG, ignoreCase = true)
+    /**
+     * Whether the device runs One UI, which changes the speech volume itself for presses while
+     * accessibility audio plays, and chooses the stream for presses without it by its own setting.
+     */
+    @JvmStatic fun isSamsung(): Boolean = Build.MANUFACTURER.equals(SAMSUNG, ignoreCase = true)
 
-    /** Whether One UI counts the accessibility stream as active at [now]. */
+    /** Whether the accessibility stream counts as active at [now], as One UI counts it. */
     @VisibleForTesting
     @JvmStatic
     fun isAccessibilityStreamActive(playing: Boolean, stoppedAt: Long, now: Long): Boolean =
@@ -195,10 +210,22 @@ class OneUiVolumeKeys(
         isAccessibilityStreamActive(playing = false, stoppedAt, now)
       }
 
-    /** The stream One UI adjusts for a press when no stream is active. */
+    /**
+     * The stream Android adjusts for a press when no stream is active: on a [samsung] phone, the
+     * media volume with One UI's Use Volume keys for media on ([mediaVolumeOnly]) or on a phone that
+     * can't make calls, otherwise the ring volume; on other phones, the media volume.
+     */
     @VisibleForTesting
     @JvmStatic
-    fun streamWithoutAccessibilityAudio(mediaVolumeOnly: Boolean, voiceCapable: Boolean): Int =
-      if (mediaVolumeOnly || !voiceCapable) AudioManager.STREAM_MUSIC else AudioManager.STREAM_RING
+    fun streamWithoutAccessibilityAudio(
+      samsung: Boolean,
+      mediaVolumeOnly: Boolean,
+      voiceCapable: Boolean,
+    ): Int =
+      if (!samsung || mediaVolumeOnly || !voiceCapable) {
+        AudioManager.STREAM_MUSIC
+      } else {
+        AudioManager.STREAM_RING
+      }
   }
 }

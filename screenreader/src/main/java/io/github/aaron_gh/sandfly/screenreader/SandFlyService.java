@@ -189,7 +189,7 @@ import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.KeyboardWindowSoun
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchSettings;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor.SandFlyListener;
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.OneUiVolumeKeys;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.SpeechVolumeKeys;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols;
@@ -956,7 +956,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private PauseController pauseController;
   private AudioDeviceRouter audioDeviceRouter;
   private @Nullable AccessibilityAudioWatcher accessibilityAudioWatcher;
-  private @Nullable OneUiVolumeKeys oneUiVolumeKeys;
+  private @Nullable AccessibilityAudioVolumeKeys accessibilityAudioVolumeKeys;
 
   // Volume key presses that change the speech volume while SandFly speaks, on other phones.
   private @Nullable SpeechVolumeKeys speechVolumeKeys;
@@ -1258,9 +1258,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     NotificationListService.onSandFlyStopped();
 
-    if (oneUiVolumeKeys != null) {
-      oneUiVolumeKeys.stop();
-      oneUiVolumeKeys = null;
+    if (accessibilityAudioVolumeKeys != null) {
+      accessibilityAudioVolumeKeys.stop();
+      accessibilityAudioVolumeKeys = null;
     }
     if (volumeChangeFeedback != null) {
       volumeChangeFeedback.release();
@@ -2193,7 +2193,8 @@ public class SandFlyService extends AccessibilityServiceCompat
                       .getSpeechState()
                       .isSpeakingOrQueuedAndNotSourceIsVolumeAnnouncement()
                   && canUseVolumeKeyPresses(triggerModifierPressed)
-                  && (oneUiVolumeKeys == null || !oneUiVolumeKeys.isAppCall()));
+                  && (accessibilityAudioVolumeKeys == null
+                      || !accessibilityAudioVolumeKeys.isAppCall()));
     }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
     // asks.
@@ -2207,12 +2208,14 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (useDeferredVolumeKeyNow(keyEvent)) {
       return true;
     }
-    if (oneUiVolumeKeys != null
-        && oneUiVolumeKeys.onKeyEvent(
-            keyEvent, () -> canUseVolumeKeyPresses(triggerModifierPressed))) {
+    // A series of presses that started while SandFly spoke goes on changing the speech volume
+    // after speech ends, before the presses after accessibility audio change the media volume.
+    if (speechVolumeKeys != null && speechVolumeKeys.onKeyEvent(keyEvent)) {
       return true;
     }
-    if (speechVolumeKeys != null && speechVolumeKeys.onKeyEvent(keyEvent)) {
+    if (accessibilityAudioVolumeKeys != null
+        && accessibilityAudioVolumeKeys.onKeyEvent(
+            keyEvent, () -> canUseVolumeKeyPresses(triggerModifierPressed))) {
       return true;
     }
     if (keyAction == KeyEvent.ACTION_DOWN) {
@@ -3352,8 +3355,8 @@ public class SandFlyService extends AccessibilityServiceCompat
       accessibilityAudioWatcher = new AccessibilityAudioWatcher(this);
       accessibilityAudioWatcher.start();
     }
-    oneUiVolumeKeys =
-        new OneUiVolumeKeys(
+    accessibilityAudioVolumeKeys =
+        new AccessibilityAudioVolumeKeys(
             this,
             () -> {
               if (FeatureSupport.hasAccessibilityAudioStream(this)) {
@@ -3361,7 +3364,7 @@ public class SandFlyService extends AccessibilityServiceCompat
               }
               return Unit.INSTANCE;
             });
-    oneUiVolumeKeys.start();
+    accessibilityAudioVolumeKeys.start();
     speechVolumeKeys = new SpeechVolumeKeys(this);
     speechController =
         new SpeechControllerImpl(
@@ -3849,8 +3852,8 @@ public class SandFlyService extends AccessibilityServiceCompat
               return Unit.INSTANCE;
             },
             () ->
-                (oneUiVolumeKeys != null)
-                    ? oneUiVolumeKeys.suggestedStream()
+                (accessibilityAudioVolumeKeys != null)
+                    ? accessibilityAudioVolumeKeys.suggestedStream()
                     : AudioManager.USE_DEFAULT_STREAM_TYPE,
             new VolumeKeyCommands.VolumeChangeReplacement() {
               @Override
@@ -3891,8 +3894,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             }
             volumeKeyCommands.refreshScreenOffKeys();
           }
-          if (!isInteractive && oneUiVolumeKeys != null) {
-            oneUiVolumeKeys.onScreenOff();
+          if (!isInteractive && accessibilityAudioVolumeKeys != null) {
+            accessibilityAudioVolumeKeys.onScreenOff();
           }
           if (!isInteractive && appSwitcherKeys != null) {
             appSwitcherKeys.reset();
@@ -5035,9 +5038,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       feedbackController.shutdown();
     }
     EmojiSpeech.release();
-    if (oneUiVolumeKeys != null) {
-      oneUiVolumeKeys.stop();
-      oneUiVolumeKeys = null;
+    if (accessibilityAudioVolumeKeys != null) {
+      accessibilityAudioVolumeKeys.stop();
+      accessibilityAudioVolumeKeys = null;
     }
     if (volumeChangeFeedback != null) {
       volumeChangeFeedback.release();
@@ -5664,8 +5667,8 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_volume_keys_speech_volume_while_speaking_key,
             R.bool.pref_volume_keys_speech_volume_while_speaking_default);
-    if (oneUiVolumeKeys != null) {
-      oneUiVolumeKeys.setSpeechVolumeWhileSpeaking(speechVolumeWhileSpeaking);
+    if (accessibilityAudioVolumeKeys != null) {
+      accessibilityAudioVolumeKeys.setSpeechVolumeWhileSpeaking(speechVolumeWhileSpeaking);
     }
     if (speechVolumeKeys != null) {
       speechVolumeKeys.setEnabled(speechVolumeWhileSpeaking && SpeechVolumeKeys.isSupported(this));
