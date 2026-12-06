@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Möchtest du die Tastenkombinationen für diese Tastaturbelegung wirklich auf die Standardwerte zurücksetzen? Diese Aktion kann nicht rückgängig gemacht werden.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Zurücksetzen</string>
   <string name="template_keycombo_menu_browse_mode_command">Im Browsemodus: <xliff:g id="key_combo_name">%1$s</xliff:g></string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Drücke die Tastenkombination mit der SandFly-Taste „%1$s“, um eine neue Tastenkombination festzulegen.</string>
   <string name="keycombo_unassigned">Nicht zugewiesen</string>
   <string name="save_button_in_keycombo_assign_dialog">Speichern</string>
   <string name="clear_button_in_keycombo_assign_dialog">Löschen</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Schaltflächen der Navigationsleiste durch Tippen aktivieren</string>
     <string name="title_pref_reset_accessibility_audio">Bedienungshilfen-Audio nach Anrufen zurücksetzen</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Erfordert Shizuku. Ohne Shizuku führe diesen Befehl mit adb aus, wenn die Sprachausgabe nach einem Anruf über die Hörmuschel läuft: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Keine Pfeiltastennavigation in dieser Tastaturbelegung</string>
     <string name="shortcut_braille_app_name">Namen einer App in Braille eingeben, um sie zu öffnen</string>
     <string name="braille_app_prompt">Namen einer App in Braille eingeben</string>
     <string name="braille_app_closed">Braille-App-Suche geschlossen</string>

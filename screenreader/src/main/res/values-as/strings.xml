@@ -257,7 +257,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">এই কীমেপৰ শ্বৰ্টকাট কীবোৰ পূৰ্বনিৰ্দ্ধাৰিত ধৰণ অনুসৰি ৰিছেট কৰিব খোজে বুলি আপুনি নিশ্চিতনে? মন কৰিব, এই কাৰ্য শুধৰাব পৰা নাযাব।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ৰিছেট কৰক</string>
   <string name="template_keycombo_menu_browse_mode_command">ব্ৰাউজ ম’ডত %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শ্বৰ্টকাট ছেট কৰিবলৈ %1$s SandFly কীৰ সৈতে কীৰ সংমিশ্ৰণটো টিপক।</string>
   <string name="keycombo_unassigned">আৱণ্টন কৰা হোৱা নাই</string>
   <string name="save_button_in_keycombo_assign_dialog">ছেভ কৰক</string>
   <string name="clear_button_in_keycombo_assign_dialog">মচক</string>
@@ -1890,7 +1889,6 @@
     <string name="title_pref_tap_nav_bar_buttons">টিপি নেভিগেশ্বনৰ দণ্ডৰ বুটাম সক্ৰিয় কৰক</string>
     <string name="title_pref_reset_accessibility_audio">কলৰ পাছত সাধ্য সুবিধাৰ অডিঅ’ ৰিছেট কৰক</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku লাগে। Shizuku নোহোৱাকৈ, কলৰ পাছত কথন ইয়েৰপিচত বাজিলে adbৰে এই কামাণ্ডটো চলাওক: %1$s</string>
-    <string name="arrow_key_nav_unavailable">এই কীমেপত এৰ’ কী নেভিগেশ্বন নাই</string>
     <string name="shortcut_braille_app_name">এটা এপ খুলিবলৈ ব্ৰেইলত ইয়াৰ নাম টাইপ কৰক</string>
     <string name="braille_app_prompt">ব্ৰেইলত এপৰ নাম টাইপ কৰক</string>
     <string name="braille_app_closed">ব্ৰেইল এপ সন্ধান বন্ধ কৰা হ’ল</string>

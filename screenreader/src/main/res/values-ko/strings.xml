@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">이 키맵의 단축키를 기본값으로 재설정하시겠습니까? 이 작업은 취소할 수 없습니다.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">재설정</string>
   <string name="template_keycombo_menu_browse_mode_command">탐색 모드에서 %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">%1$s SandFly 키와 함께 키 조합을 눌러 새 단축키를 설정하세요.</string>
   <string name="keycombo_unassigned">지정 안함</string>
   <string name="save_button_in_keycombo_assign_dialog">저장</string>
   <string name="clear_button_in_keycombo_assign_dialog">삭제</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">탭하여 탐색 메뉴 버튼 활성화</string>
     <string name="title_pref_reset_accessibility_audio">통화 후 접근성 오디오 재설정</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku가 필요합니다. Shizuku가 없으면 통화 후 음성이 수화부에서 재생될 때 adb로 다음 명령을 실행하세요. %1$s</string>
-    <string name="arrow_key_nav_unavailable">이 키맵에서는 화살표 키 탐색을 사용할 수 없음</string>
     <string name="shortcut_braille_app_name">점자로 앱 이름을 입력하여 앱 열기</string>
     <string name="braille_app_prompt">점자로 앱 이름 입력</string>
     <string name="braille_app_closed">점자 앱 검색 닫힘</string>

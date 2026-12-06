@@ -249,14 +249,14 @@ class ArrowKeyNavKeyHandlerTest {
   }
 
   @Test
-  fun keymapsWhoseArrowsMoveFocusHaveNoArrowKeyNavigation() {
+  fun keymapsWhoseArrowsMoveFocusHaveArrowKeyNavigationOffUntilTurnedOn() {
     useKeymap(R.string.nvda_keymap_entry_value)
-    ArrowKeyNav.setOn(context, true)
-    assertFalse(ArrowKeyNav.isAvailable(context))
     assertFalse(ArrowKeyNav.isOn(context))
     assertFalse(down(KEYCODE_DPAD_RIGHT))
     assertFalse(up(KEYCODE_DPAD_RIGHT))
     assertTrue(performed.isEmpty())
+    ArrowKeyNav.setOn(context, true)
+    assertTrue(ArrowKeyNav.isOn(context))
   }
 
   @Test

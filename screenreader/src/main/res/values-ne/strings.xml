@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">तपाईं साँच्चिकै यो किम्यापका सर्टकट कीहरू रिसेट गरेर तिनको डिफल्ट मान कायम गर्न चाहनुहुन्छ? कृपया यस कार्यलाई अन्डू गर्न सकिँदैन भन्ने कुरा ख्याल गर्नुहोस्।।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">रिसेट गर्नुहोस्</string>
   <string name="template_keycombo_menu_browse_mode_command">ब्राउज मोडमा रहेको %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">नयाँ सर्टकट सेट गर्न %1$s SandFly कीसँगै की कम्बिनेसन थिच्नुहोस्।</string>
   <string name="keycombo_unassigned">असाइन गरिएको छैन</string>
   <string name="save_button_in_keycombo_assign_dialog">सेभ गर्नुहोस्</string>
   <string name="clear_button_in_keycombo_assign_dialog">हटाउनुहोस्</string>
@@ -1894,7 +1893,6 @@
     <string name="title_pref_tap_nav_bar_buttons">ट्याप गरेर नेभिगेसन बार बटनहरू सक्रिय गर्नुहोस्</string>
     <string name="title_pref_reset_accessibility_audio">कलपछि एक्सेसिबिलिटी अडियो रिसेट गर्नुहोस्</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku चाहिन्छ। Shizuku बिना, कलपछि स्पिच इयरपिसमा बज्दा adb मार्फत यो आदेश चलाउनुहोस्: %1$s</string>
-    <string name="arrow_key_nav_unavailable">यो किम्यापमा एरो की नेभिगेसन छैन</string>
     <string name="shortcut_braille_app_name">कुनै एप खोल्न ब्रेलमा त्यसको नाम टाइप गर्नुहोस्</string>
     <string name="braille_app_prompt">ब्रेलमा एपको नाम टाइप गर्नुहोस्</string>
     <string name="braille_app_closed">ब्रेल एप खोज बन्द भयो</string>

@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">คุณแน่ใจไหมว่าต้องการรีเซ็ตแป้นพิมพ์ลัดสำหรับคีย์แมปนี้เป็นค่าเริ่มต้น โปรดทราบว่าการดำเนินการนี้ไม่สามารถเลิกทำได้</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">รีเซ็ต</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s ในโหมดอ่าน</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">กดแป้นที่กดร่วมกันพร้อมกับ %1$s ซึ่งเป็นแป้น SandFly เพื่อตั้งค่าแป้นพิมพ์ลัดใหม่</string>
   <string name="keycombo_unassigned">ไม่ได้กำหนด</string>
   <string name="save_button_in_keycombo_assign_dialog">บันทึก</string>
   <string name="clear_button_in_keycombo_assign_dialog">ล้าง</string>
@@ -1894,7 +1893,6 @@
     <string name="title_pref_tap_nav_bar_buttons">แตะเพื่อเปิดใช้งานปุ่มแถบนำทาง</string>
     <string name="title_pref_reset_accessibility_audio">รีเซ็ตเสียงการช่วยเหลือพิเศษหลังการโทร</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">ต้องใช้ Shizuku หากไม่มี Shizuku ให้เรียกใช้คำสั่งนี้ด้วย adb เมื่อเสียงพูดเล่นผ่านลำโพงสนทนาหลังการโทร: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ไม่มีการนำทางด้วยแป้นลูกศรในคีย์แมปนี้</string>
     <string name="shortcut_braille_app_name">พิมพ์ชื่อแอปเป็นอักษรเบรลล์เพื่อเปิดแอป</string>
     <string name="braille_app_prompt">พิมพ์ชื่อแอปเป็นอักษรเบรลล์</string>
     <string name="braille_app_closed">ปิดการค้นหาแอปด้วยอักษรเบรลล์แล้ว</string>

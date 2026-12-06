@@ -35,6 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.keyboard.CustomKeymaps
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyText
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviors
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
@@ -281,6 +282,11 @@ object ItemFiles {
         .put("arrowsNavigate", model.arrowsNavigate())
         .put("plainKeys", model.plainKeys())
         .put("shortcuts", shortcuts)
+    // The settings of Keymap behavior chosen for this keymap; the others take the defaults.
+    val behavior = KeymapBehaviors.ownValues(context, model.behavior.scope)
+    if (behavior.isNotEmpty()) {
+      item.put("behavior", JSONObject(behavior.toSortedMap()))
+    }
     return withMacros(context, newFile().put(Kind.KEYMAPS.key, JSONArray().put(item)), values)
   }
 
@@ -844,12 +850,21 @@ object ItemFiles {
         val sequences = item.optBoolean("sequences", false)
         val arrows = item.optBoolean("arrowsNavigate", false)
         val plainKeys = item.optBoolean("plainKeys", false)
-        val existing = CustomKeymaps.all(context).firstOrNull { it.name.equals(name, ignoreCase = true) }
-        if (existing != null) {
-          CustomKeymaps.replace(context, existing, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
-        } else {
-          CustomKeymaps.create(context, name, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
+        val behavior = HashMap<String, String>()
+        item.optJSONObject("behavior")?.let { json ->
+          for (id in json.keys()) {
+            json.optString(id).takeIf { it.isNotEmpty() }?.let { behavior[id] = it }
+          }
         }
+        val existing = CustomKeymaps.all(context).firstOrNull { it.name.equals(name, ignoreCase = true) }
+        val keymap =
+          if (existing != null) {
+            CustomKeymaps.replace(context, existing, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
+            existing
+          } else {
+            CustomKeymaps.create(context, name, sequences, sandFlyKey, shortcuts, arrows, plainKeys)
+          }
+        KeymapBehaviors.setOwnValues(context, keymap.scope, behavior)
         count++
       }
       counted(Kind.KEYMAPS, count)

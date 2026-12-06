@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">確定要將這個按鍵對應配置的快速鍵重設為預設值嗎？請注意，這項操作無法復原。</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">重設</string>
   <string name="template_keycombo_menu_browse_mode_command">在瀏覽模式中使用 %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">同時按下組合鍵和 %1$s SandFly 鍵，即可設定新快速鍵。</string>
   <string name="keycombo_unassigned">未指派</string>
   <string name="save_button_in_keycombo_assign_dialog">儲存</string>
   <string name="clear_button_in_keycombo_assign_dialog">清除</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">輕觸即可啟用導覽列按鈕</string>
     <string name="title_pref_reset_accessibility_audio">通話後重設無障礙音訊</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">需要 Shizuku。如果沒有 Shizuku，請在通話後語音從聽筒播放時，使用 adb 執行這個指令：%1$s</string>
-    <string name="arrow_key_nav_unavailable">這個按鍵對應配置不支援方向鍵瀏覽</string>
     <string name="shortcut_braille_app_name">以點字輸入應用程式名稱來開啟</string>
     <string name="braille_app_prompt">以點字輸入應用程式名稱</string>
     <string name="braille_app_closed">已關閉點字應用程式搜尋</string>

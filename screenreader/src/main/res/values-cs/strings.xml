@@ -261,7 +261,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Opravdu klávesové zkratky v tomto mapování kláves chcete resetovat na výchozí hodnoty? Tuto akci nelze vrátit zpět.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetovat</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s v režimu procházení</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Novou zkratku nastavíte stisknutím požadované kombinace kláves s klávesou SandFly %1$s.</string>
   <string name="keycombo_unassigned">Nepřiřazeno</string>
   <string name="save_button_in_keycombo_assign_dialog">Uložit</string>
   <string name="clear_button_in_keycombo_assign_dialog">Vymazat</string>
@@ -1717,7 +1716,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Aktivovat tlačítka navigační lišty klepnutím</string>
     <string name="title_pref_reset_accessibility_audio">Obnovit zvuk přístupnosti po hovorech</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Vyžaduje Shizuku. Bez Shizuku spusťte tento příkaz pomocí adb, když se řeč po hovoru přehrává ve sluchátku: %1$s</string>
-    <string name="arrow_key_nav_unavailable">V tomto mapování kláves není navigace šipkami</string>
     <string name="shortcut_braille_app_name">Napsat název aplikace Braillovým písmem a otevřít ji</string>
     <string name="braille_app_prompt">Napište název aplikace Braillovým písmem</string>
     <string name="braille_app_closed">Hledání aplikace Braillovým písmem zavřeno</string>

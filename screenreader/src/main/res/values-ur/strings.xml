@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">کیا آپ واقعی اس کلیدی نقشہ کیلئے اپنی شارٹ کٹ کلیدوں کو ان کی ڈیفالٹ اقدار پر دوبارہ ترتیب دینا چاہتے ہیں؟ براہ کرم نوٹ کریں، یہ کارروائی کالعدم نہیں ہو سکتی۔</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ری سیٹ کریں</string>
   <string name="template_keycombo_menu_browse_mode_command">‫%1$s براؤز وضع میں</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">‏نیا شارٹ کٹ سیٹ کرنے کے لیے %1$s SandFly کلید کے ساتھ کلید کا مجموعہ دبائیں۔</string>
   <string name="keycombo_unassigned">غیر مختص</string>
   <string name="save_button_in_keycombo_assign_dialog">محفوظ کریں</string>
   <string name="clear_button_in_keycombo_assign_dialog">صاف کریں</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">نیویگیشن بار کے بٹنز فعال کرنے کے لیے تھپتھپائیں</string>
     <string name="title_pref_reset_accessibility_audio">کالز کے بعد ایکسیسبیلٹی آڈیو ری سیٹ کریں</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">‏Shizuku درکار ہے۔ Shizuku کے بغیر، جب کال کے بعد اسپیچ ایئر پیس پر چلے تو یہ کمانڈ adb کے ساتھ چلائیں: %1$s</string>
-    <string name="arrow_key_nav_unavailable">اس کلیدی نقشے میں تیر کلیدوں سے نیویگیشن نہیں ہے</string>
     <string name="shortcut_braille_app_name">کسی ایپ کو کھولنے کے لیے بریل میں اس کا نام ٹائپ کریں</string>
     <string name="braille_app_prompt">بریل میں ایپ کا نام ٹائپ کریں</string>
     <string name="braille_app_closed">بریل ایپ تلاش بند ہو گئی</string>

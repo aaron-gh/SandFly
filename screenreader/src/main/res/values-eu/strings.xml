@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Ziur teklen mapa honetako lasterbideen balio lehenetsiak berrezarri nahi dituzula? Kontuan izan ekintza hori ezin dela desegin.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Berrezarri</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s arakatze moduan</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Sakatu tekla-konbinazioa %1$s SandFly-en teklarekin batera lasterbide berria ezartzeko.</string>
   <string name="keycombo_unassigned">Esleitu gabe</string>
   <string name="save_button_in_keycombo_assign_dialog">Gorde</string>
   <string name="clear_button_in_keycombo_assign_dialog">Garbitu</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Sakatu nabigazio-barrako botoiak aktibatzeko</string>
     <string name="title_pref_reset_accessibility_audio">Berrezarri erabilerraztasun-audioa deien ondoren</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku behar da. Shizuku gabe, exekutatu agindu hau adb bidez hizketa telefonoaren entzungailutik entzuten denean dei baten ondoren: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Teklen mapa honek ez du gezi-teklen bidezko nabigaziorik</string>
     <string name="shortcut_braille_app_name">Idatzi aplikazio baten izena braillez hura irekitzeko</string>
     <string name="braille_app_prompt">Idatzi aplikazio baten izena braillez</string>
     <string name="braille_app_closed">Aplikazioen braille-bilaketa itxi da</string>

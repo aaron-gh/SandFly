@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Sigur dorești să resetezi tastele de comenzi rapide pentru această aranjare a tastelor la valorile prestabilite? Reține că acțiunea este ireversibilă.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetează</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s în modul de navigare</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Apasă combinația de taste cu tasta SandFly %1$s pentru a seta o nouă comandă rapidă.</string>
   <string name="keycombo_unassigned">Neatribuit</string>
   <string name="save_button_in_keycombo_assign_dialog">Salvează</string>
   <string name="clear_button_in_keycombo_assign_dialog">Șterge</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Atinge pentru a activa butoanele barei de navigare</string>
     <string name="title_pref_reset_accessibility_audio">Resetează audio de accesibilitate după apeluri</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Necesită Shizuku. Fără Shizuku, rulează această comandă cu adb când vorbirea se aude în difuzorul de apel după un apel: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Fără navigare cu săgeți în această aranjare a tastelor</string>
     <string name="shortcut_braille_app_name">Scrie numele unei aplicații în braille pentru a o deschide</string>
     <string name="braille_app_prompt">Scrie numele unei aplicații în braille</string>
     <string name="braille_app_closed">Căutarea de aplicații în braille s-a închis</string>

@@ -120,10 +120,6 @@ class ArrowKeyNavKeyHandler(private val context: Context, private val callbacks:
       return false
     }
 
-    // Keymaps whose arrow keys move SandFly focus, such as NVDA's, don't have it.
-    if (!ArrowKeyNav.isAvailable(context)) {
-      return false
-    }
     val on = ArrowKeyNav.isOn(context)
     if (otherKey != null) {
       val command = commandFor(ArrowKeyNav.keys(modifiers, otherKey, keyCode))
@@ -163,8 +159,7 @@ class ArrowKeyNavKeyHandler(private val context: Context, private val callbacks:
     if (
       keys.first in heldKeys &&
         keys.second in heldKeys &&
-        callbacks.isEditingText() &&
-        ArrowKeyNav.isAvailable(context)
+        callbacks.isEditingText()
     ) {
       clearPending()
       callbacks.perform(ArrowKeyNav.TOGGLE)

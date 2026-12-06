@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">আপনি কি এই কীম্যাপটির জন্য আপনার শর্টকাট কীগুলি তাদের ডিফল্ট মানে রিসেট করতে চান? অনুগ্রহ করে মনে রাখবেন, এই ক্রিয়াটি পূর্বাবস্থায় ফেরানো যাবে না।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">আবার সেট করুন</string>
   <string name="template_keycombo_menu_browse_mode_command">ব্রাউজ মোডে %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">নতুন শর্টকাট সেট করতে %1$s \'SandFly কী\'-সহ কী কম্বিনেশন প্রেস করুন।</string>
   <string name="keycombo_unassigned">অ্যাসাইন করা নেই</string>
   <string name="save_button_in_keycombo_assign_dialog">সেভ করুন</string>
   <string name="clear_button_in_keycombo_assign_dialog">মুছে দিন</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">নেভিগেশন বারের বোতাম চালু করতে ট্যাপ করুন</string>
     <string name="title_pref_reset_accessibility_audio">কলের পরে অ্যাক্সেসিবিলিটি অডিও রিসেট করুন</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku প্রয়োজন। Shizuku ছাড়া, কলের পরে ইয়ারপিসে স্পিচ চললে adb দিয়ে এই কমান্ড চালান: %1$s</string>
-    <string name="arrow_key_nav_unavailable">এই কীম্যাপে অ্যারো কী নেভিগেশন নেই</string>
     <string name="shortcut_braille_app_name">কোনো অ্যাপ খুলতে ব্রেইলে তার নাম টাইপ করুন</string>
     <string name="braille_app_prompt">ব্রেইলে অ্যাপের নাম টাইপ করুন</string>
     <string name="braille_app_closed">ব্রেইলে অ্যাপ সার্চ বন্ধ হয়েছে</string>

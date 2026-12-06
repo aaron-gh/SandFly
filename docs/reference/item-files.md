@@ -167,7 +167,18 @@ Export to file on the Gestures screen writes the gesture layout in use as one ge
 
 An imported keymap is a custom keymap; choose it in Settings > Keyboard shortcuts > Choose a keymap. Commands left out of `shortcuts` have no keyboard shortcut in it, so start from an exported keymap to change a few shortcuts. Each command has one shortcut, and two commands can't have the same keys.
 
-`sandFlyKey` is `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` or `Fn`; `Meta` by default. `sequences` is whether shortcuts can be sequences. `arrowsNavigate` is whether arrow keys and other shortcuts without the SandFly key work outside browse mode, as in NVDA. `plainKeys` is optional, `false` by default: whether the SandFly key with a shortcut without it runs that shortcut anywhere, text fields too, as in the keyboard phone keymap.
+`sandFlyKey` is `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` or `Fn`; `Meta` by default. `sequences` is whether shortcuts can be sequences. `arrowsNavigate` is whether arrow keys and other shortcuts without the SandFly key work outside browse mode, as in NVDA. `plainKeys` is optional, `false` by default: whether the SandFly key with a shortcut without it runs that shortcut anywhere, text fields too, as in the keyboard phone keymap. These three are the defaults of the keymap; export writes the values in use.
+
+`behavior` is optional: the settings in **Keymap behavior** that the keymap has of its own. Settings left out take **Defaults for all keymaps**. Its fields are:
+
+- `text_fields`: **Start editing text fields**, `on_reaching`, `on_tab_or_activation` or `on_activation`.
+- `keys`: **Keys without the SandFly key**, `browse_mode`, `outside_editing`, `desktop` or `keyboard_phone`.
+- `sequences`: **Shortcuts of two keys in a row**, `on` or `off`.
+- `presses`: **Double presses and held keys**, `on` or `off`.
+
+```json
+"behavior": { "text_fields": "on_activation", "keys": "desktop" }
+```
 
 ## Gestures and keyboard shortcuts in apps
 

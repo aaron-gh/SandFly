@@ -692,7 +692,7 @@ public class KeyComboManager
       return true;
     }
 
-    if (plainKeys() && keyPresses.onKeyEvent(event)) {
+    if (usesPresses() && keyPresses.onKeyEvent(event)) {
       navigatedSinceTyping = true;
       arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
       // A held SandFly key's release taken here still ends Pass the next key's own keys, so the
@@ -1256,13 +1256,6 @@ public class KeyComboManager
 
   /** Turns arrow key navigation on or off. */
   public void toggleArrowKeyNav() {
-    if (!ArrowKeyNav.isAvailable(context)) {
-      pipeline.returnFeedback(
-          EVENT_ID_UNTRACKED,
-          Feedback.speech(
-              context.getString(R.string.arrow_key_nav_unavailable), INTERRUPTIVE_SPEAK_OPTIONS));
-      return;
-    }
     boolean on = !ArrowKeyNav.isOn(context);
     ArrowKeyNav.setOn(context, on);
     pipeline.returnFeedback(
@@ -1376,11 +1369,11 @@ public class KeyComboManager
 
   /**
    * Returns [keyCombo], pressed without the SandFly key, once or held down, as the keymap's
-   * shortcut of the same keys in browse mode, where browse mode is on in a keyboard phone keymap
-   * and the keys have one; otherwise [keyCombo].
+   * shortcut of the same keys in browse mode, where browse mode is on in a keymap whose keys without
+   * the SandFly key work outside browse mode too, and the keys have one; otherwise [keyCombo].
    */
   private KeyCombo inBrowseModeIfAssigned(KeyCombo keyCombo) {
-    if (!plainKeys()
+    if (!keysWorkOutsideBrowseMode()
         || !isBrowseModeEnabled()
         || keyCombo.isTriggerModifierUsed()
         || keyCombo.getPrefixKeyCode() != KeyComboModel.NO_PREFIX_KEY_CODE
@@ -1397,6 +1390,25 @@ public class KeyComboManager
   /** Returns whether arrow keys without the SandFly key move SandFly focus, as in NVDA. */
   private boolean arrowsNavigate() {
     return keyComboModel instanceof NewKeyComboModel model && model.arrowsNavigate();
+  }
+
+  /** Returns whether shortcuts without the SandFly key work outside browse mode. */
+  private boolean keysWorkOutsideBrowseMode() {
+    return keyComboModel instanceof NewKeyComboModel model && model.keysWorkOutsideBrowseMode();
+  }
+
+  /**
+   * Returns whether the keymap's keys without the SandFly key work outside text fields being edited,
+   * where its shortcuts with Ctrl or Alt work too, as in keymaps copied from the SandFly keymap.
+   */
+  private boolean keysWorkOutsideEditing() {
+    return keyComboModel instanceof NewKeyComboModel model
+        && model.getBehavior().getKeys() == KeysWithoutSandFlyKey.OUTSIDE_EDITING;
+  }
+
+  /** Returns whether shortcuts can be keys pressed twice, held down, or modifier keys alone. */
+  private boolean usesPresses() {
+    return keyComboModel instanceof NewKeyComboModel model && model.usesPresses();
   }
 
   /** Returns whether [keyCombo] is, or starts, a shortcut of the keymap or of the app shown. */
@@ -2169,7 +2181,7 @@ public class KeyComboManager
     if (hasModifier
         && !pressedTriggerModifier
         && !startedSequenceKeyCombo
-        && (isCustomKeymap() || arrowsNavigate())
+        && keysWorkOutsideBrowseMode()
         && !KeyEvent.isModifierKey(event.getKeyCode())) {
       // Enter clicks SandFly focus where arrow keys move it, unless input focus is there already.
       // In the keyboard phone keymap, Enter goes to the app unless a shortcut takes it.
@@ -2180,14 +2192,13 @@ public class KeyComboManager
                   || event.getKeyCode() == KeyEvent.KEYCODE_NUMPAD_ENTER)
               && otherModifiers == KeyComboModel.NO_MODIFIER
               && event.getRepeatCount() == 0;
-      // In a text field being edited, they are the text field's, except a custom keymap's
-      // shortcuts with Ctrl or Alt, such as Ctrl + Enter for Submit text, which aren't typing.
-      // Custom keymaps whose arrows navigate leave text fields being edited alone, like the
-      // NVDA, JAWS and Orca keymaps they come from (Ctrl + Home moves the cursor). Only keys that
-      // are shortcuts wait for the focus lookups, which ask the app, so typing doesn't.
+      // In a text field being edited, they are the text field's, except shortcuts with Ctrl or Alt
+      // where Keys without the SandFly key is Outside text fields being edited, such as Ctrl +
+      // Enter for Submit text, which aren't typing. Desktop navigation leaves text fields being
+      // edited alone, as NVDA, JAWS and Orca do (Ctrl + Home moves the cursor). Only keys that are
+      // shortcuts wait for the focus lookups, which ask the app, so typing doesn't.
       boolean customShortcutKeys =
-          isCustomKeymap()
-              && !arrowsNavigate()
+          keysWorkOutsideEditing()
               && (otherModifiers & (KeyEvent.META_CTRL_ON | KeyEvent.META_ALT_ON)) != 0;
       // In the keyboard phone keymaps, Sym, Fn and Ctrl aren't typing: their shortcuts work in text
       // fields too.
@@ -2224,9 +2235,9 @@ public class KeyComboManager
       }
     }
     if (triggerModifierNotPressedWhenNeeded) {
-      // A custom keymap's shortcuts without the SandFly key work anywhere, as do the NVDA, JAWS and
-      // Orca keymaps'. Modifier keys pressed on their own always go to the app.
-      if ((isCustomKeymap() || arrowsNavigate()) && !KeyEvent.isModifierKey(event.getKeyCode())) {
+      // Shortcuts without the SandFly key work outside browse mode where the keymap's setting says
+      // so. Modifier keys pressed on their own always go to the app.
+      if (keysWorkOutsideBrowseMode() && !KeyEvent.isModifierKey(event.getKeyCode())) {
         KeyCombo plainKeyCombo =
             new KeyCombo(
                 otherModifiers,
@@ -2599,11 +2610,6 @@ public class KeyComboManager
         /* usesSequences= */ false,
         sandFlyKey,
         shortcuts);
-  }
-
-  /** Returns whether the keymap in use is one the user made. */
-  public boolean isCustomKeymap() {
-    return keyComboModel instanceof NewKeyComboModel model && model.getCustomKeymap() != null;
   }
 
   /** Returns whether the keymap turns browse mode on and off with the SandFly key pressed twice. */

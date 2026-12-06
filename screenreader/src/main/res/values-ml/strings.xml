@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ഈ കീമാപ്പിനായുള്ള കുറുക്കുവഴികൾ, അവയുടെ ഡിഫോൾട്ട് മൂല്യങ്ങളിലേക്ക് പുനഃക്രമീകരിക്കാൻ ആഗ്രഹിക്കുന്നുവെന്ന് തീർച്ചയാണോ? ശ്രദ്ധിക്കുക, ഈ പ്രവൃത്തി പഴയപടിയാക്കാനാകില്ല.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">പുനഃക്രമീകരിക്കുക</string>
   <string name="template_keycombo_menu_browse_mode_command">ബ്രൗസ് മോഡിലുള്ള %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">പുതിയ കുറുക്കുവഴി സജ്ജീകരിക്കാൻ %1$s SandFly കീ ഉപയോഗിച്ച് കീ കോമ്പിനേഷൻ അമർത്തുക.</string>
   <string name="keycombo_unassigned">നൽകിയിട്ടില്ല</string>
   <string name="save_button_in_keycombo_assign_dialog">സംരക്ഷിക്കുക</string>
   <string name="clear_button_in_keycombo_assign_dialog">മായ്ക്കുക</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">നാവിഗേഷൻ ബാർ ബട്ടണുകൾ സജീവമാക്കാൻ ടാപ്പ് ചെയ്യുക</string>
     <string name="title_pref_reset_accessibility_audio">കോളുകൾക്ക് ശേഷം ഉപയോഗസഹായി ഓഡിയോ റീസെറ്റ് ചെയ്യുക</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku ആവശ്യമാണ്. Shizuku ഇല്ലെങ്കിൽ, കോളിന് ശേഷം സംഭാഷണം ഇയർപീസിൽ പ്ലേ ചെയ്യുമ്പോൾ adb ഉപയോഗിച്ച് ഈ കമാൻഡ് റൺ ചെയ്യുക: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ഈ കീമാപ്പിൽ ആരോ കീ നാവിഗേഷൻ ഇല്ല</string>
     <string name="shortcut_braille_app_name">ആപ്പ് തുറക്കാൻ അതിന്റെ പേര് ബ്രെയ്‌ലിയിൽ ടൈപ്പ് ചെയ്യുക</string>
     <string name="braille_app_prompt">ആപ്പിന്റെ പേര് ബ്രെയ്‌ലിയിൽ ടൈപ്പ് ചെയ്യുക</string>
     <string name="braille_app_closed">ബ്രെയ്‌ലി ആപ്പ് തിരയൽ അടച്ചു</string>

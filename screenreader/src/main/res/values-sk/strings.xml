@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Naozaj chcete v tejto mape klávesov obnoviť predvolené hodnoty klávesových skratiek? Upozorňujeme, že túto akciu nie je možné vrátiť späť.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetovať</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s v režime prehliadania</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Ak chcete nastaviť novú skratku, stlačte kombináciu klávesov s klávesom SandFly %1$s.</string>
   <string name="keycombo_unassigned">Nepriradené</string>
   <string name="save_button_in_keycombo_assign_dialog">Uložiť</string>
   <string name="clear_button_in_keycombo_assign_dialog">Vymazať</string>
@@ -1901,7 +1900,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Aktivovať tlačidlá navigačnej lišty klepnutím</string>
     <string name="title_pref_reset_accessibility_audio">Obnoviť zvuk dostupnosti po hovoroch</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Vyžaduje Shizuku. Bez Shizuku spustite tento príkaz cez adb, keď sa reč po hovore prehráva v slúchadle: %1$s</string>
-    <string name="arrow_key_nav_unavailable">V tejto mape klávesov nie je navigácia šípkami</string>
     <string name="shortcut_braille_app_name">Napísať názov aplikácie v Braillovom písme a otvoriť ju</string>
     <string name="braille_app_prompt">Napíšte názov aplikácie v Braillovom písme</string>
     <string name="braille_app_closed">Vyhľadávanie aplikácií v Braillovom písme bolo zatvorené</string>

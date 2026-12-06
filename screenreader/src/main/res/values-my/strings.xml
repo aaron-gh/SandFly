@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ဤခလုတ်ပြမြေပုံအတွက် ဖြတ်လမ်းခလုတ်များကို ၎င်းတို့၏မူရင်းသို့ ပြန်လည်သတ်မှတ်လိုသည်မှာ သေချာပါသလား။ မှတ်ချက်၊ ဤလုပ်ဆောင်ချက်ကို ပြန်ပြောင်း၍မရပါ။</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ပြန်လည်သတ်မှတ်ပါ</string>
   <string name="template_keycombo_menu_browse_mode_command">ဘရောက်စ်မုဒ်ရှိ %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">ဖြတ်လမ်းလင့်ခ်အသစ် သတ်မှတ်ရန် %1$s SandFly ကီးနှင့် ကီးပေါင်းစပ်မှုကို နှိပ်ပါ။</string>
   <string name="keycombo_unassigned">တာဝန် ပေးမထား</string>
   <string name="save_button_in_keycombo_assign_dialog">သိမ်းရန်</string>
   <string name="clear_button_in_keycombo_assign_dialog">ရှင်းရန်</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">လမ်းကြောင်းပြဘား ခလုတ်များကို တို့၍ ဖွင့်ရန်</string>
     <string name="title_pref_reset_accessibility_audio">ဖုန်းခေါ်ပြီးနောက် အများသုံးစွဲနိုင်မှု အသံကို ပြင်ဆင်သတ်မှတ်ရန်</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku လိုအပ်သည်။ Shizuku မရှိလျှင် ဖုန်းခေါ်ပြီးနောက် စကားပြောသံ နားကပ်စပီကာတွင် ထွက်နေသည့်အခါ ဤကွန်မန်းကို adb ဖြင့် လုပ်ဆောင်ပါ- %1$s</string>
-    <string name="arrow_key_nav_unavailable">ဤကီးမြေပုံတွင် မြားကီး လမ်းညွှန်ခြင်း မရှိပါ</string>
     <string name="shortcut_braille_app_name">အက်ပ်ဖွင့်ရန် ၎င်း၏အမည်ကို မျက်မမြင်စာဖြင့် ရိုက်ပါ</string>
     <string name="braille_app_prompt">အက်ပ်အမည်ကို မျက်မမြင်စာဖြင့် ရိုက်ပါ</string>
     <string name="braille_app_closed">မျက်မမြင်စာဖြင့် အက်ပ်ရှာခြင်း ပိတ်လိုက်သည်</string>

@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Weet je zeker dat je de standaardinstellingen voor de sneltoetsen van deze toetsenbordindeling wilt resetten? Deze actie kan niet ongedaan worden gemaakt.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetten</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s in de browsemodus</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Druk op de toetsencombinatie met de SandFly-toets %1$s om een nieuwe sneltoets in te stellen.</string>
   <string name="keycombo_unassigned">Niet toegewezen</string>
   <string name="save_button_in_keycombo_assign_dialog">Opslaan</string>
   <string name="clear_button_in_keycombo_assign_dialog">Wissen</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tikken om navigatiebalkknoppen te activeren</string>
     <string name="title_pref_reset_accessibility_audio">Toegankelijkheidsaudio resetten na gesprekken</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Vereist Shizuku. Voer zonder Shizuku deze opdracht uit met adb als spraak na een gesprek via de oorspeaker wordt afgespeeld: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Geen navigatie met pijltoetsen in deze keymap</string>
     <string name="shortcut_braille_app_name">Typ de naam van een app in braille om deze te openen</string>
     <string name="braille_app_prompt">Typ de naam van een app in braille</string>
     <string name="braille_app_closed">Zoeken naar app in braille gesloten</string>

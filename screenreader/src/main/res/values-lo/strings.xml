@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການຣີເຊັດປຸ່ມທາງລັດສຳລັບຄີແມັບນີ້ເປັນຄ່າເລີ່ມຕົ້ນຂອງພວກມັນບໍ? ກະລຸນາຮັບຊາບວ່າ, ຄຳສັ່ງນີ້ຈະບໍ່ສາມາດຍົກເລີກໄດ້.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ຣີເຊັດ</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s ໃນໂໝດທ່ອງເວັບ</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">ກົດຊຸດປຸ່ມພ້ອມກັບ %1$s ເຊິ່ງເປັນປຸ່ມ SandFly ເພື່ອຕັ້ງຄ່າທາງລັດໃໝ່.</string>
   <string name="keycombo_unassigned">ບໍ່ໄດ້ຖືກຕັ້ງໄວ້</string>
   <string name="save_button_in_keycombo_assign_dialog">ບັນທຶກ</string>
   <string name="clear_button_in_keycombo_assign_dialog">ລຶບລ້າງ</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">ແຕະເພື່ອເປີດໃຊ້ປຸ່ມແຖບນຳທາງ</string>
     <string name="title_pref_reset_accessibility_audio">ຣີເຊັດສຽງການຊ່ວຍເຂົ້າເຖິງຫຼັງຈາກການໂທ</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">ຕ້ອງໃຊ້ Shizuku. ຖ້າບໍ່ມີ Shizuku, ໃຫ້ເອີ້ນໃຊ້ຄຳສັ່ງນີ້ດ້ວຍ adb ເມື່ອສຽງເວົ້າຫຼິ້ນຢູ່ລຳໂພງຫູຫຼັງຈາກການໂທ: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ບໍ່ມີການນຳທາງດ້ວຍປຸ່ມລູກສອນໃນຄີແມັບນີ້</string>
     <string name="shortcut_braille_app_name">ພິມຊື່ແອັບເປັນອັກສອນນູນເພື່ອເປີດມັນ</string>
     <string name="braille_app_prompt">ພິມຊື່ແອັບເປັນອັກສອນນູນ</string>
     <string name="braille_app_closed">ປິດການຊອກຫາແອັບດ້ວຍອັກສອນນູນແລ້ວ</string>

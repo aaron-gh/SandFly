@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ଏହି କୀ\'ମ୍ୟାପ୍‌ ପାଇଁ ସେଗୁଡିକର ଡିଫଲ୍ଟ ମୂଲ୍ୟକୁ ଆପଣ ରିସେଟ୍‌ କରିବାକୁ ଚାହୁଁଛନ୍ତି କି? ଦୟାକରି ଧ୍ୟାନଦିଅନ୍ତୁ ଏହାକୁ ପୂର୍ବାବସ୍ଥାକୁ ନିଆଯାଇ ପାରିବ ନାହିଁ।</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ରିସେଟ୍‍ କରନ୍ତୁ</string>
   <string name="template_keycombo_menu_browse_mode_command">ବ୍ରାଉଜ ମୋଡରେ %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">ନୂଆ ସର୍ଟକଟ ସେଟ କରିବାକୁ %1$s SandFly କୀ ସହ କୀ କମ୍ବିନେସନକୁ ଦବାନ୍ତୁ।</string>
   <string name="keycombo_unassigned">ଆସାଇନ୍‌ କରାଯାଇନାହିଁ</string>
   <string name="save_button_in_keycombo_assign_dialog">ସେଭ କରନ୍ତୁ</string>
   <string name="clear_button_in_keycombo_assign_dialog">ଖାଲି କରନ୍ତୁ</string>
@@ -1892,7 +1891,6 @@
     <string name="title_pref_tap_nav_bar_buttons">ନାଭିଗେସନ ବାର ବଟନ ସକ୍ରିୟ କରିବାକୁ ଟାପ କରନ୍ତୁ</string>
     <string name="title_pref_reset_accessibility_audio">କଲ ପରେ ଆକ୍ସେସିବିଲିଟୀ ଅଡିଓ ରିସେଟ କରନ୍ତୁ</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku ଆବଶ୍ୟକ। Shizuku ବିନା, କଲ ପରେ ସ୍ପିଚ ଇୟରପିସରେ ପ୍ଲେ ହେଲେ adb ସହିତ ଏହି ନିର୍ଦ୍ଦେଶ ଚଲାନ୍ତୁ: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ଏହି କୀମେପରେ ଆରୋ କୀ ନେଭିଗେସନ ନାହିଁ</string>
     <string name="shortcut_braille_app_name">ଏକ ଆପ ଖୋଲିବା ପାଇଁ ଏହାର ନାମ ବ୍ରେଲିରେ ଟାଇପ କରନ୍ତୁ</string>
     <string name="braille_app_prompt">ଏକ ଆପର ନାମ ବ୍ରେଲିରେ ଟାଇପ କରନ୍ତୁ</string>
     <string name="braille_app_closed">ବ୍ରେଲି ଆପ ସନ୍ଧାନ ବନ୍ଦ ହେଲା</string>

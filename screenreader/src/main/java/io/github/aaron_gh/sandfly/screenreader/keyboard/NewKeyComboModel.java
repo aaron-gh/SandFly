@@ -51,6 +51,7 @@ public class NewKeyComboModel implements KeyComboModel {
   private final Set<KeyCombo> givenDefaultKeyCombos = new HashSet<>();
   // Shortcuts saved before this model was made.
   private final Set<KeyCombo> savedKeyCombos = new HashSet<>();
+  private final KeymapBehavior behavior;
 
   public NewKeyComboModel(Context context) {
     this(context, Keymap.SANDFLY);
@@ -70,6 +71,7 @@ public class NewKeyComboModel implements KeyComboModel {
     this.context = context;
     this.keymap = keymap;
     this.customKeymap = customKeymap;
+    behavior = KeymapBehaviors.of(context, keymap, customKeymap);
     if (customKeymap != null) {
       sandFlyKey = customKeymap.sandFlyKey(context);
       persister = new KeyComboPersister(context, customKeymap.getPersisterPrefix());
@@ -114,22 +116,44 @@ public class NewKeyComboModel implements KeyComboModel {
     return customKeymap;
   }
 
-  /** Returns whether shortcuts without the SandFly key work outside browse mode. */
-  public boolean arrowsNavigate() {
-    return customKeymap != null ? customKeymap.getArrowsNavigate() : keymap.getArrowsNavigate();
+  /** Returns the settings of how the keymap's keys work. */
+  public KeymapBehavior getBehavior() {
+    return behavior;
   }
 
   /**
-   * Returns whether the keymap is for keyboards without Ctrl, Meta or arrow keys: its shortcuts may
-   * be keys without the SandFly key, and the SandFly key with one of them does the same anywhere.
+   * Returns whether arrow keys and other shortcuts without the SandFly key move SandFly focus
+   * anywhere but in a text field being edited, and Enter clicks it, as in NVDA.
+   */
+  public boolean arrowsNavigate() {
+    return behavior.getKeys().getArrowsNavigate();
+  }
+
+  /**
+   * Returns whether the keymap works as the keymaps for keyboards without Ctrl, Meta or arrow keys:
+   * its shortcuts without the SandFly key work outside text fields being typed into, and the SandFly
+   * key with one of them does the same anywhere.
    */
   public boolean plainKeys() {
-    return customKeymap != null ? customKeymap.getPlainKeys() : keymap.getPlainKeys();
+    return behavior.getKeys().getPlainKeys();
+  }
+
+  /** Returns whether shortcuts without the SandFly key work outside browse mode. */
+  public boolean keysWorkOutsideBrowseMode() {
+    return behavior.getKeys().getOutsideBrowseMode();
   }
 
   /** Returns whether SandFly key + R or O starts a shortcut of two keys one after the other. */
   public boolean usesSequences() {
-    return customKeymap != null ? customKeymap.getUsesSequences() : keymap.getUsesSequences();
+    return behavior.getSequences();
+  }
+
+  /**
+   * Returns whether shortcuts can be modifier keys pressed alone, keys pressed twice and keys held
+   * down.
+   */
+  public boolean usesPresses() {
+    return behavior.getPresses();
   }
 
   @Override
@@ -1375,10 +1399,10 @@ public class NewKeyComboModel implements KeyComboModel {
           && keyCombo.getPrefixKeyCode() == NO_PREFIX_KEY_CODE;
     }
 
-    // Shortcuts in browse mode are keys without the SandFly key, pressed once or held down, in the
-    // keyboard phone keymaps.
+    // Shortcuts in browse mode are keys without the SandFly key, pressed once or held down, in
+    // keymaps whose keys without the SandFly key work outside browse mode too.
     if (keyCombo.isInBrowseMode()) {
-      return plainKeys()
+      return keysWorkOutsideBrowseMode()
           && !keyCombo.isTriggerModifierUsed()
           && !keyCombo.isWhileEditing()
           && !keyCombo.isPressedTwice()
@@ -1386,22 +1410,13 @@ public class NewKeyComboModel implements KeyComboModel {
           && keyCombo.getPrefixKeyCode() == NO_PREFIX_KEY_CODE;
     }
 
-    // A custom keymap and the keyboard phone keymap take any keys; the others' shortcuts are
-    // pressed with the SandFly key.
-    return customKeymap != null || plainKeys() || keyCombo.isTriggerModifierUsed();
+    // Any keys: keys without the SandFly key work where Keys without the SandFly key says.
+    return true;
   }
 
   @Override
   public String getDescriptionOfEligibleKeyCombo() {
-    if (customKeymap != null || plainKeys()) {
-      return context.getString(R.string.keycombo_assign_dialog_custom_keymap_instruction);
-    }
-    return context.getString(
-        R.string.keycombo_assign_dialog_default_keymap_instruction, getTriggerModifierName());
-  }
-
-  private String getTriggerModifierName() {
-    return context.getString(sandFlyKey.getNameRes());
+    return context.getString(R.string.keycombo_assign_dialog_custom_keymap_instruction);
   }
 
   private void addKeyCombos() {

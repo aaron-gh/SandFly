@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Είστε βέβαιοι ότι θέλετε να επαναφέρετε τα πλήκτρα των συντομεύσεών σας γι\' αυτήν τη διάταξη πληκτρολογίου στις προεπιλεγμένες τιμές τους; Λάβετε υπόψη ότι δεν είναι δυνατή η αναίρεση αυτής της ενέργειας.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Επαναφορά</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s σε λειτουργία περιήγησης</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Πατήστε έναν συνδυασμό πλήκτρων μαζί με το πλήκτρο SandFly %1$s για να ορίσετε μια νέα συντόμευση.</string>
   <string name="keycombo_unassigned">Χωρίς αντιστοιχία</string>
   <string name="save_button_in_keycombo_assign_dialog">Αποθήκευση</string>
   <string name="clear_button_in_keycombo_assign_dialog">Διαγραφή</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Πάτημα για ενεργοποίηση κουμπιών γραμμής πλοήγησης</string>
     <string name="title_pref_reset_accessibility_audio">Επαναφορά ήχου προσβασιμότητας μετά από κλήσεις</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Απαιτείται το Shizuku. Χωρίς το Shizuku, εκτελέστε αυτή την εντολή με adb όταν η ομιλία ακούγεται από το ακουστικό μετά από κλήση: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Δεν υπάρχει πλοήγηση με πλήκτρα βέλους σε αυτή τη διάταξη πληκτρολογίου</string>
     <string name="shortcut_braille_app_name">Πληκτρολογήστε το όνομα μιας εφαρμογής σε Μπράιγ για να την ανοίξετε</string>
     <string name="braille_app_prompt">Πληκτρολογήστε το όνομα μιας εφαρμογής σε Μπράιγ</string>
     <string name="braille_app_closed">Η αναζήτηση εφαρμογής σε Μπράιγ έκλεισε</string>

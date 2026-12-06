@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Бул баскычтар картасынын ыкчам баскычтарын калыбына келтиресизби? Бул аракет артка кайтарылбайт.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Баштапкы абалга келтирүү</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s кароо режиминде</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Жаңы ыкчам баскычты тууралоо үчүн баскычтардын айкалышын %1$s SandFly баскычы менен чогуу басыңыз.</string>
   <string name="keycombo_unassigned">Дайындалган эмес</string>
   <string name="save_button_in_keycombo_assign_dialog">Сактоо</string>
   <string name="clear_button_in_keycombo_assign_dialog">Тазалоо</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Чабыттоо тилкесинин баскычтарын таптап иштетүү</string>
     <string name="title_pref_reset_accessibility_audio">Чалуулардан кийин атайын мүмкүнчүлүктөрдүн аудиосун баштапкы абалга келтирүү</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku керек. Shizuku болбосо, чалуудан кийин кеп кулак динамигинен угулганда бул буйрукту adb менен аткарыңыз: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Бул баскычтардын жайгашуусунда жебе баскычтары менен чабыттоо жок</string>
     <string name="shortcut_braille_app_name">Колдонмону ачуу үчүн анын атын Брайль менен териңиз</string>
     <string name="braille_app_prompt">Колдонмонун атын Брайль менен териңиз</string>
     <string name="braille_app_closed">Колдонмону Брайль менен издөө жабылды</string>

@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Er du sikker på at du vil tilbakestille hurtigtastene for tastaturoppsettet til standardverdiene? Vær oppmerksom på at denne handlingen ikke kan angres.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Tilbakestill</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s i surfemodus</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Trykk på tastekombinasjonen med SandFly-tasten %1$s for å angi en ny snarvei.</string>
   <string name="keycombo_unassigned">Ikke tildelt</string>
   <string name="save_button_in_keycombo_assign_dialog">Lagre</string>
   <string name="clear_button_in_keycombo_assign_dialog">Tøm</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Trykk for å aktivere knapper på navigasjonslinjen</string>
     <string name="title_pref_reset_accessibility_audio">Tilbakestill tilgjengelighetslyd etter samtaler</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Krever Shizuku. Uten Shizuku kjører du denne kommandoen med adb når talen spilles av på ørehøyttaleren etter en samtale: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Ingen piltastnavigering i dette tastaturoppsettet</string>
     <string name="shortcut_braille_app_name">Skriv navnet på en app i punktskrift for å åpne den</string>
     <string name="braille_app_prompt">Skriv navnet på en app i punktskrift</string>
     <string name="braille_app_closed">Appsøk med punktskrift er lukket</string>

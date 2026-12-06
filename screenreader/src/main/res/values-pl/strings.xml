@@ -261,7 +261,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Na pewno chcesz przywrócić domyślne wartości skrótów klawiszowych tej mapy klawiszy? Pamiętaj, że tej czynności nie można cofnąć.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Resetuj</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s w trybie przeglądania</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Naciśnij kombinację klawiszy z klawiszem SandFly %1$s, aby ustawić nowy skrót.</string>
   <string name="keycombo_unassigned">Nieprzypisano</string>
   <string name="save_button_in_keycombo_assign_dialog">Zapisz</string>
   <string name="clear_button_in_keycombo_assign_dialog">Wyczyść</string>
@@ -1730,7 +1729,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Aktywuj przyciski paska nawigacji jednym dotknięciem</string>
     <string name="title_pref_reset_accessibility_audio">Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Wymaga Shizuku. Bez Shizuku uruchom to polecenie przez adb, gdy po połączeniu mowa jest odtwarzana z głośnika do rozmów: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Brak nawigacji strzałkami w tej mapie klawiszy</string>
     <string name="shortcut_braille_app_name">Wpisz nazwę aplikacji w brajlu, aby ją otworzyć</string>
     <string name="braille_app_prompt">Wpisz nazwę aplikacji w brajlu</string>
     <string name="braille_app_closed">Zamknięto wyszukiwanie aplikacji w brajlu</string>

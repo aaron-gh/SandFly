@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Bu əsas xəritə üçün qısayol düymələrini defolt dəyərlərə sıfırlamaq istədiyinizə əminsiniz. Lütfən, nəzərə alın ki, bu əməliyyat geri qaytarıla bilməz.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Sıfırlayın</string>
   <string name="template_keycombo_menu_browse_mode_command">Axtarış rejimində %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Yeni qısayol ayarlamaq üçün %1$s SandFly düyməsi ilə düymə kombinasiyasına basın.</string>
   <string name="keycombo_unassigned">Təyin edilməyib</string>
   <string name="save_button_in_keycombo_assign_dialog">Yadda saxlayın</string>
   <string name="clear_button_in_keycombo_assign_dialog">Silin</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Naviqasiya paneli düymələrini toxunaraq aktiv edin</string>
     <string name="title_pref_reset_accessibility_audio">Zənglərdən sonra əlçatımlılıq audiosunu sıfırlayın</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku tələb olunur. Shizuku olmadan, zəngdən sonra nitq danışıq dinamikində səslənəndə bu əmri adb ilə icra edin: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Bu əsas xəritədə ox düymələri ilə naviqasiya yoxdur</string>
     <string name="shortcut_braille_app_name">Tətbiqi açmaq üçün adını Brayl ilə yazın</string>
     <string name="braille_app_prompt">Tətbiqin adını Brayl ilə yazın</string>
     <string name="braille_app_closed">Brayl ilə tətbiq axtarışı bağlandı</string>

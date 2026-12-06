@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Ar tikrai norite iš naujo nustatyti šios klavišų schemos sparčiųjų klavišų vertes į numatytąsias? Atminkite, kad šio veiksmo negalima anuliuoti.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Nustatyti iš naujo</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s naršymo režimu</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Paspauskite klavišų derinį su „SandFly“ klavišu %1$s, kad nustatytumėte naują spartųjį klavišą.</string>
   <string name="keycombo_unassigned">Nepriskirta</string>
   <string name="save_button_in_keycombo_assign_dialog">Išsaugoti</string>
   <string name="clear_button_in_keycombo_assign_dialog">Išvalyti</string>
@@ -1901,7 +1900,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Suaktyvinti naršymo juostos mygtukus palietus</string>
     <string name="title_pref_reset_accessibility_audio">Iš naujo nustatyti pritaikymo neįgaliesiems garsą po skambučių</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Reikia Shizuku. Be Shizuku paleiskite šią komandą naudodami adb, kai po skambučio kalba skamba pokalbių garsiakalbyje: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Šioje klavišų schemoje nėra naršymo rodyklių klavišais</string>
     <string name="shortcut_braille_app_name">Įveskite programos pavadinimą Brailio raštu, kad ją atidarytumėte</string>
     <string name="braille_app_prompt">Įveskite programos pavadinimą Brailio raštu</string>
     <string name="braille_app_closed">Programų paieška Brailio raštu uždaryta</string>

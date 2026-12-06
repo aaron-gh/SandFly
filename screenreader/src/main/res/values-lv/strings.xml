@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Vai tiešām vēlaties atiestatīt šīs taustiņu piesaistes īsinājumtaustiņus uz to noklusējuma vērtībām? Ņemiet vērā, ka šo darbību nevar atsaukt.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Atiestatīt</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s pārlūkošanas režīmā</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Lai iestatītu jaunu īsinājumtaustiņu, nospiediet taustiņu kombināciju kopā ar SandFly taustiņu %1$s.</string>
   <string name="keycombo_unassigned">Nav piešķirts</string>
   <string name="save_button_in_keycombo_assign_dialog">Saglabāt</string>
   <string name="clear_button_in_keycombo_assign_dialog">Notīrīt</string>
@@ -1898,7 +1897,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Aktivizēt navigācijas joslas pogas ar pieskārienu</string>
     <string name="title_pref_reset_accessibility_audio">Atiestatīt pieejamības audio pēc zvaniem</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Nepieciešams Shizuku. Bez Shizuku palaidiet šo komandu ar adb, ja runa pēc zvana skan klausulē: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Šajā taustiņu piesaistē nav navigācijas ar bulttaustiņiem</string>
     <string name="shortcut_braille_app_name">Ierakstiet lietotnes nosaukumu Braila rakstā, lai to atvērtu</string>
     <string name="braille_app_prompt">Ierakstiet lietotnes nosaukumu Braila rakstā</string>
     <string name="braille_app_closed">Lietotņu meklēšana Braila rakstā aizvērta</string>

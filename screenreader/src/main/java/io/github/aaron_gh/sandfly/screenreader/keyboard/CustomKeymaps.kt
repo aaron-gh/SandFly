@@ -37,6 +37,10 @@ data class CustomKeymap(
   val value: String
     get() = VALUE_PREFIX + id
 
+  /** The part of the keys of its settings, such as arrow key navigation's, that names it. */
+  val scope: String
+    get() = value.replace(':', '_')
+
   /** Where its shortcuts are saved. */
   val persisterPrefix: String
     get() = PREFIX + id
@@ -180,6 +184,7 @@ object CustomKeymaps {
       }
     }
     val remaining = ids(context) - keymap.id
+    KeymapBehaviors.clear(context, keymap.scope)
     prefs(context).edit {
       remove(NAME + keymap.id)
       remove(SEQUENCES + keymap.id)

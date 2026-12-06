@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Bu tugmalar sxemasi uchun tezkor tugmalarni birlamchi qiymatlariga qayta tiklamoqchimisiz? Yodda tuting, bu amalni ortga qaytarib boʻlmaydi.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Asliga qaytarish</string>
   <string name="template_keycombo_menu_browse_mode_command">Kezish rejimida %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Yangi tezkor tugmani belgilash uchun %1$s SandFly tugmasi bilan tugmalar birikmasini bosing.</string>
   <string name="keycombo_unassigned">Tayinlanmagan</string>
   <string name="save_button_in_keycombo_assign_dialog">Saqlash</string>
   <string name="clear_button_in_keycombo_assign_dialog">Tozalash</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Navigatsiya paneli tugmalarini bosib faollashtirish</string>
     <string name="title_pref_reset_accessibility_audio">Qoʻngʻiroqlardan keyin maxsus imkoniyatlar audiosini tiklash</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku kerak. Shizukusiz, qoʻngʻiroqdan keyin nutq suhbat dinamigida ijro etilsa, bu buyruqni adb orqali ishga tushiring: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Bu tugmalar sxemasida strelka tugmalari bilan navigatsiya yoʻq</string>
     <string name="shortcut_braille_app_name">Ilovani ochish uchun nomini Brayl yozuvida yozing</string>
     <string name="braille_app_prompt">Ilova nomini Brayl yozuvida yozing</string>
     <string name="braille_app_closed">Brayl yozuvida ilova qidiruvi yopildi</string>

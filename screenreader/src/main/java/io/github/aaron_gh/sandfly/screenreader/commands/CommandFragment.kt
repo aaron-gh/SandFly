@@ -38,7 +38,6 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCellAssigner
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
-import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
@@ -113,7 +112,6 @@ class CommandFragment : SandFlyBaseFragment() {
           quickTasks,
         )
           .takeIf { quickTasks.isNotEmpty() },
-        // Keymaps whose arrow keys move SandFly focus, such as NVDA's, have no arrow key navigation.
         Section(
           "arrow_keys",
           R.string.keycombo_menu_category_arrow_key_nav,
@@ -122,8 +120,7 @@ class CommandFragment : SandFlyBaseFragment() {
           R.string.command_choose_arrow_keys,
           R.string.command_remove_arrow_keys,
           listOf(null to CommandBindings.arrowKeys(requireContext())),
-        )
-          .takeIf { ArrowKeyNav.isAvailable(requireContext()) },
+        ),
       )
     preferenceScreen = preferenceManager.createPreferenceScreen(requireContext())
   }

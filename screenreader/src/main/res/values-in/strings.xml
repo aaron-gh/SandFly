@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Yakin ingin mereset tombol pintasan untuk peta tombol ini menjadi nilai defaultnya? Perlu diperhatikan, tindakan ini tidak dapat diurungkan.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Reset</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mode penjelajahan</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Tekan kombinasi tombol dengan tombol SandFly %1$s untuk menyetel pintasan baru.</string>
   <string name="keycombo_unassigned">Tidak ditetapkan</string>
   <string name="save_button_in_keycombo_assign_dialog">Simpan</string>
   <string name="clear_button_in_keycombo_assign_dialog">Hapus</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Ketuk untuk mengaktifkan tombol bilah navigasi</string>
     <string name="title_pref_reset_accessibility_audio">Reset audio aksesibilitas setelah panggilan</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Memerlukan Shizuku. Tanpa Shizuku, jalankan perintah ini dengan adb saat ucapan diputar di speaker telinga setelah panggilan: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Tidak ada navigasi tombol panah di peta tombol ini</string>
     <string name="shortcut_braille_app_name">Ketik nama aplikasi dalam braille untuk membukanya</string>
     <string name="braille_app_prompt">Ketik nama aplikasi dalam braille</string>
     <string name="braille_app_closed">Penelusuran aplikasi braille ditutup</string>

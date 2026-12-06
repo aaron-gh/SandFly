@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">مطمئنید می‌خواهید کلیدهای میان‌بر این نقشه‌کلید را به مقادیر پیش‌فرضشان بازنشانی کنید؟ لطفاً توجه داشته باشید، این اقدام واگردشدنی نیست.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">بازنشانی</string>
   <string name="template_keycombo_menu_browse_mode_command">‫%1$s در «حالت مرور»</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">‏برای تنظیم میان‌بر جدید، ترکیب کلید را با کلید SandFly‏ %1$s فشار دهید.</string>
   <string name="keycombo_unassigned">واگذارنشده</string>
   <string name="save_button_in_keycombo_assign_dialog">ذخیره</string>
   <string name="clear_button_in_keycombo_assign_dialog">پاک کردن</string>
@@ -1918,7 +1917,6 @@
   <string name="title_pref_tap_nav_bar_buttons">فعال کردن دکمه‌های نوار پیمایش با یک ضربه</string>
   <string name="title_pref_reset_accessibility_audio">بازنشانی صدای دسترس‌پذیری پس از تماس‌ها</string>
   <string name="summary_pref_reset_accessibility_audio_needs_shizuku">به Shizuku نیاز دارد. بدون Shizuku، وقتی گفتار پس از تماس از بلندگوی مکالمه پخش می‌شود، این فرمان را با adb اجرا کنید: %1$s</string>
-  <string name="arrow_key_nav_unavailable">این نقشه‌کلید پیمایش با کلیدهای پیکان ندارد</string>
   <string name="shortcut_braille_app_name">برای باز کردن برنامه، نامش را با بریل تایپ کنید</string>
   <string name="braille_app_prompt">نام برنامه را با بریل تایپ کنید</string>
   <string name="braille_app_closed">جستجوی برنامه با بریل بسته شد</string>

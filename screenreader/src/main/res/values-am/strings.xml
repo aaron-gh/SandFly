@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">እርግጠኛ ነዎት የዚህ የቁልፍ ካርታ አቋራጭ ቁልፎችዎን ወደ ነባሪ እሴቶቻቸው ዳግም ማስጀመር ይፈልጋሉ?ይህ እርምጃ ሊቀለበስ የማይችል መሆኑን እባክዎ ልብ ይበሉ።</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ዳግም አስጀምር</string>
   <string name="template_keycombo_menu_browse_mode_command">የአሰሳ ሁነታ ውስጥ ያለ %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">አዲስ አቋራጭ ለማቀናበር የቁልፍ ጥምረትን በ%1$s የSandFly ቁልፍ ይጫኑ።</string>
   <string name="keycombo_unassigned">አልተመደበም</string>
   <string name="save_button_in_keycombo_assign_dialog">አስቀምጥ</string>
   <string name="clear_button_in_keycombo_assign_dialog">አጽዳ</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">የአሰሳ አሞሌ አዝራሮችን ለማግበር መታ ያድርጉ</string>
     <string name="title_pref_reset_accessibility_audio">ከጥሪዎች በኋላ የተደራሽነት ኦዲዮን ዳግም አስጀምር</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku ያስፈልጋል። ያለ Shizuku፣ ከጥሪ በኋላ ንግግር በጆሮ ማዳመጫው ላይ ሲጫወት ይህን ትዕዛዝ በadb ያሂዱ፦ %1$s</string>
-    <string name="arrow_key_nav_unavailable">በዚህ የቁልፍ ካርታ ውስጥ የቀስት ቁልፍ አሰሳ የለም</string>
     <string name="shortcut_braille_app_name">ለመክፈት የመተግበሪያ ስም በብሬይል ይተይቡ</string>
     <string name="braille_app_prompt">የመተግበሪያ ስም በብሬይል ይተይቡ</string>
     <string name="braille_app_closed">የብሬይል መተግበሪያ ፍለጋ ተዘግቷል</string>

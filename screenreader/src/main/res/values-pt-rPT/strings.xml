@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Tem a certeza de que quer repor os valores predefinidos das teclas de atalho deste mapa de teclas? Tenha em atenção que não é possível anular esta ação.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Repor</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s no modo de navegação</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Prima a combinação de teclas com a tecla do SandFly %1$s para definir um novo atalho.</string>
   <string name="keycombo_unassigned">Não atribuído</string>
   <string name="save_button_in_keycombo_assign_dialog">Guardar</string>
   <string name="clear_button_in_keycombo_assign_dialog">Limpar</string>
@@ -1945,7 +1944,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tocar para ativar os botões da barra de navegação</string>
     <string name="title_pref_reset_accessibility_audio">Repor o áudio de acessibilidade após chamadas</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Requer o Shizuku. Sem o Shizuku, execute este comando com o adb quando a fala for reproduzida no auscultador após uma chamada: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Sem navegação com as setas neste mapa de teclas</string>
     <string name="shortcut_braille_app_name">Escrever o nome de uma app em braille para a abrir</string>
     <string name="braille_app_prompt">Escreva o nome de uma app em braille</string>
     <string name="braille_app_closed">Pesquisa de apps em braille fechada</string>

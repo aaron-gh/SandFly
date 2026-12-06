@@ -548,9 +548,11 @@ class KeymapTest {
       KeyCombo(0, 0, KeyEvent.KEYCODE_ENTER, false),
       phone.getKeyComboForKey(context.getString(R.string.keycombo_shortcut_perform_click)),
     )
+    // Every keymap takes keys without the SandFly key; in the SandFly keymap they work in browse
+    // mode.
     val sandFly = NewKeyComboModel(context, Keymap.SANDFLY)
     assertFalse(sandFly.plainKeys())
-    assertFalse(sandFly.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_Y, false)))
+    assertTrue(sandFly.isEligibleKeyCombo(KeyCombo(0, 0, KeyEvent.KEYCODE_Y, false)))
   }
 
   @Test

@@ -53,6 +53,11 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehavior;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviorFragment;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviorPreferences;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviors;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapSetting;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.NewKeyComboModel;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut;
@@ -67,6 +72,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -83,6 +89,8 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
 
   private String keymap;
   private SharedPreferences prefs;
+  /** The lists of Keymap behavior on the screen, by setting. */
+  private Map<KeymapSetting, ListPreference> behaviorLists = Collections.emptyMap();
   private PreferenceScreen resetKeymapPreference;
 
   private final ItemFileLauncher files =
@@ -120,6 +128,8 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
           keyComboManager.refreshKeyComboModel();
           keymap = getKeymap();
           updateFragment();
+        } else if (key != null && key.startsWith(KeymapBehaviors.PREF_PREFIX)) {
+          refreshKeymapBehavior();
         }
       };
 
@@ -238,6 +248,10 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
 
     ArrowKeyNav.reset(getContext());
     refreshArrowKeys();
+    if (keyComboModel instanceof NewKeyComboModel model) {
+      KeymapBehaviors.clear(getContext(), model.getBehavior().getScope());
+      updateFragment();
+    }
   }
 
   private KeyComboManager getKeyComboManager() {
@@ -332,6 +346,7 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     }
 
     initPreferenceUIs(getPreferenceScreen());
+    addKeymapBehavior();
     addArrowKeys();
     addFastSearch();
     addCommandCategories();
@@ -355,6 +370,90 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
   }
 
   /**
+   * Adds Keymap behavior: the settings of how the keys of the keymap in use work, which every keymap
+   * has, and Defaults for all keymaps.
+   */
+  private void addKeymapBehavior() {
+    Context context = getContext();
+    if (context == null
+        || !(getKeyComboManager().getKeyComboModel() instanceof NewKeyComboModel model)) {
+      behaviorLists = Collections.emptyMap();
+      return;
+    }
+    PreferenceCategory category = new PreferenceCategory(context);
+    category.setKey("pref_keymap_behavior_category");
+    category.setTitle(R.string.title_pref_category_keymap_behavior);
+    category.setIconSpaceReserved(false);
+    getPreferenceScreen().addPreference(category);
+    KeymapBehavior behavior = model.getBehavior();
+    behaviorLists = KeymapBehaviorPreferences.add(context, category, behavior);
+    // Turning on shortcuts of two keys in a row takes SandFly key + R and + O from their commands,
+    // which it says first.
+    ListPreference sequences = behaviorLists.get(KeymapSetting.SEQUENCES);
+    sequences.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          if (!KeymapBehaviorPreferences.turnsSequencesOn(behavior, newValue)) {
+            return true;
+          }
+          List<String> commands = KeymapBehaviorPreferences.sequencePrefixCommands(model);
+          if (commands.isEmpty()) {
+            return true;
+          }
+          List<String> titles = new ArrayList<>();
+          for (String key : commands) {
+            Preference shortcut = findPreference(key);
+            titles.add(shortcut != null && shortcut.getTitle() != null
+                ? shortcut.getTitle().toString()
+                : key);
+          }
+          A11yAlertDialogWrapper.materialDialogBuilder(getActivity())
+              .setTitle(R.string.title_pref_key_sequences)
+              .setMessage(
+                  getString(
+                      R.string.keymap_sequences_conflict,
+                      getString(model.getSandFlyKey().getNameRes()),
+                      TextUtils.join(", ", titles)))
+              .setPositiveButton(
+                  android.R.string.ok, (dialog, which) -> sequences.setValue((String) newValue))
+              .setNegativeButton(android.R.string.cancel, null)
+              .create()
+              .show();
+          return false;
+        });
+    Preference all = new Preference(context);
+    all.setKey("pref_keymap_behavior_all");
+    all.setTitle(R.string.title_pref_keymap_behavior_all);
+    all.setFragment(KeymapBehaviorFragment.class.getName());
+    all.setPersistent(false);
+    all.setIconSpaceReserved(false);
+    category.addPreference(all);
+  }
+
+  /**
+   * Shows the defaults that the settings of Keymap behavior take now, which Defaults for all keymaps
+   * changes, and whether arrow key navigation is on, which Keys without the SandFly key changes
+   * where it wasn't turned on or off.
+   */
+  private void refreshKeymapBehavior() {
+    Context context = getContext();
+    if (context == null
+        || !(getKeyComboManager().getKeyComboModel() instanceof NewKeyComboModel model)) {
+      return;
+    }
+    for (Map.Entry<KeymapSetting, ListPreference> entry : behaviorLists.entrySet()) {
+      KeymapBehaviorPreferences.setChoices(
+          context, entry.getValue(), entry.getKey(), model.getBehavior());
+    }
+    if (findPreference(ArrowKeyNav.onKey(context))
+        instanceof AccessibilitySuiteSwitchPreference arrowKeyNav) {
+      // Shown, not saved: a switch never turned on or off keeps following the keymap's default.
+      arrowKeyNav.setPersistent(false);
+      arrowKeyNav.setChecked(ArrowKeyNav.isOn(context));
+      arrowKeyNav.setPersistent(true);
+    }
+  }
+
+  /**
    * Adds arrow key navigation: whether it is on, and the command each of its arrow keys runs, chosen
    * from the same list as a gesture's.
    */
@@ -364,10 +463,6 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
       return;
     }
     ArrowKeyNav.migrate(context);
-    // Keymaps whose arrow keys move SandFly focus, such as NVDA's, don't have it.
-    if (!ArrowKeyNav.isAvailable(context)) {
-      return;
-    }
     KeyComboManager keyComboManager = getKeyComboManager();
     PreferenceCategory category = new PreferenceCategory(context);
     category.setKey("pref_arrow_key_nav_category");
@@ -466,6 +561,7 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
   public void onResume() {
     super.onResume();
     refreshArrowKeys();
+    refreshKeymapBehavior();
   }
 
   /** Adds every command, by category, each with its keyboard shortcut. */
@@ -800,6 +896,12 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
             model.getKeyComboMap(),
             model instanceof NewKeyComboModel newModel && newModel.arrowsNavigate(),
             model instanceof NewKeyComboModel plainModel && plainModel.plainKeys());
+    // The copy keeps the settings chosen for the keymap; those it takes from the defaults it still
+    // takes from them.
+    if (model instanceof NewKeyComboModel behaviorModel) {
+      KeymapBehaviors.copy(
+          getContext(), behaviorModel.getBehavior().getScope(), custom.getScope());
+    }
     prefs.edit().putString(getString(R.string.pref_select_keymap_key), custom.getValue()).apply();
     PreferencesActivityUtils.announceText(
         getString(R.string.keycombo_menu_announce_active_keymap, name), getActivity());

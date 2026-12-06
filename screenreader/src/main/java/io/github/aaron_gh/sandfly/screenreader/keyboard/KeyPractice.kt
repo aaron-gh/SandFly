@@ -306,7 +306,7 @@ class KeyPractice(
       }
     // In browse mode, keys without the SandFly key run their browse mode shortcut first.
     if (
-      plainKeys() &&
+      (manager.keyComboModel as? NewKeyComboModel)?.keysWorkOutsideBrowseMode() == true &&
         manager.isBrowseModeEnabled &&
         !keys.isTriggerModifierUsed &&
         !keys.isPressedTwice

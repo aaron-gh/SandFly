@@ -286,9 +286,6 @@ object CommandBindings {
   @JvmStatic
   fun arrowKeys(context: Context): List<GestureSlot> {
     ArrowKeyNav.migrate(context)
-    if (!ArrowKeyNav.isAvailable(context)) {
-      return emptyList()
-    }
     val manager = keyComboManager(context)
     return ArrowKeys.entries.map {
       GestureSlot(
