@@ -18,9 +18,11 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.SystemClock
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -582,8 +584,13 @@ class ScriptRuntime(
         ?.toString() ?: JSONObject.NULL
     }
     on("clipboard.set", CLIPBOARD) {
-      apiCheck(manager.service.copyToClipboard(script.manifest.name, it.optString("text"))) {
-        "There is no clipboard"
+      val text = it.optString("text")
+      if (text.isEmpty()) {
+        emptyClipboard()
+      } else {
+        apiCheck(manager.service.copyToClipboard(script.manifest.name, text)) {
+          "There is no clipboard"
+        }
       }
     }
     on("system.action", SYSTEM) { args ->
@@ -843,6 +850,18 @@ class ScriptRuntime(
         else -> apiError("A binding needs gesture or keys")
       }
     return command to binding
+  }
+
+  /** Empties the clipboard, for clipboard.set with an empty text. The history stays as it is. */
+  private fun emptyClipboard() {
+    val clipboard =
+      manager.service.getSystemService(ClipboardManager::class.java)
+        ?: apiError("There is no clipboard")
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+      clipboard.clearPrimaryClip()
+    } else {
+      clipboard.setPrimaryClip(ClipData.newPlainText(null, ""))
+    }
   }
 
   private fun fetch(args: JSONObject): JSONObject {
