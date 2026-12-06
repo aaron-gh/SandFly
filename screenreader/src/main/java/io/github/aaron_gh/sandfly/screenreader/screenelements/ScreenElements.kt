@@ -40,6 +40,8 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
@@ -75,7 +77,9 @@ data class ScreenElement(
 /**
  * The elements shown for the current screen, with the labels given to the app's own unlabelled
  * nodes. Elements are read, found by touch and navigated like the app's nodes; swipes visit them
- * between the app's nodes, after the node each is anchored to (see [setOrder]). Main thread only.
+ * between the app's nodes, after the node each is anchored to (see [setOrder]). Elements can also
+ * replace the app's nodes ([replacesApp]): the nodes of the app's window then take no focus, and the
+ * elements are the window's only items. Main thread only.
  */
 object ScreenElements {
   private const val TAG = "ScreenElements"
@@ -107,6 +111,7 @@ object ScreenElements {
 
   private var hostWindowId = -1
   private var hostPackage: String? = null
+  private var replacing = false
   private val labels = HashMap<AccessibilityNodeInfoCompat, CharSequence>()
 
   /** Accessibility window IDs of the element windows, by element index. */
@@ -169,18 +174,35 @@ object ScreenElements {
   val hostWindow: Int
     get() = hostWindowId
 
+  /** Whether the elements shown replace the nodes of their window, which take no focus then. */
+  @JvmStatic
+  val replacesApp: Boolean
+    get() = replacing && windows?.isShowing() == true
+
+  /** Whether the elements shown replace the nodes of the window [windowId]. */
+  @JvmStatic
+  fun replaces(windowId: Int): Boolean = windowId >= 0 && windowId == hostWindowId && replacesApp
+
+  /** How many elements are shown. */
+  @JvmStatic
+  val count: Int
+    get() = windows?.elements?.size ?: 0
+
   /**
    * Shows [elements] over the window [windowId] of [packageName], in reading order, and the
    * [labels] for its nodes, in place of what was shown before. With [keepFocus], focus that was on
-   * an element goes to the new element at the same place.
+   * an element goes to the new element at the same place. With [replace], the window's own nodes
+   * take no focus while the elements are shown.
    */
   @JvmStatic
+  @JvmOverloads
   fun show(
     windowId: Int,
     packageName: String,
     elements: List<ScreenElement>,
     labels: Map<AccessibilityNodeInfoCompat, CharSequence>,
     keepFocus: Boolean,
+    replace: Boolean = false,
   ) {
     val focused = if (keepFocus) focusedBounds else null
     clear()
@@ -190,7 +212,18 @@ object ScreenElements {
     val current = windows ?: return
     val sorted = inReadingOrder(elements)
     current.show(sorted)
-    LogUtils.d(TAG, "Showing %d elements and %d labels over window %d of %s", elements.size, labels.size, windowId, packageName)
+    // Without elements, the app's own nodes stay, so that the window has items.
+    replacing = replace && current.isShowing()
+    if (replacing) AccessibilityNodeInfoUtils.setReplacedWindow(windowId)
+    LogUtils.d(
+      TAG,
+      "Showing %d elements and %d labels over window %d of %s%s",
+      elements.size,
+      labels.size,
+      windowId,
+      packageName,
+      if (replacing) ", replacing its nodes" else "",
+    )
     if (focused != null) {
       // By the windows shown, which leave out elements that couldn't be.
       val index = current.elements.indexOfFirst { it.bounds.contains(focused.centerX(), focused.centerY()) }
@@ -218,6 +251,10 @@ object ScreenElements {
     firstAppNode = null
     appNodes = emptyList()
     hostWindowId = -1
+    if (replacing) {
+      replacing = false
+      AccessibilityNodeInfoUtils.setReplacedWindow(WINDOW_ID_NONE)
+    }
   }
 
   /** The label given to the app's [node], or null. */

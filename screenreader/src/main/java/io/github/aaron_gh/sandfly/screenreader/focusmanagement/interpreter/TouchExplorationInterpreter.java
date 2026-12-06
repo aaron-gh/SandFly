@@ -310,6 +310,12 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
       return false;
     }
+    if (touchedFocusableNode == null && ScreenElements.replaces(touchedNode.getWindowId())) {
+      // Between recognised screen elements that replace the app's nodes, focus stays on the
+      // element touched last.
+      postDelayHandler.cancelPendingEmptyTouchAction(/* dispatchPendingActionImmediately= */ false);
+      return false;
+    }
     if (touchedFocusableNode == null) {
       // REFERTO. If no focusable node is being touched, don't dispatch empty touch
       // event immediately. Instead, we post delay to dispatch it. If we receive hover enter event

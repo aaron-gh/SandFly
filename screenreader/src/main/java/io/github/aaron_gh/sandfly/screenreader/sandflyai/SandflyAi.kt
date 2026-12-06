@@ -81,6 +81,7 @@ object SandflyAi {
     /** SandFly Pro's commands that have SandFly menu items. */
     const val COMMAND_RECOGNIZE_SCREEN = "SFPRO_RECOGNIZE_SCREEN"
     const val COMMAND_SCREEN_RECOGNITION_IN_APP = "SFPRO_SCREEN_RECOGNITION_IN_APP"
+    const val COMMAND_SCREEN_RECOGNITION_REPLACE = "SFPRO_SCREEN_RECOGNITION_REPLACE"
 
     /** Opens the Remote control screen. */
     const val COMMAND_REMOTE_CONTROL_SETTINGS = "SFPRO_REMOTE_SETTINGS"

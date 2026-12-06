@@ -99,6 +99,10 @@ public class ContextMenuFragment extends ItemListFragment {
         SandflyAi.COMMAND_SCREEN_RECOGNITION_IN_APP);
     titleSandflyProItem(
         screen,
+        R.string.pref_show_context_menu_screen_recognition_replace_setting_key,
+        SandflyAi.COMMAND_SCREEN_RECOGNITION_REPLACE);
+    titleSandflyProItem(
+        screen,
         R.string.pref_show_context_menu_remote_control_setting_key,
         SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS);
     updateNavigationOptions(screen);
