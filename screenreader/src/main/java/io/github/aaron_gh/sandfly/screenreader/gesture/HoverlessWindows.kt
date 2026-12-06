@@ -27,6 +27,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -69,6 +70,8 @@ object HoverlessWindows {
     hasStart = true
     coverStartPending = true
     coverItem = null
+    emptyCheckPending = true
+    emptyCover = null
   }
 
   /** Forgets the finger position, as a new touch starts or SandFly stops detecting gestures. */
@@ -77,6 +80,8 @@ object HoverlessWindows {
     hasStart = false
     coverStartPending = false
     coverItem = null
+    emptyCheckPending = false
+    emptyCover = null
   }
 
   /**
@@ -182,6 +187,108 @@ object HoverlessWindows {
     coverItem = item
     coverItemTimeMs = now
     return item
+  }
+
+  /** Whether the next hover is the first of the touch, for [touchesEmptyPartOf]. */
+  private var emptyCheckPending = false
+
+  /** The container whose empty part the touch's first hover entered, for further hovers of it. */
+  private var emptyCover: AccessibilityNodeInfoCompat? = null
+  private var emptyCoverTimeMs = 0L
+
+  /** Most nodes read to find the text that a container as large as its window reads. */
+  private const val MAX_READ_NODES = 300
+
+  /**
+   * Whether the touch's first hover, entering [focusable], is on an empty part of it, so that the
+   * touch counts as one on nothing. [focusable] is then a container as large as its app window,
+   * with no label or action of its own, and none of the text it reads is at the finger's start
+   * position. Gemini's chat is such a container, and the only text it reads is its "Response
+   * completed" status: a touch on any empty part of the chat read the status.
+   */
+  @JvmStatic
+  fun touchesEmptyPartOf(focusable: AccessibilityNodeInfoCompat): Boolean {
+    val now = SystemClock.uptimeMillis()
+    // Gemini reports one touch as hovers entering the container and the list in it at once.
+    val found = emptyCover
+    if (found != null && found == focusable && now - emptyCoverTimeMs <= HOVER_BURST_MS) {
+      return true
+    }
+    emptyCover = null
+    if (!emptyCheckPending) {
+      return false
+    }
+    emptyCheckPending = false
+    if (!hasStart || now - startTimeMs > START_POINT_MS) {
+      return false
+    }
+    if (
+      focusable.isClickable ||
+        focusable.isLongClickable ||
+        focusable.isScrollable ||
+        !TextUtils.isEmpty(focusable.text) ||
+        !TextUtils.isEmpty(focusable.contentDescription) ||
+        !TextUtils.isEmpty(focusable.stateDescription) ||
+        WebInterfaceUtils.supportsWebActions(focusable)
+    ) {
+      return false
+    }
+    val window = AccessibilityNodeInfoUtils.getWindow(focusable) ?: return false
+    if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
+      return false
+    }
+    val windowBounds = Rect().also(window::getBoundsInScreen)
+    val x = startX.toInt()
+    val y = startY.toInt()
+    if (
+      !windowBounds.contains(x, y) ||
+        !coversMostOf(Rect().also(focusable::getBoundsInScreen), windowBounds) ||
+        !readsNothingAt(focusable, x, y, windowBounds)
+    ) {
+      return false
+    }
+    LogUtils.d(TAG, "Hover entered an empty part of a container as large as the window at %d, %d", x, y)
+    emptyCover = focusable
+    emptyCoverTimeMs = now
+    return true
+  }
+
+  /**
+   * Whether [container] reads text, from descendants with no action of their own, none of which is
+   * shown at [x], [y]. Text as large as [windowBounds] isn't at any point in particular. Text not
+   * found within [MAX_READ_NODES] nodes counts as being there.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun readsNothingAt(container: AccessibilityNodeInfoCompat, x: Int, y: Int, windowBounds: Rect): Boolean {
+    val queue = ArrayDeque<AccessibilityNodeInfoCompat>()
+    for (i in 0 until container.childCount) {
+      container.getChild(i)?.let(queue::add)
+    }
+    val bounds = Rect()
+    var read = 0
+    var readsText = false
+    while (queue.isNotEmpty()) {
+      if (++read > MAX_READ_NODES) {
+        return false
+      }
+      val node = queue.removeFirst()
+      // An item of its own is focused by touching it; the container doesn't read it.
+      if (node.isFocusable || node.isClickable || node.isLongClickable || node.isScreenReaderFocusable) {
+        continue
+      }
+      if (!TextUtils.isEmpty(node.text) || !TextUtils.isEmpty(node.contentDescription)) {
+        readsText = true
+        node.getBoundsInScreen(bounds)
+        if (node.isVisibleToUser && bounds.contains(x, y) && !coversMostOf(bounds, windowBounds)) {
+          return false
+        }
+      }
+      for (i in 0 until node.childCount) {
+        node.getChild(i)?.let(queue::add)
+      }
+    }
+    return readsText
   }
 
   /** How soon after the first hover of a touch the app's further hovers of it come. */
