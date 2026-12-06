@@ -47,15 +47,19 @@ object AnswerCall {
   }
 
   /**
-   * Answers the ringing call and passes the result to [done], at once or once the notification
+   * Answers the ringing call and passes the result to [result], at once or once the notification
    * listener has connected. [callState] is the TelephonyManager call state SandFly follows, which stays
    * idle without READ_PHONE_STATE. A ringing phone call is answered through Telecom; else an app's
    * ringing call through its notification; else, when the audio mode is the ringtone's, through
-   * Telecom.
+   * Telecom. The result is logged.
    */
   @JvmStatic
   @MainThread
-  fun answer(context: Context, callState: Int, done: Consumer<Result>) {
+  fun answer(context: Context, callState: Int, result: Consumer<Result>) {
+    val done = Consumer<Result> {
+      log(context, "Answer call", callState, it)
+      result.accept(it)
+    }
     if (callState == TelephonyManager.CALL_STATE_RINGING) {
       done.accept(answerByTelecom(context))
       return
@@ -91,6 +95,16 @@ object AnswerCall {
       Log.w(TAG, "Telecom refused to answer the call", e)
       Result.FAILED
     }
+  }
+
+  /** Logs the result of the Answer call or End call [command], and what it was found with. */
+  @MainThread
+  internal fun log(context: Context, command: String, callState: Int, result: Result) {
+    Log.i(
+      TAG,
+      "$command: $result; call state $callState, audio mode ${audioMode(context)}, " +
+        CallNotifications.describeForLog(context),
+    )
   }
 
   @JvmStatic

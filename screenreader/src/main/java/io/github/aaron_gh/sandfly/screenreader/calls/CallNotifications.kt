@@ -196,6 +196,30 @@ object CallNotifications {
         }
     }
 
+  /**
+   * For the log of the Answer call and End call commands: whether the notification listener is
+   * connected and SandFly has notification access, and the call notifications in the shade, or
+   * else the apps of those of ringing calls from accessibility events. No text.
+   */
+  @JvmStatic
+  @MainThread
+  fun describeForLog(context: Context): String {
+    val access = NotificationListService.isAccessGranted(context)
+    val shade = describeCallsInShade(context)
+    return if (shade != null) {
+      "notification listener connected, calls in the shade: $shade"
+    } else {
+      val now = SystemClock.uptimeMillis()
+      val events =
+        seen.values
+          .filter { now - it.uptime < EVENT_RINGING_MS }
+          .joinToString(", ") { it.packageName }
+          .ifEmpty { "none" }
+      "notification listener not connected, notification access $access," +
+        " calls from events: $events"
+    }
+  }
+
   /** Whether [notification], from an accessibility event of [packageName], is an incoming call. */
   @JvmStatic
   fun isIncomingCall(packageName: CharSequence?, notification: Notification): Boolean {

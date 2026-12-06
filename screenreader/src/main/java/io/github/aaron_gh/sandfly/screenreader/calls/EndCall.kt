@@ -38,15 +38,19 @@ object EndCall {
   private const val TAG = "EndCall"
 
   /**
-   * Ends the ringing call or the call in progress and passes the result to [done], at once or once
-   * the notification listener has connected. [callState] is the TelephonyManager call state SandFly
-   * follows, which stays idle without READ_PHONE_STATE. A phone call is ended through Telecom;
-   * else an app's call through its notification; else, when the audio mode is the ringtone's or a
-   * phone call's, through Telecom.
+   * Ends the ringing call or the call in progress and passes the result to [result], at once or
+   * once the notification listener has connected. [callState] is the TelephonyManager call state
+   * SandFly follows, which stays idle without READ_PHONE_STATE. A phone call is ended through
+   * Telecom; else an app's call through its notification; else, when the audio mode is the
+   * ringtone's or a phone call's, through Telecom. The result is logged.
    */
   @JvmStatic
   @MainThread
-  fun end(context: Context, callState: Int, done: Consumer<Result>) {
+  fun end(context: Context, callState: Int, result: Consumer<Result>) {
+    val done = Consumer<Result> {
+      AnswerCall.log(context, "End call", callState, it)
+      result.accept(it)
+    }
     if (
       callState == TelephonyManager.CALL_STATE_RINGING ||
         callState == TelephonyManager.CALL_STATE_OFFHOOK
