@@ -1858,8 +1858,36 @@
     <string name="arrow_key_nav_on">Arrow key navigation on</string>
     <!-- Spoken when arrow key navigation is turned off. [CHAR LIMIT=NONE] -->
     <string name="arrow_key_nav_off">Arrow key navigation off</string>
-    <!-- Spoken when arrow key navigation is turned on in a keymap whose arrow keys move focus themselves, such as the NVDA keymap. [CHAR LIMIT=NONE] -->
-    <string name="arrow_key_nav_unavailable">No arrow key navigation in this keymap</string>
+    <!-- Group of settings on the Keyboard shortcuts screen for how the keys of the keymap in use work. [CHAR LIMIT=40] -->
+    <string name="title_pref_category_keymap_behavior">Keymap behavior</string>
+    <!-- Setting of a keymap: when a text field reached with the keyboard starts taking typed text and the arrow keys. [CHAR LIMIT=40] -->
+    <string name="title_pref_text_field_editing">Start editing text fields</string>
+    <!-- Value of Start editing text fields: moving SandFly focus to a text field starts editing it. [CHAR LIMIT=40] -->
+    <string name="text_field_editing_on_reaching">On reaching</string>
+    <!-- Value of Start editing text fields: Tab, Shift + Tab or activating a text field starts editing it; other keys move past it. [CHAR LIMIT=40] -->
+    <string name="text_field_editing_on_tab_or_activation">On Tab or activation</string>
+    <!-- Value of Start editing text fields: only activating a text field, such as with Enter, starts editing it. [CHAR LIMIT=40] -->
+    <string name="text_field_editing_on_activation">On activation</string>
+    <!-- Setting of a keymap: where shortcuts pressed without the SandFly key work. [CHAR LIMIT=40] -->
+    <string name="title_pref_keys_without_sandfly_key">Keys without the SandFly key</string>
+    <!-- Value of Keys without the SandFly key: such shortcuts work anywhere except in a text field being edited. [CHAR LIMIT=40] -->
+    <string name="keys_without_sandfly_key_outside_editing">Outside text fields being edited</string>
+    <!-- Value of Keys without the SandFly key: the arrow keys, Tab and Enter work as in NVDA, JAWS and Orca. [CHAR LIMIT=40] -->
+    <string name="keys_without_sandfly_key_desktop">Desktop navigation</string>
+    <!-- Value of Keys without the SandFly key: as in the keymaps for phones with a built-in keyboard. [CHAR LIMIT=40] -->
+    <string name="keys_without_sandfly_key_keyboard_phone">Keyboard phone keys</string>
+    <!-- Setting of a keymap: whether SandFly key + R or O starts a shortcut of two keys one after the other. [CHAR LIMIT=40] -->
+    <string name="title_pref_key_sequences">Shortcuts of two keys in a row</string>
+    <!-- Setting of a keymap: whether shortcuts can be keys pressed twice, keys held down and modifier keys pressed alone. [CHAR LIMIT=40] -->
+    <string name="title_pref_key_presses">Double presses and held keys</string>
+    <!-- Value of a keymap setting that takes the value of Defaults for all keymaps, or the keymap's own default. %1$s is that value, such as "On activation". [CHAR LIMIT=60] -->
+    <string name="keymap_behavior_default">Default (<xliff:g id="value" example="On activation">%1$s</xliff:g>)</string>
+    <!-- Value of a setting in Defaults for all keymaps that leaves each keymap its own default. [CHAR LIMIT=40] -->
+    <string name="keymap_behavior_each_keymap">Each keymap\'s default</string>
+    <!-- Screen with the settings that every keymap takes unless it has a value of its own. [CHAR LIMIT=40] -->
+    <string name="title_pref_keymap_behavior_all">Defaults for all keymaps</string>
+    <!-- Dialog shown before turning on Shortcuts of two keys in a row in a keymap where SandFly key + R or SandFly key + O has a shortcut. %1$s is the SandFly key, such as "Insert"; %2$s lists the commands, such as "Recognize text on screen, Review next line". [CHAR LIMIT=NONE] -->
+    <string name="keymap_sequences_conflict"><xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + R and <xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + O start shortcuts of two keys in a row instead of running: <xliff:g id="commands" example="Recognize text on screen">%2$s</xliff:g>.</string>
     <!-- Arrow key navigation shortcut that scrolls to show the content to the left, as Page up shows the content above. [CHAR LIMIT=40] -->
     <string name="arrow_key_nav_page_left">Page left</string>
     <!-- Arrow key navigation shortcut that scrolls to show the content to the right, as Page down shows the content below. [CHAR LIMIT=40] -->
@@ -2018,8 +2046,6 @@
     <!-- Templte for displaying keyboard command name for Browse Mode commands [CHAR LIMIT=40] -->
     <string name="template_keycombo_menu_browse_mode_command"><xliff:g id="key_combo_name">%1$s</xliff:g> in browse mode</string>
 
-    <!-- Dialog message that describes how to assign other keyboard shortcut for current action in default keymap -->
-    <string name="keycombo_assign_dialog_default_keymap_instruction">Press a key combination with the SandFly key, <xliff:g id="trigger_modifier_name" example="Meta">%1$s</xliff:g>, to set a new shortcut.</string>
     <!-- Message that key combination is not assigned to the action [CHAR LIMIT=40] -->
     <string name="keycombo_unassigned">Unassigned</string>
 

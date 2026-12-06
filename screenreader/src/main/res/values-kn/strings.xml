@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ಈ ಕೀಮ್ಯಾಪ್‌ನ ಶಾರ್ಟ್‌ಕಟ್ ಕೀಲಿಗಳನ್ನು ಅವುಗಳ ಡಿಫಾಲ್ಟ್ ಮೌಲ್ಯಗಳಿಗೆ ಮರುಹೊಂದಿಸಲು ನೀವು ಖಚಿತವಾಗಿ ಬಯಸುವಿರಾ? ಈ ಕ್ರಿಯೆಯನ್ನು ರದ್ದು ಮಾಡಲಾಗುವುದಿಲ್ಲ ಎಂಬುದನ್ನು ದಯವಿಟ್ಟು ಗಮನಿಸಿ.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">ಮರುಹೊಂದಿಸಿ</string>
   <string name="template_keycombo_menu_browse_mode_command">ಬ್ರೌಸ್ ಮೋಡ್‌ನಲ್ಲಿ %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">ಹೊಸ ಶಾರ್ಟ್‌ಕಟ್ ಅನ್ನು ಸೆಟ್ ಮಾಡಲು %1$s SandFly ಕೀಯೊಂದಿಗೆ ಕೀ ಸಂಯೋಜನೆಯನ್ನು ಒತ್ತಿರಿ.</string>
   <string name="keycombo_unassigned">ನಿಯೋಜಿಸದಿರುವುದು</string>
   <string name="save_button_in_keycombo_assign_dialog">ಸೇವ್ ಮಾಡಿ</string>
   <string name="clear_button_in_keycombo_assign_dialog">ತೆರವುಗೊಳಿಸಿ</string>
@@ -1894,7 +1893,6 @@
     <string name="title_pref_tap_nav_bar_buttons">ನ್ಯಾವಿಗೇಶನ್ ಬಾರ್ ಬಟನ್‌ಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಲು ಟ್ಯಾಪ್ ಮಾಡಿ</string>
     <string name="title_pref_reset_accessibility_audio">ಕರೆಗಳ ನಂತರ ಪ್ರವೇಶಿಸುವಿಕೆ ಆಡಿಯೊವನ್ನು ರೀಸೆಟ್ ಮಾಡಿ</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku ಅಗತ್ಯವಿದೆ. Shizuku ಇಲ್ಲದೆ, ಕರೆಯ ನಂತರ ಮಾತು ಇಯರ್‌ಪೀಸ್‌ನಲ್ಲಿ ಪ್ಲೇ ಆದಾಗ ಈ ಆಜ್ಞೆಯನ್ನು adb ಮೂಲಕ ರನ್ ಮಾಡಿ: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ಈ ಕೀಮ್ಯಾಪ್‌ನಲ್ಲಿ ಆ್ಯರೋ ಕೀ ನ್ಯಾವಿಗೇಷನ್ ಇಲ್ಲ</string>
     <string name="shortcut_braille_app_name">ಆ್ಯಪ್ ತೆರೆಯಲು ಅದರ ಹೆಸರನ್ನು ಬ್ರೈಲ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ</string>
     <string name="braille_app_prompt">ಆ್ಯಪ್‌ನ ಹೆಸರನ್ನು ಬ್ರೈಲ್‌ನಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ</string>
     <string name="braille_app_closed">ಬ್ರೈಲ್ ಆ್ಯಪ್ ಹುಡುಕಾಟವನ್ನು ಮುಚ್ಚಲಾಗಿದೆ</string>

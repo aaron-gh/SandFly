@@ -93,7 +93,7 @@ class SyncPartsTest {
         Part.READING_CONTROL_LISTS to listOf("pref_reading_control_lists"),
         Part.SANDFLY_MENU to listOf("pref_sandfly_menu_tree", "pref_custom_menus", "pref_sandfly_menu_order", "pref_show_context_menu_navigation_category"),
         Part.EDGE_MENUS to listOf("pref_edge_menu_left"),
-        Part.KEYMAPS to listOf("nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier"),
+        Part.KEYMAPS to listOf("nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier", "pref_keymap_behavior_text_fields_nvda_keymap"),
       )
     val edit = prefs.edit().putString("a_string", "x").putString("pref_reading_control_list_in_use", "l1").putString("pref_select_keymap", "nvda_keymap")
     for (key in parts.values.flatten()) edit.putString(key, "v")

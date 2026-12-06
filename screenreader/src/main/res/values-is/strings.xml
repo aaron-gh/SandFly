@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Ertu viss um að þú viljir endurstilla flýtilyklana fyrir þessa lyklaskipan á sjálfgildi? Athugaðu að ekki er hægt að afturkalla þessa aðgerð.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Endurstilla</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s í flettiham</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Ýttu á lyklasamsetningu með SandFly-lyklinum %1$s til að velja nýjan flýtilykil.</string>
   <string name="keycombo_unassigned">Ekki úthlutað</string>
   <string name="save_button_in_keycombo_assign_dialog">Vista</string>
   <string name="clear_button_in_keycombo_assign_dialog">Hreinsa</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Ýta til að virkja hnappa á leiðsagnarstiku</string>
     <string name="title_pref_reset_accessibility_audio">Endurstilla aðgengishljóð eftir símtöl</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Krefst Shizuku. Án Shizuku skaltu keyra þessa skipun með adb þegar tal heyrist í eyrnahátalaranum eftir símtal: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Engin örvalyklafletting í þessari lyklaskipan</string>
     <string name="shortcut_braille_app_name">Sláðu inn heiti forrits með blindraletri til að opna það</string>
     <string name="braille_app_prompt">Sláðu inn heiti forrits með blindraletri</string>
     <string name="braille_app_closed">Forritaleit með blindraletri lokað</string>

@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Та энэ гарны зураглалд зориулан гарны товчлолуудыг өгөгдмөл утганд дахин тохируулахдаа итгэлтэй байна уу? Энэ үйлдлийг буцаах боломжгүйг анхаарна уу.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Дахин тохируулах</string>
   <string name="template_keycombo_menu_browse_mode_command">Үзэх горимд %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Шинэ товчлол тохируулахын тулд %1$s SandFly товч болон товчны хослолыг зэрэг дарна уу.</string>
   <string name="keycombo_unassigned">Тодорхой бус</string>
   <string name="save_button_in_keycombo_assign_dialog">Хадгалах</string>
   <string name="clear_button_in_keycombo_assign_dialog">Арилгах</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Навигацийн самбарын товчлуурыг товшиж идэвхжүүлэх</string>
     <string name="title_pref_reset_accessibility_audio">Дуудлагын дараа хүртээмжийн аудиог шинэчлэх</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku шаардлагатай. Shizuku-гүй бол дуудлагын дараа яриа чихний чанга яригчаар гарч байвал энэ тушаалыг adb-ээр ажиллуулна уу: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Энэ гарны зураглалд сум товчоор шилжих боломжгүй</string>
     <string name="shortcut_braille_app_name">Аппыг нээхийн тулд нэрийг нь брайлаар бичих</string>
     <string name="braille_app_prompt">Аппын нэрийг брайлаар бичнэ үү</string>
     <string name="braille_app_closed">Брайлаар апп хайхыг хаасан</string>

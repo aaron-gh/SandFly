@@ -259,7 +259,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">このキーマップのショートカット キーを既定値にリセットしてもよろしいですか？この操作は元に戻せないのでご注意ください。</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">リセット</string>
   <string name="template_keycombo_menu_browse_mode_command">ブラウズモードで%1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">新しいショートカットを設定するには、%1$s SandFly キーと他のキーを同時に押してください。</string>
   <string name="keycombo_unassigned">未割り当て</string>
   <string name="save_button_in_keycombo_assign_dialog">保存</string>
   <string name="clear_button_in_keycombo_assign_dialog">クリア</string>
@@ -1890,7 +1889,6 @@
     <string name="title_pref_tap_nav_bar_buttons">タップでナビゲーション バーのボタンを有効化</string>
     <string name="title_pref_reset_accessibility_audio">通話後にユーザー補助の音声をリセット</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku が必要です。Shizuku を使わない場合は、通話後に読み上げが受話口から流れるときに、次のコマンドを adb で実行します: %1$s</string>
-    <string name="arrow_key_nav_unavailable">このキーマップでは矢印キー ナビゲーションを使用できません</string>
     <string name="shortcut_braille_app_name">点字でアプリ名を入力してアプリを開く</string>
     <string name="braille_app_prompt">点字でアプリ名を入力</string>
     <string name="braille_app_closed">点字のアプリ検索を終了しました</string>

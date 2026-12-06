@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">确定要将此按键映射对应的快捷键重置为默认值吗？请注意，此操作无法撤消。</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">重置</string>
   <string name="template_keycombo_menu_browse_mode_command">浏览模式下的“%1$s”</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">按下包含%1$s SandFly 键的组合键即可设置新的快捷键。</string>
   <string name="keycombo_unassigned">未指定</string>
   <string name="save_button_in_keycombo_assign_dialog">保存</string>
   <string name="clear_button_in_keycombo_assign_dialog">清除</string>
@@ -2453,7 +2452,6 @@
     <string name="title_pref_tap_nav_bar_buttons">点击即可激活导航栏按钮</string>
     <string name="title_pref_reset_accessibility_audio">通话后重置无障碍音频</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">需要 Shizuku。如果没有 Shizuku，请在通话后语音从听筒播放时使用 adb 运行此命令：%1$s</string>
-    <string name="arrow_key_nav_unavailable">此按键映射中没有箭头键导航</string>
     <string name="shortcut_braille_app_name">用盲文输入应用名称以打开应用</string>
     <string name="braille_app_prompt">用盲文输入应用名称</string>
     <string name="braille_app_closed">盲文应用搜索已关闭</string>

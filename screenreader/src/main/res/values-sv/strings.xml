@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Vill du återställa kortkommandona för den här tangentbordslayouten till standardvärdena? Åtgärden kan inte ändras.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Återställ</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s i läsläge</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Tryck på tangentkombinationen med SandFly-tangenten %1$s för att ställa in ett nytt kortkommando.</string>
   <string name="keycombo_unassigned">Ej tilldelade</string>
   <string name="save_button_in_keycombo_assign_dialog">Spara</string>
   <string name="clear_button_in_keycombo_assign_dialog">Rensa</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tryck för att aktivera navigeringsfältets knappar</string>
     <string name="title_pref_reset_accessibility_audio">Återställ tillgänglighetsljud efter samtal</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Kräver Shizuku. Utan Shizuku kör du det här kommandot med adb när tal spelas upp i hörluren efter ett samtal: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Ingen navigering med piltangenter i den här tangentbordslayouten</string>
     <string name="shortcut_braille_app_name">Skriv namnet på en app med punktskrift för att öppna den</string>
     <string name="braille_app_prompt">Skriv namnet på en app med punktskrift</string>
     <string name="braille_app_closed">Appsökning med punktskrift stängd</string>

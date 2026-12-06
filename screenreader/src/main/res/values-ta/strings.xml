@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">இந்த விசைவரைபடத்திற்கான ஷார்ட்கட் விசைகளை அவற்றின் இயல்பு மதிப்புகளுக்கு மீட்டமைக்கவா? இந்தச் செயலை செயல்தவிர்க்க முடியாது.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">மீட்டமை</string>
   <string name="template_keycombo_menu_browse_mode_command">பிரவுசிங் பயன்முறையில் %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">புதிய ஷார்ட்கட்டை அமைக்க %1$s SandFly பட்டனுடன் பட்டன் காம்பினேஷனை அழுத்தவும்.</string>
   <string name="keycombo_unassigned">ஒதுக்கப்படவில்லை</string>
   <string name="save_button_in_keycombo_assign_dialog">சேமி</string>
   <string name="clear_button_in_keycombo_assign_dialog">அழி</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">தட்டுவதன் மூலம் வழிசெலுத்தல் பட்டி பொத்தான்களை இயக்கு</string>
     <string name="title_pref_reset_accessibility_audio">அழைப்புகளுக்குப் பிறகு அணுகல்தன்மை ஆடியோவை மீட்டமை</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku தேவை. Shizuku இல்லாமல், அழைப்புக்குப் பிறகு பேச்சு இயர்பீஸில் ஒலிக்கும்போது இந்தக் கட்டளையை adb மூலம் இயக்கவும்: %1$s</string>
-    <string name="arrow_key_nav_unavailable">இந்தக் கீ-மேப்பில் அம்புக்குறி விசை வழிசெலுத்தல் இல்லை</string>
     <string name="shortcut_braille_app_name">ஆப்ஸைத் திறக்க அதன் பெயரைப் பிரெயிலில் உள்ளிடுங்கள்</string>
     <string name="braille_app_prompt">ஆப்ஸின் பெயரைப் பிரெயிலில் உள்ளிடுங்கள்</string>
     <string name="braille_app_closed">பிரெயில் ஆப்ஸ் தேடல் மூடப்பட்டது</string>

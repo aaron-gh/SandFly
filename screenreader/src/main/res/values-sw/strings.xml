@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Una uhakika kuwa ungependa kuweka upya vitufe vya njia ya mkato vya maana ya kundi hili la vitufe kuwa katika thamani chaguomsingi? Kumbuka kuwa kitendo hiki hakiwezi kutenduliwa.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Weka upya</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s katika hali ya kuvinjari</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Bonyeza mchanganyiko wa vitufe ukitumia kitufe cha SandFly cha %1$s ili uweke njia mpya ya mkato.</string>
   <string name="keycombo_unassigned">Haijapewa jukumu</string>
   <string name="save_button_in_keycombo_assign_dialog">Hifadhi</string>
   <string name="clear_button_in_keycombo_assign_dialog">Futa</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Gusa ili uwashe vitufe vya upau wa kusogeza</string>
     <string name="title_pref_reset_accessibility_audio">Weka upya sauti ya ufikivu baada ya simu</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Inahitaji Shizuku. Bila Shizuku, tekeleza amri hii kwa adb matamshi yanapocheza kwenye spika ya sikioni baada ya simu: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Hakuna usogezaji kwa vitufe vya vishale katika ramani hii ya vitufe</string>
     <string name="shortcut_braille_app_name">Andika jina la programu kwa nukta nundu ili uifungue</string>
     <string name="braille_app_prompt">Andika jina la programu kwa nukta nundu</string>
     <string name="braille_app_closed">Utafutaji wa programu kwa nukta nundu umefungwa</string>

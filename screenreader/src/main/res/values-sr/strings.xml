@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Желите ли стварно да ресетујете тастерске пречице за овај распоред тастера на подразумеване вредности? Имајте на уму да ова радња не може да се опозове.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Ресетуј</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s у режиму прегледања</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Притисните комбинацију тастера са тастером за SandFly %1$s да бисте подесили нову пречицу.</string>
   <string name="keycombo_unassigned">Недодељено</string>
   <string name="save_button_in_keycombo_assign_dialog">Сачувај</string>
   <string name="clear_button_in_keycombo_assign_dialog">Обриши</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Активирање дугмади на траци за навигацију додиром</string>
     <string name="title_pref_reset_accessibility_audio">Ресетовање звука приступачности после позива</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Потребан је Shizuku. Без Shizuku-а покрените ову команду помоћу алатке adb када се говор пушта на слушалици после позива: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Нема навигације стрелицама у овом распореду тастера</string>
     <string name="shortcut_braille_app_name">Укуцај име апликације на Брајевом писму да би је отворио</string>
     <string name="braille_app_prompt">Укуцајте име апликације на Брајевом писму</string>
     <string name="braille_app_closed">Брајева претрага апликација је затворена</string>

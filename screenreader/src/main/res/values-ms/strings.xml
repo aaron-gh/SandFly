@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Adakah anda pasti ingin menetapkan semula kekunci pintasan untuk peta kekunci ini kepada nilai asalnya? Sila ambil perhatian bahawa tindakan ini tidak boleh dibuat asal.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Tetapkan semula</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s dalam mod semak imbas</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Tekan gabungan kekunci dengan kekunci SandFly %1$s untuk menetapkan pintasan baharu.</string>
   <string name="keycombo_unassigned">Tidak ditentukan</string>
   <string name="save_button_in_keycombo_assign_dialog">Simpan</string>
   <string name="clear_button_in_keycombo_assign_dialog">Kosongkan</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Ketik untuk mengaktifkan butang bar navigasi</string>
     <string name="title_pref_reset_accessibility_audio">Tetapkan semula audio kebolehaksesan selepas panggilan</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Memerlukan Shizuku. Tanpa Shizuku, jalankan perintah ini dengan adb apabila pertuturan dimainkan pada pembesar suara telinga selepas panggilan: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Tiada navigasi kekunci anak panah dalam peta kekunci ini</string>
     <string name="shortcut_braille_app_name">Taip nama apl dalam braille untuk membukanya</string>
     <string name="braille_app_prompt">Taip nama apl dalam braille</string>
     <string name="braille_app_closed">Carian apl braille ditutup</string>

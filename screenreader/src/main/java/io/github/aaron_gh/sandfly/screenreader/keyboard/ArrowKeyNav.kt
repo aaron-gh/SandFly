@@ -26,9 +26,9 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
  * Arrow key navigation: while it is on, the arrow keys, alone, two pressed together, or with Control
  * or Alt, run commands without the Meta key. Each of these [ArrowKeys] runs a command, as a gesture
  * does, saved as the command's value; the defaults are VoiceOver's keys on iOS. Each keymap has its
- * own commands and its own switch. Keymaps whose arrow keys move SandFly focus, such as NVDA's,
- * don't have it. The keyboard phone keymaps have it on until it is turned off, for the arrow keys
- * that a trackpad such as the Zinwa Q25's sends.
+ * own commands and its own switch. Keymaps whose keys without the SandFly key work as on a keyboard
+ * phone have it on until it is turned off, for the arrow keys that a trackpad such as the Zinwa
+ * Q25's sends.
  */
 object ArrowKeyNav {
   private const val PREF_ON = "pref_arrow_key_nav_on"
@@ -50,27 +50,17 @@ object ArrowKeyNav {
     return KeyCombo.computeKeyComboCode(modifiers, minOf(first, second), maxOf(first, second))
   }
 
-  /** Whether the keymap in use has arrow key navigation. */
-  @JvmStatic
-  fun isAvailable(context: Context): Boolean {
-    val value = keymapValue(context)
-    val custom = CustomKeymaps.of(context, value)
-    val keymap = Keymap.of(context, value)
-    val plainKeys = custom?.plainKeys ?: keymap.plainKeys
-    return plainKeys || !(custom?.arrowsNavigate ?: keymap.arrowsNavigate)
-  }
-
   /** Whether arrow key navigation is on in the keymap in use. */
   @JvmStatic
   fun isOn(context: Context): Boolean =
-    isAvailable(context) && prefs(context).getBoolean(onKey(context), isOnByDefault(context))
+    prefs(context).getBoolean(onKey(context), isOnByDefault(context))
 
-  /** Whether arrow key navigation is on until turned off: in keymaps for keyboard phones. */
+  /**
+   * Whether arrow key navigation is on until turned off: where the keys without the SandFly key of
+   * the keymap in use work as on a keyboard phone.
+   */
   @JvmStatic
-  fun isOnByDefault(context: Context): Boolean {
-    val value = keymapValue(context)
-    return CustomKeymaps.of(context, value)?.plainKeys ?: Keymap.of(context, value).plainKeys
-  }
+  fun isOnByDefault(context: Context): Boolean = KeymapBehaviors.inUse(context).keys.plainKeys
 
   @JvmStatic
   fun setOn(context: Context, on: Boolean) {
@@ -128,8 +118,7 @@ object ArrowKeyNav {
   /** The part of the setting keys that names the keymap in use. */
   private fun scope(context: Context): String {
     val value = keymapValue(context)
-    val name = CustomKeymaps.of(context, value)?.value ?: context.getString(Keymap.of(context, value).valueRes)
-    return name.replace(':', '_')
+    return KeymapBehaviors.scopeOf(context, Keymap.of(context, value), CustomKeymaps.of(context, value))
   }
 
   /** The arrow keys pressed as [keys], or null when they aren't arrow keys this lists. */

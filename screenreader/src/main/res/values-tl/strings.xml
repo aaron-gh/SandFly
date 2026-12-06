@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Sigurado ka bang gusto mong i-reset ang iyong mga shortcut key para sa keymap na ito sa mga default na value ng mga ito? Pakitandaan, hindi na maa-undo ang pagkilos na ito.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">I-reset</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s sa browse mode</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Pindutin ang kumbinasyon ng key gamit ang %1$s SandFly key para magtakda ng bagong shortcut.</string>
   <string name="keycombo_unassigned">Hindi nakatalaga</string>
   <string name="save_button_in_keycombo_assign_dialog">I-save</string>
   <string name="clear_button_in_keycombo_assign_dialog">I-clear</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">I-tap para i-activate ang mga button ng navigation bar</string>
     <string name="title_pref_reset_accessibility_audio">I-reset ang audio ng accessibility pagkatapos ng mga tawag</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Kailangan ng Shizuku. Kung walang Shizuku, patakbuhin ang command na ito gamit ang adb kapag sa earpiece nagpe-play ang pagsasalita pagkatapos ng tawag: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Walang navigation gamit ang mga arrow key sa keymap na ito</string>
     <string name="shortcut_braille_app_name">I-type sa braille ang pangalan ng app para buksan ito</string>
     <string name="braille_app_prompt">I-type sa braille ang pangalan ng app</string>
     <string name="braille_app_closed">Isinara ang paghahanap ng app sa braille</string>

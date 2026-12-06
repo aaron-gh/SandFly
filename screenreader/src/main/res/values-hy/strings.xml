@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Վերականգնե՞լ կանխադրված արագ ստեղներն այս դասավորության համար։</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Վերակայել</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s՝ դիտարկման ռեժիմում</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Նոր դյուրանցում սահմանելու համար սեղմեք ստեղների համադրությունը SandFly-ի%1$s ստեղնի հետ։</string>
   <string name="keycombo_unassigned">Չնշանակված</string>
   <string name="save_button_in_keycombo_assign_dialog">Պահել</string>
   <string name="clear_button_in_keycombo_assign_dialog">Մաքրել</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Հպել՝ նավիգացիայի գոտու կոճակներն ակտիվացնելու համար</string>
     <string name="title_pref_reset_accessibility_audio">Զանգերից հետո վերակայել հատուկ գործառույթների աուդիոն</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Անհրաժեշտ է Shizuku։ Առանց Shizuku-ի գործարկեք այս հրամանը adb-ով, երբ զանգից հետո խոսքը հնչում է ականջակալով՝ %1$s</string>
-    <string name="arrow_key_nav_unavailable">Այս դասավորությունում սլաքներով նավիգացիա չկա</string>
     <string name="shortcut_braille_app_name">Մուտքագրեք հավելվածի անունը Բրայլով՝ այն բացելու համար</string>
     <string name="braille_app_prompt">Մուտքագրեք հավելվածի անունը Բրայլով</string>
     <string name="braille_app_closed">Բրայլով հավելվածների որոնումը փակվեց</string>

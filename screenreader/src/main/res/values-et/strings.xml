@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Kas soovite kindlasti selle klahvitabeli otseteeklahvid lähtestada vaikeväärtustele? Pange tähele, et seda toimingut ei saa tagasi võtta.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Lähtesta</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s sirvimisrežiimis</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Uue otsetee määramiseks vajutage klahvikombinatsiooni koos SandFlyi klahviga %1$s.</string>
   <string name="keycombo_unassigned">Määramata</string>
   <string name="save_button_in_keycombo_assign_dialog">Salvesta</string>
   <string name="clear_button_in_keycombo_assign_dialog">Kustuta</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Navigeerimisriba nuppude aktiveerimine puudutusega</string>
     <string name="title_pref_reset_accessibility_audio">Lähtesta juurdepääsetavuse heli pärast kõnesid</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Vajab Shizukut. Ilma Shizukuta käitage see käsk adb-ga, kui kõne kõlab pärast telefonikõnet kuularist: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Selles klahvitabelis pole nooleklahvinavigeerimist</string>
     <string name="shortcut_braille_app_name">Sisestage rakenduse nimi brailles, et see avada</string>
     <string name="braille_app_prompt">Sisestage rakenduse nimi brailles</string>
     <string name="braille_app_closed">Rakenduse otsing brailles suleti</string>

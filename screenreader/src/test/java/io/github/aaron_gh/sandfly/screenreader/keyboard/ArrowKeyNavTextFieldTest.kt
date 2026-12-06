@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.ServiceStateListener
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.After
+import org.robolectric.util.ReflectionHelpers
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -42,8 +43,9 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
- * Arrow key navigation on text fields: moving onto a text field reads it, and the arrow keys go to
- * it once it is activated or typed into.
+ * Arrow key navigation and Start editing text fields: moving onto a text field reads it, and the
+ * arrow keys go to it once it is activated or typed into; controls the user interacts with get
+ * their arrow keys; Escape stops editing a web text field.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -275,13 +277,13 @@ class ArrowKeyNavTextFieldTest {
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
     assertEquals(listOf("NEXT", "NEXT", "PERFORM_CLICK_ACTION"), commands)
 
-    // Moved away and back, Enter, which goes to the field, starts editing it.
+    // Moved away and back, Enter activates the field instead of going to it.
     commands.clear()
     manager.moveToField()
     assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
-    assertFalse(manager.press(KeyEvent.KEYCODE_ENTER))
+    assertTrue(manager.press(KeyEvent.KEYCODE_ENTER))
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
-    assertEquals(listOf("NEXT", "NEXT"), commands)
+    assertEquals(listOf("NEXT", "NEXT", "PERFORM_CLICK_ACTION"), commands)
   }
 
   @Test
@@ -291,5 +293,154 @@ class ArrowKeyNavTextFieldTest {
     manager.moveToField()
     manager.event(AccessibilityEvent.TYPE_VIEW_CLICKED, field)
     assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
+  }
+
+  /** Sets Start editing text fields of [keymap], or of the keymap with [scope]. */
+  private fun setTextFields(scope: String, value: TextFieldEditing) {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putString(KeymapBehaviors.prefKey(KeymapSetting.TEXT_FIELDS, scope), value.value)
+      .commit()
+  }
+
+  private fun scope(keymap: Keymap) = context.getString(keymap.valueRes)
+
+  /** Moves with Down Arrow, the NVDA keymap's next item, from the button to the text field. */
+  private fun KeyComboManager.moveDownToField() {
+    focus(button)
+    assertTrue(press(KeyEvent.KEYCODE_DPAD_DOWN))
+    focus(field)
+  }
+
+  @Test
+  fun nvdaKeymapEditsATextFieldOnReachingByDefault() {
+    val manager = manager(Keymap.NVDA)
+    manager.moveDownToField()
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertEquals(1, commands.size)
+  }
+
+  @Test
+  fun nvdaKeymapOnActivationMovesPastATextFieldUntilEnter() {
+    setTextFields(scope(Keymap.NVDA), TextFieldEditing.ON_ACTIVATION)
+    val manager = manager(Keymap.NVDA)
+    manager.moveDownToField()
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertEquals(2, commands.size)
+    // Enter activates the field, whose arrow keys are then its own.
+    assertTrue(manager.press(KeyEvent.KEYCODE_ENTER))
+    assertEquals("PERFORM_CLICK_ACTION", commands.last())
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertEquals(3, commands.size)
+  }
+
+  @Test
+  fun defaultsForAllKeymapsApplyToEveryKeymapWithoutItsOwnValue() {
+    setTextFields(KeymapBehaviors.ALL, TextFieldEditing.ON_TAB_OR_ACTIVATION)
+    val manager = manager(Keymap.NVDA)
+    manager.moveDownToField()
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    // The keymap's own value comes first.
+    setTextFields(scope(Keymap.NVDA), TextFieldEditing.ON_REACHING)
+    manager.moveDownToField()
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+  }
+
+  @Test
+  fun customKeymapArrowsMovePastATextFieldOnActivation() {
+    // Report 897: Right Arrow and Left Arrow as next and previous item in a custom keymap.
+    val next = context.getString(R.string.keycombo_shortcut_navigate_next_default)
+    val previous = context.getString(R.string.keycombo_shortcut_navigate_previous_default)
+    val custom =
+      CustomKeymaps.create(
+        context,
+        "Arrows",
+        usesSequences = false,
+        SandFlyKey.INSERT,
+        mapOf(
+          next to KeyCombo(0, 0, KeyEvent.KEYCODE_DPAD_RIGHT, false),
+          previous to KeyCombo(0, 0, KeyEvent.KEYCODE_DPAD_LEFT, false),
+        ),
+      )
+    val manager = manager(Keymap.SANDFLY)
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putString(context.getString(R.string.pref_select_keymap_key), custom.value)
+      .commit()
+    manager.refreshKeyComboModel()
+    manager.moveToField()
+    // On reaching, its own default, the field takes the arrow keys.
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
+    setTextFields(custom.scope, TextFieldEditing.ON_ACTIVATION)
+    manager.moveToField()
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_LEFT))
+    assertEquals(4, commands.size)
+  }
+
+  /** A web control with input focus, with Chrome's role [chromeRole]. */
+  private fun webNode(editable: Boolean, chromeRole: String? = null): AccessibilityNodeInfoCompat =
+    AccessibilityNodeInfoCompat.wrap(
+      AccessibilityNodeInfo.obtain(View(context)).apply {
+        className = "android.webkit.WebView"
+        isFocusable = true
+        isFocused = true
+        isEditable = editable
+        if (chromeRole != null) {
+          extras.putCharSequence("AccessibilityNodeInfo.chromeRole", chromeRole)
+        }
+      }
+    )
+
+  @Test
+  fun escapeInAWebTextFieldReadsItAgain() {
+    setTextFields(scope(Keymap.NVDA), TextFieldEditing.ON_TAB_OR_ACTIVATION)
+    val webField = webNode(editable = true)
+    inputFocusNode = webField
+    val manager = manager(Keymap.NVDA)
+    ReflectionHelpers.setField(manager, "browseModeEnabled", true)
+    manager.focus(button)
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    manager.focus(webField)
+    assertTrue(manager.press(KeyEvent.KEYCODE_ENTER))
+    // Editing: the keys are the field's.
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    // Escape stops editing, and the arrow keys move on again.
+    assertTrue(manager.press(KeyEvent.KEYCODE_ESCAPE))
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertEquals(3, commands.size)
+  }
+
+  @Test
+  fun escapeGoesToAnExpandedWebTextField() {
+    setTextFields(scope(Keymap.NVDA), TextFieldEditing.ON_TAB_OR_ACTIVATION)
+    val webField = webNode(editable = true)
+    webField.addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_COLLAPSE)
+    inputFocusNode = webField
+    val manager = manager(Keymap.NVDA)
+    manager.focus(button)
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    manager.focus(webField)
+    assertTrue(manager.press(KeyEvent.KEYCODE_ENTER))
+    assertFalse(manager.press(KeyEvent.KEYCODE_ESCAPE))
+  }
+
+  @Test
+  fun arrowKeysGoToAControlOnceActivated() {
+    val radios = webNode(editable = false, chromeRole = "radioGroup")
+    inputFocusNode = radios
+    val manager = manager(Keymap.NVDA)
+    manager.focus(button)
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    manager.focus(radios)
+    // Reached, not activated: Down Arrow moves on.
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    // Enter goes to the control, which has input focus, and activates it.
+    assertFalse(manager.press(KeyEvent.KEYCODE_ENTER))
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
+    // Escape stops interacting.
+    assertTrue(manager.press(KeyEvent.KEYCODE_ESCAPE))
+    assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_DOWN))
   }
 }

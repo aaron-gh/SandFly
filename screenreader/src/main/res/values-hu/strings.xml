@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Biztosan visszaállítja a billentyűzetkiosztás billentyűkódjait az alapértelmezett értékekre? Felhívjuk figyelmét, hogy ezt a műveletet nem lehet visszavonni.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Visszaállítás</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s böngészés módban</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Új billentyűparancs beállításához nyomja meg a billentyűkombinációt a(z) %1$s SandFly-billentyűvel.</string>
   <string name="keycombo_unassigned">Nincs társítva</string>
   <string name="save_button_in_keycombo_assign_dialog">Mentés</string>
   <string name="clear_button_in_keycombo_assign_dialog">Törlés</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">A navigációs sáv gombjainak aktiválása koppintással</string>
     <string name="title_pref_reset_accessibility_audio">Kisegítő lehetőségek hangjának visszaállítása hívások után</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku szükséges hozzá. Shizuku nélkül futtasd ezt a parancsot adb-vel, ha hívás után a beszéd a fülhangszórón szól: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Ebben a billentyűzetkiosztásban nincs nyílbillentyűs navigálás</string>
     <string name="shortcut_braille_app_name">Alkalmazás nevének beírása Braille-írással a megnyitásához</string>
     <string name="braille_app_prompt">Írja be egy alkalmazás nevét Braille-írással</string>
     <string name="braille_app_closed">Braille-alkalmazáskeresés bezárva</string>

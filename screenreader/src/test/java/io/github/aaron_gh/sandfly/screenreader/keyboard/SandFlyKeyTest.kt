@@ -32,6 +32,7 @@ import org.robolectric.Shadows.shadowOf
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -231,7 +232,7 @@ class SandFlyKeyTest {
       .putString("pref_default_keymap_trigger_modifier", "trigger_modifier_alt")
       .commit()
     val manager = KeyComboManager.create(context)
-    assertTrue(manager.isCustomKeymap)
+    assertNotNull((manager.keyComboModel as NewKeyComboModel).customKeymap)
     assertEquals("Custom", (manager.keyComboModel as NewKeyComboModel).customKeymap?.name)
     assertEquals(SandFlyKey.ALT, manager.sandFlyKey)
     val click = context.getString(R.string.keycombo_shortcut_perform_click)
@@ -547,16 +548,14 @@ class SandFlyKeyTest {
   fun keyboardPhoneKeymapsHaveArrowKeyNavigationOn() {
     for (keymap in listOf(Keymap.KEYBOARD_PHONE, Keymap.KEYBOARD_PHONE_SINGLE_KEYS)) {
       manager(keymap, SandFlyKey.SYM)
-      assertTrue(ArrowKeyNav.isAvailable(context))
       assertTrue(ArrowKeyNav.isOn(context))
       ArrowKeyNav.setOn(context, false)
       assertFalse(ArrowKeyNav.isOn(context))
     }
     manager(Keymap.SANDFLY)
-    assertTrue(ArrowKeyNav.isAvailable(context))
     assertFalse(ArrowKeyNav.isOn(context))
     manager(Keymap.NVDA)
-    assertFalse(ArrowKeyNav.isAvailable(context))
+    assertFalse(ArrowKeyNav.isOn(context))
   }
 
   @Test

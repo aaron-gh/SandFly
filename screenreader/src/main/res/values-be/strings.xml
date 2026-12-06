@@ -258,7 +258,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Вы ўпэўненыя, што хочаце скінуць свае спалучэнні клавіш для гэтай раскладкі клавіятуры да стандартных значэнняў? Звярніце ўвагу на тое, што гэта дзеянне нельга будзе адрабіць.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Скінуць</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s – у рэжыме прагляду</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Каб задаць новае спалучэнне клавіш, націсніце клавішу SandFly \"%1$s\" разам з патрэбнай клавішай.</string>
   <string name="keycombo_unassigned">Не прызначана</string>
   <string name="save_button_in_keycombo_assign_dialog">Захаваць</string>
   <string name="clear_button_in_keycombo_assign_dialog">Ачысціць</string>
@@ -1899,7 +1898,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Актывацыя кнопак панэлі навігацыі дотыкам</string>
     <string name="title_pref_reset_accessibility_audio">Скідваць аўдыя спецыяльных магчымасцей пасля выклікаў</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Патрабуецца Shizuku. Без Shizuku выканайце гэту каманду праз adb, калі пасля выкліку маўленне гучыць у навушніку: %1$s</string>
-    <string name="arrow_key_nav_unavailable">У гэтай раскладцы клавіятуры няма навігацыі стрэлкамі</string>
     <string name="shortcut_braille_app_name">Увесці назву праграмы шрыфтам Брайля, каб адкрыць яе</string>
     <string name="braille_app_prompt">Увядзіце назву праграмы шрыфтам Брайля</string>
     <string name="braille_app_closed">Пошук праграмы шрыфтам Брайля закрыты</string>

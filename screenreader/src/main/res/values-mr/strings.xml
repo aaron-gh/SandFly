@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">तुम्हाला नक्की या की नकाशासाठी तुम्ही तुमच्या शॉर्टकट की त्यांच्या डीफॉल्ट मूल्यांवर रीसेट करायच्या आहेत का? कृपया लक्षात ठेवा, की ही कृती पूर्ववत होऊ शकत नाही.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">रीसेट करा</string>
   <string name="template_keycombo_menu_browse_mode_command">ब्राउझ मोडमध्ये %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">नवीन शॉर्टकट सेट करण्यासाठी %1$s SandFly कीसह की काँबिनेशन प्रेस करा.</string>
   <string name="keycombo_unassigned">नियुक्त न केलेले</string>
   <string name="save_button_in_keycombo_assign_dialog">सेव्ह करा</string>
   <string name="clear_button_in_keycombo_assign_dialog">साफ करा</string>
@@ -1896,7 +1895,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_pref_tap_nav_bar_buttons">नेव्हिगेशन बार बटणे ॲक्टिव्हेट करण्यासाठी टॅप करा</string>
     <string name="title_pref_reset_accessibility_audio">कॉलनंतर ॲक्सेसिबिलिटी ऑडिओ रीसेट करा</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku आवश्यक आहे. Shizuku शिवाय, कॉलनंतर स्पीच इअरपीसवर वाजत असल्यास ही कमांड adb सह रन करा: %1$s</string>
-    <string name="arrow_key_nav_unavailable">या कीमॅपमध्ये ॲरो की नेव्हिगेशन नाही</string>
     <string name="shortcut_braille_app_name">ॲप उघडण्यासाठी त्याचे नाव ब्रेलमध्ये टाइप करा</string>
     <string name="braille_app_prompt">ॲपचे नाव ब्रेलमध्ये टाइप करा</string>
     <string name="braille_app_closed">ब्रेल ॲप शोध बंद केला</string>

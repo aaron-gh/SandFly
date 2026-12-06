@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Is jy seker jy wil jou kortpadsleutels vir hierdie sleutelkaart na hul verstekwaardes terugstel? Let wel, hierdie handeling kan nie ontdoen word nie.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Stel terug</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s in blaaimodus</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Druk sleutelkombinasie met die %1$s-SandFly-sleutel om ’n nuwe kortpad te stel.</string>
   <string name="keycombo_unassigned">Nie toegewys nie</string>
   <string name="save_button_in_keycombo_assign_dialog">Stoor</string>
   <string name="clear_button_in_keycombo_assign_dialog">Vee uit</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tik om navigasiebalkknoppies te aktiveer</string>
     <string name="title_pref_reset_accessibility_audio">Stel toeganklikheidsoudio terug ná oproepe</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Benodig Shizuku. Voer sonder Shizuku hierdie opdrag met adb uit wanneer spraak ná ’n oproep op die oorstuk speel: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Geen pyltjiesleutelnavigasie in hierdie sleutelkaart nie</string>
     <string name="shortcut_braille_app_name">Tik ’n app se naam in braille om dit oop te maak</string>
     <string name="braille_app_prompt">Tik ’n app se naam in braille</string>
     <string name="braille_app_closed">Braille-appsoektog toegemaak</string>

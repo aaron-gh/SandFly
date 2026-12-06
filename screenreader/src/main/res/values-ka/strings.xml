@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">ნამდვილად გსურთ ამ განლაგებაში არსებული მალსახმობების კლავიშების ნაგულისხმევ მნიშვნელობებზე დაბრუნება? გთხოვთ, გაითვალისწინოთ, რომ ამ მოქმედების გაუქმება შეუძლებელი იქნება.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">გადაყენება</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s არის დათვალიერების რეჟიმში</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">დააჭირეთ კლავიშთა კომბინაციას %1$s SandFly კლავიშით, რათა დააყენოთ ახალი მალსახმობი.</string>
   <string name="keycombo_unassigned">მიუმაგრებელი</string>
   <string name="save_button_in_keycombo_assign_dialog">შენახვა</string>
   <string name="clear_button_in_keycombo_assign_dialog">გასუფთავება</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">ნავიგაციის ზოლის ღილაკების გააქტიურება შეხებით</string>
     <string name="title_pref_reset_accessibility_audio">მარტივი წვდომის აუდიოს აღდგენა ზარების შემდეგ</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">საჭიროა Shizuku. Shizuku-ს გარეშე გაუშვით ეს ბრძანება adb-ით, როცა ზარის შემდეგ მეტყველება საყურე დინამიკიდან გამოდის: %1$s</string>
-    <string name="arrow_key_nav_unavailable">ამ განლაგებაში ისრებით ნავიგაცია არ არის</string>
     <string name="shortcut_braille_app_name">ბრაილით ჩაწერეთ აპის სახელი მის გასახსნელად</string>
     <string name="braille_app_prompt">ბრაილით ჩაწერეთ აპის სახელი</string>
     <string name="braille_app_closed">აპის ბრაილით ძიება დაიხურა</string>

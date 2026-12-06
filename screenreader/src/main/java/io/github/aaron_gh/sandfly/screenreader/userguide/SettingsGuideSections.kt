@@ -135,6 +135,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.preference.base.TypingMethodPrefFragment" to "typing-method",
       "$SANDFLY.preference.base.TypingFocusDelayPrefFragment" to "typing-focus-delay",
       "$SANDFLY.keyboard.CtrlToAppsFragment" to "keyboards-ctrl-in-apps",
+      "$SANDFLY.keyboard.KeymapBehaviorFragment" to "keyboards-keymap-behavior",
       "$SANDFLY.keyboardinput.KeyboardInputAppsFragment" to "keyboards-apps-take-keys",
       "$SANDFLY.keyboard.DoublePressCharactersFragment" to "keyboards-double-press",
       "$SANDFLY.keyboard.AbbreviationsFragment" to "keyboards-abbreviations",

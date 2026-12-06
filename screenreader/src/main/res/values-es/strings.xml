@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">¿Seguro que quieres restablecer las combinaciones de teclas de este mapa a sus valores predeterminados? Ten en cuenta que esta acción no se puede deshacer.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Restablecer</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en modo de navegación</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Pulsa cualquier combinación de teclas con la tecla de SandFly %1$s para establecer un nuevo método abreviado.</string>
   <string name="keycombo_unassigned">Sin asignar</string>
   <string name="save_button_in_keycombo_assign_dialog">Guardar</string>
   <string name="clear_button_in_keycombo_assign_dialog">Quitar</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tocar para activar los botones de la barra de navegación</string>
     <string name="title_pref_reset_accessibility_audio">Restablecer audio de accesibilidad después de llamadas</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Requiere Shizuku. Sin Shizuku, ejecuta este comando con adb cuando la voz suene por el auricular después de una llamada: %1$s</string>
-    <string name="arrow_key_nav_unavailable">No hay navegación con flechas en este mapa de teclas</string>
     <string name="shortcut_braille_app_name">Escribir el nombre de una aplicación en braille para abrirla</string>
     <string name="braille_app_prompt">Escribe el nombre de una aplicación en braille</string>
     <string name="braille_app_closed">Búsqueda de aplicaciones en braille cerrada</string>

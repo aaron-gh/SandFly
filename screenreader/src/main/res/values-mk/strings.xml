@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Дали сте сигурни дека сакате да ги ресетирате копчињата за кратенки за овој распоред на копчиња на нивните стандардни вредности? Имајте предвид дека ова дејство не може да се врати.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Ресетирај</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s во „Режим на прелистување“</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Притиснете ја комбинацијата на копчиња со копчето за SandFly %1$s за да поставите нова кратенка.</string>
   <string name="keycombo_unassigned">Неназначено</string>
   <string name="save_button_in_keycombo_assign_dialog">Зачувај</string>
   <string name="clear_button_in_keycombo_assign_dialog">Избриши</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Допрете за да ги активирате копчињата на лентата за навигација</string>
     <string name="title_pref_reset_accessibility_audio">Ресетирај го аудиото за пристапност по повиците</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Потребен е Shizuku. Без Shizuku, извршете ја оваа наредба со adb кога говорот се слуша на слушалката по повик: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Нема навигација со стрелки во овој распоред на копчиња</string>
     <string name="shortcut_braille_app_name">Напишете го името на апликацијата на Брајово писмо за да ја отворите</string>
     <string name="braille_app_prompt">Напишете го името на апликацијата на Брајово писмо</string>
     <string name="braille_app_closed">Пребарувањето апликации на Брајово писмо е затворено</string>

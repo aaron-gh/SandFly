@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Відновити стандартні клавіші швидкого доступу для цієї прив’язки клавіш? Цю дію не можна відмінити.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Скинути</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s у режимі перегляду</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Щоб налаштувати нову комбінацію клавіш, натисніть її, утримуючи клавішу SandFly (%1$s).</string>
   <string name="keycombo_unassigned">Не призначено</string>
   <string name="save_button_in_keycombo_assign_dialog">Зберегти</string>
   <string name="clear_button_in_keycombo_assign_dialog">Очистити</string>
@@ -1901,7 +1900,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Активація кнопок панелі навігації дотиком</string>
     <string name="title_pref_reset_accessibility_audio">Скидати аудіо спеціальних можливостей після дзвінків</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Потрібен Shizuku. Без Shizuku виконайте цю команду через adb, коли після дзвінка мовлення відтворюється через розмовний динамік: %1$s</string>
-    <string name="arrow_key_nav_unavailable">У цій прив’язці клавіш немає навігації стрілками</string>
     <string name="shortcut_braille_app_name">Ввести назву додатка шрифтом Брайля, щоб відкрити його</string>
     <string name="braille_app_prompt">Введіть назву додатка шрифтом Брайля</string>
     <string name="braille_app_closed">Пошук додатка шрифтом Брайля закрито</string>

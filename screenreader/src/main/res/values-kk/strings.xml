@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Осы пернетақта схемасы үшін пернелер тіркесімдерін әдепкі мәндеріне қайтару керек пе? Бұл әрекетті болдырмау мүмкін емес екенін ескеріңіз.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Қалпына келтіру</string>
   <string name="template_keycombo_menu_browse_mode_command">Шолу режиміндегі %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Жаңа пернелер тіркесімін орнату үшін %1$s SandFly пернесімен бірге пернелер тіркесімін басыңыз.</string>
   <string name="keycombo_unassigned">Тағайындалмаған</string>
   <string name="save_button_in_keycombo_assign_dialog">Сақтау</string>
   <string name="clear_button_in_keycombo_assign_dialog">Тазарту</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Шарлау жолағы түймелерін түртіп іске қосу</string>
     <string name="title_pref_reset_accessibility_audio">Қоңыраулардан кейін арнайы мүмкіндіктер дыбысын қалпына келтіру</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku қажет. Shizuku болмаса, қоңыраудан кейін сөйлеу құлақ динамигінен ойнатылғанда осы команданы adb арқылы орындаңыз: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Бұл пернетақта схемасында бағыт пернелерімен навигация жоқ</string>
     <string name="shortcut_braille_app_name">Қолданбаны ашу үшін оның атауын Брайль арқылы теру</string>
     <string name="braille_app_prompt">Қолданба атауын Брайль арқылы теріңіз</string>
     <string name="braille_app_closed">Брайль арқылы қолданба іздеу жабылды</string>

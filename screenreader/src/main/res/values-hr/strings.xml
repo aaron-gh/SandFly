@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Jeste li sigurni da želite vratiti tipke prečaca ove karte tipkovnice na zadane vrijednosti? Napominjemo da se ta radnja ne može poništiti.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Vrati na zadano</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s u načinu pregledavanja</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Pritisnite kombinaciju tipki s tipkom SandFlya %1$s da biste postavili novi prečac.</string>
   <string name="keycombo_unassigned">Nije dodijeljeno</string>
   <string name="save_button_in_keycombo_assign_dialog">Spremi</string>
   <string name="clear_button_in_keycombo_assign_dialog">Izbriši</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Aktiviranje gumba navigacijske trake dodirom</string>
     <string name="title_pref_reset_accessibility_audio">Vraćanje zvuka pristupačnosti nakon poziva</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Potreban je Shizuku. Bez Shizukua pokrenite ovu naredbu putem alata adb kada se govor nakon poziva reproducira na slušalici: %1$s</string>
-    <string name="arrow_key_nav_unavailable">U ovoj konfiguraciji prečaca nema kretanja strelicama</string>
     <string name="shortcut_braille_app_name">Upiši naziv aplikacije brajicom da je otvoriš</string>
     <string name="braille_app_prompt">Upišite naziv aplikacije brajicom</string>
     <string name="braille_app_closed">Pretraživanje aplikacija brajicom zatvoreno</string>

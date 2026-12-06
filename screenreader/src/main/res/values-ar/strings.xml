@@ -353,7 +353,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">هل فعلاً تريد إعادة ضبط مفاتيح الاختصار لخريطة المفاتيح هذه والرجوع إلى قيمها التلقائية؟ تجدر الإشارة إلى أنه لا يمكن التراجع عن هذا الإجراء.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">إعادة الضبط</string>
   <string name="template_keycombo_menu_browse_mode_command">‫\"%1$s\" في \"وضع التصفّح\"</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">‏يمكنك الضغط على مجموعة مفاتيح مع مفتاح SandFly ‏(%1$s) لضبط اختصار جديد.</string>
   <string name="keycombo_unassigned">غير معيّن</string>
   <string name="save_button_in_keycombo_assign_dialog">حفظ</string>
   <string name="clear_button_in_keycombo_assign_dialog">محو</string>
@@ -1909,7 +1908,6 @@
     <string name="title_pref_tap_nav_bar_buttons">النقر لتفعيل أزرار شريط التنقّل</string>
     <string name="title_pref_reset_accessibility_audio">إعادة ضبط صوت تسهيل الاستخدام بعد المكالمات</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">يتطلّب Shizuku. بدون Shizuku، شغِّل هذا الأمر باستخدام adb عندما يصدر الكلام من سمّاعة الأذن بعد مكالمة: %1$s</string>
-    <string name="arrow_key_nav_unavailable">لا يتوفّر التنقّل بمفاتيح الأسهم في خريطة المفاتيح هذه</string>
     <string name="shortcut_braille_app_name">اكتب اسم تطبيق بطريقة برايل لفتحه</string>
     <string name="braille_app_prompt">اكتب اسم تطبيق بطريقة برايل</string>
     <string name="braille_app_closed">تم إغلاق البحث عن التطبيقات بطريقة برايل</string>

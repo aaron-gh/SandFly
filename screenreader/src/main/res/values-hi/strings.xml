@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">क्या आपको वाकई इस कीमैप के लिए, शॉर्टकट बटनों को उनकी डिफ़ॉल्ट वैल्यू पर सेट करना है? कृपया ध्यान दें कि इस कार्रवाई को वापस पहले जैसा नहीं किया जा सकेगा.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">रीसेट करें</string>
   <string name="template_keycombo_menu_browse_mode_command">\'ब्राउज़ करें\' मोड में %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">नया शॉर्टकट सेट करने के लिए, %1$s SandFly बटन के साथ बटन का कॉम्बिनेशन दबाएं.</string>
   <string name="keycombo_unassigned">असाइन नहीं किया गया</string>
   <string name="save_button_in_keycombo_assign_dialog">सेव करें</string>
   <string name="clear_button_in_keycombo_assign_dialog">मिटाएं</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">नेविगेशन बार के बटन ऐक्टिवेट करने के लिए टैप करें</string>
     <string name="title_pref_reset_accessibility_audio">कॉल के बाद सुलभता ऑडियो रीसेट करें</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku ज़रूरी है. Shizuku के बिना, अगर कॉल के बाद बोली ईयरपीस पर चलती है, तो यह निर्देश adb से चलाएं: %1$s</string>
-    <string name="arrow_key_nav_unavailable">इस कीमैप में ऐरो कुंजी नेविगेशन उपलब्ध नहीं है</string>
     <string name="shortcut_braille_app_name">ब्रेल में किसी ऐप का नाम टाइप करके उसे खोलें</string>
     <string name="braille_app_prompt">ब्रेल में किसी ऐप का नाम टाइप करें</string>
     <string name="braille_app_closed">ब्रेल में ऐप खोजने की सुविधा बंद हो गई</string>

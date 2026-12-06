@@ -36,7 +36,7 @@ A keymap is a set of keyboard shortcuts. SandFly has these keymaps:
 - **BlackBerry keymap**: keys similar to those of the BlackBerry 10 Screen Reader, for keyboard phones. BlackBerry mode chooses it on keyboard phones. See [](#keyboards-phones) and [](#profiles-blackberry-mode).
 - Keymaps that you make. See [](#keyboards-custom-keymaps).
 
-In the NVDA, JAWS and Orca keymaps, the arrow keys and Tab move without the SandFly key, as on a computer. See [](#keyboards-desktop).
+In the NVDA, JAWS and Orca keymaps, the arrow keys and Tab move without the SandFly key, as on a computer. See [](#keyboards-desktop). How the keys of each keymap work is set in **Keymap behavior**, which every keymap has. See [](#keyboards-keymap-behavior).
 
 On a keyboard phone, the keyboard phone keymap is the default keymap. SandFly switches a keyboard phone from the SandFly keymap to the keyboard phone keymap once, the first time it starts on it.
 
@@ -46,7 +46,7 @@ On a keyboard phone, the keyboard phone keymap is the default keymap. SandFly sw
 2. Select **Choose a keymap**.
 3. Choose a keymap.
 
-SandFly announces the keymap that is now active. Each keymap keeps its own shortcuts, its own SandFly key and its own arrow key navigation settings, so changing keymaps doesn't change another keymap.
+SandFly announces the keymap that is now active. Each keymap keeps its own shortcuts, its own SandFly key, its own **Keymap behavior** settings and its own arrow key navigation settings, so changing keymaps doesn't change another keymap.
 
 #### Choose the SandFly key {#keyboards-choose-sandfly-key}
 
@@ -58,7 +58,7 @@ SandFly announces the keymap that is now active. Each keymap keeps its own short
 
 #### Custom keymaps {#keyboards-custom-keymaps}
 
-You can make keymaps of your own. A new keymap starts as a copy of the keymap in use, with its shortcuts, its SandFly key and the way its keys work, such as arrow keys that move as in the NVDA keymap.
+You can make keymaps of your own. A new keymap starts as a copy of the keymap in use, with its shortcuts, its SandFly key and its **Keymap behavior** settings, such as arrow keys that move as in the NVDA keymap.
 
 To make a keymap:
 
@@ -67,7 +67,7 @@ To make a keymap:
 3. Enter a name, or leave the field empty to use the name shown, such as "Copy of NVDA keymap".
 4. Select **OK**.
 
-The new keymap is then in use. In a keymap that you make, shortcuts can use any keys, with or without the SandFly key. Shortcuts without the SandFly key work anywhere except in a text field being edited, where the keys go to the text field. In keymaps copied from the SandFly or VoiceOver keymap, such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own go to the app, except Ctrl; see [](#keyboards-ctrl-in-apps).
+The new keymap is then in use. In a keymap copied from the SandFly or VoiceOver keymap, **Keys without the SandFly key** is **Outside text fields being edited**: shortcuts without the SandFly key work anywhere except in a text field being edited, where the keys go to the text field, and such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own go to the app, except Ctrl; see [](#keyboards-ctrl-in-apps).
 
 While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
@@ -85,7 +85,7 @@ These aren't available on watches. For uploads and installs, see [](#profiles-it
 
 #### Reset a keymap {#keyboards-reset-keymap}
 
-**Reset the keymap** gives every shortcut of the keymap in use its default keys again, and every arrow key its default command. SandFly asks you to confirm first. You can't undo a reset.
+**Reset the keymap** gives every shortcut of the keymap in use its default keys again, every arrow key its default command, and every setting in **Keymap behavior** the value **Default**. SandFly asks you to confirm first. You can't undo a reset.
 
 ### The Keyboard shortcuts screen {#keyboards-settings}
 
@@ -97,13 +97,50 @@ These aren't available on watches. For uploads and installs, see [](#profiles-it
 - **Ctrl in apps**: the apps that get Ctrl. See [](#keyboards-ctrl-in-apps).
 - **Keyboard input to apps**: the apps that ask to take keys. See [](#keyboards-apps-take-keys).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
-- **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
+- **Keymap behavior**: how the keys of the keymap in use work, and **Defaults for all keymaps**. See [](#keyboards-keymap-behavior).
+- **Arrow key navigation**: the switch and the command of each arrow key. See [](#keyboards-arrow-keys).
 - **Fast search**: **Fast search key** and **Wrap around**. See [](#keyboards-fast-search).
 - The commands, by category, each with its shortcut. Each category opens and closes. A command whose shortcut works only in browse mode has "in browse mode" after its name, such as "Navigate to next heading in browse mode".
 
 You can change shortcuts and reset the keymap only while SandFly is on.
 
 You can also see and change the keyboard shortcut of a command on its screen in **Commands**. See [](#commands).
+
+### Keymap behavior {#keyboards-keymap-behavior}
+
+Every keymap, built-in or one that you make, has the same settings in **Keyboard shortcuts** > **Keymap behavior**. They apply to the keymap in use:
+
+- **Start editing text fields**: when a text field that you reach with the keyboard takes typed text and the arrow keys. See [](#keyboards-text-field-editing).
+- **Keys without the SandFly key**: where shortcuts pressed without the SandFly key work.
+  - **Only in browse mode**: as in the SandFly and VoiceOver keymaps.
+  - **Outside text fields being edited**: anywhere except in a text field being edited. Shortcuts with Ctrl or Alt work in text fields too. As in keymaps copied from the SandFly and VoiceOver keymaps.
+  - **Desktop navigation**: as in the NVDA, JAWS and Orca keymaps. See [](#keyboards-desktop).
+  - **Keyboard phone keys**: as in the keyboard phone and BlackBerry keymaps. See [](#keyboards-phones).
+- **Shortcuts of two keys in a row**: whether the SandFly key + R or + O starts a shortcut of two keys. See [](#keyboards-sequences). On in the SandFly and VoiceOver keymaps. When you turn it on in a keymap where the SandFly key + R or + O has a shortcut, SandFly names the commands that lose those keys and asks you to confirm.
+- **Double presses and held keys**: whether shortcuts can be keys pressed twice, keys held down and modifier keys pressed on their own. See [](#keyboards-presses). On in the keyboard phone and BlackBerry keymaps.
+- **Defaults for all keymaps**: the same settings, which every keymap takes where its setting is **Default**.
+
+Each setting of a keymap is **Default** until you choose a value. **Default** takes the value chosen in **Defaults for all keymaps**. Where that is **Each keymap's default**, each keymap keeps the value it has without changes, shown after **Default**, such as "Default (On reaching)". For example, to make text fields start editing on activation in every keymap, set **Defaults for all keymaps** > **Start editing text fields** to **On activation**. A keymap whose own value you chose keeps it.
+
+In every keymap, a shortcut can be any keys, with or without the SandFly key. **Keys without the SandFly key** sets where shortcuts without the SandFly key work.
+
+#### Start editing text fields {#keyboards-text-field-editing}
+
+**Start editing text fields** has these values:
+
+- **On reaching**: moving SandFly focus to a text field with the keyboard gives it input focus, so you can type into it at once, and the arrow keys go to it. In web content, browse mode turns off while **Navigation** > **Smart browse mode** is on. This is the default of the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps. While arrow key navigation is on, it works as **On activation**.
+- **On Tab or activation**: the arrow keys, the browse mode letters, such as E for the next edit field, and other moves read a text field without giving it input focus, and move on past it. Tab and Shift + Tab, where they are shortcuts, give the text field they reach input focus, and editing starts, as in NVDA.
+- **On activation**: moves, Tab and Shift + Tab included, read a text field and move on past it. This is the default of the keyboard phone and BlackBerry keymaps.
+
+With **On Tab or activation** and **On activation**:
+
+- A text field that SandFly focus moved to is read, and the arrow keys and letters move on past it, also where the app already gave it input focus.
+- Enter, or **Activate**, on that text field starts editing it, and turns browse mode off. Typing into it starts editing it too.
+- In web content, Escape in the text field being edited stops editing it: browse mode turns on, SandFly focus stays on the field, and the keys move from there. Where the field shows a list, such as suggestions, Escape goes to the page, which closes the list; the next Escape stops editing.
+
+Where Tab and Shift + Tab are shortcuts, as in **Desktop navigation**, they start from SandFly focus, so Tab moves to the item after the one you read, even when input focus is elsewhere. After the last item of a web page, Tab moves to the controls of the browser, then to the top of the page. Leaving a text field with Tab turns browse mode on again at the next item in web content, while **Smart browse mode** is on. Where Tab isn't a shortcut, it goes to the app, which moves input focus, and the text field it reaches is being edited.
+
+Controls whose keys move within them, such as a slider, and in web content a radio group, tab list, list box, menu, tree, grid, combo box or spin button, get the arrow keys, Home, End, Page Up and Page Down while you interact with them: after you activate them, with Enter, Space or **Activate**, or reach them with Tab where Tab starts editing text fields. Moving SandFly focus away ends the interaction. In web content, Escape ends it too, and turns browse mode on, unless the control is expanded, as an open combo box is, where Escape goes to the page.
 
 ### Change a keyboard shortcut {#keyboards-change-shortcut}
 
@@ -116,7 +153,7 @@ You can also see and change the keyboard shortcut of a command on its screen in 
 In the dialog:
 
 - Backspace clears the shortcut, so the command has none. **Clear** does the same.
-- Ctrl + Backspace sets the default shortcut again, in the SandFly and VoiceOver keymaps and in keymaps copied from them.
+- Ctrl + Backspace sets the default shortcut again, in keymaps where **Shortcuts of two keys in a row** is on.
 - Escape, or **Cancel**, closes the dialog without a change.
 - **Record Enter, Backspace and Escape**, off each time the dialog opens: while it is on, these keys are recorded as part of the shortcut, alone or with other keys, such as Enter alone in a keymap that you made, or Ctrl + Backspace. Select **Save**, **Clear** or **Cancel** instead, or press Back to close the dialog.
 
@@ -126,7 +163,7 @@ The shortcut for **Turn browse mode on or off** can also be the SandFly key pres
 
 #### Shortcuts of two keys in a row {#keyboards-sequences}
 
-In the SandFly keymap and the VoiceOver keymap, and in keymaps copied from them, a shortcut can be the SandFly key + R or the SandFly key + O followed by a third key, such as SandFly key + O, then H. Press the third key within 3 seconds, with or without the SandFly key. The third key can't be Escape, Backspace, Enter or a modifier key.
+In keymaps where **Keymap behavior** > **Shortcuts of two keys in a row** is on, by default the SandFly and VoiceOver keymaps, a shortcut can be the SandFly key + R or the SandFly key + O followed by a third key, such as SandFly key + O, then H. Press the third key within 3 seconds, with or without the SandFly key. The third key can't be Escape, Backspace, Enter or a modifier key.
 
 To record such a shortcut, press SandFly key + R or SandFly key + O, then the third key.
 
@@ -136,18 +173,18 @@ Select **Only while editing** in the shortcut dialog for a shortcut that works o
 
 #### Shortcuts that work only in browse mode {#keyboards-in-browse-mode}
 
-In the keyboard phone keymaps, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is a key pressed without the SandFly key, once or held down. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode" or "B held in browse mode".
+In keymaps where **Keymap behavior** > **Keys without the SandFly key** isn't **Only in browse mode**, select **Only in browse mode** in the shortcut dialog for a shortcut that works only in browse mode. Such a shortcut is a key pressed without the SandFly key, once or held down. In browse mode, it comes before a shortcut of the same keys without **Only in browse mode**, which the SandFly key with the keys then runs. Outside browse mode, the keys work as they would without the shortcut. The shortcut is shown with "in browse mode" after its keys, such as "B in browse mode" or "B held in browse mode".
 
-#### Presses in keyboard phone keymaps {#keyboards-presses}
+#### Double presses and held keys {#keyboards-presses}
 
-In the keyboard phone keymaps, a shortcut can also be:
+In keymaps where **Keymap behavior** > **Double presses and held keys** is on, by default the keyboard phone and BlackBerry keymaps, a shortcut can also be:
 
 - A modifier key pressed on its own, such as Sym alone or Shift + Sym. Such a press reaches the app unless it has a shortcut.
 - A key, or modifier keys, pressed twice quickly, such as Alt twice. The first press goes to the app as usual; the second runs the shortcut.
 - Modifier keys held down on their own for half a second, such as Alt + Shift held.
 - Another key held down, such as K held. While you type, held keys type as usual.
 
-To record these, press the keys the same way in the shortcut dialog. In these keymaps, Enter pressed once saves the shortcut a moment later; Enter pressed twice records Enter twice. Backspace clears the shortcut. With **Record Enter, Backspace and Escape** on, Enter and Backspace are recorded like other keys.
+To record these, press the keys the same way in the shortcut dialog. In these keymaps, the dialog doesn't record shortcuts of two keys in a row, and Enter pressed once saves the shortcut a moment later; Enter pressed twice records Enter twice. Backspace clears the shortcut. With **Record Enter, Backspace and Escape** on, Enter and Backspace are recorded like other keys.
 
 ### Keyboard shortcuts in apps {#keyboards-app-shortcuts}
 
@@ -210,7 +247,7 @@ In the keyboard phone keymaps, the commands that need browse mode in other keyma
 
 Two settings in **Navigation** change when browse mode is on:
 
-- **Navigation** > **Smart browse mode**: turns browse mode off when focus moves to a text field in web content, so that you can type, and on again when focus moves to an item that isn't a text field. It's on by default. While arrow key navigation is on, and in the keyboard phone keymaps, moving to a text field doesn't give it input focus, so browse mode stays on until you activate the field.
+- **Navigation** > **Smart browse mode**: turns browse mode off when focus moves to a text field in web content, so that you can type, and on again when focus moves to an item that isn't a text field. It's on by default. Where **Start editing text fields** is **On Tab or activation** or **On activation**, moving to a text field doesn't give it input focus, so browse mode stays on until you activate the field or, with **On Tab or activation**, reach it with Tab. See [](#keyboards-text-field-editing).
 - **Navigation** > **Remember browse mode in each app**: keeps browse mode as you last turned it on or off in each app. In an app where you haven't turned it on or off, browse mode is off, unless **Smart browse mode** turns it on in web content. It's off by default.
 
 For navigation by web elements, see [](#web).
@@ -242,7 +279,7 @@ While arrow key navigation is on, the arrow keys run commands without the SandFl
 
 Down Arrow + Right Arrow, Down Arrow + Left Arrow, Ctrl + Left Arrow and Ctrl + Right Arrow have no command by default.
 
-To turn arrow key navigation on or off, press Left Arrow and Right Arrow together, or turn on or off **Keyboard shortcuts** > **Arrow key navigation** > **Arrow key navigation**. **Turn arrow key navigation on or off** is also a command that you can assign to a gesture. Arrow key navigation is off by default, except in the keyboard phone keymaps, where it is on for the arrow keys that a trackpad sends, such as the trackpad of the Zinwa Q25.
+To turn arrow key navigation on or off, press Left Arrow and Right Arrow together, or turn on or off **Keyboard shortcuts** > **Arrow key navigation** > **Arrow key navigation**. **Turn arrow key navigation on or off** is also a command that you can assign to a gesture. Arrow key navigation is off by default, except where **Keymap behavior** > **Keys without the SandFly key** is **Keyboard phone keys**, as in the keyboard phone keymaps, where it is on for the arrow keys that a trackpad sends, such as the trackpad of the Zinwa Q25.
 
 To change the command of an arrow key:
 
@@ -252,16 +289,16 @@ To change the command of an arrow key:
 
 A key that is part of two keys pressed together runs its command when you release it, unless you press the second key first. While a text field is being edited, single arrow keys move the cursor; keys pressed together still run their commands, and Left Arrow + Right Arrow turns arrow key navigation off once both are held for 0.4 seconds.
 
-While arrow key navigation is on, moving to a text field reads it without giving it input focus, and the arrow keys move on past it, also where the app already gave the field input focus. The field is being edited once you activate it, such as with Up Arrow + Down Arrow, or type into it. In the keyboard phone keymaps, Enter activates it too. A new screen that opens with SandFly focus on a text field with input focus starts with the field being edited. In the keyboard phone keymaps, on a new screen where another item has SandFly focus, letters type into the text field with input focus, and the arrow keys go to it once you have typed.
+While arrow key navigation is on, moving to a text field reads it without giving it input focus, and the arrow keys move on past it, also where the app already gave the field input focus, whatever **Start editing text fields** is. The field is being edited once you activate it, such as with Up Arrow + Down Arrow or Enter, or type into it. A new screen that opens with SandFly focus on a text field with input focus starts with the field being edited. In the keyboard phone keymaps, on a new screen where another item has SandFly focus, letters type into the text field with input focus, and the arrow keys go to it once you have typed. While you interact with a control, such as a slider, single arrow keys go to it. See [](#keyboards-text-field-editing).
 
-Each keymap has its own arrow key commands and its own switch. The NVDA, JAWS and Orca keymaps don't have arrow key navigation, as their arrow keys move SandFly focus; there, the command says "No arrow key navigation in this keymap".
+Each keymap has its own arrow key commands and its own switch. In keymaps whose arrow keys move SandFly focus, such as the NVDA keymap, arrow key navigation is off by default; while it is on, the arrow keys run its commands instead.
 
 ### Desktop navigation {#keyboards-desktop}
 
-In the NVDA, JAWS and Orca keymaps, and in keymaps copied from them:
+In the NVDA, JAWS and Orca keymaps, in keymaps copied from them, and in keymaps whose **Keymap behavior** > **Keys without the SandFly key** is **Desktop navigation**:
 
-- Down Arrow and Up Arrow move to the next and previous item. Left Arrow and Right Arrow move by character, and Ctrl with them by word. Ctrl + Home and Ctrl + End move to the first and last item.
-- Tab and Shift + Tab move input focus and SandFly focus to the next and previous item that can take input focus.
+- Down Arrow and Up Arrow move to the next and previous item. Left Arrow and Right Arrow move by character, and Ctrl with them by word. Ctrl + Home and Ctrl + End move to the first and last item. These shortcuts are the defaults of the NVDA, JAWS and Orca keymaps.
+- Tab and Shift + Tab move input focus and SandFly focus to the next and previous item that can take input focus, starting from SandFly focus. With **Start editing text fields** set to **On activation**, a text field that Tab reaches gets SandFly focus only. See [](#keyboards-text-field-editing).
 - Enter clicks the item with SandFly focus, unless it has input focus.
 - Escape is Back.
 - In a text field being edited, these keys go to the text field.
@@ -365,11 +402,11 @@ Keyboard phones are phones with a built-in keyboard that has letters, Shift, Alt
 - **Keyboard phone single-key keymap**: single keys run commands, such as Space for the next item and Shift + Space for the previous item, H for the next heading, and J, L, I and K for reading controls. Single keys work outside text fields being edited. The SandFly key with any of these keys does the same anywhere, text fields too, so SandFly key + Space moves out of a text field. Shift + Z locks or unlocks touch. The SandFly key pressed twice turns browse mode on or off. In browse mode, letters move by element as in the SandFly keymap, such as B to the next button and K to the next link, and the SandFly key with a letter runs its shortcut outside browse mode, such as SandFly key + T for the top of the screen. See [](#keyboards-browse-mode).
 - **Keyboard phone one-handed keymap**: for using the phone with one hand. Every shortcut is one key: pressed, pressed twice or held down for half a second, never two keys together. The keys are those of the keyboard phone single-key keymap, and a key held down does what Shift with the key does there, such as H for the next heading and H held for the previous heading, Del for Back and Del held for Home, and Enter held for a long press. Space moves to the next item. The SandFly key pressed twice moves to the previous item anywhere, text fields too, so it moves out of a text field. With Alt as the SandFly key, Space held moves to the previous item instead. The SandFly key held turns browse mode on or off. Z held locks or unlocks touch. Only **Turn SandFly keyboard input on or off**, SandFly key + P, and the SandFly keyboard commands in text fields need two keys. Single keys and keys held work outside text fields being edited.
 
-In all four keymaps:
+In all four keymaps, and in other keymaps whose **Keymap behavior** > **Keys without the SandFly key** is **Keyboard phone keys**:
 
 - Enter, pressed after SandFly focus moved to an item, activates that item. After you type, Enter goes to the app, so that it sends a message. Where SandFly focus is on the text field being edited, Enter goes to the app. On a text field that SandFly focus moved to, Enter activates the field, even where it has input focus.
 - The commands that need browse mode in other keymaps work without it.
-- Arrow key navigation is on by default. A press of a trackpad that sends Enter, such as on the Zinwa Q25, activates the item.
+- Arrow key navigation is on by default. In the four keymaps, **Start editing text fields** is **On activation** by default. A press of a trackpad that sends Enter, such as on the Zinwa Q25, activates the item.
 - With Alt as the SandFly key, Alt with a letter types its digit or symbol in a text field being edited.
 - Shortcuts with Sym, Fn or Ctrl work in text fields too.
 - SandFly key + L locks or unlocks touch in the keyboard phone and BlackBerry keymaps, Shift + Z in the keyboard phone single-key keymap, and Z held in the keyboard phone one-handed keymap. See [](#touch).
@@ -394,7 +431,7 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 **Typing** > **Physical keyboard** is shown while a physical keyboard is connected:
 
 - **Letter keys press keypad buttons**: on keyboards whose letters carry numbers, as on BlackBerry, Unihertz and Zinwa phones where W, E and R are 1, 2 and 3, letter keys press the buttons of the lock screen PIN pad, the call keypad, where they play the keypad tones, and calculators, where the Alt characters of letters, such as + and -, press the operator buttons. On the lock screen, digit keys also press the PIN pad buttons, and Enter and Backspace press its Enter and Delete buttons. A letter or digit pressed before the PIN pad shows opens it and types the digit, or unlocks the device where no PIN is needed, as while Extend Unlock keeps it unlocked. Keys with a modifier, digit keys outside the lock screen, and keys typed into a text field, such as a lock screen password field, aren't taken. It's on by default, and shown only for such keyboards.
-- **Enter sends messages**: in the message field of a messaging app, such as Messages, WhatsApp, Telegram, Signal or Slack, with text in it, Enter presses the Send button of the app. Shift + Enter and Alt + Enter go to the app, which types a new line. While arrow key navigation is on, and in the keyboard phone keymaps, Enter on a message field that SandFly focus moved to doesn't send until the field is activated or typed into. It works with any physical keyboard, and is off by default. The Send key of a keyboard phone, such as the green call key of the Zinwa Q25, presses the Send button in the same message fields whether this setting is on or off. In those apps it also presses a Send button shown outside the field, such as the one for a voice message being recorded; elsewhere it goes to the phone as usual.
+- **Enter sends messages**: in the message field of a messaging app, such as Messages, WhatsApp, Telegram, Signal or Slack, with text in it, Enter presses the Send button of the app. Shift + Enter and Alt + Enter go to the app, which types a new line. Where **Start editing text fields** is **On Tab or activation** or **On activation**, and while arrow key navigation is on, Enter on a message field that SandFly focus moved to activates the field instead of sending. It works with any physical keyboard, and is off by default. The Send key of a keyboard phone, such as the green call key of the Zinwa Q25, presses the Send button in the same message fields whether this setting is on or off. In those apps it also presses a Send button shown outside the field, such as the one for a voice message being recorded; elsewhere it goes to the phone as usual.
 - **SandFly keyboard**: opens the list of keyboards in Android settings, where you turn on the SandFly keyboard. See [](#keyboards-sandfly-keyboard).
 - **Held keys type**: what a key held down types with the SandFly keyboard.
 - **Double-press characters**: what a key pressed twice types with the SandFly keyboard. See [](#keyboards-double-press).

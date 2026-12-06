@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Ali res želite bližnjične tipke za to razporeditev tipk ponastaviti na privzete vrednosti? Tega dejanja ni mogoče razveljaviti.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Ponastavi</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s v brskalnem načinu</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Pritisnite kombinacijo tipk s tipko za SandFly (%1$s), da nastavite novo bližnjico.</string>
   <string name="keycombo_unassigned">Nedodeljeno</string>
   <string name="save_button_in_keycombo_assign_dialog">Shrani</string>
   <string name="clear_button_in_keycombo_assign_dialog">Počisti</string>
@@ -1901,7 +1900,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Dotik za aktiviranje gumbov navigacijske vrstice</string>
     <string name="title_pref_reset_accessibility_audio">Ponastavi zvok funkcij za ljudi s posebnimi potrebami po klicih</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Zahteva Shizuku. Brez Shizuku zaženite ta ukaz z adb, ko se govor po klicu predvaja v slušalki: %1$s</string>
-    <string name="arrow_key_nav_unavailable">V tej razporeditvi tipk ni krmarjenja s puščicami</string>
     <string name="shortcut_braille_app_name">Vnesite ime aplikacije v brajici, da jo odprete</string>
     <string name="braille_app_prompt">Vnesite ime aplikacije v brajici</string>
     <string name="braille_app_closed">Iskanje aplikacije v brajici zaprto</string>

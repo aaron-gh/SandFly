@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Наистина ли искате да възстановите стандартните стойности на клавишните комбинации за тази клавишна карта? Моля, обърнете внимание, че действието не може да бъде отменено.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Нулиране</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s в режим за четене</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Натиснете клавишна комбинация с клавиша за SandFly (%1$s), за да зададете нова клавишна комбинация.</string>
   <string name="keycombo_unassigned">Незададена</string>
   <string name="save_button_in_keycombo_assign_dialog">Запазване</string>
   <string name="clear_button_in_keycombo_assign_dialog">Изчистване</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Активиране на бутоните в лентата за навигация с докосване</string>
     <string name="title_pref_reset_accessibility_audio">Нулиране на аудиото за достъпност след обаждания</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Изисква Shizuku. Без Shizuku изпълнете тази команда с adb, когато след обаждане говорът се възпроизвежда от слушалката за разговори: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Няма навигация със стрелки в тази клавишна карта</string>
     <string name="shortcut_braille_app_name">Въведете името на приложение на Брайл, за да го отворите</string>
     <string name="braille_app_prompt">Въведете името на приложение на Брайл</string>
     <string name="braille_app_closed">Търсенето на приложение на Брайл е затворено</string>

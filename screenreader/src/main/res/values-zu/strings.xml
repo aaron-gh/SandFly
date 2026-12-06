@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Ingabe uqinisekile ukuthi ungathanda ukusetha kabusha okhiye bakho besinqamuleli balo khiye wemephu ubabuyisele kumanani abo okuzenzakalela? Sicela wazi, lesi senzo asikwazi ukuhlehliswa.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Setha kabusha</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s kumodi yokubhrawuza</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Cindezela inhlanganisela yokhiye ngokhiye weSandFly othi %1$s ukuze usethe isinqamuleli esisha.</string>
   <string name="keycombo_unassigned">Akunikezwanga</string>
   <string name="save_button_in_keycombo_assign_dialog">Londoloza</string>
   <string name="clear_button_in_keycombo_assign_dialog">Sula</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Thepha ukuze uvule izinkinobho zebha yokuzulazula</string>
     <string name="title_pref_reset_accessibility_audio">Setha kabusha umsindo wokufinyelela ngemva kwamakholi</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Kudinga i-Shizuku. Ngaphandle kwe-Shizuku, qalisa lo myalo nge-adb uma inkulumo idlala ku-earpiece ngemva kwekholi: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Akukho ukuzulazula ngokhiye bemicibisholo kule mephu yokhiye</string>
     <string name="shortcut_braille_app_name">Thayipha igama le-app nge-Braille ukuze uyivule</string>
     <string name="braille_app_prompt">Thayipha igama le-app nge-Braille</string>
     <string name="braille_app_closed">Ukusesha i-app nge-Braille kuvaliwe</string>

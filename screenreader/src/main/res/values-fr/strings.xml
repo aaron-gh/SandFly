@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Voulez-vous vraiment rétablir les valeurs par défaut des raccourcis de ce jeu de raccourcis ? Veuillez noter que cette action est irréversible.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Réinitialiser</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en mode navigation</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Appuyez sur une combinaison de touches avec la touche SandFly %1$s pour définir un nouveau raccourci.</string>
   <string name="keycombo_unassigned">Non attribué</string>
   <string name="save_button_in_keycombo_assign_dialog">Enregistrer</string>
   <string name="clear_button_in_keycombo_assign_dialog">Effacer</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Appuyer pour activer les boutons de la barre de navigation</string>
     <string name="title_pref_reset_accessibility_audio">Réinitialiser l\'audio d\'accessibilité après les appels</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Nécessite Shizuku. Sans Shizuku, exécutez cette commande avec adb lorsque la voix est diffusée dans l\'écouteur après un appel : %1$s</string>
-    <string name="arrow_key_nav_unavailable">Pas de navigation avec les flèches dans ce jeu de raccourcis clavier</string>
     <string name="shortcut_braille_app_name">Taper le nom d\'une application en braille pour l\'ouvrir</string>
     <string name="braille_app_prompt">Tapez le nom d\'une application en braille</string>
     <string name="braille_app_closed">Recherche d\'application en braille fermée</string>

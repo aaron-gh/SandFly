@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Bu tuş eşleme için kısayol tuşlarını varsayılan değerlerine sıfırlamak istediğinizden emin misiniz? Bu işlemin geri alınamayacağını lütfen unutmayın.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Sıfırla</string>
   <string name="template_keycombo_menu_browse_mode_command">Tarayıcı modunda %1$s</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Yeni kısayol ayarlamak için %1$s SandFly tuşuyla birlikte tuş kombinasyonuna basın.</string>
   <string name="keycombo_unassigned">Atanmamış</string>
   <string name="save_button_in_keycombo_assign_dialog">Kaydet</string>
   <string name="clear_button_in_keycombo_assign_dialog">Temizle</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Gezinme çubuğu düğmelerini etkinleştirmek için dokun</string>
     <string name="title_pref_reset_accessibility_audio">Aramalardan sonra erişilebilirlik sesini sıfırla</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Shizuku gerekir. Shizuku olmadan, aramadan sonra konuşma ahizeden geldiğinde bu komutu adb ile çalıştırın: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Bu tuş eşlemesinde ok tuşlarıyla gezinme yok</string>
     <string name="shortcut_braille_app_name">Açmak için bir uygulamanın adını braille ile yaz</string>
     <string name="braille_app_prompt">Bir uygulamanın adını braille ile yazın</string>
     <string name="braille_app_closed">Braille uygulama araması kapatıldı</string>

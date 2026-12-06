@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">האם לאפס את מקשי הקיצור למיפוי המקשים הזה לערכי ברירת המחדל שלהם? פעולה זו אינה הפיכה.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">איפוס</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s במצב הסמן</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">‏כדי להגדיר מקש קיצור חדש, צריך ללחוץ על שילוב מקשים עם מקש SandFly ‏%1$s.</string>
   <string name="keycombo_unassigned">לא נבחר</string>
   <string name="save_button_in_keycombo_assign_dialog">שמירה</string>
   <string name="clear_button_in_keycombo_assign_dialog">מחיקה</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">הקשה להפעלת הלחצנים בסרגל הניווט</string>
     <string name="title_pref_reset_accessibility_audio">איפוס אודיו הנגישות אחרי שיחות</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">נדרש Shizuku. בלי Shizuku, מריצים את הפקודה הזו עם adb כשהדיבור מושמע באפרכסת אחרי שיחה: %1$s</string>
-    <string name="arrow_key_nav_unavailable">אין ניווט במקשי החיצים במפת המקשים הזו</string>
     <string name="shortcut_braille_app_name">הקלדת שם של אפליקציה בברייל כדי לפתוח אותה</string>
     <string name="braille_app_prompt">יש להקליד שם של אפליקציה בברייל</string>
     <string name="braille_app_closed">החיפוש של אפליקציות בברייל נסגר</string>

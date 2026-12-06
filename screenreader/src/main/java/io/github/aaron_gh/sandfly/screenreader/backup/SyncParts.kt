@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLetters
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import io.github.aaron_gh.sandfly.screenreader.gesture.DefaultGestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviors
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
@@ -186,10 +187,11 @@ object SyncParts {
           key.endsWith("_menu_setting_key")
       },
       Part.EDGE_MENUS to { key -> key.startsWith(EdgeMenus.PREFIX) },
-      // Each keymap's shortcuts and SandFly key, and custom keymaps. Which keymap is in use is a
-      // setting.
+      // Each keymap's shortcuts, SandFly key and Keymap behavior, and custom keymaps. Which keymap
+      // is in use is a setting.
       Part.KEYMAPS to { key ->
         key.contains("key_combo_model") ||
+          key.startsWith(KeymapBehaviors.PREF_PREFIX) ||
           key.contains("key_combo_code") ||
           key.startsWith("pref_custom_keymap_") ||
           (key.startsWith("pref_") && key.endsWith("_keymap_trigger_modifier"))

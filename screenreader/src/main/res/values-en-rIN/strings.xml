@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Are you sure that you would like to reset your shortcut keys for this keymap to their default values? Please note that this action cannot be undone.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Reset</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s in browse mode</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Press key combination with %1$s SandFly key to set new shortcut.</string>
   <string name="keycombo_unassigned">Unassigned</string>
   <string name="save_button_in_keycombo_assign_dialog">Save</string>
   <string name="clear_button_in_keycombo_assign_dialog">Clear</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tap to activate navigation bar buttons</string>
     <string name="title_pref_reset_accessibility_audio">Reset accessibility audio after calls</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Needs Shizuku. Without Shizuku, run this command with adb when speech plays on the earpiece after a call: %1$s</string>
-    <string name="arrow_key_nav_unavailable">No arrow key navigation in this keymap</string>
     <string name="shortcut_braille_app_name">Type an app\'s name in braille to open it</string>
     <string name="braille_app_prompt">Type an app\'s name in braille</string>
     <string name="braille_app_closed">Braille app search closed</string>

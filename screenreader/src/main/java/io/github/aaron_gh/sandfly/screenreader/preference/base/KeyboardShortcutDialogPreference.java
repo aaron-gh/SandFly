@@ -464,8 +464,9 @@ public class KeyboardShortcutDialogPreference extends Preference
       note.append(newModel.getCustomKeymap() != null ? "custom keymap" : newModel.getKeymap().name())
           .append(", SandFly key ")
           .append(newModel.getSandFlyKey().name());
-      if (newModel.plainKeys()) {
-        note.append(", plain keys");
+      note.append(", keys without the SandFly key ").append(newModel.getBehavior().getKeys().getValue());
+      if (newModel.usesPresses()) {
+        note.append(", presses");
       }
       if (newModel.usesSequences()) {
         note.append(", sequences");
@@ -727,13 +728,13 @@ public class KeyboardShortcutDialogPreference extends Preference
   }
 
   /**
-   * Whether the keymap takes presses as Key Mapper does, as the keyboard phone keymap does: keys
+   * Whether the keymap takes presses as Key Mapper does, as the keyboard phone keymaps do: keys
    * without the SandFly key, modifier keys pressed on their own, either pressed twice, and modifier
    * keys held down.
    */
   private boolean recordsPresses() {
     return keyComboManager.getKeyComboModel() instanceof NewKeyComboModel model
-        && model.plainKeys();
+        && model.usesPresses();
   }
 
   /**
@@ -1201,9 +1202,10 @@ public class KeyboardShortcutDialogPreference extends Preference
           });
       whileEditingBox.setPadding(padding / 4, 0, padding, 0);
       layout.addView(whileEditingBox, params);
-      // In the keyboard phone keymaps, single keys can have a shortcut in browse mode as well.
+      // Where keys without the SandFly key work outside browse mode, they can have a shortcut in
+      // browse mode as well.
       if (keyComboManager.getKeyComboModel() instanceof NewKeyComboModel model
-          && model.plainKeys()) {
+          && model.keysWorkOutsideBrowseMode()) {
         inBrowseModeBox = new CheckBox(getContext());
         inBrowseModeBox.setText(R.string.keycombo_only_in_browse_mode);
         inBrowseModeBox.setChecked(inBrowseMode);
@@ -1309,9 +1311,7 @@ public class KeyboardShortcutDialogPreference extends Preference
     }
     boolean eligible = keyComboManager.getKeyComboModel().isEligibleKeyCombo(keyCombo);
     if (!eligible) {
-      // A command's default keys are eligible even without the SandFly key, such as browse mode's
-      // letters and the arrow keys of the NVDA keymap. `isEligibleKeyCombo()` returns false only
-      // when a key combo is assigned but the SandFly key is not used.
+      // A command's default keys are eligible even where the model doesn't take such keys.
       eligible = keyCombo.equals(keyComboManager.getKeyComboModel().getDefaultKeyCombo(key));
     }
 

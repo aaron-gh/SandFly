@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Confirmes que vols restablir la configuració predeterminada de les tecles de drecera d\'aquest mapa de teclat? Tingues present que aquesta acció no es pot desfer.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Restableix</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s en mode de navegació</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Prem una combinació de tecles amb la tecla de SandFly %1$s per definir una drecera nova.</string>
   <string name="keycombo_unassigned">Sense assignar</string>
   <string name="save_button_in_keycombo_assign_dialog">Desa</string>
   <string name="clear_button_in_keycombo_assign_dialog">Esborra</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Toca per activar els botons de la barra de navegació</string>
     <string name="title_pref_reset_accessibility_audio">Restableix l\'àudio d\'accessibilitat després de les trucades</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Requereix Shizuku. Sense Shizuku, executa aquesta ordre amb adb quan la veu soni per l\'auricular del telèfon després d\'una trucada: %1$s</string>
-    <string name="arrow_key_nav_unavailable">No hi ha navegació amb les tecles de fletxa en aquest mapa de teclat</string>
     <string name="shortcut_braille_app_name">Escriu el nom d\'una aplicació en braille per obrir-la</string>
     <string name="braille_app_prompt">Escriu el nom d\'una aplicació en braille</string>
     <string name="braille_app_closed">Cerca d\'aplicacions en braille tancada</string>

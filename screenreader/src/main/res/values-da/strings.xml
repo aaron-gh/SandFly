@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Er du sikker på, at du vil nulstille dine genvejstaster for denne tastaturoversigt til deres standardværdier? Denne handling kan ikke fortrydes.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Nulstil</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s i browsertilstand</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Tryk på tastekombinationen med SandFly-tasten %1$s for at indstille en ny genvej.</string>
   <string name="keycombo_unassigned">Ikke tildelt</string>
   <string name="save_button_in_keycombo_assign_dialog">Gem</string>
   <string name="clear_button_in_keycombo_assign_dialog">Ryd</string>
@@ -1893,7 +1892,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tryk for at aktivere knapper på navigationslinjen</string>
     <string name="title_pref_reset_accessibility_audio">Nulstil lyd til hjælpefunktioner efter opkald</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Kræver Shizuku. Uden Shizuku skal du køre denne kommando med adb, når tale afspilles i ørehøjttaleren efter et opkald: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Ingen navigation med piletaster i denne tastaturoversigt</string>
     <string name="shortcut_braille_app_name">Skriv navnet på en app i braille for at åbne den</string>
     <string name="braille_app_prompt">Skriv navnet på en app i braille</string>
     <string name="braille_app_closed">Braillesøgning efter app lukket</string>

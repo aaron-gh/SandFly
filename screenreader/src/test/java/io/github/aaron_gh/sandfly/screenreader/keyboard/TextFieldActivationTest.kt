@@ -100,4 +100,47 @@ class TextFieldActivationTest {
     activation.onAccessibilityFocused(field, moving = true)
     assertTrue(activation.isMovedTo(field))
   }
+
+  @Test
+  fun tabThatStartsEditingEditsTheFieldItReaches() {
+    val activation = TextFieldActivation()
+    activation.onAccessibilityFocused(button, moving = true)
+    activation.onInput()
+    activation.onTab()
+    activation.onAccessibilityFocused(field, moving = true)
+    assertFalse(activation.isMovedTo(field))
+  }
+
+  @Test
+  fun aControlActivatedOrReachedWithTabIsInteractedWith() {
+    val activation = TextFieldActivation()
+    activation.onAccessibilityFocused(button, moving = true) { true }
+    assertFalse(activation.isInteracting())
+    activation.onActivated(focusUsesArrowKeys = true)
+    assertTrue(activation.isInteracting())
+    // The app moving focus within the control keeps the interaction.
+    activation.onInput()
+    activation.onAccessibilityFocused(node(editable = false), moving = false) { true }
+    assertTrue(activation.isInteracting())
+    // Moving SandFly focus on ends it.
+    activation.onAccessibilityFocused(node(editable = false), moving = true) { true }
+    assertFalse(activation.isInteracting())
+
+    activation.onTab()
+    activation.onAccessibilityFocused(node(editable = false), moving = true) { true }
+    assertTrue(activation.isInteracting())
+  }
+
+  @Test
+  fun stopEditingReadsTheFieldAgain() {
+    val activation = TextFieldActivation()
+    activation.onAccessibilityFocused(field, moving = true)
+    activation.onActivated()
+    assertFalse(activation.isMovedTo(field))
+    activation.onStopEditing(field)
+    assertTrue(activation.isMovedTo(field))
+    activation.onActivated(focusUsesArrowKeys = true)
+    activation.onStopEditing(null)
+    assertFalse(activation.isInteracting())
+  }
 }

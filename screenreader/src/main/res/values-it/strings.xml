@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Vuoi ripristinare i valori predefiniti delle scorciatoie da tastiera di questa mappa dei tasti? Tieni presente che non è possibile annullare questa azione.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Reimposta</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s in modalità navigazione</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Premi la combinazione di tasti con il tasto SandFly %1$s per impostare una nuova scorciatoia.</string>
   <string name="keycombo_unassigned">Non assegnata</string>
   <string name="save_button_in_keycombo_assign_dialog">Salva</string>
   <string name="clear_button_in_keycombo_assign_dialog">Cancella</string>
@@ -1897,7 +1896,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Tocca per attivare i pulsanti della barra di navigazione</string>
     <string name="title_pref_reset_accessibility_audio">Reimposta l\'audio di accessibilità dopo le chiamate</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Richiede Shizuku. Senza Shizuku, esegui questo comando con adb quando la voce viene riprodotta dall\'auricolare dopo una chiamata: %1$s</string>
-    <string name="arrow_key_nav_unavailable">Nessuna navigazione con i tasti freccia in questa mappa dei tasti</string>
     <string name="shortcut_braille_app_name">Scrivi il nome di un\'app in braille per aprirla</string>
     <string name="braille_app_prompt">Scrivi il nome di un\'app in braille</string>
     <string name="braille_app_closed">Ricerca di app in braille chiusa</string>

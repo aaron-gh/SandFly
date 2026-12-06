@@ -260,7 +260,6 @@
   <string name="message_in_reset_keymap_confirm_dialog">Вернуть исходные быстрые клавиши для данной раскладки? Это действие нельзя отменить.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Сбросить</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s в режиме обзора</string>
-  <string name="keycombo_assign_dialog_default_keymap_instruction">Чтобы задать новое сочетание клавиш, нажмите клавиши вместе с клавишей SandFly (%1$s).</string>
   <string name="keycombo_unassigned">Не назначено</string>
   <string name="save_button_in_keycombo_assign_dialog">Сохранить</string>
   <string name="clear_button_in_keycombo_assign_dialog">Очистить</string>
@@ -1904,7 +1903,6 @@
     <string name="title_pref_tap_nav_bar_buttons">Активировать кнопки панели навигации одним нажатием</string>
     <string name="title_pref_reset_accessibility_audio">Сбрасывать аудио спецвозможностей после звонков</string>
     <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Требуется Shizuku. Без Shizuku выполните эту команду через adb, если после звонка речь выводится через разговорный динамик: %1$s</string>
-    <string name="arrow_key_nav_unavailable">В этой раскладке нет навигации стрелками</string>
     <string name="shortcut_braille_app_name">Ввести название приложения шрифтом Брайля, чтобы открыть его</string>
     <string name="braille_app_prompt">Введите название приложения шрифтом Брайля</string>
     <string name="braille_app_closed">Поиск приложения шрифтом Брайля закрыт</string>
