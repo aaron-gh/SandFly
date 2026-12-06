@@ -2515,7 +2515,16 @@ public class TouchInteractionMonitor
       return false;
     }
     try {
-      return nearbyItemLookup.otherItemAt(focused, (int) x, (int) y) != null;
+      AccessibilityNodeInfoCompat other = nearbyItemLookup.otherItemAt(focused, (int) x, (int) y);
+      if (other != null && GestureLog.getEnabled()) {
+        Log.d(
+            DEBUG_GESTURE_TAG,
+            "Other item at the touch, no single tap: "
+                + other.getClassName()
+                + ", drawing order "
+                + other.getDrawingOrder());
+      }
+      return other != null;
     } catch (RuntimeException e) {
       LogUtils.w(LOG_TAG, "Could not read the item under a single tap: %s", e);
       return false;

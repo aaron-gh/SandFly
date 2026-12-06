@@ -26,6 +26,9 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
  * the focused item: a control inside it, or an item beside it. Looks inside the focused item, then
  * among the children of its ancestors, a few levels up, which hold the items next to it, rather
  * than from the window's root down, which in a long list runs out of reads first.
+ *
+ * <p>A clickable focused item takes the hover events of touch exploration at the points it covers,
+ * so items drawn under it there, such as list rows scrolled under a toolbar, don't count.
  */
 public final class NearbyItemLookup {
 
@@ -46,14 +49,19 @@ public final class NearbyItemLookup {
   public @Nullable AccessibilityNodeInfoCompat otherItemAt(
       AccessibilityNodeInfoCompat focused, int x, int y) {
     nodesLeft = MAX_NODES;
-    AccessibilityNodeInfoCompat inside = deepestFocusableAt(focused, null, x, y, 0);
+    AccessibilityNodeInfoCompat inside = deepestFocusableAt(focused, null, 0, x, y, 0);
     if (inside != null && !inside.equals(focused)) {
       return inside;
     }
+    focused.getBoundsInScreen(bounds);
+    boolean coversPoint =
+        (focused.isClickable() || focused.isLongClickable()) && bounds.contains(x, y);
     AccessibilityNodeInfoCompat searched = focused;
     AccessibilityNodeInfoCompat parent = focused.getParent();
     for (int level = 0; parent != null && level < MAX_LEVELS && nodesLeft > 0; level++) {
-      AccessibilityNodeInfoCompat found = deepestFocusableAt(parent, searched, x, y, 0);
+      // Siblings drawn before the part holding the focused item are under it at the point.
+      int drawnAbove = coversPoint ? searched.getDrawingOrder() : 0;
+      AccessibilityNodeInfoCompat found = deepestFocusableAt(parent, searched, drawnAbove, x, y, 0);
       if (found != null && !found.equals(parent)) {
         return found;
       }
@@ -65,12 +73,14 @@ public final class NearbyItemLookup {
 
   /**
    * Returns the deepest node under {@code node} that contains the point and takes focus, skipping
-   * the subtree {@code skip}, already looked through, or {@code node} itself if it takes focus and
-   * none under it does.
+   * the subtree {@code skip}, already looked through, and children of {@code node} drawn before
+   * the drawing order {@code drawnAbove}, or {@code node} itself if it takes focus and none under it
+   * does.
    */
   private @Nullable AccessibilityNodeInfoCompat deepestFocusableAt(
       AccessibilityNodeInfoCompat node,
       @Nullable AccessibilityNodeInfoCompat skip,
+      int drawnAbove,
       int x,
       int y,
       int depth) {
@@ -86,10 +96,10 @@ public final class NearbyItemLookup {
         return null;
       }
       AccessibilityNodeInfoCompat child = node.getChild(i);
-      if (child == null || child.equals(skip)) {
+      if (child == null || child.equals(skip) || child.getDrawingOrder() < drawnAbove) {
         continue;
       }
-      AccessibilityNodeInfoCompat found = deepestFocusableAt(child, null, x, y, depth + 1);
+      AccessibilityNodeInfoCompat found = deepestFocusableAt(child, null, 0, x, y, depth + 1);
       if (found != null) {
         return found;
       }
