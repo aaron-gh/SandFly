@@ -19,6 +19,7 @@ import android.accessibilityservice.BrailleDisplayController;
 import android.content.Context;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.access.DisplayAccess;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.Connector;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.D2dConnection;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
@@ -93,6 +94,12 @@ public abstract class HidConnector extends Connector {
     @Override
     public void onInput(byte[] input) {
       BrailleDisplayLog.d(TAG, "BrailleDisplayCallback#onInput");
+      // While another app has the display, every report goes to that app, as Linux passes them.
+      DisplayAccess access = DisplayAccess.peek();
+      if (access != null && access.isLent()) {
+        access.onData(input);
+        return;
+      }
       // Ignore repeated input. Not necessary for correctness, but saves wasted effort.
       // BI20X unnecessarily send input reports multiple times.
       if (Arrays.equals(input, previousInput)) {

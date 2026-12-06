@@ -321,6 +321,7 @@ The **General** group has:
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Show captions on braille display**: shows captions of videos and other media.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
+- **Apps that use the braille display**: see [](#braille-display-for-apps).
 - **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5, 7 and 8.
 
 The **Navigate to braille display settings** command, in the **Braille** group of **Commands**, opens these settings. The keyboard shortcuts **Switch between contracted (grade 2) and uncontracted (grade 1)** and **Show or hide on-screen braille for connected braille displays** change the braille grade and **Show braille output on screen** from a physical keyboard. See [](#appendix-keyboard-shortcuts).
@@ -349,6 +350,16 @@ SandFly uses a display from an app only after you allow it. When SandFly finds s
 A display connected through Bluetooth or USB comes first. SandFly uses a display from an app only while no other display is connected.
 
 For developers, the API is described in [](#api-braille-display).
+
+#### Apps that use the braille display {#braille-display-for-apps}
+
+An app can use the connected braille display with a BRLTTY of its own, such as LinDeck, which gives the display to the screen reader of its Linux desktop. While the app has the display, SandFly doesn't use it, and the app receives the display's keys as BRLTTY on a computer does, with the key bindings of its own screen reader.
+
+SandFly lends the display to an app only after you allow it. The first time an app asks, SandFly shows the notification "Allow" (app) "to use your braille display?". It opens a warning that the app will receive every key pressed on the display, including what you type. Choose **Allow** or **Don't allow**. **Braille** > **Braille display** > **Apps that use the braille display** lists these apps, to allow or stop allowing each one.
+
+SandFly takes the display back when the app gives it back or stops, and while the device is locked.
+
+For developers, the API is described in [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
 
 ### Braille dictionary and symbol dictionary {#braille-dictionaries}
 

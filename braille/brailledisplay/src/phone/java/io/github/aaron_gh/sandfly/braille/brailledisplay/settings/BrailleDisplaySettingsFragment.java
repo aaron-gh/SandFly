@@ -192,6 +192,11 @@ import androidx.preference.PreferenceFragmentCompat;
         findPreference(getString(R.string.pref_key_bd_external_displays));
     externalDisplaysPreference.setIntent(new Intent(getContext(), ExternalDisplaysActivity.class));
 
+    Preference displayAccessAppsPreference =
+        findPreference(getString(R.string.pref_key_bd_display_access_apps));
+    displayAccessAppsPreference.setIntent(
+        new Intent(getContext(), DisplayAccessAppsActivity.class));
+
     connectioneer = Connectioneer.getInstance(getContext());
 
     translatorManager = new TranslatorManager(getContext());
