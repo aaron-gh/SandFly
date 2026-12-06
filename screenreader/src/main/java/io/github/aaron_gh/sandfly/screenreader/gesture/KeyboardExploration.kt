@@ -28,6 +28,7 @@ import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.RequiresApi
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.LongItem
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils.Constants.GBOARD_PACKAGE_NAME
@@ -195,11 +196,12 @@ object KeyboardExploration {
   ): AccessibilityWindowInfo? {
     val region = Region()
     for (window in windows) {
-      // The clipboard history covers the keyboard.
+      // The clipboard history and the screen grid cover the keyboard.
       if (
         !withOverlays &&
           window.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY &&
-          !ClipboardHistoryOverlay.isOwnWindow(service, window)
+          !ClipboardHistoryOverlay.isOwnWindow(service, window) &&
+          !ScreenGrid.isOwnWindow(service, window)
       ) {
         continue
       }

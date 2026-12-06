@@ -120,6 +120,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.AppGestureFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.GestureListFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.ButtonCommands;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
@@ -1377,6 +1378,10 @@ public class GestureController {
             DoubleTapTapsApps.toggle(SharedPreferencesUtils.getSharedPreferences(service), pkg);
         speak(service.getString(on ? R.string.double_tap_taps_on : R.string.double_tap_taps_off));
       }
+    } else if (action.equals(service.getString(R.string.shortcut_value_screen_grid))) {
+      result = ScreenGrid.toggle(service);
+    } else if (action.equals(service.getString(R.string.shortcut_value_saved_points))) {
+      result = ScreenGrid.showSavedPoints(service, eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_ctrl_to_app))) {
       DirectTouchController directTouch = service.getDirectTouchController();
       String pkg = (directTouch == null) ? null : directTouch.appInFront();

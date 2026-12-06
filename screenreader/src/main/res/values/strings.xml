@@ -7308,4 +7308,26 @@
   <string name="gesture_trainer_advice_one_finger_tap_time">The finger stays down too long on a tap. A longer <xliff:g id="setting">%1$s</xliff:g> allows longer taps.</string>
   <!-- Gesture trainer: tip for a touch that Android cancelled. [CHAR LIMIT=NONE] -->
   <string name="gesture_trainer_tip_touch_cancelled">Android cancels touches with a large or uneven contact area. Touch with a smaller area of contact.</string>
+  <!-- Name of the command that shows a grid of cells over the screen, to find and tap places of apps that show nothing to SandFly, and closes it; title of its settings screen and of its window. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_title">Screen grid</string>
+  <!-- Setting of the screen grid: how many rows of cells it has. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_screen_grid_rows">Rows</string>
+  <!-- Name of the command that lists the named points of the app in front, saved from the screen grid, to tap one; title of the list and of the settings screen of the points. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_title">Saved points</string>
+  <!-- Action of a cell of the screen grid, done with a double tap and hold: asks for a name and saves the centre of the cell as a point of the app. Also the title of the dialog that asks for the name. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_name_point">Name this point</string>
+  <!-- Spoken when a point of the screen grid is saved. %1$s is its name. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_point_saved"><xliff:g id="name" example="Play">%1$s</xliff:g> saved</string>
+  <!-- Spoken when a point can't be saved, as the app has the most points kept for an app. %1$d is that number. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_points_full">Not saved: this app has <xliff:g id="count" example="100">%1$d</xliff:g> points</string>
+  <!-- Spoken by Saved points when the app in front has no saved points. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_none">No saved points in this app</string>
+  <!-- Spoken by the Screen grid and Saved points commands when SandFly or no app is in front. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_no_app">No app for the screen grid</string>
+  <!-- Spoken when the screen grid closes. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_closed">Screen grid closed</string>
+  <!-- Spoken when a tap of the screen grid or of a saved point couldn't be made, such as while another feature passes touches to the app. [CHAR LIMIT=NONE] -->
+  <string name="screen_grid_tap_failed">Tap not made</string>
+  <!-- Shown on the Saved points settings screen when no app has saved points. [CHAR LIMIT=NONE] -->
+  <string name="saved_points_empty">No saved points</string>
 </resources>

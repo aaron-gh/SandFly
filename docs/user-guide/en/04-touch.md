@@ -120,6 +120,44 @@ A keyboard that speaks by itself, such as a braille keyboard app, needs touches 
 
 An app can declare that it needs direct touch. SandFly turns on such an app the first time it comes to the front; you can turn it off in the **Apps** list. An app can also take direct touch only on parts of its screen, such as a game board, while explore by touch works on the rest, and can stop direct touch for itself. These apps work only while they are turned on in the **Apps** list. For developers, the interface is described in [](#api-direct-touch).
 
+### Screen grid {#touch-screen-grid}
+
+Some apps, such as games, draw their controls in a way that SandFly can't read, so touch exploration finds nothing on their screens. The screen grid divides the screen into cells that you can explore and tap, and saves named points for each app. It needs Android 11 or later and isn't on watches or TVs.
+
+#### Use the screen grid {#touch-screen-grid-use}
+
+1. Assign the **Screen grid** command, in the **Activation** category, to a gesture, a keyboard shortcut or a volume key press. It has none by default. See [](#commands-assign).
+2. Open the app and run **Screen grid**. SandFly says "Screen grid" and moves focus to the first cell.
+
+- Each cell reads as its row and column, such as "Row 3, column 2", followed by the names of the saved points in it. Explore by touch, or swipe to move cell by cell, left to right and top to bottom.
+- Double-tap a cell to tap the screen at the centre of the cell. The grid stays open, and focus returns to the cell.
+- Double-tap and hold a cell for **Name this point**: enter a name and choose **OK** to save the centre of the cell as a point of the app. A cell whose centre is already a point shows its name, and the new name replaces it.
+- To close the grid, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. SandFly says "Screen grid closed".
+
+The grid covers the whole screen, including the status bar and the navigation bar. It shows the lines of the cells and the text of each cell, so a sighted person can tell you which cell a control is in. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
+
+#### Tap a saved point {#touch-screen-grid-tap-point}
+
+The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the app in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the app under the grid. When the app has no points, SandFly says "No saved points in this app".
+
+A point is kept as a part of the width and the height of the screen, so it is at the same place of the screen after the screen turns or the phone unfolds. An app that places its controls differently on a screen of another shape needs points of its own for that shape.
+
+To tap a point from a macro, add a **Tap at position** step with the position shown for the point in **Saved points**. See [](#macros-steps).
+
+#### Screen grid settings {#touch-screen-grid-settings}
+
+Go to **Screen grid** in SandFly settings:
+
+- **Columns**: 2 to 10. 4 by default.
+- **Rows**: 2 to 20. 8 by default.
+- **Saved points**: the saved points of each app. See [](#touch-screen-grid-saved-points).
+
+#### Manage saved points {#touch-screen-grid-saved-points}
+
+**Screen grid** > **Saved points** lists the saved points under the name of each app. Each point shows its name and its position on this screen in pixels, such as "Tap at 540, 1200". Double-tap a point and choose **Rename** or **Delete**. Both are also in the **Actions** of each point.
+
+Each app keeps up to 100 points, and points are kept for up to 200 apps; the app that got a point longest ago is removed first. Saved points are included in settings backups, and settings profiles don't change them.
+
 ### Fix stuck touch exploration {#touch-stuck}
 
 On some phones, after a touch with several fingers, Android can stop touch exploration for every screen reader until the phone restarts. Swipes and taps still work, but moving a finger over the screen reads nothing.

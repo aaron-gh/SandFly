@@ -128,8 +128,8 @@ object ClipboardHistoryOverlay {
       ActivityInfo.CONFIG_SMALLEST_SCREEN_SIZE or
       ActivityInfo.CONFIG_SCREEN_LAYOUT
 
-  /** Global actions that show another screen, which close the window. */
-  private val LEAVING_ACTIONS =
+  /** Global actions that show another screen, which close the window, and the screen grid. */
+  internal val LEAVING_ACTIONS =
     setOf(
       AccessibilityService.GLOBAL_ACTION_HOME,
       AccessibilityService.GLOBAL_ACTION_RECENTS,

@@ -104,6 +104,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration;
@@ -2691,9 +2692,10 @@ public class TouchInteractionMonitor
   private boolean isOnKeyboard(float x, float y) {
     Region region = new Region();
     for (AccessibilityWindowInfo window : windows()) {
-      // The clipboard history covers the keyboard.
+      // The clipboard history and the screen grid cover the keyboard.
       if (window.getType() == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY
-          && !ClipboardHistoryOverlay.isOwnWindow(service, window)) {
+          && !ClipboardHistoryOverlay.isOwnWindow(service, window)
+          && !ScreenGrid.isOwnWindow(service, window)) {
         continue;
       }
       window.getRegionInScreen(region);
