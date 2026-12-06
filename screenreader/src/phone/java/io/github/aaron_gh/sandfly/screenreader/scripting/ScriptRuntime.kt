@@ -1045,6 +1045,8 @@ class ScriptRuntime(
               Macros.DoKind.PRESS_KEYS -> needed += ACTIONS
               Macros.DoKind.SHOW_MESSAGE -> needed += DIALOGS
               Macros.DoKind.FETCH, Macros.DoKind.TRANSLATE -> needed += NETWORK
+              // The AI service in use, or SandFly Pro's monthly allowance, as SandFly Pro's commands.
+              Macros.DoKind.ASK_AI -> needed += setOf(NETWORK, SYSTEM)
               else -> {}
             }
           else -> {}

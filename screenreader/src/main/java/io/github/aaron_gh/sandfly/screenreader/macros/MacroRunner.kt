@@ -31,6 +31,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager
@@ -85,6 +86,10 @@ object MacroRunner {
   private val shownInActionsCache = ShownInActions(SHOWN_IN_ACTIONS_REUSE_MS)
 
   private val mainHandler = Handler(Looper.getMainLooper())
+
+  // The requests of Ask AI steps, made when the first one runs and kept, since each set of
+  // requests has threads of its own. Only the run in [current] uses it. Main thread only.
+  private var aiRequests: AiTextRequests? = null
 
   // Set on the main thread; read on script threads by [isRunning].
   @Volatile private var current: Run? = null
@@ -346,6 +351,7 @@ object MacroRunner {
           )
           next()
         }
+        Macros.DoKind.ASK_AI -> askAi(index, step, text)
         else -> {
           val device = Macros.deviceSteps() ?: return fail(index, step, "not in this build")
           device.run(service, step, text) { worked, value ->
@@ -359,6 +365,35 @@ object MacroRunner {
                 }
               }
             }
+          }
+        }
+      }
+    }
+
+    // Whether an Ask AI step of this run waits for its answer.
+    private var askingAi = false
+
+    /**
+     * Sends [prompt], the text of the Ask AI step [step] at [index], to the AI service in use, as
+     * other AI requests go, with SandFly Pro's limits, and keeps the answer as the step's value.
+     */
+    private fun askAi(index: Int, step: Macros.Do, prompt: String) {
+      if (prompt.isBlank()) return fail(index, step, "empty prompt")
+      if (!AiTextRequests.isSetUp(service)) return fail(index, step, "no AI service set up")
+      val requests =
+        aiRequests
+          ?: AiTextRequests(service, announce = { text -> current?.takeIf { it.active }?.say(text) }).also {
+            aiRequests = it
+          }
+      askingAi = true
+      requests.ask(prompt, json = false) { answer, failure ->
+        askingAi = false
+        ifActive {
+          if (answer == null) {
+            fail(index, step, failure?.userMessage(service) ?: "request cancelled")
+          } else {
+            keep(step.name, answer)
+            later(STEP_GAP_MS) { runStep(index + 1) }
           }
         }
       }
@@ -948,6 +983,10 @@ object MacroRunner {
     fun finish() {
       finished = true
       mainHandler.removeCallbacksAndMessages(this)
+      if (askingAi) {
+        askingAi = false
+        aiRequests?.cancel()
+      }
       searchThread?.quitSafely()
       searchThread = null
       searchHandler = null
