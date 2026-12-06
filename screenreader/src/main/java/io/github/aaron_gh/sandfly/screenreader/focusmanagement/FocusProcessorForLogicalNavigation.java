@@ -492,7 +492,7 @@ public class FocusProcessorForLogicalNavigation {
     (item != null ? item : focused).getBoundsInScreen(itemBounds);
     // Another item on screen past this one: the next swipe needn't scroll. Checked first, as it
     // reads no more than the list's children.
-    if (item != null && hasItemBeyond(list, item, itemBounds, forward)) {
+    if (item != null && hasItemBeyond(list, item, itemBounds, forward, /* header= */ null)) {
       nextShown[0] = true;
       return null;
     }
@@ -7707,16 +7707,23 @@ public class FocusProcessorForLogicalNavigation {
     Rect itemBounds = new Rect();
     item.getBoundsInScreen(itemBounds);
     boolean forward = logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    @Nullable AccessibilityNodeInfoCompat headerOverItem = null;
     if (!forward) {
       // Going back from an item partly under a sticky header, the list's items start below the
-      // header. An item starting right at the header's bottom has the header before it.
+      // header. An item starting right at the header's bottom has the header before it, unless
+      // something in the item reaches under the header, as in a Compose row partly covered by it.
       int headerBottom = topBelowPinnedChild(list, listBounds);
       if (itemBounds.top < headerBottom) {
         listBounds.top = headerBottom;
+      } else {
+        headerOverItem = composeHeaderOver(list, item, itemBounds, listBounds);
+        if (headerOverItem != null) {
+          listBounds.top = itemBounds.top;
+        }
       }
     }
     if (!endsListOnScreen(itemBounds, listBounds, forward)
-        || hasItemBeyond(list, item, itemBounds, forward)
+        || hasItemBeyond(list, item, itemBounds, forward, headerOverItem)
         || hasPartsTakingFocus(item, pivot)
         // Going back from a button inside a row that takes focus, the row comes before it.
         || (!forward
@@ -7773,7 +7780,7 @@ public class FocusProcessorForLogicalNavigation {
     item.getBoundsInScreen(itemBounds);
     boolean forward = logicalDirection == SEARCH_FOCUS_FORWARD;
     if (!endsListOnScreen(itemBounds, listBounds, forward)
-        || hasItemBeyond(list, item, itemBounds, forward)) {
+        || hasItemBeyond(list, item, itemBounds, forward, /* header= */ null)) {
       return false;
     }
     LogUtils.d(TAG, "The page in a list row has no item past this one; scrolling the list.");
@@ -7809,18 +7816,143 @@ public class FocusProcessorForLogicalNavigation {
     return forward ? item.bottom >= list.bottom : item.top <= list.top;
   }
 
-  /** Whether another item of {@code list} on screen lies past {@code item} going that way. */
-  private static boolean hasItemBeyond(
+  /**
+   * Returns the sticky header of a Compose lazy list that covers the top of {@code item}, or null.
+   * Compose draws the header of the section in view as the list's last child, at the list's top,
+   * and leaves the part of a row under it out of the row's bounds, so a row partly under the header
+   * seems to start right below it, with the header before it. Going back from it, the header would
+   * be focused and the rows above, hidden under it, passed. A node in the row as wide as the row,
+   * such as the one holding its label, keeps the hidden part in its bounds, which tells the row
+   * from its section's first, which does start below the header. A row without such a node is left
+   * as before.
+   */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat composeHeaderOver(
       AccessibilityNodeInfoCompat list,
       AccessibilityNodeInfoCompat item,
       Rect itemBounds,
-      boolean forward) {
+      Rect listBounds) {
+    // Only a row as wide as the list and near its top can be under a header, which is short; other
+    // rows are left without reading the list's children.
+    if (!isAboutAsWide(itemBounds, listBounds)
+        || itemBounds.top <= listBounds.top
+        || itemBounds.top - listBounds.top > listBounds.height() / MAX_HEADER_SHARE_OF_LIST) {
+      return null;
+    }
+    int count = list.getChildCount();
+    if (count < 2) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat last = list.getChild(count - 1);
+    if (last == null || last.equals(item) || !last.isVisibleToUser()) {
+      return null;
+    }
+    Rect lastBounds = new Rect();
+    last.getBoundsInScreen(lastBounds);
+    if (!endsAtItemFromListTop(lastBounds, itemBounds, listBounds)) {
+      return null;
+    }
+    // The children run from the top down, so the last one is out of their order. A list laid out
+    // from the bottom up has its last child at the top anyway, and its first child on screen below
+    // the item.
+    Rect firstBounds = firstChildOnScreen(list, count - 1);
+    if (firstBounds == null || firstBounds.top > itemBounds.top) {
+      return null;
+    }
+    return hasWidePartAbove(item, itemBounds, listBounds.top) ? last : null;
+  }
+
+  /**
+   * Whether a list child with {@code child} bounds is at the top of the list with {@code list}
+   * bounds, about as wide as the item with {@code item} bounds, and ends where the item starts,
+   * as a Compose header reports itself over a row partly under it.
+   */
+  @VisibleForTesting
+  static boolean endsAtItemFromListTop(Rect child, Rect item, Rect list) {
+    return !child.isEmpty()
+        && isAboutAsWide(child, item)
+        && Math.abs(child.top - list.top) <= 1
+        && child.top < item.top
+        && Math.abs(child.bottom - item.top) <= 1;
+  }
+
+  /**
+   * Returns the bounds of the first child of {@code list} on screen among its first {@code count},
+   * or null if none is. A list may keep an item off screen before the others.
+   */
+  private static @Nullable Rect firstChildOnScreen(AccessibilityNodeInfoCompat list, int count) {
+    Rect bounds = new Rect();
+    for (int i = 0; i < Math.min(count, MAX_LIST_CHILDREN_CHECKED); i++) {
+      AccessibilityNodeInfoCompat child = list.getChild(i);
+      if (child != null && child.isVisibleToUser()) {
+        child.getBoundsInScreen(bounds);
+        if (!bounds.isEmpty()) {
+          return bounds;
+        }
+      }
+    }
+    return null;
+  }
+
+  /** Whether {@code rect} is at least 90% as wide as {@code other}, as a list's rows are. */
+  private static boolean isAboutAsWide(Rect rect, Rect other) {
+    return rect.width() * 10 >= other.width() * 9;
+  }
+
+  /** At most this many nodes of a row are read to look for a part above its bounds. */
+  private static final int MAX_ROW_NODES_FOR_HIDDEN_PART = 12;
+
+  /**
+   * Whether a node in {@code item}, read from its root down, starts above the item's bounds, {@code
+   * itemBounds}, but not above {@code listTop}, the list's top, and is about as wide. A narrow one,
+   * such as a badge drawn partly above its row, doesn't count.
+   */
+  private static boolean hasWidePartAbove(
+      AccessibilityNodeInfoCompat item, Rect itemBounds, int listTop) {
+    ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
+    queue.add(item);
+    int read = 1;
+    Rect bounds = new Rect();
+    while (!queue.isEmpty()) {
+      AccessibilityNodeInfoCompat node = queue.poll();
+      if (node != item) {
+        node.getBoundsInScreen(bounds);
+        if (!bounds.isEmpty()
+            && bounds.top < itemBounds.top
+            && bounds.top >= listTop
+            && isAboutAsWide(bounds, itemBounds)) {
+          return true;
+        }
+      }
+      int children = node.getChildCount();
+      for (int i = 0; i < children && read < MAX_ROW_NODES_FOR_HIDDEN_PART; i++, read++) {
+        AccessibilityNodeInfoCompat child = node.getChild(i);
+        if (child != null) {
+          queue.add(child);
+        }
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether another item of {@code list} on screen lies past {@code item} going that way, not
+   * counting {@code header}, a header drawn over the list, if any.
+   */
+  @VisibleForTesting
+  static boolean hasItemBeyond(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat item,
+      Rect itemBounds,
+      boolean forward,
+      @Nullable AccessibilityNodeInfoCompat header) {
     int children = Math.min(list.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
     Rect bounds = new Rect();
     for (int i = 0; i < children; i++) {
       AccessibilityNodeInfoCompat child = list.getChild(i);
       if (child == null
           || child.equals(item)
+          || child.equals(header)
           || !child.isVisibleToUser()
           || (!forward && pinnedChildren.containsKey(child))) {
         continue;
@@ -7834,6 +7966,9 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private static final int MAX_LIST_CHILDREN_CHECKED = 30;
+
+  /** A sticky header is at most this fraction of its list's height: 1 / this. */
+  private static final int MAX_HEADER_SHARE_OF_LIST = 4;
 
   /**
    * Reads the order of the items of the window of {@code focused} now, unless it is saved already,

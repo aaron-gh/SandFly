@@ -297,6 +297,114 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun composeStickyHeaderEndsWhereTheRowUnderItStarts() {
+    // As a banking app's Compose list reported it: the row under the header starts at its bottom.
+    val header = Rect(48, 870, 1032, 990)
+    assertTrue(
+      FocusProcessorForLogicalNavigation.endsAtItemFromListTop(header, rowUnderHeader, listBounds)
+    )
+    // The second row, below the first, isn't under the header.
+    val secondRow = Rect(48, 1182, 1032, 1494)
+    assertFalse(
+      FocusProcessorForLogicalNavigation.endsAtItemFromListTop(header, secondRow, listBounds)
+    )
+    // A header in its place with a gap below it is before the row.
+    val rowBelowGap = Rect(48, 996, 1032, 1188)
+    assertFalse(
+      FocusProcessorForLogicalNavigation.endsAtItemFromListTop(header, rowBelowGap, listBounds)
+    )
+  }
+
+  @Test
+  fun rowWithItsLabelUnderAComposeHeaderHasTheHeaderOverIt() {
+    val list = composeListWithHeader(labelTop = 870)
+    assertEquals(list.getChild(2), headerOver(list, list.getChild(0), rowUnderHeader))
+  }
+
+  @Test
+  fun sectionsFirstRowStartingBelowAComposeHeaderHasTheHeaderBeforeIt() {
+    // Nothing in the row reaches above it, so it really starts at the header's bottom.
+    val list = composeListWithHeader(labelTop = 990)
+    assertNull(headerOver(list, list.getChild(0), rowUnderHeader))
+  }
+
+  @Test
+  fun badgeAboveASectionsFirstRowDoesntPutTheRowUnderTheHeader() {
+    // The badge starts above the row, but it is much narrower than the row.
+    val list = composeListWithHeader(labelTop = 990, badge = Rect(900, 970, 1000, 1030))
+    assertNull(headerOver(list, list.getChild(0), rowUnderHeader))
+  }
+
+  @Test
+  fun composeHeaderOverTheRowIsNoItemBeforeIt() {
+    val list = composeListWithHeader(labelTop = 870)
+    val row = list.getChild(0)
+    val itemBefore = { header: AccessibilityNodeInfoCompat? ->
+      FocusProcessorForLogicalNavigation.hasItemBeyond(list, row, rowUnderHeader, false, header)
+    }
+    assertTrue(itemBefore(null))
+    assertFalse(itemBefore(list.getChild(2)))
+  }
+
+  @Test
+  fun itemKeptOffScreenBeforeTheRowsDoesntHideTheComposeHeader() {
+    val list = node().apply { unwrap().setBoundsInScreen(listBounds) }
+    node(list).unwrap().apply {
+      isVisibleToUser = false
+      setBoundsInScreen(Rect())
+    }
+    val row = node(list).apply { unwrap().setBoundsInScreen(rowUnderHeader) }
+    node(row).unwrap().setBoundsInScreen(Rect(48, 870, 1032, 1176))
+    node(list).unwrap().setBoundsInScreen(Rect(48, 870, 1032, 990))
+    assertEquals(list.getChild(2), headerOver(list, row, rowUnderHeader))
+  }
+
+  @Test
+  fun rowFurtherDownIsntCheckedForAComposeHeader() {
+    val list = composeListWithHeader(labelTop = 870)
+    assertNull(headerOver(list, list.getChild(1), Rect(48, 1182, 1032, 1494)))
+  }
+
+  @Test
+  fun lastChildAtTheTopOfAListLaidOutFromTheBottomIsNoHeader() {
+    // A chat laid out from the bottom up: the first child is the newest message, at the bottom.
+    val list = node().apply { unwrap().setBoundsInScreen(listBounds) }
+    node(list).unwrap().setBoundsInScreen(Rect(48, 1800, 1032, 2049))
+    val second = node(list).apply { unwrap().setBoundsInScreen(rowUnderHeader) }
+    node(second).unwrap().setBoundsInScreen(Rect(48, 870, 1032, 1176))
+    node(list).unwrap().setBoundsInScreen(Rect(48, 870, 1032, 990))
+    assertNull(headerOver(list, second, rowUnderHeader))
+  }
+
+  private val listBounds = Rect(0, 870, 1080, 2049)
+  private val rowUnderHeader = Rect(48, 990, 1032, 1182)
+
+  /**
+   * A Compose list with a sticky header: a row under the header, whose label node starts at
+   * [labelTop] and which may have a [badge], a second row, and the header, drawn last, at the
+   * list's top.
+   */
+  private fun composeListWithHeader(
+    labelTop: Int,
+    badge: Rect? = null,
+  ): AccessibilityNodeInfoCompat {
+    val list = node().apply { unwrap().setBoundsInScreen(listBounds) }
+    val row = node(list).apply { unwrap().setBoundsInScreen(rowUnderHeader) }
+    node(row).unwrap().setBoundsInScreen(Rect(48, labelTop, 1032, 1176))
+    badge?.let { node(row).unwrap().setBoundsInScreen(it) }
+    node(list).unwrap().setBoundsInScreen(Rect(48, 1182, 1032, 1494))
+    node(list).unwrap().setBoundsInScreen(Rect(48, 870, 1032, 990))
+    return list
+  }
+
+  private fun headerOver(
+    list: AccessibilityNodeInfoCompat,
+    row: AccessibilityNodeInfoCompat,
+    rowBounds: Rect,
+  ): AccessibilityNodeInfoCompat? =
+    FocusProcessorForLogicalNavigation.composeHeaderOver(list, row, rowBounds, Rect(listBounds))
+
+  @Test
   fun itemStaysAfterAMeasuredPage() {
     val list = Rect(0, 0, 1080, 2520)
     // Cut off at the bottom: 2520 - 2200 = 320 px stay.
