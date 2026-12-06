@@ -154,6 +154,8 @@ public interface SpeechController {
   int UTTERANCE_GROUP_POPUPS = 11;
   // SandFly: the result of a command, so that a new one can replace the one before it.
   int UTTERANCE_GROUP_COMMAND_FEEDBACK = 12;
+  // SandFly: window names, so that a new window's name replaces one not yet spoken.
+  int UTTERANCE_GROUP_WINDOW_NAMES = 13;
 
   /** Enumeration of utterance-group values. */
   @IntDef({
@@ -169,7 +171,8 @@ public interface SpeechController {
     UTTERANCE_GROUP_LIVE_RECOGNITION,
     UTTERANCE_GROUP_KEYBOARD_SUGGESTIONS,
     UTTERANCE_GROUP_POPUPS,
-    UTTERANCE_GROUP_COMMAND_FEEDBACK
+    UTTERANCE_GROUP_COMMAND_FEEDBACK,
+    UTTERANCE_GROUP_WINDOW_NAMES
   })
   @Retention(RetentionPolicy.SOURCE)
   public @interface UtteranceGroup {}
@@ -481,6 +484,7 @@ public interface SpeechController {
       case UTTERANCE_GROUP_NOTIFICATIONS -> "UTTERANCE_GROUP_NOTIFICATIONS";
       case UTTERANCE_GROUP_LIVE_RECOGNITION -> "UTTERANCE_GROUP_LIVE_RECOGNITION";
       case UTTERANCE_GROUP_COMMAND_FEEDBACK -> "UTTERANCE_GROUP_COMMAND_FEEDBACK";
+      case UTTERANCE_GROUP_WINDOW_NAMES -> "UTTERANCE_GROUP_WINDOW_NAMES";
       default -> "(unknown utterance group)";
     };
   }
