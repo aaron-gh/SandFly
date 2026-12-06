@@ -103,6 +103,15 @@ class MacrosTest {
   }
 
   @Test
+  fun silentStopSurvivesJsonAndFiles() {
+    val silent = Macro("a", "Quiet", listOf(Tap("Send")), silentStop = true)
+    val spoken = Macro("b", "Spoken", listOf(Tap("Send")))
+    assertEquals(listOf(silent, spoken), Macros.fromJson(Macros.toJson(listOf(silent, spoken))))
+    assertEquals(silent, Macros.macroFromJson(Macros.macroToJson(silent)))
+    assertFalse(Macros.toJson(listOf(spoken)).contains("silentStop"))
+  }
+
+  @Test
   fun touchHoldValuesAreKeptWithinLimits() {
     val steps =
       JSONArray()

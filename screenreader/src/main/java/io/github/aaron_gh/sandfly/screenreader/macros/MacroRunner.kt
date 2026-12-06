@@ -607,7 +607,7 @@ object MacroRunner {
           SystemClock.uptimeMillis() + POLL_MS <= deadline -> later(POLL_MS) { waitUntil(index, step, deadline) }
           else -> {
             Log.w(TAG, "Macro stopped at step ${index + 1}: Wait until timed out")
-            say(service.getString(R.string.macro_stopped_timeout, Macros.describe(service, step)))
+            if (!macro.silentStop) say(service.getString(R.string.macro_stopped_timeout, Macros.describe(service, step)))
             failed = true
             done()
           }
@@ -929,8 +929,8 @@ object MacroRunner {
 
     /**
      * Says that [step], at [index], failed, or for a step that finds an item not [found], that its
-     * item isn't there, and stops. Logs [reason] at warning level, which problem reports include by
-     * default.
+     * item isn't there, unless the macro stops silently then, and stops. Logs [reason] at warning
+     * level, which problem reports include by default.
      */
     private fun fail(index: Int, step: Macros.Step, reason: String, found: Boolean = false) {
       Log.w(TAG, "Macro stopped at step ${index + 1} of ${macro.steps.size}: ${step::class.simpleName}, $reason")
@@ -943,13 +943,11 @@ object MacroRunner {
           is Macros.ActOnItem -> step.label
           else -> null
         }
-      val text =
-        if (itemLabel != null && !found) {
-          service.getString(R.string.macro_item_not_found, itemLabel)
-        } else {
-          service.getString(R.string.macro_step_failed, Macros.describe(service, step))
-        }
-      say(text)
+      if (itemLabel != null && !found) {
+        if (!macro.silentStop) say(service.getString(R.string.macro_item_not_found, itemLabel))
+      } else {
+        say(service.getString(R.string.macro_step_failed, Macros.describe(service, step)))
+      }
       failed = true
       done()
     }

@@ -477,7 +477,8 @@ object Macros {
    * isn't null, only while that app is in front. [inActions] lists it in the Actions menu of the
    * items of [app], or of every app when [app] is null, while [actionsCondition] is met for the
    * focused item. [shortcutToken] is the token of its home screen shortcut, which [MacroShortcuts]
-   * checks, or null when it has none.
+   * checks, or null when it has none. With [silentStop], the macro stops without speech when the
+   * item of a step isn't found or a Wait until times out.
    */
   data class Macro(
     val id: String,
@@ -488,6 +489,7 @@ object Macros {
     val inActions: Boolean = false,
     val shortcutToken: String? = null,
     val actionsCondition: Condition = Condition(),
+    val silentStop: Boolean = false,
   )
 
   /** Why the steps of a macro can't run, at the step [index]. */
@@ -1278,6 +1280,7 @@ object Macros {
                 }
               }
               .apply { if (shortcuts) macro.shortcutToken?.let { put("shortcut", it) } }
+              .apply { if (macro.silentStop) put("silentStop", true) }
           )
         }
       }
@@ -1482,6 +1485,7 @@ object Macros {
             item.optBoolean("actions", false),
             item.optString("shortcut").takeIf { MacroShortcuts.isToken(it) },
             conditionFromJson(item.optJSONArray("actionsCondition")),
+            item.optBoolean("silentStop", false),
           )
         if (moveAppTests && !item.has("app")) withAppOfCondition(macro) else macro
       } catch (e: JSONException) {
