@@ -2714,9 +2714,11 @@ public class FocusProcessorForLogicalNavigation {
   /**
    * Moves through recognised screen elements that replace the nodes of their window, which are then
    * the window's only items, in reading order. From the window's own nodes, where focus can be left
-   * from before the elements were shown, a move goes to the first or last element. At the last or
-   * first element, a move stops or wraps around the elements as a move at the edge of a window does.
-   * Returns null when the move starts in another window.
+   * from before the elements were shown, a move goes to the first or last element. Past the last or
+   * first element, with Move from the status bar and navigation bar to other windows on, a move goes
+   * on to the next window as a move past the end of an app window does, and wraps around the
+   * elements when there is none; with it off, it stops or wraps around the elements as a move at the
+   * edge of a window does. Returns null when the move starts in another window.
    */
   private @Nullable Boolean navigateReplacingScreenElements(
       AccessibilityNodeInfoCompat pivot,
@@ -2736,6 +2738,24 @@ public class FocusProcessorForLogicalNavigation {
         NavigationTarget.createNodeFilter(navigationAction.targetType, /* speakingNodesCache= */ null);
     int step = forward ? 1 : -1;
     @Nullable AccessibilityNodeInfoCompat target = replacingElement(index + step, step, count, filter);
+    if (target == null && leavesReplacingElements()) {
+      @Nullable AccessibilityNodeInfoCompat hostRoot = replacedWindowRoot();
+      if (hostRoot != null) {
+        // As past the end of an app window: on to the next window, then around the window.
+        NavigationResult across = findTargetAcrossWindows(hostRoot, navigationAction, eventId);
+        if (across.shouldSkipNavigation()) {
+          return across.isFocusAvailable();
+        }
+        if (across.getNode() != null) {
+          return setAccessibilityFocusInternal(across.getNode(), navigationAction, eventId);
+        }
+        if (!reachEdge || !navigationAction.shouldWrap || !wrapAround) {
+          return false;
+        }
+        target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+        return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
+      }
+    }
     if (target == null) {
       if (!navigationAction.shouldWrap) {
         return false;
@@ -2752,6 +2772,26 @@ public class FocusProcessorForLogicalNavigation {
       target = replacingElement(forward ? 0 : count - 1, step, count, filter);
     }
     return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
+  }
+
+  /**
+   * Whether a move past the last or first recognised screen element that replaces its window's
+   * nodes goes on into other windows, as Move from the status bar and navigation bar to other
+   * windows sets, rather than around the elements.
+   */
+  @VisibleForTesting
+  boolean leavesReplacingElements() {
+    return leaveSystemBars && isWindowNavigationSupported;
+  }
+
+  /** The root of the window whose nodes recognised screen elements replace, or null. */
+  private @Nullable AccessibilityNodeInfoCompat replacedWindowRoot() {
+    for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
+      if (window.getId() == ScreenElements.getHostWindow()) {
+        return AccessibilityWindowInfoUtils.getRootCompat(window);
+      }
+    }
+    return null;
   }
 
   /**
@@ -4266,6 +4306,21 @@ public class FocusProcessorForLogicalNavigation {
             barWindow,
             forward);
     for (AccessibilityWindowInfo window : appWindows) {
+      // Recognised screen elements that replace a window's nodes are its items.
+      if (ScreenElements.replaces(window.getId())) {
+        int count = ScreenElements.getCount();
+        @Nullable AccessibilityNodeInfoCompat element =
+            replacingElement(
+                forward ? 0 : count - 1,
+                forward ? 1 : -1,
+                count,
+                NavigationTarget.createNodeFilter(navigationAction.targetType, null));
+        if (element == null) {
+          continue;
+        }
+        LogUtils.d(TAG, "Leaving a system bar into the recognised elements of window %d", window.getId());
+        return NavigationResult.create(element);
+      }
       @Nullable AccessibilityNodeInfoCompat root = AccessibilityWindowInfoUtils.getRootCompat(window);
       if (root == null) {
         continue;
