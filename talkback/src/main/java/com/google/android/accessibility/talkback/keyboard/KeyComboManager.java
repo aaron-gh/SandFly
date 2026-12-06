@@ -701,6 +701,14 @@ public class KeyComboManager
   }
 
   /**
+   * Returns whether SandFly leaves keys to Android: SandFly keyboard input is off, or the next key
+   * combination passes through to the system.
+   */
+  public boolean isPassingKeysToAndroid() {
+    return isKeyboardInputOff() || keyComboPassThroughState == KeyComboPassThroughState.ACTIVE;
+  }
+
+  /**
    * Turns SandFly keyboard input off, or back on, and says which. Turning it on also ends a script's
    * request to pass all keys to the app shown, until the script asks again.
    */

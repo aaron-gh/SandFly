@@ -3090,7 +3090,8 @@ public class TalkBackService extends AccessibilityServiceCompat
             pipeline.getFeedbackReturner(),
             () ->
                 keyComboManager != null
-                    && keyComboManager.getSandFlyKey() == SandFlyKey.ALT);
+                    && keyComboManager.getSandFlyKey() == SandFlyKey.ALT,
+            () -> keyComboManager != null && keyComboManager.isPassingKeysToAndroid());
 
     backTapCommands =
         new BackTapCommands(
