@@ -876,6 +876,10 @@
     <string name="permission_keyboard_input_label">take keys from SandFly</string>
     <!-- Description of that permission. [CHAR LIMIT=NONE] -->
     <string name="permission_keyboard_input_description">Lets the app take keys from SandFly, also while it isn\'t in front. You can turn this off for the app in SandFly settings.</string>
+    <!-- Name of the permission that lets an app use the braille display SandFly is connected to, shown in the app's permission list. [CHAR LIMIT=NONE] -->
+    <string name="permission_braille_display_access_label">use your braille display through SandFly</string>
+    <!-- Description of that permission. [CHAR LIMIT=NONE] -->
+    <string name="permission_braille_display_access_description">Lets the app ask to use the braille display that SandFly is connected to. SandFly asks you before the app can use it.</string>
     <!-- Name of the permission that an app needs to ask to be a braille display for SandFly, shown in the app's permission list. [CHAR LIMIT=NONE] -->
     <string name="permission_braille_display_label">ask to be a braille display for SandFly</string>
     <!-- Description of that permission. [CHAR LIMIT=NONE] -->

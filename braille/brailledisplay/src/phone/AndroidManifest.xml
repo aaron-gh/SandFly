@@ -66,6 +66,27 @@
         android:theme="@style/BrailleSettingsTheme" />
 
     <activity
+        android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.settings.DisplayAccessAppsActivity"
+        android:label="@string/display_access_apps_title"
+        android:configChanges="keyboard|keyboardHidden"
+        android:exported="false"
+        android:theme="@style/BrailleSettingsTheme" />
+
+    <!-- Asks the user whether an app may use the braille display. Apps can open it to ask. -->
+    <activity
+        android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.platform.access.DisplayAccessApprovalActivity"
+        android:configChanges="keyboard|keyboardHidden"
+        android:exported="true"
+        android:excludeFromRecents="true"
+        android:noHistory="true"
+        android:theme="@style/BrailleSettingsTheme">
+      <intent-filter>
+        <action android:name="io.github.aaron_gh.sandfly.action.ASK_BRAILLE_DISPLAY_ACCESS" />
+        <category android:name="android.intent.category.DEFAULT" />
+      </intent-filter>
+    </activity>
+
+    <activity
         android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.settings.ExternalDisplaysActivity"
         android:label="@string/external_displays_title"
         android:configChanges="keyboard|keyboardHidden"

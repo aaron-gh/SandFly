@@ -57,6 +57,13 @@ public final class BrlttyHidNativeHelper {
     }
   }
 
+  /** Drops input not yet read, such as input from before another app had the display. */
+  public static void clearInput() {
+    synchronized (lock) {
+      inputReports.clear();
+    }
+  }
+
   // Methods used by hid_android.c with JNI
 
   /**

@@ -916,4 +916,24 @@
   <string name="external_displays_summary">Apps that you allow can be braille displays for SandFly. An app that is a braille display can read the screen and control the device.</string>
   <!-- Shown when no installed app can be a braille display.  [CHAR_LIMIT=60] -->
   <string name="external_displays_none">No apps can be braille displays.</string>
+
+  <!-- Apps that use the braille display -->
+  <!-- Name of the notification channel for apps that ask to use the braille display.  [CHAR_LIMIT=50] -->
+  <string name="display_access_channel">Apps that use the braille display</string>
+  <!-- Asks whether an app may use the braille display that SandFly is connected to.  [CHAR_LIMIT=100] -->
+  <string name="display_access_ask_title">Allow <xliff:g id="app" example="LinDeck">%1$s</xliff:g> to use your braille display?</string>
+  <!-- Text of the notification that asks whether an app may use the braille display.  [CHAR_LIMIT=100] -->
+  <string name="display_access_ask_text">SandFly keeps the display until you allow it.</string>
+  <!-- Warns what an app can do with the braille display, before the user allows it.  [CHAR_LIMIT=NONE] -->
+  <string name="display_access_warning">While <xliff:g id="app" example="LinDeck">%1$s</xliff:g> uses the braille display, it receives every key pressed on the display, including what you type, and shows what it chooses on the cells. SandFly doesn\'t use the display then. Only allow apps you trust.</string>
+  <!-- Button that lets an app use the braille display.  [CHAR_LIMIT=20] -->
+  <string name="display_access_allow">Allow</string>
+  <!-- Button that doesn't let an app use the braille display.  [CHAR_LIMIT=20] -->
+  <string name="display_access_deny">Don\'t allow</string>
+  <!-- Title of the setting that lists the apps that can use the braille display.  [CHAR_LIMIT=50] -->
+  <string name="display_access_apps_title">Apps that use the braille display</string>
+  <!-- Explains the list of apps that can use the braille display.  [CHAR_LIMIT=NONE] -->
+  <string name="display_access_apps_summary">Apps that you allow can use the braille display with BRLTTY of their own. While one does, SandFly doesn\'t use the display, and the app receives every key pressed on it.</string>
+  <!-- Shown when no installed app can use the braille display.  [CHAR_LIMIT=60] -->
+  <string name="display_access_apps_none">No apps can use the braille display.</string>
 </resources>

@@ -166,6 +166,15 @@
         android:description="@string/permission_keyboard_input_description"
         android:protectionLevel="normal" />
 
+    <!-- Declared by an app that uses the braille display with a BRLTTY of its own, such as LinDeck. SandFly
+         lends it the display only once the user allows it in SandFly. See
+         docs/braille-display-access-api.md. -->
+    <permission
+        android:name="${applicationId}.permission.BRAILLE_DISPLAY_ACCESS"
+        android:label="@string/permission_braille_display_access_label"
+        android:description="@string/permission_braille_display_access_description"
+        android:protectionLevel="normal" />
+
     <!-- Granted by the user with adb, to move the accessibility shortcut and the braille keyboard
          from the old app ID and turn the old screen reader off. -->
     <uses-permission
@@ -745,6 +754,15 @@
             tools:ignore="ExportedService">
             <intent-filter>
                 <action android:name="io.github.aaron_gh.sandfly.action.KEYBOARD_INPUT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="io.github.aaron_gh.sandfly.braille.brailledisplay.platform.access.DisplayAccessService"
+            android:exported="true"
+            tools:ignore="ExportedService">
+            <intent-filter>
+                <action android:name="io.github.aaron_gh.sandfly.action.BRAILLE_DISPLAY_ACCESS" />
             </intent-filter>
         </service>
 

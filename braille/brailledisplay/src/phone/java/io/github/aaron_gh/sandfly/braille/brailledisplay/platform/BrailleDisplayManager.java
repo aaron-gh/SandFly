@@ -27,11 +27,13 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.analytics.BrailleDisplayAnalytics;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.access.DisplayAccess;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableBluetoothDevice;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableDevice;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.connect.device.ConnectableUsbDevice;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleDisplayProperties;
 import io.github.aaron_gh.sandfly.braille.brltty.BrailleInputEvent;
+import io.github.aaron_gh.sandfly.braille.brltty.BrlttyHidNativeHelper;
 import io.github.aaron_gh.sandfly.braille.brltty.DeviceInfo;
 import io.github.aaron_gh.sandfly.braille.brltty.SupportedDevicesHelper;
 import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
@@ -49,6 +51,10 @@ public class BrailleDisplayManager {
   private Displayer displayer;
   private boolean connectedService;
   private boolean connectedToDisplay;
+  // The connected display, while there is one.
+  private ConnectableDevice device;
+  // Lends the display to other apps; see docs/braille-display-access-api.md.
+  private final DisplayAccess access;
 
   /** Provides instance of accessibility service context. */
   public interface AccessibilityServiceContextProvider {
@@ -64,6 +70,7 @@ public class BrailleDisplayManager {
             .newWakeLock(PowerManager.FULL_WAKE_LOCK | PowerManager.ACQUIRE_CAUSES_WAKEUP, TAG);
     displayer = new Displayer(displayerCallback);
     connectioneer = Connectioneer.getInstance(context);
+    access = DisplayAccess.get(context);
   }
 
   /** Sets accessibility service context provider. */
@@ -80,10 +87,12 @@ public class BrailleDisplayManager {
     connectioneer.aspectConnection.attach(connectionCallback);
     connectioneer.aspectTraffic.attach(trafficCallback);
     connectioneer.onServiceEnabledChanged(true);
+    access.setHost(accessHost);
   }
 
   /** Notifies this manager the owning service has stopped. */
   public void onServiceStopped() {
+    access.setHost(null);
     controller.onDestroy();
     connectedService = false;
     connectioneer.aspectConnection.detach(connectionCallback);
@@ -234,6 +243,8 @@ public class BrailleDisplayManager {
         public void onConnectionDisconnected(boolean manualConnect, ConnectableDevice device) {
           BrailleDisplayLog.d(TAG, "onConnectionDisconnected device = " + device);
           connectedToDisplay = false;
+          BrailleDisplayManager.this.device = null;
+          access.onDisconnected();
           controller.onStop();
           displayer.stop();
         }
@@ -243,6 +254,7 @@ public class BrailleDisplayManager {
             boolean manualConnect, ConnectStage stage, ConnectableDevice device) {
           BrailleDisplayLog.d(TAG, "onConnectionConnected deviceName = " + device);
           connectedToDisplay = true;
+          BrailleDisplayManager.this.device = device;
           logConnectStage(stage, /* success= */ true);
           displayer.start(manualConnect, device);
         }
@@ -261,6 +273,11 @@ public class BrailleDisplayManager {
         @Override
         public void onPacketArrived(byte[] buffer) {
           BrailleDisplayLog.v(TAG, "onPacketArrived " + buffer.length + " bytes");
+          // While another app has the display, its bytes go to that app.
+          if (access.isLent()) {
+            access.onData(buffer);
+            return;
+          }
           // An incoming packet may arrive while the displayer is still null, because the
           // notification informing this instance that the connection is open (which leads to the
           // instantiation of the displayer), is received after the opening of that connection; in
@@ -313,6 +330,7 @@ public class BrailleDisplayManager {
             logConnectStage(ConnectStage.BRLTTY, /* success= */ true);
             logSessionMetrics(device);
             logConnectAttempt(manualConnect, device);
+            access.onBrlttyStarted(accessDisplay(device, bdr));
           }
         }
 
@@ -321,6 +339,7 @@ public class BrailleDisplayManager {
           BrailleDisplayLog.d(TAG, "onDisplayStop");
           connectioneer.aspectDisplayer.onDisplayStopped();
           controller.onStop();
+          access.onBrlttyStopped();
         }
 
         @Override
@@ -361,6 +380,50 @@ public class BrailleDisplayManager {
         @Override
         public void writeBrailleDots(byte[] brailleDotBytes) {
           connectioneer.aspectDisplayer.writeBrailleDots(brailleDotBytes);
+        }
+      };
+
+  /** The display as {@link DisplayAccess} reports it to apps. */
+  private static DisplayAccess.Display accessDisplay(
+      ConnectableDevice device, BrailleDisplayProperties properties) {
+    boolean bluetooth = device instanceof ConnectableBluetoothDevice;
+    return new DisplayAccess.Display(
+        bluetooth ? "bluetooth" : "usb",
+        device.useHid(),
+        properties.getDriverCode(),
+        device.name(),
+        bluetooth ? ((ConnectableBluetoothDevice) device).bluetoothDevice().getAddress() : null,
+        device.vendorId(),
+        device.productId(),
+        device instanceof ConnectableUsbDevice ? ((ConnectableUsbDevice) device).usbDevice() : null,
+        device.useHid() ? BrlttyHidNativeHelper.getReportDescriptor() : null);
+  }
+
+  private final DisplayAccess.Host accessHost =
+      new DisplayAccess.Host() {
+        @Override
+        public void stopBrltty() {
+          displayer.stop();
+        }
+
+        @Override
+        public void startBrltty() {
+          if (connectedService && connectedToDisplay && device != null) {
+            BrlttyHidNativeHelper.clearInput();
+            displayer.start(/* manualConnect= */ false, device);
+          }
+        }
+
+        @Override
+        public void send(byte[] data) {
+          if (!connectedToDisplay || device == null) {
+            return;
+          }
+          if (device.useHid()) {
+            BrlttyHidNativeHelper.writeBrailleDisplay(data);
+          } else {
+            connectioneer.aspectDisplayer.sendPacketToDisplay(data);
+          }
         }
       };
 }
