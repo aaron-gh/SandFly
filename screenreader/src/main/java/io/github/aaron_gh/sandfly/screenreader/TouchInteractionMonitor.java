@@ -399,6 +399,9 @@ public class TouchInteractionMonitor
   // Whether this monitor is waiting for a state transition.
   // Motion events will be queued and sent to listeners after the transition has taken place.
   private boolean stateChangeRequested = false;
+  // Whether this touch asked Android for the long press of double-tap and hold, and Android may
+  // still leave the delegation it started for it.
+  private boolean longPressDelegated = false;
   // Tracks Android's interaction, which can contain more than one physical touch.
   private boolean receivedDownInInteraction;
   private boolean continuedTouchWithoutMove;
@@ -1636,6 +1639,12 @@ public class TouchInteractionMonitor
     this.state = state;
     requestTouchExplorationDelayed.cancel();
     stateChangeRequested = false;
+    if (longPressDelegated && state != STATE_DELEGATING) {
+      longPressDelegated = false;
+      if (state == STATE_TOUCH_INTERACTING && previousState == STATE_DELEGATING) {
+        delegateLongPressAgain();
+      }
+    }
     if (shouldReceiveQueuedMotionEvents()) {
       while (!stateChangeRequested && !queuedMotionEvents.isEmpty()) {
         // When the onMotionEvent involve the request of gesture controller's state change, we stop
@@ -1651,6 +1660,28 @@ public class TouchInteractionMonitor
       touchExplorationModeFailureReporter.clear();
       service.onTapExplorationDropped(displayId, lastFingerX, lastFingerY);
     }
+  }
+
+  /**
+   * Hands the rest of a double-tap-and-hold touch back to the app after Android left the delegation
+   * it started for the long press.
+   *
+   * <p>When the long press starts from touch exploration, Android sends the end of touch
+   * exploration after it has started delegating, and that end moves its touch state to touch
+   * interacting while the finger still holds the long press. The finger's moves and lift then reach
+   * SandFly instead of the app, the long press's injected pointer stays down, and Android's input
+   * dispatcher drops the hover events of touch exploration until another injected touch replaces
+   * it. Delegating again sends the rest of the touch, with the lift, to the app. The pointer is
+   * already down there, so Android doesn't send it down again.
+   */
+  private void delegateLongPressAgain() {
+    if (!fingerDown) {
+      ReportNotes.activation.add("Double-tap and hold: Android left the delegation after the lift");
+      return;
+    }
+    ReportNotes.activation.add(
+        "Double-tap and hold: Android left the delegation during the hold, delegating again");
+    requestDelegating("longPressDelegationLeft");
   }
 
   /**
@@ -1736,6 +1767,7 @@ public class TouchInteractionMonitor
     skipLookupsInLastExploredBounds = false;
     stateChangeRequested = false;
     liftedExplorationRequested = false;
+    longPressDelegated = false;
     continuedTouchWithoutMove = false;
     explorationWaitingForMove = false;
     if (keepWaitingTaps) {
@@ -2080,6 +2112,7 @@ public class TouchInteractionMonitor
       // click but also the dragging gesture.
       // TalkBack cannot handle it till now and pass back to controller for the gesture integrity.
       ReportNotes.activation.add("Double-tap and hold: Android's long press and drag at the focus");
+      longPressDelegated = true;
       controller.performLongClickAndStartDrag();
     } else if (gestureId == GESTURE_FAKED_SPLIT_TYPING) {
       dispatchGestureToMainThread(

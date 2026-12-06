@@ -19,9 +19,11 @@ package io.github.aaron_gh.sandfly.screenreader
 import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP
+import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
 import android.accessibilityservice.TouchInteractionController
 import android.accessibilityservice.TouchInteractionController.STATE_CLEAR
+import android.accessibilityservice.TouchInteractionController.STATE_DELEGATING
 import android.accessibilityservice.TouchInteractionController.STATE_TOUCH_EXPLORING
 import android.accessibilityservice.TouchInteractionController.STATE_TOUCH_INTERACTING
 import android.graphics.Rect
@@ -34,6 +36,7 @@ import android.view.Display
 import android.view.MotionEvent
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
 import android.view.MotionEvent.ACTION_DOWN
 import android.view.MotionEvent.ACTION_MOVE
@@ -1366,5 +1369,59 @@ class TouchInteractionMonitorTest {
     assertEquals(100, TouchInteractionMonitor.appliedTouchFocusDelay(150))
     assertEquals(250, TouchInteractionMonitor.appliedTouchFocusDelay(300))
     assertEquals(500, TouchInteractionMonitor.appliedTouchFocusDelay(500))
+  }
+
+  /**
+   * A double tap and hold from touch exploration at [holdAtMs]: the finger goes down again at
+   * [downAtMs], Android starts delegating for the long press 15 ms after the gesture, and ends the
+   * delegation at [leftAtMs] with the end of touch exploration.
+   */
+  private fun doubleTapAndHoldFromTouchExploration(downAtMs: Long, holdAtMs: Long, leftAtMs: Long?) {
+    ReportNotes.activation.clear()
+    stateChangeAt(STATE_TOUCH_INTERACTING, downAtMs)
+    touchAt(ACTION_DOWN, 160f, 200f, downAtMs)
+    stateChangeAt(STATE_TOUCH_EXPLORING, downAtMs + 17)
+    main.postAtTime(
+      {
+        monitor.onGestureCompleted(
+          AccessibilityGestureEvent(GESTURE_DOUBLE_TAP_AND_HOLD, Display.DEFAULT_DISPLAY, listOf())
+        )
+      },
+      start + holdAtMs,
+    )
+    stateChangeAt(STATE_DELEGATING, holdAtMs + 15)
+    if (leftAtMs != null) {
+      stateChangeAt(STATE_TOUCH_INTERACTING, leftAtMs)
+    }
+  }
+
+  @Test
+  fun longPressDelegationLeftDuringTheHoldIsDelegatedAgain() {
+    doubleTapAndHoldFromTouchExploration(downAtMs = 0, holdAtMs = 500, leftAtMs = 516)
+    runUntil(600)
+
+    assertEquals(true, ReportNotes.activation.read()?.contains("during the hold, delegating again"))
+  }
+
+  @Test
+  fun longPressDelegationLeftAfterTheLiftIsOnlyNoted() {
+    doubleTapAndHoldFromTouchExploration(downAtMs = 0, holdAtMs = 500, leftAtMs = 530)
+    touchAt(ACTION_UP, 160f, 200f, 520)
+    runUntil(600)
+
+    val notes = ReportNotes.activation.read()
+    assertEquals(true, notes?.contains("after the lift"))
+    assertEquals(false, notes?.contains("delegating again"))
+  }
+
+  @Test
+  fun longPressDelegationThatEndsWithTheLiftIsLeftAsItIs() {
+    doubleTapAndHoldFromTouchExploration(downAtMs = 0, holdAtMs = 500, leftAtMs = null)
+    stateChangeAt(STATE_CLEAR, 2000)
+    // The next touch starts in touch interacting without a long press.
+    stateChangeAt(STATE_TOUCH_INTERACTING, 2500)
+    runUntil(2600)
+
+    assertEquals(false, ReportNotes.activation.read()?.contains("Android left the delegation"))
   }
 }
