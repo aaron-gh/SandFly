@@ -24,9 +24,12 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.IBinder
+import android.os.Looper
 import android.os.Message
 import android.os.Messenger
+import android.os.Process
 import android.os.RemoteException
+import android.os.SystemClock
 import android.util.Log
 import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender
@@ -74,7 +77,10 @@ class LocalModelService : Service() {
 
   override fun onDestroy() {
     val id = requests.runningId
-    if (id != 0 && requests.cancel(id)) llm?.cancel()
+    if (id != 0 && requests.cancel(id)) {
+      llm?.cancel()
+      watchStop(id)
+    }
     instances.decrementAndGet()
     worker.execute {
       // A new instance may already be using the model. Then it unloads when idle.
@@ -94,13 +100,23 @@ class LocalModelService : Service() {
         val id = message.arg1
         val data = Bundle(message.data)
         val replyTo = message.replyTo
+        // A model that doesn't stop a cancelled answer keeps the worker. The request would wait
+        // behind it, and a second copy of the model would not fit beside it.
+        if (isStillStopping()) {
+          Log.w(TAG, "Request $id refused: the model is still stopping a cancelled answer")
+          send(replyTo, Message.obtain(null, MSG_BUSY).apply { arg1 = id })
+          return
+        }
         // Said at once, so that a request that waits for a load, even behind another request or a
         // preload, is heard as loading.
         if (llm?.isLoaded != true) sendStage(replyTo, id, ModelStage.LOADING)
         worker.execute { generate(id, data, replyTo) }
       }
       MSG_CANCEL -> {
-        if (requests.cancel(message.arg1)) llm?.cancel()
+        if (requests.cancel(message.arg1)) {
+          llm?.cancel()
+          watchStop(message.arg1)
+        }
       }
       MSG_LOAD -> {
         val data = Bundle(message.data)
@@ -122,9 +138,11 @@ class LocalModelService : Service() {
   }
 
   private fun generate(id: Int, data: Bundle, replyTo: Messenger) {
+    val current = Run(id)
     val reply =
       try {
         if (!requests.start(id)) throw LocalLlmCancelledException()
+        run = current
         checkMemory = data.getBoolean(KEY_CHECK_MEMORY, true)
         val jpeg = data.getString(KEY_IMAGE_PATH)?.let { File(it).readBytes() }
         if (requests.isCancelled(id)) throw LocalLlmCancelledException()
@@ -137,7 +155,10 @@ class LocalModelService : Service() {
             jpeg,
             isCancelled = { requests.isCancelled(id) },
             onLoading = { sendStage(replyTo, id, ModelStage.LOADING) },
-            onLoaded = { sendStage(replyTo, id, ModelStage.PROCESSING) },
+            onLoaded = {
+              current.processing = true
+              sendStage(replyTo, id, ModelStage.PROCESSING)
+            },
           )
         if (requests.isCancelled(id)) throw LocalLlmCancelledException()
         Message.obtain(null, MSG_ANSWER).apply { this.data.putString(KEY_TEXT, answer) }
@@ -150,9 +171,14 @@ class LocalModelService : Service() {
           this.data.putString(KEY_TEXT, e.message ?: e.toString())
         }
       } finally {
+        if (run === current) run = null
         requests.finish()
       }
     reply.arg1 = id
+    send(replyTo, reply)
+  }
+
+  private fun send(replyTo: Messenger, reply: Message) {
     try {
       replyTo.send(reply)
     } catch (e: RemoteException) {
@@ -231,6 +257,52 @@ class LocalModelService : Service() {
     // How many instances of the service exist, so that the model closes only when none is left.
     private val instances = AtomicInteger(0)
 
+    /** How long a cancelled answer may take to stop before requests are refused. */
+    private const val STILL_STOPPING_MS = 2_000L
+
+    /**
+     * How long a cancelled answer may take to stop before this process ends, to free the model's
+     * memory and the worker. The model can't always stop while it reads the image and prompt.
+     */
+    private const val STOP_LIMIT_MS = 20_000L
+
+    /** A request the worker is on. Requests of every instance of the service count. */
+    private class Run(val id: Int) {
+      // Whether the model is loaded and working on the prompt.
+      @Volatile var processing = false
+      // When it was cancelled while the model worked on it, or 0.
+      @Volatile var cancelledAt = 0L
+    }
+
+    @Volatile private var run: Run? = null
+    private val watchdog = Handler(Looper.getMainLooper())
+
+    /** Whether the worker is on an answer that was cancelled a while ago and hasn't stopped. */
+    private fun isStillStopping(): Boolean {
+      val cancelledAt = run?.cancelledAt ?: 0L
+      return cancelledAt != 0L && SystemClock.elapsedRealtime() - cancelledAt >= STILL_STOPPING_MS
+    }
+
+    /**
+     * Ends this process when the answer to [cancelledId], or one before it, is still running
+     * [STOP_LIMIT_MS] after this cancel. A model that is loading stops when the load ends, so only
+     * an answer in progress is watched.
+     */
+    private fun watchStop(cancelledId: Int) {
+      val current = run ?: return
+      if (current.id > cancelledId || !current.processing || current.cancelledAt != 0L) return
+      current.cancelledAt = SystemClock.elapsedRealtime()
+      watchdog.postDelayed(
+        {
+          if (run === current) {
+            Log.e(TAG, "The model did not stop a cancelled answer; ending the process")
+            Process.killProcess(Process.myPid())
+          }
+        },
+        STOP_LIMIT_MS,
+      )
+    }
+
     private fun checkFreeMemory(context: Context, modelBytes: Long) {
       val memory = ActivityManager.MemoryInfo()
       context.getSystemService(ActivityManager::class.java).getMemoryInfo(memory)
@@ -265,6 +337,9 @@ class LocalModelService : Service() {
      * in arg2.
      */
     const val MSG_STAGE = 8
+
+    /** The model is still stopping a cancelled answer, so the request in arg1 was refused. */
+    const val MSG_BUSY = 9
 
     const val KEY_MODEL_PATH = "model_path"
     const val KEY_IDLE_UNLOAD_MS = "idle_unload_ms"

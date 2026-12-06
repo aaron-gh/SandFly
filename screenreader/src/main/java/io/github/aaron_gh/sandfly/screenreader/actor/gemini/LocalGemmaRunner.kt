@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPerformer.GeminiRestResponseCallback
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlm
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmCancelledException
-import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmMemoryException
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalLlmSpokenException
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStageListener
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -44,7 +44,8 @@ import org.json.JSONObject
  * @param canceller runs the cancelling, because stopping a model can block and cancel is called on
  *   the main thread
  * @param callbackExecutor runs the callbacks, which expect the main thread
- * @param announce speaks why the model could not answer, on the callback executor. The request
+ * @param announce speaks why the model could not answer, such as low memory or a model that is
+ *   still stopping a cancelled answer, on the callback executor. The request
  *   then ends as cancelled, which is silent, so the user does not also hear a generic error.
  */
 internal class LocalGemmaRunner(
@@ -123,7 +124,7 @@ internal class LocalGemmaRunner(
       }
     } catch (_: LocalLlmCancelledException) {
       report(job) { callback.onCancelled() }
-    } catch (e: LocalLlmMemoryException) {
+    } catch (e: LocalLlmSpokenException) {
       report(job) {
         announce.accept(e.spokenMessage)
         callback.onCancelled()
