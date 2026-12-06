@@ -111,7 +111,8 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
             done -> {
               ModelTranslation.prepare(context, done);
               return kotlin.Unit.INSTANCE;
-            });
+            },
+            subject -> AiAnswerLanguage.phrase(context, subject));
     prefs = SharedPreferencesUtils.getSharedPreferences(context);
   }
 

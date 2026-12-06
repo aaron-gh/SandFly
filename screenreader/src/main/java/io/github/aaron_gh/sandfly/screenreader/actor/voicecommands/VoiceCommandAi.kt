@@ -44,7 +44,8 @@ object VoiceCommandAi {
 
   /**
    * The prompt for [said], with [categories] of commands, [screen] item texts, and [language], the
-   * name of the language spoken answers are in.
+   * language spoken answers are in, in English words: see
+   * [io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage.phrase].
    */
   @JvmStatic
   fun prompt(said: String, categories: List<Commands.Category>, screen: List<String>, language: String): String {

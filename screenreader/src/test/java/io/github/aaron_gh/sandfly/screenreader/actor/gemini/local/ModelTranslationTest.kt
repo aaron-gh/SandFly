@@ -92,6 +92,29 @@ class ModelTranslationTest {
   }
 
   @Test
+  fun aBridgeTranslatesAnswersIntoTheChosenLanguage() {
+    var result: ModelTranslation.Bridge? = null
+    ModelTranslation.prepare(FakeTranslation(setOf("ru", "de")), "ru", "lfm25-vl-450m", "de") { result = it }
+    var question: String? = null
+    var answer: String? = null
+    result!!.toEnglish("Что на фото?") { question = it }
+    result!!.fromEnglish("A cat") { answer = it }
+    assertEquals("[ru>en] Что на фото?", question)
+    assertEquals("[en>de] A cat", answer)
+
+    var missing: ModelTranslation.Bridge? = bridge(FakeTranslation(emptySet()))
+    ModelTranslation.prepare(FakeTranslation(setOf("ru")), "ru", "lfm25-vl-450m", "de") { missing = it }
+    assertNull(missing)
+
+    // A device in English asks as it is.
+    var english: ModelTranslation.Bridge? = null
+    ModelTranslation.prepare(FakeTranslation(setOf("de")), "en", "lfm25-vl-450m", "de") { english = it }
+    var asked: String? = null
+    english!!.toEnglish("What is this?") { asked = it }
+    assertEquals("What is this?", asked)
+  }
+
+  @Test
   fun translatesBothWaysAndKeepsTheTextWhenTranslationFails() {
     val bridge = bridge(FakeTranslation(setOf("ru")))
     var question: String? = null

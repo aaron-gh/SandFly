@@ -21,6 +21,7 @@ import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.MessageType
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslationTest
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -57,6 +58,30 @@ class QnaPromptTest {
       "Кто это?",
       QnaPrompt.build(context, GeminiActor.Action.IMAGE_QNA, "Кто это?", emptyList()),
     )
+  }
+
+  @Test
+  fun languageOfAiAnswersAddsAnInstructionUnlessItIsTheDeviceLanguage() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    try {
+      AiAnswerLanguage.set(prefs, AiAnswerLanguage.SOURCE)
+      val describe = context.getString(R.string.image_caption_with_gemini_prefix)
+      assertEquals(
+        "$describe\n\nWrite all text in the language of the text in the image, or Russian when the image has no text.",
+        QnaPrompt.build(context, GeminiActor.Action.IMAGE_DESCRIPTION, describe, emptyList()),
+      )
+      assertEquals(
+        "Кто это?\n\nWrite all text in the language of the question.",
+        QnaPrompt.build(context, GeminiActor.Action.IMAGE_QNA, "Кто это?", emptyList()),
+      )
+      AiAnswerLanguage.set(prefs, "fa")
+      assertTrue(
+        QnaPrompt.build(context, GeminiActor.Action.IMAGE_QNA, "Он спит?", history)
+          .startsWith(context.getString(R.string.image_qna_with_history) + "\nWrite all text in Persian.\n")
+      )
+    } finally {
+      AiAnswerLanguage.set(prefs, AiAnswerLanguage.DEVICE)
+    }
   }
 
   @Test

@@ -9,6 +9,11 @@
       android:order="0"
       android:title="@string/title_pref_ai_provider" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_ai_answer_language_choice"
+      android:order="99"
+      android:persistent="false"
+      android:title="@string/title_pref_ai_answer_language" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiFragment"
       android:key="@string/pref_on_device_ai_key"
       android:order="100"

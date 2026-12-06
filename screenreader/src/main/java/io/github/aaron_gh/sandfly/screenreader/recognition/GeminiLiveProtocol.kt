@@ -40,7 +40,11 @@ internal object GeminiLiveProtocol {
     JSONObject().put("realtimeInput", JSONObject()
       .put("text", "Describe the latest frame. " + modeInstructions(modes, pointAbove, question))).toString()
 
-  /** What the model is told about every image. [subject] names the image, such as "this image". */
+  /**
+   * What the model is told about every image. [language] is the language of the answer in English
+   * words, from [io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage.phrase];
+   * [subject] names the image, such as "this image".
+   */
   fun instruction(language: String, subject: String): String =
     "You describe camera images for a blind user. Respond in $language, in one or two short sentences, without an introduction. " +
       "Describe only what is clearly visible in $subject and only the requested modes. " +

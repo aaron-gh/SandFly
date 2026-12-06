@@ -19,31 +19,40 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 import android.content.Context
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage
 import io.github.aaron_gh.sandfly.screenreader.translation.OnDeviceTranslation
 import io.github.aaron_gh.sandfly.screenreader.translation.OnDeviceTranslations
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationLanguages
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
 /**
- * Translates for an on-device model that doesn't support the device language: the question goes
- * to the model in English, and the answer comes back in the device language, both translated on
- * the phone. Used only while the on-device model answers, its [LocalModel.languages] are known and
- * don't include the device language, and on-device translation of that language is downloaded.
- * Otherwise requests go as they are.
+ * Translates for an on-device model that doesn't support the device language, or the language
+ * chosen in Language of AI answers: the question goes to the model in English, and the answer comes
+ * back in that language, both translated on the phone. Used only while the on-device model answers,
+ * its [LocalModel.languages] are known and don't include one of the two languages, and on-device
+ * translation of both is downloaded. Otherwise requests go as they are.
  */
 object ModelTranslation {
   private const val TAG = "ModelTranslation"
   const val ENGLISH = "en"
 
-  /** Translates between [language] and English for requests to the on-device model. */
+  /**
+   * Translates questions from [language] into English, and answers from English into
+   * [answerLanguage], for requests to the on-device model.
+   */
   class Bridge
-  internal constructor(val language: String, private val translation: OnDeviceTranslation) {
+  internal constructor(
+    val language: String,
+    private val translation: OnDeviceTranslation,
+    val answerLanguage: String = language,
+  ) {
     /** Gives [done] [text] in English, or [text] itself when it can't be translated. */
     fun toEnglish(text: String, done: (String) -> Unit) = translate(text, language, ENGLISH, done)
 
-    /** Gives [done] [text] in [language], or [text] itself when it can't be translated. */
-    fun fromEnglish(text: String, done: (String) -> Unit) = translate(text, ENGLISH, language, done)
+    /** Gives [done] [text] in [answerLanguage], or [text] itself when it can't be translated. */
+    fun fromEnglish(text: String, done: (String) -> Unit) = translate(text, ENGLISH, answerLanguage, done)
 
     /** Gives [done] each of [texts] in English, in order. */
     fun toEnglish(texts: List<String>, done: (List<String>) -> Unit) {
@@ -59,7 +68,7 @@ object ModelTranslation {
     }
 
     private fun translate(text: String, from: String, to: String, done: (String) -> Unit) {
-      if (text.isBlank()) return done(text)
+      if (text.isBlank() || from == to) return done(text)
       val start = SystemClock.elapsedRealtime()
       translation.translate(text, from, to) { result ->
         LogUtils.d(
@@ -94,21 +103,25 @@ object ModelTranslation {
 
   /**
    * Gives [done] a [Bridge] when the on-device model answers requests and needs one for the device
-   * language, or null. Main thread only; [done] runs on the main thread, at once when no
-   * translation is needed.
+   * language or the language of its answers, or null. Main thread only; [done] runs on the main
+   * thread, at once when no translation is needed.
    */
   @JvmStatic
   fun prepare(context: Context, done: (Bridge?) -> Unit) {
     val models = LocalModelManager.get(context)
     val language = deviceLanguage()
+    val answer = AiAnswerLanguage.translationCode(SharedPreferencesUtils.getSharedPreferences(context))
     val model = models.activeModel()
-    if (!models.answersRequests() || !needsTranslation(model, language)) return done(null)
-    val translation = OnDeviceTranslations.get()
-    if (translation == null || language !in translation.languages) {
-      LogUtils.i(TAG, "%s has no %s, and no on-device translation for it", model?.id, language)
+    if (!models.answersRequests() || (!needsTranslation(model, language) && !needsTranslation(model, answer))) {
       return done(null)
     }
-    prepare(translation, language, model?.id, done)
+    val translation = OnDeviceTranslations.get()
+    val missing = listOf(language, answer).firstOrNull { it != ENGLISH && (translation == null || it !in translation.languages) }
+    if (translation == null || missing != null) {
+      LogUtils.i(TAG, "%s has no %s, and no on-device translation for it", model?.id, missing)
+      return done(null)
+    }
+    prepare(translation, language, model?.id, answer, done)
   }
 
   @VisibleForTesting
@@ -116,13 +129,15 @@ object ModelTranslation {
     translation: OnDeviceTranslation,
     language: String,
     modelId: String?,
+    answerLanguage: String = language,
     done: (Bridge?) -> Unit,
   ) {
     translation.downloaded { downloaded ->
-      if (language in downloaded) {
-        done(Bridge(language, translation))
+      val missing = listOf(language, answerLanguage).firstOrNull { it != ENGLISH && it !in downloaded }
+      if (missing == null) {
+        done(Bridge(language, translation, answerLanguage))
       } else {
-        LogUtils.i(TAG, "%s has no %s, and its translation isn't downloaded", modelId, language)
+        LogUtils.i(TAG, "%s has no %s, and its translation isn't downloaded", modelId, missing)
         done(null)
       }
     }

@@ -70,7 +70,8 @@ object QnaPrompt {
 
   /**
    * [question] with the instructions and [history] before it, in the language of [context], or
-   * [question] alone without any history.
+   * [question] alone without any history. When Language of AI answers isn't the device language,
+   * an instruction names the language of the answer.
    */
   @JvmStatic
   fun build(
@@ -79,7 +80,40 @@ object QnaPrompt {
     question: String,
     history: List<ChatHistoryItem>,
   ): String {
-    if (history.isEmpty()) return question
+    val subject = subject(context, action, question, history)
+    return build(context, action, question, history, AiAnswerLanguage.addedInstruction(context, subject))
+  }
+
+  /**
+   * What the request is about, for Language of AI answers: Describe image, without a question, is
+   * about the image; the rest are questions.
+   */
+  private fun subject(
+    context: Context,
+    action: GeminiActor.Action,
+    question: String,
+    history: List<ChatHistoryItem>,
+  ): AiAnswerLanguage.Subject =
+    if (
+      history.isEmpty() &&
+        action == GeminiActor.Action.IMAGE_DESCRIPTION &&
+        question == context.getString(R.string.image_caption_with_gemini_prefix)
+    ) {
+      AiAnswerLanguage.Subject.IMAGE
+    } else {
+      AiAnswerLanguage.Subject.QUESTION
+    }
+
+  private fun build(
+    context: Context,
+    action: GeminiActor.Action,
+    question: String,
+    history: List<ChatHistoryItem>,
+    languageInstruction: String?,
+  ): String {
+    if (history.isEmpty()) {
+      return if (languageInstruction == null) question else "$question\n\n$languageInstruction"
+    }
     val screen =
       action == GeminiActor.Action.SCREEN_QNA || action == GeminiActor.Action.SCREEN_DESCRIPTION
     val lines = buildList {
@@ -88,6 +122,7 @@ object QnaPrompt {
           if (screen) R.string.screen_qna_with_history else R.string.image_qna_with_history
         )
       )
+      languageInstruction?.let { add(it) }
       for (item in history) {
         val prefix =
           if (item.messageType == MessageType.USER) R.string.image_qna_question_prefix
@@ -119,7 +154,8 @@ object QnaPrompt {
       configuration.setLocale(Locale.ENGLISH)
       val items = history.zip(english) { item, message -> item.copy(message = message) }
       done(
-        build(context.createConfigurationContext(configuration), action, english.last(), items)
+        // The answer is in English, which the bridge translates.
+        build(context.createConfigurationContext(configuration), action, english.last(), items, null)
       )
     }
   }

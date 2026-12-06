@@ -48,7 +48,11 @@ class ScreenOverviewRequesterTest {
     }
 
   /** Asks a question in [style], answers it with [answer], and returns the request and result. */
-  private fun ask(style: PromptStyle, answer: String): Pair<JSONObject, OverviewResponse> {
+  private fun ask(
+    style: PromptStyle,
+    answer: String,
+    answerLanguage: (AiAnswerLanguage.Subject) -> String = { AiAnswerLanguage.phrase(AiAnswerLanguage.DEVICE, it) },
+  ): Pair<JSONObject, OverviewResponse> {
     var request: JSONObject? = null
     var result: OverviewResponse? = null
     val requester =
@@ -63,6 +67,7 @@ class ScreenOverviewRequesterTest {
               .build()
           )
         },
+        answerLanguage = answerLanguage,
       )
     requester.requestQuery(
       GeminiCommand.ScreenQuery(
@@ -92,6 +97,14 @@ class ScreenOverviewRequesterTest {
       .let { parts -> (0 until parts.length()).map { parts.getJSONObject(it) } }
       .first { it.has("text") }
       .getString("text")
+
+  @Test
+  fun aQuestionAsksForTheLanguageOfAiAnswersAboutQuestions() {
+    val (request, _) =
+      ask(PromptStyle.CLOUD, "{}") { AiAnswerLanguage.phrase(AiAnswerLanguage.SOURCE, it) }
+
+    assertTrue(prompt(request).contains("Write all text in the language of the question."))
+  }
 
   @Test
   fun plainStyleAsksForSentencesAndKeepsTheAnswerAsWritten() {

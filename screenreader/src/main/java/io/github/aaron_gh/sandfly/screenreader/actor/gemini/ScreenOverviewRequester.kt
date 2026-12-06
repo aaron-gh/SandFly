@@ -32,7 +32,6 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiRestRequestPer
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.ScreenTree
-import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -78,6 +77,10 @@ internal class ScreenOverviewRequester(
    * model with a language list.
    */
   private val translation: ((ModelTranslation.Bridge?) -> Unit) -> Unit = { it(null) },
+  /** The language of answers about a subject, for the prompt: see [AiAnswerLanguage.phrase]. */
+  private val answerLanguage: (AiAnswerLanguage.Subject) -> String = {
+    AiAnswerLanguage.phrase(AiAnswerLanguage.DEVICE, it)
+  },
 ) {
   private val parser = Parser()
   // Counts requests and cancels, so that a translation that ends after its request was replaced
@@ -127,10 +130,10 @@ internal class ScreenOverviewRequester(
           if (tree.texts.isEmpty()) ""
           else "\n$PLAIN_OVERVIEW_TEXTS ${tree.texts.joinToString("; ")}"
         "$PLAIN_OVERVIEW_START\n\n$appLine$PLAIN_OVERVIEW_INSTRUCTIONS\n" +
-          languageInstruction(bridge) +
+          languageInstruction(bridge, AiAnswerLanguage.Subject.SCREEN) +
           textLine
       } else {
-        "$instructions\n${languageInstruction(bridge)}\n\nNodes:\n${nodes(tree, style)}"
+        "$instructions\n${languageInstruction(bridge, AiAnswerLanguage.Subject.SCREEN)}\n\nNodes:\n${nodes(tree, style)}"
       }
     send(
       prompt,
@@ -196,7 +199,7 @@ internal class ScreenOverviewRequester(
         PromptStyle.ON_DEVICE_PLAIN -> PLAIN_QUERY_INSTRUCTIONS
       }
     val prompt =
-      "$instructions\n${languageInstruction(bridge)}\n\n" +
+      "$instructions\n${languageInstruction(bridge, AiAnswerLanguage.Subject.QUESTION)}\n\n" +
         "Nodes:\n${nodeList(command.a11yTree, style)}" +
         "\n\nConversation so far:\n$history\n\nQuestion: $query"
     send(
@@ -350,10 +353,12 @@ internal class ScreenOverviewRequester(
   private fun nodeList(tree: AccessibilityTree, style: PromptStyle): String =
     (tree as? ScreenTree)?.let { nodes(it, style) }.orEmpty()
 
-  /** Asks for English when [bridge] translates the answer, otherwise for the device language. */
-  private fun languageInstruction(bridge: ModelTranslation.Bridge?): String {
-    val language =
-      if (bridge != null) "English" else Locale.getDefault().getDisplayLanguage(Locale.ENGLISH)
+  /**
+   * Asks for English when [bridge] translates the answer, otherwise for the language of answers
+   * about [subject].
+   */
+  private fun languageInstruction(bridge: ModelTranslation.Bridge?, subject: AiAnswerLanguage.Subject): String {
+    val language = if (bridge != null) "English" else answerLanguage(subject)
     return "Write all text in $language. Do not use markdown."
   }
 

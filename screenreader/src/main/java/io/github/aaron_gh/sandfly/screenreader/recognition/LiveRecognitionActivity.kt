@@ -73,6 +73,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiApiKey
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelTranslation
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider
@@ -86,7 +87,6 @@ import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.ByteArrayOutputStream
-import java.util.Locale
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.function.Consumer
@@ -702,7 +702,7 @@ class LiveRecognitionActivity : ComponentActivity() {
 
   /** Describes frames with what Describe image uses: see [AiBackend]. */
   private fun createDescriber(token: Int): FrameDescriber? {
-    val language = Locale.getDefault().toLanguageTag()
+    val language = AiAnswerLanguage.phrase(this, AiAnswerLanguage.Subject.CAMERA)
     val onResult = { text: String -> if (generation == token) announceResult(SOURCE_AI, text) }
     fun stopAi(message: String?) {
       if (generation != token) return
@@ -745,7 +745,7 @@ class LiveRecognitionActivity : ComponentActivity() {
         val requests =
           RequestDescriber(
             prompt = { modes, above, asked ->
-              val answerLanguage = if (bridge != null) ModelTranslation.ENGLISH else language
+              val answerLanguage = if (bridge != null) "English" else language
               if (plain) GeminiLiveProtocol.plainPrompt(modes, above, answerLanguage, asked)
               else GeminiLiveProtocol.imagePrompt(modes, above, answerLanguage, asked)
             },
