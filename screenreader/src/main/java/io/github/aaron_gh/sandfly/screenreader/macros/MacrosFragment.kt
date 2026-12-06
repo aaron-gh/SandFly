@@ -466,6 +466,9 @@ class MacroFragment : MacroEditorFragment() {
         }
       }
     }
+    screen.switch(getString(R.string.macro_silent_stop), macro.silentStop) { checked ->
+      macro()?.let { Macros.update(prefs, it.copy(silentStop = checked)) }
+    }
     val list = screen.category(R.string.macro_steps)
     if (macro.steps.isEmpty()) list.addPreference(infoRow(context, "macro_no_steps", getString(R.string.macro_no_steps)))
     val flow = Macros.analyze(macro.steps)
