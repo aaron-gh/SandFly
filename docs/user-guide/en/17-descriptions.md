@@ -140,6 +140,7 @@ The screen has these items:
 
 - **AI service**: the service in use. It lists only the services that are set up, and **None**.
 - A settings item for each service: **SandFly Pro settings**, **Gemini settings**, **Claude settings**, **OpenAI (ChatGPT) settings**, **Mistral settings**, **Groq settings**, **OpenRouter settings**, **Ollama Cloud settings**, **Qwen settings**, **Zhipu GLM settings**, **Baichuan settings**, **DeepSeek settings**, **Kimi settings**, **Hunyuan settings**, **SiliconFlow settings** and **Other service settings**. The item of the service in use says **In use**; the item of a service that isn't set up says **Not set up**. **SandFly Pro settings** is in builds with SandFly Pro and opens the SandFly Pro screen. See [](#pro).
+- **Language of AI answers**: the language of descriptions, answers to questions, Live recognition results, replies to voice commands and messages of the SandFly Pro agent. **Device language** (the default); **Language of the question or text**, the language of the question, or for a description without a question, of the text on the screen or in the image, and the device language when there is no text; or a language from the list. An on-device model that doesn't support the language answers in English, translated on the phone. Translation uses its own target language; see [](#translation).
 - **On-device AI**: see [](#descriptions-on-device).
 - **Keep recognition models loaded** and **Model download server**: see [](#descriptions-model-settings).
 

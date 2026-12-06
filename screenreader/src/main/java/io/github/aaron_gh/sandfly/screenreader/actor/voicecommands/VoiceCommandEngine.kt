@@ -20,15 +20,16 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.view.accessibility.AccessibilityNodeInfo
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
-import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.util.Locale
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
@@ -132,7 +133,7 @@ class VoiceCommandEngine(
             said,
             targets.categories,
             VoiceCommandAi.screenItems(service),
-            locale.getDisplayLanguage(Locale.ENGLISH),
+            AiAnswerLanguage.phrase(service, AiAnswerLanguage.Subject.COMMAND, locale),
           )
         } catch (e: Throwable) {
           LogUtils.w(TAG, "Cannot make the prompt: %s", e)
