@@ -42,6 +42,7 @@ public class NodeMenuRuleCreator {
     RULE_TEXT_ENTITIES(R.id.text_entities_menu),
     RULE_VIEWPAGER(R.id.viewpager_menu),
     RULE_LIST_READING(R.id.list_reading_menu),
+    RULE_SCREEN_GRID_POINT(R.id.screen_grid_name_point_menu),
     RULE_GRANULARITY(R.id.granularity_menu),
     RULE_IMAGE_CAPTION(R.id.image_caption_menu),
     RULE_TEXT_FORMATTING(R.id.text_formatting),
@@ -66,6 +67,7 @@ public class NodeMenuRuleCreator {
   private final NodeMenuRule ruleTextEntities;
   private final NodeMenuRule ruleViewPager;
   private final NodeMenuRule ruleListReading;
+  private final NodeMenuRule ruleScreenGridPoint;
   private final NodeMenuRule ruleGranularity;
   private final NodeMenuRule ruleImageCaption;
   private final NodeMenuRule ruleTextFormatting;
@@ -81,6 +83,7 @@ public class NodeMenuRuleCreator {
     ruleTextEntities = new RuleTextEntities(pipeline);
     ruleViewPager = new RuleViewPager(pipeline, analytics);
     ruleListReading = new RuleListReading(pipeline);
+    ruleScreenGridPoint = new RuleScreenGridPoint();
     ruleGranularity = new RuleGranularity(pipeline, actorState, analytics);
     ruleImageCaption = new RuleImageCaption(pipeline, actorState, analytics);
     ruleTextFormatting = new RuleTextFormatting(pipeline, analytics);
@@ -132,6 +135,7 @@ public class NodeMenuRuleCreator {
       case RULE_TEXT_ENTITIES -> ruleTextEntities;
       case RULE_VIEWPAGER -> ruleViewPager;
       case RULE_LIST_READING -> ruleListReading;
+      case RULE_SCREEN_GRID_POINT -> ruleScreenGridPoint;
       case RULE_GRANULARITY -> ruleGranularity;
       case RULE_IMAGE_CAPTION -> ruleImageCaption;
       case RULE_TEXT_FORMATTING -> ruleTextFormatting;
