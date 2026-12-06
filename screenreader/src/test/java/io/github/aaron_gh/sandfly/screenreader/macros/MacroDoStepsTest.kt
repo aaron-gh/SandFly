@@ -41,12 +41,22 @@ class MacroDoStepsTest {
         Macros.Do(Macros.DoKind.VIBRATE, number = 300),
         Macros.Do(Macros.DoKind.SET_VOLUME, name = "media", number = 40),
         Macros.Do(Macros.DoKind.FETCH, "https://example.com/{page}", "body"),
+        Macros.Do(Macros.DoKind.ASK_AI, "Summarize: {item}", "summary"),
         Macros.If(Macros.Condition(listOf(Macros.Clause(Macros.ValueIs("body", "^ok", regex = true)), Macros.Clause(Macros.ValueIs("mode", ""), not = true)))),
         Macros.EndIf,
       )
     val macro = Macros.Macro("m", "M", steps)
 
     assertEquals(macro, Macros.macroFromJson(Macros.macroToJson(macro)))
+  }
+
+  @Test
+  fun askAi_keepsItsAnswerAsAValue() {
+    val ask = Macros.Do(Macros.DoKind.ASK_AI, "Translate {item} into French", "french")
+    assertTrue(ask.kind.setsValue)
+    assertEquals(listOf("french"), Macros.valueNames(prefs, Macros.Macro("script:b:commands:c1", "M", listOf(ask))))
+    val json = """[{"id":"m","name":"M","steps":[{"type":"do","do":"ask_ai","text":"Hi"}]}]"""
+    assertEquals(emptyList<Macros.Step>(), Macros.macroFromJson(json)!!.steps)
   }
 
   @Test
@@ -93,5 +103,6 @@ class MacroDoStepsTest {
   fun describe_saysWhatDoStepsDo() {
     assertEquals("Vibrate 300 ms", Macros.describe(context, Macros.Do(Macros.DoKind.VIBRATE, number = 300)))
     assertEquals("Set value: {item}, into last", Macros.describe(context, Macros.Do(Macros.DoKind.SET_VALUE, "{item}", "last")))
+    assertEquals("Ask AI: Summarize {item}, into summary", Macros.describe(context, Macros.Do(Macros.DoKind.ASK_AI, "Summarize {item}", "summary")))
   }
 }

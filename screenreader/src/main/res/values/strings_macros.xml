@@ -307,6 +307,8 @@
     <string name="macro_do_fetch">Fetch link</string>
     <!-- Macro step that translates a text into the device's language and keeps it as a value. [CHAR LIMIT=40] -->
     <string name="macro_do_translate">Translate text</string>
+    <!-- Macro step that sends a text to the AI service in use and keeps the answer as a value. [CHAR LIMIT=40] -->
+    <string name="macro_do_ask_ai">Ask AI</string>
     <!-- A More steps step in a macro's list of steps. %1$s is the kind of step, %2$s its text. [CHAR LIMIT=NONE] -->
     <string name="macro_do_value">%1$s: %2$s</string>
     <!-- A step that keeps a value. %1$s is the kind of step, %2$s its text, %3$s the value's name. [CHAR LIMIT=NONE] -->

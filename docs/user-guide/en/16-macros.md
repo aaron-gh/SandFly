@@ -104,6 +104,7 @@ To see what an item has in each field and which item types it is, use **Inspect 
 - **Set value**: keeps a text as a value with a name.
 - **Fetch link**: keeps the text at an https address as a value.
 - **Translate text**: translates a text into the language of the device and keeps it as a value. See [](#translation).
+- **Ask AI**: sends a text, such as `Summarize this: {clipboard}`, to the AI service in use and keeps the answer as a value. Text only, no screenshot. With SandFly Pro, the request counts toward the monthly allowance. When there is no AI service or the request fails, the macro stops. See [](#descriptions-ai-services).
 
 Value names use letters, digits, dots, dashes and underscores. Values are kept between runs, for all your macros together.
 

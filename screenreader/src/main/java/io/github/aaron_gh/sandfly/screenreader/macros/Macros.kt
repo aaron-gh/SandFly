@@ -195,6 +195,8 @@ object Macros {
     SET_VALUE("set_value", R.string.macro_do_set_value),
     FETCH("fetch", R.string.macro_do_fetch),
     TRANSLATE("translate", R.string.macro_do_translate),
+    /** [Do.text] is the prompt, sent as text to the AI service in use; the answer is kept as [Do.name]. */
+    ASK_AI("ask_ai", R.string.macro_do_ask_ai),
     /** [Do.name] is a control of [DeviceActions.CONTROLS], [Do.text] its new value. */
     DEVICE_CONTROL("device_control", R.string.macro_do_device_control),
     /** [Do.text] is a key of [DeviceActions.MEDIA_KEYS]. */
@@ -212,7 +214,7 @@ object Macros {
 
     /** Whether the step keeps its result as the value [Do.name]. */
     val setsValue: Boolean
-      get() = this == SET_VALUE || this == FETCH || this == TRANSLATE
+      get() = this == SET_VALUE || this == FETCH || this == TRANSLATE || this == ASK_AI
 
     companion object {
       fun of(key: String?): DoKind? = entries.firstOrNull { it.key == key }
@@ -916,7 +918,7 @@ object Macros {
         else context.getString(R.string.macro_do_set_alarm_value, time, step.text)
       }
       DoKind.SEND_MESSAGE -> context.getString(R.string.macro_do_send_message_value, step.name, step.text)
-      DoKind.SET_VALUE, DoKind.FETCH, DoKind.TRANSLATE ->
+      DoKind.SET_VALUE, DoKind.FETCH, DoKind.TRANSLATE, DoKind.ASK_AI ->
         context.getString(R.string.macro_do_into_value, context.getString(step.kind.title), step.text, step.name)
       else -> context.getString(R.string.macro_do_value, context.getString(step.kind.title), step.text)
     }

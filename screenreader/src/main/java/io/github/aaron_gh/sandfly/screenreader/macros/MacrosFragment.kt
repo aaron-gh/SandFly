@@ -1151,7 +1151,7 @@ class MacroFragment : MacroEditorFragment() {
       Macros.DoKind.PRESS_KEYS -> text(R.string.macro_do_keys_hint) { then(Macros.Do(kind, it)) }
       Macros.DoKind.COPY_TEXT, Macros.DoKind.SHARE_TEXT, Macros.DoKind.SHOW_MESSAGE ->
         text(R.string.macro_text) { then(Macros.Do(kind, it)) }
-      Macros.DoKind.SET_VALUE, Macros.DoKind.FETCH, Macros.DoKind.TRANSLATE ->
+      Macros.DoKind.SET_VALUE, Macros.DoKind.FETCH, Macros.DoKind.TRANSLATE, Macros.DoKind.ASK_AI ->
         askText(
           title,
           text = old?.text.orEmpty(),
