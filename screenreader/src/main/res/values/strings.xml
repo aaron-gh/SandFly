@@ -5680,12 +5680,16 @@
   <string name="title_pref_scroll_ahead">Scroll ahead to the next item</string>
   <!-- Switch on the Navigation screen: when on, a swipe that has to scroll a list focuses and speaks the next item as soon as it comes on screen, while the list still scrolls. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_speak_while_scrolling">Speak the next item while scrolling</string>
-  <!-- Switch on the Navigation screen: when on, swiping and touch exploration focus each text and state inside an item, such as a list row or a button, as a separate item instead of the whole item at once. Activating one of them activates the item. [CHAR_LIMIT=NONE] -->
+  <!-- List on the Navigation screen: which text and states inside an item, such as a list row or a button, swiping and touch exploration focus as separate items instead of the whole item at once: Off, only text not in the item's label, or Always. Activating one of them activates the item. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_focus_text_inside_items">Focus text inside items separately</string>
-  <!-- Spoken when the Focus text inside items separately command turns the setting on. [CHAR_LIMIT=NONE] -->
+  <!-- Choice of Focus text inside items separately: text inside an item gets its own focus only when the item's label doesn't already say it. [CHAR_LIMIT=NONE] -->
+  <string name="focus_text_inside_items_not_in_label">Only text not in the item\'s label</string>
+  <!-- Spoken when the Focus text inside items separately command sets the setting to Always. [CHAR_LIMIT=NONE] -->
   <string name="focus_text_inside_items_now_on">Focus text inside items separately on</string>
   <!-- Spoken when the Focus text inside items separately command turns the setting off. [CHAR_LIMIT=NONE] -->
   <string name="focus_text_inside_items_now_off">Focus text inside items separately off</string>
+  <!-- Spoken when the Focus text inside items separately command sets the setting to focus only text that isn't in the item's label. [CHAR_LIMIT=NONE] -->
+  <string name="focus_text_inside_items_now_not_in_label">Focus text inside items separately: only text not in the item\'s label</string>
   <!--
   Source: Title for the sound and vibration.
   Description: The user can set sound and vibration. [CHAR_LIMIT=NONE]

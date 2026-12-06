@@ -55,6 +55,7 @@ import android.view.accessibility.AccessibilityNodeInfo.CollectionItemInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
 import android.widget.GridView;
 import android.widget.ListView;
+import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
@@ -76,6 +77,8 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.errorprone.annotations.FormatMethod;
 import com.google.errorprone.annotations.FormatString;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.util.ArrayDeque;
@@ -1124,14 +1127,19 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
 
-    if (focusTextInsideItems) {
+    @FocusTextInsideItems int textInsideItems = focusTextInsideItems;
+    if (textInsideItems != FOCUS_TEXT_INSIDE_ITEMS_OFF) {
       if (!accessibilityFocusable) {
-        if ((hasText(node) || hasStateDescription(node)) && !hasScriptGroupAncestor(node)) {
+        if ((hasText(node) || hasStateDescription(node))
+            && !hasScriptGroupAncestor(node)
+            && (textInsideItems == FOCUS_TEXT_INSIDE_ITEMS_ALWAYS
+                || !isReadWithItem(node, speakingNodesCache))) {
           logShouldFocusNode(
               checkChildren, NONE, "Focus, has text and text inside items is separate: ", node);
           return true;
         }
-      } else if (node.getChildCount() > 0
+      } else if (textInsideItems == FOCUS_TEXT_INSIDE_ITEMS_ALWAYS
+          && node.getChildCount() > 0
           && !hasOwnContentOrActions(node)
           && hasSeparateTextInside(node, new HashSet<>(), 0)) {
         logShouldFocusNode(
@@ -1207,22 +1215,141 @@ public class AccessibilityNodeInfoUtils {
     return false;
   }
 
-  private static volatile boolean focusTextInsideItems;
+  /** The choices of Focus text inside items separately. */
+  @Retention(RetentionPolicy.SOURCE)
+  @IntDef({
+    FOCUS_TEXT_INSIDE_ITEMS_OFF,
+    FOCUS_TEXT_INSIDE_ITEMS_NOT_IN_LABEL,
+    FOCUS_TEXT_INSIDE_ITEMS_ALWAYS
+  })
+  public @interface FocusTextInsideItems {}
+
+  /** Text inside an item is read with the item. */
+  public static final int FOCUS_TEXT_INSIDE_ITEMS_OFF = 0;
 
   /**
-   * Sets whether text and states inside a focusable item get focus of their own, so that each can
-   * be reached by swiping and touch exploration. The item itself then keeps focus only when it has
-   * text, a state or actions of its own; activating its text activates it.
+   * Text inside an item gets focus of its own when the item's label doesn't say it, as when the item
+   * has a description of its own that its text isn't part of. The item keeps its focus.
    */
-  public static void setFocusTextInsideItems(boolean enabled) {
-    if (focusTextInsideItems != enabled) {
-      focusTextInsideItems = enabled;
+  public static final int FOCUS_TEXT_INSIDE_ITEMS_NOT_IN_LABEL = 1;
+
+  /**
+   * All text and states inside an item get focus of their own. The item itself keeps focus only
+   * when it has text, a state or actions of its own.
+   */
+  public static final int FOCUS_TEXT_INSIDE_ITEMS_ALWAYS = 2;
+
+  private static volatile @FocusTextInsideItems int focusTextInsideItems =
+      FOCUS_TEXT_INSIDE_ITEMS_OFF;
+
+  /**
+   * Sets which text and states inside a focusable item get focus of their own, so that each can be
+   * reached by swiping and touch exploration. Activating such text activates its item.
+   */
+  public static void setFocusTextInsideItems(@FocusTextInsideItems int choice) {
+    if (focusTextInsideItems != choice) {
+      focusTextInsideItems = choice;
       NodeFocusCache.invalidateAll();
     }
   }
 
+  /** Sets all text inside items to be focused separately, or none. */
+  public static void setFocusTextInsideItems(boolean enabled) {
+    setFocusTextInsideItems(
+        enabled ? FOCUS_TEXT_INSIDE_ITEMS_ALWAYS : FOCUS_TEXT_INSIDE_ITEMS_OFF);
+  }
+
+  /** Whether any text inside items can have focus of its own. */
   public static boolean focusesTextInsideItems() {
-    return focusTextInsideItems;
+    return focusTextInsideItems != FOCUS_TEXT_INSIDE_ITEMS_OFF;
+  }
+
+  /** Whether all text inside items has focus of its own, in place of items without their own. */
+  public static boolean focusesAllTextInsideItems() {
+    return focusTextInsideItems == FOCUS_TEXT_INSIDE_ITEMS_ALWAYS;
+  }
+
+  /** Bounds the ancestors looked at for the item that text is inside. */
+  private static final int MAX_ITEM_DEPTH = 64;
+
+  /**
+   * Whether {@code node}, text or a state inside an item, is read as part of the item's label: no
+   * node between them, nor the item, has a description that replaces the text inside it, or the
+   * outermost such description, which is what the item says, contains the text. Case, punctuation
+   * and spacing are ignored. Text not inside an item isn't read with one.
+   */
+  private static boolean isReadWithItem(
+      AccessibilityNodeInfoCompat node,
+      @Nullable Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache) {
+    @Nullable CharSequence description = null;
+    Set<AccessibilityNodeInfoCompat> seen = new HashSet<>();
+    seen.add(node);
+    AccessibilityNodeInfoCompat ancestor = node.getParent();
+    for (int depth = 0; ancestor != null && depth < MAX_ITEM_DEPTH; depth++) {
+      if (!seen.add(ancestor)) {
+        return false;
+      }
+      if (!TextUtils.isEmpty(ancestor.getContentDescription())) {
+        description = ancestor.getContentDescription();
+      }
+      if (shouldFocusNode(ancestor, speakingNodesCache, /* checkChildren= */ false)) {
+        return description == null || labelContains(description, saidText(node));
+      }
+      ancestor = ancestor.getParent();
+    }
+    return false;
+  }
+
+  /** What {@code node} says of its own: its description, text, hint or state, or null. */
+  private static @Nullable CharSequence saidText(AccessibilityNodeInfoCompat node) {
+    if (!TextUtils.isEmpty(node.getContentDescription())) {
+      return node.getContentDescription();
+    }
+    @Nullable CharSequence text = getText(node);
+    if (!TextUtils.isEmpty(text)) {
+      return text;
+    }
+    if (!TextUtils.isEmpty(node.getHintText())) {
+      return node.getHintText();
+    }
+    return node.getStateDescription();
+  }
+
+  /**
+   * Whether {@code label} contains {@code text} as whole words, ignoring case, punctuation and
+   * spacing. Text of only punctuation counts as contained; no text, as for a check box without a
+   * state description, doesn't.
+   */
+  @VisibleForTesting
+  static boolean labelContains(CharSequence label, @Nullable CharSequence text) {
+    if (TextUtils.isEmpty(text)) {
+      return false;
+    }
+    String words = normalizeWords(text);
+    return words.isEmpty() || (" " + normalizeWords(label) + " ").contains(" " + words + " ");
+  }
+
+  /** {@code text} in lower case, with each run of characters other than letters and digits a space. */
+  private static String normalizeWords(CharSequence text) {
+    StringBuilder out = new StringBuilder(text.length());
+    String lower = text.toString().toLowerCase(Locale.ROOT);
+    boolean space = true;
+    for (int i = 0; i < lower.length(); ) {
+      int c = lower.codePointAt(i);
+      i += Character.charCount(c);
+      if (Character.isLetterOrDigit(c)) {
+        out.appendCodePoint(c);
+        space = false;
+      } else if (!space) {
+        out.append(' ');
+        space = true;
+      }
+    }
+    int end = out.length();
+    if (end > 0 && out.charAt(end - 1) == ' ') {
+      out.setLength(end - 1);
+    }
+    return out.toString();
   }
 
   /** Bounds the descent through text-less wrappers while looking for text inside an item. */

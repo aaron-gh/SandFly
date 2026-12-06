@@ -209,6 +209,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusFeedbackMapper;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForLogicalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.ScrollAhead;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForScreenStateChange;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.LiftCancelStrip;
@@ -4751,6 +4752,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     EmojiSpeech.migrateSuffix(prefs);
     // The Count repeated symbols switch became a list of how many repeats are counted.
     RepeatedSymbols.migrate(prefs);
+    // The Focus text inside items separately switch became a list with Only text not in the item's
+    // label.
+    TextInsideItemsSetting.migrate(prefs);
     // The battery switch for when the screen turns on became a list with Only while charging.
     ScreenAnnouncementSettings.migrateBattery(prefs);
     // Speak dictated text became on by default.
@@ -5396,9 +5400,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_speak_while_scrolling_key, R.bool.pref_speak_while_scrolling_default));
     AccessibilityNodeInfoUtils.setFocusTextInsideItems(
-        getBooleanPref(
-            R.string.pref_focus_text_inside_items_key,
-            R.bool.pref_focus_text_inside_items_default));
+        TextInsideItemsSetting.toNodeChoice(TextInsideItemsSetting.read(prefs)));
 
     // If performance statistics changing enabled setting... clear collected stats.
     boolean performanceEnabled =

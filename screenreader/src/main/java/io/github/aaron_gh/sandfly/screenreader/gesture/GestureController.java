@@ -140,6 +140,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.EditCommandField;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusFeedbackMapper;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
 import io.github.aaron_gh.sandfly.screenreader.blackberry.BlackBerryMode;
 import io.github.aaron_gh.sandfly.screenreader.blackberry.BlackBerryModeDialog;
@@ -1335,21 +1336,20 @@ public class GestureController {
               shown ? R.string.focus_indicator_now_on : R.string.focus_indicator_now_off));
     } else if (action.equals(
         service.getString(R.string.shortcut_value_toggle_focus_text_inside_items))) {
+      // Goes through the choices: Off, Only text not in the item's label, Always.
       SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
-      boolean on =
-          !SharedPreferencesUtils.getBooleanPref(
-              prefs,
-              service.getResources(),
-              R.string.pref_focus_text_inside_items_key,
-              R.bool.pref_focus_text_inside_items_default);
+      String choice = TextInsideItemsSetting.next(TextInsideItemsSetting.read(prefs));
       // The service applies the setting when it changes.
-      SharedPreferencesUtils.putBooleanPref(
-          prefs, service.getResources(), R.string.pref_focus_text_inside_items_key, on);
-      speak(
-          service.getString(
-              on
-                  ? R.string.focus_text_inside_items_now_on
-                  : R.string.focus_text_inside_items_now_off));
+      prefs.edit().putString(TextInsideItemsSetting.KEY, choice).apply();
+      int spoken;
+      if (choice.equals(TextInsideItemsSetting.ALWAYS)) {
+        spoken = R.string.focus_text_inside_items_now_on;
+      } else if (choice.equals(TextInsideItemsSetting.NOT_IN_LABEL)) {
+        spoken = R.string.focus_text_inside_items_now_not_in_label;
+      } else {
+        spoken = R.string.focus_text_inside_items_now_off;
+      }
+      speak(service.getString(spoken));
     } else if (action.equals(service.getString(R.string.shortcut_value_pause_sandfly))) {
       if (service.getPauseController() != null) {
         service.getPauseController().requestPause();

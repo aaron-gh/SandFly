@@ -34,9 +34,13 @@
       android:defaultValue="@bool/pref_speak_while_scrolling_default"
       android:key="@string/pref_speak_while_scrolling_key"
       android:title="@string/title_pref_speak_while_scrolling" />
-  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-      android:defaultValue="@bool/pref_focus_text_inside_items_default"
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_focus_text_inside_items_choice_default"
+      android:dialogTitle="@string/title_pref_focus_text_inside_items"
+      android:entries="@array/pref_focus_text_inside_items_entries"
+      android:entryValues="@array/pref_focus_text_inside_items_values"
       android:key="@string/pref_focus_text_inside_items_key"
+      android:summary="%s"
       android:title="@string/title_pref_focus_text_inside_items" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="@bool/pref_auto_enter_table_navigation_default"

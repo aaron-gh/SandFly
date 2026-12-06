@@ -8369,7 +8369,7 @@ public class FocusProcessorForLogicalNavigation {
         || action.inputMode != INPUT_MODE_TOUCH
         || !isMoveToNextOrPreviousItem(action)
         || action.autoScrollAttempt != 0
-        || AccessibilityNodeInfoUtils.focusesTextInsideItems()
+        || AccessibilityNodeInfoUtils.focusesAllTextInsideItems()
         || !TextUtils.equals(pivot.getClassName(), "android.view.ViewGroup")
         || pivot.getChildCount() != 0
         || !hasText(pivot.getContentDescription())
@@ -8552,7 +8552,7 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static @Nullable AccessibilityNodeInfoCompat singleTextRowFocus(
       AccessibilityNodeInfoCompat item) {
-    if (AccessibilityNodeInfoUtils.focusesTextInsideItems()
+    if (AccessibilityNodeInfoUtils.focusesAllTextInsideItems()
         || item.getChildCount() != 1 || !isTextRowGroup(item)
         || hasText(item.getContentDescription())
         || AccessibilityNodeInfoUtils.takesFocusWhenVisible(item)) {

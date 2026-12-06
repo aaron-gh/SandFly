@@ -22,6 +22,7 @@ import android.os.Bundle;
 import androidx.preference.TwoStatePreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
@@ -48,6 +49,8 @@ public class NavigationPrefFragment extends SandFlyBaseFragment {
 
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
+    // Before the list shows its value, as when SandFly hasn't run since the switch it replaced.
+    TextInsideItemsSetting.migrate(SharedPreferencesUtils.getSharedPreferences(getContext()));
     super.onCreatePreferences(savedInstanceState, rootKey);
     if (!FeatureFlagReader.enableSmartBrowseMode(getContext())) {
       PreferenceSettingsUtils.hidePreference(

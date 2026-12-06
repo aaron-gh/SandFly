@@ -166,4 +166,69 @@ class TextInsideItemsFocusTest {
     assertTrue(accepts(visible))
     assertFalse(accepts(item))
   }
+
+  private fun notInLabel() =
+    AccessibilityNodeInfoUtils.setFocusTextInsideItems(
+      AccessibilityNodeInfoUtils.FOCUS_TEXT_INSIDE_ITEMS_NOT_IN_LABEL
+    )
+
+  @Test fun notInLabelTextMissingFromTheItemsDescriptionIsAnItem() {
+    notInLabel()
+    val title = node("Kitchen")
+    val status = node("Mopping, 12 minutes left")
+    val item = row(title, group(status)).apply { contentDescription = "Kitchen" }
+    assertTrue(accepts(item))
+    assertFalse(accepts(title))
+    assertTrue(accepts(status))
+    assertEquals(AccessibilityNodeInfoCompat.wrap(status), hoverTarget(status))
+    assertEquals(AccessibilityNodeInfoCompat.wrap(item), hoverTarget(title))
+  }
+
+  @Test fun notInLabelTextInTheDescriptionIgnoresCasePunctuationAndSpaces() {
+    notInLabel()
+    val name = node("living-room  CARPET")
+    val item = row(name).apply { contentDescription = "Clean the Living room carpet." }
+    assertTrue(accepts(item))
+    assertFalse(accepts(name))
+  }
+
+  @Test fun notInLabelTextReadWithAnItemWithoutDescriptionIsNotAnItem() {
+    notInLabel()
+    val title = node("Battery")
+    val summary = node("Last charged 2 hours ago")
+    val item = row(title, group(summary))
+    assertTrue(accepts(item))
+    assertFalse(accepts(title))
+    assertFalse(accepts(summary))
+  }
+
+  @Test fun notInLabelTextUnderADescribedWrapperIsComparedWithIt() {
+    notInLabel()
+    val hidden = node("Error 42")
+    val wrapper = group(hidden).apply { contentDescription = "Status" }
+    val item = row(node("Robot"), wrapper)
+    assertTrue(accepts(item))
+    assertTrue(accepts(hidden))
+  }
+
+  @Test fun notInLabelAStateWithoutTextIsAnItem() {
+    notInLabel()
+    val toggle = node().apply {
+      className = "android.widget.Switch"
+      isCheckable = true
+      isChecked = true
+    }
+    val item = row(node("Wi-Fi"), toggle).apply { contentDescription = "Wi-Fi" }
+    assertTrue(accepts(item))
+    assertTrue(accepts(toggle))
+  }
+
+  @Test fun labelContainsWholeWordsOnly() {
+    assertTrue(AccessibilityNodeInfoUtils.labelContains("Suction: max", "MAX"))
+    assertTrue(AccessibilityNodeInfoUtils.labelContains("Room 1, Room 2", "room 2"))
+    assertTrue(AccessibilityNodeInfoUtils.labelContains("Kitchen", " - "))
+    assertFalse(AccessibilityNodeInfoUtils.labelContains("Room 12", "Room 1"))
+    assertFalse(AccessibilityNodeInfoUtils.labelContains("Kitchen", "Kitchen, 20 m²"))
+    assertFalse(AccessibilityNodeInfoUtils.labelContains("Kitchen", null))
+  }
 }

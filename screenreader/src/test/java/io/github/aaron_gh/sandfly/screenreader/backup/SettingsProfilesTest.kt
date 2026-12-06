@@ -96,6 +96,14 @@ class SettingsProfilesTest {
   }
 
   @Test
+  fun aProfileFocusTextInsideItemsSwitchSetsTheList() {
+    assertEquals(
+      mapOf("default/pref_focus_text_inside_items_choice" to "always"),
+      SettingsProfiles.withCurrentKeys(mapOf("default/pref_focus_text_inside_items" to true)),
+    )
+  }
+
+  @Test
   fun profilesLeaveOutTheAnswersAboutOtherAppsSpeaking() {
     for (key in
       listOf(

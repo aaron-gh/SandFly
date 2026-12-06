@@ -10,7 +10,7 @@ SandFly focus is the item that SandFly reads and acts on. A rectangle on the scr
 
 SandFly focus is separate from input focus, the item that receives typing from a keyboard. Text fields, and some web content, can have input focus while SandFly focus is elsewhere.
 
-An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is on. See [](#reading-navigation-settings).
+An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is set to a choice other than **Off**. See [](#reading-navigation-settings).
 
 ### Explore by touch {#reading-explore}
 
@@ -340,7 +340,10 @@ The **Navigation** screen in SandFly settings has these settings:
 - **Speak items before they scroll into view**: Items partly off screen are read before the list scrolls. Off by default. See [](#reading-scroll-swipes).
 - **Scroll ahead to the next item**: Lists scroll ahead while the last item on the screen is read. On by default.
 - **Speak the next item while scrolling**: The next item is read as soon as it comes on the screen. On by default.
-- **Focus text inside items separately**: Each piece of text and each state inside an item gets focus of its own, so that you can reach it by swiping and by touch. The item itself keeps focus only when it has text, a state or actions of its own; activating a piece of text inside it activates the item. Off by default. The command **Focus text inside items separately**, in the **Navigation** category, turns it on or off and reads "Focus text inside items separately on" or "Focus text inside items separately off".
+- **Focus text inside items separately**: which text and states inside an item get focus of their own, so that you can reach them by swiping and by touch. Activating a piece of text inside an item activates the item. The command **Focus text inside items separately**, in the **Navigation** category, goes through the choices and reads the one chosen.
+  - **Off**, the default: the item is read as one.
+  - **Only text not in the item's label**: a piece of text or a state gets focus of its own only when the item doesn't already say it, as when the app gives the item a label that leaves out text shown in it. Case, punctuation and spacing are ignored when comparing. The item keeps its focus.
+  - **Always**: each piece of text and each state gets focus of its own. The item itself keeps focus only when it has text, a state or actions of its own.
 - **Switch to table navigation in tables**: **Rows and columns** is selected when focus enters a table. Off by default. See [](#reading-tables).
 - **Smart browse mode** and **Remember browse mode in each app**: See [](#web).
 - **Slider step** and **Skip steps that don't change the value**, under **Sliders**: See [](#reading-sliders).
