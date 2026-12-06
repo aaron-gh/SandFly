@@ -169,4 +169,33 @@ class SliderStepsTest {
     assertEquals(0.1f, SliderSteps.parseTyped(SliderSteps.format(0.1f, RANGE_TYPE_FLOAT), RANGE_TYPE_FLOAT, 0f, 1f))
     assertEquals("", SliderSteps.format(Float.NaN, RANGE_TYPE_FLOAT))
   }
+
+  @Test
+  fun fractionSpokenAsPercentageIsTypedAsPercentage() {
+    // Jetpack Compose's state description of a slider from 0 to 1.
+    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "30 percent."))
+    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.125f, "13%"))
+    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 1f, "100 percent."))
+    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0 percent."))
+    // Arabic-Indic digits.
+    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "\u0663\u0660\u066a"))
+  }
+
+  @Test
+  fun otherSlidersAreTypedAsTheirValue() {
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "0.3"))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0"))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, null))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 100f, 30f, "30 percent."))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_INT, 0f, 1f, 0f, "0 percent."))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_PERCENT, 0f, 100f, 30f, "30 percent."))
+    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "Medium"))
+  }
+
+  @Test
+  fun typedPercentageOfAFractionCanHaveDecimals() {
+    assertEquals(12.5f, SliderSteps.parseTyped("12.5", RANGE_TYPE_FLOAT, 0f, 100f))
+    assertEquals(12.5f, SliderSteps.parseTyped("12,5", RANGE_TYPE_FLOAT, 0f, 100f))
+    assertNull(SliderSteps.parseTyped("101", RANGE_TYPE_FLOAT, 0f, 100f))
+  }
 }

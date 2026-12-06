@@ -126,7 +126,7 @@ You can assign a gesture or keyboard shortcut to move to the next or previous ch
 - **Slider step**: **As the app sets it** (the default; a standard Android slider moves by 5% of its range), **1%**, or **Smallest step of the range**: 1 on a slider of whole numbers, 1% on other sliders. **1%** and **Smallest step of the range** apply to sliders whose value SandFly can set; other sliders use the app's step.
 - **Skip steps that don't change the value**: after a step that leaves the spoken value the same, SandFly takes further steps in the same direction until the value changes, the slider reaches the end of its range, or 200 steps are taken. A touch or a focus change stops it. Off by default.
 
-**Enter value**, in the actions of a slider whose value SandFly can set, opens a field for a value between the lowest and highest values shown.
+**Enter value**, in the actions of a slider whose value SandFly can set, opens a field for a value between the lowest and highest values shown. On a slider from 0 to 1 that is spoken as a percentage, the field takes the percentage, such as 30 or 12.5.
 
 ### Read continuously {#reading-continuous}
 
