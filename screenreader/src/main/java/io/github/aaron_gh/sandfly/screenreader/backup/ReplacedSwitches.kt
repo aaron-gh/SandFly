@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.backup
 
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 
 /** The switches that lists replaced, which settings saved by an earlier version can hold. */
@@ -31,5 +32,7 @@ internal object ReplacedSwitches {
           ScreenAnnouncementSettings::oldBatteryValue,
         ),
       RepeatedSymbols.OLD_SWITCH to Replaced(RepeatedSymbols.KEY, RepeatedSymbols::oldValue),
+      TextInsideItemsSetting.OLD_SWITCH to
+        Replaced(TextInsideItemsSetting.KEY, TextInsideItemsSetting::oldValue),
     )
 }

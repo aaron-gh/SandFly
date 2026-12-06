@@ -72,7 +72,7 @@ object LynxCards {
   /** The texts that name [node], joined, or null when it is not a card with texts. */
   @JvmStatic
   fun label(node: AccessibilityNodeInfoCompat): CharSequence? {
-    if (!isCard(node) || AccessibilityNodeInfoUtils.focusesTextInsideItems()) return null
+    if (!isCard(node) || AccessibilityNodeInfoUtils.focusesAllTextInsideItems()) return null
     val texts = cardsUnder(node.parent)?.texts?.get(node) ?: return null
     val label = SpannableStringBuilder()
     for (text in texts) {
@@ -87,7 +87,7 @@ object LynxCards {
   /** The card that [node] is a text of, which is focused in its place, or null. */
   @JvmStatic
   fun cardOf(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
-    if (!isText(node) || AccessibilityNodeInfoUtils.focusesTextInsideItems()) return null
+    if (!isText(node) || AccessibilityNodeInfoUtils.focusesAllTextInsideItems()) return null
     return cardsUnder(node.parent)?.cards?.get(node)
   }
 

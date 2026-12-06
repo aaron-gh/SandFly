@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.NotUnderstoodPhrases
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
@@ -716,6 +717,7 @@ object SettingsBackup {
     // And switches without the lists that replaced them, whose values the import removed.
     ScreenAnnouncementSettings.migrateBattery(SharedPreferencesUtils.getSharedPreferences(context))
     RepeatedSymbols.migrate(SharedPreferencesUtils.getSharedPreferences(context))
+    TextInsideItemsSetting.migrate(SharedPreferencesUtils.getSharedPreferences(context))
     return true
   }
 
@@ -805,6 +807,9 @@ object SettingsBackup {
         ScreenAnnouncementSettings.migrateBattery(main, force = true)
       }
       if (RepeatedSymbols.OLD_SWITCH in imported) RepeatedSymbols.migrate(main, force = true)
+      if (TextInsideItemsSetting.OLD_SWITCH in imported) {
+        TextInsideItemsSetting.migrate(main, force = true)
+      }
     }
     return true
   }

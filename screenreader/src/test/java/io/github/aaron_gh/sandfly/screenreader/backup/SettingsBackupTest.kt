@@ -254,6 +254,21 @@ class SettingsBackupTest {
   }
 
   @Test
+  fun importSetsTheFocusTextInsideItemsListFromAnOlderSwitch() {
+    prefs.edit().clear().putString("pref_focus_text_inside_items_choice", "not_in_label").commit()
+    val settings =
+      """{"format": "sandfly-settings", "version": 1, "files": {"device": {"default": {
+        "pref_focus_text_inside_items": {"type": "boolean", "value": true}
+      }}}}"""
+    assertTrue(SettingsBackup.import(context, settings))
+    assertEquals("always", prefs.getString("pref_focus_text_inside_items_choice", null))
+    val backtalk =
+      """{"format":1,"stores":{"main":{"pref_focus_text_inside_items":{"t":"bool","v":false}}}}"""
+    assertTrue(SettingsBackup.import(context, backtalk))
+    assertEquals("off", prefs.getString("pref_focus_text_inside_items_choice", null))
+  }
+
+  @Test
   fun importSetsTheRepeatedSymbolsListFromAnOlderSwitch() {
     prefs.edit().clear().putString("pref_repeated_symbols_count", "3").commit()
     val settings =
