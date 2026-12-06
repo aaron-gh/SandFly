@@ -4764,4 +4764,46 @@
   <string name="pref_selector_speak_user_focus_key" translatable="false">pref_selector_speak_user_focus_key</string>
   <bool name="pref_selector_speak_user_focus_default">false</bool>
   <string name="selector_speak_user_focus" translatable="false">SELECTOR_SPEAK_USER_FOCUS</string>
+  <string name="shortcut_value_screen_grid" translatable="false">SCREEN_GRID</string>
+  <string name="shortcut_value_saved_points" translatable="false">SAVED_POINTS</string>
+  <string name="pref_screen_grid_key" translatable="false">pref_screen_grid_screen</string>
+  <string name="pref_screen_grid_columns_key" translatable="false">pref_screen_grid_columns</string>
+  <string name="pref_screen_grid_columns_default" translatable="false">4</string>
+  <string name="pref_screen_grid_rows_key" translatable="false">pref_screen_grid_rows</string>
+  <string name="pref_screen_grid_rows_default" translatable="false">8</string>
+  <string name="pref_screen_grid_points_key" translatable="false">pref_screen_grid_points</string>
+  <!-- Column counts of the screen grid: the entries are the numbers themselves. -->
+  <string-array name="pref_screen_grid_columns_values" translatable="false">
+    <item>2</item>
+    <item>3</item>
+    <item>4</item>
+    <item>5</item>
+    <item>6</item>
+    <item>7</item>
+    <item>8</item>
+    <item>9</item>
+    <item>10</item>
+  </string-array>
+  <!-- Row counts of the screen grid: the entries are the numbers themselves. -->
+  <string-array name="pref_screen_grid_rows_values" translatable="false">
+    <item>2</item>
+    <item>3</item>
+    <item>4</item>
+    <item>5</item>
+    <item>6</item>
+    <item>7</item>
+    <item>8</item>
+    <item>9</item>
+    <item>10</item>
+    <item>11</item>
+    <item>12</item>
+    <item>13</item>
+    <item>14</item>
+    <item>15</item>
+    <item>16</item>
+    <item>17</item>
+    <item>18</item>
+    <item>19</item>
+    <item>20</item>
+  </string-array>
 </resources>

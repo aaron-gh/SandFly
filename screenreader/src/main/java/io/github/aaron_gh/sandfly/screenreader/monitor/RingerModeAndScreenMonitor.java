@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
@@ -498,6 +499,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private void handleScreenOff(EventId eventId) {
     menuManager.dismissAll();
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
 
     // Iterate over a copy because dialog dismiss handlers might try to unregister dialogs.
     List<DialogInterface> openDialogsCopy = new ArrayList<>(openDialogs);

@@ -110,6 +110,8 @@ class CommandsTest {
         R.string.shortcut_value_say_caller,
         R.string.shortcut_value_toggle_explore_by_touch,
         R.string.shortcut_value_toggle_keep_screen_on,
+        R.string.shortcut_value_screen_grid,
+        R.string.shortcut_value_saved_points,
         R.string.shortcut_value_list_gestures,
         R.string.shortcut_value_list_app_gestures,
         R.string.shortcut_value_zoom_in,

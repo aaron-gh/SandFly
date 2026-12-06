@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.quicksettings.TileCommands
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptCommands
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
@@ -625,6 +626,16 @@ object Commands {
           R.string.shortcut_value_toggle_double_tap_taps_app,
           R.string.shortcut_toggle_double_tap_taps_app,
           available = FeatureSupport.supportPassthrough(),
+        )
+        gesture(
+          R.string.shortcut_value_screen_grid,
+          R.string.screen_grid_title,
+          available = ScreenGrid.isSupported() && !wear,
+        )
+        gesture(
+          R.string.shortcut_value_saved_points,
+          R.string.saved_points_title,
+          available = ScreenGrid.isSupported() && !wear,
         )
         keyboard(Key.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE)
         keyboard(Key.TOGGLE_PASS_KEYS_TO_APP)

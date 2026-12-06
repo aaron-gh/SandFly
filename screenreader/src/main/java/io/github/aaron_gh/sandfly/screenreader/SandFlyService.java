@@ -166,6 +166,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands;
 import io.github.aaron_gh.sandfly.screenreader.calls.CallNotifications;
 import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ClickFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
@@ -1306,6 +1307,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     passwordFocusHandler.removeCallbacks(readPasswordFocus);
     SpeechHistory.stop();
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
     if (SandflyAi.getFeatures() != null) {
       SandflyAi.getFeatures().onServiceDestroyed(this);
     }
@@ -1358,6 +1360,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
 
     ClipboardHistoryOverlay.onConfigurationChanged(newConfig);
+    ScreenGrid.onConfigurationChanged(newConfig);
 
     if (pipeline != null) {
       updateSpeechOverlayOnConfigChange(newConfig);
@@ -1615,6 +1618,7 @@ public class SandFlyService extends AccessibilityServiceCompat
                 || (windowType == AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
+        ScreenGrid.onAppWindowShown(lastWindowPackage);
         if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
           RecentApps.onAppShown(this, lastWindowPackage);
         }
@@ -2144,6 +2148,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     // Back and Escape close the clipboard history, which doesn't take input focus when it is
     // opened for an edit box: the keys would otherwise go to the screen under it.
     if (ClipboardHistoryOverlay.onKeyEvent(keyEvent)) {
+      return true;
+    }
+
+    // Back and Escape close the screen grid, which doesn't take input focus.
+    if (ScreenGrid.onKeyEvent(keyEvent)) {
       return true;
     }
 
@@ -3435,6 +3444,7 @@ public class SandFlyService extends AccessibilityServiceCompat
           if (newState == TelephonyManager.CALL_STATE_RINGING
               || newState == TelephonyManager.CALL_STATE_OFFHOOK) {
             ClipboardHistoryOverlay.onCallStarted();
+            ScreenGrid.close();
           }
         });
     inputMethodMonitor = new InputMethodMonitor(this);
@@ -3976,6 +3986,7 @@ public class SandFlyService extends AccessibilityServiceCompat
                   menuManager.dismissAll();
                 }
                 ClipboardHistoryOverlay.close();
+                ScreenGrid.close();
                 interruptFullScreenReadActor();
                 cancelContinuousCopy();
                 clearQueues();
@@ -4834,6 +4845,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     ClipboardHistoryOverlay.close();
+    ScreenGrid.close();
     cancelContinuousCopy();
     if (liftCancelStrip != null) {
       liftCancelStrip.setShown(false);
@@ -7300,6 +7312,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       AppGestures.onWindowShown(frontApp);
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
+      ScreenGrid.onAppWindowShown(frontApp);
       RecentApps.onAppShown(this, frontApp);
     }
   }

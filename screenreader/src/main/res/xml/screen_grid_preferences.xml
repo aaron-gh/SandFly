@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_screen_grid_columns_default"
+      android:dialogTitle="@string/title_pref_overview_columns"
+      android:entries="@array/pref_screen_grid_columns_values"
+      android:entryValues="@array/pref_screen_grid_columns_values"
+      android:key="@string/pref_screen_grid_columns_key"
+      android:summary="%s"
+      android:title="@string/title_pref_overview_columns"/>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_screen_grid_rows_default"
+      android:dialogTitle="@string/title_pref_screen_grid_rows"
+      android:entries="@array/pref_screen_grid_rows_values"
+      android:entryValues="@array/pref_screen_grid_rows_values"
+      android:key="@string/pref_screen_grid_rows_key"
+      android:summary="%s"
+      android:title="@string/title_pref_screen_grid_rows"/>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGridPointsFragment"
+      android:key="@string/pref_screen_grid_points_key"
+      android:title="@string/saved_points_title"/>
+</PreferenceScreen>

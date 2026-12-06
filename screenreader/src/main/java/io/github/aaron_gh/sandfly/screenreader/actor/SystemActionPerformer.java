@@ -7,6 +7,7 @@ import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction;
 import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListActivity;
 import io.github.aaron_gh.sandfly.screenreader.overview.OverviewActivity;
@@ -98,6 +99,9 @@ public final class SystemActionPerformer {
       }
     }
     if (ClipboardHistoryOverlay.onGlobalAction(id)) {
+      return true;
+    }
+    if (ScreenGrid.onGlobalAction(id)) {
       return true;
     }
     if (id == AccessibilityService.GLOBAL_ACTION_BACK && service instanceof SandFlyService) {
