@@ -19,10 +19,11 @@ package io.github.aaron_gh.sandfly.screenreader.keyboardinput
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
+import io.github.aaron_gh.sandfly.utils.ApiPermissions
 
-/** Reads which apps declare keyboard input in their manifest, and which hold the permission. */
+/** Reads which apps declare keyboard input or the permission in their manifest. */
 object KeyboardInputApps {
-  /** The permission an app holds to use [KeyboardInputService]. */
+  /** The permission an app declares to use [KeyboardInputService]; see [ApiPermissions]. */
   @JvmStatic
   fun permissionName(context: Context): String = "${context.packageName}.permission.KEYBOARD_INPUT"
 
@@ -69,15 +70,9 @@ object KeyboardInputApps {
     }
   }
 
-  /** The packages of the apps that declare keyboard input or hold the permission. */
+  /** The packages of the apps that declare keyboard input or the permission. */
   fun packages(context: Context): Set<String> {
     val pm = context.packageManager
-    val holders =
-      try {
-        pm.getPackagesHoldingPermissions(arrayOf(permissionName(context)), 0).map { it.packageName }
-      } catch (_: Exception) {
-        emptyList()
-      }
-    return readAll(pm).keys + holders
+    return readAll(pm).keys + ApiPermissions.packagesDeclaring(pm, permissionName(context))
   }
 }

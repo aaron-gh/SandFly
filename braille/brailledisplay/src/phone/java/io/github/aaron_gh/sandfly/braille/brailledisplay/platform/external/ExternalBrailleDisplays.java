@@ -197,16 +197,13 @@ public final class ExternalBrailleDisplays {
         new IntentFilter(Intent.ACTION_USER_UNLOCKED),
         ContextCompat.RECEIVER_NOT_EXPORTED);
     approvals.registerOnSharedPreferenceChangeListener(approvalsChanged);
-    // Only an app that holds the permission can send this.
+    // Any app can send this: requiring the permission would drop it from a display app that
+    // declares the permission but wasn't granted it; see ApiPermissions. It only makes SandFly look
+    // again, and asks about each app once.
     IntentFilter changed = new IntentFilter(ACTION_BRAILLE_DISPLAYS_CHANGED);
     changed.addAction(LEGACY_ACTION_BRAILLE_DISPLAYS_CHANGED);
     ContextCompat.registerReceiver(
-        context,
-        displaysChanged,
-        changed,
-        ExternalDisplayApps.permissionBrailleDisplay(context),
-        /* scheduler= */ null,
-        ContextCompat.RECEIVER_EXPORTED);
+        context, displaysChanged, changed, ContextCompat.RECEIVER_EXPORTED);
     refresh();
   }
 
@@ -284,7 +281,7 @@ public final class ExternalBrailleDisplays {
         return true;
       }
     }
-    return ExternalDisplayApps.holdsPermission(context, packageName);
+    return ExternalDisplayApps.declaresPermission(context, packageName);
   }
 
   private boolean hasAllowedDisplays(int flags) {
@@ -310,7 +307,7 @@ public final class ExternalBrailleDisplays {
   }
 
   private boolean isAllowed(String app) {
-    return ExternalDisplayApps.holdsPermission(context, app)
+    return ExternalDisplayApps.declaresPermission(context, app)
         && ExternalDisplayApps.state(context, approvals, app) == State.ALLOWED;
   }
 

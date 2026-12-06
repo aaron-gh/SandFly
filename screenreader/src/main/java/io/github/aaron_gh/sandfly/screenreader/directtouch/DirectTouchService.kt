@@ -23,13 +23,16 @@ import android.os.Binder
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
+import io.github.aaron_gh.sandfly.utils.ApiPermissions
 import io.github.aaron_gh.sandfly.utils.DeprecatedApiNames
 import fyi.quin.backtalk.directtouch.IDirectTouch as LegacyDirectTouch
 import io.github.aaron_gh.sandfly.directtouch.IDirectTouch
 
 /**
  * Takes direct touch requests from apps that bind to it, for the app making each call, which
- * Android names. A request counts only while direct touch is on for the app in SandFly's settings.
+ * Android names. Calls from an app that doesn't declare [DirectTouchController.permissionName] are
+ * ignored; see [ApiPermissions]. A request counts only while direct touch is on for the app in
+ * SandFly's settings.
  */
 class DirectTouchService : Service() {
   private val mainHandler = Handler(Looper.getMainLooper())
@@ -41,7 +44,7 @@ class DirectTouchService : Service() {
       override fun requestAreas(client: IBinder?, areas: Array<Rect?>?, viewIds: Array<String?>?) {
         val rects =
           areas.orEmpty().filterNotNull().filter { !it.isEmpty }.take(MAX_AREAS).map(::Rect)
-        val packages = callingApps()
+        val packages = callingApps() ?: return
         val ids =
           viewIds
             .orEmpty()
@@ -64,7 +67,7 @@ class DirectTouchService : Service() {
       override fun setState(client: IBinder?, state: String?) {
         client ?: return
         val uid = Binder.getCallingUid()
-        val packages = callingApps()
+        val packages = callingApps() ?: return
         val value = state?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_ID_LENGTH }
         mainHandler.post { DirectTouchRequests.setState(uid, packages, client, value) }
       }
@@ -74,9 +77,10 @@ class DirectTouchService : Service() {
   private fun setRequest(
     client: IBinder?,
     target: DirectTouchTarget?,
-    packages: List<String> = callingApps(),
+    packages: List<String>? = callingApps(),
   ) {
     client ?: return
+    packages ?: return
     val uid = Binder.getCallingUid()
     mainHandler.post { DirectTouchRequests.setRequest(uid, packages, client, target) }
   }
@@ -116,15 +120,22 @@ class DirectTouchService : Service() {
   /** Read on the binder thread, as the caller is. */
   private fun warnLegacy() {
     DeprecatedApiNames.warn(
-      callingApps().firstOrNull(),
+      packageManager.getPackagesForUid(Binder.getCallingUid())?.firstOrNull(),
       "fyi.quin.backtalk.directtouch.IDirectTouch",
       "io.github.aaron_gh.sandfly.directtouch.IDirectTouch",
     )
   }
 
-  /** The packages of the app making the current call. */
-  private fun callingApps(): List<String> =
-    packageManager.getPackagesForUid(Binder.getCallingUid())?.toList().orEmpty()
+  /**
+   * The packages of the app making the current call, or null when none declares the permission.
+   */
+  private fun callingApps(): List<String>? =
+    packageManager
+      .getPackagesForUid(Binder.getCallingUid())
+      ?.toList()
+      ?.takeIf {
+        ApiPermissions.anyDeclares(packageManager, it, DirectTouchController.permissionName(this))
+      }
 
   companion object {
     /** The action that binds this service. */

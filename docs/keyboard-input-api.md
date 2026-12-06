@@ -11,7 +11,7 @@ Android gives each key to every accessibility service that filters keys, and the
 
 ## What the user controls
 
-*   Every app that declares keyboard input or holds the permission below can take keys, until the user unchecks it in **Keyboard shortcuts** > **Keyboard input to apps**. Nothing your app declares or asks for has any effect then.
+*   Every app that declares keyboard input or declares the permission below can take keys, until the user unchecks it in **Keyboard shortcuts** > **Keyboard input to apps**. Nothing your app declares or asks for has any effect then.
 *   The keys of **Turn SandFly keyboard input on or off** stay with SandFly. Pressed while your app takes every key, they stop your app from taking any key until it makes a request or sets its state again, or comes to the front again. Pressed again, they give the keys back.
 *   While the device is locked, only an app in front takes keys.
 *   SandFly says "Keyboard input to" and your app's name when your app starts taking every key, and "SandFly keyboard input on" when it stops. Taking some keys says nothing.
@@ -75,6 +75,8 @@ Declare the permission in your manifest:
 ```xml
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.KEYBOARD_INPUT" />
 ```
+
+SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
 
 On Android 11 and later, also make SandFly visible to your app:
 

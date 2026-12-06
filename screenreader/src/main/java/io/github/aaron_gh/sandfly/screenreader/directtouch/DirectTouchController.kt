@@ -956,7 +956,7 @@ constructor(
   }
 
   companion object {
-    /** The permission an app holds to use [DirectTouchService]. */
+    /** The permission an app declares to use [DirectTouchService]; see ApiPermissions. */
     @JvmStatic
     fun permissionName(context: Context): String = "${context.packageName}.permission.DIRECT_TOUCH"
 
