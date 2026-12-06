@@ -103,6 +103,12 @@
             app:singleLineTitle="false"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_show_context_menu_screen_recognition_replace_default"
+            android:key="@string/pref_show_context_menu_screen_recognition_replace_setting_key"
+            android:order="29"
+            app:singleLineTitle="false"/>
+        <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_show_context_menu_remote_control_default"
             android:key="@string/pref_show_context_menu_remote_control_setting_key"
             android:order="30"

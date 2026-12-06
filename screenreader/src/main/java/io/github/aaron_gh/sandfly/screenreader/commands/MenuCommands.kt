@@ -162,6 +162,13 @@ object MenuCommands {
       R.id.screen_recognition_app_menu,
     )
     add(
+      R.string.pref_show_context_menu_screen_recognition_replace_setting_key,
+      R.bool.pref_show_context_menu_screen_recognition_replace_default,
+      SandflyAi.COMMAND_SCREEN_RECOGNITION_REPLACE,
+      false,
+      R.id.screen_recognition_replace_menu,
+    )
+    add(
       R.string.pref_show_context_menu_remote_control_setting_key,
       R.bool.pref_show_context_menu_remote_control_default,
       SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS,

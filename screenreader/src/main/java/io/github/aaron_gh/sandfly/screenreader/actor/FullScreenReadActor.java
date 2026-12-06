@@ -38,6 +38,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -248,13 +249,19 @@ public class FullScreenReadActor {
       return;
     }
 
-    TraversalStrategy traversal = new OrderedTraversalStrategy(rootNode);
-    AccessibilityNodeInfoCompat firstNode =
-        TraversalStrategyUtils.findFirstFocusInNodeTree(
-            traversal,
-            rootNode,
-            SEARCH_FOCUS_FORWARD,
-            AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+    AccessibilityNodeInfoCompat firstNode;
+    if (ScreenElements.replaces(rootNode.getWindowId())) {
+      // Recognised screen elements replace the window's nodes.
+      firstNode = ScreenElements.nodeOf(0);
+    } else {
+      TraversalStrategy traversal = new OrderedTraversalStrategy(rootNode);
+      firstNode =
+          TraversalStrategyUtils.findFirstFocusInNodeTree(
+              traversal,
+              rootNode,
+              SEARCH_FOCUS_FORWARD,
+              AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+    }
 
     if (firstNode == null) {
       return;

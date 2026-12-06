@@ -49,7 +49,7 @@ If the code can't be activated, SandFly says why, for example:
 - **Remove this device**: turns SandFly Pro off on this device, so that the code can be activated on another one. Shown while a code is on the device.
 - **Buy**: opens the purchase page. While a code is on the device, the item is **Renew**, which adds time to that code. While the code renews automatically, the item is **Manage subscription**.
 - **Turn on automatic renewal**: shown for a code that doesn't renew automatically. See [](#pro-auto-renewal).
-- **Automatic screen recognition** and **Forget recognized screens**: see [](#pro-screen-recognition).
+- **Automatic screen recognition**, **Recognized items replace the app's items** and **Forget recognized screens**: see [](#pro-screen-recognition).
 - **Terms of sale** and **Privacy policy**.
 
 ### Automatic renewal {#pro-auto-renewal}
@@ -186,9 +186,16 @@ To have every screen of an app recognized:
 - In the app, choose **Turn on screen recognition in** and the name of the app in the SandFly menu, or run **Turn screen recognition on or off in the current app**. The same item turns it off again.
 - Or go to **SandFly Pro** > **Automatic screen recognition** and choose the apps. No apps are chosen by default.
 
+By default, recognized items are added to the app's own items, and the app's labels stay. When an app's own labels are wrong, such as names from the app's code, recognized items can replace the app's items:
+
+- In the app, while screen recognition is on in it, choose **Replace the app's items with recognized items in** and the name of the app in the SandFly menu, or run **Replace the current app's items with recognized items, or add to them**. SandFly says "Recognized items replace the app's items in" and the name of the app, and recognizes the screen again. The menu item is then **Add recognized items to the app's items in** and the name of the app, which goes back to adding them.
+- Or go to **SandFly Pro** > **Recognized items replace the app's items** and choose the apps. No apps are chosen by default.
+
+When recognized items replace the app's items, screen recognition is sent the screenshot without the app's own items, and gives everything in the app's window. Swipes, touch, **Headings**, **Controls** and **Links** in reading controls, the first and last item on the screen, window navigation and reading from the top then go only to the recognized items. Double-tap still taps the screen at the position of the item. The items of other windows, such as the status bar, the navigation bar and the keyboard, stay. When nothing is recognized, the app's own items stay. Swipes past the last recognized item go around to the first, as in a game, rather than into the keyboard or other windows.
+
 SandFly keeps the screens it has recognized and shows their items again without a new request. **Forget recognized screens**, in **SandFly Pro**, clears them, so that each screen is recognized again.
 
-The two SandFly menu items are on by default and can be turned off in **SandFly menu**. See [](#commands).
+The three SandFly menu items are on by default and can be turned off in **SandFly menu**. See [](#commands).
 
 Screen recognition needs Android 11 or later. Before Android 14, SandFly can't take a screenshot while the screen is hidden. Text fields that screen recognition finds can be tapped to focus them, but SandFly text editing doesn't work in them.
 

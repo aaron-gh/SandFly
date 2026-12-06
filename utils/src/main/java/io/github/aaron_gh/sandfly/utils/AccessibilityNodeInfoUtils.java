@@ -988,6 +988,26 @@ public class AccessibilityNodeInfoUtils {
         || (isTopLevelScrollItem(node) && isSpeakingNode(node, null, new HashSet<>()));
   }
 
+  /** The window whose nodes take no focus, or {@link AccessibilityWindowInfoUtils#WINDOW_ID_NONE}. */
+  private static volatile int replacedWindowId = WINDOW_ID_NONE;
+
+  /**
+   * Sets the window whose nodes take no focus, as when recognised screen elements replace them, or
+   * {@link AccessibilityWindowInfoUtils#WINDOW_ID_NONE} for none.
+   */
+  public static void setReplacedWindow(int windowId) {
+    if (replacedWindowId != windowId) {
+      replacedWindowId = windowId;
+      NodeFocusCache.invalidateAll();
+    }
+  }
+
+  /** Whether {@code node} is in the window set with {@link #setReplacedWindow}. */
+  public static boolean isInReplacedWindow(AccessibilityNodeInfoCompat node) {
+    int windowId = replacedWindowId;
+    return windowId != WINDOW_ID_NONE && node.getWindowId() == windowId;
+  }
+
   /**
    * Returns whether a node should receive accessibility focus from navigation. This method should
    * never be called recursively, since it traverses up the parent hierarchy on every call.
@@ -1039,6 +1059,10 @@ public class AccessibilityNodeInfoUtils {
       boolean checkChildren) {
     if (node == null) {
       LogUtils.v(TAG, "Don't focus, node=null");
+      return false;
+    }
+    if (isInReplacedWindow(node)) {
+      LogUtils.v(TAG, "Don't focus, recognised screen elements replace its window's nodes");
       return false;
     }
     if (NodeOverrides.hidden(node)) {
@@ -1451,6 +1475,9 @@ public class AccessibilityNodeInfoUtils {
    */
   public static AccessibilityNodeInfoCompat findFocusFromHover(
       @Nullable AccessibilityNodeInfoCompat touched) {
+    if (touched != null && isInReplacedWindow(touched)) {
+      return null;
+    }
     // A text drawn on a Lynx card is a sibling of the card, which is focused in its place.
     @Nullable AccessibilityNodeInfoCompat card = touched == null ? null : LynxCards.cardOf(touched);
     if (card != null) {

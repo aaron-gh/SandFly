@@ -1695,6 +1695,20 @@ public class FocusProcessorForLogicalNavigation {
    */
   private boolean onJumpAction(
       AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction, EventId eventId) {
+    // Recognised screen elements that replace their window's nodes are its first and last items.
+    if (pivot != null
+        && (ScreenElements.replaces(pivot.getWindowId()) || ScreenElements.indexOf(pivot) >= 0)
+        && ScreenElements.getReplacesApp()) {
+      boolean top = navigationAction.actionType == NavigationAction.JUMP_TO_TOP;
+      int count = ScreenElements.getCount();
+      @Nullable AccessibilityNodeInfoCompat element =
+          replacingElement(
+              top ? 0 : count - 1,
+              top ? 1 : -1,
+              count,
+              NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, null));
+      return element != null && setAccessibilityFocusInternal(element, navigationAction, eventId);
+    }
     boolean isNodeFromClank =
         FeatureFlagReader.enableNewJumpNavigationForClank(service)
             && pivot != null
@@ -2197,6 +2211,15 @@ public class FocusProcessorForLogicalNavigation {
   private boolean navigateToWindowTarget(
       AccessibilityNodeInfoCompat pivot, NavigationAction navigationAction, EventId eventId) {
     AccessibilityWindowInfo currentWindow = AccessibilityNodeInfoUtils.getWindow(pivot.unwrap());
+    // A recognised screen element that replaces its window's nodes is in that window.
+    if (ScreenElements.getReplacesApp() && ScreenElements.indexOf(pivot) >= 0) {
+      for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
+        if (window.getId() == ScreenElements.getHostWindow()) {
+          currentWindow = window;
+          break;
+        }
+      }
+    }
 
     // When stealing the next window gesture - typically for a heads-up notification - try to
     // put focus on the target first. If this fails, use the default window navigation logic.
@@ -2677,6 +2700,75 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
+  /**
+   * Whether a move to the next or previous {@code targetType} goes through recognised screen
+   * elements that replace their window's nodes: items, headings, controls and links.
+   */
+  private static boolean movesThroughReplacingElements(@TargetType int targetType) {
+    return targetType == NavigationTarget.TARGET_DEFAULT
+        || targetType == NavigationTarget.TARGET_HEADING
+        || targetType == NavigationTarget.TARGET_CONTROL
+        || targetType == NavigationTarget.TARGET_LINK;
+  }
+
+  /**
+   * Moves through recognised screen elements that replace the nodes of their window, which are then
+   * the window's only items, in reading order. From the window's own nodes, where focus can be left
+   * from before the elements were shown, a move goes to the first or last element. At the last or
+   * first element, a move stops or wraps around the elements as a move at the edge of a window does.
+   * Returns null when the move starts in another window.
+   */
+  private @Nullable Boolean navigateReplacingScreenElements(
+      AccessibilityNodeInfoCompat pivot,
+      NavigationAction navigationAction,
+      @SearchDirection int logicalDirection,
+      EventId eventId) {
+    int count = ScreenElements.getCount();
+    int index = ScreenElements.indexOf(pivot);
+    boolean forward = logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+    if (index < 0) {
+      if (!ScreenElements.replaces(pivot.getWindowId())) {
+        return null;
+      }
+      index = forward ? -1 : count;
+    }
+    Filter<AccessibilityNodeInfoCompat> filter =
+        NavigationTarget.createNodeFilter(navigationAction.targetType, /* speakingNodesCache= */ null);
+    int step = forward ? 1 : -1;
+    @Nullable AccessibilityNodeInfoCompat target = replacingElement(index + step, step, count, filter);
+    if (target == null) {
+      if (!navigationAction.shouldWrap) {
+        return false;
+      }
+      if (!reachEdge || !wrapAround) {
+        reachEdge = true;
+        if (stopsAtEdge()) {
+          stoppedAtEdge = !wrapAround;
+          logEdge(pivot, navigationAction);
+          announceNativeElement(logicalDirection, navigationAction.targetType, eventId);
+          return false;
+        }
+      }
+      target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+    }
+    return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
+  }
+
+  /**
+   * The first recognised screen element from index {@code start}, going by {@code step}, that
+   * {@code filter} accepts, or null.
+   */
+  private static @Nullable AccessibilityNodeInfoCompat replacingElement(
+      int start, int step, int count, Filter<AccessibilityNodeInfoCompat> filter) {
+    for (int i = start; i >= 0 && i < count; i += step) {
+      @Nullable AccessibilityNodeInfoCompat element = ScreenElements.nodeOf(i);
+      if (element != null && filter.accept(element)) {
+        return element;
+      }
+    }
+    return null;
+  }
+
   /** Gives each recognised screen element its anchor among the host window's nodes. */
   private void orderScreenElements() {
     List<AccessibilityNodeInfoCompat> nodes = new ArrayList<>();
@@ -3000,6 +3092,16 @@ public class FocusProcessorForLogicalNavigation {
         || logicalDirection == TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
       lastLogicalDirection = logicalDirection;
       lastLogicalDirectionUptime = SystemClock.uptimeMillis();
+    }
+
+    if (ScreenElements.getReplacesApp()
+        && TraversalStrategyUtils.isLogicalDirection(searchDirection)
+        && movesThroughReplacingElements(navigationAction.targetType)) {
+      @Nullable Boolean handled =
+          navigateReplacingScreenElements(pivot, navigationAction, logicalDirection, eventId);
+      if (handled != null) {
+        return handled;
+      }
     }
 
     if (ScreenElements.isShowing()
@@ -4592,6 +4694,21 @@ public class FocusProcessorForLogicalNavigation {
         return null;
       }
       if (!windowFilter.accept(targetWindow)) {
+        continue;
+      }
+
+      // Recognised screen elements that replace a window's nodes are its items.
+      if (ScreenElements.replaces(targetWindow.getId())) {
+        boolean forward = logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD;
+        @Nullable AccessibilityNodeInfoCompat element =
+            replacingElement(
+                forward ? 0 : ScreenElements.getCount() - 1,
+                forward ? 1 : -1,
+                ScreenElements.getCount(),
+                nodeFilter);
+        if (element != null) {
+          return element;
+        }
         continue;
       }
 
