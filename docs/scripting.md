@@ -942,7 +942,7 @@ local values = form:wait()
 These need the `clipboard` permission.
 
 *   **`sf.clipboard.get()`** gives the text on the clipboard, or `nil`.
-*   **`sf.clipboard.set(text)`** puts text on the clipboard.
+*   **`sf.clipboard.set(text)`** puts text on the clipboard. An empty text empties the clipboard.
 
 ## System
 
