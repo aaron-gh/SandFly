@@ -111,7 +111,7 @@ The left, right, top and bottom edges can each be a menu of commands. To set up 
 
 1. Go to **Gestures** > **Edges** > **Left edge menu**, **Right edge menu**, **Top edge menu** or **Bottom edge menu**.
 2. Turn on **Use the left edge as a menu**, or the switch of that edge.
-3. Choose **Add command**, and choose a command from the same list as for gestures. The list stays open, so you can choose more commands; go back when you are done. A menu has up to 20 commands.
+3. Choose **Add command**, and choose a command from the same list as for gestures. Commands already in the menu aren't listed. The list stays open, so you can choose more commands; go back when you are done. A menu has up to 20 commands.
 
 Each command has **Change command**, **Move up**, **Move down** and **Remove**.
 
@@ -282,7 +282,7 @@ The setting turns off and hides the **Edges** and **Corners** categories, and th
 3. Activate the gesture. A list of commands opens.
 4. Choose a command. **Unassigned** makes the gesture do nothing.
 
-The list starts with **Search**, **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). Each category is collapsed, except the one with the command that the gesture runs now. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
+The list starts with **Search**, **Try gesture** and **Unassigned**, followed by the categories of commands. **Try gesture** opens the gesture trainer at the exercise of the gesture; Back returns to the list. It's shown only for gestures that the trainer has an exercise for with the settings in use; see [](#gestures-trainer). Each category is collapsed when the list opens, also the one with the command that the gesture runs now. To find a gesture by the command it runs, use **Search** at the top of the **Gestures** screen.
 
 You can also give a command a gesture from the **Commands** screen; see [](#commands).
 
