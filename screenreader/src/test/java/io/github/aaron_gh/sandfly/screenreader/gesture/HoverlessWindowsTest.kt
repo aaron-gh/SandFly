@@ -126,6 +126,61 @@ class HoverlessWindowsTest {
     assertNull(itemFor(container))
   }
 
+  /** Gemini (report #879): its chat is a focusable container that reads only its status. */
+  private fun geminiChat(): AccessibilityNodeInfoCompat {
+    val status = node(Rect(0, 1500, 1080, 1600)).apply { text = "Response completed" }
+    val message =
+      node(Rect(0, 400, 1080, 1000)).apply {
+        text = "An answer"
+        isFocusable = true
+      }
+    val container = node(SCREEN).apply { isFocusable = true }
+    shadowOf(container).addChild(message)
+    shadowOf(container).addChild(status)
+    shadowOf(root).addChild(container)
+    return AccessibilityNodeInfoCompat.wrap(container)
+  }
+
+  @Test
+  fun aTouchOnAnEmptyPartOfAContainerThatReadsAStatusTouchesNothing() {
+    val chat = geminiChat()
+    HoverlessWindows.onTouchExplorationRequested(500f, 2000f)
+    assertTrue(HoverlessWindows.touchesEmptyPartOf(chat))
+    // The app's further hover of the same touch.
+    assertTrue(HoverlessWindows.touchesEmptyPartOf(chat))
+  }
+
+  @Test
+  fun aTouchOnTheTextAContainerReadsFocusesTheContainer() {
+    val chat = geminiChat()
+    HoverlessWindows.onTouchExplorationRequested(500f, 1550f)
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(chat))
+  }
+
+  @Test
+  fun onlyTheFirstHoverOfATouchIsAtItsStartPosition() {
+    val chat = geminiChat()
+    HoverlessWindows.onTouchExplorationRequested(500f, 700f)
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(AccessibilityNodeInfoCompat.wrap(post)))
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(chat))
+  }
+
+  @Test
+  fun aContainerWithALabelOrActionOrNothingToReadIsLeftAlone() {
+    val chat = geminiChat()
+    HoverlessWindows.onTouchExplorationRequested(500f, 2000f)
+    chat.isClickable = true
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(chat))
+    val labelled = node(SCREEN).apply { isFocusable = true; contentDescription = "Chat" }
+    shadowOf(root).addChild(labelled)
+    HoverlessWindows.onTouchExplorationRequested(500f, 2000f)
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(AccessibilityNodeInfoCompat.wrap(labelled)))
+    val silent = node(SCREEN).apply { isFocusable = true }
+    shadowOf(root).addChild(silent)
+    HoverlessWindows.onTouchExplorationRequested(500f, 2000f)
+    assertFalse(HoverlessWindows.touchesEmptyPartOf(AccessibilityNodeInfoCompat.wrap(silent)))
+  }
+
   @Test
   fun withoutAFingerPositionNothingIsFound() {
     assertNull(itemFor(overlay))

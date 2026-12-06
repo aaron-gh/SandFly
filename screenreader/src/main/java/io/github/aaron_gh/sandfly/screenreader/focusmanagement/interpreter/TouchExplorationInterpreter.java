@@ -280,7 +280,11 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
 
     AccessibilityNodeInfoCompat focusableNode =
         AccessibilityNodeInfoUtils.findFocusFromHover(touchedNode);
-    if (focusableNode != null) {
+    if (focusableNode != null && HoverlessWindows.touchesEmptyPartOf(focusableNode)) {
+      // A touch on an empty part of a container as large as the window, which would read text from
+      // elsewhere in it, such as a status, touches nothing.
+      focusableNode = null;
+    } else if (focusableNode != null) {
       // An app can report its hover for a silent view over the whole page, under the items it
       // draws; see HoverlessWindows.
       AccessibilityNodeInfoCompat item = HoverlessWindows.itemOverSilentCover(focusableNode);
