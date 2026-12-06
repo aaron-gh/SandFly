@@ -441,6 +441,11 @@ object ClipboardHistoryOverlay {
         orientation = LinearLayout.VERTICAL
         setPadding(padding, padding, padding, padding)
         setBackgroundColor(themeColor(context, android.R.attr.colorBackground))
+        // No view takes input focus until the search field is clicked. After a key press, out of
+        // touch mode, Android gives input focus to the first focusable view as the window opens
+        // and as views become focusable. The search field then got the keys that move SandFly
+        // focus once SandFly focus reached it; the list or a button would get Enter in its place.
+        descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
       }
     // Clear of the status and navigation bars and the display cutout, where the window covers them.
     ViewCompat.setOnApplyWindowInsetsListener(content) { view, insets ->
@@ -911,6 +916,7 @@ object ClipboardHistoryOverlay {
   private fun takeInputFocus(field: EditText) {
     val view = root ?: return
     val params = windowParams ?: return
+    view.descendantFocusability = ViewGroup.FOCUS_AFTER_DESCENDANTS
     field.isFocusableInTouchMode = true
     field.requestFocus()
     if ((params.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) == 0) {
