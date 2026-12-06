@@ -11,7 +11,7 @@ The command is in the **Reading** category in **Commands** and has no gesture by
 1. Move focus to an item, or let SandFly read something.
 2. Run **Translate last spoken phrase**.
 
-SandFly reads the translation. When the text is already in the target language, SandFly says "Already in" and the language. When there is nothing to translate, SandFly says "Nothing to translate".
+SandFly reads the translation. When the text is already in the target language, SandFly says "Already in" and the language. With **On-device** and **Detect language**, text with letters in two scripts, such as English text with its role said in Arabic, is translated from the language of the script that has most of its letters. When there is nothing to translate, SandFly says "Nothing to translate".
 
 If you run the command again right after, SandFly translates the same original text again, not the translation, so a language you changed in between takes effect. A translation is kept until the text or the settings change, so running the command again doesn't send the text to the service again.
 
