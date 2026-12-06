@@ -164,6 +164,22 @@ class KeymapBehaviorTest {
   }
 
   @Test
+  fun textFieldsWaitForActivationAndTabFollowTheKeymapInUse() {
+    use(Keymap.NVDA)
+    assertFalse(KeyComboManagerHelper.textFieldsWaitForActivation(context))
+    assertTrue(KeyComboManagerHelper.tabStartsEditing(context))
+    set(KeymapSetting.TEXT_FIELDS, KeymapBehaviors.ALL, TextFieldEditing.ON_TAB_OR_ACTIVATION.value)
+    assertTrue(KeyComboManagerHelper.textFieldsWaitForActivation(context))
+    assertTrue(KeyComboManagerHelper.tabStartsEditing(context))
+    set(KeymapSetting.TEXT_FIELDS, KeymapBehaviors.ALL, TextFieldEditing.ON_ACTIVATION.value)
+    assertFalse(KeyComboManagerHelper.tabStartsEditing(context))
+    // On reaching still waits while arrow key navigation is on, whose arrow keys a field would take.
+    set(KeymapSetting.TEXT_FIELDS, KeymapBehaviors.ALL, TextFieldEditing.ON_REACHING.value)
+    ArrowKeyNav.setOn(context, true)
+    assertTrue(KeyComboManagerHelper.textFieldsWaitForActivation(context))
+  }
+
+  @Test
   fun copyClearAndFileValues() {
     val from = context.getString(Keymap.NVDA.valueRes)
     set(KeymapSetting.TEXT_FIELDS, from, TextFieldEditing.ON_ACTIVATION.value)

@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManagerHelper
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
@@ -160,6 +161,11 @@ class ObjectNavigation(
     // SandFly focus first, which speaks the item before it asks the app for anything, then input
     // focus, which waits for the app and whose event says nothing more.
     focus(target, eventId, direction)
+    // Where text fields start editing only on activation, Tab reads a text field without giving it
+    // input focus, which would take typed keys and turn browse mode off.
+    if (KeyComboManagerHelper.isTextField(target) && !KeyComboManagerHelper.tabStartsEditing(service)) {
+      return
+    }
     OwnInputFocus.note(target)
     TraversalTreeCache.onOwnInputFocus(target.windowId)
     target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)

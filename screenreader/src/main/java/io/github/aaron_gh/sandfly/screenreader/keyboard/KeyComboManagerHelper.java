@@ -58,6 +58,14 @@ public class KeyComboManagerHelper {
   private static final ImmutableList<String> CHROME_CONTAINER_ROLES_USING_ARROW_KEYS =
       ImmutableList.of("tree", "treeGrid", "grid", "menu");
 
+  /**
+   * Chrome roles of web containers whose items arrow keys move between once the user interacts with
+   * them, which reaching them doesn't turn browse mode off for. Role strings as for {@link
+   * #CHROME_ROLE_LIST_BOX}.
+   */
+  private static final ImmutableList<String> CHROME_INTERACTIVE_CONTAINER_ROLES =
+      ImmutableList.of("radioGroup", "tabList");
+
   /** Returns true if smart browse mode is enabled. */
   public static boolean isSmartBrowseModeEnabled(Context context) {
     SharedPreferences sharedPreferences = SharedPreferencesUtils.getSharedPreferences(context);
@@ -103,20 +111,54 @@ public class KeyComboManagerHelper {
 
   /**
    * Returns true if keyboard navigation onto a text field leaves input focus where it is, so that
-   * the field is read and editing starts when the user activates it or types into it: while arrow
-   * key navigation is on, whose arrow keys would go to a field with input focus, and in the keyboard
-   * phone keymaps, whose single keys and Enter would.
+   * the field is read and editing starts when the user activates it or types into it: where Start
+   * editing text fields of the keymap in use is On Tab or activation or On activation, and while
+   * arrow key navigation is on, whose arrow keys would go to a field with input focus.
    */
   public static boolean textFieldsWaitForActivation(Context context) {
-    return ArrowKeyNav.isOn(context) || ArrowKeyNav.isOnByDefault(context);
+    return KeymapBehaviors.inUse(context).getTextFields() != TextFieldEditing.ON_REACHING
+        || ArrowKeyNav.isOn(context);
+  }
+
+  /**
+   * Returns true if Tab and Shift + Tab give the text field they reach input focus, which starts
+   * editing it: unless Start editing text fields of the keymap in use is On activation.
+   */
+  public static boolean tabStartsEditing(Context context) {
+    return KeymapBehaviors.inUse(context).getTextFields() != TextFieldEditing.ON_ACTIVATION;
+  }
+
+  /**
+   * Returns true if {@code node} is a control whose arrow keys change or move within it while the
+   * user interacts with it: a slider, and in web content a list box, menu, menu bar, tree, grid,
+   * combo box, spin button, radio group or tab list.
+   */
+  public static boolean usesArrowKeys(AccessibilityNodeInfoCompat node) {
+    if (shouldTurnOffBrowseModeForArrowKeys(node)) {
+      return true;
+    }
+    for (String role : CHROME_INTERACTIVE_CONTAINER_ROLES) {
+      if (AccessibilityNodeInfoUtils.isSelfOrAncestorWithChromeRole(node, role)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Returns true if {@code node} is expanded, as an open combo box or menu button is. */
+  public static boolean isExpanded(AccessibilityNodeInfoCompat node) {
+    return AccessibilityNodeInfoUtils.supportsAction(
+        node, AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
   }
 
   private static boolean shouldTurnOffBrowseModeHelper(AccessibilityNodeInfoCompat sourceNode) {
     // Turn off browse mode if the focused node is editable so that the user can start typing.
-    if (isTextField(sourceNode)) {
-      return true;
-    }
+    return isTextField(sourceNode) || shouldTurnOffBrowseModeForArrowKeys(sourceNode);
+  }
 
+  /** Returns true if {@code sourceNode} takes the arrow keys, which browse mode would take. */
+  private static boolean shouldTurnOffBrowseModeForArrowKeys(
+      AccessibilityNodeInfoCompat sourceNode) {
     if (AccessibilityNodeInfoUtils.isInteractableWithArrowKeys(sourceNode)) {
       return true;
     }

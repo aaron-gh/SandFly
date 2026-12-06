@@ -769,6 +769,15 @@ public class KeyComboManager
       typedOnScreen = true;
       textFieldActivation.onTyped();
     }
+    // Enter or Space that goes to the control with SandFly focus and input focus activates it, as
+    // Click does, so that the arrow keys go to it after.
+    if (event.getAction() == KeyEvent.ACTION_DOWN
+        && !handled
+        && event.getRepeatCount() == 0
+        && (event.getModifiers() & KEY_EVENT_MODIFIER_MASK) == 0
+        && (isEnterKey(event.getKeyCode()) || event.getKeyCode() == KeyEvent.KEYCODE_SPACE)) {
+      onActivatedInApp();
+    }
     return handled;
   }
 
@@ -1573,17 +1582,126 @@ public class KeyComboManager
     return isEditingTextWithAccessibilityFocus() || isTyping();
   }
 
-  /** Whether SandFly focus is on the text field being edited. */
+  /**
+   * Whether SandFly focus is on the text field being edited: the one with input focus, unless
+   * SandFly focus moved there and the field wasn't activated or typed into since, in a keymap where
+   * such a field waits for activation.
+   */
   private boolean isEditingTextWithAccessibilityFocus() {
+    @Nullable AccessibilityNodeInfoCompat field = textFieldWithInputFocusAndSandFlyFocus();
+    return field != null && !isTextFieldMovedTo(field);
+  }
+
+  /** Whether SandFly focus is on the text field with input focus. */
+  private boolean isSandFlyFocusOnTextFieldWithInputFocus() {
+    return textFieldWithInputFocusAndSandFlyFocus() != null;
+  }
+
+  /** The text field with input focus, where SandFly focus is on it too, or null. */
+  private @Nullable AccessibilityNodeInfoCompat textFieldWithInputFocusAndSandFlyFocus() {
     if (accessibilityFocusMonitor == null) {
-      return false;
+      return null;
     }
     AccessibilityNodeInfoCompat inputFocus = accessibilityFocusMonitor.getInputFocus();
     return inputFocus != null
-        && inputFocus.isFocused()
-        && inputFocus.isEditable()
-        && inputFocus.equals(
-            accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
+            && inputFocus.isFocused()
+            && inputFocus.isEditable()
+            && inputFocus.equals(
+                accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false))
+        ? inputFocus
+        : null;
+  }
+
+  /**
+   * Whether the user is interacting with the control that has SandFly focus and input focus, such
+   * as a radio group or tab list in web content, whose arrow keys then go to it.
+   */
+  private boolean isInteractingWithControl() {
+    if (!textFieldActivation.isInteracting() || accessibilityFocusMonitor == null) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    return focus != null
+        && focus.isFocused()
+        && !focus.isEditable()
+        && KeyComboManagerHelper.usesArrowKeys(focus);
+  }
+
+  /** Notes Enter or Space that went to the app, which activates a control with input focus. */
+  private void onActivatedInApp() {
+    if (accessibilityFocusMonitor == null) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (focus != null
+        && focus.isFocused()
+        && !focus.isEditable()
+        && KeyComboManagerHelper.usesArrowKeys(focus)) {
+      textFieldActivation.onActivated(/* focusUsesArrowKeys= */ true);
+    }
+  }
+
+  /** Clicks SandFly focus for [keys], which the keyboard tutorial can take. */
+  private void clickWithKeys(KeyCombo keys) {
+    SandFlyPhysicalKeyboardShortcut click = SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK;
+    if (TutorialHooks.onKeys(
+        getKeyComboStringRepresentation(keys), Commands.valueOfKeyboardAction(context, click))) {
+      onKeyboardAction(click);
+      return;
+    }
+    performKeyboardAction(click, EVENT_ID_UNTRACKED);
+  }
+
+  /**
+   * Stops editing the web text field with SandFly focus, or interacting with a web control, where
+   * neither is expanded: the field is read again as when SandFly focus moved to it, and browse mode
+   * turns on. Returns whether it did.
+   */
+  private boolean stopEditingInWebContent() {
+    if (accessibilityFocusMonitor == null || !isBrowseModeSupported()) {
+      return false;
+    }
+    boolean editing =
+        isEditingTextWithAccessibilityFocus()
+            && KeyComboManagerHelper.textFieldsWaitForActivation(context);
+    if (!editing && !isInteractingWithControl()) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (focus == null
+        || !AccessibilityNodeInfoUtils.isSelfOrAncestorRoleWebView(focus)
+        || KeyComboManagerHelper.isExpanded(focus)) {
+      return false;
+    }
+    LogUtils.i(TAG, "Escape stops %s", editing ? "editing the text field" : "interacting");
+    textFieldActivation.onStopEditing(editing ? focus : null);
+    browseModeTurnedOffByUser = false;
+    if (!browseModeEnabled) {
+      setBrowseModeEnabledInternal(true, /* makeSpeechFeedbackInterruptive= */ true);
+    } else if (pipeline != null) {
+      pipeline.returnFeedback(
+          EVENT_ID_UNTRACKED,
+          Feedback.part()
+              .sound(R.raw.browse_mode_on_v4_2)
+              .speech(
+                  context.getString(R.string.browse_mode_on_hint), INTERRUPTIVE_SPEAK_OPTIONS));
+    }
+    return true;
+  }
+
+  /** Whether {@code keyCode} is a key that moves within a control: an arrow key, Home, End, Page Up or Page Down. */
+  private static boolean isControlKey(int keyCode) {
+    return keyCode == KeyEvent.KEYCODE_DPAD_UP
+        || keyCode == KeyEvent.KEYCODE_DPAD_DOWN
+        || keyCode == KeyEvent.KEYCODE_DPAD_LEFT
+        || keyCode == KeyEvent.KEYCODE_DPAD_RIGHT
+        || keyCode == KeyEvent.KEYCODE_MOVE_HOME
+        || keyCode == KeyEvent.KEYCODE_MOVE_END
+        || keyCode == KeyEvent.KEYCODE_PAGE_UP
+        || keyCode == KeyEvent.KEYCODE_PAGE_DOWN;
   }
 
   /**
@@ -1597,7 +1715,11 @@ public class KeyComboManager
       LogUtils.w(TAG, "Arrow keys edit: typed into the text field with input focus");
       return true;
     }
-    if (!isEditingTextWithAccessibilityFocus()) {
+    if (isInteractingWithControl()) {
+      LogUtils.w(TAG, "Arrow keys go to the control the user interacts with");
+      return true;
+    }
+    if (!isSandFlyFocusOnTextFieldWithInputFocus()) {
       return false;
     }
     @Nullable AccessibilityNodeInfoCompat focus =
@@ -1634,10 +1756,31 @@ public class KeyComboManager
         && KeyComboManagerHelper.textFieldsWaitForActivation(context);
   }
 
-  /** Notes a keyboard action about to run, of which Click starts editing a text field. */
+  /**
+   * Notes a keyboard action about to run, of which Click starts editing a text field or interacting
+   * with a control, and Tab and Shift + Tab do where Tab starts editing.
+   */
   private void onKeyboardAction(@Nullable SandFlyPhysicalKeyboardShortcut action) {
     if (action == SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK) {
-      textFieldActivation.onActivated();
+      @Nullable AccessibilityNodeInfoCompat focus =
+          accessibilityFocusMonitor == null
+              ? null
+              : accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+      textFieldActivation.onActivated(
+          focus != null && !focus.isEditable() && KeyComboManagerHelper.usesArrowKeys(focus));
+      // A text field activated where it already has input focus gives no input focus event, which
+      // would turn browse mode off for typing.
+      if (focus != null
+          && browseModeEnabled
+          && KeyComboManagerHelper.isTextField(focus)
+          && KeyComboManagerHelper.isSmartBrowseModeEnabled(context)) {
+        setBrowseModeEnabledInternal(false, /* makeSpeechFeedbackInterruptive= */ false);
+        recordBrowseModeStateWhenOff(BROWSE_MODE_TURNED_OFF_BY_SMART_BROWSE_MODE);
+      }
+    } else if ((action == SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_FOCUSABLE
+            || action == SandFlyPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_FOCUSABLE)
+        && KeyComboManagerHelper.tabStartsEditing(context)) {
+      textFieldActivation.onTab();
     }
   }
 
@@ -1656,7 +1799,10 @@ public class KeyComboManager
     if (type == AccessibilityEvent.TYPE_VIEW_CLICKED) {
       textFieldActivation.onClicked(source);
     } else {
-      textFieldActivation.onAccessibilityFocused(source, /* moving= */ navigatedSinceTyping);
+      textFieldActivation.onAccessibilityFocused(
+          source,
+          /* moving= */ navigatedSinceTyping,
+          () -> KeyComboManagerHelper.usesArrowKeys(source));
     }
   }
 
@@ -1736,6 +1882,9 @@ public class KeyComboManager
     } else {
       browseModeStateDescription = context.getString(R.string.browse_mode_off_hint);
       browseModeSoundResId = R.raw.browse_mode_off_v4_2;
+    }
+    if (pipeline == null) {
+      return;
     }
     if (isOnTrainingPage()) {
       // Specify the trigger modifier used in the hint.
@@ -2138,6 +2287,47 @@ public class KeyComboManager
         && !pressedTriggerModifier
         && !startedSequenceKeyCombo
         && isPassingKeysToApp()) {
+      passedKeys.addAll(currentKeysDown);
+      return false;
+    }
+    boolean plainPress =
+        hasModifier
+            && !pressedTriggerModifier
+            && !startedSequenceKeyCombo
+            && otherModifiers == KeyComboModel.NO_MODIFIER
+            && event.getRepeatCount() == 0;
+    // Escape in web content stops editing the text field with SandFly focus, or interacting with a
+    // control, unless it is expanded, as an open combo box is, which gets Escape to close.
+    if (plainPress && event.getKeyCode() == KeyEvent.KEYCODE_ESCAPE && stopEditingInWebContent()) {
+      currentKeyCombo =
+          new KeyCombo(
+              KeyComboModel.NO_MODIFIER,
+              KeyComboModel.NO_PREFIX_KEY_CODE,
+              event.getKeyCode(),
+              /* triggerModifierUsed= */ false);
+      performedCombo = true;
+      hasPartialMatch = false;
+      return true;
+    }
+    // Enter on a text field that SandFly focus moved to, not activated or typed into since,
+    // activates it. The keyboard phone keymaps' Enter shortcut does this below.
+    if (plainPress
+        && !plainKeys()
+        && isEnterKey(event.getKeyCode())
+        && isSandFlyFocusOnTextFieldMovedTo()) {
+      currentKeyCombo =
+          new KeyCombo(
+              KeyComboModel.NO_MODIFIER,
+              KeyComboModel.NO_PREFIX_KEY_CODE,
+              event.getKeyCode(),
+              /* triggerModifierUsed= */ false);
+      clickWithKeys(currentKeyCombo);
+      performedCombo = true;
+      hasPartialMatch = false;
+      return true;
+    }
+    // Keys that move within a control the user interacts with, such as a radio group, go to it.
+    if (plainPress && isControlKey(event.getKeyCode()) && isInteractingWithControl()) {
       passedKeys.addAll(currentKeysDown);
       return false;
     }
