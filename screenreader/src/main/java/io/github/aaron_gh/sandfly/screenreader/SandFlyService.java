@@ -183,6 +183,7 @@ import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings;
 import io.github.aaron_gh.sandfly.screenreader.dictation.RecognitionModelKeeper;
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.KeyboardWindowSounds;
 import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchSettings;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityEventProcessor;
@@ -1849,7 +1850,7 @@ public class SandFlyService extends AccessibilityServiceCompat
    * Returns whether a press or release of Ctrl on a physical keyboard is kept from apps, so that an
    * app such as YouTube doesn't act on Ctrl alone, which pauses speech. Ctrl shortcuts still reach
    * apps, since the other key's event says that Ctrl is held. While SandFly keyboard input is off,
-   * Ctrl reaches apps.
+   * and in the apps chosen in Keyboard shortcuts > Ctrl in apps, Ctrl reaches apps.
    */
   private boolean keepCtrlFromApps(KeyEvent keyEvent) {
     int keyCode = keyEvent.getKeyCode();
@@ -1859,13 +1860,25 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
       if (keyEvent.getRepeatCount() == 0) {
         ctrlKeptFromApps =
-            isServiceActive() && isFromPhysicalKeyboard(keyEvent) && !isKeyboardInputOff();
+            isServiceActive()
+                && isFromPhysicalKeyboard(keyEvent)
+                && !isKeyboardInputOff()
+                && !ctrlGoesToAppInFront();
       }
       return ctrlKeptFromApps;
     }
     boolean kept = ctrlKeptFromApps;
     ctrlKeptFromApps = false;
     return kept;
+  }
+
+  /** Whether the app in front is one of the apps chosen to get Ctrl. */
+  private boolean ctrlGoesToAppInFront() {
+    if (directTouchController == null) {
+      return false;
+    }
+    return CtrlToApps.isOn(
+        SharedPreferencesUtils.getSharedPreferences(this), directTouchController.appInFront());
   }
 
   /**

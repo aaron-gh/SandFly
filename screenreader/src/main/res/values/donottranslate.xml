@@ -19,6 +19,7 @@
     <string name="pref_status_readout_key" translatable="false">pref_status_readout</string>
     <string name="pref_direct_touch_key" translatable="false">pref_direct_touch</string>
     <string name="pref_double_tap_taps_key" translatable="false">pref_double_tap_taps</string>
+    <string name="pref_ctrl_to_apps_key" translatable="false">pref_ctrl_to_apps_screen</string>
     <!-- Must match SpeechControl.PREF_ENABLED. -->
     <string name="pref_speech_control_key" translatable="false">pref_speech_control</string>
     <string name="pref_check_for_updates_key" translatable="false">pref_check_for_updates</string>
@@ -3097,6 +3098,7 @@
   <string name="shortcut_value_pass_through_next_gesture">ENABLE_PASS_THROUGH</string>
   <string name="shortcut_value_toggle_direct_touch_app" translatable="false">TOGGLE_DIRECT_TOUCH_APP</string>
   <string name="shortcut_value_toggle_double_tap_taps_app" translatable="false">TOGGLE_DOUBLE_TAP_TAPS_APP</string>
+  <string name="shortcut_value_toggle_ctrl_to_app" translatable="false">TOGGLE_CTRL_TO_APP</string>
   <string name="shortcut_value_a11y_button">ACCESSIBILITY_BUTTON</string>
   <string name="shortcut_value_a11y_button_long_press">ACCESSIBILITY_BUTTON_CHOOSER</string>
   <string name="shortcut_value_toggle_magnification">TOGGLE_MAGNIFICATION</string>

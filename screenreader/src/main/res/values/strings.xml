@@ -7250,6 +7250,16 @@
   <string name="double_tap_taps_off">Double tap taps the screen off</string>
   <!-- Spoken when the Double tap taps the screen in this app command runs while no app is in front, such as when SandFly or the notification shade is. [CHAR LIMIT=NONE] -->
   <string name="double_tap_taps_no_app">No app in front</string>
+  <!-- Keyboard shortcuts settings: title of the screen that lists the apps that get Ctrl pressed on a physical keyboard. Elsewhere Ctrl pressed alone only pauses speech. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_ctrl_to_apps">Ctrl in apps</string>
+  <!-- Keyboard shortcuts settings: summary of Ctrl in apps. [CHAR LIMIT=NONE] -->
+  <string name="summary_pref_ctrl_to_apps">Apps that get Ctrl pressed alone, such as remote desktop apps</string>
+  <!-- Label of the command that turns Ctrl in apps on or off for the app in front, which can be assigned to a gesture or a key. [CHAR LIMIT=NONE] -->
+  <string name="shortcut_toggle_ctrl_to_app">Ctrl in this app</string>
+  <!-- Spoken when the Ctrl in this app command turns the setting on for the app in front: Ctrl now reaches the app. [CHAR LIMIT=NONE] -->
+  <string name="ctrl_to_app_on">Ctrl goes to the app</string>
+  <!-- Spoken when the Ctrl in this app command turns the setting off for the app in front: Ctrl pressed alone now only pauses speech. [CHAR LIMIT=NONE] -->
+  <string name="ctrl_to_app_off">Ctrl pauses speech only</string>
     <!-- Title of the notification shown when a debuggable app, usually a developer's own build, uses a deprecated name of a SandFly API. The app's name is filled in. [CHAR LIMIT=NONE] -->
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> uses deprecated SandFly API names</string>
     <!-- One line of that notification for each deprecated name the app used: the deprecated name, then the name to use instead. [CHAR LIMIT=NONE] -->

@@ -253,7 +253,7 @@ SandFly doesn't play the sound and vibration of the item again when speech resum
 
 The **Turn speech on or off** command turns all speech off and on.
 
-On a physical keyboard, pressing Ctrl alone pauses speech. See [](#keyboards).
+On a physical keyboard, pressing Ctrl alone pauses speech. Apps don't get Ctrl alone, except the apps in **Keyboard shortcuts** > **Ctrl in apps**. See [](#keyboards-ctrl-in-apps).
 
 ### Stop speech {#speech-stop}
 

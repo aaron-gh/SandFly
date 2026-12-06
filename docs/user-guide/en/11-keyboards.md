@@ -67,7 +67,7 @@ To make a keymap:
 3. Enter a name, or leave the field empty to use the name shown, such as "Copy of NVDA keymap".
 4. Select **OK**.
 
-The new keymap is then in use. In a keymap that you make, shortcuts can use any keys, with or without the SandFly key. Shortcuts without the SandFly key work anywhere except in a text field being edited, where the keys go to the text field. In keymaps copied from the SandFly or VoiceOver keymap, such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own always go to the app.
+The new keymap is then in use. In a keymap that you make, shortcuts can use any keys, with or without the SandFly key. Shortcuts without the SandFly key work anywhere except in a text field being edited, where the keys go to the text field. In keymaps copied from the SandFly or VoiceOver keymap, such shortcuts with Ctrl or Alt work in text fields too. Modifier keys pressed on their own go to the app, except Ctrl; see [](#keyboards-ctrl-in-apps).
 
 While a keymap that you made is in use, **Keyboard shortcuts** also has:
 
@@ -94,6 +94,7 @@ These aren't available on watches. For uploads and installs, see [](#profiles-it
 - **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
 - **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Upload to the SandFly directory**, **SandFly directory**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
+- **Ctrl in apps**: the apps that get Ctrl. See [](#keyboards-ctrl-in-apps).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
 - **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
 - **Fast search**: **Fast search key** and **Wrap around**. See [](#keyboards-fast-search).
@@ -325,6 +326,12 @@ The default shortcuts are:
 | Keyboard phone one-handed keymap | P | Q held | SandFly key + P |
 
 These commands are in the **Activation** category. A script can also have SandFly pass every key to its app; turning SandFly keyboard input on again ends that. See [](#scripts).
+
+#### Ctrl in apps {#keyboards-ctrl-in-apps}
+
+Pressing Ctrl alone pauses speech, and SandFly keeps the press and release of Ctrl from apps, so that apps such as YouTube don't show their list of keyboard shortcuts. Shortcuts with Ctrl, such as Ctrl + C, still reach apps.
+
+Apps that need Ctrl itself, such as remote desktop apps and Linux desktops, can get it. Go to **Keyboard shortcuts** > **Ctrl in apps** and check the apps, or run the **Ctrl in this app** command, unassigned by default, in the app. The command says "Ctrl goes to the app" or "Ctrl pauses speech only", or "No app in front" when no app is in front. In these apps, Ctrl alone still pauses speech. While SandFly keyboard input is off, Ctrl reaches every app.
 
 ### Hold a touch {#keyboards-touch-hold}
 

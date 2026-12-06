@@ -628,6 +628,7 @@ object Commands {
         )
         keyboard(Key.TOGGLE_KEY_COMBO_PASS_THROUGH_ONCE)
         keyboard(Key.TOGGLE_PASS_KEYS_TO_APP)
+        gesture(R.string.shortcut_value_toggle_ctrl_to_app, R.string.shortcut_toggle_ctrl_to_app)
         keyboard(Key.TOGGLE_KEYBOARD_INPUT)
       }
 
