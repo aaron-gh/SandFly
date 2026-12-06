@@ -38,6 +38,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyAnalyticsImpl
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiCoreEndpoint
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.DownloaderFactory
 import io.github.aaron_gh.sandfly.screenreader.dynamicfeature.ModuleStateManager
@@ -371,6 +372,31 @@ class ImageCaptionerRequestsTest {
     advance(Duration.ofSeconds(30))
     assertTrue(resultDialogs.isEmpty())
     answer(request, "A cat on a sofa.")
+    assertEquals(listOf<CharSequence?>("A cat on a sofa."), resultDialogs)
+  }
+
+  @Test
+  fun aCancelledDescribeImage_endsWithoutAWord_andTheNextOneStarts() {
+    val request = describeImageWithGemini()
+    val spokenBefore = spoken.size
+
+    // As when the request timed out or another request replaced it.
+    captioner.handleResultFromGemini(
+      request.requestId(),
+      "",
+      /* isSuccess= */ false,
+      FinishReason.ERROR_NOT_FINISHED,
+      ErrorReason.JOB_CANCELLED,
+      /* manualTrigger= */ true,
+    )
+    idle()
+    assertEquals(spokenBefore, spoken.size)
+    assertTrue(resultDialogs.isEmpty())
+
+    val next = describeImageWithGemini()
+    assertTrue(next.requestId() != request.requestId())
+    advance(Duration.ofSeconds(30))
+    answer(next, "A cat on a sofa.")
     assertEquals(listOf<CharSequence?>("A cat on a sofa."), resultDialogs)
   }
 

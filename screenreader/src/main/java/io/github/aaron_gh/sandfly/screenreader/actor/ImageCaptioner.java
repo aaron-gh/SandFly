@@ -2324,6 +2324,10 @@ public class ImageCaptioner extends Handler
         requestId,
         isSuccess,
         manualTrigger);
+    if (Objects.equals(errorReason, ErrorReason.JOB_CANCELLED)) {
+      endCancelledGeminiCaption(requestId);
+      return true;
+    }
     @Nullable CaptionResult captionResult = captionResults.getCaptionResult(requestId);
     AccessibilityNode targetNode = null;
 
@@ -2359,6 +2363,25 @@ public class ImageCaptioner extends Handler
     // #handleResult.
     handleResult(requestId, targetNode, Result.create(IMAGE_DESCRIPTION, ""), manualTrigger);
     return true;
+  }
+
+  /**
+   * Drops the caption result of request {@code requestId}, whose Gemini request was cancelled,
+   * without a word, and performs the next screenshot request.
+   */
+  private void endCancelledGeminiCaption(int requestId) {
+    AiResultOutput.takeSpoken(requestId);
+    AiResultOutput.deliver(requestId, null);
+    @Nullable CaptionResult captionResult = captionResults.getCaptionResult(requestId);
+    if (captionResult == null) {
+      return;
+    }
+    captionResult.recycleAndClearScreenshots();
+    captionResults.removeCaptionResult(requestId);
+    if (captionResults.isEmpty()) {
+      removeMessages(MSG_RESULT_TIMEOUT);
+    }
+    screenshotRequests.performNextRequest(captionResult.screenshotRequest);
   }
 
   private void returnCaptionResult(int requestId, CaptionResult captionResult) {

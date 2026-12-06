@@ -149,4 +149,6 @@
     <string name="on_device_ai_not_enough_memory">Not enough free memory for %1$s. Close some apps, or choose a smaller model in On-device AI settings.</string>
     <!-- Spoken when Android stopped the model while it was working, most likely for lack of memory. %1$s is the model name. [CHAR LIMIT=NONE] -->
     <string name="on_device_ai_stopped">%1$s stopped, probably because the phone ran out of memory. Choose a smaller model in On-device AI settings.</string>
+    <!-- Spoken when the model gave no answer within the time limit. %1$s is the model name. [CHAR LIMIT=NONE] -->
+    <string name="on_device_ai_timed_out">%1$s took too long to answer. Try again, or set a longer Time limit for answers in On-device AI settings.</string>
 </resources>

@@ -227,6 +227,7 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
                     sendCommonRequest(english, encodedImage, geminiResponseListener, bridge);
                   } else {
                     LogUtils.d(TAG, "Request replaced or cancelled while it was translated");
+                    geminiResponseListener.onError(ErrorReason.JOB_CANCELLED);
                   }
                   return kotlin.Unit.INSTANCE;
                 });
@@ -280,6 +281,7 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
                         geminiResponseListener.onResponse(FinishReason.STOP, translated);
                       } else {
                         LogUtils.d(TAG, "Answer replaced or cancelled while it was translated");
+                        geminiResponseListener.onError(ErrorReason.JOB_CANCELLED);
                       }
                       return kotlin.Unit.INSTANCE;
                     });
