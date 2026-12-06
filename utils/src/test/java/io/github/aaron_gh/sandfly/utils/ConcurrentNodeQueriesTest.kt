@@ -1,6 +1,7 @@
 /* Copyright 2026 SandFly contributors. Licensed under the Apache License, Version 2.0. */
 package io.github.aaron_gh.sandfly.utils
 
+import android.os.Looper
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -16,6 +17,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
@@ -97,5 +99,54 @@ class ConcurrentNodeQueriesTest {
       release.countDown()
       work.forEach { assertTrue(it.get(2, TimeUnit.SECONDS)) }
     } finally { release.countDown() }
+  }
+
+  @Test fun anAppThatAnswersInTimeIsReadOnAndNotCalledBack() {
+    val calledBack = AtomicInteger()
+    val reads = AtomicInteger()
+    assertTrue(ConcurrentNodeQueries.answersWithin(node(), 1000, Runnable { calledBack.incrementAndGet() }) {
+      reads.incrementAndGet()
+    })
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(1, reads.get())
+    assertEquals(0, calledBack.get())
+  }
+
+  @Test fun aLateAnswerIsReportedOnTheMainThreadOnceItComes() {
+    val release = CountDownLatch(1)
+    val done = CountDownLatch(1)
+    val calledBack = AtomicInteger()
+    try {
+      assertFalse(ConcurrentNodeQueries.answersWithin(node(), 20, Runnable {
+        assertEquals(Looper.getMainLooper(), Looper.myLooper())
+        calledBack.incrementAndGet()
+      }) {
+        try { release.await(5, TimeUnit.SECONDS) } finally { done.countDown() }
+      })
+      shadowOf(Looper.getMainLooper()).idle()
+      assertEquals(0, calledBack.get())
+      release.countDown()
+      assertTrue(done.await(2, TimeUnit.SECONDS))
+      // The worker posts once the read returns.
+      val deadline = System.currentTimeMillis() + 2000
+      while (calledBack.get() == 0 && System.currentTimeMillis() < deadline) {
+        shadowOf(Looper.getMainLooper()).idle()
+        Thread.sleep(5)
+      }
+      assertEquals(1, calledBack.get())
+    } finally { release.countDown() }
+  }
+
+  @Test fun stoppedWorkersCountAsAnAnswerWithoutARead() {
+    ConcurrentNodeQueries.shutdown()
+    assertTrue(ConcurrentNodeQueries.answersWithin(node(), 50, Runnable { fail("Unexpected call") }) {
+      fail("Unexpected read")
+    })
+  }
+
+  @Test @Config(sdk = [32]) fun beforeAndroid13TheAppCountsAsAnsweringWithoutARead() {
+    assertTrue(ConcurrentNodeQueries.answersWithin(node(), 50, Runnable { fail("Unexpected call") }) {
+      fail("Unexpected read")
+    })
   }
 }
