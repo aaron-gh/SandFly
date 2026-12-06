@@ -90,6 +90,7 @@ Na ekranie **Skróty klawiszowe** znajdziesz poniższe opcje.
 - **Szukaj** znajduje polecenie lub przypisanie strzałki według nazwy albo klawiszy oraz otwiera ekran skrótu.
 - **Mapa klawiszy** zawiera **Wybierz mapę klawiszy**, **Wybierz klawisz SandFly**, **Zresetuj mapę klawiszy**, **Wyświetl systemowe skróty klawiszowe**, **Nowa mapa klawiszy**, **Eksportuj do pliku** i **Importuj z pliku**. Własne mapy mają też **Zmień nazwę mapy klawiszy** i **Usuń mapę klawiszy**. Opcja **Wyświetl systemowe skróty klawiszowe** otwiera listę skrótów Androida i bieżącej aplikacji.
 - **Skróty klawiszowe w aplikacjach** pozwalają przypisać inne polecenia do skrótów w poszczególnych aplikacjach. Zobacz [](#keyboards-app-shortcuts).
+- **Keyboard input to apps** zawiera aplikacje, które proszą o klawisze. Zobacz [](#keyboards-apps-take-keys).
 - **Nawigacja strzałkami** jest dostępna w mapach, które ją obsługują. Zobacz [](#keyboards-arrow-keys).
 - Polecenia są podzielone na rozwijane grupy. Przy każdym jest skrót. Jeśli skrót działa tylko w trybie przeglądania, nazwa zawiera informację „w trybie przeglądania”, np. „Nawiguj do następnego nagłówka w trybie przeglądania”.
 
@@ -308,6 +309,17 @@ Poniższa tabela podaje domyślne skróty tych poleceń.
 | **Klawiatura telefonu: pojedyncze klawisze** | Klawisz SandFly + P | Shift + Q | Klawisz SandFly + Shift + P |
 
 Polecenia są w grupie **Aktywacja**. Skrypt może też przekazywać wszystkie klawisze swojej aplikacji. Ponowne włączenie obsługi klawiatury przez SandFly zatrzymuje takie przekazywanie. Zobacz [](#scripts).
+
+#### Aplikacje, które przejmują klawisze {#keyboards-apps-take-keys}
+
+Aplikacje mogą przejmować klawisze od SandFly, np. aplikacje pulpitu zdalnego i aplikacje przypisujące klawiszom własne działania. Deklarują to w manifeście albo proszą o to podczas działania, dla wszystkich klawiszy lub tylko niektórych, gdy są na pierwszym planie albo także wtedy, gdy na pierwszym planie jest inna aplikacja. Przejęte klawisze trafiają do Androida, a SandFly nic z nimi nie robi: żadne polecenie się nie uruchamia i mowa nie milknie. Klawisze głośności zostają przy SandFly, chyba że aplikacja je wymieni.
+
+Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Keyboard input to” i nazwę aplikacji, a gdy przestaje, mówi „SandFly keyboard input on”. Gdy urządzenie jest zablokowane, klawisze przejmuje tylko aplikacja na pierwszym planie.
+
+- Skrót polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly** zostaje przy SandFly. Naciśnięty, gdy aplikacja przejmuje wszystkie klawisze, odbiera je aplikacji, dopóki ta nie poprosi o nie ponownie albo znów nie znajdzie się na pierwszym planie. Naciśnięty ponownie, oddaje je aplikacji.
+- **Skróty klawiszowe** > **Keyboard input to apps** zawiera aplikacje, które proszą o klawisze. Odznacz aplikację, aby nie przejmowała klawiszy.
+
+Opis API znajdziesz w [](#api-keyboard-input).
 
 ### Przytrzymaj dotyk {#keyboards-touch-hold}
 

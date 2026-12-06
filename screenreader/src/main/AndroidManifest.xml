@@ -152,6 +152,15 @@
         android:description="@string/permission_direct_touch_description"
         android:protectionLevel="normal" />
 
+    <!-- Held by an app that takes keys from SandFly while it runs, in front or not. Every app that
+         holds it or declares keyboard input may take keys until the user turns it off. See
+         docs/keyboard-input-api.md. -->
+    <permission
+        android:name="${applicationId}.permission.KEYBOARD_INPUT"
+        android:label="@string/permission_keyboard_input_label"
+        android:description="@string/permission_keyboard_input_description"
+        android:protectionLevel="normal" />
+
     <!-- Granted by the user with adb, to move the accessibility shortcut and the braille keyboard
          from the old app ID and turn the old screen reader off. -->
     <uses-permission
@@ -723,6 +732,15 @@
             <meta-data
                 android:name="io.github.aaron_gh.sandfly.keeps_keyboard_region"
                 android:value="true" />
+        </service>
+
+        <service
+            android:name="io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputService"
+            android:exported="true"
+            android:permission="${applicationId}.permission.KEYBOARD_INPUT">
+            <intent-filter>
+                <action android:name="io.github.aaron_gh.sandfly.action.KEYBOARD_INPUT" />
+            </intent-filter>
         </service>
 
         <receiver

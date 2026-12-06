@@ -95,6 +95,7 @@ These aren't available on watches. For uploads and installs, see [](#profiles-it
 - **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Upload to the SandFly directory**, **SandFly directory**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Ctrl in apps**: the apps that get Ctrl. See [](#keyboards-ctrl-in-apps).
+- **Keyboard input to apps**: the apps that ask to take keys. See [](#keyboards-apps-take-keys).
 - **Keyboard practice**: turns keyboard practice on. See [](#keyboards-practice).
 - **Arrow key navigation**: in keymaps that have it. See [](#keyboards-arrow-keys).
 - **Fast search**: **Fast search key** and **Wrap around**. See [](#keyboards-fast-search).
@@ -332,6 +333,17 @@ These commands are in the **Activation** category. A script can also have SandFl
 Pressing Ctrl alone pauses speech, and SandFly keeps the press and release of Ctrl from apps, so that apps such as YouTube don't show their list of keyboard shortcuts. Shortcuts with Ctrl, such as Ctrl + C, still reach apps.
 
 Apps that need Ctrl itself, such as remote desktop apps and Linux desktops, can get it. Go to **Keyboard shortcuts** > **Ctrl in apps** and check the apps, or run the **Ctrl in this app** command, unassigned by default, in the app. The command says "Ctrl goes to the app" or "Ctrl pauses speech only", or "No app in front" when no app is in front. In these apps, Ctrl alone still pauses speech. While SandFly keyboard input is off, Ctrl reaches every app.
+
+#### Apps that take keys {#keyboards-apps-take-keys}
+
+Apps can take keys from SandFly, such as remote desktop apps and apps that map keys to their own actions. They declare this in their manifest or ask for it while they run, for every key or only some, while they are in front or also while another app is. Keys an app takes go to Android without SandFly doing anything with them: no command runs and speech doesn't stop. The volume keys stay with SandFly unless the app names them.
+
+SandFly says "Keyboard input to" and the name of the app when an app starts taking every key, and "SandFly keyboard input on" when it stops. While the device is locked, only an app in front takes keys.
+
+- **Turn SandFly keyboard input on or off** stays with SandFly. Pressed while an app takes every key, it takes the keys back until the app asks again or comes to the front again. Pressed again, it gives them back to the app.
+- **Keyboard shortcuts** > **Keyboard input to apps** lists the apps that ask for keys. Uncheck an app to keep keys from it.
+
+For the API, see [](#api-keyboard-input).
 
 ### Hold a touch {#keyboards-touch-hold}
 

@@ -173,6 +173,7 @@ The user guide is in English, Dutch, Indonesian and Polish, and shows in English
 - [Speaking through SandFly from another app](docs/speech-api.md): other apps can speak with the SandFly voice, once the user allows each app.
 - [Providing a braille display from another app](docs/braille-display-api.md): an app, such as a notetaker app, can give SandFly a braille display that SandFly can't reach on its own.
 - [Choosing where your app gets direct touch](docs/direct-touch-api.md): games can take direct touch on the whole screen or only in some areas.
+- [Taking keys from SandFly](docs/keyboard-input-api.md): apps can take every key or some keys, while they are in front or also while they aren't.
 - [SandFly item files](docs/reference/item-files.md): the file format of exported macros, gesture profiles, keymaps, settings profiles and dictionaries, for writing them by hand or with an AI chat.
 
 ## Move from Backtalk Aaron

@@ -872,6 +872,10 @@
     <string name="permission_direct_touch_label">choose where SandFly gives the app direct touch</string>
     <!-- Description of that permission. [CHAR LIMIT=NONE] -->
     <string name="permission_direct_touch_description">Lets the app turn SandFly direct touch on or off for parts of its screen while it is in front. You can turn direct touch off for the app in SandFly settings.</string>
+    <!-- Name of the permission that lets an app take keys of physical keyboards and other key input from SandFly, shown in the app's permission list. [CHAR LIMIT=NONE] -->
+    <string name="permission_keyboard_input_label">take keys from SandFly</string>
+    <!-- Description of that permission. [CHAR LIMIT=NONE] -->
+    <string name="permission_keyboard_input_description">Lets the app take keys from SandFly, also while it isn\'t in front. You can turn this off for the app in SandFly settings.</string>
     <!-- Name of the permission that an app needs to ask to be a braille display for SandFly, shown in the app's permission list. [CHAR LIMIT=NONE] -->
     <string name="permission_braille_display_label">ask to be a braille display for SandFly</string>
     <!-- Description of that permission. [CHAR LIMIT=NONE] -->
@@ -7260,6 +7264,12 @@
   <string name="ctrl_to_app_on">Ctrl goes to the app</string>
   <!-- Spoken when the Ctrl in this app command turns the setting off for the app in front: Ctrl pressed alone now only pauses speech. [CHAR LIMIT=NONE] -->
   <string name="ctrl_to_app_off">Ctrl pauses speech only</string>
+  <!-- Keyboard shortcuts settings: title of the screen that lists the apps that ask to take keys from SandFly, each with a check box that allows it. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_keyboard_input_apps">Keyboard input to apps</string>
+  <!-- Keyboard input to apps: shown instead of the list when no installed app asks to take keys. [CHAR LIMIT=NONE] -->
+  <string name="keyboard_input_apps_none">No installed app asks for keys</string>
+  <!-- Spoken when an app starts taking every key from SandFly, so that keys go to the app instead of running SandFly commands. %1$s is the app name. [CHAR LIMIT=NONE] -->
+  <string name="keyboard_input_to_app">Keyboard input to <xliff:g id="app" example="Portputer">%1$s</xliff:g></string>
     <!-- Title of the notification shown when a debuggable app, usually a developer's own build, uses a deprecated name of a SandFly API. The app's name is filled in. [CHAR LIMIT=NONE] -->
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> uses deprecated SandFly API names</string>
     <!-- One line of that notification for each deprecated name the app used: the deprecated name, then the name to use instead. [CHAR LIMIT=NONE] -->

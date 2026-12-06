@@ -62,6 +62,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.review.ScreenReview;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.keyboardinput.KeyboardInputController;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
@@ -1084,11 +1085,14 @@ public class KeyComboManager
   }
 
   /**
-   * Returns whether SandFly keyboard input is off, turned off by the user or by a script for the
-   * app shown: every key goes to Android except the keys of Turn SandFly keyboard input on or off.
+   * Returns whether SandFly keyboard input is off, turned off by the user, by a script for the app
+   * shown, or by an app that takes every key: every key goes to Android except the keys of Turn
+   * SandFly keyboard input on or off.
    */
   public boolean isKeyboardInputOff() {
-    return keyboardInputOff || Scripts.passesAllKeys();
+    return keyboardInputOff
+        || Scripts.passesAllKeys()
+        || KeyboardInputController.appTakesAllKeys();
   }
 
   /**
@@ -1101,13 +1105,20 @@ public class KeyComboManager
 
   /**
    * Turns SandFly keyboard input off, or back on, and says which. Turning it on also ends a script's
-   * request to pass all keys to the app shown, until the script asks again.
+   * request to pass all keys to the app shown, until the script asks again, and stops apps that take
+   * every key until they ask again, come to the front again, or this runs again.
    */
   public void toggleKeyboardInput() {
+    if (KeyboardInputController.releaseApps()) {
+      keyboardInputOff = false;
+      LogUtils.i(TAG, "Keys back to the app that takes them");
+      return;
+    }
     boolean off = !isKeyboardInputOff();
     keyboardInputOff = off;
     if (!off) {
       Scripts.stopPassingAllKeys();
+      KeyboardInputController.holdApps();
     }
     LogUtils.i(TAG, "SandFly keyboard input %s", off ? "off" : "on");
     if (pipeline == null) {
@@ -1185,7 +1196,7 @@ public class KeyComboManager
   }
 
   /** Whether the key down [event] completes the keys of Turn SandFly keyboard input on or off. */
-  private boolean isKeyboardInputToggle(KeyEvent event) {
+  public boolean isKeyboardInputToggle(KeyEvent event) {
     if (keyComboModel == null || KeyEvent.isModifierKey(event.getKeyCode())) {
       return false;
     }
