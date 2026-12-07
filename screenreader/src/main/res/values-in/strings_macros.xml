@@ -232,4 +232,6 @@
     <string name="macro_list_on_screen">Daftar di layar</string>
     <string name="macro_insert_value">Sisipkan nilai</string>
     <string name="macro_value_clipboard">Papan klip</string>
+    <string name="macro_do_ask_ai">Tanya AI</string>
+    <string name="macro_silent_stop">Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis</string>
 </resources>

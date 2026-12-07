@@ -191,7 +191,7 @@ Di **Braille** > **Keyboard braille**:
 - **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara SandFly. Tema suara dapat menggantikannya. Nonaktif secara default. Lihat [](#sound).
 - **Ucapkan "Mengirim teks"**: mengumumkan "Mengirim teks" saat Anda mengirim teks dengan geser ke atas menggunakan dua jari. Aktif secara default.
 - **Biarkan keyboard tetap terbuka setelah mengirim**: keyboard braille tetap terbuka setelah Kirim teks menekan tombol kirim di sebelah kolom. Jika nonaktif, keyboard disembunyikan setiap kali Kirim teks dijalankan. Nonaktif secara default.
-- **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
+- **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. **Beralih ke keyboard berikutnya** juga kembali ke keyboard itu. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
 - **Awali kalimat dengan huruf kapital**: mengetikkan huruf pertama kalimat sebagai huruf kapital, di awal kolom, setelah baris baru, dan setelah titik, tanda tanya, atau tanda seru yang diikuti spasi. Setelan ini tidak mengubah kolom sandi, alamat email, alamat web, atau angka. Nonaktif secara default.
 
 Keyboard braille menggunakan efek getaran yang sama dengan bagian SandFly lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
@@ -315,6 +315,7 @@ Grup **Umum** berisi:
 - **Gulir otomatis**: memajukan tampilan dengan kecepatan tertentu. Tekan Spasi dengan titik 1, 2, 4, 5, dan 6 untuk mengaktifkan atau menonaktifkannya. Tekan Spasi dengan titik 4 untuk memperpanjang durasi, atau dengan titik 1 untuk memperpendeknya. **Sesuaikan durasi tampilan secara otomatis** mengubah durasi sesuai panjang teks, dan **Durasi tampilan default** mengatur durasinya.
 - **Tampilkan teks pada penampil braille**: menampilkan teks (subtitle) video dan media lainnya.
 - **Penampil dari aplikasi lain**: lihat [](#braille-displays-other-apps).
+- **Aplikasi yang memakai penampil braille**: lihat [](#braille-display-for-apps).
 - **Setelan lanjutan**: **Balik tombol geser ke atas dan geser ke bawah**, **Tampilkan output braille di layar**, **Durasi pesan** (**Pendek**, **Sedang**, atau **Panjang**), **Kursor berkedip setiap** (dari **Tidak pernah** hingga 2 detik, dengan default 0,75 detik), **Tampilkan kursor pada item yang tidak dapat diedit** (aktif secara default), **Tampilkan pesan perangkat**, yang menampilkan pesan seperti notifikasi dan panggilan masuk pada penampil braille, dan **Simpan pesan perangkat**, yang menyimpan daftar pesan tersebut. Buka daftar itu dengan Spasi dan titik 1, 3, 4, 5, 7, dan 8.
 
 Perintah **Buka setelan penampil braille**, di grup **Braille** pada **Perintah**, membuka setelan ini. Pintasan keyboard **Beralih antara singkat (tingkat 2) dan tidak singkat (tingkat 1)** dan **Tampilkan atau sembunyikan braille di layar untuk penampil braille yang terhubung** mengubah tingkat braille dan **Tampilkan output braille di layar** dari keyboard fisik. Lihat [](#appendix-keyboard-shortcuts).
@@ -330,7 +331,7 @@ Jika tombol tersebut sudah menjalankan perintah lain, dialog menawarkan untuk me
 
 **Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 
-Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks.
+Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks. Enter dan titik 8 saja membuat baris baru di kolom yang memiliki beberapa baris, seperti kolom pesan; di kolom lain, seperti kolom penelusuran, keduanya menekan Enter.
 
 Pada penampil braille EuroBraille, Spasi dengan titik 2, 3, 5, atau 6, serta Backspace dengan titik, tidak menjalankan apa pun sampai Anda menetapkan perintah padanya. Tombol routing kursor memindahkan kursor dan mengaktifkan item. Menekan joystick kanan mengaktifkan item, dan mendorongnya ke kiri atau kanan menggeser tampilan. Mendorong joystick kiri ke kiri atau kanan berpindah per karakter, sedangkan ke atas atau bawah berpindah per kata.
 
@@ -344,6 +345,16 @@ Penampil braille yang terhubung melalui Bluetooth atau USB selalu diutamakan. Sa
 
 Untuk pengembang, API-nya dijelaskan di [](#api-braille-display).
 
+#### Aplikasi yang memakai penampil braille {#braille-display-for-apps}
+
+Sebuah aplikasi dapat memakai penampil braille yang terhubung dengan BRLTTY miliknya sendiri, seperti LinDeck, yang memberikan penampil ke pembaca layar desktop Linux-nya. Selama aplikasi itu memegang penampil, SandFly tidak memakainya, dan aplikasi menerima tombol penampil seperti BRLTTY di komputer, dengan pengaturan tombol dari pembaca layarnya sendiri.
+
+SandFly meminjamkan penampil ke sebuah aplikasi hanya setelah Anda mengizinkannya. Saat sebuah aplikasi pertama kali meminta, SandFly menampilkan notifikasi "Izinkan" (aplikasi) "memakai penampil braille Anda?". Notifikasi ini membuka peringatan bahwa aplikasi akan menerima setiap tombol yang ditekan di penampil, termasuk apa yang Anda ketik. Pilih **Izinkan** atau **Jangan izinkan**. **Braille** > **Penampil braille** > **Aplikasi yang memakai penampil braille** mencantumkan aplikasi ini, untuk mengizinkan atau berhenti mengizinkan masing-masing.
+
+SandFly mengambil kembali penampil saat aplikasi mengembalikannya atau berhenti, dan selama perangkat terkunci.
+
+Untuk developer, API-nya dijelaskan di [Using the braille display from another app](https://github.com/aaron-gh/SandFly/blob/master/docs/braille-display-access-api.md).
+
 ### Kamus braille dan kamus simbol {#braille-dictionaries}
 
 **Braille** > **Kamus braille** mengubah teks di penampil braille, misalnya mengganti simbol dengan kata, atau menghilangkan teks dari tampilan. Entrinya terpisah dari kamus ucapan, yang mengubah cara teks diucapkan.
@@ -353,6 +364,6 @@ Untuk pengembang, API-nya dijelaskan di [](#api-braille-display).
 3. Pilih **Hanya kata utuh** atau **Ekspresi reguler** jika perlu.
 4. Pilih **Semua aplikasi** atau **Pilih aplikasi**.
 
-Entri diterapkan secara berurutan. Teks yang sedang Anda ketik dan layar SandFly sendiri ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
+Entri diterapkan secara berurutan. Teks yang sedang Anda ketik serta layar kamus ucapan, kamus simbol, dan kamus braille ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
 
 **Braille** > **Kamus simbol** membuka daftar yang sama dengan **Ucapan** > **Kamus simbol**: simbol atau urutan simbol yang diganti dalam ucapan maupun di penampil braille, seperti tanda titik yang diganti dengan spasi. Sebuah entri cocok dengan teks persisnya di mana saja, termasuk langsung setelah sebuah kata, dan diterapkan setelah kamus braille. Lihat [](#speech).

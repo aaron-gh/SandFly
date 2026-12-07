@@ -12,7 +12,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan SandFly. Layar ini 
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
 - **Keyboard virtual**: **Metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
-- **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Handwriting keyboard gestures**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
+- **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Gerakan keyboard tulisan tangan**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
 ### Mengetik di keyboard di layar {#typing-on-screen-keyboard}
 
@@ -52,7 +52,7 @@ Gboard dan Pixelboard versi sebelum 18.8 memutar umpan balik tombol hanya saat t
 
 #### Mengubah penundaan fokus pengetikan {#typing-focus-delay}
 
-**Mengetik** > **Penundaan fokus pengetikan** mengatur seberapa cepat SandFly membacakan tombol setelah Anda menyentuh keyboard: 0,15, 0,2, 0,25, atau 0,3 detik. Defaultnya adalah 0,3 detik. Jeda yang lebih singkat membacakan tombol lebih cepat. Setelan ini tersedia di Android 13 dan yang lebih baru.
+**Mengetik** > **Penundaan fokus pengetikan** mengatur seberapa cepat SandFly membacakan tombol setelah Anda menyentuh keyboard: **Tanpa penundaan (0,01 detik)**, 0,025, 0,05, 0,1, 0,15, 0,2, 0,25, atau 0,3 detik. Defaultnya adalah 0,3 detik. Jeda yang lebih singkat membacakan tombol lebih cepat. Saat sebuah tombol difokuskan, geseran yang mulai bergerak setelah penundaan menjadi eksplorasi sentuhan, sehingga penundaan tersingkat ditujukan untuk mengetik tanpa geseran. Setelan ini tersedia di Android 13 dan yang lebih baru.
 
 Anda juga dapat mengubah jeda ini saat mengetik menggunakan kontrol pembacaan **Penundaan fokus pengetikan**, di grup **Sentuhan** pada **Kontrol pembacaan**. Lihat [](#commands).
 
@@ -85,7 +85,7 @@ Saat fokus berada di kolom teks, kontrol pembacaan **Karakter**, **Kata**, **Bar
 1. Geser ke atas lalu ke bawah, atau ke bawah lalu ke atas, untuk memilih kontrol pembacaan. Anda juga dapat menggeser ke atas atau ke bawah dengan tiga jari.
 2. Geser ke bawah untuk memindahkan kursor maju, atau geser ke atas untuk memindahkannya mundur.
 
-Perintah **Pindahkan kursor ke awal** dan **Pindahkan kursor ke akhir** di grup **Pengeditan teks** pada **Perintah** memindahkan kursor ke awal atau akhir teks. Keduanya juga ada di tindakan kolom teks. Lihat [](#typing-editing-actions).
+Perintah **Awal teks** dan **Akhir teks** di grup **Navigasi menurut teks** pada **Perintah** memindahkan kursor ke awal atau akhir teks. **Pindahkan kursor ke awal** dan **Pindahkan kursor ke akhir** di tindakan kolom teks melakukan hal yang sama. Lihat [](#typing-editing-actions).
 
 Untuk gerakan default, lihat [](#appendix-gestures). Untuk kontrol pembacaan, lihat [](#commands).
 
@@ -113,6 +113,8 @@ Pada Peta tombol NVDA, **Mulai atau akhiri mode pemilihan** adalah Tombol SandFl
 
 **Pilih semua** memilih seluruh teks dalam kolom, dan **Hapus pilihan** menghapus pilihan tersebut.
 
+**Awal teks** dan **Akhir teks** juga berpindah ke awal atau akhir teks dari item yang difokuskan yang bukan kolom teks, seperti sebuah pesan, atau jika tidak, dari kolom teks yang memiliki fokus input atau kolom teks pertama di layar. Dalam mode pemilihan, keduanya memilih teks sampai ke sana.
+
 Mode pemilihan juga berfungsi pada teks yang bukan di dalam kolom teks, seperti pesan atau halaman web, serta lintas item. SandFly menyimpan pilihan ini sendiri: hanya teks yang dilewati kursor yang dipilih, dan berpindah ke item lain memulai rentang baru di sana. **Salin** kemudian menyalin semua rentang tersebut, satu rentang per baris.
 
 #### Menyalin, memotong, dan menempel {#typing-copy-cut-paste}
@@ -139,6 +141,7 @@ Grup **Pengeditan teks** pada **Perintah** juga memiliki:
 - **Hapus teks**: menghapus semua teks di kolom teks.
 - **Jumlah karakter**: membacakan panjang teks, seperti "12 karakter, 3 kata". Di kolom sandi, hanya karakter yang dihitung.
 - **Baca kolom teks**: membacakan seluruh teks dalam kolom teks, atau "Kosong" beserta petunjuknya jika tidak ada teks.
+- **Terjemahkan kolom teks**: mengganti teks di kolom teks, atau teks yang dipilih, dengan terjemahannya. Lihat [](#translation-text-field).
 - **Saran ejaan/tata bahasa**: membuka saran untuk kesalahan ketik di posisi kursor. Kontrol pembacaan **Periksa tata bahasa** berpindah di antara kesalahan ketik. **Mengetik** > **Ejaan** menentukan pemeriksa ejaan yang menemukannya; lihat [](#keyboards-word-suggestions).
 - **Dikte**: lihat [](#typing-dictate).
 - **Mulai pengeditan suara**: merekam perintah suara untuk kolom teks satu per satu. Lihat [](#voice-commands-editing).
@@ -149,7 +152,7 @@ Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan ge
 
 #### Perintah saat fokus di luar kolom teks {#typing-editing-no-field}
 
-Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Salin ke awal dokumen**, **Salin ke akhir dokumen**, **Hapus ke awal dokumen**, **Hapus ke akhir dokumen**, **Jumlah karakter**, dan **Baca kolom teks** bekerja pada kolom teks yang memiliki fokus input, atau jika tidak ada, pada kolom teks pertama di jendela saat ini menurut urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, SandFly mengucapkan "Tidak dapat diedit".
+Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Salin ke awal dokumen**, **Salin ke akhir dokumen**, **Hapus ke awal dokumen**, **Hapus ke akhir dokumen**, **Jumlah karakter**, dan **Baca kolom teks** bekerja pada kolom teks yang memiliki fokus input, atau jika tidak ada, pada kolom teks pertama di jendela saat ini menurut urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, SandFly mengucapkan "Tidak dapat diedit".
 
 ### Histori papan klip {#typing-clipboard-history}
 
@@ -219,11 +222,11 @@ Buka **Mengetik** > **Dikte** > **Pengenalan ucapan**, lalu pilih salah satu ops
 - **Pengenalan ucapan Android**: layanan pengenalan ucapan yang dipilih di setelan Android.
 - **GigaAM (Rusia)**: pengenalan bahasa Rusia di ponsel, dengan model GigaAM yang sudah diunduh. Dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-gigaam-models).
 
-Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Google di perangkat dan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
+Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte, dan dapat memutar suara mulainya setiap kali. Pengenalan ucapan Google di perangkat, serta pengenalan ucapan Android jika layanan Google yang dipilih di setelan Android, terus berjalan melewati jeda di Android 13 dan yang lebih baru, dan mulai lagi setiap lima menit; di versi sebelumnya, keduanya mulai lagi setelah setiap jeda. Jika pengenal ucapan terus berhenti seketika tanpa teks apa pun, dikte berhenti. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
 
 **Dikte** mengenali bahasa keyboard, seperti bahasa yang dipilih di Gboard, jika berbeda dari bahasa ponsel. Pengenalan ucapan Google di perangkat kemudian memerlukan paket bahasa untuk bahasa keyboard; tanpa paket itu, cara pengenalan ucapan berikutnya dalam urutan **Otomatis** yang digunakan. Perintah suara dan input suara lainnya menggunakan bahasa ponsel.
 
-Saat **Transkripsi langsung Rambler** aktif, SandFly mengalirkan rekaman saat Anda berbicara dan menerima teks setiap frasa saat Anda jeda, sehingga teks diketik lebih cepat setelah Anda berhenti. Jika aliran gagal, SandFly mengirimkan seluruh rekaman saat Anda berhenti. Setelan ini aktif secara default, dan hanya ditampilkan jika ada kunci API Gemini.
+Saat **Transkripsi langsung Rambler** aktif, SandFly mengalirkan rekaman saat Anda berbicara dan menerima teks sejauh ini setiap kali Anda jeda, sehingga teks diketik lebih cepat setelah Anda berhenti. Jika aliran gagal, SandFly mengirimkan seluruh rekaman saat Anda berhenti. Setelan ini aktif secara default, dan hanya ditampilkan jika ada kunci API Gemini.
 
 Catatan: Rekaman dikirim ke Google saat menggunakan Rambler. Dengan kunci API Gemini tingkat gratis, Google dapat menggunakan audio dan teks tersebut untuk meningkatkan produknya. Dengan kunci tingkat berbayar, Google tidak menggunakannya.
 
@@ -260,6 +263,7 @@ Saat **Mengetik** > **Dikte** > **Koreksi dikte dengan AI** aktif, SandFly mengi
 
 - **Layanan AI untuk dikte**: **Sama dengan Layanan AI** (default), layanan AI mana pun yang sudah disiapkan, atau **AI di perangkat** jika modelnya sudah diunduh. Dengan AI di perangkat, seluruh proses dikte tetap berada di ponsel. Lihat [](#descriptions).
 - **Instruksi koreksi**: instruksi yang diterima layanan AI, seperti bahasa atau gaya. Kolom ini dimulai dengan perintah bawaan. Menyimpannya tanpa perubahan atau kosong akan tetap menggunakan perintah bawaan.
+- **Bahasa dikte**: bahasa yang Anda gunakan saat mendikte. Bahasa ini dikirim ke Rambler dan ke layanan AI yang mengoreksi dikte, sehingga ucapan ditulis dalam bahasa dan aksaranya sendiri. Secara default tidak ada: bahasa dideteksi. Jika Rambler tidak mendukung salah satu bahasa yang dipilih, Rambler mendeteksi bahasanya. Perintah suara tidak memakai setelan ini.
 
 Jika layanan tidak merespons dalam 20 detik (60 detik untuk AI di perangkat), atau mengembalikan teks yang jauh lebih panjang dari ucapannya, SandFly mengetikkan teks sesuai hasil pengenalan aslinya. Menjalankan **Dikte** sebelum layanan merespons akan langsung melakukan hal yang sama.
 
@@ -294,6 +298,8 @@ Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Gor
 
 **Mengetik** > **Tunggu setelah menulis** mengatur waktu tunggu, dari 0,2 hingga 1 detik. Defaultnya adalah 0,6 detik. Waktu tunggu yang lebih singkat mengetik lebih cepat, tetapi setiap goresan dari huruf bergoresan ganda, seperti H, harus dimulai dalam batas waktu tersebut. Setelan ini juga berlaku untuk perintah **Tulis huruf kontrol pembacaan** dan **Tulis nama aplikasi untuk membukanya**. Lihat [](#commands).
 
+Satu jari menulis. Gerakan dengan dua hingga empat jari menjalankan tindakan. Inilah gerakan default; untuk mengubahnya, lihat [](#typing-handwriting-gestures).
+
 | Gerakan | Tindakan |
 | --- | --- |
 | Geser ke kanan dengan dua jari | Mengetik spasi |
@@ -311,11 +317,21 @@ Saat keyboard tulisan tangan ditampilkan, hanya perintah yang tidak membuka jend
 
 #### Mengubah gerakan keyboard tulisan tangan {#typing-handwriting-gestures}
 
-Satu jari menulis; gerakan dengan dua hingga empat jari menjalankan tindakan. **Mengetik** > **Handwriting keyboard gestures** mengatur tindakan setiap gerakan: ketuk, ketuk dua kali, atau ketuk tiga kali, atau geser ke atas, bawah, kiri, atau kanan, dengan dua, tiga, atau empat jari. Gerakan yang tidak ada dalam tabel di atas memiliki **No action** secara default. Keyboard membaca gerakan saat terbuka. Jika ketuk dua kali atau ketuk tiga kali memiliki tindakan, ketukan dengan jumlah jari yang sama menunggu ketukan berikutnya sebelum tindakannya dijalankan.
+**Mengetik** > **Gerakan keyboard tulisan tangan** mengatur tindakan setiap gerakan: ketuk, ketuk dua kali, atau ketuk tiga kali, atau geser ke atas, bawah, kiri, atau kanan, dengan dua, tiga, atau empat jari. Gerakan yang tidak ada dalam tabel di atas memiliki **Tidak ada tindakan** secara default. Keyboard membaca gerakan saat terbuka.
 
-Tindakannya adalah: **Type a space**, **Delete the character before the cursor**, **New line or field action**, **Next reading of the last writing**, **Read the text before the cursor**, **Read all text**, **Move to the next character**, **Move to the previous character**, **Move to the next word**, **Move to the previous word**, **Move to the next sentence**, **Move to the previous sentence**, **Move to the next paragraph**, **Move to the previous paragraph**, **Move to the start of the text**, **Move to the end of the text**, **Turn selection mode on or off**, **Select all**, **Cut**, **Copy**, **Paste**, **Select all and delete**, **Open the tutorial**, **Hide the keyboard**, **Next keyboard**, **Previous keyboard**.
+Jika ketuk dua kali atau ketuk tiga kali memiliki tindakan, ketukan dengan jumlah jari yang sama menunggu ketukan berikutnya sebelum tindakannya dijalankan.
 
-Gerakan kursor membacakan karakter, kata, kalimat, atau paragraf yang dilewati, atau "Awal kolom" atau "Akhir kolom". Paragraf berakhir pada jeda baris. Saat mode pilihan aktif, gerakan kursor memilih teks. Mengetik, menghapus, memotong, menyalin, dan menempel menonaktifkan mode pilihan. **Select all** mengaktifkan mode pilihan. Memotong dan menyalin menyimpan teks di histori papan klip. Lihat [](#typing-clipboard-history). Tutorial mengajarkan gerakan default. Di bidang teks SandFly, hanya **Select all**, **Cut**, **Copy**, **Paste**, dan **Select all and delete** yang berjalan, dan tidak ada yang dibacakan.
+Tindakannya adalah:
+
+- **Ketik spasi**, **Hapus karakter sebelum kursor**, **Baris baru atau tindakan kolom**, dan **Hasil pengenalan berikutnya untuk tulisan terakhir**.
+- **Baca teks sebelum kursor** dan **Baca semua teks**.
+- **Pindah ke karakter berikutnya**, **Pindah ke karakter sebelumnya**, **Pindah ke kata berikutnya**, **Pindah ke kata sebelumnya**, **Pindah ke kalimat berikutnya**, **Pindah ke kalimat sebelumnya**, **Pindah ke paragraf berikutnya**, dan **Pindah ke paragraf sebelumnya**. SandFly membacakan karakter, kata, kalimat, atau paragraf yang dilewati, atau "Awal kolom" atau "Akhir kolom". Paragraf berakhir pada pergantian baris.
+- **Pindah ke awal teks** dan **Pindah ke akhir teks**.
+- **Aktifkan atau nonaktifkan mode pemilihan**. Selama mode pemilihan aktif, gerakan kursor memilih teks, dan SandFly membacakan teks yang dipilih atau batal dipilih. Mengetik, menghapus, memotong, menyalin, dan menempel menonaktifkan mode pemilihan.
+- **Pilih semua**, yang juga mengaktifkan mode pemilihan, **Potong**, **Salin**, **Tempel**, dan **Pilih semua dan hapus**. Memotong dan menyalin menyimpan teks di histori papan klip. Lihat [](#typing-clipboard-history).
+- **Buka tutorial**, **Sembunyikan keyboard**, **Keyboard berikutnya**, dan **Keyboard sebelumnya**.
+
+Tutorial mengajarkan gerakan default. Di kolom teks SandFly, hanya **Pilih semua**, **Potong**, **Salin**, **Tempel**, dan **Pilih semua dan hapus** yang berjalan, dan tidak ada yang dibacakan.
 
 ### Keyboard fisik {#typing-physical-keyboard}
 

@@ -72,4 +72,6 @@
     <string name="summary_pref_on_device_ai_ignore_memory_limits">Memungkinkan pemilihan model yang memerlukan lebih banyak memori daripada yang dimiliki ponsel ini, dan memuatnya tanpa memeriksa memori kosong, untuk menguji apa yang terjadi saat Android menghentikannya.</string>
     <string name="on_device_ai_not_enough_memory">Memori kosong tidak cukup untuk %1$s. Tutup beberapa aplikasi, atau pilih model yang lebih kecil di setelan AI di perangkat.</string>
     <string name="on_device_ai_stopped">%1$s berhenti, mungkin karena memori ponsel habis. Pilih model yang lebih kecil di setelan AI di perangkat.</string>
+    <string name="on_device_ai_timed_out">%1$s terlalu lama menjawab. Coba lagi, atau setel Batas waktu jawaban yang lebih lama di setelan AI di perangkat.</string>
+    <string name="on_device_ai_still_stopping">Model di perangkat masih menghentikan jawaban sebelumnya. Silakan coba sebentar lagi.</string>
 </resources>

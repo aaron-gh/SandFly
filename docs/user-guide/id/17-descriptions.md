@@ -139,6 +139,7 @@ Layar ini memiliki item berikut:
 
 - **Layanan AI**: layanan yang sedang digunakan. Daftar ini hanya menampilkan layanan yang sudah diatur, serta **Tidak ada**.
 - Item setelan untuk setiap layanan: **Setelan SandFly Pro**, **Setelan Gemini**, **Setelan Claude**, **Setelan OpenAI (ChatGPT)**, **Setelan Mistral**, **Setelan Groq**, **Setelan OpenRouter**, **Setelan Ollama Cloud**, **Setelan Qwen**, **Setelan Zhipu GLM**, **Setelan Baichuan**, **Setelan DeepSeek**, **Setelan Kimi**, **Setelan Hunyuan**, **Setelan SiliconFlow**, dan **Setelan Layanan lainnya**. Item untuk layanan yang sedang dipakai bertuliskan **Sedang digunakan**, sedangkan item untuk layanan yang belum diatur bertuliskan **Belum disiapkan**. **Setelan SandFly Pro** tersedia pada build dengan SandFly Pro dan membuka layar SandFly Pro. Lihat [](#pro).
+- **Bahasa jawaban AI**: bahasa deskripsi, jawaban pertanyaan, hasil Pengenalan langsung, balasan perintah suara, dan pesan agen SandFly Pro. **Bahasa perangkat** (default); **Bahasa pertanyaan atau teks**, yaitu bahasa pertanyaan, atau untuk deskripsi tanpa pertanyaan, bahasa teks di layar atau di gambar, dan bahasa perangkat jika tidak ada teks; atau sebuah bahasa dari daftar. Model di perangkat yang tidak mendukung bahasa itu menjawab dalam bahasa Inggris, lalu diterjemahkan di ponsel. Terjemahan memakai bahasa targetnya sendiri; lihat [](#translation).
 - **AI di perangkat**: lihat [](#descriptions-on-device).
 - **Biarkan model pengenalan tetap dimuat** dan **Server unduhan model**: lihat [](#descriptions-model-settings).
 

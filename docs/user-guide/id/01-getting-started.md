@@ -128,6 +128,8 @@ Untuk membuka setelan SandFly, lakukan salah satu langkah berikut:
 
 Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu SandFly, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, SandFly Pro, Skrip, Label khusus, Setelan cepat, Ringkasan, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
 
+**Setelan aksesibilitas Android**, setelah **Shizuku dan root**, membuka **Aksesibilitas** di setelan Android. Kembali akan membawa Anda ke setelan SandFly.
+
 #### Menelusuri setelan {#getting-started-search}
 
 **Telusuri**, di bagian atas layar setelan utama, mencari setelan dan perintah di setiap layar setelan.

@@ -60,4 +60,6 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Tidak ada layanan AI yang disiapkan</string>
     <string name="ai_service_control_one">Hanya satu layanan AI yang disiapkan</string>
+    <string name="title_pref_ai_answer_language">Bahasa jawaban AI</string>
+    <string name="ai_answer_language_source">Bahasa pertanyaan atau teks</string>
 </resources>

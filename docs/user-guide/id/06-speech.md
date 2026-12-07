@@ -27,6 +27,8 @@ Penggeser di grup **Suara** mengatur ucapan **Default SandFly**. Penggeser ini h
 
 **Besar perubahan kecepatan bicara**, di bawah **Kecepatan bicara**, mengatur seberapa besar kecepatan berubah setiap kali Anda mengubahnya dengan penggeser **Kecepatan bicara** di layar ini dan di profil suara, kontrol pembacaan **Kecepatan bicara**, serta perintah kecepatan bicara. **10% dari kecepatan**, yang merupakan default, mengubah kecepatan yang sedang digunakan sebesar sepersepuluhnya. **1%**, **2%**, **5%**, **10%**, dan **20%** berpindah ke kelipatan berikutnya dari langkah tersebut, misalnya dari 133% ke 135% dengan **5%**.
 
+**Reset setelan ucapan**, di bawah **Volume ucapan**, mengatur kecepatan bicara, tinggi nada, dan volume ke 100% serta suara yang digunakan ke **Default SandFly**, setelah konfirmasi. Ini tidak mengubah profil suara, suara menurut bahasa, atau mesin ucapan.
+
 Saat profil suara sedang digunakan, item **Profil suara** menampilkan "Digunakan:" diikuti nama profilnya, dan penggeser ini tidak mengubah suara profil tersebut. Dalam keadaan ini, mengubah kecepatan atau tinggi nada melalui perintah atau kontrol pembacaan akan mengubah profil yang sedang digunakan. Lihat [](#speech-voice-profiles).
 
 Anda juga dapat mengubah ucapan tanpa membuka setelan:
@@ -126,6 +128,12 @@ Setelan ini bekerja seperti **Suara untuk respons perintah dan pengeditan teks**
 
 **Antrekan pop-up** menentukan apa yang terjadi jika pop-up muncul saat pop-up lain sedang diucapkan. Jika aktif, yang merupakan default, pop-up baru menunggu pop-up sebelumnya. Jika nonaktif, pop-up baru menggantikan pop-up sebelumnya. Jika **Bacakan pop-up bersamaan dengan ucapan SandFly** aktif, suara itu berhenti mengucapkan pop-up lama, juga saat suara SandFly yang mengucapkan pop-up baru. Hanya pop-up yang digantikan.
 
+### Suara gema keyboard {#speech-keyboard-echo}
+
+**Ucapan** > **Suara untuk gema keyboard** menyetel suara yang mengucapkan apa yang Anda ketik dan hapus dengan keyboard di layar, keyboard fisik, keyboard braille, dan keyboard tulisan tangan, serta dengan penampil braille. **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles). Apa yang diucapkan saat Anda mengetik diatur di **Mengetik** > **Gema keyboard**. Lihat [](#typing-keyboard-echo).
+
+Tombol berikutnya menyela suara ini. Selama profil itu membacakan notifikasi, suara SandFly sendiri yang mengucapkan teksnya.
+
 ### Efek ucapan {#voice-effects}
 
 **Ucapan** > **Efek ucapan** menyetel equalizer 11 pita dan efek kompresi untuk **Default SandFly**. **Efek ucapan** di layar profil suara menyetelnya untuk profil tersebut. Profil baru dimulai dengan efek ucapan milik **Default SandFly**. Efek ucapan tidak tersedia di jam tangan.
@@ -184,7 +192,7 @@ Kontrol pembacaan **Bahasa lisan** dan perintah **Ubah bahasa lisan** mengubah b
 Grup **Pengucapan** berisi:
 
 - **Gunakan perubahan tinggi nada**: mengucapkan huruf yang dihapus dengan nada suara lebih tinggi. Aktif secara default.
-- **Ucapkan huruf secara fonetik saat meninjau**: untuk huruf yang Anda telusuri per karakter dan teks yang dieja.
+- **Ucapkan huruf secara fonetik saat meninjau**: untuk huruf yang Anda telusuri atau pilih per karakter, dan teks yang dieja.
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.
 - **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian barisnya. Nonaktif secara default.
@@ -199,7 +207,7 @@ Kedua setelan huruf fonetik masing-masing memiliki empat pilihan:
 
 ### Kamus ucapan {#speech-dictionary}
 
-**Ucapan** > **Kamus ucapan** mengubah cara teks diucapkan pada semua ucapan, seperti suatu kata diucapkan sebagai kata lain, atau suatu simbol diucapkan sebagai spasi. Entri diterapkan secara berurutan, masing-masing terhadap teks hasil entri sebelumnya. Layar setelan SandFly tetap dibaca sebagaimana tertulis.
+**Ucapan** > **Kamus ucapan** mengubah cara teks diucapkan pada semua ucapan, seperti suatu kata diucapkan sebagai kata lain, atau suatu simbol diucapkan sebagai spasi. Entri diterapkan secara berurutan, masing-masing terhadap teks hasil entri sebelumnya. Entri juga berlaku di layar setelan SandFly, kecuali di layar kamus ucapan, kamus simbol, dan kamus braille beserta dialognya, yang tetap dibaca sebagaimana tertulis.
 
 Untuk menambahkan entri:
 
@@ -239,7 +247,7 @@ SandFly tidak memutar ulang suara dan getaran item saat ucapan dilanjutkan.
 
 Perintah **Aktifkan atau nonaktifkan ucapan** menonaktifkan dan mengaktifkan semua ucapan.
 
-Pada keyboard fisik, menekan Ctrl saja akan menjeda ucapan. Lihat [](#keyboards).
+Pada keyboard fisik, menekan Ctrl saja akan menjeda ucapan. Aplikasi tidak menerima Ctrl yang ditekan sendiri, kecuali aplikasi di **Pintasan keyboard** > **Ctrl di aplikasi**. Lihat [](#keyboards-ctrl-in-apps).
 
 ### Menghentikan ucapan {#speech-stop}
 

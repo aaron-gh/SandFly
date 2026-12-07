@@ -71,7 +71,7 @@ Setelan ini hanya tersedia di ponsel dan tablet.
 
 Ringkasan SandFly menampilkan daftar aplikasi terbaru dalam satu kolom atau kisi yang dibacakan SandFly secara berurutan. Ringkasan ini terbuka menggantikan ringkasan sistem saat Anda mengaktifkan **Ringkasan** > **Gunakan ringkasan SandFly**. Setelan ini nonaktif secara default.
 
-Ringkasan SandFly memerlukan Shizuku atau root untuk membaca dan membuka aplikasi terbaru. Lihat [](#updates). Tanpa Shizuku, ringkasan sistem yang terbuka, dan SandFly mengucapkan "Shizuku tidak berjalan" atau "Shizuku tidak mengizinkan SandFly". Di layar kunci, ringkasan sistem yang terbuka.
+Dengan Shizuku atau root, ringkasan SandFly mencantumkan aplikasi terbaru dari sistem. Lihat [](#updates). Tanpa keduanya, ringkasan mencantumkan 20 aplikasi terakhir yang muncul di depan sejak SandFly dimulai, dan membuka aplikasi yang Anda pilih. Aplikasi yang tidak memiliki ikon di layar utama tidak ada di daftar ini, dan aplikasi di profil kerja terbuka di profil pribadi. SandFly menyimpan daftar ini di perangkat, hanya di memori, dan menghapusnya saat Anda mematikan SandFly. Selama daftar berisi kurang dari dua aplikasi, ringkasan sistem yang terbuka, dan SandFly mengucapkan "Shizuku tidak berjalan" atau "Shizuku tidak mengizinkan SandFly". Di layar kunci, ringkasan sistem yang terbuka.
 
 Setelan lainnya di **Ringkasan** adalah:
 
@@ -92,15 +92,23 @@ Di dalam ringkasan:
 - **Tutup semua**, di kiri bawah, menutup semua aplikasi terbaru.
 - **Ringkasan sistem**, di kanan bawah, membuka ringkasan sistem.
 
+**Tutup**, **Layar terpisah**, tombol Delete, dan **Tutup semua** memerlukan Shizuku atau root.
+
 Jalankan perintah **Ringkasan** lagi saat ringkasan sedang terbuka untuk beralih ke aplikasi sebelumnya. Perintah **Ringkasan sistem** membuka ringkasan sistem meskipun **Gunakan ringkasan SandFly** aktif.
 
 #### Beralih antar-aplikasi terbaru {#display-switch-apps}
 
 Perintah berikut berada di **Tindakan sistem**, belum ditetapkan secara default. Lihat [](#commands).
 
-- **Aplikasi sebelumnya**: beralih ke aplikasi yang digunakan sebelum aplikasi saat ini. SandFly mengucapkan "Tidak ada aplikasi sebelumnya" jika tidak ada. Tanpa Shizuku, SandFly membuka ringkasan sistem dan beralih ke aplikasi sebelumnya dari sana.
-- **Aplikasi lebih lama**: membuka aplikasi berikutnya yang lebih lama di daftar aplikasi terbaru. Jalankan lagi untuk mundur lebih jauh. SandFly menyebutkan nama setiap aplikasi, dan "Tidak ada aplikasi lebih lama" di akhir daftar. Tanpa Shizuku, Aplikasi lebih lama berfungsi sama dengan Aplikasi sebelumnya.
-- **Aplikasi lebih baru**: kembali menuju aplikasi paling baru setelah menggunakan **Aplikasi lebih lama**. SandFly mengucapkan "Tidak ada aplikasi lebih baru" saat sudah di aplikasi paling baru. Aplikasi lebih baru memerlukan Shizuku.
+- **Aplikasi sebelumnya**: membuka aplikasi yang digunakan sebelum aplikasi saat ini. Jalankan lagi untuk mundur lebih jauh. SandFly mengucapkan nama setiap aplikasi, dan "Tidak ada aplikasi sebelumnya" di akhir daftar.
+- **Aplikasi berikutnya**: maju lagi, setelah **Aplikasi sebelumnya**. SandFly mengucapkan "Tidak ada aplikasi berikutnya" di aplikasi paling baru.
+- **Buka aplikasi terakhir**: beralih ke aplikasi yang digunakan sebelum aplikasi saat ini. Jalankan lagi untuk beralih kembali.
+
+Urutan aplikasi tetap sama sampai Anda membuka layar utama atau membuka aplikasi dengan cara lain. Aplikasi di depan lalu menjadi aplikasi paling baru.
+
+Tanpa Shizuku atau root, perintah ini memakai daftar aplikasi yang dijelaskan di [](#display-overview). Jika daftar itu tidak memiliki aplikasi sebelumnya, seperti setelah SandFly dimulai, **Aplikasi sebelumnya** dan **Buka aplikasi terakhir** membuka ringkasan sistem dan beralih ke aplikasi sebelumnya dari sana.
+
+**Aplikasi sebelumnya** bernama **Aplikasi lebih lama** di beberapa versi, dan **Aplikasi berikutnya** bernama **Aplikasi lebih baru**. Gerakan, pintasan keyboard, dan perintah suara yang memakai nama ini tetap berfungsi.
 
 Saat **Gunakan ringkasan SandFly** aktif dan Shizuku berjalan, Alt+Tab pada keyboard fisik dapat beralih aplikasi tanpa membuka jendela:
 

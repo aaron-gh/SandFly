@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Judul 5 berikutnya</string>
   <string name="shortcut_previous_heading_6">Judul 6 sebelumnya</string>
   <string name="shortcut_next_heading_6">Judul 6 berikutnya</string>
+  <string name="shortcut_text_start">Awal teks</string>
+  <string name="shortcut_text_end">Akhir teks</string>
 </resources>
