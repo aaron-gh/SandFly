@@ -5467,6 +5467,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityFocusInterpreter.setHoldKeysDown(
         getBooleanPref(
             R.string.pref_typing_hold_keys_down_key, R.bool.pref_typing_hold_keys_down_default));
+    accessibilityFocusInterpreter.setPinPadTyping(
+        SharedPreferencesUtils.getIntFromStringPref(
+            prefs, res, R.string.pref_pin_pad_typing_key, R.string.pref_pin_pad_typing_default));
     TwoFingerRotationTracker.setStepDegrees(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs,

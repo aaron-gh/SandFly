@@ -109,6 +109,20 @@ public class FocusProcessorForTapAndTouchExploration {
   public @interface TypingMethod {}
 
   /**
+   * PIN pad typing: how text entry keys outside the keyboard, such as the keys of the lock screen
+   * PIN pad, are typed. With PIN_PAD_SAME_AS_KEYBOARD they lift to type unless the typing method is
+   * DOUBLE_TAP.
+   */
+  public static final int PIN_PAD_SAME_AS_KEYBOARD = 0;
+  public static final int PIN_PAD_LIFT_TO_TYPE = 1;
+  public static final int PIN_PAD_DOUBLE_TAP = 2;
+
+  /** PIN pad typing options. */
+  @IntDef({PIN_PAD_SAME_AS_KEYBOARD, PIN_PAD_LIFT_TO_TYPE, PIN_PAD_DOUBLE_TAP})
+  @Retention(RetentionPolicy.SOURCE)
+  public @interface PinPadTyping {}
+
+  /**
    * The end of the view ID of Gboard's action key, which is Enter, Done, Send, Search, or Go,
    * depending on the text field.
    */
@@ -200,6 +214,9 @@ public class FocusProcessorForTapAndTouchExploration {
 
   /** Indicates the current input type. */
   @TypingMethod private int typingMethod = LIFT_TO_TYPE;
+
+  /** How keys of a PIN pad outside the keyboard are typed. */
+  @PinPadTyping private int pinPadTyping = PIN_PAD_SAME_AS_KEYBOARD;
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
   // Boolean values representing states in the state machine.
@@ -469,7 +486,7 @@ public class FocusProcessorForTapAndTouchExploration {
         && !hasHoveredEnterNode
         && touchedFocusableNode != null
         && isTapExploration
-        && !(isEnableLiftToType() && supportsLiftToType(touchedFocusableNode))) {
+        && !typesOnLift(touchedFocusableNode)) {
       // Touch exploration started after the finger lifted, so the touch was a tap: the item is
       // activated when the touch ends, which follows at once, without being focused first.
       hasHoveredEnterNode = true;
@@ -543,7 +560,7 @@ public class FocusProcessorForTapAndTouchExploration {
       return onHoverEnterGeneralNode(touchedFocusableNode, eventId);
     }
 
-    if (isEnableLiftToType() && supportsLiftToType(touchedFocusableNode)) {
+    if (typesOnLift(touchedFocusableNode)) {
       if (touchedFocusableNode.isAccessibilityFocused()) {
         mayBeRefocusAction = false;
         if (AccessibilityNodeInfoUtils.isLongClickable(touchedFocusableNode)) {
@@ -616,8 +633,33 @@ public class FocusProcessorForTapAndTouchExploration {
         bounds.left, bounds.top, bounds.right, bounds.bottom, display.x, display.y);
   }
 
+  /**
+   * Returns whether lifting the finger on {@code node} types it: a key with a typing method other
+   * than double-tap, or a PIN pad key as PIN pad typing says.
+   */
+  private boolean typesOnLift(@Nullable AccessibilityNodeInfoCompat node) {
+    if (pinPadTyping != PIN_PAD_SAME_AS_KEYBOARD && isPinPadKey(node)) {
+      return pinPadTyping == PIN_PAD_LIFT_TO_TYPE;
+    }
+    return isEnableLiftToType() && supportsLiftToType(node);
+  }
+
+  /**
+   * Returns whether {@code node} is a text entry key outside the keyboard, such as a key of the
+   * lock screen PIN pad.
+   */
+  @VisibleForTesting
+  static boolean isPinPadKey(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null
+        && Role.getRole(node) == Role.ROLE_TEXT_ENTRY_KEY
+        && !AccessibilityNodeInfoUtils.isKeyboard(node);
+  }
+
   /** @return {@code true} if the role of node support lift-to-type functionality. */
   private boolean supportsLiftToType(AccessibilityNodeInfoCompat accessibilityNodeInfoCompat) {
+    if (pinPadTyping != PIN_PAD_SAME_AS_KEYBOARD && isPinPadKey(accessibilityNodeInfoCompat)) {
+      return pinPadTyping == PIN_PAD_LIFT_TO_TYPE;
+    }
     if (typingMethod == LIFT_TO_TYPE_EXCEPT_ACTION_KEY
         && !liftsToType(typingMethod, accessibilityNodeInfoCompat)) {
       return false;
@@ -715,7 +757,7 @@ public class FocusProcessorForTapAndTouchExploration {
     if (node == null
         || !mayBeLiftToType
         || isSplitTap
-        || (isEnableLiftToType() && supportsLiftToType(node))
+        || typesOnLift(node)
         || !shouldLiftToActivate(node)) {
       return;
     }
@@ -810,7 +852,7 @@ public class FocusProcessorForTapAndTouchExploration {
     return mayBeLiftToType
         && !isSplitTap
         && !typesOnHoverExit(lastFocusableNodeBeingTouched)
-        && ((isEnableLiftToType() && supportsLiftToType(lastFocusableNodeBeingTouched))
+        && (typesOnLift(lastFocusableNodeBeingTouched)
             || shouldLiftToActivate(lastFocusableNodeBeingTouched));
   }
 
@@ -871,8 +913,7 @@ public class FocusProcessorForTapAndTouchExploration {
             eventId, /* event= */ null, Interpretation.Touch.create(TOUCH_UNFOCUSED_NODE, node));
 
     if (result
-        && isEnableLiftToType()
-        && supportsLiftToType(node)
+        && typesOnLift(node)
         && AccessibilityNodeInfoUtils.isLongClickable(node)) {
       postDelayHandler.longPressAfterTimeout();
     }
@@ -979,6 +1020,11 @@ public class FocusProcessorForTapAndTouchExploration {
   @TypingMethod
   public int getTypingMethod() {
     return typingMethod;
+  }
+
+  /** Sets how keys of a PIN pad outside the keyboard are typed. */
+  public void setPinPadTyping(@PinPadTyping int pinPadTyping) {
+    this.pinPadTyping = pinPadTyping;
   }
 
   public void setTypingLongPressDurationMs(int duration) {

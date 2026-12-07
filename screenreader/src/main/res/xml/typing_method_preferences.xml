@@ -39,4 +39,12 @@
       android:key="@string/pref_typing_method_postfix_key"
       android:summary="@string/message_pref_typing_method_postfix"
       android:selectable="false" />
+
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_pin_pad_typing_default"
+      android:entries="@array/pref_pin_pad_typing_entries"
+      android:entryValues="@array/pref_pin_pad_typing_values"
+      android:key="@string/pref_pin_pad_typing_key"
+      android:summary="%s"
+      android:title="@string/title_pref_pin_pad_typing" />
 </PreferenceScreen>

@@ -1098,6 +1098,12 @@ public class AccessibilityFocusInterpreter
     focusProcessorForTapAndTouchExploration.setHoldKeysDown(holdKeysDown);
   }
 
+  /** Sets how keys of a PIN pad outside the keyboard are typed. */
+  public void setPinPadTyping(
+      @FocusProcessorForTapAndTouchExploration.PinPadTyping int pinPadTyping) {
+    focusProcessorForTapAndTouchExploration.setPinPadTyping(pinPadTyping);
+  }
+
   /** Sets what presses a key down when keys are held down. */
   public void setKeyHolder(FocusProcessorForTapAndTouchExploration.@Nullable KeyHolder keyHolder) {
     focusProcessorForTapAndTouchExploration.setKeyHolder(keyHolder);
