@@ -34,15 +34,18 @@ import java.util.zip.ZipInputStream
  * - Google Tensor: LiteRT's dispatch library for Tensor.
  * - Snapdragon: LiteRT's dispatch library for Qualcomm, and Qualcomm's QNN runtime for the chip's
  *   Hexagon NPU. The dispatch library refuses a QNN runtime older than the QAIRT SDK it was built
- *   with, which for LiteRT 2.3.0 is QAIRT 2.50.0.
+ *   with, which for LiteRT 2.4.1 is QAIRT 2.52.0.
+ *
+ * [LITERT_VERSION] must match the LiteRT that LiteRT-LM depends on: LiteRT 2.4 loads only dispatch
+ * libraries that export `LiteRtDispatchQueryInterface`, which those of 2.3 and older lack.
  */
 object NpuRuntime {
   private const val TAG = "NpuRuntime"
   private const val MAX_LIBRARY_BYTES = 40L * 1024 * 1024
   private const val TIMEOUT_MS = 30_000
 
-  private const val LITERT_VERSION = "2.3.0"
-  private const val QNN_VERSION = "2.50.0"
+  private const val LITERT_VERSION = "2.4.1"
+  private const val QNN_VERSION = "2.52.0"
   private const val GOOGLE_MAVEN = "https://dl.google.com/android/maven2/com/google/ai/edge/litert"
   private const val TENSOR_AAR =
     "$GOOGLE_MAVEN/litert-npu-runtime-google-tensor/$LITERT_VERSION/" +
@@ -71,7 +74,7 @@ object NpuRuntime {
       Library(
         TENSOR_AAR,
         "libLiteRtDispatch_GoogleTensor.so",
-        "e38144002de11a15f653bb34f1c7efa4cb5af7acdddca424eb32297c5b5f9391",
+        "c46a85d4362d77d1ce81eec8d990a2597372a30f874b78b1ad2b2d72d2a4874b",
       )
     )
 
@@ -80,18 +83,18 @@ object NpuRuntime {
       Library(
         QUALCOMM_AAR,
         "libLiteRtDispatch_Qualcomm.so",
-        "22e2d581555617c4a4dabc46ed74833829816e9cd13a0eea27dd4d2178049751",
+        "a5cdbc8da207eae2f9822fe6b19c61a8d26a584dbc71bb7a986b82195887a74e",
       ),
       Library(
         QNN_AAR,
         "libQnnHtp.so",
-        "30e2981965e687d71626c91397867da81247c639e598f49fa5d139cbb21255d0",
+        "10cefeda0429dd2ebe022d1b7e026ca6b04c2e7245c14d292b1ac93bc2a49a4b",
         preload = true,
       ),
       Library(
         QNN_AAR,
         "libQnnSystem.so",
-        "ca9e5429c77380e1c3f5a401f00288915ec2f6cc478979bafd57c665391d432f",
+        "dfad964db348edb8c2f1b5c663029e8a4b3220fe547742de7429a9c172f8c3fd",
         preload = true,
       ),
     )
@@ -107,10 +110,10 @@ object NpuRuntime {
             Library(
               QNN_AAR,
               "libQnnHtpV79Stub.so",
-              "d9f5eca67297125c572995526fc97b1c04cf6b8eb14c81eb0cef5115f58aa766",
+              "f0190e56f2069ad27f88b7b4d22482942da1258da9f7a54a568cdb4d4e387ae3",
               preload = true,
             ),
-            Library(QNN_AAR, "libQnnHtpV79Skel.so", "860c9d2e7c937c9fb8f8f18daa9a79cab6c566066a2d36f235f6c8708fdc75bd"),
+            Library(QNN_AAR, "libQnnHtpV79Skel.so", "3c65767ae10b2638be5e6893f284fd410ae76b0fa53ec617817c2ee3b91261ab"),
           )
       Accelerators.SNAPDRAGON_8_ELITE_GEN_5 ->
         QUALCOMM_COMMON +
@@ -118,10 +121,10 @@ object NpuRuntime {
             Library(
               QNN_AAR,
               "libQnnHtpV81Stub.so",
-              "e672e6047088a4440e3027663805b6de7b0531f3e21c45ddb2e19e3f29583d6c",
+              "510c62597b69f10118dff4311cc9f7e36d5069a616ef7bee6d60866544043f3b",
               preload = true,
             ),
-            Library(QNN_AAR, "libQnnHtpV81Skel.so", "02047c9fef8a22801c0eefaa79188e87b600372c9813dea3f621ba256d1ddce0"),
+            Library(QNN_AAR, "libQnnHtpV81Skel.so", "6779807367876702654a0101933f8a39c05610c37e7ddead2c4928d27de989d6"),
           )
       else -> emptyList()
     }
