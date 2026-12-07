@@ -15,7 +15,10 @@
  */
 package io.github.aaron_gh.sandfly.screenreader.keyboard
 
+import android.content.SharedPreferences
 import android.inputmethodservice.InputMethodService
+import android.os.Build
+import android.os.SystemClock
 import android.text.InputType
 import android.view.KeyCharacterMap
 import android.view.KeyEvent
@@ -23,8 +26,10 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.ExtractedText
 import android.view.inputmethod.ExtractedTextRequest
 import android.view.inputmethod.InputConnection
+import android.view.inputmethod.InputMethodSubtype
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -57,6 +62,10 @@ import java.util.Locale
  *   but gives the input method through its input connection: with Speak password characters on,
  *   it says a character typed, deleted or moved over, and Spell the password field spells the
  *   field ([PasswordSpeech]). Only lengths are logged.
+ * - Keyboard languages: with two or more chosen, Ctrl + Space, which SandFly takes for it, switches
+ *   the Word list language among them and says it. On Android 14 and later the keyboard has an input
+ *   method subtype for each, so that Android switches the physical keyboard layout too
+ *   ([KeyboardSubtypes]).
  */
 open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard {
   private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(this) }
@@ -81,6 +90,27 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
 
   /** Follows the password field being edited for Speak password characters. */
   private val passwordEcho by lazy { PasswordSpeech.Echo(this) }
+
+  /** The subtypes of the Keyboard languages, on Android 14 and later. */
+  private val subtypes by lazy {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) KeyboardSubtypes(this)
+    else null
+  }
+
+  /** Whether the subtypes were checked since the keyboard started, at the first text field. */
+  private var subtypesChecked = false
+
+  /**
+   * When the subtypes last changed, in uptime milliseconds. Android may choose one of them then,
+   * which isn't the user's choice of language.
+   */
+  private var subtypesChangedAt = 0L
+
+  /** Follows the Keyboard languages setting, for [subtypes]. Held here, as prefs hold it weakly. */
+  private val languagesListener =
+    SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+      if (key == getString(R.string.pref_sandfly_keyboard_languages_key)) updateSubtypes()
+    }
 
   /** Keys whose press the keyboard took, so that their repeats and release are taken too. */
   private val takenKeys = mutableSetOf<Int>()
@@ -180,6 +210,56 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
 
   override fun finishBrailleWord(): Boolean = editing && braille.finish()
 
+  override val takesLanguageKeys: Boolean
+    get() =
+      typing &&
+        KeyboardLanguages.switches(this, prefs) &&
+        !CtrlToApps.isOn(prefs, currentInputEditorInfo?.packageName)
+
+  override fun switchLanguage(next: Boolean): Boolean {
+    val language =
+      KeyboardLanguages.step(
+        KeyboardLanguages.chosen(this, prefs),
+        SpellingSettings.wordListLanguage(this, prefs),
+        next,
+      ) ?: return false
+    LogUtils.i(TAG, "Keyboard language %s", language.code)
+    words.useLanguage(language)
+    SandFlyKeyboardHost.speak(language.displayName)
+    subtypes?.select(language)
+    return true
+  }
+
+  /**
+   * Gives the keyboard the subtypes of the Keyboard languages, and selects the one of the language
+   * in use, which becomes the first of them where it isn't one, so that the layout matches it.
+   */
+  private fun updateSubtypes() {
+    val subtypes = subtypes ?: return
+    val chosen = KeyboardLanguages.chosen(this, prefs)
+    if (subtypes.update(chosen)) subtypesChangedAt = SystemClock.uptimeMillis()
+    if (chosen.size < 2) return
+    val current = SpellingSettings.wordListLanguage(this, prefs)
+    val language = if (current != null && current in chosen) current else chosen.first()
+    if (language != current) words.useLanguage(language)
+    subtypes.select(language)
+  }
+
+  /**
+   * Another subtype chosen in Android, such as in its keyboard switcher or with its own language
+   * switch keys, makes its language the Word list language.
+   */
+  override fun onCurrentInputMethodSubtypeChanged(newSubtype: InputMethodSubtype?) {
+    super.onCurrentInputMethodSubtypeChanged(newSubtype)
+    val language: WordLanguage = KeyboardSubtypes.languageOf(newSubtype) ?: return
+    if (SystemClock.uptimeMillis() - subtypesChangedAt < SUBTYPES_CHANGE_MS) return
+    if (language == SpellingSettings.wordListLanguage(this, prefs)) return
+    if (language !in KeyboardLanguages.chosen(this, prefs)) return
+    LogUtils.i(TAG, "Keyboard language %s from the input method subtype", language.code)
+    words.useLanguage(language)
+    if (typing) SandFlyKeyboardHost.speak(language.displayName)
+  }
+
   /** A key SandFly took, such as Shift + Sym, wasn't Shift pressed alone, and ends a Shift press. */
   override fun onKeyTaken() {
     shiftAlone = false
@@ -204,12 +284,14 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
       )
       .apply { isDaemon = true }
       .start()
+    if (subtypes != null) prefs.registerOnSharedPreferenceChangeListener(languagesListener)
   }
 
   override fun onDestroy() {
     if (SandFlyKeyboardHost.keyboard === this) {
       SandFlyKeyboardHost.keyboard = null
     }
+    if (subtypes != null) prefs.unregisterOnSharedPreferenceChangeListener(languagesListener)
     super.onDestroy()
   }
 
@@ -237,6 +319,11 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     followPasswordField()
     words.onStartInput(attribute, restarting)
     braille.onStartInput(attribute)
+    // Once the keyboard is connected to Android, which switching subtypes needs.
+    if (!subtypesChecked) {
+      subtypesChecked = true
+      updateSubtypes()
+    }
   }
 
   override fun onFinishInput() {
@@ -720,6 +807,9 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     const val MAX_EMOJI = 200
     const val PREF_RECENT = "pref_sandfly_keyboard_recent_"
     const val MAX_RECENT = 20
+
+    /** How long after the subtypes change Android's choice of one of them is ignored. */
+    const val SUBTYPES_CHANGE_MS = 2_000L
 
     /** The token of the extracted text requests that follow a password field. */
     const val PASSWORD_TOKEN = 0x5046

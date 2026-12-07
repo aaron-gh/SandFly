@@ -129,6 +129,12 @@
         android:key="@string/pref_sandfly_keyboard_word_language_key"
         android:summary="%s"
         android:title="@string/title_pref_sandfly_keyboard_word_language" />
+    <MultiSelectListPreference
+        android:dialogTitle="@string/title_pref_sandfly_keyboard_languages"
+        android:entries="@array/pref_sandfly_keyboard_languages_entries"
+        android:entryValues="@array/pref_sandfly_keyboard_languages_values"
+        android:key="@string/pref_sandfly_keyboard_languages_key"
+        android:title="@string/title_pref_sandfly_keyboard_languages" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:key="@string/pref_sandfly_keyboard_delete_learned_words_key"
         android:persistent="false"

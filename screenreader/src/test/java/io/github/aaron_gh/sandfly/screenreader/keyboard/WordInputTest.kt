@@ -294,6 +294,18 @@ class WordInputTest {
   }
 
   @Test
+  fun useLanguageSetsTheWordListAndClosesTheList() {
+    type("keyb")
+    press(KeyEvent.KEYCODE_DPAD_DOWN)
+    assertTrue(input.takesKey(KeyEvent.KEYCODE_ENTER))
+    input.useLanguage(WordLanguage.ES)
+    assertEquals(WordLanguage.ES, SpellingSettings.wordListLanguage(context, prefs))
+    assertFalse(input.takesKey(KeyEvent.KEYCODE_ENTER))
+    input.useLanguage(WordLanguage.EN_US)
+    assertEquals(WordLanguage.EN_US, SpellingSettings.wordListLanguage(context, prefs))
+  }
+
+  @Test
   fun commandsStepAndType() {
     type("keyb")
     val said = input.step(next = true, field, editing = true)

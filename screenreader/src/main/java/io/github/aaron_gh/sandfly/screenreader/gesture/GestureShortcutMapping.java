@@ -2685,6 +2685,11 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_previous_word_suggestion),
     TYPE_WORD_SUGGESTION(
         R.string.shortcut_value_type_word_suggestion, R.string.shortcut_type_word_suggestion),
+    NEXT_KEYBOARD_LANGUAGE(
+        R.string.shortcut_value_next_keyboard_language, R.string.shortcut_next_keyboard_language),
+    PREVIOUS_KEYBOARD_LANGUAGE(
+        R.string.shortcut_value_previous_keyboard_language,
+        R.string.shortcut_previous_keyboard_language),
     PREV_CONTAINER(R.string.shortcut_value_prev_container, R.string.shortcut_prev_container),
     NEXT_CONTAINER(R.string.shortcut_value_next_container, R.string.shortcut_next_container),
     PREVIOUS_WINDOW(R.string.shortcut_value_previous_window, R.string.shortcut_previous_window),

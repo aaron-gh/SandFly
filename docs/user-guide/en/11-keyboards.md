@@ -439,6 +439,7 @@ With Sym as the SandFly key, the symbol layer of the keyboard isn't available fr
 - **Braille input**, **Braille key presses** and **Braille keys**: with the SandFly keyboard, six keys type braille cells. **Braille input** is off by default. See [](#keyboards-braille-input).
 - **UEB contractions** and **Abbreviations**: with the SandFly keyboard, Space or Enter after an abbreviation types the text it stands for, such as today for td. **UEB contractions** is off by default. See [](#keyboards-abbreviations).
 - **Auto-correct**, **Word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language** and **Delete learned words**: corrections and suggestions for the word being typed with the SandFly keyboard. **Auto-correct** and **Word suggestions** are off by default. See [](#keyboards-word-suggestions).
+- **Keyboard languages**: the languages that Ctrl + Space switches between with the SandFly keyboard. None by default. See [](#keyboards-languages).
 - **Speak password characters**: with the SandFly keyboard, in password fields, SandFly says each character typed, deleted or passed over instead of "bullet". Off by default. See [](#keyboards-passwords).
 - **Android physical keyboard settings**: opens the physical keyboard settings of Android, such as the keyboard layout.
 
@@ -455,6 +456,7 @@ The SandFly keyboard is an input method for physical keyboards. It shows no keys
 - Emoji search and a symbol list.
 - Editing mode, in which single keys move the cursor and select, copy, cut and paste.
 - Auto-correct and word suggestions.
+- Several languages, which Ctrl + Space switches between.
 - The characters of password fields, which Android gives screen readers only as bullets.
 
 The SandFly keyboard isn't available on watches and TVs.
@@ -586,6 +588,16 @@ Words you type and choose rank higher in suggestions. These learned words, and t
 Auto-correct and word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
 Without arrow keys, use the commands **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**, in the **Text editing** category. They have no default shortcuts: assign them in **Keyboard shortcuts**, where **Only while editing** keeps the keys for typing elsewhere, or assign them to gestures. **Type word suggestion** types the suggestion said last, or the first suggestion for the word typed. With touch, add the **Word suggestions** reading control, in the **Actions for current item** group of **Reading controls**: while a word is typed, swipe up or down to go through the suggestions, and double-tap to type the one SandFly said. It is off by default and needs Android 11 or later.
+
+#### Keyboard languages {#keyboards-languages}
+
+To type in more than one language with the SandFly keyboard, check two or more languages in **Typing** > **Physical keyboard** > **Keyboard languages**. The languages are those of the word lists.
+
+While the SandFly keyboard types in a text field, Ctrl + Space switches to the next of these languages, and Ctrl + Shift + Space to the previous one. SandFly says the name of the language, such as "Español". The language becomes the **Word list language**, so auto-correct and word suggestions use its words, and so does the spell checker while **Spell checker language** is **Word list language**.
+
+On Android 14 and later, the SandFly keyboard has one entry for each of these languages in the keyboard switcher of Android, and the physical keyboard layout changes with the language. A **Word list language** that isn't checked changes to the first language checked. For a keyboard without a layout of its own, Android chooses the layout of the language, such as Spanish for Español. To choose another, open **Typing** > **Physical keyboard** > **Android physical keyboard settings**, select the keyboard, and choose a layout for each language of the SandFly keyboard. Choosing a language of the SandFly keyboard in the keyboard switcher of Android changes the language too. On earlier versions of Android, the layout set in Android settings stays the same for every language.
+
+With fewer than two languages checked, with another keyboard in use, and in the apps in **Keyboard shortcuts** > **Ctrl in apps**, Ctrl + Space goes to the app and Android as before. A shortcut of Ctrl + Space in your keymap comes first, and where Ctrl is the SandFly key, Ctrl + Space is a SandFly key shortcut. The commands **Next keyboard language** and **Previous keyboard language**, in the **Text editing** category, do the same as Ctrl + Space and Ctrl + Shift + Space. They have no default shortcuts: assign them in **Keyboard shortcuts**, or assign them to gestures. They work while the SandFly keyboard is the keyboard in use, also outside text fields.
 
 #### Password fields {#keyboards-passwords}
 

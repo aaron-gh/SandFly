@@ -95,6 +95,19 @@ object SandFlyKeyboardHost {
      * field. Returns whether there was one.
      */
     fun finishBrailleWord(): Boolean = false
+
+    /**
+     * Whether Ctrl + Space and Ctrl + Shift + Space switch the keyboard language now: while it types
+     * in a text field, with two or more Keyboard languages, outside the apps that get Ctrl.
+     */
+    val takesLanguageKeys: Boolean
+      get() = false
+
+    /**
+     * Switches to the next or previous Keyboard language and says its name. Returns false with
+     * fewer than two chosen.
+     */
+    fun switchLanguage(next: Boolean): Boolean = false
   }
 
   @JvmStatic @Volatile var keyboard: Keyboard? = null
@@ -147,6 +160,27 @@ object SandFlyKeyboardHost {
 
   /** Types the word suggestion chosen; false without the SandFly keyboard in a text field. */
   @JvmStatic fun typeSuggestion(): Boolean = keyboard?.typeSuggestion() == true
+
+  /** Whether SandFly should take Ctrl + Space and Ctrl + Shift + Space to switch the language. */
+  @JvmStatic fun takesLanguageKeys(): Boolean = keyboard?.takesLanguageKeys == true
+
+  /**
+   * Switches the SandFly keyboard to the next or previous Keyboard language. Without the SandFly
+   * keyboard in use, or with fewer than two languages chosen, says so and returns false.
+   */
+  @JvmStatic
+  fun switchLanguage(context: Context, next: Boolean): Boolean {
+    val keyboard = keyboard
+    if (keyboard == null) {
+      speak(context.getString(R.string.sandfly_keyboard_needed))
+      return false
+    }
+    if (!keyboard.switchLanguage(next)) {
+      speak(context.getString(R.string.sandfly_keyboard_fewer_languages))
+      return false
+    }
+    return true
+  }
 
   /**
    * Deletes the learned words of the keyboard's word list in memory and in files, which the word

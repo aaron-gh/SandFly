@@ -293,6 +293,9 @@ public class KeyComboManager
   /** Keys of shortcuts while editing that ran, whose repeats and release are taken too. */
   private final Set<Integer> editingShortcutKeys = new HashSet<>();
 
+  /** Keys that switched the SandFly keyboard's language, whose repeats and release are taken too. */
+  private final Set<Integer> languageKeys = new HashSet<>();
+
   /** Keys pressed while a chooser of the SandFly keyboard was open, released there too. */
   private final Set<Integer> keysPassedToChooser = new HashSet<>();
 
@@ -560,6 +563,7 @@ public class KeyComboManager
     messageEnterKeys.reset();
     keysPassedToChooser.clear();
     editingShortcutKeys.clear();
+    languageKeys.clear();
     if (fastSearch != null) {
       fastSearch.clear();
     }
@@ -680,6 +684,11 @@ public class KeyComboManager
     }
 
     if (onEditingShortcut(event)) {
+      arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
+      return true;
+    }
+
+    if (onKeyboardLanguageKey(event)) {
       arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
       return true;
     }
@@ -1536,6 +1545,48 @@ public class KeyComboManager
       editingShortcutKeys.add(keyCode);
     }
     return performed;
+  }
+
+  /**
+   * Switches the SandFly keyboard's language with Ctrl + Space, or Ctrl + Shift + Space for the
+   * previous one, while it types in a text field with two or more Keyboard languages. Elsewhere, and
+   * where the keymap has a shortcut of these keys, they go on to the app and Android as before.
+   */
+  private boolean onKeyboardLanguageKey(KeyEvent event) {
+    int keyCode = event.getKeyCode();
+    if (event.getAction() != KeyEvent.ACTION_DOWN) {
+      return event.getAction() == KeyEvent.ACTION_UP
+          ? languageKeys.remove(keyCode)
+          : languageKeys.contains(keyCode);
+    }
+    if (languageKeys.contains(keyCode)) {
+      // Its repeats.
+      return true;
+    }
+    if (keyCode != KeyEvent.KEYCODE_SPACE
+        || event.getRepeatCount() > 0
+        || serviceState != SERVICE_STATE_ACTIVE
+        || keyComboModel == null
+        || keyComboPassThroughState == KeyComboPassThroughState.ACTIVE
+        || isSandFlyKeyPressed(event)
+        || sandFlyKeyHeld) {
+      return false;
+    }
+    int modifiers = event.getModifiers() & KEY_EVENT_MODIFIER_MASK;
+    boolean next = modifiers == KeyEvent.META_CTRL_ON;
+    if (!next && modifiers != (KeyEvent.META_CTRL_ON | KeyEvent.META_SHIFT_ON)) {
+      return false;
+    }
+    KeyCombo keys =
+        new KeyCombo(
+            modifiers, KeyComboModel.NO_PREFIX_KEY_CODE, keyCode, /* triggerModifierUsed= */ false);
+    if (keyComboModel.getKeyComboMap().containsValue(keys)
+        || !SandFlyKeyboardHost.takesLanguageKeys()) {
+      return false;
+    }
+    SandFlyKeyboardHost.switchLanguage(context, next);
+    languageKeys.add(keyCode);
+    return true;
   }
 
   /**

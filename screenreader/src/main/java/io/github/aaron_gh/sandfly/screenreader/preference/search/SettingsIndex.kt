@@ -488,6 +488,7 @@ object SettingsIndex {
       R.string.pref_sandfly_keyboard_enter_types_suggestion_key,
     )
     hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_word_language_key)
+    hideIf(!physicalKeyboard || wear || tv, R.string.pref_sandfly_keyboard_languages_key)
     hideIf(
       !physicalKeyboard || wear || tv,
       R.string.pref_sandfly_keyboard_delete_learned_words_key,

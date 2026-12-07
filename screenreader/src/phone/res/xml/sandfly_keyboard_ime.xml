@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The SandFly keyboard, for physical keyboards. Its language is the keyboard's. It has no
-     subtypes, so that its name isn't shown twice in Android's keyboard list and picker. -->
+<!-- The SandFly keyboard, for physical keyboards. Its language is the keyboard's. It declares no
+     subtypes, so that its name isn't shown twice in Android's keyboard list and picker; with two or
+     more Keyboard languages, it adds one for each at run time (KeyboardSubtypes). -->
 <input-method xmlns:android="http://schemas.android.com/apk/res/android"
     android:supportsSwitchingToNextInputMethod="true" />
