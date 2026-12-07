@@ -7821,10 +7821,11 @@ public class FocusProcessorForLogicalNavigation {
    * Compose draws the header of the section in view as the list's last child, at the list's top,
    * and leaves the part of a row under it out of the row's bounds, so a row partly under the header
    * seems to start right below it, with the header before it. Going back from it, the header would
-   * be focused and the rows above, hidden under it, passed. A node in the row as wide as the row,
-   * such as the one holding its label, keeps the hidden part in its bounds, which tells the row
-   * from its section's first, which does start below the header. A row without such a node is left
-   * as before.
+   * be focused and the rows above, hidden under it, passed. For a row that merges its descendants
+   * and has at least one child node, Compose adds a separate node for the row's content description
+   * and one for its role, if it has them. Such a node keeps the hidden part in its bounds, which
+   * tells the row from its section's first, which does start below the header. A row without them,
+   * such as one labelled only by its text, is left as before.
    */
   @VisibleForTesting
   static @Nullable AccessibilityNodeInfoCompat composeHeaderOver(
