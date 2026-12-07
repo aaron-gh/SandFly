@@ -33,3 +33,11 @@ include routing.kti
 
 note The rocker to the left of the braille cells emulates the Display2 key,
 note * and the one to their right emulates the Display5 key.
+
+#SandFly: navigation pad Left and Right pan backward and forward, as FWINLT and FWINRT do, and
+#Select activates the current item, as Dot8 does, but they can be assigned in Braille display
+#commands apart from the other keys of those commands. Keys bound to FWINLT and FWINRT can't be
+#assigned, and the Orbit Writer has no cells to pan.
+bind Left KEY_FUNCTION+224
+bind Right KEY_FUNCTION+225
+bind Select KEY_FUNCTION+227

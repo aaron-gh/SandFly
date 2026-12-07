@@ -75,10 +75,12 @@ assign chord Space
 include ../android-chords.kti
 
 # Activate the currently focused item.
-bind Press ROUTE+127
+#SandFly: \{press} instead of Press, which is Select on displays with a navigation pad, such as the
+#Orbit Reader, where these bindings were dropped and the key ran RETURN, which does nothing.
+bind \{press} ROUTE+127
 
 # Long press the currently focused item
 # (The joystick press, at least on the Refreshabraille, will not send
 # a key down at key press, but instead the down/up pair are sent
 # in quick succession when the key is released.)
-bind Dot6+Press ROUTE+255
+bind Dot6+\{press} ROUTE+255

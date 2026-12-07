@@ -85,6 +85,7 @@ public class DisplayKeysTest {
       {BrailleInputEvent.CMD_NAV_PAN_UP_SEPARATE_KEY, BrailleInputEvent.CMD_NAV_PAN_UP},
       {BrailleInputEvent.CMD_NAV_PAN_DOWN_SEPARATE_KEY, BrailleInputEvent.CMD_NAV_PAN_DOWN},
       {BrailleInputEvent.CMD_KEY_DEL_SEPARATE_KEY, BrailleInputEvent.CMD_KEY_DEL},
+      {BrailleInputEvent.CMD_KEY_ENTER_SEPARATE_KEY, BrailleInputEvent.CMD_KEY_ENTER},
     };
     DisplayKeyOverrides overrides = DisplayKeyOverrides.parse(null);
     for (int[] entry : separateKeys) {
