@@ -7342,6 +7342,9 @@ public class FocusProcessorForLogicalNavigation {
     boolean slowed = !clipped && trackerSlowed(step, track.previousStep, track.moved);
     track.moved |= step > 0;
     track.last.set(now);
+    // A sideways list goes to its scroll events when it hasn't slowed down by the time that it did
+    // before it was followed sideways: when its node didn't seem to move up or down.
+    long trackMaxMs = track.sideways ? NO_MOVE_WAIT_MS : TRACK_MAX_MS;
     if (!track.moved) {
       if (elapsed >= NO_MOVE_WAIT_MS) {
         LogUtils.d(TAG, "The followed node didn't move in %d ms; following scroll events.", elapsed);
@@ -7349,12 +7352,12 @@ public class FocusProcessorForLogicalNavigation {
         searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
         return;
       }
-    } else if (clipped && listStillMoving() && elapsed < TRACK_MAX_MS) {
+    } else if (clipped && listStillMoving() && elapsed < trackMaxMs) {
       // The scroll events decide while the node is cut off.
-    } else if (slowed || clipped || elapsed >= TRACK_MAX_MS) {
+    } else if (slowed || clipped || elapsed >= trackMaxMs) {
       if (track.sideways && !slowed) {
-        // A sideways list that hasn't slowed down by TRACK_MAX_MS, or whose node is cut off, is
-        // left to its scroll events, as before it was followed sideways.
+        // A sideways list that hasn't slowed down by then, or whose node is cut off, is left to its
+        // scroll events, as before it was followed sideways.
         LogUtils.d(
             TAG,
             "Sideways list %s after %d ms; following scroll events.",
