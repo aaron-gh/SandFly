@@ -1649,6 +1649,10 @@ public class SandFlyService extends AccessibilityServiceCompat
         interruptAllFeedback(/* stopTtsSpeechCompletely= */ false);
       }
     }
+    if (eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      // The screen grid waits for the keyboard's window to go.
+      ScreenGrid.onWindowsChanged(this);
+    }
     if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
         && HomeScreenPages.isHomePackage(this, event.getPackageName())) {
       HomeScreenApps.refresh(this);

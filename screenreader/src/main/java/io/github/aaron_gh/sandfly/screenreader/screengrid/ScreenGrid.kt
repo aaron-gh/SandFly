@@ -58,6 +58,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.screenreader.macros.TouchSegment
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -74,6 +75,9 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * the screen (activity) of the app the grid was opened over (see [ScreenGridPoints]). The Saved
  * points command taps one of the points of that screen, after closing the grid when it is open,
  * and says "Tapped" and the name of the point.
+ *
+ * An on-screen keyboard is hidden with Back before the grid opens and before a saved point is
+ * tapped, so that the app's controls are where they are without it, as when points are saved.
  *
  * The grid closes on Back, when the screen of another app comes in front, when the screen turns
  * off, when a call starts, and when SandFly pauses, suspends or stops. Android 11 and later, as the
@@ -94,6 +98,18 @@ object ScreenGrid {
   private const val LOCK_RETRY_MS = 100L
   private const val LOCK_RETRIES = 10
 
+  /** The longest wait for the keyboard's window to go before the grid opens or a point is tapped. */
+  private const val KEYBOARD_TIMEOUT_MS = 1000L
+
+  /** How long the app gets to lay its screen out again once the keyboard's window is gone. */
+  private const val KEYBOARD_SETTLE_MS = 200L
+
+  /**
+   * A keyboard window lower than this part of the screen's height, such as the toolbar some
+   * keyboards show with a hardware keyboard, is left alone: Back may not hide it.
+   */
+  private const val KEYBOARD_MIN_HEIGHT_PART = 6
+
   private const val BORDER_DP = 1
 
   /** The lines of the cells: grey, so that they show on light and dark screens, and translucent. */
@@ -101,6 +117,16 @@ object ScreenGrid {
 
   private val handler = Handler(Looper.getMainLooper())
   private val token = Any()
+  private val keyboardToken = Any()
+
+  /** Whether Back was performed to hide the keyboard, and the wait for its window isn't over. */
+  private var hidingKeyboard = false
+
+  /** Whether the keyboard's window went during that wait. */
+  private var keyboardGone = false
+
+  /** What runs once the wait is over, or null when the grid was closed or SandFly paused meanwhile. */
+  private var afterKeyboard: (() -> Unit)? = null
 
   private var service: SandFlyService? = null
   private var root: GridLayoutView? = null
@@ -132,12 +158,23 @@ object ScreenGrid {
   /** Whether the commands can run: Android 11 and later, which dispatch gestures. */
   @JvmStatic fun isSupported(): Boolean = PassThroughTouch.isSupported()
 
+  /** Hides the keyboard, if it is shown, and then opens the grid over the app in front. */
   private fun open(service: SandFlyService): Boolean {
     if (!isSupported()) return false
+    if (frontApp(service) == null) {
+      speak(service, service.getString(R.string.screen_grid_no_app))
+      return false
+    }
+    withKeyboardHidden(service) { show(service) }
+    return true
+  }
+
+  private fun show(service: SandFlyService) {
+    if (isShowing) return
     val packageName = frontApp(service)
     if (packageName == null) {
       speak(service, service.getString(R.string.screen_grid_no_app))
-      return false
+      return
     }
     val prefs = SharedPreferencesUtils.getSharedPreferences(service)
     val columns = columns(service, prefs)
@@ -172,7 +209,7 @@ object ScreenGrid {
       service.getSystemService(WindowManager::class.java).addView(grid, params)
     } catch (e: RuntimeException) {
       LogUtils.e(TAG, "Could not show the screen grid: %s", e)
-      return false
+      return
     }
     this.service = service
     root = grid
@@ -190,12 +227,15 @@ object ScreenGrid {
       token,
       FOCUS_DELAY_MS,
     )
-    return true
   }
 
-  /** Removes the grid, and the dialog for a name over it, without a word. */
+  /**
+   * Removes the grid, and the dialog for a name over it, without a word. A grid or a tap still
+   * waiting for the keyboard to be hidden is dropped.
+   */
   @JvmStatic
   fun close() {
+    afterKeyboard = null
     val view = root ?: return
     val service = service
     root = null
@@ -387,13 +427,69 @@ object ScreenGrid {
     tap(service, area.exactCenterX(), area.exactCenterY(), attempt = 0, onTapped = null)
   }
 
-  /** Closes the grid, when it is open, taps the screen at [point], and says that it did. */
+  /**
+   * Closes the grid, when it is open, hides the keyboard, when it is shown, taps the screen at
+   * [point], and says that it did.
+   */
   private fun tapPoint(service: SandFlyService, point: SavedPoint) {
     close()
-    val size = ScreenUtils.getRealScreenSize(service)
-    tap(service, point.pixelX(size.x), point.pixelY(size.y), attempt = 0) {
-      speak(service, service.getString(R.string.saved_point_tapped, point.name), uninterruptible = true)
+    withKeyboardHidden(service) {
+      val size = ScreenUtils.getRealScreenSize(service)
+      tap(service, point.pixelX(size.x), point.pixelY(size.y), attempt = 0) {
+        speak(service, service.getString(R.string.saved_point_tapped, point.name), uninterruptible = true)
+      }
     }
+  }
+
+  /**
+   * Runs [action] once the on-screen keyboard is hidden: at once when none is shown, or else after
+   * Back hides it, its window goes and the app has [KEYBOARD_SETTLE_MS] to lay its screen out
+   * again, or after [KEYBOARD_TIMEOUT_MS]. While a wait goes on, [action] takes the place of the
+   * action waiting, and Back isn't performed again, as it would leave the app's screen.
+   */
+  private fun withKeyboardHidden(service: SandFlyService, action: () -> Unit) {
+    if (hidingKeyboard) {
+      afterKeyboard = action
+      return
+    }
+    if (!keyboardShown(service) || !service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)) {
+      action()
+      return
+    }
+    LogUtils.d(TAG, "Hiding the keyboard first")
+    hidingKeyboard = true
+    keyboardGone = false
+    afterKeyboard = action
+    HandlerCompat.postDelayed(handler, ::endKeyboardWait, keyboardToken, KEYBOARD_TIMEOUT_MS)
+  }
+
+  /** Called when the window list changes: the keyboard's window going ends the wait for it. */
+  @JvmStatic
+  fun onWindowsChanged(service: SandFlyService) {
+    if (!hidingKeyboard || keyboardGone || keyboardShown(service)) return
+    keyboardGone = true
+    handler.removeCallbacksAndMessages(keyboardToken)
+    HandlerCompat.postDelayed(handler, ::endKeyboardWait, keyboardToken, KEYBOARD_SETTLE_MS)
+  }
+
+  private fun endKeyboardWait() {
+    handler.removeCallbacksAndMessages(keyboardToken)
+    hidingKeyboard = false
+    val action = afterKeyboard ?: return
+    afterKeyboard = null
+    action()
+  }
+
+  /**
+   * Whether an on-screen keyboard is shown, at least 1/[KEYBOARD_MIN_HEIGHT_PART] of the screen's
+   * height high.
+   */
+  private fun keyboardShown(service: SandFlyService): Boolean {
+    val window = AccessibilityServiceCompatUtils.getOnscreenInputWindowInfo(service) ?: return false
+    val bounds = Rect()
+    window.getBoundsInScreen(bounds)
+    val height = ScreenUtils.getRealScreenSize(service).y
+    return height > 0 && bounds.height() * KEYBOARD_MIN_HEIGHT_PART >= height
   }
 
   /**

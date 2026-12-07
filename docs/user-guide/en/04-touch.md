@@ -136,6 +136,8 @@ Some apps, such as games, draw their controls in a way that SandFly can't read, 
 
 The grid covers the whole screen, including the status bar and the navigation bar. It draws only thin, translucent lines between the cells, so the app stays visible under it and a sighted person can tell you which cell a control is in. The rows, columns and point names are spoken, not shown. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
 
+When the on-screen keyboard is shown, **Screen grid** hides it before the grid opens, and **Saved points** hides it before the tap, as Back does. An app can move its controls while the keyboard is shown, so points are saved and tapped with the keyboard hidden. A keyboard window lower than a sixth of the screen, such as a toolbar shown with a hardware keyboard, stays.
+
 #### Tap a saved point {#touch-screen-grid-tap-point}
 
 The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the screen in front. Choose a point to tap the screen there; SandFly says "Tapped" and the name of the point, such as "Tapped Play". While the grid is open, the menu has the points of the screen under the grid, and choosing a point closes the grid before the tap. When the app has no points, SandFly says "No saved points in this app"; when the screen has none, "No saved points".
