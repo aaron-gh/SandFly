@@ -1056,8 +1056,15 @@ public class GeminiActor {
         EVENT_ID_UNTRACKED, Feedback.responseScreenOverviewResult(requestId, response));
   }
 
-  /** The cloud gives up after a fixed time. A model on the phone is slower, so the user sets it. */
   private long keepWaitingTimeMs() {
+    return keepWaitingTimeMs(context);
+  }
+
+  /**
+   * How long to wait for an answer to an image request. The cloud gives up after a fixed time. A
+   * model on the phone is slower, so the user sets it.
+   */
+  public static long keepWaitingTimeMs(Context context) {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     return LocalModelManager.Companion.get(context).answersRequests()
         ? SECONDS.toMillis(OnDeviceAiSettings.INSTANCE.timeoutSeconds(prefs))
@@ -1075,8 +1082,12 @@ public class GeminiActor {
     }
   }
 
-  /** What to say when the AI service in use gave no answer within the time limit. */
   private String timeoutMessage() {
+    return timeoutMessage(context);
+  }
+
+  /** What to say when the AI service in use gave no answer within the time limit. */
+  public static String timeoutMessage(Context context) {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     LocalModelManager models = LocalModelManager.Companion.get(context);
     @Nullable LocalModel model = models.answersRequests() ? models.activeModel() : null;

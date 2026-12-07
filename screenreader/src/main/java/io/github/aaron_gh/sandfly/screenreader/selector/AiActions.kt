@@ -28,8 +28,9 @@ import io.github.aaron_gh.sandfly.utils.ValueSteps
 
 /**
  * The commands of the AI actions reading control: Describe screen, Describe image, their spoken and
- * question versions, Share image of focused item and Share screenshot, and SandFly Pro's AI agent
- * command in builds that include it. The user chooses which of them the reading control offers.
+ * question versions, Read text in image, Read text on screen, Share image of focused item and Share
+ * screenshot, and SandFly Pro's AI agent command in builds that include it. The user chooses which
+ * of them the reading control offers.
  */
 object AiActions {
   /** A command value and the label spoken for it. */
@@ -58,8 +59,13 @@ object AiActions {
         add(R.string.shortcut_value_ask_about_image, R.string.title_ask_about_image)
       }
     }
-    // Sharing a screenshot with another app, such as an AI assistant, goes with the AI actions
-    // where there are some.
+    // Reading the text in an image, which the AI service transcribes when the phone can't, and
+    // sharing a screenshot with another app, such as an AI assistant, go with the AI actions where
+    // there are some.
+    if (actions.isNotEmpty()) {
+      add(R.string.shortcut_value_read_text_in_image, R.string.title_read_text_in_image)
+      add(R.string.shortcut_value_read_text_on_screen, R.string.title_read_text_on_screen)
+    }
     if (actions.isNotEmpty() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       add(R.string.shortcut_value_share_focused_image, R.string.title_share_focused_image)
       add(R.string.shortcut_value_share_screenshot, R.string.title_share_screenshot)
