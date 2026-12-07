@@ -181,10 +181,10 @@ object ConcurrentNodeQueries {
         } catch (failure: RuntimeException) {
           Log.w(TAG, "Could not read the node to check that its app answers", failure)
         } finally {
+          // Marked before the waiting caller wakes, so it can't take an answer in time as late.
+          val inTime = state.compareAndSet(WAITING, ANSWERED)
           answered.countDown()
-          if (!state.compareAndSet(WAITING, ANSWERED) && executor.isAccepting) {
-            mainHandler.post(onLateAnswer)
-          }
+          if (!inTime && executor.isAccepting) mainHandler.post(onLateAnswer)
         }
       }
     } catch (_: RejectedExecutionException) {
