@@ -23,12 +23,15 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowSystemClock
+import java.time.Duration
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -112,6 +115,37 @@ class ScriptActionRecorderTest {
     assertEquals("Share", steps[1].getJSONObject("click").getString("text"))
     assertEquals("Messages", steps[2].getJSONObject("click").getString("text"))
     assertEquals(1, recording.unnamed)
+  }
+
+  @Test
+  fun itemInSystemUi_keepsSystemUiPresses_butNotThePressOnTheRecordingNotification() {
+    fun systemUi(node: AccessibilityNodeInfo) = node.apply { packageName = "com.android.systemui" }
+    val icon = systemUi(node("android.widget.ImageView", description = "Wi-Fi signal full"))
+    val tile = systemUi(node("android.widget.Switch", description = "Hotspot"))
+    val notification = systemUi(node("android.widget.FrameLayout"))
+    val content = systemUi(node("android.widget.LinearLayout"))
+    shadowOf(content).addChild(systemUi(node("android.widget.TextView", text = "Recording an action: Hotspot")))
+    shadowOf(notification).addChild(content)
+
+    ScriptActionRecorder.start(context, "systemui", 0, "Hotspot", JSONObject().put("contains", "Wi-Fi signal"))
+    for (pressed in listOf(icon, tile, notification)) {
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(pressed), AccessibilityNodeInfo.ACTION_CLICK, null)
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
+    }
+    val steps = ScriptActionRecorder.stop(context)
+
+    assertEquals(steps.toString(), listOf("item", "screen"), steps.map { it.getString("where") })
+    assertTrue(steps[1].getJSONObject("click").toString(), "Hotspot" in steps[1].getJSONObject("click").toString())
+  }
+
+  @Test
+  fun aRecordingWithoutAPressOnTheItem_hasNoItem() {
+    val tile = node("android.widget.Switch", description = "Hotspot").apply { packageName = "com.android.systemui" }
+    ScriptActionRecorder.start(context, "systemui", 0, "Hotspot", JSONObject().put("contains", "Wi-Fi signal"))
+    PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(tile), AccessibilityNodeInfo.ACTION_CLICK, null)
+    val recording = ScriptActionRecorder.recordingFor("systemui", 0)!!
+    assertEquals(emptyList<JSONObject>(), ScriptActionRecorder.stop(context))
+    assertNull(recording.item)
   }
 
   @Test

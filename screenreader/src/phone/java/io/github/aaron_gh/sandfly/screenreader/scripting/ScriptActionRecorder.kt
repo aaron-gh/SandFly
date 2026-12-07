@@ -39,14 +39,15 @@ import org.json.JSONObject
  * makes it the action's item; presses before it aren't steps. Later presses in it are found in the
  * item, and others, such as menu entries, on screen: in the app, and in windows of other apps, such
  * as the share sheet, which the action looks through too. Presses in SandFly, System UI and the home
- * app, where the recording is ended, aren't steps. Steps are kept as queries that find the same
- * item in any item like it; a press on an item without an ID or a label can't be found again, and
- * is counted in [Recording.unnamed] instead.
+ * app, where the recording is ended, aren't steps, nor the press on the notification that ends it.
+ * Steps are kept as queries that find the same item in any item like it; a press on an item without
+ * an ID or a label can't be found again, and is counted in [Recording.unnamed] instead.
  */
 object ScriptActionRecorder {
   /**
    * What is being recorded: the action [title] of rule [ruleIndex] of the script [scriptId].
-   * Presses in the apps [ignored] aren't steps, unless the action's item is in one.
+   * Presses in the apps [ignored] aren't steps, unless the action's item is in one. A press on an
+   * item showing [notificationTitle], the notification that ends the recording, isn't a step.
    */
   class Recording(
     val scriptId: String,
@@ -54,6 +55,7 @@ object ScriptActionRecorder {
     val title: String,
     val query: NodeQuery,
     val ignored: Set<String> = emptySet(),
+    val notificationTitle: String? = null,
   ) {
     var item: AccessibilityNodeInfoCompat? = null
     var row: JSONObject? = null
@@ -72,9 +74,10 @@ object ScriptActionRecorder {
   /** Starts recording, ending any recording before it, and shows the notification that ends it. */
   fun start(context: Context, scriptId: String, ruleIndex: Int, title: String, match: JSONObject) {
     val query = NodeQuery.of(match)
-    recording = Recording(scriptId, ruleIndex, title, query, ignoredApps(context))
+    val heading = context.getString(R.string.script_builder_recording_notification, title)
+    recording = Recording(scriptId, ruleIndex, title, query, ignoredApps(context), heading)
     PerformActionUtils.addActionListener(listener)
-    notify(context, scriptId, ruleIndex, title)
+    notify(context, scriptId, ruleIndex, heading)
   }
 
   /** The recording for rule [ruleIndex] of [scriptId], or null when that isn't being recorded. */
@@ -111,6 +114,8 @@ object ScriptActionRecorder {
       // The app reports a press SandFly made too, on the same item or one around it.
       if (!fromSandFly && now - current.lastTime < SAME_PRESS_MS) return
       if (node == current.lastNode && now - current.lastTime < SAME_PRESS_MS) return
+      // With the action's item in System UI, its presses are kept, but not the one that ends this.
+      if (node.packageName == SYSTEM_UI && current.notificationTitle?.let { showsText(node, it) } == true) return
       var item = current.item
       if (item == null) {
         item = (sequenceOf(node) + node.ancestors().take(MAX_ITEM_LEVELS)).firstOrNull { current.query.matches(it) } ?: return
@@ -141,6 +146,21 @@ object ScriptActionRecorder {
     }
   }
 
+  /** Whether [node], or an item inside it, shows [text]; up to [MAX_SEARCHED] items are looked at. */
+  private fun showsText(node: AccessibilityNodeInfoCompat, text: String): Boolean {
+    val queue = ArrayDeque(listOf(node))
+    var searched = 0
+    while (queue.isNotEmpty() && searched++ < MAX_SEARCHED) {
+      val next = queue.removeFirst()
+      if (next.text?.contains(text) == true || next.contentDescription?.contains(text) == true) return true
+      for (i in 0 until next.childCount) {
+        if (searched + queue.size >= MAX_SEARCHED) break
+        next.getChild(i)?.let(queue::addLast)
+      }
+    }
+    return false
+  }
+
   /** SandFly, System UI and the home app, which has the recent apps on most phones. */
   private fun ignoredApps(context: Context): Set<String> {
     val home =
@@ -156,7 +176,7 @@ object ScriptActionRecorder {
     return setOfNotNull(context.packageName, SYSTEM_UI, home)
   }
 
-  private fun notify(context: Context, scriptId: String, ruleIndex: Int, title: String) {
+  private fun notify(context: Context, scriptId: String, ruleIndex: Int, heading: String) {
     val manager = context.getSystemService(NotificationManager::class.java) ?: return
     val open =
       Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
@@ -171,7 +191,6 @@ object ScriptActionRecorder {
         )
     val pending =
       PendingIntent.getActivity(context, NOTIFICATION_ID, open, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
-    val heading = context.getString(R.string.script_builder_recording_notification, title)
     val text = context.getString(R.string.script_builder_recording_notification_text)
     try {
       manager.notify(NOTIFICATION_ID, NotificationUtils.createNotification(context, heading, heading, text, pending))
@@ -187,4 +206,6 @@ object ScriptActionRecorder {
   private const val MAX_ITEM_LEVELS = 8
   private const val MAX_LEVELS = 30
   private const val TARGET_DEPTH = 2
+  /** How many items of a pressed System UI item are looked through for the recording's notification. */
+  private const val MAX_SEARCHED = 200
 }

@@ -1325,7 +1325,9 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     // Presses that couldn't be kept are named, so that a missing step isn't a surprise.
     val unnamed = if (recording.unnamed > 0) getString(R.string.script_builder_recording_unnamed) else null
     if (steps.isEmpty()) {
-      val text = listOfNotNull(getString(R.string.script_builder_nothing_recorded), unnamed).joinToString("\n")
+      // Presses before the press on the rule's item aren't steps; say so when it wasn't pressed.
+      val notPressed = if (recording.item == null) getString(R.string.script_builder_recording_item_not_pressed) else null
+      val text = listOfNotNull(getString(R.string.script_builder_nothing_recorded), notPressed, unnamed).joinToString("\n")
       Toast.makeText(requireContext(), text, Toast.LENGTH_LONG).show()
       return
     }

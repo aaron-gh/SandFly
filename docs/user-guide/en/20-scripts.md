@@ -253,7 +253,7 @@ To record an action:
 3. Open the **Recording an action** notification.
 4. Select **Save**, or **Record again**.
 
-Presses before the press on the item of the rule aren't recorded, nor presses in SandFly, System UI and the home app. Presses in other apps, such as the share sheet, are recorded. A press on an item without an ID or a label isn't recorded, as the action can't find that item again; the recorded steps then end with a note.
+Presses before the press on the item of the rule aren't recorded; when the item of the rule wasn't pressed, the recording ends with **No steps recorded**. Presses in SandFly, System UI and the home app aren't recorded either, unless the item of the rule is in one of them, and the press on the **Recording an action** notification is never recorded. Presses in other apps, such as the share sheet, are recorded. A press on an item without an ID or a label isn't recorded, as the action can't find that item again; the recorded steps then end with a note.
 
 When an action runs, each step waits up to 2 seconds for its item. A step that presses an item inside the item of the rule looks on the whole screen once the item of the rule is gone, as after a step that opened another screen. When a step finds no item, the action stops and plays a sound, Back closes what the steps before it opened, and the log of the script names the step.
 
