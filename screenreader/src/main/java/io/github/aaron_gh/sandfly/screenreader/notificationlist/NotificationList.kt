@@ -169,6 +169,16 @@ object NotificationList {
     changed()
   }
 
+  /**
+   * Called when [SensitiveNotifications] keeps the text of a notification, which may come after
+   * the listener's copy, whose text Android hid, is in the list.
+   */
+  internal fun onSensitiveTextKept(packageName: String, time: Long, channelId: String?) {
+    if (notifications.values.any { SensitiveNotifications.canRestore(packageName, time, channelId, it) }) {
+      changed()
+    }
+  }
+
   private fun changed() {
     cached = null
     listeners.toList().forEach { it.onNotificationsChanged() }
@@ -188,6 +198,7 @@ object NotificationList {
     val orderSet = order.toSet()
     val all =
       order.mapNotNull { notifications[it] } + notifications.values.filter { it.key !in orderSet }
+    all.forEach { SensitiveNotifications.restore(it) }
     val ranked =
       all.filter {
         !isPlaceholder(it) &&

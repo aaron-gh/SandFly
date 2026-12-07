@@ -290,6 +290,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSetting
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeChangeFeedback;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService;
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.SensitiveNotifications;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
 import io.github.aaron_gh.sandfly.screenreader.overview.AppSwitcherKeys;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
@@ -1505,6 +1506,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
     ProHooks.onAccessibilityEvent(event);
+    // Keeps the text of new notifications that Android hides from the notification list.
+    SensitiveNotifications.onAccessibilityEvent(this, event);
     // Before anything that drops the event or reads the cached root.
     if (event.getEventType() == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
         || event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED

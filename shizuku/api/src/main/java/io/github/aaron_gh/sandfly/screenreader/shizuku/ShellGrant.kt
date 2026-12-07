@@ -27,7 +27,8 @@ enum class ShellGrant {
   MANAGE_ONGOING_CALLS,
   WRITE_SETTINGS,
   USAGE_STATS,
-  WRITE_SECURE_SETTINGS;
+  WRITE_SECURE_SETTINGS,
+  RECEIVE_SENSITIVE_NOTIFICATIONS;
 
   /** The command that grants it to [packageName], as adb would run it after `adb shell`. */
   fun shellCommand(packageName: String): List<String> =
@@ -38,5 +39,7 @@ enum class ShellGrant {
       USAGE_STATS -> listOf("pm", "grant", packageName, "android.permission.PACKAGE_USAGE_STATS")
       WRITE_SECURE_SETTINGS ->
         listOf("pm", "grant", packageName, "android.permission.WRITE_SECURE_SETTINGS")
+      RECEIVE_SENSITIVE_NOTIFICATIONS ->
+        listOf("appops", "set", packageName, "RECEIVE_SENSITIVE_NOTIFICATIONS", "allow")
     }
 }

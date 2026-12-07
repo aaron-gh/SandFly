@@ -31,6 +31,7 @@ import android.os.Process
 import android.provider.Settings
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.distribution.Distribution
+import io.github.aaron_gh.sandfly.screenreader.notificationlist.SensitiveNotifications
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.QuickSettingsItems
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
 import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphoneSettings
@@ -61,7 +62,9 @@ object ShizukuGrants {
     /** With DUMP, lets the quick settings panel read the state of apps' tiles. */
     USAGE_STATS,
     /** Lets the quick settings panel change night light, extra dim and the color settings. */
-    WRITE_SECURE_SETTINGS;
+    WRITE_SECURE_SETTINGS,
+    /** Lets SandFly's notification list get the text of notifications Android finds sensitive. */
+    RECEIVE_SENSITIVE_NOTIFICATIONS;
 
     /** The shell service's grant. */
     val shellGrant: ShellGrant
@@ -81,6 +84,7 @@ object ShizukuGrants {
         WRITE_SECURE_SETTINGS ->
           context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) ==
             PackageManager.PERMISSION_GRANTED
+        RECEIVE_SENSITIVE_NOTIFICATIONS -> SensitiveNotifications.isAllowed(context)
       }
   }
 

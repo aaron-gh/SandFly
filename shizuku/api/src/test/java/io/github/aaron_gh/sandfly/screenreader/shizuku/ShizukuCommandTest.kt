@@ -139,7 +139,14 @@ class ShizukuCommandTest {
       ShizukuCommand.entries.map { it.name },
     )
     assertEquals(
-      listOf("DUMP", "MANAGE_ONGOING_CALLS", "WRITE_SETTINGS", "USAGE_STATS", "WRITE_SECURE_SETTINGS"),
+      listOf(
+        "DUMP",
+        "MANAGE_ONGOING_CALLS",
+        "WRITE_SETTINGS",
+        "USAGE_STATS",
+        "WRITE_SECURE_SETTINGS",
+        "RECEIVE_SENSITIVE_NOTIFICATIONS",
+      ),
       ShellGrant.entries.map { it.name },
     )
   }
