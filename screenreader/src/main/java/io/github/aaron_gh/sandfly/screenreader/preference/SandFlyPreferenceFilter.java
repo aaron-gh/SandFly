@@ -352,6 +352,9 @@ public class SandFlyPreferenceFilter {
     SANDFLY_KEYBOARD_WORD_LANGUAGE(
         R.string.pref_sandfly_keyboard_word_language_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
+    SANDFLY_KEYBOARD_LANGUAGES(
+        R.string.pref_sandfly_keyboard_languages_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),
     SANDFLY_KEYBOARD_DELETE_LEARNED_WORDS(
         R.string.pref_sandfly_keyboard_delete_learned_words_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | HIDDEN_ON_XR),

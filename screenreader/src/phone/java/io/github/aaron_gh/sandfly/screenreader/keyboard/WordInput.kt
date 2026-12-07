@@ -238,6 +238,25 @@ internal class WordInput(
     if (!autoCorrectOn() && !suggestionsOn() && !dictionaryChosen()) WordData.closeSpellCheck()
   }
 
+  /**
+   * Makes [language] the Word list language: saves the learned words of the language in use,
+   * closes the list of suggestions, and starts reading the word list of [language].
+   */
+  fun useLanguage(language: WordLanguage) {
+    val old = language()
+    if (old == language) return
+    old?.let { WordData.loaded(it) }?.let { WordData.save(context, it) }
+    KeyboardLanguages.setCurrent(context, prefs, language)
+    handler.removeCallbacks(pauseAnnouncement)
+    SandFlyKeyboardHost.stopSuggestion()
+    offered = null
+    list = null
+    correction = null
+    // The key layout is read again, from the layout of the new language where Android switches it.
+    layoutDevice = Int.MIN_VALUE
+    suggester()
+  }
+
   fun onFinishInput() {
     handler.removeCallbacks(pauseAnnouncement)
     offered = null

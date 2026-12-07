@@ -273,6 +273,8 @@
     <bool name="pref_sandfly_keyboard_suggestions_default">false</bool>
     <string name="pref_sandfly_keyboard_word_language_key" translatable="false">pref_sandfly_keyboard_word_language</string>
     <string name="pref_sandfly_keyboard_word_language_default" translatable="false">system</string>
+    <!-- WordLanguage's codes, as in pref_sandfly_keyboard_languages_values; read by KeyboardLanguages. -->
+    <string name="pref_sandfly_keyboard_languages_key" translatable="false">pref_sandfly_keyboard_languages</string>
     <string name="pref_sandfly_keyboard_suggestion_pause_key" translatable="false">pref_sandfly_keyboard_suggestion_pause</string>
     <string name="pref_sandfly_keyboard_suggestion_pause_default" translatable="false">1000</string>
     <!-- "immediately" must match WordInput.SPEAK_IMMEDIATELY; the others are milliseconds. -->
@@ -380,6 +382,35 @@
     <string name="word_language_ar" translatable="false">العربية</string>
     <string-array name="pref_sandfly_keyboard_word_language_entries" translatable="false">
         <item>@string/value_word_language_system</item>
+        <item>@string/word_language_en_us</item>
+        <item>@string/word_language_en_gb</item>
+        <item>@string/word_language_de</item>
+        <item>@string/word_language_es</item>
+        <item>@string/word_language_fr</item>
+        <item>@string/word_language_pt_br</item>
+        <item>@string/word_language_pt_pt</item>
+        <item>@string/word_language_hu</item>
+        <item>@string/word_language_tr</item>
+        <item>@string/word_language_ru</item>
+        <item>@string/word_language_uk</item>
+        <item>@string/word_language_ar</item>
+    </string-array>
+    <!-- Keyboard languages: the word list languages, without the system language. -->
+    <string-array name="pref_sandfly_keyboard_languages_values" translatable="false">
+        <item>en_us</item>
+        <item>en_gb</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>pt_br</item>
+        <item>pt_pt</item>
+        <item>hu</item>
+        <item>tr</item>
+        <item>ru</item>
+        <item>uk</item>
+        <item>ar</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_languages_entries" translatable="false">
         <item>@string/word_language_en_us</item>
         <item>@string/word_language_en_gb</item>
         <item>@string/word_language_de</item>
@@ -2940,6 +2971,8 @@
   <string name="shortcut_value_next_word_suggestion" translatable="false">NEXT_WORD_SUGGESTION</string>
   <string name="shortcut_value_previous_word_suggestion" translatable="false">PREVIOUS_WORD_SUGGESTION</string>
   <string name="shortcut_value_type_word_suggestion" translatable="false">TYPE_WORD_SUGGESTION</string>
+  <string name="shortcut_value_next_keyboard_language" translatable="false">NEXT_KEYBOARD_LANGUAGE</string>
+  <string name="shortcut_value_previous_keyboard_language" translatable="false">PREVIOUS_KEYBOARD_LANGUAGE</string>
   <string name="keycombo_shortcut_other_toggle_browse_mode_extra" translatable="false">keycombo_shortcut_other_toggle_browse_mode_extra</string>
   <string name="shortcut_value_granular_editing" translatable="false">GRANULAR_EDITING</string>
   <string name="shortcut_value_dictate" translatable="false">DICTATE</string>

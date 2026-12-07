@@ -5162,6 +5162,8 @@
     <string name="title_pref_sandfly_keyboard_word_language">Word list language</string>
     <!-- Word list language: the language of the system. -->
     <string name="value_word_language_system">System language</string>
+    <!-- Typing > Physical keyboard: the word list languages that Ctrl + Space and the Next and Previous keyboard language commands switch between with the SandFly keyboard. -->
+    <string name="title_pref_sandfly_keyboard_languages">Keyboard languages</string>
     <!-- Typing > Physical keyboard: deletes the words that auto-correct and word suggestions learned from typing. -->
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Delete learned words</string>
     <!-- Question before Delete learned words deletes them. -->
@@ -5252,6 +5254,12 @@
     <string name="shortcut_previous_word_suggestion">Previous word suggestion</string>
     <!-- Command: with the SandFly keyboard, types the word suggestion said last, or the first one, in place of the word typed, with a space. -->
     <string name="shortcut_type_word_suggestion">Type word suggestion</string>
+    <!-- Command: with the SandFly keyboard, switches to the next of the languages chosen in Typing > Physical keyboard > Keyboard languages, and says its name. -->
+    <string name="shortcut_next_keyboard_language">Next keyboard language</string>
+    <!-- Command: with the SandFly keyboard, switches to the previous of the languages chosen in Typing > Physical keyboard > Keyboard languages, and says its name. -->
+    <string name="shortcut_previous_keyboard_language">Previous keyboard language</string>
+    <!-- Spoken when Next or Previous keyboard language runs with fewer than two languages chosen in Typing > Physical keyboard > Keyboard languages. -->
+    <string name="sandfly_keyboard_fewer_languages">Fewer than two keyboard languages chosen</string>
     <!-- Spoken when the word typed has no suggestions, or no word is being typed. -->
     <string name="sandfly_keyboard_no_suggestions">No suggestions</string>
     <!-- Spoken when a word suggestion command runs with Word suggestions turned off. -->
