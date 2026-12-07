@@ -5416,6 +5416,10 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.string.pref_speak_while_scrolling_key, R.bool.pref_speak_while_scrolling_default));
     AccessibilityNodeInfoUtils.setFocusTextInsideItems(
         TextInsideItemsSetting.toNodeChoice(TextInsideItemsSetting.read(prefs)));
+    AccessibilityNodeInfoUtils.setFocusUnlabeledButtonsInsideItems(
+        getBooleanPref(
+            R.string.pref_focus_unlabeled_buttons_inside_items_key,
+            R.bool.pref_focus_unlabeled_buttons_inside_items_default));
 
     // If performance statistics changing enabled setting... clear collected stats.
     boolean performanceEnabled =

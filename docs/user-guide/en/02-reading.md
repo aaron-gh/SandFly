@@ -10,7 +10,7 @@ SandFly focus is the item that SandFly reads and acts on. A rectangle on the scr
 
 SandFly focus is separate from input focus, the item that receives typing from a keyboard. Text fields, and some web content, can have input focus while SandFly focus is elsewhere.
 
-An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is set to a choice other than **Off**. See [](#reading-navigation-settings).
+An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is set to a choice other than **Off**. Buttons without a label inside an item are skipped unless **Navigation** > **Focus unlabeled buttons inside items** is on. See [](#reading-navigation-settings).
 
 ### Explore by touch {#reading-explore}
 
@@ -344,6 +344,7 @@ The **Navigation** screen in SandFly settings has these settings:
   - **Off**, the default: the item is read as one.
   - **Only text not in the item's label**: a piece of text or a state gets focus of its own only when the item doesn't already say it, as when the app gives the item a label that leaves out text shown in it. Case, punctuation and spacing are ignored when comparing. The item keeps its focus.
   - **Always**: each piece of text and each state gets focus of its own. The item itself keeps focus only when it has text, a state or actions of its own.
+- **Focus unlabeled buttons inside items**: a button without a label inside another item, such as an unlabeled image that an app made clickable inside a clickable row, gets focus of its own, so that you can reach it by swiping and by touch. It is read like other unlabeled buttons, and can be given a custom label; see [](#scripts-labels). Off by default. Buttons with a label inside items always get focus of their own.
 - **Switch to table navigation in tables**: **Rows and columns** is selected when focus enters a table. Off by default. See [](#reading-tables).
 - **Smart browse mode** and **Remember browse mode in each app**: See [](#web).
 - **Slider step** and **Skip steps that don't change the value**, under **Sliders**: See [](#reading-sliders).

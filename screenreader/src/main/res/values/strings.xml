@@ -5716,6 +5716,8 @@
   <string name="focus_text_inside_items_now_off">Focus text inside items separately off</string>
   <!-- Spoken when the Focus text inside items separately command sets the setting to focus only text that isn't in the item's label. [CHAR_LIMIT=NONE] -->
   <string name="focus_text_inside_items_now_not_in_label">Focus text inside items separately: only text not in the item\'s label</string>
+  <!-- Switch on the Navigation screen: when on, a button without a label inside an item, such as a clickable view inside a clickable row that holds only an unlabeled image, gets focus of its own, so swiping and touch exploration reach it. When off, it is skipped. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_focus_unlabeled_buttons_inside_items">Focus unlabeled buttons inside items</string>
   <!--
   Source: Title for the sound and vibration.
   Description: The user can set sound and vibration. [CHAR_LIMIT=NONE]

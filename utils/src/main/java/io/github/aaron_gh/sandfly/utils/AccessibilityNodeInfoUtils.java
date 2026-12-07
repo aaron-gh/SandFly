@@ -1199,6 +1199,10 @@ public class AccessibilityNodeInfoUtils {
         logShouldFocusNode(
             checkChildren, NONE, "Focus, is clickable with only a decorative child: ", node);
         return true;
+      } else if (isUnlabeledButtonInsideItem(node, speakingNodesCache)) {
+        logShouldFocusNode(
+            checkChildren, NONE, "Focus, is an unlabeled button inside an item: ", node);
+        return true;
       } else {
         logShouldFocusNode(
             checkChildren,
@@ -1291,6 +1295,98 @@ public class AccessibilityNodeInfoUtils {
   /** Whether all text inside items has focus of its own, in place of items without their own. */
   public static boolean focusesAllTextInsideItems() {
     return focusTextInsideItems == FOCUS_TEXT_INSIDE_ITEMS_ALWAYS;
+  }
+
+  private static volatile boolean focusUnlabeledButtonsInsideItems = false;
+
+  /**
+   * Sets whether an unlabeled button inside an item, such as a clickable view that holds only an
+   * unlabeled image, gets focus of its own; see {@link #isUnlabeledButtonInsideItem}.
+   */
+  public static void setFocusUnlabeledButtonsInsideItems(boolean enabled) {
+    if (focusUnlabeledButtonsInsideItems != enabled) {
+      focusUnlabeledButtonsInsideItems = enabled;
+      NodeFocusCache.invalidateAll();
+    }
+  }
+
+  /** Whether unlabeled buttons inside items get focus of their own. */
+  public static boolean focusesUnlabeledButtonsInsideItems() {
+    return focusUnlabeledButtonsInsideItems;
+  }
+
+  /**
+   * Whether {@code node} is an unlabeled button inside an item that gets focus of its own because
+   * Focus unlabeled buttons inside items is on. Always false with the setting off.
+   */
+  public static boolean isUnlabeledButtonInsideItem(@Nullable AccessibilityNodeInfoCompat node) {
+    return isUnlabeledButtonInsideItem(node, null);
+  }
+
+  /**
+   * Whether {@code node}, with Focus unlabeled buttons inside items on, is a clickable or long
+   * clickable node with children but no text, description or state of its own and nothing inside it
+   * to speak, inside a clickable or long clickable item, with no focus stop of its own below it. An
+   * unlabeled leaf already takes focus; this is the same control drawn with children, such as an
+   * unlabeled image.
+   */
+  private static boolean isUnlabeledButtonInsideItem(
+      @Nullable AccessibilityNodeInfoCompat node,
+      @Nullable Map<AccessibilityNodeInfoCompat, Boolean> speakingNodesCache) {
+    if (!focusUnlabeledButtonsInsideItems
+        || node == null
+        || node.getChildCount() == 0
+        || !(isClickable(node) || isLongClickable(node))
+        || hasText(node)
+        || hasStateDescription(node)
+        || node.isScrollable()
+        || node.isEditable()
+        || !isVisible(node)
+        || NodeOverrides.hidden(node)
+        || WebInterfaceUtils.supportsWebActions(node)
+        || hasScriptGroupAncestor(node)
+        || !hasMatchingAncestor(node, FILTER_CLICKABLE_ITEM)
+        || !hasOnlyDrawingsInside(node, new HashSet<>(), 0)) {
+      return false;
+    }
+    return !isSpeakingNode(node, speakingNodesCache, new HashSet<>());
+  }
+
+  /** Accepts a clickable or long clickable node, an item that a button can be inside. */
+  private static final Filter<AccessibilityNodeInfoCompat> FILTER_CLICKABLE_ITEM =
+      new Filter<AccessibilityNodeInfoCompat>() {
+        @Override
+        public boolean accept(AccessibilityNodeInfoCompat node) {
+          return isClickable(node) || isLongClickable(node);
+        }
+      };
+
+  /**
+   * Whether no visible node inside {@code node} is a focus stop of its own, scrolls or is web
+   * content, within {@link #MAX_TEXT_INSIDE_DEPTH} levels and {@link #MAX_TEXT_INSIDE_NODES} nodes.
+   * Past those bounds the answer is false.
+   */
+  private static boolean hasOnlyDrawingsInside(
+      AccessibilityNodeInfoCompat node, Set<AccessibilityNodeInfoCompat> visited, int depth) {
+    if (depth >= MAX_TEXT_INSIDE_DEPTH) {
+      return false;
+    }
+    for (int i = 0, count = node.getChildCount(); i < count; i++) {
+      if (visited.size() >= MAX_TEXT_INSIDE_NODES) {
+        return false;
+      }
+      AccessibilityNodeInfoCompat child = node.getChild(i);
+      if (child == null || !visited.add(child) || !isVisible(child)) {
+        continue;
+      }
+      if (isFocusableOrClickable(child)
+          || child.isScrollable()
+          || WebInterfaceUtils.supportsWebActions(child)
+          || !hasOnlyDrawingsInside(child, visited, depth + 1)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /** Bounds the ancestors looked at for the item that text is inside. */

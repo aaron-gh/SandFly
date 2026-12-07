@@ -877,7 +877,8 @@ public class EventFilter {
         && TextUtils.isEmpty(node.getStateDescription())
         && TextUtils.isEmpty(node.getHintText())
         && (node.getChildCount() == 0
-            || AccessibilityNodeInfoUtils.isClickableWithOnlyDecorativeChild(node));
+            || AccessibilityNodeInfoUtils.isClickableWithOnlyDecorativeChild(node)
+            || AccessibilityNodeInfoUtils.isUnlabeledButtonInsideItem(node));
   }
 
   /** Whether a child of {@code node} is off screen. */
