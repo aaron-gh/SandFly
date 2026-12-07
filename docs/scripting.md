@@ -322,6 +322,16 @@ SandFly looks for the item inside the item the Actions menu is for, and then in 
 } }
 ```
 
+*Version 8.* A step can also be `{ command = id }`, which runs a SandFly command, such as `'QUICK_SETTINGS'` or `'BACK'`, as [`sf.commands.run`](#run-sandfly-commands) does, with the permissions that command needs. The step after a command waits up to 3 seconds for its item, as the command can open a window, such as Quick Settings. An action with a command that `sf.commands.run` can't run, a macro, or the Actions menu does nothing, and the log gets a warning.
+
+```lua
+{ title = 'Hotspot', steps = {
+  { command = 'QUICK_SETTINGS' },
+  { click = { contentDescription = 'Hotspot' }, where = 'screen' },
+  { command = 'BACK' },
+} }
+```
+
 ### Find the details of an item
 
 To write a rule or query, you need the id, class, role and texts of the item. These commands, in the **Developer settings** group of **Commands**, show them; assign them to a gesture or add them to the SandFly menu:

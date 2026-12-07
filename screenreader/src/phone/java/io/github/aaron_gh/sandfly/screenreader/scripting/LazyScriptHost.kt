@@ -165,6 +165,8 @@ class LazyScriptHost(
     }
   }
 
+  override fun onCommand(value: String) = ScriptActionRecorder.onCommand(value)
+
   override fun onAccessibilityEvent(event: AccessibilityEvent) {
     val running = manager
     if (running != null) {

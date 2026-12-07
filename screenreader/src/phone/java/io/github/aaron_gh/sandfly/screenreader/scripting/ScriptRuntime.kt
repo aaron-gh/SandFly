@@ -294,8 +294,7 @@ class ScriptRuntime(
         "Unknown command $value. sf.commands.list() gives the commands."
       }
       // Commands that do what other calls need a permission for need that permission too.
-      (if (value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[value])
-        ?.let(::requirePermission)
+      commandPermissions(value).forEach(::requirePermission)
       promise { settle -> manager.feedback.runCommand(value) { settle(true, it) } }
     }
     // The permissions a macro needs are those of its steps, checked below.
@@ -758,6 +757,20 @@ class ScriptRuntime(
    * Whether [value] is in [commandList], read again when it isn't: a command setting offers the
    * commands as they are now, such as a macro made after the list was read.
    */
+  /**
+   * Whether a step of the rule action [title] may run the command [value]: one sf.commands.run
+   * runs, other than the Actions menu and macros, with the permissions it needs. Logged once when
+   * not.
+   */
+  fun mayRunStepCommand(value: String, title: String): Boolean {
+    val user = "The action $title"
+    if (value in ACTIONS_MENU_COMMANDS || Macros.isCommand(value) || !isKnownCommand(value)) {
+      warnOnce("$user:$value", "$user can't run the command $value, so it is not used")
+      return false
+    }
+    return commandPermissions(value).all { allowed(it, user) }
+  }
+
   private fun isKnownCommand(value: String): Boolean {
     fun listed() = commandList().items().any { (it as JSONObject).optString("id") == value }
     if (listed() || Commands.isUnlisted(manager.service, value)) return true
@@ -1004,6 +1017,13 @@ class ScriptRuntime(
     private val REFUSED_COMMANDS =
       setOf("TOGGLE_SCRIPTS", "KEYCOMBO:keycombo_shortcut_toggle_keyboard_input")
 
+    /** The commands that open the Actions menu, which a step of an action there doesn't run. */
+    private val ACTIONS_MENU_COMMANDS = setOf("SHOW_CUSTOM_ACTIONS", "EDITING")
+
+    /** The permissions a script needs to run the command [value]: input, and those of [COMMAND_PERMISSIONS]. */
+    fun commandPermissions(value: String): Set<ScriptPermission> =
+      setOfNotNull(INPUT, if (value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[value])
+
     /**
      * The commands that scripts may run, by category: not those of scripts, opening apps, app
      * shortcuts or [REFUSED_COMMANDS]. sf.commands.list gives them, and a command setting offers
@@ -1044,11 +1064,7 @@ class ScriptRuntime(
       for (step in macro.steps) {
         test(Macros.conditionOf(step))
         when (step) {
-          is Macros.RunCommand -> {
-            needed += INPUT
-            (if (step.value.startsWith(SANDFLY_PRO_COMMAND_PREFIX)) SYSTEM else COMMAND_PERMISSIONS[step.value])
-              ?.let(needed::add)
-          }
+          is Macros.RunCommand -> needed += commandPermissions(step.value)
           is Macros.Tap, is Macros.TouchHold, is Macros.FocusItem, is Macros.ActOnItem -> needed += setOf(SCREEN, ACTIONS)
           is Macros.TapPosition, is Macros.TypeText -> needed += ACTIONS
           is Macros.SpeakItem -> needed += setOf(SCREEN, SPEECH)

@@ -21,6 +21,7 @@ import android.os.SystemClock
 import android.util.Log
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import org.json.JSONObject
 
@@ -35,6 +36,8 @@ class ScriptItemActions(
   private val back: () -> Unit = {},
   /** Holds a touch on an item, passed through to the app; gives whether it was performed. */
   private val touchHold: (AccessibilityNodeInfoCompat) -> Boolean = { false },
+  /** Runs a SandFly command, as a macro's step does; gives whether it ran. */
+  private val runCommand: (String) -> Boolean = { false },
 ) {
   private class Offered(
     val node: AccessibilityNodeInfoCompat,
@@ -164,14 +167,36 @@ class ScriptItemActions(
 
   /**
    * Does the steps of [action] in order. A step waits up to [STEP_WAIT_MS] for its item, such as an
-   * entry of the menu the step before opened. When one isn't found, what the steps opened is closed
-   * with Back, and the step is logged at warning level, which problem reports include.
+   * entry of the menu the step before opened, or, after a command, which can open the notification
+   * shade or Quick Settings, as long as a macro's step waits. When one isn't found, what the steps
+   * opened is closed with Back, and the step is logged at warning level, which problem reports
+   * include. An action with a command it may not run does nothing.
    */
   private fun runSteps(runtime: ScriptRuntime, action: RuleItemAction, node: AccessibilityNodeInfoCompat) {
+    if (action.steps.any { step -> step.command?.let { !runtime.mayRunStepCommand(it, action.title) } == true }) {
+      feedback.playSound(R.raw.complete)
+      return
+    }
     // SandFly's Actions menu closes first; a long click under it would not reach the app.
     Thread.sleep(MENU_CLOSE_MS)
+    var afterCommand = false
     action.steps.forEachIndexed { index, step ->
-      val deadline = SystemClock.uptimeMillis() + STEP_WAIT_MS
+      val command = step.command
+      if (command != null) {
+        if (!runCommand(command)) {
+          ScriptLog.add(runtime.id, ScriptLog.Level.WARN, "${action.title}: step ${index + 1} didn't run $command")
+          Log.w(TAG, "Action of a rule stopped at step ${index + 1} of ${action.steps.size}: command not run")
+          feedback.playSound(R.raw.complete)
+          if (index > 0) back()
+          return
+        }
+        // The window the command opens appears; the next step waits for its item as well.
+        Thread.sleep(COMMAND_GAP_MS)
+        afterCommand = true
+        return@forEachIndexed
+      }
+      val deadline = SystemClock.uptimeMillis() + if (afterCommand) Macros.DEFAULT_TAP_TIMEOUT_MS else STEP_WAIT_MS
+      afterCommand = false
       var found: AccessibilityNodeInfoCompat?
       while (true) {
         found = step.targets.firstNotNullOfOrNull { query -> findForStep(node, step, index, query) }
@@ -245,6 +270,8 @@ class ScriptItemActions(
     const val MENU_CLOSE_MS = 400L
     const val STEP_WAIT_MS = 2000L
     const val STEP_POLL_MS = 100L
+    /** As long as a macro waits after a command before its next step. */
+    const val COMMAND_GAP_MS = 300L
   }
 }
 

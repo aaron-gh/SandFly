@@ -492,6 +492,8 @@
     <string name="script_builder_record_again">Record again</string>
     <!-- Script builder: shown when a recording ended with no item pressed. -->
     <string name="script_builder_nothing_recorded">No steps recorded</string>
+    <!-- Script builder: shown when a recording ended without a press on the item the rule names; presses before that press are not recorded. -->
+    <string name="script_builder_recording_item_not_pressed">The item of the rule was not pressed. Presses before it are not recorded.</string>
     <!-- Script builder: shown with a recorded action when some presses were left out, as the items pressed have no ID or label to find them by. -->
     <string name="script_builder_recording_unnamed">Presses on items without an ID or a label were not recorded.</string>
     <!-- Script builder: a step of an action that presses the item the rule names. -->

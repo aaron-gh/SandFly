@@ -102,6 +102,9 @@ interface ScriptHost {
   /** Ends every script's request to pass all keys, until a script asks again. */
   fun stopPassingAllKeys() {}
 
+  /** A SandFly command [value] about to run, by gesture, key, menu or a script or macro. */
+  fun onCommand(value: String) {}
+
   fun shutdown()
 }
 
@@ -335,6 +338,9 @@ object Scripts {
   @JvmStatic fun runCommand(value: String): Boolean = host?.runScriptCommand(value) == true
 
   @JvmStatic fun runsOverKeyboard(value: String): Boolean = host?.runsOverKeyboard(value) == true
+
+  /** Tells scripts that the SandFly command [value] is about to run. */
+  @JvmStatic fun onCommand(value: String) { host?.onCommand(value) }
 
   @JvmStatic
   fun readingControls(): List<ScriptReadingControl> = host?.readingControls().orEmpty()
