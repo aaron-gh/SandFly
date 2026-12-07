@@ -60,12 +60,22 @@ public final class NonTextViewsDescription implements RoleDescription {
     return role;
   }
 
-  private static CharSequence roleText(
+  private CharSequence roleText(
       AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalVariables) {
     CharSequence nodeRoleDescription =
         AccessibilityNodeFeedbackUtils.getNodeRoleDescription(node, context, globalVariables);
     if (!TextUtils.isEmpty(nodeRoleDescription)) {
       return nodeRoleDescription;
+    }
+
+    // An image with no name of its own that the texts inside it name, like a file row of Samsung
+    // My Files, which the app reports as an image, reads as those texts, without "Image" or
+    // "Button".
+    if (TextUtils.isEmpty(
+            AccessibilityNodeFeedbackUtils.getNodeTextOrLabelDescription(
+                node, context, imageContents, globalVariables))
+        && AccessibilityNodeInfoUtils.hasNonActionableSpeakingChildren(node)) {
+      return "";
     }
 
     if (Role.getRole(node) == Role.ROLE_IMAGE
@@ -92,7 +102,8 @@ public final class NonTextViewsDescription implements RoleDescription {
     CharSequence nodeTextOrLabelOrId =
         AccessibilityNodeFeedbackUtils.getNodeTextOrLabelOrIdDescription(
             node, context, imageContents, globalVariables);
-    if (TextUtils.isEmpty(nodeTextOrLabelOrId)) {
+    if (TextUtils.isEmpty(nodeTextOrLabelOrId)
+        && !AccessibilityNodeInfoUtils.hasNonActionableSpeakingChildren(node)) {
       return context.getString(R.string.value_unlabelled);
     }
     return "";
