@@ -80,6 +80,7 @@ object SoundVibrations {
     setOf(
       "${IndividualFeedbackSettings.ACTIONS_AVAILABLE}_pattern",
       "${IndividualFeedbackSettings.EMOJI}_pattern",
+      "${IndividualFeedbackSettings.UNLOCK}_pattern",
     )
 
   /** The names of every vibration a sound theme can replace, as theme.json names them. */
@@ -157,6 +158,8 @@ object SoundVibrations {
       "sandfly_notification" to "sandfly_notification_pattern",
       "full_charge" to "full_charge_pattern",
       "screen_on" to "screen_on_pattern",
+      // In THEME_ONLY_PATTERNS: the sound has no file of SandFly's own either.
+      IndividualFeedbackSettings.UNLOCK to "${IndividualFeedbackSettings.UNLOCK}_pattern",
       "screen_hidden" to "screen_hidden_pattern",
       "screen_shown" to "screen_shown_pattern",
       // The braille display's sounds.

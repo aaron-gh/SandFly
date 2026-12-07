@@ -42,6 +42,15 @@ object IndividualFeedbackSettings {
   /** The sound after emoji names, with Verbosity > After emoji names set to Play a sound. */
   const val EMOJI = "emoji"
 
+  /**
+   * The sound when the phone is unlocked. It has no file of SandFly's own, so it plays only when the
+   * sound theme gives it one.
+   */
+  const val UNLOCK = "unlock"
+
+  /** Sounds without a file of SandFly's own, which play only when the sound theme gives them one. */
+  @JvmField val NO_BUILT_IN_SOUND: Set<String> = setOf(UNLOCK)
+
   /** SandFly AI's agent sounds, which builds without SandFly AI leave out. */
   val AGENT_SOUNDS =
     listOf(
@@ -92,6 +101,7 @@ object IndividualFeedbackSettings {
       FeedbackItem(EMOJI, R.string.individual_sound_emoji),
       FeedbackItem("screen_off", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on", R.string.individual_sound_screen_on),
+      FeedbackItem(UNLOCK, R.string.individual_sound_unlock),
       FeedbackItem("screen_hidden", R.string.individual_sound_screen_hidden),
       FeedbackItem("screen_shown", R.string.individual_sound_screen_shown),
       FeedbackItem("loading", R.string.individual_sound_loading),
@@ -208,6 +218,7 @@ object IndividualFeedbackSettings {
       FeedbackItem("${EMOJI}_pattern", R.string.individual_sound_emoji),
       FeedbackItem("screen_off_pattern", R.string.individual_sound_screen_off),
       FeedbackItem("screen_on_pattern", R.string.individual_sound_screen_on),
+      FeedbackItem("${UNLOCK}_pattern", R.string.individual_sound_unlock),
       FeedbackItem("screen_hidden_pattern", R.string.individual_sound_screen_hidden),
       FeedbackItem("screen_shown_pattern", R.string.individual_sound_screen_shown),
       FeedbackItem("loading_pattern", R.string.individual_sound_loading),

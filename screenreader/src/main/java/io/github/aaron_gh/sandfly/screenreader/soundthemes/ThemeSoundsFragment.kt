@@ -249,9 +249,9 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
           chooseFile = { if (!closing && available()) launchChooser(item) },
           canPreview = {
             val theme = currentTheme()
-            theme != null && !SoundThemes.isNone(theme, item)
+            theme != null && !SoundThemes.isSilent(theme, item)
           },
-          isNone = { currentTheme()?.let { SoundThemes.isNone(it, item) } ?: false },
+          isNone = { currentTheme()?.let { SoundThemes.isSilent(it, item) } ?: false },
           canReset = {
             val theme = currentTheme()
             theme != null &&
@@ -451,7 +451,7 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
       row.summary =
         context.getString(
           when {
-            SoundThemes.isNone(theme, row.item) -> R.string.theme_sound_summary_no_sound
+            SoundThemes.isSilent(theme, row.item) -> R.string.theme_sound_summary_no_sound
             row.item.key in custom -> R.string.theme_sound_summary_custom
             else -> R.string.theme_sound_summary_default
           }
@@ -466,6 +466,7 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     if (closing || !available()) return
     val theme = resolveTheme() ?: return
     val isNone = SoundThemes.isNone(theme, item)
+    val silent = SoundThemes.isSilent(theme, item)
     val hasCustom = SoundThemes.soundFiles(theme)[item.key] != null
     val choices = ArrayList<Pair<Int, () -> Unit>>()
     choices +=
@@ -478,10 +479,10 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     if (folder != null) {
       choices += R.string.theme_sound_change_folder to { pickFolder(item, folder) }
     }
-    if (!isNone) {
+    if (!silent) {
       choices += R.string.theme_sound_preview to { preview(item) }
     }
-    if (!isNone) {
+    if (!silent) {
       choices +=
         R.string.theme_sound_none to
           {
