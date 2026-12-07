@@ -183,7 +183,8 @@ public abstract class SandFlyLabelManager implements LabelManager, Accessibility
             || AccessibilityNodeInfoUtils.isLongClickable(node)
             || (AccessibilityNodeInfoUtils.isFocusable(node) && canAddLabelByViewId(node)))
         && (node.getChildCount() == 0
-            || AccessibilityNodeInfoUtils.isClickableWithOnlyDecorativeChild(node))
+            || AccessibilityNodeInfoUtils.isClickableWithOnlyDecorativeChild(node)
+            || AccessibilityNodeInfoUtils.isUnlabeledButtonInsideItem(node))
         && TextUtils.isEmpty(AccessibilityNodeInfoUtils.getNodeText(node));
   }
 
