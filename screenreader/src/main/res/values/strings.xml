@@ -1262,6 +1262,8 @@
     <string name="title_pref_notification_list_by_time" tools:ignore="MissingTranslation">List notifications newest first, without groups</string>
     <!-- Title of the switch that leaves media players' notifications out of SandFly's notification list. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_notification_list_skip_media">Leave media players out of the notification list</string>
+    <!-- Notifications setting: lets SandFly's notification list and notification reading get the text of notifications that Android 15 and later hide from apps with notification access, such as notifications with sign-in codes. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_notification_sensitive_content">Show sensitive notification content</string>
     <!-- Title of the screen that chooses which parts of a notification SandFly's notification list speaks, and their order. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_notification_parts">Notification details</string>
     <!-- Title of the switch that makes Android record Google Play as having installed SandFly. [CHAR_LIMIT=NONE] -->
