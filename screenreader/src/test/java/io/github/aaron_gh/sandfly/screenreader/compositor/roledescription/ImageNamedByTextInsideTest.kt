@@ -52,6 +52,7 @@ class ImageNamedByTextInsideTest {
     val service = Robolectric.buildService(SandFlyService::class.java).get()
     globalVariables = GlobalVariables(service, InputModeTracker(), CollectionState(), null)
     globalVariables.setSpeakElementIds(true)
+    globalVariables.setSpeakRoles(true)
   }
 
   // Each node gets a view of its own, so that nodes don't compare equal to each other.
@@ -87,6 +88,13 @@ class ImageNamedByTextInsideTest {
         globalVariables,
       )
       .toString()
+
+  private fun role(node: AccessibilityNodeInfo) =
+    description
+      .nodeRole(AccessibilityNodeInfoCompat.wrap(node), context, globalVariables)
+      .toString()
+
+  private fun button() = context.getString(R.string.value_button)
 
   @Test
   fun rowNamedByItsTextsIsNotNamedByItsId() {
@@ -136,6 +144,39 @@ class ImageNamedByTextInsideTest {
 
     assertEquals(context.getString(R.string.value_unlabelled), state(row()))
     assertEquals("", state(row("Transcription guidelines (Bengali).zip")))
+  }
+
+  @Test
+  fun rowNamedOnlyByItsTextsHasNoRole() {
+    assertEquals("", role(row("Transcription guidelines (Bengali).zip", "600 KB")))
+    globalVariables.setSpeakElementIds(false)
+    assertEquals("", role(row("Transcription guidelines (Bengali).zip")))
+  }
+
+  @Test
+  fun rowWithItsOwnDescriptionKeepsItsRole() {
+    val row = row("Transcription guidelines (Bengali).zip").apply {
+      contentDescription = "Transcription guidelines (Bengali).zip, 600 KB"
+    }
+
+    assertEquals(button(), role(row))
+  }
+
+  @Test
+  fun imageButtonWithoutTextsInsideKeepsItsRole() {
+    assertEquals(button(), role(row()))
+    val withButtonInside =
+      row().apply {
+        shadowOf(this)
+          .addChild(
+            node("android.widget.Button").apply {
+              text = "Share"
+              isClickable = true
+              addAction(AccessibilityNodeInfo.ACTION_CLICK)
+            }
+          )
+      }
+    assertEquals(button(), role(withButtonInside))
   }
 
   private companion object {
