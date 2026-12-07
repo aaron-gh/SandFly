@@ -188,9 +188,14 @@ data class RuleItemAction(
 ) {
   /**
    * A step of an action: [verb] on the first item found by one of [targets], in the action's item,
-   * or anywhere on screen for [onScreen]. An empty query is the action's item itself.
+   * or anywhere on screen for [onScreen]. An empty query is the action's item itself. A step with
+   * [command] runs that SandFly command instead, and has no targets.
    */
-  data class Step(val verb: Verb, val targets: List<NodeQuery>, val onScreen: Boolean)
+  data class Step(val verb: Verb, val targets: List<NodeQuery>, val onScreen: Boolean, val command: String? = null) {
+    companion object {
+      fun command(value: String) = Step(Verb.CLICK, emptyList(), onScreen = true, command = value)
+    }
+  }
 
   enum class Verb(val key: String) {
     CLICK("click"),

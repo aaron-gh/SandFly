@@ -1425,11 +1425,13 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     }
   }
 
-  /** A step's item, which can be changed, or the step removed. */
+  /** A step's item, which can be changed, or the step removed; a step that runs a command can only be removed. */
   private fun editStep(actionIndex: Int, stepIndex: Int, step: JSONObject) {
-    val verb = ScriptBuilder.ACTION_KINDS.firstOrNull { it != "speak" && step.has(it) } ?: return
-    choose(stepText(requireContext(), step), listOf(getString(R.string.script_builder_item), getString(R.string.script_builder_remove))) {
-      if (it == 0) {
+    val verb = ScriptBuilder.ACTION_KINDS.firstOrNull { it != "speak" && step.has(it) }
+    if (verb == null && !step.has("command")) return
+    val options = listOfNotNull(verb?.let { getString(R.string.script_builder_item) }, getString(R.string.script_builder_remove))
+    choose(stepText(requireContext(), step), options) {
+      if (verb != null && it == 0) {
         // Alternatives are kept as a list; the screen changes the first.
         val target: List<Any> = if (step.opt(verb) is JSONArray) listOf(verb, 0) else listOf(verb)
         openQuery(path("actions", actionIndex, "steps", stepIndex, *target.toTypedArray()))
@@ -1443,8 +1445,9 @@ class ScriptRuleFragment : ScriptBuilderBaseFragment() {
     }
   }
 
-  /** A step of an action, in words: "Long-press the item", "Press Add to queue". */
+  /** A step of an action, in words: "Long-press the item", "Press Add to queue", or a command's name. */
   private fun stepText(context: Context, step: JSONObject): String {
+    step.optString("command").takeIf { it.isNotEmpty() }?.let { return Macros.describe(context, Macros.RunCommand(it)) }
     val verb = ScriptBuilder.ACTION_KINDS.firstOrNull { it != "speak" && step.has(it) } ?: return notSet()
     val queries =
       when (val target = step.opt(verb)) {

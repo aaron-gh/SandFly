@@ -277,6 +277,12 @@ object ScriptBuilder {
     if (actions.any { action -> action.optJSONArray("steps").objects().any { it.optString("where") == "screen" } }) {
       needed += ScriptPermission.SCREEN
     }
+    // Steps that run commands, such as Quick Settings, need what the commands need.
+    for (action in actions) {
+      for (step in action.optJSONArray("steps").objects()) {
+        step.optString("command").takeIf { it.isNotEmpty() }?.let { needed += ScriptRuntime.commandPermissions(it) }
+      }
+    }
     if (actions.any { it.optJSONObject("speak")?.has("textOf") == true }) {
       needed += ScriptPermission.SCREEN
     }

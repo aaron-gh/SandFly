@@ -686,6 +686,7 @@ public class GestureController {
   private void runAction(String action, EventId eventId) {
     RecentUserInput.mark();
     MacroRecorder.onCommand(service, action);
+    Scripts.onCommand(action);
     NotificationReader.onUserAction(isTextEditingAction(action));
     boolean defaultItemNavigation =
         action.equals(service.getString(R.string.shortcut_value_next))

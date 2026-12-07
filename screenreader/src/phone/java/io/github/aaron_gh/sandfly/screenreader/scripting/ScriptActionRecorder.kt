@@ -25,8 +25,10 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
 import io.github.aaron_gh.sandfly.utils.PerformActionUtils
@@ -35,13 +37,20 @@ import org.json.JSONObject
 
 /**
  * Records an action of a built script's rule as the user does it: each item pressed or
- * long-pressed, with SandFly or by touch, becomes a step. The first press on an item the rule names
- * makes it the action's item; presses before it aren't steps. Later presses in it are found in the
- * item, and others, such as menu entries, on screen: in the app, and in windows of other apps, such
- * as the share sheet, which the action looks through too. Presses in SandFly, System UI and the home
- * app, where the recording is ended, aren't steps, nor the press on the notification that ends it.
- * Steps are kept as queries that find the same item in any item like it; a press on an item without
- * an ID or a label can't be found again, and is counted in [Recording.unnamed] instead.
+ * long-pressed, with SandFly or by touch, becomes a step, and so does each system action run as a
+ * SandFly command, such as Quick Settings or Back ([COMMANDS]). The first press on an item the rule
+ * names makes it the action's item; presses and commands before it aren't steps. When the rule's
+ * item is on screen and can't be pressed, such as a status bar icon, the first command or press
+ * starts the steps instead, with that item as the action's item, but not a command on SandFly's
+ * own screen that leaves it. Later presses in the item are found in it, and others, such as menu
+ * entries, on screen: in the app, and in windows of other apps, such as the share sheet, which the
+ * action looks through too. Presses in SandFly, System UI
+ * and the home app, where the recording is ended, aren't steps, nor the press on the notification
+ * that ends it; presses in System UI are, when the item is in System UI or after a command that
+ * opened the notification shade or Quick Settings. Commands that open what ends the recording, at
+ * the end of the steps, aren't kept. Steps are kept as queries that find the same item in any item
+ * like it; a press on an item without an ID or a label can't be found again, and is counted in
+ * [Recording.unnamed] instead.
  */
 object ScriptActionRecorder {
   /**
@@ -56,8 +65,16 @@ object ScriptActionRecorder {
     val query: NodeQuery,
     val ignored: Set<String> = emptySet(),
     val notificationTitle: String? = null,
+    /** SandFly's own app, where commands other than opening the shade don't start the steps. */
+    val ownPackage: String? = null,
   ) {
     var item: AccessibilityNodeInfoCompat? = null
+    /** Whether the rule's item was found on screen and can be pressed, so a press on it starts the steps. */
+    var itemPressable = false
+    /** Whether a command step opened the notification shade or Quick Settings, whose presses are then steps. */
+    var shadeOpened = false
+    /** When the last command step was recorded. */
+    var commandTime = 0L
     var row: JSONObject? = null
     val steps = mutableListOf<JSONObject>()
     var lastNode: AccessibilityNodeInfoCompat? = null
@@ -75,7 +92,7 @@ object ScriptActionRecorder {
   fun start(context: Context, scriptId: String, ruleIndex: Int, title: String, match: JSONObject) {
     val query = NodeQuery.of(match)
     val heading = context.getString(R.string.script_builder_recording_notification, title)
-    recording = Recording(scriptId, ruleIndex, title, query, ignoredApps(context), heading)
+    recording = Recording(scriptId, ruleIndex, title, query, ignoredApps(context), heading, context.packageName)
     PerformActionUtils.addActionListener(listener)
     notify(context, scriptId, ruleIndex, heading)
   }
@@ -84,14 +101,100 @@ object ScriptActionRecorder {
   fun recordingFor(scriptId: String, ruleIndex: Int): Recording? =
     recording?.takeIf { it.scriptId == scriptId && it.ruleIndex == ruleIndex }
 
-  /** Ends the recording, and gives its steps. */
+  /**
+   * Ends the recording, and gives its steps. Commands at the end that open the notification shade,
+   * Quick Settings, recent apps or all apps are left out: they are how the recording was ended, as
+   * is a Back at the end run up to [BACK_ENDS_MS] before.
+   */
   fun stop(context: Context): List<JSONObject> {
     val ended = recording
     recording = null
     PerformActionUtils.removeActionListener(listener)
     context.getSystemService(NotificationManager::class.java)?.cancel(NOTIFICATION_ID)
-    return ended?.let { synchronized(it) { it.steps.toList() } }.orEmpty()
+    ended ?: return emptyList()
+    return synchronized(ended) {
+      var steps = ended.steps.toList()
+      // Back that returned to the builder, just before this.
+      if (steps.lastOrNull()?.optString("command") == BACK && SystemClock.uptimeMillis() - ended.commandTime < BACK_ENDS_MS) {
+        steps = steps.dropLast(1)
+      }
+      steps.dropLastWhile { it.optString("command") in ENDING_COMMANDS }
+    }
   }
+
+  /**
+   * The SandFly command [value], about to run: one of [COMMANDS] is a step, when the steps have
+   * started or the rule's item can't be pressed. Before the steps start, a command on SandFly's
+   * own screen, such as Home to leave the builder, isn't one, unless it opens the notification
+   * shade or Quick Settings, which open over it.
+   */
+  fun onCommand(value: String) {
+    val current = recording ?: return
+    if (value !in COMMANDS) return
+    synchronized(current) {
+      if (current.item == null) {
+        if (value !in SHADE_COMMANDS && current.ownPackage != null && frontPackage() == current.ownPackage) return
+        if (!startsWithoutPress(current)) return
+      }
+      current.steps += JSONObject().put("command", value)
+      current.commandTime = SystemClock.uptimeMillis()
+      if (value in SHADE_COMMANDS) current.shadeOpened = true
+    }
+  }
+
+  /** The app of the top app window, under SandFly's menus, which are windows of SandFly too. */
+  internal var frontPackage: () -> String? = {
+    try {
+      SandFlyService.getInstance()
+        ?.windows
+        ?.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+        ?.maxByOrNull { it.layer }
+        ?.root
+        ?.packageName
+        ?.toString()
+    } catch (e: RuntimeException) {
+      null
+    }
+  }
+
+  /**
+   * The top item of each window on screen, top first, where the rule's item is looked for when a
+   * command or another press comes before a press on it.
+   */
+  internal var windowRoots: () -> List<AccessibilityNodeInfoCompat> = roots@{
+    val service = SandFlyService.getInstance() ?: return@roots emptyList()
+    service.windows
+      .sortedByDescending { it.layer }
+      .mapNotNull { window -> window.root?.takeIf { it.packageName?.toString() != service.packageName } }
+      .map(AccessibilityNodeInfoCompat::wrap)
+  }
+
+  /**
+   * Whether the steps start without a press on the rule's item: when the item is on screen, and
+   * neither it nor an item in it can be pressed. The item found is then the action's item. While
+   * it isn't found, it is looked for again at the next command or press.
+   */
+  private fun startsWithoutPress(current: Recording): Boolean {
+    if (current.itemPressable) return false
+    val deadline = SystemClock.uptimeMillis() + FIND_LIMIT_MS
+    val found =
+      try {
+        windowRoots().firstNotNullOfOrNull { root -> current.query.firstIn(root, deadline) }
+      } catch (e: RuntimeException) {
+        null
+      } ?: return false
+    if (canBePressed(found)) {
+      current.itemPressable = true
+      return false
+    }
+    current.item = found
+    current.row = ItemInspector.snapshot(found)
+    return true
+  }
+
+  /** Whether [node], or an item in it, can be pressed; up to [MAX_SEARCHED] items are looked at. */
+  private fun canBePressed(node: AccessibilityNodeInfoCompat): Boolean =
+    anyWithin(node) { it.isClickable || it.isLongClickable }
 
   /** A press made by touch, which the app reports. Presses SandFly made are recorded already. */
   fun onEvent(event: AccessibilityEvent) {
@@ -117,12 +220,19 @@ object ScriptActionRecorder {
       // With the action's item in System UI, its presses are kept, but not the one that ends this.
       if (node.packageName == SYSTEM_UI && current.notificationTitle?.let { showsText(node, it) } == true) return
       var item = current.item
-      if (item == null) {
-        item = (sequenceOf(node) + node.ancestors().take(MAX_ITEM_LEVELS)).firstOrNull { current.query.matches(it) } ?: return
+      val pressedItem = if (item == null) (sequenceOf(node) + node.ancestors().take(MAX_ITEM_LEVELS)).firstOrNull { current.query.matches(it) } else null
+      if (pressedItem != null) {
+        item = pressedItem
         current.item = item
         current.row = ItemInspector.snapshot(item)
-      } else if (node.packageName != item.packageName && node.packageName?.toString() in current.ignored) {
-        return
+      } else {
+        if (item == null) {
+          if (!startsWithoutPress(current)) return
+          item = current.item ?: return
+        }
+        val pkg = node.packageName?.toString()
+        val keptInShade = pkg == SYSTEM_UI && current.shadeOpened
+        if (node.packageName != item.packageName && pkg in current.ignored && !keptInShade) return
       }
       val inItem = node == item || node.ancestors().take(MAX_LEVELS).any { it == item }
       val target =
@@ -147,12 +257,16 @@ object ScriptActionRecorder {
   }
 
   /** Whether [node], or an item inside it, shows [text]; up to [MAX_SEARCHED] items are looked at. */
-  private fun showsText(node: AccessibilityNodeInfoCompat, text: String): Boolean {
+  private fun showsText(node: AccessibilityNodeInfoCompat, text: String): Boolean =
+    anyWithin(node) { it.text?.contains(text) == true || it.contentDescription?.contains(text) == true }
+
+  /** Whether [node], or an item inside it, is one [test] accepts; up to [MAX_SEARCHED] items are looked at. */
+  private fun anyWithin(node: AccessibilityNodeInfoCompat, test: (AccessibilityNodeInfoCompat) -> Boolean): Boolean {
     val queue = ArrayDeque(listOf(node))
     var searched = 0
     while (queue.isNotEmpty() && searched++ < MAX_SEARCHED) {
       val next = queue.removeFirst()
-      if (next.text?.contains(text) == true || next.contentDescription?.contains(text) == true) return true
+      if (test(next)) return true
       for (i in 0 until next.childCount) {
         if (searched + queue.size >= MAX_SEARCHED) break
         next.getChild(i)?.let(queue::addLast)
@@ -200,12 +314,35 @@ object ScriptActionRecorder {
   }
 
   private const val SYSTEM_UI = "com.android.systemui"
+  private const val BACK = "BACK"
+  /** How long before the recording ends a Back at the end of it counts as the one that returned to the builder. */
+  private const val BACK_ENDS_MS = 2_000L
+
+  /** Commands that open the notification shade or Quick Settings. */
+  private val SHADE_COMMANDS = setOf("NOTIFICATIONS", "SYSTEM_NOTIFICATIONS", "QUICK_SETTINGS", "SYSTEM_QUICK_SETTINGS")
+
+  /** Commands that open what ends a recording: the notification shade, Quick Settings, recent apps or all apps. */
+  private val ENDING_COMMANDS = SHADE_COMMANDS + setOf("OVERVIEW", "SYSTEM_OVERVIEW", "ALL_APPS")
+
+  /**
+   * The commands kept as steps: the System actions of Commands, but not those that open a SandFly
+   * window, restart the phone or turn it off.
+   */
+  internal val COMMANDS =
+    ENDING_COMMANDS +
+      setOf(
+        "HOME", "BACK", "PREVIOUS_APP", "OLDER_APP", "NEWER_APP", "LAST_APP", "TAKE_SCREENSHOT", "ANSWER_CALL",
+        "END_CALL", "SPLIT_SCREEN", "LOCK_SCREEN", "POWER_MENU", "ACCESSIBILITY_BUTTON",
+        "ACCESSIBILITY_BUTTON_CHOOSER", "TOGGLE_MAGNIFICATION", "TOGGLE_COLOR_INVERSION",
+      )
   private const val NOTIFICATION_ID = 0x5f_ac70
   private const val SAME_PRESS_MS = 600L
   /** How far up from a pressed item the item the rule names is looked for. */
   private const val MAX_ITEM_LEVELS = 8
   private const val MAX_LEVELS = 30
   private const val TARGET_DEPTH = 2
-  /** How many items of a pressed System UI item are looked through for the recording's notification. */
+  /** How many items of an item are looked through for a text or an item that can be pressed. */
   private const val MAX_SEARCHED = 200
+  /** How long the rule's item is looked for on screen. */
+  private const val FIND_LIMIT_MS = 300L
 }

@@ -149,6 +149,116 @@ class ScriptActionRecorderTest {
   }
 
   @Test
+  fun itemThatCantBePressed_startsTheStepsAtTheFirstCommand_andEndingCommandsAreLeftOut() {
+    fun systemUi(node: AccessibilityNodeInfo) = node.apply { packageName = "com.android.systemui" }
+    val statusBar = systemUi(node("android.widget.FrameLayout")).apply { isClickable = false; isLongClickable = false }
+    val icon = systemUi(node("android.widget.ImageView", description = "Wi-Fi signal full")).apply { isClickable = false; isLongClickable = false }
+    shadowOf(statusBar).addChild(icon)
+    val tile = systemUi(node("android.widget.Switch", description = "Hotspot"))
+    val notification = systemUi(node("android.widget.TextView", text = "Recording an action: Hotspot"))
+    val saved = ScriptActionRecorder.windowRoots
+    ScriptActionRecorder.windowRoots = { listOf(AccessibilityNodeInfoCompat.wrap(statusBar)) }
+    try {
+      ScriptActionRecorder.start(context, "systemui", 0, "Hotspot", JSONObject().put("contains", "Wi-Fi signal"))
+      ScriptActionRecorder.onCommand("QUICK_SETTINGS")
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(tile), AccessibilityNodeInfo.ACTION_CLICK, null)
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
+      // Moving through Quick Settings isn't a step; closing it is.
+      ScriptActionRecorder.onCommand("NEXT")
+      ScriptActionRecorder.onCommand("BACK")
+      // How the recording is ended.
+      ScriptActionRecorder.onCommand("NOTIFICATIONS")
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(notification), AccessibilityNodeInfo.ACTION_CLICK, null)
+      val steps = ScriptActionRecorder.stop(context)
+
+      assertEquals(steps.toString(), 3, steps.size)
+      assertEquals("QUICK_SETTINGS", steps[0].getString("command"))
+      assertEquals("screen", steps[1].getString("where"))
+      assertTrue(steps[1].toString(), "Hotspot" in steps[1].getJSONObject("click").toString())
+      assertEquals("BACK", steps[2].getString("command"))
+
+      val action =
+        ManifestParser(strict = true).rule(
+          JSONObject()
+            .put("match", JSONObject().put("contains", "Wi-Fi signal"))
+            .put("actions", JSONArray().put(JSONObject().put("title", "Hotspot").put("steps", JSONArray(steps))))
+        ).actions.single()
+      assertEquals(listOf("QUICK_SETTINGS", null, "BACK"), action.steps.map { it.command })
+      assertEquals(emptyList<NodeQuery>(), action.steps[0].targets)
+    } finally {
+      ScriptActionRecorder.windowRoots = saved
+    }
+  }
+
+  @Test
+  fun commandsBeforeAPressOnAnItemThatCanBePressed_arentSteps_andQuickSettingsKeepsSystemUiPresses() {
+    val screen = node("android.widget.FrameLayout").apply { isClickable = false; isLongClickable = false }
+    val row = node("android.view.ViewGroup", description = "Episode 12: The tide, 41 minutes")
+    shadowOf(screen).addChild(row)
+    val tile = node("android.widget.Switch", description = "Do not disturb").apply { packageName = "com.android.systemui" }
+    val saved = ScriptActionRecorder.windowRoots
+    ScriptActionRecorder.windowRoots = { listOf(AccessibilityNodeInfoCompat.wrap(screen)) }
+    try {
+      ScriptActionRecorder.start(context, "podcasts", 0, "Quiet", JSONObject().put("contains", "minutes"))
+      ScriptActionRecorder.onCommand("BACK")
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(tile), AccessibilityNodeInfo.ACTION_CLICK, null)
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(screen.getChild(0)), AccessibilityNodeInfo.ACTION_CLICK, null)
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(1))
+      ScriptActionRecorder.onCommand("QUICK_SETTINGS")
+      PerformActionUtils.performAction(AccessibilityNodeInfoCompat.wrap(tile), AccessibilityNodeInfo.ACTION_CLICK, null)
+      val steps = ScriptActionRecorder.stop(context)
+
+      assertEquals(steps.toString(), 3, steps.size)
+      assertEquals("item", steps[0].getString("where"))
+      assertEquals("QUICK_SETTINGS", steps[1].getString("command"))
+      assertTrue(steps[2].toString(), "Do not disturb" in steps[2].getJSONObject("click").toString())
+    } finally {
+      ScriptActionRecorder.windowRoots = saved
+    }
+  }
+
+  @Test
+  fun backThatEndsTheRecording_andLeavingTheBuilder_arentSteps() {
+    val statusBar = node("android.widget.FrameLayout").apply { isClickable = false; isLongClickable = false }
+    shadowOf(statusBar).addChild(node("android.widget.ImageView", description = "Wi-Fi signal full").apply { isClickable = false; isLongClickable = false })
+    val savedRoots = ScriptActionRecorder.windowRoots
+    val savedFront = ScriptActionRecorder.frontPackage
+    ScriptActionRecorder.windowRoots = { listOf(AccessibilityNodeInfoCompat.wrap(statusBar)) }
+    ScriptActionRecorder.frontPackage = { context.packageName }
+    try {
+      ScriptActionRecorder.start(context, "systemui", 0, "Wi-Fi", JSONObject().put("contains", "Wi-Fi signal"))
+      // Leaving the builder isn't a step; Quick Settings opens over it, and starts the steps.
+      ScriptActionRecorder.onCommand("HOME")
+      ScriptActionRecorder.onCommand("QUICK_SETTINGS")
+      ScriptActionRecorder.onCommand("BACK")
+      ShadowSystemClock.advanceBy(Duration.ofSeconds(3))
+      ScriptActionRecorder.onCommand("BACK")
+      assertEquals(listOf("QUICK_SETTINGS", "BACK"), ScriptActionRecorder.stop(context).map { it.getString("command") })
+    } finally {
+      ScriptActionRecorder.windowRoots = savedRoots
+      ScriptActionRecorder.frontPackage = savedFront
+    }
+  }
+
+  @Test
+  fun commandStep_hasOnlyACommand() {
+    fun parse(step: JSONObject) =
+      ManifestParser(strict = true).rule(
+        JSONObject()
+          .put("match", JSONObject().put("id", "row"))
+          .put("actions", JSONArray().put(JSONObject().put("title", "Back").put("steps", JSONArray().put(step))))
+      )
+    assertEquals("BACK", parse(JSONObject().put("command", "BACK")).actions.single().steps.single().command)
+    for (bad in listOf(JSONObject().put("command", ""), JSONObject().put("command", "BACK").put("where", "screen"), JSONObject().put("command", 3))) {
+      assertTrue(bad.toString(), runCatching { parse(bad) }.exceptionOrNull() is ManifestException)
+    }
+    // Commands that open the shade need system, as sf.commands.run does.
+    val rules = listOf(JSONObject().put("actions", JSONArray().put(JSONObject().put("steps", JSONArray().put(JSONObject().put("command", "QUICK_SETTINGS"))))))
+    assertTrue(ScriptPermission.SYSTEM in ScriptBuilder.permissionsOf(rules, emptyList()))
+  }
+
+  @Test
   fun anItemStep_looksOnScreenOnlyAfterTheFirstStep_onceTheItemIsGone() {
     val row = node("android.view.ViewGroup", description = "Episode 12, 41 minutes")
     shadowOf(row).addChild(node("android.widget.Button", text = "Download"))
