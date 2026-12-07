@@ -58,6 +58,7 @@ import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.screenreader.macros.TouchSegment
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -71,8 +72,8 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * swipes like any item. Activating a cell closes the grid and taps the screen at the centre of the
  * cell, so that the screen the app shows next can be explored. "Name this point", a SandFly menu
  * item shown only on a cell (RuleScreenGridPoint), saves the centre of the cell under a name for
- * the app the grid was opened over (see [ScreenGridPoints]). The Saved points command taps one of
- * those points; with the grid open, the window is made untouchable for the tap so that it reaches
+ * the screen (activity) of the app the grid was opened over (see [ScreenGridPoints]). The Saved
+ * points command taps one of the points of that screen; with the grid open, the window is made untouchable for the tap so that it reaches
  * the app, and the grid stays open.
  *
  * The grid closes on Back, when the screen of another app comes in front, when the screen turns
@@ -110,6 +111,9 @@ object ScreenGrid {
 
   /** The package of the app the grid was opened over, whose points it shows and saves. */
   private var app: String? = null
+
+  /** The activity of [app] the grid was opened over, or null when it isn't known. */
+  private var screen: String? = null
   private var nameDialog: NameDialog? = null
   private var backKeyDown = false
 
@@ -177,6 +181,7 @@ object ScreenGrid {
     root = grid
     windowParams = params
     app = packageName
+    screen = Scripts.activityOf(packageName)
     // The names of the points in each cell depend on where the cells are, known once laid out,
     // also after the screen turns.
     grid.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> if (root === grid) refreshCells() }
@@ -199,6 +204,7 @@ object ScreenGrid {
     root = null
     windowParams = null
     app = null
+    screen = null
     this.service = null
     backKeyDown = false
     nameDialog?.let {
@@ -288,20 +294,27 @@ object ScreenGrid {
       TextUtils.equals(window.title, context.getString(R.string.screen_grid_title))
 
   /**
-   * Opens a menu of the saved points of the app the grid is over, or else of the app in front.
-   * Choosing one taps the screen there.
+   * Opens a menu of the saved points of the screen the grid is over, or else of the screen of the
+   * app in front. Choosing one taps the screen there.
    */
   @JvmStatic
   fun showSavedPoints(service: SandFlyService, eventId: EventId?): Boolean {
     if (!isSupported()) return false
-    val packageName = app ?: frontApp(service)
+    val gridApp = app
+    val packageName = gridApp ?: frontApp(service)
     if (packageName == null) {
       speak(service, service.getString(R.string.screen_grid_no_app))
       return false
     }
-    val points = ScreenGridPoints.points(service, packageName)
-    if (points.isEmpty()) {
+    val appPoints = ScreenGridPoints.points(service, packageName)
+    if (appPoints.isEmpty()) {
       speak(service, service.getString(R.string.saved_points_none))
+      return false
+    }
+    val points =
+      ScreenGridPoints.onScreen(appPoints, if (gridApp != null) screen else Scripts.activityOf(packageName))
+    if (points.isEmpty()) {
+      speak(service, service.getString(R.string.saved_points_empty))
       return false
     }
     val menuManager = service.menuManager ?: return false
@@ -353,7 +366,7 @@ object ScreenGrid {
     val service = service ?: return
     val grid = root ?: return
     val packageName = app ?: return
-    val points = ScreenGridPoints.points(service, packageName)
+    val points = ScreenGridPoints.onScreen(ScreenGridPoints.points(service, packageName), screen)
     val size = ScreenUtils.getRealScreenSize(service)
     for (i in 0 until grid.childCount) {
       val cell = grid.getChildAt(i) as? CellView ?: continue
@@ -489,7 +502,10 @@ object ScreenGrid {
     return null
   }
 
-  /** Asks for a name for the centre of [cell], and saves it as a point of the app. */
+  /**
+   * Asks for a name for the centre of [cell], and saves it as a point of the screen of the app, or
+   * of every screen when the screen isn't known.
+   */
   private fun askName(cell: CellView) {
     val service = service ?: return
     val packageName = app ?: return
@@ -497,9 +513,11 @@ object ScreenGrid {
     val area = cell.screenArea() ?: return
     val size = ScreenUtils.getRealScreenSize(service)
     if (size.x <= 0 || size.y <= 0) return
-    val place = SavedPoint("", area.exactCenterX() / size.x, area.exactCenterY() / size.y)
+    val place = SavedPoint("", area.exactCenterX() / size.x, area.exactCenterY() / size.y, screen)
     val existing =
-      ScreenGridPoints.points(service, packageName).firstOrNull { ScreenGridPoints.isSamePlace(it, place) }
+      ScreenGridPoints.onScreen(ScreenGridPoints.points(service, packageName), screen).firstOrNull {
+        ScreenGridPoints.isSamePlace(it, place)
+      }
     val grid = root ?: return
     val dialog =
       NameDialog(service, existing?.name.orEmpty()) { name ->

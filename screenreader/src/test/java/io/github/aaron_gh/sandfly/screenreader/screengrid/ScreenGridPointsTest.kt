@@ -64,6 +64,92 @@ class ScreenGridPointsTest {
   }
 
   @Test
+  fun pointsAreKeptByScreen() {
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Play", 0.25f, 0.5f, "app.one.Main"))
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Send", 0.25f, 0.5f, "app.one.Chat"))
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Back", 0.1f, 0.1f))
+    val points = ScreenGridPoints.points(context, "app.one")
+
+    // A point at the same place of another screen is a point of its own.
+    assertEquals(listOf("Play", "Send", "Back"), points.map { it.name })
+    assertEquals(listOf("Play", "Back"), ScreenGridPoints.onScreen(points, "app.one.Main").map { it.name })
+    assertEquals(listOf("Send", "Back"), ScreenGridPoints.onScreen(points, "app.one.Chat").map { it.name })
+    assertEquals(listOf("Back"), ScreenGridPoints.onScreen(points, "app.one.Other").map { it.name })
+    // Where the screen isn't known, every point of the app.
+    assertEquals(points, ScreenGridPoints.onScreen(points, null))
+  }
+
+  @Test
+  fun pointOfAScreenTakesThePlaceOfOneOfEveryScreen() {
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Old", 0.25f, 0.5f))
+    ScreenGridPoints.save(context, "app.one", SavedPoint("New", 0.25f, 0.5f, "app.one.Main"))
+    val points = ScreenGridPoints.points(context, "app.one")
+
+    // The point of every screen is kept, and still shown on other screens.
+    assertEquals(listOf("Old", "New"), points.map { it.name })
+    assertEquals(listOf("New"), ScreenGridPoints.onScreen(points, "app.one.Main").map { it.name })
+    assertEquals(listOf("Old"), ScreenGridPoints.onScreen(points, "app.one.Chat").map { it.name })
+  }
+
+  @Test
+  fun pointOfTheSameScreenAndPlaceIsReplaced() {
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Play", 0.25f, 0.5f, "app.one.Main"))
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Start", 0.25f, 0.5f, "app.one.Main"))
+
+    assertEquals(
+      listOf(SavedPoint("Start", 0.25f, 0.5f, "app.one.Main")),
+      ScreenGridPoints.points(context, "app.one"),
+    )
+  }
+
+  @Test
+  fun renameKeepsTheScreen() {
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Play", 0.25f, 0.5f, "app.one.Main"))
+    ScreenGridPoints.rename(context, "app.one", 0, "Start")
+
+    assertEquals(
+      listOf(SavedPoint("Start", 0.25f, 0.5f, "app.one.Main")),
+      ScreenGridPoints.points(context, "app.one"),
+    )
+  }
+
+  @Test
+  fun pointsSavedWithoutScreensAreOfEveryScreen() {
+    // As saved and backed up before points were kept by screen.
+    SharedPreferencesUtils.getSharedPreferences(context, ScreenGridPoints.FILE)
+      .edit()
+      .putString("apps", """[{"app": "app.one", "points": [{"name": "Play", "x": 0.25, "y": 0.5}]}]""")
+      .commit()
+
+    val points = ScreenGridPoints.points(context, "app.one")
+    assertEquals(listOf(SavedPoint("Play", 0.25f, 0.5f)), points)
+    assertEquals(points, ScreenGridPoints.onScreen(points, "app.one.Main"))
+    assertEquals(points, ScreenGridPoints.onScreen(points, "app.one.Chat"))
+    // Saving another point keeps it, without a screen.
+    ScreenGridPoints.save(context, "app.one", SavedPoint("Menu", 0.75f, 0.1f, "app.one.Main"))
+    assertEquals(
+      listOf(SavedPoint("Play", 0.25f, 0.5f), SavedPoint("Menu", 0.75f, 0.1f, "app.one.Main")),
+      ScreenGridPoints.points(context, "app.one"),
+    )
+  }
+
+  @Test
+  fun parseLeavesOutBadScreens() {
+    val long = "a".repeat(501)
+    val apps =
+      ScreenGridPoints.parse(
+        """[{"app": "a", "points": [{"name": "main", "x": 0.5, "y": 0.5, "screen": "a.Main"},
+           {"name": "null", "x": 0.1, "y": 0.1, "screen": null},
+           {"name": "empty", "x": 0.2, "y": 0.2, "screen": " "},
+           {"name": "long", "x": 0.3, "y": 0.3, "screen": "$long"}]}]"""
+      )
+    assertEquals(
+      mapOf("a" to listOf(SavedPoint("main", 0.5f, 0.5f, "a.Main"), SavedPoint("null", 0.1f, 0.1f))),
+      apps,
+    )
+  }
+
+  @Test
   fun blankNameIsNotSaved() {
     assertFalse(ScreenGridPoints.save(context, "app.one", SavedPoint("  ", 0.5f, 0.5f)))
     assertTrue(ScreenGridPoints.apps(context).isEmpty())
@@ -132,7 +218,7 @@ class ScreenGridPointsTest {
     val apps =
       mapOf(
         "a" to listOf(SavedPoint("One", 0.125f, 0.875f)),
-        "b" to listOf(SavedPoint("Two", 0f, 1f), SavedPoint("Three, \"quoted\"", 0.5f, 0.5f)),
+        "b" to listOf(SavedPoint("Two", 0f, 1f, "b.Main"), SavedPoint("Three, \"quoted\"", 0.5f, 0.5f)),
       )
     assertEquals(apps, ScreenGridPoints.parse(ScreenGridPoints.serialize(apps)))
   }

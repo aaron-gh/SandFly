@@ -122,7 +122,7 @@ An app can declare that it needs direct touch. SandFly turns on such an app the 
 
 ### Screen grid {#touch-screen-grid}
 
-Some apps, such as games, draw their controls in a way that SandFly can't read, so touch exploration finds nothing on their screens. The screen grid divides the screen into cells that you can explore and tap, and saves named points for each app. It needs Android 11 or later and isn't on watches or TVs.
+Some apps, such as games, draw their controls in a way that SandFly can't read, so touch exploration finds nothing on their screens. The screen grid divides the screen into cells that you can explore and tap, and saves named points for each screen of an app. It needs Android 11 or later and isn't on watches or TVs.
 
 #### Use the screen grid {#touch-screen-grid-use}
 
@@ -131,14 +131,16 @@ Some apps, such as games, draw their controls in a way that SandFly can't read, 
 
 - Each cell reads as its row and column, such as "Row 3, column 2", followed by the names of the saved points in it. Explore by touch, or swipe to move cell by cell, left to right and top to bottom.
 - Double-tap a cell to close the grid and tap the screen at the centre of the cell, so that you can explore what the app shows next.
-- To save a cell as a point of the app, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell. When the centre of the cell is already a point, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
+- To save a cell as a point of the screen, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell for the screen of the app under the grid. When the centre of the cell is already a point of the screen, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
 - To close the grid, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. SandFly says "Screen grid closed".
 
 The grid covers the whole screen, including the status bar and the navigation bar. It shows the lines of the cells and the text of each cell, so a sighted person can tell you which cell a control is in. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
 
 #### Tap a saved point {#touch-screen-grid-tap-point}
 
-The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the app in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the app under the grid, and the grid stays open after the tap. When the app has no points, SandFly says "No saved points in this app".
+The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the screen in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the screen under the grid, and the grid stays open after the tap. When the app has no points, SandFly says "No saved points in this app"; when the screen has none, "No saved points".
+
+Each screen of an app, such as its main screen and a chat screen, has its own points. A point saved where SandFly doesn't know the screen, such as an app that was open before SandFly started, is shown on every screen of the app, except where a point of the screen is at the same place. An app that shows all of its screens in one window, such as many games, has one set of points.
 
 A point is kept as a part of the width and the height of the screen, so it is at the same place of the screen after the screen turns or the phone unfolds. An app that places its controls differently on a screen of another shape needs points of its own for that shape.
 
@@ -154,9 +156,9 @@ Go to **Screen grid** in SandFly settings:
 
 #### Manage saved points {#touch-screen-grid-saved-points}
 
-**Screen grid** > **Saved points** lists the saved points under the name of each app. Each point shows its name and its position on this screen in pixels, such as "Tap at 540, 1200". Double-tap a point and choose **Rename** or **Delete**. Both are also in the **Actions** of each point.
+**Screen grid** > **Saved points** lists the saved points under the name of each app: first the points of every screen, then those of each screen. Each point shows its name, the name of its screen, and its position on this screen in pixels, such as "Main, Tap at 540, 1200". Double-tap a point and choose **Rename** or **Delete**. Both are also in the **Actions** of each point.
 
-Each app keeps up to 100 points, and points are kept for up to 200 apps; the app that got a point longest ago is removed first. Saved points are included in settings backups, and settings profiles don't change them.
+Each app keeps up to 100 points, of all its screens together, and points are kept for up to 200 apps; the app that got a point longest ago is removed first. Saved points are included in settings backups, and settings profiles don't change them.
 
 ### Fix stuck touch exploration {#touch-stuck}
 
