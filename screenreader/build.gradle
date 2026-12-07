@@ -43,7 +43,11 @@ dependencies {
     // The Lua 5.4 library for each Android ABI, and for the computer that runs the unit tests.
     phoneRuntimeOnly "party.iroiro.luajava:android:${libs.versions.luajava.get()}:lua54@aar"
     testPhoneRuntimeOnly "party.iroiro.luajava:lua54-platform:${libs.versions.luajava.get()}:natives-desktop"
-    implementation libs.litertlm
+    implementation(libs.litertlm) {
+        // LiteRT's model delivery through Google Play asset packs, which LiteRT-LM doesn't use. It
+        // adds Play Core services and receivers to the manifest and newer WorkManager and Room.
+        exclude group: 'com.google.android.play', module: 'ai-delivery'
+    }
     // WebSockets, for Rambler live transcription.
     implementation libs.okhttp
     implementation libs.camera.camera2
