@@ -134,7 +134,7 @@ Some apps, such as games, draw their controls in a way that SandFly can't read, 
 - To save a cell as a point of the screen, focus the cell, open the SandFly menu and choose **Name this point**. Enter a name and choose **OK**. SandFly saves the centre of the cell for the screen of the app under the grid. When the centre of the cell is already a point of the screen, its name is filled in and the new name replaces it. **Name this point** is in the SandFly menu only on a cell of the grid. It is also a command in the **Activation** category.
 - To close the grid, use the **Back** gesture, press Back or Escape, or run **Screen grid** again. SandFly says "Screen grid closed".
 
-The grid covers the whole screen, including the status bar and the navigation bar. It shows the lines of the cells and the text of each cell, so a sighted person can tell you which cell a control is in. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
+The grid covers the whole screen, including the status bar and the navigation bar. It draws only thin, translucent lines between the cells, so the app stays visible under it and a sighted person can tell you which cell a control is in. The rows, columns and point names are spoken, not shown. The grid closes when another app comes to the front, the screen turns off, a call starts, or SandFly pauses or turns off.
 
 #### Tap a saved point {#touch-screen-grid-tap-point}
 

@@ -44,7 +44,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
-import androidx.appcompat.widget.AppCompatTextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.os.HandlerCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -100,7 +99,9 @@ object ScreenGrid {
   private const val LOCK_RETRIES = 10
 
   private const val BORDER_DP = 1
-  private const val TEXT_SP = 12f
+
+  /** The lines of the cells: grey, so that they show on light and dark screens, and translucent. */
+  private val LINE_COLOR = Color.argb(128, 128, 128, 128)
 
   private val handler = Handler(Looper.getMainLooper())
   private val token = Any()
@@ -357,11 +358,11 @@ object ScreenGrid {
 
   private fun cell(context: Context, row: Int, column: Int): CellView =
     CellView(context, row, column).apply {
-      text = context.getString(R.string.quick_settings_cell, row, column)
+      contentDescription = context.getString(R.string.quick_settings_cell, row, column)
       setOnClickListener { tapAndClose(this) }
     }
 
-  /** Shows each cell's place and the names of the saved points in it. */
+  /** Has each cell read as its place and the names of the saved points in it. */
   private fun refreshCells() {
     val service = service ?: return
     val grid = root ?: return
@@ -378,8 +379,7 @@ object ScreenGrid {
       val text =
         if (names.isEmpty()) place
         else service.getString(R.string.quick_settings_cell_with_item, place, names.joinToString(", "))
-      // A new text lays the grid out again, which calls this again.
-      if (!TextUtils.equals(cell.text, text)) cell.text = text
+      if (!TextUtils.equals(cell.contentDescription, text)) cell.contentDescription = text
     }
   }
 
@@ -599,19 +599,18 @@ object ScreenGrid {
     private fun edge(size: Int, count: Int, index: Int): Int = size * index / count
   }
 
-  /** A cell, read as its place and the names of the saved points in it. */
+  /**
+   * A cell, drawn as its lines only, so that the app shows through, and read as its place and the
+   * names of the saved points in it.
+   */
   @SuppressLint("ViewConstructor")
-  private class CellView(context: Context, val row: Int, val column: Int) : AppCompatTextView(context) {
+  private class CellView(context: Context, val row: Int, val column: Int) : View(context) {
     init {
-      gravity = Gravity.CENTER
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP)
-      setTextColor(Color.WHITE)
-      setShadowLayer(2f, 0f, 0f, Color.BLACK)
       val border = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, BORDER_DP.toFloat(), resources.displayMetrics)
       background =
         GradientDrawable().apply {
           setColor(Color.TRANSPARENT)
-          setStroke(border.toInt().coerceAtLeast(1), Color.argb(160, 255, 255, 255))
+          setStroke(border.toInt().coerceAtLeast(1), LINE_COLOR)
         }
       importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
       isFocusable = true
