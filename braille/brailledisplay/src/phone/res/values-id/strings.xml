@@ -345,4 +345,13 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Output braille di layar nonaktif</string>
     <string name="pref_secondary_output_code_title">Tabel braille sekunder</string>
     <string name="pref_secondary_output_code_none">Tidak ada</string>
+  <string name="display_access_channel">Aplikasi yang memakai penampil braille</string>
+  <string name="display_access_ask_title">Izinkan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille Anda?</string>
+  <string name="display_access_ask_text">SandFly tetap memakai penampil sampai Anda mengizinkannya.</string>
+  <string name="display_access_warning">Selama <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille, aplikasi akan menerima setiap tombol yang ditekan di penampil, termasuk apa yang Anda ketik, dan menampilkan apa pun yang dipilih di sel. Selama itu SandFly tidak memakai penampil. Izinkan hanya aplikasi yang Anda percayai.</string>
+  <string name="display_access_allow">Izinkan</string>
+  <string name="display_access_deny">Jangan izinkan</string>
+  <string name="display_access_apps_title">Aplikasi yang memakai penampil braille</string>
+  <string name="display_access_apps_summary">Aplikasi yang Anda izinkan dapat memakai penampil braille dengan BRLTTY miliknya sendiri. Selama ada aplikasi yang memakainya, SandFly tidak memakai penampil, dan aplikasi itu menerima setiap tombol yang ditekan di penampil.</string>
+  <string name="display_access_apps_none">Tidak ada aplikasi yang dapat memakai penampil braille.</string>
 </resources>

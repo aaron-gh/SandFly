@@ -2860,7 +2860,7 @@
     <string name="sandfly_keyboard_suggestions_off">Saran kata nonaktif</string>
     <string name="sandfly_keyboard_no_word_list">Tidak ada daftar kata untuk bahasa ini</string>
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, dikoreksi</string>
-    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, koreksi dibatalkan</string>
+    <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, koreksi diurungkan</string>
     <string name="word_suggestions_hint">Geser ke atas atau bawah untuk memilih, lalu ketuk dua kali untuk mengetik</string>
     <string name="title_pref_cyrillic_text_recognition">Pengenalan teks Sirilik</string>
     <string name="cyrillic_text_model_missing">Tidak ada model pengenalan teks untuk <xliff:g id="language" example="Russian">%1$s</xliff:g>. Unduh di Deskripsi gambar dan layar, Pengenalan teks Sirilik.</string>
@@ -3152,20 +3152,20 @@
   <string name="dictation_gigaam_needs_model">GigaAM, memerlukan model yang sudah diunduh</string>
   <string name="title_pref_gigaam_models">Model GigaAM (Rusia)</string>
   <string name="title_pref_reset_speech_settings">Reset setelan ucapan</string>
-  <string name="message_reset_speech_settings" formatted="false">Ini mengatur kecepatan bicara, nada, dan volume ke 100% dan suara yang digunakan ke Default SandFly.</string>
+  <string name="message_reset_speech_settings" formatted="false">Ini mengatur kecepatan bicara, nada, dan volume ke 100% serta suara yang digunakan ke Default SandFly.</string>
   <string name="speech_settings_reset">Setelan ucapan direset</string>
   <string name="title_pref_keyboard_echo_voice">Suara untuk gema keyboard</string>
-  <string name="title_pref_double_tap_after_swipe">Ketuk dua kali setelah gesekan</string>
-  <string name="title_pref_double_tap_after_swipe_time">Berhenti menunggu ketukan dua kali setelah</string>
+  <string name="title_pref_double_tap_after_swipe">Ketuk dua kali setelah geseran</string>
+  <string name="title_pref_double_tap_after_swipe_time">Berhenti menunggu ketuk dua kali setelah</string>
   <string name="overview_no_next_app">Tidak ada aplikasi berikutnya</string>
   <string name="shortcut_next_app">Aplikasi berikutnya</string>
-  <string name="shortcut_last_app">Buka aplikasi yang terakhir digunakan</string>
+  <string name="shortcut_last_app">Buka aplikasi terakhir</string>
   <string name="command_add_to_edge_menu">Tambahkan ke menu tepi</string>
-  <string name="edge_menu_full">Tidak ditambahkan, menu berisi <xliff:g id="count" example="20">%1$d</xliff:g> item</string>
+  <string name="edge_menu_full">Tidak ditambahkan, menu sudah berisi <xliff:g id="count" example="20">%1$d</xliff:g> item</string>
   <string name="shortcut_translate_text_field">Terjemahkan kolom teks</string>
   <string name="title_pref_translation_field_target">Terjemahkan kolom teks ke</string>
   <string name="translation_field_ask">Tanyakan setiap kali</string>
-  <string name="translation_field_undone">Terjemahan dibatalkan</string>
+  <string name="translation_field_undone">Terjemahan diurungkan</string>
   <string name="translation_field_changed">Teks berubah. Tidak diganti.</string>
   <string name="translation_field_too_long">Teks terlalu panjang untuk diterjemahkan. Pilih maksimal <xliff:g id="count" example="5,000">%1$s</xliff:g> karakter.</string>
   <string name="title_pref_dictation_languages">Bahasa dikte</string>
@@ -3173,7 +3173,7 @@
     <string name="list_reading_action_on">Baca item baru dalam daftar ini</string>
     <string name="list_reading_action_off">Berhenti membaca item baru dalam daftar ini</string>
     <string name="list_reading_turned_on">Membaca item baru dalam daftar ini</string>
-    <string name="list_reading_turned_off">Berhenti membaca item baru dalam daftar ini</string>
+    <string name="list_reading_turned_off">Tidak lagi membaca item baru dalam daftar ini</string>
     <string name="list_reading_empty">Tidak ada daftar</string>
     <string name="list_reading_remove">Hapus</string>
     <string name="list_reading_remove_all">Hapus semua daftar</string>
@@ -3216,4 +3216,46 @@
     <string name="directory_rights_message">Hanya unggah konten yang berhak Anda distribusikan: konten yang Anda buat, atau yang boleh Anda bagikan. Ini berlaku untuk semua isi unggahan, seperti kode dan suara.</string>
     <string name="directory_rights_agree">Setuju dan unggah</string>
     <string name="directory_version_removed">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g> dihapus oleh SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+  <string name="list_reading_no_list">Tidak berada di daftar</string>
+  <string name="permission_keyboard_input_label">mengambil tombol dari SandFly</string>
+  <string name="permission_keyboard_input_description">Mengizinkan aplikasi untuk mengambil alih tombol dari SandFly, juga saat aplikasi tidak berada di depan. Anda dapat menonaktifkannya untuk aplikasi itu di setelan SandFly.</string>
+  <string name="permission_braille_display_access_label">memakai penampil braille Anda melalui SandFly</string>
+  <string name="permission_braille_display_access_description">Mengizinkan aplikasi meminta untuk memakai penampil braille yang terhubung ke SandFly. SandFly menanyakannya kepada Anda sebelum aplikasi dapat memakainya.</string>
+  <string name="title_pref_category_keymap_behavior">Perilaku peta tombol</string>
+  <string name="title_pref_text_field_editing">Mulai mengedit kolom teks</string>
+  <string name="text_field_editing_on_reaching">Saat dicapai</string>
+  <string name="text_field_editing_on_tab_or_activation">Saat Tab atau diaktifkan</string>
+  <string name="text_field_editing_on_activation">Saat diaktifkan</string>
+  <string name="title_pref_keys_without_sandfly_key">Tombol tanpa tombol SandFly</string>
+  <string name="keys_without_sandfly_key_outside_editing">Di luar kolom teks yang sedang diedit</string>
+  <string name="keys_without_sandfly_key_desktop">Navigasi desktop</string>
+  <string name="keys_without_sandfly_key_keyboard_phone">Tombol ponsel berkeyboard</string>
+  <string name="title_pref_key_sequences">Pintasan dua tombol berurutan</string>
+  <string name="title_pref_key_presses">Tekan dua kali dan tombol ditahan</string>
+  <string name="keymap_behavior_default">Default (<xliff:g id="value" example="On activation">%1$s</xliff:g>)</string>
+  <string name="keymap_behavior_each_keymap">Default setiap peta tombol</string>
+  <string name="title_pref_keymap_behavior_all">Default untuk semua peta tombol</string>
+  <string name="keymap_sequences_conflict"><xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + R dan <xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + O memulai pintasan dua tombol berurutan, alih-alih menjalankan: <xliff:g id="commands" example="Recognize text on screen">%2$s</xliff:g>.</string>
+  <string name="percent_slider_invalid">Masukkan angka dari <xliff:g id="min" example="1">%1$d</xliff:g> sampai <xliff:g id="max" example="200">%2$d</xliff:g></string>
+  <string name="focus_text_inside_items_not_in_label">Hanya teks yang tidak ada di label item</string>
+  <string name="focus_text_inside_items_now_not_in_label">Fokuskan teks di dalam item secara terpisah: hanya teks yang tidak ada di label item</string>
+  <string name="title_pref_ctrl_to_apps">Ctrl di aplikasi</string>
+  <string name="summary_pref_ctrl_to_apps">Aplikasi yang menerima Ctrl yang ditekan sendiri, seperti aplikasi desktop jarak jauh</string>
+  <string name="shortcut_toggle_ctrl_to_app">Ctrl di aplikasi ini</string>
+  <string name="ctrl_to_app_on">Ctrl diteruskan ke aplikasi</string>
+  <string name="ctrl_to_app_off">Ctrl hanya menjeda ucapan</string>
+  <string name="title_pref_keyboard_input_apps">Input keyboard ke aplikasi</string>
+  <string name="keyboard_input_apps_none">Tidak ada aplikasi terinstal yang meminta tombol</string>
+  <string name="keyboard_input_to_app">Input keyboard ke <xliff:g id="app" example="Portputer">%1$s</xliff:g></string>
+  <string name="screen_grid_title">Kisi layar</string>
+  <string name="title_pref_screen_grid_rows">Baris</string>
+  <string name="saved_points_title">Titik tersimpan</string>
+  <string name="screen_grid_name_point">Beri nama titik ini</string>
+  <string name="screen_grid_point_saved"><xliff:g id="name" example="Play">%1$s</xliff:g> disimpan</string>
+  <string name="screen_grid_points_full">Tidak disimpan: aplikasi ini sudah memiliki <xliff:g id="count" example="100">%1$d</xliff:g> titik</string>
+  <string name="saved_points_none">Tidak ada titik tersimpan di aplikasi ini</string>
+  <string name="screen_grid_no_app">Tidak ada aplikasi untuk kisi layar</string>
+  <string name="screen_grid_closed">Kisi layar ditutup</string>
+  <string name="screen_grid_tap_failed">Ketukan tidak dilakukan</string>
+  <string name="saved_points_empty">Tidak ada titik tersimpan</string>
 </resources>
