@@ -285,6 +285,15 @@ object SoundThemes {
   fun isNone(context: Context, prefs: SharedPreferences, item: FeedbackItem): Boolean =
     isNone(active(context, prefs), item)
 
+  /**
+   * Whether [item] plays no sound in [theme]: it is set to "none", or it has no file of SandFly's
+   * own and none in the theme.
+   */
+  @JvmStatic
+  fun isSilent(theme: SoundTheme, item: FeedbackItem): Boolean =
+    isNone(theme, item) ||
+      (item.key in IndividualFeedbackSettings.NO_BUILT_IN_SOUND && soundFiles(theme)[item.key] == null)
+
   /** Whether [item] plays no sound in [theme], as it is set to "none". */
   @JvmStatic
   fun isNone(theme: SoundTheme, item: FeedbackItem): Boolean =

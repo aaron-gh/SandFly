@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Sounds without a file of SandFly's own. Each name is the sound's key in sound themes; the
+  resource ID stands for the sound where sounds are played by resource, and plays only the file
+  that the sound theme gives it.
+-->
+<resources>
+    <!-- The phone is unlocked. -->
+    <item name="unlock" type="id"/>
+</resources>

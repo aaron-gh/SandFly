@@ -62,7 +62,6 @@ import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
 import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.DisplayMonitor.DisplayStateChangedListener;
-import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
@@ -363,6 +362,10 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   /** Handles when the device is unlocked. Speaks "Device unlocked" and the items chosen for it. */
   private void handleDeviceUnlocked(EventId eventId) {
+    // The Unlock sound has no file of SandFly's own; it plays only when the sound theme gives it one.
+    if (!isWatch) {
+      pipeline.returnFeedback(eventId, Feedback.part().setSound(Feedback.Sound.create(R.id.unlock)));
+    }
     if (AppSpeechFilter.leavesOutReadouts()) {
       // Spoken while an assistant records, it would become part of what the user asks.
       LogUtils.i(TAG, "Unlock readout left out while an assistant or call is in use");
@@ -402,25 +405,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   private void handleScreenOffInBackgroundThread(EventId eventId) {
     // REFERTO: Do not have any screen off message and any chime for Android Wear.
-    // The volume of the screen-off sound, which plays only while the ringer rings, or -1 for none.
-    float soundVolume = -1;
-    if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-      // Gets the volume of SandFly's sounds, which use the speech volume.
-      final float sandflyVolume =
-          getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((sandflyVolume > 0)
-          && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
-        // TODO: refactor the following lines.
-        // Play the ringer beep on the default (music) stream to avoid
-        // issues with ringer audio (e.g. no speech on ICS and
-        // interruption of music on JB). Adjust playback volume to
-        // compensate for music volume.
-        final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        soundVolume = Math.min(1.0f, (ringVolume / sandflyVolume));
-      } else {
-        soundVolume = 1.0f;
-      }
-    }
+    // The screen-off sound plays in every ringer mode, at the volume of SandFly's other sounds; -1
+    // for none.
+    final float soundVolume = isWatch ? -1 : 1.0f;
 
     // The rest uses the speech queue, the event queues and the status, which only the main thread
     // may use.
@@ -454,7 +441,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
                           | overMediaFlag(SharedPreferencesUtils.getSharedPreferences(service)));
           Feedback.Part.@Nullable Builder feedback = null;
           if (screenOffSoundVolume >= 0) {
-            // Normally we'll play the volume beep on the ring stream.
+            // The screen-off sound, with the speech after it.
             feedback =
                 Feedback.part()
                     .setSound(Feedback.Sound.create(R.raw.screen_off, 1.0f, screenOffSoundVolume));
@@ -520,20 +507,9 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   /** Handles when the screen is interactive. */
   private void handleScreenOn(EventId eventId) {
-    if (!isWatch && ringerMode == AudioManager.RINGER_MODE_NORMAL) {
-      final float volume;
-      final float sandflyVolume =
-          getStreamVolume(FailoverTextToSpeech.getSpeechAudioStream(service));
-      if ((sandflyVolume > 0)
-          && (audioManager.isWiredHeadsetOn() || audioManager.isBluetoothA2dpOn())) {
-        final float ringVolume = getStreamVolume(AudioManager.STREAM_RING);
-        volume = Math.min(1.0f, (ringVolume / sandflyVolume));
-      } else {
-        volume = 1.0f;
-      }
-      pipeline.returnFeedback(
-          eventId,
-          Feedback.part().setSound(Feedback.Sound.create(R.raw.screen_on, 1.0f, volume)));
+    // In every ringer mode, like the screen-off sound.
+    if (!isWatch) {
+      pipeline.returnFeedback(eventId, Feedback.part().setSound(Feedback.Sound.create(R.raw.screen_on)));
     }
     for (ScreenChangedListener screenChangedListener : screenChangedListeners) {
       if (screenChangedListener != null) {
@@ -711,18 +687,6 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     }
 
     StringBuilderUtils.appendWithSeparator(builder, announcement);
-  }
-
-  /**
-   * Returns the volume a stream as a fraction of its maximum volume.
-   *
-   * @param streamType The stream type for which to return the volume.
-   * @return The stream volume as a fraction of its maximum volume.
-   */
-  private float getStreamVolume(int streamType) {
-    final int currentVolume = audioManager.getStreamVolume(streamType);
-    final int maxVolume = audioManager.getStreamMaxVolume(streamType);
-    return (currentVolume / (float) maxVolume);
   }
 
   /** Registers a dialog to be auto-cancelled when the screen turns off. */

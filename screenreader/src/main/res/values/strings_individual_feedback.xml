@@ -71,6 +71,8 @@
     <string name="individual_sound_screen_off">Screen off</string>
     <!-- Sound played when the screen turns on. [CHAR LIMIT=60] -->
     <string name="individual_sound_screen_on">Screen on</string>
+    <!-- Sound played when the phone is unlocked. It has no built-in sound; a sound theme gives it one. [CHAR LIMIT=60] -->
+    <string name="individual_sound_unlock">Unlock</string>
     <!-- Sound played when SandFly hides the screen. [CHAR LIMIT=60] -->
     <string name="individual_sound_screen_hidden">Screen hidden</string>
     <!-- Sound played when SandFly shows the screen again after hiding it. [CHAR LIMIT=60] -->

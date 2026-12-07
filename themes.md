@@ -178,6 +178,7 @@ play is left out when the theme is installed, and SandFly says so.
 | `emoji` | Emoji, after an emoji name, with **Verbosity** > **After emoji names** set to **Play a sound** |
 | `screen_off` | Screen off |
 | `screen_on` | Screen on |
+| `unlock` | The phone is unlocked. SandFly has no sound or vibration of its own for it |
 | `screen_hidden` | The screen is hidden |
 | `screen_shown` | The hidden screen is shown again |
 | `loading` | Loading |

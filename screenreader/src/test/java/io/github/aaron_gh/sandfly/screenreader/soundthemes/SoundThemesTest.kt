@@ -21,6 +21,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import java.io.File
 import org.junit.Test
 
 class SoundThemesTest {
@@ -45,6 +46,16 @@ class SoundThemesTest {
   fun aThemeCanReplaceTheHiddenAndShownScreenSoundsAndVibrations() {
     assertTrue(SoundThemes.SOUND_KEYS.containsAll(listOf("screen_hidden", "screen_shown")))
     assertTrue(SoundThemes.VIBRATION_NAMES.containsAll(listOf("screen_hidden", "screen_shown")))
+  }
+
+  @Test
+  fun unlockIsAThemeOnlySoundWithASwitch() {
+    val unlock = IndividualFeedbackSettings.UNLOCK
+    assertTrue(SoundThemes.SOUND_KEYS.contains(unlock))
+    assertTrue(SoundThemes.VIBRATION_NAMES.contains(unlock))
+    assertTrue(IndividualFeedbackSettings.SOUNDS.any { it.key == unlock })
+    assertTrue(unlock in IndividualFeedbackSettings.NO_BUILT_IN_SOUND)
+    assertFalse(File("src/main/res/raw/$unlock.wav").exists())
   }
 
   @Test

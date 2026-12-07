@@ -47,6 +47,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundPreview
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -248,7 +249,7 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     for (item in items) {
       // An event without a sound of SandFly's own has nothing to go back to: removing its sound
       // is setting it to no sound.
-      val eventSound = EventSounds.isEventSound(item)
+      val eventSound = hasNoBuiltInSound(item)
       val row =
         SoundRow(
           context,
@@ -301,8 +302,11 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     files: Map<String, java.io.File>? = null,
   ): Boolean =
     SoundThemes.isNone(theme, item) ||
-      (EventSounds.isEventSound(item) &&
-        (files ?: SoundThemes.soundFiles(theme))[item.key] == null)
+      (hasNoBuiltInSound(item) && (files ?: SoundThemes.soundFiles(theme))[item.key] == null)
+
+  /** Whether [item] has no sound of SandFly's own, so it plays only a file of the theme. */
+  private fun hasNoBuiltInSound(item: FeedbackItem): Boolean =
+    EventSounds.isEventSound(item) || item.key in IndividualFeedbackSettings.NO_BUILT_IN_SOUND
 
   override fun onSaveInstanceState(outState: Bundle) {
     super.onSaveInstanceState(outState)
@@ -501,8 +505,9 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     val context = requireContext()
     if (closing || !available()) return
     val theme = resolveTheme() ?: return
-    val eventSound = EventSounds.isEventSound(item)
+    val eventSound = hasNoBuiltInSound(item)
     val isNone = isSilent(theme, item)
+    val silent = isNone
     val hasCustom = SoundThemes.soundFiles(theme)[item.key] != null
     val choices = ArrayList<Pair<Int, () -> Unit>>()
     choices +=
@@ -515,10 +520,10 @@ class ThemeSoundsFragment : SandFlyBaseFragment() {
     if (folder != null) {
       choices += R.string.theme_sound_change_folder to { pickFolder(item, folder) }
     }
-    if (!isNone) {
+    if (!silent) {
       choices += R.string.theme_sound_preview to { preview(item) }
     }
-    if (!isNone) {
+    if (!silent) {
       choices +=
         R.string.theme_sound_none to
           {
