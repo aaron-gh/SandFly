@@ -243,6 +243,8 @@
     <string name="pref_typing_confirmation_key" translatable="false">pref_typing_confirmation</string>
     <string name="pref_typing_long_press_duration_key" translatable="false">pref_typing_long_press_duration</string>
     <string name="pref_typing_hold_keys_down_key" translatable="false">pref_typing_hold_keys_down</string>
+    <string name="pref_pin_pad_typing_key" translatable="false">pref_pin_pad_typing</string>
+    <string name="pref_pin_pad_typing_default" translatable="false">0</string>
     <string name="pref_typing_swipes_through_keys_key" translatable="false">pref_typing_swipes_through_keys</string>
     <string name="pref_keypad_letter_keys_key" translatable="false">pref_keypad_letter_keys</string>
     <string name="pref_enter_sends_messages_key" translatable="false">pref_enter_sends_messages</string>
@@ -401,6 +403,17 @@
         <item>both_hands</item>
         <item>left_hand</item>
         <item>right_hand</item>
+    </string-array>
+    <!-- Values of PIN pad typing: FocusProcessorForTapAndTouchExploration.PIN_PAD_*. -->
+    <string-array name="pref_pin_pad_typing_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="pref_pin_pad_typing_entries" translatable="false">
+        <item>@string/value_pin_pad_typing_same_as_keyboard</item>
+        <item>@string/value_pin_pad_typing_lift_to_type</item>
+        <item>@string/gesture_name_double_tap</item>
     </string-array>
     <string-array name="pref_sandfly_keyboard_held_keys_values" translatable="false">
         <item>alt</item>

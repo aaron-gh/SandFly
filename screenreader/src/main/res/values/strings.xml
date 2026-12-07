@@ -4732,6 +4732,12 @@
     <string name="value_type_confirmation_keyboard_without_gestures">Tap or lift on any key to type it, without gestures on the keyboard</string>
     <!-- Typing method: the keyboard is in the touch exploration passthrough region, so keys type as with the screen reader off, and keys under the finger aren't spoken. [CHAR LIMIT=NONE] -->
     <string name="value_type_confirmation_keyboard_direct_touch">Tap or lift on any key to type it, without touch exploration on the keyboard</string>
+    <!-- Typing > Typing method: how keys of a PIN pad outside the keyboard, such as the lock screen PIN pad, are typed. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_pin_pad_typing">PIN pad typing</string>
+    <!-- Choice of PIN pad typing: PIN pad keys lift to type unless the keyboard's typing method is double-tap. [CHAR LIMIT=NONE] -->
+    <string name="value_pin_pad_typing_same_as_keyboard">Same as keyboard</string>
+    <!-- Choice of PIN pad typing: lifting the finger on a PIN pad key types it. [CHAR LIMIT=NONE] -->
+    <string name="value_pin_pad_typing_lift_to_type">Lift to type</string>
 
     <!-- Label for type and hold duration. [CHAR LIMIT=NONE]-->
     <string name="value_typing_long_press_500ms">0.5 seconds</string>

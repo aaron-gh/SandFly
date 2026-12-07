@@ -10,7 +10,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 
 - **Keyboard echo**: what SandFly reads as you type with each kind of keyboard. See [](#typing-keyboard-echo).
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
-- **On-screen keyboard**: **Typing method**, **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
+- **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
 
@@ -31,6 +31,12 @@ Touch the keyboard and slide your finger over the keys. SandFly reads each key u
    - **Tap or lift on any key to type it, without touch exploration on the keyboard**: the keyboard gets touches directly, as with SandFly off. A tap on a key types it, and so does lifting your finger on a key after sliding to it. Keys under your finger aren't read; typed characters are spoken as set in **Typing** > **Keyboard echo**. Gestures and touch exploration work on the rest of the screen. SandFly's own keyboards keep touch exploration. This method is available on Android 11 and later.
 
 With any method, you can also use split-tap: hold one finger on a key, and tap the screen with another finger to type it.
+
+**Typing** > **Typing method** > **PIN pad typing** sets how the keys of a PIN pad outside the keyboard are typed, such as the PIN pad of the lock screen:
+
+- **Same as keyboard**: lifting your finger types a key, except with the typing method **Hold finger to select any key, then double-tap**, where a key needs a double-tap. This is the default.
+- **Lift to type**: lifting your finger types a key, whatever the typing method.
+- **Double-tap**: a key needs a double-tap, whatever the typing method.
 
 Keyboards built on Android's open-source keyboard, such as HeliBoard, OpenBoard, FUTO Keyboard and Simple Keyboard, type the key under your finger themselves when you lift it, whatever the typing method. With these keyboards, SandFly doesn't type the key again on lift.
 
