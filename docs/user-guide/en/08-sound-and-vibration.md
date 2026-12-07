@@ -59,7 +59,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Link** | A link in text. |
 | **Formatted text** | Formatted text, such as bold. |
 | **Emoji** | After an emoji, with **Verbosity** > **After emoji names** set to **Play a sound**. No built-in vibration; a sound theme can give it one. See [](#verbosity-emoji). |
-| **Screen off** and **Screen on** | The screen turns off or on. |
+| **Screen off** and **Screen on** | The screen turns off or on, while the ringer is set to sound, not vibrate or silent. **Screen on** plays when the screen turns on, before the phone is unlocked; no sound plays for unlocking. Not on watches. |
 | **Screen hidden** and **Screen shown** | The screen is hidden, or shown again. See [](#display). |
 | **Loading** | A description or other result is loading. |
 | **On-device AI model loading** | The on-device AI model is loading. |
