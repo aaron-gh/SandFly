@@ -44,7 +44,6 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
-import androidx.appcompat.widget.AppCompatTextView
 import androidx.annotation.VisibleForTesting
 import androidx.core.os.HandlerCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -58,6 +57,8 @@ import io.github.aaron_gh.sandfly.screenreader.dialog.BaseDialog
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.screenreader.macros.TouchSegment
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -71,9 +72,12 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * swipes like any item. Activating a cell closes the grid and taps the screen at the centre of the
  * cell, so that the screen the app shows next can be explored. "Name this point", a SandFly menu
  * item shown only on a cell (RuleScreenGridPoint), saves the centre of the cell under a name for
- * the app the grid was opened over (see [ScreenGridPoints]). The Saved points command taps one of
- * those points; with the grid open, the window is made untouchable for the tap so that it reaches
- * the app, and the grid stays open.
+ * the screen (activity) of the app the grid was opened over (see [ScreenGridPoints]). The Saved
+ * points command taps one of the points of that screen, after closing the grid when it is open,
+ * and says "Tapped" and the name of the point.
+ *
+ * An on-screen keyboard is hidden with Back before the grid opens and before a saved point is
+ * tapped, so that the app's controls are where they are without it, as when points are saved.
  *
  * The grid closes on Back, when the screen of another app comes in front, when the screen turns
  * off, when a call starts, and when SandFly pauses, suspends or stops. Android 11 and later, as the
@@ -90,19 +94,39 @@ object ScreenGrid {
   /** Accessibility focus moves into a new window once it is in the window list. */
   private const val FOCUS_DELAY_MS = 300L
 
-  /** How long the app gets to respond to a tap before the grid takes touches again. */
-  private const val SETTLE_MS = 600L
-  private const val REFOCUS_DELAY_MS = 150L
-
   /** How often, and how many times, a tap waits for another feature's touch to end. */
   private const val LOCK_RETRY_MS = 100L
   private const val LOCK_RETRIES = 10
 
+  /** The longest wait for the keyboard's window to go before the grid opens or a point is tapped. */
+  private const val KEYBOARD_TIMEOUT_MS = 1000L
+
+  /** How long the app gets to lay its screen out again once the keyboard's window is gone. */
+  private const val KEYBOARD_SETTLE_MS = 200L
+
+  /**
+   * A keyboard window lower than this part of the screen's height, such as the toolbar some
+   * keyboards show with a hardware keyboard, is left alone: Back may not hide it.
+   */
+  private const val KEYBOARD_MIN_HEIGHT_PART = 6
+
   private const val BORDER_DP = 1
-  private const val TEXT_SP = 12f
+
+  /** The lines of the cells: grey, so that they show on light and dark screens, and translucent. */
+  private val LINE_COLOR = Color.argb(128, 128, 128, 128)
 
   private val handler = Handler(Looper.getMainLooper())
   private val token = Any()
+  private val keyboardToken = Any()
+
+  /** Whether Back was performed to hide the keyboard, and the wait for its window isn't over. */
+  private var hidingKeyboard = false
+
+  /** Whether the keyboard's window went during that wait. */
+  private var keyboardGone = false
+
+  /** What runs once the wait is over, or null when the grid was closed or SandFly paused meanwhile. */
+  private var afterKeyboard: (() -> Unit)? = null
 
   private var service: SandFlyService? = null
   private var root: GridLayoutView? = null
@@ -110,6 +134,9 @@ object ScreenGrid {
 
   /** The package of the app the grid was opened over, whose points it shows and saves. */
   private var app: String? = null
+
+  /** The activity of [app] the grid was opened over, or null when it isn't known. */
+  private var screen: String? = null
   private var nameDialog: NameDialog? = null
   private var backKeyDown = false
 
@@ -131,12 +158,23 @@ object ScreenGrid {
   /** Whether the commands can run: Android 11 and later, which dispatch gestures. */
   @JvmStatic fun isSupported(): Boolean = PassThroughTouch.isSupported()
 
+  /** Hides the keyboard, if it is shown, and then opens the grid over the app in front. */
   private fun open(service: SandFlyService): Boolean {
     if (!isSupported()) return false
+    if (frontApp(service) == null) {
+      speak(service, service.getString(R.string.screen_grid_no_app))
+      return false
+    }
+    withKeyboardHidden(service) { show(service) }
+    return true
+  }
+
+  private fun show(service: SandFlyService) {
+    if (isShowing) return
     val packageName = frontApp(service)
     if (packageName == null) {
       speak(service, service.getString(R.string.screen_grid_no_app))
-      return false
+      return
     }
     val prefs = SharedPreferencesUtils.getSharedPreferences(service)
     val columns = columns(service, prefs)
@@ -171,12 +209,13 @@ object ScreenGrid {
       service.getSystemService(WindowManager::class.java).addView(grid, params)
     } catch (e: RuntimeException) {
       LogUtils.e(TAG, "Could not show the screen grid: %s", e)
-      return false
+      return
     }
     this.service = service
     root = grid
     windowParams = params
     app = packageName
+    screen = Scripts.activityOf(packageName)
     // The names of the points in each cell depend on where the cells are, known once laid out,
     // also after the screen turns.
     grid.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> if (root === grid) refreshCells() }
@@ -188,17 +227,21 @@ object ScreenGrid {
       token,
       FOCUS_DELAY_MS,
     )
-    return true
   }
 
-  /** Removes the grid, and the dialog for a name over it, without a word. */
+  /**
+   * Removes the grid, and the dialog for a name over it, without a word. A grid or a tap still
+   * waiting for the keyboard to be hidden is dropped.
+   */
   @JvmStatic
   fun close() {
+    afterKeyboard = null
     val view = root ?: return
     val service = service
     root = null
     windowParams = null
     app = null
+    screen = null
     this.service = null
     backKeyDown = false
     nameDialog?.let {
@@ -288,20 +331,27 @@ object ScreenGrid {
       TextUtils.equals(window.title, context.getString(R.string.screen_grid_title))
 
   /**
-   * Opens a menu of the saved points of the app the grid is over, or else of the app in front.
-   * Choosing one taps the screen there.
+   * Opens a menu of the saved points of the screen the grid is over, or else of the screen of the
+   * app in front. Choosing one taps the screen there.
    */
   @JvmStatic
   fun showSavedPoints(service: SandFlyService, eventId: EventId?): Boolean {
     if (!isSupported()) return false
-    val packageName = app ?: frontApp(service)
+    val gridApp = app
+    val packageName = gridApp ?: frontApp(service)
     if (packageName == null) {
       speak(service, service.getString(R.string.screen_grid_no_app))
       return false
     }
-    val points = ScreenGridPoints.points(service, packageName)
-    if (points.isEmpty()) {
+    val appPoints = ScreenGridPoints.points(service, packageName)
+    if (appPoints.isEmpty()) {
       speak(service, service.getString(R.string.saved_points_none))
+      return false
+    }
+    val points =
+      ScreenGridPoints.onScreen(appPoints, if (gridApp != null) screen else Scripts.activityOf(packageName))
+    if (points.isEmpty()) {
+      speak(service, service.getString(R.string.saved_points_empty))
       return false
     }
     val menuManager = service.menuManager ?: return false
@@ -344,16 +394,16 @@ object ScreenGrid {
 
   private fun cell(context: Context, row: Int, column: Int): CellView =
     CellView(context, row, column).apply {
-      text = context.getString(R.string.quick_settings_cell, row, column)
+      contentDescription = context.getString(R.string.quick_settings_cell, row, column)
       setOnClickListener { tapAndClose(this) }
     }
 
-  /** Shows each cell's place and the names of the saved points in it. */
+  /** Has each cell read as its place and the names of the saved points in it. */
   private fun refreshCells() {
     val service = service ?: return
     val grid = root ?: return
     val packageName = app ?: return
-    val points = ScreenGridPoints.points(service, packageName)
+    val points = ScreenGridPoints.onScreen(ScreenGridPoints.points(service, packageName), screen)
     val size = ScreenUtils.getRealScreenSize(service)
     for (i in 0 until grid.childCount) {
       val cell = grid.getChildAt(i) as? CellView ?: continue
@@ -365,8 +415,7 @@ object ScreenGrid {
       val text =
         if (names.isEmpty()) place
         else service.getString(R.string.quick_settings_cell_with_item, place, names.joinToString(", "))
-      // A new text lays the grid out again, which calls this again.
-      if (!TextUtils.equals(cell.text, text)) cell.text = text
+      if (!TextUtils.equals(cell.contentDescription, text)) cell.contentDescription = text
     }
   }
 
@@ -375,72 +424,94 @@ object ScreenGrid {
     val service = service ?: return
     val area = cell.screenArea() ?: return
     close()
-    tap(service, area.exactCenterX(), area.exactCenterY(), refocus = null, attempt = 0)
-  }
-
-  /** Taps the screen at [point], through the grid when it is open. */
-  private fun tapPoint(service: SandFlyService, point: SavedPoint) {
-    val size = ScreenUtils.getRealScreenSize(service)
-    val x = point.pixelX(size.x)
-    val y = point.pixelY(size.y)
-    tap(service, x, y, cellAt(x, y), attempt = 0)
+    tap(service, area.exactCenterX(), area.exactCenterY(), attempt = 0, onTapped = null)
   }
 
   /**
-   * Taps the screen at [x], [y], with the grid, when it is open, untouchable for the tap, and puts
-   * focus on [refocus] afterwards. A tap waits up to a second for the touch of another feature,
-   * such as a double tap passed to the app, to end.
+   * Closes the grid, when it is open, hides the keyboard, when it is shown, taps the screen at
+   * [point], and says that it did.
    */
-  private fun tap(service: SandFlyService, x: Float, y: Float, refocus: CellView?, attempt: Int) {
+  private fun tapPoint(service: SandFlyService, point: SavedPoint) {
+    close()
+    withKeyboardHidden(service) {
+      val size = ScreenUtils.getRealScreenSize(service)
+      tap(service, point.pixelX(size.x), point.pixelY(size.y), attempt = 0) {
+        speak(service, service.getString(R.string.saved_point_tapped, point.name), uninterruptible = true)
+      }
+    }
+  }
+
+  /**
+   * Runs [action] once the on-screen keyboard is hidden: at once when none is shown, or else after
+   * Back hides it, its window goes and the app has [KEYBOARD_SETTLE_MS] to lay its screen out
+   * again, or after [KEYBOARD_TIMEOUT_MS]. While a wait goes on, [action] takes the place of the
+   * action waiting, and Back isn't performed again, as it would leave the app's screen.
+   */
+  private fun withKeyboardHidden(service: SandFlyService, action: () -> Unit) {
+    if (hidingKeyboard) {
+      afterKeyboard = action
+      return
+    }
+    if (!keyboardShown(service) || !service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)) {
+      action()
+      return
+    }
+    LogUtils.d(TAG, "Hiding the keyboard first")
+    hidingKeyboard = true
+    keyboardGone = false
+    afterKeyboard = action
+    HandlerCompat.postDelayed(handler, ::endKeyboardWait, keyboardToken, KEYBOARD_TIMEOUT_MS)
+  }
+
+  /** Called when the window list changes: the keyboard's window going ends the wait for it. */
+  @JvmStatic
+  fun onWindowsChanged(service: SandFlyService) {
+    if (!hidingKeyboard || keyboardGone || keyboardShown(service)) return
+    keyboardGone = true
+    handler.removeCallbacksAndMessages(keyboardToken)
+    HandlerCompat.postDelayed(handler, ::endKeyboardWait, keyboardToken, KEYBOARD_SETTLE_MS)
+  }
+
+  private fun endKeyboardWait() {
+    handler.removeCallbacksAndMessages(keyboardToken)
+    hidingKeyboard = false
+    val action = afterKeyboard ?: return
+    afterKeyboard = null
+    action()
+  }
+
+  /**
+   * Whether an on-screen keyboard is shown, at least 1/[KEYBOARD_MIN_HEIGHT_PART] of the screen's
+   * height high.
+   */
+  private fun keyboardShown(service: SandFlyService): Boolean {
+    val window = AccessibilityServiceCompatUtils.getOnscreenInputWindowInfo(service) ?: return false
+    val bounds = Rect()
+    window.getBoundsInScreen(bounds)
+    val height = ScreenUtils.getRealScreenSize(service).y
+    return height > 0 && bounds.height() * KEYBOARD_MIN_HEIGHT_PART >= height
+  }
+
+  /**
+   * Taps the screen at [x], [y], with the grid closed, and runs [onTapped] once the tap is made. A
+   * tap waits up to a second for the touch of another feature, such as a double tap passed to the
+   * app, to end.
+   */
+  private fun tap(service: SandFlyService, x: Float, y: Float, attempt: Int, onTapped: (() -> Unit)?) {
     if (PassThroughTouch.isLockedElsewhere(service)) {
       if (attempt < LOCK_RETRIES) {
-        HandlerCompat.postDelayed(handler, { tap(service, x, y, refocus, attempt + 1) }, token, LOCK_RETRY_MS)
+        HandlerCompat.postDelayed(handler, { tap(service, x, y, attempt + 1, onTapped) }, token, LOCK_RETRY_MS)
       } else {
         speak(service, service.getString(R.string.screen_grid_tap_failed))
       }
       return
     }
-    val grid = root
-    if (grid != null) setTouchable(service, grid, false)
     val segment = TouchSegment(x, y, x, y, ViewConfiguration.getTapTimeout().toLong(), false)
     val started =
       PassThroughTouch.perform(service, listOf(segment), stopped = { false }) { performed ->
-        if (!performed) speak(service, service.getString(R.string.screen_grid_tap_failed))
-        if (grid != null && root === grid) afterTap(service, grid, refocus)
+        if (performed) onTapped?.invoke() else speak(service, service.getString(R.string.screen_grid_tap_failed))
       }
-    if (!started) {
-      if (grid != null && root === grid) setTouchable(service, grid, true)
-      speak(service, service.getString(R.string.screen_grid_tap_failed))
-    }
-  }
-
-  /** Lets the app respond to the tap, then makes the grid touchable again, focus on [refocus]. */
-  private fun afterTap(service: SandFlyService, grid: GridLayoutView, refocus: CellView?) {
-    HandlerCompat.postDelayed(
-      handler,
-      {
-        if (root === grid) {
-          setTouchable(service, grid, true)
-          if (refocus != null) {
-            HandlerCompat.postDelayed(handler, { if (root === grid) focus(refocus) }, token, REFOCUS_DELAY_MS)
-          }
-        }
-      },
-      token,
-      SETTLE_MS,
-    )
-  }
-
-  /**
-   * Makes the grid's window untouchable, so that a dispatched tap reaches the app, or touchable
-   * again. Android leaves untouchable windows out of the window list.
-   */
-  private fun setTouchable(service: SandFlyService, grid: GridLayoutView, touchable: Boolean) {
-    val params = windowParams ?: return
-    params.flags =
-      if (touchable) params.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
-      else params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-    update(service, grid, params)
+    if (!started) speak(service, service.getString(R.string.screen_grid_tap_failed))
   }
 
   private fun update(service: SandFlyService, view: View, params: WindowManager.LayoutParams) {
@@ -449,17 +520,6 @@ object ScreenGrid {
     } catch (e: IllegalArgumentException) {
       LogUtils.w(TAG, "Screen grid window was not attached: %s", e)
     }
-  }
-
-  /** The cell of the grid at [x], [y] on the screen, or null. */
-  private fun cellAt(x: Float, y: Float): CellView? {
-    val grid = root ?: return null
-    for (i in 0 until grid.childCount) {
-      val cell = grid.getChildAt(i) as? CellView ?: continue
-      val area = cell.screenArea() ?: continue
-      if (x >= area.left && x < area.right && y >= area.top && y < area.bottom) return cell
-    }
-    return null
   }
 
   /**
@@ -489,7 +549,10 @@ object ScreenGrid {
     return null
   }
 
-  /** Asks for a name for the centre of [cell], and saves it as a point of the app. */
+  /**
+   * Asks for a name for the centre of [cell], and saves it as a point of the screen of the app, or
+   * of every screen when the screen isn't known.
+   */
   private fun askName(cell: CellView) {
     val service = service ?: return
     val packageName = app ?: return
@@ -497,9 +560,11 @@ object ScreenGrid {
     val area = cell.screenArea() ?: return
     val size = ScreenUtils.getRealScreenSize(service)
     if (size.x <= 0 || size.y <= 0) return
-    val place = SavedPoint("", area.exactCenterX() / size.x, area.exactCenterY() / size.y)
+    val place = SavedPoint("", area.exactCenterX() / size.x, area.exactCenterY() / size.y, screen)
     val existing =
-      ScreenGridPoints.points(service, packageName).firstOrNull { ScreenGridPoints.isSamePlace(it, place) }
+      ScreenGridPoints.onScreen(ScreenGridPoints.points(service, packageName), screen).firstOrNull {
+        ScreenGridPoints.isSamePlace(it, place)
+      }
     val grid = root ?: return
     val dialog =
       NameDialog(service, existing?.name.orEmpty()) { name ->
@@ -581,19 +646,18 @@ object ScreenGrid {
     private fun edge(size: Int, count: Int, index: Int): Int = size * index / count
   }
 
-  /** A cell, read as its place and the names of the saved points in it. */
+  /**
+   * A cell, drawn as its lines only, so that the app shows through, and read as its place and the
+   * names of the saved points in it.
+   */
   @SuppressLint("ViewConstructor")
-  private class CellView(context: Context, val row: Int, val column: Int) : AppCompatTextView(context) {
+  private class CellView(context: Context, val row: Int, val column: Int) : View(context) {
     init {
-      gravity = Gravity.CENTER
-      setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP)
-      setTextColor(Color.WHITE)
-      setShadowLayer(2f, 0f, 0f, Color.BLACK)
       val border = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, BORDER_DP.toFloat(), resources.displayMetrics)
       background =
         GradientDrawable().apply {
           setColor(Color.TRANSPARENT)
-          setStroke(border.toInt().coerceAtLeast(1), Color.argb(160, 255, 255, 255))
+          setStroke(border.toInt().coerceAtLeast(1), LINE_COLOR)
         }
       importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
       isFocusable = true

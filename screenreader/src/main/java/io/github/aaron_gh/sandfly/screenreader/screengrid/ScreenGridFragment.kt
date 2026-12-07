@@ -33,8 +33,9 @@ class ScreenGridFragment :
   AdvancedSettingFragment(R.xml.screen_grid_preferences, R.string.screen_grid_title)
 
 /**
- * The saved points of the screen grid, by app, each with its position as a Tap at position step of
- * a macro on this screen, to rename or delete it.
+ * The saved points of the screen grid, by app, each with the name of its screen, when it has one,
+ * and its position as a Tap at position step of a macro on this screen, to rename or delete it.
+ * Points of every screen come first, then those of each screen together.
  */
 class ScreenGridPointsFragment : NotificationCodeFragment(R.string.saved_points_title) {
 
@@ -64,17 +65,25 @@ class ScreenGridPointsFragment : NotificationCodeFragment(R.string.saved_points_
           it.isIconSpaceReserved = false
           screen.addPreference(it)
         }
-      points.forEachIndexed { index, point ->
+      val ordered =
+        points.withIndex().sortedWith(
+          compareBy(nullsFirst(String.CASE_INSENSITIVE_ORDER)) { it.value.screen?.let(PlaceMarkerNames::activityName) }
+        )
+      for ((index, point) in ordered) {
         val rename = { rename(context, packageName, index, point.name) }
         val delete = { delete(context, packageName, index) }
         val renameLabel = getString(R.string.voice_profile_rename)
         val deleteLabel = getString(R.string.confirm_delete)
-        val summary =
+        val position =
           getString(
             R.string.macro_step_tap_position_value,
             point.pixelX(size.x).toInt(),
             point.pixelY(size.y).toInt(),
           )
+        val screenName = PlaceMarkerNames.activityName(point.screen)
+        val summary =
+          if (screenName == null) position
+          else getString(R.string.quick_settings_cell_with_item, screenName, position)
         val row =
           category.action(
             point.name,

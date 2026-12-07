@@ -28,9 +28,11 @@ import org.json.JSONObject
 /**
  * A named place on the screen of an app, saved from the screen grid. [x] and [y] are fractions of
  * the width and height of the screen, 0 to 1, so the point stays at the same place of the screen
- * after the screen turns or changes size.
+ * after the screen turns or changes size. [screen] is the activity the point was saved on, or null
+ * for a point of every screen of the app: one saved while the activity wasn't known, or before
+ * points were kept by screen.
  */
-data class SavedPoint(val name: String, val x: Float, val y: Float) {
+data class SavedPoint(val name: String, val x: Float, val y: Float, val screen: String? = null) {
   /** The point in pixels on a screen of [width] by [height] pixels, kept on the screen. */
   fun pixelX(width: Int): Float = (x * width).coerceIn(0f, (width - 1).coerceAtLeast(0).toFloat())
 
@@ -38,9 +40,10 @@ data class SavedPoint(val name: String, val x: Float, val y: Float) {
 }
 
 /**
- * The saved points of the screen grid, by app package, in a preference file of their own, which
- * settings backups include and settings profiles leave alone. The file is read again each time,
- * so that a restored backup is used at once. Main thread only.
+ * The saved points of the screen grid, by app package, each for one screen (activity) of the app
+ * or for all of them, in a preference file of their own, which settings backups include and
+ * settings profiles leave alone. The file is read again each time, so that a restored backup is
+ * used at once. Main thread only.
  */
 object ScreenGridPoints {
   /** The name of the points' preference file. */
@@ -52,6 +55,9 @@ object ScreenGridPoints {
   const val MAX_POINTS = 100
   const val MAX_NAME = 100
 
+  /** The longest activity name kept for a point; a longer one isn't an activity's. */
+  private const val MAX_SCREEN = 500
+
   /** How close two points are, as a fraction of the screen, to be the same point. */
   private const val SAME = 0.001f
 
@@ -59,13 +65,25 @@ object ScreenGridPoints {
   fun apps(context: Context): Map<String, List<SavedPoint>> =
     prefs(context).getString(KEY, null)?.let(::parse) ?: emptyMap()
 
-  /** The points of [packageName], in the order they were saved. */
+  /** The points of [packageName], of all its screens, in the order they were saved. */
   fun points(context: Context, packageName: String): List<SavedPoint> =
     apps(context)[packageName].orEmpty()
 
   /**
-   * Saves [point] for [packageName]. A point of the app at the same place is replaced. Returns
-   * false when the app already has [MAX_POINTS] other points.
+   * The points of [points] shown on [screen]: its own and those of every screen, except one of
+   * every screen at the place of one of its own. With [screen] not known, all of them.
+   */
+  fun onScreen(points: List<SavedPoint>, screen: String?): List<SavedPoint> {
+    if (screen == null) return points
+    val own = points.filter { it.screen == screen }
+    return points.filter { point ->
+      point.screen == screen || (point.screen == null && own.none { isSamePlace(it, point) })
+    }
+  }
+
+  /**
+   * Saves [point] for [packageName]. A point of the same screen at the same place is replaced.
+   * Returns false when the app already has [MAX_POINTS] other points.
    */
   fun save(context: Context, packageName: String, point: SavedPoint): Boolean {
     val updated = withPoint(apps(context), packageName, point) ?: return false
@@ -98,9 +116,9 @@ object ScreenGridPoints {
   }
 
   /**
-   * [apps] with [point] added for [packageName], replacing a point at the same place, and with
-   * the app first; or null when the app has [MAX_POINTS] other points. The app saved to longest ago
-   * goes when there are more than [MAX_APPS].
+   * [apps] with [point] added for [packageName], replacing a point of the same screen at the same
+   * place, and with the app first; or null when the app has [MAX_POINTS] other points. The app
+   * saved to longest ago goes when there are more than [MAX_APPS].
    */
   @VisibleForTesting
   fun withPoint(
@@ -110,9 +128,10 @@ object ScreenGridPoints {
   ): Map<String, List<SavedPoint>>? {
     val name = point.name.trim().take(MAX_NAME)
     if (name.isEmpty()) return null
-    val saved = SavedPoint(name, point.x.coerceIn(0f, 1f), point.y.coerceIn(0f, 1f))
+    val saved =
+      SavedPoint(name, point.x.coerceIn(0f, 1f), point.y.coerceIn(0f, 1f), screenOrNull(point.screen))
     val existing = apps[packageName].orEmpty()
-    val same = existing.indexOfFirst { isSamePlace(it, saved) }
+    val same = existing.indexOfFirst { it.screen == saved.screen && isSamePlace(it, saved) }
     val points =
       if (same >= 0) {
         existing.toMutableList().also { it[same] = saved }
@@ -168,7 +187,9 @@ object ScreenGridPoints {
         val x = item.optDouble("x", Double.NaN)
         val y = item.optDouble("y", Double.NaN)
         if (name.isEmpty() || x !in 0.0..1.0 || y !in 0.0..1.0) continue
-        points += SavedPoint(name, x.toFloat(), y.toFloat())
+        // Points saved before points were kept by screen have none, and are of every screen.
+        val screen = if (item.isNull("screen")) null else screenOrNull(item.optString("screen")) ?: continue
+        points += SavedPoint(name, x.toFloat(), y.toFloat(), screen)
       }
       if (points.isNotEmpty()) result[packageName] = points
     }
@@ -187,12 +208,17 @@ object ScreenGridPoints {
             .put("name", point.name)
             .put("x", point.x.toDouble())
             .put("y", point.y.toDouble())
+            .putOpt("screen", point.screen)
         )
       }
       array.put(JSONObject().put("app", packageName).put("points", list))
     }
     return array.toString()
   }
+
+  /** [screen] as kept for a point: null when it is empty or too long to be an activity's. */
+  private fun screenOrNull(screen: String?): String? =
+    screen?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_SCREEN }
 
   private fun write(context: Context, apps: Map<String, List<SavedPoint>>) {
     prefs(context).edit().putString(KEY, serialize(apps)).apply()
