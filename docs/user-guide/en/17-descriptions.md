@@ -61,6 +61,19 @@ To have the description read aloud without the window, run **Speak screen descri
 
 **Describe screen** is available only in phone languages that it supports. Screenshots of secure windows, such as some banking apps, can't be taken.
 
+### Read the text in an image or on the screen {#descriptions-read-text}
+
+**Read text in image** reads the text in the focused item, and **Read text on screen** the text on the whole screen. SandFly takes a screenshot, recognizes the text on the phone and reads it, from top to bottom. Cyrillic text needs the model of the language. See [](#descriptions-cyrillic-text).
+
+The AI service for descriptions, SandFly Pro or the on-device model transcribes the screenshot instead:
+
+- when no text is recognized on the phone
+- first, when the speech language, the language of SandFly or the phone language is written in a script that isn't recognized on the phone, such as Arabic, Hebrew or Thai
+
+SandFly plays progress sounds until the text is read. The screenshot is sent only after you have agreed to send images, for **Read text in image**, or screenshots, for **Read text on screen**: turn on **Detailed image descriptions**, or choose **Turn on** in the **Screen description** dialog. See [](#descriptions-set-up). With on-device AI, nothing is sent. When there is no text, or none of these can transcribe it, SandFly says "No text found".
+
+Both commands need Android 11 or later. Screenshots of secure windows, such as some banking apps, can't be taken.
+
 ### Ask questions about an image or the screen {#descriptions-questions}
 
 Questions go to the same AI service or on-device model as the description.
@@ -87,6 +100,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Take picture and describe**: takes a picture with the rear camera and describes it. See [](#descriptions-take-picture).
 - **Describe image**, **Speak image description** and **Ask about image**: describe the focused image in a window, describe it aloud, or answer a spoken question about it.
 - **Describe screen**, **Speak screen description** and **Ask about screen**: the same for the whole screen.
+- **Read text in image** and **Read text on screen**: read the text in the focused item or on the whole screen. See [](#descriptions-read-text).
 - **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 
@@ -98,7 +112,7 @@ For default gestures and keyboard shortcuts, see [](#appendix-gestures) and [](#
 
 #### AI actions reading control {#descriptions-ai-actions}
 
-The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
+The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Read text in image**, **Read text on screen**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
 
 1. Choose the **AI actions** reading control.
 2. Swipe up or down to choose an action.

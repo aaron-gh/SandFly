@@ -1268,6 +1268,16 @@ object Commands {
         )
         val screenshots = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
         gesture(
+          R.string.shortcut_value_read_text_in_image,
+          R.string.title_read_text_in_image,
+          available = captions,
+        )
+        gesture(
+          R.string.shortcut_value_read_text_on_screen,
+          R.string.title_read_text_on_screen,
+          available = captions,
+        )
+        gesture(
           R.string.shortcut_value_share_focused_image,
           R.string.title_share_focused_image,
           available = screenshots,

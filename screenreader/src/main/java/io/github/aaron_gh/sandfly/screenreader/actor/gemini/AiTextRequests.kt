@@ -54,16 +54,38 @@ class AiTextRequests(
             .put(JSONObject().put("role", "user").put("parts", JSONArray().put(JSONObject().put("text", prompt)))),
         )
     if (json) request.put("generationConfig", JSONObject().put("responseMimeType", "application/json"))
+    send(request) { text, failure ->
+      if (text != null && text.isEmpty()) done(null, GeminiFailure.other("Empty answer"))
+      else done(text, failure)
+    }
+  }
+
+  /**
+   * Asks [prompt] about [jpeg], base64 JPEG, with temperature 0. [done] gets the answer, which is
+   * empty when the model gave none, or the failure, which is null when the request was cancelled,
+   * on the main thread.
+   */
+  fun askAboutImage(prompt: String, jpeg: String, done: (String?, GeminiFailure?) -> Unit) {
+    val parts =
+      JSONArray()
+        .put(JSONObject().put("text", prompt))
+        .put(JSONObject().put("inlineData", JSONObject().put("mimeType", "image/jpeg").put("data", jpeg)))
+    val request =
+      JSONObject()
+        .put("contents", JSONArray().put(JSONObject().put("role", "user").put("parts", parts)))
+        .put("generationConfig", JSONObject().put("temperature", 0.0))
+    send(request, done)
+  }
+
+  private fun send(request: JSONObject, done: (String?, GeminiFailure?) -> Unit) {
     val urls = use.geminiChain(prefs).map { GEMINI_URL + it + ":generateContent" }
     performer.performRequest(
       urls,
       geminiKey(prefs, use),
       request,
       object : GeminiRestRequestPerformer.GeminiRestResponseCallback {
-        override fun onResponse(response: DataFieldUtils.GeminiResponse) {
-          val text = response.text()?.trim().orEmpty()
-          if (text.isEmpty()) done(null, GeminiFailure.other("Empty answer")) else done(text, null)
-        }
+        override fun onResponse(response: DataFieldUtils.GeminiResponse) =
+          done(response.text()?.trim().orEmpty(), null)
 
         override fun onFailure(failure: GeminiFailure) = done(null, failure)
 

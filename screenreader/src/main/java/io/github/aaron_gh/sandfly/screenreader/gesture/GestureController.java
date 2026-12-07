@@ -126,6 +126,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageSharer;
+import io.github.aaron_gh.sandfly.screenreader.actor.ScreenTextReader;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
@@ -284,6 +285,7 @@ public class GestureController {
   private final HandwritingAppLauncher handwritingAppLauncher;
   private final BrailleScreenInput brailleScreenInput;
   private final AiDictation dictation;
+  private final ScreenTextReader screenTextReader;
   // For Speak position. Set once the service has made them.
   private @Nullable ScrollEventInterpreter scrollEventInterpreter;
   private @Nullable TextTraversalTracker textTraversalTracker;
@@ -357,6 +359,7 @@ public class GestureController {
     translateFieldCommand =
         new TranslateFieldCommand(service, pipeline, menuManager, translateCommand);
     dictation = new AiDictation(service, pipeline);
+    screenTextReader = new ScreenTextReader(service, pipeline);
   }
 
   /** Stops what gestures started that is still going on. */
@@ -374,6 +377,7 @@ public class GestureController {
     // Before dictation, whose shutdown answers the recording of voice editing.
     VoiceEditing.shutdown();
     dictation.shutdown();
+    screenTextReader.shutdown();
     QuickTasks.stop();
   }
 
@@ -1660,6 +1664,13 @@ public class GestureController {
                       /* useInputFocusIfEmpty= */ false),
                   actorState,
                   /* speak= */ true));
+    } else if (action.equals(service.getString(R.string.shortcut_value_read_text_in_image))
+        || action.equals(service.getString(R.string.shortcut_value_read_text_on_screen))) {
+      result =
+          screenTextReader.read(
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              /* wholeScreen= */ action.equals(
+                  service.getString(R.string.shortcut_value_read_text_on_screen)));
     } else if (action.equals(service.getString(R.string.shortcut_value_share_focused_image))
         || action.equals(service.getString(R.string.shortcut_value_share_screenshot))) {
       result =

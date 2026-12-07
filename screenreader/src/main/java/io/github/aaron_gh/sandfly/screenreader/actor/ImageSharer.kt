@@ -45,12 +45,15 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import java.util.function.BiConsumer
 import java.util.function.Consumer
 
 /**
  * Share image of focused item and Share screenshot: takes a screenshot of the screen, crops it to
  * the focused item for the first, saves it as a PNG file in the cache and opens the Android share
  * sheet with it. Only the latest [KEPT_FILES] files are kept.
+ *
+ * [capture] takes the screenshot for other commands, such as Read text in image.
  *
  * Secure windows, such as some banking apps, are black in the screenshot.
  */
@@ -85,6 +88,7 @@ object ImageSharer {
     val bounds: Rect?,
     val focusHidden: Boolean,
     val speak: Consumer<String>,
+    val then: BiConsumer<Bitmap, Rect?>,
   ) {
     val timeout = Runnable { if (current === this) fail(this) }
   }
@@ -99,6 +103,27 @@ object ImageSharer {
     node: AccessibilityNodeInfoCompat?,
     wholeScreen: Boolean,
     speak: Consumer<String>,
+  ): Boolean =
+    capture(service, node, wholeScreen, speak) { screenshot, bounds ->
+      save(service, bounds, speak, screenshot)
+    }
+
+  /** Whether a screenshot is being taken, so that a request now would be ignored. */
+  @JvmStatic fun isCapturing(): Boolean = current != null
+
+  /**
+   * Takes a screenshot of the screen and gives it, with the bounds of [node] to crop it to, or null
+   * bounds when [wholeScreen] is true, to [then] on the main thread. The screenshot belongs to
+   * [then], which recycles it. [speak] says why there is none. Returns false when no screenshot is
+   * taken.
+   */
+  @JvmStatic
+  fun capture(
+    service: AccessibilityService,
+    node: AccessibilityNodeInfoCompat?,
+    wholeScreen: Boolean,
+    speak: Consumer<String>,
+    then: BiConsumer<Bitmap, Rect?>,
   ): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
       speak.accept(service.getString(R.string.share_image_failed))
@@ -130,7 +155,7 @@ object ImageSharer {
         )
       bounds.inset(stroke, stroke)
     }
-    val request = Request(service, bounds, hidden, speak)
+    val request = Request(service, bounds, hidden, speak, then)
     current = request
     handler.postDelayed(request.timeout, TIMEOUT_MS)
     if (hidden) {
@@ -178,7 +203,7 @@ object ImageSharer {
             return
           }
           end(request)
-          save(request, bitmap)
+          request.then.accept(bitmap, request.bounds)
         }
       },
     )
@@ -198,21 +223,26 @@ object ImageSharer {
   }
 
   /** Writes the file on its own thread, as PNG compression takes a while, and then shares it. */
-  private fun save(request: Request, bitmap: Bitmap) {
-    val context = request.service.applicationContext
+  private fun save(
+    service: AccessibilityService,
+    bounds: Rect?,
+    speak: Consumer<String>,
+    bitmap: Bitmap,
+  ) {
+    val context = service.applicationContext
     Thread(
         {
           val uri =
             try {
-              write(context, bitmap, request.bounds)
+              write(context, bitmap, bounds)
             } finally {
               bitmap.recycle()
             }
           handler.post {
             if (uri == null) {
-              request.speak.accept(context.getString(R.string.share_image_failed))
+              speak.accept(context.getString(R.string.share_image_failed))
             } else {
-              open(request, uri)
+              open(service, speak, uri)
             }
           }
         },
@@ -256,8 +286,12 @@ object ImageSharer {
     return null
   }
 
-  /** Returns the part of [screenshot] inside [bounds], all of it for null bounds. */
-  private fun crop(screenshot: Bitmap, bounds: Rect?): Bitmap? {
+  /**
+   * Returns the part of [screenshot] inside [bounds], all of it for null bounds, or null when the
+   * bounds are outside it.
+   */
+  @JvmStatic
+  fun crop(screenshot: Bitmap, bounds: Rect?): Bitmap? {
     if (bounds == null) return screenshot
     val inside = Rect(bounds)
     if (!inside.intersect(0, 0, screenshot.width, screenshot.height)) {
@@ -273,7 +307,7 @@ object ImageSharer {
     )
   }
 
-  private fun open(request: Request, uri: Uri) {
+  private fun open(service: AccessibilityService, speak: Consumer<String>, uri: Uri) {
     val send =
       Intent(Intent.ACTION_SEND)
         .setType("image/png")
@@ -284,10 +318,10 @@ object ImageSharer {
       Intent.createChooser(send, /* title= */ null)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
     try {
-      request.service.startActivity(chooser)
+      service.startActivity(chooser)
     } catch (e: ActivityNotFoundException) {
       LogUtils.w(TAG, "No share sheet: %s", e)
-      request.speak.accept(request.service.getString(R.string.share_image_failed))
+      speak.accept(service.getString(R.string.share_image_failed))
     }
   }
 
