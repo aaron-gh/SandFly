@@ -884,6 +884,10 @@ object Commands {
           R.string.shortcut_toggle_speech_dictionary,
         )
         gesture(
+          R.string.shortcut_value_toggle_speech_earpiece,
+          R.string.shortcut_toggle_speech_earpiece,
+        )
+        gesture(
           R.string.shortcut_value_voice_profiles,
           R.string.shortcut_voice_profiles,
           Key.SHOW_VOICE_PROFILES,

@@ -288,6 +288,8 @@ While speech doesn't use the accessibility volume, Android plays the accessibili
 
 The **Speech volume** reading control switches between these volumes, and the **Accessibility volume** reading control changes the accessibility volume. See [](#sound-reading-controls).
 
+The **Speech on earpiece** command, in the **Speech** category of commands, switches **Volume control for speech** to **Call volume, earpiece**, and back to the volume chosen before, or to **Accessibility volume** if that is unknown. SandFly announces the volume it switched to. The command has no gesture by default; see [](#gestures-change). It changes only where SandFly speech and sounds play, not the audio of other apps.
+
 ### Lower other audio while SandFly speaks {#sound-ducking}
 
 **Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while SandFly speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.

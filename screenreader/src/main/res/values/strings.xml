@@ -487,6 +487,8 @@
     <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
     <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
     <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
+    <!-- Command that switches Audio output > Volume control for speech to Call volume, earpiece, and back to the volume chosen before. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_speech_earpiece">Speech on earpiece</string>
     <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary on. [CHAR LIMIT=NONE] -->
     <string name="speech_dictionary_now_on">Speech dictionary on</string>
     <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary off. [CHAR LIMIT=NONE] -->

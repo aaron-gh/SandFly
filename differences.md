@@ -1018,7 +1018,7 @@ TalkBack always plays speech at the accessibility volume. **Audio output** > **V
 - **Ring volume**: speech plays as a ringtone does, so that it stays on the phone while media is cast to another device. Like a ringtone, it can also play on the phone speaker while headphones are connected, and it is silent while the ringer is silent.
 - **Call volume, earpiece**: speech plays as a call does, on the earpiece when no headset is connected.
 
-While **Audio output device** sends audio to the phone speaker or to a wired, USB or hearing aid device, speech uses the accessibility volume. While speech doesn't use the accessibility volume, Android plays the accessibility sounds of other apps, such as the tones of voice typing, at the media volume. The **Speech volume** reading control switches between these volumes.
+While **Audio output device** sends audio to the phone speaker or to a wired, USB or hearing aid device, speech uses the accessibility volume. While speech doesn't use the accessibility volume, Android plays the accessibility sounds of other apps, such as the tones of voice typing, at the media volume. The **Speech volume** reading control switches between these volumes. The **Speech on earpiece** command, in the **Speech** category, switches to **Call volume, earpiece** and back to the volume chosen before, and announces the volume.
 
 ### Speaker when away from your ear
 

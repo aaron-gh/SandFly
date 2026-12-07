@@ -171,6 +171,7 @@ import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController
 import io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsApps;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechEarpiece;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechhistory.SpeechHistoryFragment;
 import io.github.aaron_gh.sandfly.screenreader.granularediting.CharacterCount;
@@ -646,6 +647,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_switch_languages,
     R.string.shortcut_value_toggle_identify_languages_from_words,
     R.string.shortcut_value_toggle_speech_dictionary,
+    R.string.shortcut_value_toggle_speech_earpiece,
     R.string.shortcut_value_speech_pitch_decrease,
     R.string.shortcut_value_speech_pitch_increase,
     R.string.shortcut_value_speech_rate_decrease,
@@ -1896,6 +1898,9 @@ public class GestureController {
       speak(
           service.getString(
               on ? R.string.speech_dictionary_now_on : R.string.speech_dictionary_now_off));
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_speech_earpiece))) {
+      String stream = SpeechEarpiece.toggle(SharedPreferencesUtils.getSharedPreferences(service));
+      speak(SpeechEarpiece.streamName(service, stream));
     } else if (SandflyAi.getFeatures() != null
         && action.equals(service.getString(R.string.shortcut_value_ai_agent))) {
       SandflyAi.getFeatures().startAgent(service);
