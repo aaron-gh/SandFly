@@ -37,10 +37,12 @@ class DisplayKeyOverridesTest {
   private val itemNext = 4
   private val panUp = 5
   private val panDown = 6
+  private val enter = 70
   private val delete = 71
   private val panUpKey = 204
   private val panDownKey = 205
   private val deleteKey = 206
+  private val enterKey = 207
 
   @Test
   fun nothingSavedKeepsTheDefaults() {
@@ -232,6 +234,11 @@ class DisplayKeyOverridesTest {
       overrides.keysFor(commandTarget(delete)),
     )
     assertFalse(overrides.isChanged(commandTarget(delete)))
+    assertEquals(enter, DisplayKeyOverrides.defaultCommandOf(enterKey))
+    assertEquals(
+      listOf(commandKey(enter), commandKey(enterKey)),
+      overrides.keysFor(commandTarget(enter)),
+    )
   }
 
   @Test

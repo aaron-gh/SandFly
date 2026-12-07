@@ -506,6 +506,9 @@ public class BrailleInputEvent implements Parcelable {
   /** Keyboard command: Deletes backward, as {@link #CMD_KEY_DEL} does. */
   public static final int CMD_KEY_DEL_SEPARATE_KEY = 206;
 
+  /** Keyboard command: Activates the current item, as {@link #CMD_KEY_ENTER} does. */
+  public static final int CMD_KEY_ENTER_SEPARATE_KEY = 207;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */

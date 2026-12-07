@@ -42,7 +42,7 @@ public class SupportedDeviceBmOrbit extends SupportedDevice {
         .add("Right", R.string.key_JoystickRight)
         .add("Up", R.string.key_JoystickUp)
         .add("Down", R.string.key_JoystickDown)
-        .add("Press", R.string.key_JoystickCenter)
+        .add("Select", R.string.key_JoystickCenter)
         .add("Display2", R.string.key_APH_AdvanceLeft)
         .add("Display5", R.string.key_APH_AdvanceRight)
         .add("Space", R.string.key_Space)
