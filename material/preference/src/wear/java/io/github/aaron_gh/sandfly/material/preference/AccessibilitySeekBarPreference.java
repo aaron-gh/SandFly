@@ -31,12 +31,23 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /** Customized SeekBarPreference to match the ones in system settings. */
 public class AccessibilitySeekBarPreference extends SeekBarPreference {
 
+  private boolean valueIsPercent;
+
   public AccessibilitySeekBarPreference(@NonNull Context context) {
     super(context);
   }
 
   public AccessibilitySeekBarPreference(Context context, @Nullable AttributeSet attrs) {
     super(context, attrs);
+  }
+
+  /**
+   * Says the value as a percentage, such as "25%" for 25, rather than the slider's position from its
+   * minimum to its maximum. A state description set on the slider is said instead.
+   */
+  public void setValueIsPercent(boolean valueIsPercent) {
+    this.valueIsPercent = valueIsPercent;
+    notifyChanged();
   }
 
   @Override
@@ -52,6 +63,11 @@ public class AccessibilitySeekBarPreference extends SeekBarPreference {
         seekbar.setContentDescription(title);
       }
       ViewCompat.setLabelFor(titleView, View.NO_ID);
+    }
+
+    if (seekbar != null) {
+      // The range and value of the preference rather than of the slider, which starts at 0.
+      ViewCompat.setAccessibilityDelegate(seekbar, new SeekBarValueDelegate(this, valueIsPercent));
     }
 
     holder.itemView.setClickable(false);

@@ -52,6 +52,9 @@ object SliderSteps {
   /** The percentage of a whole range. */
   const val PERCENT = 100.0
 
+  /** The percent sign, the Arabic percent sign, and the small and full-width percent signs. */
+  private const val PERCENT_SIGNS = "%\u066a\ufe6a\uff05"
+
   /** Room for float rounding when a value is compared with the steps. */
   private const val EPSILON = 1e-6
 
@@ -163,21 +166,86 @@ object SliderSteps {
   }
 
   /**
-   * Whether Enter value takes a percentage for a slider of this range, rather than its value: a
-   * fraction from 0 to 1 whose [spoken] value, its state description or text, is the percentage, as
-   * Jetpack Compose sliders say it ("30 percent" for 0.3). Such a slider's percentage is its value
-   * times [PERCENT].
+   * The whole percentage that [spoken], the slider's state description, text or content
+   * description, says for a slider at [current] in the range from [min] to [max], or null when
+   * Enter value takes the slider's own value. Apps that speak a slider as a percentage say its
+   * position in the range: Android's SeekBar says "30%" for 5 from 0 to 15 or for 0.3 from 0 to 1,
+   * and Jetpack Compose sliders say "30 percent". Such a number counts when it is within 1 of the
+   * position, as rounding leaves it, and [spoken] has a percent sign or [percentWord] or "percent";
+   * on a fraction from 0 to 1 the number alone counts. A number closer to [current] than to the
+   * position is the value, not a percentage, as on a slider from 25 to 100 that says its value as a
+   * percentage; so is one equally close to both, unless [spoken] has a percent mark and the range
+   * ends below 100. Sliders of a range of percentages, and from 0 to 100, take their value.
    */
   @JvmStatic
-  fun isFractionPercent(type: Int, min: Float, max: Float, current: Float, spoken: CharSequence?): Boolean {
-    if (type != RangeInfoCompat.RANGE_TYPE_FLOAT || min != 0f || max != 1f) return false
-    if (spoken.isNullOrEmpty() || !current.isFinite()) return false
-    val percent = Math.round(current.toDouble().coerceIn(0.0, 1.0) * PERCENT)
-    if (percent == 0L && spoken.all { it.isDigit() || it.isWhitespace() || it in ".,-" }) {
-      // "0" is both the value and the percentage.
-      return false
+  fun spokenPercent(
+    type: Int,
+    min: Float,
+    max: Float,
+    current: Float,
+    spoken: CharSequence?,
+    percentWord: CharSequence?,
+  ): Long? {
+    if (type == RangeInfoCompat.RANGE_TYPE_PERCENT || !isValidRange(type, min, max, current)) {
+      return null
     }
-    return percent in wholeNumbers(spoken)
+    if (spoken.isNullOrEmpty() || (min == 0f && max == PERCENT.toFloat())) return null
+    val fraction = type == RangeInfoCompat.RANGE_TYPE_FLOAT && min == 0f && max == 1f
+    val marked = hasPercentMark(spoken, percentWord)
+    if (!marked && !fraction) return null
+    val position = positionPercent(min, max, current)
+    val numbers = wholeNumbers(spoken)
+    val percent = numbers.minByOrNull { Math.abs(it - position) } ?: return null
+    val fromPercent = Math.abs(percent - position)
+    if (fromPercent >= 1) return null
+    val fromValue = Math.abs(percent - current.toDouble())
+    if (fromValue < fromPercent - EPSILON) return null
+    if (fromValue <= fromPercent + EPSILON && !(marked && max < PERCENT)) return null
+    return percent
+  }
+
+  /** The position of [current] from [min] to [max], as a percentage from 0 to 100. */
+  @JvmStatic
+  fun positionPercent(min: Float, max: Float, current: Float): Double {
+    val low = min.toDouble()
+    val span = max.toDouble() - low
+    if (!(span > 0) || !span.isFinite()) return 0.0
+    return ((current.toDouble() - low) / span * PERCENT).coerceIn(0.0, PERCENT)
+  }
+
+  /**
+   * The value from [min] to [max] at [percent] of the range, as Enter value sets it for a slider
+   * spoken as a percentage: rounded on a range of whole numbers.
+   */
+  @JvmStatic
+  fun valueAtPercent(percent: Double, type: Int, min: Float, max: Float): Float {
+    val low = min.toDouble()
+    val high = max.toDouble()
+    var value = (low + percent.coerceIn(0.0, PERCENT) / PERCENT * (high - low)).coerceIn(low, high)
+    if (type == RangeInfoCompat.RANGE_TYPE_INT) {
+      value = Math.round(value).toDouble().coerceIn(ceil(low), floor(high))
+    }
+    return value.toFloat()
+  }
+
+  /**
+   * The value of the slider for a percentage typed in Enter value, with decimals or without, or
+   * null when it isn't a number from 0 to 100: see [valueAtPercent].
+   */
+  @JvmStatic
+  fun parseTypedPercent(typed: CharSequence?, type: Int, min: Float, max: Float): Float? {
+    if (!isValidRange(type, min, max, min)) return null
+    val percent =
+      parseTyped(typed, RangeInfoCompat.RANGE_TYPE_FLOAT, 0f, PERCENT.toFloat()) ?: return null
+    return valueAtPercent(percent.toDouble(), type, min, max)
+  }
+
+  private fun hasPercentMark(text: CharSequence, percentWord: CharSequence?): Boolean {
+    if (text.any { it in PERCENT_SIGNS }) return true
+    val lower = text.toString().lowercase()
+    if (lower.contains("percent")) return true
+    val word = percentWord?.toString()?.trim()?.lowercase()
+    return !word.isNullOrEmpty() && lower.contains(word)
   }
 
   /** The whole numbers written in [text], in any script's digits, with at most 18 digits each. */

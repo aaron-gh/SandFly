@@ -461,6 +461,10 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
     seekBar.setMin(min);
     seekBar.setMax(max);
     seekBar.setIconSpaceReserved(false);
+    // Volume, rate and pitch are percentages.
+    if (seekBar instanceof AccessibilitySeekBarPreference percentSlider) {
+      percentSlider.setValueIsPercent(true);
+    }
     seekBar.setOnPreferenceChangeListener(
         (preference, newValue) -> {
           prefs
