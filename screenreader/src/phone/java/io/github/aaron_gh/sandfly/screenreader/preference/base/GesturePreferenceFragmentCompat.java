@@ -293,6 +293,8 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
       preferenceScreen.addPreference(category);
       category.addPreference(tryGesture);
     }
+    @Nullable AccessibilitySuitePreferenceCategory selectedCategory = null;
+    @Nullable AccessibilitySuitePreferenceCategory selectedTitled = null;
     // The category of the last title, which holds the categories of its groups.
     @Nullable AccessibilitySuitePreferenceCategory titled = null;
     List<AccessibilitySuitePreferenceCategory> titledCategories = new ArrayList<>();
@@ -336,24 +338,33 @@ public class GesturePreferenceFragmentCompat extends SandFlyBaseFragment {
           // No key: a row with a key keeps its state in the saved state of the activity, a few
           // hundred kilobytes for the whole list, and saves its check box under its command's name.
           category.addPreference(radioButtonPreference);
+          if (checked) {
+            selectedCategory = category;
+            selectedTitled = titled;
+          }
           radioButtonPreference.setRequestInitialAccessibilityFocus(checked);
         }
         default -> {}
       }
     }
 
-    // Each category and group of actions starts collapsed each time the list opens, also those with
-    // the action in use. They have no keys, so the expanded state isn't kept.
+    // Each category and group of actions starts collapsed, except those with the action in use.
     // Groups first: a category hides the groups in it while it is collapsed.
     for (AccessibilitySuitePreferenceCategory group : groupCategories) {
       group.setCollapsible(
           context.getString(R.string.category_collapsed),
           context.getString(R.string.category_expanded));
+      if (group == selectedCategory) {
+        group.setCollapsed(false);
+      }
     }
     for (AccessibilitySuitePreferenceCategory titledCategory : titledCategories) {
       titledCategory.setCollapsible(
           context.getString(R.string.category_collapsed),
           context.getString(R.string.category_expanded));
+      if (titledCategory == selectedCategory || titledCategory == selectedTitled) {
+        titledCategory.setCollapsed(false);
+      }
     }
     selectedPosition = findSelectedPosition(preferenceScreen);
 
