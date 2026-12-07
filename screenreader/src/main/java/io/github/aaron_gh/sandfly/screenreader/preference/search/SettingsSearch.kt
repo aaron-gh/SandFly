@@ -435,6 +435,34 @@ object SettingsSearch {
   }
 
   /**
+   * Expands the categories holding [preference] and focuses its row: at once when the row is on the
+   * screen and no category was expanded, otherwise after scrolling to it.
+   */
+  @JvmStatic
+  fun showRow(fragment: PreferenceFragmentCompat, preference: Preference) {
+    var expanded = false
+    var parent = preference.parent
+    while (parent != null) {
+      if (parent is AccessibilitySuitePreferenceCategory && parent.isCollapsed) {
+        parent.setCollapsed(false)
+        expanded = true
+      }
+      parent = parent.parent
+    }
+    val list = fragment.listView ?: return
+    if (!expanded) {
+      val adapter = list.adapter as? PreferenceGroup.PreferencePositionCallback
+      val position = adapter?.getPreferenceAdapterPosition(preference) ?: -1
+      val row = if (position >= 0) list.findViewHolderForAdapterPosition(position)?.itemView else null
+      if (row != null && row.isAttachedToWindow) {
+        row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_ACCESSIBILITY_FOCUS, null)
+        return
+      }
+    }
+    list.post { scrollToAndFocus(list, preference, SHOW_TRIES) }
+  }
+
+  /**
    * Scrolls [list] to the row of [preference] and focuses the row once a layout shows it. The rows
    * can still change while the screen opens, which moves the row or keeps it out of the layout, so
    * its position is looked up again and the scroll repeated, at most [triesLeft] times in all.
