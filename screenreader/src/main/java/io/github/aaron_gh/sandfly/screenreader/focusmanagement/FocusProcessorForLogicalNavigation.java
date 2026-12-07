@@ -6337,6 +6337,13 @@ public class FocusProcessorForLogicalNavigation {
     /** When the list's items were last read, in {@link SystemClock#uptimeMillis()}. */
     long lastLook;
 
+    /**
+     * A Compose sticky header drawn over the pivot's row, which stays before the row while the
+     * list scrolls back until the rows above it come out from under the header. While it is
+     * pinned at the list's top, it isn't focused as the list moves. Null for other scrolls.
+     */
+    @Nullable AccessibilityNodeInfoCompat headerToPass;
+
     ScrollTrack(
         AutoScrollCallback callback,
         AccessibilityNodeInfoCompat scrollable,
@@ -6366,12 +6373,19 @@ public class FocusProcessorForLogicalNavigation {
       if (pivotItem != null) {
         itemBounds = new Rect();
         pivotItem.getBoundsInScreen(itemBounds);
+        // Read as each scroll starts, so a scroll tried again while the row is still under the
+        // header finds it too.
+        if (!itemsComeBelow) {
+          headerToPass = composeHeaderOver(itemParent, pivotItem, itemBounds, listBounds);
+        }
       }
       roomBefore = leavesRoomPast(itemBounds, listBounds, itemsComeBelow);
       // Parts of an item cut off by the edge, such as the buttons of a card, can be added to the
       // tree only as they come on screen.
+      // A row partly under a header is cut off by the header.
       itemCutAtStart =
           itemBounds == null
+              || headerToPass != null
               || (itemsComeBelow
                   ? itemBounds.bottom >= listBounds.bottom - 1
                   : itemBounds.top <= listBounds.top + 1);
@@ -6479,6 +6493,20 @@ public class FocusProcessorForLogicalNavigation {
     Rect nearestBounds = new Rect();
     int nearestGap = Integer.MAX_VALUE;
     int pastItems = 0;
+    // Where items going back come in: the list's top, or the bottom of the header to pass. The
+    // header stays before the pivot's row while it is pinned at the list's top. Once the scroll
+    // moves it down, it is in its own place, as the first item of its section. It is read on its
+    // own only when it is past the children read here.
+    int topEdge = track.listBounds.top;
+    boolean headerPinned = false;
+    if (track.headerToPass != null && !children.contains(track.headerToPass)) {
+      AccessibilityNodeInfoCompat header = AccessibilityNodeInfoCompat.obtain(track.headerToPass);
+      if (header.refresh() && header.isVisibleToUser()) {
+        header.getBoundsInScreen(bounds);
+        headerPinned = pinnedAtTop(bounds, track.listBounds);
+        topEdge = headerPinned ? bounds.bottom : topEdge;
+      }
+    }
     for (AccessibilityNodeInfoCompat child : children) {
       if (child.equals(track.pivotItem)) {
         continue;
@@ -6488,6 +6516,11 @@ public class FocusProcessorForLogicalNavigation {
         continue;
       }
       fresh.getBoundsInScreen(bounds);
+      if (child.equals(track.headerToPass) && pinnedAtTop(bounds, track.listBounds)) {
+        headerPinned = true;
+        topEdge = bounds.bottom;
+        continue;
+      }
       if (!isPastItem(bounds, itemBounds, track.itemsComeBelow)) {
         continue;
       }
@@ -6506,10 +6539,11 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     if (!track.itemsComeBelow
-        && nearestBounds.top <= track.listBounds.top + 1
+        && nearestBounds.top <= topEdge + 1
         && hasHiddenPartsTakingFocus(nearest)) {
-      // Going back, the item before comes in from the top: its parts above the shown strip, such
-      // as an overflow button, can come after the shown ones in reading order and would be skipped.
+      // Going back, the item before comes in from the top, or from under the header: its parts
+      // above the shown strip, such as an overflow button, can come after the shown ones in reading
+      // order and would be skipped.
       LogUtils.d(TAG, "While scrolling: the item before is still coming on screen; waiting.");
       return false;
     }
@@ -6570,6 +6604,10 @@ public class FocusProcessorForLogicalNavigation {
     AccessibilityNodeInfoCompat target =
         keepRowOrder(track.scrollable, next, sourceAction.searchDirection, "While scrolling");
     if (target == null) {
+      return false;
+    }
+    if (headerPinned && isHeaderToPass(target, track.headerToPass, track.itemParent)) {
+      LogUtils.d(TAG, "While scrolling: the header is still before the focused row; waiting.");
       return false;
     }
     Rect pivotNow = pivotBoundsNow(track.callback.pivot);
@@ -7659,6 +7697,23 @@ public class FocusProcessorForLogicalNavigation {
     return true;
   }
 
+  /** Whether a header with {@code bounds} is pinned at the top of a list at {@code listBounds}. */
+  private static boolean pinnedAtTop(Rect bounds, Rect listBounds) {
+    return bounds.top <= listBounds.top + 1;
+  }
+
+  /**
+   * Whether {@code target}, found in {@code list} while it scrolls back, is {@code header}, the
+   * Compose sticky header over the row the scroll started from, or a part of it.
+   */
+  @VisibleForTesting
+  static boolean isHeaderToPass(
+      AccessibilityNodeInfoCompat target,
+      @Nullable AccessibilityNodeInfoCompat header,
+      AccessibilityNodeInfoCompat list) {
+    return header != null && isInChildOf(target, list, Collections.singleton(header));
+  }
+
   /**
    * The list that {@link #scrollFromListEndAtOnce} scrolls for {@code navigationAction} from {@code
    * pivot}, or null when it scrolls nothing.
@@ -7824,8 +7879,10 @@ public class FocusProcessorForLogicalNavigation {
    * be focused and the rows above, hidden under it, passed. For a row that merges its descendants
    * and has at least one child node, Compose adds a separate node for the row's content description
    * and one for its role, if it has them. Such a node keeps the hidden part in its bounds, which
-   * tells the row from its section's first, which does start below the header. A row without them,
-   * such as one labelled only by its text, is left as before.
+   * tells the row from a section's first row that starts right below the header. A section's first
+   * row partly under its own header looks the same as a row with rows hidden above it, so going
+   * back from it scrolls too, before the header is reached. A row without such a node, such as one
+   * labelled only by its text, is left as before.
    */
   @VisibleForTesting
   static @Nullable AccessibilityNodeInfoCompat composeHeaderOver(

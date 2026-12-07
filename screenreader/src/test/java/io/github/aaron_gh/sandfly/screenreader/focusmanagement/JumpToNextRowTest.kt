@@ -347,6 +347,22 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun composeHeaderOverTheRowIsPassedWhileTheListScrollsBack() {
+    val list = composeListWithHeader(labelTop = 870)
+    val header = list.getChild(2)
+    val headerText = node(header)
+    val rowAbove = list.getChild(1)
+    val toPass = { target: AccessibilityNodeInfoCompat, passed: AccessibilityNodeInfoCompat? ->
+      FocusProcessorForLogicalNavigation.isHeaderToPass(target, passed, list)
+    }
+    assertTrue(toPass(header, header))
+    assertTrue(toPass(headerText, header))
+    assertFalse(toPass(rowAbove, header))
+    assertFalse(toPass(node(rowAbove), header))
+    assertFalse(toPass(header, null))
+  }
+
+  @Test
   fun itemKeptOffScreenBeforeTheRowsDoesntHideTheComposeHeader() {
     val list = node().apply { unwrap().setBoundsInScreen(listBounds) }
     node(list).unwrap().apply {
