@@ -23,6 +23,7 @@ import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MOD
 
 import android.content.Context;
 import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
@@ -60,6 +61,7 @@ public final class ServiceStateChangedFeedbackRules {
         (eventOptions) ->
             EventFeedback.builder()
                 .setTtsOutput(Optional.of(context.getString(R.string.sandfly_on)))
+                .setEarcon(EventSounds.ifSet(R.id.sandfly_on))
                 .setQueueMode(QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH)
                 .setForceFeedbackEvenIfAudioPlaybackActive(true)
                 .setForceFeedbackEvenIfMicrophoneActive(true)

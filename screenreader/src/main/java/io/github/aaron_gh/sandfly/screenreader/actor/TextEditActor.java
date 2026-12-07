@@ -38,6 +38,7 @@ import android.text.TextUtils;
 import android.util.Pair;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor.StateReader;
@@ -416,6 +417,7 @@ public class TextEditActor {
     if (!ClipboardHistory.copy(service, selected)) {
       return false;
     }
+    EventSounds.playEdit(R.id.text_copied);
     copySelection.clear();
     pipeline.returnFeedback(eventId, Feedback.focusDirection(SELECTION_MODE_OFF));
     pipeline.returnFeedback(
@@ -534,6 +536,9 @@ public class TextEditActor {
       result = ClipboardHistory.copy(service, copyData);
     }
     turnOffSelectionMode(node, eventId, /* clearSelection= */ true);
+    if (result) {
+      EventSounds.playEdit(R.id.text_copied);
+    }
     CharSequence copiedText = CompositorUtils.refineInputText(service, copyData);
     CharSequence textToSpeak =
         copyData == null
@@ -660,6 +665,9 @@ public class TextEditActor {
         PerformActionUtils.performAction(node, AccessibilityNodeInfoCompat.ACTION_CUT, eventId);
     turnOffSelectionMode(node, eventId, /* clearSelection= */ false);
     editTextActionHistory.afterCut();
+    if (result) {
+      EventSounds.playEdit(R.id.text_cut);
+    }
     boolean textCleared =
         abs(node.getTextSelectionEnd() - node.getTextSelectionStart())
                 - (TextUtils.isEmpty(node.getText()) ? 0 : node.getText().length())
@@ -699,6 +707,7 @@ public class TextEditActor {
       editTextActionHistory.afterClearText();
     }
     if (result) {
+      EventSounds.playEdit(R.id.text_deleted);
       pipeline.returnFeedback(
           eventId,
           Feedback.speech(service.getString(R.string.value_text_cleared), SPEAK_OPTIONS));
@@ -747,6 +756,7 @@ public class TextEditActor {
     if (!result) {
       return false;
     }
+    EventSounds.playEdit(R.id.text_deleted);
 
     CharSequence deletedText = CompositorUtils.refineInputText(service, selectedText);
     CharSequence textToSpeak =
@@ -815,6 +825,7 @@ public class TextEditActor {
     if (range == null || !ClipboardHistory.copy(service, range.toString())) {
       return false;
     }
+    EventSounds.playEdit(R.id.text_copied);
     pipeline.returnFeedback(
         eventId,
         Feedback.speech(
@@ -869,6 +880,7 @@ public class TextEditActor {
     if (!result) {
       return false;
     }
+    EventSounds.playEdit(R.id.text_deleted);
     pipeline.returnFeedback(
         eventId,
         Feedback.speech(
@@ -965,6 +977,9 @@ public class TextEditActor {
         PerformActionUtils.performAction(node, AccessibilityNodeInfoCompat.ACTION_PASTE, eventId);
     turnOffSelectionMode(node, eventId, /* clearSelection= */ true);
     editTextActionHistory.afterPaste();
+    if (result) {
+      EventSounds.playEdit(R.id.text_pasted);
+    }
 
     if (!result) {
       pipeline.returnFeedback(

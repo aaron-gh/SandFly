@@ -39,6 +39,7 @@ import android.view.View.OnClickListener;
 import android.widget.Toast;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustValue;
@@ -422,7 +423,10 @@ class Actors {
           continuousReader.pauseOrResumeContinuousReadingState(doPause);
           speaker.pauseOrResumeUtterance(doPause);
         }
-        case TOGGLE_VOICE_FEEDBACK -> speaker.toggleVoiceFeedback();
+        case TOGGLE_VOICE_FEEDBACK -> {
+          speaker.toggleVoiceFeedback();
+          EventSounds.play(speaker.isMute() ? R.id.speech_off : R.id.speech_on);
+        }
         case SILENCE -> speaker.setSilenceSpeech(true);
         case UNSILENCE -> speaker.setSilenceSpeech(false);
         case INVALIDATE_FREQUENT_CONTENT_CHANGE_CACHE ->

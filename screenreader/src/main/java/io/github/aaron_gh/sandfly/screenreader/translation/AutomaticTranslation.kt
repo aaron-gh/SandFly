@@ -26,6 +26,7 @@ import android.text.style.LocaleSpan
 import android.util.LruCache
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -83,6 +84,8 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
 
     fun ready(spoken: CharSequence) {
       if (done) return
+      // The translation, not the text itself, which it gets when it isn't translated.
+      if (spoken !== text) EventSounds.play(R.id.speech_translated)
       result = spoken
       releaseReady()
     }
@@ -476,7 +479,10 @@ internal constructor(context: Context, private val engine: Engine) : SpeechContr
     @JvmStatic
     fun translate(text: CharSequence, done: (CharSequence) -> Unit) {
       val translation = instance ?: return done(text)
-      translation.translateNotification(text, done)
+      translation.translateNotification(text) { spoken ->
+        if (spoken !== text) EventSounds.play(R.id.speech_translated)
+        done(spoken)
+      }
     }
 
     @JvmStatic

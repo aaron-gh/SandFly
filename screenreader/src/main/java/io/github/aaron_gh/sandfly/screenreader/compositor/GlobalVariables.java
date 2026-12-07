@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeViewAcce
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.InputTextFeedbackRules;
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.MagnificationStateChangedFeedbackRule;
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.PhoneticLetterMode;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration;
@@ -473,6 +474,28 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
       return;
     }
     collectionState.updateCollectionInformation(node, event);
+  }
+
+  /**
+   * Whether the focused item is the first or last item of its list, as an {@link EventSounds} list
+   * position. Only an index the app gives counts, so a list whose length is unknown has no last
+   * item.
+   */
+  public int listEndPosition() {
+    CollectionState.ListItemState item = collectionState.getListItemState();
+    if (item == null || item.getIndex() < 0) {
+      return EventSounds.NOT_AT_LIST_END;
+    }
+    if (item.getIndex() == 0) {
+      return EventSounds.FIRST_IN_LIST;
+    }
+    int count =
+        collectionState.getCollectionAlignment() == CollectionState.ALIGNMENT_VERTICAL
+            ? collectionState.getCollectionRowCount()
+            : collectionState.getCollectionColumnCount();
+    return count > 1 && item.getIndex() == count - 1
+        ? EventSounds.LAST_IN_LIST
+        : EventSounds.NOT_AT_LIST_END;
   }
 
   /** Returns whether TalkBack should announce the media control hint to answer a call. */

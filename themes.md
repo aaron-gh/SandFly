@@ -213,6 +213,45 @@ play is left out when the theme is installed, and SandFly says so.
 | `braille_keyboard_space` | Braille keyboard: space |
 | `braille_keyboard_delete` | Braille keyboard: deleting a character or a word |
 | `braille_keyboard_new_line` | Braille keyboard: new line |
+| `typed_character` | A character typed with any keyboard but the braille keyboard, other than a capital letter, a space or a new line |
+| `typed_capital` | A capital letter typed |
+| `typed_space` | A space typed |
+| `typed_new_line` | A new line typed |
+| `typed_password` | A character typed in a password field |
+| `typed_delete` | One character deleted |
+| `text_deleted` | More than one character deleted at once |
+| `text_cut` | SandFly's **Cut** command |
+| `text_copied` | SandFly's **Copy** command |
+| `text_pasted` | SandFly's **Paste** command |
+| `move_character` | Moving by character |
+| `move_word` | Moving by word |
+| `move_line` | Moving by line |
+| `move_paragraph` | Moving by paragraph |
+| `focus_heading` | Focus on a heading |
+| `focus_bold` | Focus on text with a bold part |
+| `focus_italic` | Focus on text with an italic part |
+| `focus_disabled` | Focus on a disabled item |
+| `focus_checked` | A checked checkbox or radio button, on focus or when a click checks it |
+| `focus_not_checked` | A checkbox or radio button that isn't checked, on focus or when a click unchecks it |
+| `focus_switch_on` | A switch or toggle button that is on, on focus or when a click turns it on |
+| `focus_switch_off` | A switch or toggle button that is off, on focus or when a click turns it off |
+| `list_first_item` | Focus on the first item of a list |
+| `list_last_item` | Focus on the last item of a list whose app gives the number of items |
+| `dialog_opened` | A dialog opens |
+| `popup_opened` | A pop-up opens, such as a pop-up menu, a drop-down list or the options of an app on the home screen |
+| `popup_closed` | A pop-up in a window of its own closes |
+| `item_expanded` | A click expands an item |
+| `item_collapsed` | A click collapses an item |
+| `progress_complete` | A progress bar that SandFly follows reaches 100% |
+| `sandfly_on` | SandFly turns on |
+| `sandfly_off` | SandFly turns off |
+| `speech_on` | **Turn speech on or off** turns speech on |
+| `speech_off` | **Turn speech on or off** turns speech off |
+| `direct_touch_on` | Direct touch turns on |
+| `direct_touch_off` | Direct touch turns off |
+| `translation_on` | The **Automatic translation** reading control turns automatic translation on |
+| `translation_off` | The **Automatic translation** reading control turns automatic translation off |
+| `speech_translated` | Automatic translation translates speech or a notification |
 
 A theme can also set any sound to `"none"` in `theme.json` to silence it:
 
@@ -227,6 +266,10 @@ This is useful for themes modeled after other screen readers, such as iOS VoiceO
 
 The braille keyboard sounds play only with **Typing sounds** on in the braille keyboard's
 settings.
+
+The sounds from `typed_character` to `speech_translated` have no sound of SandFly's own: they
+play only when a theme gives them a sound file, and they have no vibration. `direct_touch_on` and
+`direct_touch_off` also name the direct touch vibrations; see below.
 
 `volume_change` plays at the volume of the stream that changed, such as media or ring, and not at
 the **Sound feedback volume**. A step while it plays starts it again. Without it, SandFly plays a

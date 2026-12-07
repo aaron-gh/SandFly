@@ -49,6 +49,8 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.ItemTypes;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.SamsungNotificationDescription;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNodesDescription;
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSounds;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
+import com.google.common.collect.ImmutableList;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SpokenWindowName;
@@ -192,6 +194,19 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
             ? R.raw.actions_available
             : -1;
 
+    // The sounds a theme gives to the kind and state of the item, such as a heading or a switch
+    // that is on, and to the first and last items of a list. Not when focus stayed at the end of a
+    // grid.
+    ImmutableList<Integer> extraEarcons =
+        columnWrap == ColumnWrap.EDGE
+            ? ImmutableList.of()
+            : ImmutableList.copyOf(
+                EventSounds.focusSounds(
+                    srcNode,
+                    EventSounds.listSoundsSet()
+                        ? globalVariables.listEndPosition()
+                        : EventSounds.NOT_AT_LIST_END));
+
     // TYPE_VIEW_HOVER_ENTER handled the feedback in this case.
     CharSequence ttsOutput;
     try {
@@ -250,6 +265,7 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
         .setPreventDeviceSleep(true)
         .setEarcon(earcon)
         .setSecondEarcon(secondEarcon)
+        .setExtraEarcons(extraEarcons)
         .setActionsEarcon(actionsEarcon)
         .setActionsEarconAfterSpeech(globalVariables.isActionsSoundAfterSpeech())
         .setEarconX(earconPosition == null ? -1 : earconPosition[0])
