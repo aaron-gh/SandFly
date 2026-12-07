@@ -226,7 +226,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
     LogUtils.i(TAG, "Keyboard language %s", language.code)
     words.useLanguage(language)
     SandFlyKeyboardHost.speak(language.displayName)
-    subtypes?.select(language)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) subtypes?.select(language)
     return true
   }
 
@@ -235,6 +235,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
    * in use, which becomes the first of them where it isn't one, so that the layout matches it.
    */
   private fun updateSubtypes() {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
     val subtypes = subtypes ?: return
     val chosen = KeyboardLanguages.chosen(this, prefs)
     if (subtypes.update(chosen)) subtypesChangedAt = SystemClock.uptimeMillis()
@@ -251,6 +252,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
    */
   override fun onCurrentInputMethodSubtypeChanged(newSubtype: InputMethodSubtype?) {
     super.onCurrentInputMethodSubtypeChanged(newSubtype)
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return
     val language: WordLanguage = KeyboardSubtypes.languageOf(newSubtype) ?: return
     if (SystemClock.uptimeMillis() - subtypesChangedAt < SUBTYPES_CHANGE_MS) return
     if (language == SpellingSettings.wordListLanguage(this, prefs)) return
