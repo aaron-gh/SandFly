@@ -38,6 +38,7 @@ Layar sebuah makro memiliki:
 - **Aplikasi**: aplikasi tempat makro berjalan, atau **Semua aplikasi** (default). Makro dengan aplikasi tertentu hanya berjalan saat aplikasi tersebut sedang tampil. Di tempat lain, **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Hanya berjalan di" diikuti nama aplikasi tersebut.
 - **Tampilkan di Tindakan**: mencantumkan makro di menu **Tindakan** dan di kontrol pembacaan **Tindakan** untuk setiap item di aplikasinya, setelah tindakan milik aplikasi. Untuk makro **Semua aplikasi**, makro dicantumkan di setiap aplikasi. Memilih makro di sana akan menjalankannya. Nonaktif secara default.
 - **Tampilkan di Tindakan hanya jika**: ditampilkan saat **Tampilkan di Tindakan** aktif. Ini adalah kondisi yang harus terpenuhi pada item yang difokuskan agar makro dicantumkan. Jika ada kondisi, makro dihitung sebagai tindakan item untuk **Ubah kontrol pembacaan secara otomatis**, sehingga kontrol pembacaan **Tindakan** dipilih pada item tersebut. Jika tidak ada kondisi, hal ini tidak terjadi.
+- **Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis**: makro berhenti tanpa ucapan saat item suatu langkah tidak ditemukan atau **Tunggu sampai** kehabisan waktu. Nonaktif secara default.
 - **Langkah**: daftar langkah secara berurutan. Langkah di dalam blok **Jika** atau perulangan ditampilkan menjorok ke dalam.
 - **Gerakan dan pintasan keyboard**: gerakan, tombol panah, sel braille, dan pintasan keyboard yang menjalankan makro.
 - **Tambahkan ke layar utama**: menambahkan pintasan layar utama yang menjalankan makro di layar mana pun Anda membukanya. Mengganti nama makro juga mengganti nama pintasannya. Menghapus makro akan menonaktifkan pintasannya. Tidak semua peluncur mendukung pintasan.
@@ -68,7 +69,7 @@ Jika blok makro tidak berpasangan, seperti **Jika** tanpa **Akhir jika**, layar 
 - **Ulangi**, **Ulangi selama**, **Akhir ulangi**, dan **Keluar dari perulangan**: menjalankan langkah lebih dari sekali. Lihat [](#macros-repeat).
 - **Hentikan makro**: menghentikan makro.
 
-Jika suatu langkah gagal, SandFly mengucapkan "Makro dihentikan. Gagal:" diikuti nama langkahnya, lalu makro berhenti. Jika item suatu langkah tidak ditemukan, SandFly mengucapkan "Makro dihentikan. Tidak ditemukan:" diikuti teks item tersebut. **Tunggu sampai** yang kehabisan waktu mengucapkan "Makro dihentikan. Waktu habis:" diikuti nama langkahnya.
+Jika suatu langkah gagal, SandFly mengucapkan "Makro dihentikan. Gagal:" diikuti nama langkahnya, lalu makro berhenti. Jika item suatu langkah tidak ditemukan, SandFly mengucapkan "Makro dihentikan. Tidak ditemukan:" diikuti teks item tersebut. **Tunggu sampai** yang kehabisan waktu mengucapkan "Makro dihentikan. Waktu habis:" diikuti nama langkahnya. Jika **Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis** aktif, makro berhenti tanpa ucapan dalam kedua kasus ini.
 
 #### Menemukan item {#macros-find-items}
 
@@ -103,10 +104,13 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 - **Setel nilai**: menyimpan teks sebagai nilai dengan sebuah nama.
 - **Ambil isi tautan**: mengambil teks dari alamat https dan menyimpannya sebagai nilai.
 - **Terjemahkan teks**: menerjemahkan teks ke bahasa perangkat dan menyimpannya sebagai nilai. Lihat [](#translation).
+- **Tanya AI**: mengirim teks, seperti `Ringkas ini: {clipboard}`, ke layanan AI yang sedang digunakan dan menyimpan jawabannya sebagai nilai. Hanya teks, tanpa tangkapan layar. Dengan SandFly Pro, permintaan ini dihitung ke jatah bulanan. Jika tidak ada layanan AI atau permintaan gagal, makro berhenti. Lihat [](#descriptions-ai-services).
 
 Nama nilai menggunakan huruf, angka, titik, tanda hubung, dan garis bawah. Nilai tetap tersimpan dari satu kali jalan ke kali berikutnya, dan dipakai bersama oleh semua makro Anda.
 
 Teks pada **Ucapkan teks**, **Ketik teks**, dan langkah-langkah di atas dapat memuat nilai sebagai `{name}`. Teks tersebut juga dapat memuat nilai berikut, yang tersedia setiap kali makro berjalan: `{item}` (teks item yang difokuskan), `{clipboard}`, `{time}`, `{date}`, `{battery}` (level baterai), serta `{device.wifi}` dan sejenisnya (status setelan perangkat).
+
+Untuk menambahkan nilai ke sebuah teks, pilih **Sisipkan nilai** di bawah kolom teks, lalu nilainya. Nilai yang disimpan langkah-langkah Anda dicantumkan lebih dulu. SandFly mengetik nama nilai itu di posisi kursor, di dalam kurung kurawal. Sebuah teks dapat berisi hingga 10.000 karakter, begitu juga sebuah nilai.
 
 ### Kondisi {#macros-conditions}
 

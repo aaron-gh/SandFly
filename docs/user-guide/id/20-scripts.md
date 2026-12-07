@@ -163,14 +163,15 @@ Izin yang ada meliputi:
 - **Kembali atau ke layar utama, membuka notifikasi, menampilkan daftar aplikasi, membuka aplikasi, setelan, dan tautan, mengirim intent ke aplikasi, mengubah volume, mode pendering, dan setelan perangkat seperti Wi-Fi dan senter, mengontrol media, menyetel pengatur waktu dan alarm, serta memulai panggilan dan pesan**
 - **Membaca dan mengubah notifikasi yang diucapkan**
 - **Melihat semua aktivitas di setiap aplikasi, termasuk pengetikan**
-- **Menampilkan dialog di atas aplikasi apa pun**
+- **Menampilkan dialog di atas aplikasi apa pun**: skrip juga dapat membuka jendelanya sendiri, dengan nama skrip di aplikasi terbaru.
+- **Membaca, mengubah, dan menghapus file di penyimpanan bersama**: saat pertama kali Anda memakai bagian skrip yang memerlukannya, SandFly menawarkan untuk membuka setelan Android, tempat Anda mengaktifkan Akses semua file untuk SandFly. Skrip yang menjalankan kode Java juga mendapat akses ini, dan SandFly mencantumkannya. Folder aplikasi tidak termasuk. Memerlukan Android 11 atau yang lebih baru; tidak tersedia di build Google Play.
 - **Menjalankan kode Java dengan semua akses SandFly, di setiap aplikasi**: tidak ada izin lain yang membatasi skrip yang memiliki izin ini.
 
-Izinkan akses internet, papan klip, sandi, tindakan sistem, notifikasi, semua aktivitas, dialog, dan kode Java hanya untuk skrip dari orang yang Anda percaya.
+Izinkan akses internet, papan klip, sandi, tindakan sistem, notifikasi, semua aktivitas, dialog, penyimpanan bersama, dan kode Java hanya untuk skrip dari orang yang Anda percaya.
 
 #### Perintah skrip {#scripts-commands}
 
-Skrip dapat menambahkan perintah yang bisa Anda jalankan dengan gerakan, pintasan keyboard, Menu SandFly, atau kontrol pembacaan. Perintah dari skrip terinstal juga terdapat dalam kelompok **Skrip** di **Perintah**, dengan nama "Nama skrip: perintah", tempat Anda dapat menetapkannya seperti perintah lainnya. Lihat [](#commands).
+Skrip dapat menambahkan perintah yang bisa Anda jalankan dengan gerakan, pintasan keyboard, Menu SandFly, atau kontrol pembacaan. Perintah dari skrip terinstal juga terdapat dalam kelompok **Skrip** di **Perintah**, tempat Anda dapat menetapkannya seperti perintah lainnya. Daftar perintah, seperti daftar untuk sebuah gerakan, **Gerakan di aplikasi**, pintasan keyboard, menu, makro, dan perintah suara, menampilkan skrip di bawah **Skrip**, masing-masing dengan perintahnya sendiri. Di tempat lain, seperti pada perintah yang dijalankan sebuah gerakan dan di hasil penelusuran, perintah skrip dinamai "Nama skrip: perintah". Lihat [](#commands).
 
 Untuk mengubah gerakan dan tombol dari perintah skrip:
 
@@ -240,9 +241,13 @@ Aturan menentukan suatu item dan mengubahnya. Pilih **Tambahkan aturan** untuk m
 Untuk merekam tindakan:
 
 1. Di bawah **Tindakan**, pilih **Rekam tindakan**. Aplikasi tujuan skrip akan terbuka.
-2. Tekan atau sentuh lama item yang diinginkan, dengan SandFly atau dengan sentuhan.
+2. Tekan atau sentuh lama item yang disebutkan aturan, lalu setiap item setelahnya, seperti entri menu yang terbuka, dengan SandFly atau dengan sentuhan.
 3. Buka notifikasi **Merekam tindakan**.
 4. Pilih **Simpan**, atau **Rekam lagi**.
+
+Penekanan sebelum penekanan pada item aturan tidak direkam, begitu juga penekanan di SandFly, System UI, dan aplikasi layar utama. Penekanan di aplikasi lain, seperti lembar berbagi, ikut direkam. Penekanan pada item tanpa ID atau label tidak direkam, karena tindakan tidak dapat menemukan item itu lagi; langkah yang direkam lalu diakhiri dengan catatan.
+
+Saat sebuah tindakan berjalan, setiap langkah menunggu itemnya hingga 2 detik. Langkah yang menekan item di dalam item aturan mencari di seluruh layar setelah item aturan hilang, seperti setelah langkah yang membuka layar lain. Jika sebuah langkah tidak menemukan item, tindakan berhenti dan memutar suara, Kembali menutup apa yang dibuka langkah-langkah sebelumnya, dan log skrip menyebutkan langkah tersebut.
 
 Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**, yang mencantumkan bagian-bagian yang dibacakan SandFly untuk item tersebut: bagian yang tidak dicentang akan dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempatnya berada** atau **Setiap item seperti item yang diperiksa**.
 
@@ -254,7 +259,7 @@ Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diper
 
 - **Langkah**: langkah-langkah yang dijalankan perintah, dibuat di editor yang sama dengan langkah makro. Lihat [](#macros).
 - **Gerakan dan pintasan keyboard**: menetapkan perintah di ponsel ini. Lihat [](#scripts-commands).
-- **Default saat dibagikan**: gerakan, tombol, **Di menu SandFly**, dan **Sebagai kontrol pembacaan** yang dimiliki perintah saat skrip diinstal di perangkat lain.
+- **Default saat dibagikan**: gerakan, tombol, **Di menu SandFly**, dan **Sebagai kontrol pembacaan** yang dimiliki perintah saat skrip diinstal di perangkat lain. **Lakukan gerakan**, di bagian atas daftar **Gerakan**, memilih gerakan yang Anda lakukan; lihat [](#gestures-perform).
 - **Ganti nama** dan **Hapus**.
 
 #### Pemicu {#scripts-builder-triggers}
@@ -270,6 +275,8 @@ Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diper
 - **Saat setelan tombol ditekan**
 
 Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
+
+Pemicu tidak berjalan selama makro berjalan, seperti perintah yang langkah pertamanya membuka jendela atau memindahkan fokus. Perintah atau setelan tombol akan menghentikan makro yang sedang berjalan.
 
 #### Perubahan ucapan {#scripts-builder-speech}
 
@@ -294,7 +301,7 @@ Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
 
 Dengan SandFly Pro, **Buat skrip dengan SandFly Pro** di layar **Skrip** menulis skrip berdasarkan deskripsi Anda mengenai apa yang harus dilakukannya. **Ubah dengan SandFly Pro**, di halaman skrip buatan dan di pembuat skrip, mengubah skrip yang sudah ada. SandFly Pro membaca layar yang sedang tampil dan menguji skrip tersebut. Di notifikasinya, SandFly Pro menampilkan permintaan untuk membuka layar lain atau mencoba bagian skrip. Setelah Anda melakukannya, pilih **Selesai** atau **Balas** di notifikasi itu.
 
-Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh SandFly Pro**, beserta ringkasan, **Terima**, **Minta perubahan**, dan **Buang**. Sebelum Anda menerimanya, skrip berjalan tanpa izin internet dan izin kode Java. Membuat skrip memakai batas penggunaan bulanan SandFly Pro jauh lebih banyak dibandingkan tugas lainnya. Lihat [](#pro-scripts).
+Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh SandFly Pro**, beserta ringkasan, **Terima**, **Minta perubahan**, dan **Buang**. Sebelum Anda menerimanya, skrip berjalan tanpa izin internet, penyimpanan bersama, dan kode Java. Membuat skrip memakai batas penggunaan bulanan SandFly Pro jauh lebih banyak dibandingkan tugas lainnya. Lihat [](#pro-scripts).
 
 ### Memeriksa item {#scripts-inspect}
 
@@ -308,7 +315,9 @@ SandFly mengucapkan "Tidak ada item yang difokuskan" jika tidak ada item yang da
 
 ### Label khusus {#scripts-labels}
 
-Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah aplikasi. SandFly membacakan label tersebut setiap kali membacakan itemnya. Anda dapat memberi label pada item yang memiliki ID sumber daya di dalam aplikasi.
+Label khusus menggantikan nama suatu item, seperti tombol tanpa label di sebuah aplikasi. SandFly membacakan label tersebut setiap kali membacakan itemnya. Anda dapat memberi label pada item yang memiliki ID sumber daya di dalam aplikasi, dan pada kontrol tanpa label yang tidak memiliki ID tersebut.
+
+Label untuk kontrol tanpa ID sumber daya disimpan berdasarkan posisi kontrol: jalur dari item terdekat di atasnya yang memiliki ID sumber daya, atau dari bagian atas jendela, dengan jenis setiap item di sepanjang jalur dan urutannya di antara item sejenis. Dialog **Tambahkan label** menampilkan posisi ini. SandFly hanya membacakan label seperti ini selama kontrol tidak memiliki teksnya sendiri. Label tidak lagi dibacakan jika aplikasi mengubah item di antara kontrol dan item tersebut, dan dibacakan untuk kontrol lain jika aplikasi menambahkan atau menghapus item sejenis sebelum kontrol itu, atau menampilkan kontrol lain di posisi yang sama. Kontrol di halaman web tidak dapat diberi label dengan cara ini.
 
 #### Menambahkan atau mengedit label {#scripts-labels-add}
 

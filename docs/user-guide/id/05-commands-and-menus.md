@@ -12,22 +12,24 @@ Untuk gerakan dan profil gerakan, lihat [](#gestures). Untuk pintasan keyboard d
 
 Daftar ini hanya memuat perintah yang didukung oleh perangkat. Misalnya, perintah yang memerlukan Android 11 atau lebih baru, motor getar, atau penampil braille tidak ditampilkan di perangkat yang tidak memilikinya.
 
+Perintah dan item Menu SandFly yang membuka layar setelan, seperti **Histori ucapan**, **Daftar gerakan**, atau **Panjang respons**, membukanya di atas layar setelan SandFly yang sedang ada di depan. Kembali akan membawa Anda ke layar itu. Dari aplikasi lain, Kembali dari layar yang dibuka akan keluar dari setelan SandFly.
+
 #### Kategori perintah {#commands-categories}
 
 - **Navigasi**: item berikutnya dan sebelumnya, item di atas, bawah, kiri, dan kanan, item pertama dan terakhir di layar, penampung, jendela, serta **Fokuskan teks di dalam item secara terpisah**.
 - **Setelan navigasi**: menu **Navigasi**, **Navigasi halaman**, serta setelan navigasi berikutnya dan sebelumnya.
 - **Navigasi objek** dan **Tinjauan layar**: perintah untuk navigasi objek bergaya desktop dan kursor tinjauan, terutama untuk keyboard. Lihat [](#keyboards).
-- **Aktivasi**: **Aktifkan**, **Sentuh lama**, **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, **Aktifkan tombol konfirmasi**, **Aktifkan tombol batal**, **Tampilkan tindakan kustom**, **Alamat dan nomor**, **Tambahkan atau edit label**, **Buka menu SandFly**, **Teruskan gerakan sistem**, **Aktifkan atau nonaktifkan sentuhan langsung untuk aplikasi ini**, dan **Ketuk dua kali mengetuk layar di aplikasi ini**.
+- **Aktivasi**: **Aktifkan**, **Sentuh lama**, **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, **Aktifkan tombol konfirmasi**, **Aktifkan tombol batal**, **Tampilkan tindakan kustom**, **Alamat dan nomor**, **Tambahkan atau edit label**, **Buka menu SandFly**, **Teruskan gerakan sistem**, **Aktifkan atau nonaktifkan sentuhan langsung untuk aplikasi ini**, **Ketuk dua kali mengetuk layar di aplikasi ini**, **Ctrl di aplikasi ini**, **Kisi layar**, **Titik tersimpan**, dan **Beri nama titik ini**.
 - **Gulir**: gulir maju, mundur, ke atas, ke bawah, ke kiri, dan ke kanan, ke paling atas dan ke paling bawah, serta **Segarkan**.
 - **Navigasi menurut teks** dan **Navigasi menurut elemen**: karakter, kata, baris, paragraf, judul, tautan, kontrol, tombol, daftar, tabel, penunjuk, dan jenis item lainnya, berikutnya dan sebelumnya.
 - **Tabel**: baris dan kolom berikutnya dan sebelumnya, awal dan akhir baris, kolom, dan tabel, serta header baris dan kolom.
 - **Penanda tempat**: penanda berikutnya dan sebelumnya, **Kembali dari penanda**, **Pasang penanda**, **Hapus penanda**, **Hapus semua penanda di layar ini**, **Kelola penanda tempat**, serta **Menuju penanda** dan **Pasang penanda** untuk setiap nomor dari 1 sampai 10. Lihat [](#reading-place-markers).
 - **Web**: **Aktifkan atau nonaktifkan mode penjelajahan**, daftar judul, penunjuk, tautan, kontrol, dan tabel, serta alamat tautan atau halaman. Lihat [](#web).
-- **Membaca**: **Baca dari atas**, **Baca dari item yang difokuskan**, **Baca dari item yang difokuskan menurut kontrol pembacaan**, mengulangi, mengeja, dan menerjemahkan frasa yang terakhir diucapkan, **Histori ucapan**, **Ucapkan status**, **Ucapkan posisi**, **Ucapkan koordinat**, tanggal dan waktu, tingkat baterai, serta judul jendela.
+- **Membaca**: **Baca dari atas**, **Baca dari item yang difokuskan**, **Baca dari item yang difokuskan menurut kontrol pembacaan**, **Baca item baru dalam daftar ini**, mengulangi, mengeja, dan menerjemahkan frasa yang terakhir diucapkan, **Histori ucapan**, **Ucapkan status**, **Ucapkan posisi**, **Ucapkan koordinat**, tanggal dan waktu, tingkat baterai, serta judul jendela.
 - **Ucapan**: **Jeda atau lanjutkan ucapan**, **Aktifkan atau nonaktifkan ucapan**, kecepatan bicara, tinggi nada, dan volume, bahasa lisan, profil suara, tanda baca, gema keyboard, **Aktifkan atau nonaktifkan kamus ucapan**, **Gunakan efek ucapan**, **Pengecilan volume audio**, dan **Respons getar**.
 - **Kontrol pembacaan**: kontrol pembacaan berikutnya dan sebelumnya, **Kontrol pembacaan pertama**, **Turunkan atau majukan kontrol pembacaan** dan **Naikkan atau mundurkan kontrol pembacaan**, **Tulis huruf kontrol pembacaan**, daftar kontrol pembacaan berikutnya dan sebelumnya, serta perintah **Setel kontrol pembacaan ke** untuk setiap kontrol pembacaan dalam daftar. Lihat [](#commands-reading-controls).
-- **Pengeditan teks**: mode pemilihan, pemindahan kursor, pilih semua, salin, potong, tempel, **Histori papan klip**, **Menu pengeditan**, **Kirim teks**, **Baris baru**, **Hapus teks**, **Salin frasa yang terakhir diucapkan**, **Salin teks dari layar**, **Salin berkelanjutan**, **Pengeditan terperinci**, **Saran ejaan/tata bahasa**, **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Aktifkan atau nonaktifkan input braille**, **Saran kata berikutnya**, **Saran kata sebelumnya**, **Ketik saran kata**, **Dikte**, **Mulai pengeditan suara**, dan **Ganti keyboard**. Lihat [](#typing).
-- **Tindakan sistem**: **Layar utama**, **Kembali**, **Ringkasan**, aplikasi sebelumnya, yang lebih lama, dan yang lebih baru, **Ambil screenshot**, **Jawab panggilan**, **Akhiri panggilan**, **Layar terpisah**, notifikasi, Setelan Cepat, **Kunci layar perangkat**, **Menu daya**, **Semua aplikasi**, pintasan aksesibilitas, pembesaran, inversi warna, **Tulis nama aplikasi untuk membukanya**, **Ketik nama aplikasi dalam braille untuk membukanya**, dan **Mulai perintah suara**.
+- **Pengeditan teks**: mode pemilihan, pemindahan kursor, pilih semua, salin, potong, tempel, **Histori papan klip**, **Menu pengeditan**, **Kirim teks**, **Baris baru**, **Hapus teks**, **Terjemahkan kolom teks**, **Salin frasa yang terakhir diucapkan**, **Salin teks dari layar**, **Salin berkelanjutan**, **Pengeditan terperinci**, **Saran ejaan/tata bahasa**, **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Aktifkan atau nonaktifkan input braille**, **Saran kata berikutnya**, **Saran kata sebelumnya**, **Ketik saran kata**, **Dikte**, **Mulai pengeditan suara**, dan **Ganti keyboard**. Lihat [](#typing).
+- **Tindakan sistem**: **Layar utama**, **Kembali**, **Ringkasan**, aplikasi sebelumnya dan berikutnya, **Buka aplikasi terakhir**, **Ambil screenshot**, **Jawab panggilan**, **Akhiri panggilan**, **Layar terpisah**, notifikasi, Setelan Cepat, **Kunci layar perangkat**, **Menu daya**, **Semua aplikasi**, pintasan aksesibilitas, pembesaran, inversi warna, **Tulis nama aplikasi untuk membukanya**, **Ketik nama aplikasi dalam braille untuk membukanya**, dan **Mulai perintah suara**.
 - **Media dan volume**: putar atau jeda, trek berikutnya dan sebelumnya, mundur cepat, maju cepat, dan volume.
 - **Notifikasi**: membaca notifikasi, membaca lagi notifikasi terakhir, berhenti membaca, serta mengaktifkan atau menonaktifkan ucapan notifikasi dan pengumuman waktu. Lihat [](#notifications).
 - **Deskripsi gambar dan layar**: **Ambil foto dan deskripsikan**, **Deskripsikan gambar**, **Deskripsikan layar**, versi **Ucapkan** dan **Tanyakan tentang** masing-masing perintah, **Bagikan gambar item yang difokuskan**, **Bagikan screenshot**, serta **Laporkan respons AI**. Dengan SandFly Pro, tersedia juga perintah pengenalan layar. Lihat [](#descriptions).
@@ -39,7 +41,7 @@ Daftar ini hanya memuat perintah yang didukung oleh perangkat. Misalnya, perinta
 
 Kategori berikut mencantumkan hal-hal yang Anda tambahkan sendiri, dan hanya ditampilkan jika berisi perintah:
 
-- **Skrip**: perintah yang ditambahkan oleh skrip terinstal. Lihat [](#scripts).
+- **Skrip**: perintah yang ditambahkan oleh skrip terinstal, dikelompokkan menurut skrip. Lihat [](#scripts).
 - **Menu kustom**: satu perintah untuk setiap menu kustom, yang berfungsi untuk membukanya. Lihat [](#commands-custom-menus).
 - **Makro**: satu perintah untuk setiap makro, **Hentikan makro**, dan **Rekam makro**. Lihat [](#macros).
 - **Profil gerakan**, **Profil perintah braille**, dan **Profil suara**: satu perintah untuk setiap profil, yang langsung menggunakannya.
@@ -84,15 +86,14 @@ Panggilan telepon dijawab dan diakhiri melalui Android. Pada penggunaan pertama,
 
 1. Di setelan SandFly, pilih **Perintah**.
 2. Pilih kategori, lalu pilih perintah.
-3. Di bawah **Gerakan**, pilih **Tambahkan gerakan**, lalu pilih gerakan. Gerakan yang menjalankan perintah lain menampilkan nama perintah tersebut setelah nama gerakannya. Atau pilih **Lakukan gerakan**, buat gerakannya, lalu pilih **Tetapkan**. **Lakukan gerakan** hanya berfungsi saat SandFly aktif.
+3. Di bawah **Gerakan**, pilih **Tambahkan gerakan**, lalu pilih gerakan. Gerakan yang menjalankan perintah lain menampilkan nama perintah tersebut setelah nama gerakannya. Atau pilih **Lakukan gerakan**, di bagian atas daftar, buat gerakannya, lalu pilih **Tetapkan**. Lihat [](#gestures-perform).
 4. Jika gerakan sudah menjalankan perintah lain, SandFly menanyakan apakah Anda ingin menggunakannya untuk perintah ini. Pilih **Ganti**.
-
-Selama **Lakukan gerakan** menunggu, gerakan berikutnya diambil untuk perintah tersebut dan tidak menjalankan perintahnya sendiri. Beberapa gerakan tetap menjalankan perintahnya sendiri, seperti gerakan yang diberi perintah oleh profil gerakan yang sedang digunakan. Gerakan yang tidak dapat ditetapkan di layar ini tidak akan ditetapkan. SandFly mengucapkan "Tidak dapat menetapkan" dan nama gerakan tersebut.
 
 Layar perintah memiliki item dan grup berikut:
 
 - **Jalankan perintah**: menutup setelan SandFly, sehingga aplikasi yang ditampilkan sebelumnya muncul kembali, lalu menjalankan perintah di sana setelah satu detik. Hanya tersedia saat SandFly aktif.
 - **Tambahkan ke menu SandFly**: menambahkan perintah di akhir menu SandFly. Selama perintah ada di menu SandFly atau salah satu submenunya, item ini menjadi **Hapus dari menu SandFly**, yang mengeluarkannya dari menu SandFly dan submenunya. Menu kustom tidak diubah. Lihat [](#commands-edit-menu).
+- **Tambahkan ke menu tepi**: menambahkan perintah di akhir menu tepi atau submenu yang Anda pilih. Tepi menjadi menu selama tombol beralihnya aktif. Lihat [](#gestures-edge-menus).
 - **Label tombol**: hanya untuk **Aktifkan tombol konfirmasi** dan **Aktifkan tombol batal**, yaitu label yang dicari perintah tersebut. Lihat [](#commands-button-commands).
 - **Gerakan**: gerakan yang menjalankan perintah. Untuk menghapusnya, pilih gerakan, lalu pilih **Hapus gerakan**.
 - **Tugas Cepat**: gerakan yang menjalankan perintah ini selama Tugas Cepat aktif, dengan **Tambahkan gerakan Tugas Cepat**. Untuk mengeluarkan sebuah gerakan dari Tugas Cepat, pilih gerakan itu, lalu **Hapus dari Tugas Cepat**. Lihat [](#gestures-quick-tasks).
@@ -115,6 +116,8 @@ Beberapa item hanya muncul jika berlaku untuk item yang difokuskan atau layar sa
 - **Saran ejaan/tata bahasa**: saat kursor berada pada kesalahan ketik.
 - **Tindakan**: saat item yang difokuskan memiliki tindakan, seperti tautan, salin, tempel, dan pilih.
 - **Navigasi halaman**: saat konten memiliki beberapa halaman.
+- **Baca item baru dalam daftar ini** atau **Berhenti membaca item baru dalam daftar ini**: saat item yang difokuskan berada di dalam daftar atau merupakan daftar. Lihat [](#reading-new-list-items).
+- **Beri nama titik ini**: pada sel kisi layar. Lihat [](#touch-screen-grid-use).
 - **Tambahkan atau edit label**: pada item tanpa label.
 - **Alamat dan nomor**: saat teks item yang difokuskan berisi alamat web, alamat email, nomor telepon, atau kode.
 - **Layar terpisah**: saat pembatas layar terpisah tampil di layar.
@@ -205,7 +208,7 @@ Saat Anda mengubah kontrol pembacaan atau nilainya dengan gerakan, SandFly juga 
 - **Sentuhan**: **Penundaan fokus**, **Penundaan fokus pengetikan**, **Angkat untuk mengaktifkan**, dan **Profil gerakan**.
 - **Kontrol pembacaan kustom**: kontrol pembacaan yang Anda buat sendiri. Lihat [](#commands-custom-reading-controls).
 
-Secara default, daftar berisi **Tindakan**, **Periksa tata bahasa**, **Penelusuran layar**, **Karakter**, **Kata**, **Baris**, **Paragraf**, **Judul**, **Tautan**, **Kontrol**, **Baris dan kolom**, **Kecepatan bicara**, **Pengenalan langsung**, **Tindakan AI**, **Kecerahan**, dan **Profil gerakan**. Skrip dapat menambahkan kontrol pembacaannya sendiri, yang muncul setelah daftar ini.
+Secara default, daftar berisi **Tindakan**, **Periksa tata bahasa**, **Penelusuran layar**, **Karakter**, **Kata**, **Baris**, **Paragraf**, **Judul**, **Tautan**, **Kontrol**, **Baris dan kolom**, **Kecepatan bicara**, **Pengenalan langsung**, **Tindakan AI**, dan **Kecerahan**. Skrip dapat menambahkan kontrol pembacaannya sendiri, yang muncul setelah daftar ini.
 
 **Tindakan**, **Alamat dan nomor**, **Histori papan klip**, **Saran kata**, **Pengenalan langsung**, **Tindakan AI**, dan kontrol pembacaan kustom memerlukan Android 11 atau lebih baru.
 

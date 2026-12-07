@@ -10,7 +10,7 @@ Fokus SandFly adalah item yang dibacakan dan ditindaklanjuti oleh SandFly. Sebua
 
 Fokus SandFly terpisah dari fokus masukan, yaitu item yang menerima ketikan dari keyboard. Kolom teks, dan sebagian konten web, dapat memiliki fokus masukan sementara fokus SandFly berada di tempat lain.
 
-Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun yang ditampilkan aplikasi. Aplikasi menentukan bagaimana layarnya dibagi menjadi item. Saat sebuah item berisi teks lain di dalamnya, SandFly membacakan semuanya sebagai satu item, kecuali jika **Navigasi** > **Fokuskan teks di dalam item secara terpisah** aktif. Lihat [](#reading-navigation-settings).
+Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun yang ditampilkan aplikasi. Aplikasi menentukan bagaimana layarnya dibagi menjadi item. Saat sebuah item berisi teks lain di dalamnya, SandFly membacakan semuanya sebagai satu item, kecuali jika **Navigasi** > **Fokuskan teks di dalam item secara terpisah** disetel ke pilihan selain **Nonaktif**. Lihat [](#reading-navigation-settings).
 
 ### Jelajahi dengan sentuhan {#reading-explore}
 
@@ -125,7 +125,7 @@ Anda dapat menetapkan gerakan atau pintasan keyboard untuk berpindah ke karakter
 - **Langkah penggeser**: **Sesuai setelan aplikasi** (default; penggeser Android standar bergeser 5% dari rentangnya), **1%**, atau **Langkah terkecil dari rentang**: 1 pada penggeser bilangan bulat, 1% pada penggeser lainnya. **1%** dan **Langkah terkecil dari rentang** berlaku untuk penggeser yang nilainya dapat disetel SandFly; penggeser lainnya memakai langkah dari aplikasi.
 - **Lewati langkah yang tidak mengubah nilai**: setelah langkah yang membuat nilai yang diucapkan tetap sama, SandFly terus melangkah ke arah yang sama sampai nilainya berubah, penggeser mencapai ujung rentangnya, atau sudah 200 langkah. Sentuhan atau perpindahan fokus menghentikannya. Nonaktif secara default.
 
-**Masukkan nilai**, di tindakan penggeser yang nilainya dapat disetel SandFly, membuka kolom untuk nilai di antara nilai terendah dan tertinggi yang ditampilkan.
+**Masukkan nilai**, di tindakan penggeser yang nilainya dapat disetel SandFly, membuka kolom untuk nilai di antara nilai terendah dan tertinggi yang ditampilkan. Pada penggeser dari 0 sampai 1 yang diucapkan sebagai persentase, kolom ini menerima persentasenya, seperti 30 atau 12,5.
 
 ### Membaca terus-menerus {#reading-continuous}
 
@@ -198,6 +198,26 @@ Kontrol pembacaan **Baris** dan **Kolom** hanya berpindah per baris atau hanya p
 Kontrol pembacaan tabel hanya muncul dalam daftar saat berada di dalam tabel. Di Google Sheets, SandFly memperlakukan kisi sel sebagai tabel, sehingga kontrol pembacaan dan perintah tabel berpindah antar-sel, dan tindakan pada sebuah sel mencakup **Edit sel** dan **Sisipkan rumus**.
 
 Apakah SandFly membacakan nomor baris dan kolom serta header kolom bersama setiap sel diatur oleh **Panjang respons** > **Ucapkan nomor baris dan kolom** dan **Baca header kolom**. Lihat [](#verbosity). Perintah keyboard yang membacakan header baris dan kolom dijelaskan di [](#keyboards).
+
+#### Membaca item baru di daftar {#reading-new-list-items}
+
+SandFly dapat membacakan item yang ditambahkan aplikasi ke sebuah daftar selagi Anda melakukan hal lain, seperti pesan, hadiah, dan orang yang bergabung di chat siaran langsung TikTok.
+
+1. Pindahkan fokus ke sebuah item di daftar itu.
+2. Buka Menu SandFly lalu pilih **Baca item baru dalam daftar ini**.
+
+SandFly lalu membacakan setiap item yang ditambahkan ke daftar itu setiap kali aplikasinya menampilkan daftar tersebut, juga setelah aplikasi atau ponsel dimulai ulang. Untuk berhenti, pilih **Berhenti membaca item baru dalam daftar ini** di Menu SandFly pada sebuah item di daftar itu.
+
+Item ini ada di Menu SandFly hanya jika item yang difokuskan berada di dalam daftar atau merupakan daftar. Untuk mengeluarkannya dari menu, hapus item ini di **Menu SandFly**. Lihat [](#commands-edit-menu).
+
+Perintah **Baca item baru dalam daftar ini**, di kategori **Membaca**, melakukan hal yang sama untuk daftar item yang difokuskan: mengaktifkan pembacaan item baru daftar itu, atau menonaktifkannya jika item barunya sudah dibacakan. Di luar daftar, perintah ini mengucapkan **Tidak berada di daftar**. Secara default, perintah ini tidak memiliki gerakan atau pintasan keyboard.
+
+- Item baru dibacakan setelah ucapan yang sedang berlangsung, satu per satu dan paling banyak dua item setiap detik. Jika item yang datang lebih banyak daripada yang dapat dibacakan SandFly, item terlama yang menunggu dilewati, sehingga paling banyak lima item yang menunggu.
+- Memindahkan fokus atau ucapan lain yang Anda picu akan menghentikan item yang sedang dibacakan; item baru berikutnya dibacakan setelahnya.
+- SandFly membandingkan baris di layar dengan baris sebelumnya. Daftar yang menambahkan item di akhir maupun di atas sama-sama berfungsi. Item yang teksnya berubah, seperti penghitung hadiah, tidak dibacakan lagi.
+- Baris yang muncul karena Anda menggulir daftar tidak dibacakan.
+
+**Panjang respons** > **Baca item baru dalam daftar** mencantumkan daftar yang item barunya dibacakan, dengan nama aplikasi setiap daftar. Ketuk dua kali sebuah daftar lalu pilih **Hapus**, atau gunakan **Hapus** di **Tindakan**-nya, untuk berhenti membacakan item barunya. **Hapus semua daftar**, di bagian akhir, menghapus semua daftar.
 
 ### Jendela, penampung, dan item di bawah {#reading-windows}
 
@@ -316,7 +336,10 @@ Layar **Navigasi** di setelan SandFly memiliki setelan berikut:
 - **Ucapkan item sebelum digulir hingga terlihat**: Item yang sebagian berada di luar layar dibacakan sebelum daftar digulir. Nonaktif secara default. Lihat [](#reading-scroll-swipes).
 - **Gulir lebih awal ke item berikutnya**: Daftar digulir lebih awal selagi item terakhir di layar dibacakan. Aktif secara default.
 - **Ucapkan item berikutnya saat menggulir**: Item berikutnya dibacakan segera setelah muncul di layar. Aktif secara default.
-- **Fokuskan teks di dalam item secara terpisah**: Setiap potongan teks dan setiap status di dalam sebuah item mendapat fokus sendiri, sehingga Anda dapat mencapainya dengan geseran dan sentuhan. Item itu sendiri hanya mempertahankan fokus jika memiliki teks, status, atau tindakannya sendiri. Mengaktifkan potongan teks di dalamnya akan mengaktifkan item tersebut. Nonaktif secara default. Perintah **Fokuskan teks di dalam item secara terpisah**, di kategori **Navigasi**, mengaktifkan atau menonaktifkannya dan membacakan "Fokuskan teks di dalam item secara terpisah aktif" atau "Fokuskan teks di dalam item secara terpisah nonaktif".
+- **Fokuskan teks di dalam item secara terpisah**: teks dan status mana di dalam sebuah item yang mendapat fokusnya sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Mengaktifkan potongan teks di dalam sebuah item akan mengaktifkan item itu. Perintah **Fokuskan teks di dalam item secara terpisah**, di kategori **Navigasi**, berpindah di antara pilihan dan membacakan pilihan yang dipilih.
+  - **Nonaktif**, default-nya: item dibacakan sebagai satu kesatuan.
+  - **Hanya teks yang tidak ada di label item**: potongan teks atau status mendapat fokusnya sendiri hanya jika item belum mengucapkannya, seperti saat aplikasi memberi item label yang tidak memuat teks yang ditampilkan di dalamnya. Huruf besar kecil, tanda baca, dan spasi diabaikan saat membandingkan. Item tetap mendapat fokusnya.
+  - **Selalu**: setiap potongan teks dan setiap status mendapat fokusnya sendiri. Item itu sendiri tetap mendapat fokus hanya jika memiliki teks, status, atau tindakannya sendiri.
 - **Beralih ke navigasi tabel dalam tabel**: **Baris dan kolom** dipilih saat fokus memasuki tabel. Nonaktif secara default. Lihat [](#reading-tables).
 - **Mode penjelajahan cerdas** dan **Ingat mode penjelajahan di setiap aplikasi**: Lihat [](#web).
 - **Bacakan kutipan balasan Telegram bersama pesannya**, di bawah **Aplikasi**: Lihat [](#reading-telegram).

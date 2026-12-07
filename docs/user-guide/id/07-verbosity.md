@@ -40,7 +40,7 @@ Grup **Teks dan simbol** menentukan cara teks, tanda baca, huruf kapital, dan em
 - **Ucapkan simbol yang mengubah makna**, ditampilkan saat **Ucapkan tanda baca dan simbol** disetel ke **Tidak ada**: menyerahkan hal berikut kepada mesin ucapan: tanda plus atau minus tepat sebelum angka, tanda derajat, persen, per mil, dan mata uang, serta + − × ÷ = < > di antara angka. Nonaktif secara default.
 - **Huruf kapital**: apa yang dilakukan SandFly untuk huruf kapital: **Jangan lakukan apa pun**, **Ucapkan "huruf kapital"** (default), **Ubah tinggi nada**, atau **Putar suara**. Dengan pilihan apa pun selain **Ucapkan "huruf kapital"**, SandFly mengirim huruf kapital yang berdiri sendiri ke mesin ucapan dalam huruf kecil.
 - **Emoji**, **Hitung emoji berulang**, dan **Ucapkan "emoji" setelah nama emoji**: lihat [](#verbosity-emoji).
-- **Hitung simbol berulang**: mengucapkan berapa kali simbol berulang jika muncul 4 kali atau lebih secara berurutan. Aktif secara default.
+- **Hitung simbol berulang**: berapa kali sebuah simbol harus berulang agar SandFly mengucapkan jumlahnya sebagai pengganti setiap simbol: **Nonaktif**, **2 atau lebih**, **3 atau lebih**, **4 atau lebih** (default), atau **5 atau lebih**.
 - **Ucapkan pemformatan teks** dan **Opsi pemformatan teks**: lihat [](#verbosity-text-formatting).
 
 Kontrol pembacaan **Ucapkan tanda baca dan simbol** dan pintasan keyboard **Ganti tingkat tanda baca** mengubah tingkat tanda baca. Untuk mengganti simbol dengan kata-kata Anda sendiri, gunakan **Ucapan** > **Kamus simbol**. Lihat [](#speech-symbol-dictionary).
@@ -88,7 +88,9 @@ Grup **Tabel** hanya berlaku saat **Ucapkan informasi kisi dan tabel** aktif:
 Grup **Pengumuman** menentukan apa yang diucapkan SandFly saat terjadi perubahan:
 
 - **Nama jendela**: kapan SandFly mengucapkan nama jendela. **Selalu** mengucapkannya saat jendela terbuka dan saat fokus berpindah ke jendela itu dari jendela lain, sebelum item pertama. **Selalu, dihentikan oleh item pertama** (default) melakukan hal yang sama, tetapi item pertama yang difokuskan di jendela baru akan menghentikan pengucapan nama jendela. **Hanya ketika sebuah jendela terbuka** tidak mengucapkannya saat fokus berpindah ke jendela. **Tidak pernah** tidak mengucapkan nama jendela sama sekali.
+- **Nama jendela hanya saat aplikasi berganti**: nama jendela tidak diucapkan jika jendela berasal dari aplikasi yang sama dengan nama jendela terakhir, seperti saat berpindah di antara layar milik sebuah aplikasi.
 - **Selalu ucapkan jumlah item daftar**: mengucapkan item mana saja yang sedang tampil setelah setiap pengguliran. Nonaktif secara default. Jika nonaktif, SandFly tidak mengucapkan posisi daftar saat daftar digulir.
+- **Baca item baru dalam daftar**: daftar yang item barunya dibacakan SandFly saat ditambahkan. Lihat [](#reading-new-list-items).
 - **Umumkan saat baterai penuh**: mengucapkan "Baterai terisi penuh" dan memutar suara **Baterai penuh** satu kali saat baterai penuh sementara pengisi daya tersambung. Nonaktif secara default.
 - **Tingkat baterai**: mengucapkan tingkat baterai, baik saat mengisi daya maupun tidak, setiap kali mencapai kelipatan 5% atau 10%, atau setiap 15 menit, 30 menit, atau satu jam. Tidak ada yang diucapkan saat layar mati: tingkat yang tercapai atau interval yang berakhir selama layar mati diucapkan saat layar menyala. Nonaktif secara default.
 - **Suara tingkat baterai**: suara untuk **Tingkat baterai**: **Suara notifikasi**, **Suara SandFly** (default), atau profil suara. Lihat [](#notifications-voice).

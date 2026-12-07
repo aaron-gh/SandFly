@@ -62,11 +62,13 @@ Di ponsel yang memiliki tombol bisukan, seperti Zinwa Q25, **Tombol volume** mem
 
 Jika tidak ada setelan yang mengambil penekanan tersebut, penekanan diteruskan ke peta tombol, lalu ke Android. Di peta tombol ponsel berkeyboard dan di peta tombol kustom, tombol bisukan dapat menjadi pintasan keyboard tersendiri. Lihat [](#keyboards-keymaps).
 
-### Volume ucapan di ponsel Samsung {#buttons-samsung}
+### Volume ucapan saat SandFly berbicara {#buttons-samsung}
 
-Di ponsel Samsung, One UI mengubah volume ucapan jika Anda menekan tombol volume saat SandFly berbicara atau dalam satu detik setelahnya. SandFly mencegat penekanan ini sebelum sampai ke One UI. SandFly lalu mengubah volume yang biasanya diubah tombol saat SandFly diam, seperti volume media.
+Di luar pembacaan berkelanjutan, dan tanpa jari di layar, tombol volume mengubah volume yang sama saat SandFly berbicara seperti saat SandFly diam, seperti volume media.
 
-Agar tombol volume mengubah volume ucapan saat SandFly berbicara, aktifkan **Tombol volume mengubah volume ucapan saat SandFly berbicara**. Setelan ini hanya ditampilkan di ponsel Samsung dan nonaktif secara default.
+Agar tombol volume mengubah volume ucapan saat SandFly berbicara, aktifkan **Tombol volume mengubah volume ucapan saat SandFly berbicara**. Penekanan yang berturut-turut dalam satu detik mengubah volume yang sama. Nonaktif secara default.
+
+Ponsel Samsung, dan beberapa ponsel lain, mengubah volume ucapan jika Anda menekan tombol volume saat SandFly berbicara atau dalam satu detik setelahnya. SandFly menahan penekanan ini agar tidak sampai ke Android, lalu mengubah volume media sebagai gantinya, atau volume dering jika One UI memakainya. Jika setelan ini aktif, SandFly melakukannya hanya setelah ucapan selesai.
 
 ### Umpan balik perubahan volume {#buttons-feedback}
 
@@ -79,7 +81,7 @@ Agar tombol volume mengubah volume ucapan saat SandFly berbicara, aktifkan **Tom
 
 Jika nada digunakan, **Bisukan nada saat media diputar** mematikan nada saat aplikasi memutar media. Jika ucapan digunakan, **Bisukan ucapan saat media diputar** mematikan pengumuman saat aplikasi memutar media, dan **Hentikan ucapan untuk mengumumkan volume** menghentikan ucapan yang sedang berlangsung agar volume dapat diumumkan. Kedua setelan untuk media tersebut nonaktif secara default, sedangkan **Hentikan ucapan untuk mengumumkan volume** aktif.
 
-Jika ucapan digunakan, **Ubah volume ucapan tanpa pengumuman saat SandFly berbicara** menghilangkan pengumuman saat tombol volume mengubah volume ucapan selama SandFly berbicara atau masih memiliki ucapan dalam antrean. Dengan begitu, ucapan berlanjut dengan volume baru. Penekanan yang berturut-turut dalam satu detik dihitung sebagai satu rangkaian, dan rangkaian itu tetap tidak diumumkan meskipun ucapan sudah selesai. Nada tetap diputar jika dipilih. Penekanan saat ada jari di layar, penekanan saat SandFly tidak berbicara, dan perubahan dari panel volume atau aplikasi tetap diumumkan. Di ponsel Samsung, di luar pembacaan berkelanjutan, tombol volume mengubah volume ucapan saat SandFly berbicara hanya jika **Tombol volume mengubah volume ucapan saat SandFly berbicara** aktif. Nonaktif secara default.
+Jika ucapan digunakan, **Ubah volume ucapan tanpa pengumuman saat SandFly berbicara** menghilangkan pengumuman saat tombol volume mengubah volume ucapan selama SandFly berbicara atau masih memiliki ucapan dalam antrean. Dengan begitu, ucapan berlanjut dengan volume baru. Penekanan yang berturut-turut dalam satu detik dihitung sebagai satu rangkaian, dan rangkaian itu tetap tidak diumumkan meskipun ucapan sudah selesai. Nada tetap diputar jika dipilih. Penekanan saat ada jari di layar, penekanan saat SandFly tidak berbicara, dan perubahan dari panel volume atau aplikasi tetap diumumkan. Di luar pembacaan berkelanjutan, tombol volume mengubah volume ucapan saat SandFly berbicara hanya jika **Tombol volume mengubah volume ucapan saat SandFly berbicara** aktif. Nonaktif secara default.
 
 Perubahan volume yang dilakukan SandFly sendiri, seperti melalui perintah volume, tidak diberi umpan balik. Perubahan volume yang dilakukan aplikasi lain tetap diberi umpan balik. Tidak ada nada selama panggilan atau saat SandFly dijeda.
 

@@ -92,7 +92,7 @@ Untuk menghentikan perintah suara yang sedang berjalan, mulai perintah suara lai
 
 Pengeditan suara hanya menjalankan perintah berikut:
 
-- Perintah dari kategori **Pengeditan teks** dan **Navigasi menurut teks**, berdasarkan namanya, seperti "Pilih semua", "Salin", "Tempel", "Hapus teks", "Gerakkan kursor ke akhir", "Kata berikutnya", atau "Karakter sebelumnya". **Dikte** dan **Mulai pengeditan suara** tidak dijalankan. Lihat [](#typing-editing-commands).
+- Perintah dari kategori **Pengeditan teks** dan **Navigasi menurut teks**, berdasarkan namanya, seperti "Pilih semua", "Salin", "Tempel", "Hapus teks", "Akhir teks", "Kata berikutnya", atau "Karakter sebelumnya". **Dikte** dan **Mulai pengeditan suara** tidak dijalankan. Lihat [](#typing-editing-commands).
 - "Ketik", "tulis", atau "masukkan", diikuti teks, yang diketikkan SandFly di posisi kursor lalu diucapkan.
 - "Baris baru", "paragraf baru", atau "tekan enter", yang menjalankan **Baris baru**.
 - Frasa untuk teks di kolom teks, seperti "hapus lima kata berikutnya", "akhir baris", atau "pilih buaya". Di sini, "pilih" diikuti teks selalu berlaku pada teks di kolom. Lihat [](#voice-commands-text).

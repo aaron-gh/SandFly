@@ -11,11 +11,27 @@ Perintah ini ada di kategori **Membaca** di **Perintah** dan tidak memiliki gera
 1. Pindahkan fokus ke suatu item, atau biarkan SandFly membacakan sesuatu.
 2. Jalankan **Terjemahkan frasa terakhir yang diucapkan**.
 
-SandFly membacakan terjemahannya. Jika teks sudah berada dalam bahasa target, SandFly mengucapkan "Sudah dalam bahasa" diikuti nama bahasanya. Jika tidak ada yang bisa diterjemahkan, SandFly mengucapkan "Tidak ada yang perlu diterjemahkan".
+SandFly membacakan terjemahannya. Jika teks sudah berada dalam bahasa target, SandFly mengucapkan "Sudah dalam bahasa" diikuti nama bahasanya. Jika tidak ada yang bisa diterjemahkan, SandFly mengucapkan "Tidak ada yang perlu diterjemahkan". Dengan **Di perangkat** dan **Deteksi bahasa**, teks yang hurufnya berasal dari dua aksara, seperti teks bahasa Inggris dengan perannya diucapkan dalam bahasa Arab, diterjemahkan dari bahasa aksara yang memiliki sebagian besar hurufnya.
 
 Jika Anda menjalankan perintah ini lagi tepat setelahnya, SandFly menerjemahkan kembali teks asli yang sama, bukan hasil terjemahannya, sehingga perubahan bahasa yang Anda lakukan di antaranya langsung berlaku. Suatu terjemahan disimpan hingga teks atau setelan berubah, sehingga menjalankan perintah lagi tidak mengirim teks ulang ke layanan.
 
 Hasil terjemahan ditambahkan ke riwayat ucapan, sehingga perintah untuk mengulang, mengeja, dan menyalin frasa terakhir yang diucapkan dapat bekerja padanya. Teks yang lebih dari 5.000 karakter akan dipotong.
+
+### Menerjemahkan teks yang Anda tulis {#translation-text-field}
+
+**Terjemahkan kolom teks** mengganti teks di kolom teks yang difokuskan dengan terjemahannya, yang dibuat oleh layanan terjemahan. Jika ada teks yang dipilih, hanya pilihan itu yang diterjemahkan. Perintah ini tidak tersedia di kolom sandi.
+
+Perintah ini ada di kategori **Pengeditan teks** di **Perintah** dan tidak memiliki gerakan secara default.
+
+1. Tulis teks di kolom teks. Untuk menerjemahkan sebagian, pilih bagian itu.
+2. Jalankan **Terjemahkan kolom teks**.
+3. Pilih bahasa dari daftar. Bahasa yang pernah dipilih ditampilkan lebih dulu.
+
+SandFly membacakan terjemahannya. Untuk mengembalikan teks seperti semula, jalankan perintah itu lagi sebelum Anda mengubah teks atau memilih bagian mana pun darinya.
+
+Agar selalu memakai bahasa yang sama, pilih bahasa itu di **Terjemahan** > **Terjemahkan kolom teks ke**. Default-nya adalah **Tanyakan setiap kali**. Bahasa teks dideteksi; **Terjemahkan dari** dan **Terjemahkan ke** tidak berlaku.
+
+Teks yang lebih dari 5.000 karakter tidak diterjemahkan; pilih sebagian saja. Jika teks berubah saat sedang diterjemahkan, teks itu tidak diganti.
 
 ### Memilih layanan terjemahan {#translation-service}
 

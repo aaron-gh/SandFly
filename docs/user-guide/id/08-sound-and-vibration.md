@@ -9,7 +9,7 @@ Untuk mesin ucapan, suara, kecepatan bicara, volume ucapan, dan efek ucapan, lih
 Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 
 - **Respons suara**: memutar suara SandFly. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
-- **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen.
+- **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat.
 - **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
 - **Suara Tindakan tersedia**: kapan suara **Tindakan tersedia** diputar: **Nonaktif**, **Saat item difokuskan** (default), atau **Setelah item diucapkan**. Lihat [](#sound-actions-available).
 
@@ -22,7 +22,7 @@ Untuk menonaktifkan satu suara saja dan membiarkan sisanya aktif, lihat [](#soun
 Grup **Getaran** di **Suara dan getaran** memiliki setelan berikut. Pada perangkat tanpa motor getar, grup ini tidak ditampilkan.
 
 - **Respons getar**: memutar getaran SandFly. Aktif secara default. Jika nonaktif, suara tetap diputar.
-- **Kekuatan getaran**: seberapa kuat getarannya, dari 5 hingga 200 persen. Defaultnya adalah 100 persen. Setelan ini hanya ditampilkan pada perangkat yang motor getarnya dapat mengatur kekuatan.
+- **Kekuatan getaran**: seberapa kuat getarannya, dari 1 hingga 200 persen. Defaultnya adalah 100 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat. Setelan ini hanya ditampilkan pada perangkat yang motor getarnya dapat mengatur kekuatan.
 - **Jenis getaran**: cara getaran diputar. Daftar hanya menampilkan jenis yang didukung motor getar perangkat, dan setelan disembunyikan jika hanya ada satu jenis yang tersedia. Hingga Anda memilih jenisnya, SandFly menggunakan jenis pertama dalam daftar.
   - **Efek haptik**: efek terkomposisi seperti klik dan ketukan halus, pada Android 11 dan lebih baru dengan motor getar yang mendukungnya.
   - **Denyut**: getaran dengan kekuatan bervariasi, pada motor getar yang dapat mengatur kekuatan.

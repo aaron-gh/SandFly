@@ -48,7 +48,7 @@ Jika kode tidak dapat diaktifkan, SandFly menjelaskan alasannya, misalnya:
 - **Hapus perangkat ini**: menonaktifkan SandFly Pro di perangkat ini, sehingga kode dapat diaktifkan di perangkat lain. Ditampilkan saat ada kode di perangkat.
 - **Beli**: membuka halaman pembelian. Saat ada kode di perangkat, item ini berubah menjadi **Perpanjang**, yang menambah waktu ke kode tersebut. Saat kode diperpanjang otomatis, item ini menjadi **Kelola langganan**.
 - **Aktifkan perpanjangan otomatis**: ditampilkan untuk kode yang tidak diperpanjang secara otomatis. Lihat [](#pro-auto-renewal).
-- **Pengenalan layar otomatis** dan **Lupakan layar yang dikenali**: lihat [](#pro-screen-recognition).
+- **Pengenalan layar otomatis**, **Item yang dikenali menggantikan item aplikasi**, dan **Lupakan layar yang dikenali**: lihat [](#pro-screen-recognition).
 - **Ketentuan penjualan** dan **Kebijakan privasi**.
 
 ### Perpanjangan otomatis {#pro-auto-renewal}
@@ -185,9 +185,18 @@ Agar setiap layar dalam suatu aplikasi selalu dikenali:
 - Di dalam aplikasi, pilih **Aktifkan pengenalan layar di** diikuti nama aplikasi di Menu SandFly, atau jalankan **Aktifkan atau nonaktifkan pengenalan layar di aplikasi saat ini**. Item yang sama dapat digunakan untuk menonaktifkannya kembali.
 - Atau buka **SandFly Pro** > **Pengenalan layar otomatis** lalu pilih aplikasi yang diinginkan. Tidak ada aplikasi yang dipilih secara default.
 
+Secara default, item yang dikenali ditambahkan ke item milik aplikasi, dan label milik aplikasi tetap ada. Jika label milik aplikasi salah, seperti nama yang berasal dari kode aplikasi, item yang dikenali dapat menggantikan item aplikasi:
+
+- Di aplikasi itu, selama pengenalan layar aktif di sana, pilih **Ganti item aplikasi dengan item yang dikenali di** dan nama aplikasinya di Menu SandFly, atau jalankan **Ganti item aplikasi saat ini dengan item yang dikenali, atau tambahkan ke dalamnya**. SandFly mengucapkan "Item yang dikenali menggantikan item aplikasi di" dan nama aplikasinya, lalu mengenali layar lagi. Item menu itu lalu menjadi **Tambahkan item yang dikenali ke item aplikasi di** dan nama aplikasinya, yang kembali menambahkan item.
+- Atau buka **SandFly Pro** > **Item yang dikenali menggantikan item aplikasi** lalu pilih aplikasinya. Tidak ada aplikasi yang dipilih secara default.
+
+Jika item yang dikenali menggantikan item aplikasi, pengenalan layar dikirimi tangkapan layar tanpa item milik aplikasi, dan memberikan semua isi jendela aplikasi. Geseran, sentuhan, **Judul**, **Kontrol**, dan **Tautan** di kontrol pembacaan, item pertama dan terakhir di layar, navigasi jendela, serta membaca dari atas lalu hanya menuju item yang dikenali. Ketuk dua kali tetap mengetuk layar di posisi item. Saat item layar baru ditampilkan, fokus berpindah ke item pertama yang dikenali, kecuali jika fokus sudah berada di item yang dikenali atau di jendela lain, seperti keyboard. Item jendela lain, seperti bilah status, bilah navigasi, dan keyboard, tetap ada. Jika tidak ada yang dikenali, item milik aplikasi tetap ada.
+
+Geseran melewati item terakhir atau sebelum item pertama yang dikenali mengikuti **Navigasi** > **Pindah dari bilah status dan bilah navigasi ke jendela lain**. Jika setelan itu aktif, geseran berlanjut ke jendela aplikasi berikutnya, seperti geseran melewati akhir aplikasi, dan tidak masuk ke keyboard. Geseran yang keluar dari bilah status atau bilah navigasi berlanjut ke item yang dikenali. Jika nonaktif, yang merupakan default, geseran berhenti di item terakhir atau kembali ke item pertama, sesuai **Kembali ke awal** dan **Berhenti di item terakhir sebelum kembali ke awal**.
+
 SandFly menyimpan layar yang sudah dikenali dan menampilkan kembali itemnya tanpa permintaan baru. **Lupakan layar yang dikenali**, di **SandFly Pro**, menghapus data tersebut sehingga setiap layar akan dikenali ulang.
 
-Kedua item Menu SandFly tersebut aktif secara default dan dapat dinonaktifkan di **Menu SandFly**. Lihat [](#commands).
+Ketiga item Menu SandFly tersebut aktif secara default dan dapat dinonaktifkan di **Menu SandFly**. Lihat [](#commands).
 
 Pengenalan layar memerlukan Android 11 atau versi lebih baru. Sebelum Android 14, SandFly tidak dapat mengambil screenshot saat layar disembunyikan. Kolom teks yang ditemukan pengenalan layar dapat diketuk untuk memfokuskannya, tetapi pengeditan teks SandFly tidak bekerja di dalamnya.
 
