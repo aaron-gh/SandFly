@@ -163,10 +163,17 @@ object SoundThemes {
 
   private val VOLUME_CHANGE_SOUND = FeedbackItem(VOLUME_CHANGE, R.string.theme_sound_volume_change)
 
-  /** Every sound a theme can replace, in the order the settings show them. */
+  /**
+   * Every sound a theme can replace or give, in the order the settings show them. The
+   * [EventSounds] have no sound of SandFly's own and play only one a theme gives them.
+   */
   @JvmStatic
   val SOUNDS: List<FeedbackItem>
-    get() = IndividualFeedbackSettings.SOUNDS + VOLUME_CHANGE_SOUND + BRAILLE_TYPING_SOUNDS
+    get() =
+      IndividualFeedbackSettings.SOUNDS +
+        VOLUME_CHANGE_SOUND +
+        BRAILLE_TYPING_SOUNDS +
+        EventSounds.ITEMS
 
   val SOUND_KEYS: Set<String>
     get() = SOUNDS.map { it.key }.toSet()

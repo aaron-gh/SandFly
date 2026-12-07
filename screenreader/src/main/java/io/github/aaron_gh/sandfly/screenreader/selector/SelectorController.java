@@ -79,6 +79,7 @@ import androidx.annotation.StringRes;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Speech;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.SpeechRate.Action;
@@ -4116,6 +4117,7 @@ public class SelectorController implements UserInputEventListener {
   public void switchOnOrOffAutoTranslation(EventId eventId, @Nullable String hint) {
     boolean on = !TranslationSettings.INSTANCE.auto(prefs);
     TranslationSettings.INSTANCE.setAuto(prefs, on);
+    EventSounds.play(on ? R.id.translation_on : R.id.translation_off);
     String state = context.getString(on ? R.string.value_on : R.string.value_off);
     announceSetting(
         eventId,

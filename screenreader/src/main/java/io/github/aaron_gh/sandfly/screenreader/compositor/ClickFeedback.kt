@@ -21,6 +21,7 @@ import android.os.SystemClock
 import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import com.google.common.collect.ImmutableList
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeViewClickedFeedbackRule
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
@@ -100,7 +101,7 @@ class ClickFeedback(
     }
     val builder = feedback.toBuilder()
     if (cuesGiven) {
-      builder.setEarcon(-1).setSecondEarcon(-1).setHaptic(-1)
+      builder.setEarcon(-1).setSecondEarcon(-1).setExtraEarcons(ImmutableList.of()).setHaptic(-1)
     }
     if (said) {
       builder.setTtsOutput(java.util.Optional.of(""))

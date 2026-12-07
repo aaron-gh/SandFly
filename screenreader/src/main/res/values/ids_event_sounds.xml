@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Event sounds that have no sound of SandFly's own and play only a sound that a sound theme gives
+  them. Each ID's name is the name of the sound in themes; FeedbackController plays the theme's file
+  for it, and nothing without one. See EventSounds.
+-->
+<resources>
+    <item type="id" name="typed_character" />
+    <item type="id" name="typed_capital" />
+    <item type="id" name="typed_space" />
+    <item type="id" name="typed_new_line" />
+    <item type="id" name="typed_password" />
+    <item type="id" name="typed_delete" />
+    <item type="id" name="text_deleted" />
+    <item type="id" name="text_cut" />
+    <item type="id" name="text_copied" />
+    <item type="id" name="text_pasted" />
+    <item type="id" name="move_character" />
+    <item type="id" name="move_word" />
+    <item type="id" name="move_line" />
+    <item type="id" name="move_paragraph" />
+    <item type="id" name="focus_heading" />
+    <item type="id" name="focus_bold" />
+    <item type="id" name="focus_italic" />
+    <item type="id" name="focus_disabled" />
+    <item type="id" name="focus_checked" />
+    <item type="id" name="focus_not_checked" />
+    <item type="id" name="focus_switch_on" />
+    <item type="id" name="focus_switch_off" />
+    <item type="id" name="list_first_item" />
+    <item type="id" name="list_last_item" />
+    <item type="id" name="dialog_opened" />
+    <item type="id" name="popup_opened" />
+    <item type="id" name="popup_closed" />
+    <item type="id" name="item_expanded" />
+    <item type="id" name="item_collapsed" />
+    <item type="id" name="progress_complete" />
+    <item type="id" name="sandfly_on" />
+    <item type="id" name="sandfly_off" />
+    <item type="id" name="speech_on" />
+    <item type="id" name="speech_off" />
+    <item type="id" name="direct_touch_on" />
+    <item type="id" name="direct_touch_off" />
+    <item type="id" name="translation_on" />
+    <item type="id" name="translation_off" />
+    <item type="id" name="speech_translated" />
+</resources>

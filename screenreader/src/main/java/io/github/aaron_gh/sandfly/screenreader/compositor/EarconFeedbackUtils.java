@@ -25,6 +25,7 @@ import androidx.annotation.RawRes;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.RangeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
@@ -60,11 +61,28 @@ public final class EarconFeedbackUtils {
         || srcNode.isFocused()
         || srcNode.isAccessibilityFocused()
         || srcNode.getLiveRegion() != ACCESSIBILITY_LIVE_REGION_NONE)) {
-      return (!event.getText().isEmpty() && !srcNode.getText().equals(eventDescription))
-          ? -1
-          : R.raw.scroll_tone;
+      if (!event.getText().isEmpty() && !srcNode.getText().equals(eventDescription)) {
+        return -1;
+      }
+      // A theme's sound for reaching 100% plays as well, at its own rate.
+      if (EventSounds.isSet(R.id.progress_complete)) {
+        EventSounds.progressChanged(srcNode.hashCode(), progressPercent(event, srcNode));
+      }
+      return R.raw.scroll_tone;
     }
     return -1;
+  }
+
+  /** How far the progress bar {@code srcNode} has got, in percent, or NaN if it can't be told. */
+  private static double progressPercent(
+      AccessibilityEvent event, AccessibilityNodeInfoCompat srcNode) {
+    @Nullable RangeInfoCompat rangeInfo = srcNode.getRangeInfo();
+    if (rangeInfo == null) {
+      return AccessibilityEventUtils.getProgressPercent(event);
+    }
+    return (rangeInfo.getType() == RangeInfoCompat.RANGE_TYPE_PERCENT)
+        ? rangeInfo.getCurrent()
+        : AccessibilityNodeInfoUtils.getProgressPercent(srcNode);
   }
 
   /**
@@ -83,17 +101,7 @@ public final class EarconFeedbackUtils {
       return 1;
     }
 
-    double value;
-    @Nullable RangeInfoCompat rangeInfo = srcNode.getRangeInfo();
-    if (rangeInfo == null) {
-      value = AccessibilityEventUtils.getProgressPercent(event);
-    } else {
-      int type = rangeInfo.getType();
-      value =
-          (type == RangeInfoCompat.RANGE_TYPE_PERCENT)
-              ? rangeInfo.getCurrent()
-              : AccessibilityNodeInfoUtils.getProgressPercent(srcNode);
-    }
+    double value = progressPercent(event, srcNode);
     if (!Double.isFinite(value)) {
       return 1;
     }

@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.input.TextEventInterpretation;
@@ -51,6 +52,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.UtteranceCompleteRunnable;
 import io.github.aaron_gh.sandfly.utils.output.Utterance;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -502,10 +504,14 @@ public class Compositor {
   void sayClickState(
       AccessibilityNodeInfoCompat node, CharSequence state, @Nullable EventId eventId) {
     HandleEventOptions options = new HandleEventOptions().source(node);
+    // The sound of the new state, such as Switch on or Expanded, if the theme gives it one.
+    int stateSound = EventSounds.clickStateSound(node, node);
     options.preparedFeedback =
         EventTypeViewClickedFeedbackRule.clickFeedback()
             .setTtsOutput(Optional.of(state))
             .setQueueMode(QUEUE_MODE_INTERRUPT)
+            .setExtraEarcons(
+                stateSound == -1 ? ImmutableList.of() : ImmutableList.of(stateSound))
             .build();
     handleEvent(EVENT_TYPE_VIEW_CLICKED, eventId, options);
   }
@@ -578,16 +584,19 @@ public class Compositor {
     boolean actionsAfterSpeech =
         playsActionsEarconAfterSpeech(
             actionsEarcon, eventFeedback.actionsEarconAfterSpeech(), isSpeechMuted());
-    if (earcon != -1) {
+    if (earcon != -1 || !eventFeedback.extraEarcons().isEmpty()) {
       if (speakOptions == null) {
         speakOptions = SpeakOptions.create();
       }
       // In order: the vibration of the last earcon that has one is the one felt.
       Set<Integer> earcons = new LinkedHashSet<>();
-      earcons.add(earcon);
+      if (earcon != -1) {
+        earcons.add(earcon);
+      }
       if (eventFeedback.secondEarcon() != -1) {
         earcons.add(eventFeedback.secondEarcon());
       }
+      earcons.addAll(eventFeedback.extraEarcons());
       if (actionsEarcon != -1 && !actionsAfterSpeech) {
         earcons.add(actionsEarcon);
       }

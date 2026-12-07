@@ -20,6 +20,7 @@ import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import com.google.auto.value.AutoValue;
+import com.google.common.collect.ImmutableList;
 import java.util.Optional;
 
 /**
@@ -100,6 +101,12 @@ public abstract class EventFeedback {
    * after the other earcons, and its vibration, if any, is the one felt.
    */
   public abstract int actionsEarcon();
+
+  /**
+   * Sounds of {@link io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds} that play with
+   * the other earcons, after the second, such as the sound of a heading. They have no vibration.
+   */
+  public abstract ImmutableList<Integer> extraEarcons();
 
   /**
    * Whether {@link #actionsEarcon} plays once the speech has been spoken to the end, rather than
@@ -207,6 +214,7 @@ public abstract class EventFeedback {
         StringBuilderUtils.optionalDouble("earconVolume", earconVolume(), 1.0d),
         StringBuilderUtils.optionalInt("secondEarcon", secondEarcon(), -1),
         StringBuilderUtils.optionalInt("actionsEarcon", actionsEarcon(), -1),
+        StringBuilderUtils.optionalTag("extraEarcons=" + extraEarcons(), !extraEarcons().isEmpty()),
         StringBuilderUtils.optionalTag("actionsEarconAfterSpeech", actionsEarconAfterSpeech()),
         StringBuilderUtils.optionalDouble("earconX", earconX(), -1.0d),
         StringBuilderUtils.optionalDouble("earconY", earconY(), -1.0d),
@@ -241,6 +249,7 @@ public abstract class EventFeedback {
         .setEarconVolume(1.0d)
         .setSecondEarcon(-1)
         .setActionsEarcon(-1)
+        .setExtraEarcons(ImmutableList.of())
         .setActionsEarconAfterSpeech(false)
         .setEarconX(-1.0d)
         .setEarconY(-1.0d)
@@ -303,6 +312,8 @@ public abstract class EventFeedback {
     public abstract Builder setSecondEarcon(int value);
 
     public abstract Builder setActionsEarcon(int value);
+
+    public abstract Builder setExtraEarcons(ImmutableList<Integer> value);
 
     public abstract Builder setActionsEarconAfterSpeech(boolean value);
 

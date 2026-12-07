@@ -43,6 +43,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.DIRECT_TOUCH_REGION
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.KEYBOARD_REGION
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
@@ -922,6 +923,7 @@ constructor(
     Rect(service.getSystemService(WindowManager::class.java).currentWindowMetrics.bounds)
 
   private fun announce(on: Boolean) {
+    EventSounds.play(if (on) R.id.direct_touch_on else R.id.direct_touch_off)
     if (speakChanges && DirectTouchSettings.isSpeechEnabled(prefs)) {
       val text = service.getString(if (on) R.string.direct_touch_on else R.string.direct_touch_off)
       // A game is always playing audio, and speech is dropped while audio plays unless it is forced.

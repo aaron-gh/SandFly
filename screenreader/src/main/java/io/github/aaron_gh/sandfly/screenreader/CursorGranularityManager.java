@@ -30,6 +30,7 @@ import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
@@ -569,11 +570,14 @@ public class CursorGranularityManager {
             && (lockedNode.isEditable() || (Role.getRole(lockedNode) == Role.ROLE_EDIT_TEXT))
             && lockedNode.isFocused();
     int result = navigateInternal(action, eventId, isEditing, focus);
-    if (result == SUCCESS
-        && isEditing
-        && currentGranularity != null
-        && !currentGranularity.supportsWebGranularity()) {
-      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.insertion_point_moved));
+    if (result == SUCCESS && currentGranularity != null) {
+      // A sound the theme gives to moving by the unit plays in place of the insertion point sound.
+      int moveSound = EventSounds.moveSound(currentGranularity);
+      if (moveSound != 0) {
+        pipeline.returnFeedback(eventId, Feedback.sound(moveSound));
+      } else if (isEditing && !currentGranularity.supportsWebGranularity()) {
+        pipeline.returnFeedback(eventId, Feedback.sound(R.raw.insertion_point_moved));
+      }
     }
     return result;
   }

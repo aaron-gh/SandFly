@@ -176,6 +176,17 @@ The summary of each sound shows **SandFly's sound**, **Theme sound** or **No sou
 
 The sound list also has sounds that **Individual sounds and vibrations** doesn't: **Volume change**, which plays for each volume step when **Volume change feedback** is set to a tone (see [](#buttons)), and the braille keyboard typing sounds, which play with **Typing sounds** on in the braille keyboard settings (see [](#braille)).
 
+#### Sounds for more events {#sound-themes-event-sounds}
+
+Below the built-in sounds, **Sounds** lists events that have no built-in sound. They play only a sound that you choose or that a theme gives them, so nothing changes until you choose one. Their summary shows **No sound** or **Theme sound**. **No sound** removes the sound. They have no vibration and no switch in **Individual sounds and vibrations**.
+
+- **Typing**: **Character typed**, **Capital letter typed**, **Space typed**, **New line typed**, **Character typed in a password field** and **Character deleted**. They play for every keyboard, on-screen or physical, except the braille keyboard, which has its own typing sounds. A word that a keyboard replaces, such as a correction or a suggestion, plays no typing sound.
+- **Text editing**: **Text deleted**, for more than one character deleted at once; **Text cut**, **Text copied** and **Text pasted**, for the **Cut**, **Copy** and **Paste** commands of SandFly.
+- **Moving through text**: **Move by character**, **Move by word**, **Move by line** and **Move by paragraph**. In a text field being edited, the sound plays in place of **Insertion point moved**.
+- **Focused item**: **Heading**, **Bold text** and **Italic text** (text with a bold or italic part), **Disabled item**, **Checked** and **Not checked** (checkboxes and radio buttons), **Switch on** and **Switch off** (switches and toggle buttons), and **First item in a list** and **Last item in a list**. They play with the focus sound. **Checked**, **Not checked**, **Switch on** and **Switch off** also play when a click changes the state. The last item of a list counts only when the app gives the number of items.
+- **Screen changes**: **Dialog opened**; **Pop-up opened** and **Pop-up closed**, for pop-up menus, drop-down lists and the options of an app on the home screen; **Expanded** and **Collapsed**, when a click expands or collapses an item; **Progress complete**, when a progress bar that SandFly follows reaches 100%. **Pop-up closed** plays only for a pop-up in a window of its own.
+- **SandFly**: **SandFly on** and **SandFly off**, **Speech on** and **Speech off** (the **Turn speech on or off** command), **Direct touch on** and **Direct touch off**, **Automatic translation on** and **Automatic translation off** (the **Automatic translation** reading control), and **Speech translated**, when automatic translation translates speech or a notification.
+
 #### Choose sounds from a folder {#sound-themes-folder}
 
 **Choose from folder** lists one folder on the phone. Choose a sound, then **Choose from folder**. The first time, choose the folder in the folder picker.

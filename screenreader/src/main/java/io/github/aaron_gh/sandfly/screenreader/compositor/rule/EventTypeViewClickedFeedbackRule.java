@@ -28,10 +28,12 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEvent
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import com.google.common.collect.ImmutableList;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -65,9 +67,13 @@ public final class EventTypeViewClickedFeedbackRule {
           boolean tappedKey =
               AccessibilityNodeInfoUtils.isKeyboard(eventOptions.sourceNode)
                   && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
+          int stateSound =
+              tappedKey ? -1 : stateSound(eventOptions.sourceNode, context, globalVariables);
           return clickFeedback()
               .setTtsOutput(computeTtsOutput(eventOptions.sourceNode, context, globalVariables))
               .setEarcon(tappedKey ? -1 : CLICK_EARCON)
+              .setExtraEarcons(
+                  stateSound == -1 ? ImmutableList.of() : ImmutableList.of(stateSound))
               .setHaptic(tappedKey ? -1 : CLICK_HAPTIC)
               .build();
         });
@@ -122,6 +128,44 @@ public final class EventTypeViewClickedFeedbackRule {
         }
       }
     }
+  }
+
+  /**
+   * The event sound of the state that the click says, as {@link #computeTtsOutput} picks it: the
+   * checked state of the node or a child, or else expanded or collapsed, or -1 when it has none or
+   * the theme gives it no sound.
+   */
+  private static int stateSound(
+      AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalVariables) {
+    if (node == null
+        || !EventSounds.anySet(
+            R.id.focus_checked,
+            R.id.focus_not_checked,
+            R.id.focus_switch_on,
+            R.id.focus_switch_off,
+            R.id.item_expanded,
+            R.id.item_collapsed)) {
+      return -1;
+    }
+    if (!TextUtils.isEmpty(getNodeCheckedStateText(node, context, globalVariables))) {
+      return EventSounds.clickStateSound(node, node);
+    }
+    int childCount = node.getChildCount();
+    for (int i = 0; i < childCount; i++) {
+      AccessibilityNodeInfoCompat child = node.getChild(i);
+      if (child != null
+          && !TextUtils.isEmpty(getNodeCheckedStateText(child, context, globalVariables))) {
+        return EventSounds.clickStateSound(node, child);
+      }
+    }
+    if (!TextUtils.isEmpty(
+        AccessibilityNodeFeedbackUtils.getSelectedStateText(node, context, globalVariables))) {
+      return -1;
+    }
+    return TextUtils.isEmpty(
+            AccessibilityNodeFeedbackUtils.getCollapsedOrExpandedStateText(node, context))
+        ? -1
+        : EventSounds.clickStateSound(node, /* checkable= */ null);
   }
 
   /**
