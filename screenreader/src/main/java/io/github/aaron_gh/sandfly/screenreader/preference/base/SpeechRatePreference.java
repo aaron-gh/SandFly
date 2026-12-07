@@ -102,8 +102,8 @@ public class SpeechRatePreference extends AccessibilitySeekBarPreference {
     // boolean fromUser, boolean animate). SeekBarPreference only calls OnPreferenceChangeListener
     // when fromUser is true.
     Bundle arg = new Bundle();
-    arg.putFloat(
-        AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE, newValue - getMin());
+    // A value of the preference: AccessibilitySeekBarPreference takes off the minimum.
+    arg.putFloat(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE, newValue);
     seekBar.performAccessibilityAction(android.R.id.accessibilityActionSetProgress, arg);
   }
 }

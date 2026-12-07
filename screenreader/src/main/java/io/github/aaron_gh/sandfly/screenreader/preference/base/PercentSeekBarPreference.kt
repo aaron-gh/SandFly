@@ -139,10 +139,11 @@ constructor(context: Context, attrs: AttributeSet? = null) :
 
   private fun moveTo(seekBar: SeekBar, newValue: Int): Boolean {
     // Set as the user's own change, so that the preference saves it and calls its listener.
+    // A value of the preference: AccessibilitySeekBarPreference takes off the minimum.
     val arguments = Bundle()
     arguments.putFloat(
       AccessibilityNodeInfoCompat.ACTION_ARGUMENT_PROGRESS_VALUE,
-      (newValue.coerceIn(min, max) - min).toFloat(),
+      newValue.coerceIn(min, max).toFloat(),
     )
     val moved =
       seekBar.performAccessibilityAction(android.R.id.accessibilityActionSetProgress, arguments)

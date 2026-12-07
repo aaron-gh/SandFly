@@ -13,6 +13,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
@@ -368,6 +369,10 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     }
     seekBar.setMin(min);
     seekBar.setMax(max);
+    // Volume, rate and pitch are percentages.
+    if (seekBar instanceof AccessibilitySeekBarPreference percentSlider) {
+      percentSlider.setValueIsPercent(true);
+    }
     seekBar.setOnPreferenceChangeListener(
         (preference, newValue) -> {
           prefs

@@ -173,24 +173,80 @@ class SliderStepsTest {
   @Test
   fun fractionSpokenAsPercentageIsTypedAsPercentage() {
     // Jetpack Compose's state description of a slider from 0 to 1.
-    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "30 percent."))
-    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.125f, "13%"))
-    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 1f, "100 percent."))
-    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0 percent."))
-    // Arabic-Indic digits.
-    assertTrue(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "\u0663\u0660\u066a"))
+    assertEquals(30L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "30 percent."))
+    assertEquals(13L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.125f, "13%"))
+    assertEquals(100L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 1f, "100 percent."))
+    assertEquals(0L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0 percent."))
+    // The number alone, on a fraction.
+    assertEquals(30L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "30"))
+    // Arabic-Indic digits and the Arabic percent sign.
+    assertEquals(30L, percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "\u0663\u0660\u066a"))
+    // The percent word of the language.
+    assertEquals(30L, SliderSteps.spokenPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "30 Prozent", "Prozent"))
+  }
+
+  @Test
+  fun anyRangeSpokenAsPositionIsTypedAsPercentage() {
+    // Android's SeekBar says its position: SandFly's Speech volume slider ran from 0 to 75.
+    assertEquals(100L, percent(RANGE_TYPE_INT, 0f, 75f, 75f, "100%"))
+    assertEquals(0L, percent(RANGE_TYPE_INT, 0f, 75f, 0f, "0%"))
+    // A volume slider from 0 to 15 at 5 says 33%.
+    assertEquals(33L, percent(RANGE_TYPE_INT, 0f, 15f, 5f, "33%"))
+    // Compose rounds up to 1 and down to 99 near the ends.
+    assertEquals(1L, percent(RANGE_TYPE_INT, 0f, 1000f, 2f, "1 percent."))
+    assertEquals(99L, percent(RANGE_TYPE_INT, 0f, 1000f, 998f, "99 percent."))
+    // Other numbers in the text.
+    assertEquals(33L, percent(RANGE_TYPE_INT, 0f, 15f, 5f, "5 of 15, 33%"))
+    assertEquals(50L, percent(RANGE_TYPE_INT, -10f, 10f, 0f, "50%"))
   }
 
   @Test
   fun otherSlidersAreTypedAsTheirValue() {
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "0.3"))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0"))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, null))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 100f, 30f, "30 percent."))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_INT, 0f, 1f, 0f, "0 percent."))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_PERCENT, 0f, 100f, 30f, "30 percent."))
-    assertFalse(SliderSteps.isFractionPercent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "Medium"))
+    assertNull(percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "0.3"))
+    assertNull(percent(RANGE_TYPE_FLOAT, 0f, 1f, 0f, "0"))
+    assertNull(percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, null))
+    assertNull(percent(RANGE_TYPE_FLOAT, 0f, 100f, 30f, "30 percent."))
+    assertNull(percent(RANGE_TYPE_PERCENT, 0f, 100f, 30f, "30 percent."))
+    assertNull(percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "Medium"))
+    // A number without a percent sign on a range other than a fraction.
+    assertNull(percent(RANGE_TYPE_INT, 0f, 10f, 3f, "30 minutes"))
+    // A percentage that is the value: Speech volume from 25 to 100, Vibration strength from 1.
+    assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 100f, "100%"))
+    assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 50f, "50%"))
+    assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 25f, "25%"))
+    assertNull(percent(RANGE_TYPE_INT, 1f, 100f, 50f, "50 percent"))
+    // A zoom from 0 to 200 percent at 1 percent.
+    assertNull(percent(RANGE_TYPE_INT, 0f, 200f, 1f, "1%"))
+    // A number far from the position.
+    assertNull(percent(RANGE_TYPE_INT, 0f, 15f, 5f, "50%"))
   }
+
+  @Test
+  fun typedPercentageIsTheValueAtThatPositionInTheRange() {
+    assertEquals(0.3f, SliderSteps.parseTypedPercent("30", RANGE_TYPE_FLOAT, 0f, 1f))
+    assertEquals(0.125f, SliderSteps.parseTypedPercent("12.5", RANGE_TYPE_FLOAT, 0f, 1f))
+    assertEquals(75f, SliderSteps.parseTypedPercent("100", RANGE_TYPE_INT, 0f, 75f))
+    // 37.5 rounds to 38 on a range of whole numbers.
+    assertEquals(38f, SliderSteps.parseTypedPercent("50", RANGE_TYPE_INT, 0f, 75f))
+    assertEquals(5f, SliderSteps.parseTypedPercent("33", RANGE_TYPE_INT, 0f, 15f))
+    assertEquals(0f, SliderSteps.parseTypedPercent("50", RANGE_TYPE_INT, -10f, 10f))
+    assertEquals(-10f, SliderSteps.parseTypedPercent("0", RANGE_TYPE_INT, -10f, 10f))
+    assertNull(SliderSteps.parseTypedPercent("101", RANGE_TYPE_INT, 0f, 75f))
+    assertNull(SliderSteps.parseTypedPercent("-1", RANGE_TYPE_INT, 0f, 75f))
+    assertNull(SliderSteps.parseTypedPercent("abc", RANGE_TYPE_INT, 0f, 75f))
+  }
+
+  @Test
+  fun shownPercentageTypesBackToTheSameValue() {
+    for (current in 0..15) {
+      val spoken = "${Math.round(current / 15.0 * 100)}%"
+      val shown = percent(RANGE_TYPE_INT, 0f, 15f, current.toFloat(), spoken)
+      assertEquals(current.toFloat(), SliderSteps.parseTypedPercent(shown.toString(), RANGE_TYPE_INT, 0f, 15f))
+    }
+  }
+
+  private fun percent(type: Int, min: Float, max: Float, current: Float, spoken: String?): Long? =
+    SliderSteps.spokenPercent(type, min, max, current, spoken, "percent")
 
   @Test
   fun typedPercentageOfAFractionCanHaveDecimals() {
