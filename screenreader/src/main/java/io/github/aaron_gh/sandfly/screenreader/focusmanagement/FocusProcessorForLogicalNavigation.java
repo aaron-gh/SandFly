@@ -8022,18 +8022,7 @@ public class FocusProcessorForLogicalNavigation {
    */
   private boolean searchIfScrolledSilently(
       AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
-    // A list known to send one scroll event for a page sends it when the page has moved.
-    if (scrollOfOneEventList
-        || !pivotShownAtScrollStart
-        || AccessibilityNodeInfoUtils.isVisible(pivot)
-        || !AccessibilityNodeInfoUtils.isVisible(list)) {
-      return false;
-    }
-    Rect now = new Rect();
-    pivot.getBoundsInScreen(now);
-    // A pivot hidden where it was, such as an item the app collapsed, doesn't show a scroll.
-    if (now.equals(pivotBoundsAtScrollStart)
-        || !AccessibilityNodeInfoUtils.hasAncestor(pivot, list)) {
+    if (!scrolledSilently(list, pivot, pivotShownAtScrollStart, scrollOfOneEventList)) {
       return false;
     }
     LogUtils.d(
@@ -8042,8 +8031,43 @@ public class FocusProcessorForLogicalNavigation {
         SystemClock.uptimeMillis() - lastAutoScrollUptime);
     trackedCallback = null;
     readListAgain(list);
+    // The 1 only says that the list scrolled, by an amount not known, as in assumeScrollSuccess.
     onAutoScrolled(list, EVENT_ID_UNTRACKED, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
     return true;
+  }
+
+  /**
+   * Whether a scroll moved {@code pivot} off the screen without any scroll event: the pivot, shown
+   * when the scroll started ({@code shownAtStart}), is now hidden wholly past an edge of {@code
+   * list}, which is shown and still holds it. {@code oneEventList} is whether the list is known to
+   * send one scroll event for a page.
+   */
+  @VisibleForTesting
+  static boolean scrolledSilently(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      boolean shownAtStart,
+      boolean oneEventList) {
+    // A list known to send one scroll event for a page sends it when the page has moved.
+    if (oneEventList
+        || !shownAtStart
+        || AccessibilityNodeInfoUtils.isVisible(pivot)
+        || !AccessibilityNodeInfoUtils.isVisible(list)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    Rect listBounds = new Rect();
+    list.getBoundsInScreen(listBounds);
+    // A pivot hidden within the list or at its edge, such as an item the app collapsed or covered,
+    // doesn't show a scroll. The OnePlus launcher gives an icon moved off the screen bounds that
+    // end past the screen's edge, such as 0, 1530, -49, 1800, clipped on one side only.
+    boolean pastEdge =
+        now.right < listBounds.left
+            || now.left > listBounds.right
+            || now.bottom < listBounds.top
+            || now.top > listBounds.bottom;
+    return pastEdge && AccessibilityNodeInfoUtils.hasAncestor(pivot, list);
   }
 
   /** How long after a scroll a list without row numbers counts as not scrolled by it. */

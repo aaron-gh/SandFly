@@ -145,6 +145,8 @@ When the next item is off screen, SandFly checks on each frame whether the list 
 
 SandFly also finds the end of a list that is laid out in reverse, such as a chat.
 
+Some lists move without sending a scroll event, such as the home screen pages of the OnePlus launcher. TalkBack waits a second for the event, takes the scroll as failed and moves past the list. SandFly searches the list as soon as the focused item has left the screen. On a OnePlus phone, swiping past the last icon of a page went from a median of 1032 ms, landing past the pages, to 690 ms, on the first icon of the next page.
+
 ### Scroll views that show the next screen immediately
 
 Some screens are one long page instead of a list, and keep all of their content in the accessibility tree. On these screens, when you swipe past the last item on screen, SandFly scrolls straight to the next screen without the animation, so that the next item is at the top, and searches again immediately. An item that was cut off at the edge of the screen is read instead of scrolled past, as the page scroll of TalkBack does.
