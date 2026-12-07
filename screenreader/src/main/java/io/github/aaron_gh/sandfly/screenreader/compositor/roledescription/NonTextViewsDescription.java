@@ -92,7 +92,8 @@ public final class NonTextViewsDescription implements RoleDescription {
     CharSequence nodeTextOrLabelOrId =
         AccessibilityNodeFeedbackUtils.getNodeTextOrLabelOrIdDescription(
             node, context, imageContents, globalVariables);
-    if (TextUtils.isEmpty(nodeTextOrLabelOrId)) {
+    if (TextUtils.isEmpty(nodeTextOrLabelOrId)
+        && !AccessibilityNodeInfoUtils.hasNonActionableSpeakingChildren(node)) {
       return context.getString(R.string.value_unlabelled);
     }
     return "";

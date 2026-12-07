@@ -202,10 +202,14 @@ public class AccessibilityNodeFeedbackUtils {
     if (!TextUtils.isEmpty(nodeTextOrLabel)) {
       return nodeTextOrLabel;
     }
-    // Fallbacks to element IDs.
-    return globalVariables.getSpeakElementIds()
-        ? AccessibilityNodeInfoUtils.getViewIdText(node)
-        : "";
+    // Fallbacks to element IDs, for an item that nothing inside names either. An item named by
+    // texts inside it, like a row of Samsung My Files that the app reports as an image and
+    // describes only once it has focus, is read by those texts instead.
+    if (!globalVariables.getSpeakElementIds()
+        || AccessibilityNodeInfoUtils.hasNonActionableSpeakingChildren(node)) {
+      return "";
+    }
+    return AccessibilityNodeInfoUtils.getViewIdText(node);
   }
 
   /** Returns the node content description. */

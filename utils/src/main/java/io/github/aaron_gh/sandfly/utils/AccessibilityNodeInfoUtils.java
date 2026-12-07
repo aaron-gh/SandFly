@@ -1675,6 +1675,15 @@ public class AccessibilityNodeInfoUtils {
   }
 
   /**
+   * Returns whether {@code node} has text or a state inside it that has no focus of its own, which
+   * is read with {@code node}, like the texts of a list row.
+   */
+  public static boolean hasNonActionableSpeakingChildren(@NonNull AccessibilityNodeInfoCompat node) {
+    return node.getChildCount() > 0
+        && hasNonActionableSpeakingChildren(node, /* speakingNodesCache= */ null, new HashSet<>());
+  }
+
+  /**
    * Returns whether a node has children that are not actionable/focusable but should be spoken.
    *
    * <p>This is done by ignoring any children nodes that are actionable/focusable, and checking the
