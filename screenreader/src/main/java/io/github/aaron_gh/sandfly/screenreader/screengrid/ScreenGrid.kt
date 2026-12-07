@@ -72,8 +72,8 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController
  * cell, so that the screen the app shows next can be explored. "Name this point", a SandFly menu
  * item shown only on a cell (RuleScreenGridPoint), saves the centre of the cell under a name for
  * the screen (activity) of the app the grid was opened over (see [ScreenGridPoints]). The Saved
- * points command taps one of the points of that screen; with the grid open, the window is made untouchable for the tap so that it reaches
- * the app, and the grid stays open.
+ * points command taps one of the points of that screen, after closing the grid when it is open,
+ * and says "Tapped" and the name of the point.
  *
  * The grid closes on Back, when the screen of another app comes in front, when the screen turns
  * off, when a call starts, and when SandFly pauses, suspends or stops. Android 11 and later, as the
@@ -89,10 +89,6 @@ object ScreenGrid {
 
   /** Accessibility focus moves into a new window once it is in the window list. */
   private const val FOCUS_DELAY_MS = 300L
-
-  /** How long the app gets to respond to a tap before the grid takes touches again. */
-  private const val SETTLE_MS = 600L
-  private const val REFOCUS_DELAY_MS = 150L
 
   /** How often, and how many times, a tap waits for another feature's touch to end. */
   private const val LOCK_RETRY_MS = 100L
@@ -388,72 +384,38 @@ object ScreenGrid {
     val service = service ?: return
     val area = cell.screenArea() ?: return
     close()
-    tap(service, area.exactCenterX(), area.exactCenterY(), refocus = null, attempt = 0)
+    tap(service, area.exactCenterX(), area.exactCenterY(), attempt = 0, onTapped = null)
   }
 
-  /** Taps the screen at [point], through the grid when it is open. */
+  /** Closes the grid, when it is open, taps the screen at [point], and says that it did. */
   private fun tapPoint(service: SandFlyService, point: SavedPoint) {
+    close()
     val size = ScreenUtils.getRealScreenSize(service)
-    val x = point.pixelX(size.x)
-    val y = point.pixelY(size.y)
-    tap(service, x, y, cellAt(x, y), attempt = 0)
+    tap(service, point.pixelX(size.x), point.pixelY(size.y), attempt = 0) {
+      speak(service, service.getString(R.string.saved_point_tapped, point.name), uninterruptible = true)
+    }
   }
 
   /**
-   * Taps the screen at [x], [y], with the grid, when it is open, untouchable for the tap, and puts
-   * focus on [refocus] afterwards. A tap waits up to a second for the touch of another feature,
-   * such as a double tap passed to the app, to end.
+   * Taps the screen at [x], [y], with the grid closed, and runs [onTapped] once the tap is made. A
+   * tap waits up to a second for the touch of another feature, such as a double tap passed to the
+   * app, to end.
    */
-  private fun tap(service: SandFlyService, x: Float, y: Float, refocus: CellView?, attempt: Int) {
+  private fun tap(service: SandFlyService, x: Float, y: Float, attempt: Int, onTapped: (() -> Unit)?) {
     if (PassThroughTouch.isLockedElsewhere(service)) {
       if (attempt < LOCK_RETRIES) {
-        HandlerCompat.postDelayed(handler, { tap(service, x, y, refocus, attempt + 1) }, token, LOCK_RETRY_MS)
+        HandlerCompat.postDelayed(handler, { tap(service, x, y, attempt + 1, onTapped) }, token, LOCK_RETRY_MS)
       } else {
         speak(service, service.getString(R.string.screen_grid_tap_failed))
       }
       return
     }
-    val grid = root
-    if (grid != null) setTouchable(service, grid, false)
     val segment = TouchSegment(x, y, x, y, ViewConfiguration.getTapTimeout().toLong(), false)
     val started =
       PassThroughTouch.perform(service, listOf(segment), stopped = { false }) { performed ->
-        if (!performed) speak(service, service.getString(R.string.screen_grid_tap_failed))
-        if (grid != null && root === grid) afterTap(service, grid, refocus)
+        if (performed) onTapped?.invoke() else speak(service, service.getString(R.string.screen_grid_tap_failed))
       }
-    if (!started) {
-      if (grid != null && root === grid) setTouchable(service, grid, true)
-      speak(service, service.getString(R.string.screen_grid_tap_failed))
-    }
-  }
-
-  /** Lets the app respond to the tap, then makes the grid touchable again, focus on [refocus]. */
-  private fun afterTap(service: SandFlyService, grid: GridLayoutView, refocus: CellView?) {
-    HandlerCompat.postDelayed(
-      handler,
-      {
-        if (root === grid) {
-          setTouchable(service, grid, true)
-          if (refocus != null) {
-            HandlerCompat.postDelayed(handler, { if (root === grid) focus(refocus) }, token, REFOCUS_DELAY_MS)
-          }
-        }
-      },
-      token,
-      SETTLE_MS,
-    )
-  }
-
-  /**
-   * Makes the grid's window untouchable, so that a dispatched tap reaches the app, or touchable
-   * again. Android leaves untouchable windows out of the window list.
-   */
-  private fun setTouchable(service: SandFlyService, grid: GridLayoutView, touchable: Boolean) {
-    val params = windowParams ?: return
-    params.flags =
-      if (touchable) params.flags and WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE.inv()
-      else params.flags or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
-    update(service, grid, params)
+    if (!started) speak(service, service.getString(R.string.screen_grid_tap_failed))
   }
 
   private fun update(service: SandFlyService, view: View, params: WindowManager.LayoutParams) {
@@ -462,17 +424,6 @@ object ScreenGrid {
     } catch (e: IllegalArgumentException) {
       LogUtils.w(TAG, "Screen grid window was not attached: %s", e)
     }
-  }
-
-  /** The cell of the grid at [x], [y] on the screen, or null. */
-  private fun cellAt(x: Float, y: Float): CellView? {
-    val grid = root ?: return null
-    for (i in 0 until grid.childCount) {
-      val cell = grid.getChildAt(i) as? CellView ?: continue
-      val area = cell.screenArea() ?: continue
-      if (x >= area.left && x < area.right && y >= area.top && y < area.bottom) return cell
-    }
-    return null
   }
 
   /**

@@ -7358,6 +7358,8 @@
   <string name="screen_grid_closed">Screen grid closed</string>
   <!-- Spoken when a tap of the screen grid or of a saved point couldn't be made, such as while another feature passes touches to the app. [CHAR LIMIT=NONE] -->
   <string name="screen_grid_tap_failed">Tap not made</string>
-  <!-- Shown on the Saved points settings screen when no app has saved points. [CHAR LIMIT=NONE] -->
+  <!-- Shown on the Saved points settings screen when no app has saved points, and spoken by the Saved points command when the app has points but the screen in front has none. [CHAR LIMIT=NONE] -->
   <string name="saved_points_empty">No saved points</string>
+  <!-- Spoken after the Saved points command tapped the screen at the point chosen. %1$s is the name of the point. [CHAR LIMIT=NONE] -->
+  <string name="saved_point_tapped">Tapped <xliff:g id="name" example="Play">%1$s</xliff:g></string>
 </resources>

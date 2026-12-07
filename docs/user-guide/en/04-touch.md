@@ -138,7 +138,7 @@ The grid covers the whole screen, including the status bar and the navigation ba
 
 #### Tap a saved point {#touch-screen-grid-tap-point}
 
-The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the screen in front. Choose a point to tap the screen there. While the grid is open, the menu has the points of the screen under the grid, and the grid stays open after the tap. When the app has no points, SandFly says "No saved points in this app"; when the screen has none, "No saved points".
+The **Saved points** command, in the **Activation** category, opens a menu of the saved points of the screen in front. Choose a point to tap the screen there; SandFly says "Tapped" and the name of the point, such as "Tapped Play". While the grid is open, the menu has the points of the screen under the grid, and choosing a point closes the grid before the tap. When the app has no points, SandFly says "No saved points in this app"; when the screen has none, "No saved points".
 
 Each screen of an app, such as its main screen and a chat screen, has its own points. A point saved where SandFly doesn't know the screen, such as an app that was open before SandFly started, is shown on every screen of the app, except where a point of the screen is at the same place. An app that shows all of its screens in one window, such as many games, has one set of points.
 
