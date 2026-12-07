@@ -97,6 +97,26 @@ public abstract class SandFlyBaseFragment extends BasePreferencesFragment {
         context.getString(R.string.category_expanded));
   }
 
+  /**
+   * Forgets which categories of the screen, and the categories inside them, the user expanded, so
+   * that {@link #collapseCategories()} collapses them all. Call before it.
+   */
+  protected void forgetExpandedCategories() {
+    PreferenceScreen screen = getPreferenceScreen();
+    if (screen != null) {
+      forgetExpandedCategories(screen);
+    }
+  }
+
+  private static void forgetExpandedCategories(PreferenceGroup group) {
+    for (int i = 0; i < group.getPreferenceCount(); i++) {
+      if (group.getPreference(i) instanceof AccessibilitySuitePreferenceCategory category) {
+        forgetExpandedCategories(category);
+        category.forgetExpanded();
+      }
+    }
+  }
+
   private static void collapseCategories(
       PreferenceGroup group, CharSequence collapsed, CharSequence expanded) {
     for (int i = 0; i < group.getPreferenceCount(); i++) {

@@ -94,6 +94,14 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     }
   }
 
+  /** Forgets whether the category was expanded, so that it starts collapsed. */
+  public void forgetExpanded() {
+    SharedPreferences store = stateStore();
+    if (store != null && store.contains(getKey())) {
+      store.edit().remove(getKey()).apply();
+    }
+  }
+
   public boolean isCollapsed() {
     return collapsed;
   }

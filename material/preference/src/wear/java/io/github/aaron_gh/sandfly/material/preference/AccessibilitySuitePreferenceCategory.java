@@ -37,6 +37,9 @@ public class AccessibilitySuitePreferenceCategory extends ComposePreferenceCateg
   /** Categories are not collapsible on the wear platform. */
   public static void forgetExpanded(Context context, String keyPrefix) {}
 
+  /** Categories are not collapsible on the wear platform. */
+  public void forgetExpanded() {}
+
   public boolean isCollapsed() {
     return false;
   }

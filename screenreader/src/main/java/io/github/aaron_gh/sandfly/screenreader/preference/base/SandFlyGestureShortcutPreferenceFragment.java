@@ -34,6 +34,7 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.PreferenceGroup;
 import androidx.preference.TwoStatePreference;
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher;
@@ -74,6 +75,10 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
   private static final String EXPORT_KEY = "pref_export_gesture_layout";
   private static final String PERFORM_GESTURE_KEY = "pref_perform_gesture";
   private static final String IMPORT_KEY = "pref_import_gesture_layout";
+  private static final String STATE_OPENED_GESTURE = "opened_gesture";
+
+  // The base key of the gesture whose list of commands was opened, shown again on return from it.
+  private @Nullable String openedGesture;
 
   // Import from file gives a file's gesture profile to the gestures of this screen.
   private final ItemFileLauncher files =
@@ -132,6 +137,7 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
   public void onDisplayPreferenceDialog(Preference preference) {
     if (preference instanceof GestureListPreference gesturePreference) {
       shouldUpdatePreferenceOnResume = true;
+      openedGesture = gesturePreference.getBaseKey();
       GestureListPreference.showCommandList(this, gesturePreference);
     } else {
       super.onDisplayPreferenceDialog(preference);
@@ -205,6 +211,13 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
       }
     }
     getCustomizationMap().forEach(this::runPreferencesCustomization);
+    if (savedInstanceState == null) {
+      // The categories start collapsed each time the screen opens, and keep their state while it is
+      // open.
+      forgetExpandedCategories();
+    } else {
+      openedGesture = savedInstanceState.getString(STATE_OPENED_GESTURE);
+    }
     collapseCategories();
     // Finds a gesture by its name or the command it runs, and opens its list of commands.
     SettingsSearch.addSearchItem(
@@ -254,6 +267,51 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
     updatePreferencesForVibrationWatchIfNeeded();
     // Android's navigation mode can change while the screen is in the background.
     updateAndroidGestureNavigation();
+    showOpenedGesture();
+  }
+
+  @Override
+  public void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (openedGesture != null) {
+      outState.putString(STATE_OPENED_GESTURE, openedGesture);
+    }
+  }
+
+  /**
+   * After a gesture's list of commands, also one opened by Perform gesture or Search, expands the
+   * category of the gesture and focuses its row.
+   */
+  private void showOpenedGesture() {
+    @Nullable String baseKey = openedGesture;
+    openedGesture = null;
+    if (baseKey == null) {
+      return;
+    }
+    @Nullable GestureListPreference row = findGestureRow(baseKey);
+    if (row != null && isShownWhenExpanded(row)) {
+      SettingsSearch.showRow(this, row);
+    }
+  }
+
+  /**
+   * Whether {@code preference} and the categories holding it are visible, or hidden only because a
+   * category is collapsed.
+   */
+  private static boolean isShownWhenExpanded(Preference preference) {
+    Preference child = preference;
+    @Nullable PreferenceGroup parent = preference.getParent();
+    while (parent != null) {
+      boolean hiddenByCollapse =
+          parent instanceof AccessibilitySuitePreferenceCategory category
+              && category.isHiddenByCollapse(child);
+      if (!child.isVisible() && !hiddenByCollapse) {
+        return false;
+      }
+      child = parent;
+      parent = parent.getParent();
+    }
+    return true;
   }
 
   private void updatePreferencesOnResume() {
