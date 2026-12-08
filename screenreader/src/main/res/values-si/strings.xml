@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">රැහැන්ගත හෙඩ්ෆෝන්</string>
     <string name="value_audio_output_device_usb_headset">USB හෙඩ්සෙට්</string>
     <string name="value_audio_output_device_usb_device">USB ශ්‍රව්‍ය උපාංගය</string>
-    <string name="title_pref_speaker_devices">මෙම උපාංග සමඟ දුරකථන ස්පීකරය</string>
     <string name="summary_pref_speaker_devices_none">කිසිවක් නැත</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth හෝ රැහැන්ගත උපාංග තවමත් සම්බන්ධ වී නොමැත</string>
     <string name="pref_reduce_window_delay_summary">සජීවිකරණ අක්‍රිය වූ විට SandFly නව තිර වේගයෙන් කියවයි. මෙය මුළු දුරකථනය සඳහාම සජීවිකරණ අක්‍රිය කරයි.</string>

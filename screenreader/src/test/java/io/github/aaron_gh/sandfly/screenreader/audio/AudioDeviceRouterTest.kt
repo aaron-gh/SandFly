@@ -46,6 +46,24 @@ class AudioDeviceRouterTest {
   }
 
   @Test
+  fun audioTarget_wiredParsesAndIsFoundAmongChoices() {
+    assertEquals(AudioTarget.Wired, AudioTarget.parse(AudioTarget.VALUE_WIRED))
+    assertEquals(1, AudioTarget.indexOfChoice(listOf("speaker", "wired", "device:8:Storm"), "wired"))
+    assertEquals(-1, AudioTarget.indexOfChoice(choices, "wired"))
+  }
+
+  @Test
+  fun isWired_wiredAndUsbOutputsOnly() {
+    assertTrue(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_WIRED_HEADPHONES))
+    assertTrue(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_WIRED_HEADSET))
+    assertTrue(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_USB_HEADSET))
+    assertTrue(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_USB_DEVICE))
+    assertFalse(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
+    assertFalse(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_HEARING_AID))
+    assertFalse(AudioDeviceRouter.isWired(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
+  }
+
+  @Test
   fun audioTarget_fallbacksToSystemDefault() {
     assertEquals(AudioTarget.SystemDefault, AudioTarget.parse(""))
     assertEquals(AudioTarget.SystemDefault, AudioTarget.parse(null))

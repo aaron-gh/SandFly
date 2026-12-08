@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Ενσύρματα ακουστικά</string>
     <string name="value_audio_output_device_usb_headset">Ακουστικά USB με μικρόφωνο</string>
     <string name="value_audio_output_device_usb_device">Συσκευή ήχου USB</string>
-    <string name="title_pref_speaker_devices">Ηχείο τηλεφώνου με αυτές τις συσκευές</string>
     <string name="summary_pref_speaker_devices_none">Καμία</string>
     <string name="summary_pref_speaker_devices_no_devices">Δεν έχουν συνδεθεί ακόμη συσκευές Bluetooth ή ενσύρματες συσκευές</string>
     <string name="pref_reduce_window_delay_summary">Το SandFly διαβάζει πιο γρήγορα τις νέες οθόνες όταν οι κινούμενες εικόνες είναι απενεργοποιημένες. Απενεργοποιεί τις κινούμενες εικόνες σε όλο το τηλέφωνο.</string>

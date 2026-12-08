@@ -1640,7 +1640,6 @@
     <string name="quick_settings_removed">%1$s удалено</string>
     <string name="edge_gestures_title">Края</string>
     <string name="title_pref_vibration_strength">Сила вибрации</string>
-    <string name="title_pref_speaker_devices">Динамик телефона с этими устройствами</string>
     <string name="summary_pref_speaker_devices_none">Нет</string>
     <string name="summary_pref_speaker_devices_no_devices">Пока нет подключённых Bluetooth- или проводных устройств</string>
     <string name="shortcut_title_open_app">Открыть приложение</string>

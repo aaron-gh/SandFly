@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">កាសស្តាប់ត្រចៀកមានខ្សែ</string>
     <string name="value_audio_output_device_usb_headset">កាសស្តាប់ត្រចៀក USB</string>
     <string name="value_audio_output_device_usb_device">ឧបករណ៍អូឌីយ៉ូ USB</string>
-    <string name="title_pref_speaker_devices">ឧបករណ៍បំពងសំឡេងទូរសព្ទ ពេលភ្ជាប់ឧបករណ៍ទាំងនេះ</string>
     <string name="summary_pref_speaker_devices_none">គ្មាន</string>
     <string name="summary_pref_speaker_devices_no_devices">មិនទាន់បានភ្ជាប់ឧបករណ៍ Bluetooth ឬមានខ្សែនៅឡើយទេ</string>
     <string name="pref_reduce_window_delay_summary">SandFly អានអេក្រង់ថ្មីបានលឿនជាងមុន នៅពេលដែលចលនាបិទ។ វាបិទចលនាសម្រាប់ទូរស័ព្ទទាំងមូល។</string>

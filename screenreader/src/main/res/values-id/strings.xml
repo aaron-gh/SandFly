@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Headphone berkabel</string>
     <string name="value_audio_output_device_usb_headset">Headset USB</string>
     <string name="value_audio_output_device_usb_device">Perangkat audio USB</string>
-    <string name="title_pref_speaker_devices">Speaker ponsel dengan perangkat ini</string>
     <string name="summary_pref_speaker_devices_none">Tidak ada</string>
     <string name="summary_pref_speaker_devices_no_devices">Belum ada perangkat Bluetooth atau kabel yang terhubung</string>
     <string name="pref_reduce_window_delay_summary">SandFly membacakan layar baru lebih cepat saat animasi nonaktif. Setelan ini menonaktifkan animasi untuk seluruh ponsel.</string>

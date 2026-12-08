@@ -70,12 +70,15 @@ class AudioDeviceRouter @JvmOverloads constructor(
     object SystemDefault : AudioTarget()
     object PhoneSpeaker : AudioTarget()
     object AnyExternal : AudioTarget()
+    /** Any connected wired or USB output, as chosen in Output with these devices. */
+    object Wired : AudioTarget()
     data class SpecificDevice(val type: Int, val name: String) : AudioTarget()
 
     companion object {
       /** The saved values of the Audio output device choices. */
       const val VALUE_DEFAULT = "default"
       const val VALUE_SPEAKER = "speaker"
+      const val VALUE_WIRED = "wired"
       const val DEVICE_PREFIX = "device:"
 
       /** The saved value of the choice of a connected output. */
@@ -93,6 +96,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         return when (val target = parse(current)) {
           SystemDefault -> values.indexOf(VALUE_DEFAULT)
           PhoneSpeaker -> values.indexOf(VALUE_SPEAKER)
+          Wired -> values.indexOf(VALUE_WIRED)
           AnyExternal -> values.indexOfFirst { it.startsWith(DEVICE_PREFIX) }
           is SpecificDevice ->
             values.indexOfFirst {
@@ -118,6 +122,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       fun parse(value: String?): AudioTarget {
         if (value.isNullOrEmpty() || value == "default") return SystemDefault
         if (value == "speaker") return PhoneSpeaker
+        if (value == VALUE_WIRED) return Wired
         if (value == "bluetooth_or_wired") return AnyExternal
         if (value.startsWith("device:")) {
           val parts = value.split(":", limit = 3)
@@ -136,10 +141,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   // The target the user chose as Audio output device.
   private var chosenTarget: AudioTarget = AudioTarget.SystemDefault
-  // The target routing follows: the phone speaker while an output chosen for it is connected, such
-  // as a Bluetooth speaker, otherwise the chosen target.
+  // The target routing follows: while an output listed in Change output with these devices is
+  // connected, such as a Bluetooth speaker, the output chosen in Output with these devices,
+  // otherwise the chosen target.
   private val currentTarget: AudioTarget
-    get() = if (speakerDeviceConnected) AudioTarget.PhoneSpeaker else chosenTarget
+    get() = speakerDevicesRoute ?: chosenTarget
   private var isMonitoring: Boolean = false
   private var audioDeviceCallback: AudioDeviceCallback? = null
   private var communicationDeviceListener: Any? = null
@@ -156,9 +162,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private var keepAliveTrack: AudioTrack? = null
 
   private var speakerphoneSetByUs = false
-  // Outputs that move Backtalk's audio to the phone speaker while connected, and whether one is.
+  // Outputs that move SandFly's audio to another output while connected, the output chosen for
+  // then, and the target routing follows while one of them is connected, null while none is.
   @Volatile private var speakerDevices: Set<String> = emptySet()
-  @Volatile private var speakerDeviceConnected = false
+  @Volatile private var speakerDevicesOutput: AudioTarget = AudioTarget.PhoneSpeaker
+  @Volatile private var speakerDevicesRoute: AudioTarget? = null
   // Whether this router asked for a communication device. Clearing one it never set still makes
   // Android pick the communication route again, which during a call could move the call to a
   // watch whose phone calls setting is off.
@@ -220,8 +228,10 @@ class AudioDeviceRouter @JvmOverloads constructor(
           )
         Log.i(TAG, "SharedPreference changed for audio output device: $newPref")
         setPreferredDevice(newPref)
-      } else if (key == context.getString(R.string.pref_speaker_devices_key)) {
+      } else if (key == context.getString(R.string.pref_speaker_devices_key) ||
+          key == context.getString(R.string.pref_speaker_devices_output_key)) {
         speakerDevices = SpeakerDevices.chosen(prefs, context)
+        speakerDevicesOutput = SpeakerDevices.output(prefs, context)
         if (updateSpeakerDeviceConnected()) {
           applyRouting()
           scheduleReassertion()
@@ -242,6 +252,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         )
       chosenTarget = AudioTarget.parse(savedPref)
       speakerDevices = SpeakerDevices.chosen(prefs, context)
+      speakerDevicesOutput = SpeakerDevices.output(prefs, context)
       updateSpeakerDeviceConnected()
       // Nothing is routed yet, whatever a previous run left behind.
       setRouteForced(false)
@@ -349,6 +360,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
         }
       }
       is AudioTarget.AnyExternal,
+      is AudioTarget.Wired,
       is AudioTarget.SpecificDevice -> {
         val external = externalDevice(am, target)
         if (external != null && !isBluetooth(external.type)) {
@@ -365,11 +377,18 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
-  /** The connected external output for [target], or null. */
+  /**
+   * The connected external output for [target], or null. While an output listed in Change output
+   * with these devices is connected, never another output than the one chosen for then, which
+   * would be the listed one.
+   */
   private fun externalDevice(am: AudioManager, target: AudioTarget): AudioDeviceInfo? =
     when (target) {
       is AudioTarget.AnyExternal -> findExternalDevice(am)
-      is AudioTarget.SpecificDevice -> findSpecificDevice(am, target) ?: findExternalDevice(am)
+      is AudioTarget.Wired -> findWiredDevice(am)
+      is AudioTarget.SpecificDevice ->
+        findSpecificDevice(am, target)
+          ?: if (speakerDevicesRoute == null) findExternalDevice(am) else null
       else -> null
     }
 
@@ -704,6 +723,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       is AudioTarget.SystemDefault -> null
       is AudioTarget.PhoneSpeaker -> speakerToForce(am)
       is AudioTarget.AnyExternal,
+      is AudioTarget.Wired,
       is AudioTarget.SpecificDevice -> externalDevice(am, target)?.takeUnless { isBluetooth(it.type) }
     }
   }
@@ -797,22 +817,28 @@ class AudioDeviceRouter @JvmOverloads constructor(
     if (findExternalDevice(am) != null) findSpeakerDevice(am) else null
 
   /**
-   * Notes whether an output chosen to move Backtalk's audio to the phone speaker is connected.
-   * Returns true when that changed.
+   * Notes whether an output listed in Change output with these devices is connected, and the
+   * target to follow then. Returns true when either changed.
    */
   private fun updateSpeakerDeviceConnected(): Boolean {
     val am = audioManager ?: return false
-    val connected =
-      speakerDevices.isNotEmpty() &&
-        SpeakerDevices.anyChosen(
+    val route =
+      if (speakerDevices.isEmpty()) {
+        null
+      } else {
+        val outputs =
           am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
             .filter { isExternalDevice(it) }
-            .map { getDeviceDisplayName(it, context) },
-          speakerDevices,
-        )
-    if (connected == speakerDeviceConnected) return false
-    speakerDeviceConnected = connected
-    Log.i(TAG, "Output chosen for the phone speaker ${if (connected) "connected" else "gone"}")
+            .map { it.type to getDeviceDisplayName(it, context) }
+        if (SpeakerDevices.anyChosen(outputs.map { it.second }, speakerDevices)) {
+          SpeakerDevices.target(speakerDevicesOutput, outputs, speakerDevices)
+        } else {
+          null
+        }
+      }
+    if (route == speakerDevicesRoute) return false
+    speakerDevicesRoute = route
+    Log.i(TAG, "Output listed in Change output with these devices: ${route ?: "gone"}")
     return true
   }
 
@@ -836,6 +862,22 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
     val allDevices = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
     return allDevices.find { isExternalDevice(it) }
+  }
+
+  /**
+   * A connected wired or USB output that isn't listed in Change output with these devices, as
+   * communication device where Android offers one.
+   */
+  private fun findWiredDevice(am: AudioManager): AudioDeviceInfo? {
+    val listed = speakerDevices
+    fun usable(dev: AudioDeviceInfo) =
+      dev.isSink &&
+        isWired(dev.type) &&
+        listed.none { it.equals(getDeviceDisplayName(dev, context), ignoreCase = true) }
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      am.availableCommunicationDevices.find { usable(it) }?.let { return it }
+    }
+    return am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).find { usable(it) }
   }
 
   @VisibleForTesting
@@ -903,6 +945,17 @@ class AudioDeviceRouter @JvmOverloads constructor(
         AudioDeviceInfo.TYPE_BLE_HEADSET,
         AudioDeviceInfo.TYPE_BLE_SPEAKER,
         AudioDeviceInfo.TYPE_BLE_BROADCAST -> true
+        else -> false
+      }
+
+    /** Whether an output of [type] is wired: wired or USB headphones, a headset or a USB output. */
+    @JvmStatic
+    fun isWired(type: Int): Boolean =
+      when (type) {
+        AudioDeviceInfo.TYPE_WIRED_HEADSET,
+        AudioDeviceInfo.TYPE_WIRED_HEADPHONES,
+        AudioDeviceInfo.TYPE_USB_HEADSET,
+        AudioDeviceInfo.TYPE_USB_DEVICE -> true
         else -> false
       }
 
@@ -1009,6 +1062,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
           context.getString(R.string.value_audio_output_device_default)
         is AudioTarget.PhoneSpeaker ->
           context.getString(R.string.value_audio_output_device_speaker)
+        is AudioTarget.Wired ->
+          context.getString(R.string.value_audio_output_device_wired_headphones)
         is AudioTarget.SpecificDevice -> {
           val matchIndex = entryValues.indexOfFirst {
             it == currentValue || it.endsWith(":${currentTarget.name}")

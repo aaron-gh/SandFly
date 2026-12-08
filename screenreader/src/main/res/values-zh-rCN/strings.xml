@@ -2192,7 +2192,6 @@
     <string name="quick_settings_removed">%1$s 已删除</string>
     <string name="edge_gestures_title">边缘</string>
     <string name="title_pref_vibration_strength">振动强度</string>
-    <string name="title_pref_speaker_devices">连接这些设备时使用手机扬声器</string>
     <string name="summary_pref_speaker_devices_none">无</string>
     <string name="summary_pref_speaker_devices_no_devices">尚未连接Bluetooth或有线设备</string>
     <string name="message_pref_touch_explore_latency">延迟越短，SandFly 在您触摸键盘后就会越快开始朗读。\n\n选择延迟</string>

@@ -1560,7 +1560,6 @@
     <string name="value_audio_output_device_wired_headphones">有線耳機</string>
     <string name="value_audio_output_device_usb_headset">USB耳機</string>
     <string name="value_audio_output_device_usb_device">USB 音訊裝置</string>
-    <string name="title_pref_speaker_devices">連接這些裝置時使用手機揚聲器</string>
     <string name="summary_pref_speaker_devices_none">無</string>
     <string name="summary_pref_speaker_devices_no_devices">尚未連接Bluetooth或有線設備</string>
     <string name="pref_reduce_window_delay_summary">動畫關閉時，SandFly 可以更快地讀取新畫面。這會關閉整支手機的動畫。</string>

@@ -1542,7 +1542,6 @@
     <string name="value_audio_output_device_wired_headphones">Tai nghe có dây</string>
     <string name="value_audio_output_device_usb_headset">Tai nghe USB</string>
     <string name="value_audio_output_device_usb_device">Thiết bị âm thanh USB</string>
-    <string name="title_pref_speaker_devices">Dùng loa điện thoại với các thiết bị này</string>
     <string name="summary_pref_speaker_devices_none">Không có</string>
     <string name="summary_pref_speaker_devices_no_devices">Chưa kết nối thiết bị Bluetooth hoặc có dây nào</string>
     <string name="pref_reduce_window_delay_summary">SandFly đọc màn hình mới nhanh hơn khi tắt hiệu ứng động. Thao tác này tắt hiệu ứng động trên toàn bộ điện thoại.</string>

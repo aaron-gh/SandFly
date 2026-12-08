@@ -1560,7 +1560,6 @@
     <string name="value_audio_output_device_wired_headphones">ତାରଯୁକ୍ତ ହେଡଫୋନ୍</string>
     <string name="value_audio_output_device_usb_headset">USB ହେଡସେଟ୍</string>
     <string name="value_audio_output_device_usb_device">USB ଅଡିଓ ଉପକରଣ</string>
-    <string name="title_pref_speaker_devices">ଏହି ଉପକରଣଗୁଡ଼ିକ ସହିତ ଫୋନ୍ ସ୍ପିକର</string>
     <string name="summary_pref_speaker_devices_none">କିଛି ନାହିଁ</string>
     <string name="summary_pref_speaker_devices_no_devices">କୌଣସି Bluetooth କିମ୍ବା ତାରଯୁକ୍ତ ଉପକରଣଗୁଡ଼ିକ ଏପର୍ଯ୍ୟନ୍ତ ସଂଯୁକ୍ତ ନୁହେଁ</string>
     <string name="pref_reduce_window_delay_summary">ଆନିମେସନ୍ ବନ୍ଦ ଥିଲେ SandFly ନୂଆ ସ୍କ୍ରିନ୍‌ଗୁଡ଼ିକୁ ଶୀଘ୍ର ପଢ଼େ। ଏହା ପୁରା ଫୋନ୍ ପାଇଁ ଆନିମେସନ୍ ବନ୍ଦ କରେ।</string>

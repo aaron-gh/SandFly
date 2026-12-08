@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Juhtmega kõrvaklapid</string>
     <string name="value_audio_output_device_usb_headset">USB-peakomplekt</string>
     <string name="value_audio_output_device_usb_device">USB-heliseade</string>
-    <string name="title_pref_speaker_devices">Telefoni kõlar nende seadmetega</string>
     <string name="summary_pref_speaker_devices_none">Puudub</string>
     <string name="summary_pref_speaker_devices_no_devices">Ühtegi Bluetooth- ega juhtmega seadet pole veel ühendatud</string>
     <string name="pref_reduce_window_delay_summary">SandFly loeb uusi kuvasid kiiremini, kui animatsioonid on väljas. See lülitab animatsioonid välja kogu telefonis.</string>

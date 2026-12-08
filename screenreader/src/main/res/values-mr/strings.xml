@@ -1564,7 +1564,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="value_audio_output_device_wired_headphones">वायर्ड हेडफोन्स</string>
     <string name="value_audio_output_device_usb_headset">USB हेडसेट</string>
     <string name="value_audio_output_device_usb_device">USB ऑडिओ डिव्हाइस</string>
-    <string name="title_pref_speaker_devices">या उपकरणांसह फोन स्पीकर</string>
     <string name="summary_pref_speaker_devices_none">कोणतेही नाही</string>
     <string name="summary_pref_speaker_devices_no_devices">अद्याप कोणतेही Bluetooth किंवा वायर्ड डिव्हाइस कनेक्ट केलेले नाहीत</string>
     <string name="pref_reduce_window_delay_summary">ॲनिमेशन बंद असताना SandFly नवीन स्क्रीन जलद वाचते. हे संपूर्ण फोनसाठी ॲनिमेशन बंद करते.</string>

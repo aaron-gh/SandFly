@@ -1613,7 +1613,6 @@
     <string name="value_audio_output_device_wired_headphones">Fones de ouvido com fio</string>
     <string name="value_audio_output_device_usb_headset">Headset USB</string>
     <string name="value_audio_output_device_usb_device">Dispositivo de áudio USB</string>
-    <string name="title_pref_speaker_devices">Alto-falante do telefone com esses dispositivos</string>
     <string name="summary_pref_speaker_devices_none">Nenhum</string>
     <string name="summary_pref_speaker_devices_no_devices">Nenhum dispositivo Bluetooth ou com fio conectado ainda</string>
     <string name="pref_reduce_window_delay_summary">SandFly lê novas telas mais rapidamente quando as animações estão desativadas. Isso desativa as animações de todo o telefone.</string>

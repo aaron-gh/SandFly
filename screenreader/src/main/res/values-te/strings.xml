@@ -1552,7 +1552,6 @@
     <string name="value_audio_output_device_wired_headphones">వైర్డు హెడ్‌ఫోన్‌లు</string>
     <string name="value_audio_output_device_usb_headset">USB హెడ్‌సెట్</string>
     <string name="value_audio_output_device_usb_device">USB ఆడియో పరికరం</string>
-    <string name="title_pref_speaker_devices">ఈ పరికరాలతో ఫోన్ స్పీకర్</string>
     <string name="summary_pref_speaker_devices_none">ఏదీ లేదు</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth లేదా వైర్డు పరికరాలు ఇంకా కనెక్ట్ చేయబడలేదు</string>
     <string name="pref_reduce_window_delay_summary">యానిమేషన్‌లు ఆఫ్‌లో ఉన్నప్పుడు SandFly కొత్త స్క్రీన్‌లను వేగంగా రీడ్ చేస్తుంది. ఇది మొత్తం ఫోన్‌కు యానిమేషన్‌లను ఆఫ్ చేస్తుంది.</string>

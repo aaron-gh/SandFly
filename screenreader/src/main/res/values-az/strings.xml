@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Naqilli qulaqlıq</string>
     <string name="value_audio_output_device_usb_headset">USB qulaqlıq-mikrofon</string>
     <string name="value_audio_output_device_usb_device">USB audio cihazı</string>
-    <string name="title_pref_speaker_devices">Bu cihazlarla telefon dinamiki</string>
     <string name="summary_pref_speaker_devices_none">Yoxdur</string>
     <string name="summary_pref_speaker_devices_no_devices">Hələ Bluetooth və ya naqilli cihaz qoşulmayıb</string>
     <string name="pref_reduce_window_delay_summary">Animasiyalar deaktiv olduqda SandFly yeni ekranları daha tez oxuyur. Bu, bütün telefon üçün animasiyaları deaktiv edir.</string>

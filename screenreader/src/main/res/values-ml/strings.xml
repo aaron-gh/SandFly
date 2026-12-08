@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">വയർഡ് ഹെഡ്‌ഫോണുകൾ</string>
     <string name="value_audio_output_device_usb_headset">USB ഹെഡ്‌സെറ്റ്</string>
     <string name="value_audio_output_device_usb_device">USB ഓഡിയോ ഉപകരണം</string>
-    <string name="title_pref_speaker_devices">ഈ ഉപകരണങ്ങൾ കണക്റ്റ് ചെയ്യുമ്പോൾ ഫോൺ സ്പീക്കർ</string>
     <string name="summary_pref_speaker_devices_none">ഒന്നുമില്ല</string>
     <string name="summary_pref_speaker_devices_no_devices">ഇതുവരെ Bluetooth അല്ലെങ്കിൽ വയർഡ് ഉപകരണങ്ങളൊന്നും കണക്‌റ്റ് ചെയ്‌തിട്ടില്ല</string>
     <string name="pref_reduce_window_delay_summary">ആനിമേഷനുകൾ ഓഫായിരിക്കുമ്പോൾ SandFly പുതിയ സ്ക്രീനുകൾ വേഗത്തിൽ വായിക്കുന്നു. ഇത് മുഴുവൻ ഫോണിനുമുള്ള ആനിമേഷനുകൾ ഓഫാക്കുന്നു.</string>

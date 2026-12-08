@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Kablede hodetelefoner</string>
     <string name="value_audio_output_device_usb_headset">USB-hodesett</string>
     <string name="value_audio_output_device_usb_device">USB-lydenhet</string>
-    <string name="title_pref_speaker_devices">Telefonhøyttaler med disse enhetene</string>
     <string name="summary_pref_speaker_devices_none">Ingen</string>
     <string name="summary_pref_speaker_devices_no_devices">Ingen Bluetooth- eller kablede enheter tilkoblet ennå</string>
     <string name="pref_reduce_window_delay_summary">SandFly leser nye skjermer raskere når animasjoner er av. Dette slår av animasjoner for hele telefonen.</string>

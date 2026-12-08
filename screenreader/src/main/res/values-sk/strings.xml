@@ -1569,7 +1569,6 @@
     <string name="value_audio_output_device_wired_headphones">Káblové slúchadlá</string>
     <string name="value_audio_output_device_usb_headset">USB headset</string>
     <string name="value_audio_output_device_usb_device">USB zvukové zariadenie</string>
-    <string name="title_pref_speaker_devices">Reproduktor telefónu s týmito zariadeniami</string>
     <string name="summary_pref_speaker_devices_none">Žiadne</string>
     <string name="summary_pref_speaker_devices_no_devices">Zatiaľ nie sú pripojené žiadne Bluetooth ani káblové zariadenia</string>
     <string name="pref_reduce_window_delay_summary">SandFly číta nové obrazovky rýchlejšie, keď sú animácie vypnuté. Tým sa vypnú animácie pre celý telefón.</string>

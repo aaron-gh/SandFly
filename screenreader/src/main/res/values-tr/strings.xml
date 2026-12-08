@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Kablolu kulaklıklar</string>
     <string name="value_audio_output_device_usb_headset">USB kulaklık</string>
     <string name="value_audio_output_device_usb_device">USB ses cihazı</string>
-    <string name="title_pref_speaker_devices">Bu cihazlarla telefon hoparlörü</string>
     <string name="summary_pref_speaker_devices_none">Yok</string>
     <string name="summary_pref_speaker_devices_no_devices">Henüz Bluetooth veya kablolu cihaz bağlı değil</string>
     <string name="pref_reduce_window_delay_summary">SandFly animasyonlar kapalıyken yeni ekranları daha hızlı okur. Bu, telefonun tamamı için animasyonları kapatır.</string>

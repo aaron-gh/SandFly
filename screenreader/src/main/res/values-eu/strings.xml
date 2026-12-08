@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Kable bidezko aurikularrak</string>
     <string name="value_audio_output_device_usb_headset">USB entzungailuak</string>
     <string name="value_audio_output_device_usb_device">USB audio-gailua</string>
-    <string name="title_pref_speaker_devices">Telefonoaren bozgorailua gailu hauekin</string>
     <string name="summary_pref_speaker_devices_none">Bat ere ez</string>
     <string name="summary_pref_speaker_devices_no_devices">Ez da Bluetooth edo kable bidezko gailurik konektatu oraindik</string>
     <string name="pref_reduce_window_delay_summary">SandFly-ek bizkorrago irakurtzen ditu pantaila berriak animazioak desaktibatuta daudenean. Telefono osoko animazioak desaktibatzen ditu honek.</string>

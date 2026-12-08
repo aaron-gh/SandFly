@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">유선 헤드폰</string>
     <string name="value_audio_output_device_usb_headset">USB 헤드셋</string>
     <string name="value_audio_output_device_usb_device">USB 오디오 장치</string>
-    <string name="title_pref_speaker_devices">이 기기 연결 시 휴대전화 스피커 사용</string>
     <string name="summary_pref_speaker_devices_none">없음</string>
     <string name="summary_pref_speaker_devices_no_devices">아직 Bluetooth 또는 유선 기기가 연결되지 않았습니다.</string>
     <string name="pref_reduce_window_delay_summary">애니메이션이 꺼져 있으면 SandFly가 새 화면을 더 빠르게 읽습니다. 이 설정은 휴대전화 전체의 애니메이션을 끕니다.</string>

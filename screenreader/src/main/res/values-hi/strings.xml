@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">वायर वाले हेडफ़ोन</string>
     <string name="value_audio_output_device_usb_headset">USB हेडसेट</string>
     <string name="value_audio_output_device_usb_device">USB ऑडियो डिवाइस</string>
-    <string name="title_pref_speaker_devices">इन डिवाइस के साथ फ़ोन का स्पीकर</string>
     <string name="summary_pref_speaker_devices_none">कोई नहीं</string>
     <string name="summary_pref_speaker_devices_no_devices">अब तक कोई ब्लूटूथ या वायर वाला डिवाइस कनेक्ट नहीं किया गया</string>
     <string name="pref_reduce_window_delay_summary">ऐनिमेशन बंद होने पर SandFly नई स्क्रीन ज़्यादा तेज़ी से पढ़ता है. इससे पूरे फ़ोन के लिए ऐनिमेशन बंद हो जाते हैं.</string>

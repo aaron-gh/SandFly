@@ -257,7 +257,8 @@ Control sounds play from the position of the control on the screen: from the lef
 **Audio output** in SandFly settings has these settings:
 
 - **Audio output device**: where speech and sounds play. See [](#sound-output-device).
-- **Phone speaker with these devices**: outputs that move SandFly audio to the phone speaker while connected. See [](#sound-speaker-devices).
+- **Change output with these devices**: outputs that move SandFly audio to another output while connected. See [](#sound-speaker-devices).
+- **Output with these devices**: where SandFly audio plays while one of those outputs is connected. See [](#sound-speaker-devices).
 - **Speaker when away from your ear**: switches calls between the earpiece and the speaker. See [](#sound-calls).
 - **Keep speech on the phone while casting**: see [](#sound-casting).
 - **Reset accessibility audio after calls**: see [](#sound-calls).
@@ -279,11 +280,19 @@ The choice stays when devices connect or disconnect and when other apps start pl
 
 The **Audio output device** reading control changes the setting with a swipe up or down. See [](#sound-reading-controls).
 
-### Play on the phone speaker with some devices {#sound-speaker-devices}
+### Change the output with some devices {#sound-speaker-devices}
 
-**Audio output** > **Phone speaker with these devices** lists the Bluetooth, wired and USB outputs connected now and those connected before while SandFly was on. While a device that you check is connected, SandFly plays speech and sounds on the phone speaker, whatever **Audio output device** is set to. For example, check a Bluetooth speaker to have speech on the phone while music plays on the speaker, and leave your earbuds unchecked to have speech in them.
+**Audio output** > **Change output with these devices** lists the Bluetooth, wired and USB outputs connected now and those connected before while SandFly was on. While a device that you check is connected, SandFly plays speech and sounds on the output set in **Output with these devices**, whatever **Audio output device** is set to. For example, check a Bluetooth speaker to have speech on the phone while music plays on the speaker, and leave your earbuds unchecked to have speech in them.
 
 Devices are listed by name, so two devices with the same name are one choice. Until a device has been connected, the setting shows "No Bluetooth or wired devices connected yet".
+
+**Audio output** > **Output with these devices** sets where speech and sounds play while a checked device is connected:
+
+- **Phone speaker**: the default.
+- **Wired headphones**: wired or USB headphones or a USB audio device. For example, check a Bluetooth speaker and choose **Wired headphones** to have speech in wired earphones while music plays on the speaker.
+- A connected device by name. The list shows the devices connected now, except the checked ones and wired ones.
+
+While the chosen output isn't connected, speech and sounds play on the phone speaker. A Bluetooth device that you choose receives audio through Android routing, as in **Audio output device**. The setting is unavailable until a device is checked in **Change output with these devices**.
 
 ### Choose the volume for speech {#sound-speech-volume}
 

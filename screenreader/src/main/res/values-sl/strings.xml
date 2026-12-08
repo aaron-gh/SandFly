@@ -1569,7 +1569,6 @@
     <string name="value_audio_output_device_wired_headphones">Žične slušalke</string>
     <string name="value_audio_output_device_usb_headset">USB slušalke</string>
     <string name="value_audio_output_device_usb_device">Zvočna naprava USB</string>
-    <string name="title_pref_speaker_devices">Telefonski zvočnik s temi napravami</string>
     <string name="summary_pref_speaker_devices_none">Brez</string>
     <string name="summary_pref_speaker_devices_no_devices">Nobena Bluetooth ali žična naprava še ni povezana</string>
     <string name="pref_reduce_window_delay_summary">SandFly hitreje bere nove zaslone, ko so animacije izklopljene. To izklopi animacije za celoten telefon.</string>

@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Trådbundna hörlurar</string>
     <string name="value_audio_output_device_usb_headset">USB-headset</string>
     <string name="value_audio_output_device_usb_device">USB-ljudenhet</string>
-    <string name="title_pref_speaker_devices">Telefonhögtalare med dessa enheter</string>
     <string name="summary_pref_speaker_devices_none">Inget</string>
     <string name="summary_pref_speaker_devices_no_devices">Inga Bluetooth- eller trådbundna enheter anslutna ännu</string>
     <string name="pref_reduce_window_delay_summary">SandFly läser nya skärmar snabbare när animationer är avstängda. Detta stänger av animationer för hela telefonen.</string>

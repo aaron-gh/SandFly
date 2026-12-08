@@ -1465,7 +1465,6 @@
   <string name="value_audio_output_device_wired_headphones">هدفون سیمی</string>
   <string name="value_audio_output_device_usb_headset">‏هدست USB</string>
   <string name="value_audio_output_device_usb_device">‏دستگاه صوتی USB</string>
-  <string name="title_pref_speaker_devices">بلندگوی تلفن با این دستگاه‌ها</string>
   <string name="summary_pref_speaker_devices_none">هیچ‌کدام</string>
   <string name="summary_pref_speaker_devices_no_devices">هنوز هیچ دستگاه بلوتوث یا سیمی متصل نشده است</string>
   <string name="pref_reduce_window_delay_summary">‏وقتی پویانمایی‌ها خاموش باشند، SandFly صفحه‌های جدید را سریع‌تر می‌خواند. این کار پویانمایی‌ها را برای کل تلفن خاموش می‌کند.</string>

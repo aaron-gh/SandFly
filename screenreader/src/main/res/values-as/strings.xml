@@ -1455,7 +1455,6 @@
     <string name="value_audio_output_device_wired_headphones">তাঁৰযুক্ত হেডফ’ন</string>
     <string name="value_audio_output_device_usb_headset">USB হেডছেট</string>
     <string name="value_audio_output_device_usb_device">USB অডিঅ’ ডিভাইচ</string>
-    <string name="title_pref_speaker_devices">এই ডিভাইচবোৰৰ সৈতে ফ’নৰ স্পীকাৰ</string>
     <string name="summary_pref_speaker_devices_none">নাই</string>
     <string name="summary_pref_speaker_devices_no_devices">এতিয়ালৈকে কোনো ব্লুটুথ বা তাঁৰযুক্ত ডিভাইচ সংযোগ কৰা নাই</string>
     <string name="pref_reduce_window_delay_summary">এনিমেশ্বন অফ থাকিলে SandFlyএ নতুন স্ক্ৰীন দ্ৰুতভাৱে পঢ়ে। এইটোৱে গোটেই ফ’নৰ বাবে এনিমেশ্বন অফ কৰে।</string>

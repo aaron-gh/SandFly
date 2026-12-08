@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Утастай чихэвч</string>
     <string name="value_audio_output_device_usb_headset">USB чихэвч</string>
     <string name="value_audio_output_device_usb_device">USB аудио төхөөрөмж</string>
-    <string name="title_pref_speaker_devices">Эдгээр төхөөрөмж холбогдсон үед утасны чанга яригч</string>
     <string name="summary_pref_speaker_devices_none">Байхгүй</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth эсвэл утастай төхөөрөмж хараахан холбогдоогүй байна</string>
     <string name="pref_reduce_window_delay_summary">SandFly нь хөдөлгөөнт дүрс унтраалттай үед шинэ дэлгэцийг илүү хурдан уншдаг. Энэ нь утасны хөдөлгөөнт дүрсийг бүхэлд нь унтраадаг.</string>

@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Johdolliset kuulokkeet</string>
     <string name="value_audio_output_device_usb_headset">USB-kuulokemikrofoni</string>
     <string name="value_audio_output_device_usb_device">USB-äänilaite</string>
-    <string name="title_pref_speaker_devices">Puhelimen kaiutin näiden laitteiden kanssa</string>
     <string name="summary_pref_speaker_devices_none">Ei mitään</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth- tai johdollisia laitteita ei ole vielä yhdistetty</string>
     <string name="pref_reduce_window_delay_summary">SandFly lukee uudet näytöt nopeammin, kun animaatiot ovat pois päältä. Tämä poistaa animaatiot käytöstä koko puhelimesta.</string>

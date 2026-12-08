@@ -1566,7 +1566,6 @@
     <string name="value_audio_output_device_wired_headphones">Vadu austiņas</string>
     <string name="value_audio_output_device_usb_headset">USB austiņas</string>
     <string name="value_audio_output_device_usb_device">USB audio ierīce</string>
-    <string name="title_pref_speaker_devices">Tālruņa skaļrunis ar šīm ierīcēm</string>
     <string name="summary_pref_speaker_devices_none">Nav</string>
     <string name="summary_pref_speaker_devices_no_devices">Vēl nav pievienota neviena Bluetooth vai vadu ierīce</string>
     <string name="pref_reduce_window_delay_summary">SandFly nolasa jaunus ekrānus ātrāk, ja animācijas ir izslēgtas. Tas izslēdz animācijas visam tālrunim.</string>

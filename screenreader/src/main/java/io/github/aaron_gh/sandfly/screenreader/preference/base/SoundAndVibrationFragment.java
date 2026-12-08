@@ -96,6 +96,9 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
           updateAudioOutputPreference();
         } else if (TextUtils.equals(key, getString(R.string.pref_speaker_devices_key))) {
           updateSpeakerDevicesPreference();
+          updateSpeakerDevicesOutputPreference();
+        } else if (TextUtils.equals(key, getString(R.string.pref_speaker_devices_output_key))) {
+          updateSpeakerDevicesOutputPreference();
         }
       };
 
@@ -105,12 +108,14 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
         public void onAudioDevicesAdded(AudioDeviceInfo[] addedDevices) {
           updateAudioOutputPreference();
           updateSpeakerDevicesPreference();
+          updateSpeakerDevicesOutputPreference();
         }
 
         @Override
         public void onAudioDevicesRemoved(AudioDeviceInfo[] removedDevices) {
           updateAudioOutputPreference();
           updateSpeakerDevicesPreference();
+          updateSpeakerDevicesOutputPreference();
         }
       };
 
@@ -260,6 +265,18 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
     }
   }
 
+  /** Fills Output with these devices with the outputs connected now. */
+  private void updateSpeakerDevicesOutputPreference() {
+    FragmentActivity activity = getActivity();
+    if (activity == null) {
+      return;
+    }
+    if (findPreference(getString(R.string.pref_speaker_devices_output_key))
+        instanceof ListPreference output) {
+      SpeakerDevices.updateOutputPreference(output, activity);
+    }
+  }
+
   @Override
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
@@ -366,6 +383,7 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
 
     updateAudioOutputPreference();
     updateSpeakerDevicesPreference();
+    updateSpeakerDevicesOutputPreference();
     updateSpeakerphonePreference();
     updateResetAccessibilityAudioPreference();
     Preference audioPref =

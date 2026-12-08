@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">তারযুক্ত হেডফোন</string>
     <string name="value_audio_output_device_usb_headset">USB হেডসেট</string>
     <string name="value_audio_output_device_usb_device">USB অডিও ডিভাইস</string>
-    <string name="title_pref_speaker_devices">এই ডিভাইসগুলির সাথে ফোনের স্পিকার</string>
     <string name="summary_pref_speaker_devices_none">কোনওটিই নয়</string>
     <string name="summary_pref_speaker_devices_no_devices">এখনও কোনও ব্লুটুথ বা তারযুক্ত ডিভাইস কানেক্ট করা হয়নি</string>
     <string name="pref_reduce_window_delay_summary">অ্যানিমেশন বন্ধ থাকলে SandFly নতুন স্ক্রিন দ্রুত পড়ে। এটি পুরো ফোনের জন্য অ্যানিমেশন বন্ধ করে।</string>

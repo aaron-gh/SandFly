@@ -84,6 +84,15 @@ class SettingsIndexTest {
   }
 
   @Test
+  fun outputWithListedDevicesIsFoundWithItsChoices() {
+    val entry =
+      entries.firstOrNull { it.key == context.getString(R.string.pref_speaker_devices_output_key) }
+    assertNotNull(entry)
+    assertEquals(context.getString(R.string.title_pref_speaker_devices_output), entry!!.title)
+    assertEquals(listOf(context.getString(R.string.title_pref_audio_output)), entry.path)
+  }
+
+  @Test
   fun anOptionOfAnItemIsFoundOnlyWhileTheItemIsInTheList() {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val option = context.getString(R.string.pref_text_entities_key)

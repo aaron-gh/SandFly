@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Wired na headphones</string>
     <string name="value_audio_output_device_usb_headset">USB headset</string>
     <string name="value_audio_output_device_usb_device">USB audio device</string>
-    <string name="title_pref_speaker_devices">Speaker ng telepono sa mga device na ito</string>
     <string name="summary_pref_speaker_devices_none">Wala</string>
     <string name="summary_pref_speaker_devices_no_devices">Wala pang nakakonektang Bluetooth o wired na device</string>
     <string name="pref_reduce_window_delay_summary">Mas mabilis binabasa ng SandFly ang mga bagong screen kapag naka-off ang mga animation. Ino-off nito ang mga animation para sa buong telepono.</string>

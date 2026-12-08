@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">სადენიანი ყურსასმენები</string>
     <string name="value_audio_output_device_usb_headset">USB ყურსასმენი</string>
     <string name="value_audio_output_device_usb_device">USB აუდიო მოწყობილობა</string>
-    <string name="title_pref_speaker_devices">ტელეფონის დინამიკი ამ მოწყობილობებით</string>
     <string name="summary_pref_speaker_devices_none">არცერთი</string>
     <string name="summary_pref_speaker_devices_no_devices">ჯერ არ არის დაკავშირებული Bluetooth ან სადენიანი მოწყობილობები</string>
     <string name="pref_reduce_window_delay_summary">SandFly უფრო სწრაფად კითხულობს ახალ ეკრანებს, როდესაც ანიმაციები გამორთულია. ეს გამორთავს ანიმაციებს მთელი ტელეფონისთვის.</string>

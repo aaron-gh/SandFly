@@ -1562,7 +1562,6 @@
     <string name="value_audio_output_device_wired_headphones">หูฟังแบบมีสาย</string>
     <string name="value_audio_output_device_usb_headset">ชุดหูฟัง USB</string>
     <string name="value_audio_output_device_usb_device">อุปกรณ์เสียง USB</string>
-    <string name="title_pref_speaker_devices">ลำโพงโทรศัพท์เมื่อเชื่อมต่ออุปกรณ์เหล่านี้</string>
     <string name="summary_pref_speaker_devices_none">ไม่มี</string>
     <string name="summary_pref_speaker_devices_no_devices">ยังไม่ได้เชื่อมต่ออุปกรณ์ Bluetooth หรือแบบมีสาย</string>
     <string name="pref_reduce_window_delay_summary">SandFly อ่านหน้าจอใหม่เร็วขึ้นเมื่อปิดภาพเคลื่อนไหว การดำเนินการนี้จะปิดภาพเคลื่อนไหวสำหรับโทรศัพท์ทั้งหมด</string>

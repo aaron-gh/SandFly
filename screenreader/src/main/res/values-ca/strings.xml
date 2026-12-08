@@ -1459,7 +1459,6 @@
     <string name="value_audio_output_device_wired_headphones">Auriculars amb cable</string>
     <string name="value_audio_output_device_usb_headset">Auriculars amb micròfon USB</string>
     <string name="value_audio_output_device_usb_device">Dispositiu d\'àudio USB</string>
-    <string name="title_pref_speaker_devices">Altaveu del telèfon amb aquests dispositius</string>
     <string name="summary_pref_speaker_devices_none">Cap</string>
     <string name="summary_pref_speaker_devices_no_devices">Encara no s\'ha connectat cap dispositiu Bluetooth o amb cable</string>
     <string name="pref_reduce_window_delay_summary">SandFly llegeix les pantalles noves més ràpid amb les animacions desactivades. Desactiva les animacions de tot el telèfon.</string>

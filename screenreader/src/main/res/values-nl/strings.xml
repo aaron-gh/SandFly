@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Bedrade hoofdtelefoon</string>
     <string name="value_audio_output_device_usb_headset">USB-headset</string>
     <string name="value_audio_output_device_usb_device">USB-audioapparaat</string>
-    <string name="title_pref_speaker_devices">Telefoonluidspreker bij deze apparaten</string>
     <string name="summary_pref_speaker_devices_none">Geen</string>
     <string name="summary_pref_speaker_devices_no_devices">Nog geen Bluetooth- of bekabelde apparaten verbonden</string>
     <string name="pref_reduce_window_delay_summary">SandFly leest nieuwe schermen sneller wanneer animaties zijn uitgeschakeld. Hierdoor worden animaties voor de hele telefoon uitgeschakeld.</string>
