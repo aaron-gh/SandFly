@@ -3519,6 +3519,13 @@ public class TouchInteractionMonitor
     postGesture(gestureEvent);
   }
 
+  /** Whether [gestureId] is a one-finger swipe, straight or in two directions. */
+  @VisibleForTesting
+  static boolean isOneFingerSwipe(int gestureId) {
+    return gestureId >= AccessibilityService.GESTURE_SWIPE_UP
+        && gestureId <= AccessibilityService.GESTURE_SWIPE_DOWN_AND_RIGHT;
+  }
+
   /** Runs a gesture on the main thread of the service. */
   private void postGesture(AccessibilityGestureEvent gestureEvent) {
     // The app whose gestures applied when the gesture was matched, read from the window list once
@@ -3531,6 +3538,11 @@ public class TouchInteractionMonitor
         () -> {
           Runnable run =
               () -> {
+                if (isOneFingerSwipe(gestureEvent.getGestureId())) {
+                  doubleTapAfterSwipe.onSwipe(
+                      focusedNode == null ? null : focusedNode.unwrap(),
+                      SystemClock.uptimeMillis());
+                }
                 if (gestureApp != null) {
                   boolean unused =
                       AppGestures.withApp(gestureApp, () -> service.onGesture(gestureEvent));

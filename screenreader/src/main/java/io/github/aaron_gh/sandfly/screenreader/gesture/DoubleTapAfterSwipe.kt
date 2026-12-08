@@ -20,8 +20,9 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 
 /**
  * Whether taps wait for a double tap with Single-tap to activate: the Double-tap after a swipe
- * setting. They do from when a swipe or a command focuses an item until the user touches an item,
- * SandFly or the app focuses another one, or the time limit passes.
+ * setting. They do from when a swipe or a command focuses an item, or a one-finger swipe moves within
+ * the focused item, such as by word, until the user touches an item, SandFly or the app focuses
+ * another one, or the time limit passes.
  *
  * Times are in [android.os.SystemClock.uptimeMillis] milliseconds. Main thread.
  */
@@ -36,6 +37,9 @@ class DoubleTapAfterSwipe {
 
   // Whether the last tap waits for its second tap.
   private var firstTapWaits = false
+
+  // When the last one-finger swipe ran, or NONE.
+  private var swipeTime = NONE
 
   /** Sets whether taps wait, and for how long after the swipe or command, or 0 for no limit. */
   fun configure(enabled: Boolean, limitMs: Long) {
@@ -54,7 +58,27 @@ class DoubleTapAfterSwipe {
         focusedTime = time
       }
       FocusActionInfo.TOUCH_EXPLORATION -> stop()
-      else -> if (node == null || node != item) stop()
+      else ->
+        if (node != null && swipeTime != NONE && time - swipeTime <= SWIPE_FOCUS_MS) {
+          // Focus that a swipe moved by a path that doesn't name the swipe, such as in a web page.
+          item = node
+          focusedTime = time
+        } else if (node == null || node != item) {
+          stop()
+        }
+    }
+  }
+
+  /**
+   * Notes that a one-finger swipe ran at [time] with [focused] focused, or null. The swipe may move
+   * within the focused item, such as by word or line, without focusing another item.
+   */
+  fun onSwipe(focused: Any?, time: Long) {
+    if (!enabled) return
+    swipeTime = time
+    if (focused != null) {
+      item = focused
+      focusedTime = time
     }
   }
 
@@ -81,9 +105,13 @@ class DoubleTapAfterSwipe {
     item = null
     focusedTime = NONE
     firstTapWaits = false
+    swipeTime = NONE
   }
 
   private companion object {
     const val NONE = Long.MIN_VALUE
+
+    // How long after a swipe a focus change counts as the swipe's.
+    const val SWIPE_FOCUS_MS = 1000L
   }
 }

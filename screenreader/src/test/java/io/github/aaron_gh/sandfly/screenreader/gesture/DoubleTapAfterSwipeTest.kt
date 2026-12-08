@@ -87,4 +87,32 @@ class DoubleTapAfterSwipeTest {
     assertFalse(taps.onFirstTap(1000))
     assertFalse(taps.onDoubleTap())
   }
+
+  @Test
+  fun a_swipe_within_the_focused_item_makes_taps_wait() {
+    focus(FocusActionInfo.TOUCH_EXPLORATION)
+    assertFalse(taps.waits(2000))
+    // A swipe down by word leaves focus on the touched item.
+    taps.onSwipe("item", 2000)
+    assertTrue(taps.waits(2500))
+    focus(FocusActionInfo.TOUCH_EXPLORATION, time = 3000)
+    assertFalse(taps.waits(3500))
+  }
+
+  @Test
+  fun focus_moved_soon_after_a_swipe_counts_as_the_swipes() {
+    taps.onSwipe(null, 2000)
+    focus(FocusActionInfo.UNKNOWN, "heading", time = 2400)
+    assertTrue(taps.waits(2500))
+    focus(FocusActionInfo.UNKNOWN, "other item", time = 9000)
+    assertFalse(taps.waits(9500))
+  }
+
+  @Test
+  fun swipes_do_nothing_while_the_setting_is_off() {
+    taps.configure(enabled = false, limitMs = 0)
+    taps.onSwipe("item", 2000)
+    assertFalse(taps.waits(2500))
+  }
+
 }
