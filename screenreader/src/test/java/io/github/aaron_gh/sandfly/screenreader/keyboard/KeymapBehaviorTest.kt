@@ -182,6 +182,22 @@ class KeymapBehaviorTest {
   }
 
   @Test
+  fun nativeTabHonorsCustomizedShortcuts() {
+    val next = SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_FOCUSABLE
+    val previous = SandFlyPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_FOCUSABLE
+    val tab = KeyCombo(0, KeyEvent.KEYCODE_TAB, false)
+    val shiftTab = KeyCombo(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_TAB, false)
+    assertTrue(KeyComboManager.matchesNativeTab(next, tab))
+    assertTrue(KeyComboManager.matchesNativeTab(previous, shiftTab))
+    assertFalse(KeyComboManager.matchesNativeTab(next, shiftTab))
+    assertFalse(KeyComboManager.matchesNativeTab(previous, tab))
+    assertFalse(KeyComboManager.matchesNativeTab(next, KeyCombo(0, KeyEvent.KEYCODE_TAB, true)))
+    assertFalse(
+      KeyComboManager.matchesNativeTab(next, KeyCombo(0, KeyEvent.KEYCODE_N, KeyEvent.KEYCODE_TAB, false))
+    )
+  }
+
+  @Test
   fun copyClearAndFileValues() {
     val from = context.getString(Keymap.NVDA.valueRes)
     set(KeymapSetting.TEXT_FIELDS, from, TextFieldEditing.ON_ACTIVATION.value)

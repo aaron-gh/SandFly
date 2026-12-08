@@ -298,7 +298,7 @@ Each keymap has its own arrow key commands and its own switch. In keymaps whose 
 In the NVDA, JAWS and Orca keymaps, in keymaps copied from them, and in keymaps whose **Keymap behavior** > **Keys without the SandFly key** is **Desktop navigation**:
 
 - Down Arrow and Up Arrow move to the next and previous item. Left Arrow and Right Arrow move by character, and Ctrl with them by word. Ctrl + Home and Ctrl + End move to the first and last item. These shortcuts are the defaults of the NVDA, JAWS and Orca keymaps.
-- Tab and Shift + Tab move input focus and SandFly focus to the next and previous item that can take input focus, starting from SandFly focus. With **Start editing text fields** set to **On activation**, a text field that Tab reaches gets SandFly focus only. See [](#keyboards-text-field-editing).
+- Tab and Shift + Tab go to the next or previous item that can take keyboard focus. On a web page, they start from the reading position when it differs from keyboard focus. When both are on the same item, the app handles Tab and Shift + Tab in its own order. With **Start editing text fields** set to **On activation**, you can read past a text field and press Enter to edit it. See [](#keyboards-text-field-editing).
 - Enter clicks the item with SandFly focus, unless it has input focus.
 - Escape is Back.
 - In a text field being edited, these keys go to the text field.

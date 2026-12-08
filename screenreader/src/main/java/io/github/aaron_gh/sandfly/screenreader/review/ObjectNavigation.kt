@@ -16,15 +16,21 @@
 package io.github.aaron_gh.sandfly.screenreader.review
 
 import android.accessibilityservice.AccessibilityService
+import android.os.SystemClock
+import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.compositor.OwnInputFocus
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.WEB_BOUNDARY_FOCUS_TIMEOUT_MS
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManagerHelper
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut as Key
@@ -33,6 +39,7 @@ import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FocusFinder
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 import io.github.aaron_gh.sandfly.utils.Role
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
@@ -50,7 +57,44 @@ class ObjectNavigation(
   private val service: AccessibilityService,
   private val pipeline: Pipeline.FeedbackReturner,
   private val focusMonitor: AccessibilityFocusMonitor,
+  private val focusHistory: AccessibilityFocusActionHistory.Reader?,
 ) {
+  private val webFocus = WebFocusRequest()
+
+  /** A native Tab uses the app's tab order when it starts from the same web item as the reader. */
+  fun webInputFocus(): AccessibilityNodeInfoCompat? {
+    val focus = focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false)
+    return focus?.takeIf {
+      WebInterfaceUtils.supportsWebActions(it) && (it.isFocused || it == focusMonitor.inputFocus)
+    }
+  }
+
+  /** Makes the web field selected with Enter take the keys typed after activation. */
+  fun focusWebFieldForActivation() {
+    val target = focusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false) ?: return
+    if (target.isEditable && !target.isFocused && WebInterfaceUtils.supportsWebActions(target)) {
+      requestInputFocus(target)
+    }
+  }
+
+  /** Follows the matching focus event when a web move selects its target asynchronously. */
+  fun onAccessibilityEvent(event: AccessibilityEvent) {
+    when (event.eventType) {
+      AccessibilityEvent.TYPE_TOUCH_INTERACTION_START,
+      AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> webFocus.clear()
+      AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED -> {
+        if (focusHistory == null ||
+          !webFocus.isWaitingFor(SystemClock.uptimeMillis()) ||
+          !webFocus.isWaitingFor(event.eventTime)) {
+          return
+        }
+        val record = focusHistory.matchFocusActionRecordFromEvent(event)
+        val target = webFocus.take(event.eventTime, record, focusHistory.lastFocusActionRecord)
+        if (target != null && target.isEnabled && target.isFocusable) focusInput(target)
+      }
+    }
+  }
+
   /** Runs an object navigation keyboard action. Returns false for actions it doesn't have. */
   fun perform(action: SandFlyPhysicalKeyboardShortcut, eventId: EventId?): Boolean {
     when (action) {
@@ -117,16 +161,23 @@ class ObjectNavigation(
    */
   private fun focusable(forward: Boolean, eventId: EventId?) {
     val start = current() ?: return
-    // The window's root and reading order that swipes saved, when they hold the focused node: reading
-    // the root again waits for the app, and building the order reads the whole window.
-    val savedRoot = TraversalTreeCache.rootFor(start)
-    // Whether the root was read from the window for an order built from it.
-    val rootRead = savedRoot == null || TraversalTreeCache.savedRootRead()
-    val root = savedRoot ?: AccessibilityNodeInfoUtils.getRoot(start) ?: return
     val direction =
       if (forward) TraversalStrategy.SEARCH_FOCUS_FORWARD else TraversalStrategy.SEARCH_FOCUS_BACKWARD
+    webFocus.clear()
+    val inWeb = WebInterfaceUtils.supportsWebActions(start)
+    if (inWeb && moveWebFocusable(start, direction, eventId)) return
+
+    // The native traversal does not contain the page's descendants. At the end of the page,
+    // continue in the surrounding controls from the node that represents the whole WebView.
+    val pivot = if (inWeb) outerWebNode(start) else start
+    // The window's root and reading order that swipes saved, when they hold the focused node: reading
+    // the root again waits for the app, and building the order reads the whole window.
+    val savedRoot = TraversalTreeCache.rootFor(pivot)
+    // Whether the root was read from the window for an order built from it.
+    val rootRead = savedRoot == null || TraversalTreeCache.savedRootRead()
+    val root = savedRoot ?: AccessibilityNodeInfoUtils.getRoot(pivot) ?: return
     val strategy =
-      TraversalTreeCache.get(root, start)
+      TraversalTreeCache.get(root, pivot)
         ?: TraversalStrategyUtils.getTraversalStrategy(root, FocusFinder(service), direction).also {
           if (it is OrderedTraversalStrategy && !it.missesChildren()) {
             TraversalTreeCache.put(root, it, rootRead)
@@ -145,30 +196,71 @@ class ObjectNavigation(
     val filter =
       object : Filter<AccessibilityNodeInfoCompat>() {
         override fun accept(node: AccessibilityNodeInfoCompat?): Boolean =
-          takesFocus.accept(node) &&
-            !(AccessibilityNodeInfoUtils.isScrollable(node!!) &&
-              AccessibilityNodeInfoUtils.hasMatchingDescendant(node, takesFocus))
+          node != null &&
+            (isWebView(node) ||
+              (takesFocus.accept(node) &&
+                !(AccessibilityNodeInfoUtils.isScrollable(node) &&
+                  AccessibilityNodeInfoUtils.hasMatchingDescendant(node, takesFocus))))
       }
-    val target =
-      TraversalStrategyUtils.searchFocus(strategy, start, direction, filter)
-        ?: (strategy as? OrderedTraversalStrategy)?.dumpTree()?.let { order ->
-          if (forward) order.firstOrNull { filter.accept(it) } else order.lastOrNull { filter.accept(it) }
-        }
-    if (target == null || target == start && !filter.accept(start)) {
-      speak(R.string.no_focusable_item, eventId)
-      return
+
+    var after = pivot
+    val tried = mutableSetOf<AccessibilityNodeInfoCompat>()
+    while (true) {
+      val target = TraversalStrategyUtils.searchFocus(strategy, after, direction, filter) ?: break
+      if (!tried.add(target)) break
+      if (moveToFocusable(target, direction, eventId)) return
+      after = target
     }
-    // SandFly focus first, which speaks the item before it asks the app for anything, then input
-    // focus, which waits for the app and whose event says nothing more.
+    (strategy as? OrderedTraversalStrategy)?.dumpTree()?.let { order ->
+      for (node in if (forward) order else order.asReversed()) {
+        if (node !in tried && filter.accept(node) && moveToFocusable(node, direction, eventId)) return
+      }
+    }
+    speak(R.string.no_focusable_item, eventId)
+  }
+
+  private fun isWebView(node: AccessibilityNodeInfoCompat): Boolean =
+    node.isVisibleToUser && Role.getRole(node) == Role.ROLE_WEB_VIEW &&
+      WebInterfaceUtils.supportsWebActions(node)
+
+  private fun moveToFocusable(
+    target: AccessibilityNodeInfoCompat,
+    direction: Int,
+    eventId: EventId?,
+  ): Boolean {
+    if (isWebView(target)) return moveWebFocusable(target, direction, eventId)
+    // Read the item before requesting input focus, which waits for the app.
     focus(target, eventId, direction)
-    // Where text fields start editing only on activation, Tab reads a text field without giving it
-    // input focus, which would take typed keys and turn browse mode off.
-    if (KeyComboManagerHelper.isTextField(target) && !KeyComboManagerHelper.tabStartsEditing(service)) {
-      return
+    focusInput(target)
+    return true
+  }
+
+  private fun moveWebFocusable(
+    start: AccessibilityNodeInfoCompat,
+    direction: Int,
+    eventId: EventId?,
+  ): Boolean {
+    val action = NavigationAction.Builder()
+      .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+      .setTarget(NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM)
+      .setDirection(direction)
+      .setShouldContinueOutsideWeb(true)
+      .build()
+    val requestedAt = SystemClock.uptimeMillis()
+    if (!pipeline.returnFeedback(eventId, Feedback.webDirectionHtml(start, action))) return false
+    webFocus.begin(action, requestedAt, start.windowId)
+    return true
+  }
+
+  /** Outermost web node in the native traversal order, above any iframe documents. */
+  private fun outerWebNode(start: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat {
+    var outer = start
+    var parent = start.parent
+    while (parent != null) {
+      if (WebInterfaceUtils.supportsWebActions(parent)) outer = parent
+      parent = parent.parent
     }
-    OwnInputFocus.note(target)
-    TraversalTreeCache.onOwnInputFocus(target.windowId)
-    target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)
+    return outer
   }
 
   /**
@@ -210,13 +302,68 @@ class ObjectNavigation(
     pipeline.returnFeedback(eventId, Feedback.speech(service.getString(textRes), SPEAK_OPTIONS))
   }
 
+  /** Requests input focus according to the active keymap after moving the reading focus. */
+  private fun focusInput(target: AccessibilityNodeInfoCompat) {
+    if (KeyComboManagerHelper.isTextField(target) &&
+      !KeyComboManagerHelper.tabStartsEditing(service)) {
+      return
+    }
+    requestInputFocus(target)
+  }
+
+  private fun requestInputFocus(target: AccessibilityNodeInfoCompat) {
+    OwnInputFocus.note(target)
+    TraversalTreeCache.onOwnInputFocus(target.windowId)
+    target.performAction(AccessibilityNodeInfoCompat.ACTION_FOCUS)
+  }
+
+  /** At most one command can still set input focus. An unconfirmed move expires quietly. */
+  internal class WebFocusRequest {
+    private var action: NavigationAction? = null
+    private var requestedAt = 0L
+    private var windowId = -1
+
+    fun begin(action: NavigationAction, time: Long, windowId: Int) {
+      this.action = action
+      requestedAt = time
+      this.windowId = windowId
+    }
+
+    fun clear() {
+      action = null
+    }
+
+    fun isWaitingFor(eventTime: Long): Boolean {
+      if (eventTime - requestedAt >= WEB_BOUNDARY_FOCUS_TIMEOUT_MS) clear()
+      return action != null && eventTime >= requestedAt
+    }
+
+    fun take(
+      eventTime: Long,
+      record: FocusActionRecord?,
+      latest: FocusActionRecord?,
+    ): AccessibilityNodeInfoCompat? {
+      if (!isWaitingFor(eventTime)) return null
+      if (latest != null && latest.extraInfo.navigationAction !== action &&
+        latest.actionTime > requestedAt) {
+        clear()
+        return null
+      }
+      if (record == null || record.extraInfo.navigationAction !== action) return null
+      val target = record.focusedNode
+      if (target.windowId != windowId) return null
+      clear()
+      return target
+    }
+  }
+
   private companion object {
-    val QUEUED_OPTIONS: SpeakOptions =
+    private val QUEUED_OPTIONS: SpeakOptions =
       SpeakOptions.create()
         .setQueueMode(SpeechController.QUEUE_MODE_QUEUE)
         .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
 
-    val SPEAK_OPTIONS: SpeakOptions =
+    private val SPEAK_OPTIONS: SpeakOptions =
       SpeakOptions.create()
         .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
         .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
