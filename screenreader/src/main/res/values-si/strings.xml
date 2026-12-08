@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">සෙ.මී. 1.5</string>
   <string name="value_single_tap_distance_20mm">සෙ.මී. 2</string>
   <string name="title_pref_single_tap_within_tap_time">තට්ටු කිරීම් අතර කාලය තුළ පමණක් එක් වරක් තට්ටු කිරීම</string>
-  <string name="message_focus_delay_single_tap">%1$s සමඟ “සක්‍රිය කිරීමට එක් වරක් තට්ටු කරන්න” ක්‍රියාත්මක වේ: නාභිගත අයිතමය මත හෝ ඒ අසල තට්ටුවක් දෙවරක් තට්ටු කිරීමේ විධානය ක්‍රියාත්මක කරයි.</string>
   <string name="pref_verbosity_title">වාචිකතාව</string>
   <string name="pref_punctuation_title">විරාම ලකුණු සහ සංකේත කියන්න</string>
   <string name="title_pref_category_manage_focus_indicator">නාභිගත දර්ශකය</string>

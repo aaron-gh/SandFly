@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1.5 ಸೆಂ.ಮೀ</string>
   <string name="value_single_tap_distance_20mm">2 ಸೆಂ.ಮೀ</string>
   <string name="title_pref_single_tap_within_tap_time">ಟ್ಯಾಪ್‌ಗಳ ನಡುವಿನ ಸಮಯದೊಳಗೆ ಮಾತ್ರ ಸಿಂಗಲ್-ಟ್ಯಾಪ್</string>
-  <string name="message_focus_delay_single_tap">%1$s ಆಯ್ಕೆ ಮಾಡಿದಾಗ, “ಸಕ್ರಿಯಗೊಳಿಸಲು ಸಿಂಗಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ” ಆನ್ ಆಗುತ್ತದೆ: ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನ ಮೇಲೆ ಅಥವಾ ಅದರ ಹತ್ತಿರ ಟ್ಯಾಪ್ ಮಾಡಿದರೆ ಡಬಲ್-ಟ್ಯಾಪ್ ಕಮಾಂಡ್ ರನ್ ಆಗುತ್ತದೆ.</string>
   <string name="pref_verbosity_title">ಶಬ್ದ ಬಾಹುಳ್ಯ</string>
   <string name="pref_punctuation_title">ವಿರಾಮಚಿಹ್ನೆ ಮತ್ತು ಸಂಕೇತದ ಕುರಿತು ಮಾತನಾಡಿ</string>
   <string name="title_pref_category_manage_focus_indicator">ಫೋಕಸ್ ಸೂಚಕ</string>

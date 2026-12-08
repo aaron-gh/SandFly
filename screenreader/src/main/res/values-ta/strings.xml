@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1.5 செ.மீ.</string>
   <string name="value_single_tap_distance_20mm">2 செ.மீ.</string>
   <string name="title_pref_single_tap_within_tap_time">தட்டுவதற்கு இடைப்பட்ட நேரத்திற்குள் மட்டும் ஒருமுறை தட்டுதல்</string>
-  <string name="message_focus_delay_single_tap">%1$s எனில் “செயல்படுத்த ஒருமுறை தட்டுதல்” இயக்கப்படும்: ஃபோகஸ் செய்யப்பட்ட உருப்படியின் மீது அல்லது அருகில் தட்டினால் இருமுறை தட்டுதலுக்கான கட்டளை இயங்கும்.</string>
   <string name="pref_verbosity_title">மிகைச்சொற்கள்</string>
   <string name="pref_punctuation_title">நிறுத்தற்குறிகளையும் குறியீடுகளையும் படி</string>
   <string name="title_pref_category_manage_focus_indicator">ஃபோகஸ் குறிகாட்டி</string>

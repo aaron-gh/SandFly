@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Einmaliges Tippen nur innerhalb der Zeit zwischen Tippen</string>
-  <string name="message_focus_delay_single_tap">Bei %1$s wird „Zum Aktivieren einmal tippen“ aktiviert: Tippen auf das fokussierte Element oder in seine Nähe führt den Doppeltippen-Befehl aus.</string>
   <string name="pref_verbosity_title">Ausführlichkeit</string>
   <string name="pref_punctuation_title">Satzzeichen und Symbole vorlesen</string>
   <string name="title_pref_category_manage_focus_indicator">Fokusanzeige</string>

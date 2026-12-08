@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Toque único só dentro do tempo entre toques</string>
-  <string name="message_focus_delay_single_tap">Com o atraso %1$s, a opção “Tocar uma vez para ativar” é ativada: um toque no item focado ou perto dele executa o comando de tocar duas vezes.</string>
   <string name="pref_verbosity_title">Verbosidade</string>
   <string name="pref_punctuation_title">Ler pontuação e símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de foco</string>

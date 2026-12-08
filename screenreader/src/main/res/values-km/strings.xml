@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1.5 សង់ទីម៉ែត្រ</string>
   <string name="value_single_tap_distance_20mm">2 សង់ទីម៉ែត្រ</string>
   <string name="title_pref_single_tap_within_tap_time">ចុចតែម្តង តែក្នុងពេលវេលារវាងការប៉ះប៉ុណ្ណោះ</string>
-  <string name="message_focus_delay_single_tap">នៅ %1$s “ចុចតែម្តង ដើម្បី​បើកដំណើរការ” នឹងបើក៖ ការចុចលើ ឬនៅជិតធាតុដែលបានផ្ដោត ដំណើរការពាក្យបញ្ជាចុចពីរដង។</string>
   <string name="pref_verbosity_title">កម្រិតនិយាយ</string>
   <string name="pref_punctuation_title">អាន​សញ្ញាវណ្ណយុត្ត និងនិមិត្តសញ្ញា</string>
   <string name="title_pref_category_manage_focus_indicator">សូចនាករការផ្ដោត</string>
