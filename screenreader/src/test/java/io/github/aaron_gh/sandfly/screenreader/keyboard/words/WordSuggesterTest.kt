@@ -236,6 +236,19 @@ class WordSuggesterTest {
   }
 
   @Test
+  fun wordsOfLinesOfTheWholeList() {
+    val list = englishList()
+    val words = listOf("the", "you", "keyboard", "receive", "zebra", "zucchini")
+    val ids = words.map { list.idOf(it) }.toIntArray()
+    assertTrue(ids.all { it >= 0 })
+    // Next words are looked up once per list of suggestions; a walk through the whole list.
+    val start = System.nanoTime()
+    repeat(20) { list.wordsOf(ids) }
+    println("wordsOf: ${(System.nanoTime() - start) / 20_000} µs a lookup")
+    assertEquals(words, list.wordsOf(ids).toList())
+  }
+
+  @Test
   fun listIsCompact() {
     val list = englishList()
     // About 20 bytes a node.

@@ -100,6 +100,30 @@ class WordSuggester(
   }
 
   /**
+   * Up to [max] words most likely to come next after [previous], the word before the cursor, or at
+   * [sentenceStart], best first, from the [context] model; empty without one or where the model has
+   * no word after [previous]. They start with a capital at the start of a sentence.
+   */
+  fun nextWords(
+    previous: String?,
+    sentenceStart: Boolean,
+    max: Int = MAX_SUGGESTIONS,
+  ): List<String> {
+    val model = context ?: return emptyList()
+    val before = contextOf(previous, sentenceStart) ?: return emptyList()
+    // Room for words the spelling check leaves out.
+    val ids = model.likelyNext(before, max * NEXT_WORD_CANDIDATES)
+    val result = LinkedHashSet<String>()
+    for (word in words.wordsOf(ids)) {
+      if (word == null || !isOffered(word)) continue
+      val formatted = format(word, typed = "")
+      result += if (sentenceStart) language.capitalize(formatted) else formatted
+      if (result.size == max) break
+    }
+    return result.toList()
+  }
+
+  /**
    * The word [typed] should be replaced with when it ends, or null to leave it. [sentenceStart] is
    * whether it starts a sentence, where a capital doesn't make it a name; [previous] is the word
    * before it in the sentence, if any.
@@ -374,6 +398,9 @@ class WordSuggester(
 
   companion object {
     const val MAX_SUGGESTIONS = 8
+
+    /** How many times [MAX_SUGGESTIONS] next words are looked up, for those left out. */
+    private const val NEXT_WORD_CANDIDATES = 3
 
     private const val FREQUENCY_WEIGHT = 0.5
     private const val COST_WEIGHT = 3.0

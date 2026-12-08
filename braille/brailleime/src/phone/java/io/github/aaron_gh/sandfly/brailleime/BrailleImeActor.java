@@ -404,7 +404,8 @@ public class BrailleImeActor {
             imeConnection.inputConnection,
             pending,
             imeConnection.editorInfo,
-            BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context).getLocale());
+            BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context).getLocale(),
+            BrailleUserPreferences.readNextWordSuggestions(context));
     return wordSuggestions;
   }
 

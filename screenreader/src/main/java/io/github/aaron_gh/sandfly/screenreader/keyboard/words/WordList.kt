@@ -95,6 +95,39 @@ class WordList private constructor() {
     return if (node == NONE) null else capitals[node]
   }
 
+  /**
+   * The words read from [lines] of the list file, in their order, null for lines with no
+   * word of the list. One walk through the list, which ends once all are found.
+   */
+  fun wordsOf(lines: IntArray): Array<String?> {
+    val wanted = lines.distinct().filter { it >= 0 }.sorted().toIntArray()
+    val found = arrayOfNulls<String>(wanted.size)
+    var left = wanted.size
+    val path = CharArray(MAX_WORD_LENGTH)
+
+    fun visit(node: Int, depth: Int) {
+      var child = firstChild[node]
+      while (child != NONE && left > 0) {
+        path[depth] = chars[child]
+        if (counts[child] > 0 && ids[child] != NONE) {
+          val at = wanted.binarySearch(ids[child])
+          if (at >= 0 && found[at] == null) {
+            found[at] = String(path, 0, depth + 1)
+            left--
+          }
+        }
+        if (depth + 1 < MAX_WORD_LENGTH) visit(child, depth + 1)
+        child = nextSibling[child]
+      }
+    }
+
+    if (left > 0) visit(ROOT, 0)
+    return Array(lines.size) {
+      val at = wanted.binarySearch(lines[it])
+      if (at >= 0) found[at] else null
+    }
+  }
+
   fun child(node: Int, c: Char): Int {
     var child = firstChild[node]
     while (child != NONE) {

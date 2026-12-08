@@ -162,21 +162,23 @@ public interface SandFlyForBrailleIme {
   /**
    * Returns word suggestions for the word before the cursor of {@code connection} followed by
    * {@code pendingText}, the print of the braille typed and not yet in the field: corrections and
-   * longer words from the word list of {@code locale}, best first. Empty when there are none, as in
-   * password fields.
+   * longer words from the word list of {@code locale}, best first; with {@code nextWords}, where no
+   * word is typed, the words most likely to come next. Empty when there are none, as in password
+   * fields.
    */
   default List<String> getWordSuggestions(
       InputConnection connection,
       String pendingText,
       EditorInfo editorInfo,
-      @Nullable Locale locale) {
+      @Nullable Locale locale,
+      boolean nextWords) {
     return List.of();
   }
 
   /**
-   * Replaces the word before the cursor of {@code connection} with {@code word} and a space, an
-   * edit that the screen reader doesn't speak. Returns false when there is no word before the
-   * cursor.
+   * Replaces the word before the cursor of {@code connection} with {@code word} and a space, or
+   * types them where the next word goes, an edit that the screen reader doesn't speak. Returns
+   * false when there is neither.
    */
   default boolean typeWordSuggestion(InputConnection connection, String word) {
     return false;

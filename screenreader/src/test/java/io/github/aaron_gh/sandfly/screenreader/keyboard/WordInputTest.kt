@@ -28,7 +28,10 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.TestContextModels
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
+import java.io.File
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -490,6 +493,50 @@ class WordInputTest {
     assertFalse(input.takesKey(KeyEvent.KEYCODE_DPAD_DOWN))
     type(" ")
     assertEquals("teh keyb ", field.text.toString())
+  }
+
+  @Test
+  fun nextWordSuggestionsAfterAWord() {
+    val list =
+      listOf(
+          "src/phone/assets/word_lists/en_us.txt",
+          "screenreader/src/phone/assets/word_lists/en_us.txt",
+        )
+        .map(::File)
+        .first { it.exists() }
+        .bufferedReader()
+        .use { WordList.read(it, WordLanguage.EN_US) }
+    val thank = list.idOf("thank")
+    val you = list.idOf("you")
+    val your = list.idOf("your")
+    val suggester = WordData.suggester(context, WordLanguage.EN_US, NO_SPELL_CHECK)!!
+    suggester.context =
+      TestContextModels.model(
+        maxOf(thank, you, your) + 1,
+        listOf(Triple(thank, you, 0.6), Triple(thank, your, 0.1)),
+      )
+    try {
+      type("thank ")
+      // Off by default.
+      assertEquals(
+        context.getString(R.string.sandfly_keyboard_no_suggestions),
+        input.step(next = true, field, editing = true),
+      )
+      prefs.edit {
+        putBoolean(context.getString(R.string.pref_sandfly_keyboard_next_words_key), true)
+      }
+      val said = input.step(next = true, field, editing = true)!!
+      assertTrue(said, said.startsWith("you"))
+      assertTrue(input.step(next = true, field, editing = true)!!.startsWith("your"))
+      assertTrue(input.typeSuggestion(field, editing = true))
+      assertEquals("thank your ", field.text.toString())
+      // Down goes to the app after it.
+      val down = event(KeyEvent.KEYCODE_DPAD_DOWN)
+      assertFalse(input.onKeyDown(KeyEvent.KEYCODE_DPAD_DOWN, down, field))
+    } finally {
+      suggester.context = null
+      prefs.edit { remove(context.getString(R.string.pref_sandfly_keyboard_next_words_key)) }
+    }
   }
 
   private companion object {

@@ -45,6 +45,7 @@ internal object BrailleKeyboardWords : BrailleWordSource {
     pending: String,
     info: EditorInfo,
     locale: Locale?,
+    nextWords: Boolean,
   ): List<String> {
     if (!WordInput.takesWords(info.inputType)) return emptyList()
     val language = language(context, locale) ?: return emptyList()
@@ -52,9 +53,14 @@ internal object BrailleKeyboardWords : BrailleWordSource {
       connection.getTextBeforeCursor(WordInput.MAX_BEFORE, 0)?.toString() ?: return emptyList()
     val after = connection.getTextAfterCursor(1, 0)?.firstOrNull()
     val fieldStart = before.length < WordInput.MAX_BEFORE
-    val word = WordInput.wordBefore(before + pending, after, fieldStart) ?: return emptyList()
+    val word = WordInput.wordBefore(before + pending, after, fieldStart)
+    if (word == null && !(nextWords && pending.isEmpty())) return emptyList()
+    val place = word ?: WordInput.nextWordContext(before, after, fieldStart) ?: return emptyList()
     val suggester =
       WordData.suggester(context, language, spellChoice(context, language)) ?: return emptyList()
+    if (word == null) {
+      return suggester.nextWords(place.previous, place.sentenceStart, WordSuggester.MAX_SUGGESTIONS)
+    }
     return suggester.suggestions(
       word.text,
       WordSuggester.MAX_SUGGESTIONS,
@@ -69,23 +75,29 @@ internal object BrailleKeyboardWords : BrailleWordSource {
       connection.getTextBeforeCursor(WordInput.MAX_BEFORE, 0)?.toString() ?: return false
     val after = connection.getTextAfterCursor(1, 0)?.firstOrNull()
     val fieldStart = before.length < WordInput.MAX_BEFORE
-    val typed = WordInput.wordBefore(before, after, fieldStart) ?: return false
+    val typed =
+      WordInput.wordBefore(before, after, fieldStart)
+        ?: WordInput.nextWordContext(before, after, fieldStart)
+        ?: return false
     // The braille keyboard can give the word a capital as it goes into the field, at the start of a
     // sentence.
     val text =
-      if (typed.text[0].isUpperCase() && word[0].isLowerCase()) {
+      if (typed.text.firstOrNull()?.isUpperCase() == true && word[0].isLowerCase()) {
         word.replaceFirstChar { it.titlecase(Locale.getDefault()) }
       } else {
         word
       } + " "
     SandFlyKeyboardHost.expectEdit(removed = typed.text.length, added = text.length)
     connection.beginBatchEdit()
-    val cursor = cursorPosition(connection)
-    if (cursor != null) {
-      // One change of the text, as the SandFly keyboard makes it.
-      connection.setComposingRegion(cursor - typed.text.length, cursor)
-    } else {
-      connection.deleteSurroundingText(typed.text.length, 0)
+    // A next word is typed at the cursor; a word typed is replaced.
+    if (typed.text.isNotEmpty()) {
+      val cursor = cursorPosition(connection)
+      if (cursor != null) {
+        // One change of the text, as the SandFly keyboard makes it.
+        connection.setComposingRegion(cursor - typed.text.length, cursor)
+      } else {
+        connection.deleteSurroundingText(typed.text.length, 0)
+      }
     }
     connection.commitText(text, 1)
     connection.endBatchEdit()

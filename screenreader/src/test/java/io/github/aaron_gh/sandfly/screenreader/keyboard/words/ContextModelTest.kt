@@ -17,8 +17,6 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard.words
 
 import java.io.ByteArrayInputStream
 import java.io.IOException
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -28,32 +26,8 @@ import org.junit.Test
 /** Reading context models, and their use in [WordSuggester]. */
 class ContextModelTest {
 
-  /**
-   * A model of [unigrams] word probabilities and [pairs] of previous word, next word and
-   * probability, in the format of tools/context_model.py.
-   */
-  private fun model(unigrams: List<Double>, pairs: List<Triple<Int, Int, Double>>): ByteArray {
-    val v = unigrams.size
-    val sorted = pairs.sortedWith(compareBy({ it.first }, { it.second }))
-    val buffer = ByteBuffer.allocate(16 + 32 + v + (v + 2) * 4 + sorted.size * 4)
-    buffer.order(ByteOrder.LITTLE_ENDIAN)
-    buffer.putInt(0x4D434653).putInt(1).putInt(v).putInt(sorted.size)
-    buffer.put(ByteArray(32))
-    fun q(p: Double) = Math.round(-Math.log10(p) * 16).toInt().coerceIn(0, 255).toByte()
-    unigrams.forEach { buffer.put(q(it)) }
-    var offset = 0
-    for (previous in 0..v + 1) {
-      buffer.putInt(offset)
-      offset += sorted.count { it.first == previous }
-    }
-    sorted.forEach {
-      buffer.put((it.second and 0xFF).toByte())
-      buffer.put((it.second shr 8 and 0xFF).toByte())
-      buffer.put((it.second shr 16 and 0xFF).toByte())
-    }
-    sorted.forEach { buffer.put(q(it.third)) }
-    return buffer.array()
-  }
+  private fun model(unigrams: List<Double>, pairs: List<Triple<Int, Int, Double>>) =
+    TestContextModels.bytes(unigrams, pairs)
 
   private fun read(bytes: ByteArray) = ContextModel.read(ByteArrayInputStream(bytes))
 
@@ -99,5 +73,81 @@ class ContextModelTest {
     suggester.context =
       read(model(listOf(0.1, 0.5, 0.4), listOf(Triple(0, 2, 0.9), Triple(0, 1, 0.01))))
     assertEquals("from", suggester.correction("frm", sentenceStart = false, previous = "letter"))
+  }
+
+  @Test
+  fun likelyNextWordsComeMostLikelyFirst() {
+    val model =
+      read(
+        model(
+          listOf(0.1, 0.01, 0.001, 0.05),
+          listOf(
+            Triple(0, 1, 0.2),
+            Triple(0, 2, 0.5),
+            Triple(0, 3, 0.2),
+            Triple(4, 0, 0.3),
+            Triple(1, 2, 0.9),
+          ),
+        )
+      )
+    // Of two as likely after word 0, word 3 is likelier alone.
+    assertEquals(listOf(2, 3, 1), model.likelyNext(0, 5).toList())
+    assertEquals(listOf(2, 3), model.likelyNext(0, 2).toList())
+    assertEquals(listOf(0), model.likelyNext(model.sentenceStart, 3).toList())
+    assertTrue(model.likelyNext(3, 3).isEmpty())
+    assertTrue(model.likelyNext(-1, 3).isEmpty())
+    assertTrue(model.likelyNext(0, 0).isEmpty())
+  }
+
+  @Test
+  fun wordsOfLines() {
+    val text = "the\t100\nbad line\nyou\t50\nThank\t40\n"
+    val words = WordList.read(text.reader().buffered(), WordLanguage.EN_US)
+    assertEquals(
+      listOf("thank", null, "the", "you", "the"),
+      words.wordsOf(intArrayOf(3, 1, 0, 2, 0)).toList(),
+    )
+    assertTrue(words.wordsOf(IntArray(0)).isEmpty())
+  }
+
+  @Test
+  fun nextWordsComeFromTheWordBefore() {
+    val text = "the\t1000\nthank\t500\nyou\t400\nyour\t300\ni\t200\nlondon\t100\n"
+    val words = WordList.read(text.reader().buffered(), WordLanguage.EN_US)
+    val suggester = WordSuggester(WordLanguage.EN_US, words, LearnedWords())
+    assertTrue(suggester.nextWords("thank", sentenceStart = false).isEmpty())
+    suggester.context =
+      read(
+        model(
+          listOf(0.3, 0.1, 0.1, 0.1, 0.1, 0.01),
+          listOf(
+            Triple(1, 2, 0.6),
+            Triple(1, 3, 0.1),
+            Triple(1, 4, 0.05),
+            Triple(6, 4, 0.2),
+            Triple(6, 0, 0.3),
+          ),
+        )
+      )
+    assertEquals(listOf("you", "your", "I"), suggester.nextWords("thank", sentenceStart = false))
+    assertEquals(listOf("you", "your", "I"), suggester.nextWords("Thank", sentenceStart = false))
+    assertEquals(listOf("you"), suggester.nextWords("thank", sentenceStart = false, max = 1))
+    // At the start of a sentence, with a capital.
+    assertEquals(listOf("The", "I"), suggester.nextWords(null, sentenceStart = true))
+    // A word not in the list, or none before, has no next words.
+    assertTrue(suggester.nextWords("zzz", sentenceStart = false).isEmpty())
+    assertTrue(suggester.nextWords(null, sentenceStart = false).isEmpty())
+  }
+
+  @Test
+  fun completionsRankByTheWordBefore() {
+    val text = "letter\t1000\nform\t5000\nfrom\t4000\n"
+    val words = WordList.read(text.reader().buffered(), WordLanguage.EN_US)
+    val suggester = WordSuggester(WordLanguage.EN_US, words, LearnedWords())
+    assertEquals("form", suggester.suggestions("f", previous = "letter").first())
+    suggester.context =
+      read(model(listOf(0.1, 0.5, 0.4), listOf(Triple(0, 2, 0.9), Triple(0, 1, 0.01))))
+    assertEquals("from", suggester.suggestions("f", previous = "letter").first())
+    assertEquals("form", suggester.suggestions("f").first())
   }
 }

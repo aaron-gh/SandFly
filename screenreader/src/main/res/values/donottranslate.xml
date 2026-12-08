@@ -271,6 +271,8 @@
     <bool name="pref_sandfly_keyboard_autocorrect_default">false</bool>
     <string name="pref_sandfly_keyboard_suggestions_key" translatable="false">pref_sandfly_keyboard_suggestions</string>
     <bool name="pref_sandfly_keyboard_suggestions_default">false</bool>
+    <string name="pref_sandfly_keyboard_next_words_key" translatable="false">pref_sandfly_keyboard_next_words</string>
+    <bool name="pref_sandfly_keyboard_next_words_default">false</bool>
     <string name="pref_sandfly_keyboard_word_language_key" translatable="false">pref_sandfly_keyboard_word_language</string>
     <string name="pref_sandfly_keyboard_word_language_default" translatable="false">system</string>
     <!-- WordLanguage's codes, as in pref_sandfly_keyboard_languages_values; read by KeyboardLanguages. -->

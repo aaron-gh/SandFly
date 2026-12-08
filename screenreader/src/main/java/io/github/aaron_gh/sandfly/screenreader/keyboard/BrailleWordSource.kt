@@ -33,8 +33,8 @@ interface BrailleWordSource {
 
   /**
    * Corrections and longer words for the word before the cursor of [connection] followed by
-   * [pending], the print of braille typed and not yet in the field, best first; empty where there
-   * are none.
+   * [pending], the print of braille typed and not yet in the field, best first; with [nextWords],
+   * where no word is typed, the words most likely to come next. Empty where there are none.
    */
   fun suggestions(
     context: Context,
@@ -42,11 +42,13 @@ interface BrailleWordSource {
     pending: String,
     info: EditorInfo,
     locale: Locale?,
+    nextWords: Boolean,
   ): List<String>
 
   /**
-   * Replaces the word before the cursor of [connection] with [word] and a space, an edit that
-   * SandFly doesn't speak. Returns false where there is no word before the cursor.
+   * Replaces the word before the cursor of [connection] with [word] and a space, or types them
+   * where the next word goes, an edit that SandFly doesn't speak. Returns false where there is
+   * neither.
    */
   fun type(connection: InputConnection, word: String): Boolean
 

@@ -5156,6 +5156,8 @@
     <string name="title_pref_sandfly_keyboard_autocorrect">Auto-correct</string>
     <!-- Typing > Physical keyboard: with the SandFly keyboard, Up and Down go through corrections and longer words for the word being typed. Also the name of the reading control. -->
     <string name="title_pref_sandfly_keyboard_suggestions">Word suggestions</string>
+    <!-- Typing > Physical keyboard: with the SandFly keyboard, after a word and a space, the word suggestion commands go through the words most likely to come next. -->
+    <string name="title_pref_sandfly_keyboard_next_words">Next word suggestions</string>
     <!-- Typing > Physical keyboard: when the SandFly keyboard says the correction Space would type, or the first word suggestion, while a word is typed: right after each key, after typing pauses for a time, or never. The values other than Off and Immediately are the pause, such as "0.5 seconds". -->
     <string name="title_pref_sandfly_keyboard_suggestion_pause">Speak suggestion</string>
     <!-- Speak suggestion: never. -->
