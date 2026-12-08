@@ -67,29 +67,6 @@ class SettingsSearchTest {
   }
 
   @Test
-  fun labelShowsDetailsOnlyWhenTheNameDoesNotMatch() {
-    val candidate = Candidate("Swipe up then right", listOf("Read from top"), "Gestures > One finger")
-    assertEquals(
-      "Swipe up then right\nGestures > One finger",
-      SettingsSearch.label(candidate, SettingsSearch.words("swipe up")),
-    )
-    assertEquals(
-      "Swipe up then right\nRead from top\nGestures > One finger",
-      SettingsSearch.label(candidate, SettingsSearch.words("top")),
-    )
-    val shown = Candidate("Read from top", listOf("Alt + Enter"), alwaysShowDetails = true)
-    assertEquals("Read from top\nAlt + Enter", SettingsSearch.label(shown, SettingsSearch.words("top")))
-  }
-
-  @Test
-  fun longDetailsAreShortened() {
-    val candidate = Candidate("Name", listOf("x".repeat(300)))
-    val label = SettingsSearch.label(candidate, SettingsSearch.words("xxx")).toString()
-    assertTrue(label.length < 140)
-    assertTrue(label.endsWith("…"))
-  }
-
-  @Test
   fun summaryShowsDetailsOnlyWhenTheNameDoesNotMatch() {
     val candidate = Candidate("Swipe up then right", listOf("Read from top"), "Gestures > One finger")
     assertEquals(
@@ -109,6 +86,14 @@ class SettingsSearchTest {
     assertNull(SettingsSearch.summary(Candidate("Speech rate"), SettingsSearch.words("rate")))
     val blank = Candidate("Swipe up", listOf(null, " "), alwaysShowDetails = true)
     assertNull(SettingsSearch.summary(blank, SettingsSearch.words("swipe")))
+  }
+
+  @Test
+  fun longDetailsAreShortened() {
+    val candidate = Candidate("Name", listOf("x".repeat(300)))
+    val summary = SettingsSearch.summary(candidate, SettingsSearch.words("xxx")).toString()
+    assertTrue(summary.length < 130)
+    assertTrue(summary.endsWith("…"))
   }
 
   @Test

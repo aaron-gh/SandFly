@@ -141,7 +141,7 @@ As you type, the list under the field shows the results in place of the settings
 
 A result has every word you typed in its title or description, also inside a word. Case and accents are ignored. Each result shows its title and the screens and categories that lead to it, such as **Speech** > **Stopping speech**. Choosing a setting opens its screen with the setting focused. Choosing a command opens it in **Commands**. On return to the main settings screen, focus is on the result you chose.
 
-**Gestures**, **Keyboard shortcuts**, **Commands** and the **Add command** lists of menus have a **Search** field of their own, which works the same way. On **Gestures** and **Keyboard shortcuts**, it finds a gesture or shortcut by its name or by the command assigned to it.
+**Gestures**, **Keyboard shortcuts**, **Commands**, the list of commands for a gesture and the **Add command** lists of menus have a **Search** field of their own, which works the same way. On **Gestures** and **Keyboard shortcuts**, it finds a gesture or shortcut by its name or by the command assigned to it.
 
 ### The user guide {#getting-started-user-guide}
 
