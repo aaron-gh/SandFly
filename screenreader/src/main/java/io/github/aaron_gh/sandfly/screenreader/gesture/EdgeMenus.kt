@@ -37,6 +37,10 @@ import java.util.UUID
  *
  * A submenu has a name, a switch that opens it on the other edge, and its own commands and
  * submenus, saved the same way under a list name of its own.
+ *
+ * The left and right edges also have a switch that splits the menu into a top half and a bottom
+ * half. The edge's own list is the top half, so the menu saved before the split stays there, and the
+ * bottom half is a list of its own ([bottomHalfList]), kept while the switch is off.
  */
 object EdgeMenus {
   /** The most commands a menu has. */
@@ -54,6 +58,22 @@ object EdgeMenus {
 
   /** The key of the switch that makes the menu of [edge] go in from the edge instead of along it. */
   @JvmStatic fun horizontalKey(edge: MenuEdge): String = switchKey(edge) + "_horizontal"
+
+  /** The key of the switch that splits the menu of the left or right [edge] into halves. */
+  @JvmStatic fun halvesKey(edge: MenuEdge): String = switchKey(edge) + "_halves"
+
+  /** Whether the menu of [edge] is split into a top half and a bottom half. */
+  @JvmStatic
+  fun isSplit(prefs: SharedPreferences, edge: MenuEdge): Boolean =
+    edge.side && prefs.getBoolean(halvesKey(edge), false)
+
+  /** The name of the list of the bottom half of the menu of the left or right [edge]. */
+  @JvmStatic fun bottomHalfList(edge: MenuEdge): String = listName(edge) + "_bottom_half"
+
+  /** The lists that are no submenus: each edge's menu, and the bottom halves of the side edges. */
+  @JvmStatic
+  fun topLists(): List<String> =
+    MenuEdge.entries.map(::listName) + MenuEdge.entries.filter { it.side }.map(::bottomHalfList)
 
   /** The key of the command at [position], from 1, in the menu along [edge]. */
   @JvmStatic fun itemKey(edge: MenuEdge, position: Int): String = itemKey(listName(edge), position)
@@ -131,8 +151,8 @@ object EdgeMenus {
     FeatureSupport.supportGestureDetection() && !FormFactorUtils.isAndroidWear()
 
   /**
-   * Every list of the edge menus with the names that lead to it: each edge's menu, followed by the
-   * submenus in it.
+   * Every list of the edge menus with the names that lead to it: each edge's menu, or each half of
+   * a split one, followed by the submenus in it.
    */
   @JvmStatic
   fun lists(context: Context, prefs: SharedPreferences, unassigned: String): List<Pair<String, List<String>>> {
@@ -145,7 +165,15 @@ object EdgeMenus {
         if (submenus.add(id)) add(submenuList(id), names + submenuName(prefs, id))
       }
     }
-    for (edge in MenuEdge.entries) add(listName(edge), listOf(context.getString(title(edge))))
+    for (edge in MenuEdge.entries) {
+      val title = context.getString(title(edge))
+      if (isSplit(prefs, edge)) {
+        add(listName(edge), listOf(title, context.getString(R.string.edge_menu_top_half)))
+        add(bottomHalfList(edge), listOf(title, context.getString(R.string.edge_menu_bottom_half)))
+      } else {
+        add(listName(edge), listOf(title))
+      }
+    }
     return found
   }
 
@@ -182,12 +210,15 @@ object EdgeMenus {
     removeSubmenuKeys(prefs, ids)
   }
 
-  /** Deletes the settings of submenus that neither edge menu holds, such as ones restored alone. */
+  /**
+   * Deletes the settings of submenus that no edge menu holds, such as ones restored alone. Those of
+   * a bottom half are kept while its edge is not split.
+   */
   @JvmStatic
   fun deleteUnusedSubmenus(prefs: SharedPreferences, unassigned: String) {
     val used = HashSet<String>()
-    for (edge in MenuEdge.entries) {
-      collectSubmenus(prefs, listName(edge), unassigned, used)
+    for (list in topLists()) {
+      collectSubmenus(prefs, list, unassigned, used)
     }
     val saved = HashSet<String>()
     val listPrefix = PREFIX + SUBMENU_LIST_PREFIX
@@ -226,15 +257,21 @@ object EdgeMenus {
 
   /**
    * The menu along [edge] as touch uses it: none while its switch is off or it has no commands.
-   * Submenus without commands, and a submenu inside itself, are left out.
+   * Submenus without commands, and a submenu inside itself, are left out. A split menu has the
+   * items of its top half followed by those of its bottom half.
    */
   @JvmStatic
-  fun read(prefs: SharedPreferences, edge: MenuEdge, unassigned: String): Menu =
-    if (prefs.getBoolean(switchKey(edge), false)) {
-      read(prefs, listName(edge), prefs.getBoolean(horizontalKey(edge), false), unassigned, emptySet())
-    } else {
-      Menu.NONE
+  fun read(prefs: SharedPreferences, edge: MenuEdge, unassigned: String): Menu {
+    if (!prefs.getBoolean(switchKey(edge), false)) {
+      return Menu.NONE
     }
+    val horizontal = prefs.getBoolean(horizontalKey(edge), false)
+    val menu = read(prefs, listName(edge), horizontal, unassigned, emptySet())
+    if (!isSplit(prefs, edge)) {
+      return menu
+    }
+    return Menu.halves(menu, read(prefs, bottomHalfList(edge), horizontal, unassigned, emptySet()))
+  }
 
   private fun read(
     prefs: SharedPreferences,
@@ -400,6 +437,11 @@ object EdgeMenus {
     private val commands: List<String>,
     val horizontal: Boolean = false,
     private val submenus: List<Submenu?> = emptyList(),
+    /**
+     * How many of the items are in the top half of the edge, the rest being in the bottom half, or
+     * [EdgeSwipeTracker.NOT_SPLIT].
+     */
+    val topHalfItems: Int = EdgeSwipeTracker.NOT_SPLIT,
   ) {
     private var names: List<String>? = null
 
@@ -443,6 +485,21 @@ object EdgeMenus {
 
     companion object {
       @JvmField val NONE = Menu(emptyList())
+
+      /** The menu of an edge split into [top] and [bottom] halves, which go the same way. */
+      @JvmStatic
+      fun halves(top: Menu, bottom: Menu): Menu {
+        if (top.size + bottom.size == 0) {
+          return NONE
+        }
+        fun submenusOf(menu: Menu) = List(menu.size) { menu.submenus.getOrNull(it) }
+        return Menu(
+          top.commands + bottom.commands,
+          top.horizontal,
+          submenusOf(top) + submenusOf(bottom),
+          top.size,
+        )
+      }
 
       /** A menu of items named [names] that run no commands, for the gesture trainer. */
       @JvmStatic

@@ -990,6 +990,23 @@ class GestureTrainerActivity : AppCompatActivity() {
     )
   }
 
+  private fun halfTitle(half: ScreenHalf): Int =
+    if (half == ScreenHalf.TOP) R.string.edge_menu_top_half else R.string.edge_menu_bottom_half
+
+  /** "at the left edge", or, for an item of a split menu, the half of the edge it is in. */
+  private fun menuEdgeText(shape: Shape.EdgeMenu): String =
+    getString(
+      when (shape.half) {
+        null -> if (shape.edge == MenuEdge.LEFT) R.string.gesture_trainer_edge_left else R.string.gesture_trainer_edge_right
+        ScreenHalf.TOP ->
+          if (shape.edge == MenuEdge.LEFT) R.string.gesture_trainer_edge_left_top
+          else R.string.gesture_trainer_edge_right_top
+        else ->
+          if (shape.edge == MenuEdge.LEFT) R.string.gesture_trainer_edge_left_bottom
+          else R.string.gesture_trainer_edge_right_bottom
+      }
+    )
+
   private fun edgeMenuKey(edge: MenuEdge): Int =
     if (edge == MenuEdge.LEFT) R.string.pref_screen_edge_menu_left_key
     else R.string.pref_screen_edge_menu_right_key
@@ -1047,11 +1064,19 @@ class GestureTrainerActivity : AppCompatActivity() {
 
   private fun exerciseName(exercise: Exercise): String {
     val menu = exercise.shape as? Shape.EdgeMenu ?: return gestureName(exercise.gestureId)
+    val half = menu.half
+    val title =
+      if (half == null) {
+        settingTitle(edgeMenuKey(menu.edge))
+      } else {
+        SettingsSearch.path(listOf(settingTitle(edgeMenuKey(menu.edge)), getString(halfTitle(half))))
+      }
+    // In a split menu, items are counted from the first of their half, as on its settings screen.
     return getString(
       R.string.gesture_trainer_menu_title,
-      settingTitle(edgeMenuKey(menu.edge)),
+      title,
       menu.names[menu.item],
-      menu.item + 1,
+      menu.item - menu.firstOf(half) + 1,
     )
   }
 
@@ -1337,23 +1362,44 @@ class GestureTrainerActivity : AppCompatActivity() {
 
   /** How to choose the item of a menu across the screen: where each item is, from the edge. */
   private fun howToMenuAcross(shape: Shape.EdgeMenu): String {
-    val items = shape.names.size
+    // A split menu has the items of the half the slide starts in.
+    val half = shape.half
+    val items = shape.countOf(half)
+    val item = shape.item - shape.firstOf(half)
     val width = limits.screenWidth.toFloat()
     fun startOf(item: Int) =
       EdgeSwipeTracker.horizontalMenuItemStart(item, items, width, limits.edgeFirstStagePx)
     return getString(
       R.string.gesture_trainer_how_menu_horizontal,
-      getString(
-        if (shape.edge == MenuEdge.LEFT) R.string.gesture_trainer_edge_left
-        else R.string.gesture_trainer_edge_right
-      ),
+      menuEdgeText(shape),
       mm(limits.edgeFirstStagePx),
       items,
-      shape.item + 1,
+      item + 1,
       shape.names[shape.item],
       cm(startOf(1) - startOf(0)),
-      cm(startOf(shape.item)),
-      cm(startOf(shape.item + 1)),
+      cm(startOf(item)),
+      cm(startOf(item + 1)),
+    )
+  }
+
+  /** How to choose the item of a menu along the edge: where each item is, from the top. */
+  private fun howToMenuAlong(shape: Shape.EdgeMenu): String {
+    // The items of each half of a split menu divide that half of the edge.
+    val half = shape.half
+    val items = shape.countOf(half)
+    val item = shape.item - shape.firstOf(half)
+    val length = if (half == null) limits.screenHeight.toFloat() else limits.screenHeight / 2f
+    val top = if (half == ScreenHalf.BOTTOM) length else 0f
+    return getString(
+      R.string.gesture_trainer_how_menu,
+      menuEdgeText(shape),
+      mm(limits.edgeFirstStagePx),
+      items,
+      item + 1,
+      shape.names[shape.item],
+      cm(length / items),
+      cm(top + length * item / items),
+      cm(top + length * (item + 1) / items),
     )
   }
 
@@ -1445,25 +1491,7 @@ class GestureTrainerActivity : AppCompatActivity() {
         )
       Shape.Scrub -> getString(R.string.gesture_trainer_how_scrub)
       is Shape.EdgeSlide -> howToEdge(shape)
-      is Shape.EdgeMenu ->
-        if (shape.horizontal) {
-          howToMenuAcross(shape)
-        } else {
-          getString(
-            R.string.gesture_trainer_how_menu,
-            getString(
-              if (shape.edge == MenuEdge.LEFT) R.string.gesture_trainer_edge_left
-              else R.string.gesture_trainer_edge_right
-            ),
-            mm(limits.edgeFirstStagePx),
-            shape.names.size,
-            shape.item + 1,
-            shape.names[shape.item],
-            cm(limits.screenHeight.toFloat() / shape.names.size),
-            cm(limits.screenHeight.toFloat() * shape.item / shape.names.size),
-            cm(limits.screenHeight.toFloat() * (shape.item + 1) / shape.names.size),
-          )
-        }
+      is Shape.EdgeMenu -> if (shape.horizontal) howToMenuAcross(shape) else howToMenuAlong(shape)
       is Shape.CornerTaps ->
         getString(
           R.string.gesture_trainer_how_corner,

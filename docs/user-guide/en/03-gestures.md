@@ -123,6 +123,19 @@ While an edge is a menu, the gestures that slide along it and scrolling along it
 
 To slide in from the edge instead, turn on **Slide in from the edge** on the same screen; it can be changed while the edge is a menu. Each edge has its own switch, off by default. Start at the very edge and slide in toward the middle of the screen. The menu starts at the distance to the first click, and the commands divide the rest of the width, or of the height for the top and bottom edges, equally, from the distance to the first click to the other edge of the screen, so each command is always at the same place. Sliding back toward the edge goes back through the commands. Moving across the slide more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back returns to the commands. The menu then replaces the slides in from that edge, including from its corners, and the gestures and scripts that use them, such as Home and Overview from the bottom edge or the notification shade from the top edge. In a corner, a slide in from the side edge with a gesture comes before a menu along the top or bottom edge. The gestures that slide along the edge and scrolling along it work again. With scrolling along that edge on, a slide in that drifts along the edge early on scrolls instead.
 
+#### Split a side edge menu into halves {#gestures-edge-menu-halves}
+
+The left and right edge menus can be split into a top half and a bottom half, each with its own commands:
+
+1. Go to **Gestures** > **Edges** > **Left edge menu** or **Right edge menu**.
+2. Turn on **Split into top and bottom halves**. It can be changed while the edge is a menu.
+
+The screen then shows **Top half** and **Bottom half**, each with its commands and submenus, **Add command** and **Add submenu**. The commands that the menu had before go in the top half. Each half holds up to 20 items. Turning the switch off keeps the bottom half, and only the top half is used.
+
+With **Slide in from the edge** on, a slide in from the top half of the edge goes through the commands of the top half, and a slide in from the bottom half through those of the bottom half. A slide in from a half without commands is an edge gesture, such as **Swipe right from the left edge, bottom half**. With **Slide in from the edge** off, the commands of the top half divide the top half of the edge equally, and those of the bottom half the bottom half; sliding along the edge goes from one half to the other.
+
+**Add to edge menu** on the screen of a command lists the halves separately, such as **Left edge menu** > **Top half**. A submenu opened from either half, or from the other edge, uses the whole edge until the edge returns to its own menu.
+
 #### Edge submenus {#gestures-edge-submenus}
 
 An edge menu can hold submenus, and a submenu can hold commands and more submenus. Choose **Add submenu** on the menu's screen and type a name. A submenu holds up to 20 items and is one of the 20 items of the menu that holds it. Each submenu has **Open**, **Move up**, **Move down**, **Rename** and **Delete**. A submenu's screen has **Open on the other edge**, off by default, **Add command**, **Add submenu**, **Rename** and **Delete**.

@@ -596,6 +596,38 @@ class AttemptAnalyzerTest {
     assertEquals(3f, report.measures.single { it.kind == MeasureKind.MENU_ITEM }.value)
   }
 
+  // A left edge menu split into halves: Option 1 in the top half, Options 2 to 4 in the bottom.
+  private fun splitMenuItem(item: Int, horizontal: Boolean) =
+    Exercise(
+      TrainerExercises.MENU_GESTURE_ID,
+      Shape.EdgeMenu(
+        MenuEdge.LEFT,
+        item = item,
+        names = listOf("Option 1", "Option 2", "Option 3", "Option 4"),
+        sample = false,
+        horizontal = horizontal,
+        topHalfItems = 1,
+      ),
+    )
+
+  @Test
+  fun splitMenuAlongDividesTheBottomHalfAmongItsItems() {
+    // The bottom 10 cm hold three items; 16 cm from the top is the second of them.
+    val path = line(0, 10f, 1100f, 10f, 1600f, durationMs = 300)
+    val report = analyzer.analyze(splitMenuItem(2, horizontal = false), listOf(touch(path)), emptyList(), menuChoice = 2)
+    assertTrue(report.problems.toString(), report.success)
+    assertEquals(3f, report.measures.single { it.kind == MeasureKind.MENU_ITEM }.value)
+  }
+
+  @Test
+  fun splitMenuAcrossUsesTheHalfTheSlideStartsIn() {
+    // Three items of 3 cm beyond the first stage in the bottom half; 8.5 cm in is the third.
+    val path = line(0, 10f, 1500f, 850f, 1510f, durationMs = 300)
+    val report = analyzer.analyze(splitMenuItem(3, horizontal = true), listOf(touch(path)), emptyList(), menuChoice = 3)
+    assertTrue(report.problems.toString(), report.success)
+    assertEquals(4f, report.measures.single { it.kind == MeasureKind.MENU_ITEM }.value)
+  }
+
   @Test
   fun menuAcrossLiftedAtAnotherItem_namesBothItems() {
     val path = line(0, 10f, 1000f, 400f, 1000f, durationMs = 300)

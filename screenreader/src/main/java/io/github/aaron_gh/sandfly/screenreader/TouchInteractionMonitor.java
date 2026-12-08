@@ -729,7 +729,8 @@ public class TouchInteractionMonitor
             this::edgeScrolls,
             edgeSwipeListener,
             this::edgeMenuItemCount,
-            this::edgeMenuSlidesIn);
+            this::edgeMenuSlidesIn,
+            this::edgeMenuTopHalfItems);
     systemTapTimeoutMs =
         ViewConfiguration.getTapTimeout()
             + context
@@ -1036,6 +1037,15 @@ public class TouchInteractionMonitor
    */
   private boolean edgeMenuSlidesIn(MenuEdge edge) {
     return touchEdgeMenu(edge).getHorizontal();
+  }
+
+  /**
+   * Returns how many items of the menu that {@link #edgeMenuItemCount} has just given for the touch
+   * are in the edge's top half, or {@link EdgeSwipeTracker#NOT_SPLIT}. A submenu opened on the edge
+   * takes the whole edge.
+   */
+  private int edgeMenuTopHalfItems(MenuEdge edge) {
+    return touchEdgeMenu(edge).getTopHalfItems();
   }
 
   /**
