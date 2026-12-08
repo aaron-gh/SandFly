@@ -66,6 +66,35 @@ private constructor(
   fun hasPair(previous: Int, word: Int): Boolean =
     previous in 0..vocabularySize && findPair(previous, word) >= 0
 
+  /**
+   * The ids of up to [max] words most likely after [previous] ([sentenceStart] at the start of a
+   * sentence), most likely first, from the pairs the model has. Of words as likely, the one more
+   * likely alone comes first. Empty for an id the model lacks.
+   */
+  fun likelyNext(previous: Int, max: Int): IntArray {
+    if (previous !in 0..vocabularySize || max <= 0) return IntArray(0)
+    val start = offsets[previous]
+    val end = offsets[previous + 1]
+    // Lower keys are likelier: the pair's quantized -log10, then the word's alone, then its id.
+    val keys = LongArray(minOf(max, end - start))
+    var size = 0
+    for (pair in start until end) {
+      val word = nextAt(pair)
+      val key =
+        ((probabilities[pair].toLong() and 0xFF) shl 40) or
+          ((unigrams[word].toLong() and 0xFF) shl 32) or
+          word.toLong()
+      if (size == keys.size && key >= keys[size - 1]) continue
+      var i = if (size < keys.size) size++ else size - 1
+      while (i > 0 && keys[i - 1] > key) {
+        keys[i] = keys[i - 1]
+        i--
+      }
+      keys[i] = key
+    }
+    return IntArray(size) { (keys[it] and 0xFFFFFFFFL).toInt() }
+  }
+
   private fun findPair(previous: Int, word: Int): Int {
     var low = offsets[previous]
     var high = offsets[previous + 1] - 1

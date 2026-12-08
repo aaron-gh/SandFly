@@ -172,6 +172,14 @@ internal class WordInput(
       context.resources.getBoolean(R.bool.pref_sandfly_keyboard_suggestions_default),
     )
 
+  /** Whether the word suggestions offer the words likely to come next where no word is typed. */
+  private fun nextWordsOn(): Boolean =
+    suggestionsOn() &&
+      prefs.getBoolean(
+        context.getString(R.string.pref_sandfly_keyboard_next_words_key),
+        context.resources.getBoolean(R.bool.pref_sandfly_keyboard_next_words_default),
+      )
+
   /**
    * The abbreviations that Space and Enter expand in the field being edited, empty where none are
    * or the field takes no suggestions.
@@ -457,7 +465,7 @@ internal class WordInput(
       move(open, next)
       return describe(open)
     }
-    val word = if (wordActive) currentWord(connection) else null
+    val word = (if (wordActive) currentWord(connection) else null) ?: nextWordPlace(connection)
     if (word == null) return context.getString(R.string.sandfly_keyboard_no_suggestions)
     val offer = validOffer()
     offered = null
@@ -481,7 +489,7 @@ internal class WordInput(
     }
     var open = list
     if (open == null) {
-      val word = if (wordActive) currentWord(connection) else null
+      val word = (if (wordActive) currentWord(connection) else null) ?: nextWordPlace(connection)
       val offer = validOffer()?.takeIf { it.typed == word?.text }
       offered = null
       val words =
@@ -715,14 +723,16 @@ internal class WordInput(
     keepsWord: Boolean,
   ): Boolean {
     val end = word.start + word.text.length
-    val before = connection.getTextBeforeCursor(word.text.length, 0)?.toString()
-    if (before != word.text) return false
+    if (word.text.isNotEmpty()) {
+      val before = connection.getTextBeforeCursor(word.text.length, 0)?.toString()
+      if (before != word.text) return false
+    }
     SandFlyKeyboardHost.expectEdit(removed = word.text.length, added = text.length)
     ownEditEnd = word.start + text.length
     ownEditUntil = SystemClock.uptimeMillis() + OWN_EDIT_MS
     ownEditKeepsWord = keepsWord
     connection.beginBatchEdit()
-    connection.setComposingRegion(word.start, end)
+    if (word.text.isNotEmpty()) connection.setComposingRegion(word.start, end)
     connection.commitText(text, 1)
     connection.endBatchEdit()
     wordActive = keepsWord
@@ -762,11 +772,35 @@ internal class WordInput(
     return Word(typed.text, cursor - typed.text.length, typed.sentenceStart, typed.previous)
   }
 
+  /** The suggestions for [word]; for an empty one, where the next word goes, the next words. */
   private fun suggestionsFor(
     word: Word,
     suggester: WordSuggester,
     max: Int = WordSuggester.MAX_SUGGESTIONS,
-  ): List<String> = suggester.suggestions(word.text, max, word.previous, word.sentenceStart)
+  ): List<String> =
+    if (word.text.isEmpty()) {
+      if (nextWordsOn()) {
+        suggester.nextWords(word.previous, word.sentenceStart, max)
+      } else {
+        emptyList()
+      }
+    } else {
+      suggester.suggestions(word.text, max, word.previous, word.sentenceStart)
+    }
+
+  /**
+   * Where the next word goes, as an empty word at the cursor, with Next word suggestions on and no
+   * word typed before the cursor; otherwise null.
+   */
+  private fun nextWordPlace(connection: InputConnection): Word? {
+    if (!fieldTakesWords || !nextWordsOn()) return null
+    val after = connection.getTextAfterCursor(1, 0)?.firstOrNull()
+    val before = connection.getTextBeforeCursor(MAX_BEFORE, 0)?.toString() ?: return null
+    val fieldStart = before.length < MAX_BEFORE
+    val place = nextWordContext(before, after, fieldStart) ?: return null
+    val cursor = cursorPosition(connection) ?: return null
+    return Word("", cursor, place.sentenceStart, place.previous)
+  }
 
   /** Where the cursor is, from the selection updates or else the field's extracted text. */
   private fun cursorPosition(connection: InputConnection): Int? {
@@ -865,6 +899,22 @@ internal class WordInput(
           if (it.isEmpty()) fieldStart else it.last() in SENTENCE_ENDS
         }
       return TypedWord(text, sentenceStart, previousWord(before.substring(0, start)))
+    }
+
+    /**
+     * Where the next word goes at the end of [before], the text before the cursor: an empty word,
+     * with the word before it or the start of a sentence, after spaces or at the start of a
+     * sentence. Null where a word is typed there, or [after], the character after the cursor, is
+     * part of one. [fieldStart] is whether [before] starts at the start of the field.
+     */
+    fun nextWordContext(before: String, after: Char?, fieldStart: Boolean): TypedWord? {
+      if (after != null && WordList.isWordCharacter(normal(after))) return null
+      val last = before.lastOrNull()
+      if (last != null && WordList.isWordCharacter(normal(last))) return null
+      val trimmed = before.trimEnd { it == ' ' || it == '\t' || it in OPENING }
+      val sentenceStart = if (trimmed.isEmpty()) fieldStart else trimmed.last() in SENTENCE_ENDS
+      if (!sentenceStart && last != ' ') return null
+      return TypedWord("", sentenceStart, if (sentenceStart) null else previousWord(before))
     }
 
     /**

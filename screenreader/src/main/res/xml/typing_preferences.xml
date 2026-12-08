@@ -111,6 +111,10 @@
         android:defaultValue="@bool/pref_sandfly_keyboard_suggestions_default"
         android:key="@string/pref_sandfly_keyboard_suggestions_key"
         android:title="@string/title_pref_sandfly_keyboard_suggestions" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_sandfly_keyboard_next_words_default"
+        android:key="@string/pref_sandfly_keyboard_next_words_key"
+        android:title="@string/title_pref_sandfly_keyboard_next_words" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
         android:defaultValue="@string/pref_sandfly_keyboard_suggestion_pause_default"
         android:entries="@array/pref_sandfly_keyboard_suggestion_pause_entries"

@@ -25,7 +25,10 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.TestContextModels
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
+import java.io.File
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -80,8 +83,11 @@ class BrailleKeyboardWordsTest {
     }
   }
 
-  private fun suggestions(pending: String = "", info: EditorInfo = text) =
-    BrailleKeyboardWords.suggestions(context, field, pending, info, Locale.ENGLISH)
+  private fun suggestions(
+    pending: String = "",
+    info: EditorInfo = text,
+    nextWords: Boolean = false,
+  ) = BrailleKeyboardWords.suggestions(context, field, pending, info, Locale.ENGLISH, nextWords)
 
   @Test
   fun suggestsForTheWordInTheField() {
@@ -126,17 +132,46 @@ class BrailleKeyboardWordsTest {
   }
 
   @Test
-  fun nothingTypedWithoutAWord() {
-    field.type("my ")
+  fun nothingTypedWithoutAWordOrAPlaceForTheNext() {
+    field.type("my,")
     assertFalse(BrailleKeyboardWords.type(field, "keyboard"))
-    assertEquals("my ", field.text.toString())
+    assertEquals("my,", field.text.toString())
+  }
+
+  @Test
+  fun nextWordsAfterAWordAndASpace() {
+    val list =
+      listOf(
+          "src/phone/assets/word_lists/en_us.txt",
+          "screenreader/src/phone/assets/word_lists/en_us.txt",
+        )
+        .map(::File)
+        .first { it.exists() }
+        .bufferedReader()
+        .use { WordList.read(it, WordLanguage.EN_US) }
+    val thank = list.idOf("thank")
+    val you = list.idOf("you")
+    val suggester = WordData.loaded(WordLanguage.EN_US)!!
+    suggester.context =
+      TestContextModels.model(maxOf(thank, you) + 1, listOf(Triple(thank, you, 0.6)))
+    try {
+      field.type("thank ")
+      assertTrue(suggestions().isEmpty())
+      assertEquals(listOf("you"), suggestions(nextWords = true))
+      // Braille held for a word: suggestions for it.
+      assertFalse("you" in suggestions(pending = "keyb", nextWords = true))
+      assertTrue(BrailleKeyboardWords.type(field, "you"))
+      assertEquals("thank you ", field.text.toString())
+    } finally {
+      suggester.context = null
+    }
   }
 
   @Test
   fun brailleLanguageWithoutAWordListHasNoSuggestions() {
     field.type("keyb")
     val words =
-      BrailleKeyboardWords.suggestions(context, field, "", text, Locale.forLanguageTag("ja"))
+      BrailleKeyboardWords.suggestions(context, field, "", text, Locale.forLanguageTag("ja"), true)
     assertTrue(words.toString(), words.isEmpty())
   }
 }

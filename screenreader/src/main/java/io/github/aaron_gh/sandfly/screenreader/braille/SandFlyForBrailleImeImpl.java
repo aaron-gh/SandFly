@@ -452,11 +452,12 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
       InputConnection connection,
       String pendingText,
       EditorInfo editorInfo,
-      @Nullable Locale locale) {
+      @Nullable Locale locale,
+      boolean nextWords) {
     BrailleWordSource source = BrailleWordSource.getInstance();
     return source == null
         ? List.of()
-        : source.suggestions(service, connection, pendingText, editorInfo, locale);
+        : source.suggestions(service, connection, pendingText, editorInfo, locale, nextWords);
   }
 
   @Override
