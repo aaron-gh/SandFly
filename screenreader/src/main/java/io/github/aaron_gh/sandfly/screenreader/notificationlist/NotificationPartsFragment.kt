@@ -108,9 +108,12 @@ class NotificationPartsFragment : SandFlyBaseFragment() {
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
-      // Rows are reused for other parts, so every bind replaces both actions.
-      val index = NotificationParts.order(prefs).indexOf(part)
-      setMoveActions(holder.itemView, index, NotificationPart.entries.size) { move(part, it) }
+      // Rows are reused for other parts, so every bind replaces the actions.
+      val order = NotificationParts.order(prefs)
+      val index = order.indexOf(part)
+      setMoveActions(holder.itemView, index, order.size, { order.map { context.getString(it.title) } }) {
+        move(part, it)
+      }
     }
   }
 }

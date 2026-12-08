@@ -45,7 +45,7 @@ The screen of a macro has:
 - **Add to home screen**: adds a home screen shortcut that runs the macro on the screen that you open it from. Renaming the macro renames the shortcut; deleting the macro disables it. Not every launcher supports shortcuts.
 - **Rename**, **Export to file**, **Upload to the SandFly directory** and **Delete macro**. An upload includes the macros that the macro runs. See [](#profiles-item-directory).
 
-Choose a step for these actions, which are also accessibility actions on the step: **Edit**, **Add step after**, **Move up**, **Move down** and **Delete**. Deleting an **If** or a repeat also deletes its **Else if**, **Else** and end steps, and keeps the steps inside it. A macro has at most 200 steps.
+Choose a step for these actions, which are also accessibility actions on the step: **Edit**, **Add step after**, **Move up**, **Move down**, **Move to top**, **Move to bottom**, **Move before…** and **Delete**. **Move before…** lists the other steps and moves the step right before the one you choose. Deleting an **If** or a repeat also deletes its **Else if**, **Else** and end steps, and keeps the steps inside it. A macro has at most 200 steps.
 
 When the blocks of a macro don't match, such as an **If** without **End if**, the screen shows the step and the problem under **Steps**, and the macro doesn't run.
 
@@ -134,7 +134,7 @@ When a condition has tests, **Add test** first asks for **Join with and** or **J
 - **Edit**.
 - **Change to**: reverses the test, such as **Keyboard hidden**, **Screen unlocked**, **No item on screen** or **App not in front**.
 - **Join with and** or **Join with or**, for tests after the first.
-- **Move up**, **Move down** and **Delete**.
+- **Move up**, **Move down**, **Move to top**, **Move to bottom**, **Move before…** and **Delete**.
 
 "And" goes before "or": the condition is met when all the tests of one of the groups that "or" separates are met. A condition has at most 20 tests.
 

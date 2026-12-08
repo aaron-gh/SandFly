@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFra
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.moveOptions
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -326,7 +327,10 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
     choose(getString(R.string.macro_item_kind), names, kinds.indexOf(old)) { then(kinds[it]) }
   }
 
-  /** A row of a list that can be moved, edited and deleted from its accessibility actions. */
+  /**
+   * A row of a list that can be moved, edited and deleted from its accessibility actions. [names]
+   * are the names of the rows of the list, for Move before.
+   */
   protected open inner class ListRow(
     context: Context,
     rowKey: String,
@@ -334,6 +338,7 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
     private val count: Int,
     name: CharSequence,
     private val level: Int = 0,
+    private val names: List<CharSequence>? = null,
   ) : Preference(context) {
     init {
       key = rowKey
@@ -360,7 +365,7 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
           ?: row.paddingStart.also { row.setTag(R.id.macro_step_base_padding, it) }
       val indent = (INDENT_DP * row.resources.displayMetrics.density).toInt()
       row.setPaddingRelative(base + level * indent, row.paddingTop, row.paddingEnd, row.paddingBottom)
-      setMoveActions(row, index, count) { move(it) }
+      setMoveActions(row, index, count, names?.let { { it } }) { move(it) }
       val editText = getString(R.string.notification_edit)
       if (editable) {
         ViewCompat.replaceAccessibilityAction(
@@ -479,11 +484,13 @@ class MacroFragment : MacroEditorFragment() {
     }
     // The names of the commands, looked up together.
     val commands = Commands.labels(context, macro.steps.map { (it as? Macros.RunCommand)?.value.orEmpty() })
-    macro.steps.forEachIndexed { index, step ->
-      val name =
+    val names =
+      macro.steps.mapIndexed { index, step ->
         if (step is Macros.RunCommand) commands[index] ?: getString(R.string.macro_step_unavailable)
         else Macros.describe(context, step)
-      list.addPreference(StepRow(context, macro.steps, index, name, flow.level[index]))
+      }
+    macro.steps.indices.forEach { index ->
+      list.addPreference(StepRow(context, macro.steps, names, index, flow.level[index]))
     }
     // A script's commands are assigned on the script's page.
     val external = Macros.isExternal(macro.id)
@@ -629,12 +636,11 @@ class MacroFragment : MacroEditorFragment() {
       step !== Macros.ExitLoop &&
       step !== Macros.StopMacro
 
-  private fun showActions(steps: List<Macros.Step>, index: Int, name: CharSequence) {
+  private fun showActions(steps: List<Macros.Step>, names: List<CharSequence>, index: Int, name: CharSequence) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (isEditable(steps[index])) actions += R.string.notification_edit to { editStep(index) }
     if (steps.size < Macros.MAX_STEPS) actions += R.string.macro_add_step_after to { addStep(index + 1) }
-    if (index > 0) actions += R.string.action_move_up to { move(steps, index, -1) }
-    if (index < steps.size - 1) actions += R.string.action_move_down to { move(steps, index, 1) }
+    actions += moveOptions(requireContext(), index, steps.size, { names }) { move(steps, index, it) }
     actions += R.string.menu_delete to { delete(index, name) }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
   }
@@ -1275,17 +1281,19 @@ class MacroFragment : MacroEditorFragment() {
     }
   }
 
-  /** A step, at [index] of [steps], indented by the [level] of blocks it is in. */
+  /** A step, at [index] of [steps], whose names are [names], indented by the [level] of blocks it is in. */
   private inner class StepRow(
     context: Context,
     private val steps: List<Macros.Step>,
+    private val names: List<CharSequence>,
     index: Int,
-    private val name: CharSequence,
     level: Int,
-  ) : ListRow(context, rowKey(index), index, steps.size, name, level) {
+  ) : ListRow(context, rowKey(index), index, steps.size, names[index], level, names) {
+    private val name: CharSequence = names[index]
+
     init {
       setOnPreferenceClickListener {
-        showActions(steps, index, name)
+        showActions(steps, names, index, name)
         true
       }
     }
@@ -1396,9 +1404,8 @@ class MacroConditionFragment : MacroEditorFragment() {
         }
       )
     }
-    clauses.forEachIndexed { index, clause ->
-      list.addPreference(ClauseRow(context, clauses, index, clauseText(index, clause)))
-    }
+    val names = clauses.mapIndexed { index, clause -> clauseText(index, clause) }
+    clauses.indices.forEach { index -> list.addPreference(ClauseRow(context, clauses, names, index)) }
   }
 
   /** Asks for a test and adds it at the end, joined to the tests before it with or when [or]. */
@@ -1476,7 +1483,12 @@ class MacroConditionFragment : MacroEditorFragment() {
     return true
   }
 
-  private fun showActions(clauses: List<Macros.Clause>, index: Int, name: CharSequence) {
+  private fun showActions(
+    clauses: List<Macros.Clause>,
+    names: List<CharSequence>,
+    index: Int,
+    name: CharSequence,
+  ) {
     val clause = clauses[index]
     val reversed = Macros.describe(requireContext(), clause.copy(not = !clause.not))
     val actions = ArrayList<Pair<String, () -> Unit>>()
@@ -1487,22 +1499,25 @@ class MacroConditionFragment : MacroEditorFragment() {
         getString(if (clause.or) R.string.macro_join_with_and else R.string.macro_join_with_or) to
           { change(clauses, index) { it.copy(or = !it.or) } }
     }
-    if (index > 0) actions += getString(R.string.action_move_up) to { move(clauses, index, -1) }
-    if (index < clauses.size - 1) actions += getString(R.string.action_move_down) to { move(clauses, index, 1) }
+    actions +=
+      moveOptions(requireContext(), index, clauses.size, { names }) { move(clauses, index, it) }
+        .map { (text, action) -> getString(text) to action }
     actions += getString(R.string.menu_delete) to { delete(clauses, index, name) }
     choose(name, actions.map { it.first }) { actions[it].second() }
   }
 
-  /** A test, at [index] of [clauses]. */
+  /** A test, at [index] of [clauses], whose names are [names]. */
   private inner class ClauseRow(
     context: Context,
     private val clauses: List<Macros.Clause>,
+    private val names: List<CharSequence>,
     index: Int,
-    private val name: CharSequence,
-  ) : ListRow(context, rowKey(index), index, clauses.size, name) {
+  ) : ListRow(context, rowKey(index), index, clauses.size, names[index], names = names) {
+    private val name: CharSequence = names[index]
+
     init {
       setOnPreferenceClickListener {
-        showActions(clauses, index, name)
+        showActions(clauses, names, index, name)
         true
       }
     }

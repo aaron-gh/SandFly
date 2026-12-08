@@ -146,6 +146,8 @@ To add a submenu, choose **Add submenu** and enter its name. Choose the submenu 
 
 - **Open**: opens a submenu.
 - **Move up** and **Move down**: move the item one place.
+- **Move to top** and **Move to bottom**: move the item to the first or last place.
+- **Move before…**: lists the other items, and moves the item right before the one you choose.
 - **Move to**: moves the item to the end of another menu or submenu, named by its path, such as "SandFly menu > Reading". A command already there isn't added twice.
 - **Rename** and **Delete**: rename or delete a submenu. Deleting a submenu deletes everything in it.
 - **Remove**: removes a command from the menu.
@@ -186,7 +188,7 @@ Reading controls change what swipe up and swipe down do, such as moving by words
 
 The screen has these groups:
 
-- **Current**: the reading controls in the list, in order. Choose a control for **Move up**, **Move down** and **Remove**, which are also accessibility actions on the control.
+- **Current**: the reading controls in the list, in order. Choose a control for **Move up**, **Move down**, **Move to top**, **Move to bottom**, **Move before…** and **Remove**, which are also accessibility actions on the control. **Move before…** lists the other controls and moves the control right before the one you choose.
 - **Options**: the settings of the screen. See [](#commands-reading-control-options).
 - **Not in reading controls**: the reading controls that aren't in the list, in groups. Double-tap a control to add it at the end of **Current**. Groups are collapsed until you double-tap them.
 
