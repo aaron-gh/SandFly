@@ -2118,6 +2118,16 @@ public class TouchInteractionMonitor
       // With Single-tap to activate, a tap on the focused item runs the double-tap command, and
       // two taps elsewhere are two taps.
       exploreSecondTap();
+    } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
+        && touchFocusUserIntentTimeout < SINGLE_TAP_FOCUS_DELAY_MS
+        && !singleTapActivation
+        && service.shouldUseSandFlyGestureDetection()
+        && !isOnKeyboard(touchDownX, touchDownY)
+        && !isDoubleTapAfterSwipe()) {
+      // With a Focus delay under 0.1 seconds and Single-tap to activate off, taps only focus, so
+      // two quick taps are two taps rather than the double-tap command. The keyboard has its own
+      // Typing focus delay and typing method.
+      exploreSecondTap();
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP) {
       if (serviceHandlesDoubleTap) {
         dispatchGestureToMainThreadAndClear(gestureEvent);
@@ -2510,10 +2520,10 @@ public class TouchInteractionMonitor
     return true;
   }
 
-  /** Explores the second of two quick taps away from the focused item as it lifts. */
+  /** Explores the second of two quick taps that don't run the double-tap command, as it lifts. */
   private void exploreSecondTap() {
     if (fingerDown || state != STATE_TOUCH_INTERACTING) {
-      LogUtils.v(LOG_TAG, "Double tap dropped: Single-tap to activate is on");
+      LogUtils.v(LOG_TAG, "Double tap dropped: taps don't run the double-tap command");
       return;
     }
     keepMonitorTouchExplore = false;
@@ -4138,6 +4148,8 @@ public class TouchInteractionMonitor
   // Below this Focus delay, a swipe may not reach the touch slop before touch exploration starts,
   // so a movement of EARLY_SWIPE_MOVE_CM already waits for the swipe.
   private static final int SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS = 50;
+  // Focus delays below this, in applied milliseconds, turn on Single-tap to activate when chosen.
+  private static final int SINGLE_TAP_FOCUS_DELAY_MS = 100;
   private static final float EARLY_SWIPE_MOVE_CM = 0.04f;
 
   private final SwipeReportDelay swipeReportDelay = new SwipeReportDelay();

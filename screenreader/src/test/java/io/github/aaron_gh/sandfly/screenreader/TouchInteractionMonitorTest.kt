@@ -1056,6 +1056,28 @@ class TouchInteractionMonitorTest {
     assertEquals(requestsBefore, reporter.requests.size)
   }
 
+  @Test
+  fun quickDoubleTapWithAShortFocusDelayAndSingleTapOffIsTwoTaps() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), false)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
+      .commit()
+    mainLooper.idle()
+    focusItem(Rect(100, 150, 300, 250), FocusActionInfo.LOGICAL_NAVIGATION)
+    // Two quick taps on the focused item, with no move events.
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 40)
+    touchAt(ACTION_DOWN, 160f, 200f, 120)
+    touchAt(ACTION_UP, 160f, 200f, 160)
+    runUntil(600)
+
+    assertEquals(listOf<Int>(), service.gestures)
+    // The second tap is explored instead.
+    assertEquals(1, service.tapExplorations)
+  }
+
   /**
    * Turns Single-tap to activate on, with Double-tap after a swipe set to [afterSwipe], and focuses
    * an item away from where the tests tap.
