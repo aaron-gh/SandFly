@@ -4842,6 +4842,12 @@
     <string name="title_pref_edge_menu_bottom_switch">Use the bottom edge as a menu</string>
     <!-- Title of the switch, on the screen of an edge menu, that makes the menu go in from the edge: one finger slides in from that edge toward the middle of the screen, instead of sliding along the edge. [CHAR LIMIT=NONE]-->
     <string name="title_pref_edge_menu_horizontal">Slide in from the edge</string>
+    <!-- Title of the switch, on the screen of the left or right edge menu, that splits the menu into a top half and a bottom half of the edge, each with its own commands. [CHAR LIMIT=NONE]-->
+    <string name="title_pref_edge_menu_halves">Split into top and bottom halves</string>
+    <!-- Title of the list of commands of the top half of a left or right edge menu split into halves, and the name of that half in the list of edge menus to add a command to. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_top_half">Top half</string>
+    <!-- Title of the list of commands of the bottom half of a left or right edge menu split into halves, and the name of that half in the list of edge menus to add a command to. [CHAR LIMIT=NONE]-->
+    <string name="edge_menu_bottom_half">Bottom half</string>
     <!-- Button that adds a command at the end of an edge menu. [CHAR LIMIT=NONE]-->
     <string name="edge_menu_add_command">Add command</string>
     <!-- Button on the screen of a command that adds it to an edge menu, and the title of the list of edge menus to choose from. [CHAR LIMIT=NONE]-->

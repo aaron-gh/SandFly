@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation
 import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
+import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
@@ -109,7 +110,8 @@ sealed interface Shape {
   /**
    * Choosing [item] of the menu along [edge], whose items are [names]: the user's menu, or sample
    * items when [sample] is true, as the edge has no menu. When [horizontal] is true, the menu goes
-   * across the screen, through a slide in from the edge.
+   * across the screen, through a slide in from the edge. A menu split into halves has the first
+   * [topHalfItems] items in its top half, otherwise [EdgeSwipeTracker.NOT_SPLIT].
    */
   data class EdgeMenu(
     val edge: MenuEdge,
@@ -117,7 +119,28 @@ sealed interface Shape {
     val names: List<String>,
     val sample: Boolean,
     val horizontal: Boolean = false,
-  ) : Shape
+    val topHalfItems: Int = EdgeSwipeTracker.NOT_SPLIT,
+  ) : Shape {
+    /** The half of the edge that [item] is in, or null when the menu is not split. */
+    val half: ScreenHalf?
+      get() =
+        when {
+          topHalfItems == EdgeSwipeTracker.NOT_SPLIT -> null
+          item < topHalfItems -> ScreenHalf.TOP
+          else -> ScreenHalf.BOTTOM
+        }
+
+    /** The index of the first item of [half], or 0 when the menu is not split. */
+    fun firstOf(half: ScreenHalf?): Int = if (half == ScreenHalf.BOTTOM) topHalfItems else 0
+
+    /** The number of items of [half], or of the whole menu when it is not split. */
+    fun countOf(half: ScreenHalf?): Int =
+      when (half) {
+        null -> names.size
+        ScreenHalf.TOP -> topHalfItems
+        else -> names.size - topHalfItems
+      }
+  }
 }
 
 enum class ScreenHalf {
@@ -589,10 +612,11 @@ object TrainerExercises {
       else (0 until menu.size).map { menu.name(context, it) }
     // The sample menu goes along the edge, as touch gives it.
     val horizontal = !sample && menu.horizontal
+    val topHalfItems = if (sample) EdgeSwipeTracker.NOT_SPLIT else menu.topHalfItems
     return names.indices
       .shuffled()
       .take(MENU_EXERCISES_PER_EDGE)
-      .map { Exercise(MENU_GESTURE_ID, Shape.EdgeMenu(edge, it, names, sample, horizontal)) }
+      .map { Exercise(MENU_GESTURE_ID, Shape.EdgeMenu(edge, it, names, sample, horizontal, topHalfItems)) }
   }
 
   fun sampleMenuItems(context: Context): List<String> =

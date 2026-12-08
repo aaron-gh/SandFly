@@ -105,6 +105,72 @@ class EdgeMenusTest {
   }
 
   @Test
+  fun menuSavedBeforeTheSplitIsTheTopHalf() {
+    prefs.edit().clear().commit()
+    prefs.edit().putBoolean(EdgeMenus.switchKey(MenuEdge.LEFT), true).commit()
+    EdgeMenus.setItems(prefs, MenuEdge.LEFT, listOf("COMMAND_1", "COMMAND_2"))
+    EdgeMenus.setItems(prefs, EdgeMenus.bottomHalfList(MenuEdge.LEFT), listOf("COMMAND_3"))
+    // Not split: the saved menu as before, without the bottom half.
+    val whole = EdgeMenus.read(prefs, MenuEdge.LEFT, "UNASSIGNED")
+    assertEquals(2, whole.size)
+    assertEquals(EdgeSwipeTracker.NOT_SPLIT, whole.topHalfItems)
+    prefs.edit().putBoolean(EdgeMenus.halvesKey(MenuEdge.LEFT), true).commit()
+    val split = EdgeMenus.read(prefs, MenuEdge.LEFT, "UNASSIGNED")
+    assertEquals(3, split.size)
+    assertEquals(2, split.topHalfItems)
+    assertEquals(listOf("COMMAND_1", "COMMAND_2", "COMMAND_3"), (0 until 3).map { split.command(it) })
+    assertTrue(EdgeMenus.isKey(EdgeMenus.halvesKey(MenuEdge.LEFT)))
+    assertTrue(EdgeMenus.isKey(EdgeMenus.itemKey(EdgeMenus.bottomHalfList(MenuEdge.LEFT), 1)))
+  }
+
+  @Test
+  fun splitMenuKeepsTheSubmenusOfEachHalf() {
+    prefs.edit().clear().commit()
+    prefs
+      .edit()
+      .putBoolean(EdgeMenus.switchKey(MenuEdge.RIGHT), true)
+      .putBoolean(EdgeMenus.halvesKey(MenuEdge.RIGHT), true)
+      .commit()
+    val bottom = EdgeMenus.bottomHalfList(MenuEdge.RIGHT)
+    val media = EdgeMenus.addSubmenu(prefs, bottom, "Media", "UNASSIGNED")!!
+    EdgeMenus.addCommand(prefs, EdgeMenus.submenuList(media), "COMMAND_1", "UNASSIGNED")
+    val menu = EdgeMenus.read(prefs, MenuEdge.RIGHT, "UNASSIGNED")
+    assertEquals(0, menu.topHalfItems)
+    assertEquals("Media", menu.submenu(0)!!.name)
+    // Kept while the switch is off, so turning it on again brings the bottom half back.
+    prefs.edit().putBoolean(EdgeMenus.halvesKey(MenuEdge.RIGHT), false).commit()
+    EdgeMenus.deleteUnusedSubmenus(prefs, "UNASSIGNED")
+    assertEquals("Media", EdgeMenus.submenuName(prefs, media))
+    assertEquals(0, EdgeMenus.read(prefs, MenuEdge.RIGHT, "UNASSIGNED").size)
+  }
+
+  @Test
+  fun splitMenuIsListedByHalves() {
+    prefs.edit().clear().commit()
+    val context = RuntimeEnvironment.getApplication()
+    prefs.edit().putBoolean(EdgeMenus.halvesKey(MenuEdge.LEFT), true).commit()
+    EdgeMenus.addSubmenu(prefs, EdgeMenus.bottomHalfList(MenuEdge.LEFT), "Media", "UNASSIGNED")
+    val lists = EdgeMenus.lists(context, prefs, "UNASSIGNED")
+    assertEquals(EdgeMenus.listName(MenuEdge.LEFT) to listOf("Left edge menu", "Top half"), lists[0])
+    assertEquals(EdgeMenus.bottomHalfList(MenuEdge.LEFT) to listOf("Left edge menu", "Bottom half"), lists[1])
+    assertEquals(listOf("Left edge menu", "Bottom half", "Media"), lists[2].second)
+    assertEquals(listOf("Right edge menu"), lists[3].second)
+  }
+
+  @Test
+  fun topAndBottomEdgesAreNeverSplit() {
+    prefs.edit().clear().commit()
+    prefs
+      .edit()
+      .putBoolean(EdgeMenus.switchKey(MenuEdge.TOP), true)
+      .putBoolean(EdgeMenus.halvesKey(MenuEdge.TOP), true)
+      .commit()
+    EdgeMenus.setItems(prefs, MenuEdge.TOP, listOf("COMMAND_1"))
+    assertFalse(EdgeMenus.isSplit(prefs, MenuEdge.TOP))
+    assertEquals(EdgeSwipeTracker.NOT_SPLIT, EdgeMenus.read(prefs, MenuEdge.TOP, "UNASSIGNED").topHalfItems)
+  }
+
+  @Test
   fun submenuIsReadWithItsCommandsAndDeletedWithTheSubmenusInIt() {
     prefs.edit().clear().commit()
     prefs.edit().putBoolean(EdgeMenus.switchKey(MenuEdge.LEFT), true).commit()

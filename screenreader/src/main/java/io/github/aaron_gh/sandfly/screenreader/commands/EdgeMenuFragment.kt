@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.content.SharedPreferences
+import androidx.annotation.StringRes
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
@@ -36,6 +37,9 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 /**
  * Gestures > Edges > Left edge menu, Right edge menu, Top edge menu or Bottom edge menu: the switch
  * that makes the edge a menu, the switch that makes the menu go in from the edge, and the menu's commands and submenus in order.
+ * The left and right edges also have the switch that splits the menu into halves; while it is on,
+ * the screen has the commands and submenus of the top half and of the bottom half, each with its
+ * own Add command and Add submenu.
  * Each command has Change command, Move up, Move down and Remove; each submenu has Open, Move up,
  * Move down, Rename and Delete.
  *
@@ -61,10 +65,6 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     submenuId?.let { EdgeMenus.submenuName(prefs, it) } ?: getText(EdgeMenus.title(edge))
 
   override fun build(screen: PreferenceGroup) {
-    val context = requireContext()
-    val items = EdgeMenus.items(prefs, list, unassigned)
-    // Closes the gap left by a command changed to none.
-    EdgeMenus.setItems(prefs, list, items)
     val id = submenuId
     if (id == null) {
       EdgeMenus.deleteUnusedSubmenus(prefs, unassigned)
@@ -75,17 +75,12 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
         prefs.edit { putBoolean(otherEdgeKey, it) }
       }
     }
-    val category = screen.category(R.string.item_list_current)
-    val labels = Commands.labels(context, items)
-    items.forEachIndexed { index, value ->
-      val name = EdgeMenus.submenuId(value)?.let { EdgeMenus.itemName(context, value) } ?: labels[index] ?: value
-      category.addPreference(ItemRow(context, items, index, name))
-    }
-    if (items.size < EdgeMenus.MAX_ITEMS) {
-      screen.link(getString(R.string.edge_menu_add_command), null, EdgeMenuAddCommandFragment::class.java) {
-        putString(EdgeMenuAddCommandFragment.ARG_LIST, list)
-      }
-      screen.action(getString(R.string.menu_add_submenu)) { addSubmenu() }
+    if (id == null && EdgeMenus.isSplit(prefs, edge)) {
+      // Each half with its own Add command and Add submenu.
+      buildList(screen, list, R.string.edge_menu_top_half, inCategory = true)
+      buildList(screen, EdgeMenus.bottomHalfList(edge), R.string.edge_menu_bottom_half, inCategory = true)
+    } else {
+      buildList(screen, list, R.string.item_list_current, inCategory = false)
     }
     if (id != null) {
       screen.action(getString(R.string.menu_rename)) { renameSubmenu(id) { activity?.title = it } }
@@ -95,16 +90,43 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     }
   }
 
+  /**
+   * Adds the items of [list] under [title], followed by Add command and Add submenu, which go in the
+   * category too when [inCategory] is true.
+   */
+  private fun buildList(screen: PreferenceGroup, list: String, @StringRes title: Int, inCategory: Boolean) {
+    val context = requireContext()
+    val items = EdgeMenus.items(prefs, list, unassigned)
+    // Closes the gap left by a command changed to none.
+    EdgeMenus.setItems(prefs, list, items)
+    val category = screen.category(title)
+    val labels = Commands.labels(context, items)
+    items.forEachIndexed { index, value ->
+      val name = EdgeMenus.submenuId(value)?.let { EdgeMenus.itemName(context, value) } ?: labels[index] ?: value
+      category.addPreference(ItemRow(context, list, items, index, name))
+    }
+    if (items.size < EdgeMenus.MAX_ITEMS) {
+      val group = if (inCategory) category else screen
+      group.link(getString(R.string.edge_menu_add_command), null, EdgeMenuAddCommandFragment::class.java) {
+        putString(EdgeMenuAddCommandFragment.ARG_LIST, list)
+      }
+      group.action(getString(R.string.menu_add_submenu)) { addSubmenu(list) }
+    }
+  }
+
   private fun buildSwitches(screen: PreferenceGroup) {
     val switchKey = EdgeMenus.switchKey(edge)
-    // Which way the menu goes can only be changed while the edge is a menu.
+    // Which way the menu goes, and whether it is split, can only be changed while the edge is a
+    // menu.
     lateinit var horizontalSwitch: Preference
+    var halvesSwitch: Preference? = null
     screen.switch(
       getString(EdgeMenus.switchTitle(edge)),
       prefs.getBoolean(switchKey, false),
     ) {
       prefs.edit { putBoolean(switchKey, it) }
       horizontalSwitch.isEnabled = it
+      halvesSwitch?.isEnabled = it
     }
     val horizontalKey = EdgeMenus.horizontalKey(edge)
     horizontalSwitch =
@@ -115,10 +137,19 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
         prefs.edit { putBoolean(horizontalKey, it) }
       }
     horizontalSwitch.isEnabled = prefs.getBoolean(switchKey, false)
+    if (edge.side) {
+      val halvesKey = EdgeMenus.halvesKey(edge)
+      halvesSwitch =
+        screen.switch(getString(R.string.title_pref_edge_menu_halves), prefs.getBoolean(halvesKey, false)) {
+          prefs.edit { putBoolean(halvesKey, it) }
+          rebuild()
+        }
+      halvesSwitch.isEnabled = prefs.getBoolean(switchKey, false)
+    }
   }
 
-  /** Opens the list of commands for [position], from 1, which saves the one chosen there. */
-  private fun pickCommand(position: Int, title: CharSequence) {
+  /** Opens the list of commands for [position], from 1, of [list], which saves the one chosen there. */
+  private fun pickCommand(list: String, position: Int, title: CharSequence) {
     val preference =
       GestureListPreference(requireContext(), EdgeMenus.itemKey(list, position), title, unassigned)
     GestureListPreference.showCommandList(this, preference)
@@ -136,7 +167,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     }
   }
 
-  private fun addSubmenu() {
+  private fun addSubmenu(list: String) {
     askName(getString(R.string.menu_add_submenu)) { name ->
       EdgeMenus.addSubmenu(prefs, list, name, unassigned)
       rebuild()
@@ -177,7 +208,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
   }
 
   // The lists that hold the submenu [id]: this screen's list, or, on the submenu's own screen, the
-  // list it was opened from, found by looking through both edges.
+  // list it was opened from, found by looking through every edge and half.
   private fun holders(id: String): List<String> {
     val value = EdgeMenus.submenuValue(id)
     val found = ArrayList<String>()
@@ -189,30 +220,30 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
         if (seen.add(child)) look(EdgeMenus.submenuList(child))
       }
     }
-    MenuEdge.entries.forEach { look(EdgeMenus.listName(it)) }
+    EdgeMenus.topLists().forEach { look(it) }
     return found
   }
 
-  private fun showActions(items: List<String>, index: Int, name: CharSequence) {
+  private fun showActions(list: String, items: List<String>, index: Int, name: CharSequence) {
     val id = EdgeMenus.submenuId(items[index])
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (id != null) {
       actions += R.string.menu_open to { open(id) }
     } else {
-      actions += R.string.edge_menu_change_command to { pickCommand(index + 1, name) }
+      actions += R.string.edge_menu_change_command to { pickCommand(list, index + 1, name) }
     }
-    if (index > 0) actions += R.string.action_move_up to { move(items, index, -1) }
-    if (index < items.size - 1) actions += R.string.action_move_down to { move(items, index, 1) }
+    if (index > 0) actions += R.string.action_move_up to { move(list, items, index, -1) }
+    if (index < items.size - 1) actions += R.string.action_move_down to { move(list, items, index, 1) }
     if (id != null) {
       actions += R.string.menu_rename to { renameSubmenu(id) }
       actions += R.string.menu_delete to { confirmDelete(id) { rebuild() } }
     } else {
-      actions += R.string.quick_settings_remove to { remove(items, index, name) }
+      actions += R.string.quick_settings_remove to { remove(list, items, index, name) }
     }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
   }
 
-  private fun move(items: List<String>, index: Int, offset: Int): Boolean {
+  private fun move(list: String, items: List<String>, index: Int, offset: Int): Boolean {
     val target = index + offset
     if (index !in items.indices || target !in items.indices) {
       return false
@@ -225,7 +256,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     return true
   }
 
-  private fun remove(items: List<String>, index: Int, name: CharSequence): Boolean {
+  private fun remove(list: String, items: List<String>, index: Int, name: CharSequence): Boolean {
     if (index !in items.indices) {
       return false
     }
@@ -235,9 +266,10 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
     return true
   }
 
-  /** A command or submenu of the menu, at [index] of [items]. */
+  /** A command or submenu of the menu, at [index] of [items], the items of [list]. */
   private inner class ItemRow(
     context: Context,
+    private val list: String,
     private val items: List<String>,
     private val index: Int,
     private val name: CharSequence,
@@ -249,7 +281,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
       isIconSpaceReserved = false
       title = name
       setOnPreferenceClickListener {
-        showActions(items, index, name)
+        showActions(list, items, index, name)
         true
       }
     }
@@ -264,10 +296,10 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
         AccessibilityActionCompat(R.id.accessibility_custom_action_3, firstText),
         firstText,
       ) { _, _ ->
-        if (submenu != null) open(submenu) else pickCommand(index + 1, name)
+        if (submenu != null) open(submenu) else pickCommand(list, index + 1, name)
         true
       }
-      setMoveActions(row, index, items.size) { move(items, index, it) }
+      setMoveActions(row, index, items.size) { move(list, items, index, it) }
       val removeText = getString(if (submenu != null) R.string.menu_delete else R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,
@@ -278,7 +310,7 @@ class EdgeMenuFragment : NotificationCodeFragment(R.string.title_pref_edge_menu_
           confirmDelete(submenu) { rebuild() }
           true
         } else {
-          remove(items, index, name)
+          remove(list, items, index, name)
         }
       }
     }
