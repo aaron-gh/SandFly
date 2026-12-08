@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard
 import android.content.Context
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,7 @@ class KeymapBehaviorTest {
   @Before
   fun setUp() {
     context = RuntimeEnvironment.getApplication()
+    FormFactorUtils.initialize(context)
     SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
   }
 
