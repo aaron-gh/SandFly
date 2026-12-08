@@ -184,7 +184,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 
 **Gestures** in SandFly settings has, from the top:
 
-- **Search**: finds a gesture by its name or by the command it runs, and opens its list of commands.
+- **Search**: a field that stays at the top while the list scrolls. As you type, it lists the gestures that have each word you typed in their names or in the commands they run, in place of the screen's list, and SandFly says how many it found. Choosing a gesture opens its list of commands. Clear the field to see the screen's list again. See [](#getting-started-search).
 - **Perform gesture**: opens the list of commands of the gesture you make. See [](#gestures-perform).
 - **Practice gestures**: opens a page where SandFly says what each gesture you make does. See [](#gestures-practice).
 - **Gesture trainer**: see [](#gestures-trainer).
@@ -197,7 +197,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - **Gestures in apps**, **Gesture profiles**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-profiles), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
-The categories are collapsed each time the screen opens. Activate a category to expand it. Each gesture in a category shows the command it runs. On return from a gesture's list of commands, also one opened with **Perform gesture** or **Search**, the gesture's category is expanded and focus is on the gesture.
+The categories are collapsed each time the screen opens. Activate a category to expand it. Each gesture in a category shows the command it runs. On return from a gesture's list of commands, also one opened with **Perform gesture**, the gesture's category is expanded and focus is on the gesture. On return to the gestures that **Search** found, focus is on the gesture you chose.
 
 On a watch, the screen also has **Reserve gestures for Vibration Watch**; see [](#devices).
 

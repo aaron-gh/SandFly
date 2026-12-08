@@ -8,7 +8,7 @@ For gestures and gesture profiles, see [](#gestures). For keyboard shortcuts and
 
 **Commands** in SandFly settings lists every command, in categories. Each category opens the list of its commands. Under the name of a command, SandFly lists the gestures and the keyboard shortcut that run it.
 
-**Search commands**, at the top of the screen, stays in place while the list scrolls. As you type, the list shows the commands of every category that have each word you typed in their names, also inside a word, with the category under each name. Names that start with what you typed come first. Case and accents are ignored. SandFly says how many commands it found. Clear the field to see the categories again.
+**Search commands**, at the top of the screen, stays in place while the list scrolls. As you type, the list shows the commands of every category that have each word you typed in their names, also inside a word, with the category under each name. Names that start with what you typed come first. Case and accents are ignored. SandFly says how many commands it found. The **Search** key of the keyboard closes the keyboard. Clear the field to see the categories again.
 
 The list holds only the commands that the device supports. For example, commands that need Android 11 or later, a vibrator or a braille display aren't listed on devices without them.
 
@@ -135,8 +135,8 @@ If you open the menu with a gesture that ends with your fingers on the screen, s
 The SandFly menu is a list of commands and submenus. Any command can be in it.
 
 1. In SandFly settings, choose **SandFly menu**.
-2. Choose **Add command**. The commands are listed by category. Categories are collapsed; double-tap a category to expand it.
-3. Double-tap a command. SandFly adds it at the end of the menu and announces "added". The command leaves the list, and focus stays in the category.
+2. Choose **Add command**. The commands are listed by category. Categories are collapsed; double-tap a category to expand it. To find a command by name, type in the **Search** field at the top.
+3. Double-tap a command. SandFly adds it at the end of the menu and announces "added". The command leaves the list, and focus stays in the category, or, among the commands that **Search** found, moves to the next one.
 
 You can also add a command from its screen in **Commands**, with **Add to SandFly menu**. See [](#commands-assign).
 

@@ -132,15 +132,16 @@ The main settings screen lists the settings screens: Speech, Verbosity, Sound an
 
 #### Search the settings {#getting-started-search}
 
-**Search**, at the top of the main settings screen, finds settings and commands on every settings screen.
+The **Search** field at the top of the main settings screen finds settings and commands on every settings screen. It stays in place while the list scrolls.
 
-1. Choose **Search**.
-2. Type one or more words, then search.
-3. Choose a result.
+1. Double-tap **Search** and type one or more words.
+2. Choose a result.
 
-A result has every word you typed in its title or description, also inside a word. Case and accents are ignored. Each result shows its title and the screens and categories that lead to it, such as **Speech** > **Stopping speech**. Choosing a setting opens its screen with the setting focused. Choosing a command opens it in **Commands**.
+As you type, the list under the field shows the results in place of the settings screens, and SandFly says how many it found. The **Search** key of the keyboard closes the keyboard. Clear the field to see the settings screens again.
 
-The **Gestures** and **Keyboard shortcuts** screens have a **Search** of their own, which finds a gesture or shortcut by its name or by the command assigned to it.
+A result has every word you typed in its title or description, also inside a word. Case and accents are ignored. Each result shows its title and the screens and categories that lead to it, such as **Speech** > **Stopping speech**. Choosing a setting opens its screen with the setting focused. Choosing a command opens it in **Commands**. On return to the main settings screen, focus is on the result you chose.
+
+**Gestures**, **Keyboard shortcuts**, **Commands** and the **Add command** lists of menus have a **Search** field of their own, which works the same way. On **Gestures** and **Keyboard shortcuts**, it finds a gesture or shortcut by its name or by the command assigned to it.
 
 ### The user guide {#getting-started-user-guide}
 

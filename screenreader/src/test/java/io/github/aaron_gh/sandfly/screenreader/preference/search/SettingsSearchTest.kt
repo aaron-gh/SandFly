@@ -22,6 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.EditorAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -86,6 +87,28 @@ class SettingsSearchTest {
     val label = SettingsSearch.label(candidate, SettingsSearch.words("xxx")).toString()
     assertTrue(label.length < 140)
     assertTrue(label.endsWith("…"))
+  }
+
+  @Test
+  fun summaryShowsDetailsOnlyWhenTheNameDoesNotMatch() {
+    val candidate = Candidate("Swipe up then right", listOf("Read from top"), "Gestures > One finger")
+    assertEquals(
+      "Gestures > One finger",
+      SettingsSearch.summary(candidate, SettingsSearch.words("swipe up")),
+    )
+    assertEquals(
+      "Read from top\nGestures > One finger",
+      SettingsSearch.summary(candidate, SettingsSearch.words("top")),
+    )
+    val shown = Candidate("Read from top", listOf("Alt + Enter"), alwaysShowDetails = true)
+    assertEquals("Alt + Enter", SettingsSearch.summary(shown, SettingsSearch.words("top")))
+  }
+
+  @Test
+  fun summaryIsNullWithoutDetailsOrPath() {
+    assertNull(SettingsSearch.summary(Candidate("Speech rate"), SettingsSearch.words("rate")))
+    val blank = Candidate("Swipe up", listOf(null, " "), alwaysShowDetails = true)
+    assertNull(SettingsSearch.summary(blank, SettingsSearch.words("swipe")))
   }
 
   @Test

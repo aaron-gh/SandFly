@@ -50,9 +50,10 @@ import java.util.function.Consumer
 import java.util.function.Predicate
 
 /**
- * Search in settings: Search on the main settings screen finds settings and commands on every
- * screen, and Search on a long screen finds its rows. Search asks for a text in a dialog, and lists
- * what has every word of it in another, to choose from.
+ * Search in settings: the search field of the main settings screen finds settings and commands on
+ * every screen, and the search field of a long screen finds its rows. Each lists what has every
+ * word of its text, as [LiveSearch] describes. [search] asks for a text in a dialog, and lists what
+ * has every word of it in another, to choose from.
  */
 object SettingsSearch {
 
@@ -151,6 +152,26 @@ object SettingsSearch {
     }
     candidate.path?.takeIf { it.isNotEmpty() }?.let { lines += it.toString() }
     return lines.joinToString("\n")
+  }
+
+  /**
+   * Returns the text under the name of [candidate] among the results for [words]: its details, when
+   * the name alone doesn't match or [Candidate.alwaysShowDetails], and its path, each on a line, or
+   * null without either.
+   */
+  @JvmStatic
+  fun summary(candidate: Candidate, words: List<String>): CharSequence? {
+    val lines = mutableListOf<String>()
+    if (candidate.alwaysShowDetails || !matches(words, listOf(candidate.name))) {
+      val details = candidate.details.filterNot { it.isNullOrBlank() }.joinToString(", ")
+      if (details.isNotEmpty()) {
+        lines +=
+          if (details.length > DETAILS_LENGTH) details.take(DETAILS_LENGTH).trimEnd() + "…"
+          else details
+      }
+    }
+    candidate.path?.takeIf { it.isNotEmpty() }?.let { lines += it.toString() }
+    return if (lines.isEmpty()) null else lines.joinToString("\n")
   }
 
   /** What the search field does with an editor action. */
@@ -314,26 +335,25 @@ object SettingsSearch {
   }
 
   /**
-   * The extra of a row that names it in [searchRows] in place of its title, such as the name of a
+   * The extra of a row that names it in [rowFinder] in place of its title, such as the name of a
    * script's command with the script's name, where the row is in the script's group.
    */
   const val EXTRA_SEARCH_NAME = "search_name"
 
   /**
-   * Searches the rows of [fragment]'s screen that [include] accepts, by title, or
-   * [EXTRA_SEARCH_NAME], and summary, and calls [open] with the row chosen.
+   * Returns what finds the rows of [fragment]'s screen that [include] accepts, by title, or
+   * [EXTRA_SEARCH_NAME], and summary. Choosing one calls [open] with the row.
    */
   @JvmStatic
-  fun searchRows(
+  fun rowFinder(
     fragment: PreferenceFragmentCompat,
     include: Predicate<Preference>,
     open: Consumer<Preference>,
-  ) {
-    val rows = mutableListOf<Preference>()
-    collectRows(fragment.preferenceScreen ?: return, include, rows)
-    search(
-      fragment,
-      {
+  ): LiveSearch.Finder =
+    LiveSearch.Finder { words ->
+      val rows = mutableListOf<Preference>()
+      fragment.preferenceScreen?.let { collectRows(it, include, rows) }
+      val candidates =
         rows.map { row ->
           Candidate(
             row.peekExtras()?.getString(EXTRA_SEARCH_NAME) ?: row.title ?: "",
@@ -341,13 +361,16 @@ object SettingsSearch {
             alwaysShowDetails = true,
           )
         }
-      },
-    ) { index ->
-      if (fragment.isAdded) {
-        open.accept(rows[index])
+      find(candidates, words).map { index ->
+        val row = rows[index]
+        LiveSearch.Result(
+          row.key ?: "row $index",
+          candidates[index].name,
+          summary(candidates[index], words),
+          { if (fragment.isAdded) open.accept(row) },
+        )
       }
     }
-  }
 
   @VisibleForTesting
   internal fun collectRows(
@@ -371,29 +394,77 @@ object SettingsSearch {
     }
   }
 
-  /** Searches every settings screen and command from [fragment], the main settings screen. */
-  @JvmStatic
-  fun searchSettings(fragment: PreferenceFragmentCompat) {
-    val context = fragment.requireContext()
-    var entries: List<SettingsIndex.Entry> = emptyList()
-    searchLoaded(
-      fragment,
-      { deliver ->
-        SettingsIndex.buildInBackground(context) { built ->
-          entries = built
-          deliver(built.map { Candidate(it.title, listOfNotNull(it.summary), path(it.path)) })
+  /**
+   * Finds settings and commands on every settings screen, for [fragment], the main settings screen.
+   * The settings are read in the background the first time it searches, and again when it searches
+   * after its screen was stopped, since settings can change on the screens it opens; until then,
+   * the settings read before are searched.
+   */
+  class SettingsFinder(private val fragment: PreferenceFragmentCompat) : LiveSearch.Finder {
+    /** The search to refresh when the settings are read. */
+    var search: LiveSearch? = null
+
+    private var entries: List<SettingsIndex.Entry>? = null
+    private var candidates: List<Candidate> = emptyList()
+    private var stale = false
+    private var stop: Runnable? = null
+
+    init {
+      fragment.lifecycle.addObserver(
+        LifecycleEventObserver { _, event ->
+          when (event) {
+            Lifecycle.Event.ON_STOP -> stale = true
+            Lifecycle.Event.ON_DESTROY -> {
+              stop?.run()
+              stop = null
+            }
+            else -> {}
+          }
         }
-      },
-    ) { index ->
-      if (fragment.isAdded) {
-        open(fragment, entries[index])
+      )
+    }
+
+    override fun find(words: List<String>): List<LiveSearch.Result>? {
+      val read = entries
+      if (read == null || stale) {
+        read()
       }
+      read ?: return null
+      return find(candidates, words).map { index ->
+        val entry = read[index]
+        LiveSearch.Result(
+          listOf(entry.screen, entry.key ?: entry.title, path(entry.path)).joinToString("|"),
+          entry.title,
+          summary(candidates[index], words),
+          { if (fragment.isAdded) open(fragment, entry, search) },
+        )
+      }
+    }
+
+    private fun read() {
+      if (stop != null) {
+        return
+      }
+      stale = false
+      stop =
+        SettingsIndex.buildInBackground(fragment.requireContext()) { built ->
+          stop = null
+          entries = built
+          candidates = built.map { Candidate(it.title, listOfNotNull(it.summary), path(it.path)) }
+          if (fragment.isAdded) {
+            search?.refresh()
+          }
+        }
     }
   }
 
-  /** Opens the screen of [entry], with its preference focused. */
-  private fun open(fragment: PreferenceFragmentCompat, entry: SettingsIndex.Entry) {
+  /**
+   * Opens the screen of [entry], with its preference focused. A preference of [fragment]'s own
+   * screen is focused in its list, after [search] is cleared to show the list.
+   */
+  private fun open(fragment: PreferenceFragmentCompat, entry: SettingsIndex.Entry, search: LiveSearch?) {
     if (entry.screen == fragment.javaClass.name && entry.args.isEmpty && entry.key != null) {
+      search?.clear()
       show(fragment, entry.key)
       return
     }

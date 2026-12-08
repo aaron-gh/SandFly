@@ -307,7 +307,9 @@ class EdgeMenuAddCommandFragment : AddCommandFragment() {
     if (EdgeMenus.addCommand(prefs, list, command.value, context.getString(R.string.shortcut_value_unassigned))) {
       removeRow(group, row, context.getString(R.string.quick_settings_added, command.label))
     } else {
-      listView?.let { announce(it, context.getString(R.string.edge_menu_full, EdgeMenus.MAX_ITEMS)) }
+      // The screen's view, which shows also while the search field lists commands in place of the
+      // list.
+      view?.let { announce(it, context.getString(R.string.edge_menu_full, EdgeMenus.MAX_ITEMS)) }
     }
   }
 

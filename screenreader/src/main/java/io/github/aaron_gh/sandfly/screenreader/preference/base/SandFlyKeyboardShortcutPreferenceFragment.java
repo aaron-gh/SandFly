@@ -63,6 +63,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyKey;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
@@ -351,22 +352,32 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     addFastSearch();
     addCommandCategories();
     updateDialogAndResetKeymapPreference();
-    // Finds a command or arrow key by its name or keys, and opens its keyboard shortcut.
-    SettingsSearch.addSearchItem(
-        getPreferenceScreen(),
-        () ->
-            SettingsSearch.searchRows(
-                this,
-                preference ->
-                    preference instanceof KeyboardShortcutDialogPreference
-                        || preference instanceof GestureListPreference,
-                preference -> {
-                  if (preference instanceof KeyboardShortcutDialogPreference shortcut) {
-                    shortcut.showSetUpKeyComboDialog();
-                  } else {
-                    onDisplayPreferenceDialog(preference);
-                  }
-                }));
+    @Nullable LiveSearch search = getLiveSearch();
+    if (search != null) {
+      // The rows found are this screen's new rows.
+      search.refresh();
+    }
+  }
+
+  /** Finds a command or arrow key by its name or keys, and opens its keyboard shortcut. */
+  @Override
+  protected LiveSearch createLiveSearch() {
+    return new LiveSearch(
+        this,
+        getString(android.R.string.search_go),
+        R.plurals.settings_search_results,
+        SettingsSearch.rowFinder(
+            this,
+            preference ->
+                preference instanceof KeyboardShortcutDialogPreference
+                    || preference instanceof GestureListPreference,
+            preference -> {
+              if (preference instanceof KeyboardShortcutDialogPreference shortcut) {
+                shortcut.showSetUpKeyComboDialog();
+              } else {
+                onDisplayPreferenceDialog(preference);
+              }
+            }));
   }
 
   /**
