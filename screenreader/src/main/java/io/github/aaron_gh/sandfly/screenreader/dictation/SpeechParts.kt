@@ -18,8 +18,9 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 
 /**
  * Splits a recording into parts for GigaAM, whose encoder takes at most 30 seconds at once and
- * slows down with the square of the length: each part is at most [MAX_SAMPLES] long, and is cut at
- * the quietest [WINDOW_SAMPLES] after [MIN_SAMPLES], so that words are rarely split.
+ * slows down with the square of the length, and for Parakeet, whose transcription can only be
+ * cancelled between parts: each part is at most [MAX_SAMPLES] long, and is cut at the quietest
+ * [WINDOW_SAMPLES] after [MIN_SAMPLES], so that words are rarely split.
  */
 object SpeechParts {
   private const val SAMPLE_RATE = 16_000

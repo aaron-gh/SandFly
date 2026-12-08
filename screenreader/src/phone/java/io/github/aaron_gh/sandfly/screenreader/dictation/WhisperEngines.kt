@@ -24,6 +24,7 @@ import android.system.ErrnoException
 import android.system.Os
 import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 import io.github.aaron_gh.sandfly.whisper.GigaamModel
+import io.github.aaron_gh.sandfly.whisper.ParakeetModel
 import io.github.aaron_gh.sandfly.whisper.WhisperModel
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
@@ -34,7 +35,7 @@ import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
-/** Whisper through whisper.cpp, and GigaAM on the same ggml. */
+/** Whisper through whisper.cpp, GigaAM on the same ggml, and Parakeet through sherpa-onnx. */
 object WhisperEngines {
   private const val TAG = "WhisperEngines"
   private const val MAX_THREADS = 4
@@ -203,6 +204,69 @@ object WhisperEngines {
       }
     }
 
+  /**
+   * Transcribes with the Parakeet model in [files], on the CPU, in parts of at most 20 seconds.
+   * Parakeet finds the language itself. The model stays loaded as [transcriber] says.
+   */
+  fun parakeetTranscriber(
+    context: Context,
+    files: WhisperModels.ParakeetFiles,
+    keepLoadedMs: Long,
+  ): SpeechTranscriber? =
+    object : SpeechTranscriber {
+      @Volatile private var model: ParakeetModel? = null
+      @Volatile private var cancelled = false
+
+      override fun transcribe(samples: FloatArray, language: String): String? {
+        if (cancelled) return null
+        val file = files.encoder
+        val loadStart = SystemClock.elapsedRealtime()
+        val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, MAX_THREADS)
+        val loaded =
+          try {
+            LoadedModel.take<ParakeetModel>(file, gpu = false)
+              ?: ParakeetModel.load(
+                files.encoder,
+                files.decoder,
+                files.joiner,
+                files.tokens,
+                threads,
+              )
+          } catch (e: IOException) {
+            LogUtils.e(TAG, "Could not load %s: %s", file.parentFile?.name, e)
+            return null
+          } catch (e: LinkageError) {
+            LogUtils.e(TAG, "No sherpa-onnx library: %s", e)
+            return null
+          }
+        model = loaded
+        try {
+          if (cancelled) return null
+          val parts = SpeechParts.split(samples)
+          val transcribeStart = SystemClock.elapsedRealtime()
+          val text = loaded.transcribe(samples, parts)
+          LogUtils.i(
+            TAG,
+            "%s: loaded in %d ms, %d ms of audio in %d parts transcribed in %d ms",
+            file.parentFile?.name,
+            transcribeStart - loadStart,
+            samples.size * 1000L / SAMPLE_RATE,
+            parts.size,
+            SystemClock.elapsedRealtime() - transcribeStart,
+          )
+          return text
+        } finally {
+          model = null
+          LoadedModel.keep(context, file, gpu = false, loaded, keepLoadedMs)
+        }
+      }
+
+      override fun cancel() {
+        cancelled = true
+        model?.cancel()
+      }
+    }
+
   /** Closes the model kept loaded after a transcription, if any, or only the one of [file]. */
   fun releaseKept(file: File? = null) {
     LoadedModel.closeNow(file)
@@ -218,7 +282,7 @@ object WhisperEngines {
   }
 
   /**
-   * The model, Whisper's or GigaAM's, kept in memory after a transcription, until it is used,
+   * The model, Whisper's, GigaAM's or Parakeet's, kept in memory after a transcription, until it is used,
    * replaced, times out or is released, or memory runs low.
    */
   private object LoadedModel {

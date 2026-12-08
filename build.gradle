@@ -91,6 +91,9 @@ android {
             // Whisper's GPU build links against a libOpenCL.so made only for linking. The phone's own
             // driver must be the one loaded.
             excludes += ['lib/*/libOpenCL.so']
+            // Parakeet runs only on 64-bit ARM phones with enough memory (see ParakeetSupport), so
+            // the sherpa-onnx library of the other ABIs would never load.
+            excludes += ['lib/armeabi-v7a/libsherpa-onnx-jni.so', 'lib/x86_64/libsherpa-onnx-jni.so']
         }
     }
     lint {

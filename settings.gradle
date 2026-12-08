@@ -18,6 +18,20 @@ dependencyResolutionManagement {
                 includeGroup "cz.adaptech.tesseract4android"
             }
         }
+        // Only for sherpa-onnx, whose Android library is published only as a GitHub release
+        // asset. Its SHA-256 is checked in whisper/build.gradle.
+        ivy {
+            url = uri("https://github.com/k2-fsa/sherpa-onnx/releases/download")
+            patternLayout {
+                artifact "v[revision]/[module]-[revision].[ext]"
+            }
+            metadataSources {
+                artifact()
+            }
+            content {
+                includeGroup "k2-fsa"
+            }
+        }
     }
 }
 

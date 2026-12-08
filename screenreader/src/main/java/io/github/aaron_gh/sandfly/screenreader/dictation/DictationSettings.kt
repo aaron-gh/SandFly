@@ -40,6 +40,7 @@ object DictationSettings {
   const val PREF_WHISPER_MODEL = "pref_dictation_whisper_model"
   const val PREF_WHISPER_GPU = "pref_dictation_whisper_gpu"
   const val PREF_GIGAAM_MODEL = "pref_dictation_gigaam_model"
+  const val PREF_PARAKEET_MODEL = "pref_dictation_parakeet_model"
   const val PREF_RAMBLER_LIVE = "pref_dictation_rambler_live"
   const val PREF_AUTO_STOP_MS = "pref_dictation_auto_stop_ms"
   const val PREF_SPEAK_TEXT = "pref_dictation_speak_text"
@@ -67,6 +68,11 @@ object DictationSettings {
     WHISPER("whisper"),
     /** GigaAM on the phone, for Russian only, with a model downloaded in Dictation settings. */
     GIGAAM("gigaam"),
+    /**
+     * Parakeet on the phone, for 25 European languages, which it tells apart itself, with a model
+     * downloaded in Dictation settings.
+     */
+    PARAKEET("parakeet"),
     /** The speech recognition service chosen in Android's settings. */
     ANDROID("android");
 
@@ -214,9 +220,9 @@ object DictationSettings {
 
   /**
    * The way speech is recognized now: the chosen one when it can be used, otherwise the first of
-   * Google on-device, Rambler, GigaAM, Whisper and Android speech recognition that can recognize
-   * [language], other than [skip]: one that failed, such as Google on-device without a language
-   * pack for it, or Rambler for a password.
+   * Google on-device, Rambler, GigaAM, Parakeet, Whisper and Android speech recognition that can
+   * recognize [language], other than [skip]: one that failed, such as Google on-device without a
+   * language pack for it, or Rambler for a password.
    */
   fun effectiveRecognition(
     context: Context,
@@ -232,6 +238,7 @@ object DictationSettings {
           Recognition.RAMBLER -> ramblerKey(prefs).isNotEmpty()
           Recognition.WHISPER -> WhisperModels.get(context).activeWhisper() != null
           Recognition.GIGAAM -> gigaamModel(context, language) != null
+          Recognition.PARAKEET -> parakeetModel(context, language) != null
           Recognition.ANDROID -> true
           Recognition.AUTOMATIC -> false
         }
@@ -242,6 +249,7 @@ object DictationSettings {
       usable(Recognition.GOOGLE) -> Recognition.GOOGLE
       usable(Recognition.RAMBLER) && ramblerSupports(language) -> Recognition.RAMBLER
       usable(Recognition.GIGAAM) -> Recognition.GIGAAM
+      usable(Recognition.PARAKEET) -> Recognition.PARAKEET
       usable(Recognition.WHISPER) -> Recognition.WHISPER
       else -> Recognition.ANDROID
     }
@@ -253,6 +261,22 @@ object DictationSettings {
 
   /** The language of GigaAM's models. */
   private const val GIGAAM_LANGUAGE = "ru"
+
+  /**
+   * The Parakeet model that recognizes [language], when it is one of Parakeet's and a model is
+   * downloaded. Parakeet finds the spoken language itself, so speech in another of its languages
+   * is recognized too.
+   */
+  fun parakeetModel(context: Context, language: Locale): WhisperModels.Model? =
+    if (language.language in PARAKEET_LANGUAGES) WhisperModels.get(context).activeParakeet()
+    else null
+
+  /** The languages of Parakeet TDT v3, by ISO 639 code. */
+  val PARAKEET_LANGUAGES =
+    setOf(
+      "bg", "hr", "cs", "da", "nl", "en", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt",
+      "mt", "pl", "pt", "ro", "sk", "sl", "es", "sv", "ru", "uk",
+    )
 
   /** Whether Whisper runs on the GPU: chosen, on a phone whose GPU it can use. */
   fun whisperOnGpu(prefs: SharedPreferences): Boolean =

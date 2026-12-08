@@ -23,3 +23,48 @@ android {
         }
     }
 }
+
+dependencies {
+    // Parakeet runs on sherpa-onnx, with ONNX Runtime linked into its one library,
+    // libsherpa-onnx-jni.so. The app's ABI filters leave out its x86 libraries.
+    implementation(libs.sherpa.onnx) {
+        artifact {
+            type = "aar"
+            extension = "aar"
+        }
+    }
+}
+
+// The SHA-256 of the sherpa-onnx library above, since GitHub release assets can be replaced.
+def sherpaOnnxSha256 = "7744a3a8f08f017d59c2d8ed8d9b700345561f5abe9f4e06dc6eaef3a0b977b4"
+def sherpaOnnxAar = configurations.detachedConfiguration(
+        dependencies.create(libs.sherpa.onnx.get()) {
+            artifact {
+                type = "aar"
+                extension = "aar"
+            }
+        })
+def verifySherpaOnnx = tasks.register("verifySherpaOnnx") {
+    def aar = sherpaOnnxAar
+    def marker = layout.buildDirectory.file("sherpa-onnx.sha256")
+    inputs.files(aar)
+    outputs.file(marker)
+    doLast {
+        def digest = java.security.MessageDigest.getInstance("SHA-256")
+        aar.singleFile.withInputStream { input ->
+            byte[] buffer = new byte[65536]
+            int read
+            while ((read = input.read(buffer)) > 0) {
+                digest.update(buffer, 0, read)
+            }
+        }
+        def actual = digest.digest().encodeHex().toString()
+        if (actual != sherpaOnnxSha256) {
+            throw new GradleException("sherpa-onnx library has SHA-256 $actual, expected $sherpaOnnxSha256")
+        }
+        marker.get().asFile.text = actual
+    }
+}
+tasks.named("preBuild") {
+    dependsOn verifySherpaOnnx
+}

@@ -39,11 +39,16 @@ private const val FUTO = "https://voiceinput.futo.org/VoiceInput/"
 /** CrispASR's GGUF files of GigaAM v3, at a fixed revision so that the hashes stay valid. */
 private const val GIGAAM =
   "https://huggingface.co/cstr/gigaam-v3-GGUF/resolve/5df03d88f87f66ab6afc17c615370d20cda93669/"
+/** The sherpa-onnx files of Parakeet TDT 0.6B v3, at a fixed revision so the hashes stay valid. */
+private const val PARAKEET =
+  "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/" +
+    "ed5d745623472f97cfc2e6c2916ee248798fc5a8/"
 
 /**
- * The speech recognition models that Dictate can use on the phone, Whisper's and GigaAM's: which
- * are downloaded, the one of each in use, and the download in progress. One instance lives for the
- * whole process, so a download carries on while Dictation settings are closed.
+ * The speech recognition models that Dictate can use on the phone, Whisper's, GigaAM's and
+ * Parakeet's: which are downloaded, the one of each in use, and the download in progress. One
+ * instance lives for the whole process, so a download carries on while Dictation settings are
+ * closed.
  */
 class WhisperModels private constructor(context: Context) {
   /** What runs a model. */
@@ -52,14 +57,20 @@ class WhisperModels private constructor(context: Context) {
     WHISPER("whisper"),
     /** GigaAM v3 on ggml, for Russian only. */
     GIGAAM("gigaam"),
+    /** Parakeet TDT v3 on sherpa-onnx, for 25 European languages, which it tells apart itself. */
+    PARAKEET("parakeet"),
   }
+
+  /** A file of a model that has more than one. */
+  data class Part(val fileName: String, val sizeBytes: Long, val sha256: String)
 
   /**
    * A model: Whisper's in whisper.cpp's format, OpenAI's from Hugging Face, which know 99
    * languages, and FUTO's, fine-tuned to encode only the spoken audio rather than 30 seconds
    * ([shortContext]), which is much faster for short dictation, where the English ones know only
    * English; and GigaAM v3 for Russian, the end-to-end RNN-T version, which adds punctuation and
-   * capital letters.
+   * capital letters; and Parakeet TDT 0.6B v3, 8-bit, for 25 European languages with punctuation
+   * and capital letters, whose main file is its encoder, with [extraFiles] beside it.
    */
   enum class Model(
     val id: String,
@@ -70,6 +81,7 @@ class WhisperModels private constructor(context: Context) {
     private val source: String = HUGGING_FACE,
     val shortContext: Boolean = false,
     val engine: Engine = Engine.WHISPER,
+    val extraFiles: List<Part> = emptyList(),
   ) {
     TINY(
       "tiny",
@@ -170,10 +182,48 @@ class WhisperModels private constructor(context: Context) {
       "d7ce1f45afa7b6abf3462310c06d1ace1b017cb0c26e99a9cc9099c9b8e45d6d",
       GIGAAM,
       engine = Engine.GIGAAM,
+    ),
+    PARAKEET_V3(
+      "parakeet-tdt-0.6b-v3-int8",
+      "Parakeet TDT 0.6B v3 (8-bit)",
+      PARAKEET_ENCODER,
+      652_282_294,
+      "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479",
+      PARAKEET,
+      engine = Engine.PARAKEET,
+      extraFiles =
+        listOf(
+          Part(
+            PARAKEET_TOKENS,
+            93_939,
+            "d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d",
+          ),
+          Part(
+            PARAKEET_DECODER,
+            11_845_274,
+            "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5",
+          ),
+          Part(
+            PARAKEET_JOINER,
+            6_355_277,
+            "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98",
+          ),
+        ),
     );
 
     val url: String
       get() = source + fileName
+
+    /** The URL of [part] of this model. */
+    fun url(part: Part): String = source + part.fileName
+
+    /** All of the model's files, its main file last, in the order they are downloaded. */
+    val parts: List<Part>
+      get() = extraFiles + Part(fileName, sizeBytes, sha256)
+
+    /** The size of all of the model's files. */
+    val totalBytes: Long
+      get() = sizeBytes + extraFiles.sumOf { it.sizeBytes }
 
     companion object {
       fun of(id: String?): Model? = entries.firstOrNull { it.id == id }
@@ -188,6 +238,7 @@ class WhisperModels private constructor(context: Context) {
     data class Failed(val model: Model, val failure: ModelFiles.Failure) : State
   }
 
+  private val appContext = context.applicationContext
   private val prefs = SharedPreferencesUtils.getSharedPreferences(context.applicationContext)
   private val filesDir = context.applicationContext.filesDir
   private val directory = File(filesDir, Engine.WHISPER.directory)
@@ -209,9 +260,24 @@ class WhisperModels private constructor(context: Context) {
     listeners.remove(listener)
   }
 
-  fun file(model: Model) = File(File(filesDir, model.engine.directory), model.fileName)
+  /**
+   * The folder of [model]'s files: its engine's, or a folder of its own in it for a model of more
+   * than one file, whose names are not its own.
+   */
+  private fun folder(model: Model): File {
+    val engine = File(filesDir, model.engine.directory)
+    return if (model.extraFiles.isEmpty()) engine else File(engine, model.id)
+  }
 
-  fun isInstalled(model: Model) = file(model).isFile
+  fun file(model: Model) = File(folder(model), model.fileName)
+
+  /** The file of [part] of [model]. */
+  fun file(model: Model, part: Part) = File(folder(model), part.fileName)
+
+  /** All of [model]'s files. */
+  fun files(model: Model): List<File> = model.parts.map { file(model, it) }
+
+  fun isInstalled(model: Model) = files(model).all { it.isFile }
 
   /**
    * The listed Whisper model Dictate uses: the chosen one if it is downloaded, else the first
@@ -230,6 +296,28 @@ class WhisperModels private constructor(context: Context) {
     return active(Engine.GIGAAM, prefs.getString(DictationSettings.PREF_GIGAAM_MODEL, null))
   }
 
+  /**
+   * The Parakeet model Dictate uses: the chosen one if downloaded, else the first. None on a phone
+   * that can't run Parakeet; see [ParakeetSupport].
+   */
+  fun activeParakeet(): Model? {
+    if (!ParakeetSupport.isSupported(appContext)) return null
+    return active(Engine.PARAKEET, prefs.getString(DictationSettings.PREF_PARAKEET_MODEL, null))
+  }
+
+  /** The files of a Parakeet model. */
+  data class ParakeetFiles(val encoder: File, val decoder: File, val joiner: File, val tokens: File)
+
+  fun parakeetFiles(model: Model): ParakeetFiles {
+    val folder = folder(model)
+    return ParakeetFiles(
+      File(folder, PARAKEET_ENCODER),
+      File(folder, PARAKEET_DECODER),
+      File(folder, PARAKEET_JOINER),
+      File(folder, PARAKEET_TOKENS),
+    )
+  }
+
   private fun active(engine: Engine, chosenId: String?): Model? {
     val chosen = Model.of(chosenId)?.takeIf { it.engine == engine && isInstalled(it) }
     return chosen ?: Model.entries.firstOrNull { it.engine == engine && isInstalled(it) }
@@ -237,7 +325,12 @@ class WhisperModels private constructor(context: Context) {
 
   /** Whether Dictate uses [model]. */
   fun isActive(model: Model): Boolean =
-    model == if (model.engine == Engine.GIGAAM) activeGigaam() else activeModel()
+    model ==
+      when (model.engine) {
+        Engine.WHISPER -> activeModel()
+        Engine.GIGAAM -> activeGigaam()
+        Engine.PARAKEET -> activeParakeet()
+      }
 
   /** The ID of the chosen Whisper model, or of the user's own model file. */
   @androidx.annotation.VisibleForTesting
@@ -248,6 +341,7 @@ class WhisperModels private constructor(context: Context) {
     when (engine) {
       Engine.WHISPER -> DictationSettings.PREF_WHISPER_MODEL
       Engine.GIGAAM -> DictationSettings.PREF_GIGAAM_MODEL
+      Engine.PARAKEET -> DictationSettings.PREF_PARAKEET_MODEL
     }
 
   /** A model file that Dictate can use, and whether it encodes only the spoken audio. */
@@ -375,33 +469,45 @@ class WhisperModels private constructor(context: Context) {
     if (state is State.Downloading) return
     val folder = file(model).parentFile!!
     folder.mkdirs()
-    val needed = model.sizeBytes - ModelFiles.partFile(file(model)).length()
+    val needed = bytesToDownload(model)
     if (StatFs(folder.path).availableBytes < needed + needed / 10) {
       setState(State.Failed(model, ModelFiles.Failure.LOW_SPACE))
       return
     }
     cancelled.set(false)
-    setState(State.Downloading(model, ModelFiles.partFile(file(model)).length()))
+    setState(State.Downloading(model, model.totalBytes - needed))
     worker.execute {
       var lastReport = SystemClock.elapsedRealtime()
-      val result =
-        ModelDownloader()
-          .download(
-            ModelServer.url(prefs, model.url),
-            file(model),
-            model.sizeBytes,
-            model.sha256,
-            onProgress = { bytes ->
-              val now = SystemClock.elapsedRealtime()
-              if (now - lastReport >= PROGRESS_INTERVAL_MS) {
-                lastReport = now
-                setState(State.Downloading(model, bytes))
-              }
-            },
-            isCancelled = { cancelled.get() },
-          )
+      var result: ModelDownloader.Result = ModelDownloader.Result.Done
+      // The files downloaded before the one in progress.
+      var before = 0L
+      for (part in model.parts) {
+        val target = file(model, part)
+        if (!target.isFile) {
+          val done = before
+          result =
+            ModelDownloader()
+              .download(
+                ModelServer.url(prefs, model.url(part)),
+                target,
+                part.sizeBytes,
+                part.sha256,
+                onProgress = { bytes ->
+                  val now = SystemClock.elapsedRealtime()
+                  if (now - lastReport >= PROGRESS_INTERVAL_MS) {
+                    lastReport = now
+                    setState(State.Downloading(model, done + bytes))
+                  }
+                },
+                isCancelled = { cancelled.get() },
+              )
+          if (result != ModelDownloader.Result.Done) break
+        }
+        before += part.sizeBytes
+      }
       if (result == ModelDownloader.Result.Done) chooseDownloaded(model)
-      if (result == ModelDownloader.Result.Cancelled) ModelFiles.partFile(file(model)).delete()
+      // A cancelled model leaves none of its files, as when it is deleted.
+      if (result == ModelDownloader.Result.Cancelled) deleteFiles(model)
       setState(
         when (result) {
           is ModelDownloader.Result.Failed -> State.Failed(model, result.failure)
@@ -432,14 +538,37 @@ class WhisperModels private constructor(context: Context) {
     worker.execute {
       // A GigaAM model kept loaded maps its file, whose space is freed only once it is closed.
       WhisperEngines.releaseKept(file(model))
-      file(model).delete()
-      ModelFiles.partFile(file(model)).delete()
+      deleteFiles(model)
       setState(State.Idle)
     }
   }
 
+  /** Deletes [model]'s files, the partly downloaded ones too, and its own folder if it has one. */
+  private fun deleteFiles(model: Model) {
+    for (file in files(model)) {
+      file.delete()
+      ModelFiles.partFile(file).delete()
+    }
+    if (model.extraFiles.isNotEmpty()) folder(model).delete()
+  }
+
+  /** The bytes of [model] still to download, less the files and parts of files already there. */
+  @androidx.annotation.VisibleForTesting
+  internal fun bytesToDownload(model: Model): Long =
+    model.parts.sumOf { part ->
+      val target = file(model, part)
+      val have = ModelFiles.partFile(target).length()
+      // A part file larger than the file is downloaded again from the start.
+      when {
+        target.isFile -> 0L
+        have > part.sizeBytes -> part.sizeBytes
+        else -> part.sizeBytes - have
+      }
+    }
+
   /** How far the download of [model] has got, in percent. */
-  fun percent(state: State.Downloading) = DownloadProgress.percent(state.bytes, state.model.sizeBytes)
+  fun percent(state: State.Downloading) =
+    DownloadProgress.percent(state.bytes, state.model.totalBytes)
 
   private fun setState(newState: State) {
     state = newState
@@ -452,6 +581,11 @@ class WhisperModels private constructor(context: Context) {
 
   companion object {
     private const val PROGRESS_INTERVAL_MS = 500L
+    /** The file names of Parakeet's models. */
+    private const val PARAKEET_ENCODER = "encoder.int8.onnx"
+    private const val PARAKEET_DECODER = "decoder.int8.onnx"
+    private const val PARAKEET_JOINER = "joiner.int8.onnx"
+    private const val PARAKEET_TOKENS = "tokens.txt"
     /** The value of the chosen model while it is the user's own file. */
     private const val CUSTOM_ID = "custom"
     private const val CUSTOM_FILE = "custom-model.bin"

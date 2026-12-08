@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 import android.content.Context
 import java.io.File
 
-/** Watches have no Whisper or GigaAM. */
+/** Watches have no Whisper, GigaAM or Parakeet. */
 object WhisperEngines {
   @JvmStatic fun isAvailable(): Boolean = false
 
@@ -35,6 +35,12 @@ object WhisperEngines {
   ): SpeechTranscriber? = null
 
   fun gigaamTranscriber(context: Context, file: File, keepLoadedMs: Long): SpeechTranscriber? = null
+
+  fun parakeetTranscriber(
+    context: Context,
+    files: WhisperModels.ParakeetFiles,
+    keepLoadedMs: Long,
+  ): SpeechTranscriber? = null
 
   fun releaseKept(file: File? = null) {}
 

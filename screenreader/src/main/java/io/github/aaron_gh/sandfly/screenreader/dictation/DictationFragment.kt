@@ -44,8 +44,8 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.Locale
 
 /**
- * Dictation settings: how speech is recognized, the Whisper and GigaAM models for recognition on
- * the phone, and the AI service that corrects dictation.
+ * Dictation settings: how speech is recognized, the Whisper, GigaAM and Parakeet models for
+ * recognition on the phone, and the AI service that corrects dictation.
  */
 class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
   private lateinit var prefs: SharedPreferences
@@ -95,7 +95,17 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         setTitle(R.string.title_pref_gigaam_models)
       }
     preferenceScreen.addPreference(gigaamCategory)
+    val parakeetCategory =
+      AccessibilitySuitePreferenceCategory(context).apply {
+        key = "pref_dictation_parakeet_models"
+        order = 3
+        setTitle(R.string.title_pref_parakeet_models)
+      }
+    // Only on phones that can run Parakeet.
+    val parakeet = ParakeetSupport.isSupported(context)
+    if (parakeet) preferenceScreen.addPreference(parakeetCategory)
     for (model in Model.entries) {
+      if (model.engine == WhisperModels.Engine.PARAKEET && !parakeet) continue
       val row =
         AccessibilitySuitePreference(context).apply {
           key = "pref_dictation_whisper_${model.id}"
@@ -106,8 +116,11 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
             true
           }
         }
-      (if (model.engine == WhisperModels.Engine.GIGAAM) gigaamCategory else category)
-        .addPreference(row)
+      when (model.engine) {
+        WhisperModels.Engine.WHISPER -> category
+        WhisperModels.Engine.GIGAAM -> gigaamCategory
+        WhisperModels.Engine.PARAKEET -> parakeetCategory
+      }.addPreference(row)
       modelPrefs[model] = row
     }
     customModelPref =
@@ -332,6 +345,16 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         } else {
           getString(R.string.dictation_gigaam_needs_model)
         }
+      // Only its languages use it, which may not include the phone's. On a phone that can't run
+      // it, such as after a restore from another phone, the choice works as Automatic.
+      chosen == Recognition.PARAKEET && !ParakeetSupport.isSupported(context) ->
+        getString(R.string.dictation_recognition_automatic_using, recognitionLabel(effective))
+      chosen == Recognition.PARAKEET ->
+        if (models.activeParakeet() != null) {
+          recognitionLabel(chosen)
+        } else {
+          getString(R.string.dictation_parakeet_needs_model)
+        }
       chosen == Recognition.GOOGLE -> getString(R.string.dictation_google_unavailable)
       chosen == Recognition.RAMBLER -> getString(R.string.dictation_rambler_needs_key)
       else -> getString(R.string.dictation_whisper_needs_model)
@@ -346,13 +369,19 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         Recognition.RAMBLER -> R.string.dictation_recognition_rambler
         Recognition.WHISPER -> R.string.dictation_recognition_whisper
         Recognition.GIGAAM -> R.string.dictation_recognition_gigaam
+        Recognition.PARAKEET -> R.string.dictation_recognition_parakeet
         Recognition.ANDROID -> R.string.dictation_recognition_android
       }
     )
 
   private fun chooseRecognition() {
-    val onPhone = setOf(Recognition.WHISPER, Recognition.GIGAAM)
-    val choices = Recognition.entries.filter { it !in onPhone || WhisperEngines.isAvailable() }
+    val onPhone = setOf(Recognition.WHISPER, Recognition.GIGAAM, Recognition.PARAKEET)
+    val parakeet = ParakeetSupport.isSupported(requireContext())
+    val choices =
+      Recognition.entries.filter {
+        (it !in onPhone || WhisperEngines.isAvailable()) &&
+          (it != Recognition.PARAKEET || parakeet)
+      }
     AlertDialog.Builder(requireContext())
       .setTitle(R.string.title_pref_dictation_recognition)
       .setSingleChoiceItems(
@@ -493,7 +522,8 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
     }
   }
 
-  private fun size(model: Model): String = Formatter.formatShortFileSize(requireContext(), model.sizeBytes)
+  private fun size(model: Model): String =
+    Formatter.formatShortFileSize(requireContext(), model.totalBytes)
 
   private fun isMetered(): Boolean =
     (requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
