@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1.5cm</string>
   <string name="value_single_tap_distance_20mm">2cm</string>
   <string name="title_pref_single_tap_within_tap_time">탭 사이의 시간 내에서만 한 번 탭</string>
-  <string name="message_focus_delay_single_tap">%1$s(으)로 설정하면 \'한 번 탭하여 활성화\'가 사용 설정됩니다. 포커스가 설정된 항목이나 그 근처를 탭하면 두 번 탭하기 명령이 실행됩니다.</string>
   <string name="pref_verbosity_title">상세 출력</string>
   <string name="pref_punctuation_title">구두점 및 기호 소리 내어 읽기</string>
   <string name="title_pref_category_manage_focus_indicator">초점 표시</string>

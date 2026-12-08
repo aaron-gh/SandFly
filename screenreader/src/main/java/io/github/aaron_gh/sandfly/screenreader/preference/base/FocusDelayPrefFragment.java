@@ -34,6 +34,10 @@ public class FocusDelayPrefFragment extends SandFlyBaseFragment {
   /** Tracks whether single-tap activation was automatically enabled for a short Focus delay. */
   public static final String PREF_SINGLE_TAP_AUTO_ENABLED = "pref_single_tap_auto_enabled";
 
+  /** Tracks whether Double-tap after a swipe was automatically enabled for a short Focus delay. */
+  public static final String PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED =
+      "pref_double_tap_after_swipe_auto_enabled";
+
   private AccessibilitySuitePreferenceCategory focusDelayPrefCategory;
   private Context context;
   private SharedPreferences prefs;
@@ -126,7 +130,8 @@ public class FocusDelayPrefFragment extends SandFlyBaseFragment {
     for (FocusDelayPrefFragment.FocusDelayPref source :
         FocusDelayPrefFragment.FocusDelayPref.values()) {
       if (TextUtils.equals(value, getString(source.getTitleId()))) {
-        if (source.getDelay() < FocusDelayPref.DELAY_150_MS.getDelay() && !isSingleTapOn()) {
+        if (source.getDelay() < FocusDelayPref.DELAY_150_MS.getDelay()
+            && (!isSingleTapOn() || !isDoubleTapAfterSwipeOn())) {
           confirmShortDelay(source, value);
         } else {
           saveFocusDelay(source, value);
@@ -137,19 +142,27 @@ public class FocusDelayPrefFragment extends SandFlyBaseFragment {
   }
 
   /**
-   * Turns Single-tap activation off again when it was turned on for a Focus delay under 0.1
-   * seconds and the delay is now 0.1 seconds or longer.
+   * Turns Single-tap activation and Double-tap after a swipe off again when they were turned on for
+   * a Focus delay under 0.1 seconds and the delay is now 0.1 seconds or longer.
    */
   public static void restoreSingleTap(Context context, SharedPreferences prefs, int delay) {
-    if (delay >= FocusDelayPref.DELAY_150_MS.getDelay()
-        && prefs.getBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, false)) {
-      prefs
-          .edit()
-          .putBoolean(context.getString(R.string.pref_single_tap_key), false)
-          .remove(PREF_SINGLE_TAP_AUTO_ENABLED)
-          .apply();
+    if (delay < FocusDelayPref.DELAY_150_MS.getDelay()) {
+      return;
     }
+    SharedPreferences.Editor editor = prefs.edit();
+    if (prefs.getBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, false)) {
+      editor
+          .putBoolean(context.getString(R.string.pref_single_tap_key), false)
+          .remove(PREF_SINGLE_TAP_AUTO_ENABLED);
+    }
+    if (prefs.getBoolean(PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED, false)) {
+      editor
+          .putBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), false)
+          .remove(PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED);
+    }
+    editor.apply();
   }
+
 
   private void saveFocusDelay(FocusDelayPref source, CharSequence value) {
     restoreSingleTap(context, prefs, source.getDelay());
@@ -161,29 +174,44 @@ public class FocusDelayPrefFragment extends SandFlyBaseFragment {
     updateCheckedState(value);
   }
 
+  private boolean isDoubleTapAfterSwipeOn() {
+    return SharedPreferencesUtils.getBooleanPref(
+        prefs,
+        context.getResources(),
+        R.string.pref_double_tap_after_swipe_key,
+        R.bool.pref_double_tap_after_swipe_default);
+  }
+
   private boolean isSingleTapOn() {
     return SharedPreferencesUtils.getBooleanPref(
         prefs, context.getResources(), R.string.pref_single_tap_key, R.bool.pref_single_tap_default);
   }
 
   /**
-   * With a delay shorter than 0.1 seconds, the first tap of a double tap is explored, so the
-   * double-tap command moves to a single tap on the focused item. Says so, and changes both
-   * settings only once confirmed.
+   * With a delay shorter than 0.1 seconds, taps focus at once, so the double-tap command moves to a
+   * single tap on the focused item, and to a double-tap anywhere after a swipe. Says so, and turns
+   * on Single-tap to activate and Double-tap after a swipe, whichever is off, only once confirmed.
    */
   private void confirmShortDelay(FocusDelayPref source, CharSequence value) {
     A11yAlertDialogWrapper.materialDialogBuilder(context)
         .setTitle(R.string.title_pref_touch_focus_timeout)
-        .setMessage(getString(R.string.message_focus_delay_single_tap, value))
+        .setMessage(getString(R.string.message_focus_delay_single_tap_after_swipe, value))
         .setNegativeButton(android.R.string.cancel, (dialog, which) -> dialog.dismiss())
         .setPositiveButton(
             android.R.string.ok,
             (dialog, which) -> {
-              prefs
-                  .edit()
-                  .putBoolean(getString(R.string.pref_single_tap_key), true)
-                  .putBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, true)
-                  .apply();
+              SharedPreferences.Editor editor = prefs.edit();
+              if (!isSingleTapOn()) {
+                editor
+                    .putBoolean(getString(R.string.pref_single_tap_key), true)
+                    .putBoolean(PREF_SINGLE_TAP_AUTO_ENABLED, true);
+              }
+              if (!isDoubleTapAfterSwipeOn()) {
+                editor
+                    .putBoolean(getString(R.string.pref_double_tap_after_swipe_key), true)
+                    .putBoolean(PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED, true);
+              }
+              editor.apply();
               saveFocusDelay(source, value);
             })
         .setOnDismissListener(dialog -> showSavedDelay())

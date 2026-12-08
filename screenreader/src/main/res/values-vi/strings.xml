@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Nhấn một lần chỉ trong thời gian giữa các lần nhấn</string>
-  <string name="message_focus_delay_single_tap">Với %1$s, “Nhấn một lần để kích hoạt” sẽ bật: một lần nhấn trên hoặc gần mục được lấy tiêu điểm sẽ chạy lệnh của thao tác nhấn đúp.</string>
   <string name="pref_verbosity_title">Độ chi tiết</string>
   <string name="pref_punctuation_title">Đọc dấu câu và ký hiệu</string>
   <string name="title_pref_category_manage_focus_indicator">Chỉ báo lấy tiêu điểm</string>

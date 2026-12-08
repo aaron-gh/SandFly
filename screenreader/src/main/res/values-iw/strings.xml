@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1.5 ס״מ</string>
   <string name="value_single_tap_distance_20mm">2 ס״מ</string>
   <string name="title_pref_single_tap_within_tap_time">לחיצה אחת רק בתוך הזמן בין הקשות</string>
-  <string name="message_focus_delay_single_tap">כשנבחר %1$s, ההגדרה \"הפעלה בלחיצה אחת\" מופעלת: לחיצה על הפריט שבמיקוד או לידו מפעילה את הפקודה של לחיצה כפולה.</string>
   <string name="pref_verbosity_title">דרגת מלל</string>
   <string name="pref_punctuation_title">הקראת סימני הפיסוק והסמלים</string>
   <string name="title_pref_category_manage_focus_indicator">מחוון מיקוד</string>

@@ -63,12 +63,39 @@ class FocusDelayPrefFragmentTest {
 
     assertTrue(prefs.getBoolean(context.getString(R.string.pref_single_tap_key), false))
     assertTrue(prefs.getBoolean(FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED, false))
+    assertTrue(prefs.getBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), false))
+    assertTrue(
+      prefs.getBoolean(FocusDelayPrefFragment.PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED, false)
+    )
 
     findPreferenceByTitle(fragment, R.string.value_focus_delay_100ms_default).performClick()
     shadowOf(Looper.getMainLooper()).idle()
 
     assertFalse(prefs.getBoolean(context.getString(R.string.pref_single_tap_key), true))
     assertFalse(prefs.contains(FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED))
+    assertFalse(prefs.getBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), true))
+    assertFalse(prefs.contains(FocusDelayPrefFragment.PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED))
+  }
+
+  @Test
+  fun turnsOnOnlyDoubleTapAfterASwipeWhenSingleTapIsAlreadyOn() {
+    prefs.edit().putBoolean(context.getString(R.string.pref_single_tap_key), true).commit()
+    val fragment = launchFocusDelayFragment()
+
+    findPreferenceByTitle(fragment, R.string.value_focus_delay_50ms).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val dialog = ShadowDialog.getLatestDialog() as AlertDialog
+    dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertTrue(prefs.getBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), false))
+    assertFalse(prefs.contains(FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED))
+
+    findPreferenceByTitle(fragment, R.string.value_focus_delay_100ms_default).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertTrue(prefs.getBoolean(context.getString(R.string.pref_single_tap_key), false))
+    assertFalse(prefs.getBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), true))
   }
 
   @Test
@@ -104,6 +131,30 @@ class FocusDelayPrefFragmentTest {
     shadowOf(Looper.getMainLooper()).idle()
 
     assertFalse(prefs.contains(FocusDelayPrefFragment.PREF_SINGLE_TAP_AUTO_ENABLED))
+  }
+
+  @Test
+  fun clearsAutoEnabledFlagWhenUserTogglesDoubleTapAfterASwipeManually() {
+    prefs
+      .edit()
+      .putBoolean(context.getString(R.string.pref_single_tap_key), true)
+      .putBoolean(context.getString(R.string.pref_double_tap_after_swipe_key), true)
+      .putBoolean(FocusDelayPrefFragment.PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED, true)
+      .commit()
+
+    FormFactorUtils.initialize(context)
+    val intent =
+      Intent(context, SandFlyPreferencesActivity.SandFlySubSettings::class.java)
+        .putExtra(BasePreferencesActivity.FRAGMENT_NAME, TouchActivationFragment::class.java.name)
+    controller = Robolectric.buildActivity(SandFlyPreferencesActivity.SandFlySubSettings::class.java, intent).setup()
+    shadowOf(Looper.getMainLooper()).idle()
+    val touchFragment = controller!!.get().supportFragmentManager.fragments.filterIsInstance<TouchActivationFragment>().single()
+    val afterSwipe =
+      touchFragment.findPreference<Preference>(context.getString(R.string.pref_double_tap_after_swipe_key))!!
+    afterSwipe.onPreferenceChangeListener!!.onPreferenceChange(afterSwipe, false)
+    shadowOf(Looper.getMainLooper()).idle()
+
+    assertFalse(prefs.contains(FocusDelayPrefFragment.PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED))
   }
 
   private fun launchFocusDelayFragment(): FocusDelayPrefFragment {

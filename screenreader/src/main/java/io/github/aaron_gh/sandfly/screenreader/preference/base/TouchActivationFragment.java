@@ -114,5 +114,25 @@ public class TouchActivationFragment extends SandFlyLatencyReductionPreferenceFr
               .apply();
           return true;
         });
+    Preference afterSwipe = findPreference(getString(R.string.pref_double_tap_after_swipe_key));
+    if (afterSwipe instanceof TwoStatePreference) {
+      ((TwoStatePreference) afterSwipe)
+          .setChecked(
+              SharedPreferencesUtils.getBooleanPref(
+                  SharedPreferencesUtils.getSharedPreferences(context),
+                  getResources(),
+                  R.string.pref_double_tap_after_swipe_key,
+                  R.bool.pref_double_tap_after_swipe_default));
+    }
+    if (afterSwipe != null) {
+      afterSwipe.setOnPreferenceChangeListener(
+          (pref, newValue) -> {
+            SharedPreferencesUtils.getSharedPreferences(context)
+                .edit()
+                .remove(FocusDelayPrefFragment.PREF_DOUBLE_TAP_AFTER_SWIPE_AUTO_ENABLED)
+                .apply();
+            return true;
+          });
+    }
   }
 }

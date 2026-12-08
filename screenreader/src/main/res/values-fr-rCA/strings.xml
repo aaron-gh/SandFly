@@ -80,7 +80,6 @@
   <string name="value_single_tap_distance_15mm">1,5 cm</string>
   <string name="value_single_tap_distance_20mm">2 cm</string>
   <string name="title_pref_single_tap_within_tap_time">Toucher unique seulement dans le délai entre les touchers</string>
-  <string name="message_focus_delay_single_tap">Avec %1$s, « Toucher une fois pour activer » est activé : un toucher sur l\'élément mis en évidence ou près de celui-ci exécute la commande du double toucher.</string>
   <string name="pref_verbosity_title">Verbosité</string>
   <string name="pref_punctuation_title">Ponctuation et symboles</string>
   <string name="title_pref_category_manage_focus_indicator">Indicateur de mise en évidence</string>
