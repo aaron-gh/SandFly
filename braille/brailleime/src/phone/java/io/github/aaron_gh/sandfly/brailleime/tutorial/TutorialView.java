@@ -655,6 +655,13 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
 
     @Override
     public void loadView() {
+      if (remainLetters.isEmpty()) {
+        // A reload of this step that was posted before the last letter was typed, or a return to
+        // the step once it is done: go on to the next step.
+        actionCompleted = false;
+        switchState(nextState(), /* delay= */ 0);
+        return;
+      }
       addView(inputView);
       BrailleCharacter brailleCharacter =
           switch (remainLetters.get(0)) {
@@ -728,7 +735,7 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
 
     @Override
     public void onUtteranceCompleted() {
-      if (actionCompleted) {
+      if (actionCompleted || remainLetters.isEmpty()) {
         actionCompleted = false;
         switchState(nextState(), /* delay= */ 0);
       } else {
