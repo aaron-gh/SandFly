@@ -72,6 +72,10 @@ object DictationLanguages {
     }
   }
 
+  /** Whether [languages], codes as stored, include [locale]'s language. */
+  fun includes(languages: Set<String>, locale: Locale): Boolean =
+    (TranslationLanguages.normalize(locale.toLanguageTag()) ?: locale.language) in languages
+
   /** What the prompt of AI correction says about [languages], or empty for none. */
   fun correctionNote(languages: Set<String>): String {
     if (languages.isEmpty()) return ""

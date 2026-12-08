@@ -110,6 +110,43 @@ class DictationTest {
     assertNull(DictationSettings.subtypeLanguage("uk-UA", "uk_UA", "voice", phone))
   }
 
+  @Test
+  fun fieldLanguageLeavesOutKeyboardLanguagesNotInDictationLanguages() {
+    val russian = Locale.forLanguageTag("ru-RU")
+    val english = Locale.US
+    // Without Dictation languages, the keyboard's language.
+    assertEquals(english, DictationSettings.fieldLanguage(english, emptySet(), russian))
+    assertNull(DictationSettings.fieldLanguage(null, emptySet(), russian))
+    // An English keyboard on a Russian phone with Russian only: the phone's language.
+    assertNull(DictationSettings.fieldLanguage(english, setOf("ru"), russian))
+    // A keyboard language among them stays.
+    assertEquals(english, DictationSettings.fieldLanguage(english, setOf("en", "ru"), russian))
+    // Neither the keyboard's nor the phone's language among them: their only one.
+    assertEquals(
+      Locale.forLanguageTag("ru"),
+      DictationSettings.fieldLanguage(null, setOf("ru"), english),
+    )
+    assertEquals(
+      Locale.forLanguageTag("ru"),
+      DictationSettings.fieldLanguage(Locale.GERMANY, setOf("ru"), english),
+    )
+    // Several, none of them the keyboard's or the phone's: the keyboard's, as without them.
+    assertEquals(
+      Locale.GERMANY,
+      DictationSettings.fieldLanguage(Locale.GERMANY, setOf("ru", "uk"), english),
+    )
+    assertNull(DictationSettings.fieldLanguage(null, setOf("ru", "uk"), english))
+    // Codes as Android gives them.
+    assertEquals(
+      Locale.forLanguageTag("iw-IL"),
+      DictationSettings.fieldLanguage(Locale.forLanguageTag("iw-IL"), setOf("he"), english),
+    )
+    assertEquals(
+      Locale.TAIWAN,
+      DictationSettings.fieldLanguage(Locale.TAIWAN, setOf("zh-Hant"), english),
+    )
+  }
+
   /** Answers each request with [answer] and keeps the request's headers and body. */
   private class FakeService(private val answer: String) : AutoCloseable {
     var body = ""

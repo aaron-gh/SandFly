@@ -192,6 +192,20 @@ object DictationSettings {
     return language.takeIf { it.language != phone.language }
   }
 
+  /**
+   * The language a dictation into a field recognizes instead of the phone's, or null for the
+   * phone's: the keyboard's language [keyboard], unless Dictation languages, [languages], are
+   * chosen and leave it out. Then null when they include the phone's language, [phone], else
+   * their only language, else [keyboard] as without them.
+   */
+  fun fieldLanguage(keyboard: Locale?, languages: Set<String>, phone: Locale): Locale? {
+    if (languages.isEmpty()) return keyboard
+    if (keyboard != null && DictationLanguages.includes(languages, keyboard)) return keyboard
+    if (DictationLanguages.includes(languages, phone)) return null
+    val only = languages.singleOrNull()?.let(Locale::forLanguageTag) ?: return keyboard
+    return only.takeIf { it.language != phone.language }
+  }
+
   /** Subtype language codes that name no single language a recognizer can be set to. */
   private val NO_SINGLE_LANGUAGE = setOf("zz", "und", "mul", "mis", "zxx")
 
