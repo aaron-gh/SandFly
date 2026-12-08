@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">وائرڈ ہیڈ فون</string>
     <string name="value_audio_output_device_usb_headset">USB ہیڈسیٹ</string>
     <string name="value_audio_output_device_usb_device">USB آڈیو ڈیوائس</string>
-    <string name="title_pref_speaker_devices">ان آلات کے ساتھ فون اسپیکر</string>
     <string name="summary_pref_speaker_devices_none">کوئی نہیں</string>
     <string name="summary_pref_speaker_devices_no_devices">ابھی تک کوئی Bluetooth یا وائرڈ ڈیوائسز منسلک نہیں ہیں</string>
     <string name="pref_reduce_window_delay_summary">SandFly متحرک تصاویر بند ہونے پر نئی اسکرینوں کو تیزی سے پڑھتا ہے۔ یہ پورے فون کے لیے متحرک تصاویر کو بند کر دیتا ہے۔</string>

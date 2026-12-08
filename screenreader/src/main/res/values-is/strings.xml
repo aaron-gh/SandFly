@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Heyrnartól með snúru</string>
     <string name="value_audio_output_device_usb_headset">USB-höfuðtól</string>
     <string name="value_audio_output_device_usb_device">USB-hljóðtæki</string>
-    <string name="title_pref_speaker_devices">Símahátalari með þessum tækjum</string>
     <string name="summary_pref_speaker_devices_none">Engin</string>
     <string name="summary_pref_speaker_devices_no_devices">Engin Bluetooth- eða snúrutæki tengd ennþá</string>
     <string name="pref_reduce_window_delay_summary">SandFly les nýja skjái hraðar þegar slökkt er á hreyfimyndum. Þetta slekkur á hreyfimyndum fyrir allan símann.</string>

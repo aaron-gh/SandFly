@@ -17,6 +17,9 @@
 package io.github.aaron_gh.sandfly.screenreader.audio
 
 import android.content.Context
+import android.media.AudioDeviceInfo
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter.AudioTarget
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -70,5 +73,78 @@ class SpeakerDevicesTest {
         chosen = setOf("Old earbuds", "Pixel Buds"),
       ),
     )
+  }
+
+  private val speaker = AudioDeviceInfo.TYPE_BLUETOOTH_A2DP to "JBL Flip 6"
+  private val earphones = AudioDeviceInfo.TYPE_USB_HEADSET to "USB-C earphones"
+  private val buds = AudioDeviceInfo.TYPE_BLE_HEADSET to "Pixel Buds"
+  private val listed = setOf("jbl flip 6")
+
+  @Test
+  fun outputWithListedDevicesIsTheChosenConnectedOutput() {
+    assertEquals(
+      AudioTarget.Wired,
+      SpeakerDevices.target(AudioTarget.Wired, listOf(speaker, earphones), listed),
+    )
+    val budsTarget = AudioTarget.SpecificDevice(buds.first, "pixel buds")
+    assertEquals(budsTarget, SpeakerDevices.target(budsTarget, listOf(speaker, buds), listed))
+  }
+
+  @Test
+  fun outputWithListedDevicesIsTheSpeakerWhileTheChosenOutputIsMissing() {
+    assertEquals(
+      AudioTarget.PhoneSpeaker,
+      SpeakerDevices.target(AudioTarget.Wired, listOf(speaker, buds), listed),
+    )
+    assertEquals(
+      AudioTarget.PhoneSpeaker,
+      SpeakerDevices.target(AudioTarget.SpecificDevice(0, "Pixel Buds"), listOf(speaker), listed),
+    )
+    assertEquals(
+      AudioTarget.PhoneSpeaker,
+      SpeakerDevices.target(AudioTarget.PhoneSpeaker, listOf(speaker, earphones), listed),
+    )
+  }
+
+  @Test
+  fun outputWithListedDevicesIsNeverAListedOutput() {
+    assertEquals(
+      AudioTarget.PhoneSpeaker,
+      SpeakerDevices.target(
+        AudioTarget.SpecificDevice(speaker.first, speaker.second),
+        listOf(speaker),
+        listed,
+      ),
+    )
+    assertEquals(
+      AudioTarget.PhoneSpeaker,
+      SpeakerDevices.target(AudioTarget.Wired, listOf(speaker, earphones), setOf("USB-C earphones")),
+    )
+  }
+
+  @Test
+  fun outputChoicesLeaveOutListedAndWiredOutputs() {
+    assertEquals(
+      listOf("speaker", "wired", AudioTarget.deviceValue(buds.first, buds.second)),
+      SpeakerDevices.outputValues(listOf(speaker, earphones, buds, buds), listed),
+    )
+    assertEquals(listOf("speaker", "wired"), SpeakerDevices.outputValues(emptyList(), listed))
+  }
+
+  @Test
+  fun savedOutputIsTheSpeakerUnlessAnOutputWasChosen() {
+    val key = context.getString(R.string.pref_speaker_devices_output_key)
+    try {
+      prefs.edit().remove(key).commit()
+      assertEquals(AudioTarget.PhoneSpeaker, SpeakerDevices.output(prefs, context))
+      prefs.edit().putString(key, "wired").commit()
+      assertEquals(AudioTarget.Wired, SpeakerDevices.output(prefs, context))
+      prefs.edit().putString(key, "default").commit()
+      assertEquals(AudioTarget.PhoneSpeaker, SpeakerDevices.output(prefs, context))
+      prefs.edit().putString(key, "device:8:Pixel Buds").commit()
+      assertEquals(AudioTarget.SpecificDevice(8, "Pixel Buds"), SpeakerDevices.output(prefs, context))
+    } finally {
+      prefs.edit().remove(key).commit()
+    }
   }
 }

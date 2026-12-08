@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Ama-headphone anentambo</string>
     <string name="value_audio_output_device_usb_headset">USB ihedisethi</string>
     <string name="value_audio_output_device_usb_device">Idivayisi yomsindo ye-USB</string>
-    <string name="title_pref_speaker_devices">Isipikha sefoni uma kuxhunywe lawa madivayisi</string>
     <string name="summary_pref_speaker_devices_none">Lutho</string>
     <string name="summary_pref_speaker_devices_no_devices">Awekho amadivayisi e-Bluetooth noma anentambo axhunyiwe okwamanje</string>
     <string name="pref_reduce_window_delay_summary">SandFly ifunda izikrini ezintsha ngokushesha uma ukugqwayiza kuvaliwe. Lokhu kuvala ukugqwayiza kwayo yonke ifoni.</string>

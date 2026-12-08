@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Сымды құлаққаптар</string>
     <string name="value_audio_output_device_usb_headset">USB гарнитура</string>
     <string name="value_audio_output_device_usb_device">USB аудио құрылғысы</string>
-    <string name="title_pref_speaker_devices">Осы құрылғылармен телефон динамигі</string>
     <string name="summary_pref_speaker_devices_none">Жоқ</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth немесе сымды құрылғылар әлі қосылмаған</string>
     <string name="pref_reduce_window_delay_summary">SandFly анимациялар өшірілген кезде жаңа экрандарды жылдамырақ оқиды. Бұл бүкіл телефон үшін анимацияларды өшіреді.</string>

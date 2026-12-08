@@ -1562,7 +1562,6 @@
     <string name="value_audio_output_device_wired_headphones">ವೈರ್ಡ್ ಹೆಡ್‌ಫೋನ್‌ಗಳು</string>
     <string name="value_audio_output_device_usb_headset">USB ಹೆಡ್‌ಸೆಟ್</string>
     <string name="value_audio_output_device_usb_device">USB ಆಡಿಯೋ ಸಾಧನ</string>
-    <string name="title_pref_speaker_devices">ಈ ಸಾಧನಗಳೊಂದಿಗೆ ಫೋನ್ ಸ್ಪೀಕರ್</string>
     <string name="summary_pref_speaker_devices_none">ಯಾವುದೂ ಅಲ್ಲ</string>
     <string name="summary_pref_speaker_devices_no_devices">ಯಾವುದೇ Bluetooth ಅಥವಾ ವೈರ್ಡ್ ಸಾಧನಗಳು ಇನ್ನೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ</string>
     <string name="pref_reduce_window_delay_summary">ಅನಿಮೇಶನ್‌ಗಳು ಆಫ್ ಆಗಿರುವಾಗ SandFly ಹೊಸ ಪರದೆಗಳನ್ನು ವೇಗವಾಗಿ ಓದುತ್ತದೆ. ಇದು ಇಡೀ ಫೋನ್‌ಗೆ ಅನಿಮೇಷನ್‌ಗಳನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ.</string>

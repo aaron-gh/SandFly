@@ -1467,7 +1467,6 @@
     <string name="quick_settings_removed">Usunięto: %1$s</string>
     <string name="edge_gestures_title">Krawędzie</string>
     <string name="title_pref_vibration_strength">Siła wibracji</string>
-    <string name="title_pref_speaker_devices">Odtwarzaj przez głośnik telefonu po połączeniu z tymi urządzeniami</string>
     <string name="summary_pref_speaker_devices_none">Brak</string>
     <string name="summary_pref_speaker_devices_no_devices">Nie podłączono jeszcze żadnych urządzeń Bluetooth ani przewodowych</string>
     <string name="shortcut_title_open_app">Otwórz aplikację</string>

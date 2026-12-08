@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Правадныя навушнікі</string>
     <string name="value_audio_output_device_usb_headset">Гарнітура USB</string>
     <string name="value_audio_output_device_usb_device">Аўдыяпрылада USB</string>
-    <string name="title_pref_speaker_devices">Дынамік тэлефона з гэтымі прыладамі</string>
     <string name="summary_pref_speaker_devices_none">Няма</string>
     <string name="summary_pref_speaker_devices_no_devices">Яшчэ не падключалася ніводная прылада Bluetooth або правадная прылада</string>
     <string name="pref_reduce_window_delay_summary">Калі анімацыя выключана, SandFly хутчэй чытае новыя экраны. Анімацыя выключаецца для ўсяго тэлефона.</string>

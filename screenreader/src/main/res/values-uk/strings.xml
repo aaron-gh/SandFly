@@ -1569,7 +1569,6 @@
     <string name="value_audio_output_device_wired_headphones">Дротові навушники</string>
     <string name="value_audio_output_device_usb_headset">USB гарнітура</string>
     <string name="value_audio_output_device_usb_device">USB аудіопристрій</string>
-    <string name="title_pref_speaker_devices">Динамік телефону з цими пристроями</string>
     <string name="summary_pref_speaker_devices_none">Немає</string>
     <string name="summary_pref_speaker_devices_no_devices">Ще немає підключених Bluetooth або дротових пристроїв</string>
     <string name="pref_reduce_window_delay_summary">SandFly читає нові екрани швидше, коли анімацію вимкнено. Це вимкне анімацію для всього телефону.</string>

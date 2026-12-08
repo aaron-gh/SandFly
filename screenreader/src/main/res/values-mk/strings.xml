@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Жичени слушалки</string>
     <string name="value_audio_output_device_usb_headset">USB слушалки</string>
     <string name="value_audio_output_device_usb_device">USB аудио уред</string>
-    <string name="title_pref_speaker_devices">Телефонски звучник со овие уреди</string>
     <string name="summary_pref_speaker_devices_none">Нема</string>
     <string name="summary_pref_speaker_devices_no_devices">Сè уште нема поврзани Bluetooth или жични уреди</string>
     <string name="pref_reduce_window_delay_summary">SandFly побрзо ги чита новите екрани кога анимациите се исклучени. Ова ги исклучува анимациите за целиот телефон.</string>

@@ -1459,7 +1459,6 @@
     <string name="value_audio_output_device_wired_headphones">Auriculares con cable</string>
     <string name="value_audio_output_device_usb_headset">Auriculares con micrófono USB</string>
     <string name="value_audio_output_device_usb_device">Dispositivo de audio USB</string>
-    <string name="title_pref_speaker_devices">Altavoz del teléfono con estos dispositivos</string>
     <string name="summary_pref_speaker_devices_none">Ninguno</string>
     <string name="summary_pref_speaker_devices_no_devices">Aún no se conectó ningún dispositivo Bluetooth o con cable</string>
     <string name="pref_reduce_window_delay_summary">SandFly lee las pantallas nuevas más rápido cuando las animaciones están desactivadas. Esto desactiva las animaciones en todo el teléfono.</string>

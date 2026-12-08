@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Кабелни слушалки</string>
     <string name="value_audio_output_device_usb_headset">USB слушалки с микрофон</string>
     <string name="value_audio_output_device_usb_device">USB аудиоустройство</string>
-    <string name="title_pref_speaker_devices">Високоговорител на телефона с тези устройства</string>
     <string name="summary_pref_speaker_devices_none">Няма</string>
     <string name="summary_pref_speaker_devices_no_devices">Още няма свързани Bluetooth или кабелни устройства</string>
     <string name="pref_reduce_window_delay_summary">SandFly чете новите екрани по-бързо, когато анимациите са изключени. Това изключва анимациите за целия телефон.</string>

@@ -1569,7 +1569,6 @@
     <string name="value_audio_output_device_wired_headphones">Laidinės ausinės</string>
     <string name="value_audio_output_device_usb_headset">USB ausinės</string>
     <string name="value_audio_output_device_usb_device">USB garso įrenginys</string>
-    <string name="title_pref_speaker_devices">Telefono garsiakalbis su šiais įrenginiais</string>
     <string name="summary_pref_speaker_devices_none">Nėra</string>
     <string name="summary_pref_speaker_devices_no_devices">Dar neprijungta jokių Bluetooth arba laidinių įrenginių</string>
     <string name="pref_reduce_window_delay_summary">SandFly greičiau nuskaito naujus ekranus, kai animacija išjungta. Tai išjungia animacijas visame telefone.</string>

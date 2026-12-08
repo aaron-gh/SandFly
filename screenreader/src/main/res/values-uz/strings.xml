@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Simli quloqchinlar</string>
     <string name="value_audio_output_device_usb_headset">USB garnitura</string>
     <string name="value_audio_output_device_usb_device">USB audio qurilmasi</string>
-    <string name="title_pref_speaker_devices">Ushbu qurilmalar bilan telefon dinamiki</string>
     <string name="summary_pref_speaker_devices_none">Hech qanday</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth yoki simli qurilmalar hali ulanmagan</string>
     <string name="pref_reduce_window_delay_summary">Animatsiyalar oʻchiq boʻlsa, SandFly yangi ekranlarni tezroq oʻqiydi. Bu butun telefon uchun animatsiyalarni oʻchiradi.</string>

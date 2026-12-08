@@ -1565,7 +1565,6 @@
     <string name="value_audio_output_device_wired_headphones">Cuffie cablate</string>
     <string name="value_audio_output_device_usb_headset">Cuffie USB</string>
     <string name="value_audio_output_device_usb_device">Dispositivo audio USB</string>
-    <string name="title_pref_speaker_devices">Altoparlante del telefono con questi dispositivi</string>
     <string name="summary_pref_speaker_devices_none">Nessuna</string>
     <string name="summary_pref_speaker_devices_no_devices">Nessun dispositivo Bluetooth o cablato ancora collegato</string>
     <string name="pref_reduce_window_delay_summary">SandFly legge le nuove schermate più velocemente quando le animazioni sono disattivate. Ciò disattiva le animazioni per l\'intero telefono.</string>

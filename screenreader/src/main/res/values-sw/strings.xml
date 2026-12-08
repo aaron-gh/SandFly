@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Vipokea sauti vinavyobanwa kichwani vyenye waya</string>
     <string name="value_audio_output_device_usb_headset">Vifaa vya sauti vya USB</string>
     <string name="value_audio_output_device_usb_device">Kifaa cha sauti cha USB</string>
-    <string name="title_pref_speaker_devices">Spika ya simu vifaa hivi vikiunganishwa</string>
     <string name="summary_pref_speaker_devices_none">Hamna</string>
     <string name="summary_pref_speaker_devices_no_devices">Bado hakuna vifaa vya Bluetooth au vya waya vilivyounganishwa</string>
     <string name="pref_reduce_window_delay_summary">SandFly husoma skrini mpya haraka wakati uhuishaji umezimwa. Hii huzima uhuishaji kwa simu nzima.</string>

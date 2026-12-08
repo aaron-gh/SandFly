@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Wired headphones</string>
     <string name="value_audio_output_device_usb_headset">USB headset</string>
     <string name="value_audio_output_device_usb_device">USB audio device</string>
-    <string name="title_pref_speaker_devices">Phone speaker with these devices</string>
     <string name="summary_pref_speaker_devices_none">None</string>
     <string name="summary_pref_speaker_devices_no_devices">No Bluetooth or wired devices connected yet</string>
     <string name="pref_reduce_window_delay_summary">SandFly reads new screens faster when animations are off. This turns off animations for the whole phone.</string>

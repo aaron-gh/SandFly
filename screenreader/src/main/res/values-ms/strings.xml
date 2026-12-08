@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Fon kepala berwayar</string>
     <string name="value_audio_output_device_usb_headset">Set kepala USB</string>
     <string name="value_audio_output_device_usb_device">Peranti audio USB</string>
-    <string name="title_pref_speaker_devices">Pembesar suara telefon dengan peranti ini</string>
     <string name="summary_pref_speaker_devices_none">Tiada</string>
     <string name="summary_pref_speaker_devices_no_devices">Tiada peranti Bluetooth atau berwayar disambungkan lagi</string>
     <string name="pref_reduce_window_delay_summary">SandFly membaca skrin baharu dengan lebih pantas apabila animasi dimatikan. Ini mematikan animasi untuk keseluruhan telefon.</string>

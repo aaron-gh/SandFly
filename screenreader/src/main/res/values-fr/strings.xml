@@ -1459,7 +1459,6 @@
     <string name="value_audio_output_device_wired_headphones">Casque filaire</string>
     <string name="value_audio_output_device_usb_headset">Casque USB</string>
     <string name="value_audio_output_device_usb_device">Appareil audio USB</string>
-    <string name="title_pref_speaker_devices">Haut-parleur du téléphone avec ces appareils</string>
     <string name="summary_pref_speaker_devices_none">Aucun</string>
     <string name="summary_pref_speaker_devices_no_devices">Aucun appareil Bluetooth ou filaire connecté pour le moment</string>
     <string name="pref_reduce_window_delay_summary">SandFly lit les nouveaux écrans plus rapidement lorsque les animations sont désactivées. Cette option désactive les animations sur tout le téléphone.</string>

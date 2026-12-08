@@ -1531,7 +1531,6 @@
         <item quantity="other">%d إشعار</item>
     </plurals>
     <string name="edge_gestures_title">الحواف</string>
-    <string name="title_pref_speaker_devices">مكبّر صوت الهاتف مع هذه الأجهزة</string>
     <string name="summary_pref_speaker_devices_none">لا شيء</string>
     <string name="summary_pref_speaker_devices_no_devices">لم يتم توصيل أي أجهزة Bluetooth أو أجهزة سلكية بعد</string>
     <string name="shortcut_title_open_app">فتح تطبيق</string>

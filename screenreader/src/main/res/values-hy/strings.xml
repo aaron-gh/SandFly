@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Լարային ականջակալներ</string>
     <string name="value_audio_output_device_usb_headset">USB ականջակալ</string>
     <string name="value_audio_output_device_usb_device">USB աուդիո սարք</string>
-    <string name="title_pref_speaker_devices">Հեռախոսի բարձրախոս այս սարքերով</string>
     <string name="summary_pref_speaker_devices_none">Ոչ մեկը</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth կամ լարային սարքեր դեռ միացված չեն</string>
     <string name="pref_reduce_window_delay_summary">SandFly ավելի արագ է կարդում նոր էկրանները, երբ անիմացիաներն անջատված են։ Սա անջատում է անիմացիաները ամբողջ հեռախոսի համար։</string>

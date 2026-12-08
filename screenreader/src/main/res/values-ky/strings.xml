@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Зымдуу кулакчындар</string>
     <string name="value_audio_output_device_usb_headset">USB гарнитура</string>
     <string name="value_audio_output_device_usb_device">USB аудио түзмөк</string>
-    <string name="title_pref_speaker_devices">Бул түзмөктөр менен телефон динамиги</string>
     <string name="summary_pref_speaker_devices_none">Жок</string>
     <string name="summary_pref_speaker_devices_no_devices">Азырынча Bluetooth же зымдуу түзмөктөр туташа элек</string>
     <string name="pref_reduce_window_delay_summary">SandFly анимациялар өчүк болгондо жаңы экрандарды тезирээк окуйт. Бул бүт телефон үчүн анимацияларды өчүрөт.</string>

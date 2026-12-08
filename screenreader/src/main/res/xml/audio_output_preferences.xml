@@ -9,9 +9,16 @@
       android:summary="%s"
       android:title="@string/title_pref_audio_output_device" />
   <MultiSelectListPreference
-      android:dialogTitle="@string/title_pref_speaker_devices"
+      android:dialogTitle="@string/title_pref_speaker_devices_change"
       android:key="@string/pref_speaker_devices_key"
-      android:title="@string/title_pref_speaker_devices" />
+      android:title="@string/title_pref_speaker_devices_change" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_speaker_devices_output_default"
+      android:dialogTitle="@string/title_pref_speaker_devices_output"
+      android:entries="@array/pref_speaker_devices_output_entries"
+      android:entryValues="@array/pref_speaker_devices_output_values"
+      android:key="@string/pref_speaker_devices_output_key"
+      android:title="@string/title_pref_speaker_devices_output" />
   <io.github.aaron_gh.sandfly.screenreader.preference.base.CommandSwitchPreference
       android:defaultValue="false"
       android:key="@string/pref_speakerphone_away_from_ear_key"

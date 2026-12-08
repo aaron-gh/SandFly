@@ -1348,7 +1348,6 @@
         <item quantity="other">%d oznámení</item>
     </plurals>
     <string name="edge_gestures_title">Okraje</string>
-    <string name="title_pref_speaker_devices">Reproduktor telefonu s těmito zařízeními</string>
     <string name="summary_pref_speaker_devices_none">Žádná</string>
     <string name="summary_pref_speaker_devices_no_devices">Zatím nebylo připojeno žádné Bluetooth ani kabelové zařízení</string>
     <string name="shortcut_title_open_app">Otevřít aplikaci</string>

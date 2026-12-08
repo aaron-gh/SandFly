@@ -1558,7 +1558,6 @@
     <string name="value_audio_output_device_wired_headphones">有線ヘッドフォン</string>
     <string name="value_audio_output_device_usb_headset">USB ヘッドセット</string>
     <string name="value_audio_output_device_usb_device">USB オーディオデバイス</string>
-    <string name="title_pref_speaker_devices">これらのデバイスの接続時はスマートフォンのスピーカー</string>
     <string name="summary_pref_speaker_devices_none">なし</string>
     <string name="summary_pref_speaker_devices_no_devices">Bluetooth または有線デバイスがまだ接続されていません</string>
     <string name="pref_reduce_window_delay_summary">SandFly は、アニメーションがオフのときに新しい画面をより速く読み取ります。これにより、電話全体のアニメーションがオフになります。</string>

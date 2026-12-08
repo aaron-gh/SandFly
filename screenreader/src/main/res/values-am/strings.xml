@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">ባለገመድ የጆሮ ማዳመጫዎች</string>
     <string name="value_audio_output_device_usb_headset">የUSB ማዳመጫ ከማይክሮፎን ጋር</string>
     <string name="value_audio_output_device_usb_device">የUSB ኦዲዮ መሣሪያ</string>
-    <string name="title_pref_speaker_devices">የስልክ ድምፅ ማጉያ ከእነዚህ መሣሪያዎች ጋር</string>
     <string name="summary_pref_speaker_devices_none">ምንም</string>
     <string name="summary_pref_speaker_devices_no_devices">እስካሁን ምንም የብሉቱዝ ወይም ባለገመድ መሣሪያዎች አልተገናኙም</string>
     <string name="pref_reduce_window_delay_summary">እነማዎች ሲጠፉ SandFly አዲስ ማያ ገፆችን በፍጥነት ያነባል። ይህ ለመላው ስልክ እነማዎችን ያጠፋል።</string>

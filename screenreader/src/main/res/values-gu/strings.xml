@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">વાયરવાળા હેડફોન</string>
     <string name="value_audio_output_device_usb_headset">USB હેડસેટ</string>
     <string name="value_audio_output_device_usb_device">USB ઑડિયો ડિવાઇસ</string>
-    <string name="title_pref_speaker_devices">આ ડિવાઇસ સાથે ફોન સ્પીકર</string>
     <string name="summary_pref_speaker_devices_none">કોઈ નહીં</string>
     <string name="summary_pref_speaker_devices_no_devices">હજી સુધી કોઈ બ્લૂટૂથ અથવા વાયરવાળું ડિવાઇસ કનેક્ટ થયું નથી</string>
     <string name="pref_reduce_window_delay_summary">ઍનિમેશન બંધ હોય ત્યારે SandFly નવી સ્ક્રીન વધુ ઝડપથી વાંચે છે. આ આખા ફોન માટે ઍનિમેશન બંધ કરે છે.</string>

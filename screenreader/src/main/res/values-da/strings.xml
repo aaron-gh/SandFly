@@ -1458,7 +1458,6 @@
     <string name="value_audio_output_device_wired_headphones">Hovedtelefoner med ledning</string>
     <string name="value_audio_output_device_usb_headset">USB-headset</string>
     <string name="value_audio_output_device_usb_device">USB-lydenhed</string>
-    <string name="title_pref_speaker_devices">Telefonens højttaler med disse enheder</string>
     <string name="summary_pref_speaker_devices_none">Ingen</string>
     <string name="summary_pref_speaker_devices_no_devices">Ingen Bluetooth- eller kabelenheder er tilsluttet endnu</string>
     <string name="pref_reduce_window_delay_summary">SandFly læser nye skærme hurtigere, når animationer er deaktiveret. Dette deaktiverer animationer på hele telefonen.</string>

@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Kufje me tela</string>
     <string name="value_audio_output_device_usb_headset">Kufje USB</string>
     <string name="value_audio_output_device_usb_device">Pajisje audio USB</string>
-    <string name="title_pref_speaker_devices">Altoparlanti i telefonit me këto pajisje</string>
     <string name="summary_pref_speaker_devices_none">Asnjë</string>
     <string name="summary_pref_speaker_devices_no_devices">Nuk janë lidhur ende pajisje Bluetooth ose me kabllo</string>
     <string name="pref_reduce_window_delay_summary">SandFly lexon më shpejt ekranet e reja kur animacionet janë të fikur. Kjo çaktivizon animacionet për të gjithë telefonin.</string>

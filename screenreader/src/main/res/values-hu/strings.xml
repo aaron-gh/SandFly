@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">Vezetékes fejhallgató</string>
     <string name="value_audio_output_device_usb_headset">USB-s headset</string>
     <string name="value_audio_output_device_usb_device">USB audioeszköz</string>
-    <string name="title_pref_speaker_devices">Telefon hangszórója ezeknél az eszközöknél</string>
     <string name="summary_pref_speaker_devices_none">Nincs</string>
     <string name="summary_pref_speaker_devices_no_devices">Még nincs Bluetooth vagy vezetékes eszköz csatlakoztatva</string>
     <string name="pref_reduce_window_delay_summary">A SandFly gyorsabban beolvassa az új képernyőket, ha az animációk ki vannak kapcsolva. Ezzel kikapcsolja az animációkat az egész telefonra.</string>

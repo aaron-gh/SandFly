@@ -1561,7 +1561,6 @@
     <string name="value_audio_output_device_wired_headphones">ຫູຟັງແບບມີສາຍ</string>
     <string name="value_audio_output_device_usb_headset">ຊຸດຫູຟັງ USB</string>
     <string name="value_audio_output_device_usb_device">ອຸປະກອນສຽງ USB</string>
-    <string name="title_pref_speaker_devices">ລຳໂພງໂທລະສັບເມື່ອເຊື່ອມຕໍ່ອຸປະກອນເຫຼົ່ານີ້</string>
     <string name="summary_pref_speaker_devices_none">ບໍ່ມີ</string>
     <string name="summary_pref_speaker_devices_no_devices">ຍັງບໍ່ມີອຸປະກອນ Bluetooth ຫຼື ມີສາຍເຊື່ອມຕໍ່ເທື່ອ</string>
     <string name="pref_reduce_window_delay_summary">SandFly ອ່ານໜ້າຈໍໃໝ່ໄດ້ໄວຂຶ້ນເມື່ອອະນິເມຊັນຖືກປິດໄວ້. ນີ້ຈະເປັນການປິດອະນິເມຊັນສຳລັບໂທລະສັບທັງໝົດ.</string>
