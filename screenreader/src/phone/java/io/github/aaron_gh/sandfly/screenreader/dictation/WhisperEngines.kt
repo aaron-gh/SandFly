@@ -217,7 +217,11 @@ object WhisperEngines {
       @Volatile private var model: ParakeetModel? = null
       @Volatile private var cancelled = false
 
-      override fun transcribe(samples: FloatArray, language: String): String? {
+      override fun transcribe(
+        samples: FloatArray,
+        language: String,
+        candidates: List<String>,
+      ): String? {
         if (cancelled) return null
         val file = files.encoder
         val loadStart = SystemClock.elapsedRealtime()
