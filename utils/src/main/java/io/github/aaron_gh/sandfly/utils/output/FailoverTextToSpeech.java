@@ -719,7 +719,11 @@ public class FailoverTextToSpeech {
         if (LanguageVoices.isKey(key) || SpeechEqualizer.isKey(key)) {
           readLanguageVoices(sharedPrefs);
         }
-        if (PREF_TTS_ENGINE_KEY.equals(key)) {
+        if (BeforeUnlockSpeech.PREF_ENGINE.equals(key)) {
+          if (BeforeUnlockSpeech.isBeforeFirstUnlock(FailoverTextToSpeech.this.context)) {
+            updateDefaultEngine();
+          }
+        } else if (PREF_TTS_ENGINE_KEY.equals(key)) {
           preferredTtsEngine = readPreferredEngine(sharedPrefs);
           switchingForSettingsProfile = settingsProfileWriting.getAsBoolean();
           try {
@@ -1092,6 +1096,11 @@ public class FailoverTextToSpeech {
     List<String> engines = new ArrayList<>();
     TextToSpeechUtils.reloadInstalledTtsEngines(pm, engines);
     return engines;
+  }
+
+  /** Returns the installed engines that can run before the user first unlocks the device. */
+  public static List<String> getDirectBootAwareTtsEngines(PackageManager pm) {
+    return TextToSpeechUtils.getDirectBootAwareTtsEngines(pm);
   }
 
   public static String getEngineDisplayName(Context context, String enginePackage) {
@@ -2392,7 +2401,8 @@ public class FailoverTextToSpeech {
    * voices on the main thread each time.
    */
   private boolean isProfileEngineInUse() {
-    return ttsEngine != null && ttsEngine.equals(getTargetEngine());
+    // The engine set for before the first unlock isn't the profile's, whatever it is.
+    return ttsEngine != null && ttsEngine.equals(getTargetEngine()) && beforeUnlockEngine() == null;
   }
 
   private void scheduleProfileVoiceRetry() {
@@ -4690,8 +4700,26 @@ public class FailoverTextToSpeech {
   }
 
   private @Nullable String getTargetEngine() {
+    String beforeUnlock = beforeUnlockEngine();
+    if (beforeUnlock != null) {
+      return beforeUnlock;
+    }
     VoiceProfile profile = VoiceProfiles.active();
     return engineToUse(profile != null ? profile.engine() : preferredTtsEngine);
+  }
+
+  /**
+   * Returns the engine set for before the first unlock if the user hasn't unlocked the device yet
+   * and the engine can run, or null.
+   */
+  private @Nullable String beforeUnlockEngine() {
+    if (!BeforeUnlockSpeech.isBeforeFirstUnlock(context)) {
+      return null;
+    }
+    return BeforeUnlockSpeech.engine(
+        SharedPreferencesUtils.getSharedPreferences(context),
+        /* beforeFirstUnlock= */ true,
+        installedTtsEngines);
   }
 
   /** Returns {@code preferred} if it is installed, otherwise the system's default engine. */

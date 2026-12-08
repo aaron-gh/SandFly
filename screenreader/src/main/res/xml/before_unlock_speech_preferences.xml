@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BeforeUnlockSpeechFragment lists the values. Empty values use the usual speech settings. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <ListPreference
+      android:defaultValue=""
+      android:key="pref_before_unlock_engine"
+      android:title="@string/title_pref_tts_engine" />
+  <ListPreference
+      android:defaultValue=""
+      android:key="pref_before_unlock_rate"
+      android:summary="%s"
+      android:title="@string/title_pref_sandfly_speech_rate" />
+  <ListPreference
+      android:defaultValue=""
+      android:key="pref_before_unlock_pitch"
+      android:summary="%s"
+      android:title="@string/title_pref_speech_pitch" />
+  <ListPreference
+      android:defaultValue=""
+      android:key="pref_before_unlock_volume"
+      android:summary="%s"
+      android:title="@string/title_pref_speech_volume" />
+</PreferenceScreen>

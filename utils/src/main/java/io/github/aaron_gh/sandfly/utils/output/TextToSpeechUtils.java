@@ -28,6 +28,7 @@ import android.provider.Settings.Secure;
 import android.speech.tts.TextToSpeech;
 import android.text.TextUtils;
 import io.github.aaron_gh.sandfly.utils.compat.provider.SettingsCompatUtils;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
@@ -76,6 +77,25 @@ class TextToSpeechUtils {
     }
 
     return systemTtsEngine;
+  }
+
+  /**
+   * Returns the installed engines that are direct-boot aware, which are the only ones that can run
+   * before the user first unlocks the device. It lists them whether the device is unlocked or not.
+   */
+  @SuppressLint("WrongConstant") // Allow queryIntentServices() with GET_SERVICES
+  public static List<String> getDirectBootAwareTtsEngines(PackageManager pm) {
+    final Intent intent = new Intent(TextToSpeech.Engine.INTENT_ACTION_TTS_SERVICE);
+    List<String> engines = new ArrayList<>();
+    for (ResolveInfo resolveInfo :
+        pm.queryIntentServices(
+            intent, PackageManager.GET_SERVICES | PackageManager.MATCH_DIRECT_BOOT_AWARE)) {
+      String packageName = resolveInfo.serviceInfo.packageName;
+      if (!engines.contains(packageName)) {
+        engines.add(packageName);
+      }
+    }
+    return engines;
   }
 
   /**
