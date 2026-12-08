@@ -232,6 +232,15 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val gestureTrainer = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each move through text with a reading control and the app's text events after it; see
+     * [TextMoveNotes].
+     */
+    @JvmField val textMoves = ReportNotes(MAX_TEXT_MOVE_ENTRIES)
+
+    // A move by the app is one note for the move and one or two for its events.
+    private const val MAX_TEXT_MOVE_ENTRIES = 60
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.

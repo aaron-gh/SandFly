@@ -219,6 +219,29 @@ public class TextEventInterpreter {
     lastKeyModifiers = modifiers;
   }
 
+  /**
+   * Told of each text selection and traversal event the interpreter gets, with its interpretation,
+   * or why it was dropped before it was interpreted, so that problem reports can show it.
+   */
+  public interface MoveEventObserver {
+    void onMoveEvent(
+        AccessibilityEvent event,
+        @Nullable TextEventInterpretation interpretation,
+        @Nullable String dropReason);
+  }
+
+  private @Nullable MoveEventObserver moveEventObserver;
+
+  public void setMoveEventObserver(@Nullable MoveEventObserver observer) {
+    moveEventObserver = observer;
+  }
+
+  private static boolean isMoveEvent(AccessibilityEvent event) {
+    return event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED
+        || event.getEventType()
+            == AccessibilityEvent.TYPE_VIEW_TEXT_TRAVERSED_AT_MOVEMENT_GRANULARITY;
+  }
+
   public void resetLastKeyDown() {
     lastKeyCode = KeyEvent.KEYCODE_UNKNOWN;
     lastKeyModifiers = 0;
@@ -251,6 +274,9 @@ public class TextEventInterpreter {
         // In Android P, when typing with braille keyboard, nodeInfo.isVisibleToUser is false.
         // Therefore add an exception here.
         LogUtils.d(TAG, "Drop text event: its source is not visible.");
+        if (moveEventObserver != null && isMoveEvent(event)) {
+          moveEventObserver.onMoveEvent(event, null, "its item is not visible");
+        }
         return;
       }
     }
@@ -367,6 +393,9 @@ public class TextEventInterpreter {
 
     @Nullable TextEventInterpretation interpretation =
         interpret(event, shouldEchoAddedText, shouldEchoInitialWords);
+    if (moveEventObserver != null && isMoveEvent(event)) {
+      moveEventObserver.onMoveEvent(event, interpretation, null);
+    }
 
     filter.filterAndSendInterpretation(event, eventId, interpretation);
     filter.onTextEventHandled(event);

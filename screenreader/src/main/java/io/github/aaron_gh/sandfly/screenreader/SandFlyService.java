@@ -346,6 +346,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportInbox;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.StallLog;
+import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TurnOffLog;
 import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
@@ -4186,6 +4187,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             textEventFilter,
             FeatureFlagReader.cacheAndDropFrequentEvents(this),
             FeatureFlagReader.readLineWhenMoveToAdjacentLineByUpDownKey(this));
+    textEventInterpreter.setMoveEventObserver(TextMoveNotes.observer);
     // Event-interpreters are chained: textEventInterpreter -> hintEventInterpreter
     textEventInterpreter.addListener(hintEventInterpreter);
     hintEventInterpreter.setTypoHintOn(globalVariables::isTypoHintOn);

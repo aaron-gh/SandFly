@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCach
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.Outcome;
+import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
@@ -1078,6 +1079,7 @@ public class EventFilter {
   public void accept(TextEventInterpreter.Interpretation textEventInterpreted) {
     AccessibilityEvent event = textEventInterpreted.event;
     globalVariables.setLastTextEditIsPassword(event.isPassword());
+    TextMoveNotes.noteKept(textEventInterpreted);
     if (textEventInterpreted.spokenFirst) {
       return;
     }
