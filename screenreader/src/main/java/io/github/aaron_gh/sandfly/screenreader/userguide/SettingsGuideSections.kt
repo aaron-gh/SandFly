@@ -58,6 +58,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.preference.base.VoiceProfilesFragment" to "speech-voice-profiles",
       "$SANDFLY.preference.base.VoiceProfileFragment" to "speech-voice-profile-settings",
       "$SANDFLY.preference.base.SpeechEqualizerFragment" to "voice-effects",
+      "$SANDFLY.preference.base.BeforeUnlockSpeechFragment" to "speech-before-first-unlock",
       "$SANDFLY.preference.base.LanguageVoicesFragment" to "speech-voices-by-language",
       "$SANDFLY.speechdictionary.SpeechDictionaryFragment" to "speech-dictionary",
       "$SANDFLY.speechdictionary.SymbolDictionaryFragment" to "speech-symbol-dictionary",

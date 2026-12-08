@@ -678,6 +678,10 @@
     <string name="message_reset_speech_settings" formatted="false">This sets the speech rate, pitch and volume to 100% and the voice in use to SandFly default.</string>
     <!-- Spoken after Reset speech settings. -->
     <string name="speech_settings_reset">Speech settings reset</string>
+    <!-- Title of the screen, in Speech, with the speech engine, rate, pitch and volume used after the device starts, until the user unlocks it for the first time. -->
+    <string name="title_pref_before_unlock_speech">Before first unlock</string>
+    <!-- Choice in the lists of the Before first unlock screen: use the setting of the same name on the Speech screen. The argument is the name of that setting, such as "Speech rate". -->
+    <string name="value_same_as_setting">Same as <xliff:g id="setting" example="Speech rate">%1$s</xliff:g></string>
     <!-- Title of a setting, in Speech, that chooses the voice profile that the result of a command (such as battery level and status) and of a text edit (paste, cut, copy) is said with. -->
     <string name="title_pref_command_feedback_voice">Voice for command feedback and text editing</string>
     <!-- Title of a switch, in Speech, that is available while a voice profile is chosen for command feedback. On: the feedback is said over the speech of SandFly. Off: it waits for it. -->

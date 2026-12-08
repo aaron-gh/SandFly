@@ -39,6 +39,21 @@ You can also change speech without opening settings:
 
 To choose whether speech plays at the accessibility, media, ring or call volume, see [](#sound-speech-volume). To change the speech volume with the volume keys, see [](#buttons-speech-volume).
 
+### Speech before the first unlock {#speech-before-first-unlock}
+
+After the device starts, until you unlock it for the first time, Android runs only the speech engines that support direct boot, such as the engine that came with the device. If **Text-to-speech engine** isn't one of them, SandFly uses another installed engine until the first unlock.
+
+**Speech** > **Before first unlock** sets the speech used until the first unlock:
+
+- **Text-to-speech engine**: one of the engines that can run before the first unlock.
+- **Speech rate**: from 10% to 600%.
+- **Speech pitch**: from 20% to 200%.
+- **Speech volume**: from 25% to 100%.
+
+Each setting starts with **Same as** and the name of the setting on the **Speech** screen, such as **Same as Speech rate**. That is the default, and uses the setting on the **Speech** screen or of the voice profile in use. The other choices apply over the voice profile in use. Voice effects are the same as after the first unlock.
+
+When you unlock the device, SandFly switches to the usual engine, rate, pitch and volume. The speech rate and pitch commands and reading controls change the usual settings, not these.
+
 ### Repeat the last phrase slower {#speech-repeat-slower}
 
 The **Repeat last spoken phrase slower** command, in the **Reading** group of commands, says the last spoken phrase again once, slower, in the same voice. The speech rate doesn't change, so the next item is spoken at the usual rate.

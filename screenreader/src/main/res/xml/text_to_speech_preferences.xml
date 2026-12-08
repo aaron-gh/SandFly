@@ -38,6 +38,11 @@
         android:key="pref_reset_speech_settings"
         android:persistent="false"
         android:title="@string/title_pref_reset_speech_settings" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+        android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.BeforeUnlockSpeechFragment"
+        android:key="pref_before_unlock_screen"
+        android:persistent="false"
+        android:title="@string/title_pref_before_unlock_speech" />
     <ListPreference
         android:defaultValue=""
         android:key="pref_emoji_voice_profile"

@@ -420,6 +420,7 @@ import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.SpeechStateMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor;
 import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
+import io.github.aaron_gh.sandfly.utils.output.BeforeUnlockSpeech;
 import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
@@ -1113,20 +1114,47 @@ public class SandFlyService extends AccessibilityServiceCompat
         (volumeMonitor == null) ? -1 : volumeMonitor.getCachedAccessibilityMaxVolume());
   }
 
-  /** The user's speech volume, from 0 to 1, from the voice profile in use if any. */
+  /**
+   * The user's speech volume, from 0 to 1, from the voice profile in use if any, or the one set for
+   * before the first unlock until the user unlocks the device.
+   */
   private float userSpeechVolume() {
     @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
+    int usual =
+        (voiceProfile != null)
+            ? voiceProfile.volume()
+            : SharedPreferencesUtils.getIntFromStringPref(
+                prefs,
+                getResources(),
+                R.string.pref_speech_volume_key,
+                R.string.pref_speech_volume_default);
     int speechVolume =
         Math.max(
-            (voiceProfile != null)
-                ? voiceProfile.volume()
-                : SharedPreferencesUtils.getIntFromStringPref(
-                    prefs,
-                    getResources(),
-                    R.string.pref_speech_volume_key,
-                    R.string.pref_speech_volume_default),
+            BeforeUnlockSpeech.volume(prefs, BeforeUnlockSpeech.isBeforeFirstUnlock(this), usual),
             getResources().getInteger(R.integer.pref_speech_volume_min));
     return speechVolume / 100.0f;
+  }
+
+  /**
+   * Sets the speech rate and pitch of the voice profile in use if any, or the ones set for before
+   * the first unlock until the user unlocks the device.
+   */
+  private void applySpeechRateAndPitch() {
+    Resources res = getResources();
+    @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
+    boolean beforeFirstUnlock = BeforeUnlockSpeech.isBeforeFirstUnlock(this);
+    float pitch =
+        (voiceProfile != null)
+            ? voiceProfile.pitch()
+            : SharedPreferencesUtils.getFloatFromStringPref(
+                prefs, res, R.string.pref_speech_pitch_key, R.string.pref_speech_pitch_default);
+    pipeline.setSpeechPitch(BeforeUnlockSpeech.pitch(prefs, beforeFirstUnlock, pitch));
+    float rate =
+        (voiceProfile != null)
+            ? voiceProfile.rate()
+            : SharedPreferencesUtils.getFloatFromStringPref(
+                prefs, res, R.string.pref_speech_rate_key, R.string.pref_speech_rate_default);
+    pipeline.setSpeechRate(BeforeUnlockSpeech.rate(prefs, beforeFirstUnlock, rate));
   }
 
   @Override
@@ -5654,18 +5682,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     speechController.setCapLetterFeedback(capLetterFeedback);
     globalVariables.setGlobalSayCapital(capLetterFeedback == CAPITAL_LETTERS_TYPE_SPEAK_CAP);
     globalVariables.setCapitalLetterFeedback(capLetterFeedback);
-    @Nullable VoiceProfile voiceProfile = VoiceProfiles.readActive(prefs);
-    pipeline.setSpeechPitch(
-        (voiceProfile != null)
-            ? voiceProfile.pitch()
-            : SharedPreferencesUtils.getFloatFromStringPref(
-                prefs, res, R.string.pref_speech_pitch_key, R.string.pref_speech_pitch_default));
-    float speechRate =
-        (voiceProfile != null)
-            ? voiceProfile.rate()
-            : SharedPreferencesUtils.getFloatFromStringPref(
-                prefs, res, R.string.pref_speech_rate_key, R.string.pref_speech_rate_default);
-    pipeline.setSpeechRate(speechRate);
+    applySpeechRateAndPitch();
     for (TypingInput input : TypingInput.values()) {
       textEventInterpreter.setKeyboardEcho(input, KeyboardEchoSettings.read(prefs, res, input));
     }
@@ -6513,6 +6530,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       // pipeline can be null if a Boot Complete event arrives in between invocations of onCreated
       // and onServiceConnected.
       pipeline.onBoot(/* quiet= */ false);
+      // The usual rate, pitch and volume replace the ones set for before the first unlock.
+      applySpeechRateAndPitch();
+      pipeline.setSpeechVolume(userSpeechVolume());
     }
 
     if (labelManager != null) {
