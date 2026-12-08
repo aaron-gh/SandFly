@@ -106,6 +106,7 @@ import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
@@ -452,6 +453,11 @@ public class TouchInteractionMonitor
   private int gboardPopupFetches;
   private float lastFingerX;
   private float lastFingerY;
+  // Where the latest touch is or ended, for a circle menu that its gesture opens: the middle of its
+  // fingers, the last time it had as many fingers down as it had at most.
+  private float gestureTouchX = Float.NaN;
+  private float gestureTouchY = Float.NaN;
+  private int gestureTouchFingers;
   // Whether the finger was last within LIFT_CANCEL_ZONE_CM of an edge of the screen.
   private boolean fingerAtScreenEdge;
   private float lastExploredX;
@@ -1128,6 +1134,7 @@ public class TouchInteractionMonitor
     if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
       fingerDownWhileInteracting = true;
     }
+    trackGestureTouch(event);
     if (action == ACTION_DOWN) {
       applyTwoFingerPassthrough();
       twoStrokeSwipes.onTouchDown();
@@ -3497,15 +3504,50 @@ public class TouchInteractionMonitor
     // The app whose gestures applied when the gesture was matched, read from the window list once
     // for the touch, so that running the gesture doesn't read it again.
     @Nullable String gestureApp = gestureAppThisInteraction;
+    // A circle menu that the gesture opens opens where the gesture ended.
+    float touchX = gestureTouchX;
+    float touchY = gestureTouchY;
     mainHandler.post(
         () -> {
-          if (gestureApp != null) {
-            boolean unused =
-                AppGestures.withApp(gestureApp, () -> service.onGesture(gestureEvent));
+          Runnable run =
+              () -> {
+                if (gestureApp != null) {
+                  boolean unused =
+                      AppGestures.withApp(gestureApp, () -> service.onGesture(gestureEvent));
+                } else {
+                  boolean unused = service.onGesture(gestureEvent);
+                }
+              };
+          if (Float.isNaN(touchX) || Float.isNaN(touchY)) {
+            run.run();
           } else {
-            boolean unused = service.onGesture(gestureEvent);
+            RadialMenuController.runOpeningAt(touchX, touchY, run);
           }
         });
+  }
+
+  /**
+   * Keeps where the touch of {@code event} is for {@link #postGesture}: the middle of its fingers
+   * while as many are down as the touch has had at most, so that fingers lifting one at a time at
+   * the end of a multi-finger gesture leave it in the middle of them.
+   */
+  private void trackGestureTouch(@Nullable MotionEvent event) {
+    if (event == null) {
+      return;
+    }
+    int action = event.getActionMasked();
+    if (action == ACTION_DOWN) {
+      gestureTouchFingers = 0;
+    } else if (action == MotionEvent.ACTION_CANCEL) {
+      return;
+    }
+    int fingers = event.getPointerCount();
+    if (fingers < gestureTouchFingers) {
+      return;
+    }
+    gestureTouchFingers = fingers;
+    gestureTouchX = middle(event, -1, true);
+    gestureTouchY = middle(event, -1, false);
   }
 
   @Override

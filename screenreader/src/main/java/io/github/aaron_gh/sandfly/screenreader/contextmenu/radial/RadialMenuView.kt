@@ -32,13 +32,16 @@ import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
 import android.view.MotionEvent
 import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import kotlin.math.atan2
 import kotlin.math.tan
 
 /**
  * Draws the circle menu and turns a finger sliding over it into item focus and selection. The
- * circle is always in the middle of the screen. Each slice reaches out to the edge of the screen, so
- * the direction from the middle picks the item. Touching or sliding into a slice focuses its item
+ * circle goes where the touch that opened the menu was, kept clear of the system bars and display
+ * cutout, or in the middle of the screen when no touch opened it. Each slice reaches out to the edge
+ * of the screen, so the direction from the middle of the circle picks the item. Touching or sliding into a slice focuses its item
  * and lifting selects it. Lifting in the middle of the circle selects nothing.
  *
  * Touches arrive as plain touch events when the screen passes touches straight through to the menu,
@@ -95,8 +98,11 @@ internal class RadialMenuView(context: Context, private val listener: Listener) 
   private var slicePathWidth = 0f
   private val tempMatrix = Matrix()
 
-  /** The middle of the circle, which is the middle of the screen. */
+  /** The middle of the circle. */
   private val center = PointF()
+  /** Where the touch that opened the menu was, in screen coordinates, or null for the middle. */
+  private var openingPoint: PointF? = null
+  private val locationOnScreen = IntArray(2)
   /** Where fingers that were already down when the menu opened started following it. */
   private val heldTouchStart = PointF()
   /** Whether a finger is on the screen. */
@@ -116,8 +122,26 @@ internal class RadialMenuView(context: Context, private val listener: Listener) 
     invalidate()
   }
 
+  /**
+   * Puts the circle at [point], in screen coordinates, or in the middle of the screen if it is null.
+   * Called before the view is laid out.
+   */
+  fun setOpeningPoint(point: PointF?) {
+    openingPoint = point?.let { PointF(it.x, it.y) }
+  }
+
+  /** The middle of the circle in screen coordinates. */
+  fun centerOnScreen(): PointF {
+    getLocationOnScreen(locationOnScreen)
+    return PointF(center.x + locationOnScreen[0], center.y + locationOnScreen[1])
+  }
+
   override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
     super.onSizeChanged(w, h, oldw, oldh)
+    // The screen turned while the menu was open: the opening point is in the old orientation.
+    if (oldw != 0 && oldh != 0) {
+      openingPoint = null
+    }
     center.set(w / 2f, h / 2f)
     // On a screen smaller than the circle, such as a round watch, shrink the circle so that the
     // item names, which run along its outer edge, stay on the screen.
@@ -129,6 +153,45 @@ internal class RadialMenuView(context: Context, private val listener: Listener) 
     extremeBound = circleBounds(extremeRadius)
     gradientBackground.gradientRadius = extremeRadius * 2
     updateSliceShapes()
+  }
+
+  override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+    super.onLayout(changed, left, top, right, bottom)
+    if (changed) {
+      placeCenter()
+    }
+  }
+
+  /** Moves the middle of the circle to the opening point, with the whole circle on the screen. */
+  private fun placeCenter() {
+    val point = openingPoint
+    if (point == null) {
+      center.set(width / 2f, height / 2f)
+      return
+    }
+    getLocationOnScreen(locationOnScreen)
+    val insets =
+      ViewCompat.getRootWindowInsets(this)
+        ?.getInsets(
+          WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        )
+    val radius = extremeRadius + shadowRadius
+    center.set(
+      RadialMenuPlacement.centre(
+        point.x - locationOnScreen[0],
+        width.toFloat(),
+        insets?.left?.toFloat() ?: 0f,
+        insets?.right?.toFloat() ?: 0f,
+        radius,
+      ),
+      RadialMenuPlacement.centre(
+        point.y - locationOnScreen[1],
+        height.toFloat(),
+        insets?.top?.toFloat() ?: 0f,
+        insets?.bottom?.toFloat() ?: 0f,
+        radius,
+      ),
+    )
   }
 
   override fun onHoverEvent(event: MotionEvent): Boolean = onTouchEvent(event)

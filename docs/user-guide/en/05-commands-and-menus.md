@@ -126,7 +126,9 @@ Some items appear only when they apply to the focused item or the screen:
 
 #### Circle menu {#commands-circle-menu}
 
-**SandFly menu** > **Circle menu** shows the SandFly menu as a circle in the middle of the screen. Each item is a slice of the screen around the middle. Slide your finger to an item and lift it to choose the item, or lift in the middle of the circle to close the menu. An item that opens more items shows them in a new circle. Off by default.
+**SandFly menu** > **Circle menu** shows the SandFly menu as a circle. Each item is a slice of the screen around the middle of the circle. Slide your finger to an item and lift it to choose the item, or lift in the middle of the circle to close the menu. An item that opens more items shows them in a new circle at the same place. Off by default.
+
+The middle of the circle is where the gesture that opened the menu ended; for a gesture with more than one finger, the point between the fingers. Near an edge of the screen, the circle moves only as far as needed to stay clear of the status bar, the navigation bar and the camera cutout. A menu opened with a keyboard, a braille display or a voice command, or on Android 12 and earlier, opens in the middle of the screen.
 
 If you open the menu with a gesture that ends with your fingers on the screen, such as a double-tap and hold, slide those fingers to an item and lift them. The place where your fingers were is the middle of the circle.
 

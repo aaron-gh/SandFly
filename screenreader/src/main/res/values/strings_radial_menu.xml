@@ -3,7 +3,7 @@
     <!-- Title of the setting that shows the SandFly menu as a circle instead of a list. [CHAR LIMIT=40] -->
     <string name="title_pref_radial_menu">Circle menu</string>
     <!-- Summary of the setting that shows the SandFly menu as a circle instead of a list. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_radial_menu">Show the SandFly menu as a circle in the middle of the screen. Slide to an item and lift to select it.</string>
+    <string name="summary_pref_radial_menu">Show the SandFly menu as a circle where the gesture that opens it ends. Slide to an item and lift to select it.</string>
 
     <!-- Circle menu: spoken when the finger reaches an item that opens more items. [CHAR LIMIT=NONE] -->
     <string name="template_radial_menu_submenu"><xliff:g id="title" example="Navigation">%1$s</xliff:g> menu</string>
@@ -13,4 +13,6 @@
     <string name="radial_menu_closed">Menu closed</string>
     <!-- Circle menu: hint spoken when the user has not touched the screen a short time after the menu opens. [CHAR LIMIT=NONE] -->
     <string name="hint_radial_menu">Touch the middle of the screen and slide toward an item, then lift to select it. Lift in the middle to close.</string>
+    <!-- Circle menu: hint spoken when the user has not touched the screen a short time after the menu opens, when the circle is where the gesture that opened it ended. [CHAR LIMIT=NONE] -->
+    <string name="hint_radial_menu_at_touch">Touch where the menu opened and slide toward an item, then lift to select it. Lift in the middle to close.</string>
 </resources>

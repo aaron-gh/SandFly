@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.contextmenu.radial
 import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.graphics.PixelFormat
+import android.graphics.PointF
 import android.graphics.Region
 import android.hardware.display.DisplayManager
 import android.os.Build
@@ -27,6 +28,7 @@ import android.os.Looper
 import android.util.DisplayMetrics
 import android.view.Display
 import android.view.WindowManager
+import androidx.annotation.MainThread
 import io.github.aaron_gh.sandfly.screenreader.ActorState
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
@@ -48,7 +50,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 /**
  * Shows the Backtalk menu as a circle in an accessibility overlay. The user touches the screen,
  * slides to an item, and lifts to select it. Lifting in the middle of the circle or outside it
- * closes the menu.
+ * closes the menu. The circle opens where the gesture that opened it ended, see [runOpeningAt], and
+ * in the middle of the screen otherwise.
  *
  * While the menu is open, touches on the screen go straight to the menu instead of through touch
  * exploration, so that sliding does not also perform gestures. Where that is not available, the menu
@@ -74,6 +77,10 @@ class RadialMenuController(
   private var view: RadialMenuView? = null
   private var items: List<ContextMenuItem> = emptyList()
   private var passthroughRegionSet = false
+  /** Whether the circle showing opened at a touch rather than in the middle of the screen. */
+  private var openedAtTouch = false
+  /** The middle of the circle when it last closed, if it had opened at a touch. */
+  private var lastCenterOnScreen: PointF? = null
   private val hintRunnable = Runnable { speakHint() }
 
   val isShowing: Boolean
@@ -108,6 +115,7 @@ class RadialMenuController(
   fun dismiss() {
     handler.removeCallbacks(hintRunnable)
     val menuView = view ?: return
+    lastCenterOnScreen = if (openedAtTouch) menuView.centerOnScreen() else null
     view = null
     anyShowing = false
     items = emptyList()
@@ -116,6 +124,20 @@ class RadialMenuController(
       windowManager.removeViewImmediate(menuView)
     } catch (e: IllegalArgumentException) {
       LogUtils.w(TAG, "Circle menu was not attached: %s", e)
+    }
+  }
+
+  /**
+   * Runs [action], which may open a menu right after this one closed, such as the item selected
+   * in it, with a circle at the place of the one that closed if that one opened at a touch.
+   */
+  @MainThread
+  fun runAtLastCenter(action: Runnable) {
+    val center = lastCenterOnScreen
+    if (center == null) {
+      action.run()
+    } else {
+      runOpeningAt(center.x, center.y, action)
     }
   }
 
@@ -189,6 +211,8 @@ class RadialMenuController(
 
   private fun addView(): RadialMenuView? {
     val menuView = RadialMenuView(service, this)
+    menuView.setOpeningPoint(openingPoint)
+    openedAtTouch = openingPoint != null
     val params =
       WindowManager.LayoutParams().apply {
         type = WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
@@ -261,7 +285,9 @@ class RadialMenuController(
     pipeline.returnFeedback(
       EVENT_ID_UNTRACKED,
       Feedback.speech(
-        service.getString(R.string.hint_radial_menu),
+        service.getString(
+          if (openedAtTouch) R.string.hint_radial_menu_at_touch else R.string.hint_radial_menu
+        ),
         speakOptions(SpeechController.QUEUE_MODE_QUEUE),
       ),
     )
@@ -295,6 +321,26 @@ class RadialMenuController(
     @Volatile
     var anyShowing = false
       private set
+
+    /** Where the touch that opens a menu now was, in screen coordinates. */
+    private var openingPoint: PointF? = null
+
+    /**
+     * Runs [action], which may open the circle menu, with the circle at ([x], [y]) in screen
+     * coordinates: where the gesture that runs [action] ended, or where its fingers still are. A
+     * menu opened any other way, such as with a key, opens in the middle of the screen.
+     */
+    @JvmStatic
+    @MainThread
+    fun runOpeningAt(x: Float, y: Float, action: Runnable) {
+      val previous = openingPoint
+      openingPoint = PointF(x, y)
+      try {
+        action.run()
+      } finally {
+        openingPoint = previous
+      }
+    }
 
     /** Scales with one to eight notes, from TalkBack 8.1. */
     private val SCALES =
