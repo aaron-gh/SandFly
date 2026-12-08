@@ -347,19 +347,51 @@ class JumpToNextRowTest {
   }
 
   @Test
-  fun composeHeaderOverTheRowIsPassedWhileTheListScrollsBack() {
+  fun composeHeaderAtTheListsTopIsPinnedAndRowsComeInBelowIt() {
+    val header = Rect(48, 870, 1032, 990)
+    assertTrue(FocusProcessorForLogicalNavigation.pinnedAtTop(header, listBounds))
+    assertEquals(990, FocusProcessorForLogicalNavigation.topEdgeBelow(header, listBounds))
+  }
+
+  @Test
+  fun composeHeaderMovedDownIsNotPinnedAndRowsComeInAtTheListsTop() {
+    // The scroll moved the header to its own place, above its section's first row.
+    val header = Rect(48, 1200, 1032, 1320)
+    assertFalse(FocusProcessorForLogicalNavigation.pinnedAtTop(header, listBounds))
+    assertEquals(870, FocusProcessorForLogicalNavigation.topEdgeBelow(header, listBounds))
+    assertEquals(870, FocusProcessorForLogicalNavigation.topEdgeBelow(null, listBounds))
+  }
+
+  @Test
+  fun focusWaitsForTheRowsOnlyWhileTheHeaderIsPinned() {
     val list = composeListWithHeader(labelTop = 870)
     val header = list.getChild(2)
     val headerText = node(header)
     val rowAbove = list.getChild(1)
-    val toPass = { target: AccessibilityNodeInfoCompat, passed: AccessibilityNodeInfoCompat? ->
-      FocusProcessorForLogicalNavigation.isHeaderToPass(target, passed, list)
+    val waits = { target: AccessibilityNodeInfoCompat, pinned: Boolean ->
+      FocusProcessorForLogicalNavigation.waitsForRowsUnderHeader(target, header, list, pinned)
     }
-    assertTrue(toPass(header, header))
-    assertTrue(toPass(headerText, header))
-    assertFalse(toPass(rowAbove, header))
-    assertFalse(toPass(node(rowAbove), header))
-    assertFalse(toPass(header, null))
+    // A target in the pinned header isn't focused; the header moved down is, as any item.
+    assertTrue(waits(header, true))
+    assertTrue(waits(headerText, true))
+    assertFalse(waits(header, false))
+    assertFalse(waits(headerText, false))
+    // Other targets are focused either way.
+    assertFalse(waits(rowAbove, true))
+    assertFalse(waits(node(rowAbove), true))
+    assertFalse(
+      FocusProcessorForLogicalNavigation.waitsForRowsUnderHeader(header, null, list, true)
+    )
+  }
+
+  @Test
+  fun headerPastTheChildrenReadIsReadOnItsOwn() {
+    val list = composeListWithHeader(labelTop = 870)
+    val rows = listOf(list.getChild(0), list.getChild(1))
+    val header = list.getChild(2)
+    assertTrue(FocusProcessorForLogicalNavigation.readsHeaderOnItsOwn(header, rows))
+    assertFalse(FocusProcessorForLogicalNavigation.readsHeaderOnItsOwn(header, rows + header))
+    assertFalse(FocusProcessorForLogicalNavigation.readsHeaderOnItsOwn(null, rows))
   }
 
   @Test

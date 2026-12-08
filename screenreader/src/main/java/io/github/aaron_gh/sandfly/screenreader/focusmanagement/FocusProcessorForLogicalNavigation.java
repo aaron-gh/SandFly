@@ -6493,18 +6493,14 @@ public class FocusProcessorForLogicalNavigation {
     Rect nearestBounds = new Rect();
     int nearestGap = Integer.MAX_VALUE;
     int pastItems = 0;
-    // Where items going back come in: the list's top, or the bottom of the header to pass. The
-    // header stays before the pivot's row while it is pinned at the list's top. Once the scroll
-    // moves it down, it is in its own place, as the first item of its section. It is read on its
-    // own only when it is past the children read here.
-    int topEdge = track.listBounds.top;
-    boolean headerPinned = false;
-    if (track.headerToPass != null && !children.contains(track.headerToPass)) {
+    // The header to pass stays before the pivot's row while it is pinned at the list's top. Once
+    // the scroll moves it down, it is in its own place, as the first item of its section.
+    @Nullable Rect headerBounds = null;
+    if (readsHeaderOnItsOwn(track.headerToPass, children)) {
       AccessibilityNodeInfoCompat header = AccessibilityNodeInfoCompat.obtain(track.headerToPass);
       if (header.refresh() && header.isVisibleToUser()) {
-        header.getBoundsInScreen(bounds);
-        headerPinned = pinnedAtTop(bounds, track.listBounds);
-        topEdge = headerPinned ? bounds.bottom : topEdge;
+        headerBounds = new Rect();
+        header.getBoundsInScreen(headerBounds);
       }
     }
     for (AccessibilityNodeInfoCompat child : children) {
@@ -6516,10 +6512,11 @@ public class FocusProcessorForLogicalNavigation {
         continue;
       }
       fresh.getBoundsInScreen(bounds);
-      if (child.equals(track.headerToPass) && pinnedAtTop(bounds, track.listBounds)) {
-        headerPinned = true;
-        topEdge = bounds.bottom;
-        continue;
+      if (child.equals(track.headerToPass)) {
+        headerBounds = new Rect(bounds);
+        if (pinnedAtTop(bounds, track.listBounds)) {
+          continue;
+        }
       }
       if (!isPastItem(bounds, itemBounds, track.itemsComeBelow)) {
         continue;
@@ -6538,8 +6535,9 @@ public class FocusProcessorForLogicalNavigation {
     if (nearest == null) {
       return false;
     }
+    boolean headerPinned = headerBounds != null && pinnedAtTop(headerBounds, track.listBounds);
     if (!track.itemsComeBelow
-        && nearestBounds.top <= topEdge + 1
+        && nearestBounds.top <= topEdgeBelow(headerBounds, track.listBounds) + 1
         && hasHiddenPartsTakingFocus(nearest)) {
       // Going back, the item before comes in from the top, or from under the header: its parts
       // above the shown strip, such as an overflow button, can come after the shown ones in reading
@@ -6606,7 +6604,7 @@ public class FocusProcessorForLogicalNavigation {
     if (target == null) {
       return false;
     }
-    if (headerPinned && isHeaderToPass(target, track.headerToPass, track.itemParent)) {
+    if (waitsForRowsUnderHeader(target, track.headerToPass, track.itemParent, headerPinned)) {
       LogUtils.d(TAG, "While scrolling: the header is still before the focused row; waiting.");
       return false;
     }
@@ -7698,20 +7696,49 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /** Whether a header with {@code bounds} is pinned at the top of a list at {@code listBounds}. */
-  private static boolean pinnedAtTop(Rect bounds, Rect listBounds) {
+  @VisibleForTesting
+  static boolean pinnedAtTop(Rect bounds, Rect listBounds) {
     return bounds.top <= listBounds.top + 1;
   }
 
   /**
-   * Whether {@code target}, found in {@code list} while it scrolls back, is {@code header}, the
-   * Compose sticky header over the row the scroll started from, or a part of it.
+   * Where items come in going back while a list at {@code listBounds} scrolls: below the header to
+   * pass, at {@code headerBounds}, while it is pinned at the list's top, or else at the list's top.
+   * Null header bounds, when there is no header to pass or it isn't shown, give the list's top.
    */
   @VisibleForTesting
-  static boolean isHeaderToPass(
+  static int topEdgeBelow(@Nullable Rect headerBounds, Rect listBounds) {
+    return headerBounds != null && pinnedAtTop(headerBounds, listBounds)
+        ? headerBounds.bottom
+        : listBounds.top;
+  }
+
+  /**
+   * Whether {@code header}, the header to pass, has to be read on its own while the list scrolls:
+   * whenever it isn't among the {@code children} read, such as when it is past the first {@link
+   * #MAX_LIST_CHILDREN_CHECKED}.
+   */
+  @VisibleForTesting
+  static boolean readsHeaderOnItsOwn(
+      @Nullable AccessibilityNodeInfoCompat header, List<AccessibilityNodeInfoCompat> children) {
+    return header != null && !children.contains(header);
+  }
+
+  /**
+   * Whether focus waits for the rows coming out from under {@code header}, the Compose sticky
+   * header over the row the scroll started from, rather than going to {@code target}, found in
+   * {@code list} while it scrolls back: the target is the header or a part of it while the header
+   * is pinned at the list's top. Once the scroll moves it down, it is focused as any item.
+   */
+  @VisibleForTesting
+  static boolean waitsForRowsUnderHeader(
       AccessibilityNodeInfoCompat target,
       @Nullable AccessibilityNodeInfoCompat header,
-      AccessibilityNodeInfoCompat list) {
-    return header != null && isInChildOf(target, list, Collections.singleton(header));
+      AccessibilityNodeInfoCompat list,
+      boolean headerPinned) {
+    return headerPinned
+        && header != null
+        && isInChildOf(target, list, Collections.singleton(header));
   }
 
   /**
