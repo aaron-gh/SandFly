@@ -24,25 +24,36 @@
 
 include en-gb-g1.utb
 
+# SandFly: the short forms written with "always", such as ab (about) and fr (friend), are
+# back-translated only as whole words ("nofor word"), so that the same letters in other words,
+# such as contact and free, stay letters. en-GB-g2-back-words.cti, included at the end, adds the
+# words of the English word list that the rules back-translate wrongly, such as frs (friends).
+
 # the letter a
 largesign a 1
-always about 1-12
+noback always about 1-12
+nofor word about 1-12
 contraction ab
-always above 1-12-1236
+noback always above 1-12-1236
+nofor word above 1-12-1236
 contraction abv
-always according 1-14
+noback always according 1-14
+nofor word according 1-14
 contraction ac
-always across 1-14-1235
+noback always across 1-14-1235
+nofor word across 1-14-1235
 contraction acr
 always aed =
 #always aer = Rosenlaer
 begword aforem 1-123456-15-134 aforementioned 
 word aforesaid 1-123456-15-234-145
-always after 1-124
+noback always after 1-124
+nofor word after 1-124
 contraction af
 sufword afternoon 1-124-1345 afternoons
 contraction afn
-always afterward 1-124-2456
+noback always afterward 1-124-2456
+nofor word afterward 1-124-2456
 contraction afw
 word again 1-1245
 contraction ag
@@ -134,35 +145,46 @@ word bexhill =
 always bio =
 midendword bious 12-24-1256-234 dubious
 joinword by 356
-always because 23-14
+noback always because 23-14
+nofor word because 23-14
 word bec =
-always before 23-124
+noback always before 23-124
+nofor word before 23-124
 word bef =
-always behind 23-125
+noback always behind 23-125
+nofor word behind 23-125
 word behring 12-15-125-1235-346
 word beh =
 word bel =
 begword beln = Belnick
 begword belittle 23-123-123
 nofor sufword belittle 23-123-24-2345-2345-123-15
-always below 23-123
-always beneath 23-1345
-always beside 23-234
+noback always below 23-123
+nofor word below 23-123
+noback always beneath 23-1345
+nofor word beneath 23-1345
+noback always beside 23-234
+nofor word beside 23-234
 word bes =
 sufword bess = Bessie
-always between 23-2345
+noback always between 23-2345
+nofor word between 23-2345
 word bet =
-always beyond 23-13456
+noback always beyond 23-13456
+nofor word beyond 23-13456
 word bey =
 midendword ble 3456
 midendword bleau 12-123-2-136 tableau
 always bless 12-46-234 joblessness
-always blind 12-123
+noback always blind 12-123
+nofor word blind 12-123
 contraction bl
-always blinded 12-123-35-145-1246
+noback always blinded 12-123-35-145-1246
+nofor word blinded 12-123-35-145-1246
 sufword blinder 12-123-35-145-12456
 word blinding 12-123-35-145-346
-always braille 12-1235-123
+noback always braille 12-1235-123
+nofor word braille 12-1235-123
 contraction brl
 word but 12
 
@@ -190,7 +212,8 @@ word concvg =
 always cone 14-5-135
 word cons 14-135-1345-234
 sufword conundrum = 
-always could 14-145
+noback always could 14-145
+nofor word could 14-145
 contraction cd
 sufword coworker 14-135-5-2456-12456
 midword cc 25
@@ -201,7 +224,8 @@ always ch 16
 always character 5-16
 always chemo 16-15-134-135
 word child 16
-always children 16-1345
+noback always children 16-1345
+nofor word children 16-1345
 word chn =
 sufword clever 14-123-5-15 cleverest
 
@@ -210,23 +234,27 @@ always day 5-145
 begword deact = deactivation
 begword deall = deallocate
 begword decarb 145-15-14-345-12
-always deceive 145-14-1236
+noback always deceive 145-14-1236
+nofor word deceive 145-14-1236
 contraction dcv
 contraction dcvd
 contraction dcvr
 contraction dcvs
 word dcvst =
 word dcvth =
-always deceiving 145-14-1236-1245
+noback always deceiving 145-14-1236-1245
+nofor word deceiving 145-14-1236-1245
 contraction dcvg
-always declare 145-14-123
+noback always declare 145-14-123
+nofor word declare 145-14-123
 contraction dcl
 contraction dcld
 contraction dclr
 contraction dcls
 word dclst =
 word dclth =
-always declaring 145-14-123-1245
+noback always declaring 145-14-123-1245
+nofor word declaring 145-14-123-1245
 contraction dclg
 begword deref = dereferencing
 begword dereg = deregulation
@@ -299,7 +327,8 @@ word every 15
 midword ff 235
 always father 5-124
 always fein 124-15-35 Feingold
-always first 124-34
+noback always first 124-34
+nofor word first 124-34
 word fst =
 #always fever 124-15-1236-12456
 always ffor 124-123456
@@ -309,7 +338,8 @@ begword forens 123456-26-234 forensic
 always forever 123456-5-15 forevermore
 always foot =
 word from 124
-always friend 124-1235
+noback always friend 124-1235
+nofor word friend 124-1235
 contraction fr
 midendword ful 56-123
 always funder 124-136-1345-145-12456
@@ -329,11 +359,13 @@ always ghz = (gigahertz)
 begword givea = giveaway
 sufword gnome = gnomedb
 word go 1245
-always good 1245-145
+noback always good 1245-145
+nofor word good 1245-145
 contraction gd
 begword gos = goshawk
 word goshen 1245-135-146-26
-always great 1245-1235-2345
+noback always great 1245-1235-2345
+nofor word great 1245-1235-2345
 contraction grt
 
 # the letter h
@@ -367,7 +399,8 @@ always hydro =
 # the letter i
 word i 24
 midendword iever 24-15-1236-12456
-always immediate 24-134-134
+noback always immediate 24-134-134
+nofor word immediate 24-134-134
 contraction imm
 begword immuno = immunofluorescence
 lowword in 35
@@ -403,11 +436,13 @@ word knowledge 13
 # the letter l
 word latenight 123-1-2345-15-1345-24-126-2345
 midendword less 46-234
-always letter 123-1235
+noback always letter 123-1235
+nofor word letter 123-1235
 contraction lr
 word like 123
 word doolittle =
-sufword little 123-123
+noback sufword little 123-123
+nofor word little 123-123
 contraction ll
 sufword lone 123-5-135 lonely
 always lord 5-123
@@ -432,7 +467,8 @@ begword misty = mistyped
 word monetary 134-5-135-2345-345-13456
 word more 134
 always mother 5-134
-always much 134-16
+noback always much 134-16
+nofor word much 134-16
 word mch =
 word must 134-34
 word mst =
@@ -446,7 +482,8 @@ always name 5-1345
 always nament 1345-1-56-2345 tournament
 always namese =
 endnum nd 1345-145
-always necessary 1345-15-14
+noback always necessary 1345-15-14
+nofor word necessary 1345-15-14
 contraction nec
 word neither 1345-15-24
 contraction nei
@@ -508,20 +545,24 @@ word o'clock 135-3-14
 word o’clock 135-3-14
 
 # the letter p
-always paid 1234-145
+noback always paid 1234-145
+nofor word paid 1234-145
 contraction pd
 always part 5-1234
 word people 1234
-always perceive 1234-12456-14-1236
+noback always perceive 1234-12456-14-1236
+nofor word perceive 1234-12456-14-1236
 word percv =
 word percvd =
 word percvr =
 word percvs =
 word percvst =
 word percvth =
-always perceiving 1234-12456-14-1236-1245
+noback always perceiving 1234-12456-14-1236-1245
+nofor word perceiving 1234-12456-14-1236-1245
 word percvg =
-always perhaps 1234-12456-125
+noback always perhaps 1234-12456-125
+nofor word perhaps 1234-12456-125
 word perh =
 always pher 1234-125-12456 cyphered
 word porthole =
@@ -537,7 +578,8 @@ sufword predator 1234-1235-1246-1-2345-135-1235
 #always profit 1234-1235-12356-24-2345
 
 # the letter q
-always quick 12345-13
+noback always quick 12345-13
+nofor word quick 12345-13
 contraction qk
 word quite 12345
 always question 5-12345
@@ -568,27 +610,31 @@ word redo =
 #word redone 1235-15-145-5-135
 #begword redou 1235-15-145-1256 redouble redoubt 
 #always redu =
-always receive 1235-14-1236
+noback always receive 1235-14-1236
+nofor word receive 1235-14-1236
 contraction rcv
 contraction rcvd
 contraction rcvr
 contraction rcvs
 word rcvst =
 word rcvth =
-always receiving 1235-14-1236-1245
+noback always receiving 1235-14-1236-1245
+nofor word receiving 1235-14-1236-1245
 contraction rcvg
 #begword redis = redistribute
 #begword redr = redress
 begword reduc 1235-1246-136-14 reduce
 begword redun 1235-1246-136-1345 redundant
-always rejoice 1235-245-14
+noback always rejoice 1235-245-14
+nofor word rejoice 1235-245-14
 contraction rjc
 contraction rjcd
 contraction rjcr
 contraction rjcs
 word rjcst =
 word rjcth =
-always rejoicing 1235-245-14-1245
+noback always rejoicing 1235-245-14-1245
+nofor word rejoicing 1235-245-14-1245
 contraction rjcg
 sufword renaming 1235-26-1-134-346 renamings
 #begword rene =
@@ -622,7 +668,8 @@ word shall 146
 word sh =
 always sh 146
 always shaus = In German names
-always should 146-145
+noback always should 146-145
+nofor word should 146-145
 word shd =
 always shoulder 146-1256-123-145-12456
 word singapore 234-346-1-1234-135-1235-15 
@@ -698,7 +745,8 @@ midendword timer 2345-24-134-12456
 midendword timet = altimeter
 word these 45-2346
 always through 5-1456
-always together 2345-1245-1235
+noback always together 2345-1245-1235
+nofor word together 2345-1245-1235
 contraction tgr
 word those 45-1456
 begword trans = transtype
@@ -741,7 +789,8 @@ largesign with 23456
 always word 45-2456
 word whose 45-156
 always work 5-2456
-always would 2456-145
+noback always would 2456-145
+nofor word would 2456-145
 contraction wd
 always world 456-2456
 
@@ -827,3 +876,6 @@ midendword e'er 15-3-12456
 midendword e’er 15-3-12456
 word goin' 1245-135-35-3
 word goin’ 1245-135-35-3
+
+# SandFly: words that the rules above back-translate wrongly.
+include en-GB-g2-back-words.cti
