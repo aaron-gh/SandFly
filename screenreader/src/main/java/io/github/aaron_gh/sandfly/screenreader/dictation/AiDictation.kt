@@ -179,14 +179,21 @@ class AiDictation(
       PermissionUtils.requestPermissions(service, Manifest.permission.RECORD_AUDIO)
       return false
     }
-    language = DictationSettings.keyboardLanguage(service)
+    val keyboard = DictationSettings.keyboardLanguage(service)
+    val languages = DictationSettings.languages(prefs)
+    language = DictationSettings.fieldLanguage(keyboard, languages, Locale.getDefault())
     val used = DictationSettings.effectiveRecognition(service, prefs, skip(node), spokenLanguage())
     LogUtils.i(
       TAG,
-      "Dictating with %s in %s, %s",
+      "Dictating with %s in %s, %s (keyboard %s)",
       used,
       spokenLanguage().toLanguageTag(),
-      if (language != null) "the keyboard's language" else "the phone's language",
+      when (language) {
+        null -> "the phone's language"
+        keyboard -> "the keyboard's language"
+        else -> "the Dictation language"
+      },
+      keyboard?.toLanguageTag() ?: "none or the phone's",
     )
     if (!startRecording(used)) {
       speak(service.getString(R.string.dictation_unavailable))
