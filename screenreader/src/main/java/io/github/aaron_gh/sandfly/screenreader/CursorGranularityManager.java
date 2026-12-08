@@ -36,6 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticL
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextCursor;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
+import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -639,6 +640,11 @@ public class CursorGranularityManager {
       }
     }
 
+    if (count == 0) {
+      TextMoveNotes.noteMove(
+          requestedGranularity.name(), forward, lockedNode, -1, 0, "nobody, no text items", false);
+    }
+
     // increase coverage to check edge and play earcon.
     while ((currentNodeIndex >= -1) && (currentNodeIndex <= count)) {
       if (currentNodeIndex == -1 || currentNodeIndex == count) {
@@ -666,24 +672,34 @@ public class CursorGranularityManager {
       final AccessibilityNodeInfoCompat currentNode = navigableNodes.get(currentNodeIndex);
 
       if (requestedGranularity == CursorGranularity.SENTENCE) {
-        if (granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtSentenceGranularity(currentNode, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (granularityTraversal.handles(currentNode)) {
-        if (granularityTraversal.traverseAtGranularity(
-            currentNode, requestedGranularity.value, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtGranularity(
+                currentNode, requestedGranularity.value, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (requestedGranularity.value == AccessibilityNodeInfoCompat.MOVEMENT_GRANULARITY_LINE
           && GranularityTraversal.shouldHandleLineGranularityTraversalInSandFly(
               currentNode, forward)) {
-        if (granularityTraversal.traverseAtLineGranularity(currentNode, forward, eventId)) {
+        boolean moved =
+            granularityTraversal.traverseAtLineGranularity(currentNode, forward, eventId);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly's cursor", moved);
+        if (moved) {
           return SUCCESS;
         }
       } else if (requestedGranularity == CursorGranularity.WORD
           && !isSelectionModeActive()
           && granularityTraversal.traverseEmojiWordInFrameworkText(currentNode, forward, eventId)) {
         frameworkTextMoves.onCursorSet(currentNode);
+        noteMove(requestedGranularity, forward, currentNode, count, "SandFly over an emoji", true);
         return SUCCESS;
       } else {
         showWebTextOnScreen(currentNode, eventId);
@@ -698,6 +714,13 @@ public class CursorGranularityManager {
         boolean moved =
             pipeline.returnFeedback(eventId, Feedback.nodeAction(currentNode, action, arguments));
         frameworkTextMoves.onMoveDone(currentNode, spoken, moved);
+        noteMove(
+            requestedGranularity,
+            forward,
+            currentNode,
+            count,
+            (spoken == null) ? "the app" : "the app, said first by SandFly",
+            moved);
         if (moved) {
           LogUtils.d(TAG, "Granularity traversal handled by framework");
           return SUCCESS;
@@ -717,6 +740,17 @@ public class CursorGranularityManager {
     // Microgranularity traversal can't navigate out of a focused editable node. For non-editable
     // nodes, allow traversal out of the focused node.
     return isEditing ? HIT_EDGE : NOT_SUPPORTED;
+  }
+
+  /** Notes a move through {@code node}, the current navigable node, for problem reports. */
+  private void noteMove(
+      CursorGranularity granularity,
+      boolean forward,
+      AccessibilityNodeInfoCompat node,
+      int count,
+      String mover,
+      boolean moved) {
+    TextMoveNotes.noteMove(granularity.name(), forward, node, currentNodeIndex, count, mover, moved);
   }
 
   /**
