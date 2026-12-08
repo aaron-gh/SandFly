@@ -12,14 +12,16 @@
 // License for the specific language governing permissions and limitations under
 // the License.
 
-// JNI for WhisperModel: loads a whisper.cpp model and transcribes 16 kHz mono audio with it. Built
-// twice: for the CPU, as WhisperNative, and with the OpenCL GPU backend, as WhisperOpenClNative.
+// JNI for WhisperModel: loads a whisper.cpp model, detects the language of 16 kHz mono audio and
+// transcribes it with it. Built twice: for the CPU, as WhisperNative, and with the OpenCL GPU
+// backend, as WhisperOpenClNative.
 
 #include <android/log.h>
 #include <jni.h>
 
 #include <atomic>
 #include <string>
+#include <vector>
 
 #include "whisper.h"
 
@@ -77,6 +79,54 @@ JNI_NAME(nativeLanguageId)(
   return id;
 }
 
+JNIEXPORT jboolean JNICALL
+JNI_NAME(nativeIsMultilingual)(
+    JNIEnv*, jobject, jlong handle) {
+  auto* model = reinterpret_cast<Model*>(handle);
+  return model != nullptr && whisper_is_multilingual(model->context) != 0;
+}
+
+// Returns the probability that the speech in samples is in each of the languages with the IDs in
+// ids, or -1 for one the model doesn't know; null when detection failed or was cancelled. Clears an
+// earlier cancel, as it starts a transcription.
+JNIEXPORT jfloatArray JNICALL
+JNI_NAME(nativeDetectLanguage)(
+    JNIEnv* env, jobject, jlong handle, jfloatArray samples, jintArray ids, jint threads,
+    jint audioContext) {
+  auto* model = reinterpret_cast<Model*>(handle);
+  if (model == nullptr) return nullptr;
+  model->cancelled.store(false);
+  if (audioContext > whisper_model_n_audio_ctx(model->context)) audioContext = 0;
+  whisper_set_audio_ctx(model->context, audioContext);
+
+  jsize count = env->GetArrayLength(samples);
+  jfloat* audio = env->GetFloatArrayElements(samples, nullptr);
+  if (audio == nullptr) return nullptr;
+  int mel = whisper_pcm_to_mel(model->context, audio, count, threads);
+  env->ReleaseFloatArrayElements(samples, audio, JNI_ABORT);
+  if (mel != 0 || model->cancelled.load()) return nullptr;
+
+  std::vector<float> probabilities(whisper_lang_max_id() + 1, 0.0f);
+  int detected = whisper_lang_auto_detect_abortable(
+      model->context, 0, threads, probabilities.data(), IsCancelled, model);
+  if (detected < 0 || model->cancelled.load()) return nullptr;
+
+  // Languages after the model's last one, as yue is for all but large-v3, have no token.
+  int languages = whisper_model_n_vocab(model->context) - 51765 - 1;
+  jsize size = env->GetArrayLength(ids);
+  std::vector<jint> wanted(size);
+  env->GetIntArrayRegion(ids, 0, size, wanted.data());
+  std::vector<jfloat> result(size);
+  for (jsize i = 0; i < size; i++) {
+    int id = wanted[i];
+    result[i] = id >= 0 && id < languages ? probabilities[id] : -1.0f;
+  }
+  jfloatArray out = env->NewFloatArray(size);
+  if (out == nullptr) return nullptr;
+  env->SetFloatArrayRegion(out, 0, size, result.data());
+  return out;
+}
+
 JNIEXPORT void JNICALL
 JNI_NAME(nativeFree)(
     JNIEnv*, jobject, jlong handle) {
@@ -98,10 +148,12 @@ JNI_NAME(nativeCancel)(
 JNIEXPORT jbyteArray JNICALL
 JNI_NAME(nativeTranscribe)(
     JNIEnv* env, jobject, jlong handle, jfloatArray samples, jstring language, jint threads,
-    jint audioContext) {
+    jint audioContext, jboolean clearCancel) {
   auto* model = reinterpret_cast<Model*>(handle);
   if (model == nullptr) return nullptr;
-  model->cancelled.store(false);
+  // After nativeDetectLanguage on the same audio, a cancel since then stays.
+  if (clearCancel) model->cancelled.store(false);
+  if (model->cancelled.load()) return nullptr;
 
   const char* lang = env->GetStringUTFChars(language, nullptr);
   whisper_full_params params = whisper_full_default_params(WHISPER_SAMPLING_GREEDY);
@@ -121,6 +173,10 @@ JNI_NAME(nativeTranscribe)(
   params.max_tokens = 256;
   // 0 for the whole 30 seconds the encoder takes; models fine-tuned for it can take less.
   params.audio_ctx = audioContext;
+  // Language detection, for "auto", encodes before whisper_full sets the audio context from params.
+  whisper_set_audio_ctx(
+      model->context,
+      audioContext <= whisper_model_n_audio_ctx(model->context) ? audioContext : 0);
 
   jsize count = env->GetArrayLength(samples);
   jfloat* audio = env->GetFloatArrayElements(samples, nullptr);

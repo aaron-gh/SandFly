@@ -147,6 +147,38 @@ class DictationTest {
     )
   }
 
+  @Test
+  fun whisperDetectsTheLanguageAmongTwoOrMoreDictationLanguages() {
+    // None or one: Whisper is told the language instead.
+    assertEquals(emptyList<String>(), WhisperLanguages.candidates(emptySet()))
+    assertEquals(emptyList<String>(), WhisperLanguages.candidates(setOf("ru")))
+    assertEquals(listOf("en", "ru"), WhisperLanguages.candidates(setOf("ru", "en")))
+    // By Whisper's codes, both kinds of Chinese being one language to it.
+    assertEquals(
+      listOf("he", "jw", "no", "tl", "zh"),
+      WhisperLanguages.candidates(setOf("he", "jv", "no", "fil", "zh-Hans", "zh-Hant")),
+    )
+    assertEquals(emptyList<String>(), WhisperLanguages.candidates(setOf("zh-Hans", "zh-Hant")))
+    assertEquals("he", WhisperLanguages.code(Locale.forLanguageTag("iw-IL")))
+    assertEquals("no", WhisperLanguages.code(Locale.forLanguageTag("nb-NO")))
+  }
+
+  @Test
+  fun whisperTranscribesInTheMostProbableDictationLanguage() {
+    val languages = listOf("en", "ru", "uk")
+    assertEquals(
+      "uk",
+      WhisperLanguages.mostProbable(languages, floatArrayOf(0.05f, 0.30f, 0.41f)),
+    )
+    // A language the model doesn't know, as -1, is never chosen.
+    assertEquals(
+      "en",
+      WhisperLanguages.mostProbable(listOf("en", "yue"), floatArrayOf(0.001f, -1f)),
+    )
+    assertNull(WhisperLanguages.mostProbable(listOf("yue"), floatArrayOf(-1f)))
+    assertNull(WhisperLanguages.mostProbable(languages, floatArrayOf()))
+  }
+
   /** Answers each request with [answer] and keeps the request's headers and body. */
   private class FakeService(private val answer: String) : AutoCloseable {
     var body = ""

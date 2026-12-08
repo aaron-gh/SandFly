@@ -20,9 +20,14 @@ package io.github.aaron_gh.sandfly.screenreader.dictation
 interface SpeechTranscriber {
   /**
    * The text spoken in [samples], 16 kHz mono audio from -1 to 1, in [language], a two-letter
-   * code. Blocks until done. Returns null when it failed or was cancelled.
+   * code, or, where the engine can detect it, in the most probable of [candidates], two or more
+   * codes. Blocks until done. Returns null when it failed or was cancelled.
    */
-  fun transcribe(samples: FloatArray, language: String): String?
+  fun transcribe(
+    samples: FloatArray,
+    language: String,
+    candidates: List<String> = emptyList(),
+  ): String?
 
   /** Stops [transcribe]. Safe to call from any thread. */
   fun cancel()
