@@ -238,7 +238,7 @@ Go to **Typing** > **Dictation** > **Speech recognition**, and choose one of the
 - **Rambler (Gemini API)**: the Gemini 3.5 Transcribe model, through the Gemini API key set in AI services. It removes filler words, resolves self-corrections, and formats punctuation, numbers and lists. See [](#descriptions) for the Gemini API key.
 - **Whisper**: recognition on the phone, with a downloaded Whisper model. See [](#typing-whisper-models).
 - **GigaAM (Russian)**: recognition of Russian on the phone, with a downloaded GigaAM model. Dictation in other languages uses the next way in the **Automatic** order. See [](#typing-gigaam-models).
-- **Parakeet (25 languages)**: recognition of 25 European languages on the phone, with a downloaded Parakeet model. Parakeet detects which of its languages is spoken. It is used when the language of the keyboard or phone is one of its languages; dictation in other languages uses the next way in the **Automatic** order. See [](#typing-parakeet-models).
+- **Parakeet (25 languages)**: recognition of 25 European languages on the phone, with a downloaded Parakeet model. Shown only on phones with a 64-bit ARM processor and 6 GB of memory or more. Parakeet detects which of its languages is spoken. It is used when the language of the keyboard or phone is one of its languages; dictation in other languages uses the next way in the **Automatic** order. See [](#typing-parakeet-models).
 - **Android speech recognition**: the speech recognition service chosen in Android settings.
 
 A choice that can't be used falls back to the same order as **Automatic**. Android speech recognition starts again after each pause until you stop dictation, and can play its start sound each time. Google on-device speech recognition, and Android speech recognition when Google's service is the one chosen in Android settings, go on through pauses on Android 13 and later, and start again every five minutes; on earlier versions they start again after each pause. If the recognizer keeps ending at once without any text, dictation stops. If Rambler doesn't respond, the recording is transcribed on the phone: Russian with GigaAM when a GigaAM model is downloaded, otherwise with Parakeet for its languages when a Parakeet model is downloaded, otherwise with Whisper when a model is downloaded.
@@ -280,7 +280,9 @@ Download, change and delete models as with Whisper models. The first model that 
 
 Parakeet TDT v3 by NVIDIA recognizes speech on the phone in 25 European languages, with punctuation and capital letters, so the recording stays on the phone. It detects the spoken language, so you can dictate in any of its languages without changing the keyboard language. The languages are Bulgarian, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, German, Greek, Hungarian, Italian, Latvian, Lithuanian, Maltese, Polish, Portuguese, Romanian, Russian, Slovak, Slovenian, Spanish, Swedish and Ukrainian.
 
-**Typing** > **Dictation** > **Parakeet models (25 languages)** lists **Parakeet TDT 0.6B v3 (8-bit)** (671 MB). Download and delete it as with Whisper models. Parakeet runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses. It needs more memory than the smaller Whisper models.
+Parakeet needs a phone with a 64-bit ARM processor and 6 GB of memory or more. On other phones, the Parakeet choice and models aren't shown, and **Automatic** doesn't use Parakeet.
+
+**Typing** > **Dictation** > **Parakeet models (25 languages)** lists **Parakeet TDT 0.6B v3 (8-bit)** (671 MB). Download and delete it as with Whisper models. Parakeet runs on the CPU and transcribes long recordings in parts of up to 20 seconds, split at pauses.
 
 #### Correct dictation with AI {#typing-dictation-correction}
 

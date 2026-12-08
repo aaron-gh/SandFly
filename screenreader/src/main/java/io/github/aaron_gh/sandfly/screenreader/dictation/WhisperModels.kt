@@ -238,6 +238,7 @@ class WhisperModels private constructor(context: Context) {
     data class Failed(val model: Model, val failure: ModelFiles.Failure) : State
   }
 
+  private val appContext = context.applicationContext
   private val prefs = SharedPreferencesUtils.getSharedPreferences(context.applicationContext)
   private val filesDir = context.applicationContext.filesDir
   private val directory = File(filesDir, Engine.WHISPER.directory)
@@ -295,9 +296,12 @@ class WhisperModels private constructor(context: Context) {
     return active(Engine.GIGAAM, prefs.getString(DictationSettings.PREF_GIGAAM_MODEL, null))
   }
 
-  /** The Parakeet model Dictate uses: the chosen one if downloaded, else the first. */
+  /**
+   * The Parakeet model Dictate uses: the chosen one if downloaded, else the first. None on a phone
+   * that can't run Parakeet; see [ParakeetSupport].
+   */
   fun activeParakeet(): Model? {
-    if (!WhisperEngines.isAvailable()) return null
+    if (!ParakeetSupport.isSupported(appContext)) return null
     return active(Engine.PARAKEET, prefs.getString(DictationSettings.PREF_PARAKEET_MODEL, null))
   }
 

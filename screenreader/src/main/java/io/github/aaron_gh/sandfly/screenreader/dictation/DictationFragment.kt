@@ -101,8 +101,11 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         order = 3
         setTitle(R.string.title_pref_parakeet_models)
       }
-    preferenceScreen.addPreference(parakeetCategory)
+    // Only on phones that can run Parakeet.
+    val parakeet = ParakeetSupport.isSupported(context)
+    if (parakeet) preferenceScreen.addPreference(parakeetCategory)
     for (model in Model.entries) {
+      if (model.engine == WhisperModels.Engine.PARAKEET && !parakeet) continue
       val row =
         AccessibilitySuitePreference(context).apply {
           key = "pref_dictation_whisper_${model.id}"
@@ -342,7 +345,10 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
         } else {
           getString(R.string.dictation_gigaam_needs_model)
         }
-      // Only its languages use it, which may not include the phone's.
+      // Only its languages use it, which may not include the phone's. On a phone that can't run
+      // it, such as after a restore from another phone, the choice works as Automatic.
+      chosen == Recognition.PARAKEET && !ParakeetSupport.isSupported(context) ->
+        getString(R.string.dictation_recognition_automatic_using, recognitionLabel(effective))
       chosen == Recognition.PARAKEET ->
         if (models.activeParakeet() != null) {
           recognitionLabel(chosen)
@@ -370,7 +376,12 @@ class DictationFragment : SandFlyBaseFragment(R.xml.dictation_preferences) {
 
   private fun chooseRecognition() {
     val onPhone = setOf(Recognition.WHISPER, Recognition.GIGAAM, Recognition.PARAKEET)
-    val choices = Recognition.entries.filter { it !in onPhone || WhisperEngines.isAvailable() }
+    val parakeet = ParakeetSupport.isSupported(requireContext())
+    val choices =
+      Recognition.entries.filter {
+        (it !in onPhone || WhisperEngines.isAvailable()) &&
+          (it != Recognition.PARAKEET || parakeet)
+      }
     AlertDialog.Builder(requireContext())
       .setTitle(R.string.title_pref_dictation_recognition)
       .setSingleChoiceItems(

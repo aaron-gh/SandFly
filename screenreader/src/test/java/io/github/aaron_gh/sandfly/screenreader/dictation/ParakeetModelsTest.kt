@@ -50,10 +50,14 @@ class ParakeetModelsTest {
   fun setUp() {
     removeFiles()
     prefs.edit { clear() }
+    ParakeetSupport.setSupportedForTesting(true)
   }
 
   @After
-  fun tearDown() = removeFiles()
+  fun tearDown() {
+    removeFiles()
+    ParakeetSupport.setSupportedForTesting(null)
+  }
 
   private fun removeFiles() {
     for (model in Model.entries) {
@@ -217,6 +221,45 @@ class ParakeetModelsTest {
     assertEquals(
       Recognition.GIGAAM,
       DictationSettings.effectiveRecognition(context, prefs, skip, russian),
+    )
+  }
+
+  @Test
+  fun parakeetNeedsA64BitArmPhone() {
+    val enough = 8L * 1024 * 1024 * 1024
+    assertTrue(ParakeetSupport.supports("arm64-v8a", enough))
+    assertFalse(ParakeetSupport.supports("armeabi-v7a", enough))
+    assertFalse(ParakeetSupport.supports("x86_64", enough))
+    assertFalse(ParakeetSupport.supports(null, enough))
+  }
+
+  @Test
+  fun parakeetNeedsAPhoneWithSixGigabytes() {
+    // What Android reports on phones sold with 6 GB and with 4 GB.
+    val sixGb = 5_600_000_000L
+    val fourGb = 3_700_000_000L
+    assertTrue(ParakeetSupport.supports("arm64-v8a", sixGb))
+    assertFalse(ParakeetSupport.supports("arm64-v8a", fourGb))
+    assertFalse(ParakeetSupport.supports("arm64-v8a", ParakeetSupport.MIN_TOTAL_RAM_BYTES - 1))
+    assertTrue(ParakeetSupport.supports("arm64-v8a", ParakeetSupport.MIN_TOTAL_RAM_BYTES))
+  }
+
+  @Test
+  fun aPhoneThatCannotRunParakeetSkipsIt() {
+    install(Model.TINY)
+    install(parakeet)
+    ParakeetSupport.setSupportedForTesting(false)
+    assertNull(models.activeParakeet())
+    assertFalse(models.isActive(parakeet))
+    assertNull(DictationSettings.parakeetModel(context, Locale.GERMAN))
+    assertEquals(
+      Recognition.WHISPER,
+      DictationSettings.effectiveRecognition(context, prefs, skip, Locale.GERMAN),
+    )
+    DictationSettings.setRecognition(prefs, Recognition.PARAKEET)
+    assertEquals(
+      Recognition.WHISPER,
+      DictationSettings.effectiveRecognition(context, prefs, skip, Locale.GERMAN),
     )
   }
 }
