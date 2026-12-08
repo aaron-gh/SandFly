@@ -110,8 +110,8 @@ public class AutomaticDescriptionsFragment extends SandFlyBaseFragment {
   /** AI service for descriptions. */
   private static final String KEY_AI_SERVICE = "pref_ai_descriptions_service_choice";
 
-  /** The link to Cyrillic text recognition, which has the Tesseract models. */
-  public static final String KEY_CYRILLIC_TEXT_RECOGNITION = "pref_cyrillic_text_recognition_screen";
+  /** The link to Text recognition models, which has the Tesseract models. */
+  public static final String KEY_TEXT_RECOGNITION_MODELS = "pref_text_recognition_models_screen";
 
   public AutomaticDescriptionsFragment() {
     super(R.xml.automatic_descriptions_preferences);
@@ -145,11 +145,11 @@ public class AutomaticDescriptionsFragment extends SandFlyBaseFragment {
       }
     }
 
-    // Watch builds have no Tesseract, which reads Cyrillic text.
+    // Watch builds have no Tesseract, which reads the scripts that have models.
     if (!TesseractRecognizer.IS_AVAILABLE) {
-      Preference cyrillic = findPreference(KEY_CYRILLIC_TEXT_RECOGNITION);
-      if (cyrillic != null) {
-        cyrillic.setVisible(false);
+      Preference models = findPreference(KEY_TEXT_RECOGNITION_MODELS);
+      if (models != null) {
+        models.setVisible(false);
       }
     }
 

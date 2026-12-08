@@ -60,6 +60,24 @@ class TesseractTextTest {
   }
 
   @Test
+  fun rightToLeftWordsStayInTheOrderTesseractReadsThem() {
+    // Tesseract gives an Arabic line from the right, with a mark before a run in the other
+    // direction.
+    val text = TesseractText("ar")
+    text.add(word("مرحبا", 200, 10, block = true, line = true))
+    text.add(word("\u200Eبالعالم", 150, 10))
+    text.add(word("\u200EAndroid\u200F", 90, 10))
+    text.add(word("\u200F", 40, 10))
+
+    val result = text.build()
+
+    assertEquals("مرحبا بالعالم Android", result.text)
+    val words = result.textBlocks[0].lines[0].elements.map { it.text }
+    assertEquals(listOf("مرحبا", "بالعالم", "Android"), words)
+    assertEquals("ar", result.textBlocks[0].lines[0].recognizedLanguage)
+  }
+
+  @Test
   fun unsureWordsAndMarksAreLeftOut() {
     val text = TesseractText("ru")
     text.add(word("|", 0, 0, block = true, line = true))

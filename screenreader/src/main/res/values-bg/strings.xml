@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, коригирано</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, корекцията е отменена</string>
     <string name="word_suggestions_hint">Плъзнете нагоре или надолу за избор, после докоснете двукратно за въвеждане</string>
-    <string name="title_pref_cyrillic_text_recognition">Разпознаване на текст на кирилица</string>
-    <string name="cyrillic_text_model_missing">Няма модел за разпознаване на текст за <xliff:g id="language" example="Russian">%1$s</xliff:g>. Изтеглете го в Описания на изображения и екрана, Разпознаване на текст на кирилица.</string>
     <string name="cyrillic_text_model_error_http">Сървърът за изтегляне не прие заявката. Опитайте отново по-късно.</string>
     <string name="title_pref_announce_caller">Обявяване на обаждащия се</string>
     <string name="announce_caller_once">Веднъж</string>

@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, திருத்தப்பட்டது</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, திருத்தம் செயல்தவிர்க்கப்பட்டது</string>
     <string name="word_suggestions_hint">தேர்வுசெய்ய மேலே அல்லது கீழே ஸ்வைப் செய்து, தட்டச்சு செய்ய இருமுறை தட்டவும்</string>
-    <string name="title_pref_cyrillic_text_recognition">சிரிலிக் உரை அறிதல்</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> மொழிக்கு உரை அறிதல் மாடல் இல்லை. படம் மற்றும் திரை விளக்கங்கள், சிரிலிக் உரை அறிதல் என்பதில் பதிவிறக்கவும்.</string>
     <string name="cyrillic_text_model_error_http">பதிவிறக்க சேவையகம் கோரிக்கையை ஏற்கவில்லை. பிறகு மீண்டும் முயலவும்.</string>
     <string name="title_pref_announce_caller">அழைப்பவரை அறிவித்தல்</string>
     <string name="announce_caller_once">ஒருமுறை</string>

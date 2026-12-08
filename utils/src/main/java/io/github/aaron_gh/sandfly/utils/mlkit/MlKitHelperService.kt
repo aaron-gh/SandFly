@@ -28,7 +28,7 @@ import android.os.Messenger
 import android.os.RemoteException
 import android.util.Log
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocol.DEFAULT_THRESHOLD
-import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
+import io.github.aaron_gh.sandfly.utils.ocr.TesseractOcr
 import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer.Script
 import io.github.aaron_gh.sandfly.utils.ocr.TesseractRecognizer
 import com.google.android.gms.tasks.Task
@@ -51,8 +51,8 @@ import java.io.File
 import java.util.concurrent.Executor
 
 /**
- * Runs ML Kit language identification and text recognition, and Tesseract, which reads Cyrillic
- * text, in their own process, `:mlkit`, so that a crash in their native code stops only this
+ * Runs ML Kit language identification and text recognition, and Tesseract, which reads the other
+ * scripts, in their own process, `:mlkit`, so that a crash in their native code stops only this
  * process, which starts again with the next request, and not the screen reader. Their models are
  * in the app; none are loaded from Google Play services.
  *
@@ -132,7 +132,7 @@ class MlKitHelperService : Service() {
         ?: throw MlKitException("No image", MlKitException.INVALID_ARGUMENT)
     val script = script(data)
     val recognition =
-      if (script == Script.CYRILLIC) {
+      if (script == Script.TESSERACT) {
         recognizeWithTesseract(bitmap, data)
       } else {
         val image = InputImage.fromBitmap(bitmap, data.getInt(MlKitProtocol.KEY_ROTATION))
@@ -140,7 +140,7 @@ class MlKitHelperService : Service() {
       }
     recognition.addOnCompleteListener(onThread) { task ->
       // Tesseract recycles its bitmaps itself, once it is done with them.
-      if (script != Script.CYRILLIC) bitmap.recycle()
+      if (script != Script.TESSERACT) bitmap.recycle()
       if (!task.isSuccessful) {
         fail(replyTo, id, task.exception)
         return@addOnCompleteListener
@@ -166,10 +166,10 @@ class MlKitHelperService : Service() {
     }
   }
 
-  /** Reads Cyrillic text with Tesseract, with the models SandFly asked for. Recycles [bitmap]. */
+  /** Reads text with Tesseract, with the models SandFly asked for. Recycles [bitmap]. */
   private fun recognizeWithTesseract(bitmap: Bitmap, data: Bundle): Task<Text> {
     val models = data.getString(MlKitProtocol.KEY_TESSERACT_MODELS)
-    if (models == null || !CyrillicOcr.isValidLanguages(models)) {
+    if (models == null || !TesseractOcr.isValidLanguages(models)) {
       bitmap.recycle()
       throw MlKitException("No Tesseract models: $models", MlKitException.INVALID_ARGUMENT)
     }
@@ -178,7 +178,7 @@ class MlKitHelperService : Service() {
       bitmap,
       data.getInt(MlKitProtocol.KEY_ROTATION),
       models,
-      CyrillicOcr.languageOf(models.substringBefore('+')),
+      TesseractOcr.languageOf(models.substringBefore('+')),
     )
   }
 
@@ -271,7 +271,8 @@ class MlKitHelperService : Service() {
         Script.JAPANESE -> JapaneseTextRecognizerOptions.Builder().build()
         Script.KOREAN -> KoreanTextRecognizerOptions.Builder().build()
         // Read by Tesseract; never asked for.
-        Script.CYRILLIC -> throw MlKitException("No ML Kit Cyrillic recognizer", MlKitException.INVALID_ARGUMENT)
+        Script.TESSERACT ->
+          throw MlKitException("Not an ML Kit recognizer", MlKitException.INVALID_ARGUMENT)
       }
   }
 }

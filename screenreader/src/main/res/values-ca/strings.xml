@@ -2877,8 +2877,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corregit</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, correcció desfeta</string>
     <string name="word_suggestions_hint">Llisca cap amunt o cap avall per triar i toca dues vegades per escriure</string>
-    <string name="title_pref_cyrillic_text_recognition">Reconeixement de text en ciríl·lic</string>
-    <string name="cyrillic_text_model_missing">No hi ha cap model de reconeixement de text per a <xliff:g id="language" example="Russian">%1$s</xliff:g>. Baixa\'l a Descripcions d\'imatges i pantalla, Reconeixement de text en ciríl·lic.</string>
     <string name="cyrillic_text_model_error_http">El servidor de baixades no ha acceptat la sol·licitud. Torna-ho a provar més tard.</string>
     <string name="title_pref_announce_caller">Anuncia qui truca</string>
     <string name="announce_caller_once">Una vegada</string>

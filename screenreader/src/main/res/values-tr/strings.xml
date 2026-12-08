@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, düzeltildi</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, düzeltme geri alındı</string>
     <string name="word_suggestions_hint">Seçmek için yukarı veya aşağı kaydırın, yazmak için çift dokunun</string>
-    <string name="title_pref_cyrillic_text_recognition">Kiril metin tanıma</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> için metin tanıma modeli yok. Görsel ve ekran açıklamaları, Kiril metin tanıma bölümünden indirin.</string>
     <string name="cyrillic_text_model_error_http">İndirme sunucusu isteği kabul etmedi. Daha sonra tekrar deneyin.</string>
     <string name="title_pref_announce_caller">Arayanı bildir</string>
     <string name="announce_caller_once">Bir kez</string>

@@ -24,9 +24,9 @@
       android:key="@string/pref_text_recognition_key"
       android:title="@string/title_pref_text_recognition" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
-      android:fragment="io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextRecognitionFragment"
-      android:key="pref_cyrillic_text_recognition_screen"
-      android:title="@string/title_pref_cyrillic_text_recognition" />
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.textrecognition.TextRecognitionModelsFragment"
+      android:key="pref_text_recognition_models_screen"
+      android:title="@string/title_pref_text_recognition_models" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="pref_live_recognition_screen"
       android:title="@string/live_recognition_title">

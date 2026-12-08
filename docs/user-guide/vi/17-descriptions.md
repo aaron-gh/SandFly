@@ -27,11 +27,11 @@ Lần đầu bạn chạy **Mô tả nội dung trên màn hình**, SandFly hi�
 - **Mô tả chi tiết về hình ảnh** (mặc định tắt): **Mô tả hình ảnh** gửi hình ảnh đang được lấy tiêu điểm tới dịch vụ AI dùng cho nội dung mô tả, hoặc tới mô hình trên thiết bị, để lấy nội dung mô tả đầy đủ.
 - **AI service for descriptions**: dịch vụ AI và mô hình mô tả hình ảnh và màn hình, trả lời câu hỏi về chúng và mô tả khung cảnh camera trong Nhận dạng trực tiếp. Xem [](#descriptions-service-per-use).
 - **Tự động mô tả văn bản có trong hình ảnh**: SandFly đọc văn bản trong hình ảnh khi tiêu điểm chuyển đến hình ảnh đó. Chọn **Tất cả hình ảnh**, **Chỉ những hình ảnh chưa gắn nhãn** (mặc định) hoặc **Không mô tả hình ảnh**. Văn bản được nhận dạng trên điện thoại.
-- **Nhận dạng văn bản chữ Kirin**: tải xuống và xoá các mô hình nhận dạng văn bản cho những ngôn ngữ viết bằng chữ Kirin, chẳng hạn như tiếng Nga, tiếng Ukraina và tiếng Serbia. Xem [](#descriptions-cyrillic-text). Không có trên đồng hồ.
+- **Nhận dạng văn bản chữ Kirin**: tải xuống và xoá các mô hình nhận dạng văn bản cho những ngôn ngữ viết bằng chữ Kirin, chẳng hạn như tiếng Nga, tiếng Ukraina và tiếng Serbia. Xem [](#descriptions-text-models). Không có trên đồng hồ.
 - **Nhận dạng trực tiếp**: mở màn hình Nhận dạng trực tiếp. Xem [](#descriptions-live-recognition). Chỉ có trên thiết bị có camera.
 - **Chụp ảnh và mô tả** > **Framing guidance** (mặc định tắt) và **Turn on the torch when dark** (mặc định tắt): xem [](#descriptions-take-picture-framing). Chỉ có trên thiết bị có camera.
 
-### Nhận dạng văn bản chữ Kirin {#descriptions-cyrillic-text}
+### Nhận dạng văn bản chữ Kirin {#descriptions-text-models}
 
 Tính năng nhận dạng văn bản đọc văn bản chữ Kirin bằng một mô hình cho ngôn ngữ đó, mà bạn cần tải xuống trước. SandFly dùng mô hình của ngôn ngữ lời nói, hoặc của ngôn ngữ điện thoại đầu tiên, được viết bằng chữ Kirin. Khi không có mô hình, SandFly chỉ đọc chữ cái Latinh và thông báo một lần rằng mô hình chưa được tải xuống.
 

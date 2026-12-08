@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, korrigerat</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, korrigering ångrad</string>
     <string name="word_suggestions_hint">Svep uppåt eller nedåt för att välja och tryck sedan två gånger för att skriva</string>
-    <string name="title_pref_cyrillic_text_recognition">Textigenkänning för kyrilliska</string>
-    <string name="cyrillic_text_model_missing">Ingen modell för textigenkänning för <xliff:g id="language" example="Russian">%1$s</xliff:g>. Hämta den i Bild- och skärmbeskrivningar, Textigenkänning för kyrilliska.</string>
     <string name="cyrillic_text_model_error_http">Nedladdningsservern godtog inte begäran. Försök igen senare.</string>
     <string name="title_pref_announce_caller">Meddela uppringare</string>
     <string name="announce_caller_once">En gång</string>

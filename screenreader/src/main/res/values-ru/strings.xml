@@ -2894,8 +2894,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, исправлено</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, исправление отменено</string>
     <string name="word_suggestions_hint">Проведите вверх или вниз для выбора, затем дважды коснитесь для ввода</string>
-    <string name="title_pref_cyrillic_text_recognition">Распознавание кириллического текста</string>
-    <string name="cyrillic_text_model_missing">Нет модели распознавания текста для языка «<xliff:g id="language" example="Russian">%1$s</xliff:g>». Скачайте её в разделе Описания изображений и экрана, Распознавание кириллического текста.</string>
     <string name="cyrillic_text_model_error_http">Сервер загрузки не принял запрос. Повторите попытку позже.</string>
     <string name="title_pref_announce_caller">Объявлять звонящего</string>
     <string name="announce_caller_once">Один раз</string>

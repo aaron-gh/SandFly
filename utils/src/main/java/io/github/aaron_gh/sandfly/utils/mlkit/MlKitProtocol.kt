@@ -40,7 +40,7 @@ object MlKitProtocol {
   const val MSG_IDENTIFY_POSSIBLE_LANGUAGES = 2
 
   /**
-   * [KEY_IMAGE] and [KEY_ROTATION] in [KEY_SCRIPT], with [KEY_TESSERACT_MODELS] for Cyrillic:
+   * [KEY_IMAGE] and [KEY_ROTATION] in [KEY_SCRIPT], with [KEY_TESSERACT_MODELS] for Tesseract:
    * answers [KEY_TEXT_DATA] or [KEY_TEXT_FILE].
    */
   const val MSG_RECOGNIZE_TEXT = 3

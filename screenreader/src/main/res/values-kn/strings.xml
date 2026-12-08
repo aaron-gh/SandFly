@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ತಿದ್ದಲಾಗಿದೆ</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ತಿದ್ದುಪಡಿ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ</string>
     <string name="word_suggestions_hint">ಆಯ್ಕೆ ಮಾಡಲು ಮೇಲಕ್ಕೆ ಅಥವಾ ಕೆಳಕ್ಕೆ ಸ್ವೈಪ್ ಮಾಡಿ, ನಂತರ ಟೈಪ್ ಮಾಡಲು ಡಬಲ್-ಟ್ಯಾಪ್ ಮಾಡಿ</string>
-    <string name="title_pref_cyrillic_text_recognition">ಸಿರಿಲಿಕ್ ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> ಗಾಗಿ ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆ ಮಾದರಿ ಇಲ್ಲ. ಚಿತ್ರ ಮತ್ತು ಸ್ಕ್ರೀನ್ ವಿವರಣೆಗಳು, ಸಿರಿಲಿಕ್ ಪಠ್ಯ ಗುರುತಿಸುವಿಕೆಯಲ್ಲಿ ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
     <string name="cyrillic_text_model_error_http">ಡೌನ್‌ಲೋಡ್ ಸರ್ವರ್ ವಿನಂತಿಯನ್ನು ಸ್ವೀಕರಿಸಲಿಲ್ಲ. ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
     <string name="title_pref_announce_caller">ಕರೆ ಮಾಡುವವರನ್ನು ಘೋಷಿಸಿ</string>
     <string name="announce_caller_once">ಒಂದು ಬಾರಿ</string>

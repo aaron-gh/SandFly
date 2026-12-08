@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, naitama</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, na-undo ang pagwawasto</string>
     <string name="word_suggestions_hint">Mag-swipe pataas o pababa para pumili, pagkatapos ay mag-double tap para i-type</string>
-    <string name="title_pref_cyrillic_text_recognition">Pagkilala ng tekstong Cyrillic</string>
-    <string name="cyrillic_text_model_missing">Walang modelo sa pagkilala ng teksto para sa <xliff:g id="language" example="Russian">%1$s</xliff:g>. I-download ito sa Mga paglalarawan ng larawan at screen, Pagkilala ng tekstong Cyrillic.</string>
     <string name="cyrillic_text_model_error_http">Hindi tinanggap ng download server ang kahilingan. Subukan ulit mamaya.</string>
     <string name="title_pref_announce_caller">I-anunsyo ang tumatawag</string>
     <string name="announce_caller_once">Isang beses</string>

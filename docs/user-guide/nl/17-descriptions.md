@@ -26,10 +26,10 @@ De eerste keer dat je **Scherm beschrijven** uitvoert, toont SandFly het dialoog
 
 - **Gedetailleerde afbeeldingsbeschrijvingen** (standaard uit): **Afbeelding beschrijven** stuurt de gefocuste afbeelding naar de AI-service in gebruik, of naar het model op het apparaat, voor een volledige beschrijving.
 - **Automatische beschrijvingen voor tekst in afbeeldingen**: SandFly leest de tekst in een afbeelding voor als de focus ernaartoe gaat. Kies **Alle afbeeldingen**, **Alleen niet-gelabelde afbeeldingen** (de standaardwaarde) of **Afbeeldingen niet beschrijven**. Tekst wordt op de telefoon herkend.
-- **Herkenning van Cyrillische tekst**: downloadt en verwijdert de tekstherkenningsmodellen voor talen die in het Cyrillisch worden geschreven, zoals Russisch, Oekraïens en Servisch. Zie [](#descriptions-cyrillic-text). Niet op horloges.
+- **Herkenning van Cyrillische tekst**: downloadt en verwijdert de tekstherkenningsmodellen voor talen die in het Cyrillisch worden geschreven, zoals Russisch, Oekraïens en Servisch. Zie [](#descriptions-text-models). Niet op horloges.
 - **Live herkenning**: opent het scherm Live herkenning. Zie [](#descriptions-live-recognition). Alleen op apparaten met een camera.
 
-### Herkenning van Cyrillische tekst {#descriptions-cyrillic-text}
+### Herkenning van Cyrillische tekst {#descriptions-text-models}
 
 Tekstherkenning leest Cyrillische tekst met een model voor de taal, dat je eerst downloadt. SandFly gebruikt het model van de spraaktaal, of van de eerste taal van de telefoon, die in het Cyrillisch wordt geschreven. Zonder het model worden alleen Latijnse letters gelezen, en zegt SandFly één keer dat het model niet is gedownload.
 

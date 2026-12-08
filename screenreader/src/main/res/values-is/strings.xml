@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, leiðrétt</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, leiðrétting afturkölluð</string>
     <string name="word_suggestions_hint">Strjúktu upp eða niður til að velja og ýttu svo tvisvar til að skrifa</string>
-    <string name="title_pref_cyrillic_text_recognition">Textagreining fyrir kýrillískt letur</string>
-    <string name="cyrillic_text_model_missing">Ekkert textagreiningarlíkan fyrir <xliff:g id="language" example="Russian">%1$s</xliff:g>. Sæktu það í Mynd- og skjálýsingar, Textagreining fyrir kýrillískt letur.</string>
     <string name="cyrillic_text_model_error_http">Niðurhalsþjónninn tók ekki við beiðninni. Reyndu aftur síðar.</string>
     <string name="title_pref_announce_caller">Tilkynna hver hringir</string>
     <string name="announce_caller_once">Einu sinni</string>

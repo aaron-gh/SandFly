@@ -24,53 +24,67 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TextReadingTest {
-  private val withCyrillicModel: (Locale) -> Boolean = { true }
-  private val noCyrillicModel: (Locale) -> Boolean = { false }
+  private val withModel: (Locale) -> Boolean = { true }
+  private val noModel: (Locale) -> Boolean = { false }
 
   @Test
   fun readOnDevice_latinAndScriptsWithARecognizer() {
     for (tag in listOf("en-US", "de", "pt-BR", "vi", "tr", "zh-CN", "zh-Hant-TW", "ja", "ko", "hi")) {
-      assertTrue(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), noCyrillicModel))
+      assertTrue(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), noModel))
     }
   }
 
   @Test
-  fun readOnDevice_notScriptsWithoutARecognizer() {
-    for (tag in listOf("ar", "ar-EG", "fa", "ur", "he", "iw", "th", "el", "hy", "ka", "am", "bn", "ta")) {
-      assertFalse(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), withCyrillicModel))
+  fun readOnDevice_tesseractScriptsOnlyWithTheirModel() {
+    val tags =
+      listOf("ru", "uk", "bg", "ar", "ar-EG", "fa", "ur", "he", "iw", "th", "el", "hy", "ka", "bn")
+    for (tag in tags) {
+      assertFalse(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), noModel))
+      assertTrue(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), withModel))
+    }
+  }
+
+  @Test
+  fun readOnDevice_notScriptsWithoutARecognizerOrModel() {
+    for (tag in listOf("ckb", "ks", "pa-Arab", "mn-Mong")) {
+      assertFalse(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), withModel))
     }
   }
 
   @Test
   fun readOnDevice_scriptInTheLocaleDecides() {
-    assertTrue(TextReading.readOnDevice(Locale.forLanguageTag("sr-Latn"), noCyrillicModel))
-    assertFalse(TextReading.readOnDevice(Locale.forLanguageTag("pa-Arab"), withCyrillicModel))
-    assertFalse(TextReading.readOnDevice(Locale.forLanguageTag("uz-Cyrl"), noCyrillicModel))
-    assertTrue(TextReading.readOnDevice(Locale.forLanguageTag("uz-Cyrl"), withCyrillicModel))
+    assertTrue(TextReading.readOnDevice(Locale.forLanguageTag("sr-Latn"), noModel))
+    assertFalse(TextReading.readOnDevice(Locale.forLanguageTag("pa-Arab"), withModel))
+    assertFalse(TextReading.readOnDevice(Locale.forLanguageTag("uz-Cyrl"), noModel))
+    assertTrue(TextReading.readOnDevice(Locale.forLanguageTag("uz-Cyrl"), withModel))
+    assertTrue(TextReading.readOnDevice(Locale.forLanguageTag("uz"), noModel))
   }
 
   @Test
-  fun readOnDevice_cyrillicOnlyWithItsModel() {
-    for (tag in listOf("ru", "uk", "bg")) {
-      assertFalse(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), noCyrillicModel))
-      assertTrue(tag, TextReading.readOnDevice(Locale.forLanguageTag(tag), withCyrillicModel))
-    }
+  fun readOnDevice_asksForTheModelOfTheLanguage() {
+    val asked = ArrayList<String>()
+    TextReading.readOnDevice(Locale.forLanguageTag("ar-EG")) { asked += it.toLanguageTag(); true }
+    assertEquals(listOf("ar-EG"), asked)
   }
 
   @Test
   fun asksAiFirst_whenALanguageInUseIsNotReadAndAiIsAvailable() {
     val arabic = listOf(Locale.ENGLISH, Locale.forLanguageTag("ar"))
-    assertTrue(TextReading.asksAiFirst(arabic, noCyrillicModel, aiAvailable = true))
-    assertFalse(TextReading.asksAiFirst(arabic, noCyrillicModel, aiAvailable = false))
+    assertTrue(TextReading.asksAiFirst(arabic, noModel, aiAvailable = true))
+    assertFalse(TextReading.asksAiFirst(arabic, noModel, aiAvailable = false))
     val latin = listOf(Locale.ENGLISH, Locale.FRENCH)
-    assertFalse(TextReading.asksAiFirst(latin, noCyrillicModel, aiAvailable = true))
+    assertFalse(TextReading.asksAiFirst(latin, noModel, aiAvailable = true))
+    val kurdish = listOf(Locale.ENGLISH, Locale.forLanguageTag("ckb"))
+    assertTrue(TextReading.asksAiFirst(kurdish, withModel, aiAvailable = true))
   }
 
   @Test
-  fun asksAiFirst_forCyrillicWithoutItsModel() {
-    val russian = listOf(Locale.forLanguageTag("ru"))
-    assertTrue(TextReading.asksAiFirst(russian, noCyrillicModel, aiAvailable = true))
-    assertFalse(TextReading.asksAiFirst(russian, withCyrillicModel, aiAvailable = true))
+  fun asksAiFirst_notWhenTheModelIsDownloaded() {
+    for (tag in listOf("ru", "ar", "he", "th")) {
+      val languages = listOf(Locale.forLanguageTag(tag))
+      assertTrue(tag, TextReading.asksAiFirst(languages, noModel, aiAvailable = true))
+      assertFalse(tag, TextReading.asksAiFirst(languages, withModel, aiAvailable = true))
+    }
   }
 
   @Test

@@ -416,7 +416,7 @@ object SettingsIndex {
     // AutomaticDescriptionsFragment: watch builds have no Tesseract.
     hideIf(
       !TesseractRecognizer.IS_AVAILABLE,
-      AutomaticDescriptionsFragment.KEY_CYRILLIC_TEXT_RECOGNITION,
+      AutomaticDescriptionsFragment.KEY_TEXT_RECOGNITION_MODELS,
     )
     // During setup.
     hideIf(!SettingsUtils.allowLinksOutOfSettings(context), R.string.pref_manage_labels_key)

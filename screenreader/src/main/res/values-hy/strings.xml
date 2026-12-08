@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ուղղվեց</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ուղղումը հետարկվեց</string>
     <string name="word_suggestions_hint">Սահեցրեք վերև կամ ներքև՝ ընտրելու համար, ապա կրկնակի հպեք՝ մուտքագրելու համար</string>
-    <string name="title_pref_cyrillic_text_recognition">Կիրիլյան տեքստի ճանաչում</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> լեզվի համար տեքստի ճանաչման մոդել չկա։ Ներբեռնեք այն «Պատկերների և էկրանի նկարագրություններ», «Կիրիլյան տեքստի ճանաչում» բաժնում։</string>
     <string name="cyrillic_text_model_error_http">Ներբեռնման սերվերը չընդունեց հարցումը։ Փորձեք ավելի ուշ։</string>
     <string name="title_pref_announce_caller">Հայտարարել զանգողին</string>
     <string name="announce_caller_once">Մեկ անգամ</string>

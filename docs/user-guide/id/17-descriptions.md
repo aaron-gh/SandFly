@@ -27,10 +27,10 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, SandFly menampilkan d
 - **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI untuk deskripsi, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
 - **Layanan AI untuk deskripsi**: layanan AI dan model yang mendeskripsikan gambar dan layar, menjawab pertanyaan tentang keduanya, dan mendeskripsikan tampilan kamera di Pengenalan langsung. Lihat [](#descriptions-service-per-use).
 - **Deskripsi otomatis untuk teks dalam gambar**: SandFly membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
-- **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-cyrillic-text). Tidak tersedia di jam tangan.
+- **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-text-models). Tidak tersedia di jam tangan.
 - **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
 
-### Pengenalan teks Sirilik {#descriptions-cyrillic-text}
+### Pengenalan teks Sirilik {#descriptions-text-models}
 
 Pengenalan teks membaca teks Sirilik dengan model untuk bahasa tersebut, yang perlu Anda unduh terlebih dahulu. SandFly menggunakan model bahasa ucapan, atau model bahasa ponsel pertama, yang ditulis dalam aksara Sirilik. Tanpa model, hanya huruf Latin yang dibaca, dan SandFly mengucapkan satu kali bahwa model belum diunduh.
 

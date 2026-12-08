@@ -2879,8 +2879,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ispravljeno</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ispravak poništen</string>
     <string name="word_suggestions_hint">Prijeđite prstom prema gore ili dolje za odabir, a zatim dvaput dodirnite za upis</string>
-    <string name="title_pref_cyrillic_text_recognition">Prepoznavanje ćiriličnog teksta</string>
-    <string name="cyrillic_text_model_missing">Nema modela za prepoznavanje teksta za jezik <xliff:g id="language" example="Russian">%1$s</xliff:g>. Preuzmite ga u Opisi slika i zaslona, Prepoznavanje ćiriličnog teksta.</string>
     <string name="cyrillic_text_model_error_http">Poslužitelj za preuzimanje nije prihvatio zahtjev. Pokušajte ponovno kasnije.</string>
     <string name="title_pref_announce_caller">Najava pozivatelja</string>
     <string name="announce_caller_once">Jednom</string>

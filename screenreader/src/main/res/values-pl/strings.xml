@@ -2718,8 +2718,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, poprawiono</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, korekta cofnięta</string>
     <string name="word_suggestions_hint">Przesuń w górę lub w dół, aby wybrać, a następnie stuknij dwukrotnie, aby wpisać</string>
-    <string name="title_pref_cyrillic_text_recognition">Rozpoznawanie tekstu cyrylicą</string>
-    <string name="cyrillic_text_model_missing">Brak modelu rozpoznawania tekstu dla języka: <xliff:g id="language" example="Russian">%1$s</xliff:g>. Pobierz go w ustawieniach Opisy obrazów i ekranu, Rozpoznawanie tekstu cyrylicą.</string>
     <string name="cyrillic_text_model_error_http">Serwer pobierania nie przyjął żądania. Spróbuj ponownie później.</string>
     <string name="title_pref_announce_caller">Ogłaszaj, kto dzwoni</string>
     <string name="announce_caller_once">Jeden raz</string>

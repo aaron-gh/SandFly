@@ -2857,8 +2857,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, đã sửa</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, đã hoàn tác việc sửa</string>
     <string name="word_suggestions_hint">Vuốt lên hoặc xuống để chọn, sau đó nhấn đúp để nhập</string>
-    <string name="title_pref_cyrillic_text_recognition">Nhận dạng văn bản chữ Kirin</string>
-    <string name="cyrillic_text_model_missing">Chưa có mô hình nhận dạng văn bản cho <xliff:g id="language" example="Russian">%1$s</xliff:g>. Hãy tải xuống trong Mô tả hình ảnh và màn hình, Nhận dạng văn bản chữ Kirin.</string>
     <string name="cyrillic_text_model_error_http">Máy chủ tải xuống không chấp nhận yêu cầu. Hãy thử lại sau.</string>
     <string name="title_pref_announce_caller">Thông báo người gọi</string>
     <string name="announce_caller_once">Một lần</string>

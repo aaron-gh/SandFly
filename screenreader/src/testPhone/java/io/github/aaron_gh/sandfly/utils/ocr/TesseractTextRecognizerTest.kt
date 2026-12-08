@@ -42,10 +42,10 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
-/** Cyrillic text recognition with Tesseract, which phone builds have. */
+/** Text recognition with Tesseract, which phone builds have, for Cyrillic, Arabic and others. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class CyrillicTextRecognizerTest {
+class TesseractTextRecognizerTest {
   private val context: Context = RuntimeEnvironment.getApplication()
   private val main = Looper.getMainLooper()
   private val name = ComponentName(context, MlKitHelperService::class.java)
@@ -120,9 +120,32 @@ class CyrillicTextRecognizerTest {
     val task = recognizer.process(bitmap(), 0)
     idle()
 
-    assertEquals(Script.CYRILLIC, recognizer.script())
-    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "CYRILLIC", "rus+eng")), asked())
+    assertEquals(Script.TESSERACT, recognizer.script())
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "TESSERACT", "rus+eng")), asked())
     assertEquals(2, task.result.textBlocks.size)
+  }
+
+  @Test
+  fun downloadedModel_readsArabicWithTesseractAndLatinLetters() {
+    installed += setOf("ara", "eng")
+    val recognizer = recognizer("ar-EG")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(Script.TESSERACT, recognizer.script())
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "TESSERACT", "ara+eng")), asked())
+  }
+
+  @Test
+  fun firstTesseractLanguageInUseChoosesTheModel() {
+    installed += setOf("heb", "ara")
+    val recognizer = recognizer("en-US", "he-IL", "ar-EG")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals("heb", asked().single().third)
   }
 
   @Test
@@ -158,10 +181,22 @@ class CyrillicTextRecognizerTest {
   }
 
   @Test
+  fun missingArabicModel_readsLatinAndIsReported() {
+    LanguageTextRecognizer.setMissingModelListener { missing += it }
+    val recognizer = recognizer("en-US", "ar-SA")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "LATIN", null)), asked())
+    assertEquals(listOf(Locale.forLanguageTag("ar-SA")), missing)
+  }
+
+  @Test
   fun tesseractUnavailable_readsLatinWithoutAskingGooglePlayServices() {
     installed += "srp"
     answer = { request ->
-      if (request.data.getString(MlKitProtocol.KEY_SCRIPT) == "CYRILLIC") {
+      if (request.data.getString(MlKitProtocol.KEY_SCRIPT) == "TESSERACT") {
         Message.obtain(null, MlKitProtocol.MSG_ERROR).apply {
           arg2 = MlKitException.UNAVAILABLE
           data.putString(MlKitProtocol.KEY_ERROR, "Not loaded")
@@ -177,7 +212,7 @@ class CyrillicTextRecognizerTest {
 
     assertEquals(
       listOf(
-        Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "CYRILLIC", "srp"),
+        Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "TESSERACT", "srp"),
         Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "LATIN", null),
       ),
       asked(),

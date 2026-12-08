@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, સુધારેલ</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, સુધારો પૂર્વવત્ કર્યો</string>
     <string name="word_suggestions_hint">પસંદ કરવા માટે ઉપર અથવા નીચે સ્વાઇપ કરો, પછી ટાઇપ કરવા માટે બે વાર ટૅપ કરો</string>
-    <string name="title_pref_cyrillic_text_recognition">સિરિલિક ટેક્સ્ટની ઓળખ</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> માટે ટેક્સ્ટ ઓળખનું મૉડલ નથી. તેને છબી અને સ્ક્રીનના વર્ણનો, સિરિલિક ટેક્સ્ટની ઓળખમાં ડાઉનલોડ કરો.</string>
     <string name="cyrillic_text_model_error_http">ડાઉનલોડ સર્વરે વિનંતી સ્વીકારી નહીં. પછીથી ફરી પ્રયાસ કરો.</string>
     <string name="title_pref_announce_caller">કૉલ કરનારની જાહેરાત કરો</string>
     <string name="announce_caller_once">એક વાર</string>

@@ -16,7 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.actor
 
-import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
+import io.github.aaron_gh.sandfly.utils.ocr.TesseractOcr
 import java.util.Locale
 
 /**
@@ -37,34 +37,27 @@ object TextReading {
   /** Letters and digits, counting each ideograph as two, that make recognized text usable. */
   private const val MIN_USABLE = 2
 
-  /** Scripts the recognizers on the device read, apart from Cyrillic, which needs its model. */
+  /** Scripts ML Kit reads. Tesseract reads others with the model of the language. */
   private val READ_SCRIPTS =
     setOf("Latn", "Hans", "Hant", "Hani", "Jpan", "Hira", "Kana", "Hrkt", "Kore", "Hang", "Deva")
 
-  /** Languages written in a script that no recognizer on the device reads, such as Arabic. */
-  private val UNREAD_LANGUAGES =
-    setOf(
-      // Arabic script.
-      "ar", "fa", "ur", "ps", "sd", "ug", "ckb", "ks",
-      // Hebrew script.
-      "he", "iw", "yi",
-      // Scripts of South and Southeast Asia other than Devanagari.
-      "th", "lo", "km", "my", "bn", "as", "ta", "te", "kn", "ml", "gu", "pa", "or", "si",
-      // Other scripts.
-      "el", "hy", "ka", "am", "ti", "bo", "dz", "dv",
-    )
+  /**
+   * Languages written in a script that ML Kit doesn't read and that have no Tesseract model, such
+   * as Central Kurdish and Kashmiri.
+   */
+  private val UNREAD_LANGUAGES = setOf("ckb", "ks")
 
   /**
    * Whether the AI service is asked before text recognition on the device: it can be used, and a
-   * language in use is written in a script the device can't read. [cyrillicRead] tells whether the
-   * model of a language written in Cyrillic is there.
+   * language in use is written in a script the device can't read. [tesseractRead] tells whether
+   * Tesseract reads a language that has a model ([TesseractOcr.modelFor]): the model is there.
    */
   @JvmStatic
   fun asksAiFirst(
     languages: List<Locale>,
-    cyrillicRead: (Locale) -> Boolean,
+    tesseractRead: (Locale) -> Boolean,
     aiAvailable: Boolean,
-  ): Boolean = aiAvailable && languages.any { !readOnDevice(it, cyrillicRead) }
+  ): Boolean = aiAvailable && languages.any { !readOnDevice(it, tesseractRead) }
 
   /** What to do with [text], recognized on the device. */
   @JvmStatic
@@ -75,17 +68,16 @@ object TextReading {
       else -> Next.NO_TEXT
     }
 
-  /** Whether [language] is written in a script the recognizers on the device read. */
+  /**
+   * Whether [language] is written in a script the recognizers on the device read: one ML Kit
+   * reads, or one Tesseract reads when [tesseractRead] says so.
+   */
   @JvmStatic
-  fun readOnDevice(language: Locale, cyrillicRead: (Locale) -> Boolean): Boolean {
+  fun readOnDevice(language: Locale, tesseractRead: (Locale) -> Boolean): Boolean {
+    if (TesseractOcr.modelFor(language) != null) return tesseractRead(language)
     val script = language.script
-    if (script == "Cyrl") return cyrillicRead(language)
     if (script.isNotEmpty()) return script in READ_SCRIPTS
-    if (language.language in UNREAD_LANGUAGES) return false
-    if (LanguageTextRecognizer.scriptOf(language) == LanguageTextRecognizer.Script.CYRILLIC) {
-      return cyrillicRead(language)
-    }
-    return true
+    return language.language !in UNREAD_LANGUAGES
   }
 
   /**
