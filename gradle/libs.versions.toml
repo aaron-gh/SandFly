@@ -65,6 +65,9 @@ androidx-wear-remote-interactions = "androidx.wear:wear-remote-interactions:1.2.
 wearable-support = "com.google.android.support:wearable:2.9.0"
 zxing-core = "com.google.zxing:core:3.5.4"
 
+# Dictation with Parakeet on the phone. From the GitHub releases of sherpa-onnx; see settings.gradle.
+sherpa-onnx = "k2-fsa:sherpa-onnx-static-link-onnxruntime:2.0.3"
+
 # On-device AI
 litertlm = "com.google.ai.edge.litertlm:litertlm-android:0.20.1"
 

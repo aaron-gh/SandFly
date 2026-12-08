@@ -58,8 +58,8 @@ import java.util.concurrent.Executors
 /**
  * Dictate: types what the user says into the focused text field. The gesture starts recording and
  * the same gesture stops it; nothing stops it in between. The speech is then recognized as
- * Dictation settings say: by Google on-device speech recognition, Rambler (Gemini API), GigaAM or
- * Whisper on the phone, or Android's speech recognition. When Correct dictation with AI is on, the
+ * Dictation settings say: by Google on-device speech recognition, Rambler (Gemini API), GigaAM,
+ * Parakeet or Whisper on the phone, or Android's speech recognition. When Correct dictation with AI is on, the
  * AI service chosen for dictation cleans up the text as Gboard's Rambler does before it is typed:
  * filler words, false starts and self-corrections removed, punctuation and numbers formatted.
  * Rambler (Gemini API) text arrives cleaned up already.
@@ -493,10 +493,11 @@ class AiDictation(
 
   /**
    * Recognizes the speech in [pcm] with [used], or on the phone when Rambler fails: with GigaAM for
-   * Russian when a GigaAM model is downloaded, else with Whisper. Returns the text and whether it
-   * is already cleaned up, or null when it couldn't be recognized. Neither runs when [spoken] is
-   * false, and each is given only the audio around [speech]: Whisper makes up text for silence.
-   * Whisper is told the speech is in [locale]'s language, and Rambler gets [hints].
+   * Russian when a GigaAM model is downloaded, else with Parakeet for its languages when a Parakeet
+   * model is downloaded, else with Whisper. Returns the text and whether it is already cleaned up,
+   * or null when it couldn't be recognized. None runs when [spoken] is false, and each is given
+   * only the audio around [speech]: Whisper makes up text for silence. Whisper is told the speech
+   * is in [locale]'s language, and Rambler gets [hints].
    */
   private fun transcribe(
     used: Recognition,
@@ -523,11 +524,17 @@ class AiDictation(
     }
     val models = WhisperModels.get(service)
     val gigaam =
-      if (used == Recognition.WHISPER) null else DictationSettings.gigaamModel(service, locale)
+      if (used == Recognition.WHISPER || used == Recognition.PARAKEET) null
+      else DictationSettings.gigaamModel(service, locale)
+    val parakeet =
+      if (used == Recognition.WHISPER || gigaam != null) null
+      else DictationSettings.parakeetModel(service, locale)
     val keepMs = ModelRetention.keepLoadedMs(prefs)
     val engine =
       (if (gigaam != null) {
         WhisperEngines.gigaamTranscriber(service, models.file(gigaam), keepMs)
+      } else if (parakeet != null) {
+        WhisperEngines.parakeetTranscriber(service, models.parakeetFiles(parakeet), keepMs)
       } else {
         val whisper = models.activeWhisper() ?: return null
         WhisperEngines.transcriber(

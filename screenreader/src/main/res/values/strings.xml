@@ -7081,7 +7081,7 @@
   </string-array>
   <!-- Dictation setting: how speech is turned into text. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_dictation_recognition">Speech recognition</string>
-  <!-- Speech recognition choice: Google on-device speech recognition, then Rambler for languages it supports, then GigaAM for Russian, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
+  <!-- Speech recognition choice: Google on-device speech recognition, then Rambler for languages it supports, then GigaAM for Russian, then Parakeet for its languages, then Whisper, then Android speech recognition. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_automatic">Automatic</string>
   <!-- Speech recognition choice: Google's speech recognition that runs on the phone, from the Speech Recognition & Synthesis app. [CHAR_LIMIT=NONE] -->
   <string name="dictation_recognition_google">Google on-device speech recognition</string>
@@ -7103,6 +7103,12 @@
   <string name="dictation_gigaam_needs_model">GigaAM, needs a downloaded model</string>
   <!-- Dictation settings category listing the GigaAM speech recognition models for Russian that can be downloaded. GigaAM is a product name. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_gigaam_models">GigaAM models (Russian)</string>
+  <!-- Speech recognition choice: Parakeet speech recognition on the phone, which recognizes 25 European languages and finds the spoken one itself. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_recognition_parakeet">Parakeet (25 languages)</string>
+  <!-- Summary of Speech recognition when Parakeet is chosen but no Parakeet model is downloaded. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="dictation_parakeet_needs_model">Parakeet, needs a downloaded model</string>
+  <!-- Dictation settings category listing the Parakeet speech recognition models that can be downloaded, which recognize 25 European languages. Parakeet is a product name. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_parakeet_models">Parakeet models (25 languages)</string>
   <!-- Dictation settings category listing the Whisper speech recognition models that can be downloaded. Whisper is a product name. [CHAR_LIMIT=NONE] -->
   <!-- Setting: a Whisper model file in whisper.cpp's format that the user chooses on the phone, for dictation. -->
   <string name="title_pref_whisper_custom_model">Model file</string>

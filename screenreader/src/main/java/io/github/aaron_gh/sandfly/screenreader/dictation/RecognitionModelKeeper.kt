@@ -29,9 +29,9 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Keep recognition models loaded, Until SandFly stops: loads the on-device model a minute after
- * SandFly starts, and when that value is chosen. Releases Whisper or GigaAM and the on-device model
- * when SandFly stops, and when another value is chosen. Releases Whisper or GigaAM when the speech
- * recognition or a dictation model is chosen.
+ * SandFly starts, and when that value is chosen. Releases Whisper, GigaAM or Parakeet and the
+ * on-device model when SandFly stops, and when another value is chosen. Releases Whisper, GigaAM or
+ * Parakeet when the speech recognition or a dictation model is chosen.
  *
  * Loading and releasing run in order on one background thread, so that a release always comes
  * after a load that was under way.
@@ -149,6 +149,7 @@ class RecognitionModelKeeper(context: Context) {
         DictationSettings.PREF_WHISPER_MODEL,
         DictationSettings.PREF_WHISPER_GPU,
         DictationSettings.PREF_GIGAAM_MODEL,
+        DictationSettings.PREF_PARAKEET_MODEL,
       )
 
     /** After SandFly starts, so that loading does not slow down the start. */
