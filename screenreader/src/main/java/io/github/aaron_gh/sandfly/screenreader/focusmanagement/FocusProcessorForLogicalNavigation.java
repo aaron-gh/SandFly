@@ -8031,7 +8031,8 @@ public class FocusProcessorForLogicalNavigation {
         SystemClock.uptimeMillis() - lastAutoScrollUptime);
     trackedCallback = null;
     readListAgain(list);
-    // The 1 only says that the list scrolled, by an amount not known, as in assumeScrollSuccess.
+    // The 1 only says that the list scrolled, by an amount not known, as trackScroll's searches
+    // after the list stops pass when they don't know it either.
     onAutoScrolled(list, EVENT_ID_UNTRACKED, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
     return true;
   }
