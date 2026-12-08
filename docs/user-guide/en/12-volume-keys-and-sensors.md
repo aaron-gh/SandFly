@@ -40,7 +40,7 @@ The presses don't run commands, and the keys change the volume as usual, in thes
 
 **Volume key commands during calls**: during a phone call, or while an app such as WhatsApp or Telegram plays call audio, double, triple and long presses run their commands. Single presses, and a press that makes up no command, change the call volume, 0.3 seconds after you release the key when it has a double or triple press command. **Volume up press** and **Volume down press** don't run during calls. A key with no double, triple or long press command changes the call volume at once. Off by default. While the screen is off during a call, such as with the phone at your ear, the keys change the volume as usual.
 
-While a phone call rings, only a volume key with the **Answer call**, **End call** or **Say caller** command assigned to one of its presses runs commands.
+On most phones, while a phone call rings, Android uses each volume key press to silence the ringer, and the press doesn't reach SandFly. To answer a phone call, assign **Answer call** to a gesture; see [](#commands-assign). On phones where the presses reach SandFly, only a volume key with the **Answer call**, **End call** or **Say caller** command assigned to one of its presses runs commands while a phone call rings.
 
 ### Keep volume key presses from Android {#buttons-take-all}
 
