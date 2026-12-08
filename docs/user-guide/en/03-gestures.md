@@ -113,7 +113,7 @@ The left, right, top and bottom edges can each be a menu of commands. To set up 
 2. Turn on **Use the left edge as a menu**, or the switch of that edge.
 3. Choose **Add command**, and choose a command from the same list as for gestures. Commands already in the menu aren't listed. The list stays open, so you can choose more commands; go back when you are done. A menu has up to 20 commands.
 
-Each command has **Change command**, **Move up**, **Move down** and **Remove**.
+Each command has **Change command**, **Move up**, **Move down**, **Move to top**, **Move to bottom**, **Move before…** and **Remove**. **Move before…** lists the other items of the menu and moves the command right before the one you choose. After a move, SandFly announces the new position, such as "Position 1 of 15".
 
 To use the menu, start at the very edge and slide along it: up or down the left and right edges, left or right along the top and bottom edges. The commands divide the length of the edge equally, from the top or from the left, so each command is always at the same place. SandFly speaks the name of each command with a tick when the finger reaches it, and lifting runs the command under the finger. Commands that change a profile or open an app start with the name, such as "Spanish, voice profile" or "Gmail", and the web list commands leave out "Show", such as "Links list". Moving in from the edge more than three times the edge width speaks "Cancel", and lifting there runs nothing; moving back to the edge returns to the commands.
 
@@ -138,7 +138,7 @@ With **Slide in from the edge** on, a slide in from the top half of the edge goe
 
 #### Edge submenus {#gestures-edge-submenus}
 
-An edge menu can hold submenus, and a submenu can hold commands and more submenus. Choose **Add submenu** on the menu's screen and type a name. A submenu holds up to 20 items and is one of the 20 items of the menu that holds it. Each submenu has **Open**, **Move up**, **Move down**, **Rename** and **Delete**. A submenu's screen has **Open on the other edge**, off by default, **Add command**, **Add submenu**, **Rename** and **Delete**.
+An edge menu can hold submenus, and a submenu can hold commands and more submenus. Choose **Add submenu** on the menu's screen and type a name. A submenu holds up to 20 items and is one of the 20 items of the menu that holds it. Each submenu has **Open**, the same move actions as a command, **Rename** and **Delete**. A submenu's screen has **Open on the other edge**, off by default, **Add command**, **Add submenu**, **Rename** and **Delete**.
 
 SandFly speaks a submenu with "menu" after its name, such as "Media menu". Lifting on it opens it:
 

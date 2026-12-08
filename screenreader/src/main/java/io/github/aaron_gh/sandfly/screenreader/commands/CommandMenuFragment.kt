@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.ItemListFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.moveOptions
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
@@ -135,6 +136,14 @@ class CommandMenuFragment :
     val current = screen.category(R.string.item_list_current)
     val labels =
       Commands.labels(context, nodes.map { (it as? CommandMenus.Command)?.value.orEmpty() })
+    // The names that Move before lists, also of commands that aren't listed here.
+    val names =
+      nodes.mapIndexed { index, node ->
+        when (node) {
+          is CommandMenus.Submenu -> node.name
+          is CommandMenus.Command -> labels[index] ?: node.value
+        }
+      }
     nodes.forEachIndexed { index, node ->
       val name =
         when (node) {
@@ -142,7 +151,7 @@ class CommandMenuFragment :
           // A command this device or build doesn't have stays saved, and isn't listed.
           is CommandMenus.Command -> labels[index] ?: return@forEachIndexed
         }
-      current.addPreference(ItemRow(context, nodes, index, node, name))
+      current.addPreference(ItemRow(context, nodes, names, index, node, name))
       if (node is CommandMenus.Command) {
         commandOptions[node.value]?.forEach { option ->
           option.parent?.removePreference(option)
@@ -213,11 +222,16 @@ class CommandMenuFragment :
     )
   }
 
-  private fun showActions(nodes: List<CommandMenus.Node>, index: Int, node: CommandMenus.Node, name: CharSequence) {
+  private fun showActions(
+    nodes: List<CommandMenus.Node>,
+    names: List<CharSequence>,
+    index: Int,
+    node: CommandMenus.Node,
+    name: CharSequence,
+  ) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
     if (node is CommandMenus.Submenu) actions += R.string.menu_open to { open(node) }
-    if (index > 0) actions += R.string.action_move_up to { move(nodes, index, -1) }
-    if (index < nodes.size - 1) actions += R.string.action_move_down to { move(nodes, index, 1) }
+    actions += moveOptions(requireContext(), index, nodes.size, { names }) { move(nodes, index, it) }
     val destinations = CommandMenus.destinations(requireContext(), prefs, place, node)
     if (destinations.isNotEmpty()) {
       actions += R.string.menu_move_to to { moveTo(index, node, destinations) }
@@ -321,10 +335,11 @@ class CommandMenuFragment :
       .show()
   }
 
-  /** A command or submenu, at [index] of [nodes]. */
+  /** A command or submenu, at [index] of [nodes], whose names are [names]. */
   private inner class ItemRow(
     context: Context,
     private val nodes: List<CommandMenus.Node>,
+    private val names: List<CharSequence>,
     private val index: Int,
     private val node: CommandMenus.Node,
     private val name: CharSequence,
@@ -335,7 +350,7 @@ class CommandMenuFragment :
       isIconSpaceReserved = false
       title = name
       setOnPreferenceClickListener {
-        showActions(nodes, index, node, name)
+        showActions(nodes, names, index, node, name)
         true
       }
     }
@@ -344,7 +359,7 @@ class CommandMenuFragment :
       super.onBindViewHolder(holder)
       // Rows are reused for other preferences, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, index, nodes.size) { move(nodes, index, it) }
+      setMoveActions(row, index, nodes.size, { names }) { move(nodes, index, it) }
       if (CommandMenus.destinations(context, prefs, place, node).isNotEmpty()) {
         val moveToText = getString(R.string.menu_move_to)
         ViewCompat.replaceAccessibilityAction(

@@ -280,7 +280,7 @@ Settings for the list:
 
 - **List notifications newest first, without groups**: each notification is an item of its own, newest first, read as app, time, title and text. Off by default.
 - **Leave media players out of the notification list**: leaves out media player notifications. The notification count read when the screen turns on leaves them out too. Off by default.
-- **Notification details**: which parts of a notification the list reads, and in what order: **Title**, **Text**, **App name**, **Time** and **Playing or paused**. Each part is a check box, all checked by default, and has the actions **Move up** and **Move down**.
+- **Notification details**: which parts of a notification the list reads, and in what order: **Title**, **Text**, **App name**, **Time** and **Playing or paused**. Each part is a check box, all checked by default, and has the actions **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…**.
 
 #### Sensitive notification content {#notifications-sensitive}
 

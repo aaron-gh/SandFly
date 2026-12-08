@@ -5380,6 +5380,12 @@
     <string name="action_move_up">Move up</string>
     <!-- Settings lists that can be reordered: accessibility action that moves an item later. [CHAR LIMIT=30] -->
     <string name="action_move_down">Move down</string>
+    <!-- Settings lists that can be reordered: accessibility action that moves an item to the first place. [CHAR LIMIT=30] -->
+    <string name="action_move_to_top">Move to top</string>
+    <!-- Settings lists that can be reordered: accessibility action that moves an item to the last place. [CHAR LIMIT=30] -->
+    <string name="action_move_to_bottom">Move to bottom</string>
+    <!-- Settings lists that can be reordered: accessibility action that opens the list of the other items, and moves the item right before the one chosen; also the title of that list. [CHAR LIMIT=30] -->
+    <string name="action_move_before">Move before…</string>
     <!-- Settings lists that can be reordered: spoken after an item moves. [CHAR LIMIT=NONE] -->
     <string name="template_list_position">Position <xliff:g id="position" example="2">%1$d</xliff:g> of <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <!-- Order of item details settings: spoken when the user starts dragging a detail. The position is template_list_position. [CHAR LIMIT=NONE] -->

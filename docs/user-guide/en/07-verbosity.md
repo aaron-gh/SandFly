@@ -27,7 +27,7 @@ The **Items** group sets what SandFly says about each item:
 To move a detail, do one of the following:
 
 - Touch and hold the detail, then drag it up or down. With SandFly on, double-tap and hold the detail, then drag it.
-- Use the **Move up** and **Move down** actions of the detail.
+- Use the **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…** actions of the detail. **Move before…** lists the other details and moves the detail right before the one you choose.
 
 SandFly announces the position of the detail as you pick it up, move it, and drop it.
 
@@ -132,7 +132,7 @@ The **Announcements** group sets what SandFly says when something changes:
 **Verbosity** > **Status readout** lists the items that the **Speak status** command says, in order: **Time**, **Day of the week**, **Date**, **Week number**, **Battery**, **Wi-Fi**, **Mobile network**, **Data network**, **Ringer and Do Not Disturb**, **Airplane mode** and **Hidden screen**. **Day of the week**, **Date**, **Week number** and **Data network** are off by default; the others are on. **Week number** follows the week rules of the device language and region, such as ISO weeks in most of Europe. **Data network** names the network that Android sends data over, such as "Data over mobile data" while Wi-Fi is also connected; through a VPN, the network under it. Items in their usual state, such as the ringer when it rings, are left out.
 
 - To turn an item off or on, choose it.
-- To change the order, use the **Move up** and **Move down** actions of an item.
+- To change the order, use the **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…** actions of an item. **Move before…** lists the other items and moves the item right before the one you choose.
 
 **Status readout** isn't shown on TVs.
 

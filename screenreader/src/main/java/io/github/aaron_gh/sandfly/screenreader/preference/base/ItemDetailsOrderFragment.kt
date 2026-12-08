@@ -91,7 +91,12 @@ class ItemDetailsOrderFragment : SandFlyBaseFragment() {
     }
 
     fun bindMoveActions() =
-      setMoveActions(itemView, bindingAdapterPosition, details.size) { offset ->
+      setMoveActions(
+        itemView,
+        bindingAdapterPosition,
+        details.size,
+        { details.map { itemView.context.getString(it.title) } },
+      ) { offset ->
         val from = bindingAdapterPosition
         move(from, from + offset).also {
           if (it) {

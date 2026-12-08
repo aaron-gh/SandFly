@@ -110,9 +110,12 @@ class StatusReadoutFragment : SandFlyBaseFragment() {
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
-      // Rows are reused for other items, so every bind replaces both actions.
-      val index = StatusSettings.order(prefs).indexOf(item)
-      setMoveActions(holder.itemView, index, StatusItem.entries.size) { move(item, it) }
+      // Rows are reused for other items, so every bind replaces the actions.
+      val order = StatusSettings.order(prefs)
+      val index = order.indexOf(item)
+      setMoveActions(holder.itemView, index, order.size, { order.map { context.getString(it.title) } }) {
+        move(item, it)
+      }
     }
   }
 }

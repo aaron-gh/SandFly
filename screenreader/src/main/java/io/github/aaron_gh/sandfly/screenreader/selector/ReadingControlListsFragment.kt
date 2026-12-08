@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
+import io.github.aaron_gh.sandfly.screenreader.preference.base.moveOptions
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
 
 /** Reading controls > Reading control lists: the lists to add or open. */
@@ -143,9 +144,8 @@ class ReadingControlListFragment :
         it.isIconSpaceReserved = false
         screen.addPreference(it)
       }
-    controls.forEachIndexed { index, key ->
-      current.addPreference(ControlRow(requireContext(), controls, index, titles.getValue(key)))
-    }
+    val names = controls.map { titles.getValue(it) }
+    controls.indices.forEach { index -> current.addPreference(ControlRow(requireContext(), controls, names, index)) }
     current.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
     val notInList =
       PreferenceCategory(requireContext()).also {
@@ -228,10 +228,9 @@ class ReadingControlListFragment :
     return true
   }
 
-  private fun showActions(controls: List<String>, index: Int, name: CharSequence) {
+  private fun showActions(controls: List<String>, names: List<CharSequence>, index: Int, name: CharSequence) {
     val actions = ArrayList<Pair<Int, () -> Unit>>()
-    if (index > 0) actions += R.string.action_move_up to { move(controls, index, -1) }
-    if (index < controls.size - 1) actions += R.string.action_move_down to { move(controls, index, 1) }
+    actions += moveOptions(requireContext(), index, controls.size, { names }) { move(controls, index, it) }
     actions += R.string.quick_settings_remove to { remove(controls, index, name) }
     choose(name, actions.map { getString(it.first) }) { actions[it].second() }
   }
@@ -256,20 +255,22 @@ class ReadingControlListFragment :
     }
   }
 
-  /** A reading control in the list, at [index] of [controls]. */
+  /** A reading control in the list, at [index] of [controls], whose names are [names]. */
   private inner class ControlRow(
     context: Context,
     private val controls: List<String>,
+    private val names: List<CharSequence>,
     private val index: Int,
-    private val name: CharSequence,
   ) : Preference(context) {
+    private val name: CharSequence = names[index]
+
     init {
       key = rowKey(controls[index])
       isPersistent = false
       isIconSpaceReserved = false
       title = name
       setOnPreferenceClickListener {
-        showActions(controls, index, name)
+        showActions(controls, names, index, name)
         true
       }
     }
@@ -278,7 +279,7 @@ class ReadingControlListFragment :
       super.onBindViewHolder(holder)
       // Rows are reused for other preferences, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, index, controls.size) { move(controls, index, it) }
+      setMoveActions(row, index, controls.size, { names }) { move(controls, index, it) }
       val removeText = getString(R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,

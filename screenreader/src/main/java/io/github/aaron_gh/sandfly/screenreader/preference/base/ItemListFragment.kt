@@ -373,8 +373,7 @@ abstract class ItemListFragment(xmlResId: Int) :
   private fun showActions(key: String) {
     val index = current.indexOf(key)
     val actions = ArrayList<Pair<Int, () -> Unit>>()
-    if (index > 0) actions += R.string.action_move_up to { move(key, -1) }
-    if (index in 0 until current.size - 1) actions += R.string.action_move_down to { move(key, 1) }
+    actions += moveOptions(requireContext(), index, current.size, { current.map { title(it) } }) { move(key, it) }
     actions += R.string.quick_settings_remove to { remove(key) }
     AlertDialog.Builder(requireContext())
       .setTitle(title(key))
@@ -424,7 +423,7 @@ abstract class ItemListFragment(xmlResId: Int) :
       super.onBindViewHolder(holder)
       // Rows are reused for other items, so every bind replaces all the actions.
       val row = holder.itemView
-      setMoveActions(row, current.indexOf(itemKey), current.size) { move(itemKey, it) }
+      setMoveActions(row, current.indexOf(itemKey), current.size, { current.map { title(it) } }) { move(itemKey, it) }
       val removeText = getString(R.string.quick_settings_remove)
       ViewCompat.replaceAccessibilityAction(
         row,
@@ -455,7 +454,7 @@ abstract class ItemListFragment(xmlResId: Int) :
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
       super.onBindViewHolder(holder)
       // The row may have shown an item of the list before, with that item's actions.
-      ITEM_ACTIONS.forEach { ViewCompat.removeAccessibilityAction(holder.itemView, it) }
+      (ITEM_ACTIONS + MOVE_ACTION_IDS).forEach { ViewCompat.removeAccessibilityAction(holder.itemView, it) }
     }
   }
 
