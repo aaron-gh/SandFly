@@ -4194,6 +4194,11 @@ static int whisper_lang_auto_detect_internal(
     logits_id.clear();
 
     for (const auto & kv : g_lang) {
+        // SandFly: a model with fewer languages than g_lang, as all but large-v3's 100, has other
+        // tokens where the ones after its last language would be.
+        if (kv.second.first >= ctx->vocab.num_languages()) {
+            continue;
+        }
         const auto token_lang = whisper_token_lang(ctx, kv.second.first);
         logits_id.emplace_back(state->logits[token_lang], kv.second.first);
     }
@@ -4249,6 +4254,22 @@ int whisper_lang_auto_detect(
                            int   n_threads,
                          float * lang_probs) {
     return whisper_lang_auto_detect_with_state(ctx, ctx->state, offset_ms, n_threads, lang_probs);
+}
+
+int whisper_lang_auto_detect_abortable(
+        struct whisper_context * ctx,
+                           int   offset_ms,
+                           int   n_threads,
+                         float * lang_probs,
+           ggml_abort_callback   abort_callback,
+                          void * abort_callback_data) {
+    return whisper_lang_auto_detect_internal(ctx, ctx->state, offset_ms, n_threads, lang_probs, abort_callback, abort_callback_data);
+}
+
+void whisper_set_audio_ctx(struct whisper_context * ctx, int n_audio_ctx) {
+    if (ctx->state) {
+        ctx->state->exp_n_audio_ctx = n_audio_ctx;
+    }
 }
 
 int whisper_model_n_vocab(struct whisper_context * ctx) {

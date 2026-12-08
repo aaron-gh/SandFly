@@ -388,6 +388,19 @@ extern "C" {
                                int   n_threads,
                              float * lang_probs);
 
+    // SandFly: sets the audio context the encoder uses, 0 for the model's, as whisper_full() does
+    // from its params, so that whisper_lang_auto_detect() encodes as much audio as it will.
+    WHISPER_API void whisper_set_audio_ctx(struct whisper_context * ctx, int n_audio_ctx);
+
+    // SandFly: whisper_lang_auto_detect() that stops when abort_callback returns true.
+    WHISPER_API int whisper_lang_auto_detect_abortable(
+            struct whisper_context * ctx,
+                               int   offset_ms,
+                               int   n_threads,
+                             float * lang_probs,
+               ggml_abort_callback   abort_callback,
+                              void * abort_callback_data);
+
     WHISPER_API int whisper_n_len           (struct whisper_context * ctx); // mel length
     WHISPER_API int whisper_n_len_from_state(struct whisper_state * state); // mel length
     WHISPER_API int whisper_n_vocab         (struct whisper_context * ctx);

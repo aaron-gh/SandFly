@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.Closeable
 import java.io.File
 import java.io.IOException
+import java.util.Locale
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -64,7 +65,11 @@ object WhisperEngines {
       @Volatile private var model: WhisperModel? = null
       @Volatile private var cancelled = false
 
-      override fun transcribe(samples: FloatArray, language: String): String? {
+      override fun transcribe(
+        samples: FloatArray,
+        language: String,
+        candidates: List<String>,
+      ): String? {
         if (cancelled) return null
         val loadStart = SystemClock.elapsedRealtime()
         val onGpu = gpu && gpuAvailable()
@@ -76,18 +81,28 @@ object WhisperEngines {
             return null
           }
         model = loaded
+        val loadEnd = SystemClock.elapsedRealtime()
         try {
           if (cancelled) return null
-          val code = if (WhisperModel.isLanguage(language)) language else "auto"
           val threads = Runtime.getRuntime().availableProcessors().coerceIn(1, MAX_THREADS)
+          // Among two or more languages it knows, an English-only model detects none.
+          val known = candidates.filter(WhisperModel::isLanguage)
+          val detected = known.size >= 2 && loaded.multilingual
+          if (known.size >= 2 && !detected) {
+            LogUtils.i(TAG, "%s knows only English, so no language is detected", file.name)
+          }
+          val code =
+            (if (detected) detect(loaded, samples, known, threads) else null)
+              ?: if (WhisperModel.isLanguage(language)) language else "auto"
+          if (cancelled) return null
           val transcribeStart = SystemClock.elapsedRealtime()
-          val text = loaded.transcribe(samples, code, threads, shortContext)
+          val text = loaded.transcribe(samples, code, threads, shortContext, detected)
           LogUtils.i(
             TAG,
             "%s on the %s: loaded in %d ms, %d ms of audio transcribed in %d ms",
             file.name,
             if (loaded.onGpu) "GPU" else "CPU",
-            transcribeStart - loadStart,
+            loadEnd - loadStart,
             samples.size * 1000L / SAMPLE_RATE,
             SystemClock.elapsedRealtime() - transcribeStart,
           )
@@ -102,6 +117,35 @@ object WhisperEngines {
         cancelled = true
         model?.cancel()
       }
+
+      /**
+       * The most probable of [languages] for [samples], or null when detection failed or was
+       * cancelled.
+       */
+      private fun detect(
+        loaded: WhisperModel,
+        samples: FloatArray,
+        languages: List<String>,
+        threads: Int,
+      ): String? {
+        val start = SystemClock.elapsedRealtime()
+        val probabilities = loaded.detectLanguage(samples, languages, threads, shortContext)
+        if (probabilities == null) {
+          if (!cancelled) LogUtils.w(TAG, "Language detection failed")
+          return null
+        }
+        val chosen = WhisperLanguages.mostProbable(languages, probabilities)
+        LogUtils.i(
+          TAG,
+          "Detected %s in %d ms among %s",
+          chosen ?: "none",
+          SystemClock.elapsedRealtime() - start,
+          languages.indices.joinToString {
+            String.format(Locale.ROOT, "%s %.3f", languages[it], probabilities[it])
+          },
+        )
+        return chosen
+      }
     }
 
   /**
@@ -113,7 +157,11 @@ object WhisperEngines {
       @Volatile private var model: GigaamModel? = null
       @Volatile private var cancelled = false
 
-      override fun transcribe(samples: FloatArray, language: String): String? {
+      override fun transcribe(
+        samples: FloatArray,
+        language: String,
+        candidates: List<String>,
+      ): String? {
         if (cancelled) return null
         val loadStart = SystemClock.elapsedRealtime()
         val loaded =

@@ -319,6 +319,15 @@ class AiDictation(
     )
   }
 
+  /**
+   * The languages Whisper detects the speech's language among, from Dictation languages. Voice
+   * commands get none, as they are in the phone's language.
+   */
+  private fun whisperCandidates(): List<String> {
+    if (onText != null && !listenCorrects) return emptyList()
+    return WhisperLanguages.candidates(DictationSettings.languages(prefs))
+  }
+
   /** Starts recording for [used]. Returns false when it can't. */
   private fun startRecording(used: Recognition): Boolean {
     recognition = used
@@ -472,10 +481,11 @@ class AiDictation(
     locale: Locale,
   ) {
     val hints = ramblerHints()
+    val candidates = whisperCandidates()
     worker.execute {
       val result =
         try {
-          transcribe(used, pcm, spoken, speech, locale, hints)
+          transcribe(used, pcm, spoken, speech, locale, hints, candidates)
         } catch (e: Exception) {
           LogUtils.e(TAG, "Transcription failed: %s", e)
           null
@@ -503,7 +513,8 @@ class AiDictation(
    * Russian when a GigaAM model is downloaded, else with Whisper. Returns the text and whether it
    * is already cleaned up, or null when it couldn't be recognized. Neither runs when [spoken] is
    * false, and each is given only the audio around [speech]: Whisper makes up text for silence.
-   * Whisper is told the speech is in [locale]'s language, and Rambler gets [hints].
+   * Whisper is told the speech is in [locale]'s language, or detects it among [candidates], and
+   * Rambler gets [hints].
    */
   private fun transcribe(
     used: Recognition,
@@ -512,6 +523,7 @@ class AiDictation(
     speech: IntRange?,
     locale: Locale,
     hints: List<String>,
+    candidates: List<String>,
   ): Pair<String, Boolean>? {
     if (used == Recognition.RAMBLER) {
       try {
@@ -549,9 +561,9 @@ class AiDictation(
     transcriber = engine
     try {
       val audio = AudioCapture.trim(pcm, speech, WHISPER_LEAD_MS, WHISPER_TAIL_MS)
-      return engine.transcribe(AudioCapture.toFloats(audio), whisperLanguage(locale))?.let {
-        it to false
-      }
+      return engine
+        .transcribe(AudioCapture.toFloats(audio), WhisperLanguages.code(locale), candidates)
+        ?.let { it to false }
     } finally {
       transcriber = null
     }
@@ -783,17 +795,6 @@ class AiDictation(
 
   /** The language the speech is in: the keyboard's for a dictation into a field, or the phone's. */
   private fun spokenLanguage(): Locale = language ?: Locale.getDefault()
-
-  /** [locale]'s language as Whisper takes it. */
-  private fun whisperLanguage(locale: Locale): String =
-    when (val code = locale.language) {
-      "iw" -> "he"
-      "in" -> "id"
-      "ji" -> "yi"
-      "fil" -> "tl"
-      "nb" -> "no"
-      else -> code
-    }
 
   /**
    * Types [text] at the cursor of [target], with the spaces it needs beside the text around it, or

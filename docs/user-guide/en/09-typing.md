@@ -260,7 +260,7 @@ To use a model:
 1. Choose a model. SandFly downloads it, after a confirmation on mobile data.
 2. To change to another downloaded model, choose it, then choose **Use**. To remove a model, choose it, then choose **Delete**.
 
-The first model that you download is used. Whisper recognizes the language described in [](#typing-speech-recognition).
+The first model that you download is used. Whisper recognizes the language described in [](#typing-speech-recognition). With two or more **Dictation languages** chosen, a multilingual model detects which of them is spoken and recognizes that language instead. English-only models recognize English.
 
 **Model file** adds a Whisper model of your own in the whisper.cpp format, such as one trained for a language, from the files on the phone, up to 4 GB. Once added, you can use it, replace it with **Choose another file**, or delete it. A file that isn't a whisper.cpp model is refused.
 
@@ -281,7 +281,7 @@ With **Typing** > **Dictation** > **Correct dictation with AI** on, SandFly send
 
 - **AI service for dictation**: **Same as AI services** (the default), any AI service that is set up, or **On-device AI** when its model is downloaded. With On-device AI, all of dictation stays on the phone. See [](#descriptions).
 - **Correction prompt**: the instructions that the AI service receives, such as a language or style. The field starts with the built-in prompt. Saving it unchanged or empty keeps the built-in prompt.
-- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script, and they limit the keyboard language that **Dictate** recognizes (see [](#typing-dictation)). None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
+- **Dictation languages**: the languages you dictate in. They are sent to Rambler and to the AI service that corrects dictation, so that speech is written in its own language and script, they limit the keyboard language that **Dictate** recognizes (see [](#typing-dictation)), and with two or more chosen, Whisper detects which of them is spoken (see [](#typing-whisper-models)). None by default: the language is detected. If Rambler doesn't support one of the chosen languages, it detects the language. Voice commands don't use this setting.
 
 If the service doesn't respond within 20 seconds (60 seconds for On-device AI), or returns text much longer than the speech, SandFly types the text as recognized. Running **Dictate** before the service responds does the same at once.
 
