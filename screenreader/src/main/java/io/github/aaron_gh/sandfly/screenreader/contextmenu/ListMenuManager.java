@@ -550,8 +550,13 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
 
     // Perform the action last (i.e. we want to make it almost like we're performing the
     // deferred action with a 0-ms delay).
+    // A circle menu that the item opens goes where this one was.
     if (deferredAction == null) {
-      menuItem.onClickPerformed();
+      if (fromRadialMenu) {
+        radialMenu.runAtLastCenter(menuItem::onClickPerformed);
+      } else {
+        menuItem.onClickPerformed();
+      }
     } else if (fromRadialMenu) {
       // Focus and windows do not change when the circle menu closes, so run the action after a
       // short delay instead of waiting for them.
@@ -560,7 +565,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
           .postDelayed(
               () -> {
                 if (deferredAction == action) {
-                  executeDeferredAction();
+                  deferredAction = null;
+                  radialMenu.runAtLastCenter(action.menuItem::onClickPerformed);
                 }
               },
               RadialMenuController.DEFERRED_ACTION_DELAY_MS);
