@@ -27,16 +27,24 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 - **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service for descriptions, or to the on-device model, for a full description.
 - **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
-- **Cyrillic text recognition**: downloads and deletes the text recognition models for languages written in Cyrillic, such as Russian, Ukrainian and Serbian. See [](#descriptions-cyrillic-text). Not on watches.
+- **Text recognition models**: downloads and deletes the text recognition models for languages written in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts. See [](#descriptions-text-models). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
 - **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
-### Cyrillic text recognition {#descriptions-cyrillic-text}
+### Text recognition models {#descriptions-text-models}
 
-Text recognition reads Cyrillic text with a model for the language, which you download first. SandFly uses the model of the speech language, or of the first phone language, that is written in Cyrillic. Without the model, only Latin letters are read, and SandFly says once that the model isn't downloaded.
+Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. For other scripts, it uses a model for the language, which you download first. Models are available for:
 
-1. Go to **Image and screen descriptions** > **Cyrillic text recognition**.
-2. Choose the language. Its model, a few megabytes, is downloaded, with the model of Latin letters the first time, so that text in both is read. On mobile data, a confirmation dialog opens first.
+- Cyrillic: Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Tajik, Mongolian, Tatar, and Uzbek and Azerbaijani in Cyrillic. Other languages written in Cyrillic use the Russian model.
+- Arabic script: Arabic, Persian, Urdu, Pashto, Sindhi and Uyghur.
+- Hebrew script: Hebrew and Yiddish.
+- Scripts of South and Southeast Asia: Bangla, Assamese, Punjabi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese, Tibetan, Dzongkha and Dhivehi.
+- Other scripts: Greek, Armenian, Georgian, Amharic, Tigrinya, Syriac, Cherokee and Inuktitut.
+
+SandFly uses the model of the speech language, or of the first phone language, that is written in one of these scripts. Without the model, only Latin letters are read, and SandFly says once that the model isn't downloaded.
+
+1. Go to **Image and screen descriptions** > **Text recognition models**.
+2. Choose the language. The size of its model is shown under it. The model is downloaded, with the model of Latin letters the first time, so that text in both is read. On mobile data, a confirmation dialog with the size opens first.
 
 To stop a download, choose the language again. To delete a model, choose a downloaded language, then **Delete**. The model of Latin letters is deleted with the last language.
 
@@ -63,12 +71,12 @@ To have the description read aloud without the window, run **Speak screen descri
 
 ### Read the text in an image or on the screen {#descriptions-read-text}
 
-**Read text in image** reads the text in the focused item, and **Read text on screen** the text on the whole screen. SandFly takes a screenshot, recognizes the text on the phone and reads it, from top to bottom. Cyrillic text needs the model of the language. See [](#descriptions-cyrillic-text).
+**Read text in image** reads the text in the focused item, and **Read text on screen** the text on the whole screen. SandFly takes a screenshot, recognizes the text on the phone and reads it, from top to bottom. Text in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts needs the model of the language. See [](#descriptions-text-models).
 
 The AI service for descriptions, SandFly Pro or the on-device model transcribes the screenshot instead:
 
 - when no text is recognized on the phone
-- first, when the speech language, the language of SandFly or the phone language is written in a script that isn't recognized on the phone, such as Arabic, Hebrew or Thai
+- first, when the speech language, the language of SandFly or the phone language is written in a script that isn't recognized on the phone: a script with a model that isn't downloaded, such as Arabic before its model is downloaded, or a script without a model
 
 SandFly plays progress sounds until the text is read. The screenshot is sent only after you have agreed to send images, for **Read text in image**, or screenshots, for **Read text on screen**: turn on **Detailed image descriptions**, or choose **Turn on** in the **Screen description** dialog. See [](#descriptions-set-up). With on-device AI, nothing is sent. When there is no text, or none of these can transcribe it, SandFly says "No text found".
 

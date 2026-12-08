@@ -1444,13 +1444,13 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Says that Cyrillic text in {@code language} was read with the Latin recognizer, since its
+   * Says that text in {@code language} was read with the Latin recognizer, since its Tesseract
    * model isn't downloaded. Said once each time the screen reader starts. Called from any thread.
    */
   private void speakMissingTextModel(Locale language) {
     String text =
         getString(
-            R.string.cyrillic_text_model_missing, language.getDisplayLanguage(Locale.getDefault()));
+            R.string.text_recognition_model_missing, language.getDisplayLanguage(Locale.getDefault()));
     new Handler(Looper.getMainLooper())
         .post(
             () -> {

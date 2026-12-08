@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, засагдсан</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, засвар буцаагдсан</string>
     <string name="word_suggestions_hint">Сонгохын тулд дээш эсвэл доош шударч, бичихийн тулд хоёр товшино уу</string>
-    <string name="title_pref_cyrillic_text_recognition">Кирилл бичвэр таних</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> хэлний бичвэр таних загвар алга. Зураг ба дэлгэцийн тайлбар, Кирилл бичвэр таних хэсгээс татаж аваарай.</string>
     <string name="cyrillic_text_model_error_http">Татах сервер хүсэлтийг хүлээж авсангүй. Дараа дахин оролдоно уу.</string>
     <string name="title_pref_announce_caller">Дуудлага хийгчийг хэлэх</string>
     <string name="announce_caller_once">Нэг удаа</string>

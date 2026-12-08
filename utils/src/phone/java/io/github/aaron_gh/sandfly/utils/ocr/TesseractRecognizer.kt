@@ -42,7 +42,7 @@ import kotlin.math.sqrt
  * until [close].
  */
 class TesseractRecognizer(context: Context) {
-  private val dataPath = CyrillicOcr.dataDir(context).path
+  private val dataPath = TesseractOcr.dataDir(context).path
 
   private val executor =
     ThreadPoolExecutor(

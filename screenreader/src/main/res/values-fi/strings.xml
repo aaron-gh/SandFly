@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, korjattu</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, korjaus kumottu</string>
     <string name="word_suggestions_hint">Valitse pyyhkäisemällä ylös tai alas ja kirjoita kaksoisnapautuksella</string>
-    <string name="title_pref_cyrillic_text_recognition">Kyrillisen tekstin tunnistus</string>
-    <string name="cyrillic_text_model_missing">Kielelle <xliff:g id="language" example="Russian">%1$s</xliff:g> ei ole tekstintunnistusmallia. Lataa se kohdassa Kuvien ja näytön kuvaukset, Kyrillisen tekstin tunnistus.</string>
     <string name="cyrillic_text_model_error_http">Latauspalvelin ei hyväksynyt pyyntöä. Yritä myöhemmin uudelleen.</string>
     <string name="title_pref_announce_caller">Ilmoita soittaja</string>
     <string name="announce_caller_once">Kerran</string>

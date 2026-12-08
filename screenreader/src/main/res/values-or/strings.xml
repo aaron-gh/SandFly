@@ -2868,8 +2868,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ସଂଶୋଧିତ</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ସଂଶୋଧନ ଅନଡୁ ହେଲା</string>
     <string name="word_suggestions_hint">ବାଛିବାକୁ ଉପରକୁ କିମ୍ବା ତଳକୁ ସ୍ୱାଇପ କରନ୍ତୁ, ତାପରେ ଟାଇପ କରିବାକୁ ଦୁଇଥର ଟ୍ୟାପ କରନ୍ତୁ</string>
-    <string name="title_pref_cyrillic_text_recognition">ସିରିଲିକ ଟେକ୍ସଟ ଚିହ୍ନଟ</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> ପାଇଁ ଟେକ୍ସଟ ଚିହ୍ନଟ ମଡେଲ ନାହିଁ। ଇମେଜ ଓ ସ୍କ୍ରିନ ବର୍ଣ୍ଣନା, ସିରିଲିକ ଟେକ୍ସଟ ଚିହ୍ନଟରେ ଏହାକୁ ଡାଉନଲୋଡ କରନ୍ତୁ।</string>
     <string name="cyrillic_text_model_error_http">ଡାଉନଲୋଡ ସର୍ଭର ଅନୁରୋଧ ଗ୍ରହଣ କଲା ନାହିଁ। ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="title_pref_announce_caller">କଲ କରୁଥିବା ବ୍ୟକ୍ତିଙ୍କୁ ଘୋଷଣା କରନ୍ତୁ</string>
     <string name="announce_caller_once">ଥରେ</string>

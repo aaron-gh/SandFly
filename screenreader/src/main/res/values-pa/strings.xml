@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ਸੁਧਾਰਿਆ ਗਿਆ</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ਸੁਧਾਰ ਅਣਕੀਤਾ ਕੀਤਾ ਗਿਆ</string>
     <string name="word_suggestions_hint">ਚੁਣਨ ਲਈ ਉੱਪਰ ਜਾਂ ਹੇਠਾਂ ਸਵਾਈਪ ਕਰੋ, ਫਿਰ ਟਾਈਪ ਕਰਨ ਲਈ ਡਬਲ-ਟੈਪ ਕਰੋ</string>
-    <string name="title_pref_cyrillic_text_recognition">ਸਿਰਿਲਿਕ ਲਿਖਤ ਦੀ ਪਛਾਣ</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> ਲਈ ਲਿਖਤ ਪਛਾਣ ਮਾਡਲ ਨਹੀਂ ਹੈ। ਇਸਨੂੰ ਚਿੱਤਰ ਅਤੇ ਸਕ੍ਰੀਨ ਵਰਣਨ, ਸਿਰਿਲਿਕ ਲਿਖਤ ਦੀ ਪਛਾਣ ਵਿੱਚ ਡਾਊਨਲੋਡ ਕਰੋ।</string>
     <string name="cyrillic_text_model_error_http">ਡਾਊਨਲੋਡ ਸਰਵਰ ਨੇ ਬੇਨਤੀ ਸਵੀਕਾਰ ਨਹੀਂ ਕੀਤੀ। ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</string>
     <string name="title_pref_announce_caller">ਕਾਲ ਕਰਨ ਵਾਲੇ ਦਾ ਐਲਾਨ ਕਰੋ</string>
     <string name="announce_caller_once">ਇੱਕ ਵਾਰ</string>

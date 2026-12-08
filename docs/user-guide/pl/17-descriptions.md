@@ -24,10 +24,10 @@ Przy pierwszym użyciu **Opisz ekran** pojawi się okno **Opis ekranu** z inform
 
 - **Szczegółowe opisy obrazów** pozwalają opisać obraz za pomocą wybranej usługi lub modelu. Domyślnie są wyłączone.
 - **Automatyczne opisy tekstu na obrazach** odczytują tekst po przejściu na obraz. Wybierz **Wszystkie obrazy**, **Tylko obrazy bez etykiet** (domyślnie) lub **Nie opisuj obrazów**. Rozpoznawanie tekstu odbywa się na urządzeniu.
-- **Rozpoznawanie tekstu cyrylicą** pobiera i usuwa modele rozpoznawania tekstu dla języków zapisywanych cyrylicą, takich jak rosyjski, ukraiński i serbski. Zobacz [](#descriptions-cyrillic-text). Opcja jest niedostępna na zegarkach.
+- **Rozpoznawanie tekstu cyrylicą** pobiera i usuwa modele rozpoznawania tekstu dla języków zapisywanych cyrylicą, takich jak rosyjski, ukraiński i serbski. Zobacz [](#descriptions-text-models). Opcja jest niedostępna na zegarkach.
 - **Rozpoznawanie na żywo** otwiera [ekran rozpoznawania](#descriptions-live-recognition). Opcja jest dostępna na urządzeniach z aparatem.
 
-### Rozpoznawanie tekstu cyrylicą {#descriptions-cyrillic-text}
+### Rozpoznawanie tekstu cyrylicą {#descriptions-text-models}
 
 Rozpoznawanie tekstu odczytuje tekst zapisany cyrylicą za pomocą modelu dla danego języka, który najpierw trzeba pobrać. SandFly używa modelu języka mowy lub pierwszego języka telefonu zapisywanego cyrylicą. Bez modelu odczytywane są tylko litery łacińskie, a SandFly jednorazowo informuje, że model nie jest pobrany.
 

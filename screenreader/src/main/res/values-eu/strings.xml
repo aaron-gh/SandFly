@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, zuzenduta</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, zuzenketa desegin da</string>
     <string name="word_suggestions_hint">Pasatu hatza gora edo behera aukeratzeko, eta sakatu birritan idazteko</string>
-    <string name="title_pref_cyrillic_text_recognition">Testu zirilikoaren ezagutza</string>
-    <string name="cyrillic_text_model_missing">Ez dago <xliff:g id="language" example="Russian">%1$s</xliff:g> hizkuntzarako testua ezagutzeko modelorik. Deskargatu Irudien eta pantailaren azalpenak, Testu zirilikoaren ezagutza atalean.</string>
     <string name="cyrillic_text_model_error_http">Deskargen zerbitzariak ez du eskaera onartu. Saiatu berriro geroago.</string>
     <string name="title_pref_announce_caller">Iragarri deitzailea</string>
     <string name="announce_caller_once">Behin</string>

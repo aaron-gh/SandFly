@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, parandatud</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, parandus võetud tagasi</string>
     <string name="word_suggestions_hint">Valimiseks pühkige üles või alla, sisestamiseks topeltpuudutage</string>
-    <string name="title_pref_cyrillic_text_recognition">Kirillitsa tekstituvastus</string>
-    <string name="cyrillic_text_model_missing">Keele <xliff:g id="language" example="Russian">%1$s</xliff:g> tekstituvastusmudelit pole. Laadige see alla jaotises Pildi- ja ekraanikirjeldused, Kirillitsa tekstituvastus.</string>
     <string name="cyrillic_text_model_error_http">Allalaadimisserver ei aktsepteerinud taotlust. Proovige hiljem uuesti.</string>
     <string name="title_pref_announce_caller">Helistaja teatamine</string>
     <string name="announce_caller_once">Üks kord</string>

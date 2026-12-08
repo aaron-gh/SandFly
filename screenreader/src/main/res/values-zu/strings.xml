@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, kulungisiwe</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ukulungisa kuhlehlisiwe</string>
     <string name="word_suggestions_hint">Swayiphela phezulu noma phansi ukuze ukhethe, bese uthepha kabili ukuze uthayiphe</string>
-    <string name="title_pref_cyrillic_text_recognition">Ukubona umbhalo weCyrillic</string>
-    <string name="cyrillic_text_model_missing">Alukho imodeli yokubona umbhalo ye-<xliff:g id="language" example="Russian">%1$s</xliff:g>. Ilande ku-Izincazelo zezithombe nezesikrini, Ukubona umbhalo weCyrillic.</string>
     <string name="cyrillic_text_model_error_http">Iseva yokulanda ayamukelanga isicelo. Zama futhi ngemva kwesikhathi.</string>
     <string name="title_pref_announce_caller">Memezela ofonayo</string>
     <string name="announce_caller_once">Kanye</string>

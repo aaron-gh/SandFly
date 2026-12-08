@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, i korrigjuar</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, korrigjimi u zhbë</string>
     <string name="word_suggestions_hint">Rrëshqit lart ose poshtë për të zgjedhur, pastaj trokit dy herë për të shtypur</string>
-    <string name="title_pref_cyrillic_text_recognition">Njohja e tekstit cirilik</string>
-    <string name="cyrillic_text_model_missing">Nuk ka model njohjeje teksti për <xliff:g id="language" example="Russian">%1$s</xliff:g>. Shkarkoje te Përshkrimet e imazheve dhe ekranit, Njohja e tekstit cirilik.</string>
     <string name="cyrillic_text_model_error_http">Serveri i shkarkimit nuk e pranoi kërkesën. Provo përsëri më vonë.</string>
     <string name="title_pref_announce_caller">Njoftimi i telefonuesit</string>
     <string name="announce_caller_once">Një herë</string>

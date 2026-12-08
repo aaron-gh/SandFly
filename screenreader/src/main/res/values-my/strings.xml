@@ -2862,8 +2862,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, ပြင်ပြီး</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, ပြင်ဆင်ချက် ပြန်ဖျက်ပြီး</string>
     <string name="word_suggestions_hint">ရွေးရန် အပေါ် သို့မဟုတ် အောက်သို့ ပွတ်ဆွဲပြီး ရိုက်ထည့်ရန် နှစ်ကြိမ်ပုတ်ပါ</string>
-    <string name="title_pref_cyrillic_text_recognition">စီရီလစ်စာ ဖော်ထုတ်ခြင်း</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> အတွက် စာသားဖော်ထုတ်မော်ဒယ် မရှိပါ။ ပုံနှင့် စခရင် ရှင်းလင်းချက်များ၊ စီရီလစ်စာ ဖော်ထုတ်ခြင်း တွင် ဒေါင်းလုဒ်လုပ်ပါ။</string>
     <string name="cyrillic_text_model_error_http">ဒေါင်းလုဒ်ဆာဗာက တောင်းဆိုချက်ကို လက်မခံပါ။ နောက်မှ ထပ်စမ်းပါ။</string>
     <string name="title_pref_announce_caller">ခေါ်ဆိုသူကို ကြေညာရန်</string>
     <string name="announce_caller_once">တစ်ကြိမ်</string>

@@ -2860,8 +2860,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, సరిచేయబడింది</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, కరెక్షన్ రద్దు చేయబడింది</string>
     <string name="word_suggestions_hint">ఎంచుకోవడానికి పైకి లేదా కిందికి స్వైప్ చేసి, టైప్ చేయడానికి రెండుసార్లు నొక్కండి</string>
-    <string name="title_pref_cyrillic_text_recognition">సిరిలిక్ టెక్స్ట్ గుర్తింపు</string>
-    <string name="cyrillic_text_model_missing"><xliff:g id="language" example="Russian">%1$s</xliff:g> కోసం టెక్స్ట్ గుర్తింపు మోడల్ లేదు. ఇమేజ్, స్క్రీన్ వివరణలు, సిరిలిక్ టెక్స్ట్ గుర్తింపులో డౌన్‌లోడ్ చేయండి.</string>
     <string name="cyrillic_text_model_error_http">డౌన్‌లోడ్ సర్వర్ అభ్యర్థనను అంగీకరించలేదు. తర్వాత మళ్లీ ప్రయత్నించండి.</string>
     <string name="title_pref_announce_caller">కాలర్‌ను ప్రకటించు</string>
     <string name="announce_caller_once">ఒకసారి</string>

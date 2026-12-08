@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, reggemaak</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, korreksie ongedaan gemaak</string>
     <string name="word_suggestions_hint">Swiep op of af om te kies, tik dan twee keer om te tik</string>
-    <string name="title_pref_cyrillic_text_recognition">Kirilliese teksherkenning</string>
-    <string name="cyrillic_text_model_missing">Geen teksherkenningsmodel vir <xliff:g id="language" example="Russian">%1$s</xliff:g> nie. Laai dit af by Prent- en skermbeskrywings, Kirilliese teksherkenning.</string>
     <string name="cyrillic_text_model_error_http">Die aflaaibediener het nie die versoek aanvaar nie. Probeer later weer.</string>
     <string name="title_pref_announce_caller">Kondig beller aan</string>
     <string name="announce_caller_once">Een keer</string>

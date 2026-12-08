@@ -23,7 +23,7 @@ import com.google.android.gms.tasks.Tasks
 import com.google.mlkit.common.MlKitException
 import com.google.mlkit.vision.text.Text
 
-/** Watch builds have no Tesseract, so Cyrillic text is read with the Latin recognizer. */
+/** Watch builds have no Tesseract, so the Latin recognizer reads the scripts it would read. */
 class TesseractRecognizer(@Suppress("UNUSED_PARAMETER") context: Context) {
   fun recognize(bitmap: Bitmap, rotation: Int, languages: String, language: String): Task<Text> {
     bitmap.recycle()

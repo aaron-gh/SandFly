@@ -21,9 +21,10 @@ import java.util.concurrent.atomic.AtomicBoolean
  * letters. The ML Kit recognizers and their models are in the app, not loaded from Google Play
  * services, so they work without it.
  *
- * ML Kit has no Cyrillic recognizer: Cyrillic text is read with Tesseract, with the model of the
- * language that the user downloads ([CyrillicOcr]). Until it is downloaded, the Latin recognizer
- * reads the image, and [MissingModelListener] is told once. When Tesseract can't be loaded, the
+ * ML Kit has no recognizer for other scripts, such as Cyrillic, Arabic, Hebrew, Greek and Thai:
+ * their text is read with Tesseract, with the model of the language that the user downloads
+ * ([TesseractOcr]). Until it is downloaded, the Latin recognizer reads the image, and
+ * [MissingModelListener] is told once. When Tesseract can't be loaded, the
  * Latin recognizer reads the image for a minute before Tesseract is tried again.
  *
  * The recognizers run in the `:mlkit` process, through [MlKitHelper], so that a crash in their
@@ -39,48 +40,51 @@ constructor(
   private val clock: () -> Long = SystemClock::elapsedRealtime,
   private val helper: MlKitHelper = MlKitHelper.get(context),
   /** Whether a Tesseract model, such as "rus", is downloaded. */
-  private val modelInstalled: (String) -> Boolean = { CyrillicOcr.isInstalled(context, it) },
+  private val modelInstalled: (String) -> Boolean = { TesseractOcr.isInstalled(context, it) },
 ) : Closeable {
 
-  /** The scripts there is a text recognizer for: ML Kit's, and Tesseract's for Cyrillic. */
+  /**
+   * The text recognizers: ML Kit's for its scripts, and Tesseract, with the model of the language,
+   * for the scripts [TesseractOcr] has models for.
+   */
   enum class Script {
     LATIN,
     CHINESE,
     DEVANAGARI,
     JAPANESE,
     KOREAN,
-    CYRILLIC,
+    TESSERACT,
   }
 
-  /** Told when Cyrillic text is read with the Latin recognizer, since no model is downloaded. */
+  /** Told when text is read with the Latin recognizer, since its Tesseract model is missing. */
   fun interface MissingModelListener {
-    /** [language] is the language written in Cyrillic whose model is missing. */
+    /** [language] is the language whose model is missing. */
     fun onMissingModel(language: Locale)
   }
 
-  /** The recognizer chosen, the Tesseract models for Cyrillic, and the language without a model. */
+  /** The recognizer chosen, the Tesseract models, and the language without a model. */
   private class Choice(val script: Script, val models: String? = null, val missing: Locale? = null)
 
   private var latinUntil = 0L
   private var closed = false
 
-  /** The script recognized next, which is Latin while Cyrillic text can't be read. */
+  /** The script recognized next, which is Latin while Tesseract can't read the text. */
   @Synchronized fun script(): Script = choose().script
 
   @Synchronized
   private fun choose(): Choice {
     val languages = languages()
     val wanted = scriptFor(languages)
-    if (wanted != Script.CYRILLIC) return Choice(wanted)
+    if (wanted != Script.TESSERACT) return Choice(wanted)
     if (clock() < latinUntil) return Choice(Script.LATIN)
-    val language = languages.first { scriptOf(it) == Script.CYRILLIC }
-    val model = CyrillicOcr.modelFor(language)
+    val language = languages.first { scriptOf(it) == Script.TESSERACT }
+    val model = TesseractOcr.modelFor(language)
     if (!TesseractRecognizer.IS_AVAILABLE || model == null || !modelInstalled(model)) {
       return Choice(Script.LATIN, missing = language.takeIf { TesseractRecognizer.IS_AVAILABLE })
     }
     return Choice(
-      Script.CYRILLIC,
-      CyrillicOcr.languages(model, modelInstalled(CyrillicOcr.LATIN_MODEL)),
+      Script.TESSERACT,
+      TesseractOcr.languages(model, modelInstalled(TesseractOcr.LATIN_MODEL)),
     )
   }
 
@@ -96,7 +100,7 @@ constructor(
     }
     choice.missing?.let { reportMissingModel(it) }
     val task = helper.recognizeText(bitmap, rotation, choice.script, choice.models)
-    if (choice.script != Script.CYRILLIC) return task
+    if (choice.script != Script.TESSERACT) return task
     return task.continueWithTask { result ->
       if (result.isSuccessful || !isUnavailable(result.exception)) return@continueWithTask result
       synchronized(this) {
@@ -124,8 +128,8 @@ constructor(
     private val missingModelReported = AtomicBoolean(false)
 
     /**
-     * Sets what is told, once, the first time Cyrillic text is read without its model, such as
-     * the screen reader, which says so. Each call allows one report again; null stops them.
+     * Sets what is told, once, the first time text is read without the model of its language, such
+     * as the screen reader, which says so. Each call allows one report again; null stops them.
      */
     @JvmStatic
     fun setMissingModelListener(listener: MissingModelListener?) {
@@ -164,26 +168,33 @@ constructor(
       languages.firstNotNullOfOrNull { scriptOf(it).takeIf { script -> script != Script.LATIN } }
         ?: Script.LATIN
 
-    /** The script [language] is written in, or Latin when there is no recognizer for it. */
+    /**
+     * The recognizer for the script [language] is written in: ML Kit's, Tesseract when
+     * [TesseractOcr] has a model for the language, or Latin when there is none.
+     */
     @JvmStatic
-    fun scriptOf(language: Locale): Script =
-      when (language.script) {
-        "Hans",
-        "Hant",
-        "Hani" -> Script.CHINESE
-        "Jpan",
-        "Hira",
-        "Kana",
-        "Hrkt" -> Script.JAPANESE
-        "Kore",
-        "Hang" -> Script.KOREAN
-        "Deva" -> Script.DEVANAGARI
-        "Cyrl" -> Script.CYRILLIC
-        "" -> scriptOfLanguage(language.language)
-        else -> Script.LATIN
-      }
+    fun scriptOf(language: Locale): Script {
+      val mlKit =
+        when (language.script) {
+          "Hans",
+          "Hant",
+          "Hani" -> Script.CHINESE
+          "Jpan",
+          "Hira",
+          "Kana",
+          "Hrkt" -> Script.JAPANESE
+          "Kore",
+          "Hang" -> Script.KOREAN
+          "Deva" -> Script.DEVANAGARI
+          "" -> scriptOfLanguage(language.language)
+          else -> null
+        }
+      return mlKit
+        ?: if (TesseractOcr.modelFor(language) != null) Script.TESSERACT else Script.LATIN
+    }
 
-    private fun scriptOfLanguage(language: String): Script =
+    /** The ML Kit recognizer of a language written in Chinese, Japanese, Korean or Devanagari. */
+    private fun scriptOfLanguage(language: String): Script? =
       when (language) {
         "zh",
         "yue",
@@ -208,25 +219,7 @@ constructor(
         "mag",
         "awa",
         "new" -> Script.DEVANAGARI
-        // Languages written in Cyrillic, unless their locale names another script. Uzbek and
-        // Azerbaijani are written in Latin letters unless the locale says Cyrl.
-        "ru",
-        "uk",
-        "be",
-        "bg",
-        "sr",
-        "mk",
-        "kk",
-        "ky",
-        "tg",
-        "mn",
-        "tt",
-        "ba",
-        "cv",
-        "ce",
-        "os",
-        "sah" -> Script.CYRILLIC
-        else -> Script.LATIN
+        else -> null
       }
 
     /** Whether [e] says the recognizer can't be used, as when Tesseract's library isn't loaded. */

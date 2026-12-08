@@ -2891,8 +2891,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, pataisyta</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, taisymas atšauktas</string>
     <string name="word_suggestions_hint">Braukite aukštyn arba žemyn, kad pasirinktumėte, tada dukart palieskite, kad įvestumėte</string>
-    <string name="title_pref_cyrillic_text_recognition">Kirilicos teksto atpažinimas</string>
-    <string name="cyrillic_text_model_missing">Nėra teksto atpažinimo modelio kalbai <xliff:g id="language" example="Russian">%1$s</xliff:g>. Atsisiųskite jį skiltyje Vaizdų ir ekrano aprašai, Kirilicos teksto atpažinimas.</string>
     <string name="cyrillic_text_model_error_http">Atsisiuntimo serveris nepriėmė užklausos. Bandykite vėliau.</string>
     <string name="title_pref_announce_caller">Skelbti skambintoją</string>
     <string name="announce_caller_once">Vieną kartą</string>

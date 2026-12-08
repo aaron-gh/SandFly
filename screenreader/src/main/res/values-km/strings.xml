@@ -2862,8 +2862,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, បានកែ</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, បានលុបចោលការកែ</string>
     <string name="word_suggestions_hint">អូសឡើងលើ ឬចុះក្រោម ដើម្បីជ្រើសរើស បន្ទាប់មកចុចពីរដង ដើម្បីវាយ</string>
-    <string name="title_pref_cyrillic_text_recognition">ការស្គាល់អត្ថបទស៊ីរីលីក</string>
-    <string name="cyrillic_text_model_missing">គ្មានម៉ូដែលស្គាល់អត្ថបទសម្រាប់ <xliff:g id="language" example="Russian">%1$s</xliff:g>។ ទាញយកវានៅក្នុង ការពណ៌នារូបភាព និងអេក្រង់ ការស្គាល់អត្ថបទស៊ីរីលីក។</string>
     <string name="cyrillic_text_model_error_http">ម៉ាស៊ីនមេទាញយកមិនទទួលយកសំណើទេ។ សូមព្យាយាមម្ដងទៀតនៅពេលក្រោយ។</string>
     <string name="title_pref_announce_caller">ប្រកាសអ្នកហៅ</string>
     <string name="announce_caller_once">ម្ដង</string>

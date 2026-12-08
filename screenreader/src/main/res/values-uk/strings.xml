@@ -2881,8 +2881,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, виправлено</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, виправлення скасовано</string>
     <string name="word_suggestions_hint">Проведіть угору або вниз, щоб вибрати, потім двічі торкніться, щоб ввести</string>
-    <string name="title_pref_cyrillic_text_recognition">Розпізнавання тексту кирилицею</string>
-    <string name="cyrillic_text_model_missing">Немає моделі розпізнавання тексту для мови: <xliff:g id="language" example="Russian">%1$s</xliff:g>. Завантажте її в розділі «Описи зображень і екрана», «Розпізнавання тексту кирилицею».</string>
     <string name="cyrillic_text_model_error_http">Сервер завантаження не прийняв запит. Повторіть спробу пізніше.</string>
     <string name="title_pref_announce_caller">Оголошення абонента</string>
     <string name="announce_caller_once">Один раз</string>

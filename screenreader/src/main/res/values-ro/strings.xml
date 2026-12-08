@@ -2880,8 +2880,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corectat</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, corecție anulată</string>
     <string name="word_suggestions_hint">Glisează în sus sau în jos pentru a alege, apoi atinge de două ori pentru a tasta</string>
-    <string name="title_pref_cyrillic_text_recognition">Recunoașterea textului chirilic</string>
-    <string name="cyrillic_text_model_missing">Niciun model de recunoaștere a textului pentru <xliff:g id="language" example="Russian">%1$s</xliff:g>. Descarcă-l în Descrieri de imagini și ecran, Recunoașterea textului chirilic.</string>
     <string name="cyrillic_text_model_error_http">Serverul de descărcare nu a acceptat solicitarea. Încearcă din nou mai târziu.</string>
     <string name="title_pref_announce_caller">Anunță apelantul</string>
     <string name="announce_caller_once">O dată</string>

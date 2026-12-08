@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, коригирано</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, корекцијата е отповикана</string>
     <string name="word_suggestions_hint">Повлечете нагоре или надолу за избор, потоа допрете двапати за внесување</string>
-    <string name="title_pref_cyrillic_text_recognition">Препознавање текст на кирилица</string>
-    <string name="cyrillic_text_model_missing">Нема модел за препознавање текст за <xliff:g id="language" example="Russian">%1$s</xliff:g>. Преземете го во Описи на слики и екран, Препознавање текст на кирилица.</string>
     <string name="cyrillic_text_model_error_http">Серверот за преземање не го прифати барањето. Обидете се повторно подоцна.</string>
     <string name="title_pref_announce_caller">Најави повикувач</string>
     <string name="announce_caller_once">Еднаш</string>

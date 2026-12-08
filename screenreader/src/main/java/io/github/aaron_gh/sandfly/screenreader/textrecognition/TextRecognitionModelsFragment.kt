@@ -26,35 +26,35 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferen
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelFiles
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
-import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.Model
-import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.State
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.TextRecognitionModels.Model
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.TextRecognitionModels.State
 import java.text.Collator
 import java.util.Locale
 
 /**
- * Cyrillic text recognition: a row for each language's Tesseract model, which downloads it, stops
+ * Text recognition models: a row for each language's Tesseract model, which downloads it, stops
  * its download, or deletes it.
  */
-class CyrillicTextRecognitionFragment :
-  SandFlyBaseFragment(R.xml.cyrillic_text_recognition_preferences) {
-  private lateinit var models: CyrillicTextModels
+class TextRecognitionModelsFragment :
+  SandFlyBaseFragment(R.xml.text_recognition_models_preferences) {
+  private lateinit var models: TextRecognitionModels
   private val modelPrefs = LinkedHashMap<Model, Preference>()
   private var announcedMilestone = -1
   private var downloading: Model? = null
   private val listener: () -> Unit = { if (isAdded) refresh() }
 
-  public override fun getTitle(): CharSequence = getText(R.string.title_pref_cyrillic_text_recognition)
+  public override fun getTitle(): CharSequence = getText(R.string.title_pref_text_recognition_models)
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
     val context = requireContext()
-    models = CyrillicTextModels.get(context)
+    models = TextRecognitionModels.get(context)
     val collator = Collator.getInstance(Locale.getDefault())
     val sorted = Model.entries.sortedWith(compareBy(collator) { name(it) })
     for ((index, model) in sorted.withIndex()) {
       val row =
         AccessibilitySuitePreference(context).apply {
-          key = "pref_cyrillic_text_model_${model.file.code}"
+          key = "pref_text_recognition_model_${model.file.code}"
           isPersistent = false
           order = index
           title = name(model)

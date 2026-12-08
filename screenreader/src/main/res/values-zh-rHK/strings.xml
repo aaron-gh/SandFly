@@ -2861,8 +2861,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>，已修正</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>，已復原修正</string>
     <string name="word_suggestions_hint">向上或向下滑動以選擇，輕按兩下以輸入</string>
-    <string name="title_pref_cyrillic_text_recognition">西里爾文字辨識</string>
-    <string name="cyrillic_text_model_missing">沒有<xliff:g id="language" example="Russian">%1$s</xliff:g>的文字辨識模型。請在「圖片和畫面描述」的「西里爾文字辨識」中下載。</string>
     <string name="cyrillic_text_model_error_http">下載伺服器未接受該要求。請稍後再試。</string>
     <string name="title_pref_announce_caller">宣佈來電者</string>
     <string name="announce_caller_once">一次</string>

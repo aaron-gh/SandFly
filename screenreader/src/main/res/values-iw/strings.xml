@@ -2880,8 +2880,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, תוקן</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, התיקון בוטל</string>
     <string name="word_suggestions_hint">מחליקים למעלה או למטה כדי לבחור, ואז מקישים פעמיים כדי להקליד</string>
-    <string name="title_pref_cyrillic_text_recognition">זיהוי טקסט קירילי</string>
-    <string name="cyrillic_text_model_missing">אין מודל לזיהוי טקסט עבור <xliff:g id="language" example="Russian">%1$s</xliff:g>. יש להוריד אותו ב: תיאורי תמונות ומסך, זיהוי טקסט קירילי.</string>
     <string name="cyrillic_text_model_error_http">שרת ההורדה לא קיבל את הבקשה. יש לנסות שוב מאוחר יותר.</string>
     <string name="title_pref_announce_caller">הכרזה על המתקשר</string>
     <string name="announce_caller_once">פעם אחת</string>

@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>፣ ተስተካክሏል</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>፣ ማስተካከያው ተሰርዟል</string>
     <string name="word_suggestions_hint">ለመምረጥ ወደ ላይ ወይም ወደ ታች ያንሸራትቱ፣ ከዚያ ለመተየብ ሁለቴ መታ ያድርጉ</string>
-    <string name="title_pref_cyrillic_text_recognition">የሲሪሊክ ጽሑፍ ማወቅ</string>
-    <string name="cyrillic_text_model_missing">ለ<xliff:g id="language" example="Russian">%1$s</xliff:g> የጽሑፍ ማወቂያ ሞዴል የለም። በ“የምስል እና የማያ ገጽ መግለጫዎች”፣ “የሲሪሊክ ጽሑፍ ማወቅ” ውስጥ ያውርዱት።</string>
     <string name="cyrillic_text_model_error_http">የማውረጃ አገልጋዩ ጥያቄውን አልተቀበለም። በኋላ እንደገና ይሞክሩ።</string>
     <string name="title_pref_announce_caller">ደዋዩን አሳውቅ</string>
     <string name="announce_caller_once">አንድ ጊዜ</string>

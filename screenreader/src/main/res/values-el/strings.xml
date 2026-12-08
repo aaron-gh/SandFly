@@ -2869,8 +2869,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, διορθώθηκε</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, η διόρθωση αναιρέθηκε</string>
     <string name="word_suggestions_hint">Σύρετε προς τα επάνω ή προς τα κάτω για επιλογή και πατήστε δύο φορές για πληκτρολόγηση</string>
-    <string name="title_pref_cyrillic_text_recognition">Αναγνώριση κυριλλικού κειμένου</string>
-    <string name="cyrillic_text_model_missing">Δεν υπάρχει μοντέλο αναγνώρισης κειμένου για <xliff:g id="language" example="Russian">%1$s</xliff:g>. Κάντε λήψη του στις Περιγραφές εικόνας και οθόνης, Αναγνώριση κυριλλικού κειμένου.</string>
     <string name="cyrillic_text_model_error_http">Ο διακομιστής λήψης δεν αποδέχτηκε το αίτημα. Δοκιμάστε ξανά αργότερα.</string>
     <string name="title_pref_announce_caller">Ανακοίνωση καλούντος</string>
     <string name="announce_caller_once">Μία φορά</string>

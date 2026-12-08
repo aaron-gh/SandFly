@@ -2879,8 +2879,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, corretto</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, correzione annullata</string>
     <string name="word_suggestions_hint">Scorri verso l\'alto o verso il basso per scegliere, poi tocca due volte per digitare</string>
-    <string name="title_pref_cyrillic_text_recognition">Riconoscimento del testo cirillico</string>
-    <string name="cyrillic_text_model_missing">Nessun modello di riconoscimento del testo per <xliff:g id="language" example="Russian">%1$s</xliff:g>. Scaricalo in Descrizioni di immagini e schermo, Riconoscimento del testo cirillico.</string>
     <string name="cyrillic_text_model_error_http">Il server di download non ha accettato la richiesta. Riprova più tardi.</string>
     <string name="title_pref_announce_caller">Annuncia chi chiama</string>
     <string name="announce_caller_once">Una volta</string>

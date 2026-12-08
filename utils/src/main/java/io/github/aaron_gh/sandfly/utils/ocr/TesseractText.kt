@@ -52,10 +52,14 @@ class TesseractText(
   /**
    * Adds [word]. Words with no letters or digits, and words Tesseract is less sure of than
    * [MIN_CONFIDENCE], such as those it finds in icons and lines, are left out.
+   *
+   * Tesseract gives the words of a right-to-left line, such as Arabic or Hebrew, in reading order,
+   * each in logical order, with a direction mark before a run in the other direction. The marks are
+   * left out, as the text is spoken, not shown.
    */
   fun add(word: Word) {
     if (words >= MAX_WORDS) return
-    val text = word.text.trim()
+    val text = word.text.filterNot { it in DIRECTION_MARKS }.trim()
     if (text.isEmpty() || text.none(Char::isLetterOrDigit) || word.confidence < MIN_CONFIDENCE) {
       // A left-out word that starts a block or line still starts one for the words after it.
       if (word.startsBlock) blocks.add(ArrayList())
@@ -142,5 +146,8 @@ class TesseractText(
 
     /** The most words kept, against an image of noise. */
     const val MAX_WORDS = 20_000
+
+    /** Left-to-right, right-to-left and Arabic letter marks. */
+    private const val DIRECTION_MARKS = "\u200E\u200F\u061C"
   }
 }

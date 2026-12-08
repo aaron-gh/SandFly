@@ -39,9 +39,9 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTon
 import io.github.aaron_gh.sandfly.utils.NetworkUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
-import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
 import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
 import io.github.aaron_gh.sandfly.utils.ocr.OcrController
+import io.github.aaron_gh.sandfly.utils.ocr.TesseractOcr
 import io.github.aaron_gh.sandfly.utils.ocr.TesseractRecognizer
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
@@ -51,9 +51,10 @@ import java.util.Locale
 /**
  * Read text in image and Read text on screen: take a screenshot of the focused item or of the
  * screen and speak the text in it, in reading order. The text is recognized on the device, as for
- * automatic text recognition, with the Cyrillic models when they are downloaded. The AI service for
- * descriptions transcribes the image instead when nothing usable is recognized, or first when a
- * language in use is written in a script the device can't read, such as Arabic. It is asked only
+ * automatic text recognition, with the Tesseract models, such as Arabic or Cyrillic, that are
+ * downloaded. The AI service for descriptions transcribes the image instead when nothing usable is
+ * recognized, or first when a language in use is written in a script the device can't read, such
+ * as Arabic without its model. It is asked only
  * when on-device AI answers or the user has agreed to send images or screenshots to it, as Describe
  * image and Describe screen ask. Main thread only.
  */
@@ -146,7 +147,7 @@ class ScreenTextReader(
     }
 
   private fun recognize(id: Int, image: Bitmap, wholeScreen: Boolean) {
-    if (TextReading.asksAiFirst(languagesInUse(), ::cyrillicRead, aiAvailable(wholeScreen))) {
+    if (TextReading.asksAiFirst(languagesInUse(), ::tesseractRead, aiAvailable(wholeScreen))) {
       askAi(id, image)
       return
     }
@@ -248,9 +249,9 @@ class ScreenTextReader(
       )
       .distinct()
 
-  private fun cyrillicRead(language: Locale): Boolean =
+  private fun tesseractRead(language: Locale): Boolean =
     TesseractRecognizer.IS_AVAILABLE &&
-      CyrillicOcr.modelFor(language)?.let { CyrillicOcr.isInstalled(service, it) } == true
+      TesseractOcr.modelFor(language)?.let { TesseractOcr.isInstalled(service, it) } == true
 
   private fun speak(text: String) {
     pipeline.returnFeedback(

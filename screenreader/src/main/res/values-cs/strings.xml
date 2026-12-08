@@ -2705,8 +2705,6 @@
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, opraveno</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, oprava vrácena</string>
     <string name="word_suggestions_hint">Výběr provedete přejetím nahoru nebo dolů, napsání dvojitým klepnutím</string>
-    <string name="title_pref_cyrillic_text_recognition">Rozpoznávání textu v cyrilici</string>
-    <string name="cyrillic_text_model_missing">Chybí model pro rozpoznávání textu pro jazyk <xliff:g id="language" example="Russian">%1$s</xliff:g>. Stáhnete ho v části Popisy obrázků a obrazovky, Rozpoznávání textu v cyrilici.</string>
     <string name="cyrillic_text_model_error_http">Server pro stahování požadavek nepřijal. Zkuste to později.</string>
     <string name="title_pref_announce_caller">Oznamovat volajícího</string>
     <string name="announce_caller_once">Jednou</string>

@@ -17,8 +17,8 @@
 package io.github.aaron_gh.sandfly.screenreader.textrecognition
 
 import android.content.Context
-import io.github.aaron_gh.sandfly.screenreader.textrecognition.CyrillicTextModels.Model
-import io.github.aaron_gh.sandfly.utils.ocr.CyrillicOcr
+import io.github.aaron_gh.sandfly.screenreader.textrecognition.TextRecognitionModels.Model
+import io.github.aaron_gh.sandfly.utils.ocr.TesseractOcr
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -29,20 +29,28 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
-class CyrillicTextModelsTest {
+class TextRecognitionModelsTest {
   private val context: Context = RuntimeEnvironment.getApplication()
 
   @Test
   fun eachListedLanguageUsesItsOwnModel() {
     for (model in Model.entries) {
-      assertEquals(model.name, model.file.code, CyrillicOcr.modelFor(model.locale))
-      assertTrue(model.name, CyrillicOcr.isValidLanguages(model.file.code + "+" + CyrillicOcr.LATIN_MODEL))
+      assertEquals(model.name, model.file.code, TesseractOcr.modelFor(model.locale))
+      assertTrue(model.name, TesseractOcr.isValidLanguages(model.file.code + "+" + TesseractOcr.LATIN_MODEL))
     }
   }
 
   @Test
+  fun eachLanguageHasOneRow() {
+    assertEquals(Model.entries.size, Model.entries.map { it.file.code }.toSet().size)
+    assertEquals(Model.entries.size, Model.entries.map { it.languageTag }.toSet().size)
+    assertEquals("ara", Model.ARABIC.file.code)
+    assertEquals("heb", Model.HEBREW.file.code)
+  }
+
+  @Test
   fun everyModelHasASizeAndHash() {
-    for (file in Model.entries.map { it.file } + CyrillicTextModels.LATIN) {
+    for (file in Model.entries.map { it.file } + TextRecognitionModels.LATIN) {
       assertTrue(file.code, file.sizeBytes > 0)
       assertTrue(file.code, Regex("[0-9a-f]{64}").matches(file.sha256))
       assertTrue(file.url, file.url.startsWith("https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/"))
@@ -52,34 +60,34 @@ class CyrillicTextModelsTest {
 
   @Test
   fun firstDownloadAlsoFetchesLatinLetters() {
-    CyrillicOcr.tessdataDir(context).deleteRecursively()
-    val models = CyrillicTextModels(context)
+    TesseractOcr.tessdataDir(context).deleteRecursively()
+    val models = TextRecognitionModels(context)
 
     assertEquals(listOf("rus", "eng"), models.filesFor(Model.RUSSIAN).map { it.code })
     assertEquals(
-      Model.RUSSIAN.file.sizeBytes + CyrillicTextModels.LATIN.sizeBytes,
+      Model.RUSSIAN.file.sizeBytes + TextRecognitionModels.LATIN.sizeBytes,
       models.downloadBytes(Model.RUSSIAN),
     )
 
-    CyrillicOcr.tessdataDir(context).mkdirs()
-    CyrillicOcr.modelFile(context, "eng").writeText("x")
+    TesseractOcr.tessdataDir(context).mkdirs()
+    TesseractOcr.modelFile(context, "eng").writeText("x")
     assertEquals(listOf("ukr"), models.filesFor(Model.UKRAINIAN).map { it.code })
   }
 
   @Test
   fun lastModelIsDeletedWithLatinLetters() {
-    CyrillicOcr.tessdataDir(context).deleteRecursively()
-    CyrillicOcr.tessdataDir(context).mkdirs()
-    CyrillicOcr.modelFile(context, "eng").writeText("x")
-    CyrillicOcr.modelFile(context, "rus").writeText("x")
-    val models = CyrillicTextModels(context)
+    TesseractOcr.tessdataDir(context).deleteRecursively()
+    TesseractOcr.tessdataDir(context).mkdirs()
+    TesseractOcr.modelFile(context, "eng").writeText("x")
+    TesseractOcr.modelFile(context, "rus").writeText("x")
+    val models = TextRecognitionModels(context)
 
     assertEquals(
-      Model.RUSSIAN.file.sizeBytes + CyrillicTextModels.LATIN.sizeBytes,
+      Model.RUSSIAN.file.sizeBytes + TextRecognitionModels.LATIN.sizeBytes,
       models.deleteBytes(Model.RUSSIAN),
     )
 
-    CyrillicOcr.modelFile(context, "bul").writeText("x")
+    TesseractOcr.modelFile(context, "bul").writeText("x")
     assertEquals(Model.RUSSIAN.file.sizeBytes, models.deleteBytes(Model.RUSSIAN))
   }
 }
