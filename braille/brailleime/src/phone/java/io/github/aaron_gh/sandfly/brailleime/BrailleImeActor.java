@@ -40,6 +40,7 @@ import android.view.inputmethod.InputConnection;
 import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonSandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.common.BrailleImeAction;
+import io.github.aaron_gh.sandfly.braille.common.BrailleUserPreferences;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
@@ -57,6 +58,9 @@ import java.util.List;
  * SupportedCommand} to perform its functions.
  */
 public class BrailleImeActor {
+  /** The most text read before the cursor for the word that word suggestions are for. */
+  private static final int WORD_SUGGESTIONS_CONTEXT = 64;
+
   private final Context context;
   private final SandFlyForBrailleIme sandFlyForBrailleIme;
   private final TypoHandler typoHandler;
@@ -64,6 +68,14 @@ public class BrailleImeActor {
   private final Callback callback;
   private final Handler handler;
   private final FieldSuggestionCursor fieldSuggestionCursor = new FieldSuggestionCursor();
+
+  /** Which of {@link #wordSuggestions} the gestures are on. */
+  private final FieldSuggestionCursor wordSuggestionCursor = new FieldSuggestionCursor();
+
+  /** The word suggestions for the text before the cursor, {@link #wordSuggestionsKey}. */
+  private List<String> wordSuggestions = List.of();
+
+  @Nullable private String wordSuggestionsKey;
 
   /** Callback for actions which request InputMethodService. */
   public interface Callback {
@@ -325,44 +337,123 @@ public class BrailleImeActor {
   /** Forgets the autocomplete suggestion moved to, as when another field is edited. */
   public void resetFieldSuggestion() {
     fieldSuggestionCursor.reset();
+    forgetWordSuggestions();
   }
 
   /**
    * Moves to the next or previous autocomplete suggestion that the app shows for the field, and
-   * reads it. Returns false when there is none.
+   * reads it; where the app shows none, to the next or previous word suggestion. Returns false when
+   * there is none.
    */
   private boolean moveFieldSuggestion(boolean forward) {
     List<String> labels = sandFlyForBrailleIme.getFieldSuggestions();
-    int index = fieldSuggestionCursor.move(labels, forward);
+    if (labels.isEmpty() && BrailleUserPreferences.readWordSuggestions(context)) {
+      return moveSuggestion(wordSuggestionCursor, currentWordSuggestions(), forward);
+    }
+    return moveSuggestion(fieldSuggestionCursor, labels, forward);
+  }
+
+  /** Moves {@code cursor} to the next or previous of {@code labels}, and reads it. */
+  private boolean moveSuggestion(
+      FieldSuggestionCursor cursor, List<String> labels, boolean forward) {
+    int index = cursor.move(labels, forward);
     if (index == FieldSuggestionCursor.NONE) {
-      BrailleCommonSandFlySpeaker.getInstance()
-          .speak(
-              context.getString(R.string.no_field_suggestions_announcement),
-              AnnounceType.INTERRUPT);
+      speakNoSuggestions();
       return false;
     }
     if (index == FieldSuggestionCursor.END) {
       feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
-      BrailleCommonSandFlySpeaker.getInstance()
-          .speak(fieldSuggestionCursor.getCurrent(), AnnounceType.INTERRUPT);
+      BrailleCommonSandFlySpeaker.getInstance().speak(cursor.getCurrent(), AnnounceType.INTERRUPT);
       return false;
     }
     BrailleCommonSandFlySpeaker.getInstance().speak(labels.get(index), AnnounceType.INTERRUPT);
     return true;
   }
 
+  private void speakNoSuggestions() {
+    BrailleCommonSandFlySpeaker.getInstance()
+        .speak(
+            context.getString(R.string.no_field_suggestions_announcement), AnnounceType.INTERRUPT);
+  }
+
+  /**
+   * The word suggestions for the word before the cursor and the braille held for it, found again
+   * only when the text before the cursor changes. Empty where there are none.
+   */
+  private List<String> currentWordSuggestions() {
+    if (!callback.isConnectionValid()) {
+      return List.of();
+    }
+    ImeConnection imeConnection = callback.getImeConnection();
+    EditBuffer editBuffer = callback.getEditBuffer();
+    String pending = editBuffer == null ? "" : editBuffer.getPendingText(imeConnection);
+    if (pending == null) {
+      forgetWordSuggestions();
+      return List.of();
+    }
+    CharSequence before =
+        imeConnection.inputConnection.getTextBeforeCursor(WORD_SUGGESTIONS_CONTEXT, 0);
+    String key = before + "\u0000" + pending;
+    if (key.equals(wordSuggestionsKey)) {
+      return wordSuggestions;
+    }
+    wordSuggestionCursor.reset();
+    wordSuggestionsKey = key;
+    wordSuggestions =
+        sandFlyForBrailleIme.getWordSuggestions(
+            imeConnection.inputConnection,
+            pending,
+            imeConnection.editorInfo,
+            BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(context).getLocale());
+    return wordSuggestions;
+  }
+
+  private void forgetWordSuggestions() {
+    wordSuggestionCursor.reset();
+    wordSuggestions = List.of();
+    wordSuggestionsKey = null;
+  }
+
+  /**
+   * Types the word suggestion moved to, or the first one, in place of the word typed, after the
+   * braille being typed goes into the field. Returns false when there is none.
+   */
+  private boolean chooseWordSuggestion(ImeConnection imeConnection) {
+    List<String> words = currentWordSuggestions();
+    int index = wordSuggestionCursor.choice(words);
+    if (index == FieldSuggestionCursor.NONE) {
+      speakNoSuggestions();
+      return false;
+    }
+    String word = words.get(index);
+    forgetWordSuggestions();
+    performTextAction(
+        imeConnection,
+        () -> {
+          if (callback.isConnectionValid()
+              && sandFlyForBrailleIme.typeWordSuggestion(
+                  callback.getImeConnection().inputConnection, word)) {
+            BrailleCommonSandFlySpeaker.getInstance().speak(word, AnnounceType.INTERRUPT);
+          } else {
+            feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
+          }
+        });
+    return true;
+  }
+
   /**
    * Clicks the autocomplete suggestion moved to, or the first one, after the braille being typed
-   * goes into the field. Returns false when the app shows none.
+   * goes into the field; where the app shows none, types the word suggestion moved to. Returns
+   * false when there is none.
    */
   private boolean chooseFieldSuggestion(ImeConnection imeConnection) {
     List<String> labels = sandFlyForBrailleIme.getFieldSuggestions();
+    if (labels.isEmpty() && BrailleUserPreferences.readWordSuggestions(context)) {
+      return chooseWordSuggestion(imeConnection);
+    }
     int index = fieldSuggestionCursor.choice(labels);
     if (index == FieldSuggestionCursor.NONE) {
-      BrailleCommonSandFlySpeaker.getInstance()
-          .speak(
-              context.getString(R.string.no_field_suggestions_announcement),
-              AnnounceType.INTERRUPT);
+      speakNoSuggestions();
       return false;
     }
     String label = labels.get(index);

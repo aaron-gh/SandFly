@@ -587,6 +587,8 @@ Words you type and choose rank higher in suggestions. These learned words, and t
 
 Auto-correct and word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions.
 
+The braille keyboard has word suggestions from the same word lists, with a setting of its own; see [](#braille-keyboard-suggestions).
+
 Without arrow keys, use the commands **Next word suggestion**, **Previous word suggestion** and **Type word suggestion**, in the **Text editing** category. They have no default shortcuts: assign them in **Keyboard shortcuts**, where **Only while editing** keeps the keys for typing elsewhere, or assign them to gestures. **Type word suggestion** types the suggestion said last, or the first suggestion for the word typed. With touch, add the **Word suggestions** reading control, in the **Actions for current item** group of **Reading controls**: while a word is typed, swipe up or down to go through the suggestions, and double-tap to type the one SandFly said. It is off by default and needs Android 11 or later.
 
 #### Keyboard languages {#keyboards-languages}

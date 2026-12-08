@@ -18,6 +18,8 @@ import android.content.SharedPreferences;
 import android.graphics.Region;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleImeForSandFly;
@@ -32,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.BrailleWordSource;
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings;
 import io.github.aaron_gh.sandfly.screenreader.monitor.ProximitySensorMonitor;
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
@@ -48,6 +51,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -433,6 +437,32 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
             ? index
             : labels.indexOf(label);
     return at >= 0 && FieldSuggestionFinder.click(suggestions.getItems().get(at));
+  }
+
+  @Override
+  public void prepareWordSuggestions(EditorInfo editorInfo, @Nullable Locale locale) {
+    BrailleWordSource source = BrailleWordSource.getInstance();
+    if (source != null) {
+      source.prepare(service, editorInfo, locale);
+    }
+  }
+
+  @Override
+  public List<String> getWordSuggestions(
+      InputConnection connection,
+      String pendingText,
+      EditorInfo editorInfo,
+      @Nullable Locale locale) {
+    BrailleWordSource source = BrailleWordSource.getInstance();
+    return source == null
+        ? List.of()
+        : source.suggestions(service, connection, pendingText, editorInfo, locale);
+  }
+
+  @Override
+  public boolean typeWordSuggestion(InputConnection connection, String word) {
+    BrailleWordSource source = BrailleWordSource.getInstance();
+    return source != null && source.type(connection, word);
   }
 
   /**

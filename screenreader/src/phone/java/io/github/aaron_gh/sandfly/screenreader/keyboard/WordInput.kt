@@ -200,15 +200,12 @@ internal class WordInput(
     SpellingSettings.checker(context, prefs) == SpellingSettings.Checker.DICTIONARY
 
   /** The spell checker the settings choose. */
-  private fun spellChoice(): SpellChoice {
-    val checker = SpellingSettings.checker(context, prefs)
-    val language = SpellingSettings.language(context, prefs)
-    val downloaded =
-      checker == SpellingSettings.Checker.DICTIONARY &&
-        language != null &&
-        SpellDictionaries.isDownloaded(context, language)
-    return SpellChoice(checker, language, downloaded)
-  }
+  private fun spellChoice(): SpellChoice =
+    SpellChoice.of(
+      context,
+      SpellingSettings.checker(context, prefs),
+      SpellingSettings.language(context, prefs),
+    )
 
   /** The suggester, starting to read its list if needed, or null without one. */
   private fun suggester(): WordSuggester? {
@@ -758,38 +755,11 @@ internal class WordInput(
 
   /** The word just before the cursor, or null where none is or it is part of an address. */
   private fun currentWord(connection: InputConnection): Word? {
-    val after = connection.getTextAfterCursor(1, 0)
-    if (after != null && after.isNotEmpty() && WordList.isWordCharacter(normal(after[0]))) {
-      return null
-    }
+    val after = connection.getTextAfterCursor(1, 0)?.firstOrNull()
     val before = connection.getTextBeforeCursor(MAX_BEFORE, 0)?.toString() ?: return null
-    var start = before.length
-    while (start > 0 && WordList.isWordCharacter(normal(before[start - 1]))) start--
-    // A word starts with a letter; quotes before it aren't part of it.
-    while (start < before.length && !before[start].isLetter()) start++
-    if (start == before.length) return null
-    val text = before.substring(start)
-    if (start > 0 && before[start - 1] in ADDRESS_CHARACTERS) return null
-    if (start > 0 && before[start - 1].isDigit()) return null
+    val typed = wordBefore(before, after, fieldStart = before.length < MAX_BEFORE) ?: return null
     val cursor = cursorPosition(connection) ?: return null
-    val sentenceStart =
-      before.substring(0, start).trimEnd { it == ' ' || it == '\t' || it in OPENING }.let {
-        if (it.isEmpty()) before.length < MAX_BEFORE else it.last() in SENTENCE_ENDS
-      }
-    return Word(text, cursor - text.length, sentenceStart, previousWord(before.substring(0, start)))
-  }
-
-  /**
-   * The word that [before] ends with after spaces, or null where something else, such as
-   * punctuation, comes between.
-   */
-  private fun previousWord(before: String): String? {
-    val trimmed = before.trimEnd { it == ' ' }
-    if (trimmed.length == before.length || trimmed.isEmpty()) return null
-    var start = trimmed.length
-    while (start > 0 && WordList.isWordCharacter(normal(trimmed[start - 1]))) start--
-    while (start < trimmed.length && !trimmed[start].isLetter()) start++
-    return if (start < trimmed.length) trimmed.substring(start) else null
+    return Word(typed.text, cursor - typed.text.length, typed.sentenceStart, typed.previous)
   }
 
   private fun suggestionsFor(
@@ -871,6 +841,44 @@ internal class WordInput(
           KeyEvent.META_SYM_ON) == 0
 
     fun normal(c: Char): Char = if (c == '’') '\'' else c
+
+    /** A word typed: its text, whether it starts a sentence, and the word before it, if any. */
+    class TypedWord(val text: String, val sentenceStart: Boolean, val previous: String?)
+
+    /**
+     * The word that [before], the text before the cursor, ends with, where [after], the character
+     * after the cursor, doesn't go on with it; null where there is none or it is part of an address
+     * or a number. [fieldStart] is whether [before] starts at the start of the field.
+     */
+    fun wordBefore(before: String, after: Char?, fieldStart: Boolean): TypedWord? {
+      if (after != null && WordList.isWordCharacter(normal(after))) return null
+      var start = before.length
+      while (start > 0 && WordList.isWordCharacter(normal(before[start - 1]))) start--
+      // A word starts with a letter; quotes before it aren't part of it.
+      while (start < before.length && !before[start].isLetter()) start++
+      if (start == before.length) return null
+      val text = before.substring(start)
+      if (start > 0 && before[start - 1] in ADDRESS_CHARACTERS) return null
+      if (start > 0 && before[start - 1].isDigit()) return null
+      val sentenceStart =
+        before.substring(0, start).trimEnd { it == ' ' || it == '\t' || it in OPENING }.let {
+          if (it.isEmpty()) fieldStart else it.last() in SENTENCE_ENDS
+        }
+      return TypedWord(text, sentenceStart, previousWord(before.substring(0, start)))
+    }
+
+    /**
+     * The word that [before] ends with after spaces, or null where something else, such as
+     * punctuation, comes between.
+     */
+    private fun previousWord(before: String): String? {
+      val trimmed = before.trimEnd { it == ' ' }
+      if (trimmed.length == before.length || trimmed.isEmpty()) return null
+      var start = trimmed.length
+      while (start > 0 && WordList.isWordCharacter(normal(trimmed[start - 1]))) start--
+      while (start < trimmed.length && !trimmed[start].isLetter()) start++
+      return if (start < trimmed.length) trimmed.substring(start) else null
+    }
 
     /** Whether a field of [inputType] takes corrections and suggestions. */
     fun takesWords(inputType: Int): Boolean {
