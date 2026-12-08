@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.text.TextUtils;
 import android.view.KeyEvent;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.common.BrailleCommonUtils;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.common.R;
@@ -32,6 +33,7 @@ import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
+import com.google.common.base.Strings;
 import java.nio.ByteBuffer;
 import java.util.Optional;
 
@@ -199,6 +201,18 @@ public class EditBufferUeb2WithPartial implements EditBuffer {
       return true;
     }
     return false;
+  }
+
+  @Override
+  @Nullable
+  public String getPendingText(ImeConnection imeConnection) {
+    if (holdings.isEmpty()) {
+      return "";
+    }
+    if (holdingPosition != NO_CURSOR && holdingPosition != holdings.size()) {
+      return null;
+    }
+    return Strings.nullToEmpty(translator.translateToPrintPartial(holdings));
   }
 
   @Override

@@ -25,6 +25,7 @@ import android.content.Context;
 import android.content.res.Resources;
 import android.text.TextUtils;
 import android.view.KeyEvent;
+import androidx.annotation.Nullable;
 import android.view.inputmethod.ExtractedText;
 import android.view.inputmethod.ExtractedTextRequest;
 import android.view.inputmethod.InputConnection;
@@ -222,6 +223,18 @@ public abstract class EditBufferContracted implements EditBuffer {
       return imeConnection.inputConnection.setSelection(index, index);
     }
     return false;
+  }
+
+  @Override
+  @Nullable
+  public String getPendingText(ImeConnection imeConnection) {
+    if (holdings.isEmpty()) {
+      return "";
+    }
+    if (holdingPosition != NO_CURSOR && holdingPosition != holdings.size()) {
+      return null;
+    }
+    return Strings.nullToEmpty(translator.translateToPrintPartial(holdings));
   }
 
   @Override

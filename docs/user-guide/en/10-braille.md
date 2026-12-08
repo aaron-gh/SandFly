@@ -76,7 +76,7 @@ Gestures that start with held dots, such as holding dot 4, 5 or 6 and swiping up
 | Hold dots 4, 5 and 6, swipe right | Search emoji |
 | Hold dots 4, 5 and 6, swipe left | Next braille mode |
 
-Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app; see [](#braille-keyboard-suggestions).
+Holding dots 5 and 6 and swiping moves through the autocomplete suggestions of the app, or word suggestions; see [](#braille-keyboard-suggestions).
 
 Each gesture with held dots also works with the matching dots of the other hand, such as dots 1, 2 and 3 for dots 4, 5 and 6. A swipe counts when it goes up to about 35 degrees off the horizontal or vertical.
 
@@ -182,6 +182,10 @@ Some apps show suggestions for the text that you type, such as contacts filtered
 
 The next and previous gestures read the suggestion. At the first or last suggestion, SandFly reads it again. **Choose autocomplete suggestion** types the braille typed so far into the field, clicks the suggestion that you moved to, or the first one, and reads it. With no suggestions, SandFly announces "No autocomplete suggestions". Holding dots 2 and 3 works the same.
 
+With **Braille** > **Braille keyboard** > **Word suggestions** on, the same gestures go through word suggestions where the app shows no autocomplete suggestions: corrections and longer words for the word you type, such as "keyboard" for "keyb", from the word lists of the SandFly keyboard. **Choose autocomplete suggestion** types the braille typed so far into the field, puts the word suggestion that you moved to, or the first one, in place of the word, followed by a space, and reads it. Where the app shows autocomplete suggestions, the gestures go through those. **Word suggestions** is off by default.
+
+Word suggestions use the word list of the braille typing language, or the **Word list language** where it is the same language, such as English (UK) with Unified English Braille. Braille typing languages without a word list have no word suggestions. The spell checker settings in **Typing** > **Spelling** apply. Word suggestions aren't used in password, email address, web address and number fields, nor in fields marked for no suggestions. See [](#keyboards-word-suggestions).
+
 When the number of suggestions changes while you type, SandFly announces it, such as "3 autocomplete suggestions". To turn this off, turn off **Braille** > **Braille keyboard** > **Announce autocomplete suggestions**. It's on by default.
 
 SandFly takes as suggestions a popup window over the app, such as a dropdown list, or else the first list after the text field in its window. Only the suggestions on the screen can be reached; the number announced can include ones further down the list. To change the gestures, go to **Braille** > **Braille keyboard** > **Gestures** > **Basic controls**.
@@ -196,6 +200,7 @@ In **Braille** > **Braille keyboard**:
 - **Say "Submitting text"**: announces "Submitting text" when you submit text with a two-finger swipe up. On by default.
 - **Keep the keyboard open after sending**: the braille keyboard stays open after Submit text presses the send button next to the field. Off, it hides after every Submit text. Off by default.
 - **Announce autocomplete suggestions**: announces the number of autocomplete suggestions of the app when it changes. On by default. See [](#braille-keyboard-suggestions).
+- **Word suggestions**: the autocomplete suggestion gestures go through corrections and longer words for the word typed where the app shows no suggestions. Off by default. See [](#braille-keyboard-suggestions).
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. **Switch to next keyboard** changes back to it too. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 

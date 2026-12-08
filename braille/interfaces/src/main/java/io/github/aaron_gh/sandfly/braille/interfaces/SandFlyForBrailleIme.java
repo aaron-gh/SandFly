@@ -18,10 +18,14 @@ package io.github.aaron_gh.sandfly.braille.interfaces;
 
 import android.graphics.Region;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputConnection;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.List;
+import java.util.Locale;
 
 /** Exposes some TalkBack behavior to BrailleIme. */
 public interface SandFlyForBrailleIme {
@@ -148,4 +152,33 @@ public interface SandFlyForBrailleIme {
    * first one with {@code label} if the list changed. Returns whether a suggestion took the click.
    */
   boolean chooseFieldSuggestion(int index, String label);
+
+  /**
+   * Starts reading the word list of word suggestions for {@code locale}, the braille typing
+   * language, so that it is there for the first word typed in the field of {@code editorInfo}.
+   */
+  default void prepareWordSuggestions(EditorInfo editorInfo, @Nullable Locale locale) {}
+
+  /**
+   * Returns word suggestions for the word before the cursor of {@code connection} followed by
+   * {@code pendingText}, the print of the braille typed and not yet in the field: corrections and
+   * longer words from the word list of {@code locale}, best first. Empty when there are none, as in
+   * password fields.
+   */
+  default List<String> getWordSuggestions(
+      InputConnection connection,
+      String pendingText,
+      EditorInfo editorInfo,
+      @Nullable Locale locale) {
+    return List.of();
+  }
+
+  /**
+   * Replaces the word before the cursor of {@code connection} with {@code word} and a space, an
+   * edit that the screen reader doesn't speak. Returns false when there is no word before the
+   * cursor.
+   */
+  default boolean typeWordSuggestion(InputConnection connection, String word) {
+    return false;
+  }
 }

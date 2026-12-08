@@ -449,6 +449,10 @@ public class BrailleIme extends InputMethodService {
       if (shown) {
         returnToPreviousKeyboardOnFinishInput = true;
         useSubtypeOfTable();
+        if (sandFlyForBrailleIme != null && BrailleUserPreferences.readWordSuggestions(this)) {
+          sandFlyForBrailleIme.prepareWordSuggestions(
+              info, BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(this).getLocale());
+        }
       }
       if (shown && !restarting) {
         playActiveSound(true);

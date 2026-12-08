@@ -31,7 +31,19 @@ internal data class SpellChoice(
   val checker: SpellingSettings.Checker,
   val language: WordLanguage?,
   val downloaded: Boolean,
-)
+) {
+  companion object {
+    /** The choice of [checker] for [language], downloaded if its dictionary is. */
+    fun of(context: Context, checker: SpellingSettings.Checker, language: WordLanguage?) =
+      SpellChoice(
+        checker,
+        language,
+        checker == SpellingSettings.Checker.DICTIONARY &&
+          language != null &&
+          SpellDictionaries.isDownloaded(context, language),
+      )
+  }
+}
 
 /**
  * The spell checker of the SandFly keyboard for one [SpellChoice]: the downloaded Hunspell

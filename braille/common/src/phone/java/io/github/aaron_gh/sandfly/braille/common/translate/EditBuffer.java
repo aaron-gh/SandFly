@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.braille.common.translate;
 
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.common.ImeConnection;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay.HoldingsInfo;
@@ -85,6 +86,16 @@ public interface EditBuffer {
    */
   default boolean hasHoldings(ImeConnection imeConnection) {
     return getHoldingsInfo(imeConnection).holdings().array().length != 0;
+  }
+
+  /**
+   * The print of the braille held for the word being typed that isn't in the field yet, as part of a
+   * word: empty when the field has all the text typed, as composing text or committed, and null
+   * when the cursor is inside the held braille.
+   */
+  @Nullable
+  default String getPendingText(ImeConnection imeConnection) {
+    return "";
   }
 
   /**

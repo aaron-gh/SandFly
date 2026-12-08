@@ -25,11 +25,15 @@ public class TalkBackService extends io.github.aaron_gh.sandfly.screenreader.San
     // Proofreading and the braille keyboard use the SandFly keyboard's downloaded dictionary.
     io.github.aaron_gh.sandfly.utils.SpellChecker.setLocalChecker(
         new io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlySpelling.Proofreading(this));
+    // So do the word suggestions of the braille keyboard.
+    io.github.aaron_gh.sandfly.screenreader.keyboard.BrailleWordSource.setInstance(
+        io.github.aaron_gh.sandfly.screenreader.keyboard.BrailleKeyboardWords.INSTANCE);
   }
 
   @Override
   public void onDestroy() {
     io.github.aaron_gh.sandfly.utils.SpellChecker.setLocalChecker(null);
+    io.github.aaron_gh.sandfly.screenreader.keyboard.BrailleWordSource.setInstance(null);
     super.onDestroy();
   }
 }
