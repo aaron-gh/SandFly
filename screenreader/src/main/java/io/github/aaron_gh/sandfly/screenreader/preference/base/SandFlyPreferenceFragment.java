@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyExitController;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageCaptioner;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.PreferenceActionHelper.WebPage;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
@@ -148,7 +149,20 @@ public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
       }
     }
     addSandflyAi();
-    SettingsSearch.addSearchItem(getPreferenceScreen(), () -> SettingsSearch.searchSettings(this));
+  }
+
+  /** Finds settings and commands on every settings screen. */
+  @Override
+  protected LiveSearch createLiveSearch() {
+    SettingsSearch.SettingsFinder finder = new SettingsSearch.SettingsFinder(this);
+    LiveSearch search =
+        new LiveSearch(
+            this,
+            getString(android.R.string.search_go),
+            R.plurals.settings_search_results,
+            finder);
+    finder.setSearch(search);
+    return search;
   }
 
   /** Opens the Accessibility screen of the Android settings, where the device has one. */

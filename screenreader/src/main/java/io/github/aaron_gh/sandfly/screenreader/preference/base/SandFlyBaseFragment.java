@@ -17,7 +17,10 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
+import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceGroup;
@@ -25,6 +28,7 @@ import androidx.preference.PreferenceScreen;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferenceFilter;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesFragment;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -34,6 +38,8 @@ public abstract class SandFlyBaseFragment extends BasePreferencesFragment {
   private static final int INVALID_VALUE = -1;
 
   private final int xmlResId;
+
+  @Nullable private LiveSearch liveSearch;
 
   public SandFlyBaseFragment() {
     xmlResId = INVALID_VALUE;
@@ -75,10 +81,68 @@ public abstract class SandFlyBaseFragment extends BasePreferencesFragment {
     }
   }
 
+  /**
+   * Returns the search field of the screen, which stays above its list, or null for a screen
+   * without one. Called once, as the fragment is created, before {@link #onCreatePreferences}.
+   */
+  @Nullable
+  protected LiveSearch createLiveSearch() {
+    return null;
+  }
+
+  /** Returns the search field that {@link #createLiveSearch} made, or null. */
+  @Nullable
+  protected LiveSearch getLiveSearch() {
+    return liveSearch;
+  }
+
+  @Override
+  public void onCreate(@Nullable Bundle savedInstanceState) {
+    liveSearch = createLiveSearch();
+    if (liveSearch != null) {
+      liveSearch.restore(savedInstanceState);
+    }
+    super.onCreate(savedInstanceState);
+  }
+
+  @NonNull
+  @Override
+  public View onCreateView(
+      @NonNull LayoutInflater inflater,
+      @Nullable ViewGroup container,
+      @Nullable Bundle savedInstanceState) {
+    View view = super.onCreateView(inflater, container, savedInstanceState);
+    LiveSearch search = liveSearch;
+    if (search == null) {
+      return view;
+    }
+    LayoutInflater themedInflater = inflater.cloneInContext(requireContext());
+    return search.createView(
+        view,
+        parent -> onCreateRecyclerView(themedInflater, parent, savedInstanceState),
+        onCreateAdapter(search.getResultsScreen()));
+  }
+
   @Override
   public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
     super.onViewCreated(view, savedInstanceState);
     SettingsSearch.showFound(this);
+  }
+
+  @Override
+  public void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+    if (liveSearch != null) {
+      liveSearch.save(outState);
+    }
+  }
+
+  @Override
+  public void onDestroyView() {
+    if (liveSearch != null) {
+      liveSearch.destroyView();
+    }
+    super.onDestroyView();
   }
 
   /**

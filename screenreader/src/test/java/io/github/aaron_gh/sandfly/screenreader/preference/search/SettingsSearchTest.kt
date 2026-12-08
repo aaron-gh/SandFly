@@ -22,6 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.EditorAction
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -66,26 +67,33 @@ class SettingsSearchTest {
   }
 
   @Test
-  fun labelShowsDetailsOnlyWhenTheNameDoesNotMatch() {
+  fun summaryShowsDetailsOnlyWhenTheNameDoesNotMatch() {
     val candidate = Candidate("Swipe up then right", listOf("Read from top"), "Gestures > One finger")
     assertEquals(
-      "Swipe up then right\nGestures > One finger",
-      SettingsSearch.label(candidate, SettingsSearch.words("swipe up")),
+      "Gestures > One finger",
+      SettingsSearch.summary(candidate, SettingsSearch.words("swipe up")),
     )
     assertEquals(
-      "Swipe up then right\nRead from top\nGestures > One finger",
-      SettingsSearch.label(candidate, SettingsSearch.words("top")),
+      "Read from top\nGestures > One finger",
+      SettingsSearch.summary(candidate, SettingsSearch.words("top")),
     )
     val shown = Candidate("Read from top", listOf("Alt + Enter"), alwaysShowDetails = true)
-    assertEquals("Read from top\nAlt + Enter", SettingsSearch.label(shown, SettingsSearch.words("top")))
+    assertEquals("Alt + Enter", SettingsSearch.summary(shown, SettingsSearch.words("top")))
+  }
+
+  @Test
+  fun summaryIsNullWithoutDetailsOrPath() {
+    assertNull(SettingsSearch.summary(Candidate("Speech rate"), SettingsSearch.words("rate")))
+    val blank = Candidate("Swipe up", listOf(null, " "), alwaysShowDetails = true)
+    assertNull(SettingsSearch.summary(blank, SettingsSearch.words("swipe")))
   }
 
   @Test
   fun longDetailsAreShortened() {
     val candidate = Candidate("Name", listOf("x".repeat(300)))
-    val label = SettingsSearch.label(candidate, SettingsSearch.words("xxx")).toString()
-    assertTrue(label.length < 140)
-    assertTrue(label.endsWith("…"))
+    val summary = SettingsSearch.summary(candidate, SettingsSearch.words("xxx")).toString()
+    assertTrue(summary.length < 130)
+    assertTrue(summary.endsWith("…"))
   }
 
   @Test

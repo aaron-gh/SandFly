@@ -46,6 +46,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.VibrationWatchGestureSettings;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch;
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerActivity;
@@ -219,14 +220,19 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
       openedGesture = savedInstanceState.getString(STATE_OPENED_GESTURE);
     }
     collapseCategories();
-    // Finds a gesture by its name or the command it runs, and opens its list of commands.
-    SettingsSearch.addSearchItem(
-        getPreferenceScreen(),
-        () ->
-            SettingsSearch.searchRows(
-                this,
-                preference -> preference instanceof GestureListPreference,
-                this::onDisplayPreferenceDialog));
+  }
+
+  /** Finds a gesture by its name or the command it runs, and opens its list of commands. */
+  @Override
+  protected LiveSearch createLiveSearch() {
+    return new LiveSearch(
+        this,
+        getString(android.R.string.search_go),
+        R.plurals.settings_search_results,
+        SettingsSearch.rowFinder(
+            this,
+            preference -> preference instanceof GestureListPreference,
+            this::onDisplayPreferenceDialog));
   }
 
   private HashMap<List<Integer>, Consumer<Preference>> getCustomizationMap() {
@@ -279,13 +285,15 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
   }
 
   /**
-   * After a gesture's list of commands, also one opened by Perform gesture or Search, expands the
-   * category of the gesture and focuses its row.
+   * After a gesture's list of commands, also one opened by Perform gesture, expands the category of
+   * the gesture and focuses its row. While the search field lists gestures, the search focuses the
+   * gesture it opened.
    */
   private void showOpenedGesture() {
     @Nullable String baseKey = openedGesture;
     openedGesture = null;
-    if (baseKey == null) {
+    @Nullable LiveSearch search = getLiveSearch();
+    if (baseKey == null || (search != null && search.isShowingResults())) {
       return;
     }
     @Nullable GestureListPreference row = findGestureRow(baseKey);

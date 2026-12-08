@@ -214,7 +214,6 @@ class SettingsIndexTest {
   fun hiddenPreferencesAreNotFound() {
     val keys = entries.mapNotNull { it.key }.toSet()
     assertFalse(context.getString(R.string.pref_survey_setting_entry_point_key) in keys)
-    assertFalse(SettingsSearch.SEARCH_KEY in keys)
   }
 
   @Test

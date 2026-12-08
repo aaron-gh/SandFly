@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlCommands
 
@@ -493,23 +494,32 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
       }
       group.setCollapsible(getString(R.string.category_collapsed), getString(R.string.category_expanded))
     }
-    SettingsSearch.addSearchItem(screen) {
-      SettingsSearch.searchRows(
-        this,
-        { it.key?.startsWith("pref_menu_add_row_") == true },
-      ) { row ->
-        row.onPreferenceClickListener?.onPreferenceClick(row)
-      }
-    }
   }
+
+  /** Finds a command by its name, and adds it. */
+  override fun createLiveSearch(): LiveSearch =
+    LiveSearch(
+      this,
+      getString(android.R.string.search_go),
+      R.plurals.settings_search_results,
+      SettingsSearch.rowFinder(this, { it.key?.startsWith(ROW_KEY_PREFIX) == true }) { row ->
+        row.onPreferenceClickListener?.onPreferenceClick(row)
+      },
+    )
 
   /**
    * Removes [row] of [group], the row of a command just added, moves focus to the row after it, or
-   * to [group] when it was the last, and says [announcement].
+   * to [group] when it was the last, and says [announcement]. While the search field lists commands,
+   * focus moves to the command found after it.
    */
   protected fun removeRow(group: PreferenceGroup, row: Preference, announcement: String) {
     val index = (0 until group.preferenceCount).indexOfFirst { group.getPreference(it) == row }
     group.removePreference(row)
+    val search = liveSearch
+    if (search != null && search.isShowingResults) {
+      search.refresh(announcement)
+      return
+    }
     val next = group.takeIf { it.preferenceCount > 0 }?.getPreference(minOf(index, group.preferenceCount - 1))
     listView?.let { focusAfterLayout(it, next ?: group, announcement) }
   }
@@ -529,7 +539,7 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
       if (command.value in leftOut) continue
       group.addPreference(
         Preference(group.context).apply {
-          key = "pref_menu_add_row_${command.value}"
+          key = "$ROW_KEY_PREFIX${command.value}"
           isPersistent = false
           isIconSpaceReserved = false
           title = if (inGroup) command.labelInGroup else command.label
@@ -548,6 +558,9 @@ abstract class AddCommandFragment : NotificationCodeFragment(R.string.edge_menu_
   private companion object {
     /** The start of the keys of the categories, which the state of each is kept under. */
     const val CATEGORY_KEY_PREFIX = "pref_menu_add_"
+
+    /** The start of the keys of the commands' rows. */
+    const val ROW_KEY_PREFIX = "pref_menu_add_row_"
   }
 }
 

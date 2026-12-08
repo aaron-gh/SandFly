@@ -91,7 +91,7 @@ These aren't available on watches. For uploads and installs, see [](#profiles-it
 
 **Keyboard shortcuts** in SandFly settings has:
 
-- **Search**: finds a command or an arrow key by its name or its keys, and opens its shortcut.
+- **Search**: a field that stays at the top while the list scrolls. As you type, it lists the commands and arrow keys that have each word you typed in their names or their keys, in place of the screen's list, and SandFly says how many it found. Choosing one opens its shortcut. Clear the field to see the screen's list again. See [](#getting-started-search).
 - **Keymap**: **Choose a keymap**, **Choose SandFly key**, **Reset the keymap**, **View system keyboard shortcuts**, **New keymap**, **Export to file**, **Upload to the SandFly directory**, **SandFly directory**, **Import from file**, and for keymaps that you made, **Rename keymap** and **Delete keymap**. **View system keyboard shortcuts** opens the list of the keyboard shortcuts of Android and the app in use.
 - **Keyboard shortcuts in apps**: shortcuts that run other commands in one app. See [](#keyboards-app-shortcuts).
 - **Ctrl in apps**: the apps that get Ctrl. See [](#keyboards-ctrl-in-apps).
@@ -145,7 +145,7 @@ Controls whose keys move within them, such as a slider, and in web content a rad
 ### Change a keyboard shortcut {#keyboards-change-shortcut}
 
 1. In SandFly settings, open **Keyboard shortcuts**.
-2. Open the category of the command, or select **Search** and type its name.
+2. Open the category of the command, or type its name in the **Search** field.
 3. Select the command.
 4. Press the new keys.
 5. Press Enter, or select **Save**.
@@ -205,7 +205,7 @@ The same screen has the gestures of each app. For gestures in apps, see [](#gest
 
 **Show keyboard shortcuts list** opens a list of every command and its shortcut, which you can search. Its default shortcut is SandFly key + Shift + / in the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, SandFly key + Q in the keyboard phone and BlackBerry keymaps, and Q in the keyboard phone single-key and one-handed keymaps.
 
-**Keyboard shortcuts** > **Search** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
+The **Search** field of **Keyboard shortcuts** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
 
 ### Keyboard practice {#keyboards-practice}
 
