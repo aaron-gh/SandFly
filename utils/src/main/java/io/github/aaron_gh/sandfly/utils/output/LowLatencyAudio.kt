@@ -338,6 +338,9 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     /** How much of this stream's audio is waiting to be played, in milliseconds. */
     fun queuedMs(): Long = synchronized(lock) { (framesWritten - framesPlayed) * 1000 / sampleRate }
 
+    /** Whether the engine has given sound for this stream. */
+    fun hasSound(): Boolean = synchronized(lock) { heardSound }
+
     /** Whether the engine gave sound for this stream after it was dropped as stalled. */
     fun hadLateSound(): Boolean = synchronized(lock) { lateSound }
 

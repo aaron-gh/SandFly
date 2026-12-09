@@ -646,6 +646,13 @@ public class FailoverTextToSpeech {
   private final Set<String> unplayedByEngine = ConcurrentHashMap.newKeySet();
 
   /**
+   * Utterances made into a pipe at the pace of playback, by ID, until the engine's last callback for
+   * them. Their speech ends when the engine closes the pipe: the engine can't finish writing a file
+   * into a pipe, so it reports an error then.
+   */
+  private final Set<String> pacedUtterances = ConcurrentHashMap.newKeySet();
+
+  /**
    * The longest text the engine makes without playing it. It makes speech faster than it plays,
    * all of which Backtalk keeps until it is played, so longer text is played by the engine at no
    * volume, which keeps it to the pace of playback.
@@ -668,6 +675,9 @@ public class FailoverTextToSpeech {
   private static final long PACE_CHECK_MS = 50;
 
   private static final int PACED_READ_BYTES = 16_384;
+
+  /** More paced utterances than this waiting for their engine's last callback is never expected. */
+  private static final int MAX_PACED_UTTERANCES = 64;
 
   /** Reads paced speech from the engine, a thread for each utterance being made. */
   private static final ExecutorService PACING_EXECUTOR =
@@ -3330,6 +3340,11 @@ public class FailoverTextToSpeech {
       LogUtils.w(TAG, "Couldn't make a pipe: %s", e.toString());
       return TextToSpeech.ERROR;
     }
+    if (pacedUtterances.size() >= MAX_PACED_UTTERANCES) {
+      // Only ones whose engine never called back again are left.
+      pacedUtterances.clear();
+    }
+    pacedUtterances.add(utteranceId);
     int result;
     try {
       result = tts.synthesizeToFile(text, params, pipe[1], utteranceId);
@@ -3341,20 +3356,62 @@ public class FailoverTextToSpeech {
       closeQuietly(pipe[1]);
     }
     if (result != TextToSpeech.SUCCESS) {
+      pacedUtterances.remove(utteranceId);
       closeQuietly(pipe[0]);
       return result;
     }
     stream.pace();
-    PACING_EXECUTOR.execute(() -> drainAtPlaybackPace(pipe[0], stream));
+    PACING_EXECUTOR.execute(
+        () -> {
+          if (drainAtPlaybackPace(pipe[0], stream)) {
+            mHandler.post(() -> endPacedSpeech(utteranceId));
+          }
+        });
     return result;
+  }
+
+  /**
+   * Ends paced speech at the engine's error for writing the end of its file, which a pipe can't
+   * take, and returns whether it did. Other errors are handled as usual, once the speech has no
+   * sound.
+   */
+  private boolean endsPacedSpeech(String utteranceId, int errorCode) {
+    if (!pacedUtterances.contains(utteranceId)) {
+      return false;
+    }
+    LowLatencyAudio.@Nullable SpeechStream stream = lowLatencyStreams.get(utteranceId);
+    if (errorCode != TextToSpeech.ERROR_OUTPUT && (stream == null || !stream.hasSound())) {
+      pacedUtterances.remove(utteranceId);
+      return false;
+    }
+    endPacedSpeech(utteranceId);
+    pacedUtterances.remove(utteranceId);
+    return true;
+  }
+
+  /**
+   * Ends the stream of paced speech whose engine has finished writing, and returns whether {@code
+   * utteranceId} is paced speech, whose engine callbacks after this are to be ignored.
+   */
+  private boolean endPacedSpeech(String utteranceId) {
+    if (!pacedUtterances.contains(utteranceId)) {
+      return false;
+    }
+    LowLatencyAudio.@Nullable SpeechStream stream = lowLatencyStreams.get(utteranceId);
+    if (stream != null && !stream.wasStalledWithoutSound() && !stream.isFinished()) {
+      lowLatencyStreams.remove(utteranceId);
+      stream.end();
+    }
+    return true;
   }
 
   /**
    * Reads and drops what the engine writes into {@code readEnd} while {@code stream} has less than
    * {@link #PACED_AHEAD_MS} to play, until the engine finishes or the stream ends. Closes {@code
-   * readEnd}, which ends the engine's speech if it is still writing.
+   * readEnd}, which ends the engine's speech if it is still writing. Returns whether the engine
+   * finished.
    */
-  private static void drainAtPlaybackPace(
+  private static boolean drainAtPlaybackPace(
       ParcelFileDescriptor readEnd, LowLatencyAudio.SpeechStream stream) {
     byte[] buffer = new byte[PACED_READ_BYTES];
     StructPollfd poll = new StructPollfd();
@@ -3373,12 +3430,13 @@ public class FailoverTextToSpeech {
           continue;
         }
         if (in.read(buffer) < 0) {
-          break;
+          return true;
         }
       }
     } catch (IOException | ErrnoException | RuntimeException e) {
       LogUtils.w(TAG, "Stopped reading paced speech: %s", e.toString());
     }
+    return false;
   }
 
   private static void closeQuietly(ParcelFileDescriptor descriptor) {
@@ -3675,6 +3733,7 @@ public class FailoverTextToSpeech {
     lowLatencyStreams.clear();
     lowLatencyRequests.clear();
     unplayedByEngine.clear();
+    pacedUtterances.clear();
     respokenUtterances.clear();
     stalledInEngine.clear();
     stalledEnds.clear();
@@ -4052,6 +4111,7 @@ public class FailoverTextToSpeech {
     LowLatencyAudio.stopAllStreams();
     lowLatencyRequests.clear();
     unplayedByEngine.clear();
+    pacedUtterances.clear();
     respokenUtterances.clear();
     stalledInEngine.clear();
     stalledEnds.clear();
@@ -4352,6 +4412,10 @@ public class FailoverTextToSpeech {
         @Override
         public void onDone(String utteranceId) {
           engineResponded(utteranceId, /* finished= */ true);
+          if (endPacedSpeech(utteranceId)) {
+            pacedUtterances.remove(utteranceId);
+            return;
+          }
           if (isRespokenFirstTry(utteranceId)) {
             return;
           }
@@ -4384,6 +4448,7 @@ public class FailoverTextToSpeech {
         }
 
         private void onStopped(String utteranceId, boolean interrupted) {
+          pacedUtterances.remove(utteranceId);
           if (isRespokenFirstTry(utteranceId)) {
             return;
           }
@@ -4405,6 +4470,9 @@ public class FailoverTextToSpeech {
         @Override
         public void onError(String utteranceId) {
           engineResponded(utteranceId, /* finished= */ true);
+          if (endsPacedSpeech(utteranceId, TextToSpeech.ERROR_OUTPUT)) {
+            return;
+          }
           if (isRespokenFirstTry(utteranceId)) {
             return;
           }
@@ -4429,6 +4497,9 @@ public class FailoverTextToSpeech {
         @Override
         public void onError(String utteranceId, int errorCode) {
           engineResponded(utteranceId, /* finished= */ true);
+          if (endsPacedSpeech(utteranceId, errorCode)) {
+            return;
+          }
           if (isRespokenFirstTry(utteranceId)) {
             return;
           }
@@ -4660,6 +4731,7 @@ public class FailoverTextToSpeech {
     lowLatencyStreams.clear();
     lowLatencyRequests.clear();
     unplayedByEngine.clear();
+    pacedUtterances.clear();
     respokenUtterances.clear();
     LowLatencyAudio.stopAllStreams();
     stopHangCheck();
