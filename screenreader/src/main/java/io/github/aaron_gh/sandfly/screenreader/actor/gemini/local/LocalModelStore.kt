@@ -30,10 +30,17 @@ class LocalModelStore(private val dir: File) {
       it.isFile && (it.length() == model.sizeBytes || it.length() == model.previousSizeBytes)
     }
 
-  /** The model to run: [preferred] if it is installed, otherwise any installed model. */
+  /**
+   * The model to run: [preferred] if it is installed, then a model it replaced, otherwise any
+   * installed model.
+   */
   fun installed(preferred: LocalModel?): LocalModel? =
     // A model built for an NPU stands in only for itself, since it runs nowhere else.
-    listOfNotNull(preferred).plus(LocalModel.choices).firstOrNull { isInstalled(it) }
+    (listOfNotNull(preferred) +
+        preferred?.let { LocalModel.replacedModels(it) }.orEmpty() +
+        LocalModel.choices +
+        LocalModel.entries.filter { it.replacedBy != null })
+      .firstOrNull { isInstalled(it) }
 
   fun delete(model: LocalModel) {
     file(model).delete()
@@ -84,7 +91,8 @@ class LocalModelStore(private val dir: File) {
       return null
     }
     val size = part.length()
-    val candidates = LocalModel.entries.filter { it.sizeBytes == size }
+    // A replaced model is not installed again.
+    val candidates = LocalModel.entries.filter { it.sizeBytes == size && it.replacedBy == null }
     val sha = if (candidates.isEmpty()) null else part.inputStream().use { ModelFiles.sha256(it) }
     val model = candidates.firstOrNull { it.sha256.equals(sha, ignoreCase = true) }
     if (model == null || ModelFiles.moveIntoPlace(part, file(model)) != null) {

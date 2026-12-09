@@ -70,6 +70,9 @@ class ModelTranslationTest {
     assertFalse(ModelTranslation.needsTranslation(lfm, "zh-Hans"))
     assertFalse(ModelTranslation.needsTranslation(model("lfm25-vl-3b"), "ru"))
     assertTrue(ModelTranslation.needsTranslation(model("lfm25-vl-1.6b"), "pt"))
+    assertFalse(ModelTranslation.needsTranslation(model("lfm3-vl-2b"), "ar"))
+    assertFalse(ModelTranslation.needsTranslation(model("lfm3-vl-2b"), "ru"))
+    assertTrue(ModelTranslation.needsTranslation(model("lfm3-vl-2b"), "nl"))
     assertTrue(ModelTranslation.needsTranslation(model("smolvlm2-500m"), "de"))
   }
 

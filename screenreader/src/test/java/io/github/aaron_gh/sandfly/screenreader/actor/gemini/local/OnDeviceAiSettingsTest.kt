@@ -49,6 +49,50 @@ class OnDeviceAiSettingsTest {
   }
 
   @Test
+  fun lfm3ReplacesEveryLfm25Model() {
+    val lfm3 = LocalModel.fromId("lfm3-vl-2b")!!
+    val replaced = LocalModel.replacedModels(lfm3).map { it.id }
+    assertEquals(listOf("lfm25-vl-450m", "lfm25-vl-1.6b", "lfm25-vl-3b"), replaced)
+    assertTrue(lfm3 in LocalModel.choices)
+    assertTrue(LocalModel.choices.none { it.id in replaced })
+    assertTrue(lfm3.thinksByDefault)
+    assertEquals(1, LocalModel.entries.count { it.thinksByDefault })
+    // Every replacement is a model that is offered.
+    LocalModel.entries.mapNotNull { it.replacedBy }.forEach {
+      assertTrue(it, LocalModel.fromId(it) in LocalModel.choices)
+    }
+  }
+
+  @Test
+  fun aChosenReplacedModelBecomesItsReplacement() {
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(prefs, LocalModel.fromId("lfm25-vl-3b")!!)
+    assertEquals("lfm3-vl-2b", OnDeviceAiSettings.preferredModel(prefs).id)
+    assertEquals("lfm3-vl-2b", OnDeviceAiSettings.preferredModel(prefs, 8 * gib).id)
+  }
+
+  @Test
+  fun aReplacedModelStaysWhenItsReplacementDoesNotFitAndItIsDownloaded() {
+    val prefs = FakeSharedPreferences()
+    val lfm25 = LocalModel.fromId("lfm25-vl-1.6b")!!
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 4 * gib) { it == lfm25 })
+    assertEquals(
+      OnDeviceAiSettings.defaultModel(4 * gib),
+      OnDeviceAiSettings.preferredModel(prefs, 4 * gib) { false },
+    )
+  }
+
+  @Test
+  fun aSmallPhoneKeepsItsDownloadedLfm25450m() {
+    val prefs = FakeSharedPreferences()
+    val lfm25 = LocalModel.fromId("lfm25-vl-450m")!!
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 3 * gib) { it == lfm25 })
+    assertEquals("lfm3-vl-2b", OnDeviceAiSettings.preferredModel(prefs, 6 * gib) { it == lfm25 }.id)
+  }
+
+  @Test
   fun modelsThatNeedMoreMemoryAreHidden() {
     val models = OnDeviceAiSettings.modelsFor(8 * gib) { false }
     assertTrue(LocalModel.E4B in models)
