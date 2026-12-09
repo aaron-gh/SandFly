@@ -1661,6 +1661,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         ScreenGrid.onAppWindowShown(lastWindowPackage);
         if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
           RecentApps.onAppShown(this, lastWindowPackage);
+          LeftTaskRemover.onAppShown(this, lastWindowPackage);
         }
         appWindowId = event.getWindowId();
         appWindowSeen = false;
@@ -7371,6 +7372,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
       ScreenGrid.onAppWindowShown(frontApp);
       RecentApps.onAppShown(this, frontApp);
+      if (!frontAppIsOverlay) {
+        LeftTaskRemover.onAppShown(this, frontApp);
+      }
     }
   }
 
