@@ -253,8 +253,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private val equalizer: SpeechEqualizer.Values?,
     private val expectsSound: Boolean,
     private val listener: StreamListener,
+    private val speed: Float,
+    private val pitch: Float,
   ) {
     private var resampler: SincResampler? = null
+    // Changes the speed and pitch of the engine's audio when either isn't 1.
+    private var sonic: Sonic? = null
     private var filter: SpeechEqualizer.Filter? = null
     private var inChannels = 1
     private var inRate = 0
@@ -289,6 +293,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private var lateSound = false
     // When onEngineQuiet was last reported, or 0 before.
     private var reportedQuietAt = 0L
+    // Whether the engine is made to wait for playback. See pace().
+    private var paced = false
 
     /** The engine started making this speech. */
     fun engineStarted() {
@@ -310,12 +316,25 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
      */
     internal fun reportIfEngineQuiet(now: Long) {
       if (ended || finished) return
+      // A paced engine waits while there is audio to play.
+      if (paced && framesWritten > framesPlayed) return
       val quiet = now - lastActivity
       if (quiet < ENGINE_QUIET_MS || now - reportedQuietAt < ENGINE_QUIET_MS) return
       reportedQuietAt = now
       LogUtils.d(TAG, "Speech %s got no audio for %d ms, calling the engine", id, quiet)
       callbacks.execute { listener.onEngineQuiet(id) }
     }
+
+    /**
+     * Marks the engine as made to wait for this stream's playback, so that it gives nothing while
+     * the stream has audio to play.
+     */
+    fun pace() {
+      synchronized(lock) { paced = true }
+    }
+
+    /** How much of this stream's audio is waiting to be played, in milliseconds. */
+    fun queuedMs(): Long = synchronized(lock) { (framesWritten - framesPlayed) * 1000 / sampleRate }
 
     /** Whether the engine gave sound for this stream after it was dropped as stalled. */
     fun hadLateSound(): Boolean = synchronized(lock) { lateSound }
@@ -348,7 +367,38 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         inEncoding = encoding
         resampler = built
         filter = builtFilter
+        sonic =
+          if (speed != 1f || pitch != 1f) {
+            Sonic(rate, channels).also {
+              it.speed = speed
+              it.pitch = pitch
+            }
+          } else {
+            null
+          }
       }
+    }
+
+    /** [floats] at [speed] and [pitch]. Called with [lock] held. */
+    private fun changed(floats: FloatArray): FloatArray {
+      val sonic = sonic ?: return floats
+      sonic.writeFloatToStream(floats, floats.size / inChannels)
+      return availableFromSonic(sonic)
+    }
+
+    /** The rest of the audio held by [sonic]. Called with [lock] held. */
+    private fun flushedFromSonic(): FloatArray {
+      val sonic = sonic ?: return FloatArray(0)
+      sonic.flushStream()
+      return availableFromSonic(sonic)
+    }
+
+    private fun availableFromSonic(sonic: Sonic): FloatArray {
+      val frames = sonic.samplesAvailable()
+      if (frames == 0) return FloatArray(0)
+      val out = FloatArray(frames * inChannels)
+      sonic.readFloatFromStream(out, frames)
+      return out
     }
 
     /** A piece of the engine's audio. */
@@ -386,7 +436,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         inFrames += floats.size / inChannels
         if (!heardSound && floats.any { it != 0f }) heardSound = true
         if (!heardSound && inRate > 0 && inFrames * 1000 / inRate >= SILENT_MS) reportSilent()
-        add(toStereo(filtered(resampler.process(floats)), inChannels))
+        add(toStereo(filtered(resampler.process(changed(floats))), inChannels))
       }
     }
 
@@ -397,8 +447,13 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     fun range(start: Int, end: Int, frame: Int) {
       synchronized(lock) {
         if (finished) return
+        // The engine's frame, before the speed change.
         val at =
-          if (frame > 0 && inRate > 0) frame.toLong() * sampleRate / inRate else framesWritten
+          if (frame > 0 && inRate > 0) {
+            (frame.toLong() * sampleRate / inRate / speed.toDouble()).toLong()
+          } else {
+            framesWritten
+          }
         ranges += longArrayOf(at, start.toLong(), end.toLong())
       }
     }
@@ -415,7 +470,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         if (finished) return
         // A short utterance that is all silence, such as a pause or punctuation, says nothing
         // about whether the engine silenced its audio. Only SILENT_MS of silence does.
-        resampler?.let { add(toStereo(filtered(it.flush()), inChannels)) }
+        resampler?.let {
+          val rest = flushedFromSonic()
+          add(toStereo(filtered(it.process(rest) + it.flush()), inChannels))
+        }
         ended = true
         endedAt = SystemClock.uptimeMillis()
         wake()
@@ -582,7 +640,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
    * Opens a speech stream at [volume] from 0 to 1 and [pan] from -1, left, to 1, right, filtered by
    * [equalizer] values (see [SpeechEqualizer]) unless null. It plays once the streams before it have
    * finished. [expectsSound] tells whether the speech has letters or digits, and so should have
-   * sound.
+   * sound. The engine's audio is played at [speed] times its speed and [pitch] times its pitch.
    */
   fun openStream(
     id: String,
@@ -591,6 +649,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     equalizer: SpeechEqualizer.Values?,
     expectsSound: Boolean,
     listener: StreamListener,
+    speed: Float,
+    pitch: Float,
   ): SpeechStream {
     synchronized(lock) {
       val stream =
@@ -601,6 +661,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           equalizer,
           expectsSound,
           listener,
+          if (speed.isFinite() && speed > 0f) speed.coerceIn(MIN_SPEED, MAX_SPEED) else 1f,
+          if (pitch.isFinite() && pitch > 0f) pitch.coerceIn(MIN_PITCH, MAX_PITCH) else 1f,
         )
       if (released || broken) {
         // Shut down or given up on since it was got: said the usual way instead.
@@ -1143,6 +1205,11 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
     /** The most audio a speech stream may have waiting to play while not held. */
     private const val MAX_QUEUED_MS = 30_000L
+    // The speed and pitch a stream can change its engine's audio by.
+    private const val MIN_SPEED = 0.25f
+    private const val MAX_SPEED = 6f
+    private const val MIN_PITCH = 0.25f
+    private const val MAX_PITCH = 4f
 
     /** How long a stream at the front of the queue waits for audio before it is dropped. */
     const val STALL_MS = 4_000L
