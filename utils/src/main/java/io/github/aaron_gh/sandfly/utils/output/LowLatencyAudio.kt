@@ -293,6 +293,8 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private var lateSound = false
     // When onEngineQuiet was last reported, or 0 before.
     private var reportedQuietAt = 0L
+    // Whether the engine is made to wait for playback. See pace().
+    private var paced = false
 
     /** The engine started making this speech. */
     fun engineStarted() {
@@ -314,12 +316,25 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
      */
     internal fun reportIfEngineQuiet(now: Long) {
       if (ended || finished) return
+      // A paced engine waits while there is audio to play.
+      if (paced && framesWritten > framesPlayed) return
       val quiet = now - lastActivity
       if (quiet < ENGINE_QUIET_MS || now - reportedQuietAt < ENGINE_QUIET_MS) return
       reportedQuietAt = now
       LogUtils.d(TAG, "Speech %s got no audio for %d ms, calling the engine", id, quiet)
       callbacks.execute { listener.onEngineQuiet(id) }
     }
+
+    /**
+     * Marks the engine as made to wait for this stream's playback, so that it gives nothing while
+     * the stream has audio to play.
+     */
+    fun pace() {
+      synchronized(lock) { paced = true }
+    }
+
+    /** How much of this stream's audio is waiting to be played, in milliseconds. */
+    fun queuedMs(): Long = synchronized(lock) { (framesWritten - framesPlayed) * 1000 / sampleRate }
 
     /** Whether the engine gave sound for this stream after it was dropped as stalled. */
     fun hadLateSound(): Boolean = synchronized(lock) { lateSound }

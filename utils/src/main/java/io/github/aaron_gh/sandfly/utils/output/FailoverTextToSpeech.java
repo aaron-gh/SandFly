@@ -50,6 +50,10 @@ import android.os.PowerManager;
 import android.os.PowerManager.WakeLock;
 import android.os.Process;
 import android.os.SystemClock;
+import android.system.ErrnoException;
+import android.system.Os;
+import android.system.OsConstants;
+import android.system.StructPollfd;
 import android.provider.Settings.Secure;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.TextToSpeech.Engine;
@@ -89,6 +93,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -654,6 +659,23 @@ public class FailoverTextToSpeech {
 
   /** The rate, as sent to the engine, that Google's engine speaks no faster than. */
   private static final int GOOGLE_MAX_RATE = 400;
+
+  /** How far ahead of playback the engine makes paced speech. */
+  private static final long PACED_AHEAD_MS = 2_000;
+
+  /** How often paced speech checks whether to take more from the engine. */
+  private static final long PACE_CHECK_MS = 50;
+
+  private static final int PACED_READ_BYTES = 16_384;
+
+  /** Reads paced speech from the engine, a thread for each utterance being made. */
+  private static final ExecutorService PACING_EXECUTOR =
+      Executors.newCachedThreadPool(
+          runnable -> {
+            Thread thread = new Thread(runnable, "SandFlyPacedSpeech");
+            thread.setDaemon(true);
+            return thread;
+          });
 
   /** Where the engine writes speech that it makes without playing. */
   private static final File DISCARDED_AUDIO = new File("/dev/null");
@@ -3121,16 +3143,11 @@ public class FailoverTextToSpeech {
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
     Locale chunkLocale = locale == null ? Locale.getDefault() : locale;
-    // Speech that SandFly changes the speed or pitch of must be made without playing, which only
-    // text of MAX_UNPLAYED_CHARS or fewer is.
-    int maxLength =
-        changesGoogleSpeech(bundle) && lowLatencyPlayer(usageOf(bundle)) != null
-            ? MAX_UNPLAYED_CHARS
-            : TextToSpeech.getMaxSpeechInputLength() - 1;
     List<Integer> starts =
         utteranceId != null && speaksInPhrases()
             ? SpeechChunker.chunkStarts(text, chunkLocale)
-            : SpeechChunker.limitStarts(text, chunkLocale, maxLength);
+            : SpeechChunker.limitStarts(
+                text, chunkLocale, TextToSpeech.getMaxSpeechInputLength() - 1);
     if (starts.size() <= 1) {
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
@@ -3193,7 +3210,10 @@ public class FailoverTextToSpeech {
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
-    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS;
+    boolean google = Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
+    // Google's longer speech is made at the pace it plays, so it isn't all kept. See
+    // synthesizeAtPlaybackPace.
+    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS || google;
     // The rate and pitch the engine makes the speech at, and how SandFly changes it from there.
     int engineRate = (int) floatParam(bundle, SpeechParam.RATE, 100f);
     int enginePitch = (int) floatParam(bundle, SpeechParam.PITCH, 100f);
@@ -3258,7 +3278,10 @@ public class FailoverTextToSpeech {
       if (hasLetterOrDigit(text)) {
         unplayedByEngine.add(utteranceId);
       }
-      result = synthesizeToDiscard(text, unplayed, utteranceId);
+      result =
+          text.length() <= MAX_UNPLAYED_CHARS
+              ? synthesizeToDiscard(text, unplayed, utteranceId)
+              : synthesizeAtPlaybackPace(text, unplayed, utteranceId, stream);
       if (result != TextToSpeech.SUCCESS) {
         unplayedByEngine.remove(utteranceId);
       }
@@ -3279,9 +3302,8 @@ public class FailoverTextToSpeech {
 
   /**
    * Whether SandFly makes this speech with Google's engine at a lower rate or the normal pitch, and
-   * changes its speed and pitch itself, when SandFly plays it. Google's engine uses its newer voice
-   * model only up to {@link #GOOGLE_NEWER_MODEL_MAX_RATE} and at the normal pitch, and an older one
-   * otherwise.
+   * changes its speed and pitch itself. Google's engine uses its newer voice model only up to
+   * {@link #GOOGLE_NEWER_MODEL_MAX_RATE} and at the normal pitch, and an older one otherwise.
    */
   private boolean changesGoogleSpeech(Bundle bundle) {
     return Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS)
@@ -3289,6 +3311,79 @@ public class FailoverTextToSpeech {
         && bundle.containsKey(SpeechParam.PITCH)
         && ((int) floatParam(bundle, SpeechParam.RATE, 100f) > GOOGLE_NEWER_MODEL_MAX_RATE
             || (int) floatParam(bundle, SpeechParam.PITCH, 100f) != 100);
+  }
+
+  /**
+   * Has the engine make speech into a pipe that is read only as fast as {@code stream} plays, and
+   * returns the engine's result. The engine waits while the pipe is full, so its copy of the audio,
+   * which {@code stream} plays, comes at the pace of playback rather than all at once.
+   */
+  private int synthesizeAtPlaybackPace(
+      CharSequence text, Bundle params, String utteranceId, LowLatencyAudio.SpeechStream stream) {
+    ParcelFileDescriptor[] pipe;
+    try {
+      pipe = ParcelFileDescriptor.createPipe();
+    } catch (IOException e) {
+      LogUtils.w(TAG, "Couldn't make a pipe: %s", e.toString());
+      return TextToSpeech.ERROR;
+    }
+    int result;
+    try {
+      result = tts.synthesizeToFile(text, params, pipe[1], utteranceId);
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Couldn't make speech into a pipe: %s", e.toString());
+      result = TextToSpeech.ERROR;
+    } finally {
+      // The engine has its own copy, which it closes when it finishes.
+      closeQuietly(pipe[1]);
+    }
+    if (result != TextToSpeech.SUCCESS) {
+      closeQuietly(pipe[0]);
+      return result;
+    }
+    stream.pace();
+    PACING_EXECUTOR.execute(() -> drainAtPlaybackPace(pipe[0], stream));
+    return result;
+  }
+
+  /**
+   * Reads and drops what the engine writes into {@code readEnd} while {@code stream} has less than
+   * {@link #PACED_AHEAD_MS} to play, until the engine finishes or the stream ends. Closes {@code
+   * readEnd}, which ends the engine's speech if it is still writing.
+   */
+  private static void drainAtPlaybackPace(
+      ParcelFileDescriptor readEnd, LowLatencyAudio.SpeechStream stream) {
+    byte[] buffer = new byte[PACED_READ_BYTES];
+    StructPollfd poll = new StructPollfd();
+    poll.fd = readEnd.getFileDescriptor();
+    poll.events = (short) OsConstants.POLLIN;
+    StructPollfd[] polls = {poll};
+    // Closing the stream closes readEnd.
+    try (InputStream in = new ParcelFileDescriptor.AutoCloseInputStream(readEnd)) {
+      while (!stream.isFinished()) {
+        if (stream.queuedMs() >= PACED_AHEAD_MS) {
+          SystemClock.sleep(PACE_CHECK_MS);
+          continue;
+        }
+        poll.revents = 0;
+        if (Os.poll(polls, (int) PACE_CHECK_MS) == 0) {
+          continue;
+        }
+        if (in.read(buffer) < 0) {
+          break;
+        }
+      }
+    } catch (IOException | ErrnoException | RuntimeException e) {
+      LogUtils.w(TAG, "Stopped reading paced speech: %s", e.toString());
+    }
+  }
+
+  private static void closeQuietly(ParcelFileDescriptor descriptor) {
+    try {
+      descriptor.close();
+    } catch (IOException | RuntimeException e) {
+      // Closed already.
+    }
   }
 
   /** Has the engine make speech into {@link #DISCARDED_AUDIO}, and returns the engine's result. */
@@ -3377,7 +3472,9 @@ public class FailoverTextToSpeech {
    * usage of one text with a volume of its own, or null for the speech volume.
    */
   private @Nullable LowLatencyAudio lowLatencyPlayer(@Nullable Integer usage) {
-    if (!lowLatencyAudio
+    // Google's speech is always played by SandFly, which keeps it to the engine's newer voice model.
+    // See changesGoogleSpeech.
+    if ((!lowLatencyAudio && !Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS))
         || LowLatencyAudio.isMicrophoneInUse()
         || inCall()
         // The usual way can't leave the earpiece Android keeps after a call; the player can.
