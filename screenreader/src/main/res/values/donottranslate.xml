@@ -4828,6 +4828,7 @@
   <string name="shortcut_value_settings_profiles" translatable="false">SETTINGS_PROFILES</string>
   <string name="shortcut_value_next_settings_profile" translatable="false">NEXT_SETTINGS_PROFILE</string>
   <string name="shortcut_value_previous_settings_profile" translatable="false">PREVIOUS_SETTINGS_PROFILE</string>
+  <item type="id" name="live_search_results_list" />
   <item type="id" name="group_settings_profile" />
   <!-- Speak only focus moved by the user: AppSpeechFilter's MODE_ constants. -->
   <string name="pref_speak_user_focus_key" translatable="false">pref_speak_user_focus</string>
