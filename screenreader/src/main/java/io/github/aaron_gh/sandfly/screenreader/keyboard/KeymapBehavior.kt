@@ -17,6 +17,7 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.view.KeyEvent
 import androidx.annotation.StringRes
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -187,13 +188,28 @@ object KeymapBehaviors {
   fun scopeOf(context: Context, keymap: Keymap, custom: CustomKeymap?): String =
     custom?.scope ?: context.getString(keymap.valueRes)
 
-  /** The defaults of [keymap], or of [custom] where it is one. */
+  /**
+   * The defaults of [keymap], or of [custom] where it is one. [arrowsMoveItems] is whether Right
+   * Arrow or Left Arrow alone moves to the next or previous item in it: text fields then start
+   * editing on Tab or activation, as with arrow key navigation, so that the arrow keys move on past
+   * them (report 897).
+   */
   @JvmStatic
-  fun ownDefaults(keymap: Keymap, custom: CustomKeymap?): KeymapBehavior.Defaults {
+  @JvmOverloads
+  fun ownDefaults(
+    keymap: Keymap,
+    custom: CustomKeymap?,
+    arrowsMoveItems: Boolean = false,
+  ): KeymapBehavior.Defaults {
     val arrowsNavigate = custom?.arrowsNavigate ?: keymap.arrowsNavigate
     val plainKeys = custom?.plainKeys ?: keymap.plainKeys
     return KeymapBehavior.Defaults(
-      textFields = if (plainKeys) TextFieldEditing.ON_ACTIVATION else TextFieldEditing.ON_REACHING,
+      textFields =
+        when {
+          plainKeys -> TextFieldEditing.ON_ACTIVATION
+          arrowsMoveItems -> TextFieldEditing.ON_TAB_OR_ACTIVATION
+          else -> TextFieldEditing.ON_REACHING
+        },
       keys = KeysWithoutSandFlyKey.ownDefault(arrowsNavigate, plainKeys, custom != null),
       sequences = custom?.usesSequences ?: keymap.usesSequences,
       presses = plainKeys,
@@ -203,7 +219,41 @@ object KeymapBehaviors {
   /** The settings of [keymap], or of [custom] where it is one. */
   @JvmStatic
   fun of(context: Context, keymap: Keymap, custom: CustomKeymap?): KeymapBehavior =
-    KeymapBehavior(prefs(context), scopeOf(context, keymap, custom), ownDefaults(keymap, custom))
+    KeymapBehavior(
+      prefs(context),
+      scopeOf(context, keymap, custom),
+      ownDefaults(keymap, custom, arrowsMoveItems(context, keymap, custom)),
+    )
+
+  /** The commands that move to the next or previous item, by the reading control or by item. */
+  private val ITEM_MOVES =
+    intArrayOf(
+      R.string.keycombo_shortcut_navigate_next,
+      R.string.keycombo_shortcut_navigate_previous,
+      R.string.keycombo_shortcut_navigate_next_default,
+      R.string.keycombo_shortcut_navigate_previous_default,
+    )
+
+  /**
+   * Whether Right Arrow or Left Arrow alone, without the SandFly key or another modifier, is a
+   * saved shortcut of [keymap], or of [custom] where it is one, that moves to the next or previous
+   * item.
+   */
+  @JvmStatic
+  fun arrowsMoveItems(context: Context, keymap: Keymap, custom: CustomKeymap?): Boolean {
+    val persister =
+      KeyComboPersister(
+        context,
+        custom?.persisterPrefix ?: keymap.persisterPrefix(keymap.sandFlyKey(context)),
+      )
+    return ITEM_MOVES.any { isPlainArrow(persister.getKeyCombo(context.getString(it))) }
+  }
+
+  private fun isPlainArrow(keys: KeyCombo): Boolean =
+    !keys.isTriggerModifierUsed &&
+      keys.modifiers == KeyComboModel.NO_MODIFIER &&
+      keys.prefixKeyCode == KeyComboModel.NO_PREFIX_KEY_CODE &&
+      (keys.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT || keys.keyCode == KeyEvent.KEYCODE_DPAD_LEFT)
 
   /** The settings of the keymap in use. */
   @JvmStatic

@@ -104,6 +104,72 @@ class KeymapBehaviorTest {
     assertTrue(phone.presses)
   }
 
+  private fun assign(keymap: CustomKeymap, command: Int, keys: KeyCombo) {
+    KeyComboPersister(context, keymap.persisterPrefix).saveKeyCombo(context.getString(command), keys)
+  }
+
+  /** Report 897: Right Arrow as the next item stopped in every text field it reached. */
+  @Test
+  fun arrowKeysThatMoveItemsMakeTextFieldsStartEditingOnTabOrActivation() {
+    val keymap = CustomKeymap("1", "A", usesSequences = true)
+    val behavior = { KeymapBehaviors.of(context, Keymap.SANDFLY, keymap) }
+    assertEquals(TextFieldEditing.ON_REACHING, behavior().textFields)
+
+    // With the SandFly key or another modifier, the arrow keys don't change the default.
+    assign(keymap, R.string.keycombo_shortcut_navigate_next_default, sandFlyArrow)
+    assign(keymap, R.string.keycombo_shortcut_navigate_previous, shiftArrow)
+    assertEquals(TextFieldEditing.ON_REACHING, behavior().textFields)
+
+    assign(
+      keymap,
+      R.string.keycombo_shortcut_navigate_next_default,
+      KeyCombo(KeyComboModel.NO_MODIFIER, KeyEvent.KEYCODE_DPAD_RIGHT, /* triggerModifierUsed= */ false),
+    )
+    assertEquals(TextFieldEditing.ON_TAB_OR_ACTIVATION, behavior().textFields)
+    assertEquals(
+      TextFieldEditing.ON_TAB_OR_ACTIVATION.value,
+      behavior().defaultValue(KeymapSetting.TEXT_FIELDS),
+    )
+
+    // A value the user chose stays.
+    set(KeymapSetting.TEXT_FIELDS, KeymapBehaviors.ALL, TextFieldEditing.ON_REACHING.value)
+    assertEquals(TextFieldEditing.ON_REACHING, behavior().textFields)
+    set(KeymapSetting.TEXT_FIELDS, keymap.scope, TextFieldEditing.ON_ACTIVATION.value)
+    assertEquals(TextFieldEditing.ON_ACTIVATION, behavior().textFields)
+  }
+
+  @Test
+  fun aLeftArrowThatMovesToThePreviousItemCountsToo() {
+    val keymap = CustomKeymap("2", "B", usesSequences = true)
+    assign(
+      keymap,
+      R.string.keycombo_shortcut_navigate_previous,
+      KeyCombo(KeyComboModel.NO_MODIFIER, KeyEvent.KEYCODE_DPAD_LEFT, /* triggerModifierUsed= */ false),
+    )
+    assertEquals(
+      TextFieldEditing.ON_TAB_OR_ACTIVATION,
+      KeymapBehaviors.of(context, Keymap.SANDFLY, keymap).textFields,
+    )
+  }
+
+  @Test
+  fun anArrowKeyOnlyWhileEditingOrInBrowseModeDoesNotCount() {
+    val keymap = CustomKeymap("3", "C", usesSequences = true)
+    val right =
+      KeyCombo(KeyComboModel.NO_MODIFIER, KeyEvent.KEYCODE_DPAD_RIGHT, /* triggerModifierUsed= */ false)
+    assign(keymap, R.string.keycombo_shortcut_navigate_next, right.withWhileEditing(true))
+    assign(keymap, R.string.keycombo_shortcut_navigate_next_default, right.withInBrowseMode(true))
+    assertEquals(
+      TextFieldEditing.ON_REACHING,
+      KeymapBehaviors.of(context, Keymap.SANDFLY, keymap).textFields,
+    )
+  }
+
+  private val sandFlyArrow =
+    KeyCombo(KeyComboModel.NO_MODIFIER, KeyEvent.KEYCODE_DPAD_RIGHT, /* triggerModifierUsed= */ true)
+  private val shiftArrow =
+    KeyCombo(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_DPAD_LEFT, /* triggerModifierUsed= */ false)
+
   @Test
   fun aKeymapTakesTheDefaultForAllKeymapsUnlessItHasItsOwn() {
     val nvda = behavior(Keymap.NVDA)
