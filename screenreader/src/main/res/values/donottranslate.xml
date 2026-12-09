@@ -2631,12 +2631,16 @@
     <string name="pref_edge_zone_mm_key" translatable="false">pref_edge_zone_mm</string>
     <string name="pref_edge_zone_mm_default" translatable="false">5</string>
     <string-array name="pref_edge_zone_mm_entries">
+      <item>@string/value_distance_2mm</item>
+      <item>@string/value_distance_3mm</item>
       <item>@string/value_distance_5mm</item>
       <item>@string/value_distance_10mm</item>
       <item>@string/value_distance_15mm</item>
       <item>@string/value_distance_20mm</item>
     </string-array>
     <string-array name="pref_edge_zone_mm_values">
+      <item>2</item>
+      <item>3</item>
       <item>5</item>
       <item>10</item>
       <item>15</item>

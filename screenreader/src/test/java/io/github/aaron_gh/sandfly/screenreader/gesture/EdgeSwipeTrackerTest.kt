@@ -343,6 +343,21 @@ class EdgeSwipeTrackerTest {
   }
 
   @Test
+  fun narrowEdgeKeepsItsMenuZone() {
+    menus = mapOf(MenuEdge.LEFT to 4)
+    tracker.setEdgeZone(10f, 30f)
+    // Further from the edge than the edge zone: no menu.
+    slideThrough(20f, 100f, 20f, 210f, 20f, 230f)
+    assertEquals(listOf<String>(), events)
+    // Three menu zones, not three edge zones, from the edge leaves the menu.
+    slideThrough(5f, 100f, 5f, 210f, 60f, 210f, 100f, 210f, 60f, 220f)
+    assertEquals(
+      listOf("start", "LEFT -1>0", "LEFT 0>-1", "LEFT -1>0", "LEFT chose 0"),
+      events,
+    )
+  }
+
+  @Test
   fun secondFingerCancelsTheMenu() {
     menus = mapOf(MenuEdge.LEFT to 4)
     touch(MotionEvent.ACTION_DOWN, 100f, 5f)
