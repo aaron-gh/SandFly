@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Resources;
+import android.os.Build;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.annotation.StringRes;
@@ -90,6 +91,10 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext());
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+      getPreferenceScreen().removePreferenceRecursively(
+          FailoverTextToSpeech.PREF_GOOGLE_NEWER_VOICE_MODEL_KEY);
+    }
 
     setUpEnginePreference();
     setUpSystemTtsSettingsPreference();

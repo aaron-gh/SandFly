@@ -450,6 +450,8 @@
       Description: Controls how high or low TalkBack's voice sounds. [CHAR LIMIT=NONE]
     -->
     <string name="title_pref_speech_pitch">Speech pitch</string>
+    <!-- Title of the switch that keeps Google text-to-speech at a rate and pitch that allow its newer model, then applies the requested rate and pitch to the audio. -->
+    <string name="title_pref_google_newer_voice_model">Keep Google\'s newer voice model</string>
     <!-- Title of the text-to-speech setting that chooses the voice profile emoji are spoken with: its speech engine, voice, rate and pitch. [CHAR LIMIT=40] -->
     <string name="title_pref_emoji_voice">Emoji voice</string>
     <!-- Choice of Emoji voice: emoji are spoken with the same voice as other speech. [CHAR LIMIT=40] -->
