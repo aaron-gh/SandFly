@@ -68,6 +68,8 @@ With **Navigation** > **Speak items before they scroll into view** on, SandFly s
 
 When a swipe at the end of the screen scrolls a list a page, SandFly continues as soon as the list starts to move. TalkBack can then find rows at their old places, or a reused row with its old text, and skip items or jump back. On Android 13 and later, SandFly reads the list again from the app at that moment, on several threads at once. When the next item still isn't on screen, SandFly checks again on each frame until the list stops, for at most about 300 ms, instead of scrolling a second page while the first is still moving. In walks through the Android Settings list on an emulator, the time from lifting your finger to speech on swipes that scroll was the same as before.
 
+In lists made with Jetpack Compose, the header of the section in view stays at the top and covers the rows that scroll under it. TalkBack goes back from a row partly under the header to the header, and skips the rows hidden under it. SandFly scrolls back to those rows first, when the row is labelled or has a role, as in banking apps' lists of payments.
+
 ### Reading order kept between swipes
 
 On each swipe, TalkBack requests every item on the screen from the app and waits for each answer. SandFly keeps the reading order between swipes, and builds it again only when the screen changes, or when SandFly scrolls or clicks. Changes to text or state, such as a clock that ticks or a progress bar that moves, don't discard the order.
