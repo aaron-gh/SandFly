@@ -216,6 +216,7 @@ class RemoteLocalLlm(
       LocalModelService.KEY_MAX_TOKENS,
       model.maxTokens ?: LocalModelService.NO_MAX_TOKENS,
     )
+    data.putBoolean(LocalModelService.KEY_NO_THINKING, model.thinksByDefault)
     data.putBoolean(
       LocalModelService.KEY_CHECK_MEMORY,
       !OnDeviceAiSettings.ignoreMemoryLimits(prefs),

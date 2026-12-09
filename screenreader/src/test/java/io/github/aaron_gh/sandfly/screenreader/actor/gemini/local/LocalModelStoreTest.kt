@@ -94,6 +94,28 @@ class LocalModelStoreTest {
   }
 
   @Test
+  fun aReplacedModelAnswersUntilItsReplacementIsInstalled() {
+    val lfm3 = LocalModel.fromId("lfm3-vl-2b")!!
+    val lfm25 = LocalModel.fromId("lfm25-vl-3b")!!
+    RandomAccessFile(store.file(LocalModel.E4B), "rw").use {
+      it.setLength(LocalModel.E4B.sizeBytes)
+    }
+    RandomAccessFile(store.file(lfm25), "rw").use { it.setLength(lfm25.sizeBytes) }
+    assertEquals(lfm25, store.installed(lfm3))
+    // Another chosen model falls back to the models that are offered first.
+    assertEquals(LocalModel.E4B, store.installed(LocalModel.E2B))
+    RandomAccessFile(store.file(lfm3), "rw").use { it.setLength(lfm3.sizeBytes) }
+    assertEquals(lfm3, store.installed(lfm3))
+  }
+
+  @Test
+  fun aReplacedModelIsStillUsedWhenItIsTheOnlyOne() {
+    val lfm25 = LocalModel.fromId("lfm25-vl-1.6b")!!
+    RandomAccessFile(store.file(lfm25), "rw").use { it.setLength(lfm25.sizeBytes) }
+    assertEquals(lfm25, store.installed(LocalModel.E2B))
+  }
+
+  @Test
   fun deleteRemovesTheFileAndItsPart() {
     val file = File(dir, LocalModel.E2B.fileName)
     file.writeBytes(byteArrayOf(1))

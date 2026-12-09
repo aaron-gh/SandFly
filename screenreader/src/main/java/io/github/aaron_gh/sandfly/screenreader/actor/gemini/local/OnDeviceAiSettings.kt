@@ -44,14 +44,39 @@ object OnDeviceAiSettings {
   }
 
   /**
-   * The model the user chose. When they have not chosen one, this is [defaultModel] for a phone
-   * with [totalRamBytes] of RAM, or Gemma 4 E2B when the RAM is not known.
+   * The model the user chose, or the model that replaced it: see [current]. When they have not
+   * chosen one, this is [defaultModel] for a phone with [totalRamBytes] of RAM, or Gemma 4 E2B when
+   * the RAM is not known.
    */
-  fun preferredModel(prefs: SharedPreferences, totalRamBytes: Long? = null): LocalModel =
+  fun preferredModel(
+    prefs: SharedPreferences,
+    totalRamBytes: Long? = null,
+    isInstalled: (LocalModel) -> Boolean = { false },
+  ): LocalModel =
     npuModel().takeIf { processor(prefs) == Processor.NPU }
-      ?: LocalModel.fromId(prefs.getString(PREF_MODEL, null))?.takeIf { it.npuChip == null }
+      ?: LocalModel.fromId(prefs.getString(PREF_MODEL, null))
+        ?.takeIf { it.npuChip == null }
+        ?.let { current(it, totalRamBytes, isInstalled) }
       ?: totalRamBytes?.let { defaultModel(it) }
       ?: LocalModel.E2B
+
+  /**
+   * [model], or the model that replaced it. A replaced model stays when its replacement needs more
+   * memory than a phone with [totalRamBytes] of RAM has and its file is still installed. Null for a
+   * replaced model with neither.
+   */
+  fun current(
+    model: LocalModel,
+    totalRamBytes: Long?,
+    isInstalled: (LocalModel) -> Boolean,
+  ): LocalModel? {
+    val replacement = LocalModel.fromId(model.replacedBy) ?: return model
+    return when {
+      totalRamBytes == null || fits(replacement, totalRamBytes) -> replacement
+      isInstalled(model) -> model
+      else -> null
+    }
+  }
 
   /** Whether a phone with [totalRamBytes] of RAM has enough memory for [model]. */
   fun fits(model: LocalModel, totalRamBytes: Long): Boolean =
