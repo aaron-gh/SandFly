@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.utils.output
 import android.icu.lang.UCharacter
 import android.icu.lang.UScript
 import android.icu.util.ULocale
+import androidx.annotation.VisibleForTesting
 import java.text.Normalizer
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -48,7 +49,15 @@ object LanguageDetector {
   private const val KANA = "Kana"
   private const val HANGUL = "Hang"
 
-  private val languageScripts = ConcurrentHashMap<String, Set<String>>()
+  /** The most languages whose scripts are kept; apps can mark text with any language tag. */
+  @VisibleForTesting internal const val MAX_LANGUAGE_SCRIPTS = 64
+
+  // By language, script and region, the most recently used last. Guarded by itself.
+  private val languageScripts =
+    object : LinkedHashMap<String, Set<String>>(16, 0.75f, /* accessOrder= */ true) {
+      override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Set<String>>?) =
+        size > MAX_LANGUAGE_SCRIPTS
+    }
   private val scriptLanguages = ConcurrentHashMap<String, String>()
 
   /**
@@ -326,26 +335,38 @@ object LanguageDetector {
 
   /** The script groups [language] is written in. */
   @JvmStatic
-  fun scriptsOf(language: Locale): Set<String> =
-    languageScripts.getOrPut(language.toLanguageTag()) {
-      val script =
-        language.script.ifEmpty {
-          try {
-            ULocale.addLikelySubtags(ULocale.forLocale(language)).script
-          } catch (e: RuntimeException) {
-            ""
-          }
+  fun scriptsOf(language: Locale): Set<String> {
+    // Variants and extensions don't change the scripts.
+    val key = "${language.language}-${language.script}-${language.country}"
+    synchronized(languageScripts) { languageScripts[key] }?.let { return it }
+    val scripts = findScriptsOf(language)
+    synchronized(languageScripts) { languageScripts[key] = scripts }
+    return scripts
+  }
+
+  /** The number of languages whose scripts are kept, for tests. */
+  @VisibleForTesting
+  internal fun languageScriptsSize(): Int = synchronized(languageScripts) { languageScripts.size }
+
+  private fun findScriptsOf(language: Locale): Set<String> {
+    val script =
+      language.script.ifEmpty {
+        try {
+          ULocale.addLikelySubtags(ULocale.forLocale(language)).script
+        } catch (e: RuntimeException) {
+          ""
         }
-      when {
-        script.isEmpty() -> emptySet()
-        script == "Hans" || script == "Hant" || script == HAN -> setOf(HAN)
-        script == "Jpan" -> setOf(KANA, HAN)
-        script == "Kore" -> setOf(HANGUL, HAN)
-        // Serbian is written in both.
-        language.language == "sr" -> setOf("Cyrl", "Latn")
-        else -> setOf(script)
       }
+    return when {
+      script.isEmpty() -> emptySet()
+      script == "Hans" || script == "Hant" || script == HAN -> setOf(HAN)
+      script == "Jpan" -> setOf(KANA, HAN)
+      script == "Kore" -> setOf(HANGUL, HAN)
+      // Serbian is written in both.
+      language.language == "sr" -> setOf("Cyrl", "Latn")
+      else -> setOf(script)
     }
+  }
 
   /** The language most often written in [script], or null. */
   private fun likelyLanguage(script: String): String? =
