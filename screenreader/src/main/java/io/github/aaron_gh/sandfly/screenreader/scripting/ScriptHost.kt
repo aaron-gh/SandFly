@@ -189,14 +189,32 @@ class ScriptItemAction(
   fun run() = action()
 }
 
+/**
+ * A reading control of a script, or one the user made. A control with [actions] lists actions for
+ * the focused item, as Actions does: swiping steps through them and double-tap runs the one said.
+ * It is a reading control only for items it has actions for.
+ */
 class ScriptReadingControl(
   val key: String,
   val title: String,
   private val activator: (() -> Boolean)? = null,
   private val choice: (() -> CharSequence?)? = null,
-  private val adjuster: (Boolean) -> Unit,
+  private val actions: ((AccessibilityNodeInfoCompat) -> List<ScriptItemAction>)? = null,
+  private val adjuster: (Boolean) -> Unit = {},
 ) {
   fun adjust(isNext: Boolean) = adjuster(isNext)
+
+  /** Whether the control lists actions for the focused item. */
+  val listsActions: Boolean
+    get() = actions != null
+
+  /** The actions the control lists for [node]. */
+  fun actionsFor(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> =
+    actions?.invoke(node).orEmpty()
+
+  /** Whether the control can be used with [node] focused: a control with actions needs some. */
+  fun isAvailableFor(node: AccessibilityNodeInfoCompat?): Boolean =
+    actions == null || (node != null && actionsFor(node).isNotEmpty())
 
   /** Whether double-tap does something while this control is selected. */
   val activates: Boolean

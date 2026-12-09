@@ -76,12 +76,18 @@ class SyncPartsTest {
 
   @Test
   fun macrosAndGesturesInAppsAreTheirOwnParts() {
-    prefs.edit().putString("a_string", "x").putString(Macros.KEY, "[]").putString(AppGestures.KEY, "{}").commit()
+    prefs.edit()
+      .putString("a_string", "x")
+      .putString(Macros.KEY, "[]")
+      .putString(Macros.FOLDERS_KEY, "[]")
+      .putString(AppGestures.KEY, "{}")
+      .commit()
     val settings = keys(Part.SETTINGS)
     assertTrue("a_string" in settings)
     assertFalse(Macros.KEY in settings)
+    assertFalse(Macros.FOLDERS_KEY in settings)
     assertFalse(AppGestures.KEY in settings)
-    assertEquals(setOf(Macros.KEY), keys(Part.MACROS))
+    assertEquals(setOf(Macros.KEY, Macros.FOLDERS_KEY), keys(Part.MACROS))
     assertEquals(setOf(AppGestures.KEY), keys(Part.APP_GESTURES))
   }
 

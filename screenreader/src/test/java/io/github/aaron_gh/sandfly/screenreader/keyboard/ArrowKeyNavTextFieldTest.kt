@@ -369,13 +369,14 @@ class ArrowKeyNavTextFieldTest {
       .commit()
     manager.refreshKeyComboModel()
     manager.moveToField()
-    // On reaching, its own default, the field takes the arrow keys.
-    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
-    setTextFields(custom.scope, TextFieldEditing.ON_ACTIVATION)
-    manager.moveToField()
+    // On Tab or activation, its own default where the arrow keys move between items, moves past.
     assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
     assertTrue(manager.press(KeyEvent.KEYCODE_DPAD_LEFT))
-    assertEquals(4, commands.size)
+    assertEquals(3, commands.size)
+    // On reaching, chosen by the user, gives the field the arrow keys.
+    setTextFields(custom.scope, TextFieldEditing.ON_REACHING)
+    manager.moveToField()
+    assertFalse(manager.press(KeyEvent.KEYCODE_DPAD_RIGHT))
   }
 
   /** A web control with input focus, with Chrome's role [chromeRole]. */

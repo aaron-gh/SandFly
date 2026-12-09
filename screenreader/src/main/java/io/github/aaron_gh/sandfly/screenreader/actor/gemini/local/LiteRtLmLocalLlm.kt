@@ -23,6 +23,7 @@ import com.google.ai.edge.litertlm.Backend
 import com.google.ai.edge.litertlm.Content
 import com.google.ai.edge.litertlm.Contents
 import com.google.ai.edge.litertlm.Conversation
+import com.google.ai.edge.litertlm.ConversationConfig
 import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ExperimentalApi
@@ -46,6 +47,8 @@ class LiteRtLmLocalLlm(
   private val npuLibraryDir: String? = null,
   /** The most tokens for a prompt plus its answer, or null to use what the model file says. */
   private val maxTokens: Int? = null,
+  /** Whether to turn off the thinking of a model whose template thinks by default. */
+  private val noThinking: Boolean = false,
   @Volatile var idleUnloadMs: Long = DEFAULT_IDLE_UNLOAD_MS,
   /** Runs before each load, and throws [LocalLlmMemoryException] to stop it. */
   private val beforeLoad: () -> Unit = {},
@@ -94,7 +97,7 @@ class LiteRtLmLocalLlm(
           if (jpeg != null) Contents.of(Content.ImageBytes(jpeg), Content.Text(prompt))
           else Contents.of(prompt)
         val answer =
-          loaded.createConversation().use { current ->
+          loaded.createConversation(conversationConfig()).use { current ->
             conversation = current
             if (isCancelled()) throw LocalLlmCancelledException()
             current.sendMessage(contents).toString()
@@ -155,6 +158,10 @@ class LiteRtLmLocalLlm(
     }
     unloader.shutdown()
   }
+
+  private fun conversationConfig(): ConversationConfig =
+    if (noThinking) ConversationConfig(extraContext = mapOf("enable_thinking" to false))
+    else ConversationConfig()
 
   private fun loadEngine(): Engine {
     engine?.let {

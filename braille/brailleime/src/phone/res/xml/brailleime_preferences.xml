@@ -121,4 +121,28 @@
 
   </PreferenceCategory>
 
+  <PreferenceCategory android:title="@string/title_pref_ignored_edges">
+
+    <ListPreference
+        android:defaultValue="0"
+        android:key="@string/pref_brailleime_ignored_edge_top"
+        android:title="@string/title_pref_ignored_edge_top" />
+
+    <ListPreference
+        android:defaultValue="0"
+        android:key="@string/pref_brailleime_ignored_edge_bottom"
+        android:title="@string/title_pref_ignored_edge_bottom" />
+
+    <ListPreference
+        android:defaultValue="0"
+        android:key="@string/pref_brailleime_ignored_edge_left"
+        android:title="@string/title_pref_ignored_edge_left" />
+
+    <ListPreference
+        android:defaultValue="0"
+        android:key="@string/pref_brailleime_ignored_edge_right"
+        android:title="@string/title_pref_ignored_edge_right" />
+
+  </PreferenceCategory>
+
 </PreferenceScreen>

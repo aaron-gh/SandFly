@@ -11,7 +11,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 *   Change items without code, with [rules](#rules): relabel or hide an item, read a row as one item, change the reading order, read only some parts of an item, add entries to the Actions menu of an item.
 *   Change what SandFly says for an item, an announcement, a notification or all speech, with [speech hooks](#speech-hooks).
 *   Run code when something happens: an app opens, focus moves, text changes, a list scrolls, a notification arrives. See [Hooks](#hooks).
-*   Add [commands](#commands) that run from a gesture, keyboard shortcut, the SandFly menu or a reading control, and [reading controls](#navigation) that move between items of a kind.
+*   Add [commands](#commands) that run from a gesture, keyboard shortcut, the SandFly menu or a reading control, [reading controls](#navigation) that move between items of a kind, and [reading controls with actions](#reading-controls-with-actions) for the focused item.
 *   Read the screen and act on it: find items, click, scroll, type, touch the screen, press keys, recognize text in a part of the screen.
 *   Speak, play sounds and tones, vibrate, show text on a braille display.
 *   Show dialogs and full-screen windows, keep data and settings, fetch from the internet, translate text, run macros and SandFly commands, open apps, links and settings pages, and change device settings such as Wi-Fi or the volume.
@@ -126,10 +126,11 @@ A table with only listed values, such as `{ 'speech', 'screen' }`, is a list. A 
 | `rules` | list | [Rules](#rules) that change items without code. |
 | `commands` | list | [Commands](#commands) the user can run. |
 | `navigation` | list | [Reading controls](#navigation) that move between items of a kind. |
+| `readingControls` | list | *Version 8.* [Reading controls with actions](#reading-controls-with-actions) for the focused item. |
 | `onDemand` | `true` or `false` | *Version 4.* Loads the script only to run one of its commands. See [Scripts loaded on demand](#scripts-loaded-on-demand). |
 | `keepLoaded` | `true` or `false` | *Version 5.* Adds **Keep running with the screen off** to the page of the script. See [With the screen off](#with-the-screen-off). |
 
-SandFly ignores other fields. It refuses a manifest with unknown fields inside rules, queries, actions or navigation entries, and says which field is wrong.
+SandFly ignores other fields. It refuses a manifest with unknown fields inside rules, queries, actions, navigation entries or reading controls, and says which field is wrong.
 
 If `minApiVersion` is higher than the API version of this SandFly, the install dialog, the page of the script and the log say that parts may not work, and the script can still be installed.
 
@@ -179,7 +180,7 @@ While the screen is off, timers, requests and `sf.speak` work, and hooks for the
 Variables are lost when the script unloads, so use [`sf.storage`](#storage) for what should last. Hooks run only while the script is loaded. A script loaded on demand:
 
 *   Needs at least one command, and each command has only `id` and `title`. The user assigns them in **Commands**.
-*   Can't have `apps`, `rules`, `navigation` or button settings.
+*   Can't have `apps`, `rules`, `navigation`, `readingControls` or button settings.
 *   Can't call `sf.bind` or `sf.unbind`.
 
 [examples/wikipedia-search.lua](scripting/examples/wikipedia-search.lua) is a script loaded on demand.
@@ -196,7 +197,7 @@ A call that needs a permission the script doesn't have raises the error "This sc
 | `actions` | Acting on the screen: the actions of items, `item:focus()`, `item:setText()`, `item:tap()` and the other touches, `sf.screen.click`, `sf.touch`, `sf.keys.type`, `sf.keys.press`, and rule actions other than speaking, and `buttonActions`. |
 | `speech` | `sf.speak`, `sf.message`, `sf.speech.stop`, `sf.braille.show`, `sf.feedback.mute`, rules that change an item, `sf.rules`, changing speech from a speech hook, and the `onSpeech` hook. |
 | `passwords` | The text of password fields, in items and events. Without it, that text is `nil`. |
-| `input` | Commands with their own `gesture`, `keys`, `menu` or `control`, `sf.bind`, `sf.unbind`, `navigation`, `sf.commands.run`, `sf.keys.passAll`, the `onActions` hook, and actions in rules. *Version 6:* commands without their own assignments need no permission; before, every command needed `input`. |
+| `input` | Commands with their own `gesture`, `keys`, `menu` or `control`, `sf.bind`, `sf.unbind`, `navigation`, `readingControls`, `sf.commands.run`, `sf.keys.passAll`, the `onActions` hook, and actions in rules. *Version 6:* commands without their own assignments need no permission; before, every command needed `input`. |
 | `network` | `sf.fetch` and `sf.translate`. |
 | `clipboard` | `sf.clipboard`. |
 | `system` | `sf.system`, `sf.resume`, `sf.device.setVolume`, `sf.device.setRingerMode`, `sf.device.set` and `sf.device.media`. |
@@ -208,7 +209,7 @@ A call that needs a permission the script doesn't have raises the error "This sc
 
 These need no permission: sounds, tones and vibration, `sf.speech.isSpeaking`, reading device information, storage, settings, timers, `sf.text`, `sf.readFile`, `require`, `sf.commands.list`, logging, JSON and translations, and `sf.app()` in a script with `apps`.
 
-SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs`, `files` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
+SandFly marks `passwords`, `network`, `clipboard`, `system`, `notifications`, `events`, `dialogs`, `files` and `java` as permissions to allow only for trusted scripts. SandFly refuses a manifest that has `navigation` or `readingControls`, or commands with their own `gesture`, `keys`, `menu` or `control`, without `input`.
 
 ### Java
 
@@ -485,7 +486,7 @@ stop() -- removes it
 
 `onAppEnter` also runs when a script loads, with the app in front, and `onAppLeave` when a script with `apps` unloads. `onAppLeave` then has 250 milliseconds.
 
-`sf.onActions` answers at once and can't wait. Each `run` function is called with the item, as a task, so it can wait. The actions come after the actions of the app; *Version 5:* `first = true` puts one before them. The answer must come within 50 milliseconds, or the menu opens without the actions of the script.
+`sf.onActions` answers at once and can't wait. Each `run` function is called with the item, as a task, so it can wait. The actions come after the actions of the app; *Version 5:* `first = true` puts one before them. To list all the actions of a script before those of the app, give each `first = true`. The order is the same in the Actions menu and the **Actions** reading control. The answer must come within 50 milliseconds, or the menu opens without the actions of the script. To keep a long list out of Actions, use a [reading control with actions](#reading-controls-with-actions).
 
 ```lua
 -- Needs screen, actions and input.
@@ -602,6 +603,45 @@ navigation = {
 ```
 
 Each entry becomes a reading control with its `title`. Swiping up or down with it selected moves SandFly focus to the next or previous shown item in the window that matches `id`, `match`, or both, and plays a sound when there is none. Navigation needs the `input` permission. A manifest can have up to 20 entries.
+
+## Reading controls with actions
+
+*Version 8.* A reading control with actions works like the **Actions** reading control, with actions that the script gives for the focused item. Use one to keep groups of actions apart, such as playback controls for a voice message, instead of adding them all to Actions. Declare each control in the manifest, then give its actions in code:
+
+```lua
+readingControls = {
+  { id = 'audio', title = 'Audio controls' },
+},
+```
+
+```lua
+-- Needs screen, actions and input.
+sf.onReadingControl('audio', function(row)
+  local play = row:find({ textContains = 'Play' })
+  local forward = row:find('forward_button')
+  if not play or not forward then
+    return nil
+  end
+  return {
+    { title = 'Play', run = function() play:click() end },
+    { title = 'Seek forward', run = function() forward:click() end },
+  }
+end)
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Required. Letters, digits, `.`, `-` and `_`, up to 64 characters, unique in the manifest. |
+| `title` | Required. The name of the reading control. |
+
+**`sf.onReadingControl(id, fn)`** gives the actions of the control `id`, which the manifest must declare. `fn` gets the focused item and returns a list of `{ title, run }`, as [`sf.onActions`](#hooks) does, or `nil`. A later call for the same `id` replaces the function; the function returned removes it.
+
+*   The control is in the reading controls only while the script runs, and only when the focused item has actions in it: `fn` returns at least one. With nothing focused, it isn't.
+*   With the control selected, swiping down or up says the next or previous action, and double-tap runs the action last said. Before a swipe, and after focus moves, double-tap activates the item.
+*   `fn` answers at once and can't wait, and must answer within 50 milliseconds, which the reading controls of all scripts share for one gesture, or the control isn't offered for that item. SandFly keeps its answer for an item for 1 second, and longer while the 50 milliseconds are used up. Each `run` function is called with the item, as a task, so it can wait.
+*   The user can turn each control off and move it in **Reading controls**, where it is listed under **Scripts** as "Script name: title". Otherwise it follows the reading controls of SandFly and the custom reading controls.
+
+Reading controls with actions need the `input` permission. A manifest can have up to 20. They need Android 11 or later.
 
 ## Speech, sound and vibration
 
@@ -1191,11 +1231,11 @@ SandFly turns a script off after 5 errors in a minute, or after it runs out of t
 
 ## Limits
 
-*   A script has 2 seconds to load its main file, and 2 seconds for each call into it, such as a hook or a command. Speech hooks share 30 milliseconds. `onActions` has 250 milliseconds, and its actions reach the menu only if it answers within 50. Searching the screen counts toward that time, and a search stops when the time is up.
+*   A script has 2 seconds to load its main file, and 2 seconds for each call into it, such as a hook or a command. Speech hooks share 30 milliseconds. `onActions` and `sf.onReadingControl` functions have 250 milliseconds, and their actions are used only if they answer within 50. Searching the screen counts toward that time, and a search stops when the time is up.
 *   A task that waits doesn't use its time while it waits; each part between waits has 2 seconds.
 *   A script can use 32 MB of memory. `string.rep` can make text up to 8 MB.
 *   SandFly checks the time and memory every 10,000 Lua instructions, and stops the call with an error that `pcall` can't catch. A single library call, such as a pattern match on long text with several `.-` or `.*`, runs to its end, so keep patterns simple on long text.
-*   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands and 20 navigation entries. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
+*   A manifest can have up to 500 rules, 100 of them with `match`, 50 commands, 20 navigation entries and 20 reading controls. A rule can have up to 10 actions, an action up to 10 steps, and `read` up to 12 parts.
 *   A script can add 200 rules, have 100 timers, 8 requests, 8 dialogs and windows, and 2 text recognitions at once, and keep 524,288 characters in storage.
 *   Text for speech and dialogs is cut at 20,000 characters, braille text at 1,000, log messages at 4,000, and texts for `sf.text` at 10,000. Keys in `sf.storage` are 1 to 200 characters; keys of settings and ids of commands up to 64.
 *   A `.lua` file is up to 1 MB; a `.zip` file up to 5 MB, 5 MB unpacked, and 200 files. `sf.readFile`, `sf.files` and macro files read up to 1 MB.

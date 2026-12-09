@@ -60,6 +60,7 @@ import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import io.github.aaron_gh.sandfly.utils.preference.PreferencesActivity;
+import java.text.NumberFormat;
 
 /** Activity used to set BrailleIme's user options. */
 public class BrailleImePreferencesActivity extends PreferencesActivity {
@@ -122,6 +123,8 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
         "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity";
     private static final String CUSTOM_CHARACTERS_FRAGMENT =
         "io.github.aaron_gh.sandfly.screenreader.braille.CustomBrailleCharactersFragment";
+    /** The widths offered for each ignored edge of the keyboard, in millimeters; 0 is off. */
+    private static final int[] IGNORED_EDGE_CHOICES_MM = {0, 2, 4, 6, 8, 10, 15, 20, 30};
     private Preference brailleGradePreference;
 
     @Override
@@ -457,6 +460,11 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       configureOrientationLockPref(
           R.string.pref_brailleime_orientation_lock_tabletop_setting, /* tabletop= */ true);
 
+      configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_top);
+      configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_bottom);
+      configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_left);
+      configureIgnoredEdgePref(R.string.pref_brailleime_ignored_edge_right);
+
       // Preferred braille grade
       updateBrailleGradeSummary();
     }
@@ -493,6 +501,32 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
                 context, !phone, tabletop, Integer.parseInt(newValue.toString()));
             return true;
           });
+    }
+
+    /** Sets up the width of an ignored edge of the keyboard, stored in millimeters, shown in cm. */
+    private void configureIgnoredEdgePref(int keyId) {
+      ListPreference pref = findPreference(getString(keyId));
+      if (pref == null) {
+        return;
+      }
+      NumberFormat centimeters = NumberFormat.getNumberInstance();
+      centimeters.setMaximumFractionDigits(1);
+      CharSequence[] values = new CharSequence[IGNORED_EDGE_CHOICES_MM.length];
+      CharSequence[] entries = new CharSequence[IGNORED_EDGE_CHOICES_MM.length];
+      for (int i = 0; i < IGNORED_EDGE_CHOICES_MM.length; i++) {
+        int mm = IGNORED_EDGE_CHOICES_MM[i];
+        values[i] = String.valueOf(mm);
+        entries[i] =
+            mm == 0
+                ? getString(R.string.value_ignored_edge_off)
+                : getString(R.string.value_ignored_edge_cm, centimeters.format(mm / 10.0));
+      }
+      pref.setEntryValues(values);
+      pref.setEntries(entries);
+      if (pref.findIndexOfValue(pref.getValue()) < 0) {
+        pref.setValue("0");
+      }
+      pref.setSummaryProvider(preference -> ((ListPreference) preference).getEntry());
     }
 
     private String orientationLockName(

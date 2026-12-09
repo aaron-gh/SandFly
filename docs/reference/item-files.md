@@ -88,7 +88,7 @@ The keyboard phone keymap also takes presses. Modifier keys pressed on their own
 }
 ```
 
-`id` is optional; other items in the file can name the macro by it. `condition` is optional; without it the macro always runs. `app` is optional: the package name of the app the macro runs in, such as `"com.whatsapp"`; without it the macro runs in all apps. A macro without `app` whose `condition` has an `app` test that isn't reversed, and no `"or"`, gets that test's package as its `app`. `"actions": true` lists the macro in the Actions menu of the items of its app, or of all apps. `actionsCondition` is optional, a condition like `condition`: with it, the macro is listed in the Actions menu only while the condition is met, such as `[{ "test": "focused", "label": "Send", "not": true }]`. `"silentStop": true` stops the macro without speech when the item of a step isn't found or a `wait_until` times out.
+`id` is optional; other items in the file can name the macro by it. `condition` is optional; without it the macro always runs. `app` is optional: the package name of the app the macro runs in, such as `"com.whatsapp"`; without it the macro runs in all apps. A macro without `app` whose `condition` has an `app` test that isn't reversed, and no `"or"`, gets that test's package as its `app`. `"actions": true` lists the macro in the Actions menu of the items of its app, or of all apps. `actionsCondition` is optional, a condition like `condition`: with it, the macro is listed in the Actions menu only while the condition is met, such as `[{ "test": "focused", "label": "Send", "not": true }]`. `"silentStop": true` stops the macro without speech when the item of a step isn't found or a `wait_until` times out. `folder` is optional: the name of the folder that lists the macro on the **Macros** screen, among the folders of its app or of all apps, such as `"Messages"`. A macro without `folder` stays in the folder of the macro it replaces.
 
 Steps, by `type`:
 
@@ -202,6 +202,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
   "web": false,
   "reading": true,
   "editing": false,
+  "selection": false,
   "keyboards": ["com.example.keyboard/.KeyboardService"],
   "settings": {
     "pref_vibration": false,
@@ -210,7 +211,7 @@ Each item is one app, by its package name, and replaces what that app had. In `k
 }
 ```
 
-`apps`, `web`, `reading`, `editing` and `keyboards` are when the profile is used without being chosen: in those apps, in web content, during continuous reading, while text is edited and while one of those keyboards is shown. Keyboards are input method IDs, as the list of keyboards of this phone shows them.
+`apps`, `web`, `reading`, `editing`, `selection` and `keyboards` are when the profile is used without being chosen: in those apps, in web content, during continuous reading, while text is edited, while selection mode is on and while one of those keyboards is shown. Keyboards are input method IDs, as the list of keyboards of this phone shows them.
 
 `settings` holds each setting the profile sets, by its key, with a value of the type the file format reference shows for it now: `true` or `false`, a number, text in quotes, or a list of texts. A setting saved as text, such as a choice in a list, takes text: `"1.5"`, not `1.5`. `null` sets a setting back to its default while the profile is used. Settings of the braille keyboard and braille display have their file before the key, as the reference shows them: `"braille_keyboard/key"`.
 

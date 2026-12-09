@@ -87,6 +87,14 @@ class ItemDirectoryTest {
   }
 
   @Test
+  fun uploadsLeaveOutTheFoldersOfMacros() {
+    val chat = macro("Open chat", Macros.Wait(500)).copy(folder = "Chats")
+    Macros.write(prefs, listOf(chat))
+    val text = ItemDirectory.uploadText(ItemFiles.exportMacros(context, setOf(chat.id)), "", chat.id)
+    assertFalse(JSONObject(text).getJSONArray("macros").getJSONObject(0).has("folder"))
+  }
+
+  @Test
   fun replacedListsItemsWithTheSameNamesOrPackage() {
     Macros.write(prefs, listOf(macro("Open Chat", Macros.Wait(1))))
     GestureProfiles.write(prefs, listOf(GestureProfiles.Profile("p", "Reading", emptyMap())))

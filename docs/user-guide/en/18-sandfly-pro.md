@@ -40,12 +40,23 @@ If the code can't be activated, SandFly says why, for example:
 - The code is already in use on the most devices it allows. See [](#pro-devices).
 - Too many codes were tried from this network: wait a minute, then try again.
 
+#### Send codes by email {#pro-send-codes}
+
+If you no longer have your code, SandFly Pro can send the codes bought with an email address to that address:
+
+1. Go to **SandFly Pro** > **Send codes by email**. The item is shown while SandFly Pro isn't active on this device.
+2. Type the email address of the payment.
+3. Choose **Send**.
+
+The email lists each code bought with the address, with its level and end date. Codes that were renewed with the address but bought with another aren't listed, nor are codes cancelled after a refund or by support. Each code is sent at most once in 10 minutes. You can also send the codes from the page https://sandfly.dev/recover.
+
 ### SandFly Pro settings {#pro-settings}
 
 **SandFly Pro** has these items:
 
 - The status: **Active until** and a date, **Active. Renews on** and a date, **Payment failed. Active until** and a date, **Ended on** and a date, or **Not active**. While SandFly Pro is active, the status also says how much of the monthly usage limit is used.
 - **Enter code**: activates a code on this device.
+- **Send codes by email**: sends the codes bought with an email address to that address. Shown while SandFly Pro isn't active. See [](#pro-send-codes).
 - **Remove this device**: turns SandFly Pro off on this device, so that the code can be activated on another one. Shown while a code is on the device.
 - **Buy**: opens the purchase page. While a code is on the device, the item is **Renew**, which adds time to that code. While the code renews automatically, the item is **Manage subscription**.
 - **Turn on automatic renewal**: shown for a code that doesn't renew automatically. See [](#pro-auto-renewal).

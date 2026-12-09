@@ -272,6 +272,19 @@ class ItemFilesTest {
   }
 
   @Test
+  fun settingsProfileSelectionModeIsImportedAndExported() {
+    imported("""{"settingsProfiles":[{"name":"Selecting","selection":true,"settings":{}},
+          {"name":"Older","settings":{}}]}""")
+    val profiles = SettingsProfiles.ready(context).profiles().associateBy { it.name }
+    assertTrue(profiles.getValue("Selecting").triggers.selection)
+    assertFalse(profiles.getValue("Older").triggers.selection)
+    val exported = JSONObject(ItemFiles.exportSettingsProfiles(context)).getJSONArray("settingsProfiles")
+    val byName = (0 until exported.length()).map { exported.getJSONObject(it) }.associateBy { it.getString("name") }
+    assertTrue(byName.getValue("Selecting").getBoolean("selection"))
+    assertFalse(byName.getValue("Older").getBoolean("selection"))
+  }
+
+  @Test
   fun recognizesOtherFiles() {
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, "not json"))
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, """{"format":"other","macros":[]}"""))
@@ -361,6 +374,22 @@ class ItemFilesTest {
     val macros = Macros.read(prefs)
     assertEquals(listOf("com.whatsapp", null), macros.map { it.app })
     assertEquals(listOf(true, false), macros.map { it.inActions })
+  }
+
+  @Test
+  fun macroFoldersAreExportedAndImported() {
+    Macros.write(prefs, listOf(Macros.Macro("a", "Reply", emptyList(), folder = "Messages")))
+    val exported = JSONObject(ItemFiles.exportMacros(context)).getJSONArray("macros").getJSONObject(0)
+    assertEquals("Messages", exported.getString("folder"))
+
+    // Without a folder in the file, the macro it replaces keeps its folder.
+    imported("""{"macros":[{"name":"reply","steps":[{"type":"wait","ms":100}]}]}""")
+    assertEquals("Messages", Macros.read(prefs).single().folder)
+    imported("""{"macros":[{"name":"Reply","steps":[],"folder":"Chats"},{"name":"Call","steps":[],"folder":"Calls"}]}""")
+    assertEquals(listOf("Chats", "Calls"), Macros.read(prefs).map { it.folder })
+    // Folders of imported macros stay when the macros move out of them.
+    Macros.update(prefs, Macros.read(prefs)[1].copy(folder = null))
+    assertEquals(listOf("Calls", "Chats", "Messages"), Macros.folders(prefs, null))
   }
 
   @Test

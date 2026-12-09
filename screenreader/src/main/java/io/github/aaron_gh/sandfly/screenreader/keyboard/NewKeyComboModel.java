@@ -51,7 +51,9 @@ public class NewKeyComboModel implements KeyComboModel {
   private final Set<KeyCombo> givenDefaultKeyCombos = new HashSet<>();
   // Shortcuts saved before this model was made.
   private final Set<KeyCombo> savedKeyCombos = new HashSet<>();
-  private final KeymapBehavior behavior;
+  // Made again when shortcuts change: the default of Start editing text fields follows whether the
+  // arrow keys alone move by item.
+  private KeymapBehavior behavior;
 
   public NewKeyComboModel(Context context) {
     this(context, Keymap.SANDFLY);
@@ -93,6 +95,13 @@ public class NewKeyComboModel implements KeyComboModel {
 
     addKeyCombos();
     addCommandShortcuts();
+    // The defaults just saved can move by item with the arrow keys.
+    refreshBehavior();
+  }
+
+  /** Reads the keymap's settings again, whose defaults follow its shortcuts. */
+  public void refreshBehavior() {
+    behavior = KeymapBehaviors.of(context, keymap, customKeymap);
   }
 
   @Override
@@ -1355,6 +1364,7 @@ public class NewKeyComboModel implements KeyComboModel {
   public void saveKeyCombo(String key, KeyCombo keyCombo) {
     persister.saveKeyCombo(key, keyCombo);
     keyComboMap.put(key, keyCombo);
+    refreshBehavior();
   }
 
   @Override

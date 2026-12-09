@@ -1139,8 +1139,10 @@ class Actors {
    *   <li>When the WebView is active, because the IME is unintentionally dismissed by WebView's
    *       performAction implementation.
    * </ul>
+   *
+   * @param beforeSpeechStops run just before speech is stopped, only when it is
    */
-  public void interruptGentle(EventId eventId) {
+  public void interruptGentle(EventId eventId, Runnable beforeSpeechStops) {
     // Every item touch exploration moves to interrupts gently, so asking the app for its focus
     // here was a round trip on each one, the largest part of handling a hover. When dragging, that
     // was slower than the hovers came, so Backtalk fell further and further behind. The focus
@@ -1157,6 +1159,7 @@ class Actors {
     if (actorState.continuousRead.isActive()) {
       interruptSoundAndVibration();
     } else {
+      beforeSpeechStops.run();
       // Such as at the start of a touch, which may be the pause gesture.
       interruptAllFeedbackHoldingForPause();
     }

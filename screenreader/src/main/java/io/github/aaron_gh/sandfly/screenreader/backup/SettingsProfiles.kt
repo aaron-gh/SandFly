@@ -41,7 +41,7 @@ import java.util.function.Consumer
 /**
  * Settings profiles: named sets of settings that replace the settings while a profile is used. A
  * profile is used when it is chosen to be used everywhere, or in its apps and contexts: web content,
- * continuous reading, text editing and while one of its keyboards is shown. When profiles in use
+ * continuous reading, text editing, selection mode and while one of its keyboards is shown. When profiles in use
  * set the same setting, the chosen one wins, then the one higher in the list. Profiles with triggers aren't used in SandFly's own app,
  * so that its settings show the settings without them.
  *
@@ -74,6 +74,7 @@ object SettingsProfiles {
   @Volatile private var inWeb = false
   @Volatile private var inEditing = false
   @Volatile private var inReading = false
+  @Volatile private var inSelection = false
   /** The input method ID of the keyboard shown, or empty when none is. */
   @Volatile private var keyboard = ""
 
@@ -81,6 +82,7 @@ object SettingsProfiles {
   @Volatile private var watchesApps = false
   @Volatile private var watchesFocus = false
   @Volatile private var watchesReading = false
+  @Volatile private var watchesSelection = false
   @Volatile private var watchesKeyboards = false
 
   /** The profile whose settings are being changed, or null. */
@@ -227,6 +229,7 @@ object SettingsProfiles {
     watchesApps = profiles.any { it.triggers.apps.isNotEmpty() }
     watchesFocus = profiles.any { it.triggers.web || it.triggers.editing }
     watchesReading = profiles.any { it.triggers.reading }
+    watchesSelection = profiles.any { it.triggers.selection }
     watchesKeyboards = profiles.any { it.triggers.keyboards.isNotEmpty() }
     // Not followed, so not known.
     if (!watchesKeyboards) keyboard = ""
@@ -307,6 +310,14 @@ object SettingsProfiles {
     if (watchesReading) appContext?.let { scheduleApply(it) }
   }
 
+  /** Notes that selection mode, in which cursor moves select text, started or stopped. */
+  @JvmStatic
+  fun onSelectionMode(active: Boolean) {
+    if (active == inSelection) return
+    inSelection = active
+    if (watchesSelection) appContext?.let { scheduleApply(it) }
+  }
+
   /** Forgets where the user was, once SandFly stops, so that only the chosen profile applies. */
   @JvmStatic
   fun onServiceStopped(context: Context) {
@@ -314,6 +325,7 @@ object SettingsProfiles {
     inWeb = false
     inEditing = false
     inReading = false
+    inSelection = false
     keyboard = ""
     scheduleApply(context.applicationContext)
   }
@@ -346,6 +358,7 @@ object SettingsProfiles {
       (triggers.web && inWeb) ||
       (triggers.reading && inReading) ||
       (triggers.editing && inEditing) ||
+      (triggers.selection && inSelection) ||
       (keyboard.isNotEmpty() && keyboard in triggers.keyboards)
 
   /**
@@ -735,6 +748,7 @@ object SettingsProfiles {
     inWeb = false
     inEditing = false
     inReading = false
+    inSelection = false
     keyboard = ""
     // Tests don't run the main thread's posts that count a write as reloaded.
     writesInProgress.set(0)
@@ -748,11 +762,13 @@ object SettingsProfiles {
     editing: Boolean = false,
     reading: Boolean = false,
     keyboard: String = "",
+    selection: Boolean = false,
   ) {
     this.app = app
     inWeb = web
     inEditing = editing
     inReading = reading
+    inSelection = selection
     this.keyboard = keyboard
   }
 }

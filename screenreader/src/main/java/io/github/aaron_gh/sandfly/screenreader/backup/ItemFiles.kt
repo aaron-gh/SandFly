@@ -350,6 +350,7 @@ object ItemFiles {
           .put("web", triggers.web)
           .put("reading", triggers.reading)
           .put("editing", triggers.editing)
+          .put("selection", triggers.selection)
           .put("keyboards", JSONArray(triggers.keyboards.sorted()))
           .put("settings", values)
       )
@@ -762,11 +763,15 @@ object ItemFiles {
             else Macros.RunCommand(command(name, step.value) ?: step.value)
           }
         val index = all.indexOfFirst { it.id == id }
-        val read = macro.copy(steps = steps, shortcutToken = all.getOrNull(index)?.shortcutToken)
+        val replaced = all.getOrNull(index)
+        // A macro without a folder in the file stays in the folder of the macro it replaces.
+        val folder = if (replaced == null || item.has("folder") || replaced.app != macro.app) macro.folder else replaced.folder
+        val read = macro.copy(steps = steps, shortcutToken = replaced?.shortcutToken, folder = folder)
         if (index >= 0) all[index] = read else all += read
         count++
       }
       Macros.write(prefs, all)
+      Macros.keepFolders(prefs, all)
       counted(Kind.MACROS, count)
     }
 
@@ -1047,6 +1052,7 @@ object ItemFiles {
             item.optBoolean("reading", false),
             item.optBoolean("editing", false),
             keyboards,
+            item.optBoolean("selection", false),
           )
         if (SettingsProfiles.importProfile(context, name, triggers, settings)) {
           count++

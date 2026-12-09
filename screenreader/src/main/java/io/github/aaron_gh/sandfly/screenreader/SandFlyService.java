@@ -1661,6 +1661,8 @@ public class SandFlyService extends AccessibilityServiceCompat
         ScreenGrid.onAppWindowShown(lastWindowPackage);
         if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
           RecentApps.onAppShown(this, lastWindowPackage);
+          LeftTaskRemover.onAppShown(
+              this, lastWindowPackage, windowType == AccessibilityWindowInfo.TYPE_APPLICATION);
         }
         appWindowId = event.getWindowId();
         appWindowSeen = false;
@@ -2240,6 +2242,16 @@ public class SandFlyService extends AccessibilityServiceCompat
                   && (accessibilityAudioVolumeKeys == null
                       || !accessibilityAudioVolumeKeys.isAppCall()));
     }
+    // Volume up/down long press while touching the screen, before the speech volume change of a
+    // finger on the screen.
+    if (volumeKeyCommands != null
+        && volumeKeyCommands.onKeyEventWhileTouching(
+            keyEvent,
+            duringCall ->
+                volumeKeysTakenOffReason(
+                    triggerModifierPressed, duringCall, /* whileTouching= */ true))) {
+      return true;
+    }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
     // asks.
     if (volumeKeyCommands != null
@@ -2431,6 +2443,16 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Why {@link #canTakeVolumeKeys} is false, or null when it is true. */
   private @Nullable String volumeKeysTakenOffReason(
       boolean triggerModifierPressed, boolean duringPhoneCall) {
+    return volumeKeysTakenOffReason(
+        triggerModifierPressed, duringPhoneCall, /* whileTouching= */ false);
+  }
+
+  /**
+   * Why {@link #canTakeVolumeKeys} is false, or null when it is true. {@code whileTouching} leaves
+   * out the finger on the screen, for the volume key long presses while touching the screen.
+   */
+  private @Nullable String volumeKeysTakenOffReason(
+      boolean triggerModifierPressed, boolean duringPhoneCall, boolean whileTouching) {
     if (!isServiceActive()) {
       return "service not active";
     }
@@ -2439,7 +2461,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SHORTCUT_MENU_PACKAGE.contentEquals(AppGestures.appShown())) {
       return "Shortcut Menu shown";
     }
-    if (isTouchInteracting) {
+    if (isTouchInteracting && !whileTouching) {
       return "touch interaction";
     }
     if (triggerModifierPressed) {
@@ -3925,7 +3947,21 @@ public class SandFlyService extends AccessibilityServiceCompat
                         && voiceActionMonitor.getCurrentCallState()
                             == TelephonyManager.CALL_STATE_OFFHOOK)
                     || isPhoneCallAudioModeWithoutCallState(),
-            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode));
+            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode),
+            () -> isTouchInteracting && isServiceActive(),
+            keyCode -> {
+              if (processorVolumeStream != null) {
+                processorVolumeStream.onPressKeptForCommand(keyCode);
+              }
+              return Unit.INSTANCE;
+            },
+            () -> {
+              // The finger held on the screen for the press activates and types nothing on lift.
+              if (accessibilityFocusInterpreter != null) {
+                accessibilityFocusInterpreter.dropLiftActivation();
+              }
+              return Unit.INSTANCE;
+            });
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {
@@ -7371,6 +7407,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
       ScreenGrid.onAppWindowShown(frontApp);
       RecentApps.onAppShown(this, frontApp);
+      if (!frontAppIsOverlay) {
+        LeftTaskRemover.onAppShown(this, frontApp, /* ownScreen= */ true);
+      }
     }
   }
 

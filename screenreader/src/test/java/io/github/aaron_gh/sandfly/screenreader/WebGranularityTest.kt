@@ -114,6 +114,26 @@ class WebGranularityTest {
     assertFalse(traversal.handles(paragraph))
   }
 
+  /** Report 949: words went on from where the browser's last move ended, before the sentences. */
+  @Test
+  fun webTextMovesByWordFromWhereSentencesEnded() {
+    val paragraph = webNode {
+      text = "One two. Three four."
+      movementGranularities = chromeGranularities
+    }
+    val traversal = GranularityTraversal(null, CopySelection(), null)
+    assertTrue(traversal.traverseAtSentenceGranularity(paragraph, true, null))
+    val sentenceEnd = traversal.getCursorPosition(paragraph)
+    assertEquals(8, sentenceEnd)
+
+    assertTrue(traversal.moveCursorTo(paragraph, sentenceEnd))
+    assertTrue(traversal.handles(paragraph))
+    assertTrue(traversal.traverseAtGranularity(paragraph, CursorGranularity.WORD.value, true, null))
+    assertEquals(14, traversal.getCursorPosition(paragraph))
+    assertTrue(traversal.traverseAtSentenceGranularity(paragraph, true, null))
+    assertEquals(20, traversal.getCursorPosition(paragraph))
+  }
+
   @Test
   fun selectableWebTextWithoutGranularitiesIsMovedThroughBySandFly() {
     val paragraph = webNode {

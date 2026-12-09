@@ -334,6 +334,18 @@ object SystemOverviewRedirect {
       }
   }
 
+  /**
+   * Whether the system's overview is in the active window, by the window's title or the overview's
+   * views. Where the overview is a view of the home screen, this tells the two apart.
+   */
+  @JvmStatic
+  fun isSystemOverviewActive(service: AccessibilityService): Boolean {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false
+    val recents = recents(service) ?: return false
+    val root = service.rootInActiveWindow
+    return isOverview(service, null, recents, root) || looksLikeOverview(root, recents)
+  }
+
   /** Whether the overview is on screen now. Its own activity's title may be unknown. */
   private fun isOverviewShown(service: AccessibilityService, recents: ComponentName): Boolean =
     isOverview(service, null, recents) ||

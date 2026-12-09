@@ -925,10 +925,16 @@ public class TouchInteractionMonitor
             context.getResources(),
             R.string.pref_edge_zone_mm_key,
             R.string.pref_edge_zone_mm_default);
-    edgeSwipeTracker.setEdgeZone(pixelsPerCm * Math.max(zone, 1) / 10f);
+    zone = Math.max(zone, 1);
+    edgeSwipeTracker.setEdgeZone(
+        pixelsPerCm * zone / 10f,
+        pixelsPerCm * Math.max(zone, EdgeSwipeTracker.MIN_FOLLOWING_ZONE_MM) / 10f);
   }
 
-  /** Reads the corner size and tap time limit; 0 is the edge width and the system tap timeout. */
+  /**
+   * Reads the corner size and tap time limit; 0 is the edge width, at least {@link
+   * EdgeSwipeTracker#MIN_FOLLOWING_ZONE_MM}, and the system tap timeout.
+   */
   private void readCornerSettings(SharedPreferences prefs) {
     int size =
         SharedPreferencesUtils.getIntFromStringPref(
@@ -943,6 +949,7 @@ public class TouchInteractionMonitor
               context.getResources(),
               R.string.pref_edge_zone_mm_key,
               R.string.pref_edge_zone_mm_default);
+      size = Math.max(size, EdgeSwipeTracker.MIN_FOLLOWING_ZONE_MM);
     }
     cornerTapTracker.setCornerSize(pixelsPerCm * Math.max(size, 1) / 10f);
     int tapTime =

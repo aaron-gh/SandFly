@@ -72,6 +72,10 @@ class ScriptRuntime(
   var commands: Set<String> = emptySet()
     private set
 
+  /** The ids of the manifest's reading controls that have an `sf.onReadingControl` handler. */
+  var readingControls: Set<String> = emptySet()
+    private set
+
   private val addedRules = LinkedHashMap<Int, ScriptRule>()
   private var nextRule = 1
 
@@ -233,6 +237,7 @@ class ScriptRuntime(
     on("hooks") {
       hooks = it.optJSONArray("names").strings().toSet()
       commands = it.optJSONArray("commands").strings().toSet()
+      readingControls = it.optJSONArray("controls").strings().toSet()
       manager.onHooksChanged()
     }
     on("manifest") { JSONObject(script.manifest.json) }

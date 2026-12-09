@@ -18,11 +18,13 @@ package io.github.aaron_gh.sandfly.utils.input;
 
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
+import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOWS_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_ADDED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_PIP;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_REMOVED;
+import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_TITLE;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -150,6 +152,7 @@ public class WindowEventInterpreterTest {
   private static final int NOTES = 50;
   private static final int VOLUME = 60;
   private static final int DOWNLOADS = 70;
+  private static final int SHADE = 80;
 
   private static final String SETTINGS_PACKAGE = "com.android.settings";
   private static final String NOTES_PACKAGE = "com.example.notes";
@@ -530,6 +533,78 @@ public class WindowEventInterpreterTest {
             + " bounds=[0,0][0,0] | src 10\"Settings\" settled was 10\"Filters\" | A"
             + " 10\"Settings\" settled was 10\"Filters\"");
     assertFalse(interpreter.hasAccessibilityPane(SETTINGS));
+  }
+
+  @Test
+  public void paneTitleBeforeAWindowsChangeKeepsNamingASystemWindowUntilItsTitleChanges() {
+    openSettings();
+    // System UI's shade window has an untranslated title, and its pane event comes before the
+    // windows events.
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Notification shade."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
+
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "Shade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_TITLE));
+    waitMs(600);
+
+    assertEquals("Shade", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void anyPaneDisappearingEndsTheKeptPaneTitleOfASystemWindow() {
+    openSettings();
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Notification shade."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
+
+    // The pane closes under another title than it opened with.
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_DISAPPEARED, "Lock screen."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_TITLE));
+    waitMs(600);
+
+    assertEquals("NotificationShade", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void appWindowTakesItsOwnTitleAgainAfterAPane() {
+    openSettings();
+    // An app can leave a pane without saying it closed, so its window's own title is used again.
+    interpret(pane(SETTINGS, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Filters"));
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertEquals("Settings", interpreter.getWindowTitle(SETTINGS).toString());
   }
 
   @Test

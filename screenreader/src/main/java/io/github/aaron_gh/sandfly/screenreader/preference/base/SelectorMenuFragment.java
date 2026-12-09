@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder;
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory;
 import io.github.aaron_gh.sandfly.screenreader.selector.AiActions;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
@@ -62,24 +63,32 @@ public class SelectorMenuFragment extends ItemListFragment {
         CommandMenus.controls(SharedPreferencesUtils.getSharedPreferences(context))) {
       keys.add(control.getId());
     }
+    for (Pair<String, String> control : ScriptHostFactory.readingControls(context)) {
+      keys.add(control.getFirst());
+    }
     return keys;
   }
 
   @Override
-  protected int extraGroupTitle() {
-    return R.string.title_pref_custom_reading_controls;
+  protected List<Integer> extraGroupTitles() {
+    return List.of(R.string.title_pref_custom_reading_controls, R.string.title_pref_scripts);
   }
 
   @Override
-  protected List<Pair<String, CharSequence>> extraItems(Context context) {
-    List<Pair<String, CharSequence>> items = new ArrayList<>();
+  protected List<List<Pair<String, CharSequence>>> extraItems(Context context) {
+    List<Pair<String, CharSequence>> custom = new ArrayList<>();
+    List<Pair<String, CharSequence>> scripts = new ArrayList<>();
     if (FeatureSupport.doesServiceHandleDoubleTap()) {
       for (CommandMenus.Menu control :
           CommandMenus.controls(SharedPreferencesUtils.getSharedPreferences(context))) {
-        items.add(new Pair<>(control.getId(), control.getName()));
+        custom.add(new Pair<>(control.getId(), control.getName()));
+      }
+      // The reading controls of scripts that list actions for the focused item.
+      for (Pair<String, String> control : ScriptHostFactory.readingControls(context)) {
+        scripts.add(new Pair<>(control.getFirst(), control.getSecond()));
       }
     }
-    return items;
+    return List.of(custom, scripts);
   }
 
   @Override

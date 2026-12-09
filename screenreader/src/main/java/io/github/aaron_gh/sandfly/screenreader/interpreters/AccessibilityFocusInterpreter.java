@@ -1129,6 +1129,11 @@ public class AccessibilityFocusInterpreter
     focusProcessorForTapAndTouchExploration.setFingerAtScreenEdge(atEdge);
   }
 
+  /** Makes lifting the finger of the touch in progress activate and type nothing. */
+  public void dropLiftActivation() {
+    focusProcessorForTapAndTouchExploration.dropLiftActivation();
+  }
+
   /** Forgets the item touched last, so that lifting the finger now activates nothing. */
   public void forgetTouchedNode() {
     focusProcessorForTapAndTouchExploration.forgetTouchedNode();

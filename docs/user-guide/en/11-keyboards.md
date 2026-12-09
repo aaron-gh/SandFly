@@ -129,7 +129,7 @@ In every keymap, a shortcut can be any keys, with or without the SandFly key. **
 **Start editing text fields** has these values:
 
 - **On reaching**: moving SandFly focus to a text field with the keyboard gives it input focus, so you can type into it at once, and the arrow keys go to it. In web content, browse mode turns off while **Navigation** > **Smart browse mode** is on. This is the default of the SandFly, VoiceOver, NVDA, JAWS and Orca keymaps. While arrow key navigation is on, it works as **On activation**.
-- **On Tab or activation**: the arrow keys, the browse mode letters, such as E for the next edit field, and other moves read a text field without giving it input focus, and move on past it. Tab and Shift + Tab, where they are shortcuts, give the text field they reach input focus, and editing starts, as in NVDA.
+- **On Tab or activation**: the arrow keys, the browse mode letters, such as E for the next edit field, and other moves read a text field without giving it input focus, and move on past it. Tab and Shift + Tab, where they are shortcuts, give the text field they reach input focus, and editing starts, as in NVDA. This is the default of a keymap where Right Arrow or Left Arrow alone, without the SandFly key, moves to the next or previous item.
 - **On activation**: moves, Tab and Shift + Tab included, read a text field and move on past it. This is the default of the keyboard phone and BlackBerry keymaps.
 
 With **On Tab or activation** and **On activation**:

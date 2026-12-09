@@ -151,6 +151,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
     private boolean hasAccessibilityPane = false;
 
+    /** Whether the window list last listed this window as a system window, such as System UI's. */
+    private boolean systemWindow = false;
+
     public void setTitleFromWindowChange(@Nullable CharSequence newTitle) {
       if (!TextUtils.equals(this.titleFromWindowChange, newTitle)) {
         this.titleFromStateChange = null;
@@ -1123,7 +1126,27 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
             if (!TextUtils.isEmpty(title)) {
               Window oldWindow = windowIdToData.get(windowId);
               Window newWindow = (oldWindow == null) ? new Window() : oldWindow;
-              newWindow.title = title;
+              // In a system window, the title of a pane that appeared before this event keeps
+              // naming the window while the window's own title stays the same. System UI's shade
+              // window is titled "NotificationShade", untranslated, and its pane events, with the
+              // translated name of the shade or the lock screen, come before the windows events.
+              // App windows take their own title, as an app can leave a pane without saying it
+              // closed.
+              boolean system = window.getType() == AccessibilityWindowInfo.TYPE_SYSTEM;
+              boolean keepPaneTitle =
+                  oldWindow != null
+                      && system
+                      && oldWindow.hasAccessibilityPane()
+                      && (oldWindow.getTitleFromWindowChange() == null
+                          || TextUtils.equals(oldWindow.getTitleFromWindowChange(), title));
+              if (!keepPaneTitle) {
+                newWindow.title = title;
+                if (system) {
+                  // The window's own title changed: the pane's title isn't kept after it.
+                  newWindow.setHasAccessibilityPane(false);
+                }
+              }
+              newWindow.systemWindow = system;
               newWindow.setTitleFromWindowChange(title);
               windowIdToData.put(windowId, newWindow);
               LogDepth.log(TAG, depth, "windowId=%s %s", windowId, newWindow);
@@ -1183,16 +1206,34 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
   private void updateWindowTitleFromPane(AccessibilityEvent event, int depth) {
     CharSequence accessibilityPaneTitle = getAccessibilityPaneTitleFromEvent(event);
+    int windowId = AccessibilityEventUtils.getWindowId(event);
+    Window oldWindow = windowIdToData.get(windowId);
+    boolean isPaneDisappeared =
+        (event.getContentChangeTypes() & CONTENT_CHANGE_TYPE_PANE_DISAPPEARED) != 0;
+    // A system window keeps a pane's title over its own (see TYPE_WINDOWS_CHANGED), so any pane
+    // that disappears from it ends that, also one with another title or none, such as when System
+    // UI's panes don't close with the title they opened with.
+    if (isPaneDisappeared
+        && oldWindow != null
+        && oldWindow.systemWindow
+        && oldWindow.hasAccessibilityPane()) {
+      oldWindow.setHasAccessibilityPane(false);
+      @Nullable CharSequence ownTitle = oldWindow.getTitleFromWindowChange();
+      if (!TextUtils.isEmpty(ownTitle)) {
+        oldWindow.title = ownTitle;
+        if (!sourceAncestorHasPane(event)) {
+          oldWindow.setTitleFromStateChange(ownTitle);
+        }
+      }
+      LogDepth.log(TAG, depth, "windowId=%s %s pane disappeared", windowId, oldWindow);
+      return;
+    }
     if (TextUtils.isEmpty(accessibilityPaneTitle)) {
       return;
     }
 
-    int windowId = AccessibilityEventUtils.getWindowId(event);
-    Window oldWindow = windowIdToData.get(windowId);
     CharSequence title = null;
-    boolean isPaneDisappeared = false;
-    if ((event.getContentChangeTypes() & CONTENT_CHANGE_TYPE_PANE_DISAPPEARED) != 0) {
-      isPaneDisappeared = true;
+    if (isPaneDisappeared) {
       // Rollback title to titleFromWindowChange if the title was came from pane and disappeared.
       if (oldWindow != null && TextUtils.equals(accessibilityPaneTitle, oldWindow.title)) {
         title = oldWindow.getTitleFromWindowChange();

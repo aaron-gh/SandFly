@@ -83,6 +83,9 @@ public class ProcessorVolumeStream
   // 2. Stops implementing the AccessibilityEventListener
   private boolean isTouchInteracting = false;
 
+  /** Whether a finger was on the screen at the down of the last volume key press. */
+  private boolean touchAtKeyDown = false;
+
   private final ActorState actorState;
   private final VolumeButtonPatternDetector patternDetector;
 
@@ -152,6 +155,9 @@ public class ProcessorVolumeStream
 
   @Override
   public boolean onKeyEvent(KeyEvent event, EventId eventId) {
+    if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
+      touchAtKeyDown = isTouching();
+    }
     boolean handled = patternDetector.onKeyEvent(event);
 
     if (handled) {
@@ -162,6 +168,23 @@ public class ProcessorVolumeStream
     }
 
     return handled;
+  }
+
+  /**
+   * Changes the volume as a short press of {@code keyCode} does, for a press that SandFly kept from
+   * {@link #onKeyEvent} until it was known to run no command.
+   */
+  public void onPressKeptForCommand(int keyCode) {
+    wakeLock.acquire();
+    wakeLock.release();
+    // Kept only while a finger was on the screen at the key down, so it changes the speech volume
+    // even when the finger lifted before the key.
+    touchAtKeyDown = true;
+    handler.postPatternMatched(VolumeButtonPatternDetector.SHORT_PRESS_PATTERN, keyCode, null);
+  }
+
+  private boolean isTouching() {
+    return isTouchInteracting || touchInteractingIndicator.isTouchInteracting();
   }
 
   @Override
@@ -178,10 +201,8 @@ public class ProcessorVolumeStream
     boolean shouldRouteToSandFlyStream;
 
     // While continuous reading is active, we do not want to show the UI and interrupt continuous
-    // reading.
-    if (isTouchInteracting
-        || actorState.getContinuousRead().isActive()
-        || touchInteractingIndicator.isTouchInteracting()) {
+    // reading. A finger on the screen at the key down counts, also when it lifted before the key.
+    if (touchAtKeyDown || isTouching() || actorState.getContinuousRead().isActive()) {
       shouldRouteToSandFlyStream = true;
     } else {
       boolean mostRecentAdjustmentJustHappened = mostRecentVolumeKeyAdjustment.onKeyPressed();

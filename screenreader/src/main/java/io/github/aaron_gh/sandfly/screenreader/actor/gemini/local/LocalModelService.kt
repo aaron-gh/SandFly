@@ -51,6 +51,7 @@ class LocalModelService : Service() {
     val lastModified: Long,
     val processor: OnDeviceAiSettings.Processor,
     val maxTokens: Int?,
+    val noThinking: Boolean,
   )
 
   private lateinit var ipcThread: HandlerThread
@@ -207,7 +208,8 @@ class LocalModelService : Service() {
     val processor =
       OnDeviceAiSettings.Processor.entries.firstOrNull { it.id == data.getString(KEY_PROCESSOR) }
         ?: OnDeviceAiSettings.Processor.CPU
-    val config = Config(file.path, file.lastModified(), processor, maxTokens)
+    val noThinking = data.getBoolean(KEY_NO_THINKING, false)
+    val config = Config(file.path, file.lastModified(), processor, maxTokens, noThinking)
     val idleUnloadMs = data.getLong(KEY_IDLE_UNLOAD_MS, LiteRtLmLocalLlm.DEFAULT_IDLE_UNLOAD_MS)
     llm?.let {
       if (config == llmConfig) {
@@ -232,6 +234,7 @@ class LocalModelService : Service() {
           null
         },
         maxTokens,
+        noThinking,
         idleUnloadMs,
         beforeLoad = { if (checkMemory) checkFreeMemory(appContext, file.length()) },
       )
@@ -345,6 +348,9 @@ class LocalModelService : Service() {
     const val KEY_IDLE_UNLOAD_MS = "idle_unload_ms"
     const val KEY_PROCESSOR = "processor"
     const val KEY_MAX_TOKENS = "max_tokens"
+
+    /** True to turn off the thinking of a model that thinks before it answers by default. */
+    const val KEY_NO_THINKING = "no_thinking"
     const val KEY_PROMPT = "prompt"
 
     /** False to load without checking for free memory, to test running out. */

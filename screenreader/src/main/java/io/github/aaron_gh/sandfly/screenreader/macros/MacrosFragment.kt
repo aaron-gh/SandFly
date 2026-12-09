@@ -48,8 +48,9 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
 /**
- * Macros: the macros the user made, those for all apps first, then the apps that have macros, each
- * opening the same screen with [ARG_APP], which lists that app's macros.
+ * Macros: the macros the user made, the folders and macros for all apps first, then the apps that
+ * have macros, each opening the same screen with [ARG_APP], which lists that app's folders and
+ * macros. A folder opens the same screen with [ARG_FOLDER], which lists the macros in it.
  */
 class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
 
@@ -58,12 +59,21 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   /** The app whose macros the screen lists, or null for the Macros screen. */
   private val app: String? by lazy { arguments?.getString(ARG_APP)?.ifEmpty { null } }
 
+  /** The folder whose macros the screen lists, or null. Renaming the folder changes it. */
+  private val folder: String?
+    get() = arguments?.getString(ARG_FOLDER)?.ifEmpty { null }
+
   override fun getTitle(): CharSequence =
-    app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
+    folder ?: app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
 
   override fun build(screen: PreferenceGroup) {
     val app = app
+    folder?.let {
+      buildFolder(screen, app, it)
+      return
+    }
     screen.action(getString(R.string.macro_add)) { add() }
+    screen.action(getString(R.string.macro_add_folder)) { addFolder() }
     if (app == null) screen.action(getString(R.string.macro_add_app)) { addApp() }
     val all = Macros.read(prefs)
     val macros = all.filter { it.app == app }
@@ -82,21 +92,33 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
         }
       }
     }
+    val folders = Macros.folders(prefs, app)
+    if (folders.isNotEmpty()) {
+      val list = screen.category(R.string.macro_folders)
+      for (name in folders) {
+        val count = macros.count { Macros.isIn(it, name) }
+        list.link(name, resources.getQuantityString(R.plurals.macro_count, count, count), MacrosFragment::class.java) {
+          app?.let { putString(ARG_APP, it) }
+          putString(ARG_FOLDER, name)
+        }
+      }
+    }
+    val outside = macros.filter { it.folder == null }
     if (app != null) {
-      for (macro in macros) screen.macroLink(macro)
+      val list = if (folders.isNotEmpty() && outside.isNotEmpty()) screen.category(R.string.title_pref_macros) else screen
+      for (macro in outside) list.macroLink(macro)
       return
     }
-    if (macros.isNotEmpty()) {
+    if (outside.isNotEmpty()) {
       val general = screen.category(R.string.macro_all_apps)
-      for (macro in macros) general.macroLink(macro)
+      for (macro in outside) general.macroLink(macro)
     }
     val context = requireContext()
+    val counts = all.mapNotNull { it.app }.groupingBy { it }.eachCount()
+    // An app with a folder made for it and no macros yet is listed too, so the folder can be reached.
     val apps =
-      all
-        .mapNotNull { it.app }
-        .groupingBy { it }
-        .eachCount()
-        .map { (packageName, count) -> Triple(packageName, Macros.appName(context, packageName), count) }
+      (counts.keys + Macros.appsWithFolders(prefs))
+        .map { packageName -> Triple(packageName, Macros.appName(context, packageName), counts[packageName] ?: 0) }
         .sortedBy { it.second.lowercase() }
     if (apps.isNotEmpty()) {
       val list = screen.category(R.string.macro_apps)
@@ -105,6 +127,59 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
           putString(ARG_APP, packageName)
         }
       }
+    }
+  }
+
+  /** The screen of the folder [folder] of the macros of [app]: its actions, then its macros. */
+  private fun buildFolder(screen: PreferenceGroup, app: String?, folder: String) {
+    val macros = Macros.read(prefs).filter { it.app == app && Macros.isIn(it, folder) }
+    screen.action(getString(R.string.macro_add)) { add() }
+    if (ItemFileLauncher.isAvailable && macros.isNotEmpty()) {
+      val ids = macros.map { it.id }.toSet()
+      screen.action(getString(R.string.item_file_export)) {
+        files.export(folder) { ItemFiles.exportMacros(it, ids) }
+      }
+    }
+    screen.action(getString(R.string.menu_rename)) { renameFolder(app, folder) }
+    screen.action(getString(R.string.macro_delete_folder)) {
+      confirm(getString(R.string.macro_delete_folder_confirm, folder), R.string.menu_delete) {
+        Macros.deleteFolder(prefs, app, folder)
+        requireActivity().onBackPressedDispatcher.onBackPressed()
+      }
+    }
+    if (macros.isNotEmpty()) {
+      val list = screen.category(R.string.title_pref_macros)
+      for (macro in macros) list.macroLink(macro)
+    }
+  }
+
+  private fun renameFolder(app: String?, folder: String) {
+    askText(getString(R.string.menu_rename), folder, hint = getString(R.string.menu_name)) { name, _, _ ->
+      val renamed = Macros.folderName(name) ?: return@askText ""
+      val target = Macros.renameFolder(prefs, app, folder, renamed)
+      arguments?.putString(ARG_FOLDER, target)
+      activity?.title = target
+      rebuild()
+      null
+    }
+  }
+
+  /** Asks for the name of a folder, adds it to the folders of this list and opens it. */
+  private fun addFolder() {
+    askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
+      val trimmed = Macros.folderName(name) ?: return@askText ""
+      val added =
+        Macros.addFolder(prefs, trimmed, app)
+          ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
+      rebuild()
+      onPreferenceTreeClick(
+        Preference(requireContext()).apply {
+          fragment = MacrosFragment::class.java.name
+          app?.let { extras.putString(ARG_APP, it) }
+          extras.putString(ARG_FOLDER, added)
+        }
+      )
+      null
     }
   }
 
@@ -132,7 +207,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
       if (trimmed.isEmpty()) {
         ""
       } else {
-        val macro = Macros.add(prefs, trimmed, app)
+        val macro = Macros.add(prefs, trimmed, app, folder)
         rebuild()
         onPreferenceTreeClick(
           Preference(requireContext()).apply {
@@ -148,6 +223,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   companion object {
     /** The argument with the package of the app whose macros the screen lists. */
     const val ARG_APP = "app"
+
+    /** The argument with the name of the folder whose macros the screen lists. */
+    const val ARG_FOLDER = "folder"
   }
 }
 
@@ -451,9 +529,16 @@ class MacroFragment : MacroEditorFragment() {
         macro.app?.let { Macros.appName(context, it) } ?: getString(R.string.macro_all_apps),
       ) {
         chooseApp(getString(R.string.macro_all_apps)) { packageName, _ ->
-          macro()?.let { Macros.update(prefs, it.copy(app = packageName.ifEmpty { null })) }
+          macro()?.let {
+            val app = packageName.ifEmpty { null }
+            // The folders are those of the list of the app, so the macro leaves its folder.
+            if (app != it.app) Macros.update(prefs, it.copy(app = app, folder = null))
+          }
           rebuild()
         }
+      }
+      screen.action(getString(R.string.macro_folder), macro.folder ?: getString(R.string.macro_no_folder)) {
+        chooseFolder()
       }
       screen.switch(getString(R.string.macro_in_actions), macro.inActions) { checked ->
         macro()?.let { Macros.update(prefs, it.copy(inActions = checked)) }
@@ -1261,6 +1346,35 @@ class MacroFragment : MacroEditorFragment() {
         null
       }
     }
+  }
+
+  /** Asks for the folder of the macro among the folders of its list, or no folder, or a new one. */
+  private fun chooseFolder() {
+    val macro = macro() ?: return
+    val folders = Macros.folders(prefs, macro.app)
+    val items = listOf(getString(R.string.macro_no_folder)) + folders + getString(R.string.macro_add_folder)
+    val checked = if (macro.folder == null) 0 else folders.indexOfFirst { Macros.isIn(macro, it) } + 1
+    choose(getString(R.string.macro_folder), items, checked) { index ->
+      when {
+        index == 0 -> setFolder(null)
+        index <= folders.size -> setFolder(folders[index - 1])
+        else ->
+          askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
+            val trimmed = Macros.folderName(name) ?: return@askText ""
+            val app = macro()?.app
+            val added =
+              Macros.addFolder(prefs, trimmed, app)
+                ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
+            setFolder(added)
+            null
+          }
+      }
+    }
+  }
+
+  private fun setFolder(folder: String?) {
+    macro()?.let { Macros.update(prefs, it.copy(folder = folder)) }
+    rebuild()
   }
 
   private fun addToHomeScreen() {

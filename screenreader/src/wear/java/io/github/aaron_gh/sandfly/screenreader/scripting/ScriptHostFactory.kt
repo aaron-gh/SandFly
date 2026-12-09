@@ -37,6 +37,10 @@ object ScriptHostFactory {
 
   @JvmStatic
   @Suppress("UNUSED_PARAMETER")
+  fun readingControls(context: Context): List<Pair<String, String>> = emptyList()
+
+  @JvmStatic
+  @Suppress("UNUSED_PARAMETER")
   fun scriptFiles(context: Context): Map<String, Map<String, ByteArray>> = emptyMap()
 
   @JvmStatic

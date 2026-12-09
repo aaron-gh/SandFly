@@ -85,12 +85,13 @@ class LocalModelManager private constructor(context: Context) {
   fun activeModel(): LocalModel? = store.installed(preferredModel())
 
   /** The model the user chose, or the best one for this phone when they have not chosen. */
-  fun preferredModel(): LocalModel = OnDeviceAiSettings.preferredModel(prefs, totalRamBytes())
+  fun preferredModel(): LocalModel =
+    OnDeviceAiSettings.preferredModel(prefs, totalRamBytes()) { store.isInstalled(it) }
 
   /** The models to offer on this phone, or all of them when memory limits are ignored. */
   fun availableModels(): List<LocalModel> =
     if (OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
-      LocalModel.choices
+      LocalModel.choices + OnDeviceAiSettings.replacedInUse(totalRamBytes()) { store.isInstalled(it) }
     } else {
       OnDeviceAiSettings.modelsFor(totalRamBytes()) { store.isInstalled(it) }
     }
@@ -224,6 +225,7 @@ class LocalModelManager private constructor(context: Context) {
         result == ModelDownloader.Result.Done &&
           model.npuChip != null &&
           runCatching { NpuRuntime.ensure(appContext, model.npuChip) }.isFailure
+      if (result == ModelDownloader.Result.Done) deleteReplaced(model)
       setState(if (runtimeFailed) State.Failed(ModelFiles.Failure.NETWORK) else stateAfter(result))
     } catch (e: Throwable) {
       LogUtils.e(TAG, "Downloading %s failed: %s", model, e)
@@ -263,6 +265,21 @@ class LocalModelManager private constructor(context: Context) {
   }
 
   /**
+   * Deletes the downloaded models that [model] replaced, now that it is installed. Runs on the
+   * worker thread.
+   */
+  private fun deleteReplaced(model: LocalModel) {
+    val replaced =
+      LocalModel.replacedModels(model).filter {
+        store.isInstalled(it) || store.partialBytes(it) > 0
+      }
+    if (replaced.isEmpty()) return
+    synchronized(llmLock) { if (llmKey?.first in replaced) releaseLlm() }
+    replaced.forEach { store.delete(it) }
+    closer.execute { LiteRtCaches.deleteUnused(appContext.cacheDir, store.installedModels()) }
+  }
+
+  /**
    * Sets the processor that models run on, and deletes the caches made for the previous one once the
    * running model closes.
    */
@@ -284,20 +301,34 @@ class LocalModelManager private constructor(context: Context) {
     }
     setState(State.Importing)
     worker.execute {
-      val model =
-        try {
-          store.importUnknown {
-            appContext.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open")
+      var model: LocalModel? = null
+      try {
+        model =
+          try {
+            store.importUnknown {
+              appContext.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open")
+            }
+          } catch (_: IOException) {
+            null
+          } catch (e: Exception) {
+            // Another app's provider can throw anything, such as SecurityException.
+            LogUtils.e(TAG, "Importing a model failed: %s", e)
+            null
           }
-        } catch (_: IOException) {
-          null
-        } catch (e: Exception) {
-          // Another app's provider can throw anything, such as SecurityException.
-          LogUtils.e(TAG, "Importing a model failed: %s", e)
-          null
+        // The model is installed whether or not the models it replaced can be deleted.
+        model?.let {
+          try {
+            deleteReplaced(it)
+          } catch (e: Exception) {
+            LogUtils.e(TAG, "Deleting replaced models failed: %s", e)
+          }
         }
-      setState(if (model == null) State.Failed(ModelFiles.Failure.HASH_MISMATCH) else State.Idle)
-      main.post { onDone(model) }
+      } finally {
+        // Also after an Error, so that the state doesn't stay at Importing.
+        val imported = model
+        setState(if (imported == null) State.Failed(ModelFiles.Failure.HASH_MISMATCH) else State.Idle)
+        main.post { onDone(imported) }
+      }
     }
   }
 

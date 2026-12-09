@@ -117,7 +117,7 @@ With a physical keyboard, these commands, in the **Web** category, list the elem
 - **Show controls list**
 - **Show tables list**
 
-Each opens screen search with the list of one kind of element. Select an element to move focus to it. With a physical keyboard connected, screen search also has the buttons **All**, **Headings**, **Landmarks**, **Links**, **Controls** and **Tables**, which show one kind of element. See [](#reading-search).
+Each opens screen search with the list of one kind of element. Select an element to move focus to it. Outside web content, the links list has each link in the text of an item, such as the links in a chat message, listed by its text. Selecting one moves focus to the item and opens the link. An item whose whole text is one link is listed as the item. With a physical keyboard connected, screen search also has the buttons **All**, **Headings**, **Landmarks**, **Links**, **Controls** and **Tables**, which show one kind of element. See [](#reading-search).
 
 **Speak URL** reads the address of the focused link, and **Speak page URL** reads the address of the page. Both are keyboard commands. See [](#keyboards).
 

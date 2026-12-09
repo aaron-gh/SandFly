@@ -68,6 +68,8 @@ With **Navigation** > **Speak items before they scroll into view** on, SandFly s
 
 When a swipe at the end of the screen scrolls a list a page, SandFly continues as soon as the list starts to move. TalkBack can then find rows at their old places, or a reused row with its old text, and skip items or jump back. On Android 13 and later, SandFly reads the list again from the app at that moment, on several threads at once. When the next item still isn't on screen, SandFly checks again on each frame until the list stops, for at most about 300 ms, instead of scrolling a second page while the first is still moving. In walks through the Android Settings list on an emulator, the time from lifting your finger to speech on swipes that scroll was the same as before.
 
+In lists made with Jetpack Compose, the header of the section in view stays at the top and covers the rows that scroll under it. TalkBack goes back from a row partly under the header to the header, and skips the rows hidden under it. SandFly scrolls back to those rows first, when the row is labelled or has a role, as in banking apps' lists of payments.
+
 ### Reading order kept between swipes
 
 On each swipe, TalkBack requests every item on the screen from the app and waits for each answer. SandFly keeps the reading order between swipes, and builds it again only when the screen changes, or when SandFly scrolls or clicks. Changes to text or state, such as a clock that ticks or a progress bar that moves, don't discard the order.
@@ -1694,6 +1696,7 @@ A condition is a list of tests: **Item on screen**, **Focused item**, **Focus is
 
 - **Run only when**, on the screen of the macro: a condition that the macro needs to run. When it isn't met, the command does nothing, and **Run now** announces "Macro not run. Run only when: not met".
 - **App**: limits the macro to an app, which must be in front. The **Macros** screen lists the macros of **All apps**, and under **Apps**, each app with its macros.
+- **Folder**: lists the macro in a folder. The macros of all apps and those of each app have folders of their own, made with **Add folder** and listed under **Folders**. A folder has **Add macro**, **Export to file**, **Rename** and **Delete folder**, which moves its macros out of it. Folders only change where macros are listed, and are kept in item files, backups and Settings sync, but not in directory uploads.
 - **Show in Actions**: lists the macro in the **Actions** menu and the **Actions** reading control of every item of its app, or of every app for **All apps**, after the actions of the app. **Show in Actions only when** limits it to items that meet a condition; on those items, **Change reading control automatically** selects the **Actions** reading control.
 - **Add to home screen**: adds a home screen shortcut that runs the macro on the screen it is opened from. Renaming the macro renames the shortcut, and deleting the macro disables it.
 
@@ -2017,7 +2020,7 @@ A settings profile is a named set of settings that replace the SandFly settings 
 
 - **Use now** uses the profile everywhere, until **Stop using**. One profile at a time is used this way.
 - **Change settings** opens the settings with the profile applied, and every setting changed there goes to the profile until the screen of the profile is shown again or another app opens; SandFly announces "Changes go to" and "Changes saved to" with the name of the profile.
-- **Use automatically** has **Web content**, **Continuous reading** and **Text editing**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, and while focus is in an edit field or on the keyboard.
+- **Use automatically** has **Web content**, **Continuous reading**, **Text editing** and **Text selection mode**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, while focus is in an edit field or on the keyboard, and while selection mode is on.
 - **Apps** and **Keyboards**: the profile is used while one of the apps or keyboards listed there is shown.
 - **Settings in this profile** lists the settings that the profile sets, by their titles; choosing one removes it from the profile.
 - **Rename**, **Move up**, **Move down**, **Export to file** and **Delete**.

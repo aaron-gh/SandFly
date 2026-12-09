@@ -59,6 +59,16 @@ data class LocalModel(
    * into English, and the answers back: see [ModelTranslation].
    */
   val languages: Set<String>? = null,
+  /**
+   * Whether the model's template thinks before it answers unless told not to. Thinking is turned
+   * off for it, since the thought takes longer than the answer.
+   */
+  val thinksByDefault: Boolean = false,
+  /**
+   * The [id] of the model that replaced this one. A replaced model is not offered; a downloaded
+   * file keeps answering until the replacement is downloaded, and is then deleted.
+   */
+  val replacedBy: String? = null,
 ) {
   val localFileName: String
     get() = localName ?: "$id.litertlm"
@@ -72,6 +82,7 @@ data class LocalModel(
   companion object {
     private const val GIB = 1024L * 1024L * 1024L
     private val ENGLISH_ONLY = setOf("en")
+    private const val LFM3_VL_2B = "lfm3-vl-2b"
 
     val entries: List<LocalModel> = listOf(
     LocalModel(
@@ -158,6 +169,7 @@ data class LocalModel(
       license = "Custom licence",
       experimental = true,
       languages = setOf("en", "ar", "zh", "fr", "de", "ja", "ko", "pt", "es"),
+      replacedBy = LFM3_VL_2B,
     ),
     LocalModel(
       id = "lfm25-vl-1.6b",
@@ -173,6 +185,7 @@ data class LocalModel(
       license = "Custom licence",
       experimental = true,
       languages = setOf("en", "ar", "zh", "fr", "de", "ja", "ko", "es"),
+      replacedBy = LFM3_VL_2B,
     ),
     LocalModel(
       id = "lfm25-vl-3b",
@@ -192,6 +205,27 @@ data class LocalModel(
           "en", "ar", "zh", "fr", "de", "it", "ja", "ko", "pt", "es", "vi", "th", "id", "hi", "ru",
           "pl",
         ),
+      replacedBy = LFM3_VL_2B,
+    ),
+    LocalModel(
+      id = LFM3_VL_2B,
+      name = "LFM3-VL 2B",
+      repo = "litert-community/LFM3-VL-2B-LiteRT",
+      // The 4,096-token build of the int4 file: the same weights, with room for long prompts.
+      fileName = "LFM3-VL-2B_int4_ctx4096.litertlm",
+      revision = "547c6c9504d9fe87aa7465e57ce3231b4b9136c6",
+      sizeBytes = 2_071_674_880L,
+      sha256 = "fc1a6c38f4084d501f9a05f14c7576ef22378c0d3bf7b8ff72e9e67694cdd0b3",
+      minTotalRamGib = 6,
+      note = "Medium size.",
+      license = "Custom licence",
+      experimental = true,
+      languages =
+        setOf(
+          "en", "ar", "zh", "fr", "de", "it", "ja", "ko", "pt", "es", "vi", "th", "id", "hi", "ru",
+          "pl",
+        ),
+      thinksByDefault = true,
     ),
     LocalModel(
       id = "qwen35-vl-0.8b",
@@ -462,13 +496,17 @@ data class LocalModel(
     ),
     )
 
-    /** The models the user can choose: those that run on the CPU and GPU. */
+    /** The models the user can choose: those that run on the CPU and GPU and are not replaced. */
     val choices: List<LocalModel>
-      get() = entries.filter { it.npuChip == null }
+      get() = entries.filter { it.npuChip == null && it.replacedBy == null }
 
     val E2B: LocalModel = entries.first { it.id == "e2b" }
     val E4B: LocalModel = entries.first { it.id == "e4b" }
 
     fun fromId(id: String?): LocalModel? = entries.firstOrNull { it.id == id }
+
+    /** The models that [model] replaced. */
+    fun replacedModels(model: LocalModel): List<LocalModel> =
+      entries.filter { it.replacedBy == model.id }
   }
 }

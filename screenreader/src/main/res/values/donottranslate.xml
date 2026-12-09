@@ -660,6 +660,8 @@
     <string name="pref_volume_down_double_press_key" translatable="false">pref_volume_down_double_press</string>
     <string name="pref_volume_down_triple_press_key" translatable="false">pref_volume_down_triple_press</string>
     <string name="pref_volume_down_long_press_key" translatable="false">pref_volume_down_long_press</string>
+    <string name="pref_volume_up_long_press_touching_key" translatable="false">pref_volume_up_long_press_touching</string>
+    <string name="pref_volume_down_long_press_touching_key" translatable="false">pref_volume_down_long_press_touching</string>
     <string name="pref_mute_key_dictates_key" translatable="false">pref_mute_key_dictates</string>
     <string name="pref_mute_key_press_key" translatable="false">pref_mute_key_press</string>
     <string name="pref_volume_key_long_press_duration_key" translatable="false">pref_volume_key_long_press_duration</string>
@@ -2631,12 +2633,16 @@
     <string name="pref_edge_zone_mm_key" translatable="false">pref_edge_zone_mm</string>
     <string name="pref_edge_zone_mm_default" translatable="false">5</string>
     <string-array name="pref_edge_zone_mm_entries">
+      <item>@string/value_distance_2mm</item>
+      <item>@string/value_distance_3mm</item>
       <item>@string/value_distance_5mm</item>
       <item>@string/value_distance_10mm</item>
       <item>@string/value_distance_15mm</item>
       <item>@string/value_distance_20mm</item>
     </string-array>
     <string-array name="pref_edge_zone_mm_values">
+      <item>2</item>
+      <item>3</item>
       <item>5</item>
       <item>10</item>
       <item>15</item>

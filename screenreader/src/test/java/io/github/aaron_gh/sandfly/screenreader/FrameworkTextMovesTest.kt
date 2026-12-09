@@ -308,6 +308,18 @@ class FrameworkTextMovesTest {
   }
 
   @Test
+  fun thePositionIsGivenOnceKnown() {
+    val node = textView("one two")
+    assertEquals(-1, moves.position(node))
+    moves.onSelectionCleared(listOf(node))
+    assertEquals(-1, moves.position(node))
+    speak(node, MOVEMENT_GRANULARITY_WORD, forward = true)
+    assertEquals(3, moves.position(node))
+    moves.onCursorSet(node)
+    assertEquals(-1, moves.position(node))
+  }
+
+  @Test
   fun clearingForgetsThePositions() {
     val node = clearedTextView("one two")
     moves.clear()

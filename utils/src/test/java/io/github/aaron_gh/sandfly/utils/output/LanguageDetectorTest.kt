@@ -16,6 +16,9 @@
 
 package io.github.aaron_gh.sandfly.utils.output
 
+import android.text.SpannableString
+import android.text.Spanned
+import android.text.style.LocaleSpan
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -209,5 +212,73 @@ class LanguageDetectorTest {
       listOf("Привіт.=ru"),
       detect("Привіт.", czech, state(scripts = mapOf("Cyrl" to "ru"))),
     )
+  }
+
+  /** Each language mark of [text] after detection, as "text=language", in order. */
+  private fun marks(
+    text: CharSequence,
+    voice: Locale = english,
+    state: LanguageVoices.State = state(),
+    chosen: Locale? = null,
+  ): List<String> {
+    val marked = LanguageSwitch.markDetectedLanguages(text, chosen, voice, state, null)
+    if (marked !is Spanned) return emptyList()
+    return marked
+      .getSpans(0, marked.length, LocaleSpan::class.java)
+      .sortedBy { marked.getSpanStart(it) }
+      .map {
+        marked.subSequence(marked.getSpanStart(it), marked.getSpanEnd(it)).toString() +
+          "=" +
+          it.locale!!.toLanguageTag()
+      }
+  }
+
+  private fun markedAs(text: String, tag: String): SpannableString =
+    SpannableString(text).apply {
+      setSpan(LocaleSpan(Locale.forLanguageTag(tag)), 0, text.length, 0)
+    }
+
+  @Test
+  fun textInAScriptTheAppsMarkIsNotWrittenInIsDetected() {
+    // An app that marks all its text as English, with Mongolian and Russian added.
+    val mongolianAndRussian = state("mn", "ru")
+    assertEquals(
+      listOf("Home: =en", "Өнөөдөр сайхан өдөр байна.=mn"),
+      marks(markedAs("Home: Өнөөдөр сайхан өдөр байна.", "en"), state = mongolianAndRussian),
+    )
+    assertEquals(
+      listOf("Добрый день.=ru"),
+      marks(markedAs("Добрый день.", "en-US"), state = state("ru")),
+    )
+  }
+
+  @Test
+  fun textInTheScriptOfTheAppsMarkKeepsTheMark() {
+    // German has letters English doesn't, but the app said the text is English.
+    assertEquals(
+      listOf("Grüße aus München.=en"),
+      marks(markedAs("Grüße aus München.", "en"), state = state("de")),
+    )
+    // The language chosen from the language menu.
+    assertEquals(
+      listOf("Добрый день.=en"),
+      marks(markedAs("Добрый день.", "en"), state = state("ru"), chosen = Locale.ENGLISH),
+    )
+    // Serbian is written in Cyrillic too.
+    assertEquals(
+      listOf("Добар дан.=sr"),
+      marks(markedAs("Добар дан.", "sr"), state = state("ru")),
+    )
+  }
+
+  @Test
+  fun scriptsOfManyLanguageTags_keepsABoundedCache() {
+    repeat(LanguageDetector.MAX_LANGUAGE_SCRIPTS * 3) {
+      LanguageDetector.scriptsOf(Locale.forLanguageTag("en-x-tag$it"))
+      LanguageDetector.scriptsOf(Locale.forLanguageTag("q${'a' + it / 26}${'a' + it % 26}"))
+    }
+    assertEquals(LanguageDetector.MAX_LANGUAGE_SCRIPTS, LanguageDetector.languageScriptsSize())
+    assertEquals(setOf("Cyrl"), LanguageDetector.scriptsOf(Locale.forLanguageTag("ru-RU-x-private")))
+    assertEquals(setOf("Arab"), LanguageDetector.scriptsOf(Locale.forLanguageTag("pa-PK")))
   }
 }

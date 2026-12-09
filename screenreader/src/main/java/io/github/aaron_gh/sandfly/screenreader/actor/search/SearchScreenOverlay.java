@@ -39,6 +39,7 @@ import android.text.Editable;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.text.style.ClickableSpan;
 import android.text.TextWatcher;
 import android.text.style.LocaleSpan;
 import android.text.style.StyleSpan;
@@ -69,6 +70,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -492,7 +494,10 @@ public class SearchScreenOverlay implements SearchObserver {
    * @param position the index value in the matched list.
    */
   private void postPerformFocusNode(int position) {
-    final AccessibilityNode clickedNode = searchState.getResult(position).node();
+    final MatchedNodeInfo clicked = searchState.getResult(position);
+    final AccessibilityNode clickedNode = clicked.node();
+    // A link in the text of an item is activated, after focus is put on the item.
+    @Nullable final ClickableSpan link = clicked.link();
 
     if (clickedNode.isWebContainer()) {
       // Since we are able to find nodes outside of current screen for webView, we need to
@@ -507,6 +512,14 @@ public class SearchScreenOverlay implements SearchObserver {
     hide();
 
     final Handler handler = new Handler();
+    // Run once focus is put on the item, so that the link opens from the item in focus.
+    @Nullable
+    final Runnable activateLink =
+        link == null
+            ? null
+            : () ->
+                LinkUtils.activateLinkSpan(
+                    service, new LinkUtils.LinkSpan(link, clicked.getNodeText()));
     handler.postDelayed(
         new Runnable() {
           int counter = 0;
@@ -526,6 +539,9 @@ public class SearchScreenOverlay implements SearchObserver {
               pipeline.returnFeedback(
                   EVENT_ID_UNTRACKED,
                   Feedback.focus(CACHE).setTarget(focusableVisibleNode.getCompat()));
+              if (activateLink != null) {
+                handler.postDelayed(activateLink, DELAY_FIND_NODE_MILLISEC);
+              }
             } else {
               // Can not found a focusable visible node, post-delay to try again later or set as
               // the clicked node itself if exceed maximum retry.
@@ -537,6 +553,9 @@ public class SearchScreenOverlay implements SearchObserver {
                 // state is stable.
                 pipeline.returnFeedback(
                     EVENT_ID_UNTRACKED, Feedback.focus(CACHE).setTarget(clickedNode.getCompat()));
+                if (activateLink != null) {
+                  handler.postDelayed(activateLink, DELAY_FIND_NODE_MILLISEC);
+                }
               }
             }
 

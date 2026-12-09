@@ -771,6 +771,8 @@ class TrainerLimits(
   /** The time a one-finger swipe has to travel each further centimetre. */
   val swipeContinueMs: Long,
   val edgeZonePx: Float,
+  /** The zone that leaving an edge menu counts in, as EdgeSwipeTracker takes it. */
+  val edgeMenuZonePx: Float = edgeZonePx,
   val edgeFirstStagePx: Float,
   val edgeSecondStagePx: Float,
   val cornerSizePx: Float,
@@ -827,7 +829,7 @@ class TrainerLimits(
       val cornerMm =
         mm(R.string.pref_corner_size_mm_key, R.string.pref_corner_size_mm_default).takeIf {
           it > 0
-        } ?: edgeZoneMm
+        } ?: maxOf(edgeZoneMm, EdgeSwipeTracker.MIN_FOLLOWING_ZONE_MM)
       val firstClickMm =
         maxOf(mm(R.string.pref_edge_first_click_mm_key, R.string.pref_edge_first_click_mm_default), 1)
       val secondClickMm =
@@ -853,6 +855,7 @@ class TrainerLimits(
           GestureConfiguration.scaleSwipeStartThresholdMs(SWIPE_START_MS_PER_CM).toLong(),
         swipeContinueMs = continueMs.toLong(),
         edgeZonePx = pxPerCm * maxOf(edgeZoneMm, 1) / 10f,
+        edgeMenuZonePx = pxPerCm * maxOf(edgeZoneMm, EdgeSwipeTracker.MIN_FOLLOWING_ZONE_MM) / 10f,
         edgeFirstStagePx = pxPerCm * firstClickMm / 10f,
         // The second click setting is the way on from the first click, as EdgeSwipeTracker takes it.
         edgeSecondStagePx = pxPerCm * (firstClickMm + secondClickMm) / 10f,

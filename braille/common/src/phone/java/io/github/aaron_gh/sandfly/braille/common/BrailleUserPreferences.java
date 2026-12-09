@@ -520,6 +520,33 @@ public class BrailleUserPreferences {
         .apply();
   }
 
+  /** The largest ignored edge of the braille keyboard, in millimeters. */
+  public static final int IGNORED_EDGE_MAX_MM = 30;
+
+  /**
+   * Reads the widths of the ignored edges of the braille keyboard, in millimeters, for the top,
+   * right, bottom and left edges as the user holds the device. 0 ignores none.
+   */
+  public static int[] readIgnoredEdgesMm(Context context) {
+    SharedPreferences prefs = getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME);
+    int[] keys = {
+      R.string.pref_brailleime_ignored_edge_top,
+      R.string.pref_brailleime_ignored_edge_right,
+      R.string.pref_brailleime_ignored_edge_bottom,
+      R.string.pref_brailleime_ignored_edge_left
+    };
+    int[] mm = new int[keys.length];
+    for (int i = 0; i < keys.length; i++) {
+      String value = prefs.getString(context.getString(keys[i]), "0");
+      try {
+        mm[i] = Math.max(0, Math.min(IGNORED_EDGE_MAX_MM, Integer.parseInt(value)));
+      } catch (NumberFormatException e) {
+        mm[i] = 0;
+      }
+    }
+    return mm;
+  }
+
   /** Reads whether the braille keyboard dots move toward where the fingers land while typing. */
   public static boolean readDotTracking(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)

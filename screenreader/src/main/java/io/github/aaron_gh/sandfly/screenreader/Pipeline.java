@@ -255,7 +255,7 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
 
   /**
    * Counts cancellations of focus hints by feedback that speaks nothing, such as a key press or a
-   * click, and by stopping or pausing all speech. Stopping speech posts the stopped utterance's
+   * click, and by stopping or pausing speech. Stopping speech posts the stopped utterance's
    * completion, so the completion can run after the cancellation that should have dropped its
    * hint. A completion that runs after such a cancellation doesn't schedule the hint.
    */
@@ -431,7 +431,10 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
         actors.interruptSoundAndVibration();
       }
       if (part.interruptGentle()) {
-        actors.interruptGentle(feedback.eventId());
+        // Speech stopped this way, such as at the start of a touch that may be the pause gesture,
+        // drops the usage hint that waits for it. Otherwise the hint, 400 ms after the touch
+        // started, could speak before the pause gesture is recognised and be what is paused.
+        actors.interruptGentle(feedback.eventId(), () -> dropWaitingHints(part.senderName()));
       }
 
       if (diagnosticOverlayController.isHighlightOverlayEnabled()) {

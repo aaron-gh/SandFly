@@ -321,6 +321,81 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aReadingControlListsActionsThatRunWhenChosen() {
+    host.answers["manifest"] = { """{"commands":[],"readingControls":[{"id":"audio","title":"Audio"}]}""" }
+    run(
+      """
+      sf.onReadingControl('audio', function(item)
+        return {
+          { title = ' Seek forward ', run = function(row) sf.speak('forward ' .. row.text) end },
+          { title = 'Seek forward', run = function() sf.speak('again') end },
+          { title = 'Speed' },
+          { title = 'Speed 2x', run = function() sf.speak('2x') end },
+        }
+      end)
+      """
+    )
+    val hooks = host.calls.last { it.first == "hooks" }.second!!
+    assertEquals("audio", hooks.getJSONArray("controls").getString(0))
+    val node = JSONObject().put("handle", 1).put("text", "Voice message")
+    val answer = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", node))!!)
+    val titles = answer.getJSONArray("titles")
+    assertEquals(listOf("Seek forward", "Speed 2x"), List(titles.length()) { titles.getString(it) })
+    dispatch("runAction", JSONObject().put("offer", answer.getInt("offer")).put("title", "Seek forward"))
+    assertEquals(listOf("forward Voice message"), host.spoken())
+  }
+
+  @Test
+  fun aReadingControlsLastListRunsAfterManyOtherOffers() {
+    host.answers["manifest"] = {
+      """{"commands":[],"readingControls":[{"id":"audio","title":"Audio"},{"id":"other","title":"Other"}]}"""
+    }
+    run(
+      """
+      sf.onReadingControl('audio', function(item)
+        return { { title = 'Play', run = function(row) sf.speak('play ' .. row.text) end } }
+      end)
+      sf.onReadingControl('other', function() return { { title = 'Go', run = function() end } } end)
+      sf.onActions(function() return { { title = 'Copy', run = function() end } } end)
+      """
+    )
+    val first = JSONObject().put("handle", 1).put("text", "first")
+    val older = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", first))!!)
+    val node = JSONObject().put("handle", 2).put("text", "Voice message")
+    val audio = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", node))!!)
+    repeat(30) {
+      dispatch("controlActions", JSONObject().put("id", "other").put("node", node))
+      dispatch("actions", JSONObject().put("node", node))
+    }
+    dispatch("runAction", JSONObject().put("offer", audio.getInt("offer")).put("title", "Play"))
+    // The control's earlier list is replaced, so it runs nothing rather than the wrong item.
+    dispatch("runAction", JSONObject().put("offer", older.getInt("offer")).put("title", "Play"))
+    assertEquals(listOf("play Voice message"), host.spoken())
+  }
+
+  @Test
+  fun aReadingControlWithoutAHandlerListsNothing() {
+    host.answers["manifest"] = { """{"commands":[],"readingControls":[{"id":"audio","title":"Audio"}]}""" }
+    run(
+      """
+      local stop = sf.onReadingControl('audio', function() return { { title = 'Play', run = function() end } } end)
+      stop()
+      """
+    )
+    val hooks = host.calls.last { it.first == "hooks" }.second!!
+    assertEquals(0, hooks.optJSONArray("controls")?.length() ?: 0)
+    val answer = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", JSONObject()))!!)
+    assertEquals(0, answer.optJSONArray("titles")?.length() ?: 0)
+  }
+
+  @Test
+  fun onReadingControlNeedsAControlOfTheManifest() {
+    run("local ok, err = pcall(sf.onReadingControl, 'audio', function() end) sf.speak(tostring(ok) .. ' ' .. err)")
+    assertTrue(host.spoken().single(), host.spoken().single().startsWith("false "))
+    assertTrue(host.spoken().single(), "declares no reading control audio" in host.spoken().single())
+  }
+
+  @Test
   fun sleepGoesOnAfterTheTimer() {
     run("sf.speak('before') sf.sleep(50) sf.speak('after')")
     val timer = host.calls.single { it.first == "timer.set" }.second!!
