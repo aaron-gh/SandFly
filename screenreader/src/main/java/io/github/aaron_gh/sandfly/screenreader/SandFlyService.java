@@ -2240,6 +2240,11 @@ public class SandFlyService extends AccessibilityServiceCompat
                   && (accessibilityAudioVolumeKeys == null
                       || !accessibilityAudioVolumeKeys.isAppCall()));
     }
+    // Volume up/down long press while touching the screen, before the speech volume change of a
+    // finger on the screen.
+    if (volumeKeyCommands != null && volumeKeyCommands.onKeyEventWhileTouching(keyEvent)) {
+      return true;
+    }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
     // asks.
     if (volumeKeyCommands != null
@@ -3925,7 +3930,21 @@ public class SandFlyService extends AccessibilityServiceCompat
                         && voiceActionMonitor.getCurrentCallState()
                             == TelephonyManager.CALL_STATE_OFFHOOK)
                     || isPhoneCallAudioModeWithoutCallState(),
-            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode));
+            keyCode -> speechVolumeKeys != null && speechVolumeKeys.adjust(keyCode),
+            () -> isTouchInteracting && isServiceActive(),
+            keyCode -> {
+              if (processorVolumeStream != null) {
+                processorVolumeStream.onPressKeptForCommand(keyCode);
+              }
+              return Unit.INSTANCE;
+            },
+            () -> {
+              // The finger held on the screen for the press activates and types nothing on lift.
+              if (accessibilityFocusInterpreter != null) {
+                accessibilityFocusInterpreter.dropLiftActivation();
+              }
+              return Unit.INSTANCE;
+            });
     ringerModeAndScreenMonitor.addScreenChangedListener(
         (isInteractive, eventId) -> {
           if (!isInteractive) {

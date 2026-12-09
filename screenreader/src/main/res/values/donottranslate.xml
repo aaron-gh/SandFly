@@ -660,6 +660,8 @@
     <string name="pref_volume_down_double_press_key" translatable="false">pref_volume_down_double_press</string>
     <string name="pref_volume_down_triple_press_key" translatable="false">pref_volume_down_triple_press</string>
     <string name="pref_volume_down_long_press_key" translatable="false">pref_volume_down_long_press</string>
+    <string name="pref_volume_up_long_press_touching_key" translatable="false">pref_volume_up_long_press_touching</string>
+    <string name="pref_volume_down_long_press_touching_key" translatable="false">pref_volume_down_long_press_touching</string>
     <string name="pref_mute_key_dictates_key" translatable="false">pref_mute_key_dictates</string>
     <string name="pref_mute_key_press_key" translatable="false">pref_mute_key_press</string>
     <string name="pref_volume_key_long_press_duration_key" translatable="false">pref_volume_key_long_press_duration</string>

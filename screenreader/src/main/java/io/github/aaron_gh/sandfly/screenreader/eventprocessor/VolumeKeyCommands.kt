@@ -37,7 +37,8 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 /**
  * Volume keys > Volume up/down press, double press, triple press and long press: runs their
  * commands, and changes the volume itself for presses that are kept from Android but run no
- * command. The single press commands apply only with SandFly handles every volume key press.
+ * command. The single press commands apply only with SandFly handles every volume key press. Also
+ * runs the commands of Volume up/down long press while touching the screen.
  */
 class VolumeKeyCommands(
   private val context: Context,
@@ -55,6 +56,15 @@ class VolumeKeyCommands(
    * false for other presses.
    */
   private val changeSpeechVolume: (Int) -> Boolean = { false },
+  /** Whether a finger is on the screen, for the long presses while touching the screen. */
+  private val touching: () -> Boolean = { false },
+  /**
+   * Changes the volume as a press of the key with a finger on the screen does, for a press kept for
+   * its long press while touching the screen that ended sooner.
+   */
+  private val shortPressWhileTouching: (Int) -> Unit = {},
+  /** Runs after a long press while touching the screen ran its command. */
+  private val onCommandWhileTouching: () -> Unit = {},
 ) {
   /**
    * Something that the presses of a volume key with a command do in place of changing the volume
@@ -73,6 +83,36 @@ class VolumeKeyCommands(
   private val powerManager = context.getSystemService(PowerManager::class.java)
   private val handler = Handler(Looper.getMainLooper())
   private val screenOffKeys = ScreenOffVolumeKeys(context, perform)
+
+  /** Volume keys > Volume up/down long press while touching the screen. */
+  private val touchLongPresses =
+    VolumeKeyLongPressWhileTouching(
+      object : VolumeKeyPresses.Timer {
+        private var task: Runnable? = null
+
+        override fun schedule(delayMs: Long, task: Runnable) {
+          cancel()
+          this.task = task
+          handler.postDelayed(task, delayMs)
+        }
+
+        override fun cancel() {
+          task?.let { handler.removeCallbacks(it) }
+          task = null
+        }
+      },
+      object : VolumeKeyLongPressWhileTouching.Callbacks {
+        override fun touching(): Boolean = this@VolumeKeyCommands.touching()
+
+        override fun perform(command: String) {
+          VolumeKeyLog.note("Volume key long press while touching command: $command")
+          perform(command)
+          onCommandWhileTouching()
+        }
+
+        override fun shortPress(keyCode: Int) = shortPressWhileTouching(keyCode)
+      },
+    )
 
   /** Volume keys > SandFly handles every volume key press. */
   private var takesAllPresses = false
@@ -177,6 +217,11 @@ class VolumeKeyCommands(
       repeatStart = systemLongPress,
     )
     presses.setCommands(up, down, timeouts)
+    touchLongPresses.setCommands(
+      command(R.string.pref_volume_up_long_press_touching_key),
+      command(R.string.pref_volume_down_long_press_touching_key),
+      timeouts.longPress,
+    )
     screenOffKeys.configure(
       prefs.getBoolean(context.getString(R.string.pref_volume_keys_screen_off_key), false),
       up,
@@ -199,8 +244,34 @@ class VolumeKeyCommands(
       return
     }
     when (event.action) {
-      KeyEvent.ACTION_DOWN -> presses.onKeyState(event.keyCode, /* down= */ true)
-      KeyEvent.ACTION_UP -> presses.onKeyState(event.keyCode, /* down= */ false)
+      KeyEvent.ACTION_DOWN -> {
+        presses.onKeyState(event.keyCode, /* down= */ true)
+        touchLongPresses.onKeyState(event.keyCode, /* down= */ true)
+      }
+      KeyEvent.ACTION_UP -> {
+        presses.onKeyState(event.keyCode, /* down= */ false)
+        touchLongPresses.onKeyState(event.keyCode, /* down= */ false)
+      }
+    }
+  }
+
+  /**
+   * Handles a volume key event for Volume up/down long press while touching the screen, and
+   * returns whether it is kept from the volume change of a finger on the screen and from Android.
+   * The press of a key with such a command is kept while a finger is on the screen, outside calls
+   * unless Volume key commands during calls is on.
+   */
+  fun onKeyEventWhileTouching(event: KeyEvent): Boolean {
+    if (!touchLongPresses.isUsed || !VolumeKeyPresses.isVolumeKey(event.keyCode)) {
+      return false
+    }
+    return when (event.action) {
+      KeyEvent.ACTION_DOWN ->
+        touchLongPresses.onKeyDown(event.keyCode, event.repeatCount > 0) {
+          commandsDuringCalls || !(phoneCall() || isInCall())
+        }
+      KeyEvent.ACTION_UP -> touchLongPresses.onKeyUp(event.keyCode)
+      else -> false
     }
   }
 
@@ -269,7 +340,9 @@ class VolumeKeyCommands(
    * being counted and the volume keys down.
    */
   fun describeState(): String =
-    (if (presses.isUsed) "" else "no press commands; ") + presses.describe()
+    (if (presses.isUsed) "" else "no press commands; ") +
+      presses.describe() +
+      (if (touchLongPresses.isUsed) "; " + touchLongPresses.describe() else "")
 
   /** Whether any press of [keyCode] has a command. */
   fun hasAnyCommand(keyCode: Int): Boolean = presses.hasAnyCommand(keyCode)
@@ -280,11 +353,13 @@ class VolumeKeyCommands(
   /** Forgets the presses so far, such as when another feature took the volume keys. */
   fun cancel() {
     presses.cancel()
+    touchLongPresses.cancel()
   }
 
   /** Forgets the presses and the keys held, whose releases may not come with the screen off. */
   fun onScreenOff() {
     presses.onScreenOff()
+    touchLongPresses.onScreenOff()
   }
 
   /**
