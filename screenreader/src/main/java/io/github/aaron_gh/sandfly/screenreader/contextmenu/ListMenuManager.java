@@ -677,7 +677,12 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     if (FormFactorUtils.isAndroidTv()) {
       return new RecyclerView(service);
     }
-    return new ListView(service);
+    ListView list = new ListView(service);
+    if (!FormFactorUtils.isAndroidWear()) {
+      // A page scroll past the edge can rebound and scroll the newly focused row away.
+      list.setOverScrollMode(View.OVER_SCROLL_NEVER);
+    }
+    return list;
   }
 
   private View createMoreMenuOptionsText(Context contextTheme, boolean isDimming) {
