@@ -139,6 +139,21 @@ class KeymapBehaviorTest {
   }
 
   @Test
+  fun theModelsDefaultFollowsArrowShortcutsSavedAfterItWasMade() {
+    val model = NewKeyComboModel(context, Keymap.SANDFLY)
+    assertEquals(TextFieldEditing.ON_REACHING, model.behavior.textFields)
+    model.saveKeyCombo(
+      context.getString(R.string.keycombo_shortcut_navigate_next_default),
+      KeyCombo(KeyComboModel.NO_MODIFIER, KeyEvent.KEYCODE_DPAD_RIGHT, /* triggerModifierUsed= */ false),
+    )
+    assertEquals(TextFieldEditing.ON_TAB_OR_ACTIVATION, model.behavior.textFields)
+    assertEquals(
+      TextFieldEditing.ON_TAB_OR_ACTIVATION.value,
+      model.behavior.defaultValue(KeymapSetting.TEXT_FIELDS),
+    )
+  }
+
+  @Test
   fun aLeftArrowThatMovesToThePreviousItemCountsToo() {
     val keymap = CustomKeymap("2", "B", usesSequences = true)
     assign(

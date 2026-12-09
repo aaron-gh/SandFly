@@ -85,6 +85,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 /** Panel holding a set of keyboard shortcut preferences. */
 public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragment {
   private static final String TAG = "SandFlyKeyboardShortcutPreferenceFragment";
+  // The end of the setting key of each shortcut, as SandFlySharedPreferencesUtils makes it.
+  private static final String KEY_COMBO_CODE = "key_combo_code";
   // android.content.res.Resources.ID_NULL was introduced in API 29, but the min SDK version of
   // TalkBack is API 26. For compatibility, define a constant here instead of using ID_NULL.
   private static final int RESOURCE_ID_NULL = 0;
@@ -130,7 +132,9 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
           keyComboManager.refreshKeyComboModel();
           keymap = getKeymap();
           updateFragment();
-        } else if (key != null && key.startsWith(KeymapBehaviors.PREF_PREFIX)) {
+        } else if (key != null
+            && (key.startsWith(KeymapBehaviors.PREF_PREFIX) || key.endsWith(KEY_COMBO_CODE))) {
+          // A shortcut of the arrow keys changes the default of Start editing text fields.
           refreshKeymapBehavior();
         }
       };
@@ -466,6 +470,7 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
         || !(getKeyComboManager().getKeyComboModel() instanceof NewKeyComboModel model)) {
       return;
     }
+    model.refreshBehavior();
     for (Map.Entry<KeymapSetting, ListPreference> entry : behaviorLists.entrySet()) {
       KeymapBehaviorPreferences.setChoices(
           context, entry.getValue(), entry.getKey(), model.getBehavior());
