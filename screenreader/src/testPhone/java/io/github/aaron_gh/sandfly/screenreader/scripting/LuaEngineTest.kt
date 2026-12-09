@@ -346,6 +346,34 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aReadingControlsLastListRunsAfterManyOtherOffers() {
+    host.answers["manifest"] = {
+      """{"commands":[],"readingControls":[{"id":"audio","title":"Audio"},{"id":"other","title":"Other"}]}"""
+    }
+    run(
+      """
+      sf.onReadingControl('audio', function(item)
+        return { { title = 'Play', run = function(row) sf.speak('play ' .. row.text) end } }
+      end)
+      sf.onReadingControl('other', function() return { { title = 'Go', run = function() end } } end)
+      sf.onActions(function() return { { title = 'Copy', run = function() end } } end)
+      """
+    )
+    val first = JSONObject().put("handle", 1).put("text", "first")
+    val older = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", first))!!)
+    val node = JSONObject().put("handle", 2).put("text", "Voice message")
+    val audio = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", node))!!)
+    repeat(30) {
+      dispatch("controlActions", JSONObject().put("id", "other").put("node", node))
+      dispatch("actions", JSONObject().put("node", node))
+    }
+    dispatch("runAction", JSONObject().put("offer", audio.getInt("offer")).put("title", "Play"))
+    // The control's earlier list is replaced, so it runs nothing rather than the wrong item.
+    dispatch("runAction", JSONObject().put("offer", older.getInt("offer")).put("title", "Play"))
+    assertEquals(listOf("play Voice message"), host.spoken())
+  }
+
+  @Test
   fun aReadingControlWithoutAHandlerListsNothing() {
     host.answers["manifest"] = { """{"commands":[],"readingControls":[{"id":"audio","title":"Audio"}]}""" }
     run(

@@ -51,6 +51,8 @@ class ScriptItemActions(
   @Volatile private var offered: Offered? = null
   // The actions each reading control of a running script last listed, by the key of the control.
   private val controlOffers = ConcurrentHashMap<String, Offered>()
+  // The wait for the reading controls' lists of one gesture, which asks each control in turn.
+  private val controlWait = WaitBudget(WAIT_MS, BURST_MS, SystemClock::uptimeMillis)
 
   fun update(runtimes: List<ScriptRuntime>) {
     scripts =
@@ -69,8 +71,8 @@ class ScriptItemActions(
 
   /**
    * The actions the reading control [controlId] of [runtime] lists for [node], as its
-   * `sf.onReadingControl` handler gives them within [WAIT_MS]. The list is kept for the same node
-   * for [REUSE_MS].
+   * `sf.onReadingControl` handler gives them within [WAIT_MS] for all controls asked together. The
+   * list is kept for the same node for [REUSE_MS], and longer when the wait is used up.
    */
   fun ofControl(
     runtime: ScriptRuntime,
@@ -79,16 +81,23 @@ class ScriptItemActions(
   ): List<ScriptItemAction> {
     val key = ScriptActionControl.keyOf(runtime.id, controlId)
     val now = SystemClock.uptimeMillis()
-    controlOffers[key]?.takeIf { it.node == node && now - it.time < REUSE_MS }?.let { return it.actions }
-    if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
+    val kept = controlOffers[key]?.takeIf { it.node == node }
+    kept?.takeIf { now - it.time < REUSE_MS }?.let { return it.actions }
+    val wait = controlWait.left()
+    // The script's offer of a kept list stays until the control offers again.
+    if (wait <= 0 || ScriptThread.heldUpFor(WAIT_MS)) return kept?.actions.orEmpty()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     val data = { jsonObject("id" to controlId, "node" to runtime.snapshotIfAllowed(copy)) }
-    return handler
-      .await(WAIT_MS, CONTROL_HOOK) {
-        if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, data()) else emptyList()
-      }
-      .orEmpty()
-      .also { controlOffers[key] = Offered(node, now, it) }
+    return try {
+      handler
+        .await(wait, CONTROL_HOOK) {
+          if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, data()) else emptyList()
+        }
+        .orEmpty()
+        .also { controlOffers[key] = Offered(node, now, it) }
+    } finally {
+      controlWait.spend(SystemClock.uptimeMillis() - now)
+    }
   }
 
   fun of(node: AccessibilityNodeInfoCompat, rules: ScriptRules): List<ScriptItemAction> {
@@ -288,6 +297,34 @@ class ScriptItemActions(
       ?: AccessibilityNodeInfoUtils.getRoot(node)?.let { query.firstIn(it, deadline) }
   }
 
+  /**
+   * A wait of [totalMs] shared by the requests that start within [burstMs] of the first, such as
+   * those of one gesture. Used on one thread.
+   */
+  internal class WaitBudget(
+    private val totalMs: Long,
+    private val burstMs: Long,
+    private val clock: () -> Long,
+  ) {
+    private var start = Long.MIN_VALUE / 2
+    private var left = totalMs
+
+    /** The time left to wait, starting a new burst when the last one is over. */
+    fun left(): Long {
+      val now = clock()
+      if (now - start >= burstMs) {
+        start = now
+        left = totalMs
+      }
+      return left
+    }
+
+    /** Takes [ms] off the time left. */
+    fun spend(ms: Long) {
+      left -= ms.coerceAtLeast(0)
+    }
+  }
+
   private companion object {
     const val TAG = "ScriptItemActions"
     const val HOOK = "actions"
@@ -295,6 +332,8 @@ class ScriptItemActions(
     const val WAIT_MS = 50L
     const val LIMIT_MS = 250L
     const val REUSE_MS = 1000L
+    /** Requests this close to the first of a gesture's share its wait. */
+    const val BURST_MS = 300L
     const val FIND_LIMIT_MS = 1000L
     const val MAX_PARENTS = 6
     const val MENU_CLOSE_MS = 400L

@@ -982,10 +982,13 @@ local function run_command(data)
   return nil
 end
 
--- Offers from the Actions menu and from each reading control with actions.
+-- Offers from the Actions menu, the last MAX_OFFERS of them, and the last offer of each reading
+-- control with actions, by control: SandFly keeps each control's last list for a while, however
+-- many offers come after it.
 local MAX_OFFERS = 10
 local offers = {}
 local offer_order = {}
+local control_offers = {}
 local next_offer = 1
 
 -- Adds the actions of list, { title, run } records, whose titles aren't in offered yet.
@@ -1009,15 +1012,30 @@ local function collect(list, item, offered, titles, first)
   end
 end
 
--- Keeps offered, the actions by title, for runAction, and gives its number.
-local function keep_offer(offered)
+-- Drops the last offer of the reading control id.
+local function drop_control_offer(id)
+  local previous = control_offers[id]
+  if previous then
+    offers[previous] = nil
+    control_offers[id] = nil
+  end
+end
+
+-- Keeps offered, the actions by title, for runAction, and gives its number. With control, the id
+-- of a reading control, it replaces that control's last offer.
+local function keep_offer(offered, control)
   local offer = next_offer
   next_offer = next_offer + 1
-  offers[offer] = offered
-  offer_order[#offer_order + 1] = offer
-  if #offer_order > MAX_OFFERS then
-    offers[remove(offer_order, 1)] = nil
+  if control ~= nil then
+    drop_control_offer(control)
+    control_offers[control] = offer
+  else
+    offer_order[#offer_order + 1] = offer
+    if #offer_order > MAX_OFFERS then
+      offers[remove(offer_order, 1)] = nil
+    end
   end
+  offers[offer] = offered
   return offer
 end
 
@@ -1033,12 +1051,13 @@ end
 local function offer_control_actions(data)
   local fn = reading_controls[data.id]
   if not fn then
+    drop_control_offer(data.id)
     return { titles = {} }
   end
   local item = node(data.node)
   local offered, titles = {}, {}
   collect(call_now('onReadingControl', fn, item), item, offered, titles, {})
-  return { offer = keep_offer(offered), titles = titles }
+  return { offer = keep_offer(offered, data.id), titles = titles }
 end
 
 local function run_action(data)
