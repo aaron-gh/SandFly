@@ -427,6 +427,7 @@ import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackProcessingUtils;
+import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
 import io.github.aaron_gh.sandfly.utils.output.SelectionStateReader;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
@@ -1672,11 +1673,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       // again, so the window list decides as well.
       updateFrontApp();
       // The keyboard window comes and goes with a windows change.
+      boolean keyboardShown = AccessibilityServiceCompatUtils.isInputWindowOnScreen(this);
+      LowLatencyAudio.setKeyboardShown(keyboardShown);
       if (SettingsProfiles.watchesKeyboards() || AppSpeechFilter.watchesKeyboards()) {
         @Nullable String keyboard =
-            AccessibilityServiceCompatUtils.isInputWindowOnScreen(this)
-                ? KeyboardUtils.getCurrentInputMethod(this)
-                : null;
+            keyboardShown ? KeyboardUtils.getCurrentInputMethod(this) : null;
         if (SettingsProfiles.watchesKeyboards()) {
           SettingsProfiles.onKeyboardShown(keyboard);
         }
@@ -2134,6 +2135,9 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Handles a key event and returns whether it should be considered consumed. */
   protected boolean onKeyEventInternal(KeyEvent keyEvent) {
+    if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
+      LowLatencyAudio.noteKeyPressed();
+    }
     if (volumeKeyCommands != null) {
       volumeKeyCommands.onKeyEventSeen(keyEvent);
     }
