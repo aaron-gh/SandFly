@@ -535,7 +535,7 @@ public class WindowEventInterpreterTest {
   }
 
   @Test
-  public void paneTitleBeforeAWindowsChangeKeepsNamingTheWindowUntilItsTitleChanges() {
+  public void paneTitleBeforeAWindowsChangeKeepsNamingASystemWindowUntilItsTitleChanges() {
     openSettings();
     // System UI's shade window has an untranslated title, and its pane event comes before the
     // windows events.
@@ -567,6 +567,17 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertEquals("Shade", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void appWindowTakesItsOwnTitleAgainAfterAPane() {
+    openSettings();
+    // An app can leave a pane without saying it closed, so its window's own title is used again.
+    interpret(pane(SETTINGS, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Filters"));
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertEquals("Settings", interpreter.getWindowTitle(SETTINGS).toString());
   }
 
   @Test

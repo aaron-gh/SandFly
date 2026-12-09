@@ -1123,12 +1123,15 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
             if (!TextUtils.isEmpty(title)) {
               Window oldWindow = windowIdToData.get(windowId);
               Window newWindow = (oldWindow == null) ? new Window() : oldWindow;
-              // The title of a pane that appeared before this event keeps naming the window while
-              // the window's own title stays the same. System UI's shade window is titled
-              // "NotificationShade", untranslated, and its pane events, with the translated name
-              // of the shade or the lock screen, come before the windows events.
+              // In a system window, the title of a pane that appeared before this event keeps
+              // naming the window while the window's own title stays the same. System UI's shade
+              // window is titled "NotificationShade", untranslated, and its pane events, with the
+              // translated name of the shade or the lock screen, come before the windows events.
+              // App windows take their own title, as an app can leave a pane without saying it
+              // closed.
               boolean keepPaneTitle =
                   oldWindow != null
+                      && window.getType() == AccessibilityWindowInfo.TYPE_SYSTEM
                       && oldWindow.hasAccessibilityPane()
                       && (oldWindow.getTitleFromWindowChange() == null
                           || TextUtils.equals(oldWindow.getTitleFromWindowChange(), title));
