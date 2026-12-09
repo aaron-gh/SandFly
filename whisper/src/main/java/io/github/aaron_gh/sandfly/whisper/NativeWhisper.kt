@@ -43,6 +43,7 @@ internal interface NativeWhisper {
     threads: Int,
     audioContext: Int,
     clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }
 
@@ -77,6 +78,7 @@ internal object WhisperNative : NativeWhisper {
     threads: Int,
     audioContext: Int,
     clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }
 
@@ -114,5 +116,6 @@ internal object WhisperOpenClNative : NativeWhisper {
     threads: Int,
     audioContext: Int,
     clearCancel: Boolean,
+    detectedAudio: Boolean,
   ): ByteArray?
 }

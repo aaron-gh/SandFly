@@ -932,6 +932,12 @@ struct whisper_state {
     // [EXPERIMENTAL] speed-up techniques
     int32_t exp_n_audio_ctx = 0; // 0 - use default
 
+    // SandFly: the mel offset and audio context of the encoder output in kv_cross, or -1 when it
+    // holds none for the current mel, so that the window language detection encoded isn't encoded
+    // again.
+    int encoded_seek  = -1;
+    int encoded_n_ctx = 0;
+
     whisper_vad_context * vad_context = nullptr;
 
     struct vad_segment_info {
@@ -2408,6 +2414,8 @@ static bool whisper_encode_internal(
                    void * abort_callback_data) {
     const int64_t t_start_us = ggml_time_us();
 
+    wstate.encoded_seek = -1;
+
     // conv
     {
         auto & sched = wstate.sched_conv.sched;
@@ -2515,7 +2523,26 @@ static bool whisper_encode_internal(
     wstate.t_encode_us += ggml_time_us() - t_start_us;
     wstate.n_encode++;
 
+    wstate.encoded_seek  = mel_offset;
+    wstate.encoded_n_ctx = wstate.exp_n_audio_ctx > 0 ? wstate.exp_n_audio_ctx : wctx.model.hparams.n_audio_ctx;
+
     return !(abort_callback && abort_callback(abort_callback_data));
+}
+
+// SandFly: whisper_encode_internal(), unless kv_cross already holds the encoder output for this
+// offset and audio context of the current mel, as after language detection of the same audio.
+static bool whisper_encode_once(
+        whisper_context & wctx,
+          whisper_state & wstate,
+              const int   mel_offset,
+              const int   n_threads,
+    ggml_abort_callback   abort_callback,
+                   void * abort_callback_data) {
+    const int n_ctx = wstate.exp_n_audio_ctx > 0 ? wstate.exp_n_audio_ctx : wctx.model.hparams.n_audio_ctx;
+    if (wstate.encoded_seek == mel_offset && wstate.encoded_n_ctx == n_ctx) {
+        return !(abort_callback && abort_callback(abort_callback_data));
+    }
+    return whisper_encode_internal(wctx, wstate, mel_offset, n_threads, abort_callback, abort_callback_data);
 }
 
 static struct ggml_cgraph * whisper_build_graph_decoder(
@@ -4008,6 +4035,7 @@ void whisper_free_params(struct whisper_full_params * params) {
 }
 
 int whisper_pcm_to_mel_with_state(struct whisper_context * ctx, struct whisper_state * state, const float * samples, int n_samples, int n_threads) {
+    state->encoded_seek = -1;
     if (!log_mel_spectrogram(*state, samples, n_samples, WHISPER_SAMPLE_RATE, WHISPER_N_FFT, WHISPER_HOP_LENGTH, ctx->model.filters.n_mel, n_threads, ctx->model.filters, false, state->mel)) {
         WHISPER_LOG_ERROR("%s: failed to compute mel spectrogram\n", __func__);
         return -1;
@@ -4031,6 +4059,7 @@ int whisper_set_mel_with_state(
         return -1;
     }
 
+    state->encoded_seek = -1;
     state->mel.n_len     = n_len;
     state->mel.n_len_org = n_len;
     state->mel.n_mel     = n_mel;
@@ -4174,7 +4203,7 @@ static int whisper_lang_auto_detect_internal(
     }
 
     // run the encoder
-    if (!whisper_encode_internal(*ctx, *state, seek, n_threads, abort_callback, abort_callback_data)) {
+    if (!whisper_encode_once(*ctx, *state, seek, n_threads, abort_callback, abort_callback_data)) {
         WHISPER_LOG_ERROR("%s: failed to encode\n", __func__);
         return -6;
     }
@@ -7233,7 +7262,7 @@ int whisper_full_with_state(
         }
 
         // encode audio features starting at offset seek
-        if (!whisper_encode_internal(*ctx, *state, seek, params.n_threads, params.abort_callback, params.abort_callback_user_data)) {
+        if (!whisper_encode_once(*ctx, *state, seek, params.n_threads, params.abort_callback, params.abort_callback_user_data)) {
             WHISPER_LOG_ERROR("%s: failed to encode\n", __func__);
             return -6;
         }
