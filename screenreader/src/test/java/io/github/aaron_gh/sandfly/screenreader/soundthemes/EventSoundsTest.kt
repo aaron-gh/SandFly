@@ -214,6 +214,10 @@ class EventSoundsTest {
       EventSoundsMonitor.kindOf("androidx.appcompat.app.AlertDialog"),
     )
     assertEquals(EventSoundsMonitor.Kind.OTHER, EventSoundsMonitor.kindOf("android.widget.FrameLayout"))
+    assertEquals(
+      EventSoundsMonitor.Kind.OTHER,
+      EventSoundsMonitor.kindOf("android.inputmethodservice.SoftInputWindow"),
+    )
   }
 
   private fun typed(before: String, after: String, from: Int, removed: Int, added: Int): Int =
