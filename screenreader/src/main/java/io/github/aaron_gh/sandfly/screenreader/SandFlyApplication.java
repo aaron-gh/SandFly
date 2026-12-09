@@ -78,5 +78,10 @@ public class SandFlyApplication extends Application {
     SettingsHelp.setProvider(SettingsGuideSections.INSTANCE);
     // Settings screens opened by commands stack on a settings screen in front.
     SettingsScreenLauncher.install(this);
+    // The screen reader runs in the main process, whose screens it tracks.
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P
+        || getPackageName().equals(Application.getProcessName())) {
+      LeftTaskRemover.install(this);
+    }
   }
 }
