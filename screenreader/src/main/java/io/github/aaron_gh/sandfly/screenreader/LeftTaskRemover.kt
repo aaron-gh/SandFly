@@ -27,24 +27,41 @@ import android.os.Looper
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
+import io.github.aaron_gh.sandfly.screenreader.overview.SystemOverviewRedirect
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 
 /**
  * Removes SandFly's own tasks from the recent apps once the user has left SandFly's screens for
- * another app and then shows the home screen or the recent apps. On many phones, such as OnePlus
- * and OPPO ones, Close all in the recent apps ends the process of every task it removes, which ends
- * the screen reader with it until Android starts it again. The task used last is brought to the
- * front by Close all on those phones instead, so SandFly's task stays while no other app has been
- * used since. Script windows stay: they are the script's, which ends them when they close. Not on
- * watches and TVs.
+ * another app and then shows the home screen. On many phones, such as OnePlus and OPPO ones, Close
+ * all in the recent apps ends the process of every task it removes, which ends the screen reader
+ * with it until Android starts it again. The task used last is brought to the front by Close all on
+ * those phones instead, so SandFly's task stays while no other app has been used since. Nothing is
+ * removed while the system's overview is in front, where a SandFly task may be about to be chosen.
+ * Script windows stay: they are the script's, which ends them when they close. Editors stay too,
+ * as they can hold text that isn't saved. Not on watches and TVs.
  *
  * Used on the main thread.
  */
 object LeftTaskRemover {
   private const val TAG = "LeftTaskRemover"
-  private const val SCRIPT_WINDOW_CLASS =
-    "io.github.aaron_gh.sandfly.screenreader.scripting.ScriptWindowActivity"
+  private const val PACKAGE = "io.github.aaron_gh.sandfly.screenreader"
+  private const val SCRIPT_WINDOW_CLASS = "$PACKAGE.scripting.ScriptWindowActivity"
+
+  /** Screens that can hold text that isn't saved: their tasks stay while they are on top. */
+  private val EDITOR_CLASSES =
+    setOf(
+      "$PACKAGE.scripting.ScriptCodeActivity",
+      "$PACKAGE.granularediting.GranularEditingActivity",
+      "$PACKAGE.notificationlist.NotificationReplyActivity",
+      "$PACKAGE.soundthemes.ThemeDraftActivity",
+    )
   private const val SYSTEM_UI_PACKAGE = "com.android.systemui"
+
+  /**
+   * How long the home app's window has to stay in front before tasks are removed. Launchers whose
+   * home screen also shows the overview set the overview's window title only once it has opened.
+   */
+  @VisibleForTesting internal const val SETTLE_MS = 1_000L
 
   private val handler = Handler(Looper.getMainLooper())
   private var application: Application? = null
@@ -52,35 +69,41 @@ object LeftTaskRemover {
   /** SandFly activities of this process that are started. */
   private var started = 0
 
-  /** Whether an app other than SandFly, the home app and System UI was shown after SandFly's own. */
+  /**
+   * Whether an app other than SandFly, the home app and System UI was shown after SandFly's own
+   * screens. Cleared once SandFly's tasks are removed.
+   */
   private var otherAppUsed = false
 
   /** Whether the home app's window was the last app window shown. */
   private var homeInFront = false
 
-  /** Whether SandFly may have tasks to remove; false after they are removed until one starts. */
-  private var tasksMayExist = true
+  private val removeIfSettled = Runnable { removeIfLeft() }
 
-  /** Removes the tasks; returns false when one that is shown had to stay. Replaced by tests. */
+  /** Removes the tasks; returns false when one had to stay. Replaced by tests. */
   @VisibleForTesting internal var remover: (Context) -> Boolean = ::removeTasks
 
   /** Whether a package is a home app's. Replaced by tests. */
   @VisibleForTesting
   internal var isHome: (Context, CharSequence) -> Boolean = HomeScreenPages::isHomeAppPackage
 
+  /** Whether the system's overview is in front. Replaced by tests. */
+  @VisibleForTesting
+  internal var isOverviewInFront: () -> Boolean = {
+    SandFlyService.getInstance()?.let { SystemOverviewRedirect.isSystemOverviewActive(it) } == true
+  }
+
   private val callbacks =
     object : Application.ActivityLifecycleCallbacks {
       override fun onActivityStarted(activity: Activity) {
         started++
-        otherAppUsed = false
-        homeInFront = false
-        tasksMayExist = true
+        onSandFlyScreenShown()
       }
 
       override fun onActivityStopped(activity: Activity) {
         started = maxOf(0, started - 1)
         // Home was shown before SandFly's screen stopped, as it does when Home is pressed.
-        if (started == 0 && homeInFront) handler.post { removeIfLeft() }
+        if (started == 0 && homeInFront) scheduleRemoval()
       }
 
       override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
@@ -109,39 +132,60 @@ object LeftTaskRemover {
     started = 0
     otherAppUsed = false
     homeInFront = false
-    tasksMayExist = true
     app.registerActivityLifecycleCallbacks(callbacks)
   }
 
   /**
-   * Called by the screen reader when an app window comes to the front. SandFly's own windows,
-   * including its overlays over other apps, change nothing.
+   * Called by the screen reader when an app window comes to the front. [ownScreen] is whether a
+   * window of SandFly's is one of its screens rather than an overlay; SandFly's overlays change
+   * nothing. SandFly's screens of other processes, such as the tutorial, are only seen this way.
    */
   @JvmStatic
-  fun onAppShown(context: Context, packageName: CharSequence?) {
+  fun onAppShown(context: Context, packageName: CharSequence?, ownScreen: Boolean) {
     if (application == null) return
     val name = packageName?.toString() ?: return
-    if (name == context.packageName) return
+    if (name == context.packageName) {
+      if (ownScreen) onSandFlyScreenShown()
+      return
+    }
     if (isHome(context, name)) {
       homeInFront = true
-      removeIfLeft()
+      scheduleRemoval()
     } else {
       homeInFront = false
+      handler.removeCallbacks(removeIfSettled)
       if (name != SYSTEM_UI_PACKAGE) otherAppUsed = true
     }
   }
 
-  private fun removeIfLeft() {
-    val app = application ?: return
-    if (!tasksMayExist || !otherAppUsed || !homeInFront || started > 0) return
-    tasksMayExist = !remover(app)
+  private fun onSandFlyScreenShown() {
+    otherAppUsed = false
+    homeInFront = false
+    handler.removeCallbacks(removeIfSettled)
   }
 
-  /** Removes SandFly's tasks except script windows and shown ones; false when one stayed shown. */
+  private fun scheduleRemoval() {
+    if (!otherAppUsed || started > 0) return
+    handler.removeCallbacks(removeIfSettled)
+    handler.postDelayed(removeIfSettled, SETTLE_MS)
+  }
+
+  private fun removeIfLeft() {
+    val app = application ?: return
+    if (!otherAppUsed || !homeInFront || started > 0) return
+    // Shown again when the overview closes to the home screen, or tried at the next home screen.
+    if (isOverviewInFront()) return
+    if (remover(app)) otherAppUsed = false
+  }
+
+  /**
+   * Removes SandFly's tasks of every process, except script windows, editors and shown ones; false
+   * when one stayed.
+   */
   private fun removeTasks(context: Context): Boolean {
     val manager = context.getSystemService(ActivityManager::class.java) ?: return true
     var removed = 0
-    var shownLeft = false
+    var left = false
     val tasks =
       try {
         manager.appTasks
@@ -152,9 +196,11 @@ object LeftTaskRemover {
     for (task in tasks) {
       try {
         val info = task.taskInfo ?: continue
-        if (info.baseActivity?.className == SCRIPT_WINDOW_CLASS) continue
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.isVisible) {
-          shownLeft = true
+        val base = info.baseActivity?.className
+        if (base == SCRIPT_WINDOW_CLASS) continue
+        val visible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.isVisible
+        if (staysInRecents(base, info.topActivity?.className, visible)) {
+          left = true
           continue
         }
         task.finishAndRemoveTask()
@@ -166,8 +212,16 @@ object LeftTaskRemover {
     if (removed > 0) {
       LogUtils.w(TAG, "Removed %d SandFly tasks from the recent apps after another app was used", removed)
     }
-    return !shownLeft
+    return !left
   }
+
+  /**
+   * Whether a task of SandFly's with activities [base] and [top] stays: script windows, editors
+   * and shown tasks.
+   */
+  @VisibleForTesting
+  internal fun staysInRecents(base: String?, top: String?, visible: Boolean): Boolean =
+    base == SCRIPT_WINDOW_CLASS || top in EDITOR_CLASSES || visible
 
   @VisibleForTesting
   internal fun resetForTesting() {
@@ -176,5 +230,8 @@ object LeftTaskRemover {
     handler.removeCallbacksAndMessages(null)
     remover = ::removeTasks
     isHome = HomeScreenPages::isHomeAppPackage
+    isOverviewInFront = {
+      SandFlyService.getInstance()?.let { SystemOverviewRedirect.isSystemOverviewActive(it) } == true
+    }
   }
 }
