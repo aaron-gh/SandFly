@@ -4883,6 +4883,10 @@
     <!-- Spoken when a submenu of an edge menu opens on the bottom edge of the screen. %1$s is the submenu's name followed by "menu", such as "Media menu". [CHAR LIMIT=NONE]-->
     <string name="edge_submenu_on_bottom_edge"><xliff:g id="submenu" example="Media menu">%1$s</xliff:g>, bottom edge</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
+    <string name="value_distance_2mm">0.2 cm</string>
+    <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
+    <string name="value_distance_3mm">0.3 cm</string>
+    <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
     <string name="value_distance_5mm">0.5 cm</string>
     <!-- A distance on the screen in centimeters. [CHAR LIMIT=NONE]-->
     <string name="value_distance_10mm">1 cm</string>
