@@ -170,7 +170,7 @@ object SyncParts {
       },
       // Gestures in apps and Keyboard shortcuts in apps.
       Part.APP_GESTURES to { key -> key == AppGestures.KEY },
-      Part.MACROS to { key -> key == Macros.KEY },
+      Part.MACROS to { key -> key == Macros.KEY || key == Macros.FOLDERS_KEY },
       // Which reading controls are on and their settings, their order, letters and custom ones.
       Part.READING_CONTROLS to { key ->
         key.startsWith("pref_selector_") ||

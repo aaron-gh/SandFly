@@ -763,11 +763,15 @@ object ItemFiles {
             else Macros.RunCommand(command(name, step.value) ?: step.value)
           }
         val index = all.indexOfFirst { it.id == id }
-        val read = macro.copy(steps = steps, shortcutToken = all.getOrNull(index)?.shortcutToken)
+        val replaced = all.getOrNull(index)
+        // A macro without a folder in the file stays in the folder of the macro it replaces.
+        val folder = if (replaced == null || item.has("folder") || replaced.app != macro.app) macro.folder else replaced.folder
+        val read = macro.copy(steps = steps, shortcutToken = replaced?.shortcutToken, folder = folder)
         if (index >= 0) all[index] = read else all += read
         count++
       }
       Macros.write(prefs, all)
+      Macros.keepFolders(prefs, all)
       counted(Kind.MACROS, count)
     }
 

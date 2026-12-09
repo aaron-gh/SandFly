@@ -20,13 +20,33 @@ To make the steps by doing them instead, see [](#macros-record).
 The **Macros** screen has:
 
 - **Add macro**: makes a macro for all apps.
+- **Add folder**: makes a folder for macros and opens it. See [](#macros-folders).
 - **Add app**: chooses an app and opens the list of its macros, where **Add macro** makes a macro that runs only in that app.
 - **Import from file** and **Export to file**: read macros from a file, or save all macros to one. On the list of an app, **Export to file** saves the macros of that app. See [](#api-item-files).
 - **SandFly directory**: macros that SandFly users uploaded. See [](#profiles-item-directory).
-- **All apps**: the macros that run in every app.
+- **Folders**: the folders of the macros for all apps, with the number of macros in each.
+- **All apps**: the macros for all apps that aren't in a folder.
 - **Apps**: each app that has macros, with the number of its macros. Choose an app to open its list.
 
+The list of an app has **Add macro**, **Add folder**, **Export to file**, the folders of the macros of that app, and its macros that aren't in a folder.
+
 Macros are also saved in settings backups. See [](#profiles).
+
+#### Folders {#macros-folders}
+
+Folders sort the macros of a list. The macros for all apps and the macros of each app have folders of their own. A folder only changes where a macro is listed: gestures, keyboard shortcuts, voice commands, menus and home screen shortcuts run it as before.
+
+To put a macro in a folder, choose **Folder** on the screen of the macro, then the folder. **No folder** takes the macro out of its folder, and **Add folder** makes a folder and puts the macro in it. Changing the **App** of a macro takes it out of its folder.
+
+The screen of a folder has:
+
+- **Add macro**: makes a macro in the folder.
+- **Export to file**: saves the macros in the folder. See [](#api-item-files).
+- **Rename**: renames the folder. Renaming it to the name of another folder of the list moves its macros into that folder.
+- **Delete folder**: deletes the folder, after you confirm. Its macros aren't deleted; they move out of the folder.
+- The macros in the folder.
+
+Folders are saved in item files, settings backups and Settings sync. A macro imported from a file without a folder stays in the folder of the macro it replaces. Uploads to the SandFly directory don't include folders.
 
 ### The macro screen {#macros-macro-screen}
 
@@ -37,6 +57,7 @@ The screen of a macro has:
 - **Record steps**: records steps where **Add step** adds them. See [](#macros-record).
 - **Run only when**: a condition that has to be met for the macro to run. **Always** by default. When the condition isn't met, the macro does nothing, and **Run now** says "Macro not run. Run only when: not met". See [](#macros-conditions).
 - **App**: the app the macro runs in, or **All apps**, the default. A macro with an app runs only while that app is in front; elsewhere, **Run now** says "Macro not run. Runs only in" and the name of the app.
+- **Folder**: the folder that the macro is listed in, or **No folder**. See [](#macros-folders).
 - **Show in Actions**: lists the macro in the **Actions** menu and the **Actions** reading control of every item in its app, or in every app for **All apps**, after the actions of the app. Choosing it there runs the macro. Off by default.
 - **Show in Actions only when**: shown with **Show in Actions** on. A condition that has to be met for the focused item to list the macro. With a condition, the macro counts as an action of the item for **Change reading control automatically**, so the **Actions** reading control is selected on it; without one it doesn't.
 - **Stop silently on Not found or Timed out**: the macro stops without speech when the item of a step isn't found or a **Wait until** runs out of time. Off by default.

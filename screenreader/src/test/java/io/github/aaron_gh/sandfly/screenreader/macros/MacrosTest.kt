@@ -626,4 +626,100 @@ class MacrosTest {
     assertNull(Macros.add(prefs, "Other").app)
     assertEquals(listOf("com.whatsapp", null), Macros.read(prefs).map { it.app })
   }
+
+  @Test
+  fun folderSurvivesJsonAndOlderMacrosHaveNone() {
+    val filed = Macro("a", "Reply", emptyList(), folder = "Messages")
+    assertEquals(listOf(filed), Macros.fromJson(Macros.toJson(listOf(filed))))
+    assertNull(Macros.fromJson("""[{"id":"b","name":"Old","steps":[]}]""").single().folder)
+    assertNull(Macros.fromJson("""[{"id":"b","name":"Old","steps":[],"folder":null}]""").single().folder)
+    assertNull(Macros.fromJson("""[{"id":"b","name":"Old","steps":[],"folder":"  "}]""").single().folder)
+    assertEquals(
+      Macros.MAX_FOLDER_NAME,
+      Macros.fromJson("""[{"id":"b","name":"Long","steps":[],"folder":"${"x".repeat(500)}"}]""").single().folder!!.length,
+    )
+  }
+
+  @Test
+  fun foldersAreThoseMadeAndThoseOfMacrosOfEachList() {
+    Macros.write(
+      prefs,
+      listOf(
+        Macro("a", "Reply", emptyList(), folder = "messages"),
+        Macro("b", "Call", emptyList(), app = "com.whatsapp", folder = "Calls"),
+        Macro("c", "Read", emptyList()),
+      ),
+    )
+    // A folder with the name, ignoring case, keeps its name.
+    assertEquals("messages", Macros.addFolder(prefs, "Messages", null))
+    assertEquals("messages", Macros.addFolder(prefs, "MESSAGES", null))
+    Macros.addFolder(prefs, "Alarms", null)
+    assertEquals(listOf("Alarms", "messages"), Macros.folders(prefs, null))
+    assertEquals(2, Macros.storedFolders(prefs).size)
+    assertEquals(listOf("Calls"), Macros.folders(prefs, "com.whatsapp"))
+    assertEquals(emptyList<String>(), Macros.folders(prefs, "com.example"))
+    assertTrue(Macros.isIn(Macros.read(prefs)[0], "Messages"))
+    assertTrue(Macros.isIn(Macros.read(prefs)[2], null))
+  }
+
+  @Test
+  fun aFolderMadeStaysWithoutMacros() {
+    Macros.addFolder(prefs, "Empty", "com.whatsapp")
+    assertEquals(listOf("Empty"), Macros.folders(prefs, "com.whatsapp"))
+    assertEquals(emptyList<String>(), Macros.folders(prefs, null))
+  }
+
+  @Test
+  fun renamingAFolderMovesItsMacros() {
+    Macros.write(
+      prefs,
+      listOf(
+        Macro("a", "Reply", emptyList(), folder = "Messages"),
+        Macro("b", "Call", emptyList(), app = "com.whatsapp", folder = "Messages"),
+      ),
+    )
+    Macros.addFolder(prefs, "Messages", null)
+    assertEquals("Chats", Macros.renameFolder(prefs, null, "Messages", "Chats"))
+    assertEquals(listOf("Chats"), Macros.folders(prefs, null))
+    assertEquals(listOf("Chats", "Messages"), Macros.read(prefs).map { it.folder })
+
+    // Into another folder of the list, whose name it keeps.
+    Macros.addFolder(prefs, "Calls", null)
+    assertEquals("Calls", Macros.renameFolder(prefs, null, "Chats", "calls"))
+    assertEquals(listOf("Calls"), Macros.folders(prefs, null))
+    assertEquals("Calls", Macros.read(prefs)[0].folder)
+  }
+
+  @Test
+  fun deletingAFolderKeepsItsMacros() {
+    Macros.write(
+      prefs,
+      listOf(
+        Macro("a", "Reply", emptyList(), folder = "Messages"),
+        Macro("b", "Call", emptyList(), app = "com.whatsapp", folder = "Messages"),
+      ),
+    )
+    Macros.addFolder(prefs, "Messages", null)
+    Macros.deleteFolder(prefs, null, "messages")
+    assertEquals(emptyList<String>(), Macros.folders(prefs, null))
+    assertEquals(listOf("Reply", "Call"), Macros.read(prefs).map { it.name })
+    assertEquals(listOf(null, "Messages"), Macros.read(prefs).map { it.folder })
+    assertEquals(listOf("Messages"), Macros.folders(prefs, "com.whatsapp"))
+  }
+
+  @Test
+  fun addedMacroHasTheFolder() {
+    assertEquals("Messages", Macros.add(prefs, "Reply", null, "Messages").folder)
+    assertEquals(listOf("Messages"), Macros.folders(prefs, null))
+  }
+
+  @Test
+  fun unreadableFoldersAreLeftOut() {
+    prefs.edit().putString(Macros.FOLDERS_KEY, "not json").commit()
+    assertTrue(Macros.storedFolders(prefs).isEmpty())
+    prefs.edit()
+      .putString(Macros.FOLDERS_KEY, """[{"name":"A"},{"name":""},{"name":"a"},{"name":"B","app":"not a package"},5,{"name":null}]""")
+      .commit()
+    assertEquals(listOf(Macros.Folder("A", null)), Macros.storedFolders(prefs))
+  }
 }

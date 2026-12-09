@@ -1696,6 +1696,7 @@ A condition is a list of tests: **Item on screen**, **Focused item**, **Focus is
 
 - **Run only when**, on the screen of the macro: a condition that the macro needs to run. When it isn't met, the command does nothing, and **Run now** announces "Macro not run. Run only when: not met".
 - **App**: limits the macro to an app, which must be in front. The **Macros** screen lists the macros of **All apps**, and under **Apps**, each app with its macros.
+- **Folder**: lists the macro in a folder. The macros of all apps and those of each app have folders of their own, made with **Add folder** and listed under **Folders**. A folder has **Add macro**, **Export to file**, **Rename** and **Delete folder**, which moves its macros out of it. Folders only change where macros are listed, and are kept in item files, backups and Settings sync, but not in directory uploads.
 - **Show in Actions**: lists the macro in the **Actions** menu and the **Actions** reading control of every item of its app, or of every app for **All apps**, after the actions of the app. **Show in Actions only when** limits it to items that meet a condition; on those items, **Change reading control automatically** selects the **Actions** reading control.
 - **Add to home screen**: adds a home screen shortcut that runs the macro on the screen it is opened from. Renaming the macro renames the shortcut, and deleting the macro disables it.
 
