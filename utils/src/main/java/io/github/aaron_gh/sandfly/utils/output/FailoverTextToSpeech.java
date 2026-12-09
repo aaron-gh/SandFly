@@ -69,6 +69,7 @@ import android.util.Pair;
 import android.view.inputmethod.InputMethodInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.view.inputmethod.InputMethodSubtype;
+import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.annotation.WorkerThread;
 import androidx.core.content.ContextCompat;
@@ -3279,9 +3280,10 @@ public class FailoverTextToSpeech {
         unplayedByEngine.add(utteranceId);
       }
       result =
-          text.length() <= MAX_UNPLAYED_CHARS
-              ? synthesizeToDiscard(text, unplayed, utteranceId)
-              : synthesizeAtPlaybackPace(text, unplayed, utteranceId, stream);
+          text.length() > MAX_UNPLAYED_CHARS
+                  && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R
+              ? synthesizeAtPlaybackPace(text, unplayed, utteranceId, stream)
+              : synthesizeToDiscard(text, unplayed, utteranceId);
       if (result != TextToSpeech.SUCCESS) {
         unplayedByEngine.remove(utteranceId);
       }
@@ -3318,6 +3320,7 @@ public class FailoverTextToSpeech {
    * returns the engine's result. The engine waits while the pipe is full, so its copy of the audio,
    * which {@code stream} plays, comes at the pace of playback rather than all at once.
    */
+  @RequiresApi(android.os.Build.VERSION_CODES.R)
   private int synthesizeAtPlaybackPace(
       CharSequence text, Bundle params, String utteranceId, LowLatencyAudio.SpeechStream stream) {
     ParcelFileDescriptor[] pipe;
