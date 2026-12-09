@@ -534,6 +534,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
       // Do NOT call track.setVolume(0.0f)! The PCM buffer is already 100% zeros (silence).
       track.play()
       keepAliveTrack = track
+      keepAliveSince = SystemClock.elapsedRealtime()
       setRouteForced(true)
       Log.i(
         TAG,
@@ -547,6 +548,8 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private fun stopKeepAlive() {
     val track = keepAliveTrack ?: return
     keepAliveTrack = null
+    keepAlivePlayedMs += SystemClock.elapsedRealtime() - keepAliveSince
+    keepAliveSince = 0L
     setRouteForced(false)
     try {
       if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
@@ -917,6 +920,22 @@ class AudioDeviceRouter @JvmOverloads constructor(
     @JvmStatic
     var instance: AudioDeviceRouter? = null
       private set
+
+    // When the keep-alive track playing now started, in elapsed realtime, or 0.
+    @Volatile private var keepAliveSince = 0L
+    // How long keep-alive tracks that have stopped played, since SandFly started.
+    @Volatile private var keepAlivePlayedMs = 0L
+
+    /**
+     * How long the silent keep-alive track has played since SandFly started, in milliseconds. It
+     * plays while Audio output sends audio to a chosen output, and Android counts it as SandFly's
+     * audio playback.
+     */
+    @JvmStatic
+    fun keepAlivePlayedMs(): Long {
+      val since = keepAliveSince
+      return keepAlivePlayedMs + if (since == 0L) 0L else SystemClock.elapsedRealtime() - since
+    }
 
     /**
      * Whether an app is listening as a call or a voice assistant does. A voice recorder, which uses

@@ -39,6 +39,8 @@ import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.ScheduledThreadPoolExecutor
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
+import java.util.concurrent.atomic.AtomicLong
 import kotlin.math.abs
 
 /**
@@ -940,6 +942,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       if (output.playState != AudioTrack.PLAYSTATE_PLAYING) {
         output.play()
         trackStartedAt = SystemClock.uptimeMillis()
+        trackStarts.incrementAndGet()
         starting = true
         // The mixer can run short while the track fills after it starts, which is not a buffer
         // too small. Counted, it grew the buffer each time a sound followed a pause.
@@ -964,6 +967,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         return false
       }
     if (count != buffer.size) return false
+    playedMicros.addAndGet(buffer.size / 2 * 1_000_000L / sampleRate)
     OutputMirror.audio(this, buffer, sampleRate)
     lastWrite = SystemClock.uptimeMillis()
     waking = false
@@ -1363,6 +1367,20 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
     @JvmStatic
     fun players(): List<LowLatencyAudio> = synchronized(instances) { instances.values.toList() }
+
+    // Audio written to every track since SandFly started, in microseconds of playing time.
+    private val playedMicros = AtomicLong()
+    // How many times a track was started since SandFly started.
+    private val trackStarts = AtomicInteger()
+
+    /**
+     * How long the tracks have played since SandFly started, silence included, in milliseconds.
+     * Android counts that time as SandFly's audio playback.
+     */
+    @JvmStatic fun playedMs(): Long = playedMicros.get() / 1000
+
+    /** How many times a track was started, after a pause or when new, since SandFly started. */
+    @JvmStatic fun trackStarts(): Int = trackStarts.get()
 
     /**
      * Makes every player's track again, so that it plays where Android sends audio now. Called when a
