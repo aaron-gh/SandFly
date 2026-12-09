@@ -23,11 +23,13 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONObject
 
 /**
- * The actions scripts add to an item's Actions menu. [windowRoots] gives the top item of each app
- * window, top first, where a step finds a menu entry; [back] presses Back.
+ * The actions scripts add to an item's Actions menu, and those their reading controls list for an
+ * item. [windowRoots] gives the top item of each app window, top first, where a step finds a menu
+ * entry; [back] presses Back.
  */
 class ScriptItemActions(
   private val handler: Handler,
@@ -47,6 +49,8 @@ class ScriptItemActions(
 
   @Volatile private var scripts: List<ScriptRuntime> = emptyList()
   @Volatile private var offered: Offered? = null
+  // The actions each reading control of a running script last listed, by the key of the control.
+  private val controlOffers = ConcurrentHashMap<String, Offered>()
 
   fun update(runtimes: List<ScriptRuntime>) {
     scripts =
@@ -54,11 +58,37 @@ class ScriptItemActions(
         HOOK in it.hooks && it.allowed(ScriptPermission.INPUT, ScriptRuntime.handlerName(HOOK))
       }
     offered = null
+    controlOffers.clear()
   }
 
   fun clear() {
     scripts = emptyList()
     offered = null
+    controlOffers.clear()
+  }
+
+  /**
+   * The actions the reading control [controlId] of [runtime] lists for [node], as its
+   * `sf.onReadingControl` handler gives them within [WAIT_MS]. The list is kept for the same node
+   * for [REUSE_MS].
+   */
+  fun ofControl(
+    runtime: ScriptRuntime,
+    controlId: String,
+    node: AccessibilityNodeInfoCompat,
+  ): List<ScriptItemAction> {
+    val key = ScriptActionControl.keyOf(runtime.id, controlId)
+    val now = SystemClock.uptimeMillis()
+    controlOffers[key]?.takeIf { it.node == node && now - it.time < REUSE_MS }?.let { return it.actions }
+    if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
+    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
+    val data = { jsonObject("id" to controlId, "node" to runtime.snapshotIfAllowed(copy)) }
+    return handler
+      .await(WAIT_MS, CONTROL_HOOK) {
+        if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, data()) else emptyList()
+      }
+      .orEmpty()
+      .also { controlOffers[key] = Offered(node, now, it) }
   }
 
   fun of(node: AccessibilityNodeInfoCompat, rules: ScriptRules): List<ScriptItemAction> {
@@ -121,16 +151,15 @@ class ScriptItemActions(
     if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     return handler
-      .await(WAIT_MS, HOOK) { chain.filter { it.isLoaded }.flatMap { offer(it, copy) } }
+      .await(WAIT_MS, HOOK) {
+        chain.filter { it.isLoaded }.flatMap { offer(it, HOOK, jsonObject("node" to it.snapshotIfAllowed(copy))) }
+      }
       .orEmpty()
   }
 
-  private fun offer(
-    runtime: ScriptRuntime,
-    node: AccessibilityNodeInfoCompat,
-  ): List<ScriptItemAction> {
-    val data = jsonObject("node" to runtime.snapshotIfAllowed(node))
-    val result = runtime.dispatch(HOOK, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
+  /** The actions the script's [hook] gives for [data], each run by the script when chosen. */
+  private fun offer(runtime: ScriptRuntime, hook: String, data: JSONObject): List<ScriptItemAction> {
+    val result = runtime.dispatch(hook, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
     val offer = result.optInt("offer")
     val first = result.optJSONArray("first").strings().toSet()
     return result.optJSONArray("titles").strings().map { title ->
@@ -262,6 +291,7 @@ class ScriptItemActions(
   private companion object {
     const val TAG = "ScriptItemActions"
     const val HOOK = "actions"
+    const val CONTROL_HOOK = "controlActions"
     const val WAIT_MS = 50L
     const val LIMIT_MS = 250L
     const val REUSE_MS = 1000L

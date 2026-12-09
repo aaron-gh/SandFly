@@ -20,6 +20,8 @@ class BoundCommand(val runtime: ScriptRuntime, val command: ScriptCommand)
 
 class BoundNavigation(val runtime: ScriptRuntime, val index: Int, val navigation: ScriptNavigation)
 
+class BoundActionControl(val runtime: ScriptRuntime, val control: ScriptActionControl)
+
 class ScriptBindings
 private constructor(
   val gestures: Map<String, BoundCommand>,
@@ -29,6 +31,8 @@ private constructor(
   val navigation: List<BoundNavigation>,
   /** Every command of the running scripts, by the value saved for it in Commands. */
   val commands: Map<String, BoundCommand>,
+  /** The reading controls of `readingControls` that the scripts handle. */
+  val actionControls: List<BoundActionControl> = emptyList(),
 ) {
   val layers: Set<ScriptInput.Keys> =
     keys.keys.filter { it.next != null }.mapTo(HashSet()) { it.first }
@@ -76,7 +80,18 @@ private constructor(
               BoundNavigation(runtime, index, item)
             }
           }
-      return ScriptBindings(gestures, keys, menu, controls, navigation, all)
+      val actionControls =
+        runtimes
+          .filter {
+            it.script.manifest.readingControls.any { control -> control.id in it.readingControls } &&
+              it.allowed(ScriptPermission.INPUT, "Reading controls")
+          }
+          .flatMap { runtime ->
+            runtime.script.manifest.readingControls
+              .filter { it.id in runtime.readingControls }
+              .map { BoundActionControl(runtime, it) }
+          }
+      return ScriptBindings(gestures, keys, menu, controls, navigation, all, actionControls)
     }
   }
 }

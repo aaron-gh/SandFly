@@ -61,6 +61,7 @@ class ManifestParser(private val strict: Boolean) {
       commands = commands(obj.optJSONArray("commands"), permissions),
       navigation = navigation(obj.optJSONArray("navigation"), permissions),
       json = obj.toString(),
+      readingControls = readingControls(obj.optJSONArray("readingControls"), permissions),
       onDemand = obj.optBoolean("onDemand", false),
       keepLoaded = obj.optBoolean("keepLoaded", false),
     ).also {
@@ -80,9 +81,12 @@ class ManifestParser(private val strict: Boolean) {
   private fun checkOnDemand(manifest: ScriptManifest) {
     manifestCheck(manifest.commands.isNotEmpty()) { "An onDemand script needs commands" }
     manifestCheck(
-      manifest.apps.isEmpty() && manifest.rules.isEmpty() && manifest.navigation.isEmpty()
+      manifest.apps.isEmpty() &&
+        manifest.rules.isEmpty() &&
+        manifest.navigation.isEmpty() &&
+        manifest.readingControls.isEmpty()
     ) {
-      "An onDemand script can't have apps, rules or navigation"
+      "An onDemand script can't have apps, rules, navigation or readingControls"
     }
     manifestCheck(manifest.commands.all { it.bindings.isEmpty() }) {
       "An onDemand script's commands have only id and title"
@@ -445,6 +449,24 @@ class ManifestParser(private val strict: Boolean) {
     }
   }
 
+  private fun readingControls(
+    array: JSONArray?,
+    permissions: Set<ScriptPermission>,
+  ): List<ScriptActionControl> {
+    val list = array.objects("reading control", MAX_NAVIGATION)
+    manifestCheck(list.isEmpty() || ScriptPermission.INPUT in permissions) {
+      "readingControls needs the input permission"
+    }
+    val ids = HashSet<String>()
+    return list.map { json ->
+      json.allowOnly(READING_CONTROL_KEYS, "reading control")
+      ScriptActionControl(
+        uniqueKey(json.requiredString("id"), ids, "Reading control ids"),
+        json.requiredString("title"),
+      )
+    }
+  }
+
   private fun uniqueKey(key: String, seen: MutableSet<String>, what: String): String =
     key.also {
       manifestCheck(KEY_PATTERN.matches(it) && seen.add(it)) {
@@ -504,6 +526,7 @@ class ManifestParser(private val strict: Boolean) {
     const val MIN_LONG_PRESS_AFTER = 100
     const val MAX_LONG_PRESS_AFTER = 10_000
     val NAVIGATION_KEYS = setOf("title", "id", "match")
+    val READING_CONTROL_KEYS = setOf("id", "title")
     val BINDING_KEYS = listOf("gesture", "keys", "menu", "control")
     val RULE_KEYS =
       setOf(

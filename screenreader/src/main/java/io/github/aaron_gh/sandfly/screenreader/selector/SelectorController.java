@@ -121,6 +121,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor.VolumeChang
 import io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition;
+import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptItemAction;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptReadingControl;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.DescriptionAndHint;
@@ -942,6 +943,9 @@ public class SelectorController implements UserInputEventListener {
   private boolean actionsSwitchedAutomatically;
 
   private @Nullable String scriptControlKey;
+  // The title of the action last said by a script reading control that lists actions, which
+  // double-tap runs, until focus moves or another reading control is selected.
+  private @Nullable String chosenScriptAction;
   // The app whose window focus was last in, for Remember reading control in each app.
   private @Nullable String readingControlApp;
   // Whether double-tap toggles the chosen live recognition mode or runs the chosen AI action.
@@ -1727,6 +1731,7 @@ public class SelectorController implements UserInputEventListener {
       requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, false);
     }
     chosenTextEntity = null;
+    chosenScriptAction = null;
     clipboardHistorySetting.reset();
     // Reset currentActionId to the default action.
     resetActionMenuToDefault();
@@ -2106,16 +2111,19 @@ public class SelectorController implements UserInputEventListener {
    */
   public boolean selectReadingControlByKey(EventId eventId, String key) {
     applyPendingSwitch();
+    @Nullable AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getAccessibilityFocus(false);
     for (ScriptReadingControl control : dynamicControls()) {
       if (control.getKey().equals(key)) {
+        if (!control.isAvailableFor(node)) {
+          return false;
+        }
         pipeline.returnFeedback(eventId, Feedback.sound(R.raw.next_reading_control));
         selectScriptControl(
             eventId, control, AnnounceType.DESCRIPTION_AND_HINT, /* showOverlay= */ false);
         return true;
       }
     }
-    @Nullable AccessibilityNodeInfoCompat node =
-        accessibilityFocusMonitor.getAccessibilityFocus(false);
     for (Setting setting : SELECTOR_SETTINGS) {
       if (key.equals(context.getString(setting.prefKeyResId))
           && !hiddenSettings.contains(setting)
@@ -2260,8 +2268,9 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * The reading controls gestures move through: each is a {@link Setting} or a {@link
-   * ScriptReadingControl}. Custom reading controls take their places in the list, and those of
-   * scripts come last.
+   * ScriptReadingControl}. Custom reading controls and the controls of scripts that list actions
+   * take their places in the list, the latter only for items they have actions for. The other
+   * controls of scripts come last.
    */
   private List<Object> rotorEntries() {
     @Nullable AccessibilityNodeInfoCompat node =
@@ -2271,7 +2280,18 @@ public class SelectorController implements UserInputEventListener {
       return new ArrayList<>(inList);
     }
     List<Setting> settings = getFilteredSettings(node);
-    List<ScriptReadingControl> custom = customControls();
+    List<ScriptReadingControl> custom = new ArrayList<>(customControls());
+    List<ScriptReadingControl> scriptLast = new ArrayList<>();
+    for (ScriptReadingControl control : Scripts.readingControls()) {
+      if (!control.getListsActions()) {
+        scriptLast.add(control);
+      } else if (FeatureSupport.doesServiceHandleDoubleTap()
+          && prefs.getBoolean(control.getKey(), true)
+          && control.isAvailableFor(node)) {
+        // Listed on the Reading controls screen, where they can be turned off and moved.
+        custom.add(control);
+      }
+    }
     List<Object> entries = new ArrayList<>();
     if (custom.isEmpty()) {
       entries.addAll(settings);
@@ -2294,7 +2314,7 @@ public class SelectorController implements UserInputEventListener {
         }
       }
     }
-    entries.addAll(Scripts.readingControls());
+    entries.addAll(scriptLast);
     return entries;
   }
 
@@ -2342,6 +2362,7 @@ public class SelectorController implements UserInputEventListener {
     doubleTapArmed = control.getActivates() && announceType != AnnounceType.SILENCE;
     requestServiceHandlesDoubleTap(EVENT_ID_UNTRACKED, doubleTapArmed);
     scriptControlKey = control.getKey();
+    chosenScriptAction = null;
     if (announceType == AnnounceType.DESCRIPTION) {
       announceSetting(eventId, control.announcement(), null);
     } else if (announceType == AnnounceType.DESCRIPTION_AND_HINT) {
@@ -3044,6 +3065,10 @@ public class SelectorController implements UserInputEventListener {
   public void adjustSelectedSetting(EventId eventId, boolean isNext) {
     applyPendingSwitch();
     @Nullable ScriptReadingControl scriptControl = currentScriptControl(dynamicControls());
+    if (scriptControl != null && scriptControl.getListsActions()) {
+      adjustValues(eventId, () -> changeScriptAction(eventId, scriptControl, isNext));
+      return;
+    }
     if (scriptControl != null) {
       adjustValues(eventId, () -> scriptControl.adjust(isNext));
       if (scriptControl.getActivates()) {
@@ -3386,6 +3411,9 @@ public class SelectorController implements UserInputEventListener {
     }
     if (scriptControlKey != null) {
       @Nullable ScriptReadingControl control = currentScriptControl(dynamicControls());
+      if (control != null && control.getListsActions()) {
+        return runScriptAction(control);
+      }
       return control != null && control.activate();
     }
     Setting setting = getCurrentSetting(context);
@@ -4413,6 +4441,57 @@ public class SelectorController implements UserInputEventListener {
     announceSetting(eventId, announcementText, getAdjustSelectedSettingGestures());
     showQuickMenuActionOverlay(
         eventId, context.getString(switchedValue ? R.string.value_on : R.string.value_off));
+  }
+
+  /**
+   * Says the action after or before the one last said among those {@code control} lists for the
+   * focused item, which double-tap then runs, as the Actions reading control does.
+   */
+  private void changeScriptAction(EventId eventId, ScriptReadingControl control, boolean isNext) {
+    @Nullable AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getAccessibilityFocus(false);
+    List<ScriptItemAction> actions =
+        node == null ? new ArrayList<>() : control.actionsFor(node);
+    if (actions.isEmpty()) {
+      chosenScriptAction = null;
+      announceSetting(
+          eventId, context.getString(R.string.no_action_available), getSelectSettingGestures());
+      return;
+    }
+    int index = -1;
+    for (int i = 0; i < actions.size(); i++) {
+      if (actions.get(i).getTitle().equals(chosenScriptAction)) {
+        index = i;
+        break;
+      }
+    }
+    int next =
+        index < 0
+            ? (isNext ? 0 : actions.size() - 1)
+            : ValueSteps.step(index, actions.size(), isNext);
+    String title = actions.get(next).getTitle();
+    chosenScriptAction = title;
+    doubleTapArmed = true;
+    requestServiceHandlesDoubleTap(eventId, true);
+    announceSetting(eventId, title, context.getString(R.string.use_action_hint));
+    showQuickMenuActionOverlay(eventId, title);
+  }
+
+  /** Runs the action {@code control} last said for the focused item. */
+  private boolean runScriptAction(ScriptReadingControl control) {
+    @Nullable String title = chosenScriptAction;
+    @Nullable AccessibilityNodeInfoCompat node =
+        accessibilityFocusMonitor.getAccessibilityFocus(false);
+    if (title == null || node == null) {
+      return false;
+    }
+    for (ScriptItemAction action : control.actionsFor(node)) {
+      if (action.getTitle().equals(title)) {
+        action.run();
+        return true;
+      }
+    }
+    return false;
   }
 
   private void changeAction(EventId eventId, boolean isNext) {

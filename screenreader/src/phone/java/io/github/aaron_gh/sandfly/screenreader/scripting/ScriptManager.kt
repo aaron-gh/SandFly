@@ -422,6 +422,15 @@ class ScriptManager(
             }
           }
         }
+      } +
+      bindings.actionControls.map { bound ->
+        ScriptReadingControl(
+          ScriptActionControl.keyOf(bound.runtime.id, bound.control.id),
+          bound.control.title,
+          actions = { node ->
+            if (activation.inSandFly) emptyList() else actions.ofControl(bound.runtime, bound.control.id, node)
+          },
+        )
       }
 
   // Not on the lock screen: when the screen turns on, the windows can still show the app that was

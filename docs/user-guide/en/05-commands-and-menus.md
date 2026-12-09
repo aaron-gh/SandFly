@@ -212,10 +212,11 @@ When you change the reading control or its value with a gesture, SandFly also sh
 - **Display**: **Hide screen**, **Brightness**, and **Tablet held up faces away**, for the braille keyboard on a tablet or an unfolded phone.
 - **Touch**: **Focus delay**, **Typing focus delay**, **Lift to activate** and **Gesture profile**.
 - **Custom reading controls**: the reading controls that you make. See [](#commands-custom-reading-controls).
+- **Scripts**: the reading controls of turned on scripts that list actions for the focused item, named "Script name: control". Each is offered only while its script runs, for items it has actions for. With one selected, swipe up or down to choose an action, then double-tap to run it.
 
-By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list.
+By default, the list has **Actions**, **Proofread**, **Screen search**, **Characters**, **Words**, **Lines**, **Paragraphs**, **Headings**, **Links**, **Controls**, **Rows and columns**, **Speech rate**, **Live recognition**, **AI actions** and **Brightness**. Scripts can add reading controls of their own, which follow the list, except those under **Scripts**, which take their place in it.
 
-**Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions** and custom reading controls need Android 11 or later.
+**Actions**, **Addresses and numbers**, **Clipboard history**, **Word suggestions**, **Live recognition**, **AI actions**, custom reading controls and the reading controls under **Scripts** need Android 11 or later.
 
 Some controls have options, which follow the control in **Current** and are hidden while it isn't in the list:
 

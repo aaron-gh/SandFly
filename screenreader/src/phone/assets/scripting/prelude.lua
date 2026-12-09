@@ -821,6 +821,7 @@ for _, name in ipairs(HOOKS) do
   handlers[name] = {}
 end
 local commands = {}
+local reading_controls = {}
 
 local function handler_name(name)
   return 'on' .. upper(sub(name, 1, 1)) .. sub(name, 2)
@@ -837,7 +838,12 @@ local function sync_hooks()
     ids[#ids + 1] = id
   end
   sort(ids)
-  send('hooks', { names = names, commands = ids })
+  local controls = {}
+  for id in pairs(reading_controls) do
+    controls[#controls + 1] = id
+  end
+  sort(controls)
+  send('hooks', { names = names, commands = ids, controls = controls })
 end
 
 local function listen(name)
@@ -879,6 +885,31 @@ local function on_command(id, fn)
   return function()
     if commands[id] == fn then
       commands[id] = nil
+      sync_hooks()
+    end
+  end
+end
+
+local declared_controls
+local function on_reading_control(id, fn)
+  if type(fn) ~= 'function' then
+    error('onReadingControl needs a function', 2)
+  end
+  if not declared_controls then
+    declared_controls = {}
+    for _, control in ipairs(call('manifest').readingControls or {}) do
+      declared_controls[control.id] = true
+    end
+  end
+  if not declared_controls[id] then
+    error('The manifest declares no reading control ' .. tostring(id)
+      .. ". Add it to the manifest's readingControls.", 2)
+  end
+  reading_controls[id] = fn
+  sync_hooks()
+  return function()
+    if reading_controls[id] == fn then
+      reading_controls[id] = nil
       sync_hooks()
     end
   end
@@ -951,33 +982,35 @@ local function run_command(data)
   return nil
 end
 
-local MAX_OFFERS = 5
+-- Offers from the Actions menu and from each reading control with actions.
+local MAX_OFFERS = 10
 local offers = {}
 local offer_order = {}
 local next_offer = 1
 
-local function offer_actions(data)
-  local item = node(data.node)
-  local offered, titles, first = {}, {}, {}
-  for _, fn in ipairs(handlers.actions) do
-    local list = call_now('onActions', fn, item)
-    if type(list) == 'table' then
-      for _, action in ipairs(list) do
-        local title = type(action) == 'table' and type(action.title) == 'string'
-          and gsub(action.title, '^%s*(.-)%s*$', '%1') or ''
-        if title ~= '' and type(action.run) == 'function' and not offered[title] then
-          local run = action.run
-          offered[title] = function()
-            return run(item)
-          end
-          titles[#titles + 1] = title
-          if action.first == true then
-            first[#first + 1] = title
-          end
-        end
+-- Adds the actions of list, { title, run } records, whose titles aren't in offered yet.
+local function collect(list, item, offered, titles, first)
+  if type(list) ~= 'table' then
+    return
+  end
+  for _, action in ipairs(list) do
+    local title = type(action) == 'table' and type(action.title) == 'string'
+      and gsub(action.title, '^%s*(.-)%s*$', '%1') or ''
+    if title ~= '' and type(action.run) == 'function' and not offered[title] then
+      local run = action.run
+      offered[title] = function()
+        return run(item)
+      end
+      titles[#titles + 1] = title
+      if action.first == true then
+        first[#first + 1] = title
       end
     end
   end
+end
+
+-- Keeps offered, the actions by title, for runAction, and gives its number.
+local function keep_offer(offered)
   local offer = next_offer
   next_offer = next_offer + 1
   offers[offer] = offered
@@ -985,7 +1018,27 @@ local function offer_actions(data)
   if #offer_order > MAX_OFFERS then
     offers[remove(offer_order, 1)] = nil
   end
-  return { offer = offer, titles = titles, first = first }
+  return offer
+end
+
+local function offer_actions(data)
+  local item = node(data.node)
+  local offered, titles, first = {}, {}, {}
+  for _, fn in ipairs(handlers.actions) do
+    collect(call_now('onActions', fn, item), item, offered, titles, first)
+  end
+  return { offer = keep_offer(offered), titles = titles, first = first }
+end
+
+local function offer_control_actions(data)
+  local fn = reading_controls[data.id]
+  if not fn then
+    return { titles = {} }
+  end
+  local item = node(data.node)
+  local offered, titles = {}, {}
+  collect(call_now('onReadingControl', fn, item), item, offered, titles, {})
+  return { offer = keep_offer(offered), titles = titles }
 end
 
 local function run_action(data)
@@ -1672,6 +1725,7 @@ local sf = {
   locale = function() return call('locale') end,
   language = function() return i18n().language end,
   onCommand = on_command,
+  onReadingControl = on_reading_control,
   _ = translate,
   ngettext = ngettext,
   log = sf_log,
@@ -1887,6 +1941,7 @@ local dispatchers = {
   button = function(data) notify('button', data.key) end,
   command = run_command,
   actions = offer_actions,
+  controlActions = offer_control_actions,
   dialogEvent = form_event,
   runAction = run_action,
   timer = run_timer,

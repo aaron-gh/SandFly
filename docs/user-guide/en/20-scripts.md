@@ -181,6 +181,8 @@ Allow the permissions for the internet, the clipboard, passwords, system actions
 
 A script can add commands, which you can run with a gesture, keyboard shortcut, the SandFly menu or reading controls. The commands of installed scripts are also in the **Scripts** group of **Commands**, where you can assign them like other commands. See [](#commands). Lists of commands, such as the list for a gesture, **Gestures in apps**, keyboard shortcuts, menus, macros and voice commands, show the scripts under **Scripts**, each with its own commands. Elsewhere, such as in the command a gesture runs and in search results, a script command is named "Script name: command".
 
+A script can also add reading controls that list actions for the focused item, such as playback controls for a voice message. **Reading controls** lists them under **Scripts**, where you can add, remove and move them. See [](#commands-reading-control-groups).
+
 To change the gestures and keys of a script command:
 
 1. Go to **Scripts**, select the script, then select the command under **Commands**.
