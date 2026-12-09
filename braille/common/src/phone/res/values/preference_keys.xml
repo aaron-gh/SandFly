@@ -26,6 +26,11 @@
   <string name="pref_brailleime_quick_calibration" translatable="false">pref_brailleime_quick_calibration</string>
   <string name="pref_brailleime_dot_tracking" translatable="false">pref_brailleime_dot_tracking</string>
   <string name="pref_brailleime_one_dot_at_a_time" translatable="false">pref_brailleime_one_dot_at_a_time</string>
+  <!-- Widths of the ignored edges of the braille keyboard, in millimeters, as the user holds the device. -->
+  <string name="pref_brailleime_ignored_edge_top" translatable="false">pref_brailleime_ignored_edge_top</string>
+  <string name="pref_brailleime_ignored_edge_right" translatable="false">pref_brailleime_ignored_edge_right</string>
+  <string name="pref_brailleime_ignored_edge_bottom" translatable="false">pref_brailleime_ignored_edge_bottom</string>
+  <string name="pref_brailleime_ignored_edge_left" translatable="false">pref_brailleime_ignored_edge_left</string>
   <string name="pref_brailleime_one_handed_gestures" translatable="false">pref_brailleime_one_handed_gestures</string>
   <string name="pref_brailleime_layout_mode" translatable="false">pref_brailleime_layout_mode</string>
   <!-- Prefix of the keys for the orientation locks, one for each screen size and mode. -->

@@ -109,4 +109,35 @@ class MultitouchHandlerTest {
     assertEquals(MultitouchResult.TYPE_TAP, results[0].type)
     assertEquals(2, results[0].releasedPoints!!.size)
   }
+
+  @Test
+  fun fingerInAnIgnoredArea_isLeftOutOfTheTap() {
+    handler.setIgnoredArea { x, _ -> x < 50f }
+    val down = SystemClock.uptimeMillis()
+    // A hand rests on the edge first, then a finger taps and lifts while the hand stays.
+    handler.onTouchEvent(event(down, down, MotionEvent.ACTION_DOWN, 0 to 10f))
+    handler.onTouchEvent(
+      event(down, down + 10, pointerAction(MotionEvent.ACTION_POINTER_DOWN, 1), 0 to 10f, 1 to 300f)
+    )
+    handler.onTouchEvent(
+      event(down, down + 60, pointerAction(MotionEvent.ACTION_POINTER_UP, 1), 0 to 10f, 1 to 300f)
+    )
+    assertEquals(1, results.size)
+    assertEquals(MultitouchResult.TYPE_TAP, results[0].type)
+    assertEquals(listOf(300f), results[0].releasedPoints!!.map { it.x })
+    handler.onTouchEvent(event(down, down + 100, MotionEvent.ACTION_UP, 0 to 10f))
+    assertEquals(1, results.size)
+  }
+
+  @Test
+  fun fingerInAnIgnoredArea_aloneTypesNothing() {
+    handler.setIgnoredArea { x, _ -> x < 50f }
+    val down = SystemClock.uptimeMillis()
+    handler.onTouchEvent(event(down, down, MotionEvent.ACTION_DOWN, 0 to 10f))
+    // Moving out of the area doesn't make it count.
+    handler.onTouchEvent(event(down, down + 30, MotionEvent.ACTION_MOVE, 0 to 400f))
+    handler.onTouchEvent(event(down, down + 60, MotionEvent.ACTION_UP, 0 to 400f))
+    assertEquals(0, results.size)
+    assertEquals(0, handler.activePoints.size)
+  }
 }
