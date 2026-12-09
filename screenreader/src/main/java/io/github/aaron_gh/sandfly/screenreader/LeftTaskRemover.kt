@@ -198,7 +198,9 @@ object LeftTaskRemover {
         val info = task.taskInfo ?: continue
         val base = info.baseActivity?.className
         if (base == SCRIPT_WINDOW_CLASS) continue
-        val visible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && info.isVisible
+        // TaskInfo.isVisible is public from Android 12L. Before it, a task counts as not shown; the
+        // main process's started screens keep their tasks anyway.
+        val visible = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S_V2 && info.isVisible
         if (staysInRecents(base, info.topActivity?.className, visible)) {
           left = true
           continue
