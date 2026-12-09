@@ -10,7 +10,7 @@
     <string name="pref_direct_touch_haptics">Vibrar quando o toque direto muda</string>
     <string name="pref_direct_touch_backup">Fazer backup das configurações</string>
     <string name="pref_direct_touch_restore">Restaurar configurações</string>
-    <string name="direct_touch_apps_category">Aplicativos</string>
+    <string name="direct_touch_apps_category">Apps</string>
     <string name="direct_touch_action_typing_on">Ativar a digitação direta</string>
     <string name="direct_touch_action_typing_off">Desativar a digitação direta</string>
     <string name="direct_touch_typing_summary_on">Digitação direta ativada</string>

@@ -176,7 +176,7 @@
     <string name="macro_do_set_timer">Definir temporizador</string>
     <string name="macro_do_set_timer_value">Definir temporizador: %1$s s, %2$s</string>
     <string name="macro_do_timer_seconds">Segundos</string>
-    <string name="macro_do_label">Marcador (opcional)</string>
+    <string name="macro_do_label">Etiqueta (opcional)</string>
     <string name="macro_do_set_alarm">Definir alarme</string>
     <string name="macro_do_set_alarm_value">Definir alarme: %1$s, %2$s</string>
     <string name="macro_do_call">Ligar</string>
@@ -237,4 +237,6 @@
     <string name="macro_list_on_screen">Lista na tela</string>
     <string name="macro_insert_value">Inserir valor</string>
     <string name="macro_value_clipboard">Área de transferência</string>
+    <string name="macro_do_ask_ai">Perguntar à IA</string>
+    <string name="macro_silent_stop">Parar em silêncio em Não encontrado ou Tempo esgotado</string>
 </resources>

@@ -46,10 +46,10 @@
   <string name="value_button">Botão</string>
   <string name="value_seek_bar">Controle deslizante</string>
   <string name="value_switch">Interruptor</string>
-  <string name="value_edit_box">Caixa de edição</string>
+  <string name="value_edit_box">Campo de edição</string>
   <string name="value_edit_box_editing">Editando</string>
   <string name="value_image">Imagem</string>
-  <string name="value_unlabelled">Sem marcador</string>
+  <string name="value_unlabelled">Sem etiqueta</string>
   <string name="value_pager">Visualização de várias páginas</string>
   <string name="value_pager_page">Página</string>
   <string name="value_progress_bar">Barra de progresso</string>
