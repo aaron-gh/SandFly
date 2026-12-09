@@ -735,7 +735,7 @@
   <string name="label_dialog_edit_hint">Texto da etiqueta</string>
   <string name="label_import">Importar etiquetas personalizadas</string>
   <string name="label_import_dialog_title">Importar etiquetas personalizadas para o SandFly</string>
-  <string name="label_import_dialog_message">Escolha se você quer modificar ou pular os etiquetas já existentes em caso de conflito</string>
+  <string name="label_import_dialog_message">Escolha se você quer modificar ou pular as etiquetas já existentes em caso de conflito</string>
   <string name="label_import_dialog_skip">Pular</string>
   <string name="label_import_dialog_override">Substituir</string>
   <string name="label_export_empty">Nada a exportar. Você não adicionou nenhuma etiqueta</string>
@@ -1381,7 +1381,7 @@
     <string name="voice_profile_loading">Carregando</string>
     <string name="voice_profile_not_installed"><xliff:g id="name" example="Eloquence">%1$s</xliff:g>, não instalado</string>
     <string name="voice_profile_voice_in_language"><xliff:g id="voice" example="en-us-x-tpf-local">%1$s</xliff:g>, <xliff:g id="language" example="English (United States)">%2$s</xliff:g></string>
-    <string name="voice_profile_move_up">Subir</string>
+    <string name="voice_profile_move_up">Mover para cima</string>
     <string name="voice_profile_move_down">Mover para baixo</string>
     <string name="voice_profile_rename">Renomear</string>
     <string name="voice_profile_moved_above">Movido para cima de <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
