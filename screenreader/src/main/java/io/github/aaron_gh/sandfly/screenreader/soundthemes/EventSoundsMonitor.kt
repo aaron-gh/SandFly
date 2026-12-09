@@ -35,7 +35,8 @@ import io.github.aaron_gh.sandfly.utils.Performance.EventId
  * Typing sounds play for every keyboard, on-screen or not, but the braille keyboard, which has
  * typing sounds of its own. A dialog or pop-up is told by the class the app names in its window
  * state event, such as android.app.AlertDialog or android.widget.PopupWindow\$PopupDecorView; a
- * pop-up has closed when its window goes.
+ * pop-up has closed when its window goes. The window of an on-screen keyboard is a Dialog
+ * subclass, but plays Keyboard opened, not Dialog opened.
  */
 class EventSoundsMonitor(private val context: Context) : AccessibilityEventListener {
   /** The window of the last dialog that played its sound, and when, so that it plays once. */
@@ -142,6 +143,8 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
     // A window state event of a window that played its sound this recently is the same window.
     private const val SAME_WINDOW_MS = 1_000L
     private const val BRAILLE_IME_CLASS = ".brailleime.BrailleIme"
+    // The window of every on-screen keyboard, a subclass of Dialog.
+    private const val IME_WINDOW_CLASS = "android.inputmethodservice.SoftInputWindow"
 
     /**
      * Whether the window of a window state event, by the class the app names, is a pop-up, such as
@@ -151,6 +154,7 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
     internal fun kindOf(className: String): Kind =
       when {
         className.contains("Popup") -> Kind.POPUP
+        className == IME_WINDOW_CLASS -> Kind.OTHER
         className.endsWith("Dialog") ||
           ClassLoadingCache.checkInstanceOf(className, Dialog::class.java) -> Kind.DIALOG
         else -> Kind.OTHER
