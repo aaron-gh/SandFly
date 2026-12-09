@@ -114,12 +114,11 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
       for (macro in outside) general.macroLink(macro)
     }
     val context = requireContext()
+    val counts = all.mapNotNull { it.app }.groupingBy { it }.eachCount()
+    // An app with a folder made for it and no macros yet is listed too, so the folder can be reached.
     val apps =
-      all
-        .mapNotNull { it.app }
-        .groupingBy { it }
-        .eachCount()
-        .map { (packageName, count) -> Triple(packageName, Macros.appName(context, packageName), count) }
+      (counts.keys + Macros.appsWithFolders(prefs))
+        .map { packageName -> Triple(packageName, Macros.appName(context, packageName), counts[packageName] ?: 0) }
         .sortedBy { it.second.lowercase() }
     if (apps.isNotEmpty()) {
       val list = screen.category(R.string.macro_apps)
@@ -169,7 +168,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   private fun addFolder() {
     askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
       val trimmed = Macros.folderName(name) ?: return@askText ""
-      val added = Macros.addFolder(prefs, trimmed, app)
+      val added =
+        Macros.addFolder(prefs, trimmed, app)
+          ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
       rebuild()
       onPreferenceTreeClick(
         Preference(requireContext()).apply {
@@ -1361,7 +1362,10 @@ class MacroFragment : MacroEditorFragment() {
           askText(getString(R.string.macro_add_folder), hint = getString(R.string.menu_name)) { name, _, _ ->
             val trimmed = Macros.folderName(name) ?: return@askText ""
             val app = macro()?.app
-            setFolder(Macros.addFolder(prefs, trimmed, app))
+            val added =
+              Macros.addFolder(prefs, trimmed, app)
+                ?: return@askText getString(R.string.macro_folders_full, Macros.MAX_FOLDERS)
+            setFolder(added)
             null
           }
       }

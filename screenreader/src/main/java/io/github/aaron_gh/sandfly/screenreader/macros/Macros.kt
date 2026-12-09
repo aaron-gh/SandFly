@@ -748,7 +748,8 @@ object Macros {
    */
   const val FOLDERS_KEY = "pref_macro_folders"
   const val MAX_FOLDER_NAME = 100
-  private const val MAX_FOLDERS = 1_000
+  /** The most folders made with Add folder that are kept. */
+  const val MAX_FOLDERS = 1_000
 
   /** A folder of the macros of [app], or of the macros for all apps when [app] is null. */
   data class Folder(val name: String, val app: String?)
@@ -817,16 +818,23 @@ object Macros {
 
   /**
    * Adds the folder [name] to the folders of the macros of [app], and returns its name: that of the
-   * folder with the same name, ignoring case, when there is one.
+   * folder with the same name, ignoring case, when there is one. Returns null when it is new and
+   * there are [MAX_FOLDERS] folders already.
    */
-  fun addFolder(prefs: SharedPreferences, name: String, app: String?): String {
-    val existing = folders(prefs, app).firstOrNull { it.equals(name, ignoreCase = true) } ?: name
+  fun addFolder(prefs: SharedPreferences, name: String, app: String?): String? {
+    val existing = folders(prefs, app).firstOrNull { it.equals(name, ignoreCase = true) }
     val stored = storedFolders(prefs)
     if (stored.none { it.app == app && it.name.equals(name, ignoreCase = true) }) {
-      writeFolders(prefs, stored + Folder(existing, app))
+      // At the limit, a folder that macros are in can still be chosen; a new one isn't added.
+      if (stored.size >= MAX_FOLDERS) return existing
+      writeFolders(prefs, stored + Folder(existing ?: name, app))
     }
-    return existing
+    return existing ?: name
   }
+
+  /** The apps with folders made with Add folder, which can have no macros yet. */
+  fun appsWithFolders(prefs: SharedPreferences): Set<String> =
+    storedFolders(prefs).mapNotNullTo(HashSet()) { it.app }
 
   /** Keeps the folders that [macros] are in, so that they stay when their macros move out of them. */
   fun keepFolders(prefs: SharedPreferences, macros: List<Macro>) {

@@ -670,6 +670,25 @@ class MacrosTest {
   }
 
   @Test
+  fun anAppWithAFolderAndNoMacrosIsListed() {
+    Macros.addFolder(prefs, "Empty", "com.whatsapp")
+    Macros.addFolder(prefs, "General", null)
+    assertEquals(setOf("com.whatsapp"), Macros.appsWithFolders(prefs))
+  }
+
+  @Test
+  fun noFolderIsAddedPastTheLimit() {
+    Macros.write(prefs, listOf(Macro("a", "Reply", emptyList(), folder = "Messages")))
+    repeat(Macros.MAX_FOLDERS) { Macros.addFolder(prefs, "Folder $it", null) }
+    assertEquals(Macros.MAX_FOLDERS, Macros.storedFolders(prefs).size)
+    assertNull(Macros.addFolder(prefs, "One more", null))
+    assertFalse("One more" in Macros.folders(prefs, null))
+    // A folder already there is still given.
+    assertEquals("Folder 3", Macros.addFolder(prefs, "folder 3", null))
+    assertEquals("Messages", Macros.addFolder(prefs, "messages", null))
+  }
+
+  @Test
   fun renamingAFolderMovesItsMacros() {
     Macros.write(
       prefs,
