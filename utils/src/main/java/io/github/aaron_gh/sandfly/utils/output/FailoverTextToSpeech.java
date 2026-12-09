@@ -3121,11 +3121,16 @@ public class FailoverTextToSpeech {
   private int speakInChunks(
       CharSequence text, int queueMode, Bundle bundle, String utteranceId, Locale locale) {
     Locale chunkLocale = locale == null ? Locale.getDefault() : locale;
+    // Speech that SandFly changes the speed or pitch of must be made without playing, which only
+    // text of MAX_UNPLAYED_CHARS or fewer is.
+    int maxLength =
+        changesGoogleSpeech(bundle) && lowLatencyPlayer(usageOf(bundle)) != null
+            ? MAX_UNPLAYED_CHARS
+            : TextToSpeech.getMaxSpeechInputLength() - 1;
     List<Integer> starts =
         utteranceId != null && speaksInPhrases()
             ? SpeechChunker.chunkStarts(text, chunkLocale)
-            : SpeechChunker.limitStarts(
-                text, chunkLocale, TextToSpeech.getMaxSpeechInputLength() - 1);
+            : SpeechChunker.limitStarts(text, chunkLocale, maxLength);
     if (starts.size() <= 1) {
       if (utteranceId != null) {
         progressEstimator.onQueued(utteranceId, text, requestRate, ttsEngine);
@@ -3194,14 +3199,8 @@ public class FailoverTextToSpeech {
     int enginePitch = (int) floatParam(bundle, SpeechParam.PITCH, 100f);
     float streamSpeed = 1f;
     float streamPitch = 1f;
-    if (madeWithoutPlaying
-        && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS)
-        && bundle.containsKey(SpeechParam.RATE)
-        && bundle.containsKey(SpeechParam.PITCH)
-        && (engineRate > GOOGLE_NEWER_MODEL_MAX_RATE || enginePitch != 100)) {
-      // Google's engine uses its newer voice model only up to twice the normal rate and at the
-      // normal pitch, and an older one otherwise. Its speech is made within those, and SandFly
-      // speeds it up and changes its pitch. The engine is no faster than its own top rate.
+    if (madeWithoutPlaying && changesGoogleSpeech(bundle)) {
+      // The engine is no faster than its own top rate.
       if (engineRate > GOOGLE_NEWER_MODEL_MAX_RATE) {
         streamSpeed =
             (float) Math.min(engineRate, GOOGLE_MAX_RATE) / GOOGLE_NEWER_MODEL_MAX_RATE;
@@ -3276,6 +3275,20 @@ public class FailoverTextToSpeech {
       return engineSpeak(text, queueMode, bundle, utteranceId);
     }
     return result;
+  }
+
+  /**
+   * Whether SandFly makes this speech with Google's engine at a lower rate or the normal pitch, and
+   * changes its speed and pitch itself, when SandFly plays it. Google's engine uses its newer voice
+   * model only up to {@link #GOOGLE_NEWER_MODEL_MAX_RATE} and at the normal pitch, and an older one
+   * otherwise.
+   */
+  private boolean changesGoogleSpeech(Bundle bundle) {
+    return Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS)
+        && bundle.containsKey(SpeechParam.RATE)
+        && bundle.containsKey(SpeechParam.PITCH)
+        && ((int) floatParam(bundle, SpeechParam.RATE, 100f) > GOOGLE_NEWER_MODEL_MAX_RATE
+            || (int) floatParam(bundle, SpeechParam.PITCH, 100f) != 100);
   }
 
   /** Has the engine make speech into {@link #DISCARDED_AUDIO}, and returns the engine's result. */
