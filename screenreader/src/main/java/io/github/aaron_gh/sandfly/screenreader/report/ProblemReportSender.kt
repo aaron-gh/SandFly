@@ -396,6 +396,7 @@ object ProblemReportSender {
     val stalls = StallLog.read(context)
     val exits = ExitReasons.describe(context)
     val services = EnabledServices.describe(context)
+    val battery = BatteryNotes.describe(context)
     val volumeKeys = VolumeKeyLog.read()
     val enterKeys = EnterKeyLog.read()
     val focusAfterBack = ReportNotes.focusAfterBack.read()
@@ -423,6 +424,7 @@ object ProblemReportSender {
         "Main thread stalls" to stalls,
         "Process exits" to exits,
         "Enabled accessibility services" to services,
+        "Battery use" to battery,
         "Volume key log" to volumeKeys,
         "Enter key log" to enterKeys,
         "Focus after Back log" to focusAfterBack,
