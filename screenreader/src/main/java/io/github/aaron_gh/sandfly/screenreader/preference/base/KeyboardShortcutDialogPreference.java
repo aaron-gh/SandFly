@@ -135,10 +135,20 @@ public class KeyboardShortcutDialogPreference extends Preference
 
   /** Creates the preference for the keyboard shortcut kept under {@code key}. */
   public KeyboardShortcutDialogPreference(Context context, String key, CharSequence title) {
+    this(context, key, title, getKeyComboManager(context));
+  }
+
+  /**
+   * Creates the preference for the keyboard shortcut kept under {@code key}, with {@code
+   * keyComboManager}, which a screen of many shortcuts gives each of them.
+   */
+  public KeyboardShortcutDialogPreference(
+      Context context, String key, CharSequence title, KeyComboManager keyComboManager) {
     super(context);
     setKey(key);
     setTitle(title);
-    init(null);
+    this.keyComboManager = keyComboManager;
+    init(null, /* updateKeyComboManager= */ false);
   }
 
   /** Returns the name of the command whose keyboard shortcut is kept under {@code key}. */
@@ -152,18 +162,21 @@ public class KeyboardShortcutDialogPreference extends Preference
     return title == null ? key : title;
   }
 
+  /**
+   * Returns SandFly's key combo manager, or a new one while SandFly is off or hasn't made its own
+   * yet. Making one reads every shortcut of the keymap.
+   */
   static KeyComboManager getKeyComboManager(Context context) {
-    KeyComboManager keyComboManager;
-    if (SandFlyService.getInstance() != null) {
-      keyComboManager = SandFlyService.getInstance().getKeyComboManager();
-    } else {
-      keyComboManager = KeyComboManager.create(context);
-    }
-
-    return keyComboManager;
+    SandFlyService service = SandFlyService.getInstance();
+    @Nullable KeyComboManager keyComboManager = service == null ? null : service.getKeyComboManager();
+    return keyComboManager != null ? keyComboManager : KeyComboManager.create(context);
   }
 
   private void init(@Nullable AttributeSet attrs) {
+    init(attrs, /* updateKeyComboManager= */ true);
+  }
+
+  private void init(@Nullable AttributeSet attrs, boolean updateKeyComboManager) {
     if (attrs != null) {
       int summaryResId = attrs.getAttributeResourceValue(ANDROID_SCHEME, SUMMARY_ATTRIBUTE, 0);
       if (summaryResId != 0) {
@@ -171,7 +184,11 @@ public class KeyboardShortcutDialogPreference extends Preference
       }
     }
     setPersistent(true);
-    updateKeyComboManager();
+    if (updateKeyComboManager) {
+      updateKeyComboManager();
+    } else {
+      throwExceptionIfKeyComboManagerIsNull();
+    }
     supportedSequenceKeyInfra = keyComboManager.isSequenceKeyInfraSupported();
     setTemporaryKeyCombo(getKeyComboForKey(getKey()));
   }

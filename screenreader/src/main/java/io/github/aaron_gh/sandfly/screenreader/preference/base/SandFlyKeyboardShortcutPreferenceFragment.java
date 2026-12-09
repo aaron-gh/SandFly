@@ -74,6 +74,7 @@ import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -255,12 +256,26 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     }
   }
 
+  /** The key combo manager made for this screen while SandFly has none, or null. */
+  @Nullable private KeyComboManager ownKeyComboManager;
+
+  /**
+   * Returns SandFly's key combo manager, or while SandFly is off or hasn't made its own yet, one
+   * made once for this screen. Making one reads every shortcut of the keymap, which made the screen
+   * take most of a minute when each of its several hundred shortcuts made its own.
+   */
   private KeyComboManager getKeyComboManager() {
     SandFlyService sandFlyService = SandFlyService.getInstance();
-
-    return sandFlyService == null
-        ? KeyComboManager.create(getActivity())
-        : sandFlyService.getKeyComboManager();
+    @Nullable
+    KeyComboManager manager = sandFlyService == null ? null : sandFlyService.getKeyComboManager();
+    if (manager != null) {
+      ownKeyComboManager = null;
+      return manager;
+    }
+    if (ownKeyComboManager == null) {
+      ownKeyComboManager = KeyComboManager.create(requireContext());
+    }
+    return ownKeyComboManager;
   }
 
   private String getKeymapName(String keymap) {
@@ -588,6 +603,10 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
             ? keyComboManager.getBrowseModeOnlyCommands()
             : Set.of();
     String browseModeTitle = getString(R.string.template_keycombo_menu_browse_mode_command);
+    // The keys on the screen, which each shortcut is looked up in once it is added: looking each up
+    // through the whole screen took time in proportion to the number of shortcuts squared.
+    Set<String> keys = new HashSet<>();
+    collectKeys(getPreferenceScreen(), keys);
     for (Commands.Category category : Commands.categories(context)) {
       AccessibilitySuitePreferenceCategory group = new AccessibilitySuitePreferenceCategory(context);
       group.setKey("pref_keyboard_commands_" + category.getTitleRes());
@@ -603,7 +622,8 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
             category.getCommands(),
             /* inGroup= */ false,
             browseModeOnlyCommands,
-            browseModeTitle);
+            browseModeTitle,
+            keys);
         continue;
       }
       // A category with groups, such as Scripts, lists a collapsible group for each.
@@ -621,7 +641,8 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
             part.getCommands(),
             /* inGroup= */ true,
             browseModeOnlyCommands,
-            browseModeTitle);
+            browseModeTitle,
+            keys);
       }
     }
     collapseCategories();
@@ -638,16 +659,19 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
       List<Commands.Command> commands,
       boolean inGroup,
       Set<String> browseModeOnlyCommands,
-      String browseModeTitle) {
+      String browseModeTitle,
+      Set<String> keys) {
+    KeyComboManager keyComboManager = getKeyComboManager();
     for (Commands.Command command : commands) {
       String key = CommandBindings.keyboardKey(context, model, command);
-      if (findPreference(key) != null) {
+      if (!keys.add(key)) {
         // A keymap without a key of its own for this command keeps it under the command.
         continue;
       }
       KeyboardShortcutDialogPreference preference =
           addShortcutPreference(
               context,
+              keyComboManager,
               group,
               key,
               inGroup ? command.getLabelInGroup() : command.getLabel(),
@@ -661,9 +685,10 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
       @Nullable SandFlyPhysicalKeyboardShortcut second = command.getSecondKeyboardAction();
       if (second != null) {
         String secondKey = second.getKey(context.getResources());
-        if (model.getKeyComboMap().containsKey(secondKey) && findPreference(secondKey) == null) {
+        if (model.getKeyComboMap().containsKey(secondKey) && keys.add(secondKey)) {
           addShortcutPreference(
               context,
+              keyComboManager,
               group,
               secondKey,
               second.getDescription(context.getResources()),
@@ -674,10 +699,24 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     }
   }
 
+  /** Adds the keys of {@code group} and of the preferences in it to {@code keys}. */
+  private static void collectKeys(PreferenceGroup group, Set<String> keys) {
+    for (int i = 0; i < group.getPreferenceCount(); i++) {
+      Preference preference = group.getPreference(i);
+      if (preference.getKey() != null) {
+        keys.add(preference.getKey());
+      }
+      if (preference instanceof PreferenceGroup childGroup) {
+        collectKeys(childGroup, keys);
+      }
+    }
+  }
+
   /** Adds the shortcut kept under {@code key}, titled {@code label}, to {@code group}. */
   @CanIgnoreReturnValue
   private KeyboardShortcutDialogPreference addShortcutPreference(
       Context context,
+      KeyComboManager keyComboManager,
       AccessibilitySuitePreferenceCategory group,
       String key,
       String label,
@@ -686,7 +725,7 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     CharSequence title =
         browseModeOnlyCommands.contains(key) ? String.format(browseModeTitle, label) : label;
     KeyboardShortcutDialogPreference preference =
-        new KeyboardShortcutDialogPreference(context, key, title);
+        new KeyboardShortcutDialogPreference(context, key, title, keyComboManager);
     preference.setIconSpaceReserved(false);
     preference.setOnPreferenceChangeListener(preferenceChangeListener);
     group.addPreference(preference);
@@ -729,10 +768,14 @@ public class SandFlyKeyboardShortcutPreferenceFragment extends SandFlyBaseFragme
     preference.setOrder(1);
     preference.setIconSpaceReserved(false);
     category.addPreference(preference);
-    // Shows the key in use where none, or one this keymap doesn't offer, was saved.
+    // Shows the key in use where none, or one this keymap doesn't offer, was saved. Shown, not
+    // saved: the keymap takes the same key unsaved, and saving it here built the whole screen
+    // again from inside this build, which then added its later rows to that screen a second time.
     String usedValue = getString(used.getValueRes());
     if (!usedValue.equals(preference.getValue())) {
+      preference.setPersistent(false);
       preference.setValue(usedValue);
+      preference.setPersistent(true);
     }
   }
 
