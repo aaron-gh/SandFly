@@ -91,7 +91,7 @@ class LocalModelManager private constructor(context: Context) {
   /** The models to offer on this phone, or all of them when memory limits are ignored. */
   fun availableModels(): List<LocalModel> =
     if (OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
-      LocalModel.choices
+      LocalModel.choices + OnDeviceAiSettings.replacedInUse(totalRamBytes()) { store.isInstalled(it) }
     } else {
       OnDeviceAiSettings.modelsFor(totalRamBytes()) { store.isInstalled(it) }
     }
@@ -301,21 +301,34 @@ class LocalModelManager private constructor(context: Context) {
     }
     setState(State.Importing)
     worker.execute {
-      val model =
-        try {
-          store.importUnknown {
-            appContext.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open")
+      var model: LocalModel? = null
+      try {
+        model =
+          try {
+            store.importUnknown {
+              appContext.contentResolver.openInputStream(uri) ?: throw IOException("Cannot open")
+            }
+          } catch (_: IOException) {
+            null
+          } catch (e: Exception) {
+            // Another app's provider can throw anything, such as SecurityException.
+            LogUtils.e(TAG, "Importing a model failed: %s", e)
+            null
           }
-        } catch (_: IOException) {
-          null
-        } catch (e: Exception) {
-          // Another app's provider can throw anything, such as SecurityException.
-          LogUtils.e(TAG, "Importing a model failed: %s", e)
-          null
+        // The model is installed whether or not the models it replaced can be deleted.
+        model?.let {
+          try {
+            deleteReplaced(it)
+          } catch (e: Exception) {
+            LogUtils.e(TAG, "Deleting replaced models failed: %s", e)
+          }
         }
-      model?.let { deleteReplaced(it) }
-      setState(if (model == null) State.Failed(ModelFiles.Failure.HASH_MISMATCH) else State.Idle)
-      main.post { onDone(model) }
+      } finally {
+        // Also after an Error, so that the state doesn't stay at Importing.
+        val imported = model
+        setState(if (imported == null) State.Failed(ModelFiles.Failure.HASH_MISMATCH) else State.Idle)
+        main.post { onDone(imported) }
+      }
     }
   }
 

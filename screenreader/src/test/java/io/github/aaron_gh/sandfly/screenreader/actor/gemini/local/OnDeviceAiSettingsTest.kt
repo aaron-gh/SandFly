@@ -108,6 +108,18 @@ class OnDeviceAiSettingsTest {
   }
 
   @Test
+  fun aReplacedModelInUseIsListed() {
+    val lfm25 = LocalModel.fromId("lfm25-vl-1.6b")!!
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    val models = OnDeviceAiSettings.modelsFor(4 * gib) { it == lfm25 }
+    assertTrue(OnDeviceAiSettings.preferredModel(prefs, 4 * gib) { it == lfm25 } in models)
+    // Not when its replacement fits, nor when it isn't installed.
+    assertFalse(lfm25 in OnDeviceAiSettings.modelsFor(8 * gib) { it == lfm25 })
+    assertFalse(lfm25 in OnDeviceAiSettings.modelsFor(4 * gib) { false })
+  }
+
+  @Test
   fun defaultIsE2bWhenItFits() {
     assertEquals(LocalModel.E2B, OnDeviceAiSettings.defaultModel(8 * gib))
     assertEquals(LocalModel.E2B, OnDeviceAiSettings.preferredModel(FakeSharedPreferences(), 6 * gib))
