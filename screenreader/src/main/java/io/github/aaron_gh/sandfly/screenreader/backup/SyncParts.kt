@@ -125,6 +125,8 @@ object SyncParts {
       "real_installer",
       "pref_current_selector_setting_key",
       "pref_audio_route_forced",
+      // Set for 10 seconds each time the screen is hidden: see DimScreenActor.
+      "hide_screen_unconfirmed",
       "pref_talkback_prefer_locale",
       "item_inspector_last_query",
       "item_inspector_last_app",
@@ -325,6 +327,20 @@ object SyncParts {
   private fun isVoiceProfileKey(key: String) =
     key != VoiceProfiles.PREF_ACTIVE &&
       (VoiceProfiles.isProfileKey(key) || key == VoiceProfiles.PREF_NEXT_ID)
+
+  /**
+   * Whether a change to the setting [key] of the main preference file is synced in one of [parts].
+   * A null [key], as when the file is cleared, counts as synced.
+   */
+  @JvmStatic
+  fun isSyncedChange(context: Context, key: String?, parts: Collection<Part>): Boolean {
+    if (key == null) return true
+    val name = SettingsBackup.defaultName(context)
+    return parts.any {
+      (it == Part.SETTINGS || it == Part.VOICE_PROFILES || it in KEYS_OF) &&
+        isSyncedSetting(context, it, name, key)
+    }
+  }
 
   /** Whether the setting [key] of the preference file [name] is in [part]. */
   private fun isSyncedSetting(context: Context, part: Part, name: String, key: String): Boolean {

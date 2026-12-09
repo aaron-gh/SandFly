@@ -328,4 +328,27 @@ class SyncPartsTest {
     assertNull(SyncParts.splitSettingKey("device/default/"))
     assertNull(SyncParts.splitSettingKey("device"))
   }
+
+  @Test
+  fun onlyChangesToSyncedSettingsOfChosenPartsCount() {
+    val all = Part.entries
+    assertTrue(SyncParts.isSyncedChange(context, "a_string", all))
+    assertTrue(SyncParts.isSyncedChange(context, null, all))
+    // State that changes with use.
+    assertFalse(SyncParts.isSyncedChange(context, "pref_audio_route_forced", all))
+    assertFalse(SyncParts.isSyncedChange(context, "hide_screen_unconfirmed", all))
+    assertFalse(SyncParts.isSyncedChange(context, GestureProfiles.ACTIVE_KEY, all))
+    assertFalse(SyncParts.isSyncedChange(context, VoiceProfiles.PREF_ACTIVE, all))
+    // A part's settings count only while that part is chosen.
+    assertTrue(SyncParts.isSyncedChange(context, Macros.KEY, listOf(Part.MACROS)))
+    assertFalse(SyncParts.isSyncedChange(context, Macros.KEY, listOf(Part.SETTINGS)))
+    assertFalse(SyncParts.isSyncedChange(context, "a_string", listOf(Part.MACROS)))
+    assertTrue(
+      SyncParts.isSyncedChange(
+        context,
+        VoiceProfiles.key("1", VoiceProfiles.NAME),
+        listOf(Part.VOICE_PROFILES),
+      )
+    )
+  }
 }
