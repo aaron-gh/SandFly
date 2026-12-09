@@ -24,6 +24,7 @@ import android.text.InputType
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewTreeObserver
+import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import android.widget.EditText
@@ -129,6 +130,7 @@ class LiveSearch(
     ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
       // Back from a dialog, such as a keyboard shortcut's, which can change what is found.
       if (hasFocus) {
+        LogUtils.d(TAG, "Window focus back: finding again")
         refresh()
         chosenId = null
       }
@@ -218,13 +220,25 @@ class LiveSearch(
       isFocusable = false
       setOnClickListener { takeInputFocus(this) }
       doAfterTextChanged { text ->
-        query = text?.toString().orEmpty()
+        val changed = text?.toString().orEmpty()
+        // Without the text itself: which change listed other results, such as a keyboard's.
+        LogUtils.d(
+          TAG,
+          "Field text: %d characters, was %d, %d not letters, digits or spaces, composing %d-%d",
+          changed.length,
+          query.length,
+          changed.count { !it.isLetterOrDigit() && it != ' ' },
+          text?.let { BaseInputConnection.getComposingSpanStart(it) } ?: -1,
+          text?.let { BaseInputConnection.getComposingSpanEnd(it) } ?: -1,
+        )
+        query = changed
         handler.removeCallbacks(update)
         handler.postDelayed(update, UPDATE_DELAY_MS)
       }
       setOnEditorActionListener { view, actionId, event ->
         when (SettingsSearch.editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
           SettingsSearch.EditorAction.SEARCH -> {
+            LogUtils.d(TAG, "Search key")
             handler.removeCallbacks(update)
             show(announce = true)
             (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
