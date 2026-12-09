@@ -61,6 +61,33 @@ object LanguageDetector {
     voiceLocale: Locale,
     state: LanguageVoices.State,
     guesser: LanguageGuesser?,
+  ): List<LanguageSwitch.Run> = detect(text, voiceLocale, state, guesser, emptySet())
+
+  /**
+   * Returns the runs of [text], which an app marked as being in [marked], that are written in a
+   * script [marked] isn't written in, each with the language it is in. An app can mark all its text
+   * as being in the app's own language, such as Cyrillic text marked as English, which a voice for
+   * the marked language can't say. Returns no runs if [marked]'s scripts aren't known.
+   */
+  @JvmStatic
+  fun detectInOtherScripts(
+    text: CharSequence,
+    marked: Locale,
+    state: LanguageVoices.State,
+    guesser: LanguageGuesser?,
+  ): List<LanguageSwitch.Run> {
+    val scripts = scriptsOf(LanguageVoices.normalized(marked))
+    if (scripts.isEmpty()) return emptyList()
+    return detect(text, marked, state, guesser, scripts)
+  }
+
+  /** [detect], leaving the pieces in [skippedScripts] in the voice's language. */
+  private fun detect(
+    text: CharSequence,
+    voiceLocale: Locale,
+    state: LanguageVoices.State,
+    guesser: LanguageGuesser?,
+    skippedScripts: Set<String>,
   ): List<LanguageSwitch.Run> {
     // An engine's voice can be in "pol" rather than "pl".
     val voice = LanguageVoices.normalized(voiceLocale)
@@ -72,7 +99,9 @@ object LanguageDetector {
     for (language in state.languages) known.putIfAbsent(language.language, language)
     val runs = ArrayList<LanguageSwitch.Run>()
     for ((i, piece) in pieces.withIndex()) {
-      val language = languageOf(text, piece, voice, known, state, guesser)
+      val language =
+        if (piece.script in skippedScripts) null
+        else languageOf(text, piece, voice, known, state, guesser)
       val locale = if (language == null || language.language == voice.language) null else language
       val start = if (i == 0) 0 else piece.start
       val end = if (i == pieces.size - 1) text.length else pieces[i + 1].start
