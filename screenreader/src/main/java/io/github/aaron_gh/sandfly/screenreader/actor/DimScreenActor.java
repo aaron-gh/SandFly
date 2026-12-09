@@ -71,7 +71,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   // Constants
 
   private static final float MAX_DIM_AMOUNT = 0.9f;
-  private static final float MIN_BRIGHTNESS = 0.1f;
+  private static final float DIMMED_BUTTON_BRIGHTNESS = 0.1f;
 
   private static final int START_DIMMING_MESSAGE = 1;
   private static final int UPDATE_TIMER_MESSAGE = 2;
@@ -391,7 +391,7 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   private void addExitInstructionView() {
     viewParams.dimAmount = MAX_DIM_AMOUNT;
     viewParams.screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_NONE;
-    viewParams.buttonBrightness = MIN_BRIGHTNESS;
+    viewParams.buttonBrightness = DIMMED_BUTTON_BRIGHTNESS;
     windowManager.addView(view, viewParams);
     view.showText();
   }
@@ -406,8 +406,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   private void hideInstructionAndTurnOnDimming() {
     viewParams.dimAmount = MAX_DIM_AMOUNT;
-    viewParams.screenBrightness = MIN_BRIGHTNESS;
-    viewParams.buttonBrightness = viewParams.screenBrightness;
+    // Request the display minimum even without permission to lower the system setting.
+    viewParams.screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_OFF;
+    viewParams.buttonBrightness = DIMMED_BUTTON_BRIGHTNESS;
     isInstructionDisplayed = false;
     view.hideText();
     updateView();

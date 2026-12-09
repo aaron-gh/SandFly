@@ -35,7 +35,9 @@ You can also hide and show the screen with:
 
 To stop the dialog from opening each time, turn off **Always show this warning** in the dialog. SandFly then says only "Screen hidden", without the instructions for showing the screen.
 
-With the **Modify system settings** permission, SandFly also sets the screen brightness to its minimum while the screen is hidden, and sets it back when the screen is shown. The first time you hide the screen without that permission, SandFly opens the Android screen to allow it.
+Once the screen is fully hidden, SandFly requests the lowest brightness available for the display.
+
+With the **Modify system settings** permission, SandFly also lowers Android's brightness setting and restores the previous brightness and mode when the screen is shown. The first time you hide the screen without that permission, SandFly opens the Android screen to allow it.
 
 Note: The screen stays hidden after SandFly restarts. Hide screen isn't available while the phone is locked. Before Android 14, image descriptions aren't available while the screen is hidden.
 
