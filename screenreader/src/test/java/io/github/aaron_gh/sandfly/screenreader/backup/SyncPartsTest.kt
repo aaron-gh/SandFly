@@ -336,6 +336,7 @@ class SyncPartsTest {
     assertTrue(SyncParts.isSyncedChange(context, null, all))
     // State that changes with use.
     assertFalse(SyncParts.isSyncedChange(context, "pref_audio_route_forced", all))
+    assertFalse(SyncParts.isSyncedChange(context, "hide_screen_unconfirmed", all))
     assertFalse(SyncParts.isSyncedChange(context, GestureProfiles.ACTIVE_KEY, all))
     assertFalse(SyncParts.isSyncedChange(context, VoiceProfiles.PREF_ACTIVE, all))
     // A part's settings count only while that part is chosen.

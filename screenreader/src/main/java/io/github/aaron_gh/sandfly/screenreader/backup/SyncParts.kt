@@ -125,6 +125,8 @@ object SyncParts {
       "real_installer",
       "pref_current_selector_setting_key",
       "pref_audio_route_forced",
+      // Set for 10 seconds each time the screen is hidden: see DimScreenActor.
+      "hide_screen_unconfirmed",
       "pref_talkback_prefer_locale",
       "item_inspector_last_query",
       "item_inspector_last_app",
