@@ -646,6 +646,15 @@ public class FailoverTextToSpeech {
    */
   private static final int MAX_UNPLAYED_CHARS = 300;
 
+  /**
+   * The highest rate, as sent to the engine, at which Google's engine uses its newer voice model,
+   * at the normal pitch only. Above it, and at any other pitch, it uses an older one.
+   */
+  private static final int GOOGLE_NEWER_MODEL_MAX_RATE = 200;
+
+  /** The rate, as sent to the engine, that Google's engine speaks no faster than. */
+  private static final int GOOGLE_MAX_RATE = 400;
+
   /** Where the engine writes speech that it makes without playing. */
   private static final File DISCARDED_AUDIO = new File("/dev/null");
 
@@ -3179,6 +3188,28 @@ public class FailoverTextToSpeech {
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
+    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS;
+    // The rate and pitch the engine makes the speech at, and how SandFly changes it from there.
+    int engineRate = (int) floatParam(bundle, SpeechParam.RATE, 100f);
+    int enginePitch = (int) floatParam(bundle, SpeechParam.PITCH, 100f);
+    float streamSpeed = 1f;
+    float streamPitch = 1f;
+    if (madeWithoutPlaying
+        && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS)
+        && bundle.containsKey(SpeechParam.RATE)
+        && bundle.containsKey(SpeechParam.PITCH)
+        && (engineRate > GOOGLE_NEWER_MODEL_MAX_RATE || enginePitch != 100)) {
+      // Google's engine uses its newer voice model only up to twice the normal rate and at the
+      // normal pitch, and an older one otherwise. Its speech is made within those, and SandFly
+      // speeds it up and changes its pitch. The engine is no faster than its own top rate.
+      if (engineRate > GOOGLE_NEWER_MODEL_MAX_RATE) {
+        streamSpeed =
+            (float) Math.min(engineRate, GOOGLE_MAX_RATE) / GOOGLE_NEWER_MODEL_MAX_RATE;
+        engineRate = GOOGLE_NEWER_MODEL_MAX_RATE;
+      }
+      streamPitch = enginePitch / 100f;
+      enginePitch = 100;
+    }
     LowLatencyAudio.SpeechStream stream =
         player.openStream(
             utteranceId,
@@ -3186,7 +3217,9 @@ public class FailoverTextToSpeech {
             floatParam(bundle, Engine.KEY_PARAM_PAN, 0f),
             equalizerValues,
             hasLetterOrDigit(text),
-            lowLatencyListener);
+            lowLatencyListener,
+            streamSpeed,
+            streamPitch);
     lowLatencyStreams.put(utteranceId, stream);
     lowLatencyRequests.put(
         utteranceId, new LowLatencyRequest(text, bundle, speechGeneration.get()));
@@ -3203,13 +3236,17 @@ public class FailoverTextToSpeech {
           });
     }
     int result;
-    if (text.length() <= MAX_UNPLAYED_CHARS) {
+    if (madeWithoutPlaying) {
       // The engine only makes the speech, and Backtalk plays the copy of its audio that Android
       // gives it, so that the audio is played once rather than twice. Volume and pan are Backtalk's
       // to apply.
       Bundle unplayed = new Bundle(bundle);
       unplayed.putFloat(SpeechParam.VOLUME, 1f);
       unplayed.putFloat(Engine.KEY_PARAM_PAN, 0f);
+      if (streamSpeed != 1f || streamPitch != 1f) {
+        unplayed.putInt(SpeechParam.RATE, engineRate);
+        unplayed.putInt(SpeechParam.PITCH, enginePitch);
+      }
       if (queueMode != QUEUE_ADD && !engineStoppedAndIdle()) {
         // Making speech has no queue mode: it always waits for the engine's earlier speech. An
         // engine stopped with nothing given to it since, as by the interrupt before this speech,
