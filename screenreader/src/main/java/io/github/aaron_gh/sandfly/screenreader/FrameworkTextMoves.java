@@ -113,6 +113,14 @@ public final class FrameworkTextMoves {
   }
 
   /**
+   * The app's position in {@code node}, text other than an edit text, where its last move ended, or
+   * -1 if that isn't known.
+   */
+  int position(AccessibilityNodeInfoCompat node) {
+    return Math.max(records.position(node), Records.NO_POSITION);
+  }
+
+  /**
    * Speaks the move at {@code granularity} through {@code node} that the app is about to make, if
    * it can be worked out. {@code focus} is the accessibility focus read from the app for this move,
    * or null.
