@@ -386,7 +386,7 @@ object ProblemReportSender {
    * changes, typing from Gboard's popup, passthrough region changes, edge menu touches, short main
    * thread stalls, send button presses, screen-off speech, keys pressed in keyboard shortcut dialogs,
    * gesture trainer tries, moves through text with reading controls and the windows on the screen
-   * when the SandFly menu opened, then the last gesture lines, and then the ends of the logs of
+   * when Report a problem was opened, then the last gesture lines, and then the ends of the logs of
    * SandFly's other processes, such as the one that runs on-device AI.
    */
   @WorkerThread
