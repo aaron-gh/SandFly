@@ -50,9 +50,10 @@ class SettingsProfileStore(
     val reading: Boolean = false,
     val editing: Boolean = false,
     val keyboards: Set<String> = emptySet(),
+    val selection: Boolean = false,
   ) {
     fun isEmpty(): Boolean =
-      apps.isEmpty() && !web && !reading && !editing && keyboards.isEmpty()
+      apps.isEmpty() && !web && !reading && !editing && keyboards.isEmpty() && !selection
   }
 
   /** A settings profile. */
@@ -463,6 +464,7 @@ class SettingsProfileStore(
       if (triggers.web) item.put("web", true)
       if (triggers.reading) item.put("reading", true)
       if (triggers.editing) item.put("editing", true)
+      if (triggers.selection) item.put("selection", true)
       if (triggers.keyboards.isNotEmpty()) {
         item.put("keyboards", JSONArray(triggers.keyboards.sorted()))
       }
@@ -475,6 +477,7 @@ class SettingsProfileStore(
         item.optBoolean("reading"),
         item.optBoolean("editing"),
         texts(item, "keyboards"),
+        item.optBoolean("selection"),
       )
 
     /** The texts in the array [name] of [item], empty when it has none. */

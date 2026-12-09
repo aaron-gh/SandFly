@@ -29,6 +29,7 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
+import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
@@ -320,6 +321,7 @@ public class CursorGranularityManager {
       selectionModeActive = active;
       globalVariables.setSelectionModeActive(active);
       userInterface.setSelectionMode(active);
+      SettingsProfiles.onSelectionMode(active);
     }
   }
 

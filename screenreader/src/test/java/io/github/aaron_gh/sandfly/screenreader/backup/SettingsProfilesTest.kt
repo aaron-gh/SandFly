@@ -235,6 +235,39 @@ class SettingsProfilesTest {
   }
 
   @Test
+  fun selectionModeUsesItsProfileUntilItEnds() {
+    val selecting = profile("Selecting", mapOf(rate to 60), SettingsProfileStore.Triggers())
+    SettingsProfiles.setTriggers(
+      context,
+      selecting.id,
+      SettingsProfileStore.Triggers(selection = true),
+    )
+    inApp(app)
+
+    SettingsProfiles.onSelectionMode(true)
+    SettingsProfiles.applyNow(context)
+    assertEquals(60, prefs.getInt("rate", 0))
+    assertEquals(listOf(selecting.id), SettingsProfiles.inUse())
+
+    SettingsProfiles.onSelectionMode(false)
+    SettingsProfiles.applyNow(context)
+    assertEquals(1, prefs.getInt("rate", 0))
+    assertTrue(SettingsProfiles.inUse().isEmpty())
+  }
+
+  @Test
+  fun selectionModeTakesTheOrderOfTheProfiles() {
+    // Higher in the list wins, as for the other contexts.
+    profile("Editing", mapOf(rate to 40), SettingsProfileStore.Triggers(editing = true))
+    profile("Selecting", mapOf(rate to 60, other to 2), SettingsProfileStore.Triggers(selection = true))
+
+    SettingsProfiles.setContext(app, editing = true, selection = true)
+    SettingsProfiles.applyNow(context)
+    assertEquals(40, prefs.getInt("rate", 0))
+    assertEquals(2, prefs.getInt("other", 0))
+  }
+
+  @Test
   fun aKeyboardUsesItsProfileWhileItIsShown() {
     val braille = profile("Braille", mapOf(rate to 50), SettingsProfileStore.Triggers())
     // Through SettingsProfiles, which then follows the keyboard shown.

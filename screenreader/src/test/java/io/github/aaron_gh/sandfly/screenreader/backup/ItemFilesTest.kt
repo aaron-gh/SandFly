@@ -272,6 +272,19 @@ class ItemFilesTest {
   }
 
   @Test
+  fun settingsProfileSelectionModeIsImportedAndExported() {
+    imported("""{"settingsProfiles":[{"name":"Selecting","selection":true,"settings":{}},
+          {"name":"Older","settings":{}}]}""")
+    val profiles = SettingsProfiles.ready(context).profiles().associateBy { it.name }
+    assertTrue(profiles.getValue("Selecting").triggers.selection)
+    assertFalse(profiles.getValue("Older").triggers.selection)
+    val exported = JSONObject(ItemFiles.exportSettingsProfiles(context)).getJSONArray("settingsProfiles")
+    val byName = (0 until exported.length()).map { exported.getJSONObject(it) }.associateBy { it.getString("name") }
+    assertTrue(byName.getValue("Selecting").getBoolean("selection"))
+    assertFalse(byName.getValue("Older").getBoolean("selection"))
+  }
+
+  @Test
   fun recognizesOtherFiles() {
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, "not json"))
     assertEquals(ItemFiles.Result.NotRead, ItemFiles.import(context, """{"format":"other","macros":[]}"""))
