@@ -21,6 +21,7 @@ import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.LocaleSpan;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -138,43 +139,98 @@ public final class LanguageSwitch {
 
   /**
    * Returns {@code text} with the languages {@link LanguageDetector} finds marked, where the app
-   * marked none. Returns {@code text} itself if it finds none, or language switching is off.
+   * marked none, and where the app marked text as being in a language that isn't written in the
+   * text's script. Returns {@code text} itself if it finds none, or language switching is off.
    */
   static CharSequence markDetectedLanguages(CharSequence text) {
-    int length = text.length();
-    if (!switchLanguages || length == 0) {
+    if (!switchLanguages || text.length() == 0) {
       return text;
     }
     Locale chosen = chosenLanguage;
-    Locale voice = chosen != null ? chosen : voiceLanguage;
-    LanguageVoices.State state = LanguageVoices.state();
-    @Nullable LanguageGuesser guesser = LanguageVoices.getGuesser();
+    return markDetectedLanguages(
+        text,
+        chosen,
+        chosen != null ? chosen : voiceLanguage,
+        LanguageVoices.state(),
+        LanguageVoices.getGuesser());
+  }
+
+  /**
+   * Returns {@code text} with the languages {@link LanguageDetector} finds marked, for a voice in
+   * {@code voice}. Text the app marked keeps its mark, except where it is written in a script that
+   * the marked language isn't written in, such as Cyrillic text in an app that marks all its text
+   * as English: there the language found replaces the app's mark. Text marked as the language
+   * {@code chosen} from the language menu keeps its mark.
+   */
+  static CharSequence markDetectedLanguages(
+      CharSequence text,
+      @Nullable Locale chosen,
+      Locale voice,
+      LanguageVoices.State state,
+      @Nullable LanguageGuesser guesser) {
+    int length = text.length();
+    if (!(text instanceof Spanned spanned)
+        || spanned.getSpans(0, length, LocaleSpan.class).length == 0) {
+      List<Run> found = LanguageDetector.detect(text, voice, state, guesser);
+      if (found.isEmpty()) {
+        return text;
+      }
+      Spannable marked = new SpannableString(text);
+      setMarks(marked, found);
+      return marked;
+    }
     List<Run> found = new ArrayList<>();
-    if (text instanceof Spanned spanned
-        && spanned.getSpans(0, length, LocaleSpan.class).length > 0) {
-      // Only the text the app left unmarked.
-      for (Run run : runs(spanned)) {
-        if (run.locale() != null) {
-          continue;
-        }
-        CharSequence part = text.subSequence(run.start(), run.end());
-        for (Run inPart : LanguageDetector.detect(part, voice, state, guesser)) {
-          found.add(
-              new Run(run.start() + inPart.start(), run.start() + inPart.end(), inPart.locale()));
+    // The app's marks, without the text in other scripts.
+    List<Run> appMarks = new ArrayList<>();
+    boolean appMarkReplaced = false;
+    for (Run run : runs(spanned)) {
+      CharSequence part = text.subSequence(run.start(), run.end());
+      @Nullable Locale appMark = run.locale();
+      List<Run> inPart;
+      if (appMark == null) {
+        inPart = LanguageDetector.detect(part, voice, state, guesser);
+      } else if (appMark.equals(chosen)) {
+        inPart = Collections.emptyList();
+      } else {
+        inPart = LanguageDetector.detectInOtherScripts(part, appMark, state, guesser);
+      }
+      int markedFrom = run.start();
+      for (Run detected : inPart) {
+        Run inText =
+            new Run(
+                run.start() + detected.start(), run.start() + detected.end(), detected.locale());
+        found.add(inText);
+        if (appMark != null) {
+          if (inText.start() > markedFrom) {
+            appMarks.add(new Run(markedFrom, inText.start(), appMark));
+          }
+          markedFrom = inText.end();
+          appMarkReplaced = true;
         }
       }
-    } else {
-      found = LanguageDetector.detect(text, voice, state, guesser);
+      if (appMark != null && markedFrom < run.end()) {
+        appMarks.add(new Run(markedFrom, run.end(), appMark));
+      }
     }
     if (found.isEmpty()) {
       return text;
     }
     Spannable marked = new SpannableString(text);
-    for (Run run : found) {
-      marked.setSpan(
+    if (appMarkReplaced) {
+      for (LocaleSpan mark : marked.getSpans(0, length, LocaleSpan.class)) {
+        marked.removeSpan(mark);
+      }
+      setMarks(marked, appMarks);
+    }
+    setMarks(marked, found);
+    return marked;
+  }
+
+  private static void setMarks(Spannable text, List<Run> runs) {
+    for (Run run : runs) {
+      text.setSpan(
           new LocaleSpan(run.locale()), run.start(), run.end(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
-    return marked;
   }
 
   /** Splits {@code text} where its language marks change, into runs in the language marked. */
