@@ -987,7 +987,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     maxOf(burstFrames * QUEUED_BURSTS, sampleRate * MAX_FAST_BUFFER_MS / 1000)
 
   private fun idleLimit(): Int =
-    sampleRate * (if (microphoneInUse) MICROPHONE_IDLE_MS else IDLE_MS) / 1000
+    sampleRate * idleMs(microphoneInUse, isTyping(SystemClock.uptimeMillis())) / 1000
 
   /** Mixes the next burst of every sound and the speech stream at the head of the queue. */
   private fun mix(out: FloatArray) {
@@ -1201,7 +1201,14 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     private const val MAX_FAST_BUFFER_MS = 20
     // How long the audio thread waits for the engine's speech at a time, well within WRITE_STUCK_MS.
     private const val REST_MS = 100L
-    private const val IDLE_MS = 2_000
+    // How long the fast track plays silence after the last sound or speech before it pauses. Each
+    // moment it plays counts as SandFly's audio playback in Android's battery use.
+    private const val IDLE_MS = 1_000
+    // While the user types, longer than the usual time between keys, so that each key's sound and
+    // speech start on a running track instead of starting it again.
+    private const val TYPING_IDLE_MS = 2_000
+    // How long after a key press on a physical keyboard the user counts as typing.
+    private const val KEY_TYPING_MS = 5_000L
     // While an app records, long enough for the audio already queued to be heard.
     private const val MICROPHONE_IDLE_MS = 100
     // How long the callback thread is kept with nothing to do.
@@ -1339,7 +1346,47 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         }
         .apply { allowCoreThreadTimeOut(true) }
 
-    /** The players made so far, without making new ones. */
+    /**
+     * How long, in milliseconds, a track with the fast path plays silence after the last sound or
+     * speech before it pauses: briefly while an app records from the microphone ([microphone]),
+     * longer while the user types ([typing]).
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun idleMs(microphone: Boolean, typing: Boolean): Int =
+      when {
+        microphone -> MICROPHONE_IDLE_MS
+        typing -> TYPING_IDLE_MS
+        else -> IDLE_MS
+      }
+
+    // Whether a keyboard window is on screen, set by [setKeyboardShown].
+    @Volatile private var keyboardShown = false
+
+    // When a key on a physical keyboard was last pressed, in uptime milliseconds.
+    @Volatile private var lastKeyAt = Long.MIN_VALUE / 2
+
+    /**
+     * Tells the players whether a keyboard window is on screen. While one is, their tracks run for
+     * [TYPING_IDLE_MS] after each sound instead of [IDLE_MS], so that the next key's sound and
+     * speech don't wait for the track to start again.
+     */
+    @JvmStatic
+    fun setKeyboardShown(shown: Boolean) {
+      keyboardShown = shown
+    }
+
+    /** Tells the players that a key on a physical keyboard was pressed; see [setKeyboardShown]. */
+    @JvmStatic
+    fun noteKeyPressed() {
+      lastKeyAt = SystemClock.uptimeMillis()
+    }
+
+    /** Whether the user counts as typing at uptime [now]. */
+    @VisibleForTesting
+    @JvmStatic
+    fun isTyping(now: Long): Boolean = keyboardShown || now - lastKeyAt < KEY_TYPING_MS
+
     /** Whether an app is recording from the microphone, set by [setMicrophoneInUse]. */
     @Volatile private var microphoneInUse = false
 
@@ -1368,6 +1415,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     fun startedRecordingWithin(ms: Long): Boolean =
       microphoneInUse && SystemClock.uptimeMillis() - microphoneSince < ms
 
+    /** The players made so far, without making new ones. */
     @JvmStatic
     fun players(): List<LowLatencyAudio> = synchronized(instances) { instances.values.toList() }
 
