@@ -435,7 +435,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         // The engine's frame, before the speed change.
         val at =
           if (frame > 0 && inRate > 0) {
-            (frame.toLong() * sampleRate / inRate / speed).toLong()
+            (frame.toLong() * sampleRate / inRate / speed.toDouble()).toLong()
           } else {
             framesWritten
           }
