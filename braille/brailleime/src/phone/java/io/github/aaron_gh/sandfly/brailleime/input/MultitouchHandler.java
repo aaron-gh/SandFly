@@ -124,6 +124,17 @@ class MultitouchHandler {
 
   private long longHoldDurationMinMillis;
 
+  /** Where a finger that goes down is ignored until it lifts, or null to ignore none. */
+  @Nullable private IgnoredArea ignoredArea;
+
+  private final IgnoredPointers ignoredPointers = new IgnoredPointers();
+
+  /** An area of the touch screen where fingers are ignored. */
+  interface IgnoredArea {
+    /** Whether a finger that goes down at ({@code x}, {@code y}) is ignored. */
+    boolean contains(float x, float y);
+  }
+
   /** Interface for recognizing a Hold. */
   interface HoldRecognizer {
     /**
@@ -179,6 +190,14 @@ class MultitouchHandler {
    */
   void setAccumulationMode(boolean accumulationMode) {
     this.isAccumulationMode = accumulationMode;
+  }
+
+  /**
+   * Sets where fingers that go down are ignored for as long as they stay down, or null to ignore
+   * none. Change it only at the start of a gesture, as the first finger goes down.
+   */
+  void setIgnoredArea(@Nullable IgnoredArea ignoredArea) {
+    this.ignoredArea = ignoredArea;
   }
 
   /** Gets the accumulation mode. */
@@ -330,6 +349,17 @@ class MultitouchHandler {
     int actionPointerIndex = event.getActionIndex();
     int actionPointerId = event.getPointerId(actionPointerIndex);
     long eventTime = event.getEventTime();
+    if (ignoredArea != null) {
+      // Fingers that went down in the ignored area count as if they weren't there.
+      boolean down = action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN;
+      action =
+          ignoredPointers.filter(
+              action,
+              actionPointerId,
+              down
+                  && ignoredArea.contains(
+                      event.getX(actionPointerIndex), event.getY(actionPointerIndex)));
+    }
 
     if (!activePointers.isEmpty()) {
       // Update the active pointers

@@ -134,6 +134,19 @@ Limitations:
 - Turns on the table require a game rotation vector sensor. Devices without one still follow how they are held up.
 - Recording how the device is held keeps the accelerometer running while the screen is on.
 
+#### Ignored edges {#braille-keyboard-ignored-edges}
+
+To keep the hands that hold the device from typing, set a width for each edge of the braille keyboard in the **Ignored edges** group of **Braille** > **Braille keyboard**: **Top edge**, **Bottom edge**, **Left edge** and **Right edge**, from **Off** to 3 cm. A finger that goes down within that distance of the edge is ignored until it lifts, even if it moves inward: it types no dots, makes no gesture, and doesn't count toward the fingers of a gesture, a hold or an update of the dot positions. The other fingers type as usual. All four are off by default.
+
+The edges are named as you hold the device, as the swipes are: the top edge is the one that a swipe up moves toward.
+
+- In screen-away mode, the left edge is on your left as you hold the device, which is the right side of the screen seen from the front.
+- In tabletop mode, the bottom edge is the one nearest you.
+- In the slate and stylus modes, the edges are those of the screen as displayed.
+- When the dots turn with the device, the edges turn with them.
+
+Widths that together cover the whole width or the whole height of the keyboard aren't applied.
+
 #### Braille languages {#braille-keyboard-languages}
 
 - **Languages**: the braille tables that the keyboard and braille displays can use. Choose **Add a language** to add one. Japanese braille needs a dictionary of about 15 MB, which SandFly downloads when you add the language. **Romanian** is 6-dot uncontracted braille: dots 46 capital letter, dots 56 capital word, dots 3456 number sign, dots 2356 parentheses, and UEB signs for operators; **Romanian 8-dot Computer Braille** uses one 8-dot cell per character. **Indonesian** follows the Indonesian standard, with Tusing as its contracted braille: dot 6 capital letter, dots 3456 number sign, dot 2 thousands separator and dots 46 decimal comma. **Afrikaans** follows the Unified Braille Code of South Africa: uncontracted braille is UEB grade 1, and contracted braille has the Afrikaans contractions. **Add a language** > **Unicode Braille**, at the end of the list, has **Unicode Braille** and **Unicode 8-dot Braille**, which type each cell as its Unicode braille character, such as ⠞ for dots 2, 3, 4 and 5; a space is the blank braille cell U+2800, which SandFly speaks as "blank braille cell". They are for typing only and aren't choices for **Preferred reading language** on braille displays.

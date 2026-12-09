@@ -470,9 +470,43 @@ public abstract class BrailleInputPlane {
    * @param event the MotionEvent as received by the owning View's onTouchEvent() method.
    */
   boolean onTouchEvent(MotionEvent event) {
+    if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+      // Once per gesture, after the view has decided which way the layout faces.
+      updateIgnoredEdges();
+    }
     boolean result = multitouchHandler.onTouchEvent(event);
     currentlyPressedDots = matchTouchToTargets(multitouchHandler.getActivePoints());
     return result;
+  }
+
+  /**
+   * Reads the ignored edges and sets the margins where fingers are ignored, turned from the edges
+   * as the user holds the device to the edges of the layout. See {@link EdgeMargins}.
+   */
+  private void updateIgnoredEdges() {
+    int[] userMm = BrailleUserPreferences.readIgnoredEdgesMm(context);
+    float[] userMargins = new float[userMm.length];
+    boolean any = false;
+    for (int i = 0; i < userMm.length; i++) {
+      if (userMm[i] > 0) {
+        userMargins[i] = Utils.mmToPixels(resources, userMm[i]);
+        any = true;
+      }
+    }
+    if (!any) {
+      multitouchHandler.setIgnoredArea(null);
+      return;
+    }
+    int[] userEdgeOfLayoutEdge = new int[EdgeMargins.TOWARD_LAYOUT_EDGE.length];
+    for (int i = 0; i < userEdgeOfLayoutEdge.length; i++) {
+      // The swipe as the keyboard reports it names the edge as the user holds the device.
+      Swipe toward = createSwipe(new Swipe(EdgeMargins.TOWARD_LAYOUT_EDGE[i], 1)).swipe;
+      userEdgeOfLayoutEdge[i] = EdgeMargins.userEdge(toward.getDirection());
+    }
+    float[] margins = EdgeMargins.layoutMargins(userMargins, userEdgeOfLayoutEdge);
+    float width = sizeInPixels.getWidth();
+    float height = sizeInPixels.getHeight();
+    multitouchHandler.setIgnoredArea((x, y) -> EdgeMargins.contains(x, y, width, height, margins));
   }
 
   private boolean processMultitouchResult(MultitouchResult touchResult) {
