@@ -364,6 +364,22 @@ class ItemFilesTest {
   }
 
   @Test
+  fun macroFoldersAreExportedAndImported() {
+    Macros.write(prefs, listOf(Macros.Macro("a", "Reply", emptyList(), folder = "Messages")))
+    val exported = JSONObject(ItemFiles.exportMacros(context)).getJSONArray("macros").getJSONObject(0)
+    assertEquals("Messages", exported.getString("folder"))
+
+    // Without a folder in the file, the macro it replaces keeps its folder.
+    imported("""{"macros":[{"name":"reply","steps":[{"type":"wait","ms":100}]}]}""")
+    assertEquals("Messages", Macros.read(prefs).single().folder)
+    imported("""{"macros":[{"name":"Reply","steps":[],"folder":"Chats"},{"name":"Call","steps":[],"folder":"Calls"}]}""")
+    assertEquals(listOf("Chats", "Calls"), Macros.read(prefs).map { it.folder })
+    // Folders of imported macros stay when the macros move out of them.
+    Macros.update(prefs, Macros.read(prefs)[1].copy(folder = null))
+    assertEquals(listOf("Calls", "Chats", "Messages"), Macros.folders(prefs, null))
+  }
+
+  @Test
   fun importedAppTestBecomesTheApp() {
     imported(
       """{"macros":[{"name":"Reply","condition":[{"test":"app","package":"com.whatsapp"}],"steps":[]}]}"""

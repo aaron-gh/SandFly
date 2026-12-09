@@ -138,14 +138,16 @@ object ItemDirectory {
   }
 
   /**
-   * The items file [text] as uploaded: with [description], and for a macro, the macro [macroId]
-   * first, before the macros it runs.
+   * The items file [text] as uploaded: with [description], without the folders of the macros, which
+   * only list them on this phone, and for a macro, the macro [macroId] first, before the macros it
+   * runs.
    */
   @VisibleForTesting
   fun uploadText(text: String, description: String, macroId: String?): String {
     val root = JSONObject(text)
     if (description.isNotBlank()) root.put("description", description.trim().take(MAX_DESCRIPTION))
     val macros = root.optJSONArray(ItemFiles.Kind.MACROS.key)
+    if (macros != null) for (i in 0 until macros.length()) macros.optJSONObject(i)?.remove("folder")
     if (macroId != null && macros != null) {
       val sorted = (0 until macros.length()).mapNotNull { macros.optJSONObject(it) }.sortedBy { if (it.optString("id") == macroId) 0 else 1 }
       root.put(ItemFiles.Kind.MACROS.key, JSONArray(sorted))

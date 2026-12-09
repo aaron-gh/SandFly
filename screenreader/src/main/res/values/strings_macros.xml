@@ -433,6 +433,18 @@
     <string name="macro_add_app">Add app</string>
     <!-- Heading of the apps that have macros, on the Macros screen. [CHAR LIMIT=40] -->
     <string name="macro_apps">Apps</string>
+    <!-- Action on the Macros screen, and on the list of an app's macros, that makes a folder of macros and opens it; also the last choice of a macro's Folder setting. [CHAR LIMIT=40] -->
+    <string name="macro_add_folder">Add folder</string>
+    <!-- Heading of the folders of macros on the Macros screen and on the list of an app's macros. [CHAR LIMIT=40] -->
+    <string name="macro_folders">Folders</string>
+    <!-- Setting of a macro: the folder it is listed in on the Macros screen. [CHAR LIMIT=40] -->
+    <string name="macro_folder">Folder</string>
+    <!-- The Folder setting of a macro that isn't in a folder, and its first choice. [CHAR LIMIT=40] -->
+    <string name="macro_no_folder">No folder</string>
+    <!-- Action on the screen of a folder of macros that deletes the folder, keeping its macros. [CHAR LIMIT=40] -->
+    <string name="macro_delete_folder">Delete folder</string>
+    <!-- Question before deleting a folder of macros. name is its name. Its macros aren't deleted. [CHAR LIMIT=NONE] -->
+    <string name="macro_delete_folder_confirm">Delete the folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Its macros move out of it.</string>
     <!-- Setting of a macro that lists it in the Actions menu and the Actions reading control, of its app's items or of every item. [CHAR LIMIT=40] -->
     <string name="macro_in_actions">Show in Actions</string>
     <!-- Title of the row on a macro's screen, shown while Show in Actions is on, that opens the condition the focused item must meet for the macro to be listed in its Actions menu. [CHAR LIMIT=NONE] -->

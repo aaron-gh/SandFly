@@ -478,7 +478,8 @@ object Macros {
    * items of [app], or of every app when [app] is null, while [actionsCondition] is met for the
    * focused item. [shortcutToken] is the token of its home screen shortcut, which [MacroShortcuts]
    * checks, or null when it has none. With [silentStop], the macro stops without speech when the
-   * item of a step isn't found or a Wait until times out.
+   * item of a step isn't found or a Wait until times out. [folder] is the name of the folder it is
+   * listed in among the macros of [app], or null for none; it changes only where it is listed.
    */
   data class Macro(
     val id: String,
@@ -490,6 +491,7 @@ object Macros {
     val shortcutToken: String? = null,
     val actionsCondition: Condition = Condition(),
     val silentStop: Boolean = false,
+    val folder: String? = null,
   )
 
   /** Why the steps of a macro can't run, at the step [index]. */
@@ -705,9 +707,12 @@ object Macros {
   fun find(prefs: SharedPreferences, id: String): Macro? =
     if (isExternal(id)) external()?.find(id) else read(prefs).firstOrNull { it.id == id }
 
-  /** Adds a macro named [name] with no steps, for the app [app] or all apps, and returns it. */
-  fun add(prefs: SharedPreferences, name: String, app: String? = null): Macro {
-    val macro = Macro(newId(), name, emptyList(), app = app)
+  /**
+   * Adds a macro named [name] with no steps, for the app [app] or all apps, in the folder [folder]
+   * or none, and returns it.
+   */
+  fun add(prefs: SharedPreferences, name: String, app: String? = null, folder: String? = null): Macro {
+    val macro = Macro(newId(), name, emptyList(), app = app, folder = folder)
     write(prefs, read(prefs) + macro)
     return macro
   }
@@ -734,6 +739,129 @@ object Macros {
     write(prefs, read(prefs).filter { it.id != id })
     CommandAssignments.unassign(context, prefs, commandOf(id))
     if (deleted?.shortcutToken != null) MacroShortcuts.disable(context, id)
+  }
+
+  /**
+   * The folders made with Add folder, as a JSON array of objects with a name and, for the macros of
+   * an app, the app. A folder that macros are in is listed whether or not it is here; one here stays
+   * when it has no macros.
+   */
+  const val FOLDERS_KEY = "pref_macro_folders"
+  const val MAX_FOLDER_NAME = 100
+  private const val MAX_FOLDERS = 1_000
+
+  /** A folder of the macros of [app], or of the macros for all apps when [app] is null. */
+  data class Folder(val name: String, val app: String?)
+
+  /** [text] as the name of a folder: trimmed and at most [MAX_FOLDER_NAME] characters, or null when empty. */
+  @JvmStatic
+  fun folderName(text: String?): String? = text?.trim()?.take(MAX_FOLDER_NAME)?.trim()?.ifEmpty { null }
+
+  /** Whether [macro] is in the folder [name], ignoring case, or in none for null. */
+  @JvmStatic
+  fun isIn(macro: Macro, name: String?): Boolean =
+    if (name == null) macro.folder == null else macro.folder.equals(name, ignoreCase = true)
+
+  /** The folders made with Add folder, at most [MAX_FOLDERS], each once. */
+  internal fun storedFolders(prefs: SharedPreferences): List<Folder> {
+    val json = prefs.getString(FOLDERS_KEY, null)
+    if (json.isNullOrEmpty()) return emptyList()
+    val array =
+      try {
+        JSONArray(json)
+      } catch (e: JSONException) {
+        return emptyList()
+      }
+    val seen = HashSet<Pair<String?, String>>()
+    val folders = ArrayList<Folder>()
+    for (index in 0 until array.length()) {
+      if (folders.size >= MAX_FOLDERS) break
+      val item = array.optJSONObject(index) ?: continue
+      if (item.isNull("name")) continue
+      val name = folderName(item.optString("name")) ?: continue
+      val app = item.optString("app").takeIf { it.isNotEmpty() }
+      if (app != null && !isPackageName(app)) continue
+      if (seen.add(app to name.lowercase())) folders += Folder(name, app)
+    }
+    return folders
+  }
+
+  private fun writeFolders(prefs: SharedPreferences, folders: List<Folder>) {
+    prefs.edit {
+      if (folders.isEmpty()) {
+        remove(FOLDERS_KEY)
+      } else {
+        val array = JSONArray()
+        for (folder in folders.take(MAX_FOLDERS)) {
+          array.put(JSONObject().put("name", folder.name).apply { folder.app?.let { put("app", it) } })
+        }
+        putString(FOLDERS_KEY, array.toString())
+      }
+    }
+  }
+
+  /**
+   * The names of the folders of the macros of [app], or of all apps for null: those made with Add
+   * folder and those that macros are in, in alphabetical order, each once whatever its case.
+   */
+  @JvmStatic
+  fun folders(prefs: SharedPreferences, app: String?): List<String> {
+    val names = LinkedHashMap<String, String>()
+    for (folder in storedFolders(prefs)) if (folder.app == app) names.putIfAbsent(folder.name.lowercase(), folder.name)
+    for (macro in read(prefs)) {
+      val folder = macro.folder ?: continue
+      if (macro.app == app) names.putIfAbsent(folder.lowercase(), folder)
+    }
+    return names.values.sortedWith(String.CASE_INSENSITIVE_ORDER)
+  }
+
+  /**
+   * Adds the folder [name] to the folders of the macros of [app], and returns its name: that of the
+   * folder with the same name, ignoring case, when there is one.
+   */
+  fun addFolder(prefs: SharedPreferences, name: String, app: String?): String {
+    val existing = folders(prefs, app).firstOrNull { it.equals(name, ignoreCase = true) } ?: name
+    val stored = storedFolders(prefs)
+    if (stored.none { it.app == app && it.name.equals(name, ignoreCase = true) }) {
+      writeFolders(prefs, stored + Folder(existing, app))
+    }
+    return existing
+  }
+
+  /** Keeps the folders that [macros] are in, so that they stay when their macros move out of them. */
+  fun keepFolders(prefs: SharedPreferences, macros: List<Macro>) {
+    val stored = storedFolders(prefs)
+    val known = stored.map { it.app to it.name.lowercase() }.toMutableSet()
+    val added = macros.mapNotNull { macro -> macro.folder?.let { Folder(it, macro.app) } }.filter { known.add(it.app to it.name.lowercase()) }
+    if (added.isNotEmpty()) writeFolders(prefs, stored + added)
+  }
+
+  /**
+   * Renames the folder [old] of the macros of [app] to [new], with the macros in it, and returns
+   * the name it has: that of another folder with the name [new], ignoring case, which then gets the
+   * macros.
+   */
+  fun renameFolder(prefs: SharedPreferences, app: String?, old: String, new: String): String {
+    val target = folders(prefs, app).firstOrNull { it.equals(new, ignoreCase = true) && !it.equals(old, ignoreCase = true) } ?: new
+    val stored =
+      storedFolders(prefs).filterNot {
+        it.app == app && (it.name.equals(old, ignoreCase = true) || it.name.equals(target, ignoreCase = true))
+      }
+    writeFolders(prefs, stored + Folder(target, app))
+    val macros = read(prefs)
+    if (macros.any { it.app == app && isIn(it, old) }) {
+      write(prefs, macros.map { if (it.app == app && isIn(it, old)) it.copy(folder = target) else it })
+    }
+    return target
+  }
+
+  /** Deletes the folder [name] of the macros of [app]. Its macros stay, in no folder. */
+  fun deleteFolder(prefs: SharedPreferences, app: String?, name: String) {
+    writeFolders(prefs, storedFolders(prefs).filterNot { it.app == app && it.name.equals(name, ignoreCase = true) })
+    val macros = read(prefs)
+    if (macros.any { it.app == app && isIn(it, name) }) {
+      write(prefs, macros.map { if (it.app == app && isIn(it, name)) it.copy(folder = null) else it })
+    }
   }
 
   /** Returns [steps] with the step at [index] moved by [offset], or null when it can't move. */
@@ -1281,6 +1409,7 @@ object Macros {
               }
               .apply { if (shortcuts) macro.shortcutToken?.let { put("shortcut", it) } }
               .apply { if (macro.silentStop) put("silentStop", true) }
+              .apply { macro.folder?.let { put("folder", it) } }
           )
         }
       }
@@ -1486,6 +1615,7 @@ object Macros {
             item.optString("shortcut").takeIf { MacroShortcuts.isToken(it) },
             conditionFromJson(item.optJSONArray("actionsCondition")),
             item.optBoolean("silentStop", false),
+            if (item.isNull("folder")) null else folderName(item.optString("folder")),
           )
         if (moveAppTests && !item.has("app")) withAppOfCondition(macro) else macro
       } catch (e: JSONException) {
