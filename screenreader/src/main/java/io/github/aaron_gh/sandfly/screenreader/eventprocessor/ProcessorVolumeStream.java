@@ -164,6 +164,16 @@ public class ProcessorVolumeStream
     return handled;
   }
 
+  /**
+   * Changes the volume as a short press of {@code keyCode} does, for a press that SandFly kept from
+   * {@link #onKeyEvent} until it was known to run no command.
+   */
+  public void onPressKeptForCommand(int keyCode) {
+    wakeLock.acquire();
+    wakeLock.release();
+    handler.postPatternMatched(VolumeButtonPatternDetector.SHORT_PRESS_PATTERN, keyCode, null);
+  }
+
   @Override
   public boolean processWhenServiceSuspended() {
     return true;

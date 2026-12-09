@@ -5093,6 +5093,10 @@
     <string name="title_pref_volume_down_triple_press">Volume down triple press</string>
     <!-- Title of the setting that chooses the command run by holding volume down. Volume down is the hardware key. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_down_long_press">Volume down long press</string>
+    <!-- Title of the setting that chooses the command run by holding volume up while a finger is on the screen. Volume up is the hardware key. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_up_long_press_touching">Volume up long press while touching the screen</string>
+    <!-- Title of the setting that chooses the command run by holding volume down while a finger is on the screen. Volume down is the hardware key. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_down_long_press_touching">Volume down long press while touching the screen</string>
     <!-- Title of the setting that chooses how long a volume key is held to run its long press command. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_key_long_press_duration">Volume key long press duration</string>
     <!-- Title of the switch that makes holding the mute key in a text field record speech and type it, until the key is released. The mute key is a hardware key on some phones, such as the Zinwa Q25. [CHAR LIMIT=NONE] -->

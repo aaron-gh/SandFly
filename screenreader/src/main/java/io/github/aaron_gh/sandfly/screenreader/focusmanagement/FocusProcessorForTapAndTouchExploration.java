@@ -298,6 +298,9 @@ public class FocusProcessorForTapAndTouchExploration {
   private long holdToCancelMs = 0;
   // Whether the finger stayed on the item it touches for holdToCancelMs.
   private boolean heldToCancel = false;
+  // Whether a command ran during the touch in progress, such as a volume key long press while
+  // touching the screen, so that lifting its finger activates and types nothing.
+  private boolean commandDuringTouch = false;
   // Plays the feedback of an activation cancelled by holding or by the edge of the screen.
   @Nullable private Runnable liftCancelledFeedback;
 
@@ -442,6 +445,7 @@ public class FocusProcessorForTapAndTouchExploration {
     longPressedKey = null;
     isSplitTap = false;
     heldToCancel = false;
+    commandDuringTouch = false;
   }
 
   /**
@@ -712,6 +716,8 @@ public class FocusProcessorForTapAndTouchExploration {
     boolean liftActivates = liftActivates();
     if (typesOnHoverExit(lastFocusableNodeBeingTouched)) {
       LogUtils.v(TAG, "Not activating: the keyboard types the key as the hover exits");
+    } else if (commandDuringTouch) {
+      LogUtils.v(TAG, "Not activating: a command ran during the touch");
     } else if (liftActivates && fingerAtScreenEdge) {
       LogUtils.v(TAG, "Not activating: the finger lifted at the edge of the screen");
     } else if (liftActivates && heldToCancel) {
@@ -766,6 +772,16 @@ public class FocusProcessorForTapAndTouchExploration {
     if (liftCancelledFeedback != null) {
       liftCancelledFeedback.run();
     }
+  }
+
+  /**
+   * Makes lifting the finger of the touch in progress activate and type nothing, after a command ran
+   * during the touch, such as a volume key long press while touching the screen.
+   */
+  public void dropLiftActivation() {
+    commandDuringTouch = true;
+    postDelayHandler.cancelLongPress();
+    postDelayHandler.cancelHoldToCancel();
   }
 
   /**
@@ -849,7 +865,8 @@ public class FocusProcessorForTapAndTouchExploration {
    * activate, or types the key, with lift to type.
    */
   public boolean liftActivates() {
-    return mayBeLiftToType
+    return !commandDuringTouch
+        && mayBeLiftToType
         && !isSplitTap
         && !typesOnHoverExit(lastFocusableNodeBeingTouched)
         && (typesOnLift(lastFocusableNodeBeingTouched)
