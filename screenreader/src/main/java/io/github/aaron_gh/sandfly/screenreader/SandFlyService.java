@@ -2244,7 +2244,12 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     // Volume up/down long press while touching the screen, before the speech volume change of a
     // finger on the screen.
-    if (volumeKeyCommands != null && volumeKeyCommands.onKeyEventWhileTouching(keyEvent)) {
+    if (volumeKeyCommands != null
+        && volumeKeyCommands.onKeyEventWhileTouching(
+            keyEvent,
+            duringCall ->
+                volumeKeysTakenOffReason(
+                    triggerModifierPressed, duringCall, /* whileTouching= */ true))) {
       return true;
     }
     // The lambda uses keyCode, not keyEvent: the event may be recycled by the time a long press
@@ -2438,6 +2443,16 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Why {@link #canTakeVolumeKeys} is false, or null when it is true. */
   private @Nullable String volumeKeysTakenOffReason(
       boolean triggerModifierPressed, boolean duringPhoneCall) {
+    return volumeKeysTakenOffReason(
+        triggerModifierPressed, duringPhoneCall, /* whileTouching= */ false);
+  }
+
+  /**
+   * Why {@link #canTakeVolumeKeys} is false, or null when it is true. {@code whileTouching} leaves
+   * out the finger on the screen, for the volume key long presses while touching the screen.
+   */
+  private @Nullable String volumeKeysTakenOffReason(
+      boolean triggerModifierPressed, boolean duringPhoneCall, boolean whileTouching) {
     if (!isServiceActive()) {
       return "service not active";
     }
@@ -2446,7 +2461,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SHORTCUT_MENU_PACKAGE.contentEquals(AppGestures.appShown())) {
       return "Shortcut Menu shown";
     }
-    if (isTouchInteracting) {
+    if (isTouchInteracting && !whileTouching) {
       return "touch interaction";
     }
     if (triggerModifierPressed) {
