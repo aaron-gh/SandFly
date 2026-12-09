@@ -7231,6 +7231,8 @@
     <string name="settings_profile_reading">Continuous reading</string>
     <!-- Switch that uses a settings profile while focus is in an edit field or on the keyboard. [CHAR_LIMIT=NONE] -->
     <string name="settings_profile_text_editing">Text editing</string>
+    <!-- Switch that uses a settings profile while selection mode, started with Start or end selection mode, is on. [CHAR_LIMIT=NONE] -->
+    <string name="settings_profile_selection_mode">Text selection mode</string>
     <!-- Category on a settings profile's screen with the apps in which the profile is used. [CHAR_LIMIT=NONE] -->
     <string name="settings_profile_apps">Apps</string>
     <!-- Action that adds an app in which a settings profile is used. [CHAR_LIMIT=NONE] -->

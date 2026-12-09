@@ -2017,7 +2017,7 @@ A settings profile is a named set of settings that replace the SandFly settings 
 
 - **Use now** uses the profile everywhere, until **Stop using**. One profile at a time is used this way.
 - **Change settings** opens the settings with the profile applied, and every setting changed there goes to the profile until the screen of the profile is shown again or another app opens; SandFly announces "Changes go to" and "Changes saved to" with the name of the profile.
-- **Use automatically** has **Web content**, **Continuous reading** and **Text editing**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, and while focus is in an edit field or on the keyboard.
+- **Use automatically** has **Web content**, **Continuous reading**, **Text editing** and **Text selection mode**: the profile is used while focus is in web content, during continuous reading such as **Read from top**, while focus is in an edit field or on the keyboard, and while selection mode is on.
 - **Apps** and **Keyboards**: the profile is used while one of the apps or keyboards listed there is shown.
 - **Settings in this profile** lists the settings that the profile sets, by their titles; choosing one removes it from the profile.
 - **Rename**, **Move up**, **Move down**, **Export to file** and **Delete**.

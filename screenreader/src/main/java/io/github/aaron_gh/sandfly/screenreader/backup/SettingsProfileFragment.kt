@@ -114,6 +114,9 @@ class SettingsProfileFragment : NotificationCodeFragment(R.string.title_pref_set
     automatic.switch(getString(R.string.settings_profile_text_editing), triggers.editing) {
       setTriggers(profile, triggers.copy(editing = it))
     }
+    automatic.switch(getString(R.string.settings_profile_selection_mode), triggers.selection) {
+      setTriggers(profile, triggers.copy(selection = it))
+    }
 
     val apps = screen.category(R.string.settings_profile_apps)
     apps.action(getString(R.string.settings_profile_add_app)) {
