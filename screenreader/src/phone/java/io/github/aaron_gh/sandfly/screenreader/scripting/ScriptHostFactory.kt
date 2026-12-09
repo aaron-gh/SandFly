@@ -47,6 +47,18 @@ object ScriptHostFactory {
       }
     }
 
+  /**
+   * The key and name of each reading control of turned on scripts with `readingControls`, which
+   * the Reading controls screen lists.
+   */
+  @JvmStatic
+  fun readingControls(context: Context): List<Pair<String, String>> =
+    ScriptStore.get(context).all().filter { it.enabled }.flatMap { script ->
+      script.manifest.readingControls.map {
+        ScriptActionControl.keyOf(script.id, it.id) to "${script.manifest.name}: ${it.title}"
+      }
+    }
+
   /** The files of each installed script, by script ID and by path, for Export settings. */
   @JvmStatic
   @Throws(IOException::class)

@@ -334,8 +334,38 @@ class ManifestParserTest {
         rejects("""$input,"onDemand":true,"commands":[{"id":"go","title":"Go","menu":true}]""")
     )
     assertTrue(
-      "apps, rules or navigation" in
+      "apps, rules, navigation or readingControls" in
         rejects("""$input,"onDemand":true,"apps":"com.example",$plain""")
+    )
+  }
+
+  @Test
+  fun readingControlsHaveAnIdAndATitle() {
+    val parsed =
+      parse(""","permissions":["input"],"readingControls":[{"id":"audio","title":"Audio controls"}]""")
+    assertEquals(listOf(ScriptActionControl("audio", "Audio controls")), parsed.readingControls)
+    assertEquals("my-script/control/audio", ScriptActionControl.keyOf(parsed.id, "audio"))
+    assertTrue(parse().readingControls.isEmpty())
+  }
+
+  @Test
+  fun readingControlsNeedInputAndUniqueIds() {
+    assertTrue(
+      "readingControls needs the input permission" in
+        rejects(""","readingControls":[{"id":"audio","title":"Audio"}]""")
+    )
+    assertTrue(
+      "Reading control ids must be unique" in
+        rejects(
+          ""","permissions":["input"],"readingControls":[{"id":"a","title":"A"},{"id":"a","title":"B"}]"""
+        )
+    )
+    assertTrue(
+      "Unknown reading control fields: match" in
+        rejects(""","permissions":["input"],"readingControls":[{"id":"a","title":"A","match":{}}]""")
+    )
+    assertTrue(
+      "needs title" in rejects(""","permissions":["input"],"readingControls":[{"id":"a"}]""")
     )
   }
 
