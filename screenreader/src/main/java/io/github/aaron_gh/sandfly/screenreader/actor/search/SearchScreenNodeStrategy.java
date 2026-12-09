@@ -28,13 +28,17 @@ import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.SearchState.MatchedNodeInfo;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils.LinkSpan;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindow;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 
 /** Searches keyword in screen nodes. */
@@ -341,6 +345,69 @@ public final class SearchScreenNodeStrategy {
   }
 
   /**
+   * Adds each link in the text of {@code node} as its own result, labelled by the link's text,
+   * where {@code query}, if not null, is in it. Web content is left out: its links are items. Returns
+   * false where the node is listed as one result: it has no such links, or one that covers all of its
+   * text.
+   */
+  private static boolean addLinksOf(
+      AccessibilityNode node, @Nullable String query, SearchState state) {
+    AccessibilityNodeInfoCompat nodeCompat = node.getCompat();
+    if (nodeCompat == null || WebInterfaceUtils.isWebContainer(nodeCompat)) {
+      return false;
+    }
+    List<LinkSpan> links = linksToList(AccessibilityNodeInfoUtils.getNodeText(nodeCompat));
+    if (links.isEmpty()) {
+      return false;
+    }
+    for (LinkSpan link : links) {
+      String label = link.label.toString();
+      List<MatchResult> matches;
+      if (query == null) {
+        matches = new ArrayList<>();
+        matches.add(new MatchResult(label));
+      } else {
+        matches = StringMatcher.findMatches(label, query);
+        if (matches == null || matches.isEmpty()) {
+          continue;
+        }
+      }
+      state.addResult(new MatchedNodeInfo(node, matches, label, link.span));
+    }
+    return true;
+  }
+
+  /**
+   * The links in {@code text} that are listed one by one: each {@link ClickableSpan} with its text,
+   * in the order of the text. Empty where the text has no link, or one link that covers all of it,
+   * as a link item's text does.
+   */
+  static List<LinkSpan> linksToList(@Nullable CharSequence text) {
+    List<LinkSpan> links = new ArrayList<>();
+    if (!(text instanceof Spanned spanned)) {
+      return links;
+    }
+    ClickableSpan[] spans = spanned.getSpans(0, spanned.length(), ClickableSpan.class);
+    Arrays.sort(spans, Comparator.comparingInt(spanned::getSpanStart));
+    for (ClickableSpan span : spans) {
+      int start = spanned.getSpanStart(span);
+      int end = spanned.getSpanEnd(span);
+      if (start < 0 || end <= start) {
+        continue;
+      }
+      CharSequence label = spanned.subSequence(start, end);
+      if (TextUtils.getTrimmedLength(label) > 0) {
+        links.add(new LinkSpan(span, label.toString().trim()));
+      }
+    }
+    if (links.size() == 1
+        && links.get(0).label.toString().equals(spanned.toString().trim())) {
+      links.clear();
+    }
+    return links;
+  }
+
+  /**
    * Internal method to perform search via list type and/or text query.
    *
    * @param query the query to search. If null, search will be performed by list type only.
@@ -360,6 +427,10 @@ public final class SearchScreenNodeStrategy {
 
     for (AccessibilityNode node : nodesCache.getCachedNodes()) {
       if (listTypeFilter != null && !isTargetListType(node, listTypeFilter)) {
+        continue;
+      }
+
+      if (listTypeFilter == ListType.LINK && addLinksOf(node, trimmedQuery, state)) {
         continue;
       }
 
