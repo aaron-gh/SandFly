@@ -285,33 +285,10 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       }
       dimScreenNotifier.onScreenDim();
       announceFeedbackAndUsageHintForScreenDimmed(queueMode);
-      requestBrightnessPermission();
       return;
     }
 
     announceFeedbackAndUsageHintForScreenDimmed(queueMode);
-  }
-
-  /**
-   * The first time the screen is hidden without permission to modify system settings, asks for it,
-   * so that the brightness can be lowered while the screen is hidden.
-   */
-  private void requestBrightnessPermission() {
-    boolean opened =
-        HiddenScreenBrightness.requestPermissionOnce(
-            service,
-            () -> {
-              if (isDimmed && !isInstructionDisplayed) {
-                HiddenScreenBrightness.lower(service);
-              }
-            });
-    if (opened && pipeline != null) {
-      pipeline.returnFeedback(
-          EVENT_ID_UNTRACKED,
-          Feedback.speech(
-              service.getString(R.string.brightness_needs_permission),
-              announcementOptions(SpeechController.QUEUE_MODE_QUEUE)));
-    }
   }
 
   private void initView() {
@@ -406,13 +383,12 @@ public class DimScreenActor implements OnConfigurationChangedListener {
 
   private void hideInstructionAndTurnOnDimming() {
     viewParams.dimAmount = MAX_DIM_AMOUNT;
-    // Request the display minimum even without permission to lower the system setting.
+    // BRIGHTNESS_OVERRIDE_OFF requests minimum brightness for the active display.
     viewParams.screenBrightness = LayoutParams.BRIGHTNESS_OVERRIDE_OFF;
     viewParams.buttonBrightness = DIMMED_BUTTON_BRIGHTNESS;
     isInstructionDisplayed = false;
     view.hideText();
     updateView();
-    HiddenScreenBrightness.lower(service);
   }
 
   public boolean isInstructionDisplayed() {
@@ -446,10 +422,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     }
     if (isDimmingEnabled()) {
       makeScreenDim();
-    } else {
-      // Restores the brightness that SandFly lowered if it stopped while the screen was hidden.
-      HiddenScreenBrightness.restore(service);
     }
+    // Restore settings saved by earlier versions, including when the curtain is still enabled.
+    HiddenScreenBrightness.restore(service);
   }
 
   /**
