@@ -28,8 +28,9 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Notes for [ReportNotes.windows]: the windows on the screen when the SandFly menu opens, and how
- * many items the apps' windows have, so that a report shows whether an app gave SandFly any items.
+ * Notes for [ReportNotes.windows]: the windows on the screen when Report a problem is opened from
+ * the SandFly menu or by its command, while the app is still behind, and how many items the apps'
+ * windows have, so that a report shows whether an app gave SandFly any items.
  * Notes give window titles, as window names are spoken, and counts and class names, not the text
  * of items.
  *
@@ -57,8 +58,8 @@ object WindowNotes {
   private val running = AtomicBoolean(false)
 
   /**
-   * Notes the windows on the default display, after [what] happened, such as the SandFly menu
-   * opening. The window list is taken now; the items are counted on another thread.
+   * Notes the windows on the default display, after [what] happened, such as Report a problem being
+   * chosen in the SandFly menu. The window list is taken now; the items are counted on another thread.
    */
   @JvmStatic
   @MainThread

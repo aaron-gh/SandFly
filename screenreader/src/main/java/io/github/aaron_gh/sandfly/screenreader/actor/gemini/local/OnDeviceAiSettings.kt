@@ -91,11 +91,22 @@ object OnDeviceAiSettings {
     !lowMemory && availableBytes >= modelBytes
 
   /**
-   * The models to offer on a phone with [totalRamBytes] of RAM: the ones that fit, and any that
-   * are already on the phone, so that they can still be chosen or deleted.
+   * The models to offer on a phone with [totalRamBytes] of RAM: the ones that fit, any that are
+   * already on the phone, so that they can still be chosen or deleted, and [replacedInUse].
    */
   fun modelsFor(totalRamBytes: Long, isInstalled: (LocalModel) -> Boolean): List<LocalModel> =
-    LocalModel.choices.filter { fits(it, totalRamBytes) || isInstalled(it) }
+    LocalModel.choices.filter { fits(it, totalRamBytes) || isInstalled(it) } +
+      replacedInUse(totalRamBytes, isInstalled)
+
+  /**
+   * The replaced models that stay in use on a phone with [totalRamBytes] of RAM, as [current] keeps
+   * them: installed, with a replacement that needs more memory. They are listed so that the one in
+   * use shows as chosen.
+   */
+  fun replacedInUse(totalRamBytes: Long, isInstalled: (LocalModel) -> Boolean): List<LocalModel> =
+    LocalModel.entries.filter {
+      it.npuChip == null && it.replacedBy != null && current(it, totalRamBytes, isInstalled) == it
+    }
 
   /**
    * The model to use when the user has not chosen one: Gemma 4 E2B when it fits, otherwise the

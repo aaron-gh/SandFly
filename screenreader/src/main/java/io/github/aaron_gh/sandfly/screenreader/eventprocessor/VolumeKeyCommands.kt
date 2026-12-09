@@ -259,16 +259,25 @@ class VolumeKeyCommands(
    * Handles a volume key event for Volume up/down long press while touching the screen, and
    * returns whether it is kept from the volume change of a finger on the screen and from Android.
    * The press of a key with such a command is kept while a finger is on the screen, outside calls
-   * unless Volume key commands during calls is on.
+   * unless Volume key commands during calls is on. [offReason] says why volume keys may not be
+   * taken now apart from the finger on the screen, or gives null when they may; it is given whether
+   * presses during a phone call are allowed.
    */
-  fun onKeyEventWhileTouching(event: KeyEvent): Boolean {
+  fun onKeyEventWhileTouching(event: KeyEvent, offReason: (Boolean) -> String?): Boolean {
     if (!touchLongPresses.isUsed || !VolumeKeyPresses.isVolumeKey(event.keyCode)) {
       return false
     }
+    val keyCode = event.keyCode
     return when (event.action) {
       KeyEvent.ACTION_DOWN ->
-        touchLongPresses.onKeyDown(event.keyCode, event.repeatCount > 0) {
-          commandsDuringCalls || !(phoneCall() || isInCall())
+        touchLongPresses.onKeyDown(keyCode, event.repeatCount > 0) {
+          val reason =
+            if (!commandsDuringCalls && (phoneCall() || isInCall())) "call"
+            else offReason(commandsDuringCalls)
+          if (reason != null) {
+            logOff(keyCode, "while touching: $reason")
+          }
+          reason == null
         }
       KeyEvent.ACTION_UP -> touchLongPresses.onKeyUp(event.keyCode)
       else -> false

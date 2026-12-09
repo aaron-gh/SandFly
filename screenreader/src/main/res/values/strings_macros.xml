@@ -476,4 +476,6 @@
     <string name="macro_recorded_name">Recorded <xliff:g id="time" example="19 Nov 2026, 14:52">%1$s</xliff:g></string>
     <!-- The item of a scroll step without one: the largest list on screen. [CHAR LIMIT=40] -->
     <string name="macro_list_on_screen">List on screen</string>
+    <!-- Shown when Add folder can't add a folder of macros, as there are as many as are kept. count is that number. [CHAR LIMIT=NONE] -->
+    <string name="macro_folders_full">Not added: there are <xliff:g id="count" example="1000">%1$d</xliff:g> folders</string>
 </resources>

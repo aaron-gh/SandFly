@@ -512,13 +512,14 @@ public class SearchScreenOverlay implements SearchObserver {
     hide();
 
     final Handler handler = new Handler();
-    if (link != null) {
-      handler.postDelayed(
-          () ->
-              LinkUtils.activateLinkSpan(
-                  service, new LinkUtils.LinkSpan(link, clicked.getNodeText())),
-          DELAY_FIND_NODE_MILLISEC);
-    }
+    // Run once focus is put on the item, so that the link opens from the item in focus.
+    @Nullable
+    final Runnable activateLink =
+        link == null
+            ? null
+            : () ->
+                LinkUtils.activateLinkSpan(
+                    service, new LinkUtils.LinkSpan(link, clicked.getNodeText()));
     handler.postDelayed(
         new Runnable() {
           int counter = 0;
@@ -538,6 +539,9 @@ public class SearchScreenOverlay implements SearchObserver {
               pipeline.returnFeedback(
                   EVENT_ID_UNTRACKED,
                   Feedback.focus(CACHE).setTarget(focusableVisibleNode.getCompat()));
+              if (activateLink != null) {
+                handler.postDelayed(activateLink, DELAY_FIND_NODE_MILLISEC);
+              }
             } else {
               // Can not found a focusable visible node, post-delay to try again later or set as
               // the clicked node itself if exceed maximum retry.
@@ -549,6 +553,9 @@ public class SearchScreenOverlay implements SearchObserver {
                 // state is stable.
                 pipeline.returnFeedback(
                     EVENT_ID_UNTRACKED, Feedback.focus(CACHE).setTarget(clickedNode.getCompat()));
+                if (activateLink != null) {
+                  handler.postDelayed(activateLink, DELAY_FIND_NODE_MILLISEC);
+                }
               }
             }
 

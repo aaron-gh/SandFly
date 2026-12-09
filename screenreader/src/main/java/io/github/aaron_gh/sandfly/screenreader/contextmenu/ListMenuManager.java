@@ -66,7 +66,6 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
-import io.github.aaron_gh.sandfly.screenreader.report.WindowNotes;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
@@ -251,11 +250,6 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       // to close it.
       dismissAll();
       return false;
-    }
-
-    if (menuId == CONTEXT) {
-      // Before the menu's window is shown: whether the app on the screen gave SandFly any items.
-      WindowNotes.noteScreen(service, "SandFly menu opened");
     }
 
     // Disables watermark if menu shows.

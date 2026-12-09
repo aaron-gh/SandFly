@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.utils.input;
 
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED;
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
+import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOWS_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
 import static android.view.accessibility.AccessibilityEvent.WINDOWS_CHANGE_ADDED;
@@ -567,6 +568,32 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertEquals("Shade", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void anyPaneDisappearingEndsTheKeptPaneTitleOfASystemWindow() {
+    openSettings();
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Notification shade."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
+
+    // The pane closes under another title than it opened with.
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_DISAPPEARED, "Lock screen."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_TITLE));
+    waitMs(600);
+
+    assertEquals("NotificationShade", interpreter.getWindowTitle(SHADE).toString());
   }
 
   @Test

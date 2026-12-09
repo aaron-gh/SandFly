@@ -241,8 +241,8 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     private const val MAX_TEXT_MOVE_ENTRIES = 60
 
     /**
-     * The windows on the screen each time the SandFly menu opened, with the number of items in the
-     * apps' windows; see [WindowNotes].
+     * The windows on the screen each time Report a problem was opened from the SandFly menu or by
+     * its command, with the number of items in the apps' windows; see [WindowNotes].
      */
     @JvmField val windows = ReportNotes(MAX_WINDOW_ENTRIES)
 

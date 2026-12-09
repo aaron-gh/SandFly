@@ -19,8 +19,11 @@ package io.github.aaron_gh.sandfly.screenreader
 import android.app.Activity
 import android.app.Application
 import android.os.Looper
+import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -37,6 +40,7 @@ class LeftTaskRemoverTest {
   private lateinit var app: Application
   private var removals = 0
   private var removeAll = true
+  private var overview = false
 
   @Before
   fun setUp() {
@@ -44,6 +48,7 @@ class LeftTaskRemoverTest {
     LeftTaskRemover.resetForTesting()
     LeftTaskRemover.installForTesting(app)
     LeftTaskRemover.isHome = { _, name -> name == HOME }
+    LeftTaskRemover.isOverviewInFront = { overview }
     LeftTaskRemover.remover = {
       removals++
       removeAll
@@ -58,73 +63,157 @@ class LeftTaskRemoverTest {
   @Test
   fun homeAfterAnotherApp_removesTasks() {
     val screen = startScreen()
-    LeftTaskRemover.onAppShown(app, OTHER)
+    shown(OTHER)
     screen.pause().stop()
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown(HOME)
+    settle()
+    assertEquals(1, removals)
+  }
+
+  @Test
+  fun homeAfterAnotherApp_waitsForTheHomeScreenToSettle() {
+    shown(OTHER)
+    shown(HOME)
+    idle()
+    assertEquals(0, removals)
+    settle()
     assertEquals(1, removals)
   }
 
   @Test
   fun homeRightAfterSandFly_keepsTasks() {
     val screen = startScreen()
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown(HOME)
     screen.pause().stop()
-    idle()
-    LeftTaskRemover.onAppShown(app, HOME)
+    settle()
+    shown(HOME)
+    settle()
     assertEquals(0, removals)
   }
 
   @Test
   fun homeBeforeScreenStops_removesOnceStopped() {
     val screen = startScreen()
-    LeftTaskRemover.onAppShown(app, OTHER)
+    shown(OTHER)
     screen.pause()
     // Shown while SandFly's screen is still started, as after Back from another app's screen.
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown(HOME)
+    settle()
     assertEquals(0, removals)
     screen.stop()
-    idle()
+    settle()
     assertEquals(1, removals)
   }
 
   @Test
-  fun systemUiAndOwnWindows_dontCountAsAnotherApp() {
+  fun systemUiAndOwnOverlays_dontCountAsAnotherApp() {
     val screen = startScreen()
     screen.pause().stop()
-    LeftTaskRemover.onAppShown(app, "com.android.systemui")
-    LeftTaskRemover.onAppShown(app, app.packageName)
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown("com.android.systemui")
+    LeftTaskRemover.onAppShown(app, app.packageName, false)
+    shown(HOME)
+    settle()
     assertEquals(0, removals)
   }
 
   @Test
-  fun removedOnce_untilSandFlyScreenStartsAgain() {
-    LeftTaskRemover.onAppShown(app, OTHER)
-    LeftTaskRemover.onAppShown(app, HOME)
-    LeftTaskRemover.onAppShown(app, OTHER)
-    LeftTaskRemover.onAppShown(app, HOME)
+  fun ownOverlay_doesntCountAsSandFlyScreen() {
+    shown(OTHER)
+    LeftTaskRemover.onAppShown(app, app.packageName, false)
+    shown(HOME)
+    settle()
+    assertEquals(1, removals)
+  }
+
+  @Test
+  fun screenOfAnotherProcess_countsAsSandFlyUsedLast() {
+    shown(OTHER)
+    // Such as the tutorial, whose activities this process's callbacks don't see.
+    LeftTaskRemover.onAppShown(app, app.packageName, true)
+    shown(HOME)
+    settle()
+    assertEquals(0, removals)
+
+    shown(OTHER)
+    shown(HOME)
+    settle()
+    assertEquals(1, removals)
+  }
+
+  @Test
+  fun overviewInFront_keepsTasks() {
+    overview = true
+    shown(OTHER)
+    shown(HOME)
+    settle()
+    assertEquals(0, removals)
+
+    overview = false
+    shown(HOME)
+    settle()
+    assertEquals(1, removals)
+  }
+
+  @Test
+  fun anotherAppBeforeSettling_keepsTasks() {
+    shown(OTHER)
+    shown(HOME)
+    shown(OTHER)
+    settle()
+    assertEquals(0, removals)
+  }
+
+  @Test
+  fun removedOnce_untilAnotherAppIsUsedAgain() {
+    shown(OTHER)
+    shown(HOME)
+    settle()
+    shown(HOME)
+    settle()
     assertEquals(1, removals)
 
-    val screen = startScreen()
-    screen.pause().stop()
-    LeftTaskRemover.onAppShown(app, OTHER)
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown(OTHER)
+    shown(HOME)
+    settle()
     assertEquals(2, removals)
   }
 
   @Test
-  fun shownTaskLeft_triesAgainAtNextHome() {
+  fun taskLeft_triesAgainAtNextHome() {
     removeAll = false
-    LeftTaskRemover.onAppShown(app, OTHER)
-    LeftTaskRemover.onAppShown(app, HOME)
-    LeftTaskRemover.onAppShown(app, HOME)
+    shown(OTHER)
+    shown(HOME)
+    settle()
+    shown(HOME)
+    settle()
     assertEquals(2, removals)
   }
+
+  @Test
+  fun staysInRecents_scriptWindowsEditorsAndShownTasks() {
+    val pkg = "io.github.aaron_gh.sandfly.screenreader"
+    val settings = "$pkg.preference.SandFlyPreferencesActivity"
+    assertTrue(LeftTaskRemover.staysInRecents("$pkg.scripting.ScriptWindowActivity", null, false))
+    assertTrue(LeftTaskRemover.staysInRecents(settings, "$pkg.scripting.ScriptCodeActivity", false))
+    assertTrue(
+      LeftTaskRemover.staysInRecents(null, "$pkg.notificationlist.NotificationReplyActivity", false)
+    )
+    assertTrue(LeftTaskRemover.staysInRecents(settings, settings, true))
+    assertFalse(LeftTaskRemover.staysInRecents(settings, settings, false))
+    assertFalse(
+      LeftTaskRemover.staysInRecents("$pkg.trainingcommon.TrainingActivity", null, false)
+    )
+  }
+
+  private fun shown(packageName: String) = LeftTaskRemover.onAppShown(app, packageName, false)
 
   private fun startScreen(): ActivityController<Activity> =
     Robolectric.buildActivity(Activity::class.java).create().start().resume()
 
   private fun idle() = shadowOf(Looper.getMainLooper()).idle()
+
+  private fun settle() =
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(LeftTaskRemover.SETTLE_MS))
 
   private companion object {
     const val HOME = "com.example.launcher"

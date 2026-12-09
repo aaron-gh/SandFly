@@ -153,7 +153,8 @@ class VolumeKeyLongPressWhileTouching(
       return
     }
     if (!callbacks.touching()) {
-      // The finger lifted first: the release changes the volume, as a press does.
+      // The finger lifted first: the release changes the speech volume, as the finger was on the
+      // screen at the key down.
       return
     }
     state = State.DONE

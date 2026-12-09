@@ -270,4 +270,15 @@ class LanguageDetectorTest {
       marks(markedAs("Добар дан.", "sr"), state = state("ru")),
     )
   }
+
+  @Test
+  fun scriptsOfManyLanguageTags_keepsABoundedCache() {
+    repeat(LanguageDetector.MAX_LANGUAGE_SCRIPTS * 3) {
+      LanguageDetector.scriptsOf(Locale.forLanguageTag("en-x-tag$it"))
+      LanguageDetector.scriptsOf(Locale.forLanguageTag("q${'a' + it / 26}${'a' + it % 26}"))
+    }
+    assertEquals(LanguageDetector.MAX_LANGUAGE_SCRIPTS, LanguageDetector.languageScriptsSize())
+    assertEquals(setOf("Cyrl"), LanguageDetector.scriptsOf(Locale.forLanguageTag("ru-RU-x-private")))
+    assertEquals(setOf("Arab"), LanguageDetector.scriptsOf(Locale.forLanguageTag("pa-PK")))
+  }
 }

@@ -48,6 +48,7 @@ import io.github.aaron_gh.sandfly.screenreader.menurules.CustomActionMenu;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TextToSpeechSettingsFragment;
 import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportsFragment;
+import io.github.aaron_gh.sandfly.screenreader.report.WindowNotes;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.VerbosityPrefFragment;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
@@ -161,6 +162,8 @@ public class ContextMenuItemClickProcessor {
       final Intent settingsIntent = createSettingsIntent();
       SettingsScreenLauncher.start(service, settingsIntent);
     } else if (itemId == R.id.send_feedback) {
+      // The app is still behind the menu: whether it gave SandFly any items.
+      WindowNotes.noteScreen(service, "Report a problem chosen in the SandFly menu");
       Intent intent = createSettingsIntent();
       intent.putExtra(FRAGMENT_NAME, ReportsFragment.class.getName());
       SettingsScreenLauncher.start(service, intent);

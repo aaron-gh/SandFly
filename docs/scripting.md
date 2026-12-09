@@ -638,7 +638,7 @@ end)
 
 *   The control is in the reading controls only while the script runs, and only when the focused item has actions in it: `fn` returns at least one. With nothing focused, it isn't.
 *   With the control selected, swiping down or up says the next or previous action, and double-tap runs the action last said. Before a swipe, and after focus moves, double-tap activates the item.
-*   `fn` answers at once and can't wait, and must answer within 50 milliseconds, or the control isn't offered for that item. SandFly keeps its answer for an item for 1 second. Each `run` function is called with the item, as a task, so it can wait.
+*   `fn` answers at once and can't wait, and must answer within 50 milliseconds, which the reading controls of all scripts share for one gesture, or the control isn't offered for that item. SandFly keeps its answer for an item for 1 second, and longer while the 50 milliseconds are used up. Each `run` function is called with the item, as a task, so it can wait.
 *   The user can turn each control off and move it in **Reading controls**, where it is listed under **Scripts** as "Script name: title". Otherwise it follows the reading controls of SandFly and the custom reading controls.
 
 Reading controls with actions need the `input` permission. A manifest can have up to 20. They need Android 11 or later.
