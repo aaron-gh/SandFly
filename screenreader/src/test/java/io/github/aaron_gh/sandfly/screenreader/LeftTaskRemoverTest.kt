@@ -21,8 +21,6 @@ import android.app.Application
 import android.os.Looper
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -121,15 +119,6 @@ class LeftTaskRemoverTest {
     LeftTaskRemover.onAppShown(app, HOME)
     LeftTaskRemover.onAppShown(app, HOME)
     assertEquals(2, removals)
-  }
-
-  @Test
-  fun affectedMakers() {
-    assertTrue(LeftTaskRemover.isAffectedMaker("OnePlus"))
-    assertTrue(LeftTaskRemover.isAffectedMaker("OPPO"))
-    assertTrue(LeftTaskRemover.isAffectedMaker("realme"))
-    assertFalse(LeftTaskRemover.isAffectedMaker("Google"))
-    assertFalse(LeftTaskRemover.isAffectedMaker(null))
   }
 
   private fun startScreen(): ActivityController<Activity> =

@@ -118,6 +118,8 @@ With **Use SandFly's overview** on and Shizuku running, Alt+Tab on a physical ke
 
 Alt+Tab isn't available when Alt is the SandFly key. See [](#keyboards).
 
+SandFly screens, such as SandFly settings, leave the recent apps when you go to the home screen or open the recent apps after using another app. On many phones, **Close all** in the system recent apps ends every app it closes, which would end SandFly until Android starts it again. A SandFly screen that was the last app used stays, and so do windows that scripts open.
+
 #### Split screen {#display-split-screen}
 
 To open two apps in split screen, use **Split screen** in the Actions menu of an app in the SandFly overview. See [](#display-overview-use).

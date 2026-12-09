@@ -27,15 +27,16 @@ import android.os.Looper
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
-import java.util.Locale
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 
 /**
- * Removes SandFly's own tasks from the recent apps on OnePlus, OPPO and realme phones once the user
- * has left SandFly's screens for another app and then shows the home screen or the recent apps.
- * Close all in those phones' recent apps ends the process of every task it removes, which ends the
- * screen reader with it until Android starts it again. The task used last is brought to the front
- * by Close all instead, so SandFly's task stays while no other app has been used since. Script
- * windows stay: they are the script's, which ends them when they close.
+ * Removes SandFly's own tasks from the recent apps once the user has left SandFly's screens for
+ * another app and then shows the home screen or the recent apps. On many phones, such as OnePlus
+ * and OPPO ones, Close all in the recent apps ends the process of every task it removes, which ends
+ * the screen reader with it until Android starts it again. The task used last is brought to the
+ * front by Close all on those phones instead, so SandFly's task stays while no other app has been
+ * used since. Script windows stay: they are the script's, which ends them when they close. Not on
+ * watches and TVs.
  *
  * Used on the main thread.
  */
@@ -44,9 +45,6 @@ object LeftTaskRemover {
   private const val SCRIPT_WINDOW_CLASS =
     "io.github.aaron_gh.sandfly.screenreader.scripting.ScriptWindowActivity"
   private const val SYSTEM_UI_PACKAGE = "com.android.systemui"
-
-  /** Makers whose Close all in the recent apps ends the processes of the tasks it removes. */
-  private val MAKERS = setOf("oneplus", "oppo", "realme")
 
   private val handler = Handler(Looper.getMainLooper())
   private var application: Application? = null
@@ -96,10 +94,10 @@ object LeftTaskRemover {
       override fun onActivityDestroyed(activity: Activity) {}
     }
 
-  /** Starts tracking SandFly's screens on the phones that need it. Called by the main process. */
+  /** Starts tracking SandFly's screens, except on watches and TVs. Called by the main process. */
   @JvmStatic
   fun install(app: Application) {
-    if (!isAffectedMaker(Build.MANUFACTURER)) return
+    if (FormFactorUtils.isAndroidWear() || FormFactorUtils.isAndroidTv()) return
     installForTesting(app)
   }
 
@@ -114,11 +112,6 @@ object LeftTaskRemover {
     tasksMayExist = true
     app.registerActivityLifecycleCallbacks(callbacks)
   }
-
-  /** Whether phones by [manufacturer] end the processes of the tasks that Close all removes. */
-  @JvmStatic
-  fun isAffectedMaker(manufacturer: String?): Boolean =
-    manufacturer?.lowercase(Locale.ROOT)?.trim() in MAKERS
 
   /**
    * Called by the screen reader when an app window comes to the front. SandFly's own windows,
