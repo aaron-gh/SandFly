@@ -241,6 +241,15 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     private const val MAX_TEXT_MOVE_ENTRIES = 60
 
     /**
+     * The windows on the screen each time the SandFly menu opened, with the number of items in the
+     * apps' windows; see [WindowNotes].
+     */
+    @JvmField val windows = ReportNotes(MAX_WINDOW_ENTRIES)
+
+    // Each note has a line for every window.
+    private const val MAX_WINDOW_ENTRIES = 10
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.

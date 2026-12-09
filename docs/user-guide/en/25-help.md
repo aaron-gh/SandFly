@@ -64,6 +64,7 @@ A report always includes the fields you filled in and the version and build numb
 - The last crash and the last time SandFly turned off, and times that SandFly stopped responding for a moment.
 - The accessibility services that are on, and the last volume key and Enter key presses.
 - The last announcements, notifications, toasts and window names that apps sent, with the app that sent each and the start of its text.
+- The windows on the screen each time the SandFly menu opened, with the number of items in the windows of apps, not their text.
 - Where focus moved after Back, the time taken to check the **Show in Actions only when** conditions of macros, what plays and records audio, and typing from the Gboard popup of alternative characters.
 - The logs of the other SandFly processes, such as on-device AI.
 
