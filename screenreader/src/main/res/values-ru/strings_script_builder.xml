@@ -96,7 +96,8 @@
         <item quantity="many">%1$d шагов</item>
         <item quantity="other">%1$d шага</item>
     </plurals>
-    <string name="script_builder_when_focus">Когда фокус переходит на объект</string>
+    <string name="script_builder_steps">Шаги</string>
+  <string name="script_builder_when_focus">Когда фокус переходит на объект</string>
     <string name="script_builder_when_focus_value">Когда фокус переходит на: %1$s</string>
     <string name="script_builder_when_app">Когда открывается приложение</string>
     <string name="script_builder_when_window">Когда меняется окно</string>
@@ -264,6 +265,7 @@
     <string name="script_builder_save">Сохранить</string>
     <string name="script_builder_record_again">Записать снова</string>
     <string name="script_builder_nothing_recorded">Шаги не записаны</string>
+  <string name="script_builder_recording_item_not_pressed">Элемент правила не был нажат. Нажатия перед ним не записываются.</string>
     <string name="script_builder_step_click_item">Нажать объект</string>
     <string name="script_builder_step_long_click_item">Долго нажать объект</string>
     <string name="script_builder_step_click_in_item">Нажать %1$s в объекте</string>

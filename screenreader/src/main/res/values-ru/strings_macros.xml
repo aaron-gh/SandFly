@@ -147,6 +147,7 @@
     <string name="macro_do_set_value">Задать значение</string>
     <string name="macro_do_fetch">Загрузить ссылку</string>
     <string name="macro_do_translate">Перевести текст</string>
+  <string name="macro_do_ask_ai">Спросить ИИ</string>
     <string name="macro_do_value">%1$s: %2$s</string>
     <string name="macro_do_into_value">%1$s: %2$s, в %3$s</string>
     <string name="macro_do_vibrate_value">Вибрация %1$d ms</string>
@@ -224,8 +225,15 @@
     <string name="macro_all_apps">Все приложения</string>
     <string name="macro_add_app">Добавить приложение</string>
     <string name="macro_apps">Приложения</string>
+  <string name="macro_add_folder">Добавить папку</string>
+  <string name="macro_folders">Папки</string>
+  <string name="macro_folder">Папка</string>
+  <string name="macro_no_folder">Без папки</string>
+  <string name="macro_delete_folder">Удалить папку</string>
+  <string name="macro_delete_folder_confirm">Удалить папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Её макросы будут перемещены из неё.</string>
     <string name="macro_in_actions">Показывать в меню «Действия»</string>
     <string name="macro_in_actions_only_when">Показывать в меню «Действия», только если</string>
+  <string name="macro_silent_stop">Молча останавливать при «Не найдено» или «Время истекло»</string>
     <string name="macro_not_in_app">Макрос не выполнен. Выполняется только в <xliff:g id="app" example="WhatsApp">%1$s</xliff:g></string>
     <plurals name="macro_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> макрос</item>
@@ -244,4 +252,5 @@
     <string name="macro_list_on_screen">Список на экране</string>
     <string name="macro_insert_value">Вставить значение</string>
     <string name="macro_value_clipboard">Буфер обмена</string>
+  <string name="macro_folders_full">Не добавлено: уже <xliff:g id="count" example="1000">%1$d</xliff:g> папок</string>
 </resources>
