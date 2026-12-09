@@ -39,6 +39,7 @@ import android.text.Editable;
 import android.text.Spannable;
 import android.text.SpannableStringBuilder;
 import android.text.TextUtils;
+import android.text.style.ClickableSpan;
 import android.text.TextWatcher;
 import android.text.style.LocaleSpan;
 import android.text.style.StyleSpan;
@@ -69,6 +70,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
+import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -492,7 +494,10 @@ public class SearchScreenOverlay implements SearchObserver {
    * @param position the index value in the matched list.
    */
   private void postPerformFocusNode(int position) {
-    final AccessibilityNode clickedNode = searchState.getResult(position).node();
+    final MatchedNodeInfo clicked = searchState.getResult(position);
+    final AccessibilityNode clickedNode = clicked.node();
+    // A link in the text of an item is activated, after focus is put on the item.
+    @Nullable final ClickableSpan link = clicked.link();
 
     if (clickedNode.isWebContainer()) {
       // Since we are able to find nodes outside of current screen for webView, we need to
@@ -507,6 +512,13 @@ public class SearchScreenOverlay implements SearchObserver {
     hide();
 
     final Handler handler = new Handler();
+    if (link != null) {
+      handler.postDelayed(
+          () ->
+              LinkUtils.activateLinkSpan(
+                  service, new LinkUtils.LinkSpan(link, clicked.getNodeText())),
+          DELAY_FIND_NODE_MILLISEC);
+    }
     handler.postDelayed(
         new Runnable() {
           int counter = 0;

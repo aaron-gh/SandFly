@@ -17,6 +17,8 @@
 package io.github.aaron_gh.sandfly.screenreader.actor.search;
 
 import android.text.TextUtils;
+import android.text.style.ClickableSpan;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.screenreader.actor.search.StringMatcher.MatchResult;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import java.util.ArrayList;
@@ -39,6 +41,9 @@ final class SearchState {
 
     /** The text to be displayed for this node in the search results. */
     private CharSequence displayText;
+
+    /** The link in the node's text this result is, or null where the result is the node. */
+    private @Nullable ClickableSpan link;
 
     /**
      * Creates a {@code MatchedNodeInfo}.
@@ -67,6 +72,24 @@ final class SearchState {
       this.node = node;
       this.matchResults = new ArrayList<>(matchResults);
       this.displayText = displayText;
+    }
+
+    /**
+     * Creates a {@code MatchedNodeInfo} for {@code link}, one link in the text of {@code node},
+     * listed as {@code displayText}, its text.
+     */
+    public MatchedNodeInfo(
+        AccessibilityNode node,
+        List<MatchResult> matchResults,
+        CharSequence displayText,
+        ClickableSpan link) {
+      this(node, matchResults, displayText);
+      this.link = link;
+    }
+
+    /** The link in the text of the node that this result is, which choosing it activates. */
+    public @Nullable ClickableSpan link() {
+      return link;
     }
 
     /** Gets the {@code AccessibilityNode} that containing the matched content. */
