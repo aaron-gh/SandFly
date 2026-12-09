@@ -48,7 +48,7 @@ If you no longer have your code, SandFly Pro can send the codes bought with an e
 2. Type the email address of the payment.
 3. Choose **Send**.
 
-The email lists each code with its level and end date. Cancelled codes aren't listed. The same address gets one email in 10 minutes. You can also send the codes from the page https://sandfly.dev/recover.
+The email lists each code bought with the address, with its level and end date. Codes that were renewed with the address but bought with another aren't listed, nor are codes cancelled after a refund or by support. Each code is sent at most once in 10 minutes. You can also send the codes from the page https://sandfly.dev/recover.
 
 ### SandFly Pro settings {#pro-settings}
 
