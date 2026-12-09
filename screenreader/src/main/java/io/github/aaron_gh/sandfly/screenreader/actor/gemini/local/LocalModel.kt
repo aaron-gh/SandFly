@@ -169,6 +169,7 @@ data class LocalModel(
       license = "Custom licence",
       experimental = true,
       languages = setOf("en", "ar", "zh", "fr", "de", "ja", "ko", "pt", "es"),
+      replacedBy = LFM3_VL_2B,
     ),
     LocalModel(
       id = "lfm25-vl-1.6b",
