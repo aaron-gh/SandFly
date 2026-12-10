@@ -235,4 +235,13 @@
   </plurals>
     <string name="title_pref_one_dot_at_a_time">Tworzenie komórek po jednym punkcie</string>
     <string name="one_handed_gestures_title">Gesty jedną ręką</string>
+    <string name="title_pref_braille_word_suggestions">Podpowiedzi słów</string>
+    <string name="title_pref_braille_next_word_suggestions">Podpowiedzi następnego słowa</string>
+    <string name="title_pref_ignored_edges">Ignorowane krawędzie</string>
+    <string name="title_pref_ignored_edge_top">Górna krawędź</string>
+    <string name="title_pref_ignored_edge_bottom">Dolna krawędź</string>
+    <string name="title_pref_ignored_edge_left">Lewa krawędź</string>
+    <string name="title_pref_ignored_edge_right">Prawa krawędź</string>
+    <string name="value_ignored_edge_off">Wyłączone</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>

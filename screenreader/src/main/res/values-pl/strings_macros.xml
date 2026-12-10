@@ -244,4 +244,13 @@
     <string name="macro_list_on_screen">Lista na ekranie</string>
     <string name="macro_insert_value">Wstaw wartość</string>
     <string name="macro_value_clipboard">Schowek</string>
+    <string name="macro_do_ask_ai">Zapytaj AI</string>
+    <string name="macro_add_folder">Dodaj folder</string>
+    <string name="macro_folders">Foldery</string>
+    <string name="macro_folder">Folder</string>
+    <string name="macro_no_folder">Bez folderu</string>
+    <string name="macro_delete_folder">Usuń folder</string>
+    <string name="macro_delete_folder_confirm">Usunąć folder „<xliff:g id="name" example="Messages">%1$s</xliff:g>”? Jego makra zostaną przeniesione poza folder.</string>
+    <string name="macro_silent_stop">Zatrzymuj bez komunikatu, gdy nie znaleziono elementu lub upłynął limit czasu</string>
+    <string name="macro_folders_full">Nie dodano folderu. Osiągnięto limit <xliff:g id="count" example="1000">%1$d</xliff:g> folderów.</string>
 </resources>

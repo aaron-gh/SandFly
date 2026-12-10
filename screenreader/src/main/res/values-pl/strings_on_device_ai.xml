@@ -3,4 +3,6 @@
     <!-- SandFly-specific Polish translations for on-device AI. -->
     <string name="on_device_ai_notification_paused">Android wstrzymał pobieranie. Otwórz ustawienia, aby je wznowić.</string>
     <string name="on_device_ai_error_time_limit">Android wstrzymał pobieranie po kilku godzinach w tle. Stuknij, aby wznowić od miejsca przerwania.</string>
+    <string name="on_device_ai_timed_out">%1$s nie odpowiedział na czas. Spróbuj ponownie lub zwiększ „Limit czasu oczekiwania na odpowiedź” w ustawieniach AI na urządzeniu.</string>
+    <string name="on_device_ai_still_stopping">Model na urządzeniu nadal przerywa poprzednią odpowiedź. Spróbuj ponownie za chwilę.</string>
 </resources>

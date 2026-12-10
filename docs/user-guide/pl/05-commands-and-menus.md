@@ -114,9 +114,11 @@ Niektóre pozycje pojawiają się zależnie od bieżącego elementu lub ekranu.
 
 #### Menu kołowe {#commands-circle-menu}
 
-Opcja **Menu SandFly** > **Menu kołowe** układa pozycje w kole na środku ekranu. Każda z nich zajmuje osobny wycinek. Przesuń palec do pozycji i unieś go, aby ją wybrać. Unieś palec w środku koła, aby zamknąć menu. Jeśli pozycja otwiera podmenu, jego opcje pojawią się w nowym kole. Domyślnie ustawienie jest wyłączone.
+Opcja **Menu SandFly** > **Menu kołowe** układa pozycje w kole. Każda zajmuje osobny wycinek. Przesuń palec w stronę pozycji i unieś go, aby ją wybrać. Unieś palec na środku koła, aby zamknąć menu. Podmenu pojawia się w nowym kole w tym samym miejscu. Domyślnie ustawienie jest wyłączone.
 
-Jeśli otworzysz menu gestem, po którym palce zostają na ekranie, np. dwukrotnym stuknięciem z przytrzymaniem, przesuń je do wybranej pozycji i unieś. Środek koła jest tam, gdzie palce znajdowały się przy otwarciu menu.
+Środek koła znajduje się w miejscu zakończenia gestu otwierającego. Przy geście wielopalcowym jest to punkt między palcami. Blisko krawędzi koło przesuwa się tylko na tyle, aby ominąć pasek stanu, pasek nawigacji i wycięcie na aparat. Gdy otwierasz menu klawiaturą, monitorem brajlowskim lub głosowo albo używasz Androida 12 lub starszego, koło pojawia się na środku ekranu.
+
+Jeśli po wykonaniu gestu palce zostają na ekranie, np. po dwukrotnym stuknięciu z przytrzymaniem, przesuń je w stronę pozycji i unieś.
 
 ### Zmień zawartość menu SandFly {#commands-edit-menu}
 

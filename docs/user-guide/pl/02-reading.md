@@ -10,7 +10,7 @@ Fokus wskazuje, który element SandFly odczyta lub aktywuje. Na ekranie widać w
 
 Android osobno wskazuje element, do którego trafia tekst z klawiatury. Pole tekstowe lub element na stronie internetowej może przyjmować tekst także wtedy, gdy fokus SandFly jest gdzie indziej.
 
-Elementem może być przycisk, wiersz tekstu, pozycja listy, obraz lub dowolna inna część ekranu. Podział zależy od aplikacji. Zazwyczaj SandFly czyta całą treść zagnieżdżoną w danym elemencie jako jedną pozycję. Żeby przechodzić osobno po fragmentach tekstu, włącz **Nawigacja** > **Przenoś fokus osobno na teksty wewnątrz elementów**. Zobacz [](#reading-navigation-settings).
+Elementem może być przycisk, wiersz tekstu, pozycja listy, obraz lub dowolna inna część ekranu. Podział zależy od aplikacji. Zazwyczaj SandFly czyta całą treść zagnieżdżoną w danym elemencie jako jedną pozycję. Żeby przechodzić osobno po fragmentach tekstu, włącz **Nawigacja** > **Ustawiaj osobny fokus na tekstach wewnątrz elementów**. Zobacz [](#reading-navigation-settings).
 
 ### Czytaj dotykiem {#reading-explore}
 
@@ -260,7 +260,7 @@ Na ekranie **Nawigacja** znajdziesz następujące ustawienia.
 - **Odczytuj elementy, zanim przewinięcie pokaże je na ekranie** odczytuje częściowo widoczny element przed przewinięciem listy. Opcja jest domyślnie wyłączona. Zobacz [](#reading-scroll-swipes).
 - **Przewijaj do następnego elementu z wyprzedzeniem** zaczyna przewijać listę podczas czytania ostatniego widocznego elementu. Opcja jest domyślnie włączona.
 - **Odczytuj następny element podczas przewijania** zaczyna odczyt, gdy kolejny element pojawi się na ekranie. Opcja jest domyślnie włączona.
-- **Przenoś fokus osobno na teksty wewnątrz elementów** daje własny fokus poszczególnym fragmentom tekstu i ich stanom. Możesz do nich dojść dotykiem lub przesunięciem palca. Cały element zachowuje osobny fokus wtedy, gdy ma własny tekst, stan lub czynności. Gdy aktywujesz fragment tekstu, SandFly aktywuje zawierający go element. Opcja jest domyślnie wyłączona. Polecenie **Przenoś fokus osobno na teksty wewnątrz elementów** w kategorii **Nawigacja** przełącza to ustawienie i odczytuje jego nowy stan.
+- **Ustawiaj osobny fokus na tekstach wewnątrz elementów** daje własny fokus poszczególnym fragmentom tekstu i ich stanom. Możesz do nich dojść dotykiem lub przesunięciem palca. Cały element zachowuje osobny fokus wtedy, gdy ma własny tekst, stan lub czynności. Gdy aktywujesz fragment tekstu, SandFly aktywuje zawierający go element. Opcja jest domyślnie wyłączona. Polecenie **Ustawiaj osobny fokus na tekstach wewnątrz elementów** w kategorii **Nawigacja** przełącza to ustawienie i odczytuje jego nowy stan.
 - **W tabelach przełączaj na nawigację po tabeli** wybiera **Wiersze i kolumny**, gdy fokus trafia do tabeli. Opcja jest domyślnie wyłączona. Zobacz [](#reading-tables).
 - **Inteligentny tryb przeglądania** i **Zapamiętaj tryb przeglądania w każdej aplikacji** opisano w [](#web).
 - **Odczytuj cytowaną wiadomość razem z odpowiedzią w Telegramie** znajduje się w części **Aplikacje**. Zobacz [](#reading-telegram).
