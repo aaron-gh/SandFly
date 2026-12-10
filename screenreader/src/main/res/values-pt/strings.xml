@@ -1715,6 +1715,8 @@
     <string name="title_pref_rotor_step_degrees">Rotação do rotor por passo</string>
     <string name="title_pref_edge_first_click_mm">Distância até o primeiro clique</string>
     <string name="title_pref_edge_second_click_mm">Distância do primeiro ao segundo clique</string>
+    <string name="value_distance_2mm">0,2 centímetros</string>
+    <string name="value_distance_3mm">0,3 centímetros</string>
     <string name="value_distance_5mm">0,5 centímetros</string>
     <string name="value_distance_10mm">1 cm</string>
     <string name="value_distance_15mm">1,5 centímetros</string>
@@ -1766,9 +1768,11 @@
     <string name="title_pref_volume_up_double_press">Pressionar duas vezes o botão de aumentar volume</string>
     <string name="title_pref_volume_up_triple_press">Pressionar três vezes o botão de aumentar volume</string>
     <string name="title_pref_volume_up_long_press">Manter pressionado o botão de aumentar volume</string>
+    <string name="title_pref_volume_up_long_press_touching">Manter pressionado o botão de aumentar volume enquanto toca na tela</string>
     <string name="title_pref_volume_down_double_press">Pressionar duas vezes o botão de diminuir volume</string>
     <string name="title_pref_volume_down_triple_press">Pressionar três vezes o botão de diminuir volume</string>
     <string name="title_pref_volume_down_long_press">Manter pressionado o botão de diminuir volume</string>
+    <string name="title_pref_volume_down_long_press_touching">Manter pressionado o botão de diminuir volume enquanto toca na tela</string>
     <string name="summary_support_wrap_around">Ativar ou desativar a passagem do último item para o primeiro</string>
     <string name="wrap_around_on">Navegação circular: ativado</string>
     <string name="wrap_around_off">Navegação circular: desativado</string>
@@ -3493,4 +3497,5 @@
         <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
     </plurals>
+    <string name="settings_profile_selection_mode">Modo de seleção de texto</string>
 </resources>

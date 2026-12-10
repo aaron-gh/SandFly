@@ -239,4 +239,11 @@
     <string name="macro_value_clipboard">Área de transferência</string>
     <string name="macro_do_ask_ai">Perguntar à IA</string>
     <string name="macro_silent_stop">Parar em silêncio em Não encontrado ou Tempo esgotado</string>
+    <string name="macro_folder">Pasta</string>
+    <string name="macro_folders">Pastas</string>
+    <string name="macro_add_folder">Adicionar pasta</string>
+    <string name="macro_delete_folder">Excluir pasta</string>
+    <string name="macro_delete_folder_confirm">Excluir a pasta <xliff:g id="name" example="Messages">%1$s</xliff:g>? As macros que estão nela serão movidas para fora dela.</string>
+    <string name="macro_folders_full">Pasta não adicionada: já existem <xliff:g id="count" example="1000">%1$d</xliff:g> pastas</string>
+    <string name="macro_no_folder">Nenhuma pasta</string>
 </resources>

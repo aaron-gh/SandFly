@@ -263,4 +263,11 @@
         <item quantity="other">%d sugestões de preenchimento automático</item>
         <item quantity="many">%d sugestões de preenchimento automático</item>
     </plurals>
+  <string name="title_pref_ignored_edges">Bordas ignoradas</string>
+  <string name="title_pref_ignored_edge_top">Borda superior</string>
+  <string name="title_pref_ignored_edge_bottom">Borda inferior</string>
+  <string name="title_pref_ignored_edge_left">Borda esquerda</string>
+  <string name="title_pref_ignored_edge_right">Borda direita</string>
+  <string name="value_ignored_edge_off">Desativada</string>
+  <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>
