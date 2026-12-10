@@ -83,7 +83,7 @@
   <string name="braille_keyboard_text_selection_and_editing">Seleção e edição de texto</string>
   <string name="braille_keyboard_text_selection_and_editing_summary">Selecionar, copiar, recortar, colar</string>
   <string name="braille_keyboard_spell_check">Revisão</string>
-  <string name="braille_keyboard_spell_check_summary">Verificar a ortografia e a gramática em uma caixa de texto</string>
+  <string name="braille_keyboard_spell_check_summary">Verificar a ortografia e a gramática em um campo de edição</string>
   <string name="braille_keyboard_spell_check_description">Você pode usar a revisão para verificar se há sugestões de ortografia e gramática. Ao digitar ou editar um texto, use três dedos para deslizar para a esquerda ou direita até que o aviso \"Revisar\" seja dito.</string>
   <string name="braille_keyboard_reset_all">Redefinir todos os gestos</string>
   <string name="braille_keyboard_snackbar_reset_all">Todos os gestos foram redefinidos</string>

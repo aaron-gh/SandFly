@@ -1051,7 +1051,7 @@
   <string name="copy_cut_paste_title">Copiar, recortar e colar</string>
   <string name="copy_text">Após selecionar o texto, copie-o tocando duas vezes com três dedos.\n\nTente copiar uma palavra no campo de edição abaixo.</string>
   <string name="cut_paste_text">Para recortar um texto, toque duas vezes com três dedos e mantenha a tela pressionada.\n\nPara colar o texto, toque três vezes com três dedos.\n\nTente colar uma palavra no campo de edição abaixo.</string>
-  <string name="copy_text_pre_r">Após selecionar um texto, você pode o copiar no menu do SandFly. Abra o menu do SandFly deslizando para baixo e depois para a direita. Toque duas vezes em \"Ações\" e depois em \"Copiar\".\n\nTente copiar uma palavra no campo de edição abaixo.</string>
+  <string name="copy_text_pre_r">Após selecionar um texto, você pode copiá-lo no menu do SandFly. Abra o menu do SandFly deslizando para baixo e depois para a direita. Toque duas vezes em \"Ações\" e depois em \"Copiar\".\n\nTente copiar uma palavra no campo de edição abaixo.</string>
   <string name="cut_paste_text_pre_r">Para recortar ou colar um texto, abra o menu do SandFly e toque duas vezes em \"Ações\".\n\nTente colar uma palavra no campo de edição abaixo.</string>
   <string name="edit_box_hint_paste_text">Cole o texto aqui</string>
   <string name="typo_correction_title">Revisão</string>
