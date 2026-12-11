@@ -3523,6 +3523,11 @@ public class SelectorController implements UserInputEventListener {
         context.getString(R.string.text_entities_hint));
   }
 
+  /** Whether the action chosen in Actions is Click, the one chosen until another is. */
+  public boolean isClickActionChosen() {
+    return currentActionId.itemId() == AccessibilityNodeInfoCompat.ACTION_CLICK;
+  }
+
   /** Activate the currently selected action in the actions setting. */
   public void activateCurrentAction(EventId eventId) {
     applyPendingSwitch();

@@ -1316,7 +1316,11 @@ public class GestureController {
       if (selectorController.activateDoubleTapSetting()) {
         return;
       } else if (SelectorController.getCurrentSetting(service).equals(Setting.ACTIONS)) {
-        selectorController.activateCurrentAction(eventId);
+        // Click, chosen until another action is, does what double tap does with any other reading
+        // control, including moving the cursor.
+        if (!(selectorController.isClickActionChosen() && doubleTapMovesCursor(eventId))) {
+          selectorController.activateCurrentAction(eventId);
+        }
       } else if (doubleTapMovesCursor(eventId)) {
         return;
       } else {

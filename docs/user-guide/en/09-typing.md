@@ -108,6 +108,8 @@ With **Typing** > **Double-tap moves cursor to start or end** on, a double-tap o
 
 The **Activate** command does the same when it runs from another gesture, a voice command, a braille command or a script.
 
+With the **Actions** reading control selected, this works while the chosen action is **Activate**; another chosen action runs instead.
+
 In any other control, or in a text field without input focus and a shown keyboard, a double-tap activates the item as usual. The setting is off by default, and is available on Android 13 and later.
 
 ### Select, copy, cut and paste {#typing-select-copy-paste}
