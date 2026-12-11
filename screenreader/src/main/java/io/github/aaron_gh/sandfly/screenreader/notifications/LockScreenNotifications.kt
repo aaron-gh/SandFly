@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.notifications
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Context
+import android.os.Build
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
@@ -152,6 +153,14 @@ object LockScreenNotifications {
     return if (map != null && map.getRanking(sbn.key, ranking)) ranking else null
   }
 
+  /** The lock screen visibility a channel sets, which rankings give from Android 12. */
+  private fun visibilityOverride(ranking: NotificationListenerService.Ranking?): Int =
+    if (ranking != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      ranking.lockscreenVisibilityOverride
+    } else {
+      NotificationListenerService.Ranking.VISIBILITY_NO_OVERRIDE
+    }
+
   private fun shown(
     policy: Policy,
     sbn: StatusBarNotification,
@@ -160,8 +169,7 @@ object LockScreenNotifications {
     shown(
       policy,
       sbn.notification.visibility,
-      ranking?.lockscreenVisibilityOverride
-        ?: NotificationListenerService.Ranking.VISIBILITY_NO_OVERRIDE,
+      visibilityOverride(ranking),
       ranking?.importance ?: NotificationManager.IMPORTANCE_DEFAULT,
       ranking != null &&
         ranking.suppressedVisualEffects and
