@@ -54,6 +54,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Edge gesture bottom**, **Edge gesture middle** and **Edge gesture top** | The stages of an edge gesture. Not on watches. |
 | **Insertion point moved** | Moving by character, word, line or paragraph moves the cursor in a text field that you edit. |
 | **Column wrap** and **Column wrap back** | A swipe moves focus to an item on a row below or above. |
+| **Wrap around** | A swipe goes past the last item to the first, or past the first item to the last. See [](#reading-wrap). |
 | **Agent task started**, **Agent task complete**, **Agent question**, **Agent stopped at a sensitive action** and **Agent task failed** | The SandFly Pro agent. Only in builds with SandFly Pro. See [](#pro). |
 | **Spelling error** | A misspelled word. |
 | **Link** | A link in text. |
@@ -79,6 +80,7 @@ SandFly plays no sound when a gesture starts or ends. These sounds give feedback
 - **Next reading control** and **Previous reading control** play when you select another reading control with a gesture, the circle menu, a keyboard shortcut or the braille keyboard.
 - The edge gesture sounds play when a finger touches an edge where an edge gesture starts (**Edge gesture bottom**, a low tick), when the gesture reaches its first stage (**Edge gesture middle**), and when it reaches its second stage (**Edge gesture top**). Sliding back plays the sound of the stage the finger returns to. Lifting the finger plays nothing. For edge gestures, see [](#gestures).
 - **Column wrap** plays when a swipe forward moves focus to an item on a row below the focused item, and **Column wrap back** when a swipe back moves focus to an item on a row above. Each list item is a row of its own. Items side by side, such as icons on a home screen or cells of a table, share a row. The sound plays with the focus sound, and its vibration replaces the focus vibration. It doesn't play when focus moves to another window.
+- **Wrap around** plays when a swipe, or a move by heading, link or control, goes past the last item to the first or past the first item to the last, with **Navigation** > **Wrap around** on. It plays with the focus sound in place of **Column wrap**, and its vibration replaces the focus vibration. It doesn't play when a web page wraps by itself.
 
 #### Actions available sound {#sound-actions-available}
 

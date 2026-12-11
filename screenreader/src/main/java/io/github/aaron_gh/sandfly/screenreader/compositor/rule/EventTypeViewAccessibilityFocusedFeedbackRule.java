@@ -165,8 +165,8 @@ public final class EventTypeViewAccessibilityFocusedFeedbackRule {
       }
     }
 
-    // Moving to another row of a grid plays its sound with the focus sound, and its vibration in
-    // place of the focus vibration.
+    // Moving to another row of a grid, or wrapping around past the last or first item, plays its
+    // sound with the focus sound, and its vibration in place of the focus vibration.
     int columnWrap = accessibilityFocusEventInterpretation.getColumnWrap();
     int columnWrapSound = ColumnWrap.sound(columnWrap);
     if (columnWrap == ColumnWrap.EDGE) {

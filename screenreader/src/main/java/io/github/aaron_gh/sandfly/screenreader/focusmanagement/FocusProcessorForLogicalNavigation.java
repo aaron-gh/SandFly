@@ -238,6 +238,10 @@ public class FocusProcessorForLogicalNavigation {
   // off, where it would otherwise have wrapped around.
   private boolean stoppedAtEdge = false;
 
+  // Whether the current navigation action went past the last item to the first, or past the first
+  // to the last, so that the item it focuses plays the wrap around sound.
+  private boolean wrapping = false;
+
   /** The last node that was scrolled while navigating with native macro granularity. */
   private @Nullable AccessibilityNodeInfoCompat lastScrolledNodeForNativeMacroGranularity;
 
@@ -731,6 +735,7 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.w(TAG, "Cannot perform navigation action: action type undefined.");
       return false;
     }
+    wrapping = false;
     // A focused node held by the current reading order needs no extra round trip to the app.
     AccessibilityNodeInfoCompat currentFocus =
         accessibilityFocusMonitor.getAccessibilityFocus(
@@ -2691,6 +2696,7 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
       @Nullable AccessibilityNodeInfoCompat element = ScreenElements.beforeFirstNode(forward);
+      wrapping = element != null;
       return element != null && setAccessibilityFocusInternal(element, navigationAction, eventId);
     }
     // Before the window's first node, a backward swipe carries on from there, around the window.
@@ -2756,6 +2762,7 @@ public class FocusProcessorForLogicalNavigation {
           return false;
         }
         target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+        wrapping = target != null;
         return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
       }
     }
@@ -2773,6 +2780,7 @@ public class FocusProcessorForLogicalNavigation {
         }
       }
       target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+      wrapping = target != null;
     }
     return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
   }
@@ -3371,6 +3379,7 @@ public class FocusProcessorForLogicalNavigation {
         }
         return navigationResult.isFocusAvailable();
       }
+      wrapping = !navigationResult.isEmpty();
     }
 
     // Special rule to search focus for directional traversal.
@@ -4223,11 +4232,13 @@ public class FocusProcessorForLogicalNavigation {
           eventId);
     }
 
+    // Whether the move goes on past the last window to the first, or past the first to the last.
+    boolean pastLastWindow =
+        windowFilter.accept(currentWindow)
+            && needPauseWhenTraverseAcrossWindow(
+                windowTraversal, isScreenRtl, currentWindow, searchDirection, windowFilter);
     // Skip one swipe if it's the last element in the last window. Without wrapping, stop there on every swipe, rather than going on to the first window.
-    if ((!reachEdge || !wrapAround)
-        && (!windowFilter.accept(currentWindow)
-            || needPauseWhenTraverseAcrossWindow(
-                windowTraversal, isScreenRtl, currentWindow, searchDirection, windowFilter))) {
+    if ((!reachEdge || !wrapAround) && (!windowFilter.accept(currentWindow) || pastLastWindow)) {
       reachEdge = true;
       // Otherwise this swipe goes on as the next one would, around to the first window.
       if (stopsAtEdge()) {
@@ -4277,6 +4288,9 @@ public class FocusProcessorForLogicalNavigation {
         }
       }
     }
+    if (pastLastWindow && target != null) {
+      wrapping = true;
+    }
     return NavigationResult.create(target);
   }
 
@@ -4322,6 +4336,7 @@ public class FocusProcessorForLogicalNavigation {
           continue;
         }
         LogUtils.d(TAG, "Leaving a system bar into the recognised elements of window %d", window.getId());
+        wrapping = pastScreenEnd;
         return NavigationResult.create(element);
       }
       @Nullable AccessibilityNodeInfoCompat root = AccessibilityWindowInfoUtils.getRootCompat(window);
@@ -4341,6 +4356,7 @@ public class FocusProcessorForLogicalNavigation {
         reachEdge = false;
       }
       LogUtils.d(TAG, "Leaving a system bar into window %d", window.getId());
+      wrapping = pastScreenEnd && !result.isWebElement();
       return result;
     }
     // Nothing to focus outside the bar: stop at its end, or wrap around inside it, as at the last
@@ -5070,6 +5086,8 @@ public class FocusProcessorForLogicalNavigation {
     // Clear the "reachEdge" flag.
     reachEdge = false;
     resetLastScrolledNodeForNativeMacroGranularity();
+    columnWrap = columnWrapOfFocus(columnWrap, wrapping, navigationAction);
+    wrapping = false;
 
     // Once we find the next focused node, the auto scrolling is completed and we should reset the
     // scroll record.
@@ -5095,6 +5113,22 @@ public class FocusProcessorForLogicalNavigation {
       TraversalTreeCache.rememberPivot(target);
     }
     return focused;
+  }
+
+  /**
+   * The {@link ColumnWrap} value of the focus that {@code navigationAction} moves: {@link
+   * ColumnWrap#WRAP} when the move went past the last item to the first, or past the first to the
+   * last ({@code wrapped}), with Wrap around on; otherwise {@code columnWrap}.
+   */
+  @VisibleForTesting
+  static int columnWrapOfFocus(
+      int columnWrap, boolean wrapped, NavigationAction navigationAction) {
+    return wrapped
+            && wrapAround
+            && navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
+            && TraversalStrategyUtils.isLogicalDirection(navigationAction.searchDirection)
+        ? ColumnWrap.WRAP
+        : columnWrap;
   }
 
   /**
