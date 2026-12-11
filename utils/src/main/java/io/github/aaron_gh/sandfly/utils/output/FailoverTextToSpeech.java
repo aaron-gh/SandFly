@@ -89,6 +89,7 @@ import io.github.aaron_gh.sandfly.utils.compat.speech.tts.TextToSpeechCompatUtil
 import io.github.aaron_gh.sandfly.utils.output.SpeechCacheManager.LoadSpeechResultNotifier;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.PlaybackStateListener;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCachePlayer.SpeechInfo;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceChoice;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.auto.value.AutoValue;
@@ -822,7 +823,7 @@ public class FailoverTextToSpeech {
           // Before profile settings, as each profile's equalizer is one of them.
           outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
           readEqualizer(sharedPrefs);
-        } else if (VoiceProfiles.isProfileKey(key)) {
+        } else if (VoiceProfiles.isProfileKey(key) || VoiceProfiles.isDefaultVoiceKey(key)) {
           readVoiceProfile(sharedPrefs);
           updateWarmEngines();
           outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(sharedPrefs);
@@ -1079,6 +1080,7 @@ public class FailoverTextToSpeech {
     LanguageSwitch.setVoiceCheck(voiceCheck);
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
+    VoiceProfiles.setDefaultVoice(VoiceProfiles.readDefaultVoice(prefs));
     readProfileGoogleModel(prefs);
     readEqualizer(prefs);
     outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
@@ -1173,6 +1175,19 @@ public class FailoverTextToSpeech {
    */
   public static @Nullable String getSystemDefaultEngine(Context context) {
     return TextToSpeechUtils.defaultEngine(context);
+  }
+
+  /**
+   * Returns the engine SandFly default speaks with: the one chosen if it is installed, else the
+   * system's default engine, or null if none is set.
+   */
+  public static @Nullable String getDefaultVoiceEngine(Context context) {
+    String preferred = readPreferredEngine(SharedPreferencesUtils.getSharedPreferences(context));
+    if (preferred != null
+        && getInstalledTtsEngines(context.getPackageManager()).contains(preferred)) {
+      return preferred;
+    }
+    return getSystemDefaultEngine(context);
   }
 
   /**
@@ -2314,18 +2329,19 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * The language of the voice profile's voice, once set, or of its language setting until then.
-   * Null when it has neither.
+   * The language of the chosen voice (see {@link VoiceProfiles#chosenVoice}), once set, or of its
+   * language setting until then. Null when it has neither.
    */
   private volatile @Nullable Locale profileVoiceLanguage;
 
   /**
-   * Tells LanguageSwitch the language unmarked text is spoken in: the voice profile's, while one
-   * is in use, else the one attemptRestorePreferredLocale sets.
+   * Tells LanguageSwitch the language unmarked text is spoken in: the chosen voice's, while a voice
+   * profile is in use or SandFly default has a language or voice chosen, else the one
+   * attemptRestorePreferredLocale sets.
    */
   private void updateVoiceLanguage() {
     @Nullable Locale profileLanguage =
-        VoiceProfiles.isProfileActive() ? profileVoiceLanguage : null;
+        VoiceProfiles.chosenVoice() != null ? profileVoiceLanguage : null;
     LanguageSwitch.setVoiceLanguage(
         profileLanguage != null
             ? profileLanguage
@@ -2460,9 +2476,10 @@ public class FailoverTextToSpeech {
   private @Nullable String missingVoice;
 
   /**
-   * The voice profile's voice that couldn't be set on the engine in use, or null. An engine that has
-   * just started may not have loaded its voices yet, so it lists none or refuses the voice, and its
-   * default voice is used instead; {@link #retryProfileVoice} sets the voice again until it works.
+   * The chosen voice, a voice profile's or SandFly default's, that couldn't be set on the engine in
+   * use, or null. An engine that has just started may not have loaded its voices yet, so it lists
+   * none or refuses the voice, and its default voice is used instead; {@link #retryProfileVoice}
+   * sets the voice again until it works.
    */
   private @Nullable String unsetProfileVoice;
 
@@ -2484,9 +2501,9 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Whether the engine in use is the one the voice profile asks for. After a failover to another
-   * engine, the profile's voice isn't that engine's, so setting it again only lists the engine's
-   * voices on the main thread each time.
+   * Whether the engine in use is the one the voice profile, or SandFly default, asks for. After a
+   * failover to another engine, the chosen voice isn't that engine's, so setting it again only
+   * lists the engine's voices on the main thread each time.
    */
   private boolean isProfileEngineInUse() {
     // The engine set for before the first unlock isn't the profile's, whatever it is.
@@ -2498,16 +2515,16 @@ public class FailoverTextToSpeech {
         retryProfileVoice, profileVoiceRetries < PROFILE_VOICE_FAST_RETRIES ? 250 : 1000);
   }
 
-  /** Sets the voice profile's voice again, if it couldn't be set when its engine started. */
+  /** Sets the chosen voice again, if it couldn't be set when its engine started. */
   private void retryProfileVoice() {
-    VoiceProfile profile = VoiceProfiles.active();
+    @Nullable VoiceChoice chosen = VoiceProfiles.chosenVoice();
     synchronized (ttsLock) {
       if (unsetProfileVoice == null) {
         return;
       }
       if (tts == null
-          || profile == null
-          || !unsetProfileVoice.equals(profile.voice())
+          || chosen == null
+          || !unsetProfileVoice.equals(chosen.voice())
           || !isProfileEngineInUse()) {
         clearUnsetProfileVoice();
         return;
@@ -2518,12 +2535,12 @@ public class FailoverTextToSpeech {
       voiceRelisting.onReplaced();
       partialVoices = null;
       missingVoice = null;
-      localeInUse = attemptSetProfileVoice(profile);
+      localeInUse = attemptSetProfileVoice(chosen);
       if (unsetProfileVoice == null) {
-        LogUtils.i(TAG, "Voice profile voice set after %d retries", retries);
+        LogUtils.i(TAG, "Chosen voice set after %d retries", retries);
       } else if (profileVoiceRetries >= PROFILE_VOICE_MAX_RETRIES) {
-        // Kept, so that it isn't tried again until the engine or voice profile changes.
-        LogUtils.w(TAG, "Gave up setting voice profile voice %s", unsetProfileVoice);
+        // Kept, so that it isn't tried again until the engine or chosen voice changes.
+        LogUtils.w(TAG, "Gave up setting chosen voice %s", unsetProfileVoice);
       } else {
         scheduleProfileVoiceRetry();
       }
@@ -2537,12 +2554,15 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Returns the speech cache, or null if there is none, a voice profile is in use or the equalizer
-   * is set. The cache keeps speech by language, not by voice, so it could play speech made in
-   * another voice, and plays it on its own track, which the equalizer doesn't filter.
+   * Returns the speech cache, or null if there is none, a voice profile is in use, SandFly default
+   * has a language or voice chosen, or the equalizer is set. The cache keeps speech by language,
+   * not by voice, so it could play speech made in another voice, and plays it on its own track,
+   * which the equalizer doesn't filter.
    */
   private @Nullable SpeechCacheManager usableSpeechCache() {
-    return VoiceProfiles.isProfileActive() || equalizerValues != null ? null : speechCacheManager;
+    return VoiceProfiles.chosenVoice() != null || equalizerValues != null
+        ? null
+        : speechCacheManager;
   }
 
   private void readProfileGoogleModel(SharedPreferences prefs) {
@@ -2552,53 +2572,68 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Reads the voice profile in use, and moves to its engine and voice if they changed. Changes to
-   * its volume, rate and pitch are applied by the speech controller.
+   * Reads the voice profile in use and SandFly default's language and voice, and moves to the
+   * engine and voice to use if they changed. Changes to the volume, rate and pitch are applied by
+   * the speech controller.
    */
   private void readVoiceProfile(SharedPreferences prefs) {
     VoiceProfile previous = VoiceProfiles.active();
+    VoiceChoice previousDefault = VoiceProfiles.defaultVoice();
     VoiceProfile profile = VoiceProfiles.readActive(prefs);
     VoiceProfiles.setActive(profile);
+    VoiceProfiles.setDefaultVoice(VoiceProfiles.readDefaultVoice(prefs));
     readProfileGoogleModel(prefs);
-    if (profile == null ? previous == null : profile.sameVoiceAs(previous)) {
+    boolean profileChanged =
+        profile == null ? previous != null : !profile.sameVoiceAs(previous);
+    // SandFly default's language and voice are used only while no profile is.
+    boolean defaultVoiceChanged =
+        profile == null && !VoiceProfiles.defaultVoice().equals(previousDefault);
+    if (!profileChanged && !defaultVoiceChanged) {
       return;
     }
-    LogUtils.i(TAG, "Voice profile: %s", profile == null ? "default" : profile.name());
+    @Nullable VoiceChoice chosen = VoiceProfiles.chosenVoice();
+    if (profileChanged) {
+      LogUtils.i(TAG, "Voice profile: %s", profile == null ? "default" : profile.name());
+    } else {
+      LogUtils.i(TAG, "SandFly default voice: %s", chosen == null ? "engine default" : chosen);
+    }
     synchronized (ttsLock) {
       clearUnsetProfileVoice();
     }
     // Until its engine sets its voice.
     profileVoiceLanguage =
-        profile == null || profile.language().isEmpty()
+        chosen == null || chosen.language().isEmpty()
             ? null
-            : LanguageVoices.normalized(Locale.forLanguageTag(profile.language()));
+            : LanguageVoices.normalized(Locale.forLanguageTag(chosen.language()));
     updateVoiceLanguage();
-    if (profile != null && speechCacheManager != null) {
+    if (chosen != null && speechCacheManager != null) {
       // Speech from the cache was made in the voice in use until now, and speech queued behind it
-      // would set its language over the profile's voice.
+      // would set its language over the chosen voice.
       notifyInterruptedForSuspendQueue();
       speechCacheManager.stopSpeaking();
     }
-    cancelEngineSwitchAwayFrom(getTargetEngine());
-    // A new engine sets its voice once it starts.
-    switchingForVoiceProfile = true;
-    try {
-      updateDefaultEngine();
-    } finally {
-      switchingForVoiceProfile = false;
-    }
-    if (tts != null && isStartingVoiceProfileEngine()) {
-      // Speech waits for the new engine, so nothing more is said in the old voice.
-      stopFromSandFly();
+    if (profileChanged) {
+      cancelEngineSwitchAwayFrom(getTargetEngine());
+      // A new engine sets its voice once it starts.
+      switchingForVoiceProfile = true;
+      try {
+        updateDefaultEngine();
+      } finally {
+        switchingForVoiceProfile = false;
+      }
+      if (tts != null && isStartingVoiceProfileEngine()) {
+        // Speech waits for the new engine, so nothing more is said in the old voice.
+        stopFromSandFly();
+      }
     }
     if (tts != null && tempTts == null) {
       synchronized (ttsLock) {
         cachedTtsLocale = null;
         unsupportedLocales.clear();
         missingVoice = null;
-        if (profile == null) {
-          // Backtalk default sets only a language, which can fail, so start from the engine's own
-          // voice rather than keep the profile's.
+        if (chosen == null) {
+          // SandFly default with no language or voice chosen sets only a language, which can
+          // fail, so start from the engine's own voice rather than keep the one chosen before.
           try {
             Voice engineDefault = tts.getDefaultVoice();
             if (engineDefault != null) {
@@ -2615,16 +2650,16 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * Sets the voice of a voice profile: its voice, else its language's default voice, else the
-   * engine's default voice.
+   * Sets the chosen voice, a voice profile's or SandFly default's: the voice, else the language's
+   * default voice, else the engine's default voice.
    *
    * @return the voice's language, or null if no voice could be set
    */
-  private @Nullable Locale attemptSetProfileVoice(VoiceProfile profile) {
-    @Nullable Locale language = setProfileVoice(profile);
+  private @Nullable Locale attemptSetProfileVoice(VoiceChoice chosen) {
+    @Nullable Locale language = setProfileVoice(chosen);
     if (language != null) {
-      // Language detection compares text with the language the profile's voice speaks, not with
-      // SandFly default's.
+      // Language detection compares text with the language the chosen voice speaks, not with the
+      // engine's or the system's.
       profileVoiceLanguage = LanguageVoices.normalized(language);
       updateVoiceLanguage();
     }
@@ -2632,7 +2667,7 @@ public class FailoverTextToSpeech {
   }
 
   /** Does the work of {@link #attemptSetProfileVoice}. */
-  private @Nullable Locale setProfileVoice(VoiceProfile profile) {
+  private @Nullable Locale setProfileVoice(VoiceChoice chosen) {
     if (tts == null) {
       return null;
     }
@@ -2642,41 +2677,41 @@ public class FailoverTextToSpeech {
       try {
         // Each step is tried in turn, since a voice the engine lists can still fail to be set,
         // and the engine would otherwise keep the voice it had, such as another profile's.
-        Voice voice = findVoice(profile.voice());
+        Voice voice = findVoice(chosen.voice());
         if (voice != null && setEngineVoice(voice) == TextToSpeech.SUCCESS) {
-          LogUtils.i(TAG, "Voice profile voice: %s", voice.getName());
+          LogUtils.i(TAG, "Chosen voice: %s", voice.getName());
           clearUnsetProfileVoice();
           cachedTtsLocale = voice.getLocale();
           return cachedTtsLocale;
         }
-        if (!profile.voice().isEmpty()
-            && !profile.voice().equals(unsetProfileVoice)
+        if (!chosen.voice().isEmpty()
+            && !chosen.voice().equals(unsetProfileVoice)
             && isProfileEngineInUse()) {
           clearUnsetProfileVoice();
-          unsetProfileVoice = profile.voice();
+          unsetProfileVoice = chosen.voice();
           scheduleProfileVoiceRetry();
         }
-        if (!profile.language().isEmpty()) {
-          Locale language = Locale.forLanguageTag(profile.language());
+        if (!chosen.language().isEmpty()) {
+          Locale language = Locale.forLanguageTag(chosen.language());
           if (!isNotAvailableStatus(setEngineLanguage(language))) {
-            LogUtils.i(TAG, "Voice profile language: %s", language);
+            LogUtils.i(TAG, "Chosen language: %s", language);
             cachedTtsLocale = language;
             return language;
           }
-          LogUtils.w(TAG, "Voice profile language %s is not available", language);
+          LogUtils.w(TAG, "Chosen language %s is not available", language);
         }
         Voice engineDefault = tts.getDefaultVoice();
         if (engineDefault != null && setEngineVoice(engineDefault) == TextToSpeech.SUCCESS) {
-          LogUtils.i(TAG, "Voice profile voice: engine default %s", engineDefault.getName());
+          LogUtils.i(TAG, "Chosen voice: engine default %s", engineDefault.getName());
           cachedTtsLocale = engineDefault.getLocale();
           return cachedTtsLocale;
         }
       } catch (RuntimeException e) {
         // The engine may have stopped.
-        LogUtils.e(TAG, "Failed to set the voice profile's voice: %s", e.toString());
+        LogUtils.e(TAG, "Failed to set the chosen voice: %s", e.toString());
       }
     }
-    LogUtils.e(TAG, "No voice for voice profile %s", profile.name());
+    LogUtils.e(TAG, "No voice for %s", chosen);
     return null;
   }
 
@@ -5317,9 +5352,10 @@ public class FailoverTextToSpeech {
    * or the default TTS locale changes.
    */
   private @Nullable Locale ensureSupportedLocale() {
-    VoiceProfile profile = VoiceProfiles.active();
-    if (profile != null) {
-      return attemptSetProfileVoice(profile);
+    // A voice profile's language and voice, or SandFly default's.
+    @Nullable VoiceChoice chosen = VoiceProfiles.chosenVoice();
+    if (chosen != null) {
+      return attemptSetProfileVoice(chosen);
     }
     if (needsFallbackLocale()) {
       return attemptSetFallbackLanguage();

@@ -386,6 +386,15 @@ public class VoiceProfilesFragment extends SandFlyBaseFragment {
             SpeechEqualizer.format(SpeechEqualizer.readValues(prefs, "")),
             SpeechEqualizer.isOn(prefs, ""));
     SpeechEqualizer.copyOutputs(prefs, "", id);
+    if (engine != null && engine.equals(FailoverTextToSpeech.getDefaultVoiceEngine(context))) {
+      // SandFly default's language and voice are its engine's.
+      VoiceProfiles.VoiceChoice voice = VoiceProfiles.readDefaultVoice(prefs);
+      prefs
+          .edit()
+          .putString(VoiceProfiles.key(id, VoiceProfiles.LANGUAGE), voice.language())
+          .putString(VoiceProfiles.key(id, VoiceProfiles.VOICE), voice.voice())
+          .apply();
+    }
     reloadRows();
     updateInUse();
     open(id);

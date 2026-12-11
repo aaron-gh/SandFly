@@ -1678,6 +1678,7 @@ object NotificationReader {
   private fun isSandFlyVoiceKey(key: String?): Boolean {
     val context = context ?: return false
     return key == FailoverTextToSpeech.PREF_TTS_ENGINE_KEY ||
+      VoiceProfiles.isDefaultVoiceKey(key) ||
       key == FailoverTextToSpeech.PREF_SPEAK_IN_PHRASES_KEY ||
       key == context.getString(R.string.pref_speech_rate_key) ||
       key == context.getString(R.string.pref_speech_pitch_key) ||
@@ -1685,18 +1686,19 @@ object NotificationReader {
   }
 
   /**
-   * SandFly's voice as a voice profile: the voice profile it speaks with, or its own engine and
-   * speech settings, with the engine's default voice.
+   * SandFly's voice as a voice profile: the voice profile it speaks with, or its own engine,
+   * language, voice and speech settings.
    */
   private fun sandFlyVoiceProfile(context: Context, prefs: SharedPreferences): VoiceProfiles.VoiceProfile {
     VoiceProfiles.readActive(prefs)?.let { return it }
     val res = context.resources
+    val voice = VoiceProfiles.readDefaultVoice(prefs)
     return VoiceProfiles.VoiceProfile(
       SANDFLY_VOICE,
       "",
       FailoverTextToSpeech.getSelectedEngine(context).orEmpty(),
-      "",
-      "",
+      voice.language(),
+      voice.voice(),
       SharedPreferencesUtils.getIntFromStringPref(
         prefs,
         res,

@@ -43,6 +43,12 @@ public final class VoiceProfiles {
   /** The ID of the profile in use, or empty for Backtalk's default. */
   public static final String PREF_ACTIVE = "pref_voice_profile";
 
+  /** SandFly default's language: a language tag, or empty for the engine's default. */
+  public static final String PREF_DEFAULT_LANGUAGE = "pref_tts_language";
+
+  /** SandFly default's voice: the voice's name, or empty for the language's default voice. */
+  public static final String PREF_DEFAULT_VOICE = "pref_tts_voice";
+
   /** The IDs of the profiles, in order, separated by commas. */
   public static final String PREF_IDS = "pref_voice_profile_ids";
 
@@ -116,16 +122,94 @@ public final class VoiceProfiles {
           && language.equals(other.language)
           && voice.equals(other.voice);
     }
+
+    /** This profile's language and voice. */
+    public VoiceChoice voiceChoice() {
+      return new VoiceChoice(language, voice);
+    }
+  }
+
+  /**
+   * A language and voice to set on the engine: a voice profile's, or SandFly default's.
+   *
+   * @param language a language tag, or empty for the engine's default
+   * @param voice the voice's name, or empty for the language's default voice
+   */
+  public record VoiceChoice(String language, String voice) {
+    /** The engine's default language and voice. */
+    public static final VoiceChoice ENGINE_DEFAULT = new VoiceChoice("", "");
+
+    /** Whether this is the engine's default language and voice. */
+    public boolean isEngineDefault() {
+      return language.isEmpty() && voice.isEmpty();
+    }
+  }
+
+  /** Returns SandFly default's language and voice. */
+  public static VoiceChoice readDefaultVoice(SharedPreferences prefs) {
+    return new VoiceChoice(
+        getString(prefs, PREF_DEFAULT_LANGUAGE, ""), getString(prefs, PREF_DEFAULT_VOICE, ""));
+  }
+
+  /**
+   * Saves SandFly default's engine, empty for the system's default engine, with the engine's
+   * default language and voice, as the language and voice chosen were the old engine's. Saved
+   * together, so that speech changes engine once.
+   */
+  public static void saveDefaultEngine(SharedPreferences prefs, String engine) {
+    prefs
+        .edit()
+        .putString(FailoverTextToSpeech.PREF_TTS_ENGINE_KEY, engine)
+        .remove(PREF_DEFAULT_LANGUAGE)
+        .remove(PREF_DEFAULT_VOICE)
+        .apply();
+  }
+
+  /** Whether {@code key} is SandFly default's language or voice. */
+  public static boolean isDefaultVoiceKey(@Nullable String key) {
+    return PREF_DEFAULT_LANGUAGE.equals(key) || PREF_DEFAULT_VOICE.equals(key);
+  }
+
+  /**
+   * Returns the language and voice to set on the engine: those of {@code profile}, the profile in
+   * use, if there is one, else SandFly default's, {@code defaultVoice}, unless both are the
+   * engine's default. Null leaves the language to the engine's and the system's settings.
+   */
+  public static @Nullable VoiceChoice voiceToSet(
+      @Nullable VoiceProfile profile, VoiceChoice defaultVoice) {
+    if (profile != null) {
+      return profile.voiceChoice();
+    }
+    return defaultVoice.isEngineDefault() ? null : defaultVoice;
   }
 
   /** The profile in use, or null for Backtalk's default. */
   private static volatile @Nullable VoiceProfile active;
+
+  /** SandFly default's language and voice, as the speech engine read them last. */
+  private static volatile VoiceChoice defaultVoice = VoiceChoice.ENGINE_DEFAULT;
 
   private VoiceProfiles() {}
 
   /** Returns the profile in use, or null for Backtalk's default. */
   public static @Nullable VoiceProfile active() {
     return active;
+  }
+
+  /**
+   * Returns the language and voice speech sets on the engine, or null for the engine's and the
+   * system's language; see {@link #voiceToSet}.
+   */
+  public static @Nullable VoiceChoice chosenVoice() {
+    return voiceToSet(active, defaultVoice);
+  }
+
+  static VoiceChoice defaultVoice() {
+    return defaultVoice;
+  }
+
+  static void setDefaultVoice(VoiceChoice voice) {
+    defaultVoice = voice;
   }
 
   /** Whether a profile other than Backtalk's default is in use. */

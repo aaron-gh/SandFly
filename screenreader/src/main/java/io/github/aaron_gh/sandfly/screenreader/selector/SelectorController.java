@@ -3939,7 +3939,7 @@ public class SelectorController implements UserInputEventListener {
             ? (isNext ? 0 : engines.size() - 1)
             : ValueSteps.step(currentIndex, engines.size(), isNext);
     String nextEngine = engines.get(nextIndex);
-    prefs.edit().putString(context.getString(R.string.pref_tts_engine_key), nextEngine).apply();
+    VoiceProfiles.saveDefaultEngine(prefs, nextEngine);
 
     String displayText = FailoverTextToSpeech.getEngineDisplayName(context, nextEngine);
     announceSetting(eventId, displayText, getSelectSettingGestures());

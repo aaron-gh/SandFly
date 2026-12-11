@@ -22,6 +22,7 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import android.content.SharedPreferences;
+import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceChoice;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -41,6 +42,7 @@ public class VoiceProfilesTest {
   @After
   public void noProfileInUse() {
     VoiceProfiles.setActive(null);
+    VoiceProfiles.setDefaultVoice(VoiceChoice.ENGINE_DEFAULT);
   }
 
   private void moveReadingControl() {
@@ -661,6 +663,71 @@ public class VoiceProfilesTest {
     // Separate without saved effects uses those of Bluetooth.
     assertNull(
         SpeechEqualizer.inUse(prefs, "", SpeechEqualizer.Output.BLUETOOTH, "A"));
+  }
+
+  @Test
+  public void defaultVoiceIsSetOnlyWhenChosen() {
+    assertNull(VoiceProfiles.voiceToSet(null, VoiceChoice.ENGINE_DEFAULT));
+    VoiceChoice language = new VoiceChoice("fr-FR", "");
+    assertEquals(language, VoiceProfiles.voiceToSet(null, language));
+    VoiceChoice voice = new VoiceChoice("en-GB", "en-gb-x-gba-local");
+    assertEquals(voice, VoiceProfiles.voiceToSet(null, voice));
+  }
+
+  @Test
+  public void profileVoiceIsSetOverTheDefaultVoice() {
+    VoiceProfile profile = VoiceProfiles.read(prefs, create("Reading", "com.example.eloquence"));
+    VoiceChoice defaultVoice = new VoiceChoice("en-GB", "en-gb-x-gba-local");
+    // A profile with the engine's default language and voice sets them too.
+    assertEquals(VoiceChoice.ENGINE_DEFAULT, VoiceProfiles.voiceToSet(profile, defaultVoice));
+    prefs.values.put(VoiceProfiles.key(profile.id(), VoiceProfiles.LANGUAGE), "de-DE");
+    assertEquals(
+        new VoiceChoice("de-DE", ""),
+        VoiceProfiles.voiceToSet(VoiceProfiles.read(prefs, profile.id()), defaultVoice));
+  }
+
+  @Test
+  public void chosenVoiceFollowsTheProfileInUseAndTheDefaultVoice() {
+    assertNull(VoiceProfiles.chosenVoice());
+    VoiceChoice defaultVoice = new VoiceChoice("en-GB", "");
+    VoiceProfiles.setDefaultVoice(defaultVoice);
+    assertEquals(defaultVoice, VoiceProfiles.chosenVoice());
+    VoiceProfile profile = VoiceProfiles.read(prefs, create("Reading", "com.example.eloquence"));
+    VoiceProfiles.setActive(profile);
+    assertEquals(VoiceChoice.ENGINE_DEFAULT, VoiceProfiles.chosenVoice());
+  }
+
+  @Test
+  public void readsTheDefaultVoice() {
+    assertEquals(VoiceChoice.ENGINE_DEFAULT, VoiceProfiles.readDefaultVoice(prefs));
+    prefs.values.put(VoiceProfiles.PREF_DEFAULT_LANGUAGE, "en-GB");
+    prefs.values.put(VoiceProfiles.PREF_DEFAULT_VOICE, "en-gb-x-gba-local");
+    assertEquals(
+        new VoiceChoice("en-GB", "en-gb-x-gba-local"), VoiceProfiles.readDefaultVoice(prefs));
+    // A damaged setting.
+    prefs.values.put(VoiceProfiles.PREF_DEFAULT_VOICE, 3);
+    assertEquals(new VoiceChoice("en-GB", ""), VoiceProfiles.readDefaultVoice(prefs));
+  }
+
+  @Test
+  public void changingTheDefaultEngineResetsTheDefaultVoice() {
+    prefs.values.put(VoiceProfiles.PREF_DEFAULT_LANGUAGE, "en-GB");
+    prefs.values.put(VoiceProfiles.PREF_DEFAULT_VOICE, "en-gb-x-gba-local");
+
+    VoiceProfiles.saveDefaultEngine(prefs, "com.example.eloquence");
+
+    assertEquals("com.example.eloquence", prefs.values.get(FailoverTextToSpeech.PREF_TTS_ENGINE_KEY));
+    assertEquals(VoiceChoice.ENGINE_DEFAULT, VoiceProfiles.readDefaultVoice(prefs));
+  }
+
+  @Test
+  public void defaultVoiceKeysAreNotProfileKeys() {
+    assertTrue(VoiceProfiles.isDefaultVoiceKey(VoiceProfiles.PREF_DEFAULT_LANGUAGE));
+    assertTrue(VoiceProfiles.isDefaultVoiceKey(VoiceProfiles.PREF_DEFAULT_VOICE));
+    assertFalse(VoiceProfiles.isDefaultVoiceKey(FailoverTextToSpeech.PREF_TTS_ENGINE_KEY));
+    assertFalse(VoiceProfiles.isDefaultVoiceKey(null));
+    assertFalse(VoiceProfiles.isProfileKey(VoiceProfiles.PREF_DEFAULT_LANGUAGE));
+    assertFalse(VoiceProfiles.isProfileKey(VoiceProfiles.PREF_DEFAULT_VOICE));
   }
 
   private String create(String name, String engine) {

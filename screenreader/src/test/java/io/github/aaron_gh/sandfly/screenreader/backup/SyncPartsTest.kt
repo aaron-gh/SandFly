@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeManifest
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
 import java.io.File
 import org.junit.Assert.assertArrayEquals
@@ -350,5 +351,18 @@ class SyncPartsTest {
         listOf(Part.VOICE_PROFILES),
       )
     )
+  }
+
+  @Test
+  fun defaultVoiceLanguageAndVoiceAreSyncedWithTheEngine() {
+    for (key in
+      listOf(
+        FailoverTextToSpeech.PREF_TTS_ENGINE_KEY,
+        VoiceProfiles.PREF_DEFAULT_LANGUAGE,
+        VoiceProfiles.PREF_DEFAULT_VOICE,
+      )) {
+      assertTrue(key, SyncParts.isSyncedChange(context, key, listOf(Part.SETTINGS)))
+      assertFalse(key, SyncParts.isSyncedChange(context, key, listOf(Part.VOICE_PROFILES)))
+    }
   }
 }

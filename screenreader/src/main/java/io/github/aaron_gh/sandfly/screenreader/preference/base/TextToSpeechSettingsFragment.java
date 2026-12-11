@@ -37,6 +37,7 @@ import java.text.NumberFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.function.IntFunction;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
 
@@ -50,6 +51,9 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   private static final String RESET_KEY = "pref_reset_speech_settings";
 
   private SharedPreferences prefs;
+
+  /** SandFly default's Language and Voice settings, or null if the screen has none. */
+  private @Nullable EngineVoiceLists voiceLists;
 
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (sharedPrefs, key) -> {
@@ -77,6 +81,10 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
           updateSpeechStreamValue();
         } else if (TextUtils.equals(key, getString(R.string.pref_tts_engine_key))) {
           updateGoogleModelVisibility();
+          // Changed by the Speech engine reading control or a settings profile.
+          updateVoiceLists();
+        } else if (VoiceProfiles.isDefaultVoiceKey(key)) {
+          updateVoiceLists();
         }
       };
 
@@ -96,6 +104,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     updateGoogleModelVisibility();
 
     setUpEnginePreference();
+    setUpVoiceLists();
     setUpSystemTtsSettingsPreference();
     updateSpeechStreamValue();
     setUpEmojiRate();
@@ -129,6 +138,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
     // The system's default engine, which SandFly default may use, can change while away.
     updateGoogleModelVisibility();
+    updateVoiceLists();
     updateSeekBarValues();
     updateVoiceProfileSummary();
     updateEqualizerSummary();
@@ -149,6 +159,34 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   public void onPause() {
     super.onPause();
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+  }
+
+  @Override
+  public void onDestroy() {
+    super.onDestroy();
+    if (voiceLists != null) {
+      voiceLists.shutDown();
+    }
+  }
+
+  /** Sets up Language and Voice, listing the languages and voices of SandFly default's engine. */
+  private void setUpVoiceLists() {
+    if (findPreference(VoiceProfiles.PREF_DEFAULT_LANGUAGE) instanceof ListPreference language
+        && findPreference(VoiceProfiles.PREF_DEFAULT_VOICE) instanceof ListPreference voice) {
+      voiceLists = new EngineVoiceLists(this, prefs, language, voice);
+      voiceLists.load(FailoverTextToSpeech.getDefaultVoiceEngine(requireContext()));
+    }
+  }
+
+  /**
+   * Shows SandFly default's language and voice, and lists the voices of its engine again if the
+   * engine changed.
+   */
+  private void updateVoiceLists() {
+    if (voiceLists != null) {
+      voiceLists.showSaved();
+      voiceLists.loadIfChanged(FailoverTextToSpeech.getDefaultVoiceEngine(requireContext()));
+    }
   }
 
   /**
@@ -195,6 +233,18 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
         preference -> {
           CharSequence entry = ((ListPreference) preference).getEntry();
           return (entry == null) ? entries[0] : entry;
+        });
+    enginePref.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          if (TextUtils.equals(enginePref.getValue(), (String) newValue)) {
+            return false;
+          }
+          // Another engine has other languages and voices.
+          VoiceProfiles.saveDefaultEngine(prefs, (String) newValue);
+          // Saved already, so this only shows the new value.
+          enginePref.setValue((String) newValue);
+          updateVoiceLists();
+          return false;
         });
   }
 

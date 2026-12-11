@@ -7,6 +7,16 @@
         android:defaultValue=""
         android:key="@string/pref_tts_engine_key"
         android:title="@string/title_pref_tts_engine" />
+    <!-- Keys match VoiceProfiles. TextToSpeechSettingsFragment lists the engine's languages and
+         voices. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue=""
+        android:key="pref_tts_language"
+        android:title="@string/title_pref_voice_profile_language" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue=""
+        android:key="pref_tts_voice"
+        android:title="@string/title_pref_voice_profile_voice" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.VoiceProfilesFragment"
         android:key="@string/pref_voice_profiles_screen_key"

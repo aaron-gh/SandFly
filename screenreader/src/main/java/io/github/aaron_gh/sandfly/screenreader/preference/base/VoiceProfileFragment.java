@@ -22,11 +22,6 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.os.SystemClock;
-import android.speech.tts.TextToSpeech;
-import android.speech.tts.Voice;
 import androidx.appcompat.app.AlertDialog;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
@@ -45,14 +40,9 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfileSample;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
-import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
-import java.util.Set;
 import java.util.function.IntFunction;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -63,31 +53,14 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class VoiceProfileFragment extends SandFlyBaseFragment {
 
-  private static final String TAG = "VoiceProfileFragment";
-
   /** The ID of the profile to show. */
   static final String ARG_PROFILE_ID = "profile_id";
 
   private SharedPreferences prefs;
   private String id = "";
 
-  private @Nullable TextToSpeech tts;
-  private int ttsGeneration;
-  private final Handler mainHandler = new Handler(Looper.getMainLooper());
-
-  /** How long the engine's voices are listed again for, after it starts. */
-  private static final long VOICE_LISTING_MS = 15_000;
-
-  private static final long VOICE_LISTING_INTERVAL_MS = 500;
-
-  /** When the engine whose voices are listed started. */
-  private long listingSince;
-
-  /** The engine's voices, by language and then name, or null while they load. */
-  private @Nullable List<Voice> voices;
-
-  private @Nullable ListPreference languagePref;
-  private @Nullable ListPreference voicePref;
+  /** The Language and Voice settings, or null if the profile doesn't exist. */
+  private @Nullable EngineVoiceLists voiceLists;
   private @Nullable Preference moveUp;
   private @Nullable Preference moveDown;
   private @Nullable Preference equalizer;
@@ -132,42 +105,14 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
 
     addName(context, screen);
     addEngine(context, screen);
-    languagePref =
-        addList(
-            context, screen, VoiceProfiles.LANGUAGE, R.string.title_pref_voice_profile_language);
-    languagePref.setOnPreferenceChangeListener(
-        (preference, newValue) -> {
-          String language = (String) newValue;
-          String voice = profile().voice();
-          if (!voice.isEmpty() && !hasVoice(language, voice)) {
-            voicePref.setValue("");
-          }
-          updateVoiceLists(language);
-          return true;
-        });
-    voicePref =
-        addList(context, screen, VoiceProfiles.VOICE, R.string.title_pref_voice_profile_voice);
-    voicePref.setOnPreferenceChangeListener(
-        (preference, newValue) -> {
-          String voice = (String) newValue;
-          // A voice chosen with the engine's default language also sets the language, so that
-          // what goes by a profile's language, such as switching braille tables, finds it.
-          @Nullable
-          String language = profile().language().isEmpty() ? languageOfVoice(voice) : null;
-          if (language == null || languagePref == null || voicePref == null) {
-            return true;
-          }
-          // Saved together, so that the service applies the profile once.
-          prefs
-              .edit()
-              .putString(VoiceProfiles.key(id, VoiceProfiles.LANGUAGE), language)
-              .putString(VoiceProfiles.key(id, VoiceProfiles.VOICE), voice)
-              .apply();
-          languagePref.setValue(language);
-          voicePref.setValue(voice);
-          updateVoiceLists(language);
-          return false;
-        });
+    EngineVoiceLists lists =
+        new EngineVoiceLists(
+            this,
+            prefs,
+            addList(
+                context, screen, VoiceProfiles.LANGUAGE, R.string.title_pref_voice_profile_language),
+            addList(context, screen, VoiceProfiles.VOICE, R.string.title_pref_voice_profile_voice));
+    voiceLists = lists;
     addSeekBar(
         new AccessibilitySeekBarPreference(context),
         screen,
@@ -255,7 +200,7 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
         });
     screen.addPreference(delete);
 
-    loadVoices(profile().engine());
+    lists.load(profile().engine());
   }
 
   @Override
@@ -284,8 +229,9 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
   @Override
   public void onDestroy() {
     super.onDestroy();
-    mainHandler.removeCallbacksAndMessages(null);
-    shutDownTts();
+    if (voiceLists != null) {
+      voiceLists.shutDown();
+    }
     if (sample != null) {
       sample.shutdown();
       sample = null;
@@ -447,10 +393,11 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
               .apply();
           // Saved already, so these only show the new values.
           enginePref.setValue(engine);
-          languagePref.setValue("");
-          voicePref.setValue("");
           updateGoogleModelVisibility(engine);
-          loadVoices(engine);
+          if (voiceLists != null) {
+            voiceLists.showSaved();
+            voiceLists.load(engine);
+          }
           return false;
         });
   }
@@ -511,192 +458,6 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
     if (preference instanceof SeekBarPreference bar) {
       bar.setValue(value);
     }
-  }
-
-  /** Starts {@code engine} to list its voices, which fill the language and voice lists. */
-  private void loadVoices(String engine) {
-    shutDownTts();
-    voices = null;
-    updateVoiceLists(profile().language());
-    if (engine.isEmpty()) {
-      return;
-    }
-    int generation = ++ttsGeneration;
-    // An engine that can't be started reports so from inside the constructor, before tts is set,
-    // so the result is handled once the constructor has returned.
-    tts =
-        new TextToSpeech(
-            requireContext().getApplicationContext(),
-            status -> mainHandler.post(() -> onTtsReady(generation, status)),
-            engine);
-  }
-
-  private void onTtsReady(int generation, int status) {
-    if (generation != ttsGeneration || tts == null || !isAdded()) {
-      return;
-    }
-    if (status != TextToSpeech.SUCCESS) {
-      shutDownTts();
-      voices = new ArrayList<>();
-      updateVoiceLists(profile().language());
-      return;
-    }
-    listingSince = SystemClock.uptimeMillis();
-    listVoices(generation);
-  }
-
-  /**
-   * Lists the engine's voices into the language and voice lists, and lists them again for {@link
-   * #VOICE_LISTING_MS}, as an engine that has just started can list some or all of its voices
-   * seconds later. The lists show as loading until the engine lists a voice.
-   */
-  private void listVoices(int generation) {
-    TextToSpeech tts = this.tts;
-    if (generation != ttsGeneration || tts == null || !isAdded()) {
-      return;
-    }
-    List<Voice> loaded = new ArrayList<>();
-    try {
-      Set<Voice> engineVoices = tts.getVoices();
-      if (engineVoices != null) {
-        for (Voice voice : engineVoices) {
-          // An engine may leave out a voice's language, which every list here needs.
-          if (voice == null || voice.getName() == null || voice.getLocale() == null) {
-            continue;
-          }
-          Set<String> features = voice.getFeatures();
-          if (features == null
-              || !features.contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) {
-            loaded.add(voice);
-          }
-        }
-      }
-    } catch (RuntimeException e) {
-      // The engine may have stopped.
-      LogUtils.e(TAG, "Failed to list voices: %s", e.toString());
-    }
-    loaded.sort(
-        Comparator.comparing((Voice voice) -> voice.getLocale().getDisplayName())
-            .thenComparing(Voice::getName));
-    boolean done = SystemClock.uptimeMillis() - listingSince >= VOICE_LISTING_MS;
-    if ((!loaded.isEmpty() || done) && !sameVoices(loaded, voices)) {
-      voices = loaded;
-      updateVoiceLists(profile().language());
-    }
-    if (done) {
-      shutDownTts();
-    } else {
-      mainHandler.postDelayed(() -> listVoices(generation), VOICE_LISTING_INTERVAL_MS);
-    }
-  }
-
-  private static boolean sameVoices(List<Voice> listed, @Nullable List<Voice> shown) {
-    if (shown == null || listed.size() != shown.size()) {
-      return false;
-    }
-    for (int i = 0; i < listed.size(); i++) {
-      if (!listed.get(i).getName().equals(shown.get(i).getName())) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  private void shutDownTts() {
-    if (tts != null) {
-      try {
-        tts.shutdown();
-      } catch (RuntimeException e) {
-        // Already stopped.
-      }
-      tts = null;
-    }
-  }
-
-  /** Fills the language list, and the voice list with the voices in {@code language}. */
-  private void updateVoiceLists(String language) {
-    if (languagePref == null || voicePref == null) {
-      return;
-    }
-    List<Voice> voices = this.voices;
-    languagePref.setEnabled(voices != null);
-    voicePref.setEnabled(voices != null);
-    if (voices == null) {
-      languagePref.setSummary(R.string.voice_profile_loading);
-      voicePref.setSummary(R.string.voice_profile_loading);
-      return;
-    }
-
-    Map<String, String> languages = new LinkedHashMap<>();
-    languages.put("", getString(R.string.voice_profile_engine_default));
-    for (Voice voice : voices) {
-      languages.put(voice.getLocale().toLanguageTag(), voice.getLocale().getDisplayName());
-    }
-    String currentLanguage = profile().language();
-    if (!languages.containsKey(currentLanguage)) {
-      languages.put(
-          currentLanguage,
-          getString(
-              R.string.voice_profile_not_installed,
-              Locale.forLanguageTag(currentLanguage).getDisplayName()));
-    }
-    setEntries(languagePref, languages);
-
-    Map<String, String> names = new LinkedHashMap<>();
-    names.put("", getString(R.string.voice_profile_engine_default));
-    for (Voice voice : voices) {
-      String tag = voice.getLocale().toLanguageTag();
-      if (language.isEmpty()) {
-        names.put(
-            voice.getName(),
-            getString(
-                R.string.voice_profile_voice_in_language,
-                voice.getName(),
-                voice.getLocale().getDisplayName()));
-      } else if (tag.equals(language)) {
-        names.put(voice.getName(), voice.getName());
-      }
-    }
-    String currentVoice = profile().voice();
-    if (!names.containsKey(currentVoice) && !hasVoice(language, currentVoice)) {
-      names.put(currentVoice, getString(R.string.voice_profile_not_installed, currentVoice));
-    }
-    setEntries(voicePref, names);
-  }
-
-  /** Returns the language tag of the engine's voice called {@code voice}, or null. */
-  private @Nullable String languageOfVoice(String voice) {
-    List<Voice> voices = this.voices;
-    if (voices == null || voice.isEmpty()) {
-      return null;
-    }
-    for (Voice candidate : voices) {
-      if (candidate.getName().equals(voice)) {
-        return candidate.getLocale().toLanguageTag();
-      }
-    }
-    return null;
-  }
-
-  /** Whether the engine has {@code voice}, in {@code language} unless that is empty. */
-  private boolean hasVoice(String language, String voice) {
-    List<Voice> voices = this.voices;
-    if (voices == null) {
-      return true;
-    }
-    for (Voice candidate : voices) {
-      if (candidate.getName().equals(voice)
-          && (language.isEmpty() || candidate.getLocale().toLanguageTag().equals(language))) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  private static void setEntries(ListPreference list, Map<String, String> entries) {
-    list.setEntries(entries.values().toArray(new CharSequence[0]));
-    list.setEntryValues(entries.keySet().toArray(new CharSequence[0]));
-    list.setSummary("%s");
   }
 
   private void confirmDelete() {

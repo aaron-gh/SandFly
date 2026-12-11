@@ -11,9 +11,16 @@ SandFly uses its own speech engine setting, separate from the Android default en
 1. Go to **Speech** > **Text-to-speech engine**.
 2. Choose an installed engine, or **System default** to use the engine set in Android.
 
+**Language** and **Voice**, below **Text-to-speech engine**, set the language and voice of **SandFly default**:
+
+- **Language**: **Default**, or one of the languages of the engine.
+- **Voice**: **Default**, or one of the voices of the engine in the chosen language. Choosing a voice while **Language** is **Default** also sets **Language** to the language of the voice.
+
+Both lists show "Loading" while SandFly starts the engine to list its languages and voices. Choosing another engine sets both to **Default**. With both on **Default**, SandFly speaks in the language set for the engine in Android, or else in the system language. Text in other languages still switches language, and languages with a voice in **Voices by language** use that voice. See [](#speech-voices-by-language).
+
 **Speech** > **System text-to-speech settings** opens the Android text-to-speech settings, where you can install voices and set the system default engine. It isn't shown on TVs.
 
-The **Speech engine** reading control switches between the installed engines when you swipe up or down. It changes the engine of **SandFly default**, so it isn't available while a voice profile is in use. It isn't in the reading controls by default. To add it, go to **Reading controls**. See [](#commands).
+The **Speech engine** reading control switches between the installed engines when you swipe up or down. It changes the engine of **SandFly default** and sets **Language** and **Voice** to **Default**, so it isn't available while a voice profile is in use. It isn't in the reading controls by default. To add it, go to **Reading controls**. See [](#commands).
 
 Some engines play their audio themselves, such as engines that pass text on to other engines. SandFly detects them and plays their speech the usual way instead of through **Low-latency audio**.
 
@@ -29,7 +36,7 @@ The sliders in the **Voice** group set the speech of **SandFly default**. They'r
 
 On Android 11 and later, when the engine of **SandFly default** is Google's speech engine, **Keep Google's newer voice model** asks Google to synthesize at up to twice the normal rate and at normal pitch. SandFly applies the selected rate and pitch during playback. The switch is off by default, so Google receives the selected rate and pitch directly. With the switch on, SandFly plays Google's speech even when **Low-latency audio** is off.
 
-**Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100% and the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language or the speech engine.
+**Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100% and the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language, or the speech engine, language and voice.
 
 While a voice profile is in use, the **Voice profiles** item shows "In use:" and the name of the profile, and these sliders don't change how it sounds. Changing the rate or pitch with commands or reading controls then changes the profile in use. See [](#speech-voice-profiles).
 
@@ -78,7 +85,7 @@ Voice profiles are also used for emoji and for languages: see [](#speech-emoji) 
 2. Choose **Add voice profile**.
 3. Enter a name, or leave the field empty to use the suggested name, such as "Voice profile 1". Choose **OK**.
 
-SandFly opens the settings of the new profile. A new profile starts with the speech volume, rate, pitch, voice effects and **Send long text a sentence at a time** of **SandFly default**.
+SandFly opens the settings of the new profile. A new profile starts with the speech volume, rate, pitch, voice effects and **Send long text a sentence at a time** of **SandFly default**, and with its language and voice when the profile uses the same engine.
 
 #### Voice profile settings {#speech-voice-profile-settings}
 
@@ -86,8 +93,7 @@ To change a profile, go to **Speech** > **Voice profiles** and choose the profil
 
 - **Name**: renames the profile.
 - **Text-to-speech engine**: the engine of the profile. An engine that is no longer installed is listed with "not installed".
-- **Language**: **Default**, or one of the languages of the engine.
-- **Voice**: **Default**, or one of the voices of the engine in the chosen language.
+- **Language** and **Voice**: as on the **Speech** screen, for this profile.
 - **Speech volume**, **Speech rate** and **Speech pitch**: as on the **Speech** screen, for this profile.
 - **Play sample**: speaks a sample sentence with the engine, voice, volume, rate, pitch and voice effects set here, in the language of the profile where SandFly has the sentence in it. "Sample not played" means that the engine didn't start or returned an error.
 - **Voice effects**: the voice effects of this profile. See [](#voice-effects). Not on watches.
