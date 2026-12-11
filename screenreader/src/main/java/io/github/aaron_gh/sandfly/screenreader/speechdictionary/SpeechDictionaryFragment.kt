@@ -25,13 +25,15 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFra
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
 import io.github.aaron_gh.sandfly.screenreader.notifications.TextMatch
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
-/** Speech > Speech dictionary: the entries, each with the app it is used in. */
+/** Speech > Speech dictionary: the entries, each with the app and the speech engine it is used with. */
 class SpeechDictionaryFragment :
   DictionaryFragment(
     R.string.title_pref_speech_dictionary,
     R.string.speech_dictionary_not_said,
     ItemFiles.Kind.SPEECH_DICTIONARY,
+    engines = true,
   ) {
   override fun read(): List<DictionaryEntry> = SpeechDictionary.read(prefs)
 
@@ -67,8 +69,8 @@ class SymbolDictionaryFragment :
 }
 
 /**
- * A dictionary's entries, each with the app it is used in. With [plainText], an entry has no
- * Whole words or Regular expression option.
+ * A dictionary's entries, each with the app it is used in, and with [engines], the speech engine.
+ * With [plainText], an entry has no Whole words or Regular expression option.
  */
 abstract class DictionaryFragment(
   @StringRes private val titleRes: Int,
@@ -78,6 +80,7 @@ abstract class DictionaryFragment(
   @StringRes private val replaceHint: Int = R.string.notification_replace_with,
   private val plainText: Boolean = false,
   private val maxEntries: Int = Int.MAX_VALUE,
+  private val engines: Boolean = false,
 ) : NotificationCodeFragment(titleRes) {
 
   private val files = ItemFileLauncher(this) { rebuild() }
@@ -110,11 +113,16 @@ abstract class DictionaryFragment(
         }
       }
     }
+    // Each engine's name is looked up once.
+    val engineNames = HashMap<String, String>()
     entries.forEachIndexed { index, entry ->
       val title = describe(entry.replacement)
       val summary =
         listOfNotNull(
             entry.appName.takeIf { entry.app.isNotEmpty() },
+            entry.engine.takeIf { engines && it.isNotEmpty() }?.let { engine ->
+              engineNames.getOrPut(engine) { FailoverTextToSpeech.getEngineDisplayName(requireContext(), engine) }
+            },
             getString(R.string.notification_regex).takeIf { entry.replacement.regex },
           )
           .joinToString(", ")
@@ -149,6 +157,7 @@ abstract class DictionaryFragment(
 
   private fun edit(entries: List<DictionaryEntry>, index: Int) {
     val current = entries.getOrNull(index)
+    val engineChoice = if (engines) engineChoice(current?.engine.orEmpty()) else null
     askText(
       getString(if (current == null) R.string.notification_add_replacement else R.string.notification_edit),
       current?.replacement?.find.orEmpty(),
@@ -161,6 +170,7 @@ abstract class DictionaryFragment(
       checked =
         if (plainText) emptyList()
         else listOf(current?.replacement?.wholeWord ?: true, current?.replacement?.regex == true),
+      choice = engineChoice?.first,
     ) { find, replace, checks ->
       if (find.isEmpty()) return@askText getString(R.string.notification_enter_text)
       if (!plainText && checks[1] && !TextMatch.isValidRegex(find)) {
@@ -169,9 +179,10 @@ abstract class DictionaryFragment(
       val replacement =
         if (plainText) Replacement(find, replace, regex = false, wholeWord = false)
         else Replacement(find, replace, regex = checks[1], wholeWord = checks[0])
+      val engine = engineChoice?.let { (choice, packages) -> packages[choice.selected] }.orEmpty()
       save(
-        if (current == null) entries + DictionaryEntry(replacement)
-        else entries.replace(index, current.copy(replacement = replacement))
+        if (current == null) entries + DictionaryEntry(replacement, engine = engine)
+        else entries.replace(index, current.copy(replacement = replacement, engine = engine))
       )
       null
     }
@@ -180,6 +191,24 @@ abstract class DictionaryFragment(
   /** Asks for the app an entry is used in, with All apps first, and calls [then] with it. */
   private fun chooseApp(then: (String, String) -> Unit) =
     chooseApp(getString(R.string.speech_dictionary_all_apps), then)
+
+  /**
+   * The choice of the speech engine an entry is used with, All engines first, with [current]
+   * chosen, and the package name of each choice, empty for all engines. An engine that is no longer
+   * installed stays listed while it is chosen.
+   */
+  private fun engineChoice(current: String): Pair<DialogChoice, List<String>> {
+    val context = requireContext()
+    val installed = FailoverTextToSpeech.getInstalledTtsEngines(context.packageManager).distinct()
+    val packages =
+      listOf("") + installed + listOfNotNull(current.takeIf { it.isNotEmpty() && it !in installed })
+    val names =
+      packages.map { engine ->
+        if (engine.isEmpty()) getString(R.string.speech_dictionary_all_engines)
+        else FailoverTextToSpeech.getEngineDisplayName(context, engine)
+      }
+    return DialogChoice(getString(R.string.title_pref_tts_engine), names, packages.indexOf(current)) to packages
+  }
 
   private fun save(entries: List<DictionaryEntry>) {
     write(entries)

@@ -236,9 +236,12 @@ To add an entry:
 2. Choose **Add a replacement**.
 3. In **Text**, enter the text to find. In **Say as**, enter what to say instead. Leave **Say as** empty to leave the text out.
 4. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression.
-5. Choose **OK**.
+5. In **Text-to-speech engine**, choose **All engines**, or the engine the entry is for.
+6. Choose **OK**.
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
+
+An entry for one text-to-speech engine applies only to text that engine says: as SandFly's engine, as the engine SandFly switches to when an engine fails, or as the engine of a voice profile that says it, such as one chosen in **Voice for command feedback and text editing**, **Emoji voice** or **Voices by language**. For that engine, it replaces the entries for **All engines** that find the same text. Entries for one engine apply after the entries for all engines.
 
 **Import from file** and **Export to file** load and save the entries as a file. See [](#api-item-files).
 

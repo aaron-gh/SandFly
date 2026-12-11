@@ -29,6 +29,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.CustomKeymaps
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboPersister
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.speechdictionary.BrailleDictionary
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SymbolDictionary
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -198,6 +199,31 @@ class ItemFilesTest {
     assertTrue(entries[1].replacement.regex)
     // The symbol dictionary has no regular expressions.
     assertFalse(SymbolDictionary.read(prefs).single().replacement.regex)
+  }
+
+  @Test
+  fun speechDictionaryEntriesKeepTheirEngine() {
+    SpeechDictionary.write(prefs, SpeechDictionary.fromJson("""[{"find":"gif","replace":"jif"}]"""))
+    val result =
+      imported(
+        """{"speechDictionary":[{"find":"gif","replace":"gift","engine":"com.reecedunn.espeak"},
+            {"find":"gif","replace":"jiff"},{"find":"tomato","replace":"x","engine":"not a package"}],
+           "brailleDictionary":[{"find":"gif","replace":"g","engine":"com.reecedunn.espeak"}]}"""
+      )
+    assertEquals(2, result.counts[ItemFiles.Kind.SPEECH_DICTIONARY])
+    assertEquals(1, result.problems.size)
+    // An entry for one engine is added beside the entry for all engines, which the second replaces.
+    val entries = SpeechDictionary.read(prefs)
+    assertEquals(listOf("jiff", "gift"), entries.map { it.replacement.replace })
+    assertEquals(listOf("", "com.reecedunn.espeak"), entries.map { it.engine })
+    // Only the speech dictionary has engines.
+    assertEquals("", BrailleDictionary.read(prefs).single().engine)
+
+    val exported =
+      JSONObject(ItemFiles.exportDictionary(context, ItemFiles.Kind.SPEECH_DICTIONARY))
+        .getJSONArray("speechDictionary")
+    assertFalse(exported.getJSONObject(0).has("engine"))
+    assertEquals("com.reecedunn.espeak", exported.getJSONObject(1).getString("engine"))
   }
 
   @Test

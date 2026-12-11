@@ -23,19 +23,36 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Matcher
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
-/** A [Replacement] in the speech dictionary, used in every app, or only in [app]. */
-data class DictionaryEntry(val replacement: Replacement, val app: String = "", val appName: String = "") {
-  fun toJson(): JSONObject = replacement.toJson().put("app", app).put("appName", appName)
+/**
+ * A [Replacement] in the speech dictionary, used in every app, or only in [app], and with every
+ * speech engine, or only with [engine], a speech engine's package name.
+ */
+data class DictionaryEntry(
+  val replacement: Replacement,
+  val app: String = "",
+  val appName: String = "",
+  val engine: String = "",
+) {
+  fun toJson(): JSONObject =
+    replacement.toJson().put("app", app).put("appName", appName).also {
+      if (engine.isNotEmpty()) it.put("engine", engine)
+    }
 
   companion object {
     fun fromJson(json: JSONObject) =
-      DictionaryEntry(Replacement.fromJson(json), json.optString("app"), json.optString("appName"))
+      DictionaryEntry(
+        Replacement.fromJson(json),
+        json.optString("app"),
+        json.optString("appName"),
+        json.optString("engine"),
+      )
   }
 }
 
@@ -46,6 +63,11 @@ data class DictionaryEntry(val replacement: Replacement, val app: String = "", v
  * dictionary screens are left as they are, so that the entries are read as written.
  *
  * The replaced text keeps the spans of the text around it, such as its language.
+ *
+ * An entry for one speech engine is used only when that engine says the text, and then in place of
+ * the entries for all engines that find the same text. Entries for all engines apply to the whole
+ * text before it is spoken; those for one engine, and those for all engines that one replaces,
+ * apply later, to each part of the text as the engine that says it gets it.
  */
 object SpeechDictionary {
 
@@ -101,6 +123,10 @@ object SpeechDictionary {
     val empty = entries.isEmpty() && SymbolDictionary.isEmpty
     SpeechControllerImpl.setDictionaryFilter(
       if (empty) null else SpeechControllerImpl.SpeechFilter(::apply)
+    )
+    SpeechControllerImpl.setEngineDictionaryFilter(
+      if (entries.none { it.engine.isNotEmpty() }) null
+      else SpeechControllerImpl.EngineSpeechFilter(::applyForEngine)
     )
     SpeechCleanupUtils.setCharacterReplacement(
       if (SymbolDictionary.isEmpty) null else SpeechCleanupUtils.CharacterReplacement(::replacement)
@@ -163,9 +189,24 @@ object SpeechDictionary {
       }
       .ifEmpty { null }
 
-  /** Returns [text] with the entries applied, or null when none changed it. */
+  /**
+   * Returns [text] with the entries for all engines applied, or null when none changed it. Those
+   * that an entry for one engine replaces are left for [applyForEngine].
+   */
   @JvmStatic
   fun apply(text: CharSequence): CharSequence? = applyInCurrentApp(text, entries, forSpeech = true)
+
+  /**
+   * Returns [text], about to be said by speech engine [engine], with the entries for that engine
+   * applied, and the entries for all engines that entries for other engines replace; or null when
+   * none changed it.
+   */
+  @JvmStatic
+  fun applyForEngine(text: CharSequence, engine: String): CharSequence? {
+    val app = app
+    if (!appliesIn(app, ownPackage, dictionaryScreenShown)) return null
+    return apply(text, entries, app, engine)
+  }
 
   /**
    * Returns [text] with [entries], such as the braille dictionary's, and then the symbol dictionary
@@ -183,10 +224,41 @@ object SpeechDictionary {
     return SymbolDictionary.apply(changed ?: text, app, forSpeech) ?: changed
   }
 
-  internal fun apply(text: CharSequence, entries: List<DictionaryEntry>, app: String): CharSequence? {
+  /**
+   * Returns [text] with [entries] applied in [app], or null when none changed it.
+   *
+   * With [engine] null, the text isn't with an engine yet: the entries for all engines apply,
+   * except those that an entry for some engine replaces. With an [engine], the text is about to be
+   * said by it: its own entries apply, and those for all engines that an entry for another engine
+   * replaced, unless one of its own replaces them too.
+   */
+  internal fun apply(
+    text: CharSequence,
+    entries: List<DictionaryEntry>,
+    app: String,
+    engine: String? = null,
+  ): CharSequence? {
+    val inApp = entries.filter { it.app.isEmpty() || it.app == app }
+    // What the entries for one engine find, so that the entries for all engines that find the
+    // same are replaced. Most dictionaries have none.
+    val forSomeEngine: Set<String> =
+      if (inApp.none { it.engine.isNotEmpty() }) emptySet()
+      else inApp.filter { it.engine.isNotEmpty() }.mapTo(HashSet()) { findKey(it) }
+    if (engine != null && forSomeEngine.isEmpty()) return null
+    val forThisEngine: Set<String> =
+      if (engine == null) emptySet()
+      else inApp.filter { it.engine == engine }.mapTo(HashSet()) { findKey(it) }
     var builder: SpannableStringBuilder? = null
-    for (entry in entries) {
-      if (entry.app.isNotEmpty() && entry.app != app) continue
+    for (entry in inApp) {
+      val used =
+        if (engine == null) {
+          entry.engine.isEmpty() && (forSomeEngine.isEmpty() || findKey(entry) !in forSomeEngine)
+        } else if (entry.engine.isEmpty()) {
+          findKey(entry) in forSomeEngine && findKey(entry) !in forThisEngine
+        } else {
+          entry.engine == engine
+        }
+      if (!used) continue
       val replacement = entry.replacement
       if (replacement.find.isEmpty()) continue
       val current = builder ?: text
@@ -200,6 +272,16 @@ object SpeechDictionary {
       }
     }
     return builder
+  }
+
+  /**
+   * What [entry] finds: its regular expression as written, or its text in any case, as text is
+   * found in any case.
+   */
+  private fun findKey(entry: DictionaryEntry): String {
+    val replacement = entry.replacement
+    return if (replacement.regex) "regex:" + replacement.find
+    else "text:" + replacement.find.lowercase(Locale.ROOT)
   }
 
   private class Change(val start: Int, val end: Int, val text: String)

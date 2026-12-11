@@ -225,7 +225,7 @@ API keys, SandFly Pro and the state of the phone, such as which tutorials were s
 { "find": "btw", "replace": "by the way", "regex": false, "wholeWord": true, "app": "", "appName": "" }
 ```
 
-`replace` can be empty, which removes the text. `regex` and `wholeWord` are optional, and the symbol dictionary has neither. `app` is a package name, for an entry used in one app; empty for every app. Regular expressions that repeat a group with repetition or alternatives in it, such as `(a+)+`, are refused. The symbol dictionary holds at most 500 entries, the speech and braille dictionaries at most 5000 after an import.
+`replace` can be empty, which removes the text. `regex` and `wholeWord` are optional, and the symbol dictionary has neither. `app` is a package name, for an entry used in one app; empty for every app. In the speech dictionary, `engine` is the package name of a text-to-speech engine, for an entry used only with that engine; missing or empty for every engine. Regular expressions that repeat a group with repetition or alternatives in it, such as `(a+)+`, are refused. The symbol dictionary holds at most 500 entries, the speech and braille dictionaries at most 5000 after an import.
 
 ## Custom braille characters
 

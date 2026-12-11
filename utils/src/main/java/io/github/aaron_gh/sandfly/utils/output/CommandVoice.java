@@ -42,6 +42,14 @@ public interface CommandVoice {
   boolean isActive();
 
   /**
+   * The package name of the speech engine the voice says text with now, for the speech dictionary's
+   * entries for one engine, or null if it isn't known.
+   */
+  default @Nullable String engine() {
+    return null;
+  }
+
+  /**
    * Whether the voice talks over SandFly's speech, instead of waiting in its queue. Speech that is
    * said over doesn't hold back the speech after it.
    */
