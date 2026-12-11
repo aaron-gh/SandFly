@@ -36,6 +36,8 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor
+import io.github.aaron_gh.sandfly.screenreader.actor.WindowScreenshot
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
@@ -43,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardS
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.ocr.LanguageTextRecognizer
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils
@@ -518,6 +521,23 @@ class ScreenReview(
   private fun recognizeScreenText() {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
       speak(service.getString(R.string.recognize_screen_text_failed))
+      return
+    }
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    if (DimScreenActor.isDimScreenEnabled(service, prefs)) {
+      // A screenshot of the display shows the Hide screen curtain; windows are captured without it.
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        speak(service.getString(R.string.screenshot_screen_hidden))
+        return
+      }
+      speak(service.getString(R.string.recognize_screen_text_started))
+      WindowScreenshot.take(service) { bitmap ->
+        if (bitmap == null) {
+          speak(service.getString(R.string.recognize_screen_text_failed))
+        } else {
+          recognize(bitmap)
+        }
+      }
       return
     }
     speak(service.getString(R.string.recognize_screen_text_started))

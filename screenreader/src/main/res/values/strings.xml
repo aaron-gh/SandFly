@@ -193,6 +193,8 @@
     <string name="read_text_none">No text found</string>
     <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
+    <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
+    <string name="screenshot_screen_hidden">Can\'t take a screenshot while the screen is hidden</string>
     <!-- Hint of the text field for the question in the Ask about screen and Ask about image windows. -->
     <string name="ai_question_hint">Question</string>
     <!-- Button that sends the question in the Ask about screen and Ask about image windows. -->
