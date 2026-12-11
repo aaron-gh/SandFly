@@ -2132,6 +2132,13 @@ public abstract class Feedback {
 
     public abstract boolean skipEdgeCheck();
 
+    /**
+     * Whether a move by character, word, line, sentence or paragraph stops at the start or end of
+     * the focused item's text, as in a text field being edited, rather than going on to the next or
+     * previous item.
+     */
+    public abstract boolean stopAtTextEdge();
+
     public abstract boolean fromUser();
 
     public abstract FocusDirection.Action action();
@@ -2157,6 +2164,7 @@ public abstract class Feedback {
           .setToWindow(false)
           .setInputMode(INPUT_MODE_UNKNOWN)
           .setSkipEdgeCheck(false)
+          .setStopAtTextEdge(false)
           .setFromUser(false);
     }
 
@@ -2191,6 +2199,8 @@ public abstract class Feedback {
 
       public abstract Builder setSkipEdgeCheck(boolean skipEdgeCheck);
 
+      public abstract Builder setStopAtTextEdge(boolean stopAtTextEdge);
+
       public abstract Builder setFromUser(boolean fromUser);
 
       public abstract Builder setAction(FocusDirection.Action action);
@@ -2214,6 +2224,7 @@ public abstract class Feedback {
           StringBuilderUtils.optionalInt("inputMode", inputMode(), INPUT_MODE_UNKNOWN),
           StringBuilderUtils.optionalField("granularity", granularity()),
           StringBuilderUtils.optionalTag("skipEdgeCheck", skipEdgeCheck()),
+          StringBuilderUtils.optionalTag("stopAtTextEdge", stopAtTextEdge()),
           StringBuilderUtils.optionalTag("fromUser", fromUser()));
     }
   }

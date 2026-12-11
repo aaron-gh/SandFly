@@ -761,6 +761,7 @@ class Actors {
                   direction.wrap(),
                   direction.inputMode(),
                   direction.skipEdgeCheck(),
+                  direction.stopAtTextEdge(),
                   eventId);
         }
         case FOLLOW ->
@@ -824,6 +825,7 @@ class Actors {
                     direction.wrap(),
                     direction.inputMode(),
                     direction.skipEdgeCheck(),
+                    direction.stopAtTextEdge(),
                     eventId);
           } else {
             success &=
