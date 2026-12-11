@@ -167,6 +167,7 @@ play is left out when the theme is installed, and SandFly says so.
 | `insertion_point_moved` | Moving by character, word, line or paragraph moves the cursor in a text field being edited |
 | `column_wrap` | Swiping forward to an item on a row below |
 | `column_wrap_back` | Swiping back to an item on a row above |
+| `wrap_around` | Swiping past the last item to the first, or past the first to the last, with Wrap around on |
 | `agentic_interaction_start` | The SandFly Pro agent starts a task |
 | `agentic_interaction_complete` | The agent finishes a task |
 | `agentic_interaction_ask` | The agent asks a question or asks to confirm an action |
@@ -299,9 +300,9 @@ sound its own vibration by the name of the sound, as in the table above. It then
 vibration everywhere it plays: with the sound, and wherever SandFly plays the same vibration
 without the sound, such as the click vibration of the circle menu and the focus vibration of
 selection. `radial_menu` replaces the vibrations of all eight circle menu notes. `control_link`
-plays the vibration of `hyperlink`, but a theme can give it one of its own. `column_wrap` and
-`column_wrap_back` play with the focus sound, and their vibrations play in place of the focus
-vibration.
+plays the vibration of `hyperlink`, but a theme can give it one of its own. `column_wrap`,
+`column_wrap_back` and `wrap_around` play with the focus sound, and their vibrations play in place
+of the focus vibration.
 
 `actions_available` has no vibration of SandFly's own; a theme can give it one. It plays for an
 item with custom actions of its app, which have a label and an ID

@@ -41,7 +41,7 @@ To assign a gesture or keyboard shortcut to a command, see [](#commands).
 
 #### Wrap around {#reading-wrap}
 
-With **Navigation** > **Wrap around** on, which is the default, a swipe past the last item goes to the first item, and a swipe past the first item goes to the last.
+With **Navigation** > **Wrap around** on, which is the default, a swipe past the last item goes to the first item, and a swipe past the first item goes to the last. The item is read with the **Wrap around** sound. See [](#sound-navigation-sounds).
 
 - **Navigation** > **Stop at the last item before wrapping**: The first swipe past the last or first item stops there with the end sound, and only the next swipe wraps. On by default. It has no effect while **Wrap around** is off.
 - With **Wrap around** off, each swipe or key press past the first or last item reads the item again with the end sound. Moving by heading, link or control in apps stops at the ends too. Web pages can still wrap by themselves.

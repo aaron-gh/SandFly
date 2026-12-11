@@ -38,6 +38,11 @@ object ColumnWrap {
    * the item is spoken again with the end sound in place of the focus sound.
    */
   const val EDGE = 3
+  /**
+   * Not a row change: with Wrap around on, the move went past the last item to the first, or past
+   * the first to the last.
+   */
+  const val WRAP = 4
 
   /** How long a web page has to move focus after being asked to, in milliseconds. */
   private const val WEB_FOCUS_TIMEOUT_MS = 1000L
@@ -54,6 +59,7 @@ object ColumnWrap {
       FORWARD -> R.raw.column_wrap
       BACK -> R.raw.column_wrap_back
       EDGE -> R.raw.complete
+      WRAP -> R.raw.wrap_around
       else -> 0
     }
 
