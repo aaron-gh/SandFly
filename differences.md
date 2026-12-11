@@ -143,7 +143,7 @@ TalkBack speaks the window name only after the speech before it, and the first i
 
 When the next item is only partly on screen, TalkBack scrolls it into view, waits for the scroll before it speaks, and then waits another 110 ms for more scroll events. SandFly speaks the item immediately and lets the scroll finish while it speaks.
 
-When the next item is off screen, SandFly checks on each frame whether the list has moved, instead of waiting for the scroll event, which Android sends at most every 100 ms. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen, and from about 320 ms to about 140 ms when the list had to scroll a page.
+When the next item is off screen, SandFly checks on each frame whether the list has moved, instead of waiting for the scroll event, which Android sends at most every 100 ms. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen, and from about 320 ms to about 140 ms when the list had to scroll a page. This also applies to rows that scroll sideways, such as a row of cards, while the focused card stays inside the row during the scroll: on a OnePlus phone, a swipe that scrolled a row of cards went from a median of 239 ms to 105 ms with animations off, and from 319 ms to 171 ms at animation scale 1x. When the scroll moves the focused card past the row's edge, as the smooth scroll of a horizontal `RecyclerView` can, SandFly waits for the scroll events instead.
 
 SandFly also finds the end of a list that is laid out in reverse, such as a chat.
 
