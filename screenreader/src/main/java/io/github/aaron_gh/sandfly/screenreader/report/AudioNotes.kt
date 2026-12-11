@@ -22,6 +22,7 @@ import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
 import android.media.AudioRecordingConfiguration
 import android.media.MediaRecorder
+import android.media.audiofx.AudioEffect
 import android.os.Build
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -32,8 +33,8 @@ import java.util.concurrent.TimeUnit
 /**
  * Notes for problem reports what plays and records each time that changes: the usage and output of
  * every player that plays, SandFly's own speech and sounds among them, the source of every
- * recording and whether Android silences it, and the audio mode. Kept in memory, so the notes are
- * there on phones whose log apps can't read.
+ * recording, the input it records from, the effects on it and whether Android silences it, and
+ * the audio mode. Kept in memory, so the notes are there on phones whose log apps can't read.
  */
 object AudioNotes {
   private const val TAG = "AudioNotes"
@@ -107,8 +108,40 @@ object AudioNotes {
   private fun recording(config: AudioRecordingConfiguration): String {
     val source = sourceName(config.clientAudioSource)
     val silenced = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && config.isClientSilenced
-    return if (silenced) "$source, silenced" else source
+    val device = config.audioDevice?.let { deviceName(it.type) }
+    val effects =
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        (config.clientEffects + config.effects).map(::effectName).distinct()
+      } else {
+        emptyList()
+      }
+    return recordingText(source, silenced, device, effects)
   }
+
+  /**
+   * A recording as noted: its [source], the input [device] it records from if known, the [effects]
+   * applied to it, such as echo cancellation, and whether Android [silenced] it.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun recordingText(
+    source: String,
+    silenced: Boolean,
+    device: String?,
+    effects: List<String>,
+  ): String {
+    val details = listOfNotNull(device, effects.joinToString(", ").ifEmpty { null })
+    val text = if (details.isEmpty()) source else "$source (${details.joinToString("; ")})"
+    return if (silenced) "$text, silenced" else text
+  }
+
+  private fun effectName(effect: AudioEffect.Descriptor): String =
+    when (effect.type) {
+      AudioEffect.EFFECT_TYPE_AEC -> "echo cancellation"
+      AudioEffect.EFFECT_TYPE_NS -> "noise suppression"
+      AudioEffect.EFFECT_TYPE_AGC -> "gain control"
+      else -> effect.name ?: effect.type.toString()
+    }
 
   /** One note: [players] and [recordings] as [player] and [recording] give them, and [mode]. */
   @VisibleForTesting
@@ -163,6 +196,9 @@ object AudioNotes {
       AudioDeviceInfo.TYPE_BLE_SPEAKER -> "Bluetooth LE speaker"
       AudioDeviceInfo.TYPE_USB_DEVICE,
       AudioDeviceInfo.TYPE_USB_HEADSET -> "USB"
+      AudioDeviceInfo.TYPE_BUILTIN_MIC -> "built-in microphone"
+      AudioDeviceInfo.TYPE_TELEPHONY -> "telephony"
+      AudioDeviceInfo.TYPE_REMOTE_SUBMIX -> "remote submix"
       else -> "device $type"
     }
 
