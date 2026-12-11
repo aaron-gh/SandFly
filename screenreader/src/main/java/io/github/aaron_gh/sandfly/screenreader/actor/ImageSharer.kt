@@ -33,6 +33,7 @@ import androidx.core.content.FileProvider
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlay
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.screencapture.ScreenshotCapture
@@ -71,7 +72,7 @@ object ImageSharer {
   private const val FILE_SUFFIX = ".png"
   private const val AUTHORITY = BuildConfig.APPLICATION_ID + ".providers.FileProvider"
 
-  // How long the app on screen gets to redraw without the focus indicator.
+  // How long the app on screen gets to redraw without the focus indicator or overlays.
   private const val REDRAW_MS = 150L
   // Android allows only a few screenshots a second.
   private const val RETRY_MS = 400L
@@ -168,7 +169,10 @@ object ImageSharer {
     val request = Request(service, bounds, hidden, byWindow, speak, then)
     current = request
     handler.postDelayed(request.timeout, TIMEOUT_MS)
-    if (hidden) {
+    // A screenshot of the display shows SandFly's overlays, such as the reading control just
+    // changed to run this command.
+    val overlaysHidden = QuickMenuOverlay.hideAllForScreenshot()
+    if (hidden || overlaysHidden) {
       handler.postDelayed({ if (current === request) captureSupported(request) }, REDRAW_MS)
     } else {
       captureSupported(request)
