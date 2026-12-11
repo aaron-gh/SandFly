@@ -221,6 +221,20 @@ final class ProfileVoice {
   }
 
   /**
+   * Returns the package name of the engine this voice says text with: its profile's, or the
+   * system's default engine for a profile without one. Null without a profile.
+   */
+  @Nullable String engine() {
+    @Nullable VoiceProfile voiceProfile = profile;
+    if (voiceProfile == null) {
+      return null;
+    }
+    return voiceProfile.engine().isEmpty()
+        ? TextToSpeechUtils.defaultEngine(context)
+        : voiceProfile.engine();
+  }
+
+  /**
    * Returns whether text is said with this voice now: it has a profile, which isn't the voice of the
    * voice profile in use, and it hasn't failed lately.
    */

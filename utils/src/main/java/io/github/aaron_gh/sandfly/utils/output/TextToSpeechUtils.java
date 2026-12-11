@@ -152,6 +152,16 @@ class TextToSpeechUtils {
     return serviceInfo.loadLabel(pm);
   }
 
+  /**
+   * Returns the package name of the system's default speech engine, which a {@link
+   * android.speech.tts.TextToSpeech} created without an engine connects to, or null if none is set.
+   */
+  static @Nullable String defaultEngine(Context context) {
+    @Nullable String engine =
+        Secure.getString(context.getContentResolver(), Secure.TTS_DEFAULT_SYNTH);
+    return TextUtils.isEmpty(engine) ? null : engine;
+  }
+
   static @Nullable String getDefaultLocaleForEngine(ContentResolver cr, String engineName) {
     final String defaultLocales =
         Secure.getString(cr, SettingsCompatUtils.SecureCompatUtils.TTS_DEFAULT_LOCALE);

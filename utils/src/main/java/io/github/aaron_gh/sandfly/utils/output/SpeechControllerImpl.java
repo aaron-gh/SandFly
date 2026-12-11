@@ -132,6 +132,33 @@ public class SpeechControllerImpl implements SpeechController {
     dictionaryFilter = filter;
   }
 
+  /** Changes text that one speech engine is about to say. */
+  public interface EngineSpeechFilter {
+    /** Returns {@code text} as {@code engine}, a package name, is to say it, or null if unchanged. */
+    @Nullable CharSequence filter(CharSequence text, String engine);
+  }
+
+  // SandFly: the speech dictionary's entries for one speech engine, applied as the engine that
+  // says a fragment gets it, or null when there are none.
+  private static volatile @Nullable EngineSpeechFilter engineDictionaryFilter;
+
+  public static void setEngineDictionaryFilter(@Nullable EngineSpeechFilter filter) {
+    engineDictionaryFilter = filter;
+  }
+
+  /**
+   * Returns {@code text} with the speech dictionary's entries for {@code engine}, the speech engine
+   * about to say it, applied; or {@code text} itself when none change it or the engine isn't known.
+   */
+  static CharSequence forEngine(CharSequence text, @Nullable String engine) {
+    @Nullable EngineSpeechFilter filter = engineDictionaryFilter;
+    if (filter == null || TextUtils.isEmpty(engine) || TextUtils.isEmpty(text)) {
+      return text;
+    }
+    @Nullable CharSequence said = filter.filter(text, engine);
+    return said != null ? said : text;
+  }
+
   // SandFly: Read line breaks as spaces.
   private static volatile boolean lineBreaksAsSpaces;
 
@@ -2806,7 +2833,8 @@ public class SpeechControllerImpl implements SpeechController {
       failoverTts.holdScreenForOtherVoice(utteranceId);
     }
     voice.say(
-        text,
+        // The fallback gets the text as it was, for the entries of SandFly's engine.
+        forEngine(text, voice.engine()),
         group,
         usage,
         pitch,

@@ -521,6 +521,8 @@
     <string name="speech_dictionary_now_off">Speech dictionary off</string>
     <!-- First choice when choosing the app a speech dictionary entry is used in: it is used in every app. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_apps">All apps</string>
+    <!-- First choice of Text-to-speech engine when editing a speech dictionary entry: the entry is used with every speech engine. [CHAR LIMIT=40] -->
+    <string name="speech_dictionary_all_engines">All engines</string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
     <!-- Setting: text that a braille display shows differently, such as a symbol as a word. -->
     <string name="title_pref_braille_dictionary">Braille dictionary</string>

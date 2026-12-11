@@ -1468,6 +1468,12 @@ object NotificationReader {
       return !voice.hasRequestsOtherThan(ours(voice))
     }
 
+    override fun engine(): String? {
+      val profile = chosenVoice()?.currentProfile ?: return null
+      val context = context ?: return null
+      return profile.engine.ifEmpty { FailoverTextToSpeech.getSystemDefaultEngine(context) }
+    }
+
     override fun isOverSpeech(): Boolean {
       val context = context ?: return false
       if (overSpeechKey == null) return false

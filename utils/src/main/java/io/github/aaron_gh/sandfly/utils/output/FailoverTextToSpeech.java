@@ -1164,6 +1164,14 @@ public class FailoverTextToSpeech {
     return TextToSpeechUtils.getDirectBootAwareTtsEngines(pm);
   }
 
+  /**
+   * Returns the package name of the system's default speech engine, which a voice profile without
+   * an engine of its own uses, or null if none is set.
+   */
+  public static @Nullable String getSystemDefaultEngine(Context context) {
+    return TextToSpeechUtils.defaultEngine(context);
+  }
+
   public static String getEngineDisplayName(Context context, String enginePackage) {
     CharSequence label = TextToSpeechUtils.getLabelForEngine(context, enginePackage);
     return (label == null) ? enginePackage : label.toString();
@@ -1424,7 +1432,6 @@ public class FailoverTextToSpeech {
       mHandler.onUtteranceCompleted(params.get(Engine.KEY_PARAM_UTTERANCE_ID), /* success= */ true);
       return;
     }
-    text = withSpanTextWritten(utteranceId, text);
     // For every voice, the emoji and language voices too.
     speechOutput.speechStarted();
 
@@ -1467,6 +1474,7 @@ public class FailoverTextToSpeech {
       emojiVoice.stop();
       stopLanguageVoices();
     }
+    text = withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, ttsEngine));
 
     int result;
 
@@ -1573,9 +1581,12 @@ public class FailoverTextToSpeech {
     Map<String, Integer> mainFlags =
         customFlags == null ? new HashMap<>() : new HashMap<>(customFlags);
     LogUtils.d(TAG, "Saying %s with the emoji voice", utteranceId);
+    // The main engine gets the text as it was, if it says it instead.
+    CharSequence said =
+        withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, emojiVoice.engine()));
     emojiVoice.speak(
         utteranceId,
-        text,
+        said,
         EmojiSpeech.rate() * defaultRate,
         defaultPitch,
         usageOf(params),
@@ -1647,9 +1658,12 @@ public class FailoverTextToSpeech {
     Map<String, Integer> mainFlags =
         customFlags == null ? new HashMap<>() : new HashMap<>(customFlags);
     LogUtils.d(TAG, "Saying %s with the voice for %s", utteranceId, locale);
+    // The main engine gets the text as it was, if it says it instead.
+    CharSequence said =
+        withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, voice.engine()));
     voice.speak(
         utteranceId,
-        text,
+        said,
         rateFactor * defaultRate,
         pitchFactor * defaultPitch,
         usageOf(params),
