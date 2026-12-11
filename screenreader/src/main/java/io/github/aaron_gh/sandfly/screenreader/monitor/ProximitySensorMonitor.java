@@ -16,59 +16,66 @@
 package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
-import io.github.aaron_gh.sandfly.screenreader.monitor.RingerModeAndScreenMonitor.ScreenChangedListener;
-import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.ProximitySensor;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
-/** Watches the proximity sensor, and silences speech when it's triggered. */
-public class ProximitySensorMonitor implements ScreenChangedListener {
+/**
+ * Watches the proximity sensor, and silences speech when it's triggered. The sensor runs only while
+ * SandFly speaks and for {@link #STOP_DELAY_MS} after, not whenever the screen is on: on phones
+ * whose proximity sensor works through the touch screen, such as Samsung's Ear Hover sensor, it
+ * runs the touch screen in proximity mode while it is on. Called on the main thread.
+ */
+public class ProximitySensorMonitor {
+
+  /** How long the sensor stays on after speech ends, for speech that follows at once. */
+  private static final long STOP_DELAY_MS = 3000;
 
   /** Proximity sensor for implementing "shut up" functionality. */
   private @Nullable ProximitySensor proximitySensor;
 
   private final SandFlyService service;
   private final SharedPreferences prefs;
+  private final Handler handler = new Handler(Looper.getMainLooper());
 
   /** Whether to use the proximity sensor to silence speech. */
   private boolean silenceOnProximity;
 
-  /**
-   * Whether or not the screen is on. This is set by RingerModeAndScreenMonitor and used by
-   * SpeechControllerImpl to determine if the ProximitySensor should be on or off.
-   */
-  private boolean screenIsOn;
+  /** Whether SandFly speaks, from the start of speech until it completes or pauses. */
+  private boolean speaking;
 
   private final ProximitySensor.ProximityChangeListener proximityChangeListener;
+  private final Runnable stopAfterSpeech = this::update;
 
   public ProximitySensorMonitor(
       SandFlyService service, ProximitySensor.ProximityChangeListener proximityChangeListener) {
     this.service = service;
     prefs = SharedPreferencesUtils.getSharedPreferences(service);
-    screenIsOn = true;
     this.proximityChangeListener = proximityChangeListener;
   }
 
-  @Override
-  public void onScreenChanged(boolean isInteractive, EventId eventId) {
-    setScreenIsOn(isInteractive);
-  }
-
   public void shutdown() {
-    setProximitySensorState(false);
+    speaking = false;
+    handler.removeCallbacks(stopAfterSpeech);
+    stopSensor();
   }
 
-  public void setScreenIsOn(boolean screenIsOn) {
-    this.screenIsOn = screenIsOn;
+  /** Starts the sensor, as speech starts. */
+  public void onSpeechStarting() {
+    speaking = true;
+    handler.removeCallbacks(stopAfterSpeech);
+    update();
+  }
 
-    // The proximity sensor should always be on when the screen is on so
-    // that the proximity gesture can be used to silence all apps.
-    if (this.screenIsOn) {
-      setProximitySensorState(true);
-    }
+  /** Stops the sensor after {@link #STOP_DELAY_MS}, unless speech starts again first. */
+  public void onSpeechEnded() {
+    speaking = false;
+    handler.removeCallbacks(stopAfterSpeech);
+    handler.postDelayed(stopAfterSpeech, STOP_DELAY_MS);
   }
 
   /**
@@ -79,49 +86,7 @@ public class ProximitySensorMonitor implements ScreenChangedListener {
    */
   public void setSilenceOnProximity(boolean silenceOnProximity) {
     this.silenceOnProximity = silenceOnProximity;
-
-    // Propagate the proximity sensor change.
-    setProximitySensorState(silenceOnProximity);
-  }
-
-  /**
-   * Enables/disables the proximity sensor. The proximity sensor should be disabled when not in use
-   * to save battery.
-   *
-   * <p>This is a no-op if the user has turned off the "silence on proximity" preference.
-   *
-   * @param enabled {@code true} if the proximity sensor should be enabled, {@code false} otherwise.
-   */
-  public void setProximitySensorState(boolean enabled) {
-    if (proximitySensor != null) {
-      // Should we be using the proximity sensor at all?
-      if (!silenceOnProximity) {
-        proximitySensor.stop();
-        proximitySensor = null;
-        return;
-      }
-
-      if (!service.isInstanceActive()) {
-        proximitySensor.stop();
-        return;
-      }
-    } else {
-      // Do we need to initialize the proximity sensor?
-      if (enabled && silenceOnProximity) {
-        proximitySensor = new ProximitySensor(service);
-        proximitySensor.setProximityChangeListener(proximityChangeListener);
-      } else {
-        // Since proximitySensor is null, we can return here.
-        return;
-      }
-    }
-
-    // Manage the proximity sensor state.
-    if (enabled) {
-      proximitySensor.start();
-    } else {
-      proximitySensor.stop();
-    }
+    update();
   }
 
   public void reloadSilenceOnProximity() {
@@ -134,7 +99,22 @@ public class ProximitySensorMonitor implements ScreenChangedListener {
     setSilenceOnProximity(silenceOnProximity);
   }
 
-  public void setProximitySensorStateByScreen() {
-    setProximitySensorState(screenIsOn);
+  private void update() {
+    if (!silenceOnProximity || !speaking || !service.isInstanceActive()) {
+      stopSensor();
+      return;
+    }
+    if (proximitySensor == null) {
+      proximitySensor = new ProximitySensor(service);
+      proximitySensor.setProximityChangeListener(proximityChangeListener);
+    }
+    proximitySensor.start();
+  }
+
+  private void stopSensor() {
+    if (proximitySensor != null) {
+      proximitySensor.stop();
+      proximitySensor = null;
+    }
   }
 }
