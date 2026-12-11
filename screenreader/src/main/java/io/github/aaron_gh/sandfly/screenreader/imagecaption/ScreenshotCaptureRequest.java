@@ -27,7 +27,9 @@ import androidx.annotation.RequiresApi;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.os.HandlerCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.quickmenu.QuickMenuOverlay;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
+import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.screencapture.ScreenshotCapture;
 import io.github.aaron_gh.sandfly.utils.screencapture.ScreenshotCapture.WindowOrFullScreenScreenshotCallback;
@@ -58,7 +60,7 @@ public class ScreenshotCaptureRequest extends Request {
   /** Maximal caption request execution time. */
   public static final Duration SCREENSHOT_CAPTURE_TIMEOUT_MS = Duration.ofMillis(3000);
 
-  /** How long the app on screen gets to redraw without the focus indicator. */
+  /** How long the app on screen gets to redraw without the focus indicator or overlays. */
   @VisibleForTesting static long hiddenFocusRedrawMs = 150;
 
   private final AccessibilityService service;
@@ -86,10 +88,17 @@ public class ScreenshotCaptureRequest extends Request {
   @RequiresApi(api = 30)
   public void perform() {
     setStartTimestamp();
+    // A screenshot of the display shows SandFly's overlays, such as the reading control just
+    // changed to run this description. A window's screenshot doesn't.
+    boolean overlaysHidden =
+        (node == null || !FeatureSupport.supportTakeScreenshotByWindow())
+            && QuickMenuOverlay.hideAllForScreenshot();
     // A screenshot the user asked for is described by AI, which takes the focus indicator for a
     // selection.
     if (isUserRequested && FocusIndicatorUtils.hideForScreenshot(service)) {
       focusHidden = true;
+    }
+    if (focusHidden || overlaysHidden) {
       runTimeoutRunnable();
       // This request is the token, so that the capture can be removed.
       HandlerCompat.postDelayed(handler, this::capture, this, hiddenFocusRedrawMs);

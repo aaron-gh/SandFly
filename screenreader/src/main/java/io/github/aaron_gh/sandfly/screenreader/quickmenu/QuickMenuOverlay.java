@@ -33,6 +33,9 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.SandFlyUI;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.widget.SimpleOverlay;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -43,6 +46,9 @@ public class QuickMenuOverlay extends SimpleOverlay {
 
   // The same timeout as Snackbar by default (SnackbarManager.LONG_DURATION_MS).
   private static final int SHOWING_TIME_MS = 2750;
+
+  // The overlays on screen, which screenshots leave out. Main thread only.
+  private static final Set<QuickMenuOverlay> shown = new LinkedHashSet<>();
   private final Context context;
   private final Handler handler = new Handler();
   private final LinearLayout overlay;
@@ -112,6 +118,31 @@ public class QuickMenuOverlay extends SimpleOverlay {
 
   public boolean isShowing() {
     return isVisible();
+  }
+
+  @Override
+  protected void onShow() {
+    shown.add(this);
+  }
+
+  @Override
+  protected void onHide() {
+    shown.remove(this);
+  }
+
+  /**
+   * Hides the overlays that are on screen, so that a screenshot of the display, such as one taken
+   * for a description right after a reading control is changed, doesn't show them. Returns whether
+   * one was hidden; the screen then needs a moment to be drawn without it. Main thread only.
+   */
+  public static boolean hideAllForScreenshot() {
+    if (shown.isEmpty()) {
+      return false;
+    }
+    for (QuickMenuOverlay overlay : new ArrayList<>(shown)) {
+      overlay.hide();
+    }
+    return true;
   }
 
   public void setUI(SandFlyUI sandFlyUI) {
