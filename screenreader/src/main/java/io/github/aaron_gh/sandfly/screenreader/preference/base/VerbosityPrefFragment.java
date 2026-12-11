@@ -29,13 +29,17 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem;
+import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundPreview;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.VoiceChoices;
+import io.github.aaron_gh.sandfly.screenreader.utils.TimeAnnouncement;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.List;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding the verbosity preferences: what is spoken for items, text and screen changes. */
@@ -44,6 +48,7 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
 
   private SharedPreferences preferences;
   @Nullable private TwoStatePreference tellTimePreference;
+  private final SoundPreview timeSoundPreview = new SoundPreview();
 
   public VerbosityPrefFragment() {
     super(R.xml.verbosity_preferences);
@@ -68,6 +73,7 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     setupPunctuationNonePreference();
     setupBatteryLevelVoicePreference();
     setupCallerVoicePreference();
+    setupTimeSoundPreference();
   }
 
   @Override
@@ -76,6 +82,40 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     // Voice profiles may have been added or renamed on their own screen.
     setupBatteryLevelVoicePreference();
     setupCallerVoicePreference();
+  }
+
+  @Override
+  public void onStop() {
+    timeSoundPreview.stop();
+    super.onStop();
+  }
+
+  /** Lists SandFly's sounds for Speak current date and time, and plays the one chosen. */
+  private void setupTimeSoundPreference() {
+    Preference sound = findPreference(TimeAnnouncement.PREF_SOUND);
+    if (!(sound instanceof ListPreference soundList)) {
+      return;
+    }
+    List<FeedbackItem> choices = TimeAnnouncement.soundChoices(requireContext());
+    CharSequence[] entries = new CharSequence[choices.size() + 1];
+    CharSequence[] values = new CharSequence[choices.size() + 1];
+    entries[0] = getString(R.string.value_time_sound_none);
+    values[0] = "";
+    for (int i = 0; i < choices.size(); i++) {
+      entries[i + 1] = getString(choices.get(i).getTitle());
+      values[i + 1] = choices.get(i).getResourceNames().get(0);
+    }
+    soundList.setEntries(entries);
+    soundList.setEntryValues(values);
+    sound.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          for (FeedbackItem item : choices) {
+            if (item.getResourceNames().get(0).equals(newValue)) {
+              timeSoundPreview.play(requireContext(), preferences, item);
+            }
+          }
+          return true;
+        });
   }
 
   /** Lists SandFly's voice and the voice profiles for the caller of an incoming call. */

@@ -108,6 +108,11 @@ The **Announcements** group sets what SandFly says when something changes:
 - **Include seconds when the screen turns on**: with **Include seconds in the time** on, includes the seconds in the time said when the screen turns on. On by default.
 - **Status readout**: the items of the **Speak status** command. See [](#verbosity-status-readout).
 
+Under **Speak current date and time**, the settings of the command with that name:
+
+- **Text before the time** and **Text after the time**: text that SandFly says before and after the time and date, such as "It is". Empty by default.
+- **Sound**: the sound that plays with the time and date: **None**, the default, or one of the sounds listed in **Sound and vibration** > **Individual sounds and vibrations**. Choosing a sound plays it. The sound theme and the switch of the sound there apply.
+
 #### Screen on and off {#verbosity-screen-on-off}
 
 **Verbosity** > **Screen on and off** has three groups: **When the screen turns off**, **When the screen turns on**, and **When the phone is unlocked**. On a flip phone, waking the cover screen counts as the screen turning on, and opening the phone right after doesn't say it again. Each group has the same items, except the first ones:

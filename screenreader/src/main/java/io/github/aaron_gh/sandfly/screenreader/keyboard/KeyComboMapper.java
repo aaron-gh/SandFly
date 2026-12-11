@@ -102,6 +102,7 @@ import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Annou
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialActivity;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialLessons;
 import io.github.aaron_gh.sandfly.screenreader.utils.DateTimeUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.TimeAnnouncement;
 import io.github.aaron_gh.sandfly.screenreader.utils.GeminiCommandUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -792,7 +793,9 @@ public class KeyComboMapper {
           result =
               pipeline.returnFeedback(
                   eventId,
-                  Feedback.requestedSpeech(
+                  TimeAnnouncement.feedback(
+                      accessibilityService,
+                      SharedPreferencesUtils.getSharedPreferences(accessibilityService),
                       DateTimeUtils.getCurrentTimeAndDate(accessibilityService)));
       case ANNOUNCE_BATTERY_STATE ->
           result =
