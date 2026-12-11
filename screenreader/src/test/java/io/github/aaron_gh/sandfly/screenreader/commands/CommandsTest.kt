@@ -120,6 +120,14 @@ class CommandsTest {
         R.string.shortcut_value_list_app_gestures,
         R.string.shortcut_value_zoom_in,
         R.string.shortcut_value_zoom_out,
+        R.string.shortcut_value_swipe_up_on_item,
+        R.string.shortcut_value_swipe_down_on_item,
+        R.string.shortcut_value_swipe_left_on_item,
+        R.string.shortcut_value_swipe_right_on_item,
+        R.string.shortcut_value_hold_swipe_up_on_item,
+        R.string.shortcut_value_hold_swipe_down_on_item,
+        R.string.shortcut_value_hold_swipe_left_on_item,
+        R.string.shortcut_value_hold_swipe_right_on_item,
       )) {
       assertTrue(context.getString(res) in values)
     }

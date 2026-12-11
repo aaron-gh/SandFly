@@ -2976,6 +2976,14 @@
   <string name="shortcut_value_refresh" translatable="false">REFRESH</string>
   <string name="shortcut_value_zoom_in" translatable="false">ZOOM_IN</string>
   <string name="shortcut_value_zoom_out" translatable="false">ZOOM_OUT</string>
+  <string name="shortcut_value_swipe_up_on_item" translatable="false">SWIPE_UP_ON_ITEM</string>
+  <string name="shortcut_value_swipe_down_on_item" translatable="false">SWIPE_DOWN_ON_ITEM</string>
+  <string name="shortcut_value_swipe_left_on_item" translatable="false">SWIPE_LEFT_ON_ITEM</string>
+  <string name="shortcut_value_swipe_right_on_item" translatable="false">SWIPE_RIGHT_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_up_on_item" translatable="false">HOLD_SWIPE_UP_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_down_on_item" translatable="false">HOLD_SWIPE_DOWN_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_left_on_item" translatable="false">HOLD_SWIPE_LEFT_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_right_on_item" translatable="false">HOLD_SWIPE_RIGHT_ON_ITEM</string>
   <string name="shortcut_value_toggle_browse_mode" translatable="false">TOGGLE_BROWSE_MODE</string>
   <string name="shortcut_value_toggle_arrow_key_nav" translatable="false">TOGGLE_ARROW_KEY_NAV</string>
   <string name="shortcut_value_toggle_touch_lock" translatable="false">TOGGLE_TOUCH_LOCK</string>

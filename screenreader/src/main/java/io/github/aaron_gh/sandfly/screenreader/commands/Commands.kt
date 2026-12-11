@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
 import io.github.aaron_gh.sandfly.screenreader.gesture.AccessibilityShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemSwipe
 import io.github.aaron_gh.sandfly.screenreader.gesture.NavigationGestureActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.Zoom
@@ -591,6 +592,9 @@ object Commands {
         )
         gesture(R.string.shortcut_value_touch_click_action, R.string.shortcut_touch_click_action)
         keyboard(Key.TOUCH_HOLD_FOCUS, available = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+        for (command in ItemSwipe.Command.entries) {
+          gesture(command.valueRes, command.labelRes, available = ItemSwipe.isSupported())
+        }
         for (kind in ButtonCommands.Kind.entries) {
           gesture(kind.valueRes, kind.labelRes)
         }

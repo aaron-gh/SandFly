@@ -54,13 +54,22 @@ Some controls ignore the activation that SandFly sends and react only to a finge
 
 For apps where activating an item does nothing, turn the app on under **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, unassigned by default, in the app. Activating an item in that app then taps it. The command says "Double tap taps the screen on" or "Double tap taps the screen off", or "No app in front" when no app is in front. This also needs Android 11 or later, and isn't on watches or TVs.
 
+#### Swipe on the focused item {#touch-swipe-on-item}
+
+These commands, in the **Activation** category and unassigned by default, send a one-finger swipe to the app, starting at the middle of the focused item:
+
+- **Swipe up on item**, **Swipe down on item**, **Swipe left on item** and **Swipe right on item** swipe in that direction, as for swiping a message to reply to it.
+- **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item** and **Hold then swipe right on item** touch the item, hold the touch for the Android long-press time, and then swipe without lifting. For example, focus the voice message button in WhatsApp and run **Hold then swipe up on item** to record with the recording locked.
+
+The swipe goes a third of the width or height of the screen and stops 5 mm from the edges of the screen. SandFly says "No item has focus" when no item has focus, and "Not available" when the item is at the edge of the screen in the direction of the swipe. They need Android 11 or later.
+
 #### Speech while you touch the screen {#touch-speech}
 
 By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**. With the setting off, a gesture that runs a command still stops speech, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. See [](#speech).
 
 ### Lock touch {#touch-lock}
 
-While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. Commands that touch the screen, such as **Activate with a tap**, **Hold a touch on the focused item** and touches in macros, still reach the app. Touch lock needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
+While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. Commands that touch the screen, such as **Activate with a tap**, **Hold a touch on the focused item**, the swipe on item commands and touches in macros, still reach the app. Touch lock needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
 
 To lock or unlock touch, use the **Lock or unlock touch** command. SandFly says "Touch locked" or "Touch unlocked". Assign the command to a volume key press, a keyboard shortcut or a back tap, so that you can unlock touch without the screen; see [](#buttons) and [](#gestures-back-tap). Pressing both volume keys together always unlocks touch.
 

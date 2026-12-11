@@ -1283,6 +1283,16 @@ public class GestureController {
               service,
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
               action.equals(service.getString(R.string.shortcut_value_zoom_in)));
+    } else if (ItemSwipe.commandOf(service, action) != null) {
+      @Nullable
+      String message =
+          ItemSwipe.perform(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              ItemSwipe.commandOf(service, action));
+      if (message != null) {
+        pipeline.returnFeedback(eventId, Feedback.requestedSpeech(message));
+      }
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
       AccessibilityNodeInfoCompat button =
