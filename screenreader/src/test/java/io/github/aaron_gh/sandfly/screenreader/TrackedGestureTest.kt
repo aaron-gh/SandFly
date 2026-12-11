@@ -892,10 +892,13 @@ class TrackedGestureTest {
   }
 
   /** Four fingers tap together at [y]. */
-  private fun fourFingerTap(y: Float) {
+  private fun fourFingerTap(y: Float) = fourFingerTap(floatArrayOf(y, y, y, y))
+
+  /** Four fingers tap, the first at [ys][0] and the others at the rest of [ys], and lift last first. */
+  private fun fourFingerTap(ys: FloatArray) {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
     val xs = floatArrayOf(60f, 100f, 140f, 180f)
-    fun points(count: Int) = (0 until count).flatMap { listOf(xs[it], y) }.toFloatArray()
+    fun points(count: Int) = (0 until count).flatMap { listOf(xs[it], ys[it]) }.toFloatArray()
     touchAt(ACTION_DOWN, 0, *points(1))
     for (i in 1..3) {
       touchAt(ACTION_POINTER_DOWN, i * 5L, *points(i + 1), actionIndex = i)
@@ -919,6 +922,16 @@ class TrackedGestureTest {
     assign(R.string.shortcut_value_last_in_screen, R.string.pref_shortcut_4finger_1tap_bottom_key)
     fourFingerTap(service.resources.displayMetrics.heightPixels - 40f)
     assertEquals(listOf(GESTURE_4_FINGER_SINGLE_TAP_BOTTOM), service.gestures)
+  }
+
+  @Test
+  fun fourFingerTapWithFingersInBothHalvesIsTheFourFingerTap() {
+    assign(R.string.shortcut_value_first_in_screen, R.string.pref_shortcut_4finger_1tap_top_key)
+    assign(R.string.shortcut_value_last_in_screen, R.string.pref_shortcut_4finger_1tap_bottom_key)
+    val height = service.resources.displayMetrics.heightPixels.toFloat()
+    // The first finger, the last to lift, is in the top half, and the middle of the fingers too.
+    fourFingerTap(floatArrayOf(40f, 60f, 80f, height - 40f))
+    assertEquals(listOf(AccessibilityService.GESTURE_4_FINGER_SINGLE_TAP), service.gestures)
   }
 
   @Test
