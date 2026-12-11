@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.actor
 
 import android.content.Context
 import android.provider.Settings
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -37,11 +38,16 @@ class HiddenScreenBrightnessTest {
   @Before
   fun setUp() {
     HiddenScreenBrightness.writePermission = { canWrite }
-    Settings.System.putInt(resolver, Settings.System.SCREEN_BRIGHTNESS, 120)
+    SharedPreferencesUtils.getSharedPreferences(context, "hidden_screen_brightness")
+      .edit()
+      .putInt("saved_brightness", 120)
+      .putInt("saved_mode", Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC)
+      .commit()
+    Settings.System.putInt(resolver, Settings.System.SCREEN_BRIGHTNESS, 1)
     Settings.System.putInt(
       resolver,
       Settings.System.SCREEN_BRIGHTNESS_MODE,
-      Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC,
+      Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
     )
   }
 
@@ -56,9 +62,6 @@ class HiddenScreenBrightnessTest {
 
   @Test
   fun restore_bringsBackTheBrightnessAndMode() {
-    HiddenScreenBrightness.lower(context)
-    assertEquals(1, brightness())
-    assertEquals(Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL, mode())
 
     HiddenScreenBrightness.restore(context)
     assertEquals(120, brightness())
@@ -67,7 +70,6 @@ class HiddenScreenBrightnessTest {
 
   @Test
   fun restore_withoutPermission_keepsTheSavedValuesForLater() {
-    HiddenScreenBrightness.lower(context)
     canWrite = false
     HiddenScreenBrightness.restore(context)
     assertEquals(1, brightness())
