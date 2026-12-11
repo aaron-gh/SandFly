@@ -15,13 +15,16 @@
  */
 package io.github.aaron_gh.sandfly.screenreader.monitor;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
+import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.utils.ProximitySensor;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import java.util.function.BooleanSupplier;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -33,12 +36,13 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class ProximitySensorMonitor {
 
   /** How long the sensor stays on after speech ends, for speech that follows at once. */
-  private static final long STOP_DELAY_MS = 3000;
+  @VisibleForTesting static final long STOP_DELAY_MS = 3000;
 
   /** Proximity sensor for implementing "shut up" functionality. */
   private @Nullable ProximitySensor proximitySensor;
 
-  private final SandFlyService service;
+  private final Context context;
+  private final BooleanSupplier instanceActive;
   private final SharedPreferences prefs;
   private final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -53,8 +57,17 @@ public class ProximitySensorMonitor {
 
   public ProximitySensorMonitor(
       SandFlyService service, ProximitySensor.ProximityChangeListener proximityChangeListener) {
-    this.service = service;
-    prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    this(service, service::isInstanceActive, proximityChangeListener);
+  }
+
+  @VisibleForTesting
+  ProximitySensorMonitor(
+      Context context,
+      BooleanSupplier instanceActive,
+      ProximitySensor.ProximityChangeListener proximityChangeListener) {
+    this.context = context;
+    this.instanceActive = instanceActive;
+    prefs = SharedPreferencesUtils.getSharedPreferences(context);
     this.proximityChangeListener = proximityChangeListener;
   }
 
@@ -93,19 +106,19 @@ public class ProximitySensorMonitor {
     final boolean silenceOnProximity =
         SharedPreferencesUtils.getBooleanPref(
             prefs,
-            service.getResources(),
+            context.getResources(),
             R.string.pref_proximity_key,
             R.bool.pref_proximity_default);
     setSilenceOnProximity(silenceOnProximity);
   }
 
   private void update() {
-    if (!silenceOnProximity || !speaking || !service.isInstanceActive()) {
+    if (!silenceOnProximity || !speaking || !instanceActive.getAsBoolean()) {
       stopSensor();
       return;
     }
     if (proximitySensor == null) {
-      proximitySensor = new ProximitySensor(service);
+      proximitySensor = new ProximitySensor(context);
       proximitySensor.setProximityChangeListener(proximityChangeListener);
     }
     proximitySensor.start();
