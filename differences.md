@@ -161,6 +161,8 @@ When a swipe moves past a list item that reaches the edge of the list, such as a
 
 This applies to lists with one column whose indexes run down the screen, and whose item has no other controls. SandFly must have had at least two items of the list on screen before it jumps. Swipes back and other lists still scroll a page at a time. After each page, SandFly reads the position of the focused item every 30 ms and searches as soon as the list slows down, at most 300 ms after the scroll, instead of waiting for the list to stop. For an item that fills the list, SandFly reads a small part of the item instead, since the bounds of the item don't change while the list moves. If the next item still isn't on screen then, SandFly scrolls again at once. When the focused item is the last row of the list on screen and has no other part that takes focus, SandFly scrolls before it reads the order of the items in the whole window.
 
+When the focused item is a scroll area itself, such as an empty one over a page, and its scrolls keep showing nothing after it, a swipe stops scrolling after at most 11 scrolls on a phone, or once the scrolls have moved it 100 screens, as the other searches that scroll do, and goes on as at the end of the screen. TalkBack scrolls for as long as the area accepts the scroll, with nothing spoken.
+
 ### Speaking the next item while a list scrolls
 
 When the next item is only partly on screen, SandFly speaks it first and then scrolls the rest of it into view, instead of scrolling before it speaks. An item with text that is off screen, such as a row whose title is cut off by the edge of the list, is scrolled into view first and then spoken, so that its text is included.

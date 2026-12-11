@@ -9734,22 +9734,63 @@ public class FocusProcessorForLogicalNavigation {
   // keeping search. We will add a test to cover this scenario.
   // TODO: Create a test to cover the case of stopping multiple auto scroll.
   public static final int MAX_MULTIPLE_AUTO_SCROLL_ATTEMPT = 100;
-  private static final int MAX_ELEMENT_AUTO_SCROLL_ATTEMPT = 10;
+  @VisibleForTesting static final int MAX_ELEMENT_AUTO_SCROLL_ATTEMPT = 10;
   public static final int MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER = 100;
 
   private boolean shouldKeepSearch(NavigationAction navigationAction) {
-    // Off watches, a limit keeps a search in an endless feed short. Only element moves get here.
+    // Only build version at least P supports scroll delta.
+    return BuildVersionUtils.isAtLeastP() && withinDeviceScrollLimits(navigationAction);
+  }
+
+  /**
+   * Whether the search of {@code navigationAction} may scroll again, by {@link
+   * #withinScrollLimits} with this device's limit of scrolls.
+   */
+  private boolean withinDeviceScrollLimits(NavigationAction navigationAction) {
+    // Off watches, a limit keeps a search in an endless feed short.
     int maxAttempts =
         SandFlyFeatureSupport.supportMultipleAutoScroll()
             ? MAX_MULTIPLE_AUTO_SCROLL_ATTEMPT
             : MAX_ELEMENT_AUTO_SCROLL_ATTEMPT;
     final Point screenPxSize = DisplayUtils.getScreenPixelSizeWithoutWindowDecor(service);
-    return navigationAction.autoScrollAttempt <= maxAttempts
-        && (BuildVersionUtils.isAtLeastP() // Only build version at least P supports scroll delta.
-            && Math.abs(navigationAction.prevScrollDeltaSumX)
-                < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenPxSize.x
-            && Math.abs(navigationAction.prevScrollDeltaSumY)
-                < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenPxSize.y);
+    return withinScrollLimits(
+        navigationAction.autoScrollAttempt,
+        maxAttempts,
+        navigationAction.prevScrollDeltaSumX,
+        navigationAction.prevScrollDeltaSumY,
+        screenPxSize.x,
+        screenPxSize.y);
+  }
+
+  /**
+   * Whether the limits of {@link #withinDeviceScrollLimits} apply to a swipe whose scroll showed
+   * nothing after its pivot and that would scroll again: only when the pivot is the scrolled list
+   * itself, such as an empty scroll area over a page, as nothing can come after it but its own
+   * content. A pivot inside the list, such as a post taller than many screens, is left to scroll
+   * until the next item shows.
+   */
+  @VisibleForTesting
+  static boolean limitsRepeatedScroll(boolean pivotIsList, boolean shouldScroll) {
+    return pivotIsList && shouldScroll;
+  }
+
+  /**
+   * Whether a search that has scrolled {@code attempt} times may scroll again: while {@code
+   * attempt} is at most {@code maxAttempts}, and the scrolls together have moved the list by less
+   * than {@link #MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER} screens each way. Before Android P, which
+   * gives no scroll deltas, the sums stay 0 and only the scrolls count.
+   */
+  @VisibleForTesting
+  static boolean withinScrollLimits(
+      int attempt,
+      int maxAttempts,
+      int deltaSumX,
+      int deltaSumY,
+      int screenWidth,
+      int screenHeight) {
+    return attempt <= maxAttempts
+        && Math.abs(deltaSumX) < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenWidth
+        && Math.abs(deltaSumY) < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenHeight;
   }
 
   /**
@@ -9952,8 +9993,20 @@ public class FocusProcessorForLogicalNavigation {
                 && previousRect.equals(newRect)
                 && !fillsList(newRect, scrolledNode)
                 && AccessibilityNodeInfoUtils.hasAncestor(focusBeforeScroll, scrolledNode);
+        // The search below scrolls again without checking the limits that other searches keep, so
+        // they are checked here.
+        boolean scrollLimitReached =
+            limitsRepeatedScroll(focusBeforeScroll.equals(scrolledNode), sourceAction.shouldScroll)
+                && !withinDeviceScrollLimits(navigationAction);
         if (listDidNotMove && sourceAction.shouldScroll) {
           LogUtils.d(TAG, "After the scroll: the pivot inside the list didn't move; not scrolling it again.");
+          navigationAction =
+              NavigationAction.Builder.copy(navigationAction).setShouldScroll(false).build();
+        } else if (scrollLimitReached) {
+          LogUtils.d(
+              TAG,
+              "After the scroll: %d scrolls showed nothing after the pivot; not scrolling again.",
+              navigationAction.autoScrollAttempt);
           navigationAction =
               NavigationAction.Builder.copy(navigationAction).setShouldScroll(false).build();
         } else if (settled
@@ -9962,7 +10015,10 @@ public class FocusProcessorForLogicalNavigation {
             && scrollAgainAtOnce(scrolledNode, focusBeforeScroll, navigationAction, eventId)) {
           return;
         }
-        if (!listDidNotMove && previousRect.equals(newRect) && sourceAction.shouldScroll) {
+        if (!listDidNotMove
+            && !scrollLimitReached
+            && previousRect.equals(newRect)
+            && sourceAction.shouldScroll) {
           if (sourceAction.isPrevScrolled) {
             LogUtils.d(TAG, "Pivot didn't move but has scrolls. Repeat until to find the next.");
           } else {
