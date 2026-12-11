@@ -546,6 +546,17 @@ public class FailoverTextToSpeech {
   private final LocaleSpeechParams localeParams;
 
   /**
+   * Whether text marked with a language is spoken with a voice for it: whether its parameters are
+   * known, as {@link #speak} finds them. Until they are, the engine speaks it in its own language.
+   */
+  private final LanguageSwitch.VoiceCheck voiceCheck = this::hasVoiceFor;
+
+  private boolean hasVoiceFor(Locale locale) {
+    @Nullable String engine = ttsEngine;
+    return engine != null && localeParams.lookup(engine, locale) != null;
+  }
+
+  /**
    * How long speech plays the usual way after the audio mode changes, such as when a call starts or
    * ends. Engines can say nothing about the first speech after the mode changes for longer than
    * {@link #ENGINE_HANG_MS}.
@@ -1063,6 +1074,7 @@ public class FailoverTextToSpeech {
     lowLatencyAudio = prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, lowLatencyAudioDefault(context));
     preferNewerGoogleVoiceModel = prefs.getBoolean(PREF_GOOGLE_NEWER_VOICE_MODEL_KEY, false);
     readLanguageSwitches(prefs);
+    LanguageSwitch.setVoiceCheck(voiceCheck);
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     readEqualizer(prefs);
@@ -1948,6 +1960,7 @@ public class FailoverTextToSpeech {
     context.unregisterReceiver(screenReceiver);
     unregisterGoogleTtsFixCallbacks();
     endVoiceListings();
+    LanguageSwitch.clearVoiceCheck(voiceCheck);
     localeParams.shutdown();
     mHandler.removeCallbacksAndMessages(null);
 

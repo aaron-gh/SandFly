@@ -20,6 +20,7 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.LocaleSpan;
+import androidx.annotation.VisibleForTesting;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -116,14 +117,75 @@ public final class LanguageSwitch {
     return (sameLanguage ? switchDialects : switchLanguages) ? marked : chosen;
   }
 
-  /** Returns the language text marked as {@code marked} is spoken in, which may be the voice's. */
+  /**
+   * Returns the language text marked as {@code marked} is spoken in, which may be the voice's: the
+   * language speech switches to, unless the speech engine has no voice for it, in which case the
+   * engine speaks it in its own language.
+   */
   static Locale spokenLanguage(@Nullable Locale marked) {
-    Locale toSpeak = localeToSpeak(marked);
-    if (toSpeak != null) {
+    Locale chosen = chosenLanguage;
+    Locale voice = voiceLanguage;
+    Locale own = chosen != null ? chosen : voice;
+    if (VoiceProfiles.isProfileActive()) {
+      // Only text in a language with a voice profile of its own changes voice.
+      return marked != null && LanguageVoices.profileFor(marked) != null ? marked : own;
+    }
+    @Nullable Locale toSpeak = localeToSpeak(marked);
+    return spokenLanguage(
+        toSpeak,
+        own,
+        voice,
+        toSpeak != null && LanguageVoices.profileFor(toSpeak) != null,
+        voiceCheck);
+  }
+
+  /**
+   * Returns the language text is spoken in.
+   *
+   * @param toSpeak the language speech switches to, from {@link #localeToSpeak}, or null if none
+   * @param own the language unmarked text is spoken in: the one chosen, else the voice's
+   * @param voice the speech engine's language, which it speaks a language it has no voice for in
+   * @param ownProfile whether {@code toSpeak} has a voice profile of its own, which says it
+   * @param check whether the engine has a voice for a language, or null if that isn't known
+   */
+  @VisibleForTesting
+  static Locale spokenLanguage(
+      @Nullable Locale toSpeak,
+      Locale own,
+      Locale voice,
+      boolean ownProfile,
+      @Nullable VoiceCheck check) {
+    if (toSpeak == null) {
+      return own;
+    }
+    if (ownProfile
+        || unlessVoiceLanguage(toSpeak, voice) == null
+        || check == null
+        || check.hasVoice(toSpeak)) {
       return toSpeak;
     }
-    Locale chosen = chosenLanguage;
-    return chosen != null ? chosen : voiceLanguage;
+    return voice;
+  }
+
+  /** Says whether the speech engine has a voice for a language, as speech finds it now. */
+  public interface VoiceCheck {
+    /** Returns whether text marked as {@code language} is spoken with a voice for it. */
+    boolean hasVoice(Locale language);
+  }
+
+  /** The speech engine's voice check, or null while there is no engine. */
+  private static volatile @Nullable VoiceCheck voiceCheck;
+
+  /** Sets the speech engine's voice check, as speech starts. */
+  static void setVoiceCheck(VoiceCheck check) {
+    voiceCheck = check;
+  }
+
+  /** Removes {@code check}, as speech shuts down, unless another replaced it. */
+  static void clearVoiceCheck(VoiceCheck check) {
+    if (voiceCheck == check) {
+      voiceCheck = null;
+    }
   }
 
   /** Tells the language guesser that the texts of a new utterance follow. */
