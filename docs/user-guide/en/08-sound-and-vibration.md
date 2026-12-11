@@ -342,7 +342,7 @@ The setting needs a permission that Android doesn't give to screen readers. Unti
 
 SandFly uses the proximity sensor to detect the phone at your ear.
 
-**Reset accessibility audio after calls** moves SandFly audio back from the earpiece when Android leaves accessibility audio on the earpiece after a call, such as a call in a messaging app. It's off by default, requires Android 13 or later, and runs through Shizuku or root. Turning it on asks Shizuku to allow SandFly. Without Shizuku, the summary shows an adb command that resets the audio once; open the actions menu on the setting and choose **Copy command** to copy it.
+**Reset accessibility audio after calls** moves SandFly audio back from the earpiece when Android leaves accessibility audio on the earpiece after a call, such as a call in a messaging app. It's off by default, requires Android 13 or later, and runs through Shizuku or root. Turning it on asks Shizuku to allow SandFly. Without Shizuku, the summary shows an adb command that resets the audio once; open the actions menu on the setting and choose **Copy command** to copy it. The command doesn't work on every device.
 
 ### Reading controls for sound and volume {#sound-reading-controls}
 

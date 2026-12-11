@@ -865,7 +865,7 @@
     <!-- Title of the setting that moves accessibility audio off the earpiece when Android leaves it there after a call. [CHAR LIMIT=NONE] -->
     <string name="title_pref_reset_accessibility_audio">Reset accessibility audio after calls</string>
     <!-- Summary of that setting when Shizuku does not allow SandFly. %1$s is the adb command that resets the output once. [CHAR LIMIT=NONE] -->
-    <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Needs Shizuku. Without Shizuku, run this command with adb when speech plays on the earpiece after a call: %1$s</string>
+    <string name="summary_pref_reset_accessibility_audio_needs_shizuku">Needs Shizuku. Without Shizuku, run this command with adb when speech plays on the earpiece after a call: %1$s. The path in the command changes when SandFly updates, so copy it again after an update. It does not work on every device.</string>
     <!-- Action on a setting that needs a permission granted with adb. Copies the adb command to the clipboard. [CHAR LIMIT=NONE] -->
     <string name="action_copy_command">Copy command</string>
     <!-- Shown after the adb command was copied to the clipboard. [CHAR LIMIT=NONE] -->
