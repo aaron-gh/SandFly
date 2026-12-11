@@ -147,6 +147,14 @@
     <string name="list_reading_turned_off">Stopped reading new items in this list</string>
     <!-- Spoken when the command Read new items in this list is run while focus is on no item in a list. [CHAR LIMIT=NONE] -->
     <string name="list_reading_no_list">Not in a list</string>
+    <!-- Command: from now on, SandFly speaks the text of the focused item each time it changes, such as a progress or status text, also after focus moves away; run again, it stops. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_item_monitoring">Turn monitoring of the focused item on or off</string>
+    <!-- Spoken after the command Turn monitoring of the focused item on or off starts monitoring the focused item. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_on">Item monitoring on</string>
+    <!-- Spoken after the command Turn monitoring of the focused item on or off stops monitoring. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_off">Item monitoring off</string>
+    <!-- Spoken when the monitored item, or its window, is no longer on the screen, which stops monitoring. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_item_gone">Monitored item removed. Item monitoring off</string>
     <!-- Shown in Read new items in lists when no list has its new items read. [CHAR LIMIT=NONE] -->
     <string name="list_reading_empty">No lists</string>
     <!-- Action on a list in Read new items in lists: SandFly no longer reads its new items. [CHAR LIMIT=NONE] -->

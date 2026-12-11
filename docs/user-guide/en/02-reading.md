@@ -223,6 +223,15 @@ The **Read new items in this list** command, in the **Reading** category, does t
 
 **Verbosity** > **Read new items in lists** lists the lists whose new items are read, with the name of the app of each. Double-tap a list and choose **Remove**, or use **Remove** in its **Actions**, to stop reading its new items. **Remove all lists**, at the end, removes every list.
 
+#### Monitor the focused item {#reading-monitor-item}
+
+The **Turn monitoring of the focused item on or off** command, in the **Reading** category, monitors the focused item, such as a progress bar or a status text. SandFly announces **Item monitoring on**, and from then on reads the text of that item each time it changes, also after focus moves to other items. Run the command again to stop; SandFly announces **Item monitoring off**. It has no gesture or keyboard shortcut by default; see [](#gestures-change).
+
+- SandFly reads the text, content description and state description of the item and of the items in it, such as the percent of a progress bar.
+- A change is read after the speech in progress, at most two a second. When the text changes again before it is read, only the newest text is read.
+- One item is monitored at a time. When the item or its window is no longer on the screen, monitoring stops and SandFly announces **Monitored item removed. Item monitoring off**. Monitoring also stops when SandFly pauses.
+- Without a focused item, the command says **No item has focus**.
+
 ### Windows, containers and items below {#reading-windows}
 
 - To move to the next window, swipe down with four fingers. To move to the previous window, swipe up with four fingers. These are **Next window** and **Previous window**.

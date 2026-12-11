@@ -172,6 +172,7 @@ import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController
 import io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsApps;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.itemmonitor.ItemMonitor;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpeechEarpiece;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechhistory.SpeechHistoryFragment;
@@ -633,6 +634,7 @@ public class GestureController {
     R.string.shortcut_value_speak_position,
     R.string.shortcut_value_speak_coordinates,
     R.string.shortcut_value_toggle_list_reading,
+    R.string.shortcut_value_toggle_item_monitoring,
     R.string.shortcut_value_copy_item_details,
     R.string.shortcut_value_copy_screen_tree,
     R.string.shortcut_value_repeat_last_spoken_phrase,
@@ -1793,6 +1795,11 @@ public class GestureController {
       ListReading.toggleAround(
           service, accessibilityFocusMonitor.getAccessibilityFocus(false), pipeline);
       result = true;
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_item_monitoring))) {
+      @Nullable ItemMonitor itemMonitor = service.getItemMonitor();
+      if (itemMonitor != null) {
+        itemMonitor.toggle(accessibilityFocusMonitor.getAccessibilityFocus(false));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_speak_coordinates))) {
       result =
           pipeline.returnFeedback(
