@@ -46,6 +46,9 @@ class TextFieldActivation {
   /** Whether the user is interacting with a control that takes the arrow keys. */
   private var interacting = false
 
+  // A native Tab can put input focus on a field while the keymap still reads it before activation.
+  private var readingWebTabWindow: Int? = null
+
   /**
    * SandFly focus moved to [node]. [moving] is whether the user moved it, with a SandFly command or
    * by touch, rather than typed or opened a new screen since. [usesArrowKeys] says whether [node] is
@@ -77,6 +80,7 @@ class TextFieldActivation {
   /** A key other than a modifier was pressed, or the screen touched. */
   fun onInput() {
     activated = false
+    readingWebTabWindow = null
   }
 
   /**
@@ -96,6 +100,12 @@ class TextFieldActivation {
   fun onTab() {
     activated = true
   }
+
+  fun onWebTabWithoutEditing(windowId: Int) {
+    readingWebTabWindow = windowId
+  }
+
+  fun isReadingWebTab(windowId: Int): Boolean = readingWebTabWindow == windowId
 
   /** [node] was clicked, as by a double tap. */
   fun onClicked(node: AccessibilityNodeInfoCompat) {
@@ -126,6 +136,7 @@ class TextFieldActivation {
   fun isInteracting(): Boolean = interacting
 
   fun reset() {
+    readingWebTabWindow = null
     movedTo = null
     lastFocus = null
     activated = false

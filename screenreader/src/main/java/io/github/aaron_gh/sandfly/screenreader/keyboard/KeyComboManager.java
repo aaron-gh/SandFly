@@ -70,6 +70,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingActivity;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
+import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Performance;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
@@ -883,6 +884,9 @@ public class KeyComboManager
     } else if (event.getEventType() == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       navigatedSinceTyping = true;
       textFieldActivation.onInput();
+    }
+    if (keyComboMapper != null) {
+      keyComboMapper.onAccessibilityEvent(event);
     }
     onTextFieldActivationEvent(event);
     if (event.getEventType() != AccessibilityEvent.TYPE_VIEW_FOCUSED
@@ -1702,7 +1706,14 @@ public class KeyComboManager
       onKeyboardAction(click);
       return;
     }
-    performKeyboardAction(click, EVENT_ID_UNTRACKED);
+    activateFocusedItemWithEnter();
+  }
+
+  private void activateFocusedItemWithEnter() {
+    if (keyComboMapper != null) {
+      keyComboMapper.focusWebFieldForActivation();
+    }
+    performKeyboardAction(SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK, EVENT_ID_UNTRACKED);
   }
 
   /**
@@ -1835,6 +1846,40 @@ public class KeyComboManager
     }
   }
 
+  private static boolean isTab(int keyCode, int modifiers) {
+    return keyCode == KeyEvent.KEYCODE_TAB
+        && (modifiers == KeyComboModel.NO_MODIFIER || modifiers == KeyEvent.META_SHIFT_ON);
+  }
+
+  @VisibleForTesting
+  static boolean matchesNativeTab(SandFlyPhysicalKeyboardShortcut action, KeyCombo combo) {
+    if (combo.isTriggerModifierUsed()
+        || combo.getPrefixKeyCode() != KeyComboModel.NO_PREFIX_KEY_CODE
+        || combo.getKeyCode() != KeyEvent.KEYCODE_TAB) {
+      return false;
+    }
+    return switch (combo.getModifiers()) {
+      case KeyComboModel.NO_MODIFIER ->
+          action == SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_FOCUSABLE;
+      case KeyEvent.META_SHIFT_ON ->
+          action == SandFlyPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_FOCUSABLE;
+      default -> false;
+    };
+  }
+
+  private boolean passWebTab() {
+    AccessibilityNodeInfoCompat focus = keyComboMapper == null ? null : keyComboMapper.webInputFocus();
+    if (focus == null) {
+      return false;
+    }
+    if (KeyComboManagerHelper.tabStartsEditing(context)) {
+      textFieldActivation.onTab();
+    } else {
+      textFieldActivation.onWebTabWithoutEditing(focus.getWindowId());
+    }
+    return true;
+  }
+
   /** Follows SandFly focus moving to text fields, and clicks on them. */
   private void onTextFieldActivationEvent(AccessibilityEvent event) {
     int type = event.getEventType();
@@ -1852,7 +1897,7 @@ public class KeyComboManager
     } else {
       textFieldActivation.onAccessibilityFocused(
           source,
-          /* moving= */ navigatedSinceTyping,
+          /* moving= */ navigatedSinceTyping || isReadingFieldAfterWebTab(source),
           () -> KeyComboManagerHelper.usesArrowKeys(source));
     }
   }
@@ -2459,6 +2504,9 @@ public class KeyComboManager
                       /* triggerModifierUsed= */ false),
                   triggerModifier)))
           && (isEditingTextWithAccessibilityFocus() || (plainKeys() && isTyping()))) {
+        if (isTab(event.getKeyCode(), otherModifiers)) {
+          passWebTab();
+        }
         passedKeys.addAll(currentKeysDown);
         return false;
       }
@@ -2469,7 +2517,7 @@ public class KeyComboManager
                 KeyComboModel.NO_PREFIX_KEY_CODE,
                 event.getKeyCode(),
                 /* triggerModifierUsed= */ false);
-        performKeyboardAction(SandFlyPhysicalKeyboardShortcut.PERFORM_CLICK, EVENT_ID_UNTRACKED);
+        activateFocusedItemWithEnter();
         performedCombo = true;
         hasPartialMatch = false;
         return true;
@@ -2486,7 +2534,12 @@ public class KeyComboManager
                 getConvertedKeyCode(event),
                 /* triggerModifierUsed= */ false);
         currentKeyCombo = plainKeyCombo;
-        performedCombo = matchAndPerformKeyCombo(plainKeyCombo, triggerModifier);
+        performedCombo =
+            matchAndPerformKeyCombo(
+                plainKeyCombo,
+                triggerModifier,
+                /* browseModeKeys= */ true,
+                /* allowNativeWebTab= */ true);
         hasPartialMatch = false;
         if (performedCombo) {
           return true;
@@ -2539,7 +2592,12 @@ public class KeyComboManager
     // If the current set of keys is a partial combo, consume the event.
     hasPartialMatch = false;
 
-    performedCombo = matchAndPerformKeyCombo(currentKeyCombo, triggerModifier);
+    performedCombo =
+        matchAndPerformKeyCombo(
+            currentKeyCombo,
+            triggerModifier,
+            /* browseModeKeys= */ true,
+            /* allowNativeWebTab= */ true);
     if (performedCombo) {
       return true;
     }
@@ -2554,7 +2612,11 @@ public class KeyComboManager
               getConvertedKeyCode(event),
               /* triggerModifierUsed= */ false);
       performedCombo =
-          matchAndPerformKeyCombo(plainKeyCombo, triggerModifier, /* browseModeKeys= */ false);
+          matchAndPerformKeyCombo(
+              plainKeyCombo,
+              triggerModifier,
+              /* browseModeKeys= */ false,
+              /* allowNativeWebTab= */ false);
       if (performedCombo) {
         return true;
       }
@@ -2627,15 +2689,17 @@ public class KeyComboManager
   }
 
   private boolean matchAndPerformKeyCombo(KeyCombo keyCombo, int triggerModifier) {
-    return matchAndPerformKeyCombo(keyCombo, triggerModifier, /* browseModeKeys= */ true);
+    return matchAndPerformKeyCombo(
+        keyCombo, triggerModifier, /* browseModeKeys= */ true, /* allowNativeWebTab= */ false);
   }
 
   /**
    * Runs the shortcut [keyCombo] presses. With [browseModeKeys], keys without the SandFly key run
    * the keymap's shortcut of the same keys in browse mode first while browse mode is on.
+   * Only a physical Tab or Shift + Tab can be handed back to the app.
    */
   private boolean matchAndPerformKeyCombo(
-      KeyCombo keyCombo, int triggerModifier, boolean browseModeKeys) {
+      KeyCombo keyCombo, int triggerModifier, boolean browseModeKeys, boolean allowNativeWebTab) {
     // Check if it's a sequenced key combo.
     if (isSequenceKeyInfraSupported()) {
       if (keyCombo.isSequenceKeyPrefixCombo()) {
@@ -2726,6 +2790,11 @@ public class KeyComboManager
         if (ProHooks.interceptCommand(Commands.valueOfKeyboardAction(context, action))) {
           performedCombo = true;
           return true;
+        }
+        if (allowNativeWebTab && matchesNativeTab(action, keyCombo) && passWebTab()) {
+          // The web control and SandFly are on the same item. Give both key events to the app.
+          hasPartialMatch = false;
+          return false;
         }
         EventId eventId =
             Performance.getInstance().onKeyComboEventReceived(action.getKeyboardShortcutOrdinal());
@@ -3092,6 +3161,12 @@ public class KeyComboManager
       return;
     }
 
+    if (isReadingFieldAfterWebTab(sourceNode)) {
+      if (!browseModeTurnedOffByUser && !browseModeEnabled) {
+        setBrowseModeEnabledInternal(true, /* makeSpeechFeedbackInterruptive= */ false);
+      }
+      return;
+    }
     if (KeyComboManagerHelper.shouldTurnOffBrowseMode(sourceNode)) {
       // When smart browse mode turns off browse mode, don't make speech feedback interruptive.
       setBrowseModeEnabledInternal(false, /* makeSpeechFeedbackInterruptive= */ false);
@@ -3099,6 +3174,12 @@ public class KeyComboManager
       recordBrowseModeStateWhenOff(BROWSE_MODE_TURNED_OFF_BY_SMART_BROWSE_MODE);
       return;
     }
+  }
+
+  private boolean isReadingFieldAfterWebTab(AccessibilityNodeInfoCompat node) {
+    return textFieldActivation.isReadingWebTab(node.getWindowId())
+        && KeyComboManagerHelper.isTextField(node)
+        && WebInterfaceUtils.supportsWebActions(node);
   }
 
   @VisibleForTesting

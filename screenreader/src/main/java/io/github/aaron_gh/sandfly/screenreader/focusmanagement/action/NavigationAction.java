@@ -77,6 +77,8 @@ public class NavigationAction {
 
   public final boolean shouldWrap;
   public final boolean shouldScroll;
+  /** Whether a web boundary continues through the surrounding app. */
+  public final boolean shouldContinueOutsideWeb;
   public final boolean useInputFocusAsPivotIfEmpty;
   public final CursorGranularity originalNavigationGranularity;
   public final int autoScrollAttempt;
@@ -94,6 +96,7 @@ public class NavigationAction {
     inputMode = builder.inputMode;
     shouldWrap = builder.shouldWrap;
     shouldScroll = builder.shouldScroll;
+    shouldContinueOutsideWeb = builder.shouldContinueOutsideWeb;
     useInputFocusAsPivotIfEmpty = builder.useInputFocusAsPivotIfEmpty;
     originalNavigationGranularity = builder.originalNavigationGranularity;
     autoScrollAttempt = builder.autoScrollAttempt;
@@ -114,6 +117,7 @@ public class NavigationAction {
         inputMode,
         shouldWrap,
         shouldScroll,
+        shouldContinueOutsideWeb,
         useInputFocusAsPivotIfEmpty,
         originalNavigationGranularity,
         autoScrollAttempt,
@@ -136,6 +140,7 @@ public class NavigationAction {
         && this.inputMode == other.inputMode
         && this.shouldWrap == other.shouldWrap
         && this.shouldScroll == other.shouldScroll
+        && this.shouldContinueOutsideWeb == other.shouldContinueOutsideWeb
         && this.useInputFocusAsPivotIfEmpty == other.useInputFocusAsPivotIfEmpty
         && this.originalNavigationGranularity == other.originalNavigationGranularity
         && this.autoScrollAttempt == other.autoScrollAttempt
@@ -194,6 +199,7 @@ public class NavigationAction {
     @SearchDirectionOrUnknown private int searchDirection = TraversalStrategy.SEARCH_FOCUS_UNKNOWN;
     private boolean shouldWrap = false;
     private boolean shouldScroll = false;
+    private boolean shouldContinueOutsideWeb = false;
     private boolean useInputFocusAsPivotIfEmpty = false;
     private @Nullable CursorGranularity originalNavigationGranularity = null;
     private int autoScrollAttempt = 0;
@@ -212,6 +218,7 @@ public class NavigationAction {
       builder.inputMode = action.inputMode;
       builder.shouldWrap = action.shouldWrap;
       builder.shouldScroll = action.shouldScroll;
+      builder.shouldContinueOutsideWeb = action.shouldContinueOutsideWeb;
       builder.useInputFocusAsPivotIfEmpty = action.useInputFocusAsPivotIfEmpty;
       builder.originalNavigationGranularity = action.originalNavigationGranularity;
       builder.autoScrollAttempt = action.autoScrollAttempt;
@@ -261,6 +268,12 @@ public class NavigationAction {
     @CanIgnoreReturnValue
     public Builder setShouldScroll(boolean shouldScroll) {
       this.shouldScroll = shouldScroll;
+      return this;
+    }
+
+    @CanIgnoreReturnValue
+    public Builder setShouldContinueOutsideWeb(boolean shouldContinueOutsideWeb) {
+      this.shouldContinueOutsideWeb = shouldContinueOutsideWeb;
       return this;
     }
 

@@ -65,6 +65,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 import android.util.Patterns;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
@@ -183,7 +185,23 @@ public class KeyComboMapper {
     this.gestureShortcutMapping = gestureShortcutMapping;
     screenReview = new ScreenReview(accessibilityService, pipeline, accessibilityFocusMonitor);
     objectNavigation =
-        new ObjectNavigation(accessibilityService, pipeline, accessibilityFocusMonitor);
+        new ObjectNavigation(
+            accessibilityService,
+            pipeline,
+            accessibilityFocusMonitor,
+            actorState == null ? null : actorState.getFocusHistory());
+  }
+
+  @Nullable AccessibilityNodeInfoCompat webInputFocus() {
+    return objectNavigation.webInputFocus();
+  }
+
+  void onAccessibilityEvent(AccessibilityEvent event) {
+    objectNavigation.onAccessibilityEvent(event);
+  }
+
+  void focusWebFieldForActivation() {
+    objectNavigation.focusWebFieldForActivation();
   }
 
   /** Returns the screen review, whose review cursor can take arrow keys. */

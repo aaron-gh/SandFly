@@ -237,6 +237,7 @@ public class FocusManagerInternal {
       boolean forceRefocusIfAlreadyFocused,
       @NonNull FocusActionInfo focusActionInfo,
       @Nullable EventId eventId) {
+    history.cancelPendingWebBoundaryNavigation();
     SheetsGrid.onFocusAction(focusActionInfo.sourceAction);
     if (focusActionInfo.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION) {
       // Keyboard and braille display users never touch the screen between such restores.
@@ -288,10 +289,12 @@ public class FocusManagerInternal {
       long actionTime) {
     if (WebInterfaceUtils.supportsWebActions(pivot)
         && focusActionInfo.navigationAction != null
-        && focusActionInfo.navigationAction.originalNavigationGranularity == CursorGranularity.DEFAULT) {
+        && (focusActionInfo.navigationAction.shouldContinueOutsideWeb
+            || focusActionInfo.navigationAction.originalNavigationGranularity
+                == CursorGranularity.DEFAULT)) {
       // The browser sends the actual target in its focus event. Looking it up immediately
       // reads the old cached focus, refreshes it, and builds a path before that event clears
-      // the cache again. Use the existing event-driven history path for default navigation.
+      // the cache again. Wait for the event for default navigation and moves through focusable items.
       history.onPendingWebNavigationAction(
           updateFocusActionInfoIfNecessary(focusActionInfo, null), actionTime,
           screenState.getStableScreenState(), pivot);

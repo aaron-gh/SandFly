@@ -147,9 +147,9 @@ public class WebActor {
       }
       return true;
     } else {
-      if (navigationAction.targetType == NavigationTarget.TARGET_DEFAULT) {
-        // A swipe past the page's last item goes on outside the page; "No next Default" said
-        // nothing useful.
+      if (navigationAction.targetType == NavigationTarget.TARGET_DEFAULT
+          || navigationAction.shouldContinueOutsideWeb) {
+        // These navigation commands continue through the surrounding app when the page ends.
         return false;
       }
       int resId =
