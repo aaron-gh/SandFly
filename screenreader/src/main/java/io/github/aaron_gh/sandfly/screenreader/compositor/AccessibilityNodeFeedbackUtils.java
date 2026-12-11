@@ -28,6 +28,7 @@ import android.text.TextUtils;
 import android.text.style.LocaleSpan;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
@@ -594,9 +595,43 @@ public class AccessibilityNodeFeedbackUtils {
                     && TextUtils.equals(node.getPackageName(), CLANK_PACKAGE_NAME))
             ? ""
             : context.getString(R.string.value_not_selected);
-    return (node != null && node.isSelected())
+    return (node != null && node.isSelected() && !isSelectedWithoutChoice(node))
         ? context.getString(R.string.value_selected)
         : unselectedStateText;
+  }
+
+  private static final String SYSTEM_UI_PACKAGE = "com.android.systemui";
+
+  /** The most siblings looked at for one that isn't selected. */
+  private static final int MAX_SIBLINGS_CHECKED = 50;
+
+  /**
+   * Returns whether a selected System UI control is selected without being chosen over others:
+   * whether none of its siblings of the same class is unselected. Samsung's One UI marks the
+   * controls of its quick panel as selected, all of them, and System UI marks text as selected to
+   * scroll it, so "selected" would be said on each control. A tab or item chosen from others,
+   * which are unselected, is still said to be selected.
+   */
+  @VisibleForTesting
+  static boolean isSelectedWithoutChoice(AccessibilityNodeInfoCompat node) {
+    if (!TextUtils.equals(node.getPackageName(), SYSTEM_UI_PACKAGE)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat parent = node.getParent();
+    if (parent == null) {
+      return true;
+    }
+    int count = Math.min(parent.getChildCount(), MAX_SIBLINGS_CHECKED);
+    for (int i = 0; i < count; i++) {
+      AccessibilityNodeInfoCompat sibling = parent.getChild(i);
+      if (sibling != null
+          && !sibling.isSelected()
+          && sibling.isVisibleToUser()
+          && TextUtils.equals(sibling.getClassName(), node.getClassName())) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /** Returns the node collapsed or expanded state. */
