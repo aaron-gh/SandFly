@@ -246,6 +246,12 @@
             android:exported="false"
             android:process=":mlkit" />
 
+        <!-- ML Kit usage logs. Without this service the logs have no backend, so they are dropped
+             instead of stored and uploaded by a scheduled job. -->
+        <service
+            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+            tools:node="remove" />
+
         <!-- On-device models can run on the GPU when these are present: on-device AI and Whisper. -->
         <uses-native-library android:name="libvndksupport.so" android:required="false" />
         <uses-native-library android:name="libOpenCL.so" android:required="false" />
