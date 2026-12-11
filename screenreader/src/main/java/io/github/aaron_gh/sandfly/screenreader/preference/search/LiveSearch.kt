@@ -177,6 +177,8 @@ class LiveSearch(
       FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT),
     )
     val list = listFactory.create(frame)
+    // The regular list and the results list save their scroll positions under separate IDs.
+    list.id = R.id.live_search_results_list
     list.adapter = adapter
     // A row updated in place is bound again in its own view, so accessibility focus stays on it.
     (list.itemAnimator as? SimpleItemAnimator)?.supportsChangeAnimations = false
