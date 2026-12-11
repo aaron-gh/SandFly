@@ -326,6 +326,9 @@ public class FocusProcessorForLogicalNavigation {
   /** Where the pivot of the last auto scroll was when that scroll started. */
   private final Rect pivotBoundsAtScrollStart = new Rect();
 
+  /** Whether the pivot was shown when the last auto scroll started. */
+  private boolean pivotShownAtScrollStart;
+
   /** The list of the last auto scroll, when it is known to scroll a page in one scroll event. */
   private @Nullable AccessibilityNodeInfoCompat oneEventScrollList;
 
@@ -8483,6 +8486,64 @@ public class FocusProcessorForLogicalNavigation {
     return bits == null ? 0 : bits;
   }
 
+  /**
+   * Searches {@code list} now when its scroll moved {@code pivot}, shown when the scroll started,
+   * off the screen without any scroll event. The pages of the OnePlus launcher do that: they move
+   * sideways in a ScrollView, which a pivot followed up and down doesn't show. The scroll's timeout
+   * would take the scroll as failed and move focus past the list. As after any scroll the pivot
+   * left, the search waits for the list to stop. Returns whether it found such a scroll.
+   */
+  private boolean searchIfScrolledSilently(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
+    if (!scrolledSilently(list, pivot, pivotShownAtScrollStart, scrollOfOneEventList)) {
+      return false;
+    }
+    LogUtils.d(
+        TAG,
+        "The list sent no scroll event in %d ms, but the focused item left the screen; searching.",
+        SystemClock.uptimeMillis() - lastAutoScrollUptime);
+    trackedCallback = null;
+    readListAgain(list);
+    // The 1 only says that the list scrolled, by an amount not known, as trackScroll's searches
+    // after the list stops pass when they don't know it either.
+    onAutoScrolled(list, EVENT_ID_UNTRACKED, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
+    return true;
+  }
+
+  /**
+   * Whether a scroll moved {@code pivot} off the screen without any scroll event: the pivot, shown
+   * when the scroll started ({@code shownAtStart}), is now hidden wholly past an edge of {@code
+   * list}, which is shown and still holds it. {@code oneEventList} is whether the list is known to
+   * send one scroll event for a page.
+   */
+  @VisibleForTesting
+  static boolean scrolledSilently(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      boolean shownAtStart,
+      boolean oneEventList) {
+    // A list known to send one scroll event for a page sends it when the page has moved.
+    if (oneEventList
+        || !shownAtStart
+        || AccessibilityNodeInfoUtils.isVisible(pivot)
+        || !AccessibilityNodeInfoUtils.isVisible(list)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    Rect listBounds = new Rect();
+    list.getBoundsInScreen(listBounds);
+    // A pivot hidden within the list or at its edge, such as an item the app collapsed or covered,
+    // doesn't show a scroll. The OnePlus launcher gives an icon moved off the screen bounds that
+    // end past the screen's edge, such as 0, 1530, -49, 1800, clipped on one side only.
+    boolean pastEdge =
+        now.right < listBounds.left
+            || now.left > listBounds.right
+            || now.bottom < listBounds.top
+            || now.top > listBounds.bottom;
+    return pastEdge && AccessibilityNodeInfoUtils.hasAncestor(pivot, list);
+  }
+
   /** How long after a scroll a list without row numbers counts as not scrolled by it. */
   private static final long UNSCROLLED_LIST_MS = 450;
 
@@ -8491,7 +8552,8 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Ends the scroll of {@code callback} as failed when {@code scrollable} has still sent no scroll
-   * event and the pivot is where it was when the scroll started, without filling the list.
+   * event and the pivot is where it was when the scroll started, without filling the list. If the
+   * pivot left the screen instead, the list scrolled without telling, and is searched.
    */
   private void moveOnIfListStillUnscrolled(
       AutoScrollCallback callback, AccessibilityNodeInfoCompat scrollable) {
@@ -8500,7 +8562,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat pivot = AccessibilityNodeInfoCompat.obtain(callback.pivot);
     AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.obtain(scrollable);
-    if (!pivot.refresh() || !list.refresh() || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
+    if (!pivot.refresh()
+        || !list.refresh()
+        // Only the default target waits for the list to stop after the pivot left it.
+        || (callback.sourceAction.targetType == NavigationTarget.TARGET_DEFAULT
+            && searchIfScrolledSilently(list, pivot))
+        || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
       return;
     }
     Rect now = new Rect();
@@ -10683,6 +10750,7 @@ public class FocusProcessorForLogicalNavigation {
       parent.scrollActionReturnedUptime = Long.MAX_VALUE;
       noteScrollWindow(pivot.getWindowId());
       pivot.getBoundsInScreen(parent.pivotBoundsAtScrollStart);
+      parent.pivotShownAtScrollStart = AccessibilityNodeInfoUtils.isVisible(pivot);
       parent.firstItemBoundsAfterPivotLeft = null;
       parent.scrollOfOneEventList = false;
       parent.oneEventScrollList = null;
