@@ -1313,13 +1313,7 @@ public class GestureController {
         || action.equals(service.getString(R.string.shortcut_value_perform_click_action))) {
       // Activate does what the one-finger double tap does, from any gesture, voice command,
       // braille command or script that runs it.
-      if (selectorController.activateDoubleTapSetting()) {
-        return;
-      } else if (SelectorController.getCurrentSetting(service).equals(Setting.ACTIONS)) {
-        selectorController.activateCurrentAction(eventId);
-      } else if (doubleTapMovesCursor(eventId)) {
-        return;
-      } else {
+      if (!selectorController.activateBeforeClick(eventId)) {
         result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
       }
     } else if (FeatureFlagReader.enableDoubleClickKeyboard(service)
@@ -2207,34 +2201,6 @@ public class GestureController {
     }
     return SwipeValueDirection.increases(
         performingGestureId, WindowUtils.isScreenLayoutRTL(service));
-  }
-
-  /**
-   * With Double-tap moves cursor to start or end on, Activate moves the cursor of the text field
-   * that accessibility focus is on, while it has input focus and the keyboard is shown, to the
-   * start of its text, or to the end when it is at the start. Returns whether it moved the cursor.
-   */
-  private boolean doubleTapMovesCursor(EventId eventId) {
-    if (!SharedPreferencesUtils.getBooleanPref(
-            SharedPreferencesUtils.getSharedPreferences(service),
-            service.getResources(),
-            R.string.pref_double_tap_moves_cursor_key,
-            R.bool.pref_double_tap_moves_cursor_default)
-        || !KeyboardUtils.isSoftKeyboardActive(service)) {
-      return false;
-    }
-    @Nullable AccessibilityNodeInfoCompat field =
-        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
-    if (field == null
-        || Role.getRole(field) != Role.ROLE_EDIT_TEXT
-        || !field.isFocused()
-        || field.isShowingHintText()
-        || TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(field))) {
-      return false;
-    }
-    boolean atStart = field.getTextSelectionStart() == 0 && field.getTextSelectionEnd() == 0;
-    return pipeline.returnFeedback(
-        eventId, Feedback.edit(field, atStart ? CURSOR_TO_END : CURSOR_TO_BEGINNING));
   }
 
   public void setCaptureGestureIdToAnnouncements(
