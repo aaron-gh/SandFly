@@ -1719,7 +1719,7 @@ The recorded steps hold what the actions imply: scrolls in a list followed by a 
 
 ### Inspect items
 
-**Inspect focused item**, in the **Developer settings** category, opens a window with the details of the focused item under headings: **Texts** (text, description, hint and state, named as **Match in** names them), **Item types**, **Items inside**, **Script details** (resource ID, role, class and rules) and **App** (app, activity and window). **Copy all** copies them as text, and activating a line copies its value. **Copy item details** copies the same details without the window, and **Copy screen tree** copies every item on screen as JSON. All three can be assigned to gestures, and added to the SandFly menu, where they are off by default.
+**Inspect focused item**, in the **Developer settings** category, opens a window with the details of the focused item under headings: **Texts** (text, description, hint and state, named as **Match in** names them), **Item types**, **Items inside**, **Script details** (resource ID, role, class and rules), **Properties** (states, actions, row and column in a list or table, bounds on the screen, window type and title, number of items directly inside and depth in the window) and **App** (app, activity and window). **Copy all** copies them as text, and activating a line copies its value. **Copy item details** copies the same details without the window, and **Copy screen tree** copies every item on screen as JSON. All three can be assigned to gestures, and added to the SandFly menu, where they are off by default.
 
 ## Direct touch
 

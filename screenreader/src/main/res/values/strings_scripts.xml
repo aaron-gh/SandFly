@@ -274,6 +274,8 @@
     <string name="item_details_inside">Items inside</string>
     <!-- Heading in the Item details window: the id, role and class name scripts use. [CHAR LIMIT=40] -->
     <string name="item_details_script">Script details</string>
+    <!-- Heading in the Item details window: the item's accessibility properties, such as its states, actions, bounds on the screen and window. [CHAR LIMIT=40] -->
+    <string name="item_details_properties">Properties</string>
     <!-- Heading in the Item details window: the app, activity and window the item is in. [CHAR LIMIT=40] -->
     <string name="item_details_app">App</string>
 
