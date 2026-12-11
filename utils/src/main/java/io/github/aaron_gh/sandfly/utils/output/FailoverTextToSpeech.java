@@ -364,6 +364,8 @@ public class FailoverTextToSpeech {
 
   private volatile boolean lowLatencyAudio = false;
   private volatile boolean preferNewerGoogleVoiceModel;
+  /** {@link VoiceProfiles#GOOGLE_NEWER_MODEL} of the voice profile in use. */
+  private volatile boolean profilePrefersNewerGoogleVoiceModel;
 
   /**
    * The equalizer values of the voice in use, or null if flat with no effects. See {@link
@@ -1077,6 +1079,7 @@ public class FailoverTextToSpeech {
     LanguageSwitch.setVoiceCheck(voiceCheck);
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
+    readProfileGoogleModel(prefs);
     readEqualizer(prefs);
     outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
@@ -1170,6 +1173,15 @@ public class FailoverTextToSpeech {
    */
   public static @Nullable String getSystemDefaultEngine(Context context) {
     return TextToSpeechUtils.defaultEngine(context);
+  }
+
+  /**
+   * Whether {@code engine}, or the system's default engine when it is empty, is Google's speech
+   * engine, the only one {@link #PREF_GOOGLE_NEWER_VOICE_MODEL_KEY} applies to.
+   */
+  public static boolean isGoogleEngine(Context context, @Nullable String engine) {
+    String resolved = TextUtils.isEmpty(engine) ? getSystemDefaultEngine(context) : engine;
+    return PACKAGE_GOOGLE_TTS.equals(resolved);
   }
 
   public static String getEngineDisplayName(Context context, String enginePackage) {
@@ -2533,6 +2545,12 @@ public class FailoverTextToSpeech {
     return VoiceProfiles.isProfileActive() || equalizerValues != null ? null : speechCacheManager;
   }
 
+  private void readProfileGoogleModel(SharedPreferences prefs) {
+    VoiceProfile profile = VoiceProfiles.active();
+    profilePrefersNewerGoogleVoiceModel =
+        profile != null && VoiceProfiles.keepsGoogleNewerModel(prefs, profile.id());
+  }
+
   /**
    * Reads the voice profile in use, and moves to its engine and voice if they changed. Changes to
    * its volume, rate and pitch are applied by the speech controller.
@@ -2541,6 +2559,7 @@ public class FailoverTextToSpeech {
     VoiceProfile previous = VoiceProfiles.active();
     VoiceProfile profile = VoiceProfiles.readActive(prefs);
     VoiceProfiles.setActive(profile);
+    readProfileGoogleModel(prefs);
     if (profile == null ? previous == null : profile.sameVoiceAs(previous)) {
       return;
     }
@@ -3245,8 +3264,12 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
+    boolean prefersNewerModel =
+        VoiceProfiles.isProfileActive()
+            ? profilePrefersNewerGoogleVoiceModel
+            : preferNewerGoogleVoiceModel;
     boolean useNewerGoogleModel =
-        preferNewerGoogleVoiceModel && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
+        prefersNewerModel && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
     @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle), useNewerGoogleModel);
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
       return engineSpeak(text, queueMode, bundle, utteranceId);

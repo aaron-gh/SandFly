@@ -75,6 +75,8 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
         } else if (TextUtils.equals(key, FailoverTextToSpeech.PREF_SPEECH_STREAM_KEY)) {
           // Switched by the reading control.
           updateSpeechStreamValue();
+        } else if (TextUtils.equals(key, getString(R.string.pref_tts_engine_key))) {
+          updateGoogleModelVisibility();
         }
       };
 
@@ -91,10 +93,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
     super.onCreatePreferences(savedInstanceState, rootKey);
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext());
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
-      getPreferenceScreen().removePreferenceRecursively(
-          FailoverTextToSpeech.PREF_GOOGLE_NEWER_VOICE_MODEL_KEY);
-    }
+    updateGoogleModelVisibility();
 
     setUpEnginePreference();
     setUpSystemTtsSettingsPreference();
@@ -128,6 +127,8 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
   public void onResume() {
     super.onResume();
     prefs.registerOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
+    // The system's default engine, which SandFly default may use, can change while away.
+    updateGoogleModelVisibility();
     updateSeekBarValues();
     updateVoiceProfileSummary();
     updateEqualizerSummary();
@@ -158,6 +159,18 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     if (findPreferenceByResId(R.string.pref_speech_stream_key) instanceof ListPreference list) {
       list.setValue(FailoverTextToSpeech.chosenSpeechStream(prefs));
     }
+  }
+
+  /** Shows Keep Google's newer voice model only while SandFly default speaks with Google's engine. */
+  private void updateGoogleModelVisibility() {
+    Preference preference = findPreference(FailoverTextToSpeech.PREF_GOOGLE_NEWER_VOICE_MODEL_KEY);
+    if (preference == null) {
+      return;
+    }
+    String engine = prefs.getString(getString(R.string.pref_tts_engine_key), "");
+    preference.setVisible(
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+            && FailoverTextToSpeech.isGoogleEngine(requireContext(), engine));
   }
 
   private void setUpEnginePreference() {

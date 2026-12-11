@@ -185,6 +185,19 @@ public class VoiceProfilesTest {
   }
 
   @Test
+  public void googleNewerModelIsOffUntilSetAndDeletedWithTheProfile() {
+    String id = create("Google", "com.google.android.tts");
+    assertFalse(VoiceProfiles.keepsGoogleNewerModel(prefs, id));
+    String key = VoiceProfiles.key(id, VoiceProfiles.GOOGLE_NEWER_MODEL);
+    assertTrue(VoiceProfiles.isProfileKey(key));
+    prefs.edit().putBoolean(key, true).apply();
+    assertTrue(VoiceProfiles.keepsGoogleNewerModel(prefs, id));
+
+    VoiceProfiles.delete(prefs, id);
+    assertFalse(prefs.values.containsKey(key));
+  }
+
+  @Test
   public void adjacentProfilesWrapAroundThroughTheDefault() {
     assertEquals("", VoiceProfiles.adjacentId(prefs, /* isNext= */ true));
 
