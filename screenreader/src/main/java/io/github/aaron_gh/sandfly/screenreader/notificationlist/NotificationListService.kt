@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.calls.CallerAnnouncer
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
+import io.github.aaron_gh.sandfly.screenreader.notifications.LockScreenNotifications
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationInfo
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationSettings
@@ -53,6 +54,7 @@ open class NotificationListService : NotificationListenerService() {
         key == NotificationSettings.Companion.Keys.DND ||
         key == NotificationSettings.Companion.Keys.ENABLED ||
         key == getString(R.string.pref_announce_caller_key) ||
+        key == LockScreenNotifications.KEY ||
         key in ScreenAnnouncementSettings.NOTIFICATION_COUNT_KEYS) {
         if (!isNeeded(this)) {
           unbind()
@@ -273,6 +275,7 @@ open class NotificationListService : NotificationListenerService() {
             // accessibility event for, such as those on silent channels.
             NotificationSettings.read(it).let { s -> s.needsListener || s.enabled } ||
               it.getBoolean(SpokenSchedules.KEY_SUMMARY_DAILY, false) ||
+              it.getBoolean(LockScreenNotifications.KEY, false) ||
               ScreenAnnouncementSettings.anyNotificationCount(it) ||
               CallerAnnouncer.mode(context) != CallerAnnouncer.Mode.OFF
           })

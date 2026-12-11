@@ -1747,6 +1747,8 @@ public class SandFlyService extends AccessibilityServiceCompat
       if (selectorController != null) {
         selectorController.cancelPlaceMarkers();
       }
+      // And the reading of the lock screen notifications.
+      NotificationReader.onLockScreenLeft(/* screenOff= */ false);
     }
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       // TODO: Could move the logic of TOUCH_INTERACTION related event handling out of

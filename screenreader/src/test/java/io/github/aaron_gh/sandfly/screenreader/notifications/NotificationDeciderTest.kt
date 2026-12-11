@@ -323,4 +323,13 @@ class NotificationDeciderTest {
     // A summary is not a repeat.
     assertEquals("Chat, Ann, See you at 5", decider.describe(message, NotificationSettings(repeatSeconds = 60), format))
   }
+
+  @Test
+  fun aNotificationWhoseContentIsHidden_isSaidAsAPrivateOne() {
+    val decider = NotificationDecider()
+    val format = "{app}, {title}, {text}"
+    assertEquals("Chat", decider.describe(message, NotificationSettings(), format, contentHidden = true))
+    val ignored = NotificationSettings(apps = mapOf("com.example.chat" to AppSettings(AppMode.IGNORE)))
+    assertEquals(null, decider.describe(message, ignored, format, contentHidden = true))
+  }
 }

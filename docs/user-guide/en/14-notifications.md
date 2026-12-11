@@ -209,6 +209,7 @@ All except **Pocket mode** and **Also when dismissed on a watch** are off by def
 - **Turn on notification access**: summaries need it. Shown only while SandFly has no notification access.
 - **Read notifications now**: reads the notifications in the shade. It needs SandFly to be on.
 - **Read notifications every day**: reads them each day at **Time**, 08:00 by default.
+- **Read lock screen notifications when the screen turns on**: when the screen turns on while the phone is locked, reads the notifications that the lock screen shows, once, in the order of the notification shade, after the screen-on announcement. Each is read as app, title and text. Ongoing notifications are left out, and **Apps**, **Words and replacements**, **Kinds of notifications** and **Rules** apply. Only what the Android lock screen settings show is read: nothing when the lock screen shows no notifications, no silent notifications when it hides them, and only the app of a notification whose content it hides, as **Private notifications say** sets. Nothing is read when there are no notifications or the phone is unlocked first. A touch, a gesture, unlocking the phone or the screen turning off stops the reading. Off by default.
 - **Newest first**: reads the newest notification first. Off by default.
 - **Your name**: a name for the greeting at the start, such as "Good morning. Sam."
 - **Pause between notifications**: from **Off**, the default, to 5 seconds.

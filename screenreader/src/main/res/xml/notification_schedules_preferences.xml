@@ -19,6 +19,10 @@
         android:title="@string/notification_summary_time_title" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
+        android:key="pref_notification_summary_lock_screen"
+        android:title="@string/notification_summary_lock_screen_title" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="false"
         android:key="pref_notification_summary_newest_first"
         android:title="@string/notification_summary_newest_first_title" />
     <EditTextPreference
