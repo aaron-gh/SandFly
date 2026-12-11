@@ -439,7 +439,62 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     }
 
     @Nullable AccessibilityWindowInfo window = findWindow(windowId);
-    return (window == null) ? null : AccessibilityWindowInfoUtils.getTitle(window);
+    return (window == null) ? null : getOwnTitle(window);
+  }
+
+  /** The title of System UI's shade and lock screen window, which isn't translated. */
+  @VisibleForTesting static final String SHADE_WINDOW_TITLE = "NotificationShade";
+
+  /** System UI's resource with its name of the shade, the title of the shade's pane. */
+  private static final String SHADE_NAME_RESOURCE = "accessibility_desc_notification_shade";
+
+  private static final String SYSTEM_UI_PACKAGE = "com.android.systemui";
+
+  /** The locale {@link #shadeName} was looked up in, or null before the first lookup. */
+  private @Nullable String shadeNameLocale;
+
+  /** System UI's name of the shade in {@link #shadeNameLocale}, or null when it has none. */
+  private @Nullable CharSequence shadeName;
+
+  /**
+   * Returns the title a window gives itself. System UI's shade window is titled
+   * "NotificationShade", untranslated, so System UI's own name of the shade, the title of the
+   * shade's pane, is used for it.
+   */
+  private @Nullable CharSequence getOwnTitle(AccessibilityWindowInfo window) {
+    CharSequence title = AccessibilityWindowInfoUtils.getTitle(window);
+    if (window.getType() == AccessibilityWindowInfo.TYPE_SYSTEM) {
+      return translateShadeTitle(title);
+    }
+    return title;
+  }
+
+  /** Returns System UI's name of the shade for the shade window's title, else {@code title}. */
+  private @Nullable CharSequence translateShadeTitle(@Nullable CharSequence title) {
+    if (!TextUtils.equals(title, SHADE_WINDOW_TITLE)) {
+      return title;
+    }
+    String locale = service.getResources().getConfiguration().getLocales().get(0).toLanguageTag();
+    if (!locale.equals(shadeNameLocale)) {
+      shadeNameLocale = locale;
+      shadeName = loadShadeName();
+    }
+    return TextUtils.isEmpty(shadeName) ? title : shadeName;
+  }
+
+  /** Returns System UI's name of the shade in the current language, or null. */
+  @VisibleForTesting
+  @Nullable CharSequence loadShadeName() {
+    try {
+      android.content.res.Resources resources =
+          service.getPackageManager().getResourcesForApplication(SYSTEM_UI_PACKAGE);
+      @SuppressLint("DiscouragedApi")
+      int id = resources.getIdentifier(SHADE_NAME_RESOURCE, "string", SYSTEM_UI_PACKAGE);
+      return (id == 0) ? null : resources.getText(id);
+    } catch (PackageManager.NameNotFoundException | RuntimeException e) {
+      LogUtils.w(TAG, "System UI's name of the shade not found: %s", e);
+      return null;
+    }
   }
 
   private @Nullable AccessibilityWindowInfo findWindow(int windowId) {
@@ -1098,6 +1153,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
                   windowId,
                   interpretation.getAnnouncement());
             } else {
+              if (TextUtils.equals(event.getPackageName(), SYSTEM_UI_PACKAGE)) {
+                text = translateShadeTitle(text);
+              }
               int role = Role.getSourceRole(event);
               Window window = new Window();
               window.title = text;
@@ -1122,7 +1180,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
           }
           for (AccessibilityWindowInfo window : windows) {
             int windowId = window.getId();
-            CharSequence title = AccessibilityWindowInfoUtils.getTitle(window);
+            CharSequence title = getOwnTitle(window);
             if (!TextUtils.isEmpty(title)) {
               Window oldWindow = windowIdToData.get(windowId);
               Window newWindow = (oldWindow == null) ? new Window() : oldWindow;
