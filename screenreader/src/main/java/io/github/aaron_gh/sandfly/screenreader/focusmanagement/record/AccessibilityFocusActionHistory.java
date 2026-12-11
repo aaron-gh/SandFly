@@ -561,8 +561,10 @@ public final class AccessibilityFocusActionHistory {
    * @param windowId the window focus is in, or the active window
    * @param focus accessibility focus, or null
    * @param focusLabel the item label of {@code focus}
-   * @param windowIds the windows on the screen; activated items in other windows are dropped. Null
-   *     keeps them.
+   * @param windowIds the windows on the screen, for the log, or null. Activated items in other
+   *     windows are kept: the window of a screen that another app screen covers, such as a
+   *     Settings page under the page it opened, is not on the screen at the Back that shows it
+   *     again.
    */
   public void onBack(
       long time,
@@ -574,9 +576,6 @@ public final class AccessibilityFocusActionHistory {
       return;
     }
     endBack();
-    if (windowIds != null) {
-      activatedItems.removeIf(item -> !windowIds.contains(item.windowId));
-    }
     String note =
         String.format(
             Locale.ROOT,
@@ -663,6 +662,16 @@ public final class AccessibilityFocusActionHistory {
     return backTime >= 0 && now - backTime <= RESTORE_AFTER_BACK_MS && backWindowId == windowId;
   }
 
+  /**
+   * Notes that the pending Back closed its window and showed {@code windowId} again, whose
+   * activated items are sought from now on, and whose newest item is dropped if none is found.
+   */
+  public void onBackWindowClosed(int windowId) {
+    if (backTime >= 0) {
+      backWindowId = windowId;
+    }
+  }
+
   public long getBackTime() {
     return backTime;
   }
@@ -681,6 +690,14 @@ public final class AccessibilityFocusActionHistory {
 
   /** Returns the activated items in the window of the pending Back, newest first. */
   public List<ActivatedItem> getActivatedItemsAfterBack(long now) {
+    return getActivatedItemsAfterBack(now, backWindowId);
+  }
+
+  /**
+   * Returns the activated items in {@code windowId} while a Back is pending, newest first, such as
+   * the window shown again after the Back closed the window it was in.
+   */
+  public List<ActivatedItem> getActivatedItemsAfterBack(long now, int windowId) {
     List<ActivatedItem> items = new ArrayList<>();
     if (!isBackPending(now)) {
       return items;
@@ -688,7 +705,7 @@ public final class AccessibilityFocusActionHistory {
     Iterator<ActivatedItem> newestFirst = activatedItems.descendingIterator();
     while (newestFirst.hasNext()) {
       ActivatedItem item = newestFirst.next();
-      if (item.windowId == backWindowId) {
+      if (item.windowId == windowId) {
         items.add(item);
       }
     }

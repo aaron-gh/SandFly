@@ -109,11 +109,36 @@ class ActivatedItemsAfterBackTest {
   }
 
   @Test
-  fun itemsOfClosedWindowsAreDropped() {
-    history.onItemActivated(item("Gone", window = 3))
+  fun itemsOfWindowsNotOnScreenAreKept() {
+    history.onItemActivated(item("Covered", window = 3))
     history.onItemActivated(item("A"))
     back(1000, windows = listOf(1, 2))
+    assertEquals(2, history.activatedItemCount)
+  }
+
+  @Test
+  fun backOffersTheItemsOfAnotherWindowShownAgain() {
+    history.onItemActivated(item("Display", window = 3))
+    history.onItemActivated(item("Font", window = 4))
+    // The Back in window 4 closes it, and window 3, covered at the Back, shows again.
+    back(1000, window = 4, windows = listOf(4, 2))
+    assertEquals(listOf("Display"), history.getActivatedItemsAfterBack(1100, 3).map { it.label })
+    history.onActivatedItemRestored(history.getActivatedItemsAfterBack(1100, 3)[0])
+    assertFalse(history.isBackPending(1200))
     assertEquals(1, history.activatedItemCount)
+  }
+
+  @Test
+  fun backThatClosedItsWindowDropsTheNewestItemOfTheWindowShownAgainWhenNoneIsFound() {
+    history.onItemActivated(item("Sound", window = 3))
+    history.onItemActivated(item("Display", window = 3))
+    history.onItemActivated(item("Font", window = 4))
+    back(1000, window = 4, windows = listOf(4))
+    history.onBackWindowClosed(3)
+    assertTrue(history.isBackPendingInWindow(1100, 3))
+    history.endBack()
+    back(2000, window = 3)
+    assertEquals(listOf("Sound"), history.getActivatedItemsAfterBack(2100).map { it.label })
   }
 
   @Test
