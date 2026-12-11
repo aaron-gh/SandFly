@@ -180,6 +180,18 @@ public class WindowEventInterpreterTest {
     interpreter.addListener((interpretation, eventId) -> transcript.add(describe(interpretation)));
   }
 
+  /** Makes the interpreter find {@code name} as System UI's name of the shade. */
+  private void useShadeName(String name) {
+    interpreter =
+        new WindowEventInterpreter(service, new DisplayMonitor(service)) {
+          @Override
+          @Nullable CharSequence loadShadeName() {
+            return name;
+          }
+        };
+    interpreter.addListener((interpretation, eventId) -> transcript.add(describe(interpretation)));
+  }
+
   @After
   public void tearDown() {
     WindowEventInterpreter.setReduceWindowDelay(false);
@@ -594,6 +606,70 @@ public class WindowEventInterpreterTest {
     waitMs(600);
 
     assertEquals("NotificationShade", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void shadeWindowIsNamedWithSystemUisNameOfTheShade() {
+    useShadeName("Notification shade.");
+    openSettings();
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
+  }
+
+  @Test
+  public void shadePaneDisappearingLeavesTheShadeNameUnchanged() {
+    useShadeName("Notification shade.");
+    openSettings();
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_APPEARED, "Notification shade."));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+    transcript.clear();
+
+    // A notification is opened: the shade's pane closes before the app's window appears.
+    interpret(pane(SHADE, CONTENT_CHANGE_TYPE_PANE_DISAPPEARED, "Notification shade."));
+    waitMs(600);
+
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
+    for (String line : transcript) {
+      assertFalse(line, line.contains(" main"));
+    }
+  }
+
+  @Test
+  public void stateChangeFromSystemUiWithTheShadeWindowTitleIsNamedWithTheShadeName() {
+    useShadeName("Notification shade.");
+    openSettings();
+    setWindows(
+        statusBar(),
+        navigationBar(),
+        app(SETTINGS, "Settings").inactive().build(),
+        window(SHADE, AccessibilityWindowInfo.TYPE_SYSTEM, "NotificationShade")
+            .layer(6)
+            .active()
+            .build());
+    interpret(stateChanged(SHADE, "NotificationShade", SYSTEM_UI_PACKAGE));
+    interpret(windowsChanged(SHADE, WINDOWS_CHANGE_ADDED));
+    waitMs(600);
+
+    assertEquals("Notification shade.", interpreter.getWindowTitle(SHADE).toString());
   }
 
   @Test
