@@ -248,8 +248,17 @@
   <string name="title_pref_quick_calibration">Обновить положение точек одной рукой, затем другой</string>
     <string name="title_pref_capitalize_sentences">Заглавные буквы в начале предложений</string>
     <string name="title_pref_dot_tracking">Обновлять положение точек во время ввода</string>
+  <string name="title_pref_braille_word_suggestions">Подсказки слов</string>
+  <string name="title_pref_braille_next_word_suggestions">Подсказки следующего слова</string>
     <string name="title_pref_return_to_previous_keyboard">Возвращаться к предыдущей клавиатуре</string>
     <string name="title_pref_keep_open_after_sending">Оставлять клавиатуру открытой после отправки</string>
+  <string name="title_pref_ignored_edges">Игнорируемые края</string>
+  <string name="title_pref_ignored_edge_top">Верхний край</string>
+  <string name="title_pref_ignored_edge_bottom">Нижний край</string>
+  <string name="title_pref_ignored_edge_left">Левый край</string>
+  <string name="title_pref_ignored_edge_right">Правый край</string>
+  <string name="value_ignored_edge_off">Отключено</string>
+  <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
     <string name="title_pref_one_dot_at_a_time">Набор клетки по одной точке</string>
     <string name="one_handed_gestures_title">Жесты для одной руки</string>
     <string name="title_pref_orientation_lock_screen_away">Фиксация ориентации в режиме «Экран от себя»</string>

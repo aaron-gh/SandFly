@@ -80,6 +80,7 @@
   <string name="value_single_tap_distance_15mm">1,5 см</string>
   <string name="value_single_tap_distance_20mm">2 см</string>
   <string name="title_pref_single_tap_within_tap_time">Одно нажатие только в пределах интервала между нажатиями</string>
+  <string name="message_focus_delay_single_tap_after_swipe">При задержке %1$s включаются настройки «Активировать одним нажатием» и «Двойное нажатие после смахивания»: нажатие на элементе в фокусе или рядом с ним выполняет команду двойного нажатия, и двойное нажатие в любом месте после смахивания — тоже. Два быстрых нажатия в другом месте считаются двумя нажатиями.</string>
   <string name="pref_verbosity_title">Детализация</string>
   <string name="pref_punctuation_title">Озвучивать знаки пунктуации и символы</string>
   <string name="title_pref_category_manage_focus_indicator">Индикатор фокуса</string>
@@ -324,7 +325,7 @@
   <string name="dialog_title_turn_on_image_description">Включите описания изображений в настройках</string>
   <string name="dialog_message_turn_on_image_description">Включите автоматические или подробные описания изображений и повторите попытку.</string>
   <string name="title_pref_detailed_image_description">Подробные описания изображений</string>
-  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google. \n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
+  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
   <string name="enable_gemini">Включить</string>
   <string name="powered_by_gemini">На базе генеративного ИИ</string>
   <string name="dialog_message_on_device_detailed_ai_promotion">Изображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ – это экспериментальная технология, поэтому он может допускать ошибки. Продолжая, вы принимаете %1$s.</string>
@@ -561,7 +562,7 @@
   <string name="summary_cache_keyboard_keys">SandFly предварительно загружает данные озвучивания, чтобы уменьшить задержку при вводе текста.</string>
   <string name="summary_cache_keyboard_keys_disabled">Чтобы использовать эту функцию, включите Синтезатор речи Google.</string>
   <string name="title_pref_shortcut_up">Вверх</string>
-  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущ. руки к себе, свести 2 пальца, провести вверх</string>
+  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вверх</string>
   <string name="title_pref_shortcut_down">Вниз</string>
   <string name="title_pref_shortcut_down_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вниз</string>
   <string name="title_pref_shortcut_left">Влево</string>
@@ -632,6 +633,9 @@
   <string name="value_type_confirmation_double_tap">Удерживайте палец на нужной клавише, затем нажмите дважды</string>
   <string name="value_type_confirmation_lift_to_type">Удерживайте палец на клавише с буквой, затем отпустите. Для других клавиш нажмите дважды.</string>
   <string name="value_type_confirmation_lift_to_type_for_any_key">Удерживайте палец на нужной клавише, затем отпустите</string>
+  <string name="title_pref_pin_pad_typing">Ввод на клавиатуре PIN-кода</string>
+  <string name="value_pin_pad_typing_same_as_keyboard">Как на клавиатуре</string>
+  <string name="value_pin_pad_typing_lift_to_type">Ввод поднятием пальца</string>
   <string name="value_typing_long_press_500ms">0,5 сек.</string>
   <string name="value_typing_long_press_1000ms">1 сек.</string>
   <string name="value_typing_long_press_2000ms">2 сек.</string>
@@ -690,7 +694,7 @@
   <string name="label_import_dialog_message">Укажите, нужно ли заменять существующие ярлыки в случае конфликтов.</string>
   <string name="label_import_dialog_skip">Не заменять</string>
   <string name="label_import_dialog_override">Заменять</string>
-  <string name="label_export_empty">Ярлыков нет.</string>
+  <string name="label_export_empty">Экспортировать нечего. Вы не добавляли ярлыков.</string>
   <string name="label_export_failed">Не удалось экспортировать ярлыки</string>
   <string name="label_import_failed">Не удалось импортировать ярлыки</string>
   <string name="label_import_succeeded">{count,plural, =0{Новых ярлыков нет.}=1{Обновлён # ярлык.}one{Обновлён # ярлык.}few{Обновлено # ярлыка.}many{Обновлено # ярлыков.}other{Обновлено # ярлыка.}}</string>
@@ -712,9 +716,9 @@
   <string name="dialog_message_enable_performance_stats">Включить статистику производительности?\n\nЭто может увеличить расход памяти и заряда батареи.</string>
   <string name="dialog_title_extend_log_level">Включить ведение подробных журналов?</string>
   <string name="dialog_message_extend_log_level">Ведение подробных журналов может помочь в отладке, однако есть вероятность, что личные данные появятся в буфере системного журнала.\n\nВключить ведение подробных журналов?</string>
-  <string name="dialog_ok_buggon_extend_log_level">Да, включить</string>
+  <string name="dialog_ok_buggon_extend_log_level">Да, включить подробный журнал</string>
   <string name="dialog_title_diagnosis_mode">Включить режим диагностики?</string>
-  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке.  В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы.  Обратите внимание, что этот контент может содержать личную информацию. \n\nВключить режим диагностики?</string>
+  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке. В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы. Обратите внимание, что этот контент может содержать личную информацию.\n\nВключить режим диагностики?</string>
   <string name="title_request_phone_permission">Разрешить доступ к телефону?</string>
   <string name="message_request_phone_permission">Это позволит SandFly отключать некоторые подсказки во время звонка.</string>
   <string name="continue_button">Продолжить</string>
@@ -786,6 +790,8 @@
   <string name="title_pref_selector_adjustable_widget_number_picker">Изменить значение</string>
   <string name="title_pref_selector_actions">Действия</string>
   <string name="title_pref_cache_keyboard_keys">Объявлять клавиши быстрее</string>
+  <string name="focus_text_inside_items_now_not_in_label">Выделять текст внутри элементов отдельно: только текст, которого нет в подписи элемента</string>
+  <string name="title_pref_focus_unlabeled_buttons_inside_items">Фокус на кнопках без подписи внутри элементов</string>
   <string name="title_pref_sound_and_vibration">Звуки и вибрация</string>
   <string name="title_pref_sound">Звук</string>
   <string name="template_text_copied">Скопирован текст \"%1$s\"</string>
@@ -932,8 +938,8 @@
   <string name="turn_off_sandfly">Отключить SandFly</string>
   <string name="tap_again_to_turn_off">Нажмите ещё раз, чтобы отключить</string>
   <string name="sandfly_turn_off_description_pointer_and_touch">SandFly читает текст на экране вслух и меняет способ взаимодействия с интерфейсом устройства. Если эта функция вам не нужна, выберите \"Отключить SandFly\" или нажмите на неё два раза.</string>
-  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
-  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
+  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
+  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
   <string name="welcome_to_sandfly_page_idle_announcement">Выберите кнопку \"Далее\", проведя по экрану вправо</string>
   <string name="explore_by_touch_title">Находите элементы, проводя пальцем по экрану</string>
   <string name="explore_by_touch_text">Вы также можете искать элементы на экране, проводя по нему пальцем.\n\nПопробуйте найти кнопку \"Далее\". Для этого проведите пальцем по экрану в сторону левого нижнего угла.</string>
@@ -1067,7 +1073,7 @@
   <string name="reading_web_emails_tips">Когда приложение \"Режим чтения\" будет установлено:\n\n1. Перейдите в \"Настройки &gt; Специальные возможности &gt; Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите режим чтения, используя команду быстрого доступа.</string>
   <string name="reading_web_emails_tips_tts">Когда приложение \"Режим чтения\" будет установлено:\n\n1. В настройках устройства выберите \"Специальные возможности\" и нажмите \"Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите Режим чтения, используя команду быстрого доступа.</string>
   <string name="lookout_title">Как анализировать окружающие вас предметы и текст</string>
-  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте.  Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
+  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте. Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
   <string name="lookout_tips">Lookout может работать в разных режимах в зависимости от задачи. Например, чтобы сканировать страницы текста, выберите режим \"Документы\".</string>
   <string name="checking_notifications_title">Проверка уведомлений</string>
   <string name="checking_notifications_text_head">SandFly будет сообщать вам о новых уведомлениях.</string>
@@ -1379,7 +1385,7 @@
   <string name="speech_control_deny">Не разрешать</string>
   <string name="permission_speak_label">озвучивать текст через SandFly</string>
   <string name="permission_speak_description">Позволяет приложению запрашивать озвучивание текста голосом SandFly. Прежде чем приложение сможет озвучивать текст, SandFly запросит ваше разрешение.</string>
-  <string name="title_pref_phonetic_letters_mode">Озвучивать буквы с примерами</string>
+  <string name="title_pref_phonetic_letters_mode">Озвучивать буквы фонетически</string>
   <string name="phonetic_letters_mode_off">Отключено</string>
   <string name="phonetic_letters_mode_after_letter_delay">После буквы, с задержкой, например «а, Анна»</string>
   <string name="phonetic_letters_mode_after_letter_no_delay">После буквы, без задержки, например «а Анна»</string>
@@ -1474,6 +1480,9 @@
   <string name="item_detail_state">Состояние</string>
   <string name="action_move_up">Переместить вверх</string>
   <string name="action_move_down">Переместить вниз</string>
+  <string name="action_move_to_top">Переместить в начало</string>
+  <string name="action_move_to_bottom">Переместить в конец</string>
+  <string name="action_move_before">Переместить перед…</string>
   <string name="template_list_position">Позиция <xliff:g id="position" example="2">%1$d</xliff:g> из <xliff:g id="count" example="3">%2$d</xliff:g></string>
   <string name="template_item_details_order_picked_up">Захвачен элемент <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
   <string name="template_item_details_order_dropped">Отпущен элемент <xliff:g id="detail" example="Name">%1$s</xliff:g>. <xliff:g id="position" example="Position 2 of 3">%2$s</xliff:g></string>
@@ -1492,6 +1501,10 @@
   <string name="speech_engine_unavailable_with_profile">При использовании голосового профиля переключение синтезатора речи недоступно</string>
   <string name="battery_optimization_notification_title">Оптимизация расхода заряда батареи может остановить SandFly</string>
   <string name="battery_optimization_notification_text">На этом телефоне режим энергосбережения может остановить SandFly после выключения экрана. Озвучивание возобновится только после перезапуска SandFly. Нажмите, чтобы открыть настройки оптимизации расхода заряда батареи. Выберите «Все приложения», найдите SandFly и выберите «Не экономить».</string>
+  <string name="permission_keyboard_input_label">принимать клавиши от SandFly</string>
+  <string name="permission_keyboard_input_description">Позволяет приложению принимать клавиши от SandFly, в том числе когда оно не на переднем плане. Это можно отключить для приложения в настройках SandFly.</string>
+  <string name="permission_braille_display_access_label">использовать брайлевский дисплей через SandFly</string>
+  <string name="permission_braille_display_access_description">Позволяет приложению запрашивать брайлевский дисплей, к которому подключён SandFly. Прежде чем приложение сможет его использовать, SandFly спросит вас.</string>
   <string name="permission_braille_display_label">запрашивать разрешение на работу в качестве дисплея Брайля для SandFly</string>
   <string name="permission_braille_display_description">Позволяет приложению запрашивать разрешение на работу в качестве дисплея Брайля для SandFly. Если вы предоставите разрешение в SandFly, приложение сможет читать всё содержимое экрана и управлять устройством. SandFly сначала запросит ваше согласие.</string>
   <string name="title_clear_selection">Снять выделение</string>
@@ -1509,7 +1522,7 @@
         <item>@string/speech_stream_ring</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="category_collapsed">Свернутый раздел</string>
+    <string name="category_collapsed">Свёрнутый раздел</string>
     <string name="category_expanded">Развернутый раздел</string>
     <string name="title_pref_category_apps">Приложения</string>
     <string name="title_pref_touch_activation">Касание и активация</string>
@@ -1517,6 +1530,7 @@
     <string name="action_copy_command">Копировать команду</string>
     <string name="command_copied">Команда скопирована</string>
     <string name="title_pref_notification_list">Использовать список уведомлений SandFly</string>
+  <string name="title_pref_notification_sensitive_content">Показывать содержимое конфиденциальных уведомлений</string>
     <string name="title_pref_notification_parts">Детали уведомления</string>
     <string name="title_pref_play_installer">Показывать как установленный из Google Play</string>
     <string name="summary_pref_play_installer">Сообщает другим приложениям, что SandFly установлен из Google Play. Некоторые приложения, например ряд банковских приложений, отключают службы специальных возможностей, установленные из других источников. Требуется Shizuku; меняется только то, что приложения узнают об источнике SandFly.</string>
@@ -1639,6 +1653,8 @@
     <string name="quick_settings_removed">%1$s удалено</string>
     <string name="edge_gestures_title">Края</string>
     <string name="title_pref_vibration_strength">Сила вибрации</string>
+  <string name="title_pref_speaker_devices_change">Менять вывод этими устройствами</string>
+  <string name="title_pref_speaker_devices_output">Выводить звук на эти устройства</string>
     <string name="summary_pref_speaker_devices_none">Нет</string>
     <string name="summary_pref_speaker_devices_no_devices">Пока нет подключённых Bluetooth- или проводных устройств</string>
     <string name="shortcut_title_open_app">Открыть приложение</string>
@@ -1727,6 +1743,8 @@
     <string name="value_type_confirmation_keyboard_direct_touch">Коснитесь клавиши или поднимите с неё палец, чтобы ввести её, без сенсорного исследования на клавиатуре</string>
     <string name="title_pref_edge_first_click_mm">Расстояние до первого щелчка</string>
     <string name="title_pref_edge_second_click_mm">Расстояние от первого до второго щелчка</string>
+  <string name="value_distance_2mm">0,2 см</string>
+  <string name="value_distance_3mm">0,3 см</string>
     <string name="value_distance_5mm">0,5 см</string>
     <string name="value_distance_10mm">1 см</string>
     <string name="value_distance_15mm">1,5 см</string>
@@ -1801,6 +1819,21 @@
     <string name="arrow_key_nav_assign_instruction">Нажмите клавишу или две клавиши вместе, с клавишами-модификаторами или без них. Backspace – очистить, Ctrl + Backspace – восстановить значение по умолчанию, Enter – сохранить, Escape – отменить.</string>
     <string name="arrow_key_nav_off">Навигация стрелками отключена</string>
     <string name="arrow_key_nav_on">Навигация стрелками включена</string>
+  <string name="title_pref_category_keymap_behavior">Поведение раскладки</string>
+  <string name="title_pref_text_field_editing">Начинать редактирование текстовых полей</string>
+  <string name="text_field_editing_on_reaching">При переходе</string>
+  <string name="text_field_editing_on_tab_or_activation">По Tab или при активации</string>
+  <string name="text_field_editing_on_activation">При активации</string>
+  <string name="title_pref_keys_without_sandfly_key">Клавиши без клавиши SandFly</string>
+  <string name="keys_without_sandfly_key_outside_editing">Вне редактируемых текстовых полей</string>
+  <string name="keys_without_sandfly_key_desktop">Навигация как на компьютере</string>
+  <string name="keys_without_sandfly_key_keyboard_phone">Клавиши клавиатурного телефона</string>
+  <string name="title_pref_key_sequences">Быстрые клавиши из двух клавиш подряд</string>
+  <string name="title_pref_key_presses">Двойные нажатия и удержание клавиш</string>
+  <string name="keymap_behavior_default">По умолчанию («<xliff:g id="value" example="On activation">%1$s</xliff:g>»)</string>
+  <string name="keymap_behavior_each_keymap">Как в каждой раскладке</string>
+  <string name="title_pref_keymap_behavior_all">Значения по умолчанию для всех раскладок</string>
+  <string name="keymap_sequences_conflict"><xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + R и <xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + O запускают быстрые клавиши из двух клавиш подряд вместо команд: <xliff:g id="commands" example="Recognize text on screen">%2$s</xliff:g>.</string>
     <string name="arrow_key_nav_page_left">На страницу влево</string>
     <string name="arrow_key_nav_page_right">На страницу вправо</string>
     <string name="arrow_key_nav_toggle">Переключить навигацию стрелками</string>
@@ -2003,6 +2036,9 @@
     <string name="title_pref_edge_menu_right">Меню правого края</string>
     <string name="title_pref_edge_menu_left_switch">Использовать левый край как меню</string>
     <string name="title_pref_edge_menu_right_switch">Использовать правый край как меню</string>
+  <string name="title_pref_edge_menu_halves">Разделить на верхнюю и нижнюю половины</string>
+  <string name="edge_menu_top_half">Верхняя половина</string>
+  <string name="edge_menu_bottom_half">Нижняя половина</string>
     <string name="edge_menu_add_command">Добавить команду</string>
     <string name="edge_menu_change_command">Изменить команду</string>
     <string name="title_text_entities">Адреса и номера</string>
@@ -2017,6 +2053,9 @@
     <string name="menu_item_copy_code">Скопировать <xliff:g id="code" example="482916">%1$s</xliff:g></string>
     <string name="title_pref_show_focus_indicator">Показывать индикатор фокуса</string>
     <string name="title_pref_dictation_correction_prompt">Инструкция для исправления</string>
+  <string name="dictation_recognition_parakeet">Parakeet (25 языков)</string>
+  <string name="dictation_parakeet_needs_model">Parakeet, нужна скачанная модель</string>
+  <string name="title_pref_parakeet_models">Модели Parakeet (25 языков)</string>
     <string name="title_pref_whisper_custom_model">Файл модели</string>
     <string name="whisper_custom_model_choose">Выберите файл модели whisper.cpp</string>
     <string name="whisper_custom_model_replace">Выбрать другой файл</string>
@@ -2070,6 +2109,8 @@
     <string name="volume_change_feedback_tone">Сигнал</string>
     <string name="volume_change_feedback_spoken">Речь</string>
     <string name="volume_change_feedback_tone_and_spoken">Сигнал и речь</string>
+  <string name="title_pref_volume_up_long_press_touching">Удержание кнопки увеличения громкости при касании экрана</string>
+  <string name="title_pref_volume_down_long_press_touching">Удержание кнопки уменьшения громкости при касании экрана</string>
     <string name="title_pref_volume_key_long_press_duration">Длительность долгого нажатия клавиш громкости</string>
     <string name="title_pref_keep_models_loaded">Держать модели распознавания загруженными</string>
     <string name="value_keep_models_unload">Выгружать после использования</string>
@@ -2131,6 +2172,12 @@
     <string name="switch_keyboard_none">Другие клавиатуры не включены</string>
     <string name="switch_keyboard_failed">Клавиатура не переключена</string>
     <string name="clipboard_history_hint">Проведите вверх или вниз, чтобы выбрать, затем нажмите дважды, чтобы вставить</string>
+  <plurals name="settings_search_results">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> результат</item>
+        <item quantity="few"><xliff:g id="count" example="12">%d</xliff:g> результата</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> результатов</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> результата</item>
+    </plurals>
     <string name="title_speech_history">История речи</string>
     <string name="speech_history_empty">Речи нет</string>
     <string name="speech_history_clear">Очистить историю</string>
@@ -2199,6 +2246,7 @@
     <string name="settings_profile_web">Веб-содержимое</string>
     <string name="settings_profile_reading">Непрерывное чтение</string>
     <string name="settings_profile_text_editing">Редактирование текста</string>
+  <string name="settings_profile_selection_mode">Режим выделения текста</string>
     <string name="settings_profile_apps">Приложения</string>
     <string name="settings_profile_add_app">Добавить приложение</string>
     <string name="settings_profile_settings">Настройки в этом профиле</string>
@@ -2220,6 +2268,9 @@
     </plurals>
     <string name="title_share_focused_image">Поделиться изображением элемента в фокусе</string>
     <string name="title_share_screenshot">Поделиться снимком экрана</string>
+  <string name="title_read_text_in_image">Чтение текста на изображении</string>
+  <string name="title_read_text_on_screen">Чтение текста на экране</string>
+  <string name="read_text_none">Текст не найден</string>
     <string name="share_image_failed">Не удалось сделать снимок экрана</string>
     <string name="title_pref_speech_equalizer_bands">Эквалайзер</string>
     <string name="title_pref_speech_effect_bass_compression">Компрессия низких частот</string>
@@ -2290,6 +2341,7 @@
     <string name="keycombo_keys_held"><xliff:g id="keys" example="Alt + Shift">%1$s</xliff:g> с удержанием</string>
     <string name="title_pref_time_seconds">Включать секунды во время</string>
     <string name="title_pref_time_seconds_screen_on">Включать секунды при включении экрана</string>
+  <string name="percent_slider_invalid">Введите число от <xliff:g id="min" example="1">%1$d</xliff:g> до <xliff:g id="max" example="200">%2$d</xliff:g></string>
     <string name="title_pref_vibration_type">Тип вибрации</string>
     <string name="vibration_type_effects">Тактильные эффекты</string>
     <string name="vibration_type_pulses">Импульсы</string>
@@ -2760,6 +2812,7 @@
     <string name="double_press_enter_key">Введите один символ</string>
     <string name="double_press_enter_characters">Введите от 1 до 16 символов</string>
     <string name="title_pref_focus_text_inside_items">Фокусировать текст внутри элементов по отдельности</string>
+  <string name="focus_text_inside_items_not_in_label">Только текст, которого нет в подписи элемента</string>
     <string name="focus_text_inside_items_now_on">Фокусировать текст внутри элементов по отдельности: вкл.</string>
     <string name="focus_text_inside_items_now_off">Фокусировать текст внутри элементов по отдельности: выкл.</string>
     <string name="focus_indicator_now_on">Индикатор фокуса включён</string>
@@ -2856,6 +2909,14 @@
     <string name="shortcut_title_app_tiles">Плитки приложений</string>
     <string name="shortcut_title_system_tiles">Системные плитки</string>
     <string name="app_shortcut_needs_shizuku">Для ярлыка приложения нужен Shizuku, запущенный через adb или отладку по Wi-Fi</string>
+  <string name="title_pref_ctrl_to_apps">Ctrl в приложениях</string>
+  <string name="summary_pref_ctrl_to_apps">Приложения, которые получают нажатие Ctrl отдельно, например программы удалённого рабочего стола</string>
+  <string name="shortcut_toggle_ctrl_to_app">Ctrl в этом приложении</string>
+  <string name="ctrl_to_app_on">Ctrl передаётся приложению</string>
+  <string name="ctrl_to_app_off">Ctrl только приостанавливает речь</string>
+  <string name="title_pref_keyboard_input_apps">Ввод с клавиатуры в приложения</string>
+  <string name="keyboard_input_apps_none">Ни одно установленное приложение не запрашивает клавиши</string>
+  <string name="keyboard_input_to_app">Ввод с клавиатуры в «<xliff:g id="app" example="Portputer">%1$s</xliff:g>»</string>
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> использует устаревшие названия API SandFly</string>
     <string name="deprecated_api_replace">Замените <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> на <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
   <string name="value_focus_delay_500ms">0,5 сек.</string>
@@ -2875,6 +2936,7 @@
     <string name="shortcut_new_line">Новая строка</string>
     <string name="title_pref_sandfly_keyboard_autocorrect">Автокоррекция</string>
     <string name="title_pref_sandfly_keyboard_suggestions">Подсказки слов</string>
+  <string name="title_pref_sandfly_keyboard_next_words">Подсказки следующего слова</string>
     <string name="title_pref_sandfly_keyboard_suggestion_pause">Произносить подсказку</string>
     <string name="value_sandfly_keyboard_suggestion_pause_off">Отключено</string>
     <string name="value_sandfly_keyboard_suggestion_pause_immediately">Сразу</string>
@@ -2882,21 +2944,29 @@
     <string name="sandfly_keyboard_pending_correction"><xliff:g id="word" example="receive">%1$s</xliff:g>, исправление</string>
     <string name="title_pref_sandfly_keyboard_word_language">Язык списка слов</string>
     <string name="value_word_language_system">Язык системы</string>
+  <string name="title_pref_sandfly_keyboard_languages">Языки клавиатуры</string>
     <string name="title_pref_sandfly_keyboard_delete_learned_words">Удалить изученные слова</string>
     <string name="sandfly_keyboard_learned_words_deleted">Изученные слова удалены</string>
     <string name="shortcut_next_word_suggestion">Следующая подсказка слова</string>
     <string name="shortcut_previous_word_suggestion">Предыдущая подсказка слова</string>
     <string name="shortcut_type_word_suggestion">Ввести подсказку слова</string>
+  <string name="shortcut_next_keyboard_language">Следующий язык клавиатуры</string>
+  <string name="shortcut_previous_keyboard_language">Предыдущий язык клавиатуры</string>
+  <string name="sandfly_keyboard_fewer_languages">Выбрано меньше двух языков клавиатуры</string>
     <string name="sandfly_keyboard_no_suggestions">Нет подсказок</string>
     <string name="sandfly_keyboard_suggestions_off">Подсказки слов отключены</string>
     <string name="sandfly_keyboard_no_word_list">Нет списка слов для этого языка</string>
     <string name="sandfly_keyboard_corrected"><xliff:g id="word" example="receive">%1$s</xliff:g>, исправлено</string>
     <string name="sandfly_keyboard_correction_undone"><xliff:g id="word" example="recieve">%1$s</xliff:g>, исправление отменено</string>
     <string name="word_suggestions_hint">Проведите вверх или вниз для выбора, затем дважды коснитесь для ввода</string>
+  <string name="title_pref_text_recognition_models">Модели распознавания текста</string>
+  <string name="text_recognition_model_missing">Нет модели распознавания текста для языка «<xliff:g id="language" example="Arabic">%1$s</xliff:g>». Скачайте её в разделе «Описания изображений и экрана», «Модели распознавания текста».</string>
     <string name="cyrillic_text_model_error_http">Сервер загрузки не принял запрос. Повторите попытку позже.</string>
     <string name="title_pref_announce_caller">Объявлять звонящего</string>
     <string name="announce_caller_once">Один раз</string>
     <string name="announce_caller_repeat">Повторять во время звонка</string>
+  <string name="title_pref_before_unlock_speech">До первой разблокировки</string>
+  <string name="value_same_as_setting">То же, что «<xliff:g id="setting" example="Speech rate">%1$s</xliff:g>»</string>
     <string name="title_pref_command_feedback_voice">Голос для результатов команд и редактирования текста</string>
     <string name="title_pref_command_feedback_over_speech">Озвучивать результаты команд поверх речи SandFly</string>
     <string name="title_pref_item_types_spoken">Озвучиваемые типы элементов</string>
@@ -3078,6 +3148,7 @@
   <string name="sandfly_keyboard_delete_learned_words_confirm">Удалить все изученные слова?</string>
   <string name="shortcut_toggle_speech_dictionary">Включить или выключить словарь произношения</string>
   <string name="speech_dictionary_now_off">Словарь произношения выключен</string>
+  <string name="shortcut_toggle_speech_earpiece">Речь через разговорный динамик</string>
   <string name="speech_dictionary_now_on">Словарь произношения включён</string>
   <string name="title_pref_selector_per_app">Запоминать элемент управления чтением для каждого приложения</string>
   <string name="title_pref_speech_dictionary_on">Использовать словарь произношения</string>
@@ -3104,6 +3175,7 @@
     <string name="list_reading_action_off">Не читать новые элементы в этом списке</string>
     <string name="list_reading_turned_on">Новые элементы в этом списке читаются</string>
     <string name="list_reading_turned_off">Новые элементы в этом списке не читаются</string>
+  <string name="list_reading_no_list">Не в списке</string>
     <string name="list_reading_empty">Нет списков</string>
     <string name="list_reading_remove">Удалить</string>
     <string name="list_reading_remove_all">Удалить все списки</string>
@@ -3148,7 +3220,16 @@
     <string name="directory_version_removed">Версия <xliff:g id="version" example="1.2">%1$s</xliff:g> удалена SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
     <string name="title_pref_sandfly_keyboard_braille_input">Ввод шрифтом Брайля</string>
     <string name="title_pref_sandfly_keyboard_braille_presses">Нажатия клавиш Брайля</string>
+  <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Клавиши вместе</item>
+        <item>По одной клавише</item>
+    </string-array>
     <string name="title_pref_sandfly_keyboard_braille_keys">Клавиши Брайля</string>
+  <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Раскладка Perkins: F D S J K L</item>
+        <item>Левая рука: Q W E A S D</item>
+        <item>Правая рука: Y U I H J K</item>
+    </string-array>
     <string name="braille_input_on">Ввод шрифтом Брайля включён</string>
     <string name="braille_input_off">Ввод шрифтом Брайля выключен</string>
     <string name="braille_input_no_dots">Нет точек</string>
@@ -3432,4 +3513,16 @@
     <string name="shortcut_return_from_marker">Вернуться от метки</string>
     <string name="place_marker_no_return_position">Нет позиции для возврата на этом экране</string>
     <string name="place_marker_return_position_not_found">Позиция для возврата не найдена</string>
+  <string name="screen_grid_title">Сетка экрана</string>
+  <string name="title_pref_screen_grid_rows">Строки</string>
+  <string name="saved_points_title">Сохранённые точки</string>
+  <string name="screen_grid_name_point">Назовите эту точку</string>
+  <string name="screen_grid_point_saved">Точка «<xliff:g id="name" example="Play">%1$s</xliff:g>» сохранена</string>
+  <string name="screen_grid_points_full">Не сохранено: у этого приложения уже <xliff:g id="count" example="100">%1$d</xliff:g> точек</string>
+  <string name="saved_points_none">В этом приложении нет сохранённых точек</string>
+  <string name="screen_grid_no_app">Нет приложения для сетки экрана</string>
+  <string name="screen_grid_closed">Сетка экрана закрыта</string>
+  <string name="screen_grid_tap_failed">Нажатие не выполнено</string>
+  <string name="saved_points_empty">Нет сохранённых точек</string>
+  <string name="saved_point_tapped">Нажата точка «<xliff:g id="name" example="Play">%1$s</xliff:g>»</string>
 </resources>
