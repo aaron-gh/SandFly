@@ -127,6 +127,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageSharer;
 import io.github.aaron_gh.sandfly.screenreader.actor.ScreenTextReader;
+import io.github.aaron_gh.sandfly.screenreader.actor.SubtitleReader;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
@@ -286,6 +287,7 @@ public class GestureController {
   private final BrailleScreenInput brailleScreenInput;
   private final AiDictation dictation;
   private final ScreenTextReader screenTextReader;
+  private final SubtitleReader subtitleReader;
   // For Speak position. Set once the service has made them.
   private @Nullable ScrollEventInterpreter scrollEventInterpreter;
   private @Nullable TextTraversalTracker textTraversalTracker;
@@ -360,6 +362,7 @@ public class GestureController {
         new TranslateFieldCommand(service, pipeline, menuManager, translateCommand);
     dictation = new AiDictation(service, pipeline);
     screenTextReader = new ScreenTextReader(service, pipeline);
+    subtitleReader = new SubtitleReader(service, pipeline);
   }
 
   /** Stops what gestures started that is still going on. */
@@ -378,6 +381,7 @@ public class GestureController {
     VoiceEditing.shutdown();
     dictation.shutdown();
     screenTextReader.shutdown();
+    subtitleReader.shutdown();
     QuickTasks.stop();
   }
 
@@ -1672,6 +1676,14 @@ public class GestureController {
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
               /* wholeScreen= */ action.equals(
                   service.getString(R.string.shortcut_value_read_text_on_screen)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_read_subtitles))
+        || action.equals(
+            service.getString(R.string.shortcut_value_read_subtitles_in_focused_item))) {
+      result =
+          subtitleReader.toggle(
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              /* inFocusedItem= */ action.equals(
+                  service.getString(R.string.shortcut_value_read_subtitles_in_focused_item)));
     } else if (action.equals(service.getString(R.string.shortcut_value_share_focused_image))
         || action.equals(service.getString(R.string.shortcut_value_share_screenshot))) {
       result =

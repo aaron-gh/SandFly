@@ -191,6 +191,14 @@
     <string name="title_read_text_on_screen">Read text on screen</string>
     <!-- Spoken when Read text in image or Read text on screen recognizes no text. -->
     <string name="read_text_none">No text found</string>
+    <!-- Command: turns on or off the reading of new text recognized in the bottom third of the screen about once a second, such as video subtitles. -->
+    <string name="title_read_subtitles">Read subtitles</string>
+    <!-- Command: turns on or off the reading of new text recognized in the focused item about once a second, such as the subtitles of a video. -->
+    <string name="title_read_subtitles_in_focused_item">Read subtitles in focused item</string>
+    <!-- Spoken when Read subtitles turns on. -->
+    <string name="subtitle_reading_on">Subtitle reading on</string>
+    <!-- Spoken when Read subtitles turns off. -->
+    <string name="subtitle_reading_off">Subtitle reading off</string>
     <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
     <!-- Hint of the text field for the question in the Ask about screen and Ask about image windows. -->
