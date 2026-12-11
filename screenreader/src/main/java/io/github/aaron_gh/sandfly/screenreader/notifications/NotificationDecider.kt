@@ -250,7 +250,9 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
   /**
    * How [info] is said in a summary of the notifications, or null when the settings leave it
    * out: its app is not read, its kind is skipped, its words block it, or a rule skips it. The
-   * time and device state settings don't apply, since the user asked for the summary.
+   * time and device state settings don't apply, since the user asked for the summary. With
+   * [contentHidden], as on a lock screen that hides its content, it is said as a private
+   * notification.
    */
   fun describe(
     info: NotificationInfo,
@@ -259,6 +261,7 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
     state: DeviceState = DeviceState(),
     categoryName: String = "",
     time: String = "",
+    contentHidden: Boolean = false,
   ): String? {
     val effects = RuleEffects.of(settings.rules, state, info)
     val mode = settings.modeOf(info.packageName)
@@ -269,7 +272,8 @@ class NotificationDecider(private val memory: RepeatMemory = RepeatMemory()) {
     }
     if (settings.blockedWords.any { it.matches(allText) }) return null
     val private =
-      effects.private ?: (mode == AppMode.PRIVATE || settings.privateWords.any { it.matches(allText) })
+      contentHidden ||
+        (effects.private ?: (mode == AppMode.PRIVATE || settings.privateWords.any { it.matches(allText) }))
     val name = settings.app(info.packageName).spokenName.ifEmpty { info.appName }
     val chosen = if (private) settings.privateFormat else effects.format.ifEmpty { format }
     val text = NotificationText.render(chosen, info, name, categoryName, time)

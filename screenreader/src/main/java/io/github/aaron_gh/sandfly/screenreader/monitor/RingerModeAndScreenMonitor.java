@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.monitor;
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
+import android.app.KeyguardManager;
 import android.app.Service;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -50,6 +51,7 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService;
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
 import io.github.aaron_gh.sandfly.screenreader.status.StatusReader;
 import io.github.aaron_gh.sandfly.screenreader.status.StatusItem;
@@ -287,6 +289,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
         otherDisplayReadoutSpoken = false;
         screenOnReadItems = new ArrayList<>();
         screenOnRecorder.onScreenOff();
+        NotificationReader.onLockScreenLeft(/* screenOff= */ true);
         AudioDeviceRouter router = AudioDeviceRouter.getInstance();
         if (router != null) {
           router.ensureRouting();
@@ -300,6 +303,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
           router.ensureRouting();
           router.scheduleReassertion();
         }
+        NotificationReader.onLockScreenLeft(/* screenOff= */ false);
         handleDeviceUnlocked(eventId);
       }
     }
@@ -573,6 +577,15 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       speakOptions.setCompletedAction(wakeAnnouncementRecovery.track());
     }
     pipeline.returnFeedback(eventId, Feedback.speech(ttsText, speakOptions));
+    if (!isWatch && isIdle() && isKeyguardLocked()) {
+      // After the readout, which is queued before them.
+      NotificationReader.onScreenOnLocked();
+    }
+  }
+
+  private boolean isKeyguardLocked() {
+    KeyguardManager keyguard = service.getSystemService(KeyguardManager.class);
+    return keyguard != null && keyguard.isKeyguardLocked();
   }
 
   /** The items chosen for {@code event}, in the order they are read. */
