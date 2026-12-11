@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.Rect
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
@@ -79,6 +80,41 @@ class ItemInspectorTest {
 
     assertTrue(text, text.startsWith("Texts\ntext: New post\nhint: Title\nstate: Draft\n\nItem types\nHeading\nEnabled\n\nScript details\nid: com.example:id/title"))
     assertFalse(text, text.contains("Items inside"))
+  }
+
+  @Test
+  fun propertiesGiveStatesActionsListPlaceBoundsAndDepth() {
+    val list = node {}
+    val row = node {
+      text = "Inbox"
+      isCheckable = true
+      isChecked = true
+      isClickable = true
+      isFocusable = true
+      setBoundsInScreen(Rect(0, 210, 1080, 357))
+      collectionItemInfo = AccessibilityNodeInfo.CollectionItemInfo.obtain(2, 1, 0, 1, false, true)
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLICK)
+      addAction(AccessibilityNodeInfo.AccessibilityAction(AccessibilityNodeInfo.ACTION_LONG_CLICK, "Select"))
+      addAction(AccessibilityNodeInfo.AccessibilityAction(0x7f0a0001, "Reply"))
+    }
+    shadowOf(list).addChild(row)
+    shadowOf(row).addChild(node { text = "3 new" })
+
+    val lines = ItemInspector.properties(AccessibilityNodeInfoCompat.wrap(row)).map(ItemInspector::lineText)
+
+    assertEquals(
+      listOf(
+        "states: checkable, checked, enabled, focusable, clickable, visible",
+        "actions: click; long click (Select); Reply",
+        "collection item: row 2, column 0, selected",
+        "bounds: 0, 210, 1080, 357; width 1080, height 147",
+        "children: 1",
+        "depth: 1",
+      ),
+      lines,
+    )
+    val text = ItemInspector.plainText(context, ItemInspector.report(context, AccessibilityNodeInfoCompat.wrap(row)))
+    assertTrue(text, text.contains("\n\nProperties\nstates: checkable"))
   }
 
   @Test

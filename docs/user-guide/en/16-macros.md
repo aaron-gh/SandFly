@@ -223,6 +223,7 @@ Starting a macro stops the macro that is running. The **Stop macro** command sto
 - **Item types**: the item types that the item is, such as **Clickable** or **Heading**.
 - **Items inside**: the texts of the items inside it.
 - **Script details**: the resource ID, role, class and other details that scripts use.
+- **Properties**: the states, such as checked, focusable or password; the actions, with the labels the app gives them; the row and column in a list or table; the bounds on the screen; the type and title of the window; the number of items directly inside; and the depth, the number of items the item is inside.
 - **App**: the app, activity and window.
 
 Activate a line to copy its value. **Copy all** copies all the details as text. In builds with scripts, **Add a rule for this item** opens the script builder with the item. See [](#scripts).
