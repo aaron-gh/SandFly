@@ -3985,10 +3985,35 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
-    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)) {
+    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)
+        || focusLastWebItem(webPivot, navigationAction, eventId)) {
       return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
     }
     return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
+  }
+
+  /**
+   * Going back into the WebView {@code webView} from the item after it, as when wrapping around
+   * from the first item of the window, focuses the last item of its page from the page's node tree.
+   * Firefox's page finds no item before the WebView itself, where Chromium's finds its last item,
+   * and the move would otherwise pass over the page to the item before the WebView.
+   */
+  private boolean focusLastWebItem(
+      AccessibilityNodeInfoCompat webView, NavigationAction navigationAction, EventId eventId) {
+    if (!isMoveToNextOrPreviousItem(navigationAction)
+        || Role.getRole(webView) != Role.ROLE_WEB_VIEW
+        || TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            != TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat target = WebTreeOrder.findLast(webView);
+    LogUtils.d(TAG, "Last web item from the node tree: %s", target);
+    if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+      return false;
+    }
+    showWebItemOnScreen(target, eventId);
+    return true;
   }
 
   /**
