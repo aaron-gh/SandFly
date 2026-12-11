@@ -224,12 +224,15 @@ class LiveSearch(
       doAfterTextChanged { text ->
         val changed = text?.toString().orEmpty()
         // Without the text itself: which change listed other results, such as a keyboard's.
+        val others = changed.filter { !it.isLetterOrDigit() && it != ' ' }
         LogUtils.d(
           TAG,
-          "Field text: %d characters, was %d, %d not letters, digits or spaces, composing %d-%d",
+          "Field text: %d characters, was %d, %d not letters, digits or spaces (Unicode types %s)," +
+            " composing %d-%d",
           changed.length,
           query.length,
-          changed.count { !it.isLetterOrDigit() && it != ' ' },
+          others.length,
+          others.map { Character.getType(it) }.distinct().joinToString(","),
           text?.let { BaseInputConnection.getComposingSpanStart(it) } ?: -1,
           text?.let { BaseInputConnection.getComposingSpanEnd(it) } ?: -1,
         )
