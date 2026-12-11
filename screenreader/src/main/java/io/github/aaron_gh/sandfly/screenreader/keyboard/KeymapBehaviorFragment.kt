@@ -28,6 +28,8 @@ class KeymapBehaviorFragment : SandFlyBaseFragment() {
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     val context = requireContext()
+    // The settings are the screen reader's, in device-protected storage.
+    preferenceManager.setStorageDeviceProtected()
     preferenceScreen = preferenceManager.createPreferenceScreen(context)
     KeymapBehaviorPreferences.add(context, preferenceScreen, behavior = null)
   }
