@@ -436,7 +436,14 @@ public final class EmojiSpeech {
       return text;
     }
     try {
-      SpannableStringBuilder result = new SpannableStringBuilder(text);
+      CharSequence marked = text;
+      if (!currentMode.equals(MODE_ENGINE)) {
+        // The languages speech finds in the text, found first, so that emoji are named in the
+        // language their text is spoken in. Speech keeps these marks.
+        LanguageSwitch.startUtterance();
+        marked = LanguageSwitch.markDetectedLanguages(text);
+      }
+      SpannableStringBuilder result = new SpannableStringBuilder(marked);
       if (currentMode.equals(MODE_ENGINE)) {
         // The engine reads the emoji, as fragments of their own.
         return markEmoji(context, result) ? result : text;
@@ -750,11 +757,30 @@ public final class EmojiSpeech {
     return false;
   }
 
-  /** Replaces part of {@code text}, marking the replacement with the text it replaced. */
+  /**
+   * Replaces part of {@code text}, marking the replacement with the text it replaced. A language
+   * mark around the part covers the replacement, so that a name is spoken in its language even at
+   * the end of the mark, where the replacement would otherwise fall outside it.
+   */
   private static void replace(
       SpannableStringBuilder text, int start, int end, String replacement) {
     String original = text.subSequence(start, end).toString();
+    List<LocaleSpan> around = new ArrayList<>();
+    List<int[]> ranges = new ArrayList<>();
+    for (LocaleSpan span : text.getSpans(start, end, LocaleSpan.class)) {
+      int spanStart = text.getSpanStart(span);
+      int spanEnd = text.getSpanEnd(span);
+      if (spanStart <= start && spanEnd >= end && spanEnd > spanStart) {
+        around.add(span);
+        ranges.add(new int[] {spanStart, spanEnd, text.getSpanFlags(span)});
+      }
+    }
     text.replace(start, end, replacement);
+    int change = replacement.length() - (end - start);
+    for (int i = 0; i < around.size(); i++) {
+      int[] range = ranges.get(i);
+      text.setSpan(around.get(i), range[0], range[1] + change, range[2]);
+    }
     text.setSpan(
         new OriginalText(original),
         start,

@@ -73,6 +73,35 @@ public class LanguageSwitchTest {
   }
 
   @Test
+  public void textIsSpokenInTheLanguageSwitchedToOnlyWithAVoiceForIt() {
+    Locale italian = Locale.ITALY;
+    LanguageSwitch.VoiceCheck italianOnly = language -> language.getLanguage().equals("it");
+    assertEquals(
+        italian, LanguageSwitch.spokenLanguage(italian, Locale.UK, Locale.UK, false, italianOnly));
+    // Without a voice for German, the engine says German text in its own language.
+    assertEquals(
+        Locale.UK, LanguageSwitch.spokenLanguage(GERMAN, Locale.UK, Locale.UK, false, italianOnly));
+    assertEquals(
+        Locale.UK, LanguageSwitch.spokenLanguage(GERMAN, Locale.US, Locale.UK, false, italianOnly));
+    // A language with a voice profile of its own is said by that profile.
+    assertEquals(
+        GERMAN, LanguageSwitch.spokenLanguage(GERMAN, Locale.UK, Locale.UK, true, italianOnly));
+    // The engine's own language needs no other voice.
+    assertEquals(
+        Locale.UK,
+        LanguageSwitch.spokenLanguage(Locale.UK, Locale.UK, Locale.UK, false, language -> false));
+    // Before an engine is connected, speech is taken to switch.
+    assertEquals(GERMAN, LanguageSwitch.spokenLanguage(GERMAN, Locale.UK, Locale.UK, false, null));
+  }
+
+  @Test
+  public void unmarkedTextIsSpokenInTheChosenLanguageOrTheVoices() {
+    LanguageSwitch.VoiceCheck none = language -> false;
+    assertEquals(Locale.US, LanguageSwitch.spokenLanguage(null, Locale.US, Locale.UK, false, none));
+    assertEquals(Locale.UK, LanguageSwitch.spokenLanguage(null, Locale.UK, Locale.UK, false, none));
+  }
+
+  @Test
   public void markInTheVoicesOwnLanguageIsNotNeeded() {
     // Unmarked text is spoken in the voice's language, so a mark for it would only split the text.
     assertNull(LanguageSwitch.unlessVoiceLanguage(Locale.US, Locale.US));
