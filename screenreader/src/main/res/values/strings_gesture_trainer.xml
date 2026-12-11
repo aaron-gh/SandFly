@@ -260,6 +260,7 @@
   <string name="gesture_trainer_measure_back_tap_strength">tap of strength <xliff:g id="strength">%1$.1f</xliff:g></string>
   <string name="gesture_trainer_finding_swipe_hold_too_short">The finger stayed still for <xliff:g id="ms">%1$d</xliff:g> ms at the end, and it must stay still at least <xliff:g id="limit">%2$d</xliff:g> ms.</string>
   <string name="gesture_trainer_finding_tap_wrong_half">The fingers tapped in the other half of the screen.</string>
+  <string name="gesture_trainer_finding_tap_both_halves">The fingers tapped in both halves of the screen.</string>
   <string name="gesture_trainer_finding_swipe_missing">No swipe came after the taps.</string>
   <string name="gesture_trainer_finding_swipe_late">The swipe started <xliff:g id="ms">%1$d</xliff:g> ms after the last tap, and at most <xliff:g id="limit">%2$d</xliff:g> ms is allowed.</string>
   <string name="gesture_trainer_finding_back_tap_too_light">Back tap too light: <xliff:g id="percent">%1$d</xliff:g>%% of the strength needed.</string>
