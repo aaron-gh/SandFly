@@ -44,15 +44,20 @@ import org.robolectric.annotation.Config;
 @Config(sdk = 34)
 public class EmojiSpeechTest {
   private Context context;
+  // Every language has a voice, so marked languages switch. Replaces a check left by another test's
+  // speech engine.
+  private final LanguageSwitch.VoiceCheck everyVoice = language -> true;
 
   @Before
   public void setUp() {
     context = RuntimeEnvironment.getApplication();
     LanguageSwitch.setVoiceLanguage(Locale.US);
+    LanguageSwitch.setVoiceCheck(everyVoice);
   }
 
   @After
   public void tearDown() {
+    LanguageSwitch.clearVoiceCheck(everyVoice);
     EmojiSpeech.setOwnSpeech(/* voice= */ false, /* multiple= */ 1f);
     EmojiSpeech.setMode(context, EmojiSpeech.MODE_ENGINE);
     EmojiSpeech.setRepeatCount(0);
