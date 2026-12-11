@@ -168,6 +168,19 @@ public final class EventTypeWindowContentChangedFeedbackRule {
       }
     }
 
+    // A new text, description or state of an item that is no live region, such as the focused item
+    // or one inside it, is left unsaid when it says what the item's last change said: apps such as
+    // WhatsApp set the same text again and again, and each time Android sends a content change.
+    boolean repeatable =
+        !TextUtils.isEmpty(ttsOutput)
+            && nodeLiveRegion == ACCESSIBILITY_LIVE_REGION_NONE
+            && queueMode == QUEUE_MODE_QUEUE
+            && isValueChange(event.getContentChangeTypes());
+    if (repeatable && WindowContentChangeAnnouncementFilter.repeatsLastChange(node, ttsOutput)) {
+      LogUtils.v(TAG, "windowContentChanged: same as the item's last change");
+      ttsOutput = "";
+    }
+
     boolean nodeNotFrequentAnnounced = true;
     if (!TextUtils.isEmpty(ttsOutput)) {
       nodeNotFrequentAnnounced =
@@ -177,6 +190,8 @@ public final class EventTypeWindowContentChangedFeedbackRule {
               globalVariables.getEnableShortAndLongDurationsForSpecificApps());
       if (!nodeNotFrequentAnnounced) {
         ttsOutput = "";
+      } else if (repeatable) {
+        WindowContentChangeAnnouncementFilter.noteChangeSaid(node, ttsOutput);
       }
     }
     boolean forcedFeedback = true;
@@ -272,6 +287,17 @@ public final class EventTypeWindowContentChangedFeedbackRule {
       node = node.getParent();
     }
     return Optional.empty();
+  }
+
+  /**
+   * Whether {@code contentChangeTypes} is said as a new description, text or state, rather than
+   * as an error, a drag or a change of whether the item is enabled.
+   */
+  private static boolean isValueChange(int contentChangeTypes) {
+    int type = getContentChangeType(contentChangeTypes);
+    return type == CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION
+        || type == CONTENT_CHANGE_TYPE_TEXT
+        || type == CONTENT_CHANGE_TYPE_STATE_DESCRIPTION;
   }
 
   private static int getContentChangeType(int contentChangeTypes) {
