@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Amamenyu onqenqema</string>
     <string name="gesture_trainer_group_corners">Amakhona</string>
     <string name="gesture_trainer_group_back_tap">Ukuthepha ngemuva</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Ukuthepha ngeminwe emi-2 okulandelwa ukuswayipha ngeminwe emi-2 kushiyiwe: <xliff:g id="setting">%1$s</xliff:g> kuvaliwe.</string>
     <string name="gesture_trainer_how_swipe_hold">Bese, ngaphandle kokuphakamisa, ugcine umunwe uthule okungenani ama-ms angu-<xliff:g id="hold">%1$d</xliff:g>, bese uphakamisa.</string>
     <string name="gesture_trainer_half_top">ophezulu</string>
     <string name="gesture_trainer_half_bottom">ongezansi</string>

@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">قوائم الحواف</string>
     <string name="gesture_trainer_group_corners">الزوايا</string>
     <string name="gesture_trainer_group_back_tap">النقر على ظهر الجهاز</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">تم استبعاد النقرات بإصبعين التي يتبعها تمرير سريع بإصبعين: <xliff:g id="setting">%1$s</xliff:g> غير مفعّل.</string>
     <string name="gesture_trainer_how_swipe_hold">ثم، من دون رفع الإصبع، أبقِه ثابتًا لمدة <xliff:g id="hold">%1$d</xliff:g> ملي ثانية على الأقل، ثم ارفع.</string>
     <string name="gesture_trainer_half_top">العلوي</string>
     <string name="gesture_trainer_half_bottom">السفلي</string>

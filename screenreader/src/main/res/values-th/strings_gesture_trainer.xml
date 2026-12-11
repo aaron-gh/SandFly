@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">เมนูขอบ</string>
     <string name="gesture_trainer_group_corners">มุม</string>
     <string name="gesture_trainer_group_back_tap">แตะด้านหลัง</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">ไม่รวมการแตะด้วย 2 นิ้วตามด้วยการปัดด้วย 2 นิ้ว: <xliff:g id="setting">%1$s</xliff:g> ปิดอยู่</string>
     <string name="gesture_trainer_how_swipe_hold">จากนั้นค้างนิ้วไว้นิ่งๆ โดยไม่ยกนิ้วอย่างน้อย <xliff:g id="hold">%1$d</xliff:g> ms แล้วยกนิ้ว</string>
     <string name="gesture_trainer_half_top">บน</string>
     <string name="gesture_trainer_half_bottom">ล่าง</string>

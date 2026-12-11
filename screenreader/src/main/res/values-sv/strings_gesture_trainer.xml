@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Kantmenyer</string>
     <string name="gesture_trainer_group_corners">Hörn</string>
     <string name="gesture_trainer_group_back_tap">Tryck på baksidan</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Tryck med två fingrar följda av ett svep med två fingrar utelämnas: <xliff:g id="setting">%1$s</xliff:g> är av.</string>
     <string name="gesture_trainer_how_swipe_hold">Håll sedan fingret stilla utan att lyfta i minst <xliff:g id="hold">%1$d</xliff:g> ms, och lyft.</string>
     <string name="gesture_trainer_half_top">övre</string>
     <string name="gesture_trainer_half_bottom">nedre</string>

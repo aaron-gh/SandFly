@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Ирмэгийн цэс</string>
     <string name="gesture_trainer_group_corners">Булангууд</string>
     <string name="gesture_trainer_group_back_tap">Ар талын товшилт</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 хуруугаар товшоод 2 хуруугаар шудрахыг оруулаагүй: <xliff:g id="setting">%1$s</xliff:g> унтраалттай байна.</string>
     <string name="gesture_trainer_how_swipe_hold">Дараа нь өргөлгүйгээр хуруугаа хамгийн багадаа <xliff:g id="hold">%1$d</xliff:g> ms хөдөлгөөнгүй барьж, өргөнө үү.</string>
     <string name="gesture_trainer_half_top">дээд</string>
     <string name="gesture_trainer_half_bottom">доод</string>

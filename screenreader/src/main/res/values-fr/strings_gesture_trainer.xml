@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menus des bords</string>
     <string name="gesture_trainer_group_corners">Coins</string>
     <string name="gesture_trainer_group_back_tap">Appui au dos</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Les appuis à deux doigts suivis d\'un balayage à deux doigts sont exclus : <xliff:g id="setting">%1$s</xliff:g> est désactivé.</string>
     <string name="gesture_trainer_how_swipe_hold">Puis, sans lever, gardez le doigt immobile pendant au moins <xliff:g id="hold">%1$d</xliff:g> ms, et levez.</string>
     <string name="gesture_trainer_half_top">supérieure</string>
     <string name="gesture_trainer_half_bottom">inférieure</string>

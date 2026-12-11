@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Kantmenuer</string>
     <string name="gesture_trainer_group_corners">Hjørner</string>
     <string name="gesture_trainer_group_back_tap">Tryk på bagsiden</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Tryk med to fingre efterfulgt af en strygning med to fingre er udeladt: <xliff:g id="setting">%1$s</xliff:g> er slået fra.</string>
     <string name="gesture_trainer_how_swipe_hold">Hold derefter fingeren stille uden at løfte i mindst <xliff:g id="hold">%1$d</xliff:g> ms, og løft.</string>
     <string name="gesture_trainer_half_top">øverste</string>
     <string name="gesture_trainer_half_bottom">nederste</string>

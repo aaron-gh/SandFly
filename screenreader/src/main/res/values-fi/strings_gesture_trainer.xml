@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Reunavalikot</string>
     <string name="gesture_trainer_group_corners">Kulmat</string>
     <string name="gesture_trainer_group_back_tap">Takaosan napautus</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Kahden sormen napautukset, joita seuraa kahden sormen pyyhkäisy, on jätetty pois: <xliff:g id="setting">%1$s</xliff:g> on pois päältä.</string>
     <string name="gesture_trainer_how_swipe_hold">Pidä sitten sormi nostamatta paikallaan vähintään <xliff:g id="hold">%1$d</xliff:g> ms ja nosta.</string>
     <string name="gesture_trainer_half_top">ylemmässä</string>
     <string name="gesture_trainer_half_bottom">alemmassa</string>

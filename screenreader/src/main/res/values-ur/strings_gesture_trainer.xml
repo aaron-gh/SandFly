@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">کنارے کے مینو</string>
     <string name="gesture_trainer_group_corners">کونے</string>
     <string name="gesture_trainer_group_back_tap">پشت پر تھپتھپانا</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 انگلیوں کی تھپتھپاہٹ کے بعد 2 انگلیوں کا سوائپ شامل نہیں: <xliff:g id="setting">%1$s</xliff:g> آف ہے۔</string>
     <string name="gesture_trainer_how_swipe_hold">پھر اٹھائے بغیر انگلی کو کم از کم <xliff:g id="hold">%1$d</xliff:g> ms تک ساکن رکھیں، اور اٹھا لیں۔</string>
     <string name="gesture_trainer_half_top">اوپری</string>
     <string name="gesture_trainer_half_bottom">نچلے</string>

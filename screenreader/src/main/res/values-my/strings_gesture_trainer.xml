@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">အစွန်း မီနူးများ</string>
     <string name="gesture_trainer_group_corners">ထောင့်များ</string>
     <string name="gesture_trainer_group_back_tap">နောက်ကျောတို့ခြင်း</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">လက်ချောင်းနှစ်ချောင်း ပွတ်ဆွဲမှု နောက်က လိုက်သော လက်ချောင်းနှစ်ချောင်း တို့ချက်များကို ချန်ထားသည်- <xliff:g id="setting">%1$s</xliff:g> ပိတ်ထားသည်။</string>
     <string name="gesture_trainer_how_swipe_hold">ထို့နောက် မကြွဘဲ လက်ချောင်းကို အနည်းဆုံး <xliff:g id="hold">%1$d</xliff:g> ms ငြိမ်ငြိမ် ထားပြီး ကြွပါ။</string>
     <string name="gesture_trainer_half_top">အပေါ်</string>
     <string name="gesture_trainer_half_bottom">အောက်</string>

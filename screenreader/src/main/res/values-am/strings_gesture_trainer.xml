@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">የጠርዝ ምናሌዎች</string>
     <string name="gesture_trainer_group_corners">ማዕዘኖች</string>
     <string name="gesture_trainer_group_back_tap">የጀርባ መታ ማድረግ</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">በሁለት ጣት ማንሸራተት የሚከተሉ የሁለት ጣት መታ ማድረጎች ተትተዋል፦ <xliff:g id="setting">%1$s</xliff:g> ጠፍቷል።</string>
     <string name="gesture_trainer_how_swipe_hold">ከዚያ ሳያነሱ ጣቱን ቢያንስ ለ<xliff:g id="hold">%1$d</xliff:g> ms ሳይንቀሳቀስ ያቆዩ፣ እና ያንሱ።</string>
     <string name="gesture_trainer_half_top">የላይኛው</string>
     <string name="gesture_trainer_half_bottom">የታችኛው</string>

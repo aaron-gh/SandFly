@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">काठाचे मेनू</string>
     <string name="gesture_trainer_group_corners">कोपरे</string>
     <string name="gesture_trainer_group_back_tap">डिव्हाइसच्या मागे टॅप</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">दोन बोटांच्या टॅपनंतर दोन बोटांचा स्वाइप असलेले जेश्चर वगळले आहेत: <xliff:g id="setting">%1$s</xliff:g> बंद आहे.</string>
     <string name="gesture_trainer_how_swipe_hold">नंतर, न उचलता, बोट किमान <xliff:g id="hold">%1$d</xliff:g> ms स्थिर ठेवा, आणि उचला.</string>
     <string name="gesture_trainer_half_top">वरच्या</string>
     <string name="gesture_trainer_half_bottom">खालच्या</string>

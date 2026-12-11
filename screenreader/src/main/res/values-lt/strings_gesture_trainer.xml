@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Kraštų meniu</string>
     <string name="gesture_trainer_group_corners">Kampai</string>
     <string name="gesture_trainer_group_back_tap">Bakstelėjimas į galinę pusę</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Palietimai dviem pirštais, po kurių seka perbraukimas dviem pirštais, praleidžiami: „<xliff:g id="setting">%1$s</xliff:g>“ išjungta.</string>
     <string name="gesture_trainer_how_swipe_hold">Tada nepakeldami laikykite pirštą nejudantį bent <xliff:g id="hold">%1$d</xliff:g> ms ir pakelkite.</string>
     <string name="gesture_trainer_half_top">viršutinėje</string>
     <string name="gesture_trainer_half_bottom">apatinėje</string>

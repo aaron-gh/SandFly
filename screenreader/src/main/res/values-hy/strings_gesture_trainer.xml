@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Եզրերի ընտրացանկեր</string>
     <string name="gesture_trainer_group_corners">Անկյուններ</string>
     <string name="gesture_trainer_group_back_tap">Հպում հետևի մասին</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Երկու մատով հպումները, որոնց հաջորդում է երկու մատով սահեցում, բաց են թողնված․ «<xliff:g id="setting">%1$s</xliff:g>» կարգավորումն անջատված է։</string>
     <string name="gesture_trainer_how_swipe_hold">Ապա առանց բարձրացնելու մատը պահեք անշարժ առնվազն <xliff:g id="hold">%1$d</xliff:g> մվ և բարձրացրեք։</string>
     <string name="gesture_trainer_half_top">վերևի</string>
     <string name="gesture_trainer_half_bottom">ներքևի</string>

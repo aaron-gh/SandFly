@@ -285,17 +285,8 @@ object TrainerExercises {
         exercises += Exercise(GestureManifold.GESTURE_2_FINGER_SCRUB, Shape.Scrub)
       }
       TrainerGroup.TAP_SWIPE -> {
-        for (fingers in 2..4) {
-          if (fingers == 2 && !twoFingerSwipes) {
-            leftOut +=
-              context.getString(
-                R.string.gesture_trainer_left_out_two_finger_tap_swipes,
-                context.getString(R.string.title_pref_handle_two_finger_swipes),
-              )
-            continue
-          }
-          exercises += tapSwipes(fingers, swipeFingers = fingers)
-        }
+        // The swipe after the taps stays with SandFly also while two-finger swipes scroll the app.
+        for (fingers in 2..4) exercises += tapSwipes(fingers, swipeFingers = fingers)
         exercises += tapSwipes(2, swipeFingers = 1)
       }
       TrainerGroup.THREE_PART_SWIPES ->

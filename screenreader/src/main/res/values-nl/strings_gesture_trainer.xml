@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Randmenu\'s</string>
     <string name="gesture_trainer_group_corners">Hoeken</string>
     <string name="gesture_trainer_group_back_tap">Tikken op achterkant</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Tikken met twee vingers gevolgd door een swipe met twee vingers zijn weggelaten: <xliff:g id="setting">%1$s</xliff:g> staat uit.</string>
     <string name="gesture_trainer_how_swipe_hold">Houd dan, zonder op te tillen, de vinger minstens <xliff:g id="hold">%1$d</xliff:g> ms stil en til op.</string>
     <string name="gesture_trainer_half_top">bovenste</string>
     <string name="gesture_trainer_half_bottom">onderste</string>

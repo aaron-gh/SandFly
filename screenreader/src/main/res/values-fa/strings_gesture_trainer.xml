@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">منوهای لبه</string>
     <string name="gesture_trainer_group_corners">گوشه‌ها</string>
     <string name="gesture_trainer_group_back_tap">ضربه به پشت دستگاه</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">تک‌ضرب‌های دوانگشتی که پس از آن‌ها تند کشیدن دوانگشتی می‌آید حذف شده‌اند: <xliff:g id="setting">%1$s</xliff:g> خاموش است.</string>
     <string name="gesture_trainer_how_swipe_hold">سپس، بدون بلند کردن، انگشت را دست‌کم <xliff:g id="hold">%1$d</xliff:g> میلی‌ثانیه ثابت نگه دارید و بلند کنید.</string>
     <string name="gesture_trainer_half_top">بالایی</string>
     <string name="gesture_trainer_half_bottom">پایینی</string>

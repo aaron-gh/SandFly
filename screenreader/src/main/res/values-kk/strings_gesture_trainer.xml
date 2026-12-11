@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Жиек мәзірлері</string>
     <string name="gesture_trainer_group_corners">Бұрыштар</string>
     <string name="gesture_trainer_group_back_tap">Артқы жағын түрту</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Артынан екі саусақпен сырғыту келетін екі саусақпен түртулер алынып тасталды: <xliff:g id="setting">%1$s</xliff:g> өшірулі.</string>
     <string name="gesture_trainer_how_swipe_hold">Содан кейін көтермей, саусақты кемінде <xliff:g id="hold">%1$d</xliff:g> мс қозғалыссыз ұстап, көтеріңіз.</string>
     <string name="gesture_trainer_half_top">жоғарғы</string>
     <string name="gesture_trainer_half_bottom">төменгі</string>

@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Servamenüüd</string>
     <string name="gesture_trainer_group_corners">Nurgad</string>
     <string name="gesture_trainer_group_back_tap">Tagakülje puudutus</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Kahe sõrmega puudutused, millele järgneb kahe sõrmega pühkimine, jäetakse välja: <xliff:g id="setting">%1$s</xliff:g> on väljas.</string>
     <string name="gesture_trainer_how_swipe_hold">Seejärel hoidke sõrme tõstmata paigal vähemalt <xliff:g id="hold">%1$d</xliff:g> ms ja tõstke see üles.</string>
     <string name="gesture_trainer_half_top">ülemisel</string>
     <string name="gesture_trainer_half_bottom">alumisel</string>

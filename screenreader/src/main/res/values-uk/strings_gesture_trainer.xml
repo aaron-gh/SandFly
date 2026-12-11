@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Меню країв</string>
     <string name="gesture_trainer_group_corners">Кути</string>
     <string name="gesture_trainer_group_back_tap">Дотик до задньої панелі</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Дотики двома пальцями з подальшим проведенням двома пальцями пропущено: параметр «<xliff:g id="setting">%1$s</xliff:g>» вимкнено.</string>
     <string name="gesture_trainer_how_swipe_hold">Потім, не відриваючи, тримайте палець нерухомо щонайменше <xliff:g id="hold">%1$d</xliff:g> мс і підніміть.</string>
     <string name="gesture_trainer_half_top">верхній</string>
     <string name="gesture_trainer_half_bottom">нижній</string>

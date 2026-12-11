@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Trình đơn cạnh</string>
     <string name="gesture_trainer_group_corners">Góc màn hình</string>
     <string name="gesture_trainer_group_back_tap">Nhấn vào mặt sau</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Đã bỏ qua thao tác nhấn bằng 2 ngón tay rồi vuốt bằng 2 ngón tay: <xliff:g id="setting">%1$s</xliff:g> đang tắt.</string>
     <string name="gesture_trainer_how_swipe_hold">Sau đó, không nhấc lên, giữ yên ngón tay trong ít nhất <xliff:g id="hold">%1$d</xliff:g> ms rồi nhấc lên.</string>
     <string name="gesture_trainer_half_top">trên</string>
     <string name="gesture_trainer_half_bottom">dưới</string>

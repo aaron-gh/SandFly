@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Valmyndir brúna</string>
     <string name="gesture_trainer_group_corners">Horn</string>
     <string name="gesture_trainer_group_back_tap">Bank á bakhlið</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Bönkum með tveimur fingrum sem fylgt er eftir með stroki með tveimur fingrum er sleppt: slökkt er á <xliff:g id="setting">%1$s</xliff:g>.</string>
     <string name="gesture_trainer_how_swipe_hold">Haltu síðan fingrinum kyrrum, án þess að lyfta, í að minnsta kosti <xliff:g id="hold">%1$d</xliff:g> ms, og lyftu.</string>
     <string name="gesture_trainer_half_top">efri</string>
     <string name="gesture_trainer_half_bottom">neðri</string>

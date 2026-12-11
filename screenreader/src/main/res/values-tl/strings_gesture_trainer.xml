@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Mga menu sa gilid</string>
     <string name="gesture_trainer_group_corners">Mga sulok</string>
     <string name="gesture_trainer_group_back_tap">Pag-tap sa likod</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Hindi kasama ang mga tap gamit ang 2 daliri na sinusundan ng swipe gamit ang 2 daliri: naka-off ang <xliff:g id="setting">%1$s</xliff:g>.</string>
     <string name="gesture_trainer_how_swipe_hold">Pagkatapos, nang hindi iniaangat, panatilihing hindi gumagalaw ang daliri nang hindi bababa sa <xliff:g id="hold">%1$d</xliff:g> ms, at iangat.</string>
     <string name="gesture_trainer_half_top">itaas</string>
     <string name="gesture_trainer_half_bottom">ibaba</string>

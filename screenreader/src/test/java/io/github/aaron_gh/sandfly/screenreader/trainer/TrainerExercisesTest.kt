@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.trainer
 
 import android.content.Context
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
@@ -57,6 +58,19 @@ class TrainerExercisesTest {
     assertEquals(TrainerGroup.BACK_TAP, TrainerExercises.find(context, "pref_shortcut_back_tap_triple")?.first)
     assertEquals("pref_shortcut_back_tap_triple", foundKey("pref_shortcut_back_tap_triple"))
     assertNotNull(TrainerExercises.find(context, "pref_shortcut_shake"))
+  }
+
+  @Test
+  fun findsTwoFingerTapSwipesWhileTwoFingerSwipesScrollTheApp() {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putBoolean(GestureLayout.TWO_FINGER_SWIPES_KEY, false)
+      .commit()
+    assertEquals(
+      TrainerGroup.TAP_SWIPE,
+      TrainerExercises.find(context, "pref_shortcut_two_finger_double_tap_swipe_up")?.first,
+    )
+    assertEquals("pref_shortcut_two_finger_double_tap_swipe_up", foundKey("pref_shortcut_two_finger_double_tap_swipe_up"))
   }
 
   @Test

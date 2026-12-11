@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">ਕਿਨਾਰੇ ਦੇ ਮੀਨੂ</string>
     <string name="gesture_trainer_group_corners">ਕੋਨੇ</string>
     <string name="gesture_trainer_group_back_tap">ਡੀਵਾਈਸ ਦੇ ਪਿੱਛੇ ਟੈਪ</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 ਉਂਗਲਾਂ ਵਾਲੇ ਟੈਪ ਜਿਨ੍ਹਾਂ ਤੋਂ ਬਾਅਦ 2 ਉਂਗਲਾਂ ਵਾਲਾ ਸਵਾਈਪ ਹੁੰਦਾ ਹੈ, ਛੱਡ ਦਿੱਤੇ ਗਏ ਹਨ: <xliff:g id="setting">%1$s</xliff:g> ਬੰਦ ਹੈ।</string>
     <string name="gesture_trainer_how_swipe_hold">ਫਿਰ, ਚੁੱਕੇ ਬਿਨਾਂ, ਉਂਗਲ ਨੂੰ ਘੱਟੋ-ਘੱਟ <xliff:g id="hold">%1$d</xliff:g> ms ਲਈ ਸਥਿਰ ਰੱਖੋ, ਅਤੇ ਚੁੱਕੋ।</string>
     <string name="gesture_trainer_half_top">ਉੱਪਰਲੇ</string>
     <string name="gesture_trainer_half_bottom">ਹੇਠਲੇ</string>
