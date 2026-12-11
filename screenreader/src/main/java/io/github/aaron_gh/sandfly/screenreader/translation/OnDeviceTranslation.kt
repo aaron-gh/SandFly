@@ -25,8 +25,8 @@ interface OnDeviceTranslation {
   val languages: Set<String>
 
   /**
-   * The language of [text], or null when it can't be told or isn't in [languages]. [unavailable]
-   * is true when language identification itself can't run yet, such as while Google Play services
+   * The language of [text], or null when it can't be told. It may be a language not in [languages].
+   * [unavailable] is true when language identification itself can't run yet, such as while Google Play services
    * downloads it on first use.
    */
   fun detect(text: String, done: (language: String?, unavailable: Boolean) -> Unit)
