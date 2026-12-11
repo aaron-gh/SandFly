@@ -29,6 +29,8 @@ object OnDeviceAiSettings {
   const val PREF_SHORT_PROMPTS = "pref_on_device_ai_short_prompts"
   const val PREF_TIMEOUT = "pref_on_device_ai_timeout_seconds"
   const val PREF_IGNORE_MEMORY_LIMITS = "pref_on_device_ai_ignore_memory_limits"
+  /** Set once [keepLfm3WhereLfm25450mWasDeleted] has run. */
+  private const val PREF_LFM25_450M_RETURNED = "pref_on_device_ai_lfm25_450m_returned"
 
   const val PROVIDER_CLOUD = "cloud"
   const val PROVIDER_DEVICE = "device"
@@ -124,6 +126,31 @@ object OnDeviceAiSettings {
 
   fun setPreferredModel(prefs: SharedPreferences, model: LocalModel) {
     prefs.edit().putString(PREF_MODEL, model.id).apply()
+  }
+
+  /**
+   * LFM2.5-VL 450M was replaced by LFM3-VL 2B for a while: a choice of it showed LFM3-VL 2B, and
+   * downloading LFM3-VL 2B deleted the 450M file. Now that 450M is offered again, a phone where
+   * that happened keeps LFM3-VL 2B chosen instead of the deleted 450M. Runs once.
+   */
+  fun keepLfm3WhereLfm25450mWasDeleted(
+    prefs: SharedPreferences,
+    isInstalled: (LocalModel) -> Boolean,
+  ) {
+    if (prefs.getBoolean(PREF_LFM25_450M_RETURNED, false)) return
+    val editor = prefs.edit().putBoolean(PREF_LFM25_450M_RETURNED, true)
+    val lfm25 = LocalModel.fromId("lfm25-vl-450m")
+    val lfm3 = LocalModel.fromId("lfm3-vl-2b")
+    if (
+      lfm25 != null &&
+        lfm3 != null &&
+        prefs.getString(PREF_MODEL, null) == lfm25.id &&
+        !isInstalled(lfm25) &&
+        isInstalled(lfm3)
+    ) {
+      editor.putString(PREF_MODEL, lfm3.id)
+    }
+    editor.apply()
   }
 
   /** The processors a model can run on. */

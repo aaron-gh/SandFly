@@ -69,6 +69,10 @@ class LocalModelManager private constructor(context: Context) {
 
   val store = LocalModelStore(File(appContext.filesDir, "models"))
 
+  init {
+    OnDeviceAiSettings.keepLfm3WhereLfm25450mWasDeleted(prefs) { store.isInstalled(it) }
+  }
+
   @Volatile
   var state: State = State.Idle
     private set
