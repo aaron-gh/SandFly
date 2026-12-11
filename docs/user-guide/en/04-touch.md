@@ -56,7 +56,7 @@ For apps where activating an item does nothing, turn the app on under **Touch** 
 
 #### Swipe on the focused item {#touch-swipe-on-item}
 
-These commands, in the **Activation** category and unassigned by default, send a one-finger swipe to the app, starting at the middle of the focused item:
+These commands, in the **Swipes on item** category and unassigned by default, send a one-finger swipe to the app, starting at the middle of the focused item:
 
 - **Swipe up on item**, **Swipe down on item**, **Swipe left on item** and **Swipe right on item** swipe in that direction, as for swiping a message to reply to it.
 - **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item** and **Hold then swipe right on item** touch the item, hold the touch for the Android long-press time, and then swipe without lifting. For example, focus the voice message button in WhatsApp and run **Hold then swipe up on item** to record with the recording locked.

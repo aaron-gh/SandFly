@@ -382,6 +382,7 @@ object Commands {
       navigationSetting()
       objectNavigation()
       activation()
+      itemSwipes()
       scrolling()
       textNavigation()
       elementNavigation()
@@ -578,6 +579,13 @@ object Commands {
         keyboard(Key.RECOGNIZE_SCREEN_TEXT, available = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
       }
 
+    private fun itemSwipes() =
+      category(R.string.commands_category_item_swipes) {
+        for (command in ItemSwipe.Command.entries) {
+          gesture(command.valueRes, command.labelRes, available = ItemSwipe.isSupported())
+        }
+      }
+
     private fun activation() =
       category(R.string.commands_category_activation) {
         gesture(
@@ -592,9 +600,6 @@ object Commands {
         )
         gesture(R.string.shortcut_value_touch_click_action, R.string.shortcut_touch_click_action)
         keyboard(Key.TOUCH_HOLD_FOCUS, available = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-        for (command in ItemSwipe.Command.entries) {
-          gesture(command.valueRes, command.labelRes, available = ItemSwipe.isSupported())
-        }
         for (kind in ButtonCommands.Kind.entries) {
           gesture(kind.valueRes, kind.labelRes)
         }
