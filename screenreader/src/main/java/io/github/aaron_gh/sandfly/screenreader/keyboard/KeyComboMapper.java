@@ -47,7 +47,6 @@ import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManage
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.LANGUAGE;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.SPLIT_SCREEN;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.VOICE_PROFILE;
-import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ACTIONS;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.CHARACTER;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.DEFAULT;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.LINE;
@@ -267,14 +266,9 @@ public class KeyComboMapper {
           result = pipeline.returnFeedback(eventId, Feedback.prevContainer(INPUT_MODE_KEYBOARD));
       // Tap
       case PERFORM_CLICK -> {
-        if (selectorController.activateDoubleTapSetting()) {
-          break;
+        if (!selectorController.activateBeforeClick(eventId)) {
+          result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
         }
-        if (SelectorController.getCurrentSetting(accessibilityService).equals(ACTIONS)) {
-          selectorController.activateCurrentAction(eventId);
-          break;
-        }
-        result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
       }
       case PERFORM_DOUBLE_CLICK ->
           result = pipeline.returnFeedback(eventId, Feedback.focus(DOUBLE_CLICK_CURRENT));

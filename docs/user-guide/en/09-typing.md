@@ -106,7 +106,7 @@ With **Typing** > **Double-tap moves cursor to start or end** on, a double-tap o
 - When the cursor isn't at the start, a double-tap moves it to the start of the text, and SandFly announces "Beginning of field".
 - When the cursor is at the start, a double-tap moves it to the end, and SandFly announces "End of field".
 
-The **Activate** command does the same when it runs from another gesture, a voice command, a braille command or a script.
+The **Activate** command does the same when it runs from another gesture, a keyboard shortcut, a voice command, a braille display or a script.
 
 With the **Actions** reading control selected, this works while the chosen action is **Activate**; another chosen action runs instead.
 

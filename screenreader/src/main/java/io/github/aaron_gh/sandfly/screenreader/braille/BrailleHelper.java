@@ -351,11 +351,7 @@ public final class BrailleHelper implements ScreenReaderActionPerformer {
         return performGranularityFocusAction(SEARCH_FOCUS_BACKWARD, LINE, inputMode);
       }
       case CLICK_CURRENT -> {
-        if (selectorController.activateDoubleTapSetting()) {
-          return true;
-        }
-        if (SelectorController.getCurrentSetting(accessibilityService).equals(ACTIONS)) {
-          selectorController.activateCurrentAction(Performance.EVENT_ID_UNTRACKED);
+        if (selectorController.activateBeforeClick(Performance.EVENT_ID_UNTRACKED)) {
           return true;
         }
         return feedbackReturner.returnFeedback(
