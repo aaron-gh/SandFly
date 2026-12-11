@@ -55,7 +55,8 @@ import java.util.function.Consumer
  *
  * [capture] takes the screenshot for other commands, such as Read text in image.
  *
- * Secure windows, such as some banking apps, are black in the screenshot.
+ * Secure windows, such as some banking apps, are black in the screenshot. While Hide screen is on,
+ * the screenshot is taken window by window from Android 14, and not at all before.
  */
 object ImageSharer {
   private const val TAG = "ImageSharer"
@@ -87,6 +88,8 @@ object ImageSharer {
     val service: AccessibilityService,
     val bounds: Rect?,
     val focusHidden: Boolean,
+    // Taken window by window, as a screenshot of the display shows the Hide screen curtain.
+    val byWindow: Boolean,
     val speak: Consumer<String>,
     val then: BiConsumer<Bitmap, Rect?>,
   ) {
@@ -145,6 +148,13 @@ object ImageSharer {
       // The previous request is still taking its screenshot.
       return true
     }
+    val byWindow =
+      DimScreenActor.isDimScreenEnabled(service, SharedPreferencesUtils.getSharedPreferences(service))
+    if (byWindow && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      // Only Android 14 and later capture windows without the curtain.
+      speak.accept(service.getString(R.string.screenshot_screen_hidden))
+      return false
+    }
     val hidden = FocusIndicatorUtils.hideForScreenshot(service)
     if (!hidden && bounds != null) {
       // The focus indicator is left out of the image.
@@ -155,7 +165,7 @@ object ImageSharer {
         )
       bounds.inset(stroke, stroke)
     }
-    val request = Request(service, bounds, hidden, speak, then)
+    val request = Request(service, bounds, hidden, byWindow, speak, then)
     current = request
     handler.postDelayed(request.timeout, TIMEOUT_MS)
     if (hidden) {
@@ -167,9 +177,24 @@ object ImageSharer {
   }
 
   private fun captureSupported(request: Request) {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+    if (request.byWindow && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      WindowScreenshot.take(request.service) { screenshot -> finish(request, screenshot) }
+    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
       capture(request, RETRIES)
     }
+  }
+
+  private fun finish(request: Request, screenshot: Bitmap?) {
+    if (current !== request) {
+      screenshot?.recycle()
+      return
+    }
+    if (screenshot == null) {
+      fail(request)
+      return
+    }
+    end(request)
+    request.then.accept(screenshot, request.bounds)
   }
 
   @RequiresApi(Build.VERSION_CODES.R)
@@ -193,17 +218,7 @@ object ImageSharer {
 
         override fun onSuccess(screenshot: AccessibilityService.ScreenshotResult) {
           super.onSuccess(screenshot)
-          val bitmap = bitmap
-          if (current !== request) {
-            bitmap?.recycle()
-            return
-          }
-          if (bitmap == null) {
-            fail(request)
-            return
-          }
-          end(request)
-          request.then.accept(bitmap, request.bounds)
+          finish(request, bitmap)
         }
       },
     )
