@@ -803,6 +803,10 @@ object Commands {
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)
         gesture(R.string.shortcut_value_toggle_list_reading, R.string.list_reading_action_on)
         gesture(
+          R.string.shortcut_value_toggle_item_monitoring,
+          R.string.shortcut_toggle_item_monitoring,
+        )
+        gesture(
           R.string.shortcut_value_announce_current_time_and_date,
           R.string.shortcut_announce_current_time_and_date,
           Key.ANNOUNCE_CURRENT_TIME_AND_DATE,

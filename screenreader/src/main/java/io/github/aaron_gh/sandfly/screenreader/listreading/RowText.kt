@@ -35,9 +35,10 @@ internal object RowText {
 
   /**
    * Returns the text of [row], or null when it has none. Each node read takes one from [budget],
-   * shared by the rows of one reading; nothing more is read once it is 0.
+   * shared by the rows of one reading; nothing more is read once it is 0. With [states], the state
+   * description of each node read follows its text, such as the percent of a progress bar.
    */
-  fun of(row: AccessibilityNodeInfoCompat, budget: IntArray): String? {
+  fun of(row: AccessibilityNodeInfoCompat, budget: IntArray, states: Boolean = false): String? {
     val parts = mutableListOf<String>()
     val pending = ArrayDeque<AccessibilityNodeInfoCompat>()
     pending.addLast(row)
@@ -51,10 +52,15 @@ internal object RowText {
       }
       read++
       if (node.isPassword) continue
+      val state = if (states) node.stateDescription?.toString()?.trim() else null
       val description = node.contentDescription?.toString()?.trim()
       if (!description.isNullOrEmpty()) {
         parts += description
         length += description.length
+        if (!state.isNullOrEmpty()) {
+          parts += state
+          length += state.length
+        }
         continue
       }
       if (!node.isEditable) {
@@ -63,6 +69,10 @@ internal object RowText {
           parts += text
           length += text.length
         }
+      }
+      if (!state.isNullOrEmpty()) {
+        parts += state
+        length += state.length
       }
       // Depth first, so that the parts keep the order of the row; only as many as can be read.
       val room = MAX_ROW_NODES - read - pending.size

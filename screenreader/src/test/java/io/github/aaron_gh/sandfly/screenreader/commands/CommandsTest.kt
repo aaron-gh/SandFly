@@ -113,6 +113,7 @@ class CommandsTest {
         R.string.shortcut_value_read_subtitles_in_focused_item,
         R.string.shortcut_value_voice_editing,
         R.string.shortcut_value_say_caller,
+        R.string.shortcut_value_toggle_item_monitoring,
         R.string.shortcut_value_toggle_explore_by_touch,
         R.string.shortcut_value_toggle_keep_screen_on,
         R.string.shortcut_value_screen_grid,
