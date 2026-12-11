@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-  <string name="sandfly_service_description">Quando o SandFly está ativado, ele oferece resposta falada para que você use o dispositivo sem olhar para a tela. Isso pode ser útil para pessoas cegas ou com baixa visão.\n\nPara navegar usando o SandFly, faça o seguinte:\n• Alterne entre itens deslizando para a direita ou esquerda.\n• Toque duas vezes na tela para ativar um item.\n• Arraste dois dedos para rolar.\n\nPara desativar o SandFly, siga estas etapas:\n• Toque na chave. Um contorno será mostrado na tela. Toque duas vezes na chave.\n• Na mensagem de confirmação, toque em \"OK\". Depois, toque duas vezes em \"OK\".</string>
+  <string name="sandfly_service_description">Quando o SandFly está ativado, ele oferece resposta falada para que você use o dispositivo sem olhar para a tela. Isso pode ser útil para pessoas cegas ou com baixa visão.\n\nPara navegar usando o SandFly, faça o seguinte:\n• Alterne entre itens deslizando para a direita ou esquerda.\n• Toque duas vezes na tela para ativar um item.\n• Arraste dois dedos para rolar.\n\nPara desativar o SandFly, siga estas etapas:\n• Toque no interruptor. Um contorno será mostrado na tela. Toque duas vezes no interruptor.\n• Na mensagem de confirmação, toque em \"OK\". Depois, toque duas vezes em \"OK\".</string>
   <string name="sandfly_service_html_description"><![CDATA[Quando o SandFly está ativado, ele oferece a resposta falada para que você possa usar o dispositivo sem olhar para a tela. O SandFly foi feito para situações ou pessoas com dificuldade de enxergar de perto.<br><br><b>Como usar o SandFly</b><br>• Deslize para a direita ou esquerda para navegar entre itens<br>• Toque duas vezes na tela para ativar um item<br>• Arraste dois dedos para rolar a tela<br><b>Como desativar o SandFly</b><br>1. Nas Configurações, toque em <b>Usar SandFly</b>. Um contorno vai aparecer na tela. Toque duas vezes nele.<br>2. Na mensagem de confirmação, toque em <b>Parar</b>. Um contorno vai aparecer na tela. Toque duas vezes nele.]]></string>
   <string name="sandfly_service_summary">Use um leitor de tela para ouvir itens falados em voz alta</string>
   <string name="sandfly_preferences_title">Configurações do SandFly</string>
@@ -10,10 +10,10 @@
   <string name="actions">Ações</string>
   <string name="system_actions">Ações do sistema</string>
   <string name="sandfly_preferences_subtitle">Versão %1$s</string>
-  <string name="label_manager_summary_title">Gerenciar rótulos personalizados</string>
-  <string name="label_manager_package_title">Gerenciar marcadores de %1$s</string>
-  <string name="manage_label">Gerenciar marcador</string>
-  <string name="label_manager_no_packages_message">Não há rótulos personalizados no momento\n\n<b>Como criar um rótulo personalizado</b>\nNavegue até uma imagem sem rótulo e adicione um rótulo pelo menu do SandFly</string>
+  <string name="label_manager_summary_title">Gerenciar etiquetas personalizadas</string>
+  <string name="label_manager_package_title">Gerenciar etiquetas de %1$s</string>
+  <string name="manage_label">Gerenciar etiqueta</string>
+  <string name="label_manager_no_packages_message">Não há etiquetas personalizadas no momento\n\n<b>Como criar uma etiqueta personalizada</b>\nNavegue até uma imagem sem etiqueta e adicione uma etiqueta pelo menu do SandFly</string>
   <string name="label_manager_timestamp_text">Última modificação: %1$s</string>
   <string name="search_mode_cancel">Pesquisa cancelada.</string>
   <string name="notification_type_status_started">Início em</string>
@@ -63,7 +63,7 @@
   <string name="pref_speak_roles_title">Falar o tipo do elemento</string>
   <string name="pref_speak_roles_summary">Como botão ou caixa de seleção</string>
   <string name="title_pref_speak_element_ids">Falar o ID dos elementos</string>
-  <string name="summary_pref_speak_element_ids">Fala o ID dos botões sem rótulo</string>
+  <string name="summary_pref_speak_element_ids">Fala o ID dos botões sem etiqueta</string>
   <string name="pref_allow_frequent_content_change_announcement_title">Falar todas as atualizações de progresso</string>
   <string name="summary_pref_allow_frequent_content_change_announcement">Inclui atualizações ao baixar conteúdo, seguir rotas de carro e muito mais. Quando o recurso está desativado, você ainda recebe atualizações, mas com menos frequência.</string>
   <string name="title_pref_explore_by_touch">Explorar por toque</string>
@@ -84,12 +84,12 @@
   <string name="pref_punctuation_title">Falar pontuações e símbolos</string>
   <string name="title_pref_category_manage_focus_indicator">Indicador de foco</string>
   <string name="title_pref_category_manage_gestures">Gestos</string>
-  <string name="title_pref_manage_labels">Rótulos personalizados</string>
+  <string name="title_pref_manage_labels">Etiquetas personalizadas</string>
   <string name="title_pref_category_context_menu">Menu do SandFly</string>
   <string name="title_pref_category_selector_menu">Controles de leitura</string>
   <string name="title_pref_category_navigation_menu">Editar opções de navegação</string>
   <string name="title_pref_manage_keyboard_shortcuts">Atalhos do teclado</string>
-  <string name="title_pref_export_custom_labels">Exportar rótulos personalizados</string>
+  <string name="title_pref_export_custom_labels">Exportar etiquetas personalizadas</string>
   <string name="title_pref_help_and_feedback">Ajuda e feedback</string>
   <string name="title_pref_help">Ajuda</string>
   <string name="title_pref_show_tos">Termos de Serviço</string>
@@ -176,7 +176,7 @@
   <string name="keycombo_menu_other_announce_column_header">Falar o cabeçalho da coluna</string>
   <string name="keycombo_menu_other_announce_row_header">Falar o cabeçalho da linha</string>
   <string name="keycombo_menu_other_toggle_search">Procurar um item na tela</string>
-  <string name="keycombo_menu_other_show_heading_list">Mostrar lista de cabeçalhos</string>
+  <string name="keycombo_menu_other_show_heading_list">Mostrar lista de títulos</string>
   <string name="keycombo_menu_other_show_landmark_list">Mostrar lista de pontos de referência</string>
   <string name="keycombo_menu_other_show_link_list">Mostrar lista de links</string>
   <string name="keycombo_menu_other_show_control_list">Mostrar lista de controles</string>
@@ -201,8 +201,8 @@
   <string name="keycombo_menu_web_navigate_to_previous_control">Navegar para controle anterior</string>
   <string name="keycombo_menu_web_navigate_to_next_checkbox">Navegar para próxima caixa de seleção</string>
   <string name="keycombo_menu_web_navigate_to_previous_checkbox">Navegar para caixa de seleção anterior</string>
-  <string name="keycombo_menu_web_navigate_to_next_aria_landmark">Navegar para próximo marco ARIA</string>
-  <string name="keycombo_menu_web_navigate_to_previous_aria_landmark">Navegar para marco ARIA anterior</string>
+  <string name="keycombo_menu_web_navigate_to_next_aria_landmark">Navegar para próximo ponto de referência ARIA</string>
+  <string name="keycombo_menu_web_navigate_to_previous_aria_landmark">Navegar para ponto de referência ARIA anterior</string>
   <string name="keycombo_menu_web_navigate_to_next_edit_field">Navegar para próximo campo de edição</string>
   <string name="keycombo_menu_web_navigate_to_previous_edit_field">Navegar para campo de edição anterior</string>
   <string name="keycombo_menu_web_navigate_to_next_focusable_item">Navegar para o próximo item em foco</string>
@@ -386,10 +386,10 @@
   <string name="title_pref_enable_auto_image_caption">Todas as imagens</string>
   <string name="title_pref_enable_auto_image_caption_arg">Todas as imagens\n%1$s</string>
   <string name="subtitle_pref_enable_auto_image_caption_with_aicore">Aumenta significativamente o uso da bateria</string>
-  <string name="title_pref_enable_auto_image_caption_unlabelled_only">Apenas imagens sem rótulos</string>
+  <string name="title_pref_enable_auto_image_caption_unlabelled_only">Apenas imagens sem etiquetas</string>
   <string name="title_pref_disable_auto_image_caption">Não descrever imagens</string>
   <string name="title_pref_enable_auto_icon_detection">Todos os ícones</string>
-  <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Apenas ícones sem rótulos</string>
+  <string name="title_pref_enable_auto_icon_detection_unlabelled_only">Apenas ícones sem etiquetas</string>
   <string name="title_pref_disable_auto_icon_detection">Não descrever ícones</string>
   <string name="title_pref_enable_gemini_support">Ativar</string>
   <string name="title_pref_disable_gemini_support">Desativar</string>
@@ -508,8 +508,8 @@
   <string name="title_viewpager_breakout_page_down">Uma página abaixo</string>
   <string name="title_viewpager_breakout_page_left">Página à esquerda</string>
   <string name="title_viewpager_breakout_page_right">Página à direita</string>
-  <string name="title_labeling_controls">Marcadores</string>
-  <string name="title_labeling_show_or_hide_controls">Adicionar ou editar identificadores</string>
+  <string name="title_labeling_controls">Etiquetas</string>
+  <string name="title_labeling_show_or_hide_controls">Adicionar ou editar etiquetas</string>
   <string name="title_granularity">Navegação</string>
   <string name="title_read_from_top">Ler desde o início</string>
   <string name="title_copy_last_spoken_phrase">Copiar última frase falada</string>
@@ -537,7 +537,7 @@
   <string name="menu_category_basic_navigation">Navegação básica</string>
   <string name="summary_custom_action">Mostra quando há ações para o item atual, incluindo links, copiar, colar, selecionar, entre outras</string>
   <string name="summary_viewpager_controls">Vai para a próxima página ou anterior. Aparece quando você está lendo conteúdo com várias páginas</string>
-  <string name="summary_labeling_controls">Aparece quando você seleciona um item sem identificador</string>
+  <string name="summary_labeling_controls">Aparece quando você seleciona um item sem etiqueta</string>
   <string name="summary_granularity">Lê por caractere, palavra, linha, entre outros</string>
   <string name="summary_read_from_top">Ler todos os itens na tela desde o início</string>
   <string name="summary_read_from_current">Ler todos os itens na tela a partir do que está em foco</string>
@@ -566,7 +566,7 @@
   <string name="summary_headings">Navegar pelos títulos</string>
   <string name="summary_controls">Navegar por itens interativos, como botões ou caixas de texto</string>
   <string name="summary_links">Navegar pelos links</string>
-  <string name="summary_landmarks">Pular entre marcos, como “principal” ou “navegação”</string>
+  <string name="summary_landmarks">Pular entre pontos de referência, como “principal” ou “navegação”</string>
   <string name="summary_buttons">Pular entre botões</string>
   <string name="summary_checkboxes">Pular entre caixas de seleção</string>
   <string name="summary_editfields">Pular entre campos de edição</string>
@@ -708,7 +708,7 @@
   <string name="sandfly_keyboard_chooser_item">%1$s, %2$d de %3$d</string>
   <string name="sandfly_keyboard_no_matches">Nenhuma correspondência</string>
   <string name="sandfly_keyboard_chooser_closed">Fechado</string>
-  <string name="sandfly_keyboard_needed">Requer o teclado SandFly em um campo de texto</string>
+  <string name="sandfly_keyboard_needed">Requer o teclado SandFly em um campo de edição</string>
   <string name="shortcut_toggle_editing_mode">Ativar ou desativar o modo de edição</string>
   <string name="sandfly_keyboard_editing_mode_on">Modo de edição ativado</string>
   <string name="sandfly_keyboard_editing_mode_off">Modo de edição desativado</string>
@@ -727,25 +727,25 @@
   <string name="pref_time_feedback_format_entries_12_hour">12 horas</string>
   <string name="pref_time_feedback_format_entries_24_hour">24 horas</string>
   <string name="always_show_warning_checkbox">Sempre mostrar este aviso</string>
-  <string name="label_dialog_title_add">Adicionar marcador</string>
-  <string name="label_dialog_title_edit">Editar marcador</string>
-  <string name="label_dialog_title_remove">Remover marcador</string>
-  <string name="label_dialog_confirm_label_remove">Marcador removido</string>
-  <string name="label_dialog_text">Digite o texto que será usado como marcador para esse elemento\nNome de exibição interno: %1$s</string>
-  <string name="label_dialog_edit_hint">Texto do marcador</string>
-  <string name="label_import">Importar rótulos personalizados</string>
-  <string name="label_import_dialog_title">Importar rótulos personalizados para o SandFly</string>
-  <string name="label_import_dialog_message">Escolha se você quer modificar ou pular os rótulos já existentes em caso de conflito</string>
+  <string name="label_dialog_title_add">Adicionar etiqueta</string>
+  <string name="label_dialog_title_edit">Editar etiqueta</string>
+  <string name="label_dialog_title_remove">Remover etiqueta</string>
+  <string name="label_dialog_confirm_label_remove">Etiqueta removida</string>
+  <string name="label_dialog_text">Digite o texto que será usado como etiqueta para esse elemento\nNome de exibição interno: %1$s</string>
+  <string name="label_dialog_edit_hint">Texto da etiqueta</string>
+  <string name="label_import">Importar etiquetas personalizadas</string>
+  <string name="label_import_dialog_title">Importar etiquetas personalizadas para o SandFly</string>
+  <string name="label_import_dialog_message">Escolha se você quer modificar ou pular as etiquetas já existentes em caso de conflito</string>
   <string name="label_import_dialog_skip">Pular</string>
   <string name="label_import_dialog_override">Substituir</string>
-  <string name="label_export_empty">Nada a exportar. Você não adicionou nenhum rótulo</string>
-  <string name="label_export_failed">A exportação de marcador falhou</string>
-  <string name="label_import_failed">Falha na importação de marcadores</string>
-  <string name="label_import_succeeded">{count,plural, =0{Nenhum rótulo novo}=1{# rótulo atualizado}one{# rótulo atualizado}other{# rótulos atualizados}}</string>
-  <string name="no_apps_to_import_labels">Nenhum aplicativo encontrado para importar rótulos</string>
-  <string name="no_apps_to_export_labels">Nenhum app encontrado para exportar rótulos.</string>
-  <string name="label_choose_app_to_import">Escolha um app para importar rótulos:</string>
-  <string name="label_choose_app_to_export">Escolha um app para exportar marcadores:</string>
+  <string name="label_export_empty">Nada a exportar. Você não adicionou nenhuma etiqueta</string>
+  <string name="label_export_failed">A exportação de etiquetas falhou</string>
+  <string name="label_import_failed">Falha na importação de etiquetas</string>
+  <string name="label_import_succeeded">{count,plural, =0{Nenhuma etiqueta nova}=1{# etiqueta atualizada}one{# etiqueta atualizada}other{# etiquetas atualizadas}}</string>
+  <string name="no_apps_to_import_labels">Nenhum app encontrado para importar etiquetas</string>
+  <string name="no_apps_to_export_labels">Nenhum app encontrado para exportar etiquetas.</string>
+  <string name="label_choose_app_to_import">Escolha um app para importar etiquetas:</string>
+  <string name="label_choose_app_to_export">Escolha um app para exportar etiquetas:</string>
   <string name="dialog_title_dim_screen">Ocultar a tela?</string>
   <string name="dialog_message_dim_screen">Essa ação desativa a tela para melhorar a privacidade. Parte do conteúdo ainda pode aparecer, como mensagens para ligar a tela novamente ou menus para recursos de acessibilidade, por exemplo, o SandFly.</string>
   <string name="button_disable_all_events">Desativar todos</string>
@@ -804,8 +804,8 @@
   <string name="display_name_table_bounds">limite da tabela</string>
   <string name="announce_no_row_header">Nenhum cabeçalho na linha</string>
   <string name="announce_no_column_header">Nenhum cabeçalho na coluna</string>
-  <string name="revert_imported_labels">Desfazer importação de marcadores</string>
-  <string name="imported_labels_reverted">Importação de rótulos revertida</string>
+  <string name="revert_imported_labels">Desfazer importação de etiquetas</string>
+  <string name="imported_labels_reverted">Importação de etiquetas revertida</string>
   <string name="template_dump_event_count">{count,plural, =1{# evento selecionado}one{# evento selecionado}other{# eventos selecionados}}</string>
   <string name="template_tv_remote_mode_started">%1$s iniciado</string>
   <string name="template_tv_remote_mode_ended">%1$s finalizado</string>
@@ -1030,12 +1030,12 @@
   <string name="touch_tutorial_button">Tutorial com toque</string>
   <string name="keyboard_tutorial_button">Tutorial com teclado</string>
   <string name="using_text_boxes_title">Como usar caixas de texto</string>
-  <string name="using_text_boxes_text">Quando você selecionar uma caixa de texto, um teclado vai aparecer na parte de baixo da tela.\n\nPara dispensar, toque duas vezes no botão \"Voltar\" no canto de baixo da tela.\n\nTente ativar e dispensar a caixa de texto abaixo.</string>
-  <string name="edit_box_hint">Isto é uma caixa de texto</string>
+  <string name="using_text_boxes_text">Quando você selecionar um campo de edição, um teclado vai aparecer na parte de baixo da tela.\n\nPara dispensar, toque duas vezes no botão \"Voltar\" no canto de baixo da tela.\n\nTente ativar e dispensar o campo de edição abaixo.</string>
+  <string name="edit_box_hint">Isto é um campo de edição</string>
   <string name="enter_text_here">Digite seu texto aqui</string>
   <string name="typing_text_title">Como digitar texto</string>
-  <string name="basic_typing_text_text">Quando você selecionar uma caixa de texto, um teclado vai aparecer na parte de baixo da tela.</string>
-  <string name="typing_text_text">Mova o dedo pelo teclado. Quando ouvir a letra que você quer digitar, levante o dedo.\n\nTente ativar a caixa de texto abaixo e digitar seu nome.</string>
+  <string name="basic_typing_text_text">Quando você selecionar um campo de edição, um teclado vai aparecer na parte de baixo da tela.</string>
+  <string name="typing_text_text">Mova o dedo pelo teclado. Quando ouvir a letra que você quer digitar, levante o dedo.\n\nTente ativar o campo de edição abaixo e digitar seu nome.</string>
   <string name="typing_text_with_braille_keyboard_text">Também é possível digitar com o teclado em braille. Ele pode ser encontrado nas configurações do SandFly.</string>
   <string name="other_ways_to_type_title">Outras maneiras de digitar</string>
   <string name="other_ways_to_type_text">Há outras maneiras de digitar no SandFly. Por exemplo, tocando duas vezes para inserir uma letra.</string>
@@ -1043,22 +1043,22 @@
   <string name="basic_other_ways_to_type_text_tts">Há outras maneiras de digitar no SandFly. Por exemplo, você pode tocar duas vezes para inserir uma letra. Você pode mudar isso depois em Configurações do SandFly, depois Teclado na tela e depois Método de digitação.</string>
   <string name="change_typing_preference_text">Mudar preferência de digitação</string>
   <string name="moving_cursor_title">Como mover o cursor</string>
-  <string name="moving_cursor_text">Ao ativar uma caixa de texto, você pode mover o cursor entre as letras deslizando para cima ou para baixo.\n\nFaça um teste na caixa de texto abaixo.</string>
+  <string name="moving_cursor_text">Ao ativar um campo de edição, você pode mover o cursor entre as letras deslizando para cima ou para baixo.\n\nFaça um teste no campo de edição abaixo.</string>
   <string name="edit_box_text">Conheça o SandFly</string>
   <string name="selecting_text_title">Como selecionar texto</string>
-  <string name="selecting_text_text">Em uma caixa de texto, mova o cursor para o começo do texto que você quer selecionar.\n\nToque duas vezes com dois dedos e mantenha a tela pressionada para entrar no modo de seleção. Depois, mova o cursor para o fim do texto. Toque duas vezes com dois dedos e mantenha a tela pressionada novamente para sair do modo de seleção.\n\nTente selecionar a palavra \"Conheça\" na caixa de texto abaixo.</string>
-  <string name="selecting_text_text_pre_r">Em uma caixa de texto, mova o cursor para o começo do texto que você quer selecionar.\n\nDeslize para baixo e depois para a direita de modo a abrir o menu do SandFly. Toque duas vezes nas ações e inicie o modo de seleção. Mova o cursor para o fim da caixa de texto.\n\nAbra o menu do SandFly novamente e toque duas vezes nas ações para encerrar o modo de seleção.\n\nTente selecionar a palavra \"Conheça\" na caixa de texto abaixo.</string>
+  <string name="selecting_text_text">Em um campo de edição, mova o cursor para o começo do texto que você quer selecionar.\n\nToque duas vezes com dois dedos e mantenha a tela pressionada para entrar no modo de seleção. Depois, mova o cursor para o fim do texto. Toque duas vezes com dois dedos e mantenha a tela pressionada novamente para sair do modo de seleção.\n\nTente selecionar a palavra \"Conheça\" no campo de edição abaixo.</string>
+  <string name="selecting_text_text_pre_r">Em um campo de edição, mova o cursor para o começo do texto que você quer selecionar.\n\nDeslize para baixo e depois para a direita de modo a abrir o menu do SandFly. Toque duas vezes nas ações e inicie o modo de seleção. Mova o cursor para o fim do campo de edição.\n\nAbra o menu do SandFly novamente e toque duas vezes nas ações para encerrar o modo de seleção.\n\nTente selecionar a palavra \"Conheça\" no campo de edição abaixo.</string>
   <string name="copy_cut_paste_title">Copiar, recortar e colar</string>
-  <string name="copy_text">Após selecionar o texto, copie-o tocando duas vezes com três dedos.\n\nTente copiar uma palavra na caixa de texto abaixo.</string>
-  <string name="cut_paste_text">Para recortar um texto, toque duas vezes com três dedos e mantenha a tela pressionada.\n\nPara colar o texto, toque três vezes com três dedos.\n\nTente colar uma palavra na caixa de texto abaixo.</string>
-  <string name="copy_text_pre_r">Após selecionar um texto, você pode o copiar no menu do SandFly. Abra o menu do SandFly deslizando para baixo e depois para a direita. Toque duas vezes em \"Ações\" e depois em \"Copiar\".\n\nTente copiar uma palavra na caixa de texto abaixo.</string>
-  <string name="cut_paste_text_pre_r">Para recortar ou colar um texto, abra o menu do SandFly e toque duas vezes em \"Ações\".\n\nTente colar uma palavra na caixa de texto abaixo.</string>
+  <string name="copy_text">Após selecionar o texto, copie-o tocando duas vezes com três dedos.\n\nTente copiar uma palavra no campo de edição abaixo.</string>
+  <string name="cut_paste_text">Para recortar um texto, toque duas vezes com três dedos e mantenha a tela pressionada.\n\nPara colar o texto, toque três vezes com três dedos.\n\nTente colar uma palavra no campo de edição abaixo.</string>
+  <string name="copy_text_pre_r">Após selecionar um texto, você pode copiá-lo no menu do SandFly. Abra o menu do SandFly deslizando para baixo e depois para a direita. Toque duas vezes em \"Ações\" e depois em \"Copiar\".\n\nTente copiar uma palavra no campo de edição abaixo.</string>
+  <string name="cut_paste_text_pre_r">Para recortar ou colar um texto, abra o menu do SandFly e toque duas vezes em \"Ações\".\n\nTente colar uma palavra no campo de edição abaixo.</string>
   <string name="edit_box_hint_paste_text">Cole o texto aqui</string>
   <string name="typo_correction_title">Revisão</string>
-  <string name="typo_correction_text">Use a revisão para verificar a ortografia ou gramática em uma caixa de texto.\n\nPara testar o recurso, coloque o foco na caixa de texto abaixo, que contém erros ortográficos. Em seguida, deslize para a direita com três dedos até encontrar a opção \"Revisar\".</string>
-  <string name="typo_correction_text_pre_r">Use a revisão para verificar a ortografia ou gramática em uma caixa de texto.\n\nPara testar o recurso, coloque o foco na caixa de texto abaixo, que contém erros ortográficos. Depois, deslize para baixo e para cima até encontrar a opção \"Revisar\".</string>
-  <string name="typo_correction_text_supported_but_not_english">Use a revisão para verificar a ortografia ou gramática em uma caixa de texto.\n\nPara testar o recurso, coloque o foco na caixa de texto abaixo e digite uma palavra com erro de ortografia. Em seguida, deslize para a direita com três dedos até encontrar a opção \"Revisar\".</string>
-  <string name="typo_correction_text_supported_but_not_english_pre_r">Use a revisão para verificar a ortografia ou gramática em uma caixa de texto.\n\nPara testar o recurso, coloque o foco na caixa de texto abaixo e digite uma palavra com erro de ortografia. Depois, deslize para baixo e para cima até encontrar a opção \"Revisar\".</string>
+  <string name="typo_correction_text">Use a revisão para verificar a ortografia ou gramática em um campo de edição.\n\nPara testar o recurso, coloque o foco no campo de edição abaixo, que contém erros ortográficos. Em seguida, deslize para a direita com três dedos até encontrar a opção \"Revisar\".</string>
+  <string name="typo_correction_text_pre_r">Use a revisão para verificar a ortografia ou gramática em um campo de edição.\n\nPara testar o recurso, coloque o foco no campo de edição abaixo, que contém erros ortográficos. Depois, deslize para baixo e para cima até encontrar a opção \"Revisar\".</string>
+  <string name="typo_correction_text_supported_but_not_english">Use a revisão para verificar a ortografia ou gramática em um campo de edição.\n\nPara testar o recurso, coloque o foco no campo de edição abaixo e digite uma palavra com erro de ortografia. Em seguida, deslize para a direita com três dedos até encontrar a opção \"Revisar\".</string>
+  <string name="typo_correction_text_supported_but_not_english_pre_r">Use a revisão para verificar a ortografia ou gramática em um campo de edição.\n\nPara testar o recurso, coloque o foco no campo de edição abaixo e digite uma palavra com erro de ortografia. Depois, deslize para baixo e para cima até encontrar a opção \"Revisar\".</string>
   <string name="typo_correction_editbox_hint">Digite aqui</string>
   <string name="read_by_character_title">Leitura por caractere, palavra ou parágrafo</string>
   <string name="read_by_character_text">Às vezes, você quer ouvir um texto em voz alta um caractere por vez.\n\nPara fazer isso, deslize para a direita com três dedos até ouvir \"%1$s\". Depois, deslize para cima para mover o foco de navegação um caractere de cada vez para trás. Deslize para baixo para mover o foco de navegação um caractere de cada vez para frente.\n\nTente fazer isso agora. Ao deslizar para a direita com três dedos, você também poderá escolher a leitura por palavra ou parágrafo.</string>
@@ -1080,8 +1080,8 @@
   <string name="link4_text">Link 4</string>
   <string name="link5_text">Link 5</string>
   <string name="jump_between_headings_title">Navegar pelos títulos</string>
-  <string name="jump_between_headings_text">Também é possível navegar pelos cabeçalhos de uma página.\n\nTente deslizar para a direita com 3 dedos até ouvir \"%1$s\". Depois, deslize para baixo até encontrar o cabeçalho \"Navegação\".</string>
-  <string name="jump_between_headings_text_pre_r">Também é possível navegar pelos cabeçalhos de uma página.\n\nTente deslizar para baixo e depois para cima até ouvir \"%1$s\". Em seguida, deslize para baixo até encontrar o cabeçalho \"Navegação\".</string>
+  <string name="jump_between_headings_text">Também é possível navegar pelos títulos de uma página.\n\nTente deslizar para a direita com 3 dedos até ouvir \"%1$s\". Depois, deslize para baixo até encontrar o título \"Navegação\".</string>
+  <string name="jump_between_headings_text_pre_r">Também é possível navegar pelos títulos de uma página.\n\nTente deslizar para baixo e depois para cima até ouvir \"%1$s\". Em seguida, deslize para baixo até encontrar o título \"Navegação\".</string>
   <string name="content_heading">Conteúdo</string>
   <string name="content_text">Seguir para o próximo título.</string>
   <string name="find_next_button_text">Deslize para a direita para encontrar o próximo botão.</string>
@@ -1095,7 +1095,7 @@
   <string name="container_item_subtext_pre_r">Para acessar o próximo contêiner, deslize para baixo</string>
   <string name="container_item_exit_subtext_pre_r">Para sair desse contêiner, deslize para baixo</string>
   <string name="voice_commands_title">Comandos de voz</string>
-  <string name="voice_commands_text">É possível usar sua voz para controlar o SandFly rapidamente.\n\nPor exemplo, diga um comando para mudar o modo de navegação, ir até o próximo cabeçalho, copiar texto e muito mais.\n\nTente deslizar para a direita e depois para cima.</string>
+  <string name="voice_commands_text">É possível usar sua voz para controlar o SandFly rapidamente.\n\nPor exemplo, diga um comando para mudar o modo de navegação, ir até o próximo título, copiar texto e muito mais.\n\nTente deslizar para a direita e depois para cima.</string>
   <string name="using_screen_search_title">Usar a Pesquisa direta</string>
   <string name="using_screen_search_text">Com o recurso Pesquisa direta, você pode procurar conteúdo específico na tela.\n\nPara testar, abra o menu do SandFly tocando com 3 dedos e encontre a opção Pesquisa direta no menu. Digite uma palavra-chave, como \"próxima\", para encontrar itens com esse texto na tela.\n\nTente fazer isso agora para encontrar o botão \"Próxima\".</string>
   <string name="screen_search_navigation_title">Navegar pela Pesquisa direta</string>
@@ -1381,7 +1381,7 @@
     <string name="voice_profile_loading">Carregando</string>
     <string name="voice_profile_not_installed"><xliff:g id="name" example="Eloquence">%1$s</xliff:g>, não instalado</string>
     <string name="voice_profile_voice_in_language"><xliff:g id="voice" example="en-us-x-tpf-local">%1$s</xliff:g>, <xliff:g id="language" example="English (United States)">%2$s</xliff:g></string>
-    <string name="voice_profile_move_up">Subir</string>
+    <string name="voice_profile_move_up">Mover para cima</string>
     <string name="voice_profile_move_down">Mover para baixo</string>
     <string name="voice_profile_rename">Renomear</string>
     <string name="voice_profile_moved_above">Movido para cima de <xliff:g id="name" example="Reading">%1$s</xliff:g></string>
@@ -1432,7 +1432,7 @@
     <string name="summary_pref_announce_ringer_mode">Avisar quando o toque estiver definido para vibrar ou silencioso</string>
     <string name="title_pref_category_feedback">Retorno</string>
     <string name="title_pref_category_typing_and_braille">Digitação e braille</string>
-    <string name="title_pref_category_apps">Aplicativos</string>
+    <string name="title_pref_category_apps">Apps</string>
     <string name="title_pref_touch_activation">Toque e ativação</string>
     <string name="title_pref_navigation">Navegação</string>
     <string name="title_pref_category_more">Mais</string>
@@ -1446,7 +1446,7 @@
     <string name="title_pref_speech_control">Permitir que outros apps falem</string>
     <string name="summary_pref_speech_control">Os apps que você permitir podem falar texto com a voz do SandFly. Enquanto o dispositivo está bloqueado, só podem falar os apps que você também permitir com o dispositivo bloqueado.</string>
     <string name="title_pref_speech_control_sound">Tocar um som antes de outros apps falarem</string>
-    <string name="speech_control_apps_category">Aplicativos</string>
+    <string name="speech_control_apps_category">Apps</string>
     <string name="speech_control_no_apps">Nenhum app se conectou ainda.</string>
     <string name="speech_control_ask_title">Permitir que <xliff:g id="app" example="Tasker">%1$s</xliff:g> fale através do SandFly?</string>
     <string name="speech_control_allow">Permitir</string>
@@ -1489,7 +1489,7 @@
     <string name="summary_pref_play_installer_pending">Ativado, mas o Google Play ainda não está registrado como instalador. O SandFly define isso quando o Shizuku está disponível.</string>
     <string name="notification_part_title">Título</string>
     <string name="notification_part_text">Texto</string>
-    <string name="notification_part_app">Nome do aplicativo</string>
+    <string name="notification_part_app">Nome do app</string>
     <string name="notification_part_time">Hora</string>
     <string name="notification_part_playback">Reproduzindo ou pausado</string>
     <string name="notification_list_title">Notificações</string>
@@ -1583,7 +1583,7 @@
     <string name="quick_settings_system">Configurações rápidas do sistema</string>
     <string name="quick_settings_open_settings">Abrir configurações</string>
     <string name="quick_settings_add_control">Adicionar controle</string>
-    <string name="quick_settings_add_tile">Adicionar bloco de aplicativo</string>
+    <string name="quick_settings_add_tile">Adicionar bloco de app</string>
     <string name="quick_settings_tile_name">%1$s, %2$s</string>
     <string name="quick_settings_columns">Número de colunas</string>
     <string name="quick_settings_move">Mover</string>
@@ -1618,7 +1618,7 @@
     <string name="dialog_message_detailed_ai_description">As imagens selecionadas são enviadas à API Gemini do Google para serem descritas. Com a IA no dispositivo ativada, elas são descritas neste telefone e não são enviadas.\n\nCom uma chave de API sem custo financeiro, o Google pode manter o que recebe, usar isso para melhorar os produtos dele e pedir que pessoas revisem esse conteúdo. A IA generativa é experimental, então vai cometer erros. Os <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> se aplicam.</string>
     <string name="dialog_message_detailed_ai_promotion">As descrições detalhadas de imagens são geradas por IA generativa. As imagens selecionadas são enviadas à API Gemini do Google para serem descritas. Com a IA no dispositivo ativada, elas são descritas neste telefone e não são enviadas.\n\nCom uma chave de API sem custo financeiro, o Google pode manter o que recebe, usar isso para melhorar os produtos dele e pedir que pessoas revisem esse conteúdo. A IA generativa é experimental, então vai cometer erros. Você pode desativar as descrições detalhadas de imagens a qualquer momento nas Configurações do SandFly.\n\nOs <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> se aplicam.</string>
     <string name="dialog_message_screen_overview_promotion">Uma captura de tela é enviada à API Gemini do Google para ser descrita, o que leva alguns segundos. Com a IA no dispositivo ativada, ela é descrita neste telefone e não é enviada.\n\nCom uma chave de API sem custo financeiro, o Google pode manter o que recebe, usar isso para melhorar os produtos dele e pedir que pessoas revisem esse conteúdo. A IA generativa é experimental, então vai cometer erros. Os <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> se aplicam.</string>
-    <string name="shortcut_title_open_app">Abrir aplicativo</string>
+    <string name="shortcut_title_open_app">Abrir app</string>
     <string name="shortcut_open_app">Abrir <xliff:g id="app_name" example="Gmail">%1$s</xliff:g></string>
     <string name="shortcut_scroll_to_top">Role para cima</string>
     <string name="shortcut_write_reading_control">Escrever a letra de um controle de leitura</string>
@@ -1660,7 +1660,7 @@
     <string name="handwriting_tutorial_deleted">Excluído.</string>
     <string name="handwriting_tutorial_next_reading">Se a escrita for reconhecida como outro caractere, como uma letra maiúscula, deslize dois dedos para cima para escolher a próxima sugestão de reconhecimento. Experimente agora.</string>
     <string name="handwriting_tutorial_read_back">Toque com dois dedos para ler o texto antes do cursor.</string>
-    <string name="handwriting_tutorial_new_line">Deslize para baixo com dois dedos para inserir uma nova linha ou executar a ação do campo de texto, como Enviar.</string>
+    <string name="handwriting_tutorial_new_line">Deslize para baixo com dois dedos para inserir uma nova linha ou executar a ação do campo de edição, como Enviar.</string>
     <string name="handwriting_tutorial_not_that">Esse foi outro gesto.</string>
     <string name="handwriting_tutorial_done">Nova linha. Tutorial finalizado. Deslize para baixo com três dedos para ocultar o teclado e para a direita ou esquerda com três dedos para alternar o teclado. Para abrir o tutorial novamente, toque com três dedos.</string>
     <string name="handwriting_tutorial_finished">O tutorial terminou. Para abri-lo novamente, toque com três dedos.</string>
@@ -1670,7 +1670,7 @@
     <string name="handwriting_not_available">O reconhecimento de escrita não está disponível neste dispositivo</string>
     <string name="shortcut_scroll_to_bottom">Role para baixo</string>
     <string name="shortcut_refresh">Atualizar</string>
-    <string name="shortcut_system_notifications">Aba de notificações do sistema</string>
+    <string name="shortcut_system_notifications">Painel de notificações do sistema</string>
     <string name="shortcut_system_quick_settings">Configurações rápidas do sistema</string>
     <string name="shortcut_lock_screen">Bloquear a tela do dispositivo</string>
     <string name="shortcut_power_menu">Menu liga/desliga</string>
@@ -1715,6 +1715,8 @@
     <string name="title_pref_rotor_step_degrees">Rotação do rotor por passo</string>
     <string name="title_pref_edge_first_click_mm">Distância até o primeiro clique</string>
     <string name="title_pref_edge_second_click_mm">Distância do primeiro ao segundo clique</string>
+    <string name="value_distance_2mm">0,2 centímetros</string>
+    <string name="value_distance_3mm">0,3 centímetros</string>
     <string name="value_distance_5mm">0,5 centímetros</string>
     <string name="value_distance_10mm">1 cm</string>
     <string name="value_distance_15mm">1,5 centímetros</string>
@@ -1762,13 +1764,15 @@
     <string name="title_pref_volume_keys_adjust_sliders">As teclas de volume ajustam os controles deslizantes</string>
     <string name="summary_pref_volume_keys_adjust_sliders">Quando um controle deslizante está em foco, aumentar e diminuir o volume altera seu valor em vez do volume</string>
     <string name="title_pref_volume_keys_move_cursor">As teclas de volume movem o cursor</string>
-    <string name="summary_pref_volume_keys_move_cursor">Quando um campo de texto está em foco, aumentar o volume move o cursor um caractere para trás e diminuir o volume move um caractere para a frente</string>
+    <string name="summary_pref_volume_keys_move_cursor">Quando um campo de edição está em foco, aumentar o volume move o cursor um caractere para trás e diminuir o volume move um caractere para a frente</string>
     <string name="title_pref_volume_up_double_press">Pressionar duas vezes o botão de aumentar volume</string>
     <string name="title_pref_volume_up_triple_press">Pressionar três vezes o botão de aumentar volume</string>
     <string name="title_pref_volume_up_long_press">Manter pressionado o botão de aumentar volume</string>
+    <string name="title_pref_volume_up_long_press_touching">Manter pressionado o botão de aumentar volume enquanto toca na tela</string>
     <string name="title_pref_volume_down_double_press">Pressionar duas vezes o botão de diminuir volume</string>
     <string name="title_pref_volume_down_triple_press">Pressionar três vezes o botão de diminuir volume</string>
     <string name="title_pref_volume_down_long_press">Manter pressionado o botão de diminuir volume</string>
+    <string name="title_pref_volume_down_long_press_touching">Manter pressionado o botão de diminuir volume enquanto toca na tela</string>
     <string name="summary_support_wrap_around">Ativar ou desativar a passagem do último item para o primeiro</string>
     <string name="wrap_around_on">Navegação circular: ativado</string>
     <string name="wrap_around_off">Navegação circular: desativado</string>
@@ -1793,7 +1797,7 @@
     <string name="item_detail_name">Nome</string>
     <string name="item_detail_type">Tipo</string>
     <string name="item_detail_state">Estado</string>
-    <string name="action_move_up">Subir</string>
+    <string name="action_move_up">Mover para cima</string>
     <string name="action_move_down">Mover para baixo</string>
     <string name="template_list_position">Posição <xliff:g id="position" example="2">%1$d</xliff:g> de <xliff:g id="count" example="3">%2$d</xliff:g></string>
     <string name="template_item_details_order_picked_up"><xliff:g id="detail" example="Name">%1$s</xliff:g> selecionado para mover. <xliff:g id="position" example="Position 1 of 3">%2$s</xliff:g></string>
@@ -1815,7 +1819,7 @@
     <string name="dictation_not_corrected">Não corrigido. Digitado como foi reconhecido.</string>
     <string name="dictation_nothing_recognized">Nada foi reconhecido</string>
     <string name="dictation_unavailable">Reconhecimento de fala indisponível</string>
-    <string name="dictation_field_gone">Campo de texto fechado. Nada digitado.</string>
+    <string name="dictation_field_gone">Campo de edição fechado. Nada digitado.</string>
     <string name="dictation_transcription_failed">A fala não foi transcrita. Nada digitado.</string>
     <string name="title_pref_dictation">Ditado</string>
     <string name="title_pref_dictation_rambler_live">Transcrição ao vivo do Rambler</string>
@@ -2074,17 +2078,17 @@
     <string name="pref_speak_role_without_pause_title">Falar o tipo do item sem pausa</string>
     <string name="title_pref_speak_actions_available">Falar Ações disponíveis</string>
     <string name="title_pref_overview">Usar a visão geral do SandFly</string>
-    <string name="title_pref_overview_newest_last">Aplicativo mais recente na parte inferior</string>
+    <string name="title_pref_overview_newest_last">App mais recente na parte inferior</string>
     <string name="title_pref_overview_columns">Colunas</string>
     <string name="overview_title">Visão geral</string>
     <string name="overview_task_with_title">%1$s, %2$s</string>
     <string name="overview_close_all">Fechar tudo</string>
     <string name="overview_system">Visão geral do sistema</string>
     <string name="overview_loading">Carregando</string>
-    <string name="overview_empty">Nenhum aplicativo recente</string>
-    <string name="overview_unavailable">Aplicativos recentes indisponíveis</string>
+    <string name="overview_empty">Nenhum app recente</string>
+    <string name="overview_unavailable">Apps recentes indisponíveis</string>
     <string name="overview_failed">Falha</string>
-    <string name="overview_no_previous_app">Nenhum aplicativo anterior</string>
+    <string name="overview_no_previous_app">Nenhum app anterior</string>
     <string name="overview_split_failed">Falha na tela dividida</string>
     <string name="overview_closed">%1$s fechado</string>
     <string name="overview_close">Fechar</string>
@@ -2098,7 +2102,7 @@
     <string name="shortcut_next_in_reading_control_list">Próximo item em <xliff:g id="name" example="Speech">%1$s</xliff:g></string>
     <string name="shortcut_previous_in_reading_control_list">Item anterior em <xliff:g id="name" example="Speech">%1$s</xliff:g></string>
     <string name="shortcut_system_overview">Visão geral do sistema</string>
-    <string name="shortcut_previous_app">Aplicativo anterior</string>
+    <string name="shortcut_previous_app">App anterior</string>
     <string name="shortcut_take_screenshot">Capturar tela</string>
     <string name="title_split_screen">Tela dividida</string>
     <string name="split_screen_go_to_divider">Ir para o divisor</string>
@@ -2368,7 +2372,7 @@
     <string name="braille_commands_closed">Comandos braille fechados</string>
     <string name="braille_command_none">Nenhum comando para <xliff:g id="cell" example="dots 2 3 6">%1$s</xliff:g></string>
     <string name="braille_command_record_prompt">Digite a célula braille</string>
-    <string name="braille_mode_no_text_field">Nenhum campo de texto</string>
+    <string name="braille_mode_no_text_field">Nenhum campo de edição</string>
     <plurals name="braille_command_cell">
         <item quantity="one">Ponto <xliff:g id="dots" example="4">%1$s</xliff:g></item>
         <item quantity="many">Pontos <xliff:g id="dots" example="1 2 5">%1$s</xliff:g></item>
@@ -2401,11 +2405,11 @@
     <string name="cancel_button_words_default">Cancelar\nNão\nFechar\nVoltar\nDispensar\nNegar\nNão permitir\nAgora não\nPular\nMais tarde</string>
     <string name="no_confirm_button">Nenhum botão de confirmação</string>
     <string name="no_cancel_button">Nenhum botão de cancelamento</string>
-    <string name="title_button_command_words">Rótulos dos botões</string>
+    <string name="title_button_command_words">Textos dos botões</string>
     <string name="shortcut_select_first_setting">Primeiro controle de leitura</string>
     <string name="shortcut_character_count">Contagem de caracteres</string>
     <string name="character_count_template"><xliff:g id="characters" example="12 characters">%1$s</xliff:g>, <xliff:g id="words" example="3 words">%2$s</xliff:g></string>
-    <string name="shortcut_read_text_field">Ler campo de texto</string>
+    <string name="shortcut_read_text_field">Ler campo de edição</string>
     <string name="text_field_empty">Vazio</string>
     <plurals name="character_count_characters">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> caractere</item>
@@ -2891,7 +2895,7 @@
     <string name="fast_search_key_left_meta">Meta esquerdo</string>
     <string name="fast_search_key_right_meta">Meta direito</string>
     <string name="quick_settings_tile_failed"><xliff:g id="tile_name" example="Hotspot">%1$s</xliff:g> falhou</string>
-    <string name="shortcut_title_app_tiles">Blocos de aplicativos</string>
+    <string name="shortcut_title_app_tiles">Blocos de apps</string>
     <string name="shortcut_title_system_tiles">Blocos do sistema</string>
     <string name="app_shortcut_needs_shizuku">O atalho do app requer o Shizuku iniciado por adb ou depuração por Wi-Fi</string>
     <string name="deprecated_api_title"><xliff:g id="app" example="Example Game">%1$s</xliff:g> usa nomes descontinuados da API do SandFly</string>
@@ -2995,7 +2999,7 @@
     <string name="edge_menu_voice_profile"><xliff:g id="name" example="Spanish">%1$s</xliff:g>, perfil de voz</string>
     <string name="edge_menu_gesture_profile"><xliff:g id="name" example="Driving">%1$s</xliff:g>, perfil de gestos</string>
     <string name="edge_menu_braille_command_profile"><xliff:g id="name" example="Reading">%1$s</xliff:g>, perfil de comandos braille</string>
-    <string name="edge_menu_headings_list">Lista de cabeçalhos</string>
+    <string name="edge_menu_headings_list">Lista de títulos</string>
     <string name="edge_menu_landmarks_list">Lista de pontos de referência</string>
     <string name="edge_menu_links_list">Lista de links</string>
     <string name="edge_menu_controls_list">Lista de controles</string>
@@ -3072,12 +3076,12 @@
   <string name="title_pref_keyboard_echo_voice">Voz para o eco do teclado</string>
   <string name="title_pref_double_tap_after_swipe">Tocar duas vezes após deslizar</string>
   <string name="title_pref_double_tap_after_swipe_time">Parar de aguardar o toque duplo após</string>
-  <string name="overview_no_next_app">Nenhum aplicativo seguinte</string>
-  <string name="shortcut_next_app">Próximo aplicativo</string>
-  <string name="shortcut_last_app">Ir para o último aplicativo usado</string>
+  <string name="overview_no_next_app">Nenhum app seguinte</string>
+  <string name="shortcut_next_app">Próximo app</string>
+  <string name="shortcut_last_app">Ir para o último app usado</string>
   <string name="command_add_to_edge_menu">Adicionar ao menu de borda</string>
   <string name="edge_menu_full">Não adicionado, o menu tem <xliff:g id="count" example="20">%1$d</xliff:g> itens</string>
-  <string name="shortcut_translate_text_field">Traduzir campo de texto</string>
+  <string name="shortcut_translate_text_field">Traduzir campo de edição</string>
   <string name="title_pref_translation_field_target">Traduzir campos de texto para</string>
   <string name="translation_field_ask">Perguntar sempre</string>
   <string name="translation_field_undone">Tradução desfeita</string>
@@ -3093,7 +3097,7 @@
     <string name="list_reading_remove">Remover</string>
     <string name="list_reading_remove_all">Remover todas as listas</string>
     <string name="list_reading_removed">Lista removida</string>
-    <string name="label_dialog_text_position">Digite o texto que será usado como marcador para esse elemento\nSem nome interno. Posição: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
+    <string name="label_dialog_text_position">Digite o texto que será usado como etiqueta para esse elemento\nSem nome interno. Posição: <xliff:g id="view_position" example="android:id/content/FrameLayout[0]/ImageView[1]">%1$s</xliff:g></string>
     <string name="title_pref_android_accessibility_settings">Configurações de acessibilidade do Android</string>
     <string name="title_pref_handwriting_gestures">Gestos do teclado de escrita manual</string>
     <string name="handwriting_action_none">Nenhuma ação</string>
@@ -3125,7 +3129,7 @@
     <string name="handwriting_action_previous_keyboard">Teclado anterior</string>
     <string name="command_perform_gesture_timeout">Nenhum gesto em <xliff:g id="seconds" example="10">%1$d</xliff:g> segundos</string>
     <string name="script_builder_recording_started">Gravando. Pressione o item, depois cada item seguinte, como entradas de menu, e então abra a notificação “Gravando uma ação”.</string>
-    <string name="script_builder_recording_unnamed">Os toques em itens sem ID ou marcador não foram gravados.</string>
+    <string name="script_builder_recording_unnamed">Os toques em itens sem ID ou etiqueta não foram gravados.</string>
     <string name="hide_screen_turned_off_after_stop">Ocultar tela está desativado. O SandFly foi desativado logo após a tela ser ocultada.</string>
     <string name="title_pref_window_names_on_app_change">Nomes de janelas só quando o app muda</string>
     <string name="directory_rights_message">Envie apenas conteúdo que você tem o direito de distribuir: conteúdo que você criou ou que tem permissão para compartilhar. Isso vale para tudo no envio, como código e sons.</string>
@@ -3406,4 +3410,92 @@
     <string name="shortcut_return_from_marker">Voltar da marca</string>
     <string name="place_marker_no_return_position">Nenhuma posição para onde voltar nesta tela</string>
     <string name="place_marker_return_position_not_found">Posição para onde voltar não encontrada</string>
+    <string name="list_reading_no_list">Fora de uma lista</string>
+    <string name="title_read_text_in_image">Ler texto na imagem</string>
+    <string name="title_read_text_on_screen">Ler texto na tela</string>
+    <string name="read_text_none">Nenhum texto encontrado</string>
+    <string name="shortcut_toggle_speech_earpiece">Fala no receptor</string>
+    <string name="title_pref_before_unlock_speech">Antes do primeiro desbloqueio</string>
+    <string name="value_same_as_setting">Igual a <xliff:g id="setting" example="Speech rate">%1$s</xliff:g></string>
+    <string name="permission_keyboard_input_label">receber teclas do SandFly</string>
+    <string name="permission_keyboard_input_description">Permite que o app receba teclas do SandFly, mesmo quando não está em primeiro plano. Você pode desativar isso para o app nas configurações do SandFly.</string>
+    <string name="permission_braille_display_access_label">usar sua linha braille pelo SandFly</string>
+    <string name="permission_braille_display_access_description">Permite que o app peça para usar a linha braille à qual o SandFly está conectado. O SandFly pergunta a você antes de o app poder usá-la.</string>
+    <string name="message_focus_delay_single_tap_after_swipe">Com %1$s, Tocar uma vez para ativar e Tocar duas vezes após deslizar ficam ativados: um toque no item em foco ou perto dele executa o comando de tocar duas vezes, e o mesmo vale para um toque duplo em qualquer lugar depois de deslizar. Dois toques rápidos em outro lugar são dois toques.</string>
+    <string name="title_pref_notification_sensitive_content">Mostrar conteúdo sensível das notificações</string>
+    <string name="title_pref_category_keymap_behavior">Comportamento do mapa de teclado</string>
+    <string name="title_pref_text_field_editing">Iniciar a edição de texto</string>
+    <string name="text_field_editing_on_reaching">Ao chegar</string>
+    <string name="text_field_editing_on_tab_or_activation">Com Tab ou ao ativar</string>
+    <string name="text_field_editing_on_activation">Ao ativar</string>
+    <string name="title_pref_keys_without_sandfly_key">Teclas sem a tecla do SandFly</string>
+    <string name="keys_without_sandfly_key_outside_editing">Fora dos campos de edição ativos</string>
+    <string name="keys_without_sandfly_key_desktop">Navegação de área de trabalho</string>
+    <string name="keys_without_sandfly_key_keyboard_phone">Teclas de celulares com teclado</string>
+    <string name="title_pref_key_sequences">Atalhos de duas teclas em sequência</string>
+    <string name="title_pref_key_presses">Pressionamentos duplos e teclas mantidas</string>
+    <string name="keymap_behavior_default">Padrão (<xliff:g id="value" example="On activation">%1$s</xliff:g>)</string>
+    <string name="keymap_behavior_each_keymap">Padrão de cada mapa de teclado</string>
+    <string name="title_pref_keymap_behavior_all">Padrões para todos os mapas de teclado</string>
+    <string name="keymap_sequences_conflict"><xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + R e <xliff:g id="sandfly_key" example="Insert">%1$s</xliff:g> + O iniciam atalhos de duas teclas em sequência em vez de executar: <xliff:g id="commands" example="Recognize text on screen">%2$s</xliff:g>.</string>
+    <string name="percent_slider_invalid">Digite um número de <xliff:g id="min" example="1">%1$d</xliff:g> a <xliff:g id="max" example="200">%2$d</xliff:g></string>
+    <string name="title_pref_speaker_devices_change">Mudar a saída com estes dispositivos</string>
+    <string name="title_pref_speaker_devices_output">Saída com estes dispositivos</string>
+    <string name="title_pref_pin_pad_typing">Digitação no teclado de PIN</string>
+    <string name="value_pin_pad_typing_same_as_keyboard">Igual ao teclado</string>
+    <string name="value_pin_pad_typing_lift_to_type">Levantar para digitar</string>
+    <string name="title_pref_edge_menu_halves">Dividir em metades superior e inferior</string>
+    <string name="edge_menu_top_half">Metade superior</string>
+    <string name="edge_menu_bottom_half">Metade inferior</string>
+    <string name="title_pref_sandfly_keyboard_next_words">Sugestões da próxima palavra</string>
+    <string name="title_pref_sandfly_keyboard_languages">Idiomas do teclado</string>
+    <string name="shortcut_next_keyboard_language">Próximo idioma do teclado</string>
+    <string name="shortcut_previous_keyboard_language">Idioma anterior do teclado</string>
+    <string name="sandfly_keyboard_fewer_languages">Menos de dois idiomas do teclado escolhidos</string>
+    <string name="action_move_to_top">Mover para o início</string>
+    <string name="action_move_to_bottom">Mover para o fim</string>
+    <string name="action_move_before">Mover antes de…</string>
+    <string name="focus_text_inside_items_not_in_label">Somente o texto que não está na etiqueta do item</string>
+    <string name="focus_text_inside_items_now_not_in_label">Focar no texto dentro dos itens separadamente: somente o texto que não está na etiqueta do item</string>
+    <string name="title_pref_focus_unlabeled_buttons_inside_items">Focar em botões sem etiqueta dentro dos itens</string>
+    <string name="dictation_recognition_parakeet">Parakeet (25 idiomas)</string>
+    <string name="dictation_parakeet_needs_model">Parakeet, precisa de um modelo baixado</string>
+    <string name="title_pref_parakeet_models">Modelos do Parakeet (25 idiomas)</string>
+    <string name="title_pref_ctrl_to_apps">Ctrl nos apps</string>
+    <string name="summary_pref_ctrl_to_apps">Apps que recebem o Ctrl pressionado sozinho, como apps de área de trabalho remota</string>
+    <string name="shortcut_toggle_ctrl_to_app">Ctrl neste app</string>
+    <string name="ctrl_to_app_on">O Ctrl vai para o app</string>
+    <string name="ctrl_to_app_off">O Ctrl só pausa a fala</string>
+    <string name="title_pref_keyboard_input_apps">Entrada do teclado para apps</string>
+    <string name="keyboard_input_apps_none">Nenhum app instalado pede teclas</string>
+    <string name="keyboard_input_to_app">Entrada do teclado para <xliff:g id="app" example="Portputer">%1$s</xliff:g></string>
+    <string name="title_pref_text_recognition_models">Modelos de reconhecimento de texto</string>
+    <string name="text_recognition_model_missing">Não há modelo de reconhecimento de texto para <xliff:g id="language" example="Arabic">%1$s</xliff:g>. Baixe-o em Descrições de imagens e da tela, Modelos de reconhecimento de texto.</string>
+    <string name="screen_grid_title">Grade da tela</string>
+    <string name="title_pref_screen_grid_rows">Linhas</string>
+    <string name="saved_points_title">Pontos salvos</string>
+    <string name="screen_grid_name_point">Dê um nome a este ponto</string>
+    <string name="screen_grid_point_saved"><xliff:g id="name" example="Play">%1$s</xliff:g> salvo</string>
+    <string name="screen_grid_points_full">Não salvo: este app já tem <xliff:g id="count" example="100">%1$d</xliff:g> pontos</string>
+    <string name="saved_points_none">Nenhum ponto salvo neste app</string>
+    <string name="screen_grid_no_app">Nenhum app para a grade da tela</string>
+    <string name="screen_grid_closed">Grade da tela fechada</string>
+    <string name="screen_grid_tap_failed">Toque não realizado</string>
+    <string name="saved_points_empty">Nenhum ponto salvo</string>
+    <string name="saved_point_tapped"><xliff:g id="name" example="Play">%1$s</xliff:g> tocado</string>
+    <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+        <item>Teclas juntas</item>
+        <item>Uma tecla por vez</item>
+    </string-array>
+    <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+        <item>Layout Perkins: F D S J K L</item>
+        <item>Mão esquerda: Q W E A S D</item>
+        <item>Mão direita: Y U I H J K</item>
+    </string-array>
+    <plurals name="settings_search_results">
+        <item quantity="one"><xliff:g id="count" example="12">%d</xliff:g> resultado</item>
+        <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> resultados</item>
+    </plurals>
+    <string name="settings_profile_selection_mode">Modo de seleção de texto</string>
 </resources>

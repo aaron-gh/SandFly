@@ -24,7 +24,7 @@
   <string name="voice_commands_find">Localizar</string>
   <string name="voice_commands_search">Pesquisa</string>
   <string name="voice_commands_search_for">Pesquisar</string>
-  <string name="voice_commands_next_heading">Próximo cabeçalho</string>
+  <string name="voice_commands_next_heading">Próximo título</string>
   <string name="voice_commands_next_control">Próximo controle</string>
   <string name="voice_commands_next_link">Próximo link</string>
   <string name="voice_commands_next_landmark">Próximo ponto de referência</string>
@@ -37,8 +37,8 @@
   <string name="voice_commands_finish_selection_mode">Finalizar modo de seleção</string>
   <string name="voice_commands_end_select">Encerrar seleção</string>
   <string name="voice_commands_deselect">Cancelar seleção</string>
-  <string name="voice_commands_label">Marcador</string>
-  <string name="voice_commands_cannot_label_feedback">Não é possível adicionar marcador</string>
+  <string name="voice_commands_label">Etiqueta</string>
+  <string name="voice_commands_cannot_label_feedback">Não é possível adicionar etiqueta</string>
   <string name="voice_commands_assistant">Assistente</string>
   <string name="voice_commands_first">Primeiro</string>
   <string name="voice_commands_top">Início</string>
@@ -90,9 +90,9 @@
   <string name="voice_commands_timeout">Diga \"%1$s\" para ver uma lista de todos os comandos.</string>
   <string name="voice_commands_many_requests">Tente novamente em alguns minutos</string>
   <string name="voice_commands_echo_feedback_not_recognized">\"%1$s\" não foi reconhecido como um comando de voz.</string>
-  <string name="voice_commands_label_saved">Marcador salvo</string>
+  <string name="voice_commands_label_saved">Etiqueta salva</string>
   <string name="voice_commands_no_actions_feedback">Nenhuma ação disponível</string>
-  <string name="voice_commands_no_next_heading_feedback">Nenhum cabeçalho a seguir</string>
+  <string name="voice_commands_no_next_heading_feedback">Nenhum título a seguir</string>
   <string name="voice_commands_no_next_link_feedback">Nenhum link a seguir</string>
   <string name="voice_commands_no_next_control_feedback">Nenhum controle a seguir</string>
   <string name="voice_commands_no_next_landmark_feedback">Nenhum ponto de referência a seguir</string>
@@ -103,12 +103,12 @@
   <string name="voice_commands_during_setup_hint">Os comandos de voz não estão disponíveis durante a configuração.</string>
   <string name="voice_commands_help_reading_controls_title">@string/shortcut_title_reading_control</string>
   <string name="voice_commands_help_reading_controls_description">Mude como o conteúdo é lido na tela atual</string>
-  <string name="voice_commands_help_next">Próximo [cabeçalho]</string>
+  <string name="voice_commands_help_next">Próximo [título]</string>
   <string name="voice_commands_help_navigation">Navegação por [palavra]</string>
   <string name="voice_commands_help_speech_rate">Fale [mais rápido]</string>
   <string name="voice_commands_help_verbosity">Verbosidade [baixa]</string>
-  <string name="voice_commands_help_next_description">Vá até o próximo cabeçalho, controle, lista ou ponto de referência</string>
-  <string name="voice_commands_help_navigation_description">Navegue por palavras, caracteres, linhas, parágrafos, cabeçalhos, controles, entre outros</string>
+  <string name="voice_commands_help_next_description">Vá até o próximo título, controle, lista ou ponto de referência</string>
+  <string name="voice_commands_help_navigation_description">Navegue por palavras, caracteres, linhas, parágrafos, títulos, controles, entre outros</string>
   <string name="voice_commands_help_speech_rate_description">Você também pode dizer \"fale mais devagar\"</string>
   <string name="voice_commands_help_verbosity_description">Mude para baixa, média, alta ou personalizada</string>
   <string name="voice_commands_help_first_description">Vá para o primeiro item na tela atual</string>
@@ -130,11 +130,11 @@
   <string name="voice_commands_help_overview_description">Veja seus apps recentes</string>
   <string name="voice_commands_help_assistant_description">Abra o Google Assistente</string>
   <string name="voice_commands_help_other_commands_title">Outros comandos</string>
-  <string name="voice_commands_help_other_commands_description">Vá até as configurações do SandFly, oculte a tela, veja ações, adicione rótulos personalizados, entre outros</string>
-  <string name="voice_commands_help_label">Crie um marcador [enviar]</string>
+  <string name="voice_commands_help_other_commands_description">Vá até as configurações do SandFly, oculte a tela, veja ações, adicione etiquetas personalizadas, entre outros</string>
+  <string name="voice_commands_help_label">Crie uma etiqueta [enviar]</string>
   <string name="voice_commands_help_hide_screen_description">Ocultar a tela para que ela não fique visível em lugares públicos</string>
   <string name="voice_commands_help_show_screen_description">Após ocultar sua tela, retorne-a para o estado normal</string>
   <string name="voice_commands_help_actions_description">Mostre ações disponíveis para o item atual</string>
-  <string name="voice_commands_help_label_description">Adicione ou edite um marcador personalizado para dizer \"enviar\"</string>
+  <string name="voice_commands_help_label_description">Adicione ou edite uma etiqueta personalizada para dizer \"enviar\"</string>
   <string name="voice_commands_help_stop_description">Pare o comando de voz atual</string>
 </resources>

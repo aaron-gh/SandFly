@@ -11,7 +11,7 @@
     <string name="gesture_trainer_close">Fechar</string>
     <string name="gesture_trainer_no_detection">O treinador de gestos requer o Android 13 ou mais recente.</string>
     <string name="gesture_trainer_left_out_swipes_before_lift">Os gestos de vai-e-vem e de ângulo foram omitidos: <xliff:g id="setting">%1$s</xliff:g> está ativado.</string>
-    <string name="gesture_trainer_left_out_two_finger_swipes">Os deslizes com dois dedos foram omitidos: <xliff:g id="setting">%1$s</xliff:g> está desativado, então eles rolam os aplicativos.</string>
+    <string name="gesture_trainer_left_out_two_finger_swipes">Os deslizes com dois dedos foram omitidos: <xliff:g id="setting">%1$s</xliff:g> está desativado, então eles rolam os apps.</string>
     <string name="gesture_trainer_exercise_heading">Exercício <xliff:g id="number">%1$d</xliff:g> de <xliff:g id="count">%2$d</xliff:g>: <xliff:g id="gesture">%3$s</xliff:g></string>
     <string name="gesture_trainer_start">Iniciar</string>
     <string name="gesture_trainer_skip">Pular este exercício</string>
@@ -213,7 +213,7 @@
     <string name="gesture_trainer_along_top">da borda superior</string>
     <string name="gesture_trainer_along_bottom">da borda inferior</string>
     <string name="gesture_trainer_left_out_along_menu">Os deslizes ao longo <xliff:g id="edge">%1$s</xliff:g> foram omitidos: ela tem um menu de borda, então um deslize ao longo dela abre o menu em vez de executar um gesto.</string>
-    <string name="gesture_trainer_left_out_along_scroll">Os deslizes ao longo <xliff:g id="edge">%1$s</xliff:g> foram omitidos: ela rola, então um deslize ao longo dela rola o aplicativo em vez de executar um gesto.</string>
+    <string name="gesture_trainer_left_out_along_scroll">Os deslizes ao longo <xliff:g id="edge">%1$s</xliff:g> foram omitidos: ela rola, então um deslize ao longo dela rola o app em vez de executar um gesto.</string>
     <string name="gesture_trainer_finding_along_off_edge">O dedo se afastou demais da borda.</string>
     <string name="gesture_trainer_tip_along_off_edge">Mantenha o dedo bem na beirada da tela, em linha reta ao longo da borda.</string>
     <string name="gesture_trainer_go_back_tap">Faça o gesto de toque na parte de trás <xliff:g id="tries">%1$d</xliff:g> vezes. Um toque na tela invalida a tentativa.</string>
@@ -278,7 +278,7 @@
     <string name="gesture_trainer_advice_shake_sensitivity">As agitações estão fracas. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> detecta agitações mais leves e pode detectar o transporte do telefone como agitação.</string>
     <string name="gesture_trainer_advice_two_stroke_time">O segundo deslize começa tarde. Um valor maior em <xliff:g id="setting">%1$s</xliff:g> permite um segundo deslize mais tarde, e um deslize único espera mais antes de ser executado.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> está ativado.</string>
-    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> está desativado: os deslizes com dois dedos rolam o aplicativo, e o gesto de esfregar também rola na maioria das vezes. Com a configuração ativada, os deslizes com dois dedos executam comandos do SandFly em vez de rolar.</string>
+    <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> está desativado: os deslizes com dois dedos rolam o app, e o gesto de esfregar também rola na maioria das vezes. Com a configuração ativada, os deslizes com dois dedos executam comandos do SandFly em vez de rolar.</string>
     <string name="gesture_trainer_measure_first_stroke">primeiro deslize <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_second_stroke">segundo deslize <xliff:g id="ms">%1$d</xliff:g> ms</string>
     <string name="gesture_trainer_measure_whole_gesture">gesto inteiro <xliff:g id="ms">%1$d</xliff:g> ms</string>

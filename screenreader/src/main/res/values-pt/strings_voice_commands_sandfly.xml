@@ -345,7 +345,7 @@
     <string-array name="voice_commands_text_whole">
         <item>texto</item>
         <item>campo</item>
-        <item>campo de texto</item>
+        <item>campo de edição</item>
         <item>documento</item>
     </string-array>
     <string-array name="voice_commands_text_numbers">
@@ -371,9 +371,9 @@
         <item>vinte</item>
     </string-array>
     <string name="voice_commands_help_user_guide">Todas as frases estão listadas em Ajuda e feedback, Guia do usuário, Apêndice C: Comandos de voz.</string>
-    <string name="voice_commands_help_text_field_title">Texto em um campo de texto</string>
+    <string name="voice_commands_help_text_field_title">Texto em um campo de edição</string>
     <string name="voice_commands_help_text_field_description">Mover o cursor e selecionar, copiar, recortar ou excluir texto por um número de palavras, frases e mais</string>
-    <string name="voice_commands_help_text_field_units">Estes atuam no campo de texto com o foco de entrada. UNIDADES é um número, como 3 ou cinco, e um de: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNIDADE é um de: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
+    <string name="voice_commands_help_text_field_units">Estes atuam no campo de edição com o foco de entrada. UNIDADES é um número, como 3 ou cinco, e um de: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. UNIDADE é um de: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
     <string name="voice_commands_help_text_next_description">Move o cursor para a frente pelas unidades, como “próximas 3 palavras”</string>
     <string name="voice_commands_help_text_previous_description">Move o cursor para trás pelas unidades, como “esquerda cinco palavras”</string>
     <string name="voice_commands_help_text_start_description">Move o cursor para o início da unidade ou do texto</string>

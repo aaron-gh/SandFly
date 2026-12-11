@@ -45,8 +45,8 @@
     <string name="script_builder_has">Tem um item dentro</string>
     <string name="script_builder_has_value">tem: %1$s</string>
     <string name="script_builder_changes">Alterações</string>
-    <string name="script_builder_label">Rótulo</string>
-    <string name="script_builder_label_value">rótulo %1$s</string>
+    <string name="script_builder_label">Etiqueta</string>
+    <string name="script_builder_label_value">etiqueta %1$s</string>
     <string name="script_builder_speak">Falar no lugar</string>
     <string name="script_builder_speak_value">falar %1$s</string>
     <string name="script_builder_hint">Dica de uso</string>
@@ -286,4 +286,6 @@
     <string name="script_builder_rule_for_row">Cada linha como aquela em que está</string>
     <string name="script_builder_rule_for_item_choice">Cada item como o item inspecionado</string>
     <string name="script_builder_setting_command">Comando</string>
+    <string name="script_builder_steps">Etapas</string>
+    <string name="script_builder_recording_item_not_pressed">O item da regra não foi pressionado. Os toques antes dele não são gravados.</string>
 </resources>
