@@ -94,7 +94,7 @@ These reading controls move through the text of the focused item, and then on to
 - **Sentences**: one sentence at a time. A sentence ends at sentence punctuation, including Chinese 。！？, and at the end of a line. On web pages, a sentence that continues into another item, such as a link inside it, is read in parts. Not in the list by default, and not available in selection mode. The commands **Next sentence** and **Previous sentence**, in the **Navigate by text** category, move by sentence without the reading control.
 - **Paragraphs**: one paragraph at a time.
 
-In a text field that is being edited, these reading controls move the cursor, and swipes stay in the field. For editing text, see [](#typing).
+In a text field that is being edited, these reading controls move the cursor, and swipes stay in the field. For editing text, see [](#typing). The gestures of a gesture profile, such as **Navigate by text**, stay in the focused item's text too. See [](#gestures-profiles).
 
 SandFly also moves through text that an app draws itself and doesn't let screen readers move through, such as messages in Telegram. In that text, a line ends at a line break.
 

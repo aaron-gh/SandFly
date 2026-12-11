@@ -344,6 +344,8 @@ SandFly comes with two gesture profiles, **Navigate by text** and **Object navig
 | Swipe right then up | Copy | Default |
 | Swipe left then down | Use gesture profile Default | Use gesture profile Default |
 
+In a gesture profile, the commands that move by character, word, line, sentence or paragraph stay in the focused item: past the start or end of its text, each swipe plays the **Action done or end reached** sound. To move to another item, use another gesture profile or touch the screen. Text that SandFly can't move through goes on to the next or previous item, as with the reading controls.
+
 To add a gesture profile:
 
 1. Go to **Gestures** > **Gesture profiles**.

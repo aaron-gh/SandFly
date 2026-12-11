@@ -301,6 +301,8 @@ public class GestureController {
       new HashMap<>();
   // The gesture whose action is being performed, or NO_GESTURE.
   private int performingGestureId = NO_GESTURE;
+  // Whether the action being performed is that of a gesture of the gesture profile in use.
+  private boolean performingProfileGesture;
   private static final int NO_GESTURE = -1;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -841,6 +843,8 @@ public class GestureController {
               pipeline,
               actorState.getDirectionNavigation().hasNavigableWebContent(),
               actorState.getDirectionNavigation().isSelectionModeActive(),
+              // In a gesture profile, such as Navigate by text, moves through text stay in the item.
+              performingProfileGesture,
               eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
@@ -2017,7 +2021,12 @@ public class GestureController {
             () -> performGestureAction(fallbackAction, eventId, fallbackGestureId))) {
       return;
     }
-    performGestureAction(action, eventId, gestureId);
+    performingProfileGesture = fromProfile && !columnSwipe;
+    try {
+      performGestureAction(action, eventId, gestureId);
+    } finally {
+      performingProfileGesture = false;
+    }
   }
 
   /**
