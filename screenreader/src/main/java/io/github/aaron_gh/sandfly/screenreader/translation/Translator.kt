@@ -291,7 +291,7 @@ class Translator(context: Context) {
   ) {
     val majority = MixedScripts.majorityScriptText(text) ?: return withSource(detected)
     models.detect(majority) { language, _ ->
-      val from = language ?: detected
+      val from = language?.takeIf { it in models.languages } ?: detected
       if (from != detected) LogUtils.d(TAG, "Most letters in %s, not %s", from, detected)
       withSource(from)
     }

@@ -66,7 +66,7 @@ class MlKitTranslation : OnDeviceTranslation {
       .addOnSuccessListener { code ->
         // Romanized text, such as "ja-Latn", is not in its language's script, which models expect.
         val language = if (code.endsWith("-Latn")) null else TranslationLanguages.normalize(code)
-        done(language?.takeIf { it in languages }, false)
+        done(language, false)
       }
       .addOnFailureListener { e ->
         LogUtils.w(TAG, "Language not identified: %s", e)
