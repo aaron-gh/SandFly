@@ -203,6 +203,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialGe
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.screenreader.utils.DateTimeUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.TimeAnnouncement;
 import io.github.aaron_gh.sandfly.screenreader.utils.DebugProperties;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.GeminiCommandUtils;
@@ -1784,7 +1785,11 @@ public class GestureController {
             service.getString(R.string.shortcut_value_announce_current_time_and_date))) {
       result =
           pipeline.returnFeedback(
-              eventId, Feedback.requestedSpeech(DateTimeUtils.getCurrentTimeAndDate(service)));
+              eventId,
+              TimeAnnouncement.feedback(
+                  service,
+                  SharedPreferencesUtils.getSharedPreferences(service),
+                  DateTimeUtils.getCurrentTimeAndDate(service)));
     } else if (FeatureFlagReader.enableAnnounceBatteryState(service)
         && action.equals(service.getString(R.string.shortcut_value_announce_battery_state))) {
       result =

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:key="@string/pref_verbosity_key">
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_verbosity_category_items"
@@ -235,6 +236,24 @@
         android:fragment="io.github.aaron_gh.sandfly.screenreader.status.StatusReadoutFragment"
         android:key="@string/pref_status_readout_key"
         android:title="@string/title_pref_status_readout" />
+  </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
+      android:key="pref_verbosity_category_time_command"
+      android:title="@string/shortcut_announce_current_time_and_date">
+    <EditTextPreference
+        android:key="pref_time_text_before"
+        android:title="@string/title_pref_time_text_before"
+        app:useSimpleSummaryProvider="true" />
+    <EditTextPreference
+        android:key="pref_time_text_after"
+        android:title="@string/title_pref_time_text_after"
+        app:useSimpleSummaryProvider="true" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue=""
+        android:dialogTitle="@string/title_pref_sound"
+        android:key="pref_time_sound"
+        android:summary="%s"
+        android:title="@string/title_pref_sound" />
   </io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory>
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_verbosity_category_own_speech"

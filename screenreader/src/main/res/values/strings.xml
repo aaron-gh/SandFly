@@ -2272,6 +2272,12 @@
     <!-- Title of the switch that also adds seconds to the time spoken when the screen turns on. Off,
          seconds are only in the time spoken by a command or the status readout. [CHAR LIMIT=60] -->
     <string name="title_pref_time_seconds_screen_on">Include seconds when the screen turns on</string>
+    <!-- Verbosity setting under Speak current date and time: text spoken before the time and date. [CHAR LIMIT=60] -->
+    <string name="title_pref_time_text_before">Text before the time</string>
+    <!-- Verbosity setting under Speak current date and time: text spoken after the time and date. [CHAR LIMIT=60] -->
+    <string name="title_pref_time_text_after">Text after the time</string>
+    <!-- Choice in the Sound list under Speak current date and time: no sound with the time. [CHAR LIMIT=40] -->
+    <string name="value_time_sound_none">None</string>
     <!-- Label for preferences that changes type typing related attributes. [CHAR LIMIT=60] -->
     <string name="title_pref_latency_reduction">Reduce delay</string>
     <!--
