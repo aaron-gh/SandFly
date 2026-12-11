@@ -56,4 +56,21 @@ class AudioNotesTest {
   fun modeName_unknownMode_givesItsNumber() {
     assertEquals("mode 99", AudioNotes.modeName(99))
   }
+
+  @Test
+  fun recordingText_givesInputEffectsAndSilencing() {
+    assertEquals(
+      "voice recognition (built-in microphone; echo cancellation, noise suppression)",
+      AudioNotes.recordingText(
+        "voice recognition",
+        silenced = false,
+        device = "built-in microphone",
+        effects = listOf("echo cancellation", "noise suppression"),
+      ),
+    )
+    assertEquals(
+      "microphone, silenced",
+      AudioNotes.recordingText("microphone", silenced = true, device = null, effects = emptyList()),
+    )
+  }
 }
