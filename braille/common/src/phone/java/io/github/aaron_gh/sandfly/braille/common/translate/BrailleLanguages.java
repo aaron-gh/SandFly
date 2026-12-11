@@ -64,6 +64,7 @@ public class BrailleLanguages {
   public static final Locale LOCALE_ID = Locale.forLanguageTag("id");
   public static final Locale LOCALE_IT = Locale.ITALIAN;
   public static final Locale LOCALE_JP = Locale.JAPANESE;
+  public static final Locale LOCALE_KA = Locale.forLanguageTag("ka");
   public static final Locale LOCALE_KM = Locale.forLanguageTag("km");
   public static final Locale LOCALE_KO = Locale.KOREAN;
   public static final Locale LOCALE_KN = Locale.forLanguageTag("kn");
@@ -475,6 +476,11 @@ public class BrailleLanguages {
         R.string.code_user_facing_name_french_comp8,
         /* supportedContracted= */ false,
         /* eightDot= */ true),
+    GEORGIAN(
+        LOCALE_KA,
+        R.string.code_user_facing_name_georgian,
+        /* supportedContracted= */ false,
+        /* eightDot= */ false),
     GREEK(
         LOCALE_EL,
         R.string.code_user_facing_name_greek,
