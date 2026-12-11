@@ -69,4 +69,5 @@
     <string name="script_permission_files">Odczytywanie, zmienianie i usuwanie plików w pamięci współdzielonej</string>
     <string name="script_files_access">Aby ten skrypt działał, przyznaj SandFly uprawnienie „Dostęp do wszystkich plików”.</string>
     <string name="script_files_access_java">Skrypty uruchamiające kod Java też otrzymują ten dostęp: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Właściwości</string>
 </resources>

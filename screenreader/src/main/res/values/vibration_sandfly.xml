@@ -1280,6 +1280,37 @@
         <item>15</item><!-- delayMs -->
     </integer-array>
 
+    <!-- Wrap around: a tap, a click and a tap, for going past the last or first item. -->
+    <integer-array name="wrap_around_pattern">
+        <item>0</item>
+        <item>10</item>
+        <item>15</item>
+        <item>25</item>
+        <item>15</item>
+        <item>10</item>
+        <item>-9998</item><!-- AMPLITUDES: ms, amplitude -->
+        <item>8</item>
+        <item>100</item>
+        <item>15</item>
+        <item>0</item>
+        <item>10</item>
+        <item>160</item>
+        <item>15</item>
+        <item>0</item>
+        <item>8</item>
+        <item>100</item>
+        <item>-9999</item><!-- SENTINEL SEPARATOR -->
+        <item>7</item><!-- TICK -->
+        <item>140</item><!-- scale -->
+        <item>0</item><!-- delayMs -->
+        <item>1</item><!-- CLICK -->
+        <item>200</item><!-- scale -->
+        <item>15</item><!-- delayMs -->
+        <item>7</item><!-- TICK -->
+        <item>140</item><!-- scale -->
+        <item>15</item><!-- delayMs -->
+    </integer-array>
+
     <!-- Screen on: a short swell up, the reverse of screen off. -->
     <integer-array name="screen_on_pattern">
         <item>0</item>

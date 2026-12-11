@@ -19,11 +19,22 @@ package io.github.aaron_gh.sandfly.utils;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.os.UserManager;
 import android.preference.PreferenceManager;
 import androidx.core.content.ContextCompat;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 /** Utility methods for interacting with {@link SharedPreferences} objects. */
 public class SharedPreferencesUtils {
+  private static final String TAG = "SharedPreferencesUtils";
+  // The most keys of settings added from a credential-protected copy that the log names.
+  private static final int MAX_LOGGED_KEYS = 20;
+
   /**
    * Returns the value of an integer preference stored as a string. This is necessary when using a
    * {@link android.preference.ListPreference} to manage an integer preference, since the entries
@@ -252,18 +263,92 @@ public class SharedPreferencesUtils {
   }
 
   /**
-   * Move existing preferences file from credential protected storage to device protected storage.
-   * This is used to migrate data between storage locations after an Android upgrade from
-   * Build.VERSION < N to Build.VERSION >= N.
+   * Adds to the default preferences in device-protected storage the settings of a copy of the file
+   * in credential-protected storage that the device-protected file doesn't have, and removes the
+   * copy. Context.moveSharedPreferencesFrom copied the copy over the device-protected file: a
+   * settings screen that wrote a few keys to credential-protected storage reset every other
+   * setting at the next start. Credential-protected storage can't be read before the first unlock,
+   * so nothing is done then.
    */
   public static void migrateSharedPreferences(Context context) {
-    if (BuildVersionUtils.isAtLeastN()) {
-      Context deContext = ContextCompat.createDeviceProtectedStorageContext(context);
-      deContext.moveSharedPreferencesFrom(
-          context, PreferenceManager.getDefaultSharedPreferencesName(context));
-      // Android drops its instance of a moved file, so the one kept here goes too.
-      defaultPreferences = null;
+    if (context.isDeviceProtectedStorage()) {
+      return;
     }
+    Context deContext = ContextCompat.createDeviceProtectedStorageContext(context);
+    if (deContext == null) {
+      return;
+    }
+    UserManager users = context.getSystemService(UserManager.class);
+    if (users != null && !users.isUserUnlocked()) {
+      LogUtils.i(TAG, "Locked: credential-protected default preferences not checked");
+      return;
+    }
+    String name = PreferenceManager.getDefaultSharedPreferencesName(context);
+    File source = preferencesFile(context, name);
+    File sourceBackup = new File(source.getPath() + ".bak");
+    if (!source.exists() && !sourceBackup.exists()) {
+      LogUtils.i(TAG, "No credential-protected default preferences");
+      return;
+    }
+    File target = preferencesFile(deContext, name);
+    LogUtils.w(
+        TAG,
+        "Credential-protected default preferences found: file %s, backup %s;"
+            + " device-protected file %s, backup %s",
+        source.exists() ? source.length() + " bytes" : "missing",
+        sourceBackup.exists(),
+        target.exists() ? target.length() + " bytes" : "missing",
+        new File(target.getPath() + ".bak").exists());
+    Map<String, ?> values = context.getSharedPreferences(name, Context.MODE_PRIVATE).getAll();
+    SharedPreferences targetPrefs = getSharedPreferences(context);
+    SharedPreferences.Editor editor = targetPrefs.edit();
+    List<String> added = new ArrayList<>();
+    for (Map.Entry<String, ?> entry : values.entrySet()) {
+      String key = entry.getKey();
+      if (key != null && !targetPrefs.contains(key) && put(editor, key, entry.getValue())) {
+        added.add(key);
+      }
+    }
+    // Written before the copy is removed, so that a failure loses nothing.
+    if (!added.isEmpty() && !editor.commit()) {
+      LogUtils.e(TAG, "Cannot write the device-protected default preferences");
+      return;
+    }
+    if (!context.deleteSharedPreferences(name)) {
+      LogUtils.w(TAG, "Cannot remove the credential-protected default preferences");
+    }
+    LogUtils.w(
+        TAG,
+        "Added %d of %d settings of the credential-protected copy, those not set: %s",
+        added.size(),
+        values.size(),
+        added.size() > MAX_LOGGED_KEYS ? added.subList(0, MAX_LOGGED_KEYS) + "..." : added);
+  }
+
+  /** The file of the preferences {@code name} in the storage of {@code context}. */
+  private static File preferencesFile(Context context, String name) {
+    return new File(new File(context.getDataDir(), "shared_prefs"), name + ".xml");
+  }
+
+  /** Puts {@code value} as {@code key}. Returns false for a type preferences can't hold. */
+  @SuppressWarnings("unchecked")
+  private static boolean put(SharedPreferences.Editor editor, String key, Object value) {
+    if (value instanceof String) {
+      editor.putString(key, (String) value);
+    } else if (value instanceof Boolean) {
+      editor.putBoolean(key, (Boolean) value);
+    } else if (value instanceof Integer) {
+      editor.putInt(key, (Integer) value);
+    } else if (value instanceof Long) {
+      editor.putLong(key, (Long) value);
+    } else if (value instanceof Float) {
+      editor.putFloat(key, (Float) value);
+    } else if (value instanceof Set) {
+      editor.putStringSet(key, (Set<String>) value);
+    } else {
+      return false;
+    }
+    return true;
   }
 
   /** Removes the preferences. */

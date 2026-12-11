@@ -47,7 +47,6 @@ import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManage
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.LANGUAGE;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.SPLIT_SCREEN;
 import static io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager.MenuId.VOICE_PROFILE;
-import static io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.ACTIONS;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.CHARACTER;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.DEFAULT;
 import static io.github.aaron_gh.sandfly.utils.input.CursorGranularity.LINE;
@@ -65,6 +64,8 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
 import android.util.Patterns;
+import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
@@ -102,6 +103,7 @@ import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Annou
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialActivity;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialLessons;
 import io.github.aaron_gh.sandfly.screenreader.utils.DateTimeUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.TimeAnnouncement;
 import io.github.aaron_gh.sandfly.screenreader.utils.GeminiCommandUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -183,7 +185,23 @@ public class KeyComboMapper {
     this.gestureShortcutMapping = gestureShortcutMapping;
     screenReview = new ScreenReview(accessibilityService, pipeline, accessibilityFocusMonitor);
     objectNavigation =
-        new ObjectNavigation(accessibilityService, pipeline, accessibilityFocusMonitor);
+        new ObjectNavigation(
+            accessibilityService,
+            pipeline,
+            accessibilityFocusMonitor,
+            actorState == null ? null : actorState.getFocusHistory());
+  }
+
+  @Nullable AccessibilityNodeInfoCompat webInputFocus() {
+    return objectNavigation.webInputFocus();
+  }
+
+  void onAccessibilityEvent(AccessibilityEvent event) {
+    objectNavigation.onAccessibilityEvent(event);
+  }
+
+  void focusWebFieldForActivation() {
+    objectNavigation.focusWebFieldForActivation();
   }
 
   /** Returns the screen review, whose review cursor can take arrow keys. */
@@ -267,14 +285,9 @@ public class KeyComboMapper {
           result = pipeline.returnFeedback(eventId, Feedback.prevContainer(INPUT_MODE_KEYBOARD));
       // Tap
       case PERFORM_CLICK -> {
-        if (selectorController.activateDoubleTapSetting()) {
-          break;
+        if (!selectorController.activateBeforeClick(eventId)) {
+          result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
         }
-        if (SelectorController.getCurrentSetting(accessibilityService).equals(ACTIONS)) {
-          selectorController.activateCurrentAction(eventId);
-          break;
-        }
-        result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
       }
       case PERFORM_DOUBLE_CLICK ->
           result = pipeline.returnFeedback(eventId, Feedback.focus(DOUBLE_CLICK_CURRENT));
@@ -792,7 +805,9 @@ public class KeyComboMapper {
           result =
               pipeline.returnFeedback(
                   eventId,
-                  Feedback.requestedSpeech(
+                  TimeAnnouncement.feedback(
+                      accessibilityService,
+                      SharedPreferencesUtils.getSharedPreferences(accessibilityService),
                       DateTimeUtils.getCurrentTimeAndDate(accessibilityService)));
       case ANNOUNCE_BATTERY_STATE ->
           result =

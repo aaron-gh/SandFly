@@ -20,6 +20,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.content.res.Configuration;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -90,6 +91,7 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
   private @Nullable Preference moveUp;
   private @Nullable Preference moveDown;
   private @Nullable Preference equalizer;
+  private @Nullable Preference googleNewerModel;
 
   /** Says the sample for Play sample, or null until it is first pressed. */
   private @Nullable VoiceProfileSample sample;
@@ -219,6 +221,14 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
     phrases.setSummary(R.string.summary_pref_speak_in_phrases);
     phrases.setIconSpaceReserved(false);
     screen.addPreference(phrases);
+
+    googleNewerModel = new AccessibilitySuiteSwitchPreference(context);
+    googleNewerModel.setKey(VoiceProfiles.key(id, VoiceProfiles.GOOGLE_NEWER_MODEL));
+    googleNewerModel.setDefaultValue(false);
+    googleNewerModel.setTitle(R.string.title_pref_google_newer_voice_model);
+    googleNewerModel.setIconSpaceReserved(false);
+    screen.addPreference(googleNewerModel);
+    updateGoogleModelVisibility(profile().engine());
 
     AccessibilitySuiteSwitchPreference keepStarted = new AccessibilitySuiteSwitchPreference(context);
     keepStarted.setKey(VoiceProfiles.key(id, VoiceProfiles.KEEP_STARTED));
@@ -397,6 +407,15 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
         });
   }
 
+  /** Shows Keep Google's newer voice model only while the profile's engine is Google's. */
+  private void updateGoogleModelVisibility(String engine) {
+    if (googleNewerModel != null) {
+      googleNewerModel.setVisible(
+          Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+              && FailoverTextToSpeech.isGoogleEngine(requireContext(), engine));
+    }
+  }
+
   private void addEngine(Context context, PreferenceScreen screen) {
     List<String> engines = FailoverTextToSpeech.getInstalledTtsEngines(context.getPackageManager());
     String current = profile().engine();
@@ -430,6 +449,7 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
           enginePref.setValue(engine);
           languagePref.setValue("");
           voicePref.setValue("");
+          updateGoogleModelVisibility(engine);
           loadVoices(engine);
           return false;
         });

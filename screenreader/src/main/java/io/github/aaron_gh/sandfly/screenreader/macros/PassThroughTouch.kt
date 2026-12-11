@@ -40,7 +40,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Touches dispatched to the app as a finger's would be, with touch passed through to the app over
  * the whole screen while they run: a dispatched gesture otherwise goes through touch exploration,
  * which takes it as a touch of its own. Used by macro touches, touch-and-hold rules, Activate
- * with a tap, Hold a touch on the focused item, Zoom in and Zoom out. Called on the main thread.
+ * with a tap, Hold a touch on the focused item, Zoom in, Zoom out and the swipe on item commands.
+ * Called on the main thread.
  *
  * Touches running at the same time share the pass-through lock, which is released when the last of
  * them ends. A lock held by another feature, such as the braille keyboard, is left alone and no

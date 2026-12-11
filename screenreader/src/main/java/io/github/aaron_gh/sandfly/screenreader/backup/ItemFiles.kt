@@ -307,6 +307,7 @@ object ItemFiles {
         item.put("regex", entry.replacement.regex).put("wholeWord", entry.replacement.wholeWord)
       }
       if (entry.app.isNotEmpty()) item.put("app", entry.app).put("appName", entry.appName)
+      if (kind == Kind.SPEECH_DICTIONARY && entry.engine.isNotEmpty()) item.put("engine", entry.engine)
       array.put(item)
     }
     return newFile().put(kind.key, array).toString(2)
@@ -965,8 +966,14 @@ object ItemFiles {
           problem(R.string.item_file_problem_not_read, title, number)
           continue
         }
-        val entry = DictionaryEntry(replacement, app, itemName(item, "appName").ifEmpty { app })
-        val index = all.indexOfFirst { it.replacement.find == find && it.app == app }
+        // The speech engine, for the speech dictionary only; entries without one are for all.
+        val engine = if (kind == Kind.SPEECH_DICTIONARY) item.optString("engine").trim() else ""
+        if (engine.isNotEmpty() && !PACKAGE.matches(engine)) {
+          problem(R.string.item_file_problem_not_read, title, number)
+          continue
+        }
+        val entry = DictionaryEntry(replacement, app, itemName(item, "appName").ifEmpty { app }, engine)
+        val index = all.indexOfFirst { it.replacement.find == find && it.app == app && it.engine == engine }
         if (index >= 0) {
           all[index] = entry
         } else if (all.size < max) {

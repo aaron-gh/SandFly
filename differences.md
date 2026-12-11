@@ -143,9 +143,11 @@ TalkBack speaks the window name only after the speech before it, and the first i
 
 When the next item is only partly on screen, TalkBack scrolls it into view, waits for the scroll before it speaks, and then waits another 110 ms for more scroll events. SandFly speaks the item immediately and lets the scroll finish while it speaks.
 
-When the next item is off screen, SandFly checks on each frame whether the list has moved, instead of waiting for the scroll event, which Android sends at most every 100 ms. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen, and from about 320 ms to about 140 ms when the list had to scroll a page.
+When the next item is off screen, SandFly checks on each frame whether the list has moved, instead of waiting for the scroll event, which Android sends at most every 100 ms. On a Samsung phone, swipes that scroll went from about 310 ms to about 60 ms when the item was partly on screen, and from about 320 ms to about 140 ms when the list had to scroll a page. This also applies to rows that scroll sideways, such as a row of cards, while the focused card stays inside the row during the scroll: on a OnePlus phone, a swipe that scrolled a row of cards went from a median of 239 ms to 105 ms with animations off, and from 319 ms to 171 ms at animation scale 1x. When the scroll moves the focused card past the row's edge, as the smooth scroll of a horizontal `RecyclerView` can, SandFly waits for the scroll events instead.
 
 SandFly also finds the end of a list that is laid out in reverse, such as a chat.
+
+Some lists move without sending a scroll event, such as the home screen pages of the OnePlus launcher. TalkBack waits a second for the event, takes the scroll as failed and moves past the list. SandFly searches the list as soon as the focused item has left the screen. On a OnePlus phone, swiping past the last icon of a page went from a median of 1042 ms, landing past the pages, to 699 ms, on the first icon of the next page.
 
 ### Scroll views that show the next screen immediately
 
@@ -158,6 +160,8 @@ This requires Android 14 or later. Lists, grids, pagers and Compose screens stil
 When a swipe moves past a list item that reaches the edge of the list, such as a long post, TalkBack scrolls the list a page at a time and waits about a second after each page. When you swipe forward in a list that supports it, SandFly shows the next item immediately, so that an item of any height takes one step. On a Galaxy S24, swipes past a post ten screens tall in Eltenger went from about 7 seconds to about 0.16 seconds.
 
 This applies to lists with one column whose indexes run down the screen, and whose item has no other controls. SandFly must have had at least two items of the list on screen before it jumps. Swipes back and other lists still scroll a page at a time. After each page, SandFly reads the position of the focused item every 30 ms and searches as soon as the list slows down, at most 300 ms after the scroll, instead of waiting for the list to stop. For an item that fills the list, SandFly reads a small part of the item instead, since the bounds of the item don't change while the list moves. If the next item still isn't on screen then, SandFly scrolls again at once. When the focused item is the last row of the list on screen and has no other part that takes focus, SandFly scrolls before it reads the order of the items in the whole window.
+
+When the focused item is a scroll area itself, such as an empty one over a page, and its scrolls keep showing nothing after it, a swipe stops scrolling after at most 11 scrolls on a phone, or once the scrolls have moved it 100 screens, as the other searches that scroll do, and goes on as at the end of the screen. TalkBack scrolls for as long as the area accepts the scroll, with nothing spoken.
 
 ### Speaking the next item while a list scrolls
 
@@ -370,7 +374,7 @@ The **List gestures** command, in the **SandFly** category, lists the gestures t
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. To add one, go to **Gestures** > **Gesture profiles** and choose **Add gesture profile**. Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, or in a script. A gesture set to a command runs that command, before gestures in apps and scripts. While the reading control is **Rows and columns**, swipe left and swipe right still move by column. Profiles also have **Rename**, **Move up**, **Move down**, **Export to file** and **Delete gesture profile**, and a **Recognize swipes before lifting** switch of their own.
 
-SandFly comes with two profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In both, swipe left then down goes back to **Default**.
+SandFly comes with two profiles, which can be changed or deleted. **Navigate by text** moves by character, line, word and paragraph, and selects and copies text. **Object navigation** moves to the containing object, the first contained object, and the next and previous object. In both, swipe left then down goes back to **Default**. In a gesture profile, moves by character, word, line, sentence or paragraph stop at the start and end of the focused item's text, with the end sound on each swipe past it, as in a text field being edited; TalkBack's moves go on to the next item. Text that no move went through goes on to the next item as in TalkBack.
 
 **Default** uses no profile. To change the profile in use:
 
@@ -404,6 +408,10 @@ With **Touch** > **Tap to activate navigation bar buttons** on, touches on the n
 ### Activate with a tap
 
 Some controls, such as some in TikTok, ignore the accessibility click that activating sends, and react only to a finger on the screen. The **Activate with a tap** command, in the **Activation** category and unassigned by default, taps the middle of the part of the focused item on the screen instead, with touch passed through to the app for the tap. A script rule can do the same for chosen items whenever they are activated. For apps where activating an item does nothing, turn the app on in **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, in **Activation** and unassigned by default, in the app; activating an item in that app then taps it. All of these need Android 11 or later; otherwise the item is activated as usual.
+
+### Swipe on item
+
+TalkBack has no command that swipes on an item. **Swipe up on item**, **Swipe down on item**, **Swipe left on item** and **Swipe right on item**, in the **Swipes on item** category and unassigned by default, send a one-finger swipe to the app from the middle of the part of the focused item on the screen, with touch passed through to the app while it runs. **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item** and **Hold then swipe right on item** hold the touch for the long-press time plus 300 ms before the swipe, without lifting, as for locking a voice recording in WhatsApp. The swipe goes a third of the width or height of the screen in 250 ms, or 300 ms after a hold, and ends at least 5 mm from the screen edges. The commands say "No item has focus" without focus, and "Not available" before Android 11, for an item on another display, while another feature passes touch through, or when the item is at the edge of the screen in the direction of the swipe.
 
 ### Screen grid
 
@@ -681,6 +689,7 @@ SandFly adds these commands, which you can assign to gestures, keyboard shortcut
 - **System quick settings**, **System notification shade** and **System overview**, in **System actions**, open the quick settings, notification shade and overview of the system while **Use SandFly's quick settings**, **Use SandFly's notification list** or **Use SandFly's overview** is on.
 - **Read from focused item by reading control**, in **Reading**, reads from the focused item, and then only the items of the selected reading control, such as each heading or each link.
 - **Speak position** and **Speak coordinates**, in **Reading**. **Speak position** says the position in a list or table, the cursor in text, such as "Character 120 of 800, paragraph 2 of 5, 15%", and how far the view around the focused item is scrolled, such as "Scroll position 40%".
+- **Turn monitoring of the focused item on or off**, in **Reading**, reads the text of the item that was focused when monitoring started each time it changes, such as a progress or status text, also after focus moves away. Changes are queued after other speech, at most two a second, newest text first. Monitoring stops when the command runs again or the item or its window goes away.
 - **Report AI response**, in **Image and screen descriptions**, opens a problem report with the last text that an AI model gave. See [Feedback](#feedback).
 - **Share image of focused item** and **Share screenshot**, in **Image and screen descriptions**, take a screenshot of the focused item or of the whole screen and open the Android share sheet with it. They need Android 11 or later.
 - **Activate confirm button** and **Activate cancel button**, in **Activation**, activate a button on the screen by its label without moving focus, such as **OK**, **Send** or **Allow**, or **Cancel**, **Close** or **Not now**. SandFly looks in the active window first, and activates the matching button nearest the focused item. **Button labels**, on the screen of each command in **Commands**, replaces the built-in labels. When no button matches, SandFly announces "No confirm button" or "No cancel button".
@@ -1192,7 +1201,7 @@ Swipes from an app, the status bar or the navigation bar don't move focus into t
 
 ### Double-tap to move the cursor to the start or end
 
-As in VoiceOver, with **Typing** > **Double-tap moves cursor to start or end** on, a double tap on the text field that you are typing in moves the cursor. When the cursor isn't at the start, a double tap moves it to the start of the text, and SandFly announces "Beginning of field". When the cursor is at the start, a double tap moves it to the end, and SandFly announces "End of field". The **Activate** command does the same when it runs from another gesture, a voice command, a braille command or a script. In any other control, or in a field that you aren't typing in, a double tap activates as usual. The setting is off by default and requires Android 13 or later and gesture recognition by SandFly.
+As in VoiceOver, with **Typing** > **Double-tap moves cursor to start or end** on, a double tap on the text field that you are typing in moves the cursor. When the cursor isn't at the start, a double tap moves it to the start of the text, and SandFly announces "Beginning of field". When the cursor is at the start, a double tap moves it to the end, and SandFly announces "End of field". The **Activate** command does the same when it runs from another gesture, a keyboard shortcut, a voice command, a braille display or a script. In any other control, or in a field that you aren't typing in, a double tap activates as usual. The setting is off by default and requires Android 13 or later and gesture recognition by SandFly.
 
 ### Editing commands
 
@@ -1710,7 +1719,7 @@ The recorded steps hold what the actions imply: scrolls in a list followed by a 
 
 ### Inspect items
 
-**Inspect focused item**, in the **Developer settings** category, opens a window with the details of the focused item under headings: **Texts** (text, description, hint and state, named as **Match in** names them), **Item types**, **Items inside**, **Script details** (resource ID, role, class and rules) and **App** (app, activity and window). **Copy all** copies them as text, and activating a line copies its value. **Copy item details** copies the same details without the window, and **Copy screen tree** copies every item on screen as JSON. All three can be assigned to gestures, and added to the SandFly menu, where they are off by default.
+**Inspect focused item**, in the **Developer settings** category, opens a window with the details of the focused item under headings: **Texts** (text, description, hint and state, named as **Match in** names them), **Item types**, **Items inside**, **Script details** (resource ID, role, class and rules), **Properties** (states, actions, row and column in a list or table, bounds on the screen, window type and title, number of items directly inside and depth in the window) and **App** (app, activity and window). **Copy all** copies them as text, and activating a line copies its value. **Copy item details** copies the same details without the window, and **Copy screen tree** copies every item on screen as JSON. All three can be assigned to gestures, and added to the SandFly menu, where they are off by default.
 
 ## Direct touch
 

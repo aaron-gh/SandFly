@@ -41,7 +41,7 @@ To assign a gesture or keyboard shortcut to a command, see [](#commands).
 
 #### Wrap around {#reading-wrap}
 
-With **Navigation** > **Wrap around** on, which is the default, a swipe past the last item goes to the first item, and a swipe past the first item goes to the last.
+With **Navigation** > **Wrap around** on, which is the default, a swipe past the last item goes to the first item, and a swipe past the first item goes to the last. The item is read with the **Wrap around** sound. See [](#sound-navigation-sounds).
 
 - **Navigation** > **Stop at the last item before wrapping**: The first swipe past the last or first item stops there with the end sound, and only the next swipe wraps. On by default. It has no effect while **Wrap around** is off.
 - With **Wrap around** off, each swipe or key press past the first or last item reads the item again with the end sound. Moving by heading, link or control in apps stops at the ends too. Web pages can still wrap by themselves.
@@ -59,7 +59,7 @@ When the **Actions** reading control is selected, a double-tap performs the acti
 
 With **Typing** > **Double-tap moves cursor to start or end** on, a double-tap on the text field that you are typing in moves the cursor to the start or end of the text. See [](#typing-double-tap-cursor).
 
-**Activate** does what a double-tap does in all of these cases, whichever gesture, voice command, braille command or script runs it.
+**Activate** does what a double-tap does in all of these cases, whichever gesture, keyboard shortcut, voice command, braille display or script runs it.
 
 **Activate with a tap**, a command with no gesture by default, taps the middle of the focused item on the screen, for items that respond only to a finger on the screen. It needs Android 11 or later; otherwise the item is activated as usual.
 
@@ -94,7 +94,7 @@ These reading controls move through the text of the focused item, and then on to
 - **Sentences**: one sentence at a time. A sentence ends at sentence punctuation, including Chinese 。！？, and at the end of a line. On web pages, a sentence that continues into another item, such as a link inside it, is read in parts. Not in the list by default, and not available in selection mode. The commands **Next sentence** and **Previous sentence**, in the **Navigate by text** category, move by sentence without the reading control.
 - **Paragraphs**: one paragraph at a time.
 
-In a text field that is being edited, these reading controls move the cursor, and swipes stay in the field. For editing text, see [](#typing).
+In a text field that is being edited, these reading controls move the cursor, and swipes stay in the field. For editing text, see [](#typing). The gestures of a gesture profile, such as **Navigate by text**, stay in the focused item's text too. See [](#gestures-profiles).
 
 SandFly also moves through text that an app draws itself and doesn't let screen readers move through, such as messages in Telegram. In that text, a line ends at a line break.
 
@@ -222,6 +222,15 @@ The **Read new items in this list** command, in the **Reading** category, does t
 - Rows that appear because you scroll the list aren't read.
 
 **Verbosity** > **Read new items in lists** lists the lists whose new items are read, with the name of the app of each. Double-tap a list and choose **Remove**, or use **Remove** in its **Actions**, to stop reading its new items. **Remove all lists**, at the end, removes every list.
+
+#### Monitor the focused item {#reading-monitor-item}
+
+The **Turn monitoring of the focused item on or off** command, in the **Reading** category, monitors the focused item, such as a progress bar or a status text. SandFly announces **Item monitoring on**, and from then on reads the text of that item each time it changes, also after focus moves to other items. Run the command again to stop; SandFly announces **Item monitoring off**. It has no gesture or keyboard shortcut by default; see [](#gestures-change).
+
+- SandFly reads the text, content description and state description of the item and of the items in it, such as the percent of a progress bar.
+- A change is read after the speech in progress, at most two a second. When the text changes again before it is read, only the newest text is read.
+- One item is monitored at a time. When the item or its window is no longer on the screen, monitoring stops and SandFly announces **Monitored item removed. Item monitoring off**. Monitoring also stops when SandFly pauses.
+- Without a focused item, the command says **No item has focus**.
 
 ### Windows, containers and items below {#reading-windows}
 

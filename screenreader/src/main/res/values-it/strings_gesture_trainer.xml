@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menu dei bordi</string>
     <string name="gesture_trainer_group_corners">Angoli</string>
     <string name="gesture_trainer_group_back_tap">Tocco sul retro</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">I tocchi con due dita seguiti da uno scorrimento con due dita sono esclusi: <xliff:g id="setting">%1$s</xliff:g> è disattivato.</string>
     <string name="gesture_trainer_how_swipe_hold">Poi, senza sollevare, tieni il dito fermo per almeno <xliff:g id="hold">%1$d</xliff:g> ms e solleva.</string>
     <string name="gesture_trainer_half_top">superiore</string>
     <string name="gesture_trainer_half_bottom">inferiore</string>

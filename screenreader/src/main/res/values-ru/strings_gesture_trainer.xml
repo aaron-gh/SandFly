@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Меню краёв</string>
     <string name="gesture_trainer_group_corners">Углы</string>
     <string name="gesture_trainer_group_back_tap">Касание задней панели</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Нажатия двумя пальцами со свайпом двумя пальцами после них пропущены: параметр «<xliff:g id="setting">%1$s</xliff:g>» выключен.</string>
     <string name="gesture_trainer_how_swipe_hold">Затем, не отрывая, держите палец неподвижно не менее <xliff:g id="hold">%1$d</xliff:g> мс и оторвите.</string>
     <string name="gesture_trainer_half_top">верхней</string>
     <string name="gesture_trainer_half_bottom">нижней</string>

@@ -140,6 +140,9 @@ public class LibLouis implements TranslatorFactory {
       case "FRENCH_COMP8" -> {
         return new LibLouisTranslator(context, codeName, "fr-bfu-comp8.utb");
       }
+      case "GEORGIAN" -> {
+        return new LibLouisTranslator(context, codeName, "ka.utb");
+      }
       case "GERMAN" -> {
         return getBrailleTranslator(context, codeName, contractedMode, "de-g0.utb", "de-g2.ctb");
       }

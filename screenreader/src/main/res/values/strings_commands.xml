@@ -4,6 +4,8 @@
     <string name="title_pref_commands">Commands</string>
     <!-- Group of commands that activate the focused item or open menus for it. [CHAR LIMIT=40] -->
     <string name="commands_category_activation">Activation</string>
+    <!-- Group of commands that send a swipe to the app from the focused item. [CHAR LIMIT=40] -->
+    <string name="commands_category_item_swipes">Swipes on item</string>
     <!-- Group of commands that scroll lists and pages. [CHAR LIMIT=40] -->
     <string name="commands_category_scrolling">Scrolling</string>
     <!-- Group of commands that move through tables. [CHAR LIMIT=40] -->

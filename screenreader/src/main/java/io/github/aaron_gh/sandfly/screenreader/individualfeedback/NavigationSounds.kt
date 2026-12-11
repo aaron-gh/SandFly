@@ -19,8 +19,8 @@ package io.github.aaron_gh.sandfly.screenreader.individualfeedback
 import io.github.aaron_gh.sandfly.screenreader.R
 
 /**
- * Sounds for reading controls, edge gestures, the insertion point and grid rows, each with a
- * SandFly vibration.
+ * Sounds for reading controls, edge gestures, the insertion point, grid rows and wrapping around,
+ * each with a SandFly vibration.
  */
 object NavigationSounds {
   /** The sound of each, by the name of its theme sound and sound switch. */
@@ -35,6 +35,7 @@ object NavigationSounds {
       "insertion_point_moved" to R.raw.insertion_point_moved,
       "column_wrap" to R.raw.column_wrap,
       "column_wrap_back" to R.raw.column_wrap_back,
+      "wrap_around" to R.raw.wrap_around,
     )
 
   /** The vibration of each sound, by sound name, with the vibration's resource name. */

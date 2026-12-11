@@ -34,6 +34,8 @@ class SettingsSearchTest {
     assertEquals("istanbul", SettingsSearch.normalize("İstanbul"))
     assertEquals("fi", SettingsSearch.normalize("ﬁ"))
     assertEquals("", SettingsSearch.normalize(null))
+    assertEquals("a", SettingsSearch.normalize("a\u200B"))
+    assertEquals("ab", SettingsSearch.normalize("\uFEFFa\u200Cb\u2060"))
   }
 
   @Test

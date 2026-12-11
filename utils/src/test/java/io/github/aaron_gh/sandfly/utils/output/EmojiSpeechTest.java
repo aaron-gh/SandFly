@@ -44,15 +44,20 @@ import org.robolectric.annotation.Config;
 @Config(sdk = 34)
 public class EmojiSpeechTest {
   private Context context;
+  // Every language has a voice, so marked languages switch. Replaces a check left by another test's
+  // speech engine.
+  private final LanguageSwitch.VoiceCheck everyVoice = language -> true;
 
   @Before
   public void setUp() {
     context = RuntimeEnvironment.getApplication();
     LanguageSwitch.setVoiceLanguage(Locale.US);
+    LanguageSwitch.setVoiceCheck(everyVoice);
   }
 
   @After
   public void tearDown() {
+    LanguageSwitch.clearVoiceCheck(everyVoice);
     EmojiSpeech.setOwnSpeech(/* voice= */ false, /* multiple= */ 1f);
     EmojiSpeech.setMode(context, EmojiSpeech.MODE_ENGINE);
     EmojiSpeech.setRepeatCount(0);
@@ -149,6 +154,49 @@ public class EmojiSpeechTest {
     SpannableStringBuilder text = new SpannableStringBuilder("Hi 👍 und 👍");
     text.setSpan(new LocaleSpan(Locale.GERMANY), 6, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     assertEquals("Hi thumbs up und Daumen hoch", spoken(EmojiSpeech.MODE_NAMES, text));
+  }
+
+  @Test
+  public void namesFollowTheLanguageFoundInTheText() {
+    // No language is marked: speech finds Russian from the Cyrillic letters.
+    EmojiSpeech.setMode(context, EmojiSpeech.MODE_NAMES);
+    Spanned result = (Spanned) EmojiSpeech.process(context, "Добрый день 👍");
+    assertEquals("Добрый день большой палец вверх", result.toString());
+    LocaleSpan[] marks = result.getSpans(0, result.length(), LocaleSpan.class);
+    assertEquals(1, marks.length);
+    assertEquals("ru", marks[0].getLocale().getLanguage());
+    // The name at the end of the text is spoken in Russian too.
+    assertEquals(0, result.getSpanStart(marks[0]));
+    assertEquals(result.length(), result.getSpanEnd(marks[0]));
+  }
+
+  @Test
+  public void namesStayInTheVoicesLanguageWithoutAVoiceForTheText() {
+    LanguageSwitch.VoiceCheck russianOnly = language -> language.getLanguage().equals("ru");
+    LanguageSwitch.setVoiceCheck(russianOnly);
+    try {
+      assertEquals(
+          "Добрый день большой палец вверх",
+          spoken(EmojiSpeech.MODE_NAMES, "Добрый день 👍"));
+      // No voice for German: the engine says the text in English, so the name is English.
+      SpannableStringBuilder text = new SpannableStringBuilder("Hallo 👍");
+      text.setSpan(new LocaleSpan(Locale.GERMANY), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      assertEquals("Hallo thumbs up", spoken(EmojiSpeech.MODE_NAMES, text));
+    } finally {
+      LanguageSwitch.clearVoiceCheck(russianOnly);
+    }
+  }
+
+  @Test
+  public void markOfOnlyTheEmojiCoversItsName() {
+    SpannableStringBuilder text = new SpannableStringBuilder("ok 👍");
+    LocaleSpan german = new LocaleSpan(Locale.GERMAN);
+    text.setSpan(german, 3, 5, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    EmojiSpeech.setMode(context, EmojiSpeech.MODE_NAMES);
+    Spanned result = (Spanned) EmojiSpeech.process(context, text);
+    assertEquals("ok Daumen hoch", result.toString());
+    assertEquals(3, result.getSpanStart(german));
+    assertEquals(result.length(), result.getSpanEnd(german));
   }
 
   @Test

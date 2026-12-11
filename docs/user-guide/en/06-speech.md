@@ -27,6 +27,8 @@ The sliders in the **Voice** group set the speech of **SandFly default**. They'r
 
 **Speech rate step**, below **Speech rate**, sets how much the rate changes at a time with the **Speech rate** sliders of this screen and of voice profiles, the **Speech rate** reading control and the speech rate commands. **10% of the rate**, the default, changes the rate in use by a tenth of it. **1%**, **2%**, **5%**, **10%** and **20%** move to the next multiple of that step, such as from 133% to 135% with **5%**.
 
+On Android 11 and later, when the engine of **SandFly default** is Google's speech engine, **Keep Google's newer voice model** asks Google to synthesize at up to twice the normal rate and at normal pitch. SandFly applies the selected rate and pitch during playback. The switch is off by default, so Google receives the selected rate and pitch directly. With the switch on, SandFly plays Google's speech even when **Low-latency audio** is off.
+
 **Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100% and the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language or the speech engine.
 
 While a voice profile is in use, the **Voice profiles** item shows "In use:" and the name of the profile, and these sliders don't change how it sounds. Changing the rate or pitch with commands or reading controls then changes the profile in use. See [](#speech-voice-profiles).
@@ -90,6 +92,7 @@ To change a profile, go to **Speech** > **Voice profiles** and choose the profil
 - **Play sample**: speaks a sample sentence with the engine, voice, volume, rate, pitch and voice effects set here, in the language of the profile where SandFly has the sentence in it. "Sample not played" means that the engine didn't start or returned an error.
 - **Voice effects**: the voice effects of this profile. See [](#voice-effects). Not on watches.
 - **Send long text a sentence at a time**: as on the **Speech** screen, for this profile. See [](#speech-pronunciation).
+- **Keep Google's newer voice model**: as on the **Speech** screen, for this profile. Shown when the profile's engine is Google's speech engine, on Android 11 and later. Off by default.
 - **Keep the engine started**: keeps the engine of this profile running while another engine is in use and the screen is on, so that switching to the profile doesn't wait for the engine to start. Each engine kept started runs as a process of its own. Off by default.
 - **Move up** and **Move down**: on watches only. On phones, you move profiles in the list.
 - **Delete voice profile**: deletes the profile after you confirm.
@@ -236,9 +239,12 @@ To add an entry:
 2. Choose **Add a replacement**.
 3. In **Text**, enter the text to find. In **Say as**, enter what to say instead. Leave **Say as** empty to leave the text out.
 4. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression.
-5. Choose **OK**.
+5. In **Text-to-speech engine**, choose **All engines**, or the engine the entry is for.
+6. Choose **OK**.
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
+
+An entry for one text-to-speech engine applies only to text that engine says: as SandFly's engine, as the engine SandFly switches to when an engine fails, or as the engine of a voice profile that says it, such as one chosen in **Voice for command feedback and text editing**, **Emoji voice** or **Voices by language**. For that engine, it replaces the entries for **All engines** that find the same text. Entries for one engine apply after the entries for all engines.
 
 **Import from file** and **Export to file** load and save the entries as a file. See [](#api-item-files).
 

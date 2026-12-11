@@ -49,12 +49,13 @@ class OnDeviceAiSettingsTest {
   }
 
   @Test
-  fun lfm3ReplacesEveryLfm25Model() {
+  fun lfm3ReplacesTheLargerLfm25Models() {
     val lfm3 = LocalModel.fromId("lfm3-vl-2b")!!
     val replaced = LocalModel.replacedModels(lfm3).map { it.id }
-    assertEquals(listOf("lfm25-vl-450m", "lfm25-vl-1.6b", "lfm25-vl-3b"), replaced)
+    assertEquals(listOf("lfm25-vl-1.6b", "lfm25-vl-3b"), replaced)
     assertTrue(lfm3 in LocalModel.choices)
     assertTrue(LocalModel.choices.none { it.id in replaced })
+    assertTrue(LocalModel.fromId("lfm25-vl-450m") in LocalModel.choices)
     assertTrue(lfm3.thinksByDefault)
     assertEquals(1, LocalModel.entries.count { it.thinksByDefault })
     // Every replacement is a model that is offered.
@@ -84,12 +85,41 @@ class OnDeviceAiSettingsTest {
   }
 
   @Test
-  fun aSmallPhoneKeepsItsDownloadedLfm25450m() {
+  fun lfm25450mStaysChosenOnAnyPhone() {
     val prefs = FakeSharedPreferences()
     val lfm25 = LocalModel.fromId("lfm25-vl-450m")!!
     OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
     assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 3 * gib) { it == lfm25 })
-    assertEquals("lfm3-vl-2b", OnDeviceAiSettings.preferredModel(prefs, 6 * gib) { it == lfm25 }.id)
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 6 * gib) { it == lfm25 })
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 8 * gib) { false })
+    assertTrue(lfm25 in OnDeviceAiSettings.modelsFor(3 * gib) { false })
+  }
+
+  @Test
+  fun lfm3StaysChosenWhereItsDownloadDeletedLfm25450m() {
+    val lfm25 = LocalModel.fromId("lfm25-vl-450m")!!
+    val lfm3 = LocalModel.fromId("lfm3-vl-2b")!!
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    OnDeviceAiSettings.keepLfm3WhereLfm25450mWasDeleted(prefs) { it == lfm3 }
+    assertEquals(lfm3, OnDeviceAiSettings.preferredModel(prefs, 8 * gib) { it == lfm3 })
+    // Only once: a later choice of 450M stays.
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    OnDeviceAiSettings.keepLfm3WhereLfm25450mWasDeleted(prefs) { it == lfm3 }
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 8 * gib) { it == lfm3 })
+  }
+
+  @Test
+  fun lfm25450mStaysChosenWhileItsFileIsThereOrLfm3IsNot() {
+    val lfm25 = LocalModel.fromId("lfm25-vl-450m")!!
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(prefs, lfm25)
+    OnDeviceAiSettings.keepLfm3WhereLfm25450mWasDeleted(prefs) { true }
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(prefs, 8 * gib) { true })
+    val other = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(other, lfm25)
+    OnDeviceAiSettings.keepLfm3WhereLfm25450mWasDeleted(other) { false }
+    assertEquals(lfm25, OnDeviceAiSettings.preferredModel(other, 8 * gib) { false })
   }
 
   @Test

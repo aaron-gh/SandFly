@@ -53,7 +53,7 @@ The **Speak punctuation and symbols** reading control and the **Cycle punctuatio
 Some speech engines read emoji badly, use names of their own, or don't read them. **Verbosity** > **Emoji** chooses how SandFly speaks them:
 
 - **Read by speech engine**: the default. The speech engine gets the emoji as they are.
-- **Read by SandFly**: replaces each emoji with its name from the Unicode CLDR, in the language the text is spoken in. A skin tone, a family, a flag or a keycap is one emoji with one name. Emoji that SandFly has no name for are left to the speech engine, and emoji without a name in the language are spoken in English.
+- **Read by SandFly**: replaces each emoji with its name from the Unicode CLDR, in the language the text is spoken in: the language that the app marks, that SandFly detects or that you choose in SandFly, if the speech engine has a voice for that language; otherwise the language of the speech engine. A skin tone, a family, a flag or a keycap is one emoji with one name. Emoji that SandFly has no name for are left to the speech engine, and emoji without a name in the language are spoken in English.
 - **None**: leaves emoji out, except in text that is only emoji, such as a reaction button, which is still named.
 
 Two more settings depend on **Emoji**:
@@ -107,6 +107,11 @@ The **Announcements** group sets what SandFly says when something changes:
 - **Include seconds in the time**: off by default.
 - **Include seconds when the screen turns on**: with **Include seconds in the time** on, includes the seconds in the time said when the screen turns on. On by default.
 - **Status readout**: the items of the **Speak status** command. See [](#verbosity-status-readout).
+
+Under **Speak current date and time**, the settings of the command with that name:
+
+- **Text before the time** and **Text after the time**: text that SandFly says before and after the time and date, such as "It is". Empty by default.
+- **Sound**: the sound that plays with the time and date: **None**, the default, or one of the sounds listed in **Sound and vibration** > **Individual sounds and vibrations**. Choosing a sound plays it. The sound theme and the switch of the sound there apply.
 
 #### Screen on and off {#verbosity-screen-on-off}
 

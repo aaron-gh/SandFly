@@ -43,10 +43,17 @@ class SpeechDictionaryTest {
     regex: Boolean = false,
     wholeWord: Boolean = true,
     app: String = "",
-  ) = DictionaryEntry(Replacement(find, replace, regex, wholeWord), app)
+    engine: String = "",
+  ) = DictionaryEntry(Replacement(find, replace, regex, wholeWord), app, engine = engine)
 
   private fun say(text: CharSequence, vararg entries: DictionaryEntry, app: String = "") =
     SpeechDictionary.apply(text, entries.toList(), app)?.toString()
+
+  /** [text] as [engine] says it: the entries for all engines first, then those left for it. */
+  private fun sayWith(engine: String, text: String, vararg entries: DictionaryEntry, app: String = ""): String {
+    val first = SpeechDictionary.apply(text, entries.toList(), app) ?: text
+    return (SpeechDictionary.apply(first, entries.toList(), app, engine) ?: first).toString()
+  }
 
   @Test
   fun wordIsSaidAsAnotherWord() {
@@ -167,7 +174,86 @@ class SpeechDictionaryTest {
 
   @Test
   fun entriesSurviveSaving() {
-    val entries = listOf(entry("a", "b", regex = true, wholeWord = false, app = "com.example"))
+    val entries =
+      listOf(
+        entry("a", "b", regex = true, wholeWord = false, app = "com.example"),
+        entry("c", "d", engine = "com.example.tts"),
+      )
     assertEquals(entries, SpeechDictionary.fromJson(SpeechDictionary.toJson(entries)))
+  }
+
+  @Test
+  fun entriesSavedBeforeEnginesAreForAllEngines() {
+    val entry = SpeechDictionary.fromJson("""[{"find":"gif","replace":"jif","regex":false,"word":true,"app":"","appName":""}]""").single()
+    assertEquals("", entry.engine)
+    // Entries for all engines are saved as before.
+    assertFalse(SpeechDictionary.toJson(listOf(entry)).contains("engine"))
+  }
+
+  @Test
+  fun entryForAnEngineReplacesTheEntryForAllEnginesOnlyWithThatEngine() {
+    val all = entry("gif", "jif")
+    val forEspeak = entry("GIF", "gift", engine = ESPEAK)
+    assertEquals("a gift", sayWith(ESPEAK, "a gif", all, forEspeak))
+    assertEquals("a jif", sayWith(GOOGLE, "a gif", all, forEspeak))
+    // Before an engine gets the text, neither applies.
+    assertNull(say("a gif", all, forEspeak))
+  }
+
+  @Test
+  fun entriesForOtherEnginesAreIgnored() {
+    val forEspeak = entry("tomato", "tomahto", engine = ESPEAK)
+    assertEquals("tomato", sayWith(GOOGLE, "tomato", forEspeak))
+    assertEquals("tomahto", sayWith(ESPEAK, "tomato", forEspeak))
+  }
+
+  @Test
+  fun entriesForAllEnginesThatNoEngineReplacesApplyFirst() {
+    val all = entry("lol", "laughing out loud")
+    val forEspeak = entry("gif", "gift", engine = ESPEAK)
+    assertEquals("laughing out loud gif", say("lol gif", all, forEspeak))
+    assertEquals("laughing out loud gift", sayWith(ESPEAK, "lol gif", all, forEspeak))
+    assertEquals("laughing out loud gif", sayWith(GOOGLE, "lol gif", all, forEspeak))
+  }
+
+  @Test
+  fun regularExpressionsReplaceOnlyTheSameExpression() {
+    val all = entry("colou?r", "colour", regex = true)
+    // The text "color" isn't the expression "colou?r": the expression applies first.
+    assertEquals("colour", sayWith(ESPEAK, "color", all, entry("color", "kuhler", engine = ESPEAK)))
+    val sameExpression = entry("colou?r", "kuhler", regex = true, engine = ESPEAK)
+    assertEquals("kuhler", sayWith(ESPEAK, "color", all, sameExpression))
+    assertEquals("colour", sayWith(GOOGLE, "color", all, sameExpression))
+  }
+
+  @Test
+  fun entryForAnEngineInOneAppReplacesOnlyInThatApp() {
+    val all = entry("gif", "jif")
+    val forEspeakInChat = entry("gif", "gift", app = "com.example.chat", engine = ESPEAK)
+    assertEquals("gift", sayWith(ESPEAK, "gif", all, forEspeakInChat, app = "com.example.chat"))
+    assertEquals("jif", sayWith(ESPEAK, "gif", all, forEspeakInChat, app = "com.example.mail"))
+  }
+
+  @Test
+  fun engineFilterIsSetOnlyWithEntriesForOneEngine() {
+    val context = RuntimeEnvironment.getApplication()
+    val prefs = context.getSharedPreferences("speech-dictionary-engines", Context.MODE_PRIVATE)
+    try {
+      SpeechDictionary.write(prefs, listOf(entry("gif", "jif"), entry("gif", "gift", engine = ESPEAK)))
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("com.example")
+      assertNull(SpeechDictionary.apply("gif"))
+      assertEquals("gift", SpeechDictionary.applyForEngine("gif", ESPEAK)?.toString())
+      assertEquals("jif", SpeechDictionary.applyForEngine("gif", GOOGLE)?.toString())
+    } finally {
+      prefs.edit().clear().commit()
+      SpeechDictionary.load(context, prefs)
+      SpeechDictionary.onWindowShown("")
+    }
+  }
+
+  private companion object {
+    const val ESPEAK = "com.reecedunn.espeak"
+    const val GOOGLE = "com.google.android.tts"
   }
 }

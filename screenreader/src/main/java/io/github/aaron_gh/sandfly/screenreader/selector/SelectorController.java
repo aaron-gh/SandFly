@@ -24,6 +24,8 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume.Acti
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.AdjustVolume.StreamType.STREAM_TYPE_ACCESSIBILITY;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.BRIGHTEN;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.DimScreen.Action.DIM;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CURSOR_TO_BEGINNING;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.EditText.Action.CURSOR_TO_END;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.CLICK_CURRENT;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.NEXT_PAGE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.FocusDirection.Action.PREVIOUS_PAGE;
@@ -133,6 +135,7 @@ import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
+import io.github.aaron_gh.sandfly.utils.KeyboardUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.ValueSteps;
@@ -3521,6 +3524,57 @@ public class SelectorController implements UserInputEventListener {
         eventId,
         TextEntityMenu.labelOf(context, chosenTextEntity),
         context.getString(R.string.text_entities_hint));
+  }
+
+  /**
+   * Runs what Activate does before a click on the focused item, from a double tap, a gesture, a
+   * braille display or a keyboard: the double-tap action of the reading control, the action chosen
+   * in Actions, or the cursor move of Double-tap moves cursor to start or end. Returns false when
+   * the focused item is to be clicked.
+   */
+  public boolean activateBeforeClick(EventId eventId) {
+    if (activateDoubleTapSetting()) {
+      return true;
+    }
+    if (getCurrentSetting(context).equals(ACTIONS)) {
+      // Activate, chosen until another action is, does what double tap does with any other
+      // reading control, including moving the cursor.
+      boolean activateChosen = currentActionId.itemId() == AccessibilityNodeInfoCompat.ACTION_CLICK;
+      if (!(activateChosen && moveCursorToStartOrEnd(eventId))) {
+        activateCurrentAction(eventId);
+      }
+      return true;
+    }
+    return moveCursorToStartOrEnd(eventId);
+  }
+
+  /**
+   * With Double-tap moves cursor to start or end on, moves the cursor of the text field that
+   * accessibility focus is on, while it has input focus and the keyboard is shown, to the start of
+   * its text, or to the end when it is at the start. Returns whether it moved the cursor.
+   */
+  private boolean moveCursorToStartOrEnd(EventId eventId) {
+    if (!SharedPreferencesUtils.getBooleanPref(
+            prefs,
+            context.getResources(),
+            R.string.pref_double_tap_moves_cursor_key,
+            R.bool.pref_double_tap_moves_cursor_default)
+        || !(context instanceof AccessibilityService service)
+        || !KeyboardUtils.isSoftKeyboardActive(service)) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat field =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (field == null
+        || Role.getRole(field) != Role.ROLE_EDIT_TEXT
+        || !field.isFocused()
+        || field.isShowingHintText()
+        || TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(field))) {
+      return false;
+    }
+    boolean atStart = field.getTextSelectionStart() == 0 && field.getTextSelectionEnd() == 0;
+    return pipeline.returnFeedback(
+        eventId, Feedback.edit(field, atStart ? CURSOR_TO_END : CURSOR_TO_BEGINNING));
   }
 
   /** Activate the currently selected action in the actions setting. */

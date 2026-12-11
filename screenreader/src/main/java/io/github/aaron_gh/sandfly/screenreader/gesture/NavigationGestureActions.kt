@@ -270,7 +270,9 @@ object NavigationGestureActions {
   /**
    * Moves to the next or previous item for the action saved as [value]. Returns false when nothing
    * moved, so that the caller can play the failure sound. Moving by sentence doesn't extend a
-   * selection, so it fails while [selectionModeActive].
+   * selection, so it fails while [selectionModeActive]. With [stopAtTextEdge], moves through text
+   * stop at the start and end of the focused item's text rather than going on to the next or
+   * previous item.
    */
   @JvmStatic
   fun perform(
@@ -278,6 +280,7 @@ object NavigationGestureActions {
     pipeline: Pipeline.FeedbackReturner,
     hasWebContent: Boolean,
     selectionModeActive: Boolean,
+    stopAtTextEdge: Boolean,
     eventId: EventId?,
   ): Boolean {
     val action = find(value) ?: return false
@@ -288,7 +291,11 @@ object NavigationGestureActions {
       Feedback.focusDirection(if (action.forward) SEARCH_FOCUS_FORWARD else SEARCH_FOCUS_BACKWARD)
         .setInputMode(INPUT_MODE_TOUCH)
     return when (val target = action.target) {
-      is Target.Text -> pipeline.returnFeedback(eventId, direction.setGranularity(target.granularity))
+      is Target.Text ->
+        pipeline.returnFeedback(
+          eventId,
+          direction.setGranularity(target.granularity).setStopAtTextEdge(stopAtTextEdge),
+        )
       is Target.NativeOrWeb ->
         if (hasWebContent) {
           pipeline.returnFeedback(eventId, direction.setHtmlTargetType(target.htmlTarget))

@@ -3169,4 +3169,26 @@
     <string name="screen_grid_tap_failed">Nie udało się stuknąć w tym miejscu</string>
     <string name="saved_points_empty">Brak zapisanych punktów</string>
     <string name="saved_point_tapped">Stuknięto punkt „<xliff:g id="name" example="Play">%1$s</xliff:g>”</string>
+  <string name="shortcut_swipe_up_on_item">Przesuń w górę na elemencie</string>
+  <string name="shortcut_swipe_down_on_item">Przesuń w dół na elemencie</string>
+  <string name="shortcut_swipe_left_on_item">Przesuń w lewo na elemencie</string>
+  <string name="shortcut_swipe_right_on_item">Przesuń w prawo na elemencie</string>
+  <string name="shortcut_hold_swipe_up_on_item">Przytrzymaj palec na elemencie i przesuń w górę</string>
+  <string name="shortcut_hold_swipe_down_on_item">Przytrzymaj palec na elemencie i przesuń w dół</string>
+  <string name="shortcut_hold_swipe_left_on_item">Przytrzymaj palec na elemencie i przesuń w lewo</string>
+  <string name="shortcut_hold_swipe_right_on_item">Przytrzymaj palec na elemencie i przesuń w prawo</string>
+  <string name="shortcut_toggle_item_monitoring">Włącz lub wyłącz monitorowanie elementu z fokusem</string>
+  <string name="item_monitoring_on">Monitorowanie elementu włączone</string>
+  <string name="item_monitoring_off">Monitorowanie elementu wyłączone</string>
+  <string name="item_monitoring_item_gone">Element zniknął. Monitorowanie wyłączone.</string>
+  <string name="title_read_subtitles">Odczytuj napisy</string>
+  <string name="title_read_subtitles_in_focused_item">Odczytuj napisy w elemencie z fokusem</string>
+  <string name="subtitle_reading_on">Odczyt napisów włączony</string>
+  <string name="subtitle_reading_off">Odczyt napisów wyłączony</string>
+  <string name="screenshot_screen_hidden">Nie można zrobić zrzutu ekranu, gdy ekran jest ukryty</string>
+  <string name="speech_dictionary_all_engines">Wszystkie silniki mowy</string>
+  <string name="title_pref_google_newer_voice_model">Korzystaj z nowszego modelu głosu Google</string>
+  <string name="title_pref_time_text_before">Tekst przed odczytem godziny</string>
+  <string name="title_pref_time_text_after">Tekst po odczycie godziny</string>
+  <string name="value_time_sound_none">Bez dźwięku</string>
 </resources>

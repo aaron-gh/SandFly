@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menús de vora</string>
     <string name="gesture_trainer_group_corners">Cantonades</string>
     <string name="gesture_trainer_group_back_tap">Toc a la part posterior</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">S\'ometen els tocs amb 2 dits seguits d\'un lliscament amb 2 dits: <xliff:g id="setting">%1$s</xliff:g> està desactivat.</string>
     <string name="gesture_trainer_how_swipe_hold">Després, sense aixecar, mantén el dit quiet durant almenys <xliff:g id="hold">%1$d</xliff:g> ms, i aixeca\'l.</string>
     <string name="gesture_trainer_half_top">superior</string>
     <string name="gesture_trainer_half_bottom">inferior</string>

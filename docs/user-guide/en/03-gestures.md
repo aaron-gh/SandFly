@@ -17,7 +17,7 @@ Recognition by SandFly is controlled by **Developer settings** > **Handle gestur
 - **One finger**: double-tap activates the focused item, and double-tap and hold touches and holds it. These gestures can't be changed. **Triple-tap** and **Quadruple-tap**, in the **1 finger** category, do nothing by default and work anywhere on the screen. They aren't on watches.
 - **Two, three and four fingers**: a tap, double-tap and triple-tap with each number of fingers, and double-tap and hold. Two and three fingers also have triple-tap and hold, and three fingers have tap and hold and a quadruple-tap.
 - **Two fingers at the top and bottom**: **Double-tap with 2 fingers, top and bottom** is a separate gesture. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third runs it instead of **Double-tap with 2 fingers**. Top and bottom are the ends of the device held upright: on a phone, the earpiece end and the charging port end, also when the screen is turned sideways.
-- **Four fingers on half of the screen**: **Tap with 4 fingers on top half** and **Tap with 4 fingers on bottom half** are separate gestures. While one of them has a command, a four-finger tap on that half runs it instead of **Tap with 4 fingers**.
+- **Four fingers on half of the screen**: **Tap with 4 fingers on top half** and **Tap with 4 fingers on bottom half** are separate gestures. While one of them has a command, a four-finger tap with all four fingers on that half runs it instead of **Tap with 4 fingers**. A four-finger tap with fingers on both halves is **Tap with 4 fingers**.
 
 A tap with two, three or four fingers runs its command as the fingers lift, unless a longer gesture that starts with the same taps has a command, such as a further tap, a tap and hold, or a tap then swipe. Then SandFly waits for the next tap. When any finger moves during a multi-finger tap, the touch is no longer a tap. A quadruple-tap with three fingers always runs at once.
 
@@ -343,6 +343,8 @@ SandFly comes with two gesture profiles, **Navigate by text** and **Object navig
 | Swipe up then right | Start or end selection mode | Default |
 | Swipe right then up | Copy | Default |
 | Swipe left then down | Use gesture profile Default | Use gesture profile Default |
+
+In a gesture profile, the commands that move by character, word, line, sentence or paragraph stay in the focused item: past the start or end of its text, each swipe plays the **Action done or end reached** sound. To move to another item, use another gesture profile or touch the screen. Text that SandFly can't move through goes on to the next or previous item, as with the reading controls.
 
 To add a gesture profile:
 

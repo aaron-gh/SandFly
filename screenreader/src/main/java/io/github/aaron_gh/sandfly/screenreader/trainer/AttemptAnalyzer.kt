@@ -16,13 +16,16 @@
 
 package io.github.aaron_gh.sandfly.screenreader.trainer
 
+import android.accessibilityservice.AccessibilityService
 import io.github.aaron_gh.sandfly.screenreader.gesture.BackTapDetector
 import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
+import io.github.aaron_gh.sandfly.screenreader.gesture.FourFingerTapHalf
 import io.github.aaron_gh.sandfly.screenreader.gesture.TopAndBottomTap
 import io.github.aaron_gh.sandfly.screenreader.gesture.ShakeDetector
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
@@ -90,6 +93,8 @@ enum class FindingKind {
   MENU_WRONG_ITEM,
   SWIPE_HOLD_TOO_SHORT,
   TAP_WRONG_HALF,
+  /** Fingers of a tap on half of the screen in both halves. */
+  TAP_BOTH_HALVES,
   SWIPE_MISSING,
   SWIPE_LATE,
   BACK_TAP_TOO_LIGHT,
@@ -430,7 +435,7 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     shape.half?.let { half -> checkHalf(check, touches.last(), half) }
   }
 
-  /** Checks that the fingers lifted in [half] of the screen, as SandFly takes their middle there. */
+  /** Checks that the fingers went down in [half] of the screen, all of them, as SandFly takes it. */
   private fun checkHalf(check: Checks, touch: Touch, half: ScreenHalf) {
     if (half == ScreenHalf.TOP_AND_BOTTOM) {
       // SandFly takes where the fingers of the last tap went down, along the device held upright.
@@ -440,9 +445,15 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
       if (!topAndBottom) check.problem(FindingKind.TAP_NOT_TOP_AND_BOTTOM)
       return
     }
-    val middleY = touch.fingers.map { it.end.y }.average().toFloat()
-    val inTop = middleY < limits.screenHeight / 2f
-    if (inTop != (half == ScreenHalf.TOP)) check.problem(FindingKind.TAP_WRONG_HALF)
+    val ys = touch.fingers.map { it.start.y }.toFloatArray()
+    val expected =
+      if (half == ScreenHalf.TOP) GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_TOP
+      else GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_BOTTOM
+    when (FourFingerTapHalf.of(ys, limits.screenHeight)) {
+      expected -> {}
+      AccessibilityService.GESTURE_4_FINGER_SINGLE_TAP -> check.problem(FindingKind.TAP_BOTH_HALVES)
+      else -> check.problem(FindingKind.TAP_WRONG_HALF)
+    }
   }
 
   // Two-stroke swipes

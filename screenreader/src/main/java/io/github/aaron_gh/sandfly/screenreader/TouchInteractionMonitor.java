@@ -140,6 +140,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToTypeTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerScrubTracker;
+import io.github.aaron_gh.sandfly.screenreader.gesture.FourFingerTapHalf;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TopAndBottomTap;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoStrokeSwipes;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
@@ -328,10 +329,11 @@ public class TouchInteractionMonitor
   @Nullable private String twoFingerWait;
   // The screen size when the current touch started, for the edge gestures.
   private final Point screenSize = new Point();
-  // Where the fingers of the latest touch that reached gesture detection went down, kept after they
-  // lift, for Double-tap with 2 fingers, top and bottom.
-  private final float[] latestTouchDownX = new float[2];
-  private final float[] latestTouchDownY = new float[2];
+  // Where the first four fingers of the latest touch that reached gesture detection went down, kept
+  // after they lift, for Double-tap with 2 fingers, top and bottom, and the four-finger taps on half
+  // of the screen.
+  private final float[] latestTouchDownX = new float[4];
+  private final float[] latestTouchDownY = new float[4];
   private int latestTouchFingers;
   // Whether touch exploration was requested while an edge swipe could still start, and waits for
   // the edge swipe to be rejected.
@@ -2172,32 +2174,28 @@ public class TouchInteractionMonitor
 
   /**
    * Returns a four-finger tap on the top or bottom half of the screen in place of {@code tap} when
-   * that gesture runs a command, otherwise {@code tap}. In diagnosis mode it stays {@code tap},
-   * which prints the node tree.
+   * all four fingers went down in that half and that gesture runs a command, otherwise {@code tap}.
+   * In diagnosis mode it stays {@code tap}, which prints the node tree.
    */
   private AccessibilityGestureEvent fourFingerTapByHalf(AccessibilityGestureEvent tap) {
-    List<MotionEvent> events = tap.getMotionEvents();
-    if (events.isEmpty()
+    // The event of the tap is the last finger lifting, which holds only that finger: the places
+    // where the four fingers went down decide.
+    if (latestTouchFingers != 4
         || PreferencesActivityUtils.isDiagnosisModeOn(sharedPreferences, context.getResources())) {
       return tap;
     }
-    MotionEvent last = events.get(events.size() - 1);
-    float y = 0;
-    for (int i = 0; i < last.getPointerCount(); i++) {
-      y += last.getY(i);
-    }
-    y /= last.getPointerCount();
-    int height = context.getResources().getDisplayMetrics().heightPixels;
     int half =
-        y < height / 2f
-            ? GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_TOP
-            : GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_BOTTOM;
+        FourFingerTapHalf.of(
+            latestTouchDownY, context.getResources().getDisplayMetrics().heightPixels);
+    if (half == AccessibilityService.GESTURE_4_FINGER_SINGLE_TAP) {
+      return tap;
+    }
     // The gesture trainer practising the four-finger tap takes it wherever it lands.
     if (!isGestureAssigned(half)
         || GestureTrainerHooks.isPractised(AccessibilityService.GESTURE_4_FINGER_SINGLE_TAP)) {
       return tap;
     }
-    return new AccessibilityGestureEvent(half, tap.getDisplayId(), events);
+    return new AccessibilityGestureEvent(half, tap.getDisplayId(), tap.getMotionEvents());
   }
 
   /** Records where the fingers of the touch went down, from its first finger on. */
@@ -2207,7 +2205,7 @@ public class TouchInteractionMonitor
       latestTouchFingers = 0;
     }
     if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
-      // A third finger makes no two-finger tap.
+      // A fifth finger makes no four-finger tap.
       if (latestTouchFingers < latestTouchDownY.length) {
         latestTouchDownX[latestTouchFingers] = event.getX(event.getActionIndex());
         latestTouchDownY[latestTouchFingers] = event.getY(event.getActionIndex());

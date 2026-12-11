@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader
 import io.github.aaron_gh.sandfly.screenreader.gesture.AccessibilityShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemSwipe
 import io.github.aaron_gh.sandfly.screenreader.gesture.NavigationGestureActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.gesture.Zoom
@@ -381,6 +382,7 @@ object Commands {
       navigationSetting()
       objectNavigation()
       activation()
+      itemSwipes()
       scrolling()
       textNavigation()
       elementNavigation()
@@ -575,6 +577,13 @@ object Commands {
         keyboard(Key.REVIEW_CURSOR_ON)
         keyboard(Key.REVIEW_CURSOR_OFF)
         keyboard(Key.RECOGNIZE_SCREEN_TEXT, available = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
+      }
+
+    private fun itemSwipes() =
+      category(R.string.commands_category_item_swipes) {
+        for (command in ItemSwipe.Command.entries) {
+          gesture(command.valueRes, command.labelRes, available = ItemSwipe.isSupported())
+        }
       }
 
     private fun activation() =
@@ -802,6 +811,10 @@ object Commands {
         gesture(R.string.shortcut_value_speak_position, R.string.shortcut_speak_position)
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)
         gesture(R.string.shortcut_value_toggle_list_reading, R.string.list_reading_action_on)
+        gesture(
+          R.string.shortcut_value_toggle_item_monitoring,
+          R.string.shortcut_toggle_item_monitoring,
+        )
         gesture(
           R.string.shortcut_value_announce_current_time_and_date,
           R.string.shortcut_announce_current_time_and_date,
@@ -1276,6 +1289,16 @@ object Commands {
           R.string.shortcut_value_read_text_on_screen,
           R.string.title_read_text_on_screen,
           available = captions,
+        )
+        gesture(
+          R.string.shortcut_value_read_subtitles,
+          R.string.title_read_subtitles,
+          available = screenshots,
+        )
+        gesture(
+          R.string.shortcut_value_read_subtitles_in_focused_item,
+          R.string.title_read_subtitles_in_focused_item,
+          available = screenshots,
         )
         gesture(
           R.string.shortcut_value_share_focused_image,

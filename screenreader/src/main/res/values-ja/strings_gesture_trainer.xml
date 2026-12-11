@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">エッジメニュー</string>
     <string name="gesture_trainer_group_corners">四隅</string>
     <string name="gesture_trainer_group_back_tap">背面タップ</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 本の指でタップしてから 2 本の指でスワイプするジェスチャーは除外されています: <xliff:g id="setting">%1$s</xliff:g>がオフです。</string>
     <string name="gesture_trainer_how_swipe_hold">その後、指を離さずに <xliff:g id="hold">%1$d</xliff:g> ミリ秒以上動かさず、離します。</string>
     <string name="gesture_trainer_half_top">上</string>
     <string name="gesture_trainer_half_bottom">下</string>

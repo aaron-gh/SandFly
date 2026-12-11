@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Randkieslyste</string>
     <string name="gesture_trainer_group_corners">Hoeke</string>
     <string name="gesture_trainer_group_back_tap">Tik op agterkant</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Tikke met twee vingers gevolg deur ’n swiep met twee vingers word weggelaat: <xliff:g id="setting">%1$s</xliff:g> is af.</string>
     <string name="gesture_trainer_how_swipe_hold">Hou dan, sonder om op te lig, die vinger stil vir minstens <xliff:g id="hold">%1$d</xliff:g> ms, en lig op.</string>
     <string name="gesture_trainer_half_top">boonste</string>
     <string name="gesture_trainer_half_bottom">onderste</string>

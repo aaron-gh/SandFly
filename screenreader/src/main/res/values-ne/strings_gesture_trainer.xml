@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">किनाराका मेनुहरू</string>
     <string name="gesture_trainer_group_corners">कुनाहरू</string>
     <string name="gesture_trainer_group_back_tap">डिभाइसको पछाडि ट्याप</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">दुई औँलाका ट्यापपछि दुई औँलाको स्वाइप हुने जेस्चरहरू छोडिएका छन्: <xliff:g id="setting">%1$s</xliff:g> अफ छ।</string>
     <string name="gesture_trainer_how_swipe_hold">त्यसपछि नउठाईकन, कम्तीमा <xliff:g id="hold">%1$d</xliff:g> मिलिसेकेन्डसम्म औँला स्थिर राख्नुहोस्, र उठाउनुहोस्।</string>
     <string name="gesture_trainer_half_top">माथिल्लो</string>
     <string name="gesture_trainer_half_bottom">तल्लो</string>

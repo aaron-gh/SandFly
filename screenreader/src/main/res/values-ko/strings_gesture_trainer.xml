@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">가장자리 메뉴</string>
     <string name="gesture_trainer_group_corners">모서리</string>
     <string name="gesture_trainer_group_back_tap">뒷면 탭</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">두 손가락 탭 후 두 손가락 스와이프는 제외됩니다: ‘<xliff:g id="setting">%1$s</xliff:g>’ 설정이 꺼져 있습니다.</string>
     <string name="gesture_trainer_how_swipe_hold">그런 다음 손가락을 떼지 말고 <xliff:g id="hold">%1$d</xliff:g> ms 이상 움직이지 않은 후 떼세요.</string>
     <string name="gesture_trainer_half_top">위쪽</string>
     <string name="gesture_trainer_half_bottom">아래쪽</string>

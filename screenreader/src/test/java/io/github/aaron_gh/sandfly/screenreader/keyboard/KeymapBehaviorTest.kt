@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.keyboard
 import android.content.Context
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,7 @@ class KeymapBehaviorTest {
   @Before
   fun setUp() {
     context = RuntimeEnvironment.getApplication()
+    FormFactorUtils.initialize(context)
     SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
   }
 
@@ -258,6 +260,22 @@ class KeymapBehaviorTest {
     set(KeymapSetting.TEXT_FIELDS, KeymapBehaviors.ALL, TextFieldEditing.ON_REACHING.value)
     ArrowKeyNav.setOn(context, true)
     assertTrue(KeyComboManagerHelper.textFieldsWaitForActivation(context))
+  }
+
+  @Test
+  fun nativeTabHonorsCustomizedShortcuts() {
+    val next = SandFlyPhysicalKeyboardShortcut.NAVIGATE_NEXT_FOCUSABLE
+    val previous = SandFlyPhysicalKeyboardShortcut.NAVIGATE_PREVIOUS_FOCUSABLE
+    val tab = KeyCombo(0, KeyEvent.KEYCODE_TAB, false)
+    val shiftTab = KeyCombo(KeyEvent.META_SHIFT_ON, KeyEvent.KEYCODE_TAB, false)
+    assertTrue(KeyComboManager.matchesNativeTab(next, tab))
+    assertTrue(KeyComboManager.matchesNativeTab(previous, shiftTab))
+    assertFalse(KeyComboManager.matchesNativeTab(next, shiftTab))
+    assertFalse(KeyComboManager.matchesNativeTab(previous, tab))
+    assertFalse(KeyComboManager.matchesNativeTab(next, KeyCombo(0, KeyEvent.KEYCODE_TAB, true)))
+    assertFalse(
+      KeyComboManager.matchesNativeTab(next, KeyCombo(0, KeyEvent.KEYCODE_N, KeyEvent.KEYCODE_TAB, false))
+    )
   }
 
   @Test

@@ -1,8 +1,8 @@
 # Synthesises all of SandFly's built-in sounds and writes them where the app reads them: focus,
 # clicks, scrolling, windows, list chimes, links, formatting, typos, browse mode, loading, volume,
 # screen off and on, the screen hidden and shown, the circle menu, reading controls, cursor moves,
-# row wraps, edge gestures, control sounds, SandFly's notifications, full charge and the agent in
-# talkback and utils, and the braille display and braille keyboard sounds in braille/common.
+# row wraps, wrap around, edge gestures, control sounds, SandFly's notifications, full charge and
+# the agent in talkback and utils, and the braille display and braille keyboard sounds in braille/common.
 #
 # Each sound is a 48 kHz, 16-bit mono WAV, peak-normalised to its own level and dithered. WAV is
 # lossless, and Android plays it everywhere; ffmpeg's built-in Vorbis encoder, used before, added
@@ -218,6 +218,11 @@ def sounds():
     s["column_wrap"] = ([TALKBACK], [note(500, 0, 0.04, 0.015, glide=750, partials=PURE)], 0.045, -10)
     s["column_wrap_back"] = ([TALKBACK], [note(750, 0, 0.04, 0.015, glide=500, partials=PURE)],
                              0.045, -10)
+    # A swipe wrapped around, past the last item to the first or past the first to the last: the
+    # row wrap's slide, wider, up and back down.
+    s["wrap_around"] = ([TALKBACK], [note(500, 0, 0.05, 0.02, glide=1000, partials=PURE),
+                                     note(1000, 0.045, 0.06, 0.025, glide=500, partials=PURE)],
+                        0.11, -10)
     # Control sounds, played in place of the focus sound when Control sounds is on: each kind of
     # control has its own short timbre.
     s["control_button"] = ([TALKBACK], [note(520, 0, 0.06, 0.018, partials=HOLLOW)], 0.07, -6)

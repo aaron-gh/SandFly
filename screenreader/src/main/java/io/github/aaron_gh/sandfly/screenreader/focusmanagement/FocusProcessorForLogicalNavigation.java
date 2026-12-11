@@ -238,6 +238,10 @@ public class FocusProcessorForLogicalNavigation {
   // off, where it would otherwise have wrapped around.
   private boolean stoppedAtEdge = false;
 
+  // Whether the current navigation action went past the last item to the first, or past the first
+  // to the last, so that the item it focuses plays the wrap around sound.
+  private boolean wrapping = false;
+
   /** The last node that was scrolled while navigating with native macro granularity. */
   private @Nullable AccessibilityNodeInfoCompat lastScrolledNodeForNativeMacroGranularity;
 
@@ -325,6 +329,9 @@ public class FocusProcessorForLogicalNavigation {
 
   /** Where the pivot of the last auto scroll was when that scroll started. */
   private final Rect pivotBoundsAtScrollStart = new Rect();
+
+  /** Whether the pivot was shown when the last auto scroll started. */
+  private boolean pivotShownAtScrollStart;
 
   /** The list of the last auto scroll, when it is known to scroll a page in one scroll event. */
   private @Nullable AccessibilityNodeInfoCompat oneEventScrollList;
@@ -728,6 +735,7 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.w(TAG, "Cannot perform navigation action: action type undefined.");
       return false;
     }
+    wrapping = false;
     // A focused node held by the current reading order needs no extra round trip to the app.
     AccessibilityNodeInfoCompat currentFocus =
         accessibilityFocusMonitor.getAccessibilityFocus(
@@ -2688,6 +2696,7 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
       @Nullable AccessibilityNodeInfoCompat element = ScreenElements.beforeFirstNode(forward);
+      wrapping = element != null;
       return element != null && setAccessibilityFocusInternal(element, navigationAction, eventId);
     }
     // Before the window's first node, a backward swipe carries on from there, around the window.
@@ -2753,6 +2762,7 @@ public class FocusProcessorForLogicalNavigation {
           return false;
         }
         target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+        wrapping = target != null;
         return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
       }
     }
@@ -2770,6 +2780,7 @@ public class FocusProcessorForLogicalNavigation {
         }
       }
       target = replacingElement(forward ? 0 : count - 1, step, count, filter);
+      wrapping = target != null;
     }
     return target != null && setAccessibilityFocusInternal(target, navigationAction, eventId);
   }
@@ -3368,6 +3379,7 @@ public class FocusProcessorForLogicalNavigation {
         }
         return navigationResult.isFocusAvailable();
       }
+      wrapping = !navigationResult.isEmpty();
     }
 
     // Special rule to search focus for directional traversal.
@@ -3985,10 +3997,35 @@ public class FocusProcessorForLogicalNavigation {
       Filter<AccessibilityNodeInfoCompat> nodeFilter,
       TraversalStrategy traversalStrategy,
       EventId eventId) {
-    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)) {
+    if (navigateToHtmlTargetExpectingFocus(webPivot, navigationAction, eventId)
+        || focusLastWebItem(webPivot, navigationAction, eventId)) {
       return NavigationResult.create(NavigationResult.Type.WEB_ELEMENT);
     }
     return findTargetOutsideWebView(webPivot, navigationAction, nodeFilter, traversalStrategy);
+  }
+
+  /**
+   * Going back into the WebView {@code webView} from the item after it, as when wrapping around
+   * from the first item of the window, focuses the last item of its page from the page's node tree.
+   * Firefox's page finds no item before the WebView itself, where Chromium's finds its last item,
+   * and the move would otherwise pass over the page to the item before the WebView.
+   */
+  private boolean focusLastWebItem(
+      AccessibilityNodeInfoCompat webView, NavigationAction navigationAction, EventId eventId) {
+    if (!isMoveToNextOrPreviousItem(navigationAction)
+        || Role.getRole(webView) != Role.ROLE_WEB_VIEW
+        || TraversalStrategyUtils.getLogicalDirection(
+                navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            != TraversalStrategy.SEARCH_FOCUS_BACKWARD) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat target = WebTreeOrder.findLast(webView);
+    LogUtils.d(TAG, "Last web item from the node tree: %s", target);
+    if (target == null || !setAccessibilityFocusInternal(target, navigationAction, eventId)) {
+      return false;
+    }
+    showWebItemOnScreen(target, eventId);
+    return true;
   }
 
   /**
@@ -4220,11 +4257,13 @@ public class FocusProcessorForLogicalNavigation {
           eventId);
     }
 
+    // Whether the move goes on past the last window to the first, or past the first to the last.
+    boolean pastLastWindow =
+        windowFilter.accept(currentWindow)
+            && needPauseWhenTraverseAcrossWindow(
+                windowTraversal, isScreenRtl, currentWindow, searchDirection, windowFilter);
     // Skip one swipe if it's the last element in the last window. Without wrapping, stop there on every swipe, rather than going on to the first window.
-    if ((!reachEdge || !wrapAround)
-        && (!windowFilter.accept(currentWindow)
-            || needPauseWhenTraverseAcrossWindow(
-                windowTraversal, isScreenRtl, currentWindow, searchDirection, windowFilter))) {
+    if ((!reachEdge || !wrapAround) && (!windowFilter.accept(currentWindow) || pastLastWindow)) {
       reachEdge = true;
       // Otherwise this swipe goes on as the next one would, around to the first window.
       if (stopsAtEdge()) {
@@ -4274,6 +4313,9 @@ public class FocusProcessorForLogicalNavigation {
         }
       }
     }
+    if (pastLastWindow && target != null) {
+      wrapping = true;
+    }
     return NavigationResult.create(target);
   }
 
@@ -4319,6 +4361,7 @@ public class FocusProcessorForLogicalNavigation {
           continue;
         }
         LogUtils.d(TAG, "Leaving a system bar into the recognised elements of window %d", window.getId());
+        wrapping = pastScreenEnd;
         return NavigationResult.create(element);
       }
       @Nullable AccessibilityNodeInfoCompat root = AccessibilityWindowInfoUtils.getRootCompat(window);
@@ -4338,6 +4381,7 @@ public class FocusProcessorForLogicalNavigation {
         reachEdge = false;
       }
       LogUtils.d(TAG, "Leaving a system bar into window %d", window.getId());
+      wrapping = pastScreenEnd && !result.isWebElement();
       return result;
     }
     // Nothing to focus outside the bar: stop at its end, or wrap around inside it, as at the last
@@ -5067,6 +5111,8 @@ public class FocusProcessorForLogicalNavigation {
     // Clear the "reachEdge" flag.
     reachEdge = false;
     resetLastScrolledNodeForNativeMacroGranularity();
+    columnWrap = columnWrapOfFocus(columnWrap, wrapping, navigationAction);
+    wrapping = false;
 
     // Once we find the next focused node, the auto scrolling is completed and we should reset the
     // scroll record.
@@ -5092,6 +5138,22 @@ public class FocusProcessorForLogicalNavigation {
       TraversalTreeCache.rememberPivot(target);
     }
     return focused;
+  }
+
+  /**
+   * The {@link ColumnWrap} value of the focus that {@code navigationAction} moves: {@link
+   * ColumnWrap#WRAP} when the move went past the last item to the first, or past the first to the
+   * last ({@code wrapped}), with Wrap around on; otherwise {@code columnWrap}.
+   */
+  @VisibleForTesting
+  static int columnWrapOfFocus(
+      int columnWrap, boolean wrapped, NavigationAction navigationAction) {
+    return wrapped
+            && wrapAround
+            && navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
+            && TraversalStrategyUtils.isLogicalDirection(navigationAction.searchDirection)
+        ? ColumnWrap.WRAP
+        : columnWrap;
   }
 
   /**
@@ -6250,11 +6312,21 @@ public class FocusProcessorForLogicalNavigation {
         finishShortNativeScroll(scrollable, pivot, finish, scrollAction, eventId);
       }
       @Nullable AccessibilityNodeInfoCompat tracker = trackerFor(pivot, scrollable, contentUp);
+      boolean mayWatchItems = speakWhileScrolling && navigationAction.shouldScroll;
+      boolean sideways = (tracker != null || mayWatchItems) && scrollsSideways(scrollable);
       // Items of a sideways list come beside the pivot's, which the watch doesn't look for.
-      boolean watchItems =
-          speakWhileScrolling && navigationAction.shouldScroll && !scrollsSideways(scrollable);
+      boolean watchItems = mayWatchItems && !sideways;
       if (tracker != null || watchItems) {
         ScrollTrack track = new ScrollTrack(callback, scrollable, tracker, eventId);
+        // A list that also scrolls up and down, such as a page wider than the screen, may have
+        // moved up or down. A followed node as wide as the list stays at its sides while it moves.
+        // A pager moves a page for longer than a row of cards, so its scroll events decide. These
+        // are followed as before.
+        track.sideways =
+            sideways
+                && isNarrowerThanList(track.last, track.listBounds)
+                && !VerticalNavigation.scrollsVertically(scrollable)
+                && Role.getRole(scrollable) != Role.ROLE_PAGER;
         track.quietAtStart = scrollStartedQuiet;
         track.actionCountAtStart = scrollActionCount;
         if (watchItems) {
@@ -6467,7 +6539,16 @@ public class FocusProcessorForLogicalNavigation {
     final Rect listBounds = new Rect();
     final StringBuilder steps = new StringBuilder();
     int previousStep;
+
+    /** How far the followed node has moved up, or left when it is followed {@link #sideways}. */
     int totalShift;
+
+    /**
+     * Whether the followed node is read for its move left and right: the list, not a pager, scrolls
+     * only sideways, and the node is narrower than it.
+     */
+    boolean sideways;
+
     boolean moved;
 
     /** Whether the list was still when the scroll started. */
@@ -7519,16 +7600,21 @@ public class FocusProcessorForLogicalNavigation {
       searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
       return;
     }
-    int shift = edgeShift(track.last.top, now.top, track.last.bottom, now.bottom);
+    int shift = trackedShift(track.last, now, track.sideways);
     int step = Math.abs(shift);
     track.totalShift += shift;
     track.steps.append(' ').append(step);
     // A node cut off by the list's edge stops moving there while the list goes on, so its steps
     // only count while it is inside the list.
-    boolean clipped = touchesEdge(now, track.listBounds) || touchesEdge(track.last, track.listBounds);
+    boolean clipped =
+        touchesScrollEdge(now, track.listBounds, track.sideways)
+            || touchesScrollEdge(track.last, track.listBounds, track.sideways);
     boolean slowed = !clipped && trackerSlowed(step, track.previousStep, track.moved);
     track.moved |= step > 0;
     track.last.set(now);
+    // A sideways list goes to its scroll events when it hasn't slowed down by the time that it did
+    // before it was followed sideways: when its node didn't seem to move up or down.
+    long trackMaxMs = track.sideways ? NO_MOVE_WAIT_MS : TRACK_MAX_MS;
     if (!track.moved) {
       if (elapsed >= NO_MOVE_WAIT_MS) {
         LogUtils.d(TAG, "The followed node didn't move in %d ms; following scroll events.", elapsed);
@@ -7536,20 +7622,40 @@ public class FocusProcessorForLogicalNavigation {
         searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
         return;
       }
-    } else if (clipped && listStillMoving() && elapsed < TRACK_MAX_MS) {
+    } else if (clipped && listStillMoving() && elapsed < trackMaxMs) {
       // The scroll events decide while the node is cut off.
-    } else if (slowed || clipped || elapsed >= TRACK_MAX_MS) {
+    } else if (slowed || clipped || elapsed >= trackMaxMs) {
+      if (track.sideways && !slowed) {
+        // A sideways list that hasn't slowed down by then, or whose node is cut off, is left to its
+        // scroll events, as before it was followed sideways.
+        LogUtils.d(
+            TAG,
+            "Sideways list %s after %d ms; following scroll events.",
+            clipped ? "cut off the followed node" : "not slowed",
+            elapsed);
+        trackedCallback = null;
+        searchWhenFilledListSlows(track.callback, track.scrollable, track.eventId);
+        return;
+      }
       LogUtils.d(
           TAG,
           "List %s after %d ms; steps%s; searching now.",
           slowed ? "slowed down" : clipped ? "slowed down by its scroll events" : "still moving",
           elapsed,
           track.steps);
-      listSettled = true;
+      // A sideways row may still snap to an item once it has slowed down, so the checks for a list
+      // that moves on stay.
+      listSettled = !track.sideways;
       trackedCallback = null;
       track.scrollable.refresh();
       readListAgain(track.scrollable);
-      onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, track.totalShift);
+      if (track.sideways) {
+        // A node that moved and came back still shows a scroll, as the scroll event paths say.
+        onAutoScrolled(
+            track.scrollable, track.eventId, track.totalShift != 0 ? track.totalShift : 1, 0);
+      } else {
+        onAutoScrolled(track.scrollable, track.eventId, /* scrollDeltaX= */ 0, track.totalShift);
+      }
       return;
     }
     track.previousStep = step;
@@ -7563,6 +7669,43 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static boolean touchesEdge(Rect bounds, Rect list) {
     return Math.abs(bounds.top - list.top) <= 1 || Math.abs(bounds.bottom - list.bottom) <= 1;
+  }
+
+  /**
+   * Returns how far a followed node moved from {@code before} to {@code after}, as a scroll delta:
+   * up, or left in a list that scrolls {@code sideways}, measured as {@link #edgeShift} measures it
+   * up and down.
+   */
+  @VisibleForTesting
+  static int trackedShift(Rect before, Rect after, boolean sideways) {
+    return sideways
+        ? edgeShift(before.left, after.left, before.right, after.right)
+        : edgeShift(before.top, after.top, before.bottom, after.bottom);
+  }
+
+  /** Whether {@code edge} is at the list's side at {@code side}, within a pixel of rounding. */
+  private static boolean atSide(int edge, int side) {
+    return Math.abs(edge - side) <= 1;
+  }
+
+  /**
+   * Whether a followed node with {@code node} bounds is narrower than a list with {@code list}
+   * bounds, so that it shows the list moving sideways, rather than staying at the list's sides.
+   */
+  @VisibleForTesting
+  static boolean isNarrowerThanList(Rect node, Rect list) {
+    return !node.isEmpty() && node.width() * 10 < list.width() * 9;
+  }
+
+  /**
+   * As {@link #touchesEdge}, at the edges that a list cuts its nodes off at while it scrolls: left
+   * and right for one that scrolls {@code sideways}.
+   */
+  @VisibleForTesting
+  static boolean touchesScrollEdge(Rect bounds, Rect list, boolean sideways) {
+    return sideways
+        ? atSide(bounds.left, list.left) || atSide(bounds.right, list.right)
+        : touchesEdge(bounds, list);
   }
 
   @IntDef({LIST_MOVING, LIST_STOPPED, LIST_NOT_SCROLLED})
@@ -8402,6 +8545,64 @@ public class FocusProcessorForLogicalNavigation {
     return bits == null ? 0 : bits;
   }
 
+  /**
+   * Searches {@code list} now when its scroll moved {@code pivot}, shown when the scroll started,
+   * off the screen without any scroll event. The pages of the OnePlus launcher do that: they move
+   * sideways in a ScrollView, which a pivot followed up and down doesn't show. The scroll's timeout
+   * would take the scroll as failed and move focus past the list. As after any scroll the pivot
+   * left, the search waits for the list to stop. Returns whether it found such a scroll.
+   */
+  private boolean searchIfScrolledSilently(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
+    if (!scrolledSilently(list, pivot, pivotShownAtScrollStart, scrollOfOneEventList)) {
+      return false;
+    }
+    LogUtils.d(
+        TAG,
+        "The list sent no scroll event in %d ms, but the focused item left the screen; searching.",
+        SystemClock.uptimeMillis() - lastAutoScrollUptime);
+    trackedCallback = null;
+    readListAgain(list);
+    // The 1 only says that the list scrolled, by an amount not known, as trackScroll's searches
+    // after the list stops pass when they don't know it either.
+    onAutoScrolled(list, EVENT_ID_UNTRACKED, /* scrollDeltaX= */ 0, /* scrollDeltaY= */ 1);
+    return true;
+  }
+
+  /**
+   * Whether a scroll moved {@code pivot} off the screen without any scroll event: the pivot, shown
+   * when the scroll started ({@code shownAtStart}), is now hidden wholly past an edge of {@code
+   * list}, which is shown and still holds it. {@code oneEventList} is whether the list is known to
+   * send one scroll event for a page.
+   */
+  @VisibleForTesting
+  static boolean scrolledSilently(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      boolean shownAtStart,
+      boolean oneEventList) {
+    // A list known to send one scroll event for a page sends it when the page has moved.
+    if (oneEventList
+        || !shownAtStart
+        || AccessibilityNodeInfoUtils.isVisible(pivot)
+        || !AccessibilityNodeInfoUtils.isVisible(list)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    Rect listBounds = new Rect();
+    list.getBoundsInScreen(listBounds);
+    // A pivot hidden within the list or at its edge, such as an item the app collapsed or covered,
+    // doesn't show a scroll. The OnePlus launcher gives an icon moved off the screen bounds that
+    // end past the screen's edge, such as 0, 1530, -49, 1800, clipped on one side only.
+    boolean pastEdge =
+        now.right < listBounds.left
+            || now.left > listBounds.right
+            || now.bottom < listBounds.top
+            || now.top > listBounds.bottom;
+    return pastEdge && AccessibilityNodeInfoUtils.hasAncestor(pivot, list);
+  }
+
   /** How long after a scroll a list without row numbers counts as not scrolled by it. */
   private static final long UNSCROLLED_LIST_MS = 450;
 
@@ -8410,7 +8611,8 @@ public class FocusProcessorForLogicalNavigation {
 
   /**
    * Ends the scroll of {@code callback} as failed when {@code scrollable} has still sent no scroll
-   * event and the pivot is where it was when the scroll started, without filling the list.
+   * event and the pivot is where it was when the scroll started, without filling the list. If the
+   * pivot left the screen instead, the list scrolled without telling, and is searched.
    */
   private void moveOnIfListStillUnscrolled(
       AutoScrollCallback callback, AccessibilityNodeInfoCompat scrollable) {
@@ -8419,7 +8621,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     AccessibilityNodeInfoCompat pivot = AccessibilityNodeInfoCompat.obtain(callback.pivot);
     AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.obtain(scrollable);
-    if (!pivot.refresh() || !list.refresh() || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
+    if (!pivot.refresh()
+        || !list.refresh()
+        // Only the default target waits for the list to stop after the pivot left it.
+        || (callback.sourceAction.targetType == NavigationTarget.TARGET_DEFAULT
+            && searchIfScrolledSilently(list, pivot))
+        || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
       return;
     }
     Rect now = new Rect();
@@ -9586,22 +9793,63 @@ public class FocusProcessorForLogicalNavigation {
   // keeping search. We will add a test to cover this scenario.
   // TODO: Create a test to cover the case of stopping multiple auto scroll.
   public static final int MAX_MULTIPLE_AUTO_SCROLL_ATTEMPT = 100;
-  private static final int MAX_ELEMENT_AUTO_SCROLL_ATTEMPT = 10;
+  @VisibleForTesting static final int MAX_ELEMENT_AUTO_SCROLL_ATTEMPT = 10;
   public static final int MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER = 100;
 
   private boolean shouldKeepSearch(NavigationAction navigationAction) {
-    // Off watches, a limit keeps a search in an endless feed short. Only element moves get here.
+    // Only build version at least P supports scroll delta.
+    return BuildVersionUtils.isAtLeastP() && withinDeviceScrollLimits(navigationAction);
+  }
+
+  /**
+   * Whether the search of {@code navigationAction} may scroll again, by {@link
+   * #withinScrollLimits} with this device's limit of scrolls.
+   */
+  private boolean withinDeviceScrollLimits(NavigationAction navigationAction) {
+    // Off watches, a limit keeps a search in an endless feed short.
     int maxAttempts =
         SandFlyFeatureSupport.supportMultipleAutoScroll()
             ? MAX_MULTIPLE_AUTO_SCROLL_ATTEMPT
             : MAX_ELEMENT_AUTO_SCROLL_ATTEMPT;
     final Point screenPxSize = DisplayUtils.getScreenPixelSizeWithoutWindowDecor(service);
-    return navigationAction.autoScrollAttempt <= maxAttempts
-        && (BuildVersionUtils.isAtLeastP() // Only build version at least P supports scroll delta.
-            && Math.abs(navigationAction.prevScrollDeltaSumX)
-                < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenPxSize.x
-            && Math.abs(navigationAction.prevScrollDeltaSumY)
-                < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenPxSize.y);
+    return withinScrollLimits(
+        navigationAction.autoScrollAttempt,
+        maxAttempts,
+        navigationAction.prevScrollDeltaSumX,
+        navigationAction.prevScrollDeltaSumY,
+        screenPxSize.x,
+        screenPxSize.y);
+  }
+
+  /**
+   * Whether the limits of {@link #withinDeviceScrollLimits} apply to a swipe whose scroll showed
+   * nothing after its pivot and that would scroll again: only when the pivot is the scrolled list
+   * itself, such as an empty scroll area over a page, as nothing can come after it but its own
+   * content. A pivot inside the list, such as a post taller than many screens, is left to scroll
+   * until the next item shows.
+   */
+  @VisibleForTesting
+  static boolean limitsRepeatedScroll(boolean pivotIsList, boolean shouldScroll) {
+    return pivotIsList && shouldScroll;
+  }
+
+  /**
+   * Whether a search that has scrolled {@code attempt} times may scroll again: while {@code
+   * attempt} is at most {@code maxAttempts}, and the scrolls together have moved the list by less
+   * than {@link #MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER} screens each way. Before Android P, which
+   * gives no scroll deltas, the sums stay 0 and only the scrolls count.
+   */
+  @VisibleForTesting
+  static boolean withinScrollLimits(
+      int attempt,
+      int maxAttempts,
+      int deltaSumX,
+      int deltaSumY,
+      int screenWidth,
+      int screenHeight) {
+    return attempt <= maxAttempts
+        && Math.abs(deltaSumX) < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenWidth
+        && Math.abs(deltaSumY) < MAX_MULTIPLE_SCROLL_SCREEN_MULTIPLIER * screenHeight;
   }
 
   /**
@@ -9804,8 +10052,20 @@ public class FocusProcessorForLogicalNavigation {
                 && previousRect.equals(newRect)
                 && !fillsList(newRect, scrolledNode)
                 && AccessibilityNodeInfoUtils.hasAncestor(focusBeforeScroll, scrolledNode);
+        // The search below scrolls again without checking the limits that other searches keep, so
+        // they are checked here.
+        boolean scrollLimitReached =
+            limitsRepeatedScroll(focusBeforeScroll.equals(scrolledNode), sourceAction.shouldScroll)
+                && !withinDeviceScrollLimits(navigationAction);
         if (listDidNotMove && sourceAction.shouldScroll) {
           LogUtils.d(TAG, "After the scroll: the pivot inside the list didn't move; not scrolling it again.");
+          navigationAction =
+              NavigationAction.Builder.copy(navigationAction).setShouldScroll(false).build();
+        } else if (scrollLimitReached) {
+          LogUtils.d(
+              TAG,
+              "After the scroll: %d scrolls showed nothing after the pivot; not scrolling again.",
+              navigationAction.autoScrollAttempt);
           navigationAction =
               NavigationAction.Builder.copy(navigationAction).setShouldScroll(false).build();
         } else if (settled
@@ -9814,7 +10074,10 @@ public class FocusProcessorForLogicalNavigation {
             && scrollAgainAtOnce(scrolledNode, focusBeforeScroll, navigationAction, eventId)) {
           return;
         }
-        if (!listDidNotMove && previousRect.equals(newRect) && sourceAction.shouldScroll) {
+        if (!listDidNotMove
+            && !scrollLimitReached
+            && previousRect.equals(newRect)
+            && sourceAction.shouldScroll) {
           if (sourceAction.isPrevScrolled) {
             LogUtils.d(TAG, "Pivot didn't move but has scrolls. Repeat until to find the next.");
           } else {
@@ -10602,6 +10865,7 @@ public class FocusProcessorForLogicalNavigation {
       parent.scrollActionReturnedUptime = Long.MAX_VALUE;
       noteScrollWindow(pivot.getWindowId());
       pivot.getBoundsInScreen(parent.pivotBoundsAtScrollStart);
+      parent.pivotShownAtScrollStart = AccessibilityNodeInfoUtils.isVisible(pivot);
       parent.firstItemBoundsAfterPivotLeft = null;
       parent.scrollOfOneEventList = false;
       parent.oneEventScrollList = null;

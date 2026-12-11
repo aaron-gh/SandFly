@@ -370,6 +370,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
         useInputFocusAsPivotIfEmpty,
         inputMode,
         skipEdgeCheck,
+        /* stopAtTextEdge= */ false,
         eventId);
   }
 
@@ -387,6 +388,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
    * @param inputMode Identifies source action.
    * @param skipEdgeCheck Whether to skip the edge check and trigger the default navigation on the
    *     end of a node for the micro granularity navigation.
+   * @param stopAtTextEdge Whether micro granularity navigation stops at the start or end of the
+   *     text of the node, rather than going on to the next or previous node.
    * @param eventId EventId for performance tracking.
    * @return true on success, false on failure.
    */
@@ -398,6 +401,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
       final boolean useInputFocusAsPivotIfEmpty,
       @InputMode final int inputMode,
       final boolean skipEdgeCheck,
+      final boolean stopAtTextEdge,
       final EventId eventId) {
     // If granularity is not specified, set the granularity to default.
     if (granularity == null) {
@@ -413,7 +417,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
       // The focused item's hint would be spoken after the text moved to, or over it.
       pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
       // Navigate with character, word, line, or paragraph granularity.
-      final int result = navigateWithMicroGranularity(direction, currentFocus, eventId);
+      final int result =
+          navigateWithMicroGranularity(direction, currentFocus, stopAtTextEdge, eventId);
       if (result == CursorGranularityManager.SUCCESS) {
         inputModeTracker.setInputMode(inputMode);
         analytics.onMoveWithGranularity(granularity);
@@ -497,7 +502,10 @@ public class DirectionNavigationActor implements UserInputEventListener {
    * @return the result code of granularity navigation.
    */
   private int navigateWithMicroGranularity(
-      final int direction, @Nullable AccessibilityNodeInfoCompat currentFocus, EventId eventId) {
+      final int direction,
+      @Nullable AccessibilityNodeInfoCompat currentFocus,
+      boolean stopAtTextEdge,
+      EventId eventId) {
     // Convert 2-D up/down/left/right direction to linear forward/backward direction.
     @SearchDirection
     int linearDirection =
@@ -506,7 +514,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
 
     int granularityNavigationAction = logicalDirectionToNavigationAction(linearDirection);
 
-    return cursorGranularityManager.navigate(granularityNavigationAction, eventId, currentFocus);
+    return cursorGranularityManager.navigate(
+        granularityNavigationAction, eventId, currentFocus, stopAtTextEdge);
   }
 
   private boolean navigateWithMacroOrDefaultGranularity(
@@ -549,6 +558,8 @@ public class DirectionNavigationActor implements UserInputEventListener {
    * @param inputMode Identifies source action.
    * @param skipEdgeCheck Whether to skip the edge check and trigger the default navigation on the
    *     end of a node for the micro granularity navigation.
+   * @param stopAtTextEdge Whether a move by character, word, line, sentence or paragraph stops at
+   *     the start or end of the text of the focused node.
    * @param eventId EventId for performance tracking.
    * @return true on success, false on failure.
    */
@@ -558,6 +569,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
       final boolean shouldWrap,
       int inputMode,
       boolean skipEdgeCheck,
+      boolean stopAtTextEdge,
       EventId eventId) {
     // From talkback 9.0 the default granularity had been separated from other granularities. After
     // this change, talkback supports two granularities(default + 1) to be activated at the same
@@ -583,6 +595,7 @@ public class DirectionNavigationActor implements UserInputEventListener {
         /* useInputFocusAsPivotIfEmpty= */ true,
         inputMode,
         skipEdgeCheck,
+        stopAtTextEdge,
         eventId);
   }
 

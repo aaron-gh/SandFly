@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Μενού άκρης</string>
     <string name="gesture_trainer_group_corners">Γωνίες</string>
     <string name="gesture_trainer_group_back_tap">Πάτημα στο πίσω μέρος</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Τα πατήματα με 2 δάχτυλα που ακολουθούνται από σάρωση με 2 δάχτυλα παραλείπονται: η ρύθμιση <xliff:g id="setting">%1$s</xliff:g> είναι ανενεργή.</string>
     <string name="gesture_trainer_how_swipe_hold">Μετά, χωρίς να σηκώσετε, κρατήστε το δάχτυλο ακίνητο για τουλάχιστον <xliff:g id="hold">%1$d</xliff:g> ms και σηκώστε.</string>
     <string name="gesture_trainer_half_top">επάνω</string>
     <string name="gesture_trainer_half_bottom">κάτω</string>

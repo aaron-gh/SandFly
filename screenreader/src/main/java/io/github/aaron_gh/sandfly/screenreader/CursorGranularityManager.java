@@ -105,6 +105,9 @@ public class CursorGranularityManager {
   /** When navigation was locked to {@link #lockedNode} or last moved through it. */
   private long lockedNodeTime;
 
+  /** Whether a move by a micro granularity succeeded in {@link #lockedNode} since it was locked. */
+  private boolean movedInLockedNode;
+
   /** The granularity that was chosen by user (e.g. in Reading Controls). */
   private CursorGranularity savedGranularity = CursorGranularity.DEFAULT;
 
@@ -511,6 +514,7 @@ public class CursorGranularityManager {
   private void clear() {
     LogUtils.v(TAG, "Clearing the currently locked node and associated state variables");
     currentNodeIndex = 0;
+    movedInLockedNode = false;
     supportedGranularities.clear();
     navigableNodes.clear();
     granularityTraversal.clearAllCursors();
@@ -539,21 +543,26 @@ public class CursorGranularityManager {
       setCurrentGranularityAt(node, requestedGranularity, eventId);
     }
 
-    int unusedResult;
+    int result;
     // Try to automatically perform micro-granularity movement.
     if (direction == SEARCH_FOCUS_FORWARD) {
-      unusedResult =
+      result =
           navigateInternal(
               AccessibilityNodeInfoCompat.ACTION_NEXT_AT_MOVEMENT_GRANULARITY,
               eventId,
               /* isEditing= */ false);
     } else if (direction == SEARCH_FOCUS_BACKWARD) {
       startFromLastNode();
-      unusedResult =
+      result =
           navigateInternal(
               AccessibilityNodeInfoCompat.ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY,
               eventId,
               /* isEditing= */ false);
+    } else {
+      return;
+    }
+    if (result == SUCCESS) {
+      movedInLockedNode = true;
     }
   }
 
@@ -583,11 +592,28 @@ public class CursorGranularityManager {
    * the app for this move, whose text and cursor are current.
    */
   public int navigate(int action, EventId eventId, @Nullable AccessibilityNodeInfoCompat focus) {
+    return navigate(action, eventId, focus, /* stopAtTextEdge= */ false);
+  }
+
+  /**
+   * Same as {@link #navigate(int, EventId, AccessibilityNodeInfoCompat)}. With {@code
+   * stopAtTextEdge}, a move past the start or end of the text returns {@link #HIT_EDGE} every time,
+   * as in a text field being edited, once a move succeeded in the locked node. Text that no move
+   * went through goes on to the next or previous node as without it.
+   */
+  public int navigate(
+      int action,
+      EventId eventId,
+      @Nullable AccessibilityNodeInfoCompat focus,
+      boolean stopAtTextEdge) {
     boolean isEditing =
         (lockedNode != null)
             && (lockedNode.isEditable() || (Role.getRole(lockedNode) == Role.ROLE_EDIT_TEXT))
             && lockedNode.isFocused();
-    int result = navigateInternal(action, eventId, isEditing, focus);
+    int result = navigateInternal(action, eventId, isEditing, stopAtTextEdge, focus);
+    if (result == SUCCESS) {
+      movedInLockedNode = true;
+    }
     if (result == SUCCESS && currentGranularity != null) {
       // A sound the theme gives to moving by the unit plays in place of the insertion point sound.
       int moveSound = EventSounds.moveSound(currentGranularity);
@@ -601,13 +627,15 @@ public class CursorGranularityManager {
   }
 
   private int navigateInternal(int action, EventId eventId, boolean isEditing) {
-    return navigateInternal(action, eventId, isEditing, /* focus= */ null);
+    return navigateInternal(
+        action, eventId, isEditing, /* stopAtTextEdge= */ false, /* focus= */ null);
   }
 
   private int navigateInternal(
       int action,
       EventId eventId,
       boolean isEditing,
+      boolean stopAtTextEdge,
       @Nullable AccessibilityNodeInfoCompat focus) {
     LogUtils.d(TAG, "Navigate with action: " + AccessibilityNodeInfoUtils.actionToString(action));
     if (lockedNode == null) {
@@ -657,6 +685,13 @@ public class CursorGranularityManager {
       }
     }
 
+    boolean stopsAtEdge = stopAtTextEdge && movedInLockedNode;
+    if (stopsAtEdge) {
+      // A move that went past the edge without stopping, such as with a reading control, left the
+      // index outside the text.
+      currentNodeIndex = Math.max(-1, Math.min(count, currentNodeIndex));
+    }
+
     if (count == 0) {
       TextMoveNotes.noteMove(
           requestedGranularity.name(), forward, lockedNode, -1, 0, "nobody, no text items", false);
@@ -665,7 +700,7 @@ public class CursorGranularityManager {
     // increase coverage to check edge and play earcon.
     while ((currentNodeIndex >= -1) && (currentNodeIndex <= count)) {
       if (currentNodeIndex == -1 || currentNodeIndex == count) {
-        if (isEditing) {
+        if (isEditing || stopsAtEdge) {
           // REFERTO: For editbox, to reach this point, it could be the
           // granularity movement which is not supported by the framework. We need to restore the
           // node index here, so that when user change granularity, it can operate properly.

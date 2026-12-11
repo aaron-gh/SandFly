@@ -2976,6 +2976,14 @@
   <string name="shortcut_value_refresh" translatable="false">REFRESH</string>
   <string name="shortcut_value_zoom_in" translatable="false">ZOOM_IN</string>
   <string name="shortcut_value_zoom_out" translatable="false">ZOOM_OUT</string>
+  <string name="shortcut_value_swipe_up_on_item" translatable="false">SWIPE_UP_ON_ITEM</string>
+  <string name="shortcut_value_swipe_down_on_item" translatable="false">SWIPE_DOWN_ON_ITEM</string>
+  <string name="shortcut_value_swipe_left_on_item" translatable="false">SWIPE_LEFT_ON_ITEM</string>
+  <string name="shortcut_value_swipe_right_on_item" translatable="false">SWIPE_RIGHT_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_up_on_item" translatable="false">HOLD_SWIPE_UP_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_down_on_item" translatable="false">HOLD_SWIPE_DOWN_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_left_on_item" translatable="false">HOLD_SWIPE_LEFT_ON_ITEM</string>
+  <string name="shortcut_value_hold_swipe_right_on_item" translatable="false">HOLD_SWIPE_RIGHT_ON_ITEM</string>
   <string name="shortcut_value_toggle_browse_mode" translatable="false">TOGGLE_BROWSE_MODE</string>
   <string name="shortcut_value_toggle_arrow_key_nav" translatable="false">TOGGLE_ARROW_KEY_NAV</string>
   <string name="shortcut_value_toggle_touch_lock" translatable="false">TOGGLE_TOUCH_LOCK</string>
@@ -3228,6 +3236,8 @@
   <string name="shortcut_value_share_screenshot" translatable="false">SHARE_SCREENSHOT</string>
   <string name="shortcut_value_read_text_in_image" translatable="false">READ_TEXT_IN_IMAGE</string>
   <string name="shortcut_value_read_text_on_screen" translatable="false">READ_TEXT_ON_SCREEN</string>
+  <string name="shortcut_value_read_subtitles" translatable="false">READ_SUBTITLES</string>
+  <string name="shortcut_value_read_subtitles_in_focused_item" translatable="false">READ_SUBTITLES_IN_FOCUSED_ITEM</string>
   <string name="shortcut_value_report_ai_response" translatable="false">REPORT_AI_RESPONSE</string>
   <string name="shortcut_value_announce_current_time_and_date" translatable="false">ANNOUNCE_CURRENT_TIME_AND_DATE</string>
   <string name="shortcut_value_announce_battery_state" translatable="false">ANNOUNCE_BATTERY_STATE</string>
@@ -3281,6 +3291,7 @@
   <string name="shortcut_value_toggle_identify_languages_from_words" translatable="false">TOGGLE_IDENTIFY_LANGUAGES_FROM_WORDS</string>
   <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_speech_earpiece" translatable="false">TOGGLE_SPEECH_EARPIECE</string>
+  <string name="shortcut_value_toggle_item_monitoring" translatable="false">TOGGLE_ITEM_MONITORING</string>
   <string name="shortcut_value_toggle_focus_text_inside_items" translatable="false">TOGGLE_FOCUS_TEXT_INSIDE_ITEMS</string>
   <string name="shortcut_value_speech_pitch_decrease" translatable="false">SPEECH_PITCH_DECREASE</string>
   <string name="shortcut_value_speech_pitch_increase" translatable="false">SPEECH_PITCH_INCREASE</string>
@@ -4828,6 +4839,7 @@
   <string name="shortcut_value_settings_profiles" translatable="false">SETTINGS_PROFILES</string>
   <string name="shortcut_value_next_settings_profile" translatable="false">NEXT_SETTINGS_PROFILE</string>
   <string name="shortcut_value_previous_settings_profile" translatable="false">PREVIOUS_SETTINGS_PROFILE</string>
+  <item type="id" name="live_search_results_list" />
   <item type="id" name="group_settings_profile" />
   <!-- Speak only focus moved by the user: AppSpeechFilter's MODE_ constants. -->
   <string name="pref_speak_user_focus_key" translatable="false">pref_speak_user_focus</string>

@@ -359,7 +359,13 @@ public class FailoverTextToSpeech {
   /** Whether the engine of the voice profile used before the current one is kept started. */
   public static final String PREF_KEEP_PREVIOUS_ENGINE_KEY = "pref_keep_previous_voice_engine";
 
+  /** Lets SandFly keep Google's newer synthesis model when changing the rate or pitch. */
+  public static final String PREF_GOOGLE_NEWER_VOICE_MODEL_KEY = "pref_google_newer_voice_model";
+
   private volatile boolean lowLatencyAudio = false;
+  private volatile boolean preferNewerGoogleVoiceModel;
+  /** {@link VoiceProfiles#GOOGLE_NEWER_MODEL} of the voice profile in use. */
+  private volatile boolean profilePrefersNewerGoogleVoiceModel;
 
   /**
    * The equalizer values of the voice in use, or null if flat with no effects. See {@link
@@ -540,6 +546,17 @@ public class FailoverTextToSpeech {
    * of setting the language on the engine on the main thread.
    */
   private final LocaleSpeechParams localeParams;
+
+  /**
+   * Whether text marked with a language is spoken with a voice for it: whether its parameters are
+   * known, as {@link #speak} finds them. Until they are, the engine speaks it in its own language.
+   */
+  private final LanguageSwitch.VoiceCheck voiceCheck = this::hasVoiceFor;
+
+  private boolean hasVoiceFor(Locale locale) {
+    @Nullable String engine = ttsEngine;
+    return engine != null && localeParams.lookup(engine, locale) != null;
+  }
 
   /**
    * How long speech plays the usual way after the audio mode changes, such as when a call starts or
@@ -796,6 +813,8 @@ public class FailoverTextToSpeech {
             // Turned on again: engines that failed it before get another chance.
             enginesWithoutFileAudio.clear();
           }
+        } else if (PREF_GOOGLE_NEWER_VOICE_MODEL_KEY.equals(key)) {
+          preferNewerGoogleVoiceModel = sharedPrefs.getBoolean(key, false);
         } else if (PREF_SWITCH_LANGUAGES_KEY.equals(key)
             || PREF_SWITCH_DIALECTS_KEY.equals(key)) {
           readLanguageSwitches(sharedPrefs);
@@ -1055,9 +1074,12 @@ public class FailoverTextToSpeech {
     preferredTtsEngine = readPreferredEngine(prefs);
     speakInPhrases = prefs.getBoolean(PREF_SPEAK_IN_PHRASES_KEY, SPEAK_IN_PHRASES_DEFAULT);
     lowLatencyAudio = prefs.getBoolean(PREF_LOW_LATENCY_AUDIO_KEY, lowLatencyAudioDefault(context));
+    preferNewerGoogleVoiceModel = prefs.getBoolean(PREF_GOOGLE_NEWER_VOICE_MODEL_KEY, false);
     readLanguageSwitches(prefs);
+    LanguageSwitch.setVoiceCheck(voiceCheck);
     keepPreviousEngine = prefs.getBoolean(PREF_KEEP_PREVIOUS_ENGINE_KEY, false);
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
+    readProfileGoogleModel(prefs);
     readEqualizer(prefs);
     outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
@@ -1143,6 +1165,23 @@ public class FailoverTextToSpeech {
   /** Returns the installed engines that can run before the user first unlocks the device. */
   public static List<String> getDirectBootAwareTtsEngines(PackageManager pm) {
     return TextToSpeechUtils.getDirectBootAwareTtsEngines(pm);
+  }
+
+  /**
+   * Returns the package name of the system's default speech engine, which a voice profile without
+   * an engine of its own uses, or null if none is set.
+   */
+  public static @Nullable String getSystemDefaultEngine(Context context) {
+    return TextToSpeechUtils.defaultEngine(context);
+  }
+
+  /**
+   * Whether {@code engine}, or the system's default engine when it is empty, is Google's speech
+   * engine, the only one {@link #PREF_GOOGLE_NEWER_VOICE_MODEL_KEY} applies to.
+   */
+  public static boolean isGoogleEngine(Context context, @Nullable String engine) {
+    String resolved = TextUtils.isEmpty(engine) ? getSystemDefaultEngine(context) : engine;
+    return PACKAGE_GOOGLE_TTS.equals(resolved);
   }
 
   public static String getEngineDisplayName(Context context, String enginePackage) {
@@ -1405,7 +1444,6 @@ public class FailoverTextToSpeech {
       mHandler.onUtteranceCompleted(params.get(Engine.KEY_PARAM_UTTERANCE_ID), /* success= */ true);
       return;
     }
-    text = withSpanTextWritten(utteranceId, text);
     // For every voice, the emoji and language voices too.
     speechOutput.speechStarted();
 
@@ -1448,6 +1486,7 @@ public class FailoverTextToSpeech {
       emojiVoice.stop();
       stopLanguageVoices();
     }
+    text = withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, ttsEngine));
 
     int result;
 
@@ -1554,9 +1593,12 @@ public class FailoverTextToSpeech {
     Map<String, Integer> mainFlags =
         customFlags == null ? new HashMap<>() : new HashMap<>(customFlags);
     LogUtils.d(TAG, "Saying %s with the emoji voice", utteranceId);
+    // The main engine gets the text as it was, if it says it instead.
+    CharSequence said =
+        withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, emojiVoice.engine()));
     emojiVoice.speak(
         utteranceId,
-        text,
+        said,
         EmojiSpeech.rate() * defaultRate,
         defaultPitch,
         usageOf(params),
@@ -1628,9 +1670,12 @@ public class FailoverTextToSpeech {
     Map<String, Integer> mainFlags =
         customFlags == null ? new HashMap<>() : new HashMap<>(customFlags);
     LogUtils.d(TAG, "Saying %s with the voice for %s", utteranceId, locale);
+    // The main engine gets the text as it was, if it says it instead.
+    CharSequence said =
+        withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, voice.engine()));
     voice.speak(
         utteranceId,
-        text,
+        said,
         rateFactor * defaultRate,
         pitchFactor * defaultPitch,
         usageOf(params),
@@ -1941,6 +1986,7 @@ public class FailoverTextToSpeech {
     context.unregisterReceiver(screenReceiver);
     unregisterGoogleTtsFixCallbacks();
     endVoiceListings();
+    LanguageSwitch.clearVoiceCheck(voiceCheck);
     localeParams.shutdown();
     mHandler.removeCallbacksAndMessages(null);
 
@@ -2499,6 +2545,12 @@ public class FailoverTextToSpeech {
     return VoiceProfiles.isProfileActive() || equalizerValues != null ? null : speechCacheManager;
   }
 
+  private void readProfileGoogleModel(SharedPreferences prefs) {
+    VoiceProfile profile = VoiceProfiles.active();
+    profilePrefersNewerGoogleVoiceModel =
+        profile != null && VoiceProfiles.keepsGoogleNewerModel(prefs, profile.id());
+  }
+
   /**
    * Reads the voice profile in use, and moves to its engine and voice if they changed. Changes to
    * its volume, rate and pitch are applied by the speech controller.
@@ -2507,6 +2559,7 @@ public class FailoverTextToSpeech {
     VoiceProfile previous = VoiceProfiles.active();
     VoiceProfile profile = VoiceProfiles.readActive(prefs);
     VoiceProfiles.setActive(profile);
+    readProfileGoogleModel(prefs);
     if (profile == null ? previous == null : profile.sameVoiceAs(previous)) {
       return;
     }
@@ -3211,7 +3264,13 @@ public class FailoverTextToSpeech {
    */
   private int ttsSpeak(
       CharSequence text, int queueMode, Bundle bundle, @Nullable String utteranceId) {
-    @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle));
+    boolean prefersNewerModel =
+        VoiceProfiles.isProfileActive()
+            ? profilePrefersNewerGoogleVoiceModel
+            : preferNewerGoogleVoiceModel;
+    boolean useNewerGoogleModel =
+        prefersNewerModel && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
+    @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle), useNewerGoogleModel);
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
       return engineSpeak(text, queueMode, bundle, utteranceId);
     }
@@ -3221,16 +3280,15 @@ public class FailoverTextToSpeech {
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
-    boolean google = Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
-    // Google's longer speech is made at the pace it plays, so it isn't all kept. See
+    // In the newer Google mode, longer speech is made at the pace it plays. See
     // synthesizeAtPlaybackPace.
-    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS || google;
+    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS || useNewerGoogleModel;
     // The rate and pitch the engine makes the speech at, and how SandFly changes it from there.
     int engineRate = (int) floatParam(bundle, SpeechParam.RATE, 100f);
     int enginePitch = (int) floatParam(bundle, SpeechParam.PITCH, 100f);
     float streamSpeed = 1f;
     float streamPitch = 1f;
-    if (madeWithoutPlaying && changesGoogleSpeech(bundle)) {
+    if (useNewerGoogleModel && needsGoogleSpeechAdjustment(bundle)) {
       // The engine is no faster than its own top rate.
       if (engineRate > GOOGLE_NEWER_MODEL_MAX_RATE) {
         streamSpeed =
@@ -3317,9 +3375,8 @@ public class FailoverTextToSpeech {
    * changes its speed and pitch itself. Google's engine uses its newer voice model only up to
    * {@link #GOOGLE_NEWER_MODEL_MAX_RATE} and at the normal pitch, and an older one otherwise.
    */
-  private boolean changesGoogleSpeech(Bundle bundle) {
-    return Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS)
-        && bundle.containsKey(SpeechParam.RATE)
+  private static boolean needsGoogleSpeechAdjustment(Bundle bundle) {
+    return bundle.containsKey(SpeechParam.RATE)
         && bundle.containsKey(SpeechParam.PITCH)
         && ((int) floatParam(bundle, SpeechParam.RATE, 100f) > GOOGLE_NEWER_MODEL_MAX_RATE
             || (int) floatParam(bundle, SpeechParam.PITCH, 100f) != 100);
@@ -3532,10 +3589,10 @@ public class FailoverTextToSpeech {
    * The player for speech, or null if speech should play the usual way. {@code usage} is the audio
    * usage of one text with a volume of its own, or null for the speech volume.
    */
-  private @Nullable LowLatencyAudio lowLatencyPlayer(@Nullable Integer usage) {
-    // Google's speech is always played by SandFly, which keeps it to the engine's newer voice model.
-    // See changesGoogleSpeech.
-    if ((!lowLatencyAudio && !Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS))
+  private @Nullable LowLatencyAudio lowLatencyPlayer(
+      @Nullable Integer usage, boolean useNewerGoogleModel) {
+    // The newer Google mode needs SandFly to play the speech to adjust its rate or pitch.
+    if ((!lowLatencyAudio && !useNewerGoogleModel)
         || LowLatencyAudio.isMicrophoneInUse()
         || inCall()
         // The usual way can't leave the earpiece Android keeps after a call; the player can.

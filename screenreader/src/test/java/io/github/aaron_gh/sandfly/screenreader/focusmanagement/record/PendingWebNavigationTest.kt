@@ -6,7 +6,11 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.screenreader.review.ObjectNavigation.WebFocusRequest
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
+import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import java.time.Duration
 import org.junit.Assert.*
 import org.junit.Test
@@ -41,11 +45,107 @@ class PendingWebNavigationTest {
   }
   private fun info(mute: Boolean = false) = FocusActionInfo.builder()
     .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).setForceMuteFeedback(mute).build()
-  private fun event(node: AccessibilityNodeInfoCompat, time: Long) =
+  private fun event(node: AccessibilityNodeInfoCompat, time: Long, action: Int = 0) =
     AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED).apply {
       eventTime = time
+      this.action = action
       shadowOf(this).setSourceNode(node.unwrap())
     }
+
+  private fun boundaryAction() = NavigationAction.Builder()
+    .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
+    .setTarget(NavigationTarget.TARGET_HTML_ELEMENT_FOCUSABLE_ITEM)
+    .setDirection(TraversalStrategy.SEARCH_FOCUS_FORWARD)
+    .setShouldContinueOutsideWeb(true)
+    .build()
+
+  private fun beginBoundaryMove(
+    request: WebFocusRequest,
+    start: AccessibilityNodeInfoCompat,
+    time: Long,
+  ): NavigationAction {
+    val action = boundaryAction()
+    val info = FocusActionInfo.builder()
+      .setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION)
+      .setNavigationAction(action)
+      .build()
+    request.begin(action, time, start.windowId)
+    history.onPendingWebNavigationAction(info, time, null, start)
+    return action
+  }
+
+  private fun destination(
+    request: WebFocusRequest,
+    node: AccessibilityNodeInfoCompat,
+    time: Long,
+    action: Int = AccessibilityNodeInfo.ACTION_NEXT_HTML_ELEMENT,
+  ): AccessibilityNodeInfoCompat? {
+    val record = history.reader.matchFocusActionRecordFromEvent(event(node, time, action))
+    return request.take(time, record, history.lastFocusActionRecord)
+  }
+
+  @Test fun matchingBoundaryEventConfirmsInputFocusOnce() {
+    val request = WebFocusRequest()
+    val start = node("start")
+    val next = node("next")
+    val time = SystemClock.uptimeMillis()
+    beginBoundaryMove(request, start, time)
+    assertEquals(next, destination(request, next, time + 10))
+    assertNull(destination(request, next, time + 10))
+  }
+
+  @Test fun lateEventWithMatchingWebActionConfirmsTheMove() {
+    val request = WebFocusRequest()
+    val start = node("start")
+    val next = node("next")
+    val time = SystemClock.uptimeMillis()
+    beginBoundaryMove(request, start, time)
+    ShadowSystemClock.advanceBy(Duration.ofMillis(825))
+    assertNull(destination(request, next, time + 800, action = 0))
+    assertEquals(next, destination(request, next, time + 800))
+  }
+
+  @Test fun anEventBeforeTheCommandCannotSetInputFocus() {
+    val request = WebFocusRequest()
+    val time = SystemClock.uptimeMillis()
+    val next = node("next")
+    beginBoundaryMove(request, node("start"), time)
+    assertNull(destination(request, next, time - 1))
+    assertEquals(next, destination(request, next, time + 1))
+  }
+
+  @Test fun aFocusEventAfterTheTimeoutCannotSetInputFocus() {
+    val request = WebFocusRequest()
+    val time = SystemClock.uptimeMillis()
+    val next = node("next")
+    beginBoundaryMove(request, node("start"), time)
+    val expires = time + AccessibilityFocusActionHistory.WEB_BOUNDARY_FOCUS_TIMEOUT_MS
+    assertNull(destination(request, next, expires))
+    assertFalse(request.isWaitingFor(expires))
+  }
+
+  @Test fun aRecordForAnotherActionCannotConfirmTheMove() {
+    val request = WebFocusRequest()
+    val time = SystemClock.uptimeMillis()
+    val next = node("next")
+    beginBoundaryMove(request, node("start"), time)
+    val other = FocusActionRecord(next, info(), time - 1)
+    assertNull(request.take(time + 2, other, other))
+    assertEquals(next, destination(request, next, time + 3))
+  }
+
+  @Test fun aSecondMoveSupersedesTheFirstBeforeItsEvent() {
+    val request = WebFocusRequest()
+    val time = SystemClock.uptimeMillis()
+    val middle = node("middle")
+    val end = node("end")
+    val first = beginBoundaryMove(request, node("start"), time)
+    history.completePendingWebFocusFromPivot(middle)
+    val second = beginBoundaryMove(request, middle, time + 30)
+    assertNotSame(first, second)
+    assertNull(destination(request, middle, time + 15))
+    assertEquals(end, destination(request, end, time + 40))
+  }
 
   @Test fun theFocusEventCompletesOneDefaultMove() {
     val start = node("start"); val next = node("next"); val time = SystemClock.uptimeMillis()

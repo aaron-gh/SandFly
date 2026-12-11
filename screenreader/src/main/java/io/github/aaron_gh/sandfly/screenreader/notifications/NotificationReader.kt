@@ -124,6 +124,14 @@ object NotificationReader {
   private val SUMMARY_TOKEN = Any()
   /** The longest the stop settings stay on for a summary whose end isn't reported. */
   private const val SUMMARY_MAX_MS = 15 * 60_000L
+  /**
+   * How long after the screen turns on the lock screen notifications are read, so that the lock
+   * screen has shown them and its own speech, which would interrupt them, has come first.
+   */
+  private const val LOCK_SCREEN_DELAY_MS = 1_000L
+  /** How long the notification listener has to connect before the lock screen is read again. */
+  private const val LOCK_SCREEN_RETRY_MS = 1_500L
+  private const val LOCK_SCREEN_KEEP_LISTENER_MS = 60_000L
   /** Marks the callbacks of notifications waiting for the listener's Do Not Disturb ranking. */
   private val DND_TOKEN = Any()
   private const val DND_CHECK_MS = 200L
@@ -173,6 +181,10 @@ object NotificationReader {
   private var summaryVoiceKey = ""
   /** Counts summaries, so the end of one stopped earlier doesn't end the next. */
   private var summaryNumber = 0
+  /** Whether the summary being read is of the lock screen notifications, which a touch stops. */
+  private var lockScreenReading = false
+  /** Whether the lock screen notifications were read since the screen turned on. */
+  private var lockScreenReadThisWake = false
   private var isSandFlySpeaking: () -> Boolean = { false }
   private var isSilenced: (Boolean, Boolean) -> Boolean = { _, _ -> false }
   private var isTouching: () -> Boolean = { false }
@@ -844,6 +856,92 @@ object NotificationReader {
       override fun onUnavailable() = end()
     }
 
+  /**
+   * Called when the screen turns on while the phone is locked: reads the notifications on the lock
+   * screen once, with Read lock screen notifications when the screen turns on on. Nothing is said
+   * when there are none or the phone is unlocked by then.
+   */
+  @JvmStatic
+  @MainThread
+  fun onScreenOnLocked() {
+    val context = context ?: return
+    if (lockScreenReadThisWake) return
+    if (!SharedPreferencesUtils.getSharedPreferences(context).getBoolean(LockScreenNotifications.KEY, false)) {
+      return
+    }
+    lockScreenReadThisWake = true
+    // A summary being read, such as the daily one, goes on instead.
+    if (summaryReading) return
+    val settings = settings(context)
+    summaryReading = true
+    lockScreenReading = true
+    summaryNumber++
+    summaryVoiceKey = announcingVoiceKey(context, settings)
+    val number = summaryNumber
+    handler.postAtTime({ endSummary() }, SUMMARY_TOKEN, SystemClock.uptimeMillis() + SUMMARY_MAX_MS)
+    // After the screen-on readout and what the lock screen says.
+    handler.postAtTime(
+      {
+        whenSandFlyIsQuiet(SystemClock.uptimeMillis(), SUMMARY_TOKEN) {
+          readLockScreen(number, retry = true)
+        }
+      },
+      SUMMARY_TOKEN,
+      SystemClock.uptimeMillis() + LOCK_SCREEN_DELAY_MS,
+    )
+  }
+
+  private fun readLockScreen(number: Int, retry: Boolean) {
+    val context = context ?: return
+    if (summaryNumber != number || !summaryReading) return
+    if (context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked != true) {
+      endSummary()
+      return
+    }
+    val lines = LockScreenNotifications.lines(context)
+    if (lines == null) {
+      // The listener connects only while something needs it, which this setting does; give it
+      // time once, as after SandFly started.
+      if (retry && NotificationListService.isAccessGranted(context)) {
+        NotificationListService.keepConnected(context, LOCK_SCREEN_KEEP_LISTENER_MS)
+        handler.postAtTime(
+          { readLockScreen(number, retry = false) },
+          SUMMARY_TOKEN,
+          SystemClock.uptimeMillis() + LOCK_SCREEN_RETRY_MS,
+        )
+      } else {
+        LogUtils.d(TAG, "Lock screen notifications not read: no notification listener")
+        endSummary()
+      }
+      return
+    }
+    LogUtils.d(TAG, "Reading %d lock screen notifications", lines.size)
+    if (lines.isEmpty()) {
+      endSummary()
+      return
+    }
+    sensors?.start(settings(context))
+    lines.forEachIndexed { index, line ->
+      announceSummaryLine(line, interrupt = false, last = index == lines.lastIndex)
+    }
+  }
+
+  /**
+   * Stops reading the lock screen notifications: when the screen is touched or turns off, or the
+   * phone is unlocked. The screen turning off also lets them be read at the next screen on.
+   */
+  @JvmStatic
+  @MainThread
+  fun onLockScreenLeft(screenOff: Boolean) {
+    if (screenOff) lockScreenReadThisWake = false
+    if (!lockScreenReading) return
+    LogUtils.d(TAG, "Stopping the lock screen notifications")
+    // stopSummary stops a voice profile; the lines in SandFly's voice are stopped here.
+    val sandFlyVoice = summaryVoiceKey.isEmpty()
+    stopSummary()
+    if (sandFlyVoice) stopSpeech?.run()
+  }
+
   /** Stops the summary being read, if one is. */
   private fun stopSummary() {
     if (!summaryReading) return
@@ -858,6 +956,7 @@ object NotificationReader {
   private fun endSummary() {
     if (!summaryReading) return
     summaryReading = false
+    lockScreenReading = false
     summaryVoiceKey = ""
     handler.removeCallbacksAndMessages(SUMMARY_TOKEN)
     if (reading == null) sensors?.stop()
@@ -1367,6 +1466,12 @@ object NotificationReader {
     override fun isActive(): Boolean {
       val voice = chosenVoice() ?: return false
       return !voice.hasRequestsOtherThan(ours(voice))
+    }
+
+    override fun engine(): String? {
+      val profile = chosenVoice()?.currentProfile ?: return null
+      val context = context ?: return null
+      return profile.engine.ifEmpty { FailoverTextToSpeech.getSystemDefaultEngine(context) }
     }
 
     override fun isOverSpeech(): Boolean {

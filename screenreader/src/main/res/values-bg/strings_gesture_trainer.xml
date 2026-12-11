@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Менюта на ръбовете</string>
     <string name="gesture_trainer_group_corners">Ъгли</string>
     <string name="gesture_trainer_group_back_tap">Докосване на гърба</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Докосванията с два пръста, последвани от прекарване с два пръста, са пропуснати: „<xliff:g id="setting">%1$s</xliff:g>“ е изключено.</string>
     <string name="gesture_trainer_how_swipe_hold">След това, без да вдигате, задръжте пръста неподвижен поне <xliff:g id="hold">%1$d</xliff:g> мс и вдигнете.</string>
     <string name="gesture_trainer_half_top">горната</string>
     <string name="gesture_trainer_half_bottom">долната</string>

@@ -337,7 +337,7 @@ SandFly looks for the item inside the item the Actions menu is for, and then in 
 
 To write a rule or query, you need the id, class, role and texts of the item. These commands, in the **Developer settings** group of **Commands**, show them; assign them to a gesture or add them to the SandFly menu:
 
-*   **Inspect focused item** opens the **Item details** window for the focused item. Its **Items inside** lists the items in the item in reading order, each with its level (1 for the items directly in it), class, Clickable and texts, so that a text can be told apart from a button with the same text.
+*   **Inspect focused item** opens the **Item details** window for the focused item. Its **Items inside** lists the items in the item in reading order, each with its level (1 for the items directly in it), class, Clickable and texts, so that a text can be told apart from a button with the same text. Its **Properties** give the states, actions, list position, bounds, window and depth of the item.
 *   **Copy item details** copies the same details as text.
 *   **Copy screen tree** copies every item of the window, after lines with the app, activity and window title: one line for each item, in order, each item before the items in it. A line has the level (0 for the top item of the window), class, id, role, states, texts, named actions and the script rules that apply, such as `level 5: Button; id: send; clickable, focusable; description: Send`. An item belongs to the nearest line above it with a lower level.
 

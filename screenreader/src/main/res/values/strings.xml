@@ -147,6 +147,14 @@
     <string name="list_reading_turned_off">Stopped reading new items in this list</string>
     <!-- Spoken when the command Read new items in this list is run while focus is on no item in a list. [CHAR LIMIT=NONE] -->
     <string name="list_reading_no_list">Not in a list</string>
+    <!-- Command: from now on, SandFly speaks the text of the focused item each time it changes, such as a progress or status text, also after focus moves away; run again, it stops. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_item_monitoring">Turn monitoring of the focused item on or off</string>
+    <!-- Spoken after the command Turn monitoring of the focused item on or off starts monitoring the focused item. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_on">Item monitoring on</string>
+    <!-- Spoken after the command Turn monitoring of the focused item on or off stops monitoring. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_off">Item monitoring off</string>
+    <!-- Spoken when the monitored item, or its window, is no longer on the screen, which stops monitoring. [CHAR LIMIT=NONE] -->
+    <string name="item_monitoring_item_gone">Monitored item removed. Item monitoring off</string>
     <!-- Shown in Read new items in lists when no list has its new items read. [CHAR LIMIT=NONE] -->
     <string name="list_reading_empty">No lists</string>
     <!-- Action on a list in Read new items in lists: SandFly no longer reads its new items. [CHAR LIMIT=NONE] -->
@@ -191,8 +199,18 @@
     <string name="title_read_text_on_screen">Read text on screen</string>
     <!-- Spoken when Read text in image or Read text on screen recognizes no text. -->
     <string name="read_text_none">No text found</string>
+    <!-- Command: turns on or off the reading of new text recognized in the bottom third of the screen about once a second, such as video subtitles. -->
+    <string name="title_read_subtitles">Read subtitles</string>
+    <!-- Command: turns on or off the reading of new text recognized in the focused item about once a second, such as the subtitles of a video. -->
+    <string name="title_read_subtitles_in_focused_item">Read subtitles in focused item</string>
+    <!-- Spoken when Read subtitles turns on. -->
+    <string name="subtitle_reading_on">Subtitle reading on</string>
+    <!-- Spoken when Read subtitles turns off. -->
+    <string name="subtitle_reading_off">Subtitle reading off</string>
     <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
+    <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
+    <string name="screenshot_screen_hidden">Can\'t take a screenshot while the screen is hidden</string>
     <!-- Hint of the text field for the question in the Ask about screen and Ask about image windows. -->
     <string name="ai_question_hint">Question</string>
     <!-- Button that sends the question in the Ask about screen and Ask about image windows. -->
@@ -450,6 +468,8 @@
       Description: Controls how high or low TalkBack's voice sounds. [CHAR LIMIT=NONE]
     -->
     <string name="title_pref_speech_pitch">Speech pitch</string>
+    <!-- Title of the switch that keeps Google text-to-speech at a rate and pitch that allow its newer model, then applies the requested rate and pitch to the audio. -->
+    <string name="title_pref_google_newer_voice_model">Keep Google\'s newer voice model</string>
     <!-- Title of the text-to-speech setting that chooses the voice profile emoji are spoken with: its speech engine, voice, rate and pitch. [CHAR LIMIT=40] -->
     <string name="title_pref_emoji_voice">Emoji voice</string>
     <!-- Choice of Emoji voice: emoji are spoken with the same voice as other speech. [CHAR LIMIT=40] -->
@@ -501,6 +521,8 @@
     <string name="speech_dictionary_now_off">Speech dictionary off</string>
     <!-- First choice when choosing the app a speech dictionary entry is used in: it is used in every app. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_apps">All apps</string>
+    <!-- First choice of Text-to-speech engine when editing a speech dictionary entry: the entry is used with every speech engine. [CHAR LIMIT=40] -->
+    <string name="speech_dictionary_all_engines">All engines</string>
     <!-- A speech dictionary entry that leaves a text out of speech. [CHAR LIMIT=NONE] -->
     <!-- Setting: text that a braille display shows differently, such as a symbol as a word. -->
     <string name="title_pref_braille_dictionary">Braille dictionary</string>
@@ -2252,6 +2274,12 @@
     <!-- Title of the switch that also adds seconds to the time spoken when the screen turns on. Off,
          seconds are only in the time spoken by a command or the status readout. [CHAR LIMIT=60] -->
     <string name="title_pref_time_seconds_screen_on">Include seconds when the screen turns on</string>
+    <!-- Verbosity setting under Speak current date and time: text spoken before the time and date. [CHAR LIMIT=60] -->
+    <string name="title_pref_time_text_before">Text before the time</string>
+    <!-- Verbosity setting under Speak current date and time: text spoken after the time and date. [CHAR LIMIT=60] -->
+    <string name="title_pref_time_text_after">Text after the time</string>
+    <!-- Choice in the Sound list under Speak current date and time: no sound with the time. [CHAR LIMIT=40] -->
+    <string name="value_time_sound_none">None</string>
     <!-- Label for preferences that changes type typing related attributes. [CHAR LIMIT=60] -->
     <string name="title_pref_latency_reduction">Reduce delay</string>
     <!--
@@ -3194,6 +3222,22 @@
     <string name="shortcut_perform_long_click_action">Touch and hold</string>
     <!-- Label for the shortcut that activates the focused item by tapping it on the screen, for controls that ignore an accessibility click. [CHAR_LIMIT=60] -->
     <string name="shortcut_touch_click_action">Activate with a tap</string>
+    <!-- Command that sends a one-finger swipe up to the app, starting at the middle of the item with SandFly focus. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_up_on_item">Swipe up on item</string>
+    <!-- Command that sends a one-finger swipe down to the app, starting at the middle of the item with SandFly focus. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_down_on_item">Swipe down on item</string>
+    <!-- Command that sends a one-finger swipe left to the app, starting at the middle of the item with SandFly focus. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_left_on_item">Swipe left on item</string>
+    <!-- Command that sends a one-finger swipe right to the app, starting at the middle of the item with SandFly focus. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_right_on_item">Swipe right on item</string>
+    <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes up without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
+    <string name="shortcut_hold_swipe_up_on_item">Hold then swipe up on item</string>
+    <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes down without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
+    <string name="shortcut_hold_swipe_down_on_item">Hold then swipe down on item</string>
+    <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes left without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
+    <string name="shortcut_hold_swipe_left_on_item">Hold then swipe left on item</string>
+    <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes right without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
+    <string name="shortcut_hold_swipe_right_on_item">Hold then swipe right on item</string>
     <!-- Label for the command that activates a button on the screen whose label is one of the confirm button labels, such as OK or Send. [CHAR_LIMIT=60] -->
     <string name="shortcut_activate_confirm_button">Activate confirm button</string>
     <!-- Label for the command that activates a button on the screen whose label is one of the cancel button labels, such as Cancel or Close. [CHAR_LIMIT=60] -->

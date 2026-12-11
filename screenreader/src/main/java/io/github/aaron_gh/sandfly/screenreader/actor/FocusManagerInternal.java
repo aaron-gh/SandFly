@@ -237,6 +237,7 @@ public class FocusManagerInternal {
       boolean forceRefocusIfAlreadyFocused,
       @NonNull FocusActionInfo focusActionInfo,
       @Nullable EventId eventId) {
+    history.cancelPendingWebBoundaryNavigation();
     SheetsGrid.onFocusAction(focusActionInfo.sourceAction);
     if (focusActionInfo.sourceAction == FocusActionInfo.LOGICAL_NAVIGATION) {
       // Keyboard and braille display users never touch the screen between such restores.
@@ -288,10 +289,12 @@ public class FocusManagerInternal {
       long actionTime) {
     if (WebInterfaceUtils.supportsWebActions(pivot)
         && focusActionInfo.navigationAction != null
-        && focusActionInfo.navigationAction.originalNavigationGranularity == CursorGranularity.DEFAULT) {
+        && (focusActionInfo.navigationAction.shouldContinueOutsideWeb
+            || focusActionInfo.navigationAction.originalNavigationGranularity
+                == CursorGranularity.DEFAULT)) {
       // The browser sends the actual target in its focus event. Looking it up immediately
       // reads the old cached focus, refreshes it, and builds a path before that event clears
-      // the cache again. Use the existing event-driven history path for default navigation.
+      // the cache again. Wait for the event for default navigation and moves through focusable items.
       history.onPendingWebNavigationAction(
           updateFocusActionInfoIfNecessary(focusActionInfo, null), actionTime,
           screenState.getStableScreenState(), pivot);
@@ -609,28 +612,41 @@ public class FocusManagerInternal {
       history.endBack();
       return false;
     }
-    int windowId = history.getBackWindowId();
+    int backWindowId = history.getBackWindowId();
+    int windowId = backWindowId;
     AccessibilityNodeInfoCompat focus = focusFinder.findFocusCompat(FOCUS_ACCESSIBILITY);
-    if (focus != null) {
-      if (focus.getWindowId() != windowId) {
-        noteBack(
-            "After Back: focus in window %d, Back in window %d", focus.getWindowId(), windowId);
+    AccessibilityWindowInfo window = findWindow(windowId);
+    if (window == null) {
+      // The Back closed the window it was in, such as a Settings page opened as a screen of its
+      // own: the item is looked for in the window shown again, where it was activated.
+      windowId = (focus != null) ? focus.getWindowId() : activeWindowId();
+      window = (windowId == backWindowId) ? null : findWindow(windowId);
+      if (window == null) {
+        noteBack("After Back: window %d not on screen", backWindowId);
         return false;
       }
-      if (!placedSinceBack
-          && focus.equals(history.getFocusAtBack())
-          && AccessibilityNodeInfoUtils.isInCollection(focus)
-          && TextUtils.equals(itemLabel(focus), history.getFocusLabelAtBack())) {
-        noteBack("After Back: list not changed yet");
-        return false;
-      }
+    } else if (focus != null && focus.getWindowId() != windowId) {
+      noteBack("After Back: focus in window %d, Back in window %d", focus.getWindowId(), windowId);
+      return false;
     }
-    List<ActivatedItem> items = history.getActivatedItemsAfterBack(now);
+    if (focus != null
+        && !placedSinceBack
+        && focus.equals(history.getFocusAtBack())
+        && AccessibilityNodeInfoUtils.isInCollection(focus)
+        && TextUtils.equals(itemLabel(focus), history.getFocusLabelAtBack())) {
+      noteBack("After Back: list not changed yet");
+      return false;
+    }
+    List<ActivatedItem> items = history.getActivatedItemsAfterBack(now, windowId);
     if (items.isEmpty()) {
       noteBack("After Back: no activated items in window %d", windowId);
       return false;
     }
-    AccessibilityNodeInfoCompat root = windowRoot(windowId);
+    if (windowId != backWindowId) {
+      noteBack("After Back: window %d closed, items of window %d sought", backWindowId, windowId);
+      history.onBackWindowClosed(windowId);
+    }
+    AccessibilityNodeInfoCompat root = AccessibilityWindowInfoUtils.getRootCompat(window);
     if (root == null) {
       noteBack("After Back: window %d not on screen", windowId);
       return false;
@@ -690,13 +706,23 @@ public class FocusManagerInternal {
         || sourceAction == FocusActionInfo.FOCUS_SYNCHRONIZATION;
   }
 
-  private @Nullable AccessibilityNodeInfoCompat windowRoot(int windowId) {
+  private @Nullable AccessibilityWindowInfo findWindow(int windowId) {
+    if (windowId < 0) {
+      return null;
+    }
     for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
       if (window.getId() == windowId) {
-        return AccessibilityWindowInfoUtils.getRootCompat(window);
+        return window;
       }
     }
     return null;
+  }
+
+  /** Returns the ID of the active window of the stable screen state, or -1. */
+  private int activeWindowId() {
+    ScreenState state = screenState.getStableScreenState();
+    AccessibilityWindowInfo active = (state == null) ? null : state.getActiveWindow();
+    return (active == null) ? -1 : active.getId();
   }
 
   /**

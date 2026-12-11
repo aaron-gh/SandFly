@@ -74,6 +74,9 @@ public final class VoiceProfiles {
   /** Whether the profile's engine is kept started while another engine is in use. */
   public static final String KEEP_STARTED = "keepstarted";
 
+  /** Whether the profile keeps Google's newer voice model; see FailoverTextToSpeech. */
+  public static final String GOOGLE_NEWER_MODEL = "googlenewermodel";
+
   public static final String DEFAULT_RATE = "1.0";
   public static final String DEFAULT_PITCH = "1.0";
   public static final String DEFAULT_VOLUME = "100";
@@ -392,6 +395,11 @@ public final class VoiceProfiles {
     return true;
   }
 
+  /** Whether profile {@code id} has {@link #GOOGLE_NEWER_MODEL} on. */
+  public static boolean keepsGoogleNewerModel(SharedPreferences prefs, String id) {
+    return getBoolean(prefs, key(id, GOOGLE_NEWER_MODEL), false);
+  }
+
   /** Whether profile {@code id} has {@link #KEEP_STARTED} on. */
   public static boolean keepsEngineStarted(SharedPreferences prefs, String id) {
     return getBoolean(prefs, key(id, KEEP_STARTED), false);
@@ -407,7 +415,8 @@ public final class VoiceProfiles {
     SharedPreferences.Editor editor = prefs.edit();
     for (String field :
         new String[] {
-          NAME, ENGINE, LANGUAGE, VOICE, VOLUME, RATE, PITCH, PHRASES, KEEP_STARTED, EQUALIZER, EQUALIZER_ON
+          NAME, ENGINE, LANGUAGE, VOICE, VOLUME, RATE, PITCH, PHRASES, KEEP_STARTED, GOOGLE_NEWER_MODEL,
+          EQUALIZER, EQUALIZER_ON
         }) {
       editor.remove(key(id, field));
     }

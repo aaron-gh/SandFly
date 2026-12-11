@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Chet menyulari</string>
     <string name="gesture_trainer_group_corners">Burchaklar</string>
     <string name="gesture_trainer_group_back_tap">Orqa tomonga teginish</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Ikki barmoq bilan teginishdan keyin ikki barmoq bilan surish chiqarib tashlandi: <xliff:g id="setting">%1$s</xliff:g> oʻchirilgan.</string>
     <string name="gesture_trainer_how_swipe_hold">Keyin koʻtarmasdan barmoqni kamida <xliff:g id="hold">%1$d</xliff:g> ms qimirlatmay tuting va koʻtaring.</string>
     <string name="gesture_trainer_half_top">yuqori</string>
     <string name="gesture_trainer_half_bottom">pastki</string>

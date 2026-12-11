@@ -288,6 +288,32 @@ class AttemptAnalyzerTest {
   }
 
   @Test
+  fun fourFingerTapInBothHalves_isReported() {
+    val exercise =
+      Exercise(
+        GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_TOP,
+        Shape.Taps(4, 1, hold = false, half = ScreenHalf.TOP),
+      )
+    // The middle of the fingers is in the top half, but the last finger is in the bottom half.
+    val ys = listOf(400f, 500f, 600f, 1100f)
+    val fingers = ys.mapIndexed { i, y -> tap(0, 200f + i * 150f, y, 60).withId(i) }
+    val report = analyzer.analyze(exercise, listOf(touch(*fingers.toTypedArray())), emptyList())
+    assertEquals(FindingKind.TAP_BOTH_HALVES, report.problems.single().kind)
+  }
+
+  @Test
+  fun fourFingerTapAllInItsHalf_isFine() {
+    val exercise =
+      Exercise(
+        GestureManifold.GESTURE_4_FINGER_SINGLE_TAP_BOTTOM,
+        Shape.Taps(4, 1, hold = false, half = ScreenHalf.BOTTOM),
+      )
+    val fingers = (0..3).map { tap(0, 200f + it * 150f, 1100f + it * 100f, 60).withId(it) }
+    val report = analyzer.analyze(exercise, listOf(touch(*fingers.toTypedArray())), emptyList())
+    assertTrue(report.problems.none { it.kind == FindingKind.TAP_WRONG_HALF || it.kind == FindingKind.TAP_BOTH_HALVES })
+  }
+
+  @Test
   fun longFirstTapOfATwoFingerDoubleTap_isHeldLongAtTheTapTimeout() {
     // The multi-finger tap matcher allows 2 x 100 ms, whatever the tap and hold time.
     val exercise =

@@ -251,6 +251,8 @@
     <string name="notification_summary_daily_title">Read notifications every day</string>
     <!-- Setting: the time of day the notifications are read. -->
     <string name="notification_summary_time_title">Time</string>
+    <!-- Switch on Notifications > Summary and time: when the screen turns on while the phone is locked, read the notifications that the lock screen shows, once. [CHAR LIMIT=NONE] -->
+    <string name="notification_summary_lock_screen_title">Read lock screen notifications when the screen turns on</string>
     <!-- Switch: the summary reads the newest notification first. -->
     <string name="notification_summary_newest_first_title">Newest first</string>
     <!-- Setting: the name the summary greets the user with. -->

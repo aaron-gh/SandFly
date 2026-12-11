@@ -320,6 +320,40 @@ class WebTreeOrderTest {
   }
 
   @Test
+  fun lastItemOfAPageIsItsLastItemInTheTree() {
+    reads = 0
+    assertSame(decisions, WebTreeOrder.findLast(tree, root))
+    assertTrue("$reads reads", reads < 10)
+  }
+
+  @Test
+  fun lastItemPassesOverEmptyNodesAtTheEnd() {
+    val last = text("Last")
+    assertSame(last, WebTreeOrder.findLast(tree, page(text("First"), last, container(text(" ")))))
+  }
+
+  @Test
+  fun lastItemInAClickableSectionIsItsLastChildThatIsAnItem() {
+    val button = Node("Send", actionable = true)
+    val section = clickable(text("Message"), button)
+    assertSame(button, WebTreeOrder.findLast(tree, page(text("First"), section)))
+    val empty = clickable(container())
+    assertSame(empty, WebTreeOrder.findLast(tree, page(text("First"), empty)))
+  }
+
+  @Test
+  fun lastItemNeedsAPageWithItems() {
+    assertNull(WebTreeOrder.findLast(tree, page()))
+    assertNull(WebTreeOrder.findLast(tree, container(text("Not a page"))))
+  }
+
+  @Test
+  fun lastItemIsInDoubtPastTheReadLimit() {
+    val items = Array(WebTreeOrder.MAX_NODES_READ * 2) { Node(" ") }
+    assertNull(WebTreeOrder.findLast(tree, page(text("First"), *items)))
+  }
+
+  @Test
   fun kinds() {
     assertEquals(Kind.TEXT, WebTreeOrder.kindOf(false, true, false, 0))
     assertEquals(Kind.ACTION, WebTreeOrder.kindOf(true, false, false, 0))

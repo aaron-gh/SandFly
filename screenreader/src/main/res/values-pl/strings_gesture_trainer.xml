@@ -271,7 +271,6 @@
     <string name="gesture_trainer_how_menu">Przesuń jeden palec w górę lub w dół <xliff:g id="edge">%1$s</xliff:g> o co najmniej <xliff:g id="distance">%2$d</xliff:g> mm, aby otworzyć menu. Liczba pozycji: <xliff:g id="count">%3$d</xliff:g>, od góry do dołu, każda o wysokości około <xliff:g id="size">%6$s</xliff:g> cm. Pozycja <xliff:g id="number">%4$d</xliff:g>, <xliff:g id="item">%5$s</xliff:g>, jest od <xliff:g id="from">%7$s</xliff:g> do <xliff:g id="to">%8$s</xliff:g> cm poniżej górnej krawędzi ekranu. Podnieś palec, gdy pozycja zostanie odczytana.</string>
     <string name="gesture_trainer_menu_sample">Ta krawędź nie ma menu. Ćwiczenie używa <xliff:g id="count">%1$d</xliff:g> przykładowych pozycji.</string>
     <string name="gesture_trainer_tip_menu_wrong_item">Każda pozycja zajmuje stały odcinek krawędzi. Wybrana zostaje pozycja, przy której uniesiesz palec. Unieś go, gdy usłyszysz jej nazwę.</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Pominięto gesty złożone ze stuknięć dwoma palcami i następującego po nich przesunięcia dwoma palcami: opcja <xliff:g id="setting">%1$s</xliff:g> jest wyłączona.</string>
     <string name="gesture_trainer_how_swipe_hold">Przed uniesieniem palca przytrzymaj go nieruchomo na ekranie przez co najmniej <xliff:g id="hold">%1$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_taps_half">Stuknij w <xliff:g id="half">%1$s</xliff:g> połowie ekranu. O wyborze połowy decyduje środek między palcami.</string>
     <string name="gesture_trainer_back_tap_info">Podczas ćwiczenia stuknięcia w tył nie uruchamiają poleceń. <xliff:g id="setting">%1$s</xliff:g> określa, jak mocne musi być stuknięcie.</string>
@@ -320,4 +319,5 @@
     <string name="gesture_trainer_kind_scrub">Wycieranie</string>
     <string name="gesture_trainer_try_gesture">Wypróbuj gest</string>
     <string name="gesture_trainer_advice_tap_hold">Zbyt wcześnie unosisz palce po ostatnim stuknięciu. Zmniejsz wartość ustawienia „<xliff:g id="setting">%1$s</xliff:g>”, aby wystarczyło krótsze przytrzymanie.</string>
+  <string name="gesture_trainer_finding_tap_both_halves">Stuknięto palcami w obu połowach ekranu.</string>
 </resources>

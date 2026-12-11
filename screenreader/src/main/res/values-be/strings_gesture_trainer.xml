@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Меню краёў</string>
     <string name="gesture_trainer_group_corners">Куты</string>
     <string name="gesture_trainer_group_back_tap">Націсканне на заднюю панэль</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Дотыкі двума пальцамі з наступным правядзеннем двума пальцамі прапушчаны: налада «<xliff:g id="setting">%1$s</xliff:g>» выключана.</string>
     <string name="gesture_trainer_how_swipe_hold">Потым, не адрываючы, трымайце палец нерухома не менш за <xliff:g id="hold">%1$d</xliff:g> мс і адпусціце.</string>
     <string name="gesture_trainer_half_top">верхняй</string>
     <string name="gesture_trainer_half_bottom">ніжняй</string>

@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.gesture
 
+import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import java.io.File
@@ -94,9 +95,35 @@ class NavigationGestureActionsTest {
           noFeedback,
           /* hasWebContent= */ false,
           /* selectionModeActive= */ true,
+          /* stopAtTextEdge= */ false,
           /* eventId= */ null,
         )
       )
+    }
+  }
+
+  @Test
+  fun onlyMovesThroughTextStopAtTheTextEdge() {
+    for ((value, stops) in listOf("NEXT_CHARACTER" to true, "PREVIOUS_LINE" to true, "NEXT_HEADING" to false)) {
+      for (stopAtTextEdge in listOf(false, true)) {
+        val directions = mutableListOf<Feedback.FocusDirection>()
+        val recorder = Pipeline.FeedbackReturner { feedback ->
+          feedback.failovers().mapNotNullTo(directions) { it.focusDirection() }
+          true
+        }
+        assertTrue(
+          NavigationGestureActions.perform(
+            value,
+            recorder,
+            /* hasWebContent= */ false,
+            /* selectionModeActive= */ false,
+            stopAtTextEdge,
+            /* eventId= */ null,
+          )
+        )
+        assertEquals(1, directions.size)
+        assertEquals(stops && stopAtTextEdge, directions[0].stopAtTextEdge())
+      }
     }
   }
 

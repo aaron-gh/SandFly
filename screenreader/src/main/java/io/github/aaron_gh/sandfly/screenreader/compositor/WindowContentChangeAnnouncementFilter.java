@@ -3,6 +3,8 @@ package io.github.aaron_gh.sandfly.screenreader.compositor;
 import static android.view.View.ACCESSIBILITY_LIVE_REGION_NONE;
 
 import android.os.SystemClock;
+import android.text.TextUtils;
+import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 
@@ -22,6 +24,10 @@ public final class WindowContentChangeAnnouncementFilter {
   private static AccessibilityNodeInfoCompat lastUpdatedNode;
   // This records the time of TalkBack's announcement of window content change event.
   private static long timeStamp;
+
+  // The item whose new text, description or state was said last, and what was said.
+  private static @Nullable Object lastSaidItem;
+  private static @Nullable String lastSaid;
 
   private WindowContentChangeAnnouncementFilter() {}
 
@@ -122,5 +128,22 @@ public final class WindowContentChangeAnnouncementFilter {
    */
   public static void invalidateRecordNode() {
     lastUpdatedNode = null;
+    lastSaidItem = null;
+    lastSaid = null;
+  }
+
+  /**
+   * Whether {@code said}, for a content change of {@code item}, is what the last content change
+   * said for that item was, as {@link #noteChangeSaid} noted. The item is a node, compared with
+   * {@code equals}.
+   */
+  public static boolean repeatsLastChange(Object item, CharSequence said) {
+    return item.equals(lastSaidItem) && TextUtils.equals(said.toString(), lastSaid);
+  }
+
+  /** Notes that {@code said} was said for a content change of {@code item}. */
+  public static void noteChangeSaid(Object item, CharSequence said) {
+    lastSaidItem = item;
+    lastSaid = said.toString();
   }
 }

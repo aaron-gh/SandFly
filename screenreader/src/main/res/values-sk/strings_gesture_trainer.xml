@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Ponuky okrajov</string>
     <string name="gesture_trainer_group_corners">Rohy</string>
     <string name="gesture_trainer_group_back_tap">Klepnutie na zadnú stranu</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Klepnutia 2 prstami nasledované potiahnutím 2 prstami sú vynechané: <xliff:g id="setting">%1$s</xliff:g> je vypnuté.</string>
     <string name="gesture_trainer_how_swipe_hold">Potom bez zdvihnutia nechajte prst bez pohybu aspoň <xliff:g id="hold">%1$d</xliff:g> ms a zdvihnite ho.</string>
     <string name="gesture_trainer_half_top">hornej</string>
     <string name="gesture_trainer_half_bottom">dolnej</string>

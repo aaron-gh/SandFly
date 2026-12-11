@@ -127,6 +127,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.ContinuousCopy;
 import io.github.aaron_gh.sandfly.screenreader.actor.DocumentEdgeEdit;
 import io.github.aaron_gh.sandfly.screenreader.actor.ImageSharer;
 import io.github.aaron_gh.sandfly.screenreader.actor.ScreenTextReader;
+import io.github.aaron_gh.sandfly.screenreader.actor.SubtitleReader;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.SystemActionPerformer;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
@@ -172,6 +173,7 @@ import io.github.aaron_gh.sandfly.screenreader.directtouch.DirectTouchController
 import io.github.aaron_gh.sandfly.screenreader.doubletaptaps.DoubleTapTapsApps;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.CtrlToApps;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
+import io.github.aaron_gh.sandfly.screenreader.itemmonitor.ItemMonitor;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpeechEarpiece;
 import io.github.aaron_gh.sandfly.screenreader.speechdictionary.SpeechDictionary;
 import io.github.aaron_gh.sandfly.screenreader.speechhistory.SpeechHistoryFragment;
@@ -201,6 +203,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.content.TutorialGe
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.screenreader.utils.DateTimeUtils;
+import io.github.aaron_gh.sandfly.screenreader.utils.TimeAnnouncement;
 import io.github.aaron_gh.sandfly.screenreader.utils.DebugProperties;
 import io.github.aaron_gh.sandfly.screenreader.utils.FocusIndicatorUtils;
 import io.github.aaron_gh.sandfly.screenreader.utils.GeminiCommandUtils;
@@ -286,6 +289,7 @@ public class GestureController {
   private final BrailleScreenInput brailleScreenInput;
   private final AiDictation dictation;
   private final ScreenTextReader screenTextReader;
+  private final SubtitleReader subtitleReader;
   // For Speak position. Set once the service has made them.
   private @Nullable ScrollEventInterpreter scrollEventInterpreter;
   private @Nullable TextTraversalTracker textTraversalTracker;
@@ -301,6 +305,8 @@ public class GestureController {
       new HashMap<>();
   // The gesture whose action is being performed, or NO_GESTURE.
   private int performingGestureId = NO_GESTURE;
+  // Whether the action being performed is that of a gesture of the gesture profile in use.
+  private boolean performingProfileGesture;
   private static final int NO_GESTURE = -1;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -360,6 +366,7 @@ public class GestureController {
         new TranslateFieldCommand(service, pipeline, menuManager, translateCommand);
     dictation = new AiDictation(service, pipeline);
     screenTextReader = new ScreenTextReader(service, pipeline);
+    subtitleReader = new SubtitleReader(service, pipeline);
   }
 
   /** Stops what gestures started that is still going on. */
@@ -378,6 +385,7 @@ public class GestureController {
     VoiceEditing.shutdown();
     dictation.shutdown();
     screenTextReader.shutdown();
+    subtitleReader.shutdown();
     QuickTasks.stop();
   }
 
@@ -633,6 +641,7 @@ public class GestureController {
     R.string.shortcut_value_speak_position,
     R.string.shortcut_value_speak_coordinates,
     R.string.shortcut_value_toggle_list_reading,
+    R.string.shortcut_value_toggle_item_monitoring,
     R.string.shortcut_value_copy_item_details,
     R.string.shortcut_value_copy_screen_tree,
     R.string.shortcut_value_repeat_last_spoken_phrase,
@@ -841,6 +850,8 @@ public class GestureController {
               pipeline,
               actorState.getDirectionNavigation().hasNavigableWebContent(),
               actorState.getDirectionNavigation().isSelectionModeActive(),
+              // In a gesture profile, such as Navigate by text, moves through text stay in the item.
+              performingProfileGesture,
               eventId);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_back))) {
       // At the top of a list, scrolling back pulls it down to refresh, as two fingers do.
@@ -1283,6 +1294,16 @@ public class GestureController {
               service,
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
               action.equals(service.getString(R.string.shortcut_value_zoom_in)));
+    } else if (ItemSwipe.commandOf(service, action) != null) {
+      @Nullable
+      String message =
+          ItemSwipe.perform(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              ItemSwipe.commandOf(service, action));
+      if (message != null) {
+        pipeline.returnFeedback(eventId, Feedback.requestedSpeech(message));
+      }
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
       AccessibilityNodeInfoCompat button =
@@ -1313,13 +1334,7 @@ public class GestureController {
         || action.equals(service.getString(R.string.shortcut_value_perform_click_action))) {
       // Activate does what the one-finger double tap does, from any gesture, voice command,
       // braille command or script that runs it.
-      if (selectorController.activateDoubleTapSetting()) {
-        return;
-      } else if (SelectorController.getCurrentSetting(service).equals(Setting.ACTIONS)) {
-        selectorController.activateCurrentAction(eventId);
-      } else if (doubleTapMovesCursor(eventId)) {
-        return;
-      } else {
+      if (!selectorController.activateBeforeClick(eventId)) {
         result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_CURRENT));
       }
     } else if (FeatureFlagReader.enableDoubleClickKeyboard(service)
@@ -1672,6 +1687,14 @@ public class GestureController {
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
               /* wholeScreen= */ action.equals(
                   service.getString(R.string.shortcut_value_read_text_on_screen)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_read_subtitles))
+        || action.equals(
+            service.getString(R.string.shortcut_value_read_subtitles_in_focused_item))) {
+      result =
+          subtitleReader.toggle(
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false),
+              /* inFocusedItem= */ action.equals(
+                  service.getString(R.string.shortcut_value_read_subtitles_in_focused_item)));
     } else if (action.equals(service.getString(R.string.shortcut_value_share_focused_image))
         || action.equals(service.getString(R.string.shortcut_value_share_screenshot))) {
       result =
@@ -1762,7 +1785,11 @@ public class GestureController {
             service.getString(R.string.shortcut_value_announce_current_time_and_date))) {
       result =
           pipeline.returnFeedback(
-              eventId, Feedback.requestedSpeech(DateTimeUtils.getCurrentTimeAndDate(service)));
+              eventId,
+              TimeAnnouncement.feedback(
+                  service,
+                  SharedPreferencesUtils.getSharedPreferences(service),
+                  DateTimeUtils.getCurrentTimeAndDate(service)));
     } else if (FeatureFlagReader.enableAnnounceBatteryState(service)
         && action.equals(service.getString(R.string.shortcut_value_announce_battery_state))) {
       result =
@@ -1793,6 +1820,11 @@ public class GestureController {
       ListReading.toggleAround(
           service, accessibilityFocusMonitor.getAccessibilityFocus(false), pipeline);
       result = true;
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_item_monitoring))) {
+      @Nullable ItemMonitor itemMonitor = service.getItemMonitor();
+      if (itemMonitor != null) {
+        itemMonitor.toggle(accessibilityFocusMonitor.getAccessibilityFocus(false));
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_speak_coordinates))) {
       result =
           pipeline.returnFeedback(
@@ -2023,7 +2055,12 @@ public class GestureController {
             () -> performGestureAction(fallbackAction, eventId, fallbackGestureId))) {
       return;
     }
-    performGestureAction(action, eventId, gestureId);
+    performingProfileGesture = fromProfile && !columnSwipe;
+    try {
+      performGestureAction(action, eventId, gestureId);
+    } finally {
+      performingProfileGesture = false;
+    }
   }
 
   /**
@@ -2207,34 +2244,6 @@ public class GestureController {
     }
     return SwipeValueDirection.increases(
         performingGestureId, WindowUtils.isScreenLayoutRTL(service));
-  }
-
-  /**
-   * With Double-tap moves cursor to start or end on, Activate moves the cursor of the text field
-   * that accessibility focus is on, while it has input focus and the keyboard is shown, to the
-   * start of its text, or to the end when it is at the start. Returns whether it moved the cursor.
-   */
-  private boolean doubleTapMovesCursor(EventId eventId) {
-    if (!SharedPreferencesUtils.getBooleanPref(
-            SharedPreferencesUtils.getSharedPreferences(service),
-            service.getResources(),
-            R.string.pref_double_tap_moves_cursor_key,
-            R.bool.pref_double_tap_moves_cursor_default)
-        || !KeyboardUtils.isSoftKeyboardActive(service)) {
-      return false;
-    }
-    @Nullable AccessibilityNodeInfoCompat field =
-        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
-    if (field == null
-        || Role.getRole(field) != Role.ROLE_EDIT_TEXT
-        || !field.isFocused()
-        || field.isShowingHintText()
-        || TextUtils.isEmpty(AccessibilityNodeInfoUtils.getText(field))) {
-      return false;
-    }
-    boolean atStart = field.getTextSelectionStart() == 0 && field.getTextSelectionEnd() == 0;
-    return pipeline.returnFeedback(
-        eventId, Feedback.edit(field, atStart ? CURSOR_TO_END : CURSOR_TO_BEGINNING));
   }
 
   public void setCaptureGestureIdToAnnouncements(

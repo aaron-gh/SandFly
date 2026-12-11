@@ -175,4 +175,25 @@ class BrailleLanguagesTest {
       Locale.setDefault(originalLocale)
     }
   }
+
+  @Test
+  fun georgianCodeConfiguration() {
+    val georgian = Code.valueOf("GEORGIAN")
+    assertEquals("ka", georgian.locale.language)
+    assertFalse(georgian.isSupportsContracted(context))
+    assertFalse(georgian.isEightDot)
+    assertTrue(georgian.isAvailable(context))
+    assertEquals("Georgian", georgian.getUserFacingName(context))
+  }
+
+  @Test
+  fun defaultCodeForGeorgianLocale() {
+    val originalLocale = Locale.getDefault()
+    try {
+      Locale.setDefault(Locale.forLanguageTag("ka-GE"))
+      assertEquals(Code.GEORGIAN, BrailleLanguages.getDefaultCode(context))
+    } finally {
+      Locale.setDefault(originalLocale)
+    }
+  }
 }

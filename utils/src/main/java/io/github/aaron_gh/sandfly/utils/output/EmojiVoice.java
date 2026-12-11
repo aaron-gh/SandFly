@@ -63,6 +63,11 @@ final class EmojiVoice {
     return voice.isInUse();
   }
 
+  /** See {@link ProfileVoice#engine}. */
+  @Nullable String engine() {
+    return voice.engine();
+  }
+
   /** See {@link ProfileVoice#speak}. */
   void speak(
       String utteranceId,

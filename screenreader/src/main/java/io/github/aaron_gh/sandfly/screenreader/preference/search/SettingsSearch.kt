@@ -55,7 +55,11 @@ object SettingsSearch {
   /** How many times showing a found preference looks up its row before it gives up. */
   private const val SHOW_TRIES = 3
 
-  private val MARKS = Regex("\\p{Mn}+")
+  /**
+   * Accents, and characters that show nothing, such as a zero-width space that a keyboard can
+   * leave in the field where its text looks unchanged.
+   */
+  private val MARKS = Regex("[\\p{Mn}\\p{Cf}]+")
   private val SPACES = Regex("\\s+")
 
   /** Something search can find. */
@@ -77,7 +81,10 @@ object SettingsSearch {
     fun foundKey(key: String): String
   }
 
-  /** Returns [text] in lower case, without accents, with single spaces, for matching. */
+  /**
+   * Returns [text] in lower case, without accents or invisible characters, with single spaces, for
+   * matching.
+   */
   @JvmStatic
   fun normalize(text: CharSequence?): String {
     if (text.isNullOrEmpty()) {

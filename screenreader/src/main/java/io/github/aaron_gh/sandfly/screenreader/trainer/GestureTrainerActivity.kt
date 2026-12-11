@@ -1194,6 +1194,7 @@ class GestureTrainerActivity : AppCompatActivity() {
       FindingKind.MENU_WRONG_ITEM -> getString(R.string.gesture_trainer_finding_menu_wrong_item, ms, limitMs)
       FindingKind.SWIPE_HOLD_TOO_SHORT -> getString(R.string.gesture_trainer_finding_swipe_hold_too_short, ms, limitMs)
       FindingKind.TAP_WRONG_HALF -> getString(R.string.gesture_trainer_finding_tap_wrong_half)
+      FindingKind.TAP_BOTH_HALVES -> getString(R.string.gesture_trainer_finding_tap_both_halves)
       FindingKind.SWIPE_MISSING -> getString(R.string.gesture_trainer_finding_swipe_missing)
       FindingKind.SWIPE_LATE -> getString(R.string.gesture_trainer_finding_swipe_late, ms, limitMs)
       FindingKind.BACK_TAP_TOO_LIGHT ->
@@ -1273,7 +1274,8 @@ class GestureTrainerActivity : AppCompatActivity() {
             R.string.gesture_trainer_tip_menu_wrong_item
           }
         FindingKind.SWIPE_HOLD_TOO_SHORT -> R.string.gesture_trainer_tip_swipe_hold_too_short
-        FindingKind.TAP_WRONG_HALF -> R.string.gesture_trainer_tip_tap_wrong_half
+        FindingKind.TAP_WRONG_HALF,
+        FindingKind.TAP_BOTH_HALVES -> R.string.gesture_trainer_tip_tap_wrong_half
         FindingKind.SWIPE_MISSING -> R.string.gesture_trainer_tip_swipe_missing
         FindingKind.SWIPE_LATE -> R.string.gesture_trainer_tip_swipe_late
         FindingKind.BACK_TAP_TOO_LIGHT -> R.string.gesture_trainer_tip_back_tap_too_light

@@ -133,6 +133,7 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
         NotificationSettings.Companion.Keys.DISMISS,
         NotificationSettings.Companion.Keys.APP_CANCEL,
         NotificationSettings.Companion.Keys.DND,
+        LockScreenNotifications.KEY,
         SpokenSchedules.KEY_SUMMARY_DAILY -> {
           NotificationListService.rebind(requireContext())
           updateAccess()

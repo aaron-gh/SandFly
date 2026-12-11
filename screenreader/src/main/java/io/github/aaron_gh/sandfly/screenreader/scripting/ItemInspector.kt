@@ -26,6 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import java.util.concurrent.LinkedBlockingQueue
@@ -63,8 +64,8 @@ object ItemInspector {
 
   /**
    * The details of [node]: the texts and item types macro tests match, the texts of the items in
-   * it, the id and role scripts match, and the app it is in. Parts with nothing in them are left
-   * out.
+   * it, the id and role scripts match, its accessibility properties, and the app it is in. Parts
+   * with nothing in them are left out.
    */
   fun report(context: Context, node: AccessibilityNodeInfoCompat): List<Section> {
     SharedPreferencesUtils.getSharedPreferences(context)
@@ -89,6 +90,7 @@ object ItemInspector {
         Section(R.string.item_details_types, itemTypes(context, node).map { "" to it }),
         Section(R.string.item_details_inside, innerTree(node)),
         Section(R.string.item_details_script, script),
+        Section(R.string.item_details_properties, properties(node)),
         Section(
           R.string.item_details_app,
           lines(
@@ -309,6 +311,54 @@ object ItemInspector {
       "tooltip" to node.tooltipText,
     )
 
+  /**
+   * The accessibility properties of [node] that the other parts don't give: its states, actions,
+   * place in a list or table, bounds on the screen, window, how many items are directly in it and
+   * how many items it is in.
+   */
+  internal fun properties(node: AccessibilityNodeInfoCompat): List<Pair<String, String>> {
+    val bounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(node)
+    val window = node.window
+    return lines(
+      "states" to STATES.filter { (_, test) -> test(node) }.joinToString(", ") { it.first },
+      "actions" to node.actionList.joinToString("; ", transform = ::actionText),
+      "collection" to node.collectionInfo?.let { "rows ${it.rowCount}, columns ${it.columnCount}" },
+      "collection item" to node.collectionItemInfo?.let(::collectionItemText),
+      "bounds" to
+        "${bounds.left}, ${bounds.top}, ${bounds.right}, ${bounds.bottom}; " +
+          "width ${bounds.width()}, height ${bounds.height()}",
+      "window type" to window?.let { words(AccessibilityWindowInfoUtils.typeToString(it.type), "TYPE_") },
+      "window title" to window?.title,
+      "children" to node.childCount.toString(),
+      "depth" to node.ancestors().count().toString(),
+    )
+  }
+
+  /**
+   * [action] as a line of the properties: its name in words, such as "scroll forward", and the
+   * label the app gave it; the label alone for an action of the app's own.
+   */
+  internal fun actionText(action: AccessibilityNodeInfoCompat.AccessibilityActionCompat): String {
+    val name = AccessibilityNodeInfoUtils.actionToString(action.id)
+    val label = action.label?.toString()?.trim()?.ifEmpty { null }
+    if (name.startsWith("(")) return label ?: "custom action ${action.id}"
+    val words = words(name, "ACTION_")
+    return if (label == null) words else "$words ($label)"
+  }
+
+  private fun collectionItemText(item: AccessibilityNodeInfoCompat.CollectionItemInfoCompat): String =
+    listOfNotNull(
+      "row ${item.rowIndex}",
+      "row span ${item.rowSpan}".takeIf { item.rowSpan > 1 },
+      "column ${item.columnIndex}",
+      "column span ${item.columnSpan}".takeIf { item.columnSpan > 1 },
+      "selected".takeIf { item.isSelected },
+    ).joinToString(", ")
+
+  /** A constant name such as ACTION_SCROLL_FORWARD in lowercase words without [prefix]. */
+  private fun words(name: String, prefix: String): String =
+    name.removePrefix(prefix).lowercase().replace('_', ' ')
+
   /** The macro item types [node] is, by their titles in a test's Item type list. */
   private fun itemTypes(context: Context, node: AccessibilityNodeInfoCompat): List<String> =
     kinds(node).map { context.getString(it.title) }
@@ -492,6 +542,24 @@ object ItemInspector {
   private const val MAX_TREE_ITEMS = 120
   private const val MAX_TREE_LINES = 60
   private const val MAX_TREE_LEVEL = 8
+
+  /** The states the properties of an item list, in this order. */
+  private val STATES: List<Pair<String, (AccessibilityNodeInfoCompat) -> Boolean>> =
+    listOf(
+      "checkable" to { it.isCheckable },
+      "checked" to { it.isChecked },
+      "enabled" to { it.isEnabled },
+      "focusable" to { it.isFocusable },
+      "focused" to { it.isFocused },
+      "clickable" to { it.isClickable },
+      "longClickable" to { it.isLongClickable },
+      "selected" to { it.isSelected },
+      "editable" to { it.isEditable },
+      "scrollable" to { it.isScrollable },
+      "heading" to AccessibilityNodeInfoUtils::isHeading,
+      "password" to { it.isPassword },
+      "visible" to { it.isVisibleToUser },
+    )
 
   private val FLAGS: List<Pair<String, (AccessibilityNodeInfoCompat) -> Boolean>> =
     listOf(

@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">किनारे के मेन्यू</string>
     <string name="gesture_trainer_group_corners">कोने</string>
     <string name="gesture_trainer_group_back_tap">डिवाइस के पीछे टैप</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">दो उंगलियों से टैप के बाद दो उंगलियों से स्वाइप शामिल नहीं हैं: <xliff:g id="setting">%1$s</xliff:g> बंद है.</string>
     <string name="gesture_trainer_how_swipe_hold">फिर, बिना उठाए, उंगली को कम से कम <xliff:g id="hold">%1$d</xliff:g> ms तक स्थिर रखें, और उठाएं.</string>
     <string name="gesture_trainer_half_top">ऊपरी</string>
     <string name="gesture_trainer_half_bottom">निचले</string>

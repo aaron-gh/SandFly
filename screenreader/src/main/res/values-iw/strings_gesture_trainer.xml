@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">תפריטי קצה</string>
     <string name="gesture_trainer_group_corners">פינות</string>
     <string name="gesture_trainer_group_back_tap">לחיצה על גב המכשיר</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">לחיצות בשתי אצבעות שאחריהן החלקה בשתי אצבעות לא נכללות: <xliff:g id="setting">%1$s</xliff:g> מושבתת.</string>
     <string name="gesture_trainer_how_swipe_hold">אחר כך, בלי להרים, השאר את האצבע ללא תנועה לפחות <xliff:g id="hold">%1$d</xliff:g> ms, והרם.</string>
     <string name="gesture_trainer_half_top">העליון</string>
     <string name="gesture_trainer_half_bottom">התחתון</string>

@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menu tepi</string>
     <string name="gesture_trainer_group_corners">Penjuru</string>
     <string name="gesture_trainer_group_back_tap">Ketik belakang</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Ketikan dua jari diikuti leretan dua jari dikecualikan: <xliff:g id="setting">%1$s</xliff:g> mati.</string>
     <string name="gesture_trainer_how_swipe_hold">Kemudian, tanpa mengangkat, tahan jari tanpa bergerak sekurang-kurangnya <xliff:g id="hold">%1$d</xliff:g> ms, dan angkat.</string>
     <string name="gesture_trainer_half_top">atas</string>
     <string name="gesture_trainer_half_bottom">bawah</string>

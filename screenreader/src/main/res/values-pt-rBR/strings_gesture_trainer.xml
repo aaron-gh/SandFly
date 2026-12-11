@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menus de borda</string>
     <string name="gesture_trainer_group_corners">Cantos</string>
     <string name="gesture_trainer_group_back_tap">Toque na parte de trás</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Os toques com dois dedos seguidos de um deslize com dois dedos foram omitidos: <xliff:g id="setting">%1$s</xliff:g> está desativado.</string>
     <string name="gesture_trainer_how_swipe_hold">Depois, sem levantar, mantenha o dedo parado por pelo menos <xliff:g id="hold">%1$d</xliff:g> ms e levante.</string>
     <string name="gesture_trainer_half_top">superior</string>
     <string name="gesture_trainer_half_bottom">inferior</string>

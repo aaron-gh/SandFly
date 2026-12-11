@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">ಅಂಚಿನ ಮೆನುಗಳು</string>
     <string name="gesture_trainer_group_corners">ಮೂಲೆಗಳು</string>
     <string name="gesture_trainer_group_back_tap">ಹಿಂಭಾಗದ ಟ್ಯಾಪ್</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">ಎರಡು ಬೆರಳಿನ ಟ್ಯಾಪ್‌ಗಳ ನಂತರ ಎರಡು ಬೆರಳಿನ ಸ್ವೈಪ್ ಇರುವ ಜೆಸ್ಚರ್‌ಗಳನ್ನು ಬಿಡಲಾಗಿದೆ: <xliff:g id="setting">%1$s</xliff:g> ಆಫ್ ಆಗಿದೆ.</string>
     <string name="gesture_trainer_how_swipe_hold">ನಂತರ, ಎತ್ತದೆ, ಬೆರಳನ್ನು ಕನಿಷ್ಠ <xliff:g id="hold">%1$d</xliff:g> ms ಸ್ಥಿರವಾಗಿ ಇರಿಸಿ, ಮತ್ತು ಎತ್ತಿ.</string>
     <string name="gesture_trainer_half_top">ಮೇಲಿನ</string>
     <string name="gesture_trainer_half_bottom">ಕೆಳಗಿನ</string>

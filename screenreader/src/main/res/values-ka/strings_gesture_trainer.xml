@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">კიდის მენიუები</string>
     <string name="gesture_trainer_group_corners">კუთხეები</string>
     <string name="gesture_trainer_group_back_tap">უკანა მხარეზე შეხება</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">ორი თითით შეხებები, რომლებსაც ორი თითით გადაფურცვლა მოსდევს, გამოტოვებულია: <xliff:g id="setting">%1$s</xliff:g> გამორთულია.</string>
     <string name="gesture_trainer_how_swipe_hold">შემდეგ, აწევის გარეშე, გააჩერეთ თითი სულ მცირე <xliff:g id="hold">%1$d</xliff:g> მწ და აწიეთ.</string>
     <string name="gesture_trainer_half_top">ზედა</string>
     <string name="gesture_trainer_half_bottom">ქვედა</string>

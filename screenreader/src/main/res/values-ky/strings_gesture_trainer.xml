@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Чет менюлары</string>
     <string name="gesture_trainer_group_corners">Бурчтар</string>
     <string name="gesture_trainer_group_back_tap">Аркасын таптоо</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 манжа менен таптоодон кийинки 2 манжа менен сүрүүлөр калтырылды: <xliff:g id="setting">%1$s</xliff:g> өчүк.</string>
     <string name="gesture_trainer_how_swipe_hold">Анан көтөрбөстөн манжаны кеминде <xliff:g id="hold">%1$d</xliff:g> мс кыймылсыз кармап, көтөрүңүз.</string>
     <string name="gesture_trainer_half_top">үстүнкү</string>
     <string name="gesture_trainer_half_bottom">төмөнкү</string>

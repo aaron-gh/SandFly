@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menyu za kingo</string>
     <string name="gesture_trainer_group_corners">Pembe</string>
     <string name="gesture_trainer_group_back_tap">Kugusa nyuma</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Kugusa kwa vidole viwili kukifuatwa na kutelezesha kwa vidole viwili kumeachwa: <xliff:g id="setting">%1$s</xliff:g> imezimwa.</string>
     <string name="gesture_trainer_how_swipe_hold">Kisha, bila kuinua, tuliza kidole kwa angalau ms <xliff:g id="hold">%1$d</xliff:g>, na uinue.</string>
     <string name="gesture_trainer_half_top">juu</string>
     <string name="gesture_trainer_half_bottom">chini</string>

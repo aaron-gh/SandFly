@@ -272,6 +272,7 @@ import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import io.github.aaron_gh.sandfly.screenreader.labeling.CustomLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.StoragelessLabelManager;
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager;
+import io.github.aaron_gh.sandfly.screenreader.itemmonitor.ItemMonitor;
 import io.github.aaron_gh.sandfly.screenreader.listreading.ListReader;
 import io.github.aaron_gh.sandfly.screenreader.logging.EventLatencyLogger;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
@@ -973,6 +974,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   private ProcessorEventQueue processorEventQueue;
   private ProcessorPhoneticLetters processorPhoneticLetters;
   private @Nullable ListReader listReader;
+  private @Nullable ItemMonitor itemMonitor;
 
   /** Characters the braille keyboard said as it typed them, so the app's report isn't echoed. */
   private final SpokenTyping brailleKeyboardSpokenTyping = new SpokenTyping();
@@ -1745,6 +1747,8 @@ public class SandFlyService extends AccessibilityServiceCompat
       if (selectorController != null) {
         selectorController.cancelPlaceMarkers();
       }
+      // And the reading of the lock screen notifications.
+      NotificationReader.onLockScreenLeft(/* screenOff= */ false);
     }
     if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       // TODO: Could move the logic of TOUCH_INTERACTION related event handling out of
@@ -3902,7 +3906,6 @@ public class SandFlyService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.addScreenChangedListener(speechCacheController);
     }
 
-    ringerModeAndScreenMonitor.addScreenChangedListener(proximitySensorMonitor);
     accessibilityEventProcessor.setRingerModeAndScreenMonitor(ringerModeAndScreenMonitor);
     startTouchLock();
 
@@ -4267,6 +4270,8 @@ public class SandFlyService extends AccessibilityServiceCompat
     addEventListener(new EventSoundsMonitor(this));
     listReader = new ListReader(this, pipeline.getFeedbackReturner());
     addEventListener(listReader);
+    itemMonitor = new ItemMonitor(this, pipeline.getFeedbackReturner());
+    addEventListener(itemMonitor);
 
     // Create window event interpreter and announcer.
     windowEventInterpreter = new WindowEventInterpreter(this, displayMonitor);
@@ -4946,6 +4951,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     ClipboardHistoryOverlay.close();
     ScreenGrid.close();
     cancelContinuousCopy();
+    if (itemMonitor != null) {
+      itemMonitor.shutdown();
+    }
     if (liftCancelStrip != null) {
       liftCancelStrip.setShown(false);
     }
@@ -5104,6 +5112,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     if (listReader != null) {
       listReader.shutdown();
+    }
+    if (itemMonitor != null) {
+      itemMonitor.shutdown();
     }
     if (numberAdjustor != null) {
       numberAdjustor.stopSkipping();
@@ -7043,6 +7054,11 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Reads the new items of the lists in Read new items in lists, or null before it is set up. */
   public @Nullable ListReader getListReader() {
     return listReader;
+  }
+
+  /** Speaks the changes of the monitored item, or null before it is set up. */
+  public @Nullable ItemMonitor getItemMonitor() {
+    return itemMonitor;
   }
 
   /** Public for the SandFly AI module, which runs outside this package. */
