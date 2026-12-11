@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">ધારના મેનૂ</string>
     <string name="gesture_trainer_group_corners">ખૂણા</string>
     <string name="gesture_trainer_group_back_tap">ડિવાઇસની પાછળ ટૅપ</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">બે આંગળી વડે ટૅપ પછી બે આંગળી વડે સ્વાઇપ છોડી દેવાયા છે: <xliff:g id="setting">%1$s</xliff:g> બંધ છે.</string>
     <string name="gesture_trainer_how_swipe_hold">પછી, ઉઠાવ્યા વિના, આંગળી ઓછામાં ઓછા <xliff:g id="hold">%1$d</xliff:g> ms સુધી સ્થિર રાખો, અને ઉઠાવો.</string>
     <string name="gesture_trainer_half_top">ઉપરના</string>
     <string name="gesture_trainer_half_bottom">નીચેના</string>

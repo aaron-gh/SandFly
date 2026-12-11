@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">কাষৰ মেনু</string>
     <string name="gesture_trainer_group_corners">চুকসমূহ</string>
     <string name="gesture_trainer_group_back_tap">ডিভাইচৰ পিছফালে টিপা</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">দুটা আঙুলিৰ টিপাৰ পাছত দুটা আঙুলিৰ ছোৱাইপ থকা নিৰ্দেশ বাদ দিয়া হৈছে: <xliff:g id="setting">%1$s</xliff:g> অফ আছে।</string>
     <string name="gesture_trainer_how_swipe_hold">তাৰ পাছত, আঙুলি নুঠোৱাকৈ, অতি কমেও <xliff:g id="hold">%1$d</xliff:g> ms আঙুলিটো স্থিৰ কৰি ৰাখক, আৰু উঠাওক।</string>
     <string name="gesture_trainer_half_top">ওপৰৰ</string>
     <string name="gesture_trainer_half_bottom">তলৰ</string>

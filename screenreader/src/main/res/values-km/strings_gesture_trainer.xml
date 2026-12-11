@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">ម៉ឺនុយគែម</string>
     <string name="gesture_trainer_group_corners">ជ្រុង</string>
     <string name="gesture_trainer_group_back_tap">ការចុចលើខ្នងឧបករណ៍</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">ការចុចដោយម្រាមដៃ 2 ដែលបន្តដោយការអូសដោយម្រាមដៃ 2 ត្រូវបានរំលង៖ <xliff:g id="setting">%1$s</xliff:g> កំពុងបិទ។</string>
     <string name="gesture_trainer_how_swipe_hold">បន្ទាប់មក ដោយមិនលើក ទុកម្រាមដៃឱ្យនៅស្ងៀមយ៉ាងហោចណាស់ <xliff:g id="hold">%1$d</xliff:g> ms រួចលើក។</string>
     <string name="gesture_trainer_half_top">ខាងលើ</string>
     <string name="gesture_trainer_half_bottom">ខាងក្រោម</string>

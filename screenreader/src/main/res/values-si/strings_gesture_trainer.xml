@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">දාර මෙනු</string>
     <string name="gesture_trainer_group_corners">කොන්</string>
     <string name="gesture_trainer_group_back_tap">පිටුපස තට්ටු කිරීම</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">ඇඟිලි දෙකේ ස්වයිප් එකක් අනුගමනය කරන ඇඟිලි දෙකේ තට්ටු ඉවත් කර ඇත: <xliff:g id="setting">%1$s</xliff:g> ක්‍රියාවිරහිතයි.</string>
     <string name="gesture_trainer_how_swipe_hold">ඉන්පසු, ඔසවන්නේ නැතිව, අවම වශයෙන් <xliff:g id="hold">%1$d</xliff:g> මිලිතත්පර ඇඟිල්ල නිශ්චලව තබා, ඔසවන්න.</string>
     <string name="gesture_trainer_half_top">ඉහළ</string>
     <string name="gesture_trainer_half_bottom">පහළ</string>

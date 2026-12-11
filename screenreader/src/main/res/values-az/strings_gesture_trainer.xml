@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Kənar menyuları</string>
     <string name="gesture_trainer_group_corners">Künclər</string>
     <string name="gesture_trainer_group_back_tap">Arxaya toxunma</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Ardınca iki barmaqla sürüşdürmə gələn iki barmaqla toxunuşlar çıxarılıb: <xliff:g id="setting">%1$s</xliff:g> deaktivdir.</string>
     <string name="gesture_trainer_how_swipe_hold">Sonra qaldırmadan barmağı ən azı <xliff:g id="hold">%1$d</xliff:g> ms hərəkətsiz saxlayın və qaldırın.</string>
     <string name="gesture_trainer_half_top">yuxarı</string>
     <string name="gesture_trainer_half_bottom">aşağı</string>

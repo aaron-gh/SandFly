@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">അരിക് മെനുകൾ</string>
     <string name="gesture_trainer_group_corners">മൂലകൾ</string>
     <string name="gesture_trainer_group_back_tap">പിൻഭാഗത്തെ ടാപ്പ്</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">2 വിരൽ ടാപ്പുകൾക്ക് ശേഷമുള്ള 2 വിരൽ സ്വൈപ്പുകൾ ഒഴിവാക്കി: “<xliff:g id="setting">%1$s</xliff:g>” ഓഫാണ്.</string>
     <string name="gesture_trainer_how_swipe_hold">തുടർന്ന്, ഉയർത്താതെ, കുറഞ്ഞത് <xliff:g id="hold">%1$d</xliff:g> ms വിരൽ അനങ്ങാതെ വച്ച് ഉയർത്തുക.</string>
     <string name="gesture_trainer_half_top">മുകളിലെ</string>
     <string name="gesture_trainer_half_bottom">താഴത്തെ</string>

@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menu tepi</string>
     <string name="gesture_trainer_group_corners">Sudut</string>
     <string name="gesture_trainer_group_back_tap">Ketuk belakang</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Ketukan dua jari yang diikuti geseran dua jari tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> nonaktif.</string>
     <string name="gesture_trainer_how_swipe_hold">Lalu, tanpa mengangkat jari, biarkan jari diam selama setidaknya <xliff:g id="hold">%1$d</xliff:g> ms, kemudian angkat.</string>
     <string name="gesture_trainer_half_top">atas</string>
     <string name="gesture_trainer_half_bottom">bawah</string>

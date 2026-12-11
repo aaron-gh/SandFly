@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Менија на рабовите</string>
     <string name="gesture_trainer_group_corners">Агли</string>
     <string name="gesture_trainer_group_back_tap">Допир на задната страна</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Допирите со два прста по кои следи повлекување со два прста се изоставени: <xliff:g id="setting">%1$s</xliff:g> е исклучено.</string>
     <string name="gesture_trainer_how_swipe_hold">Потоа, без подигање, држете го прстот мирно најмалку <xliff:g id="hold">%1$d</xliff:g> мс и подигнете.</string>
     <string name="gesture_trainer_half_top">горната</string>
     <string name="gesture_trainer_half_bottom">долната</string>

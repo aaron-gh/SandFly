@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">விளிம்பு மெனுக்கள்</string>
     <string name="gesture_trainer_group_corners">மூலைகள்</string>
     <string name="gesture_trainer_group_back_tap">பின்புறத் தட்டல்</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">இரண்டு விரல் ஸ்வைப் தொடரும் இரண்டு விரல் தட்டல்கள் சேர்க்கப்படவில்லை: <xliff:g id="setting">%1$s</xliff:g> முடக்கத்தில் உள்ளது.</string>
     <string name="gesture_trainer_how_swipe_hold">பின்னர், விரலை எடுக்காமல், குறைந்தது <xliff:g id="hold">%1$d</xliff:g> மி.வி அசையாமல் வைத்து, விரலை எடுங்கள்.</string>
     <string name="gesture_trainer_half_top">மேல்</string>
     <string name="gesture_trainer_half_bottom">கீழ்</string>

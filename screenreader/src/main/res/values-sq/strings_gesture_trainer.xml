@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Menytë e buzëve</string>
     <string name="gesture_trainer_group_corners">Cepat</string>
     <string name="gesture_trainer_group_back_tap">Trokitje në pjesën e pasme</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Trokitjet me dy gishta të ndjekura nga një rrëshqitje me dy gishta janë lënë jashtë: <xliff:g id="setting">%1$s</xliff:g> është joaktiv.</string>
     <string name="gesture_trainer_how_swipe_hold">Pastaj, pa ngritur, mbaje gishtin të palëvizur për të paktën <xliff:g id="hold">%1$d</xliff:g> ms, dhe ngri.</string>
     <string name="gesture_trainer_half_top">e sipërme</string>
     <string name="gesture_trainer_half_bottom">e poshtme</string>

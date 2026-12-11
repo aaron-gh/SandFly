@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Izbornici rubova</string>
     <string name="gesture_trainer_group_corners">Kutovi</string>
     <string name="gesture_trainer_group_back_tap">Dodir stražnje strane</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Dodiri s dva prsta nakon kojih slijedi prelazak s dva prsta izostavljeni su: postavka <xliff:g id="setting">%1$s</xliff:g> je isključena.</string>
     <string name="gesture_trainer_how_swipe_hold">Zatim, bez podizanja, držite prst mirno najmanje <xliff:g id="hold">%1$d</xliff:g> ms i podignite ga.</string>
     <string name="gesture_trainer_half_top">gornjoj</string>
     <string name="gesture_trainer_half_bottom">donjoj</string>

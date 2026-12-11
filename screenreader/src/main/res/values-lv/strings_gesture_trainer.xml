@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Malu izvēlnes</string>
     <string name="gesture_trainer_group_corners">Stūri</string>
     <string name="gesture_trainer_group_back_tap">Pieskāriens aizmugurei</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Pieskārieni ar 2 pirkstiem, kam seko vilkšana ar 2 pirkstiem, ir izlaisti: iestatījums <xliff:g id="setting">%1$s</xliff:g> ir izslēgts.</string>
     <string name="gesture_trainer_how_swipe_hold">Tad, nepaceļot, turiet pirkstu nekustīgi vismaz <xliff:g id="hold">%1$d</xliff:g> ms un paceliet.</string>
     <string name="gesture_trainer_half_top">augšējā</string>
     <string name="gesture_trainer_half_bottom">apakšējā</string>

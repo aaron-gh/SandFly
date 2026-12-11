@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">প্রান্তের মেনু</string>
     <string name="gesture_trainer_group_corners">কোণ</string>
     <string name="gesture_trainer_group_back_tap">ডিভাইসের পিছনে ট্যাপ</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">২টি আঙুলের ট্যাপের পরে ২টি আঙুলের সোয়াইপ বাদ দেওয়া হয়েছে: <xliff:g id="setting">%1$s</xliff:g> বন্ধ আছে।</string>
     <string name="gesture_trainer_how_swipe_hold">তারপর না তুলে আঙুলটি অন্তত <xliff:g id="hold">%1$d</xliff:g> ms স্থির রাখুন এবং তুলে নিন।</string>
     <string name="gesture_trainer_half_top">উপরের</string>
     <string name="gesture_trainer_half_bottom">নিচের</string>

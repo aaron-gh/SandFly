@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Meniji robov</string>
     <string name="gesture_trainer_group_corners">Koti</string>
     <string name="gesture_trainer_group_back_tap">Dotik hrbtne strani</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Dotiki z 2 prstoma, ki jim sledi vlečenje z 2 prstoma, so izpuščeni: <xliff:g id="setting">%1$s</xliff:g> je izklopljeno.</string>
     <string name="gesture_trainer_how_swipe_hold">Nato brez dviga držite prst pri miru vsaj <xliff:g id="hold">%1$d</xliff:g> ms in dvignite.</string>
     <string name="gesture_trainer_half_top">zgornji</string>
     <string name="gesture_trainer_half_bottom">spodnji</string>

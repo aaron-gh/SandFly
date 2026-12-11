@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">邊緣選單</string>
     <string name="gesture_trainer_group_corners">角落</string>
     <string name="gesture_trainer_group_back_tap">背面輕按</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">已略過雙指輕按後接雙指滑動的手勢：<xliff:g id="setting">%1$s</xliff:g>已關閉。</string>
     <string name="gesture_trainer_how_swipe_hold">然後不提起手指，保持手指不動至少 <xliff:g id="hold">%1$d</xliff:g> 毫秒，再提起。</string>
     <string name="gesture_trainer_half_top">上</string>
     <string name="gesture_trainer_half_bottom">下</string>

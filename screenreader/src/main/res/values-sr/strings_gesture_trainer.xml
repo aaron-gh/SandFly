@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">Менији ивица</string>
     <string name="gesture_trainer_group_corners">Углови</string>
     <string name="gesture_trainer_group_back_tap">Додир на полеђини</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">Додири са два прста праћени превлачењем са два прста су изостављени: „<xliff:g id="setting">%1$s</xliff:g>“ је искључено.</string>
     <string name="gesture_trainer_how_swipe_hold">Затим, без подизања, држите прст мирно најмање <xliff:g id="hold">%1$d</xliff:g> ms и подигните га.</string>
     <string name="gesture_trainer_half_top">горњој</string>
     <string name="gesture_trainer_half_bottom">доњој</string>

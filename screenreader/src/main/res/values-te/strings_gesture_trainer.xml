@@ -197,7 +197,6 @@
     <string name="gesture_trainer_group_edge_menus">అంచు మెనూలు</string>
     <string name="gesture_trainer_group_corners">మూలలు</string>
     <string name="gesture_trainer_group_back_tap">బ్యాక్ ట్యాప్</string>
-    <string name="gesture_trainer_left_out_two_finger_tap_swipes">తర్వాత రెండు వేళ్ల స్వైప్ వచ్చే రెండు వేళ్ల ట్యాప్‌లు వదిలివేయబడ్డాయి: <xliff:g id="setting">%1$s</xliff:g> ఆఫ్‌లో ఉంది.</string>
     <string name="gesture_trainer_how_swipe_hold">ఆపై, ఎత్తకుండా, వేలిని కనీసం <xliff:g id="hold">%1$d</xliff:g> ms కదలకుండా ఉంచి, ఎత్తండి.</string>
     <string name="gesture_trainer_half_top">ఎగువ</string>
     <string name="gesture_trainer_half_bottom">దిగువ</string>
