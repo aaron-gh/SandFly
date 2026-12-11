@@ -770,20 +770,17 @@ public class Pipeline implements AccessibilityEventListener, AccessibilityEventI
 
     @Override
     public void onSpeechStarting() {
-      // Always enable the proximity sensor when speaking.
-      proximitySensorMonitor.setProximitySensorState(true);
+      proximitySensorMonitor.onSpeechStarting();
     }
 
     @Override
     public void onSpeechCompleted() {
-      // If the screen is on, keep the proximity sensor on.
-      proximitySensorMonitor.setProximitySensorStateByScreen();
+      proximitySensorMonitor.onSpeechEnded();
     }
 
     @Override
     public void onSpeechPaused() {
-      // If the screen is on, keep the proximity sensor on.
-      proximitySensorMonitor.setProximitySensorStateByScreen();
+      proximitySensorMonitor.onSpeechEnded();
     }
 
     /** Shuts down the manager and releases resources. */

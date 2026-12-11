@@ -3902,7 +3902,6 @@ public class SandFlyService extends AccessibilityServiceCompat
       ringerModeAndScreenMonitor.addScreenChangedListener(speechCacheController);
     }
 
-    ringerModeAndScreenMonitor.addScreenChangedListener(proximitySensorMonitor);
     accessibilityEventProcessor.setRingerModeAndScreenMonitor(ringerModeAndScreenMonitor);
     startTouchLock();
 
