@@ -69,7 +69,7 @@ Połącz nazwy klawiszy znakiem `+`, na przykład `"SandFly+Shift+Right"` lub `"
 
 Możesz podać literę, cyfrę lub nazwę. Przykłady to `Left`, `Right`, `Up`, `Down`, `Enter`, `Space`, `Backspace`, `Delete`, `Escape`, `Tab`, `PageUp`, `PageDown`, `Home`, `End`, `Insert`, `Menu`, `Grave`, `Minus`, `Equals`, `LeftBracket`, `RightBracket`, `Backslash`, `Semicolon`, `Apostrophe`, `Comma`, `Period` i `Slash`. Działa też nazwa Androida bez prefiksu `KEYCODE_`, na przykład `F5` lub `Numpad_5`. Wielkość liter nie ma znaczenia.
 
-Przecinek rozdziela części skrótu sekwencyjnego, na przykład `"SandFly+O, H"`. `"SandFly twice"` oznacza dwa naciśnięcia klawisza SandFly.
+Przecinek rozdziela części skrótu sekwencyjnego, na przykład `"SandFly+O, H"`. `"SandFly twice"` oznacza dwa naciśnięcia modyfikatora SandFly.
 
 Mapa telefonu z klawiaturą obsługuje dodatkowe zapisy. Dopisek `alone` oznacza naciśnięcie samych modyfikatorów, na przykład `"SandFly alone"` albo `"SandFly+Shift alone"`. Dopisek `twice` oznacza dwa naciśnięcia z rzędu, na przykład `"Enter twice"` albo `"Alt alone twice"`. Dopisek `held` oznacza przytrzymanie. Możesz go użyć z samymi modyfikatorami, na przykład `"Alt+Shift held"`, lub z innym klawiszem, na przykład `"K held"`. Poza wpisywaniem krótki nacisk klawisza z przypisaniem `held` nadal wykonuje jego zwykły skrót.
 
@@ -170,7 +170,7 @@ Gesty pominięte w `gestures` zachowują wcześniejsze działanie. Opcjonalne `s
 
 Po imporcie mapa trafia do własnych map. Otwórz **Skróty klawiszowe** > **Wybierz mapę klawiszy** i wybierz ją z listy. Działania pominięte w `shortcuts` nie mają skrótu. Aby zmienić kilka skrótów, zacznij od eksportu działającej mapy. Każde polecenie ma jeden skrót i każdy skrót prowadzi do jednego polecenia.
 
-`sandFlyKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez klawisza SandFly również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza z dodanym klawiszem SandFly także podczas wpisywania, jak w mapie telefonu z klawiaturą. Początkowo jest wyłączone.
+`sandFlyKey` przyjmuje `Meta`, `Alt`, `Ctrl+Alt`, `Ctrl+Meta`, `Insert`, `Numpad Insert`, `Sym`, `Right Alt`, `Ctrl`, `Right Shift` lub `Fn`. Domyślnie jest to `Meta`. `sequences` pozwala na skróty złożone. `arrowsNavigate` pozwala używać skrótów bez modyfikatora SandFly również poza trybem przeglądania, jak w NVDA. `plainKeys` pozwala wywoływać skrót dla zwykłego klawisza w połączeniu z modyfikatorem SandFly także podczas pisania, jak w mapie telefonu z klawiaturą. Początkowo jest wyłączone.
 
 ## Gesty i skróty w aplikacjach {#gestures-and-keyboard-shortcuts-in-apps}
 

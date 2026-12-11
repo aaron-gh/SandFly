@@ -259,10 +259,10 @@ Na liście możesz wykonywać poniższe czynności.
 - Stuknij dwukrotnie powiadomienie, aby je otworzyć.
 - Grupa stanowi jedną pozycję. Stuknij ją dwukrotnie, aby zobaczyć należące do niej powiadomienia.
 - Każde powiadomienie zawiera swoje czynności. Jeśli aplikacja pozwala odpowiedzieć, jest też pole odpowiedzi z przyciskiem **Wyślij**.
-- Powiadomienia o multimediach pokazują **Odtwarzanie** lub **Wstrzymano**. Udostępniają **Poprzedni utwór**, **Odtwórz** lub **Wstrzymaj** oraz **Następny utwór**.
+- Powiadomienia o multimediach pokazują **Odtwarzanie** lub **Wstrzymano**. Udostępniają **Poprzedni**, **Odtwórz** lub **Wstrzymaj** oraz **Następny**.
 - Powiadomienie bez tekstu, na przykład powiadomienie pogodowe z własnym układem, jest odczytywane z tekstem układu, a w przeciwnym razie z tekstem podrzędnym, tekstem informacyjnym lub tekstem podsumowania.
 - Tekst dłuższy niż około 160 znaków jest skracany. **Pokaż wszystko** odczytuje całość. **Pokaż mniej** ponownie skraca tekst.
-- **Zamknij** usuwa dane powiadomienie. **Wyczyść wszystko** usuwa wszystkie powiadomienia, które da się usunąć.
+- W menu **Czynności** wybierz **Zamknij**, aby zamknąć powiadomienie. Przycisk **Usuń wszystkie** zamyka wszystkie powiadomienia, które da się zamknąć.
 - **Szybkie ustawienia** otwierają panel szybkich ustawień.
 
 Przy zablokowanym telefonie polecenie **Powiadomienia** otwiera panel systemowy. Android ukrywa w nim treści, które wybrano do ukrycia na ekranie blokady. Polecenie **Systemowy panel powiadomień** zawsze otwiera panel systemowy. Lista SandFly otwiera się jako osobny ekran, więc aplikacja na pierwszym planie zostaje wstrzymana. Niektóre aplikacje kończą wtedy bieżącą czynność. Na przykład parowanie w debugowaniu bezprzewodowym nie powiedzie się, jeśli wpiszesz kod przy otwartej liście SandFly. W takich przypadkach użyj **Systemowy panel powiadomień**.
@@ -271,7 +271,7 @@ Lista ma poniższe ustawienia.
 
 - **Pokazuj powiadomienia od najnowszych, bez grupowania** pokazuje każde powiadomienie jako osobną pozycję, od najnowszego. SandFly odczytuje nazwę aplikacji, godzinę, tytuł i tekst. Domyślnie opcja jest wyłączona.
 - **Pomijaj odtwarzacze multimedialne na liście powiadomień** ukrywa powiadomienia odtwarzaczy. Są też pomijane przy podawaniu liczby powiadomień po włączeniu ekranu. Domyślnie opcja jest wyłączona.
-- **Szczegóły powiadomień** określają odczytywane części i ich kolejność. Do wyboru są **Tytuł**, **Tekst**, **Nazwa aplikacji**, **Godzina** oraz **Stan odtwarzania**. Każda część ma pole wyboru, domyślnie zaznaczone. Kolejność zmienisz przez **Przenieś w górę** i **Przenieś w dół**.
+- **Szczegóły powiadomień** określają odczytywane części i ich kolejność. Do wyboru są **Tytuł**, **Tekst**, **Nazwa aplikacji**, **Godzina** oraz **Stan odtwarzania**. Każda część ma pole wyboru, domyślnie zaznaczone. Kolejność zmienisz przez **Przenieś w górę**, **Przenieś w dół**, **Przenieś na początek**, **Przenieś na koniec** lub **Przenieś przed…**.
 
 ### Powiadomienia nieogłaszane przez Androida {#notifications-not-announced}
 

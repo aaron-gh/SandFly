@@ -255,7 +255,7 @@
         <item quantity="other">Pasuje do sprawdzonego elementu i %1$d podobnego elementu</item>
     </plurals>
     <string name="script_builder_inspected_category">Sprawdzony element</string>
-    <string name="script_builder_one_item_actions">Odczytuj jako jeden element, z przyciskami w czynnościach</string>
+    <string name="script_builder_one_item_actions">Odczytuj jako jeden element i udostępniaj jego przyciski jako czynności</string>
     <string name="script_builder_actions_value">Czynności: %1$s</string>
     <string name="script_builder_choose_read">Wybierz fragmenty do odczytania</string>
     <string name="script_builder_record_action">Nagraj czynność</string>
@@ -297,4 +297,5 @@
     <string name="script_builder_rule_for_item_choice">Każdy element podobny do sprawdzonego elementu</string>
     <string name="script_builder_setting_command">Polecenie</string>
     <string name="script_builder_steps">Kroki</string>
+    <string name="script_builder_recording_item_not_pressed">Nie kliknięto elementu wskazanego w regule. Wcześniejsze kliknięcia nie są zapisywane.</string>
 </resources>
