@@ -3228,6 +3228,8 @@
   <string name="shortcut_value_share_screenshot" translatable="false">SHARE_SCREENSHOT</string>
   <string name="shortcut_value_read_text_in_image" translatable="false">READ_TEXT_IN_IMAGE</string>
   <string name="shortcut_value_read_text_on_screen" translatable="false">READ_TEXT_ON_SCREEN</string>
+  <string name="shortcut_value_read_subtitles" translatable="false">READ_SUBTITLES</string>
+  <string name="shortcut_value_read_subtitles_in_focused_item" translatable="false">READ_SUBTITLES_IN_FOCUSED_ITEM</string>
   <string name="shortcut_value_report_ai_response" translatable="false">REPORT_AI_RESPONSE</string>
   <string name="shortcut_value_announce_current_time_and_date" translatable="false">ANNOUNCE_CURRENT_TIME_AND_DATE</string>
   <string name="shortcut_value_announce_battery_state" translatable="false">ANNOUNCE_BATTERY_STATE</string>

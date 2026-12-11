@@ -82,6 +82,16 @@ SandFly plays progress sounds until the text is read. The screenshot is sent onl
 
 Both commands need Android 11 or later. Screenshots of secure windows, such as some banking apps, can't be taken.
 
+### Read subtitles {#descriptions-subtitles}
+
+**Read subtitles** turns subtitle reading on or off. While it is on, SandFly takes a screenshot about once a second, recognizes the text in the bottom third of the screen on the phone, and reads the lines that weren't there in the previous screenshot. Text that is the same as before, or differs only in a few letters, isn't read again. Lines without letters, such as the time of a video, aren't read.
+
+**Read subtitles in focused item** does the same in the focused item, such as a video player that doesn't fill the screen. Move focus to the item first.
+
+SandFly says "Subtitle reading on" and "Subtitle reading off". Subtitle reading stops when you run either command again, when another app comes to the front or when the screen turns off. With **Automatic translation** on, the subtitles are translated. See [](#translation-automatic).
+
+The text is recognized as for **Read text on screen**, without the AI service. Both commands need Android 11 or later. Apps that block screenshots, such as some video streaming apps, show no text.
+
 ### Ask questions about an image or the screen {#descriptions-questions}
 
 Questions go to the same AI service or on-device model as the description.
@@ -109,6 +119,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Describe image**, **Speak image description** and **Ask about image**: describe the focused image in a window, describe it aloud, or answer a spoken question about it.
 - **Describe screen**, **Speak screen description** and **Ask about screen**: the same for the whole screen.
 - **Read text in image** and **Read text on screen**: read the text in the focused item or on the whole screen. See [](#descriptions-read-text).
+- **Read subtitles** and **Read subtitles in focused item**: turn subtitle reading on or off. See [](#descriptions-subtitles).
 - **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 

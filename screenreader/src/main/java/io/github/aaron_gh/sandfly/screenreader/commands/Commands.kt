@@ -1278,6 +1278,16 @@ object Commands {
           available = captions,
         )
         gesture(
+          R.string.shortcut_value_read_subtitles,
+          R.string.title_read_subtitles,
+          available = screenshots,
+        )
+        gesture(
+          R.string.shortcut_value_read_subtitles_in_focused_item,
+          R.string.title_read_subtitles_in_focused_item,
+          available = screenshots,
+        )
+        gesture(
           R.string.shortcut_value_share_focused_image,
           R.string.title_share_focused_image,
           available = screenshots,
