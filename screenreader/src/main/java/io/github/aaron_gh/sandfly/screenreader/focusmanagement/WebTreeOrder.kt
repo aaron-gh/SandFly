@@ -129,13 +129,36 @@ object WebTreeOrder {
   fun <N : Any> find(tree: Tree<N>, pivot: N, forward: Boolean): N? =
     Search(tree, forward).run(pivot)
 
+  /**
+   * The last item of the web content of [page], a WebView, for going back into it from the item
+   * after it, or `null` when there is none or too many nodes to read. For a browser whose page
+   * finds no item before the WebView itself, as Firefox's: Chromium's finds its last item. A node
+   * with children that can be acted on, whose place the page decides, comes after its children
+   * here, as a control does.
+   */
+  @JvmStatic
+  fun findLast(page: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    CompatTree.startSearch(page)
+    return findLast(CompatTree, page)
+  }
+
+  @VisibleForTesting
+  @JvmStatic
+  fun <N : Any> findLast(tree: Tree<N>, page: N): N? =
+    if (tree.isFrame(page)) Search(tree, forward = false, lastItem = true).last(page) else null
+
   @VisibleForTesting
   @JvmStatic
   fun forgetPositions() {
     positions.clear()
   }
 
-  private class Search<N : Any>(private val tree: Tree<N>, private val forward: Boolean) {
+  private class Search<N : Any>(
+    private val tree: Tree<N>,
+    private val forward: Boolean,
+    /** Whether the last item of a page is sought, where a node in doubt counts as a control. */
+    private val lastItem: Boolean = false,
+  ) {
     private var readsLeft = MAX_NODES_READ
     private var found: N? = null
     private var unsure = false
@@ -143,6 +166,12 @@ object WebTreeOrder {
     /** Whether the search is over: found, in doubt or out of reads. */
     private val done: Boolean
       get() = found != null || unsure
+
+    /** The last item of [page], or `null`. */
+    fun last(page: N): N? {
+      visitChildren(page, from = childCount(page) - 1, insideControl = false)
+      return if (unsure) null else found
+    }
 
     fun run(pivot: N): N? {
       // The pivot and its ancestors up to the page.
@@ -256,7 +285,15 @@ object WebTreeOrder {
               found = node
             }
           }
-        Kind.UNSURE -> unsure = true
+        Kind.UNSURE ->
+          if (lastItem) {
+            visitChildren(node, from = childCount(node) - 1, insideControl = true)
+            if (!done) {
+              found = node
+            }
+          } else {
+            unsure = true
+          }
       }
     }
 
