@@ -175,4 +175,5 @@
     <string name="bk_gesture_previous_field_suggestion">Предыдущая подсказка автозаполнения</string>
     <string name="bk_gesture_next_field_suggestion">Следующая подсказка автозаполнения</string>
     <string name="bk_gesture_choose_field_suggestion">Выбрать подсказку автозаполнения</string>
+    <string name="code_user_facing_name_georgian">Грузинский</string>
 </resources>

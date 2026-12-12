@@ -431,4 +431,5 @@
     <string name="notification_stream_notification">Громкость уведомлений</string>
     <string name="notification_stream_alarm">Громкость будильника</string>
     <string name="notification_history_tile_label">История уведомлений</string>
+    <string name="notification_summary_lock_screen_title">Читать уведомления экрана блокировки при включении экрана</string>
 </resources>

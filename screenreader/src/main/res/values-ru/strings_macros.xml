@@ -244,4 +244,13 @@
     <string name="macro_list_on_screen">Список на экране</string>
     <string name="macro_insert_value">Вставить значение</string>
     <string name="macro_value_clipboard">Буфер обмена</string>
+    <string name="macro_do_ask_ai">Спросить ИИ</string>
+    <string name="macro_add_folder">Добавить папку</string>
+    <string name="macro_folders">Папки</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Без папки</string>
+    <string name="macro_delete_folder">Удалить папку</string>
+    <string name="macro_delete_folder_confirm">Удалить папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Её макросы выйдут из неё.</string>
+    <string name="macro_silent_stop">Останавливаться молча, если объект не найден или истекло время</string>
+    <string name="macro_folders_full">Не добавлено: уже <xliff:g id="count" example="1000">%1$d</xliff:g> папок</string>
 </resources>
