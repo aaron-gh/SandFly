@@ -350,4 +350,13 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Вывод шрифта Брайля на экране выключен</string>
     <string name="pref_secondary_output_code_title">Дополнительная таблица Брайля</string>
     <string name="pref_secondary_output_code_none">Нет</string>
+    <string name="display_access_channel">Приложения, использующие дисплей Брайля</string>
+    <string name="display_access_ask_title">Разрешить приложению <xliff:g id="app" example="LinDeck">%1$s</xliff:g> использовать ваш дисплей Брайля?</string>
+    <string name="display_access_ask_text">SandFly сохраняет дисплей, пока вы не разрешите.</string>
+    <string name="display_access_warning">Пока приложение <xliff:g id="app" example="LinDeck">%1$s</xliff:g> использует дисплей Брайля, оно получает каждую нажатую на дисплее клавишу, включая то, что вы вводите, и показывает на клетках то, что выберет. SandFly тогда дисплеем не пользуется. Разрешайте только приложениям, которым доверяете.</string>
+    <string name="display_access_allow">Разрешить</string>
+    <string name="display_access_deny">Не разрешать</string>
+    <string name="display_access_apps_title">Приложения, использующие дисплей Брайля</string>
+    <string name="display_access_apps_summary">Разрешённые вами приложения могут использовать дисплей Брайля со своим BRLTTY. Пока одно из них это делает, SandFly дисплеем не пользуется, а приложение получает каждую нажатую на нём клавишу.</string>
+    <string name="display_access_apps_none">Ни одно приложение не может использовать дисплей Брайля.</string>
 </resources>

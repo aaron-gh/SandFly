@@ -101,4 +101,5 @@
     <string name="command_choose_quick_task">Выберите жест быстрых задач</string>
     <string name="command_no_quick_tasks">Нет жестов быстрых задач</string>
     <string name="command_remove_quick_task">Удалить из быстрых задач</string>
+    <string name="commands_category_item_swipes">Свайпы по объекту</string>
 </resources>

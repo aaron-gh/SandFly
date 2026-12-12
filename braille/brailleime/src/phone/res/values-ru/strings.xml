@@ -264,4 +264,13 @@
         <item quantity="many">%d подсказок автозаполнения</item>
         <item quantity="other">%d подсказки автозаполнения</item>
     </plurals>
+    <string name="title_pref_braille_word_suggestions">Подсказки слов</string>
+    <string name="title_pref_braille_next_word_suggestions">Подсказки следующих слов</string>
+    <string name="title_pref_ignored_edges">Игнорируемые края</string>
+    <string name="title_pref_ignored_edge_top">Верхний край</string>
+    <string name="title_pref_ignored_edge_bottom">Нижний край</string>
+    <string name="title_pref_ignored_edge_left">Левый край</string>
+    <string name="title_pref_ignored_edge_right">Правый край</string>
+    <string name="value_ignored_edge_off">Отключить</string>
+    <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

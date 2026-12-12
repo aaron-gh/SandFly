@@ -60,4 +60,8 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">ИИ-сервисы не настроены</string>
     <string name="ai_service_control_one">Настроен только один ИИ-сервис</string>
+    <string name="ai_service_error_with_code">ИИ-сервис не смог ответить, ошибка <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">ИИ-сервис не смог ответить, ошибка <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <string name="title_pref_ai_answer_language">Язык ответов ИИ</string>
+    <string name="ai_answer_language_source">Язык вопроса или текста</string>
 </resources>
