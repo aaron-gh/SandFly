@@ -111,9 +111,42 @@ class ItemSwipeTest {
   }
 
   @Test
-  fun everyCommandHasItsOwnDirectionAndHold() {
-    val pairs = ItemSwipe.Command.entries.map { it.direction to it.hold }
-    assertEquals(pairs.size, pairs.toSet().size)
-    assertEquals(8, pairs.size)
+  fun screenSwipeStartsInTheMiddleOfTheScreenWithoutTheSystemBars() {
+    val area = ItemSwipe.screenArea(width, height, Zoom.Box(0, 80, 0, 120), Zoom.Box(0, 0, width, height))
+    assertEquals(Zoom.Box(0, 80, width, 2280), area)
+    // 1,100 of 1,200 px.
+    assertEquals(ItemSwipe.Line(540f, 1180f, 540f, margin, 229), plan(area, Direction.UP))
+    // 1,139 of 1,200 px.
+    assertEquals(ItemSwipe.Line(540f, 1180f, 540f, height - 1 - margin, 237), plan(area, Direction.DOWN))
+    // 460 of 540 px.
+    assertEquals(ItemSwipe.Line(540f, 1180f, margin, 1180f, 213), plan(area, Direction.LEFT))
+  }
+
+  @Test
+  fun screenSwipeStartsInTheAppWindowInSplitScreen() {
+    val area = ItemSwipe.screenArea(width, height, Zoom.Box(0, 80, 0, 120), Zoom.Box(0, 0, width, 1180))
+    assertEquals(Zoom.Box(0, 80, width, 1180), area)
+    assertEquals(630f, plan(area, Direction.UP).fromY)
+  }
+
+  @Test
+  fun screenSwipeUsesTheWholeScreenWithoutAWindowOrBarsThatFit() {
+    val bars = Zoom.Box(0, 80, 0, 120)
+    assertEquals(Zoom.Box(0, 80, width, 2280), ItemSwipe.screenArea(width, height, bars, null))
+    assertEquals(
+      Zoom.Box(0, 80, width, 2280),
+      ItemSwipe.screenArea(width, height, bars, Zoom.Box(0, 2500, width, 2600)),
+    )
+    assertEquals(
+      Zoom.Box(0, 0, width, height),
+      ItemSwipe.screenArea(width, height, Zoom.Box(0, 1500, 0, 1500), null),
+    )
+  }
+
+  @Test
+  fun everyCommandHasItsOwnDirectionHoldAndPlace() {
+    val kinds = ItemSwipe.Command.entries.map { Triple(it.direction, it.hold, it.onScreen) }
+    assertEquals(kinds.size, kinds.toSet().size)
+    assertEquals(12, kinds.size)
   }
 }

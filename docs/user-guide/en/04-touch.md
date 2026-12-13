@@ -61,7 +61,9 @@ These commands, in the **Swipes on item** category and unassigned by default, se
 - **Swipe up on item**, **Swipe down on item**, **Swipe left on item** and **Swipe right on item** swipe in that direction, as for swiping a message to reply to it.
 - **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item** and **Hold then swipe right on item** touch the item, hold the touch for the Android long-press time, and then swipe without lifting. For example, focus the voice message button in WhatsApp and run **Hold then swipe up on item** to record with the recording locked.
 
-The swipe goes half the width or height of the screen, a third after a hold, fast enough for apps to take it as a fling, and stops 5 mm from the edges of the screen. In apps that show one video at a time, such as TikTok, YouTube Shorts and Instagram Reels, run **Swipe up on item** or **Swipe down on item** with focus on an item of the video, such as its description, not on a tab of the app's tab bars. SandFly says "No item has focus" when no item has focus, and "Not available" when the item is at the edge of the screen in the direction of the swipe. They need Android 11 or later.
+**Swipe up on screen**, **Swipe down on screen**, **Swipe left on screen** and **Swipe right on screen**, in the same category, send the same swipe from the middle of the app's part of the screen, whatever has focus. In apps that show one video at a time, such as TikTok, YouTube Shorts and Instagram Reels, **Swipe up on screen** and **Swipe down on screen** go to the next or previous video. To use one-finger swipes for them in such an app, assign them under **Gestures** > **Gestures in apps**; see [](#gestures-in-apps).
+
+The swipe goes half the width or height of the screen, a third after a hold, fast enough for apps to take it as a fling, and stops 5 mm from the edges of the screen. In those video apps, **Swipe up on item** and **Swipe down on item** change the video only with focus on an item of the video, such as its description, not on a tab of the app's tab bars. For the commands on item, SandFly says "No item has focus" when no item has focus, and "Not available" when the item is at the edge of the screen in the direction of the swipe. All of these commands need Android 11 or later.
 
 #### Speech while you touch the screen {#touch-speech}
 
@@ -69,7 +71,7 @@ By default, touching the screen stops speech. To keep speech going until touch f
 
 ### Lock touch {#touch-lock}
 
-While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. Commands that touch the screen, such as **Activate with a tap**, **Hold a touch on the focused item**, the swipe on item commands and touches in macros, still reach the app. Touch lock needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
+While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. Commands that touch the screen, such as **Activate with a tap**, **Hold a touch on the focused item**, the swipe on item and swipe on screen commands and touches in macros, still reach the app. Touch lock needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
 
 To lock or unlock touch, use the **Lock or unlock touch** command. SandFly says "Touch locked" or "Touch unlocked". Assign the command to a volume key press, a keyboard shortcut or a back tap, so that you can unlock touch without the screen; see [](#buttons) and [](#gestures-back-tap). Pressing both volume keys together always unlocks touch.
 
