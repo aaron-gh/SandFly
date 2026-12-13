@@ -19,8 +19,10 @@ package io.github.aaron_gh.sandfly.utils.output
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import android.text.style.TtsSpan
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -77,5 +79,28 @@ class LineBreaksTest {
     assertEquals("Hallo Welt Hello", result.toString())
     assertEquals(0, result.getSpanStart(german))
     assertEquals(10, result.getSpanEnd(german))
+  }
+
+  @Test
+  fun lineBreaksAndSpacesOnTheirOwnAreBlank() {
+    assertTrue(LineBreaks.isBlank("\n"))
+    assertTrue(LineBreaks.isBlank("\r\n"))
+    assertTrue(LineBreaks.isBlank("\n\n"))
+    assertTrue(LineBreaks.isBlank(" \n "))
+    assertTrue(LineBreaks.isBlank("\u2028"))
+  }
+
+  @Test
+  fun textIsNotBlank() {
+    assertFalse(LineBreaks.isBlank(""))
+    assertFalse(LineBreaks.isBlank("Hi\n"))
+    assertFalse(LineBreaks.isBlank("\n."))
+  }
+
+  @Test
+  fun aSpaceWithSpokenTextIsNotBlank() {
+    val text = SpannableString(" ")
+    text.setSpan(TtsSpan.TextBuilder("space").build(), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+    assertFalse(LineBreaks.isBlank(text))
   }
 }

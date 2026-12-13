@@ -18,12 +18,23 @@ package io.github.aaron_gh.sandfly.utils.output
 
 import android.text.SpannableStringBuilder
 import android.text.Spanned
+import android.text.style.TtsSpan
 
 /** SandFly: Read line breaks as spaces, which speaks text without the pauses at its line breaks. */
 object LineBreaks {
 
   @JvmStatic
   fun isLineBreak(c: Char): Boolean = c == '\n' || c == '\r' || c == ' ' || c == ' '
+
+  /**
+   * Whether [text] is nothing but line breaks and spaces, with no [TtsSpan] to say in their place.
+   * Some engines name a line break or space sent on its own, such as "line feed".
+   */
+  @JvmStatic
+  fun isBlank(text: CharSequence): Boolean =
+    text.isNotEmpty() &&
+      text.all { isLineBreak(it) || it.isWhitespace() } &&
+      (text !is Spanned || text.getSpans(0, text.length, TtsSpan::class.java).isEmpty())
 
   /**
    * Returns [text] with each run of line breaks replaced by one space, or null when it has no line
