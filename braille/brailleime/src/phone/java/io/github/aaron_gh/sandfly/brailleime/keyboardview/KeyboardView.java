@@ -112,6 +112,12 @@ public abstract class KeyboardView {
 
     void onViewCleared();
 
+    /**
+     * The view was torn down for the system's Home, Recents or assistant, while the input method
+     * may still be shown: a navigation bar gesture can be started and then cancelled.
+     */
+    default void onViewClearedForSystem() {}
+
     boolean isHideScreenMode();
   }
 

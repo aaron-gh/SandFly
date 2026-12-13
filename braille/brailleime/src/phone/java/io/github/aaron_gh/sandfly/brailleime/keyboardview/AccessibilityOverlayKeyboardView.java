@@ -108,7 +108,11 @@ public class AccessibilityOverlayKeyboardView extends KeyboardView {
             context,
             () -> {
               BrailleImeLog.d(TAG, "onSystemDialogClosed");
+              boolean shown = isViewContainerCreated();
               tearDown();
+              if (shown) {
+                keyboardViewCallback.onViewClearedForSystem();
+              }
             });
   }
 

@@ -293,6 +293,62 @@ public class BrailleIme extends InputMethodService {
   @Nullable private String finishedInputPackage;
   private int finishedInputFieldId = View.NO_ID;
   private long lastConfigurationChangeUptimeMs = -CONFIGURATION_CHANGE_FINISH_INPUT_MS;
+  /** How often the keyboard checks whether to come back after the system took it down. */
+  private static final long RESTORE_AFTER_SYSTEM_CHECK_MS = 300;
+
+  /** How long after the system took the keyboard down it keeps checking. */
+  private static final long RESTORE_AFTER_SYSTEM_MAX_MS = 60_000;
+
+  private long restoreAfterSystemStartUptimeMs;
+
+  /** Whether the last check found the keyboard's app in front with the input method shown. */
+  private boolean restoreAfterSystemFoundBack;
+
+  /**
+   * Shows the keyboard again when the system's Home, Recents or assistant took it down but the
+   * input method stayed open: a navigation bar gesture that was started and then cancelled, or an
+   * assistant that closed. Waits for two checks in a row, so that it doesn't come back while a
+   * Home or Recents gesture is still under way.
+   */
+  private final Runnable restoreAfterSystem =
+      new Runnable() {
+        @Override
+        public void run() {
+          if (keyboardView == null || keyboardView.isViewContainerCreated()) {
+            return;
+          }
+          PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+          if (!pm.isInteractive()
+              || SystemClock.uptimeMillis() - restoreAfterSystemStartUptimeMs
+                  > RESTORE_AFTER_SYSTEM_MAX_MS) {
+            return;
+          }
+          @Nullable EditorInfo editorInfo = getCurrentInputEditorInfo();
+          boolean back =
+              isInputViewShown()
+                  && getCurrentInputStarted()
+                  && editorInfo != null
+                  && editorInfo.packageName != null
+                  && sandFlyForBrailleIme != null
+                  && sandFlyForBrailleIme.isActiveWindowOf(editorInfo.packageName);
+          if (back && restoreAfterSystemFoundBack) {
+            BrailleImeLog.d(TAG, "restoreAfterSystem");
+            if (showKeyboardView()) {
+              createViewContainerAndAddView();
+            }
+            return;
+          }
+          restoreAfterSystemFoundBack = back;
+          mainHandler.postDelayed(this, RESTORE_AFTER_SYSTEM_CHECK_MS);
+        }
+      };
+
+  private void cancelRestoreAfterSystem() {
+    if (mainHandler != null) {
+      mainHandler.removeCallbacks(restoreAfterSystem);
+    }
+  }
+
   private final Runnable returnToPreviousKeyboardAfterFinishInput =
       () -> {
         if (isScreenOnAndUnlocked() && !configurationChangedRecently()) {
@@ -439,6 +495,7 @@ public class BrailleIme extends InputMethodService {
   @Override
   public void onStartInputView(EditorInfo info, boolean restarting) {
     BrailleImeLog.d(TAG, "onStartInputView");
+    cancelRestoreAfterSystem();
     getWindow().setTitle(Utils.getBrailleKeyboardDisplayName(this));
 
     // Surprisingly, framework sometimes invokes onStartInputView just after the screen turns off;
@@ -578,6 +635,7 @@ public class BrailleIme extends InputMethodService {
 
   @Override
   public void onFinishInputView(boolean finishingInput) {
+    cancelRestoreAfterSystem();
     if (brailleImeGestureController != null) {
       brailleImeGestureController.resetCell();
     }
@@ -622,6 +680,7 @@ public class BrailleIme extends InputMethodService {
   public void onDestroy() {
     super.onDestroy();
     BrailleImeLog.d(TAG, "onDestroy");
+    cancelRestoreAfterSystem();
     instance = null;
     mainHandler.removeCallbacks(returnToPreviousKeyboardAfterFinishInput);
     if (sandFlyForBrailleIme != null) {
@@ -2246,6 +2305,14 @@ public class BrailleIme extends InputMethodService {
           deactivateIfNeeded();
           // Finish session while screen off because no called onFinishInputView() in this case.
           brailleImeAnalytics.collectSessionEvents();
+        }
+
+        @Override
+        public void onViewClearedForSystem() {
+          cancelRestoreAfterSystem();
+          restoreAfterSystemStartUptimeMs = SystemClock.uptimeMillis();
+          restoreAfterSystemFoundBack = false;
+          mainHandler.postDelayed(restoreAfterSystem, RESTORE_AFTER_SYSTEM_CHECK_MS);
         }
 
         @Override
