@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Пауза и искључивање</string>
     <string name="title_pref_quick_settings_screen">Брза подешавања</string>
     <string name="title_pref_speech">Говор</string>
-    <string name="title_pref_speech_stream_control">Контрола јачине звука за говор</string>
+    <string name="title_pref_speech_stream_control">SandFly аудио канал</string>
     <string name="title_pref_touch">Додир</string>
     <string name="title_pref_typing">Унос текста</string>
     <string name="title_pref_updates">Ажурирања и инсталација</string>

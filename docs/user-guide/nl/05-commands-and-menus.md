@@ -194,7 +194,7 @@ Wanneer je de leesinstelling of de waarde ervan verandert met een gebaar, toont 
 - **Elementnavigatie**: **Koppen**, **Links**, **Bedieningselementen**, **Herkenningspunten**, **Knoppen**, **Selectievakjes**, **Keuzerondjes**, **Bewerkingsvelden**, **Keuzelijsten met invoervak**, **Focusbare items**, **Afbeeldingen en video's**, **Lijsten**, **Lijstitems**, **Tabellen**, **Bezochte links** en **Niet-bezochte links**.
 - **Kopniveaus**: **Kop 1** tot **Kop 6**.
 - **Tabellen**: **Rijen en kolommen**, **Rij** en **Kolom**.
-- **Spraak**: **Spreeksnelheid**, **Interpunctie en symbolen uitspreken**, **Emoji**, **Tekstopmaak voorlezen**, **Gesproken taal**, **Spraakmotor**, **Spraakvolume**, **Audio-uitvoerapparaat**, **Stemprofiel**, **Automatische vertaling** en **Alleen door de gebruiker verplaatste focus uitspreken**.
+- **Spraak**: **Spreeksnelheid**, **Interpunctie en symbolen uitspreken**, **Emoji**, **Tekstopmaak voorlezen**, **Gesproken taal**, **Spraakmotor**, **SandFly-audiokanaal**, **Audio-uitvoerapparaat**, **Stemprofiel**, **Automatische vertaling** en **Alleen door de gebruiker verplaatste focus uitspreken**.
 - **Toetsenbordecho**: het echo van het schermtoetsenbord, fysieke toetsenbord, brailletoetsenbord, brailleleesregel en handschrifttoetsenbord.
 - **Stemeffecten**: **Stemeffecten**, en één instelling voor elke equalizerband van 64 Hz tot 16 kHz. Zie [](#voice-effects).
 - **Afbeeldings- en schermbeschrijvingen**: **Live herkenning**, **AI-acties** en **AI-service**. Zie [](#commands-ai-actions) en [](#descriptions-choose-service).

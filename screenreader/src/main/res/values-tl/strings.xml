@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Hindi makakuha ng mas detalyadong paglalarawan ng larawan: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Patayong pag-navigate</string>
     <string name="summary_selector_vertical_navigation">Lumipat sa item sa ibaba o sa itaas, lampas sa iba pang mga item ng row</string>
-    <string name="title_pref_speech_stream">Volume ng pagsasalita</string>
+    <string name="title_pref_speech_stream">Audio channel ng SandFly</string>
     <string name="summary_selector_speech_stream">Lumipat sa pagitan ng volume ng accessibility, media, ring, at tawag</string>
     <string name="speech_stream_accessibility">Volume ng Accessibility</string>
     <string name="speech_stream_media">Volume ng media</string>

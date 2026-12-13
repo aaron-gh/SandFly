@@ -1392,7 +1392,7 @@
     <string name="voice_profile_delete">Excluir</string>
     <string name="summary_pref_tts_engine_default">Padrão do sistema</string>
     <string name="title_pref_speech_pitch">Tom de fala</string>
-    <string name="title_pref_speech_stream">Volume da fala</string>
+    <string name="title_pref_speech_stream">Canal de áudio do SandFly</string>
     <string name="summary_selector_speech_stream">Alternar entre os volumes de acessibilidade, mídia, toque e chamada</string>
     <string name="speech_stream_accessibility">Volume de acessibilidade</string>
     <string name="speech_stream_media">Volume de mídia</string>

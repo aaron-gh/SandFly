@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Non se pode obter unha descrición da imaxe máis detallada: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Navegación vertical</string>
     <string name="summary_selector_vertical_navigation">Move ao elemento de abaixo ou de arriba e pasa dos outros elementos da fila</string>
-    <string name="title_pref_speech_stream">Volume de voz</string>
+    <string name="title_pref_speech_stream">Canle de audio de SandFly</string>
     <string name="summary_selector_speech_stream">Cambia entre os volumes de accesibilidade, multimedia, timbres e chamadas</string>
     <string name="speech_stream_accessibility">Volume de accesibilidade</string>
     <string name="speech_stream_media">Volume multimedia</string>

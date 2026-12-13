@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Duraklatma ve kapatma</string>
     <string name="title_pref_quick_settings_screen">Hızlı ayarlar</string>
     <string name="title_pref_speech">Konuşma</string>
-    <string name="title_pref_speech_stream_control">Konuşma için ses düzeyi kontrolü</string>
+    <string name="title_pref_speech_stream_control">SandFly ses kanalı</string>
     <string name="title_pref_touch">Dokunma</string>
     <string name="title_pref_typing">Yazma</string>
     <string name="title_pref_updates">Güncellemeler ve yükleme</string>

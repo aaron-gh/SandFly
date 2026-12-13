@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">ഇല്ലാതാക്കുക</string>
     <string name="summary_pref_tts_engine_default">സിസ്റ്റം ഡിഫോൾട്ട്</string>
     <string name="title_pref_speech_pitch">സ്പീച്ച് പിച്ച്</string>
-    <string name="title_pref_speech_stream">സംഭാഷണ വോളിയം</string>
+    <string name="title_pref_speech_stream">SandFly ഓഡിയോ ചാനൽ</string>
     <string name="summary_selector_speech_stream">പ്രവേശനക്ഷമത, മീഡിയ, റിംഗ്, കോൾ വോള്യങ്ങൾ എന്നിവയ്ക്കിടയിൽ മാറുക</string>
     <string name="speech_stream_accessibility">ഉപയോഗസഹായി വോളിയം</string>
     <string name="speech_stream_media">മീഡിയ വോളിയം</string>

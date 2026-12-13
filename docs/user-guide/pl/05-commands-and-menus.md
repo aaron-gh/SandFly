@@ -184,7 +184,7 @@ Gdy zmieniasz gestem pozycję sterowania czytaniem albo jej wartość, SandFly n
 - **Nawigacja po elementach** zawiera **Nagłówki**, **Linki**, **Kontrolki**, **Punkty orientacyjne**, **Przyciski**, **Pola wyboru**, **Opcje**, **Pola edycji**, **Pola wyboru** odpowiadające polom kombi, **Elementy możliwe do zaznaczenia**, **Obrazy i filmy**, **Listy**, **Pozycje na liście**, **Tabele**, **Kliknięte linki** i **Nieotwarte linki**.
 - **Poziomy nagłówków** zawierają pozycje od **Nagłówek 1** do **Nagłówek 6**.
 - **Tabele** zawierają **Wiersze i kolumny**, **Wiersz** i **Kolumna**.
-- **Mowa** zawiera **Szybkość mowy**, **Odczytuj znaki interpunkcyjne i symbole**, **Emoji**, **Informuj o formatowaniu tekstu**, **Język wypowiedzi**, **Syntezator mowy**, **Głośność mowy**, **Urządzenie odtwarzające**, **Profil głosowy**, **Automatyczne tłumaczenie** i **Odczytuj elementy tylko po przeniesieniu fokusu przez użytkownika**.
+- **Mowa** zawiera **Szybkość mowy**, **Odczytuj znaki interpunkcyjne i symbole**, **Emoji**, **Informuj o formatowaniu tekstu**, **Język wypowiedzi**, **Syntezator mowy**, **Kanał audio SandFly**, **Urządzenie odtwarzające**, **Profil głosowy**, **Automatyczne tłumaczenie** i **Odczytuj elementy tylko po przeniesieniu fokusu przez użytkownika**.
 - **Echo klawiatury** obejmuje echo klawiatury ekranowej, fizycznej i brajlowskiej, monitora brajlowskiego oraz klawiatury do pisania odręcznego.
 - **Efekty głosu** zawierają pozycję **Efekty głosu** i po jednej pozycji na każde pasmo korektora od 64 Hz do 16 kHz. Zobacz [](#voice-effects).
 - **Opisy obrazów i ekranu** zawierają **Rozpoznawanie na żywo** i **Czynności AI**. Zobacz [](#commands-ai-actions).

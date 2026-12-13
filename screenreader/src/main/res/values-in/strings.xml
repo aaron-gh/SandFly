@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Hapus</string>
     <string name="summary_pref_tts_engine_default">Default sistem</string>
     <string name="title_pref_speech_pitch">Tinggi nada ucapan</string>
-    <string name="title_pref_speech_stream">Volume ucapan</string>
+    <string name="title_pref_speech_stream">Saluran audio SandFly</string>
     <string name="summary_selector_speech_stream">Beralih antara volume aksesibilitas, media, dering, dan panggilan</string>
     <string name="speech_stream_accessibility">Volume aksesibilitas</string>
     <string name="speech_stream_media">Volume media</string>

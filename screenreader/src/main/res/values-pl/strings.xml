@@ -1315,7 +1315,7 @@
     <string name="title_selector_switch_tts_engine">Syntezator mowy</string>
     <string name="summary_selector_switch_tts_engine">Przełączaj między zainstalowanymi syntezatorami mowy</string>
     <string name="speech_engine_unavailable_with_profile">Zmiana syntezatora mowy jest niedostępna podczas korzystania z profilu głosowego</string>
-    <string name="title_pref_speech_stream">Głośność mowy</string>
+    <string name="title_pref_speech_stream">Kanał audio SandFly</string>
     <string name="summary_selector_speech_stream">Przełączaj między głośnością dostępności, multimediów, dzwonka i połączeń</string>
     <string name="speech_stream_accessibility">Głośność dostępności</string>
     <string name="speech_stream_media">Głośność multimediów</string>

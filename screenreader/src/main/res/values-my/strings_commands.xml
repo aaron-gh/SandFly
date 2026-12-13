@@ -46,7 +46,7 @@
     <string name="title_pref_pause">ခဏရပ်ခြင်းနှင့် ပိတ်ခြင်း</string>
     <string name="title_pref_quick_settings_screen">အမြန်ဆက်တင်များ</string>
     <string name="title_pref_speech">စကားပြော</string>
-    <string name="title_pref_speech_stream_control">စကားပြောအတွက် အသံအတိုးအကျယ် ထိန်းချုပ်မှု</string>
+    <string name="title_pref_speech_stream_control">SandFly အသံချန်နယ်</string>
     <string name="title_pref_touch">ထိတွေ့မှု</string>
     <string name="title_pref_typing">စာရိုက်ခြင်း</string>
     <string name="title_pref_updates">အပ်ဒိတ်များနှင့် ထည့်သွင်းခြင်း</string>

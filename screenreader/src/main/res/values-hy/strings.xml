@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Ջնջել</string>
     <string name="summary_pref_tts_engine_default">Համակարգի կանխադրված</string>
     <string name="title_pref_speech_pitch">Խոսքի տոնայնություն</string>
-    <string name="title_pref_speech_stream">Արտասանության բարձրություն</string>
+    <string name="title_pref_speech_stream">SandFly-ի աուդիո ալիք</string>
     <string name="summary_selector_speech_stream">Անցում հատուկ գործառույթների, մեդիայի, զանգերանգի և խոսակցության ձայնի ուժգնությունների միջև</string>
     <string name="speech_stream_accessibility">Հատուկ գործառույթների ձայնի ուժգնություն</string>
     <string name="speech_stream_media">Մեդիայի ձայնի ուժգնություն</string>

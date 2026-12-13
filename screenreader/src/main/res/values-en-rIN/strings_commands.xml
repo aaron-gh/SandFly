@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pause and turn off</string>
     <string name="title_pref_quick_settings_screen">Quick settings</string>
     <string name="title_pref_speech">Speech</string>
-    <string name="title_pref_speech_stream_control">Volume control for speech</string>
+    <string name="title_pref_speech_stream_control">SandFly audio channel</string>
     <string name="title_pref_touch">Touch</string>
     <string name="title_pref_typing">Typing</string>
     <string name="title_pref_updates">Updates and installation</string>

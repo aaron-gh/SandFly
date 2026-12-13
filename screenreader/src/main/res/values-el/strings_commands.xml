@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Παύση και απενεργοποίηση</string>
     <string name="title_pref_quick_settings_screen">Γρήγορες ρυθμίσεις</string>
     <string name="title_pref_speech">Ομιλία</string>
-    <string name="title_pref_speech_stream_control">Έλεγχος έντασης για την ομιλία</string>
+    <string name="title_pref_speech_stream_control">Κανάλι ήχου SandFly</string>
     <string name="title_pref_touch">Αφή</string>
     <string name="title_pref_typing">Πληκτρολόγηση</string>
     <string name="title_pref_updates">Ενημερώσεις και εγκατάσταση</string>

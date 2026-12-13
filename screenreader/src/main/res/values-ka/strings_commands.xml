@@ -46,7 +46,7 @@
     <string name="title_pref_pause">პაუზა და გამორთვა</string>
     <string name="title_pref_quick_settings_screen">სწრაფი პარამეტრები</string>
     <string name="title_pref_speech">მეტყველება</string>
-    <string name="title_pref_speech_stream_control">მეტყველების ხმის დონის მართვა</string>
+    <string name="title_pref_speech_stream_control">SandFly-ის აუდიო არხი</string>
     <string name="title_pref_touch">შეხება</string>
     <string name="title_pref_typing">აკრეფა</string>
     <string name="title_pref_updates">განახლებები და ინსტალაცია</string>

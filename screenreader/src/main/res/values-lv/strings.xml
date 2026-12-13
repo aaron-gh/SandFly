@@ -1345,7 +1345,7 @@
     <string name="voice_profile_delete">Dzēst</string>
     <string name="summary_pref_tts_engine_default">Sistēmas noklusējums</string>
     <string name="title_pref_speech_pitch">Runas augstums</string>
-    <string name="title_pref_speech_stream">Runas skaļums</string>
+    <string name="title_pref_speech_stream">SandFly audio kanāls</string>
     <string name="summary_selector_speech_stream">Pārslēdzieties starp pieejamības, multivides, zvana un zvanu skaļumiem</string>
     <string name="speech_stream_accessibility">Pieejamības paziņojumu skaļums</string>
     <string name="speech_stream_media">Multivides skaļums</string>

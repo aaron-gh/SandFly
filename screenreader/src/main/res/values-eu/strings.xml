@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Ezin da lortu irudiaren azalpen xehatuagorik: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Nabigazio bertikala</string>
     <string name="summary_selector_vertical_navigation">Mugitu beheko edo goiko elementura, errenkadako beste elementuetatik pasata</string>
-    <string name="title_pref_speech_stream">Hizketaren bolumena</string>
+    <string name="title_pref_speech_stream">SandFly-ren audio-kanala</string>
     <string name="summary_selector_speech_stream">Aldatu irisgarritasun, multimedia, tonu eta deien bolumenen artean</string>
     <string name="speech_stream_accessibility">Erabilerraztasun-eginbideen bolumena</string>
     <string name="speech_stream_media">Multimediaren bolumena</string>

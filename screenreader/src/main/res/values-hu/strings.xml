@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Törlés</string>
     <string name="summary_pref_tts_engine_default">Rendszerbeállítás</string>
     <string name="title_pref_speech_pitch">Beszéd hangmagassága</string>
-    <string name="title_pref_speech_stream">Beszéd hangereje</string>
+    <string name="title_pref_speech_stream">SandFly hangcsatorna</string>
     <string name="summary_selector_speech_stream">Váltás a kisegítő lehetőségek, a média, a csengetés és a hívás hangereje között</string>
     <string name="speech_stream_accessibility">Kisegítő lehetőségek hangereje</string>
     <string name="speech_stream_media">Média hangereje</string>

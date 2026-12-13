@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Тындыруу жана өчүрүү</string>
     <string name="title_pref_quick_settings_screen">Ыкчам параметрлер</string>
     <string name="title_pref_speech">Кеп</string>
-    <string name="title_pref_speech_stream_control">Кептин үн катуулугун башкаруу</string>
+    <string name="title_pref_speech_stream_control">SandFly аудио каналы</string>
     <string name="title_pref_touch">Тийүү</string>
     <string name="title_pref_typing">Терүү</string>
     <string name="title_pref_updates">Жаңыртуулар жана орнотуу</string>

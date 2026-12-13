@@ -199,7 +199,7 @@ Saat Anda mengubah kontrol pembacaan atau nilainya dengan gerakan, SandFly juga 
 - **Navigasi elemen**: **Judul**, **Tautan**, **Kontrol**, **Penunjuk**, **Tombol**, **Kotak centang**, **Tombol pilihan**, **Kolom teks**, **Kotak kombinasi**, **Item yang dapat difokuskan**, **Gambar dan video**, **Daftar**, **Item daftar**, **Tabel**, **Tautan yang telah dikunjungi**, dan **Tautan yang belum dikunjungi**.
 - **Tingkat judul**: **Judul 1** hingga **Judul 6**.
 - **Tabel**: **Baris dan kolom**, **Baris**, dan **Kolom**.
-- **Ucapan**: **Kecepatan bicara**, **Ucapkan tanda baca dan simbol**, **Emoji**, **Ucapkan pemformatan teks**, **Bahasa lisan**, **Mesin ucapan**, **Volume ucapan**, **Perangkat output audio**, **Profil suara**, **Terjemahan otomatis**, dan **Ucapkan hanya fokus yang dipindahkan pengguna**.
+- **Ucapan**: **Kecepatan bicara**, **Ucapkan tanda baca dan simbol**, **Emoji**, **Ucapkan pemformatan teks**, **Bahasa lisan**, **Mesin ucapan**, **Saluran audio SandFly**, **Perangkat output audio**, **Profil suara**, **Terjemahan otomatis**, dan **Ucapkan hanya fokus yang dipindahkan pengguna**.
 - **Gema keyboard**: gema untuk keyboard di layar, keyboard fisik, keyboard braille, penampil braille, dan keyboard tulisan tangan.
 - **Efek ucapan**: **Efek ucapan**, dan satu kontrol untuk setiap pita equalizer dari 64 Hz hingga 16 kHz. Lihat [](#voice-effects).
 - **Deskripsi gambar dan layar**: **Pengenalan langsung**, **Tindakan AI**, dan **Layanan AI**. Lihat [](#commands-ai-actions) dan [](#descriptions-choose-service).

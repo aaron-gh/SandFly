@@ -46,7 +46,7 @@
     <string name="title_pref_pause">หยุดชั่วคราวและปิด</string>
     <string name="title_pref_quick_settings_screen">การตั้งค่าด่วน</string>
     <string name="title_pref_speech">การพูด</string>
-    <string name="title_pref_speech_stream_control">การควบคุมระดับเสียงสำหรับเสียงพูด</string>
+    <string name="title_pref_speech_stream_control">ช่องเสียงของ SandFly</string>
     <string name="title_pref_touch">การแตะ</string>
     <string name="title_pref_typing">การพิมพ์</string>
     <string name="title_pref_updates">การอัปเดตและการติดตั้ง</string>

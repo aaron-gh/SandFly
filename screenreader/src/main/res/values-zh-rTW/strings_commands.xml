@@ -46,7 +46,7 @@
     <string name="title_pref_pause">暫停和關閉</string>
     <string name="title_pref_quick_settings_screen">快速設定</string>
     <string name="title_pref_speech">語音</string>
-    <string name="title_pref_speech_stream_control">語音使用的音量</string>
+    <string name="title_pref_speech_stream_control">SandFly 音訊通道</string>
     <string name="title_pref_touch">觸控</string>
     <string name="title_pref_typing">輸入</string>
     <string name="title_pref_updates">更新與安裝</string>

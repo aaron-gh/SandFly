@@ -1335,7 +1335,7 @@
     <string name="voice_profile_delete">తొలగించండి</string>
     <string name="summary_pref_tts_engine_default">సిస్టమ్ డిఫాల్ట్</string>
     <string name="title_pref_speech_pitch">స్పీచ్ పిచ్</string>
-    <string name="title_pref_speech_stream">ప్రసంగ వాల్యూమ్</string>
+    <string name="title_pref_speech_stream">SandFly ఆడియో ఛానెల్</string>
     <string name="summary_selector_speech_stream">ప్రాప్యత, మీడియా, రింగ్ మరియు కాల్ వాల్యూమ్‌ల మధ్య మారండి</string>
     <string name="speech_stream_accessibility">యాక్సెసిబిలిటీ వాల్యూమ్</string>
     <string name="speech_stream_media">మీడియా వాల్యూమ్</string>

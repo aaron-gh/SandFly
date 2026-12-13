@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pause og avslåing</string>
     <string name="title_pref_quick_settings_screen">Hurtiginnstillinger</string>
     <string name="title_pref_speech">Tale</string>
-    <string name="title_pref_speech_stream_control">Volumkontroll for tale</string>
+    <string name="title_pref_speech_stream_control">SandFly-lydkanal</string>
     <string name="title_pref_touch">Berøring</string>
     <string name="title_pref_typing">Skriving</string>
     <string name="title_pref_updates">Oppdateringer og installasjon</string>

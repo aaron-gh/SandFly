@@ -46,7 +46,7 @@
     <string name="title_pref_pause">ለአፍታ አቁም እና አጥፋ</string>
     <string name="title_pref_quick_settings_screen">ፈጣን ቅንብሮች</string>
     <string name="title_pref_speech">ንግግር</string>
-    <string name="title_pref_speech_stream_control">የንግግር የድምፅ መጠን መቆጣጠሪያ</string>
+    <string name="title_pref_speech_stream_control">የSandFly ኦዲዮ ቻናል</string>
     <string name="title_pref_touch">ንክኪ</string>
     <string name="title_pref_typing">መተየብ</string>
     <string name="title_pref_updates">ዝማኔዎች እና ጭነት</string>

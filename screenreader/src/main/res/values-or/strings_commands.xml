@@ -46,7 +46,7 @@
     <string name="title_pref_pause">ବିରତି ଓ ବନ୍ଦ</string>
     <string name="title_pref_quick_settings_screen">ଦ୍ରୁତ ସେଟିଙ୍ଗ୍</string>
     <string name="title_pref_speech">ସ୍ପିଚ</string>
-    <string name="title_pref_speech_stream_control">ସ୍ପିଚ ପାଇଁ ଭଲ୍ୟୁମ୍ ନିୟନ୍ତ୍ରଣ</string>
+    <string name="title_pref_speech_stream_control">SandFly ଅଡିଓ ଚ୍ୟାନେଲ</string>
     <string name="title_pref_touch">ସ୍ପର୍ଶ</string>
     <string name="title_pref_typing">ଟାଇପିଂ</string>
     <string name="title_pref_updates">ଅଦ୍ୟତନ ଓ ଇନଷ୍ଟଲେସନ</string>

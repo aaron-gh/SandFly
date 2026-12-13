@@ -1341,7 +1341,7 @@
     <string name="voice_profile_delete">削除</string>
     <string name="summary_pref_tts_engine_default">システムのデフォルト</string>
     <string name="title_pref_speech_pitch">音声の高さ</string>
-    <string name="title_pref_speech_stream">読み上げの音量</string>
+    <string name="title_pref_speech_stream">SandFly のオーディオ チャンネル</string>
     <string name="summary_selector_speech_stream">アクセシビリティ、メディア、着信音、通話音量を切り替える</string>
     <string name="speech_stream_accessibility">ユーザー補助機能の音量</string>
     <string name="speech_stream_media">メディアの音量</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Padam</string>
     <string name="summary_pref_tts_engine_default">Lalai sistem</string>
     <string name="title_pref_speech_pitch">Pic pertuturan</string>
-    <string name="title_pref_speech_stream">Kelantangan pertuturan</string>
+    <string name="title_pref_speech_stream">Saluran audio SandFly</string>
     <string name="summary_selector_speech_stream">Beralih antara kelantangan kebolehaksesan, media, deringan dan panggilan</string>
     <string name="speech_stream_accessibility">Kelantangan kebolehaksesan</string>
     <string name="speech_stream_media">Kelantangan media</string>

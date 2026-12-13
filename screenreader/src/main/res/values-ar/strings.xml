@@ -1572,7 +1572,7 @@
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">التنقّل العمودي</string>
     <string name="summary_selector_vertical_navigation">انتقل إلى العنصر الموجود أسفله أو أعلاه، متجاوزًا العناصر الأخرى في الصف</string>
-    <string name="title_pref_speech_stream">مستوى صوت الكلام</string>
+    <string name="title_pref_speech_stream">قناة إخراج صوت SandFly</string>
     <string name="summary_selector_speech_stream">التبديل بين مستوى صوت تسهيل الاستخدام والوسائط والرنين والمكالمات</string>
     <string name="speech_stream_accessibility">مستوى صوت \"تسهيل الاستخدام\"</string>
     <string name="speech_stream_media">مستوى صوت الوسائط</string>

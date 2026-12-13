@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Verwijderen</string>
     <string name="summary_pref_tts_engine_default">Systeemstandaard</string>
     <string name="title_pref_speech_pitch">Toonhoogte van spraak</string>
-    <string name="title_pref_speech_stream">Spraakvolume</string>
+    <string name="title_pref_speech_stream">SandFly-audiokanaal</string>
     <string name="summary_selector_speech_stream">Schakelen tussen het volume voor toegankelijkheid, media, beltoon en gesprekken</string>
     <string name="speech_stream_accessibility">Toegankelijkheidsvolume</string>
     <string name="speech_stream_media">Mediavolume</string>

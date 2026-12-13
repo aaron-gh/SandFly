@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pause og deaktivering</string>
     <string name="title_pref_quick_settings_screen">Kvikmenu</string>
     <string name="title_pref_speech">Tale</string>
-    <string name="title_pref_speech_stream_control">Lydstyrkeknap for tale</string>
+    <string name="title_pref_speech_stream_control">SandFly-lydkanal</string>
     <string name="title_pref_touch">Berøring</string>
     <string name="title_pref_typing">Indtastning</string>
     <string name="title_pref_updates">Opdateringer og installation</string>

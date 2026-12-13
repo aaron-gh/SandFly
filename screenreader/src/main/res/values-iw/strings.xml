@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">מחיקה</string>
     <string name="summary_pref_tts_engine_default">ברירת המחדל של המערכת</string>
     <string name="title_pref_speech_pitch">גובה הדיבור</string>
-    <string name="title_pref_speech_stream">עוצמת קול דיבור</string>
+    <string name="title_pref_speech_stream">ערוץ האודיו של SandFly</string>
     <string name="summary_selector_speech_stream">מעבר בין עוצמת הנגישות, המדיה, הצלצול והשיחות</string>
     <string name="speech_stream_accessibility">עוצמת הקול לנגישות</string>
     <string name="speech_stream_media">עוצמת הקול של המדיה</string>

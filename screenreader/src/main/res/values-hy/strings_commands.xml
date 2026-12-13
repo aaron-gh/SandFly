@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Դադարեցում և անջատում</string>
     <string name="title_pref_quick_settings_screen">Արագ կարգավորումներ</string>
     <string name="title_pref_speech">Խոսք</string>
-    <string name="title_pref_speech_stream_control">Խոսքի ձայնի ուժգնության կառավարում</string>
+    <string name="title_pref_speech_stream_control">SandFly-ի աուդիո ալիք</string>
     <string name="title_pref_touch">Հպում</string>
     <string name="title_pref_typing">Մուտքագրում</string>
     <string name="title_pref_updates">Թարմացումներ և տեղադրում</string>

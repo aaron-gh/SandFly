@@ -46,7 +46,7 @@
     <string name="title_pref_pause">పాజ్ చేయడం, ఆఫ్ చేయడం</string>
     <string name="title_pref_quick_settings_screen">త్వరిత సెట్టింగ్‌లు</string>
     <string name="title_pref_speech">స్పీచ్</string>
-    <string name="title_pref_speech_stream_control">స్పీచ్ కోసం వాల్యూమ్ కంట్రోల్</string>
+    <string name="title_pref_speech_stream_control">SandFly ఆడియో ఛానెల్</string>
     <string name="title_pref_touch">టచ్</string>
     <string name="title_pref_typing">టైపింగ్</string>
     <string name="title_pref_updates">అప్‌డేట్‌లు, ఇన్‌స్టాలేషన్</string>

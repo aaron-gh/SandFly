@@ -205,7 +205,7 @@ When you change the reading control or its value with a gesture, SandFly also sh
 - **Element navigation**: **Headings**, **Links**, **Controls**, **Landmarks**, **Buttons**, **Checkboxes**, **Radio buttons**, **Edit fields**, **Combo boxes**, **Focusable items**, **Images and videos**, **Lists**, **List items**, **Tables**, **Visited links** and **Unvisited links**.
 - **Heading levels**: **Heading 1** to **Heading 6**.
 - **Tables**: **Rows and columns**, **Row** and **Column**.
-- **Speech**: **Speech rate**, **Speak punctuation and symbols**, **Emoji**, **Speak text formatting**, **Spoken language**, **Speech engine**, **Speech volume**, **Audio output device**, **Voice profile**, **Automatic translation** and **Speak only focus moved by the user**.
+- **Speech**: **Speech rate**, **Speak punctuation and symbols**, **Emoji**, **Speak text formatting**, **Spoken language**, **Speech engine**, **SandFly audio channel**, **Audio output device**, **Voice profile**, **Automatic translation** and **Speak only focus moved by the user**.
 - **Keyboard echo**: the echo of the on-screen keyboard, physical keyboard, braille keyboard, braille display and handwriting keyboard.
 - **Voice effects**: **Voice effects**, and one control for each equalizer band from 64 Hz to 16 kHz. See [](#voice-effects).
 - **Image and screen descriptions**: **Live recognition**, **AI actions** and **AI service**. See [](#commands-ai-actions) and [](#descriptions-choose-service).

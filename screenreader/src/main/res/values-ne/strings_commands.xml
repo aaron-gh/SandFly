@@ -46,7 +46,7 @@
     <string name="title_pref_pause">पज र अफ</string>
     <string name="title_pref_quick_settings_screen">द्रुत सेटिङहरू</string>
     <string name="title_pref_speech">स्पिच</string>
-    <string name="title_pref_speech_stream_control">स्पिचको भोल्युम नियन्त्रण</string>
+    <string name="title_pref_speech_stream_control">SandFly अडियो च्यानल</string>
     <string name="title_pref_touch">स्पर्श</string>
     <string name="title_pref_typing">टाइपिङ</string>
     <string name="title_pref_updates">अपडेट र इन्स्टलेसन</string>

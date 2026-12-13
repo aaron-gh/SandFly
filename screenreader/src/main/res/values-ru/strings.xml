@@ -1497,7 +1497,7 @@
   <string name="title_clear_selection">Снять выделение</string>
     <string name="title_selector_vertical_navigation">Вертикальная навигация</string>
     <string name="summary_selector_vertical_navigation">Перейти к элементу ниже или выше, минуя другие элементы строки.</string>
-    <string name="title_pref_speech_stream">Громкость речи</string>
+    <string name="title_pref_speech_stream">Аудиоканал SandFly</string>
     <string name="summary_selector_speech_stream">Переключение между громкостью спецвозможностей, мультимедиа, звонка и разговора</string>
     <string name="speech_stream_accessibility">Громкость подсказок</string>
     <string name="speech_stream_media">Громкость мультимедиа</string>

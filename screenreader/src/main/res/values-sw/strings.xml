@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Futa</string>
     <string name="summary_pref_tts_engine_default">Chaguomsingi ya mfumo</string>
     <string name="title_pref_speech_pitch">Kidatu cha sauti</string>
-    <string name="title_pref_speech_stream">Sauti ya utamkaji</string>
+    <string name="title_pref_speech_stream">Kituo cha sauti cha SandFly</string>
     <string name="summary_selector_speech_stream">Badilisha kati ya sauti ya ufikivu, maudhui, mlio wa simu na simu</string>
     <string name="speech_stream_accessibility">Sauti ya zana za ufikivu</string>
     <string name="speech_stream_media">Sauti ya media</string>

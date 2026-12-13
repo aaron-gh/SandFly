@@ -249,7 +249,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Speaker saat jauh dari telinga**: mengalihkan panggilan antara lubang suara dan speaker. Lihat [](#sound-calls).
 - **Pertahankan ucapan di ponsel saat mentransmisikan layar**: lihat [](#sound-casting).
 - **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
-- **Kontrol volume untuk ucapan**: saluran volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
+- **Saluran audio SandFly**: volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
 - **Pengecilan volume audio**: lihat [](#sound-ducking).
 - **Audio latensi rendah**: lihat [](#sound-low-latency).
 
@@ -273,9 +273,9 @@ Kontrol pembacaan **Perangkat output audio** mengubah setelan ini dengan geser k
 
 Perangkat dicantumkan berdasarkan namanya, sehingga dua perangkat dengan nama yang sama menjadi satu pilihan. Sebelum ada perangkat yang terhubung, setelan menampilkan "Belum ada perangkat Bluetooth atau kabel yang terhubung".
 
-### Memilih volume untuk ucapan {#sound-speech-volume}
+### Memilih saluran audio SandFly {#sound-speech-volume}
 
-**Output audio** > **Kontrol volume untuk ucapan** mengatur volume yang digunakan oleh ucapan dan suara SandFly:
+**Output audio** > **Saluran audio SandFly** mengatur volume yang digunakan oleh ucapan dan suara SandFly:
 
 - **Volume aksesibilitas**: default.
 - **Volume media**.
@@ -286,7 +286,7 @@ Saat **Perangkat output audio** mengirim audio ke speaker ponsel atau ke perangk
 
 Saat ucapan tidak menggunakan volume aksesibilitas, Android memutar suara aksesibilitas dari aplikasi lain, seperti nada pengetikan suara, menggunakan volume media.
 
-Kontrol pembacaan **Volume ucapan** beralih di antara volume-volume ini, dan kontrol pembacaan **Volume aksesibilitas** mengubah volume aksesibilitas. Lihat [](#sound-reading-controls).
+Kontrol pembacaan **Saluran audio SandFly** beralih di antara volume-volume ini, dan kontrol pembacaan **Volume aksesibilitas** mengubah volume aksesibilitas. Lihat [](#sound-reading-controls).
 
 ### Mengecilkan audio lain saat SandFly berbicara {#sound-ducking}
 
@@ -324,7 +324,7 @@ SandFly menggunakan sensor kedekatan untuk mendeteksi ponsel di dekat telinga An
 Kontrol pembacaan berikut mengubah setelan suara dan volume dengan geser ke atas atau ke bawah. Tambahkan melalui **Kontrol pembacaan**. Lihat [](#commands).
 
 - **Perangkat output audio**: beralih di antara pilihan pada **Perangkat output audio**.
-- **Volume ucapan**: beralih di antara pilihan volume pada **Kontrol volume untuk ucapan**.
+- **Saluran audio SandFly**: beralih di antara pilihan pada **Saluran audio SandFly**.
 - **Pengecilan volume audio**: mengaktifkan atau menonaktifkan **Pengecilan volume audio**.
 - **Volume aksesibilitas**: menaikkan atau menurunkan volume aksesibilitas.
 - **Volume media**, **Volume panggilan**, **Volume dering**, **Volume notifikasi**, dan **Volume alarm**: menaikkan atau menurunkan masing-masing volume satu langkah dan mengucapkan nilai volume barunya. Mengubah volume dering atau notifikasi ke atau dari mode senyap memerlukan **Akses Jangan Ganggu**.

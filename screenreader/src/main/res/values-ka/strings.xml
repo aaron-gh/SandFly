@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">წაშლა</string>
     <string name="summary_pref_tts_engine_default">სისტემის ნაგულისხმევი</string>
     <string name="title_pref_speech_pitch">მეტყველების სიმაღლე</string>
-    <string name="title_pref_speech_stream">წარმოთქმის ხმის დონე</string>
+    <string name="title_pref_speech_stream">SandFly-ის აუდიო არხი</string>
     <string name="summary_selector_speech_stream">გადართვა მისაწვდომობის, მედიის, ზარის მელოდიისა და საუბრის ხმის დონეებს შორის</string>
     <string name="speech_stream_accessibility">მისაწვდომობის ხმის სიმძლავრე</string>
     <string name="speech_stream_media">მედიის ხმა</string>

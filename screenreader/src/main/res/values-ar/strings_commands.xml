@@ -46,7 +46,7 @@
     <string name="title_pref_pause">الإيقاف المؤقت والإيقاف</string>
     <string name="title_pref_quick_settings_screen">الإعدادات السريعة</string>
     <string name="title_pref_speech">الكلام</string>
-    <string name="title_pref_speech_stream_control">التحكّم في مستوى صوت الكلام</string>
+    <string name="title_pref_speech_stream_control">قناة إخراج صوت SandFly</string>
     <string name="title_pref_touch">اللمس</string>
     <string name="title_pref_typing">الكتابة</string>
     <string name="title_pref_updates">التحديثات والتثبيت</string>

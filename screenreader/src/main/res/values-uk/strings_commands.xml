@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Пауза й вимкнення</string>
     <string name="title_pref_quick_settings_screen">Швидкі налаштування</string>
     <string name="title_pref_speech">Мовлення</string>
-    <string name="title_pref_speech_stream_control">Регулятор гучності мовлення</string>
+    <string name="title_pref_speech_stream_control">Аудіоканал SandFly</string>
     <string name="title_pref_touch">Дотик</string>
     <string name="title_pref_typing">Введення тексту</string>
     <string name="title_pref_updates">Оновлення й установлення</string>

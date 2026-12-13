@@ -237,7 +237,7 @@ Bedieningsgeluiden spelen vanaf de positie van het bedieningselement op het sche
 - **Luidspreker wanneer de telefoon niet bij je oor is**: wisselt gesprekken tussen de oorspeaker en de luidspreker. Zie [](#sound-calls).
 - **Spraak op de telefoon houden tijdens casten**: zie [](#sound-casting).
 - **Toegankelijkheidsaudio resetten na gesprekken**: zie [](#sound-calls).
-- **Volumeregeling voor spraak**: het volume dat spraak en geluiden gebruiken. Zie [](#sound-speech-volume).
+- **SandFly-audiokanaal**: het volume dat spraak en geluiden gebruiken. Zie [](#sound-speech-volume).
 - **Audiovolume verlagen**: zie [](#sound-ducking).
 - **Audio met lage latentie**: zie [](#sound-low-latency).
 
@@ -261,9 +261,9 @@ De leesinstelling **Audio-uitvoerapparaat** verandert de instelling met een swip
 
 Apparaten worden op naam vermeld, dus twee apparaten met dezelfde naam zijn één keuze. Tot een apparaat is verbonden, toont de instelling "Nog geen Bluetooth- of bedrade apparaten verbonden".
 
-### Kies het volume voor spraak {#sound-speech-volume}
+### Kies het SandFly-audiokanaal {#sound-speech-volume}
 
-**Audio-uitvoer** > **Volumeregeling voor spraak** bepaalt het volume waarop spraak en SandFly-geluiden worden afgespeeld:
+**Audio-uitvoer** > **SandFly-audiokanaal** bepaalt het volume waarop spraak en SandFly-geluiden worden afgespeeld:
 
 - **Toegankelijkheidsvolume**: de standaardwaarde.
 - **Mediavolume**.
@@ -274,7 +274,7 @@ Terwijl **Audio-uitvoerapparaat** audio naar de telefoonluidspreker stuurt, of n
 
 Terwijl spraak het toegankelijkheidsvolume niet gebruikt, speelt Android de toegankelijkheidsgeluiden van andere apps, zoals de tonen van spraakinvoer, op het mediavolume.
 
-De leesinstelling **Spraakvolume** wisselt tussen deze volumes, en de leesinstelling **Toegankelijkheidsvolume** verandert het toegankelijkheidsvolume. Zie [](#sound-reading-controls).
+De leesinstelling **SandFly-audiokanaal** wisselt tussen deze volumes, en de leesinstelling **Toegankelijkheidsvolume** verandert het toegankelijkheidsvolume. Zie [](#sound-reading-controls).
 
 ### Verlaag ander geluid terwijl SandFly spreekt {#sound-ducking}
 
@@ -312,7 +312,7 @@ SandFly gebruikt de afstandssensor om te detecteren dat de telefoon bij je oor i
 Deze leesinstellingen veranderen instellingen voor geluid en volume met een swipe omhoog of omlaag. Voeg ze toe in **Leesinstellingen**. Zie [](#commands).
 
 - **Audio-uitvoerapparaat**: wisselt tussen de keuzes van **Audio-uitvoerapparaat**.
-- **Spraakvolume**: wisselt tussen de volumes van **Volumeregeling voor spraak**.
+- **SandFly-audiokanaal**: wisselt tussen de keuzes van **SandFly-audiokanaal**.
 - **Audiovolume verlagen**: zet **Audiovolume verlagen** aan of uit.
 - **Toegankelijkheidsvolume**: verhoogt of verlaagt het toegankelijkheidsvolume.
 - **Mediavolume**, **Gespreksvolume**, **Belvolume**, **Meldingsvolume** en **Alarmvolume**: verhogen of verlagen elk volume met één stap en zeggen het nieuwe volume. Het bel- of meldingsvolume wijzigen naar of van stil vereist **Toegang tot Niet storen**.

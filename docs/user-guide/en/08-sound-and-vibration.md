@@ -264,7 +264,7 @@ Control sounds play from the position of the control on the screen: from the lef
 - **Speaker when away from your ear**: switches calls between the earpiece and the speaker. See [](#sound-calls).
 - **Keep speech on the phone while casting**: see [](#sound-casting).
 - **Reset accessibility audio after calls**: see [](#sound-calls).
-- **Volume control for speech**: the volume that speech and sounds use. See [](#sound-speech-volume).
+- **SandFly audio channel**: the volume that speech and sounds play at. See [](#sound-speech-volume).
 - **Audio ducking**: see [](#sound-ducking).
 - **Low-latency audio**: see [](#sound-low-latency).
 
@@ -296,9 +296,9 @@ Devices are listed by name, so two devices with the same name are one choice. Un
 
 While the chosen output isn't connected, speech and sounds play on the phone speaker. A Bluetooth device that you choose receives audio through Android routing, as in **Audio output device**. The setting is unavailable until a device is checked in **Change output with these devices**.
 
-### Choose the volume for speech {#sound-speech-volume}
+### Choose the SandFly audio channel {#sound-speech-volume}
 
-**Audio output** > **Volume control for speech** sets the volume that speech and SandFly sounds play at:
+**Audio output** > **SandFly audio channel** sets the volume that speech and SandFly sounds play at:
 
 - **Accessibility volume**: the default.
 - **Media volume**.
@@ -309,9 +309,9 @@ While **Audio output device** sends audio to the phone speaker or to a wired, US
 
 While speech doesn't use the accessibility volume, Android plays the accessibility sounds of other apps, such as the tones of voice typing, at the media volume.
 
-The **Speech volume** reading control switches between these volumes, and the **Accessibility volume** reading control changes the accessibility volume. See [](#sound-reading-controls).
+The **SandFly audio channel** reading control switches between these volumes, and the **Accessibility volume** reading control changes the accessibility volume. See [](#sound-reading-controls).
 
-The **Speech on earpiece** command, in the **Speech** category of commands, switches **Volume control for speech** to **Call volume, earpiece**, and back to the volume chosen before, or to **Accessibility volume** if that is unknown. SandFly announces the volume it switched to. The command has no gesture by default; see [](#gestures-change). It changes only where SandFly speech and sounds play, not the audio of other apps.
+The **Speech on earpiece** command, in the **Speech** category of commands, switches **SandFly audio channel** to **Call volume, earpiece**, and back to the volume chosen before, or to **Accessibility volume** if that is unknown. SandFly announces the volume it switched to. The command has no gesture by default; see [](#gestures-change). It changes only where SandFly speech and sounds play, not the audio of other apps.
 
 ### Lower other audio while SandFly speaks {#sound-ducking}
 
@@ -349,7 +349,7 @@ SandFly uses the proximity sensor to detect the phone at your ear.
 These reading controls change sound and volume settings with a swipe up or down. Add them in **Reading controls**. See [](#commands).
 
 - **Audio output device**: switches between the choices of **Audio output device**.
-- **Speech volume**: switches between the volumes of **Volume control for speech**.
+- **SandFly audio channel**: switches between the choices of **SandFly audio channel**.
 - **Audio ducking**: turns **Audio ducking** on or off.
 - **Accessibility volume**: raises or lowers the accessibility volume.
 - **Media volume**, **Call volume**, **Ring volume**, **Notification volume** and **Alarm volume**: raise or lower each volume one step and say the new volume. Changing the ring or notification volume to or from silent needs **Do Not Disturb access**.

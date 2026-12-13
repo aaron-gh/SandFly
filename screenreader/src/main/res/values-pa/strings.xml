@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">ਮਿਟਾਓ</string>
     <string name="summary_pref_tts_engine_default">ਸਿਸਟਮ ਪੂਰਵ-ਨਿਰਧਾਰਤ</string>
     <string name="title_pref_speech_pitch">ਸਪੀਚ ਪਿੱਚ</string>
-    <string name="title_pref_speech_stream">ਸਪੀਚ ਵੌਲਿਊਮ</string>
+    <string name="title_pref_speech_stream">SandFly ਆਡੀਓ ਚੈਨਲ</string>
     <string name="summary_selector_speech_stream">ਪਹੁੰਚਯੋਗਤਾ, ਮੀਡੀਆ, ਰਿੰਗ ਅਤੇ ਕਾਲ ਵਾਲੀਅਮ ਵਿਚਕਾਰ ਸਵਿਚ ਕਰੋ</string>
     <string name="speech_stream_accessibility">ਪਹੁੰਚਯੋਗਤਾ ਅਵਾਜ਼</string>
     <string name="speech_stream_media">ਮੀਡੀਆ ਵਾਲੀਅਮ</string>

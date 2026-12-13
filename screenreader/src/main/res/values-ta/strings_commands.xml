@@ -46,7 +46,7 @@
     <string name="title_pref_pause">இடைநிறுத்துதலும் முடக்குதலும்</string>
     <string name="title_pref_quick_settings_screen">விரைவு அமைப்புகள்</string>
     <string name="title_pref_speech">பேச்சு</string>
-    <string name="title_pref_speech_stream_control">பேச்சுக்கான ஒலியளவுக் கட்டுப்பாடு</string>
+    <string name="title_pref_speech_stream_control">SandFly ஆடியோ சேனல்</string>
     <string name="title_pref_touch">தொடுதல்</string>
     <string name="title_pref_typing">டைப் செய்தல்</string>
     <string name="title_pref_updates">புதுப்பிப்புகளும் நிறுவலும்</string>

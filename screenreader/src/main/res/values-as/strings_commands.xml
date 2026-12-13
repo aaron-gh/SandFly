@@ -46,7 +46,7 @@
     <string name="title_pref_pause">পজ আৰু অফ কৰা</string>
     <string name="title_pref_quick_settings_screen">ক্ষিপ্ৰ ছেটিং</string>
     <string name="title_pref_speech">কথন</string>
-    <string name="title_pref_speech_stream_control">কথনৰ ভলিউম নিয়ন্ত্ৰণ</string>
+    <string name="title_pref_speech_stream_control">SandFly অডিঅ’ চেনেল</string>
     <string name="title_pref_touch">স্পৰ্শ</string>
     <string name="title_pref_typing">টাইপিং</string>
     <string name="title_pref_updates">আপডেট আৰু ইনষ্টলেশ্বন</string>

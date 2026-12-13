@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Izbriši</string>
     <string name="summary_pref_tts_engine_default">Sistemsko privzeto</string>
     <string name="title_pref_speech_pitch">Govorna višina</string>
-    <string name="title_pref_speech_stream">Glasnost govora</string>
+    <string name="title_pref_speech_stream">Zvočni kanal SandFly</string>
     <string name="summary_selector_speech_stream">Preklapljanje med glasnostjo za dostopnost, predstavnost, zvonjenje in klice</string>
     <string name="speech_stream_accessibility">Glasnost za dostopnost</string>
     <string name="speech_stream_media">Glasnost predstavnosti</string>

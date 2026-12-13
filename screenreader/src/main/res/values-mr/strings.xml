@@ -1347,7 +1347,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="voice_profile_delete">हटवा</string>
     <string name="summary_pref_tts_engine_default">सिस्टम डीफॉल्ट</string>
     <string name="title_pref_speech_pitch">बोलण्याची पिच</string>
-    <string name="title_pref_speech_stream">उच्चारण व्‍हॉल्‍यूम</string>
+    <string name="title_pref_speech_stream">SandFly ऑडिओ चॅनल</string>
     <string name="summary_selector_speech_stream">प्रवेशयोग्यता, मीडिया, रिंग आणि कॉल व्हॉल्यूम दरम्यान स्विच करा</string>
     <string name="speech_stream_accessibility">अ‍ॅक्सेसिबिलिटी व्हॉल्यूम</string>
     <string name="speech_stream_media">मीडिया व्हॉल्यूम</string>

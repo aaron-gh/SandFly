@@ -46,7 +46,7 @@
     <string name="title_pref_pause">විරාම කිරීම සහ අක්‍රිය කිරීම</string>
     <string name="title_pref_quick_settings_screen">ඉක්මන් සැකසුම්</string>
     <string name="title_pref_speech">කථනය</string>
-    <string name="title_pref_speech_stream_control">කථනය සඳහා හඬ පරිමා පාලනය</string>
+    <string name="title_pref_speech_stream_control">SandFly ශ්‍රව්‍ය නාලිකාව</string>
     <string name="title_pref_touch">ස්පර්ශය</string>
     <string name="title_pref_typing">ටයිප් කිරීම</string>
     <string name="title_pref_updates">යාවත්කාලීන සහ ස්ථාපනය</string>

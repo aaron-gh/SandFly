@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Oʻchirish</string>
     <string name="summary_pref_tts_engine_default">Tizim standarti</string>
     <string name="title_pref_speech_pitch">Nutq balandligi</string>
-    <string name="title_pref_speech_stream">Nutqning balandligi</string>
+    <string name="title_pref_speech_stream">SandFly audio kanali</string>
     <string name="summary_selector_speech_stream">Maxsus imkoniyatlar, media, rington va suhbat ovoz balandliklari orasida almashish</string>
     <string name="speech_stream_accessibility">Maxsus imkoniyatlarda tovush balandligi</string>
     <string name="speech_stream_media">Media ovozi</string>
