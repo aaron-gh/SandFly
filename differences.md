@@ -929,6 +929,7 @@ In **Verbosity** > **Announcements**:
 - **Announce full charge**: SandFly speaks "Battery fully charged" and plays the **Full charge** sound once when the battery is full while the charger is connected, also with notification reading off. Off by default.
 - **Battery level**: SandFly speaks the battery level each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour, charging or not, and not while the screen is off. **Off** by default. **Battery level voice** is **Notification voice**, **SandFly's voice**, the default, or a voice profile.
 - **Announce keyboard shown or hidden**: SandFly speaks when an on-screen keyboard is shown or hidden. On by default.
+- **Announce browse mode on or off**: SandFly speaks "Browse mode on" and "Browse mode off" when browse mode changes, by **Smart browse mode**, by the keyboard shortcut or command, and when Escape stops editing in web content. On by default. With it off, only the browse mode sounds play.
 - **Caller voice**: the caller of an incoming call is said in **SandFly's voice**, the default, or in a voice profile.
 - **Caller volume**: the caller is said at **Same as the speech volume**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said at the speech volume.
 - **Announce call length**: when a phone call ends, SandFly speaks how long it lasted, from when the call was answered or dialed. Off by default.

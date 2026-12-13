@@ -1746,10 +1746,11 @@ public class KeyComboManager
     } else if (pipeline != null) {
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.part()
-              .sound(R.raw.browse_mode_on_v4_2)
-              .speech(
-                  context.getString(R.string.browse_mode_on_hint), INTERRUPTIVE_SPEAK_OPTIONS));
+          browseModeFeedback(
+              context,
+              R.raw.browse_mode_on_v4_2,
+              context.getString(R.string.browse_mode_on_hint),
+              INTERRUPTIVE_SPEAK_OPTIONS));
     }
     return true;
   }
@@ -2001,14 +2002,31 @@ public class KeyComboManager
     } else {
       pipeline.returnFeedback(
           EVENT_ID_UNTRACKED,
-          Feedback.part()
-              .sound(browseModeSoundResId)
-              .speech(
-                  browseModeStateDescription,
-                  makeSpeechFeedbackInterruptive
-                      ? INTERRUPTIVE_SPEAK_OPTIONS
-                      : UNINTERRUPTIBLE_BY_NEW_SPEECH_SPEAK_OPTIONS));
+          browseModeFeedback(
+              context,
+              browseModeSoundResId,
+              browseModeStateDescription,
+              makeSpeechFeedbackInterruptive
+                  ? INTERRUPTIVE_SPEAK_OPTIONS
+                  : UNINTERRUPTIBLE_BY_NEW_SPEECH_SPEAK_OPTIONS));
     }
+  }
+
+  /**
+   * The feedback of browse mode turning on or off: its sound, and {@code announcement} while
+   * Announce browse mode on or off is on.
+   */
+  static Feedback.Part.Builder browseModeFeedback(
+      Context context, int soundResId, CharSequence announcement, SpeakOptions speakOptions) {
+    Feedback.Part.Builder feedback = Feedback.part().sound(soundResId);
+    if (SharedPreferencesUtils.getBooleanPref(
+        SharedPreferencesUtils.getSharedPreferences(context),
+        context.getResources(),
+        R.string.pref_announce_browse_mode_key,
+        R.bool.pref_announce_browse_mode_default)) {
+      feedback.speech(announcement, speakOptions);
+    }
+    return feedback;
   }
 
   /**

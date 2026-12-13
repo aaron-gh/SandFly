@@ -241,7 +241,7 @@ The default shortcut of **Turn browse mode on or off** is:
 | Keyboard phone single-key keymap | SandFly key pressed twice; SandFly key + Q with Alt as the SandFly key |
 | Keyboard phone one-handed keymap | SandFly key held |
 
-SandFly plays a sound or says "Browse mode on" or "Browse mode off".
+SandFly plays a sound and says "Browse mode on" or "Browse mode off". To turn off the announcements and keep the sounds, turn off **Verbosity** > **Announce browse mode on or off**.
 
 In the keyboard phone keymaps, the commands that need browse mode in other keymaps work without it. In the keyboard phone single-key keymap, browse mode changes what letters do: B, C, D, I, K, L, R, T, U, V, X and the number keys 1 to 6 move as in browse mode of the SandFly keymap, and H, F, E and G move by heading, control, edit field and graphic in and outside browse mode. The SandFly key with one of these letters runs its shortcut outside browse mode, such as SandFly key + B for the bottom of the screen and SandFly key + K to move by the reading control. K and Shift + K in browse mode are **Navigate to next link, second key** and **Navigate to previous link, second key** in **Keyboard shortcuts**. The keyboard phone one-handed keymap has the same letters, held down instead of Shift + the letter to move back, such as B held for the previous button; to run a letter's shortcut outside browse mode, turn browse mode off. See [](#keyboards-phones).
 
