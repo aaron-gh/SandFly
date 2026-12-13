@@ -228,6 +228,12 @@ class LiveSearch(
       setOnClickListener { takeInputFocus(this) }
       setOnFocusChangeListener { _, hasFocus -> note("Field input focus: %b", hasFocus) }
       doAfterTextChanged { text ->
+        // A copy of the field's text that keeps its watcher also reports its changes here, such as
+        // when the field's description is made from it; only the field's own text is searched.
+        if (text !== this.text) {
+          note("Change of a copy of the field's text ignored")
+          return@doAfterTextChanged
+        }
         val changed = text?.toString().orEmpty()
         // Without the text itself: which change listed other results, such as a keyboard's.
         val others = changed.filter { !it.isLetterOrDigit() && it != ' ' }
