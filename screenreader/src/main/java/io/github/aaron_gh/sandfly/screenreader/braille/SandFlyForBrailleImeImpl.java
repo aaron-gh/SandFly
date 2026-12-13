@@ -16,8 +16,11 @@ import static com.google.common.collect.ImmutableSet.toImmutableSet;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Region;
+import android.text.TextUtils;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
+import android.view.accessibility.AccessibilityNodeInfo;
+import android.view.accessibility.AccessibilityWindowInfo;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import androidx.annotation.VisibleForTesting;
@@ -42,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.AnnounceType;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.ArrayUtils;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -153,6 +157,21 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
         return screenReaderActionPerformer.performAction(action, INPUT_MODE_BRAILLE_KEYBOARD, args);
       }
     }
+  }
+
+  @Override
+  public boolean isActiveWindowOf(String packageName) {
+    for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(service)) {
+      if (!window.isActive()) {
+        continue;
+      }
+      if (window.getType() != AccessibilityWindowInfo.TYPE_APPLICATION) {
+        return false;
+      }
+      @Nullable AccessibilityNodeInfo root = window.getRoot();
+      return root != null && TextUtils.equals(root.getPackageName(), packageName);
+    }
+    return false;
   }
 
   @Override

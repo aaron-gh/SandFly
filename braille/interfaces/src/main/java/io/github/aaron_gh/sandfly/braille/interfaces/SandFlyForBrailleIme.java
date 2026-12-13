@@ -75,6 +75,11 @@ public interface SandFlyForBrailleIme {
    */
   void onBrailleImeInactivated(boolean usePassThrough);
 
+  /** Whether the active window is an app window of {@code packageName}. */
+  default boolean isActiveWindowOf(String packageName) {
+    return true;
+  }
+
   /** TalkBack provides the ability to enable BrailleIme. */
   boolean setInputMethodEnabled();
 
