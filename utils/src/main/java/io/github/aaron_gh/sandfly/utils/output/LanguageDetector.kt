@@ -34,7 +34,8 @@ import java.util.concurrent.ConcurrentHashMap
  * 1. the one language, of the voice's and those added in [LanguageVoices], written in its script;
  * 2. if several are, the one whose letters it uses where the others don't, such as і for Ukrainian;
  * 3. else the one [LanguageGuesser] finds from its words, if that is on and the piece is long;
- * 4. else, if that is on, the one whose own letters any of its words use, if only one is;
+ * 4. else, if its words were identified as none of them, the one whose own letters any of its
+ *    words use, if only one is;
  * 5. else the language set for the script, or the voice's, or the first added;
  * 6. if none is, the language of the script whose letters only it has, such as Ukrainian for є or ї,
  *    else the language most often written in the script, such as Greek for Greek letters.
@@ -267,19 +268,17 @@ object LanguageDetector {
     byLetters(votes, piece, candidates, base)?.let {
       return it
     }
-    if (state.identifyFromWords) {
-      if (guesser != null) {
-        val pieceText = text.subSequence(piece.start, piece.end).toString()
-        if (pieceText.count { Character.isLetter(it) } >= MIN_GUESS_LETTERS) {
-          val guessed = guesser.guess(pieceText, candidates.map { it.language })
-          candidates.firstOrNull { it.language == guessed }?.let {
-            return it
-          }
+    if (state.identifyFromWords && guesser != null) {
+      val pieceText = text.subSequence(piece.start, piece.end).toString()
+      if (pieceText.count { Character.isLetter(it) } >= MIN_GUESS_LETTERS) {
+        val guessed = guesser.guess(pieceText, candidates.map { it.language })
+        candidates.firstOrNull { it.language == guessed }?.let {
+          return it
         }
-      }
-      // Words not identified as any of the candidates, or too short to identify.
-      onlyLanguageWithItsOwnLetters(votes, candidates)?.let {
-        return it
+        // Words not identified as any of the candidates.
+        onlyLanguageWithItsOwnLetters(votes, candidates)?.let {
+          return it
+        }
       }
     }
     return base
