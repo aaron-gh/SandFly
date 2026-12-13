@@ -2873,6 +2873,12 @@
     <string name="braille_app_prompt">Type an app\'s name in braille</string>
     <!-- Spoken when the braille surface for opening an app closes without opening one. [CHAR LIMIT=NONE] -->
     <string name="braille_app_closed">Braille app search closed</string>
+    <!-- Command: the user types the start of an app's name on a physical keyboard, and the app opens. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_keyboard_app_name">Type an app\'s name on the keyboard to open it</string>
+    <!-- Spoken when app search is ready for typing on a physical keyboard; also the hint of its search field. [CHAR LIMIT=NONE] -->
+    <string name="keyboard_app_prompt">Type an app\'s name</string>
+    <!-- Spoken when app search for a physical keyboard closes without opening an app. [CHAR LIMIT=NONE] -->
+    <string name="keyboard_app_closed">App search closed</string>
     <!--
       Title of the Braille commands screen and of the braille surface on the whole screen on which
       each braille cell typed runs a SandFly command. Also spoken when the surface shows. [CHAR LIMIT=NONE]

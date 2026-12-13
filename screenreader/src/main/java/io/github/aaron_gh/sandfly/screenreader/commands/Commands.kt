@@ -1183,6 +1183,7 @@ object Commands {
         )
         gesture(R.string.shortcut_value_write_app_name, R.string.shortcut_write_app_name)
         gesture(R.string.shortcut_value_braille_app_name, R.string.shortcut_braille_app_name)
+        gesture(R.string.shortcut_value_keyboard_app_name, R.string.shortcut_keyboard_app_name)
         gesture(
           R.string.shortcut_value_voice_commands,
           R.string.shortcut_voice_commands,
