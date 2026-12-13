@@ -28,7 +28,6 @@ import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.graphics.Region
-import android.media.AudioAttributes
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
@@ -67,6 +66,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH_CAN_IGNORE_INTERRUPTS
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import io.github.aaron_gh.sandfly.utils.output.ThemeVibrations
+import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
 
 /**
  * Gives games direct touch. While an app the user turned on is in front, touches go straight to it.
@@ -938,7 +938,7 @@ constructor(
     if (DirectTouchSettings.isHapticsEnabled(prefs)) {
       val vibrator = service.getSystemService(Vibrator::class.java)
       val themeName = if (on) THEME_ON else THEME_OFF
-      if (vibrator == null || !ThemeVibrations.play(vibrator, themeName, VIBRATION_ATTRIBUTES)) {
+      if (vibrator == null || !ThemeVibrations.play(vibrator, themeName)) {
         vibrate(if (on) ON_PATTERN else OFF_PATTERN)
       }
     }
@@ -953,8 +953,7 @@ constructor(
     if (vibrator == null || !vibrator.hasVibrator()) {
       return
     }
-    @Suppress("DEPRECATION") // The attributes overload is the one that reaches API 26.
-    vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1), VIBRATION_ATTRIBUTES)
+    VibrationSettings.vibrate(vibrator, VibrationEffect.createWaveform(pattern, -1))
   }
 
   companion object {
@@ -974,11 +973,6 @@ constructor(
     private const val THEME_OFF = "direct_touch_off"
     private val ON_PATTERN = longArrayOf(0, 15, 100, 15)
     private val OFF_PATTERN = longArrayOf(0, 40)
-    private val VIBRATION_ATTRIBUTES: AudioAttributes =
-      AudioAttributes.Builder()
-        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-        .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
-        .build()
     private val IGNORED_PACKAGES = setOf(SYSTEM_UI, "android", "com.google.android.gms")
   }
 }

@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_INTERRUPT
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MODE_QUEUE
+import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
 import java.io.IOException
@@ -221,8 +222,7 @@ class ScriptFeedback(
     }
     val vibrator =
       service.getSystemService(Vibrator::class.java)?.takeIf { it.hasVibrator() } ?: return
-    @Suppress("DEPRECATION")
-    vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0) + pattern, -1), SONIFICATION)
+    VibrationSettings.vibrate(vibrator, VibrationEffect.createWaveform(longArrayOf(0) + pattern, -1))
   }
 
   private fun soundOn(): Boolean =

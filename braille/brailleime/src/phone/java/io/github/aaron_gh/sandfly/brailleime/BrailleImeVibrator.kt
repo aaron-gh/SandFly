@@ -111,7 +111,7 @@ class BrailleImeVibrator private constructor(context: Context) {
 
   // Through the pattern parser, so that Vibration strength and Vibration type apply.
   private fun playOwn(vibrationType: VibrationType) {
-    vibrator.vibrate(VibrationSettings.parser(vibrator).parse(vibrationType.pattern()))
+    VibrationSettings.vibrate(vibrator, VibrationSettings.parser(vibrator).parse(vibrationType.pattern()))
   }
 
   companion object {

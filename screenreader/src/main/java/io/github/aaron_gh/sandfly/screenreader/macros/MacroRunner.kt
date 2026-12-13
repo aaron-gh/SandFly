@@ -47,6 +47,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
+import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
 
 /**
  * Runs macros, one at a time: starting a macro stops the one running.
@@ -289,9 +290,12 @@ object MacroRunner {
         Macros.DoKind.VIBRATE -> {
           val vibrator =
             service.getSystemService(android.os.Vibrator::class.java)?.takeUnless { OutputMute.isVibrationMuted() }
-          vibrator?.vibrate(
-            android.os.VibrationEffect.createOneShot(step.number.coerceIn(1, 5_000).toLong(), android.os.VibrationEffect.DEFAULT_AMPLITUDE)
-          )
+          vibrator?.let {
+            VibrationSettings.vibrate(
+              it,
+              android.os.VibrationEffect.createOneShot(step.number.coerceIn(1, 5_000).toLong(), android.os.VibrationEffect.DEFAULT_AMPLITUDE),
+            )
+          }
           runStep(index + 1)
         }
         Macros.DoKind.PLAY_TONE -> {
