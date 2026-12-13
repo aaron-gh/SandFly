@@ -319,7 +319,7 @@ public class FeedbackController {
 
     // Starting a vibration waits for the system, so it is done off the main thread, where it would
     // hold up the speech for the same gesture or focus change.
-    VIBRATION_EXECUTOR.execute(() -> mVibrator.vibrate(effect));
+    VIBRATION_EXECUTOR.execute(() -> VibrationSettings.vibrate(mVibrator, effect));
 
     return true;
   }

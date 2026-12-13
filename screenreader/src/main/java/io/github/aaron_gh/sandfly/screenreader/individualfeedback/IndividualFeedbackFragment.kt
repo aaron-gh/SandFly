@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser
+import io.github.aaron_gh.sandfly.utils.output.VibrationSettings
 
 /**
  * A switch for each sound and each vibration. Each switch has a Preview action, which screen reader
@@ -196,7 +197,7 @@ class IndividualFeedbackFragment : SandFlyBaseFragment() {
       ) / 100f
     )
     parser.setType(prefs.getString(context.getString(R.string.pref_vibration_type_key), null))
-    vibrator.vibrate(parser.parse(pattern))
+    VibrationSettings.vibrate(vibrator, parser.parse(pattern))
     previewVibrator = vibrator
   }
 

@@ -16,6 +16,10 @@
 
 package io.github.aaron_gh.sandfly.utils.output
 
+import android.media.AudioAttributes
+import android.os.Build
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
 import android.os.Vibrator
 
 /**
@@ -33,4 +37,24 @@ object VibrationSettings {
       setStrength(strength)
       setType(type)
     }
+
+  /**
+   * Plays [effect] with the accessibility vibration usage, so the system Touch feedback intensity
+   * scales it after Vibration strength.
+   */
+  @JvmStatic
+  fun vibrate(vibrator: Vibrator, effect: VibrationEffect) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ACCESSIBILITY))
+    } else {
+      @Suppress("DEPRECATION") // The only overload with a usage before API 33.
+      vibrator.vibrate(effect, AUDIO_ATTRIBUTES)
+    }
+  }
+
+  private val AUDIO_ATTRIBUTES: AudioAttributes =
+    AudioAttributes.Builder()
+      .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+      .setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY)
+      .build()
 }
