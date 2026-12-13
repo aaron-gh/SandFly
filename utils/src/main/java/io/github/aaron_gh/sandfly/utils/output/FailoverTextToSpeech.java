@@ -1357,6 +1357,25 @@ public class FailoverTextToSpeech {
     }
   }
 
+  /**
+   * Queues no audio in place of line breaks or spaces on their own, which some engines name, such as
+   * "line feed". The engine's queue still reports the utterance's start and end, as it would for
+   * the text, so speech pauses there as long as before.
+   */
+  private int engineSilence(int queueMode, Bundle bundle, String utteranceId) {
+    engineRequests.incrementAndGet();
+    @Nullable Integer usage = usageOf(bundle);
+    if (usage == null) {
+      return tts.playSilentUtterance(0, queueMode, utteranceId);
+    }
+    tts.setAudioAttributes(attributesFor(usage));
+    try {
+      return tts.playSilentUtterance(0, queueMode, utteranceId);
+    } finally {
+      applyAudioAttributes();
+    }
+  }
+
   public static @Nullable String getSelectedEngine(Context context) {
     String preferred = readPreferredEngine(SharedPreferencesUtils.getSharedPreferences(context));
     return (preferred != null)
@@ -1477,7 +1496,11 @@ public class FailoverTextToSpeech {
     // For every voice, the emoji and language voices too.
     speechOutput.speechStarted();
 
+    // Line breaks and spaces on their own, such as a blank line between paragraphs, are silence
+    // from the main engine.
+    boolean blank = LineBreaks.isBlank(text);
     if (utteranceId != null
+        && !blank
         && params.containsKey(EmojiSpeech.SPEECH_PARAM_EMOJI)
         && emojiVoice.isInUse()) {
       speakEmoji(
@@ -1494,7 +1517,8 @@ public class FailoverTextToSpeech {
           eventId);
       return;
     }
-    @Nullable ProfileVoice languageVoice = utteranceId == null ? null : languageVoiceFor(params);
+    @Nullable ProfileVoice languageVoice =
+        utteranceId == null || blank ? null : languageVoiceFor(params);
     if (languageVoice != null) {
       speakWithLanguageVoice(
           languageVoice,
@@ -3178,7 +3202,7 @@ public class FailoverTextToSpeech {
     if (utteranceId != null) {
       utteranceTexts.put(utteranceId, text);
     }
-    SpeechCacheManager speechCacheManager = usableSpeechCache();
+    SpeechCacheManager speechCacheManager = LineBreaks.isBlank(text) ? null : usableSpeechCache();
     if (speechCacheManager == null) {
       return speakInChunks(text, queueMode, bundle, utteranceId, locale);
     }
@@ -3320,6 +3344,12 @@ public class FailoverTextToSpeech {
             : preferNewerGoogleVoiceModel;
     boolean useNewerGoogleModel =
         prefersNewerModel && Objects.equals(ttsEngine, PACKAGE_GOOGLE_TTS);
+    if (utteranceId != null && LineBreaks.isBlank(text)) {
+      if (queueMode != QUEUE_ADD) {
+        LowLatencyAudio.stopAllStreams();
+      }
+      return engineSilence(queueMode, bundle, utteranceId);
+    }
     @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle), useNewerGoogleModel);
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
       return engineSpeak(text, queueMode, bundle, utteranceId);
