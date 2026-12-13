@@ -16,8 +16,11 @@
 package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import android.content.Context
+import android.os.SystemClock
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.SpellChecker
 
@@ -106,6 +109,7 @@ internal object SandFlySpelling {
       val suggester = suggester(context) ?: return null
       val string = text.toString()
       if (string == lastText && suggester === lastSuggester) return lastResult
+      val start = SystemClock.elapsedRealtime()
       val found = ArrayList<SpellChecker.Misspelling>()
       var i = 0
       var words = 0
@@ -123,12 +127,25 @@ internal object SandFlySpelling {
         words++
         val (before, sentenceStart) = contextOf(string, i)
         if (isChecked(string, i, end, word) && !isSpelledRight(suggester, word)) {
-          val suggestions =
-            suggester.suggestions(word, MAX_SUGGESTIONS, before ?: previous, sentenceStart)
-          found += SpellChecker.Misspelling(i, end, suggestions.toTypedArray())
+          // Finding corrections searches the word list, which can take tens of milliseconds a word:
+          // only for the words whose corrections are read, such as the one at the cursor.
+          val previousWord = before ?: previous
+          found +=
+            SpellChecker.Misspelling(i, end) {
+              suggester
+                .suggestions(word, MAX_SUGGESTIONS, previousWord, sentenceStart)
+                .toTypedArray()
+            }
         }
         previous = word
         i = end
+      }
+      val took = SystemClock.elapsedRealtime() - start
+      if (took >= SLOW_CHECK_MS) {
+        val note =
+          "Took $took ms: ${string.length} characters, $words words, ${found.size} misspelled"
+        LogUtils.w(TAG, "Proofreading %s", note)
+        ReportNotes.proofreading.add(note)
       }
       lastText = string
       lastSuggester = suggester
@@ -159,6 +176,10 @@ internal object SandFlySpelling {
       const val MAX_WORDS = 4_000
       const val MAX_MISSPELLINGS = 200
       const val MAX_SUGGESTIONS = 5
+      const val TAG = "SandFlyProofreading"
+
+      /** A check that takes this long on the main thread is logged. */
+      const val SLOW_CHECK_MS = 100L
     }
   }
 }

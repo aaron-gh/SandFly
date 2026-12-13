@@ -248,6 +248,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     // Each letter typed is a note, and another for the results.
     private const val MAX_SEARCH_FIELD_ENTRIES = 60
 
+    /**
+     * Each proofreading check with the downloaded dictionary that took 100 ms or more on the main
+     * thread: how long, and the text's numbers of characters, words and misspelled words.
+     */
+    @JvmField val proofreading = ReportNotes(MAX_ENTRIES)
+
     // A move by the app is one note for the move and one or two for its events.
     private const val MAX_TEXT_MOVE_ENTRIES = 60
 
