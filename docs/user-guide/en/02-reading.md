@@ -55,6 +55,8 @@ With **Navigation** > **Wrap around** on, which is the default, a swipe past the
 - To activate the focused item, double-tap anywhere on the screen. This is the **Activate** command.
 - To touch and hold the focused item, as a long press does, double-tap and hold. This is the **Touch and hold** command.
 
+Double-tap and hold holds a touch on the item for as long as your finger stays down. **Touch and hold** run from another gesture, a key or a menu long clicks the item instead, except on an item of the home app, where it holds a touch on the item for the long-press time, so that the app's quick actions stay open.
+
 When the **Actions** reading control is selected, a double-tap performs the action chosen in it. See [](#reading-controls).
 
 With **Typing** > **Double-tap moves cursor to start or end** on, a double-tap on the text field that you are typing in moves the cursor to the start or end of the text. See [](#typing-double-tap-cursor).

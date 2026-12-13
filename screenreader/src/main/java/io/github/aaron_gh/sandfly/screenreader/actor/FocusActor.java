@@ -56,6 +56,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.Accessibil
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch;
+import io.github.aaron_gh.sandfly.screenreader.macros.TouchHold;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.utils.LinkUtils;
@@ -322,16 +323,31 @@ public class FocusActor implements UserInputEventListener {
   public boolean longClickCurrentFocus(EventId eventId) {
     AccessibilityNodeInfoCompat currentFocus =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
-    return longClickNode(currentFocus, eventId);
+    return longClickNode(currentFocus, eventId, /* touchInHomeApp= */ true);
   }
 
   public boolean longClickNode(AccessibilityNodeInfoCompat node, EventId eventId) {
+    return longClickNode(node, eventId, /* touchInHomeApp= */ false);
+  }
+
+  /**
+   * Long presses {@code node} with the long click action, or with {@code touchInHomeApp}, for the
+   * Touch and hold command, with a touch held on it when it is an item of the home app; see {@link
+   * TouchHold#longPressInHomeApp}.
+   */
+  private boolean longClickNode(
+      AccessibilityNodeInfoCompat node, EventId eventId, boolean touchInHomeApp) {
     if (node == null || pipeline == null) {
       return false;
     }
     node = Scripts.actionTarget(node, true);
     AccessibilityNodeInfoCompat item = itemOfTextInside(node, ACTION_LONG_CLICK.getId());
     AccessibilityNodeInfoCompat target = (item != null) ? item : node;
+    if (touchInHomeApp && service instanceof SandFlyService sandFly
+        && TouchHold.longPressInHomeApp(sandFly, target)) {
+      noteActivation("Long press with a held touch in the home app", target, true);
+      return true;
+    }
     boolean pressed =
         pipeline.returnFeedback(eventId, Feedback.nodeAction(target, ACTION_LONG_CLICK.getId()));
     noteActivation(
