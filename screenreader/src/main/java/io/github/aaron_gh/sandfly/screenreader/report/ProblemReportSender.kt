@@ -385,9 +385,9 @@ object ProblemReportSender {
    * the focused item, macro Actions condition checks, speech that apps caused by themselves, audio
    * changes, typing from Gboard's popup, passthrough region changes, edge menu touches, short main
    * thread stalls, send button presses, screen-off speech, keys pressed in keyboard shortcut dialogs,
-   * gesture trainer tries, moves through text with reading controls and the windows on the screen
-   * when Report a problem was opened, then the last gesture lines, and then the ends of the logs of
-   * SandFly's other processes, such as the one that runs on-device AI.
+   * gesture trainer tries, moves through text with reading controls, slow proofreading checks and
+   * the windows on the screen when Report a problem was opened, then the last gesture lines, and
+   * then the ends of the logs of SandFly's other processes, such as the one that runs on-device AI.
    */
   @WorkerThread
   private fun logWithCrash(context: Context, snapshot: LogcatSnapshot?): String? {
@@ -413,6 +413,7 @@ object ProblemReportSender {
     val shortcutDialog = ReportNotes.shortcutDialog.read()
     val gestureTrainer = ReportNotes.gestureTrainer.read()
     val textMoves = ReportNotes.textMoves.read()
+    val proofreading = ReportNotes.proofreading.read()
     val windows = ReportNotes.windows.read()
     val others = snapshot?.others ?: otherProcessLogs(context)
     val log = snapshot?.main ?: readLog(Process.myPid(), LOG_LINES, MAIN_LOG_PRIORITY)
@@ -441,6 +442,7 @@ object ProblemReportSender {
         "Keyboard shortcut dialog log" to shortcutDialog,
         "Gesture trainer log" to gestureTrainer,
         "Text navigation log" to textMoves,
+        "Slow proofreading log" to proofreading,
         "Windows log" to windows,
       )
     if (sections.all { it.second == null } && others.isEmpty() && gestures.isEmpty()) {

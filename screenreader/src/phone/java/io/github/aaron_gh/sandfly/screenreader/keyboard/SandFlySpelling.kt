@@ -20,6 +20,7 @@ import android.os.SystemClock
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordList
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordSuggester
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.SpellChecker
 
@@ -141,14 +142,10 @@ internal object SandFlySpelling {
       }
       val took = SystemClock.elapsedRealtime() - start
       if (took >= SLOW_CHECK_MS) {
-        LogUtils.w(
-          TAG,
-          "Proofreading took %d ms: %d characters, %d words, %d misspelled",
-          took,
-          string.length,
-          words,
-          found.size,
-        )
+        val note =
+          "Took $took ms: ${string.length} characters, $words words, ${found.size} misspelled"
+        LogUtils.w(TAG, "Proofreading %s", note)
+        ReportNotes.proofreading.add(note)
       }
       lastText = string
       lastSuggester = suggester
