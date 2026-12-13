@@ -222,6 +222,7 @@ Under **Time announcements**:
 - **Turn on Alarms and reminders**: opens the Android setting that lets SandFly say the time exactly on time. Without it, Android can delay the announcements. Shown only while **Say the time every** isn't **Off** and the setting is off. SandFly also opens this Android setting when you choose an interval for **Say the time every** or turn on **Read notifications every day**, unless it is already on.
 - **Time format**: what SandFly says, with the placeholders `{time}`, `{date}` and `{battery}`, the battery percentage. The default is "It's {time}".
 - **Voice**: **Notification voice**, the default, **SandFly's voice**, or a voice profile.
+- **Quiet hours**: the time isn't said at intervals from **Start** up to **End**, 22:00 and 07:00 by default. **End** can be earlier than **Start**, for a period that crosses midnight. The time is still said at **End**. Commands that say the time aren't affected. Off by default.
 
 Summaries are read in the notification voice.
 

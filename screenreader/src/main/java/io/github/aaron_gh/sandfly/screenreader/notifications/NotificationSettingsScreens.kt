@@ -198,6 +198,8 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
       preference is EditTextPreference -> setUpText(preference, key)
       key == NotificationSettings.Companion.Keys.QUIET_START ||
         key == NotificationSettings.Companion.Keys.QUIET_END ||
+        key == SpokenSchedules.KEY_CLOCK_QUIET_START ||
+        key == SpokenSchedules.KEY_CLOCK_QUIET_END ||
         key == SpokenSchedules.KEY_SUMMARY_TIME -> setUpTime(preference, key)
       key == KEY_ACCESS -> preference.setOnPreferenceClickListener {
         openAccessSettings(context)
@@ -249,6 +251,8 @@ abstract class NotificationXmlFragment(@XmlRes xml: Int, @StringRes private val 
       when (key) {
         NotificationSettings.Companion.Keys.QUIET_START -> NotificationSettings().quietStartMinutes
         NotificationSettings.Companion.Keys.QUIET_END -> NotificationSettings().quietEndMinutes
+        SpokenSchedules.KEY_CLOCK_QUIET_START -> SpokenSchedules.DEFAULT_CLOCK_QUIET_START
+        SpokenSchedules.KEY_CLOCK_QUIET_END -> SpokenSchedules.DEFAULT_CLOCK_QUIET_END
         else -> 8 * 60
       }
     fun current() = NotificationSettings.int(prefs, key, default)

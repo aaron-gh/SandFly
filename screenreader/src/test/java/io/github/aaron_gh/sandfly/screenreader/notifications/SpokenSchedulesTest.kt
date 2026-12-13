@@ -112,6 +112,70 @@ class SpokenSchedulesTest {
   }
 
   @Test
+  fun quietHoursAcrossMidnightIncludeStartButNotEnd() {
+    val quiet = SpokenSchedules.QuietHours(22 * 60, 7 * 60)
+    assertTrue(quiet.contains(22 * 60))
+    assertTrue(quiet.contains(23 * 60 + 59))
+    assertTrue(quiet.contains(0))
+    assertTrue(quiet.contains(6 * 60 + 59))
+    assertFalse(quiet.contains(7 * 60))
+    assertFalse(quiet.contains(12 * 60))
+    assertFalse(quiet.contains(21 * 60 + 59))
+  }
+
+  @Test
+  fun quietHoursWithinADay() {
+    val quiet = SpokenSchedules.QuietHours(13 * 60, 15 * 60)
+    assertFalse(quiet.contains(12 * 60 + 59))
+    assertTrue(quiet.contains(13 * 60))
+    assertTrue(quiet.contains(14 * 60 + 30))
+    assertFalse(quiet.contains(15 * 60))
+    assertFalse(SpokenSchedules.QuietHours(8 * 60, 8 * 60).contains(8 * 60))
+  }
+
+  @Test
+  fun nextClockTimeSkipsQuietHours() {
+    val utcZone = TimeZone.getTimeZone("UTC")
+    val quiet = SpokenSchedules.QuietHours(22 * 60, 7 * 60)
+    // 21:50: 22:00 to 06:45 are quiet, 07:00 is said.
+    assertEquals(
+      utc("2026-12-14T07:00:00Z"),
+      SpokenSchedules.nextClockTime(utc("2026-12-13T21:50:00Z"), 15, utcZone, quiet),
+    )
+    // 21:31: 21:45 is before quiet hours.
+    assertEquals(
+      utc("2026-12-13T21:45:00Z"),
+      SpokenSchedules.nextClockTime(utc("2026-12-13T21:31:00Z"), 15, utcZone, quiet),
+    )
+    // Inside quiet hours at 03:00.
+    assertEquals(
+      utc("2026-12-14T07:00:00Z"),
+      SpokenSchedules.nextClockTime(utc("2026-12-14T03:00:00Z"), 60, utcZone, quiet),
+    )
+    // Quiet hours within a day: 13:00 to 15:00.
+    assertEquals(
+      utc("2026-12-13T15:00:00Z"),
+      SpokenSchedules.nextClockTime(
+        utc("2026-12-13T12:00:00Z"),
+        60,
+        utcZone,
+        SpokenSchedules.QuietHours(13 * 60, 15 * 60),
+      ),
+    )
+  }
+
+  @Test
+  fun quietHoursAreReadOnlyWhileOn() {
+    val prefs =
+      RuntimeEnvironment.getApplication()
+        .getSharedPreferences("clock-quiet", Context.MODE_PRIVATE)
+    prefs.edit().clear().putInt(SpokenSchedules.KEY_CLOCK_QUIET_START, 23 * 60).commit()
+    assertEquals(null, SpokenSchedules.clockQuietHours(prefs))
+    prefs.edit().putBoolean(SpokenSchedules.KEY_CLOCK_QUIET_HOURS, true).commit()
+    assertEquals(SpokenSchedules.QuietHours(23 * 60, 7 * 60), SpokenSchedules.clockQuietHours(prefs))
+  }
+
+  @Test
   fun repeatedHourAfterFallBackGoesToTheNextHour() {
     // 1:00 CST, the second 1:00 of the night.
     assertEquals(

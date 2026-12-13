@@ -42,8 +42,8 @@ import java.util.Date
 import java.util.TimeZone
 
 /**
- * Speech at set times: the time, every so often, and a summary of the notifications once a day.
- * The alarms are allowed while the device is idle (Doze), exact when SandFly has Alarms and
+ * Speech at set times: the time, every so often outside its quiet hours, and a summary of the
+ * notifications once a day. The alarms are allowed while the device is idle (Doze), exact when SandFly has Alarms and
  * reminders, and set again after each one and when the settings, time or time zone change.
  */
 class SpokenSchedules(
@@ -141,7 +141,7 @@ class SpokenSchedules(
       // Kept for the Time announcements on or off command, also when the interval was set before
       // it existed and is turned off later in settings.
       rememberClockInterval(prefs, interval)
-      clockAlarmAt = nextClockTime(now, interval)
+      clockAlarmAt = nextClockTime(now, interval, quiet = clockQuietHours(prefs))
       set(alarms, clockAlarmAt, clockAlarm)
     }
     if (prefs.getBoolean(KEY_SUMMARY_DAILY, false)) {
@@ -173,6 +173,12 @@ class SpokenSchedules(
     schedule()
     val elapsed = SystemClock.elapsedRealtime()
     if (lastClockAt != 0L && elapsed - lastClockAt < MIN_CLOCK_GAP_MS) return
+    val quiet = clockQuietHours(prefs)
+    if (quiet != null && quiet.contains(minuteOfDay(System.currentTimeMillis()))) {
+      // An inexact alarm that went off late, inside quiet hours.
+      LogUtils.d(TAG, "Time not said in quiet hours")
+      return
+    }
     lastClockAt = elapsed
     val text = clockText(context, prefs.getString(KEY_CLOCK_FORMAT, null).orEmpty())
     if (text.isNotBlank()) sayTime(text)
@@ -181,6 +187,14 @@ class SpokenSchedules(
   private fun onSummary() {
     schedule()
     readSummary()
+  }
+
+  /**
+   * The quiet hours of the time announcements: the time isn't said from [start] up to [end], in
+   * minutes after midnight. [end] before [start] crosses midnight; equal times are no quiet hours.
+   */
+  data class QuietHours(val start: Int, val end: Int) {
+    fun contains(minuteOfDay: Int): Boolean = isBetween(minuteOfDay, start, end)
   }
 
   companion object {
@@ -207,6 +221,11 @@ class SpokenSchedules(
     const val KEY_SUMMARY_NEWEST_FIRST = "pref_notification_summary_newest_first"
     const val KEY_SUMMARY_NAME = "pref_notification_summary_name"
     const val KEY_SUMMARY_GAP = "pref_notification_summary_gap"
+    const val KEY_CLOCK_QUIET_HOURS = "pref_notification_clock_quiet_hours"
+    const val KEY_CLOCK_QUIET_START = "pref_notification_clock_quiet_start"
+    const val KEY_CLOCK_QUIET_END = "pref_notification_clock_quiet_end"
+    const val DEFAULT_CLOCK_QUIET_START = 22 * 60
+    const val DEFAULT_CLOCK_QUIET_END = 7 * 60
     /** The interval that turning time announcements on again sets. */
     const val KEY_CLOCK_LAST_INTERVAL = "pref_notification_clock_last_interval"
     /** The interval, in minutes, that turning time announcements on sets when none was set before. */
@@ -244,17 +263,37 @@ class SpokenSchedules(
       return true
     }
 
+    /** The quiet hours of the time announcements, or null while they are off. */
+    fun clockQuietHours(prefs: SharedPreferences): QuietHours? {
+      if (!prefs.getBoolean(KEY_CLOCK_QUIET_HOURS, false)) return null
+      return QuietHours(
+        NotificationSettings.int(prefs, KEY_CLOCK_QUIET_START, DEFAULT_CLOCK_QUIET_START)
+          .coerceIn(0, MINUTES_PER_DAY - 1),
+        NotificationSettings.int(prefs, KEY_CLOCK_QUIET_END, DEFAULT_CLOCK_QUIET_END)
+          .coerceIn(0, MINUTES_PER_DAY - 1),
+      )
+    }
+
+    /** The minutes after midnight that the clock in [zone] shows at [at]. */
+    fun minuteOfDay(at: Long, zone: TimeZone = TimeZone.getDefault()): Int =
+      Math.floorMod(Math.floorDiv(at + zone.getOffset(at), MINUTE_MS), MINUTES_PER_DAY.toLong()).toInt()
+
     /**
      * The first minute after [now] at which the clock in [zone] shows a multiple of
-     * [intervalMinutes] from midnight. Walks real minutes, so a clock change for daylight saving
-     * time never gives a time at or before [now].
+     * [intervalMinutes] from midnight, outside [quiet]. Walks real minutes, so a clock change for
+     * daylight saving time never gives a time at or before [now].
      */
-    fun nextClockTime(now: Long, intervalMinutes: Int, zone: TimeZone = TimeZone.getDefault()): Long {
+    fun nextClockTime(
+      now: Long,
+      intervalMinutes: Int,
+      zone: TimeZone = TimeZone.getDefault(),
+      quiet: QuietHours? = null,
+    ): Long {
       val interval = intervalMinutes.coerceAtLeast(1)
       var at = Math.floorDiv(now, MINUTE_MS) * MINUTE_MS + MINUTE_MS
       repeat(2 * MINUTES_PER_DAY) {
-        val minuteOfDay = Math.floorMod(Math.floorDiv(at + zone.getOffset(at), MINUTE_MS), MINUTES_PER_DAY.toLong())
-        if (minuteOfDay % interval == 0L) return at
+        val minuteOfDay = minuteOfDay(at, zone)
+        if (minuteOfDay % interval == 0 && quiet?.contains(minuteOfDay) != true) return at
         at += MINUTE_MS
       }
       return now + interval * MINUTE_MS
