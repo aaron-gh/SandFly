@@ -17,8 +17,10 @@
 package io.github.aaron_gh.sandfly.utils.output
 
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import io.github.aaron_gh.sandfly.utils.SpannableUtils
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -121,6 +123,65 @@ class LanguageDetectorTest {
     )
   }
 
+  /** Each run of [text] as "text=language", for text with spans. */
+  private fun detectSpanned(
+    text: CharSequence,
+    voice: Locale,
+    state: LanguageVoices.State,
+    guesser: LanguageGuesser?,
+  ): List<String> =
+    LanguageDetector.detect(text, voice, state, guesser).map {
+      text.subSequence(it.start(), it.end()).toString() + "=" + it.locale()!!.toLanguageTag()
+    }
+
+  @Test
+  fun joinedPartsAreDecidedOnTheirOwn() {
+    // A message, its time and its status, joined as SandFly joins parts.
+    val polish = Locale.forLanguageTag("pl-PL")
+    val english = LanguageGuesser { text, candidates ->
+      "en".takeIf { text.startsWith("Good") && it in candidates }
+    }
+    val identify = state("en", identify = true)
+    val joined =
+      SpannableStringBuilder("Good morning everyone")
+        .append(SpannableUtils.wrapWithIdentifierSpan(", "))
+        .append("15:58")
+        .append(SpannableUtils.wrapWithIdentifierSpan(", "))
+        .append("Wyświetlono")
+    assertEquals(
+      listOf("Good morning everyone, 15:58, =en"),
+      detectSpanned(joined, polish, identify, english),
+    )
+    // A comma inside a sentence doesn't split it: the Polish word keeps it in Polish.
+    assertEquals(
+      listOf<String>(),
+      detect("Good morning everyone, 15:58, Wyświetlono", polish, identify, english),
+    )
+  }
+
+  @Test
+  fun wordsNotIdentified_theOnlyLanguageWithItsOwnLettersIsUsed() {
+    val polish = Locale.forLanguageTag("pl-PL")
+    // Identifies nothing, as for words identified as a language that isn't a candidate.
+    val nothing = LanguageGuesser { _, _ -> null }
+    val identify = state("en", "cs", identify = true)
+    // "š" is a letter only Czech has of these.
+    assertEquals(listOf("Vše je u konce=cs"), detect("Vše je u konce", polish, identify, nothing))
+    // Polish "ł" and Czech "ř": two languages, so the voice's.
+    assertEquals(
+      listOf<String>(),
+      detect("Spotkałem dziś Jiřího", polish, identify, nothing),
+    )
+    // Words identified as English keep a Czech name in English.
+    val english = LanguageGuesser { _, candidates -> "en".takeIf { it in candidates } }
+    assertEquals(
+      listOf("I met Jiří at the station=en"),
+      detect("I met Jiří at the station", polish, identify, english),
+    )
+    // Off with Identify languages from words off.
+    assertEquals(listOf<String>(), detect("Vše je u konce", polish, state("en", "cs"), nothing))
+  }
+
   @Test
   fun scriptLanguageIsUsedWhenLettersDontTell() {
     val serbianForLatin = state("sr", scripts = mapOf("Latn" to "sr"))
@@ -220,8 +281,9 @@ class LanguageDetectorTest {
     voice: Locale = english,
     state: LanguageVoices.State = state(),
     chosen: Locale? = null,
+    guesser: LanguageGuesser? = null,
   ): List<String> {
-    val marked = LanguageSwitch.markDetectedLanguages(text, chosen, voice, state, null)
+    val marked = LanguageSwitch.markDetectedLanguages(text, chosen, voice, state, guesser)
     if (marked !is Spanned) return emptyList()
     return marked
       .getSpans(0, marked.length, LocaleSpan::class.java)
@@ -268,6 +330,95 @@ class LanguageDetectorTest {
     assertEquals(
       listOf("Добар дан.=sr"),
       marks(markedAs("Добар дан.", "sr"), state = state("ru")),
+    )
+  }
+
+  @Test
+  fun appLanguage_languagesAreFoundInItsUnmarkedText() {
+    // An app set to "pl" on a device in "pl-PL", with English added.
+    val polish = Locale.forLanguageTag("pl-PL")
+    val app = Locale.forLanguageTag("pl")
+    val english = LanguageGuesser { text, candidates ->
+      (if (text.startsWith("The") || text.startsWith("Hello")) "en" else "pl").takeIf {
+        it in candidates
+      }
+    }
+    val identify = state("en", identify = true)
+    assertEquals(
+      listOf("The weather is nice today=en"),
+      marks(
+        LanguageSwitch.markDefaultLanguage("The weather is nice today", app),
+        polish,
+        identify,
+        guesser = english,
+      ),
+    )
+    // Text that isn't found to be in another language stays in the app's language.
+    assertEquals(
+      listOf("Dzisiaj jest bardzo ładna pogoda=pl"),
+      marks(
+        LanguageSwitch.markDefaultLanguage("Dzisiaj jest bardzo ładna pogoda", app),
+        polish,
+        identify,
+        guesser = english,
+      ),
+    )
+  }
+
+  @Test
+  fun appLanguage_keepsTheTextsOwnMarks() {
+    val polish = Locale.forLanguageTag("pl-PL")
+    val english = LanguageGuesser { text, candidates ->
+      "en".takeIf { text.startsWith("Hello") && it in candidates }
+    }
+    val text =
+      SpannableString("Guten Tag. Hello there, how are you today").apply {
+        setSpan(LocaleSpan(Locale.GERMAN), 0, 11, 0)
+      }
+    assertEquals(
+      listOf("Guten Tag. =de", "Hello there, how are you today=en"),
+      marks(
+        LanguageSwitch.markDefaultLanguage(text, Locale.forLanguageTag("pl")),
+        polish,
+        state("en", identify = true),
+        guesser = english,
+      ),
+    )
+  }
+
+  @Test
+  fun appLanguage_voicesLanguageIsFoundToo() {
+    // An app set to German, with a Polish voice.
+    val polish = Locale.forLanguageTag("pl-PL")
+    assertEquals(
+      listOf("Hallo Welt. =de", "Zażółć gęślą jaźń=pl-PL"),
+      marks(
+        LanguageSwitch.markDefaultLanguage("Hallo Welt. Zażółć gęślą jaźń", Locale.GERMAN),
+        polish,
+        state("en"),
+      ),
+    )
+  }
+
+  @Test
+  fun appLanguage_chosenFromTheLanguageMenuIsKept() {
+    val polish = Locale.forLanguageTag("pl-PL")
+    val app = Locale.forLanguageTag("pl")
+    val english = LanguageGuesser { _, candidates -> "en".takeIf { it in candidates } }
+    assertEquals(
+      listOf("The weather is nice today=pl"),
+      marks(
+        LanguageSwitch.markDefaultLanguage("The weather is nice today", app),
+        polish,
+        state("en", identify = true),
+        chosen = app,
+        guesser = english,
+      ),
+    )
+    // A plain mark, as an app's mark, is only checked for other scripts.
+    assertEquals(
+      listOf("The weather is nice today=pl"),
+      marks(markedAs("The weather is nice today", "pl"), polish, state("en", identify = true), guesser = english),
     )
   }
 

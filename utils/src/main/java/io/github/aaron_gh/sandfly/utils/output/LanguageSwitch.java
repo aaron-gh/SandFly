@@ -39,6 +39,37 @@ public final class LanguageSwitch {
   /** A stretch of text, from {@code start} to {@code end}, in one language or none. */
   public record Run(int start, int end, @Nullable Locale locale) {}
 
+  /**
+   * The language of text that has no mark of its own, such as an app's own language, which says
+   * what the app's controls are in but not what each text is in. Unlike other marks, languages are
+   * found in the text as in unmarked text, with this language in place of the voice's.
+   */
+  public static final class DefaultLanguageSpan extends LocaleSpan {
+    public DefaultLanguageSpan(Locale locale) {
+      super(locale);
+    }
+  }
+
+  /**
+   * Returns a copy of {@code text} with the parts that have no language mark marked with a {@link
+   * DefaultLanguageSpan} for {@code language}. Marks the text has are kept. Returns {@code text}
+   * itself when {@code language} is null.
+   */
+  public static CharSequence markDefaultLanguage(CharSequence text, @Nullable Locale language) {
+    if (language == null || text.length() == 0) {
+      return text;
+    }
+    SpannableString marked = new SpannableString(text);
+    int length = marked.length();
+    for (int start = 0, end; start < length; start = end) {
+      end = marked.nextSpanTransition(start, length, LocaleSpan.class);
+      if (marked.getSpans(start, end, LocaleSpan.class).length == 0) {
+        marked.setSpan(new DefaultLanguageSpan(language), start, end, 0);
+      }
+    }
+    return marked;
+  }
+
   private static volatile boolean switchLanguages = true;
   private static volatile boolean switchDialects = true;
 
@@ -222,7 +253,9 @@ public final class LanguageSwitch {
    * {@code voice}. Text the app marked keeps its mark, except where it is written in a script that
    * the marked language isn't written in, such as Cyrillic text in an app that marks all its text
    * as English: there the language found replaces the app's mark. Text marked as the language
-   * {@code chosen} from the language menu keeps its mark.
+   * {@code chosen} from the language menu keeps its mark. In text marked with a {@link
+   * DefaultLanguageSpan}, languages are found as in unmarked text, with the marked language in
+   * place of the voice's.
    */
   static CharSequence markDetectedLanguages(
       CharSequence text,
@@ -253,6 +286,8 @@ public final class LanguageSwitch {
         inPart = LanguageDetector.detect(part, voice, state, guesser);
       } else if (appMark.equals(chosen)) {
         inPart = Collections.emptyList();
+      } else if (isDefaultLanguage(spanned, run)) {
+        inPart = LanguageDetector.detectInDefaultLanguage(part, appMark, voice, state, guesser);
       } else {
         inPart = LanguageDetector.detectInOtherScripts(part, appMark, state, guesser);
       }
@@ -286,6 +321,12 @@ public final class LanguageSwitch {
     }
     setMarks(marked, found);
     return marked;
+  }
+
+  /** Returns whether the mark {@code run} is in, the first one, is a {@link DefaultLanguageSpan}. */
+  private static boolean isDefaultLanguage(Spanned text, Run run) {
+    LocaleSpan[] here = text.getSpans(run.start(), run.end(), LocaleSpan.class);
+    return here.length > 0 && here[0] instanceof DefaultLanguageSpan;
   }
 
   private static void setMarks(Spannable text, List<Run> runs) {
