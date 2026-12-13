@@ -135,7 +135,7 @@ class GestureCaptureTest {
         s(R.string.pref_shortcut_shake_key),
       )
     val reached =
-      (-2000..2000).mapNotNull { GestureCapture.baseKey(context, it, false) }.toSet() +
+      (-3000..2000).mapNotNull { GestureCapture.baseKey(context, it, false) }.toSet() +
         FINGERPRINT_GESTURES.mapNotNull { GestureCapture.baseKey(context, it, true) }
     val missed = slots.map { it.baseKey }.filter { it !in accelerometer && it !in reached }
     assertTrue(slots.size > 50)

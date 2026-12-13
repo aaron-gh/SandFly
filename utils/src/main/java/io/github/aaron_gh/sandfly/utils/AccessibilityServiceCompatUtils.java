@@ -30,6 +30,7 @@ import android.view.accessibility.AccessibilityWindowInfo;
 import androidx.annotation.NonNull;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds;
 import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.util.ArrayList;
@@ -664,6 +665,8 @@ public class AccessibilityServiceCompatUtils {
       case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP -> "GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP";
       case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP -> "GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP";
       case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP -> "GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP";
+      case GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE -> "GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE";
+      case GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE -> "GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE";
       default -> twoStrokeSwipeToString(gestureId);
     };
   }
@@ -671,6 +674,10 @@ public class AccessibilityServiceCompatUtils {
   private static String twoStrokeSwipeToString(int gestureId) {
     int[] parts = TwoStrokeSwipeIds.twoStrokeSwipeParts(gestureId);
     if (parts == null) {
+      int zone = HoldGestureIds.zoneOf(gestureId);
+      if (zone != HoldGestureIds.ANYWHERE) {
+        return gestureIdToString(HoldGestureIds.anywhereOf(gestureId)) + "_IN_ZONE_" + zone;
+      }
       return "(unhandled " + gestureId + ")";
     }
     return gestureIdToString(parts[0])

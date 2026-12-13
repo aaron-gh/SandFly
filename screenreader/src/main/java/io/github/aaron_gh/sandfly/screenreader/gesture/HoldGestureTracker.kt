@@ -20,6 +20,7 @@ import android.accessibilityservice.AccessibilityService
 import android.view.MotionEvent
 import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import kotlin.math.abs
+import kotlin.math.atan2
 import kotlin.math.hypot
 
 /**
@@ -39,7 +40,15 @@ import kotlin.math.hypot
  * - that moves [swipeMinPx] is a swipe in one direction, back and forth, or at an angle, by the
  *   average movement of its fingers. A one-finger swipe in one direction that starts within
  *   [edgeZonePx] of an edge is an edge swipe, into the screen or along the edge, when that edge
- *   gesture has an action.
+ *   gesture has an action;
+ * - of two fingers that turn around each other is a rotation, reported clockwise or
+ *   counterclockwise for each step of [TwoFingerRotationTracker.currentStepDegrees] while the
+ *   fingers are down, the first after [FIRST_ROTATION_STEP_DEGREES]. A stroke that rotated is no tap
+ *   or swipe.
+ *
+ * Each gesture has a copy for the anchor held in each half and quarter of the screen. The copy for
+ * the quarter where the anchor is at the start of the stroke runs when it has an action, else the
+ * copy for its top or bottom half, then its left or right half, then the gesture for anywhere.
  *
  * A gesture without an action does nothing. A finger that lands after the stroke has moved, or a
  * fifth finger, spoils the stroke. Lifting the anchor ends the hold gestures with the stroke in
@@ -103,6 +112,14 @@ class HoldGestureTracker(
   private val path = ArrayList<FloatArray>()
   private var tailX = 0f
   private var tailY = 0f
+  // The zones where the anchor was held at the start of the stroke, the most specific first.
+  private var zones = IntArray(0)
+  // The turn of two fingers: the angle between them at the last move, the rotation since then
+  // counted from the last step, and whether the stroke reported a step.
+  private var lastAngle = Float.NaN
+  private var rotation = 0f
+  private var rotated = false
+  private var lastClockwise = false
 
   // Taps waiting for a further tap.
   private var taps = 0
@@ -151,6 +168,7 @@ class HoldGestureTracker(
           strokeSpoiled = true
         }
         strokeDown[id] = floatArrayOf(event.getX(index), event.getY(index))
+        lastAngle = Float.NaN
         strokeFingers = maxOf(strokeFingers, strokeDown.size)
         if (strokeFingers > HoldGestureIds.MAX_FINGERS) {
           strokeSpoiled = true
@@ -162,6 +180,7 @@ class HoldGestureTracker(
           resumeExploreIfMoved()
         } else {
           sample(event)
+          turn(event)
         }
       }
       MotionEvent.ACTION_POINTER_UP -> {
@@ -174,6 +193,7 @@ class HoldGestureTracker(
         if (strokeDown.containsKey(id)) {
           sample(event)
           strokeDown.remove(id)
+          lastAngle = Float.NaN
           if (strokeDown.isEmpty()) {
             endStroke(time)
           }
@@ -238,6 +258,10 @@ class HoldGestureTracker(
     path.add(floatArrayOf(0f, 0f))
     tailX = 0f
     tailY = 0f
+    zones = HoldGestureIds.zonesAt(anchorX, anchorY, width, height)
+    lastAngle = Float.NaN
+    rotation = 0f
+    rotated = false
     setFocusHeld(true)
   }
 
@@ -276,6 +300,68 @@ class HoldGestureTracker(
     }
   }
 
+  /** Follows two fingers of the stroke turning around each other, and reports each step. */
+  private fun turn(event: MotionEvent) {
+    if (strokeSpoiled || strokeDown.size != 2 || strokeFingers != 2) {
+      return
+    }
+    val ids = strokeDown.keys.toList()
+    val first = event.findPointerIndex(ids[0])
+    val second = event.findPointerIndex(ids[1])
+    if (first < 0 || second < 0) {
+      return
+    }
+    val angle =
+      Math.toDegrees(
+          atan2(
+            (event.getY(second) - event.getY(first)).toDouble(),
+            (event.getX(second) - event.getX(first)).toDouble(),
+          )
+        )
+        .toFloat()
+    if (!lastAngle.isNaN()) {
+      var delta = angle - lastAngle
+      if (delta > 180f) delta -= 360f
+      if (delta < -180f) delta += 360f
+      if (rotated && delta != 0f && (delta > 0) != lastClockwise && (rotation > 0) == lastClockwise) {
+        // Turned back: the next step is counted from where the fingers turned.
+        rotation = 0f
+      }
+      rotation += delta
+    }
+    lastAngle = angle
+    val step = if (rotated) TwoFingerRotationTracker.currentStepDegrees() else FIRST_ROTATION_STEP_DEGREES
+    if (abs(rotation) < step) {
+      return
+    }
+    // Y grows down the screen, so a growing angle turns clockwise.
+    val clockwise = rotation > 0
+    rotation -= if (clockwise) step else -step
+    val gesture = resolve(HoldGestureIds.rotate(clockwise))
+    if (gesture != 0) {
+      rotated = true
+      lastClockwise = clockwise
+      run(gesture)
+    }
+  }
+
+  /**
+   * Returns the copy of the gesture [anywhere] for the zone of the anchor that has an action, the
+   * most specific first, or [anywhere] when it has one, or 0.
+   */
+  private fun resolve(anywhere: Int): Int {
+    if (anywhere == 0) {
+      return 0
+    }
+    for (zone in zones) {
+      val gesture = HoldGestureIds.inZone(zone, anywhere)
+      if (gesture != 0 && isAssigned(gesture)) {
+        return gesture
+      }
+    }
+    return if (isAssigned(anywhere)) anywhere else 0
+  }
+
   /** The points of the stroke, with where its fingers are now last. */
   private fun strokePath(): List<FloatArray> {
     val last = path.last()
@@ -286,6 +372,10 @@ class HoldGestureTracker(
     if (strokeSpoiled) {
       completeTaps()
       releaseFocusUnlessWaiting()
+      return
+    }
+    if (rotated) {
+      completeTaps()
       return
     }
     if (!strokeMoved) {
@@ -305,10 +395,7 @@ class HoldGestureTracker(
         gesture = edgeSwipe(swipe)
       }
       if (gesture == 0) {
-        val plain = HoldGestureIds.swipe(strokeFingers, swipe)
-        if (plain != 0 && isAssigned(plain)) {
-          gesture = plain
-        }
+        gesture = resolve(HoldGestureIds.swipe(strokeFingers, swipe))
       }
     }
     if (gesture != 0) {
@@ -337,10 +424,10 @@ class HoldGestureTracker(
 
   private fun moreTapsAssigned(): Boolean {
     for (count in taps + 1..HoldGestureIds.MAX_TAPS) {
-      if (isAssigned(HoldGestureIds.tap(tapFingers, count))) {
+      if (resolve(HoldGestureIds.tap(tapFingers, count)) != 0) {
         return true
       }
-      if (tapCorner != NO_CORNER && isAssigned(HoldGestureIds.cornerTap(tapCorner, count))) {
+      if (tapCorner != NO_CORNER && resolve(HoldGestureIds.cornerTap(tapCorner, count)) != 0) {
         return true
       }
     }
@@ -360,11 +447,11 @@ class HoldGestureTracker(
     tapCorner = NO_CORNER
     deadline = NO_DEADLINE
     val cornerGesture =
-      if (corner != NO_CORNER) HoldGestureIds.cornerTap(corner, count) else 0
-    val plain = HoldGestureIds.tap(fingers, count)
+      if (corner != NO_CORNER) resolve(HoldGestureIds.cornerTap(corner, count)) else 0
+    val plain = resolve(HoldGestureIds.tap(fingers, count))
     when {
-      cornerGesture != 0 && isAssigned(cornerGesture) -> run(cornerGesture)
-      plain != 0 && isAssigned(plain) -> run(plain)
+      cornerGesture != 0 -> run(cornerGesture)
+      plain != 0 -> run(plain)
       fingers == 1 && count == 1 -> listener.onSplitTap()
       else -> {}
     }
@@ -438,7 +525,13 @@ class HoldGestureTracker(
     if (right) {
       candidates.add(HoldGestureIds.edgeSwipeAlong(HoldGestureIds.RIGHT, swipe))
     }
-    return candidates.firstOrNull { it != 0 && isAssigned(it) } ?: 0
+    for (candidate in candidates) {
+      val gesture = resolve(candidate)
+      if (gesture != 0) {
+        return gesture
+      }
+    }
+    return 0
   }
 
   private fun cornerAt(x: Float, y: Float): Int {
@@ -463,6 +556,9 @@ class HoldGestureTracker(
     private const val NO_POINTER = -1
     private const val NO_CORNER = -1
     private const val MAX_PATH_POINTS = 512
+
+    /** The turn of two fingers that reports the first step of a rotation, in degrees. */
+    const val FIRST_ROTATION_STEP_DEGREES = 20f
 
     // The shortest second part of a back-and-forth or angle swipe, as a share of the swipe minimum.
     private const val TURN_SHARE = 0.6f

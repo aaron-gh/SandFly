@@ -45,6 +45,7 @@ import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks
 import io.github.aaron_gh.sandfly.screenreader.trainer.TrainerExercises
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
@@ -99,6 +100,9 @@ import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_1_
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT
 import java.time.Duration
@@ -1828,6 +1832,101 @@ class TrackedGestureTest {
     val time = heldStroke(500, listOf(315f to 5f))
     holdUp(time + 600)
     assertEquals(listOf(GESTURE_HOLD_CORNER_TOP_RIGHT_TAP), service.gestures)
+  }
+
+  @Test
+  fun holdInAQuarterRunsItsOwnGestureBeforeTheHalfAndAnywhere() {
+    // The held finger is in the left half, in the middle of the screen's height: the bottom left
+    // quarter, the bottom half and the left half.
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_left_half_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_top_half_1finger_swipe_right_key,
+    )
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(
+        HoldGestureIds.inZone(
+          HoldGestureIds.BOTTOM_LEFT_QUARTER,
+          GESTURE_HOLD_1_FINGER_SWIPE_RIGHT,
+        )
+      ),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdInAHalfRunsBeforeAnywhere() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_1finger_swipe_right_key,
+      R.string.pref_shortcut_hold_left_half_1finger_swipe_right_key,
+    )
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(
+      listOf(HoldGestureIds.inZone(HoldGestureIds.LEFT_HALF, GESTURE_HOLD_1_FINGER_SWIPE_RIGHT)),
+      service.gestures,
+    )
+  }
+
+  @Test
+  fun holdInAnotherZoneIsNothing() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_hold_right_half_1finger_swipe_right_key)
+    holdDown()
+    val time = heldStroke(500, listOf(200f to 300f), 100f, 0f)
+    holdUp(time + 200)
+    assertEquals(emptyList<Int>(), service.gestures)
+  }
+
+  @Test
+  fun holdThenRotateTwoFingersReportsEachStep() {
+    assign(
+      R.string.shortcut_value_home,
+      R.string.pref_shortcut_hold_2finger_rotate_clockwise_key,
+      R.string.pref_shortcut_hold_2finger_rotate_counterclockwise_key,
+    )
+    TwoFingerRotationTracker.setStepDegrees(30f)
+    holdDown()
+    // Two fingers 80 pixels apart around (220, 300) turn 70 degrees clockwise, then 70 back.
+    var time = 500L
+    fun at(degrees: Double): FloatArray {
+      val radians = Math.toRadians(degrees)
+      val dx = (40 * cos(radians)).toFloat()
+      val dy = (40 * sin(radians)).toFloat()
+      return floatArrayOf(HELD_X, HELD_Y, 220f - dx, 300f - dy, 220f + dx, 300f + dy)
+    }
+    touchAt(ACTION_POINTER_DOWN, time, *at(0.0).copyOf(4), actionIndex = 1)
+    time += 5
+    touchAt(ACTION_POINTER_DOWN, time, *at(0.0), actionIndex = 2)
+    for (step in 1..14) {
+      time += 10
+      touchAt(ACTION_MOVE, time, *at(step * 5.0))
+    }
+    for (step in 13 downTo 0) {
+      time += 10
+      touchAt(ACTION_MOVE, time, *at(step * 5.0))
+    }
+    time += 5
+    touchAt(ACTION_POINTER_UP, time, *at(0.0), actionIndex = 2)
+    time += 5
+    touchAt(ACTION_POINTER_UP, time, *at(0.0).copyOf(4), actionIndex = 1)
+    holdUp(time + 200)
+    // 20 degrees for the first step and 30 for each after it: 2 steps out, 2 back.
+    assertEquals(
+      listOf(
+        GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
+        GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
+      ),
+      service.gestures,
+    )
   }
 
   /** One finger lands at ([HELD_X], [HELD_Y]) and is explored from 200 ms on. */

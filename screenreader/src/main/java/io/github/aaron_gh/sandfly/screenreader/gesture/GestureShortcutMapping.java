@@ -118,6 +118,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds;
 import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
@@ -2979,6 +2980,4001 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         MULTI_FINGER,
         R.string.pref_shortcut_hold_corner_bottom_right_triple_tap_key,
         R.string.pref_shortcut_hold_corner_bottom_right_triple_tap_default),
+    HOLD_2_FINGER_ROTATE_CLOCKWISE(
+        GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_2finger_rotate_clockwise_default),
+    HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_2finger_rotate_counterclockwise_default),
+    // The same, with the finger held in a half or a quarter of the screen.
+    HOLD_TOP_HALF_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_1tap_key,
+        R.string.pref_shortcut_hold_top_half_1finger_1tap_default),
+    HOLD_TOP_HALF_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_2tap_key,
+        R.string.pref_shortcut_hold_top_half_1finger_2tap_default),
+    HOLD_TOP_HALF_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_3tap_key,
+        R.string.pref_shortcut_hold_top_half_1finger_3tap_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_down_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_up_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_right_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_left_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_left_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_up_and_right_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_left_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_down_and_right_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_up_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_left_and_down_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_up_default),
+    HOLD_TOP_HALF_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_half_1finger_swipe_right_and_down_default),
+    HOLD_TOP_HALF_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_1tap_key,
+        R.string.pref_shortcut_hold_top_half_2finger_1tap_default),
+    HOLD_TOP_HALF_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_2tap_key,
+        R.string.pref_shortcut_hold_top_half_2finger_2tap_default),
+    HOLD_TOP_HALF_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_3tap_key,
+        R.string.pref_shortcut_hold_top_half_2finger_3tap_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_down_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_up_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_right_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_left_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_left_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_up_and_right_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_left_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_down_and_right_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_up_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_left_and_down_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_up_default),
+    HOLD_TOP_HALF_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_half_2finger_swipe_right_and_down_default),
+    HOLD_TOP_HALF_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_1tap_key,
+        R.string.pref_shortcut_hold_top_half_3finger_1tap_default),
+    HOLD_TOP_HALF_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_2tap_key,
+        R.string.pref_shortcut_hold_top_half_3finger_2tap_default),
+    HOLD_TOP_HALF_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_3tap_key,
+        R.string.pref_shortcut_hold_top_half_3finger_3tap_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_down_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_up_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_right_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_left_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_left_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_up_and_right_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_left_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_down_and_right_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_up_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_left_and_down_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_up_default),
+    HOLD_TOP_HALF_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_half_3finger_swipe_right_and_down_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_top_down_key,
+        R.string.pref_shortcut_hold_top_half_edge_top_down_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_top_half_edge_bottom_up_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_left_right_key,
+        R.string.pref_shortcut_hold_top_half_edge_left_right_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_right_left_key,
+        R.string.pref_shortcut_hold_top_half_edge_right_left_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_left_up_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_left_down_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_right_up_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_right_down_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_top_left_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_top_right_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_bottom_left_default),
+    HOLD_TOP_HALF_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_top_half_edge_along_bottom_right_default),
+    HOLD_TOP_HALF_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_tap_default),
+    HOLD_TOP_HALF_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_double_tap_default),
+    HOLD_TOP_HALF_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_left_triple_tap_default),
+    HOLD_TOP_HALF_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_tap_default),
+    HOLD_TOP_HALF_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_double_tap_default),
+    HOLD_TOP_HALF_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_top_right_triple_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_double_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_left_triple_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_double_tap_default),
+    HOLD_TOP_HALF_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_half_corner_bottom_right_triple_tap_default),
+    HOLD_TOP_HALF_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_top_half_2finger_rotate_clockwise_default),
+    HOLD_TOP_HALF_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_half_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_top_half_2finger_rotate_counterclockwise_default),
+    HOLD_BOTTOM_HALF_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_1tap_default),
+    HOLD_BOTTOM_HALF_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_2tap_default),
+    HOLD_BOTTOM_HALF_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_3tap_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_HALF_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_1finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_HALF_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_1tap_default),
+    HOLD_BOTTOM_HALF_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_2tap_default),
+    HOLD_BOTTOM_HALF_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_3tap_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_HALF_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_HALF_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_1tap_default),
+    HOLD_BOTTOM_HALF_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_2tap_default),
+    HOLD_BOTTOM_HALF_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_3tap_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_HALF_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_half_3finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_top_down_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_top_down_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_bottom_up_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_left_right_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_left_right_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_right_left_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_right_left_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_left_up_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_left_down_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_right_up_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_right_down_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_top_left_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_top_right_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_bottom_left_default),
+    HOLD_BOTTOM_HALF_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_bottom_half_edge_along_bottom_right_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_double_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_left_triple_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_double_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_top_right_triple_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_double_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_left_triple_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_double_tap_default),
+    HOLD_BOTTOM_HALF_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_half_corner_bottom_right_triple_tap_default),
+    HOLD_BOTTOM_HALF_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_rotate_clockwise_default),
+    HOLD_BOTTOM_HALF_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_half_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_bottom_half_2finger_rotate_counterclockwise_default),
+    HOLD_LEFT_HALF_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_1tap_key,
+        R.string.pref_shortcut_hold_left_half_1finger_1tap_default),
+    HOLD_LEFT_HALF_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_2tap_key,
+        R.string.pref_shortcut_hold_left_half_1finger_2tap_default),
+    HOLD_LEFT_HALF_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_3tap_key,
+        R.string.pref_shortcut_hold_left_half_1finger_3tap_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_down_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_up_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_right_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_left_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_left_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_up_and_right_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_left_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_down_and_right_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_up_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_left_and_down_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_up_default),
+    HOLD_LEFT_HALF_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_left_half_1finger_swipe_right_and_down_default),
+    HOLD_LEFT_HALF_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_1tap_key,
+        R.string.pref_shortcut_hold_left_half_2finger_1tap_default),
+    HOLD_LEFT_HALF_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_2tap_key,
+        R.string.pref_shortcut_hold_left_half_2finger_2tap_default),
+    HOLD_LEFT_HALF_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_3tap_key,
+        R.string.pref_shortcut_hold_left_half_2finger_3tap_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_down_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_up_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_right_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_left_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_left_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_up_and_right_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_left_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_down_and_right_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_up_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_left_and_down_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_up_default),
+    HOLD_LEFT_HALF_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_left_half_2finger_swipe_right_and_down_default),
+    HOLD_LEFT_HALF_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_1tap_key,
+        R.string.pref_shortcut_hold_left_half_3finger_1tap_default),
+    HOLD_LEFT_HALF_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_2tap_key,
+        R.string.pref_shortcut_hold_left_half_3finger_2tap_default),
+    HOLD_LEFT_HALF_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_3tap_key,
+        R.string.pref_shortcut_hold_left_half_3finger_3tap_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_down_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_up_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_right_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_left_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_left_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_up_and_right_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_left_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_down_and_right_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_up_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_left_and_down_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_up_default),
+    HOLD_LEFT_HALF_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_left_half_3finger_swipe_right_and_down_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_top_down_key,
+        R.string.pref_shortcut_hold_left_half_edge_top_down_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_left_half_edge_bottom_up_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_left_right_key,
+        R.string.pref_shortcut_hold_left_half_edge_left_right_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_right_left_key,
+        R.string.pref_shortcut_hold_left_half_edge_right_left_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_left_up_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_left_down_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_right_up_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_right_down_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_top_left_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_top_right_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_bottom_left_default),
+    HOLD_LEFT_HALF_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_left_half_edge_along_bottom_right_default),
+    HOLD_LEFT_HALF_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_tap_default),
+    HOLD_LEFT_HALF_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_double_tap_default),
+    HOLD_LEFT_HALF_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_left_triple_tap_default),
+    HOLD_LEFT_HALF_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_tap_default),
+    HOLD_LEFT_HALF_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_double_tap_default),
+    HOLD_LEFT_HALF_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_top_right_triple_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_double_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_left_triple_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_double_tap_default),
+    HOLD_LEFT_HALF_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_left_half_corner_bottom_right_triple_tap_default),
+    HOLD_LEFT_HALF_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_left_half_2finger_rotate_clockwise_default),
+    HOLD_LEFT_HALF_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.LEFT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_left_half_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_left_half_2finger_rotate_counterclockwise_default),
+    HOLD_RIGHT_HALF_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_1tap_key,
+        R.string.pref_shortcut_hold_right_half_1finger_1tap_default),
+    HOLD_RIGHT_HALF_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_2tap_key,
+        R.string.pref_shortcut_hold_right_half_1finger_2tap_default),
+    HOLD_RIGHT_HALF_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_3tap_key,
+        R.string.pref_shortcut_hold_right_half_1finger_3tap_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_down_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_up_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_right_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_left_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_left_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_up_and_right_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_left_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_down_and_right_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_up_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_left_and_down_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_up_default),
+    HOLD_RIGHT_HALF_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_right_half_1finger_swipe_right_and_down_default),
+    HOLD_RIGHT_HALF_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_1tap_key,
+        R.string.pref_shortcut_hold_right_half_2finger_1tap_default),
+    HOLD_RIGHT_HALF_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_2tap_key,
+        R.string.pref_shortcut_hold_right_half_2finger_2tap_default),
+    HOLD_RIGHT_HALF_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_3tap_key,
+        R.string.pref_shortcut_hold_right_half_2finger_3tap_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_down_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_up_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_right_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_left_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_left_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_up_and_right_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_left_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_down_and_right_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_up_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_left_and_down_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_up_default),
+    HOLD_RIGHT_HALF_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_right_half_2finger_swipe_right_and_down_default),
+    HOLD_RIGHT_HALF_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_1tap_key,
+        R.string.pref_shortcut_hold_right_half_3finger_1tap_default),
+    HOLD_RIGHT_HALF_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_2tap_key,
+        R.string.pref_shortcut_hold_right_half_3finger_2tap_default),
+    HOLD_RIGHT_HALF_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_3tap_key,
+        R.string.pref_shortcut_hold_right_half_3finger_3tap_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_down_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_up_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_right_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_left_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_left_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_up_and_right_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_left_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_down_and_right_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_up_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_left_and_down_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_up_default),
+    HOLD_RIGHT_HALF_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_right_half_3finger_swipe_right_and_down_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_top_down_key,
+        R.string.pref_shortcut_hold_right_half_edge_top_down_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_right_half_edge_bottom_up_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_left_right_key,
+        R.string.pref_shortcut_hold_right_half_edge_left_right_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_right_left_key,
+        R.string.pref_shortcut_hold_right_half_edge_right_left_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_left_up_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_left_down_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_right_up_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_right_down_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_top_left_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_top_right_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_bottom_left_default),
+    HOLD_RIGHT_HALF_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_right_half_edge_along_bottom_right_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_tap_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_double_tap_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_left_triple_tap_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_tap_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_double_tap_default),
+    HOLD_RIGHT_HALF_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_top_right_triple_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_double_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_left_triple_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_double_tap_default),
+    HOLD_RIGHT_HALF_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_right_half_corner_bottom_right_triple_tap_default),
+    HOLD_RIGHT_HALF_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_right_half_2finger_rotate_clockwise_default),
+    HOLD_RIGHT_HALF_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.RIGHT_HALF, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_right_half_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_right_half_2finger_rotate_counterclockwise_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_1tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_1tap_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_2tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_2tap_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_3tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_3tap_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_1tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_1tap_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_2tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_2tap_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_3tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_3tap_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_1tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_1tap_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_2tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_2tap_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_3tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_3tap_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_left_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_right_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_up_default),
+    HOLD_TOP_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_down_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_top_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_top_down_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_bottom_up_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_left_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_left_right_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_right_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_right_left_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_left_up_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_left_down_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_right_up_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_right_down_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_top_left_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_top_right_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_bottom_left_default),
+    HOLD_TOP_LEFT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_top_left_quarter_edge_along_bottom_right_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_double_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_left_triple_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_double_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_top_right_triple_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_double_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_left_triple_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_double_tap_default),
+    HOLD_TOP_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_left_quarter_corner_bottom_right_triple_tap_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_rotate_clockwise_default),
+    HOLD_TOP_LEFT_QUARTER_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_top_left_quarter_2finger_rotate_counterclockwise_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_1tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_1tap_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_2tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_2tap_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_3tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_3tap_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_1tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_1tap_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_2tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_2tap_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_3tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_3tap_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_1tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_1tap_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_2tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_2tap_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_3tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_3tap_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_left_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_right_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_up_default),
+    HOLD_TOP_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_down_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_top_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_top_down_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_bottom_up_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_left_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_left_right_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_right_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_right_left_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_left_up_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_left_down_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_right_up_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_right_down_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_top_left_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_top_right_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_bottom_left_default),
+    HOLD_TOP_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_top_right_quarter_edge_along_bottom_right_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_double_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_left_triple_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_double_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_top_right_triple_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_double_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_left_triple_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_double_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_top_right_quarter_corner_bottom_right_triple_tap_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_rotate_clockwise_default),
+    HOLD_TOP_RIGHT_QUARTER_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.TOP_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_top_right_quarter_2finger_rotate_counterclockwise_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_1tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_2tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_3tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_1tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_2tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_3tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_1tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_2tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_3tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_top_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_top_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_bottom_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_left_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_left_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_right_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_right_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_left_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_left_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_right_up_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_right_down_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_top_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_top_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_left_default),
+    HOLD_BOTTOM_LEFT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_right_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_double_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_left_triple_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_double_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_top_right_triple_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_double_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_triple_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_double_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_triple_tap_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_rotate_clockwise_default),
+    HOLD_BOTTOM_LEFT_QUARTER_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_LEFT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_bottom_left_quarter_2finger_rotate_counterclockwise_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_1tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_2tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_3tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_1tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_2tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_3tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_1tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_1tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_2tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_2tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_3tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_3tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_UP_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_UP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_DOWN_FROM_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_top_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_top_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_UP_FROM_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_bottom_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_left_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_left_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_right_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_right_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_UP_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_left_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_left_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_UP_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_right_up_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_right_down_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_LEFT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_top_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_top_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_left_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_right_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_double_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_left_triple_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_double_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_top_right_triple_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_double_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_triple_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_double_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_ROTATE_CLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise_default),
+    HOLD_BOTTOM_RIGHT_QUARTER_2_FINGER_ROTATE_COUNTERCLOCKWISE(
+        HoldGestureIds.inZone(
+            HoldGestureIds.BOTTOM_RIGHT_QUARTER, GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE),
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise_key,
+        R.string.pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise_default),
 
     // Fingerprint.
     FINGERPRINT_SWIPE_UP(
@@ -4078,7 +8074,679 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   /** Returns the corresponding gesture string of gesture id. */
   @Nullable
   @SuppressLint("NullTernary") // existing logic
+  /** The titles of the hold gestures in a half or quarter, in the order of their IDs. */
+  private static final int[] HOLD_ZONE_TITLES = {
+    R.string.title_pref_shortcut_hold_top_half_1finger_1tap,
+    R.string.title_pref_shortcut_hold_top_half_1finger_2tap,
+    R.string.title_pref_shortcut_hold_top_half_1finger_3tap,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_half_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_half_2finger_1tap,
+    R.string.title_pref_shortcut_hold_top_half_2finger_2tap,
+    R.string.title_pref_shortcut_hold_top_half_2finger_3tap,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_half_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_half_3finger_1tap,
+    R.string.title_pref_shortcut_hold_top_half_3finger_2tap,
+    R.string.title_pref_shortcut_hold_top_half_3finger_3tap,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_half_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_half_edge_top_down,
+    R.string.title_pref_shortcut_hold_top_half_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_top_half_edge_left_right,
+    R.string.title_pref_shortcut_hold_top_half_edge_right_left,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_top_half_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_half_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_half_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_top_half_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_half_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_top_down,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_left_right,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_right_left,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_bottom_half_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_bottom_half_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_left_half_1finger_1tap,
+    R.string.title_pref_shortcut_hold_left_half_1finger_2tap,
+    R.string.title_pref_shortcut_hold_left_half_1finger_3tap,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_left_half_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_left_half_2finger_1tap,
+    R.string.title_pref_shortcut_hold_left_half_2finger_2tap,
+    R.string.title_pref_shortcut_hold_left_half_2finger_3tap,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_left_half_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_left_half_3finger_1tap,
+    R.string.title_pref_shortcut_hold_left_half_3finger_2tap,
+    R.string.title_pref_shortcut_hold_left_half_3finger_3tap,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_left_half_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_left_half_edge_top_down,
+    R.string.title_pref_shortcut_hold_left_half_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_left_half_edge_left_right,
+    R.string.title_pref_shortcut_hold_left_half_edge_right_left,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_left_half_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_left_half_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_left_half_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_left_half_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_right_half_1finger_1tap,
+    R.string.title_pref_shortcut_hold_right_half_1finger_2tap,
+    R.string.title_pref_shortcut_hold_right_half_1finger_3tap,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_right_half_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_right_half_2finger_1tap,
+    R.string.title_pref_shortcut_hold_right_half_2finger_2tap,
+    R.string.title_pref_shortcut_hold_right_half_2finger_3tap,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_right_half_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_right_half_3finger_1tap,
+    R.string.title_pref_shortcut_hold_right_half_3finger_2tap,
+    R.string.title_pref_shortcut_hold_right_half_3finger_3tap,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_right_half_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_right_half_edge_top_down,
+    R.string.title_pref_shortcut_hold_right_half_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_right_half_edge_left_right,
+    R.string.title_pref_shortcut_hold_right_half_edge_right_left,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_right_half_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_right_half_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_right_half_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_right_half_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_1tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_2tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_3tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_1tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_2tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_3tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_1tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_2tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_3tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_top_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_left_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_right_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_top_left_quarter_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_top_left_quarter_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_1tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_2tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_3tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_1tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_2tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_3tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_1tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_2tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_3tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_top_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_left_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_right_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_top_right_quarter_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_top_right_quarter_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_top_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_left_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_right_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_bottom_left_quarter_2finger_rotate_counterclockwise,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_1finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_1tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_2tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_3tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_up_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_down_and_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_left_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_3finger_swipe_right_and_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_top_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_bottom_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_left_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_right_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_left_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_left_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_right_up,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_right_down,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_top_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_top_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_left,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_edge_along_bottom_right,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_top_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_left_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_double_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise,
+    R.string.title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise,
+  };
+
   public static String getGestureString(Context context, int gestureId) {
+    int holdZoneIndex = HoldGestureIds.zonedIndex(gestureId);
+    if (holdZoneIndex >= 0) {
+      return context.getString(HOLD_ZONE_TITLES[holdZoneIndex]);
+    }
 
     if (FormFactorUtils.isAndroidXr()) {
       return getGestureStringForXR(context, gestureId);
@@ -5128,6 +9796,10 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           context.getString(R.string.title_pref_shortcut_hold_corner_bottom_right_double_tap);
       case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP ->
           context.getString(R.string.title_pref_shortcut_hold_corner_bottom_right_triple_tap);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_rotate_clockwise);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_rotate_counterclockwise);
       case GESTURE_SWIPE_UP_AND_HOLD ->
           context.getString(R.string.title_pref_shortcut_up_and_hold);
       case GESTURE_SWIPE_DOWN_AND_HOLD ->

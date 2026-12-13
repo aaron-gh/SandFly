@@ -599,6 +599,8 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
   public static final int GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP = -1378;
   public static final int GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP = -1379;
   public static final int GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP = -1380;
+  public static final int GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE = -1381;
+  public static final int GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE = -1382;
 
   // Match the value of GESTURE_ID_2FINGER_1TAP_HOLD in TalkBack.
   public static final int GESTURE_2_FINGER_SINGLE_TAP_AND_HOLD = 63;

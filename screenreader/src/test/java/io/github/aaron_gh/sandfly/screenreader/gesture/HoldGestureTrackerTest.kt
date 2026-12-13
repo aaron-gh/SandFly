@@ -93,8 +93,28 @@ class HoldGestureTrackerTest {
       HoldGestureIds.edgeSwipeAlong(HoldGestureIds.BOTTOM, AccessibilityService.GESTURE_SWIPE_LEFT),
     )
     assertEquals(0, HoldGestureIds.edgeSwipeAlong(HoldGestureIds.BOTTOM, AccessibilityService.GESTURE_SWIPE_UP))
-    assertEquals(81, HoldGestureIds.all().size)
+    assertEquals(83 * 9, HoldGestureIds.all().size)
+    assertEquals(83 * 9, HoldGestureIds.all().toSet().size)
     assertTrue(HoldGestureIds.all().all { HoldGestureIds.isHoldGesture(it) })
+  }
+
+  @Test
+  fun zonedGesturesMapBackToTheirGestureAndZone() {
+    for (zone in 1..HoldGestureIds.ZONES) {
+      for (i in 0 until HoldGestureIds.PER_ZONE) {
+        val anywhere = GestureManifold.GESTURE_HOLD_1_FINGER_TAP - i
+        val zoned = HoldGestureIds.inZone(zone, anywhere)
+        assertEquals(zone, HoldGestureIds.zoneOf(zoned))
+        assertEquals(anywhere, HoldGestureIds.anywhereOf(zoned))
+        assertEquals((zone - 1) * HoldGestureIds.PER_ZONE + i, HoldGestureIds.zonedIndex(zoned))
+      }
+    }
+    assertEquals(-1, HoldGestureIds.zonedIndex(GestureManifold.GESTURE_HOLD_1_FINGER_TAP))
+    assertEquals(-1, HoldGestureIds.zonedIndex(-1000))
+    assertEquals(
+      listOf(HoldGestureIds.BOTTOM_LEFT_QUARTER, HoldGestureIds.BOTTOM_HALF, HoldGestureIds.LEFT_HALF),
+      HoldGestureIds.zonesAt(10f, 400f, 320, 470).toList(),
+    )
   }
 
   private companion object {
