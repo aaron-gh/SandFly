@@ -2287,6 +2287,7 @@
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <string name="title_pref_typing_hold_keys_down">Dokunup basılı tutma gecikmesinden sonra tuşları basılı tut</string>
     <string name="shortcut_move_to_item_left">Soldaki öğeye git</string>

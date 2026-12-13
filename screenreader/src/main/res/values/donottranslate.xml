@@ -139,6 +139,7 @@
         <item>effects</item>
         <item>pulses</item>
         <item>on_off</item>
+        <item>heavy_click</item>
     </string-array>
     <string name="pref_audio_output_device_key">pref_audio_output_device</string>
     <string name="pref_audio_output_device_default">default</string>
