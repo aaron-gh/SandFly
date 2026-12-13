@@ -292,6 +292,8 @@ Chế độ điều khiển chức năng đọc **Kênh âm thanh SandFly** chuy
 
 **Đầu ra âm thanh** > **Giảm âm thanh** giảm âm lượng của âm thanh khác, chẳng hạn như nhạc, khi SandFly đọc. Tùy chọn này bật theo mặc định. Chế độ điều khiển chức năng đọc **Giảm âm thanh** và lệnh **Giảm âm thanh**, trong nhóm lệnh **Lời nói**, bật và tắt tùy chọn này.
 
+Âm thanh khác giữ nguyên âm lượng khi lời nói của SandFly phát trên đầu ra khác, chẳng hạn lời nói trên loa điện thoại trong khi nhạc phát trên loa Bluetooth. Xem [](#sound-output-device) và [](#sound-speaker-devices).
+
 ### Âm thanh có độ trễ thấp {#sound-low-latency}
 
 **Đầu ra âm thanh** > **Âm thanh có độ trễ thấp** phát âm thanh và lời nói SandFly qua đường âm thanh nhanh nhất của thiết bị, để chúng bắt đầu sớm hơn. Tùy chọn này bật theo mặc định trên điện thoại và máy tính bảng, và tắt theo mặc định trên đồng hồ. Nếu lời nói hoặc âm thanh bị ngắt quãng hoặc nghe không đúng, hãy tắt tùy chọn này.

@@ -3502,6 +3502,8 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     processorPhoneticLetters = new ProcessorPhoneticLetters(this, globalVariables);
     speechController.setLetterSpeller(processorPhoneticLetters::getPhoneticForSpelling);
+    speechController.setSpeechApartFromMedia(
+        () -> audioDeviceRouter != null && audioDeviceRouter.isSpeechApartFromMedia());
 
     compositor =
         new Compositor(

@@ -318,6 +318,8 @@ The **Speech on earpiece** command, in the **Speech** category of commands, swit
 
 **Audio output** > **Audio ducking** lowers the volume of other audio, such as music, while SandFly speaks. It's on by default. The **Audio ducking** reading control and the **Audio ducking** command, in the **Speech** group of commands, turn it on and off.
 
+Other audio keeps its volume while SandFly speech plays on another output, such as speech on the phone speaker while music plays on a Bluetooth speaker. See [](#sound-output-device) and [](#sound-speaker-devices).
+
 ### Low-latency audio {#sound-low-latency}
 
 **Audio output** > **Low-latency audio** plays SandFly sounds and speech through the fastest audio path of the device, so they start sooner. It's on by default on phones and tablets and off by default on watches. If speech or sounds break up or sound wrong, turn it off.

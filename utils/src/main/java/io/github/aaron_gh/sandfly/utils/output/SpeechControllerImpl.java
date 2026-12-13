@@ -77,6 +77,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.function.BooleanSupplier;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
@@ -291,6 +292,12 @@ public class SpeechControllerImpl implements SpeechController {
 
   /** Whether we should request audio focus during speech. */
   private boolean useAudioFocus = false;
+
+  /**
+   * Whether speech plays on another output than media, which audio focus would then lower for no
+   * reason. Null when unknown.
+   */
+  private @Nullable BooleanSupplier speechApartFromMedia;
 
   /**
    * Whether audio focus is held: from when it is granted until it is abandoned or lost. Main thread
@@ -664,6 +671,11 @@ public class SpeechControllerImpl implements SpeechController {
   @Override
   public void removeObserver(SpeechController.Observer observer) {
     observers.remove(observer);
+  }
+
+  /** Sets the check of whether speech plays on another output than media. */
+  public void setSpeechApartFromMedia(@Nullable BooleanSupplier speechApartFromMedia) {
+    this.speechApartFromMedia = speechApartFromMedia;
   }
 
   public void setUseAudioFocus(boolean useAudioFocus) {
@@ -3014,6 +3026,14 @@ public class SpeechControllerImpl implements SpeechController {
     // An assistant such as Gemini stops its answer for good when it loses focus, even when it
     // could duck, so speech plays alongside it instead.
     if (useAudioFocus && isAssistantPlaying()) {
+      useAudioFocus = false;
+    }
+    // Media on another output, such as a Bluetooth speaker while Audio output keeps speech on the
+    // phone speaker, keeps its volume.
+    if (useAudioFocus
+        && speechApartFromMedia != null
+        && speechApartFromMedia.getAsBoolean()) {
+      LogUtils.v(TAG, "Speech plays apart from media, no audio focus.");
       useAudioFocus = false;
     }
 
