@@ -35,10 +35,11 @@ import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 
 /**
- * Scrolls a page for the Scroll reading control. The list gets its scroll action, as before. Where
- * no list takes the action, or the list doesn't move, a swipe is sent to the list, as a two-finger
- * swipe passed to the app does. Some lists move only for touches. Without a list there is no swipe:
- * on a home screen or the status bar it would open the app drawer or the notification shade.
+ * Scrolls a page for the Scroll reading control and the Scroll forward and Scroll back commands.
+ * The list gets its scroll action, as before. Where no list takes the action, or the list doesn't
+ * move, a swipe is sent to the list, as a two-finger swipe passed to the app does. Some lists, such
+ * as Poweramp's, move only for touches. Without a list there is no swipe: on a home screen or the
+ * status bar it would open the app drawer or the notification shade.
  */
 class PageScroller(
   private val service: AccessibilityService,
@@ -47,8 +48,11 @@ class PageScroller(
 ) {
   private val handler = Handler(Looper.getMainLooper())
 
-  /** Scrolls forward, toward the end of the list, or back. */
-  fun scroll(eventId: EventId?, forward: Boolean) {
+  /**
+   * Scrolls forward, toward the end of the list, or back. Returns whether the scroll action was
+   * performed or a swipe is waiting.
+   */
+  fun scroll(eventId: EventId?, forward: Boolean): Boolean {
     cancel()
     val direction = if (forward) NEXT_PAGE else PREVIOUS_PAGE
     val action =
@@ -62,8 +66,7 @@ class PageScroller(
           AccessibilityNodeInfoUtils.supportsAction(focus, action) &&
           !VerticalNavigation.scrollsVertically(focus))
     ) {
-      pipeline.returnFeedback(eventId, Feedback.focusDirection(direction))
-      return
+      return pipeline.returnFeedback(eventId, Feedback.focusDirection(direction))
     }
     val list = focus?.let { VerticalNavigation.listOf(it) } ?: windowList(focus)
     val listTakesAction = list != null && AccessibilityNodeInfoUtils.supportsAction(list, action)
@@ -71,10 +74,11 @@ class PageScroller(
     val scrollEvents = FocusProcessorForLogicalNavigation.scrollEventCount()
     if (!pipeline.returnFeedback(eventId, Feedback.focusDirection(direction))) {
       if (list != null && swipesAfterFailedAction(listFound = true, listTakesAction)) {
-        // The gesture that adjusted the reading control may still be ending.
+        // The gesture that adjusted the reading control or ran the command may still be ending.
         handler.postDelayed({ swipe(list, forward) }, GESTURE_END_WAIT_MS)
+        return true
       }
-      return
+      return false
     }
     handler.postDelayed(
       {
@@ -87,6 +91,7 @@ class PageScroller(
       },
       CHECK_DELAY_MS,
     )
+    return true
   }
 
   /** Stops a swipe that is waiting, such as when the user touches the screen or presses a key. */
@@ -175,7 +180,7 @@ class PageScroller(
     /** How long a list has to start moving after its scroll action. */
     private const val CHECK_DELAY_MS = 600L
 
-    /** How long the gesture that adjusted the reading control has to end. */
+    /** How long the gesture that adjusted the reading control or ran the command has to end. */
     private const val GESTURE_END_WAIT_MS = 150L
 
     private const val SWIPE_DURATION_MS = 300L
