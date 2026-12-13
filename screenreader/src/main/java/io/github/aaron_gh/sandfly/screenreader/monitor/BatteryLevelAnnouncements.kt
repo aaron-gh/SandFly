@@ -35,7 +35,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The Battery level setting: says the battery level each time it reaches a multiple of a step, such
- * as every 10%, or at a time interval, charging or not. Nothing is said while the screen is off: a
+ * as every 10%, one of the levels chosen in Battery levels to announce, or at a time interval,
+ * charging or not. Nothing is said while the screen is off: a
  * level reached or an interval ended while it was off is said once when it turns on. Nothing runs
  * while the setting is Off. The time interval runs on a handler while the screen is on, so it never
  * wakes the device.
@@ -45,8 +46,12 @@ class BatteryLevelAnnouncements(
   /** Says the battery level, in the voice its setting chooses. */
   private val say: (CharSequence) -> Unit,
 ) {
-  /** How often the level is said: at every [percent] or every [minutes]. */
-  data class Interval(val percent: Int = 0, val minutes: Int = 0)
+  /** How often the level is said: at every [percent], at each of [levels] or every [minutes]. */
+  data class Interval(
+    val percent: Int = 0,
+    val minutes: Int = 0,
+    val levels: Set<Int> = emptySet(),
+  )
 
   private val prefs = SharedPreferencesUtils.getSharedPreferences(context)
   private val power = context.getSystemService(PowerManager::class.java)
@@ -66,7 +71,7 @@ class BatteryLevelAnnouncements(
 
   private val settingsListener =
     SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-      if (key == null || key == KEY_INTERVAL) update()
+      if (key == null || key == KEY_INTERVAL || key == KEY_LEVELS) update()
     }
 
   private val receiver =
@@ -99,7 +104,7 @@ class BatteryLevelAnnouncements(
 
   private fun update() {
     if (!started) return
-    val now = parse(prefs.getString(KEY_INTERVAL, null))
+    val now = parse(prefs.getString(KEY_INTERVAL, null), prefs.getStringSet(KEY_LEVELS, null))
     if (now == interval) return
     interval = now
     release()
@@ -159,8 +164,11 @@ class BatteryLevelAnnouncements(
     val now = BatteryMonitor.getBatteryLevel(scale, raw)
     val last = level
     level = now
-    val step = interval?.percent ?: 0
-    if (step > 0 && last != UNKNOWN_LEVEL && reachesStep(last, now, step)) {
+    val current = interval ?: return
+    if (
+      last != UNKNOWN_LEVEL &&
+        (reachesStep(last, now, current.percent) || reachesLevel(last, now, current.levels))
+    ) {
       if (isScreenOn()) {
         LogUtils.i(TAG, "Battery level %d%% reached", now)
         sayLevel()
@@ -198,6 +206,12 @@ class BatteryLevelAnnouncements(
     /** The Battery level setting. */
     const val KEY_INTERVAL = "pref_battery_level_interval"
 
+    /** Battery levels to announce: the levels said while Battery level is At chosen levels. */
+    const val KEY_LEVELS = "pref_battery_levels"
+
+    /** The value of Battery level that says the levels of [KEY_LEVELS]. */
+    const val VALUE_LEVELS = "levels"
+
     /** The voice the battery level is said with, as the time announcements choose theirs. */
     const val KEY_VOICE = "pref_battery_level_voice_profile"
 
@@ -206,10 +220,15 @@ class BatteryLevelAnnouncements(
     private const val SCREEN_IS_ON = -1L
     private const val MINUTE_MS = 60_000L
 
-    /** Returns the interval that a value of the Battery level setting names, null for Off. */
+    /**
+     * Returns the interval that a value of the Battery level setting names, null for Off. [levels]
+     * are the values of Battery levels to announce, read for At chosen levels.
+     */
     @JvmStatic
-    fun parse(value: String?): Interval? =
+    @JvmOverloads
+    fun parse(value: String?, levels: Set<String>? = null): Interval? =
       when (value) {
+        VALUE_LEVELS -> Interval(levels = parseLevels(levels))
         "percent_5" -> Interval(percent = 5)
         "percent_10" -> Interval(percent = 10)
         "minutes_15" -> Interval(minutes = 15)
@@ -234,6 +253,24 @@ class BatteryLevelAnnouncements(
         Math.floorDiv(now, step) >= Math.floorDiv(last, step) + 1
       }
     }
+
+    /** Returns the levels, 1 to 100 percent, of the values of Battery levels to announce. */
+    @JvmStatic
+    fun parseLevels(values: Set<String>?): Set<Int> =
+      values.orEmpty().mapNotNull { it.toIntOrNull()?.takeIf { level -> level in 1..100 } }.toSet()
+
+    /**
+     * Returns whether the level, going from [last] to [now] percent, reached one of [levels]: 21 to
+     * 20 and 19 to 20 do for a level of 20, 20 to 19 and 20 to 21 don't, and a jump over a level,
+     * such as 21 to 19, does.
+     */
+    @VisibleForTesting
+    fun reachesLevel(last: Int, now: Int, levels: Set<Int>): Boolean =
+      when {
+        now < last -> levels.any { it in now until last }
+        now > last -> levels.any { it in (last + 1)..now }
+        else -> false
+      }
 
     /**
      * Returns how long after [now] the next time interval of [intervalMs] since [since] ends, so

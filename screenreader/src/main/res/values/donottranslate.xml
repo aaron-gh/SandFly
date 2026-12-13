@@ -740,6 +740,7 @@
         <item>@string/battery_level_every_15_minutes</item>
         <item>@string/battery_level_every_30_minutes</item>
         <item>@string/battery_level_every_hour</item>
+        <item>@string/battery_level_at_chosen_levels</item>
     </string-array>
     <string-array name="pref_battery_level_interval_values" translatable="false">
         <item>off</item>
@@ -748,6 +749,30 @@
         <item>minutes_15</item>
         <item>minutes_30</item>
         <item>minutes_60</item>
+        <item>levels</item>
+    </string-array>
+    <!-- Battery levels to announce: percentages BatteryLevelAnnouncements.parseLevels reads.
+         VerbosityPrefFragment names them in the device's number format. -->
+    <string-array name="pref_battery_levels_values" translatable="false">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
+        <item>35</item>
+        <item>40</item>
+        <item>45</item>
+        <item>50</item>
+        <item>55</item>
+        <item>60</item>
+        <item>65</item>
+        <item>70</item>
+        <item>75</item>
+        <item>80</item>
+        <item>85</item>
+        <item>90</item>
+        <item>95</item>
     </string-array>
     <string-array name="pref_screen_on_low_battery_values" translatable="false">
         <item>0</item>

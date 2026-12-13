@@ -19,6 +19,8 @@ package io.github.aaron_gh.sandfly.screenreader.monitor
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.intervalEndedBetween
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.nextTickDelay
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.parse
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.parseLevels
+import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.reachesLevel
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Companion.reachesStep
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements.Interval
 import org.junit.Assert.assertEquals
@@ -40,6 +42,50 @@ class BatteryLevelAnnouncementsTest {
     assertEquals(Interval(minutes = 15), parse("minutes_15"))
     assertEquals(Interval(minutes = 30), parse("minutes_30"))
     assertEquals(Interval(minutes = 60), parse("minutes_60"))
+  }
+
+  @Test
+  fun parse_readsChosenLevels() {
+    assertEquals(
+      Interval(levels = setOf(10, 25, 70)),
+      parse("levels", setOf("70", "10", "25", "abc", "0", "101")),
+    )
+    assertEquals(Interval(levels = emptySet()), parse("levels", null))
+    assertEquals(Interval(percent = 10), parse("percent_10", setOf("20")))
+  }
+
+  @Test
+  fun parseLevels_keepsOnlyPercentages() {
+    assertEquals(setOf(5, 95), parseLevels(setOf("5", "95", "-5", "", "x")))
+    assertEquals(emptySet<Int>(), parseLevels(null))
+  }
+
+  @Test
+  fun reachesLevel_whileDischarging_atEachChosenLevel() {
+    val levels = setOf(10, 20, 25, 50, 70)
+    assertTrue(reachesLevel(26, 25, levels))
+    assertTrue(reachesLevel(71, 70, levels))
+    assertFalse(reachesLevel(25, 24, levels))
+    assertFalse(reachesLevel(30, 26, levels))
+    assertFalse(reachesLevel(40, 30, levels))
+    // A jump over a level.
+    assertTrue(reachesLevel(52, 48, levels))
+    assertFalse(reachesLevel(26, 25, emptySet()))
+  }
+
+  @Test
+  fun reachesLevel_whileCharging_atEachChosenLevel() {
+    val levels = setOf(10, 20, 25, 50, 70)
+    assertTrue(reachesLevel(24, 25, levels))
+    assertTrue(reachesLevel(49, 50, levels))
+    assertFalse(reachesLevel(50, 51, levels))
+    assertFalse(reachesLevel(51, 69, levels))
+    assertTrue(reachesLevel(68, 72, levels))
+  }
+
+  @Test
+  fun reachesLevel_unchangedLevel_isNotReached() {
+    assertFalse(reachesLevel(25, 25, setOf(25)))
   }
 
   @Test
