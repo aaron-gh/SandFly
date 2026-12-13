@@ -17,8 +17,10 @@
 package io.github.aaron_gh.sandfly.utils.output
 
 import android.text.SpannableString
+import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.LocaleSpan
+import io.github.aaron_gh.sandfly.utils.SpannableUtils
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -118,6 +120,42 @@ class LanguageDetectorTest {
     assertEquals(
       listOf("Où était la gare  =fr"),
       detect("Où était la gare  Over there", state = state("fr")),
+    )
+  }
+
+  /** Each run of [text] as "text=language", for text with spans. */
+  private fun detectSpanned(
+    text: CharSequence,
+    voice: Locale,
+    state: LanguageVoices.State,
+    guesser: LanguageGuesser?,
+  ): List<String> =
+    LanguageDetector.detect(text, voice, state, guesser).map {
+      text.subSequence(it.start(), it.end()).toString() + "=" + it.locale()!!.toLanguageTag()
+    }
+
+  @Test
+  fun joinedPartsAreDecidedOnTheirOwn() {
+    // A message, its time and its status, joined as SandFly joins parts.
+    val polish = Locale.forLanguageTag("pl-PL")
+    val english = LanguageGuesser { text, candidates ->
+      "en".takeIf { text.startsWith("Good") && it in candidates }
+    }
+    val identify = state("en", identify = true)
+    val joined =
+      SpannableStringBuilder("Good morning everyone")
+        .append(SpannableUtils.wrapWithIdentifierSpan(", "))
+        .append("15:58")
+        .append(SpannableUtils.wrapWithIdentifierSpan(", "))
+        .append("Wyświetlono")
+    assertEquals(
+      listOf("Good morning everyone, 15:58, =en"),
+      detectSpanned(joined, polish, identify, english),
+    )
+    // A comma inside a sentence doesn't split it: the Polish word keeps it in Polish.
+    assertEquals(
+      listOf<String>(),
+      detect("Good morning everyone, 15:58, Wyświetlono", polish, identify, english),
     )
   }
 

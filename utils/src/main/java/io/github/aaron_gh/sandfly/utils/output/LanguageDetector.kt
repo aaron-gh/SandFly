@@ -19,7 +19,9 @@ package io.github.aaron_gh.sandfly.utils.output
 import android.icu.lang.UCharacter
 import android.icu.lang.UScript
 import android.icu.util.ULocale
+import android.text.Spanned
 import androidx.annotation.VisibleForTesting
+import io.github.aaron_gh.sandfly.utils.SpannableUtils
 import java.text.Normalizer
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
@@ -27,7 +29,8 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Finds the languages of text that apps don't mark, from its writing.
  *
- * Text is split where its script changes, and at the end of each sentence. Each piece is then in:
+ * Text is split where its script changes, at the end of each sentence, and between the parts that
+ * SandFly joined, such as a message and its status. Each piece is then in:
  * 1. the one language, of the voice's and those added in [LanguageVoices], written in its script;
  * 2. if several are, the one whose letters it uses where the others don't, such as і for Ukrainian;
  * 3. else the one [LanguageGuesser] finds from its words, if that is on and the piece is long;
@@ -199,6 +202,12 @@ object LanguageDetector {
   }
 
   private fun endsSentence(text: CharSequence, start: Int, end: Int): Boolean {
+    // A separator between joined parts, such as a message, its time and its status.
+    if (text is Spanned &&
+      text.getSpans(start, end, SpannableUtils.IdentifierSpan::class.java).isNotEmpty()
+    ) {
+      return true
+    }
     for (i in start until end) {
       when (text[i]) {
         '.', '!', '?', '\n', '。', '！', '？', '؟', '۔', '।' -> return true
