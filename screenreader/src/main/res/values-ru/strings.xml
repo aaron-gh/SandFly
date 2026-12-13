@@ -1904,6 +1904,9 @@
     <string name="shortcut_braille_app_name">Ввести название приложения шрифтом Брайля, чтобы открыть его</string>
     <string name="braille_app_prompt">Введите название приложения шрифтом Брайля</string>
     <string name="braille_app_closed">Поиск приложения шрифтом Брайля закрыт</string>
+    <string name="shortcut_keyboard_app_name">Ввести название приложения на клавиатуре, чтобы открыть его</string>
+    <string name="keyboard_app_prompt">Введите название приложения</string>
+    <string name="keyboard_app_closed">Поиск приложений закрыт</string>
     <string name="braille_app_not_available">Ввод названия приложения шрифтом Брайля недоступен</string>
     <string name="title_clipboard_history_other_apps">Добавлять скопированное в других приложениях</string>
   <string name="shortcut_report_ai_response">Сообщить об ответе ИИ</string>
@@ -2028,6 +2031,7 @@
     <string name="symbol_dictionary_replace_with">Заменить на</string>
     <string name="symbol_dictionary_removed"><xliff:g id="text" example="#">%1$s</xliff:g> удалено</string>
     <string name="title_pref_announce_keyboard_shown_hidden">Объявлять показ и скрытие клавиатуры</string>
+    <string name="title_pref_announce_browse_mode">Объявлять включение и выключение режима обзора</string>
     <string name="pref_speak_list_positions_title">Произносить сведения о списках</string>
     <string name="pref_speak_grid_positions_title">Произносить сведения о сетках и таблицах</string>
     <string name="pref_speak_role_without_pause_title">Произносить тип элемента без паузы</string>
@@ -2240,6 +2244,8 @@
     <string name="battery_level_every_15_minutes">Каждые 15 минут</string>
     <string name="battery_level_every_30_minutes">Каждые 30 минут</string>
     <string name="battery_level_every_hour">Каждый час</string>
+    <string name="battery_level_at_chosen_levels">На выбранных уровнях</string>
+    <string name="title_pref_battery_levels">Уровни заряда для объявления</string>
     <string name="title_pref_battery_level_voice">Голос для уровня заряда</string>
     <string name="title_pref_announce_call_length">Сообщать длительность звонка</string>
     <string name="template_call_ended">Звонок завершён, <xliff:g id="duration" example="3 minutes, 12 seconds">%1$s</xliff:g></string>
@@ -2294,6 +2300,7 @@
     <string name="vibration_type_effects">Тактильные эффекты</string>
     <string name="vibration_type_pulses">Импульсы</string>
     <string name="vibration_type_on_off">Включение и выключение</string>
+    <string name="vibration_type_heavy_click">Тяжёлый щелчок</string>
     <string name="title_pref_actions_available_sound">Звук «Доступны действия»</string>
     <string name="value_actions_available_sound_off">Отключено</string>
     <string name="value_actions_available_sound_focus">Когда элемент получает фокус</string>
@@ -3257,6 +3264,8 @@
     <string name="keep_screen_on_now_off">Тайм-аут экрана разрешён</string>
     <string name="title_pref_ai_descriptions_service">ИИ-сервис для описаний</string>
     <string name="title_pref_ai_translation_service">ИИ-сервис для перевода</string>
+    <string name="title_pref_translation_on_device_model">Модель на устройстве для перевода</string>
+    <string name="translation_on_device_model_same">Как в разделе «ИИ на устройстве»</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Модель из настроек <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android отменил касание до отрыва пальца, как он делает с касанием, принятым за ладонь.</string>
@@ -3482,6 +3491,10 @@
     <string name="shortcut_swipe_down_on_item">Свайп вниз по объекту</string>
     <string name="shortcut_swipe_left_on_item">Свайп влево по объекту</string>
     <string name="shortcut_swipe_right_on_item">Свайп вправо по объекту</string>
+    <string name="shortcut_swipe_up_on_screen">Свайп вверх по экрану</string>
+    <string name="shortcut_swipe_down_on_screen">Свайп вниз по экрану</string>
+    <string name="shortcut_swipe_left_on_screen">Свайп влево по экрану</string>
+    <string name="shortcut_swipe_right_on_screen">Свайп вправо по экрану</string>
     <string name="shortcut_hold_swipe_up_on_item">Удерживать, затем свайп вверх по объекту</string>
     <string name="shortcut_hold_swipe_down_on_item">Удерживать, затем свайп вниз по объекту</string>
     <string name="shortcut_hold_swipe_left_on_item">Удерживать, затем свайп влево по объекту</string>
