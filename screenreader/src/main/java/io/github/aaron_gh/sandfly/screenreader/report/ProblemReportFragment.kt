@@ -159,8 +159,8 @@ class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferenc
         device = if (device.isChecked) ProblemReportSender.deviceInformation() else emptyList(),
         log = null,
       )
-    if (report.title.isBlank() || report.description.isBlank()) {
-      toast(context, R.string.problem_report_missing_fields)
+    missingFieldsMessage(report.title.isBlank(), report.description.isBlank())?.let {
+      toast(context, it)
       return
     }
     if (!report.email.isNullOrEmpty() && !Patterns.EMAIL_ADDRESS.matcher(report.email).matches()) {
@@ -311,6 +311,16 @@ class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferenc
       if (!draft.isEmpty) ReportStore.get(context).putDraft(draft)
       prefs.edit { OLD_FORM_KEYS.forEach { remove(context.getString(it)) } }
     }
+
+    /** The message that names the empty required fields, or null when both are filled in. */
+    @StringRes
+    internal fun missingFieldsMessage(noTitle: Boolean, noDescription: Boolean): Int? =
+      when {
+        noTitle && noDescription -> R.string.problem_report_missing_fields
+        noTitle -> R.string.problem_report_missing_title
+        noDescription -> R.string.problem_report_missing_description
+        else -> null
+      }
 
     @StringRes
     private fun messageFor(result: Result): Int =

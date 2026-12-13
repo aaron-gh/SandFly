@@ -38,8 +38,12 @@
     <string name="title_pref_problem_report_send">Send</string>
     <!-- Summary of the send action while the report is being sent. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_problem_report_sending">Sending</string>
-    <!-- Toast when the problem report has no title or no description. [CHAR LIMIT=NONE] -->
+    <!-- Toast when the problem report has neither a title nor a description. [CHAR LIMIT=NONE] -->
     <string name="problem_report_missing_fields">Enter a title and a description.</string>
+    <!-- Toast when the problem report has a description but no title. [CHAR LIMIT=NONE] -->
+    <string name="problem_report_missing_title">Enter a title.</string>
+    <!-- Toast when the problem report has a title but no description. [CHAR LIMIT=NONE] -->
+    <string name="problem_report_missing_description">Enter a description.</string>
     <!-- Toast when the email address for replies is not valid. [CHAR LIMIT=NONE] -->
     <string name="problem_report_invalid_email">Enter a valid email address.</string>
     <!-- Toast when the problem report was sent. [CHAR LIMIT=NONE] -->
