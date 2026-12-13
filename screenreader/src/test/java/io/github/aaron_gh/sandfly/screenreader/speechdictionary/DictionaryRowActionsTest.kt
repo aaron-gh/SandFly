@@ -109,9 +109,44 @@ class DictionaryRowActionsTest {
   private fun entry(find: String, replace: String) =
     DictionaryEntry(Replacement(find, replace, regex = false, wholeWord = false))
 
+  /** The titles of the headings and rows of the open screen, in order, headings in brackets. */
+  private fun titles(group: androidx.preference.PreferenceGroup = fragment.preferenceScreen): List<String> =
+    (0 until group.preferenceCount).flatMap { i ->
+      val preference = group.getPreference(i)
+      if (preference is androidx.preference.PreferenceCategory) listOf("[${preference.title}]") + titles(preference)
+      else listOf(preference.title.toString())
+    }
+
   /** The views of [view] and every view inside it. */
   private fun views(view: View): List<View> =
     listOf(view) + if (view is android.view.ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
+
+  @Test
+  fun entriesOfOneAppAreListedUnderItsNameAfterThoseForAllApps() {
+    SpeechDictionary.write(
+      prefs,
+      listOf(
+        entry("one", "first").copy(app = "com.z", appName = "Zeta"),
+        entry("two", "second"),
+        entry("three", "third").copy(app = "com.a", appName = "alpha"),
+        entry("four", "fourth").copy(app = "com.z", appName = "Zeta"),
+      ),
+    )
+    open(SpeechDictionaryFragment::class.java)
+    val allApps = context.getString(R.string.speech_dictionary_all_apps)
+    val rows = titles().dropWhile { !it.startsWith("[") }
+    assertEquals(
+      listOf("[$allApps]", "two", "[alpha]", "three", "[Zeta]", "one", "four"),
+      rows.map { if (it.startsWith("[")) it else it.substringBefore(' ').substringBefore(',') },
+    )
+  }
+
+  @Test
+  fun entriesForAllAppsOnlyHaveNoHeadings() {
+    SpeechDictionary.write(prefs, listOf(entry("one", "first"), entry("two", "second")))
+    open(SpeechDictionaryFragment::class.java)
+    assertTrue(titles().toString(), titles().none { it.startsWith("[") })
+  }
 
   @Test
   fun editDialogShowsTheAppAndKeepsIt() {

@@ -396,6 +396,6 @@ For developers, the API is described in [Using the braille display from another 
 4. Choose **Whole words only** or **Regular expression** if needed.
 5. Choose **OK**.
 
-Entries apply in order. Text being typed and the speech, symbol and braille dictionary screens are shown as they are. **Export to file** and **Import from file** save and read the list.
+Entries apply in order. As in the speech dictionary, entries for one app are listed under the name of the app, after the entries for **All apps**. Text being typed and the speech, symbol and braille dictionary screens are shown as they are. **Export to file** and **Import from file** save and read the list.
 
 **Braille** > **Symbol dictionary** opens the same list as **Speech** > **Symbol dictionary**: symbols or sequences of symbols to replace in speech and on a braille display, such as a period replaced by a space. An entry matches its exact text anywhere, including directly after a word, and applies after the braille dictionary. See [](#speech).

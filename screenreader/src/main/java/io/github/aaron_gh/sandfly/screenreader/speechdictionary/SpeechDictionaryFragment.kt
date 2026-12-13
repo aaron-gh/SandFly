@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import androidx.annotation.StringRes
+import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
@@ -70,7 +71,9 @@ class SymbolDictionaryFragment :
 
 /**
  * A dictionary's entries, each with the app it is used in, and with [engines], the speech engine.
- * With [plainText], an entry has no Whole words or Regular expression option.
+ * With [plainText], an entry has no Whole words or Regular expression option. When some entries
+ * are for one app, the entries for all apps are listed first, then those of each app under its
+ * name.
  */
 abstract class DictionaryFragment(
   @StringRes private val titleRes: Int,
@@ -115,7 +118,27 @@ abstract class DictionaryFragment(
     }
     // Each engine's name is looked up once.
     val engineNames = HashMap<String, String>()
-    entries.forEachIndexed { index, entry -> addEntry(screen, entries, index, entry, engineNames) }
+    val byApp = entries.withIndex().groupBy { it.value.app }
+    if (byApp.keys.all { it.isEmpty() }) {
+      entries.forEachIndexed { index, entry -> addEntry(screen, entries, index, entry, engineNames) }
+      return
+    }
+    val allApps = byApp[""].orEmpty()
+    val apps =
+      byApp.filterKeys { it.isNotEmpty() }.values.sortedWith(
+        compareBy(String.CASE_INSENSITIVE_ORDER) { group -> appTitle(group.first().value) }
+      )
+    for (group in listOf(allApps) + apps) {
+      if (group.isEmpty()) continue
+      val first = group.first().value
+      val category =
+        PreferenceCategory(screen.context).also {
+          it.title = if (first.app.isEmpty()) getString(R.string.speech_dictionary_all_apps) else appTitle(first)
+          it.isIconSpaceReserved = false
+          screen.addPreference(it)
+        }
+      for ((index, entry) in group) addEntry(category, entries, index, entry, engineNames)
+    }
   }
 
   /** The name an entry's app is listed under. */
@@ -132,7 +155,6 @@ abstract class DictionaryFragment(
     val title = describe(entry.replacement)
     val summary =
       listOfNotNull(
-          entry.appName.takeIf { entry.app.isNotEmpty() },
           entry.engine.takeIf { engines && it.isNotEmpty() }?.let { engine ->
             engineNames.getOrPut(engine) { FailoverTextToSpeech.getEngineDisplayName(requireContext(), engine) }
           },

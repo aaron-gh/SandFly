@@ -251,9 +251,11 @@ To add an entry:
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
 
+When some entries are for one app, the list shows the entries for **All apps** first, then the entries of each app under the name of the app. Entries apply in the order they were added, whichever group they are in.
+
 An entry for one text-to-speech engine applies only to text that engine says: as SandFly's engine, as the engine SandFly switches to when an engine fails, or as the engine of a voice profile that says it, such as one chosen in **Voice for command feedback and text editing**, **Emoji voice** or **Voices by language**. For that engine, it replaces the entries for **All engines** that find the same text. Entries for one engine apply after the entries for all engines.
 
-**Import from file** and **Export to file** load and save the entries as a file. See [](#api-item-files).
+**Import from file** and **Export to file** load and save the entries as a file, with the app and the text-to-speech engine of each entry. See [](#api-item-files).
 
 To speak text without the entries, such as to hear how the speech engine pronounces a word, turn off **Speech** > **Use speech dictionary**. The entries are kept. The **Turn speech dictionary on or off** command, in the **Speech** category, turns the setting on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while the speech dictionary is off.
 
