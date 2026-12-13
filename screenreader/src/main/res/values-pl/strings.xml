@@ -2952,7 +2952,7 @@
   <string name="title_pref_selector_per_app">Zapamiętuj element sterowania czytaniem w każdej aplikacji</string>
   <string name="title_pref_speech_dictionary_on">Używaj słownika mowy</string>
   <string name="title_pref_reset_speech_settings">Zresetuj ustawienia mowy</string>
-  <string name="message_reset_speech_settings">Przywróci szybkość mowy, wysokość głosu i głośność do 100% oraz wybierze domyślny profil głosowy SandFly.</string>
+  <string name="message_reset_speech_settings" formatted="false">Przywróci szybkość mowy, wysokość głosu i głośność do 100% oraz wybierze domyślny profil głosowy SandFly.</string>
   <string name="speech_settings_reset">Ustawienia mowy zresetowane</string>
   <string name="title_pref_keyboard_echo_voice">Głos dla echa klawiatury</string>
   <string name="title_pref_double_tap_after_swipe">Dwukrotne kliknięcie po przesunięciu</string>
