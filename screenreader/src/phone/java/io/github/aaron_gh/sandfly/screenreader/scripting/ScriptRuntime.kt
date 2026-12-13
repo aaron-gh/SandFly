@@ -611,7 +611,7 @@ class ScriptRuntime(
     }
     on("ui.choose", DIALOGS) { args ->
       val options = args.optJSONArray("options").options()
-      apiCheck(options.size in 1..MAX_OPTIONS) { "choose takes 1 to $MAX_OPTIONS options" }
+      apiCheck(options.size in 1..MAX_CHOICES) { "choose takes 1 to $MAX_CHOICES options" }
       val selected = args.optString("selected").ifEmpty { null }
       promise { settle -> dialogs.choose(id, title(args), options, selected) { answered(settle, it) } }
     }
@@ -661,8 +661,8 @@ class ScriptRuntime(
     on("ui.setTitle", DIALOGS) { dialogs.setTitle(id, it.getInt("dialog"), title(it)) }
     on("ui.update", DIALOGS) { args ->
       val props = args.optJSONObject("props") ?: JSONObject()
-      apiCheck(props.optJSONArray("items").items().size <= MAX_OPTIONS) {
-        "A list has at most $MAX_OPTIONS items"
+      apiCheck(props.optJSONArray("items").items().size <= ScriptForm.MAX_ROWS) {
+        "A list has at most ${ScriptForm.MAX_ROWS} items"
       }
       dialogs.update(id, args.getInt("dialog"), args.optString("item"), props)
     }
@@ -1007,6 +1007,7 @@ class ScriptRuntime(
     private const val MAX_SETTING_TEXT_CHARS = 500
     private const val MAX_ADDED_RULES = 200
     private const val MAX_OPTIONS = 500
+    private const val MAX_CHOICES = 5000
     private const val MAX_DIALOG_ITEMS = 50
     private const val MAX_AUDIO_SECONDS = 10
     private const val DEFAULT_SAMPLE_RATE = 22050

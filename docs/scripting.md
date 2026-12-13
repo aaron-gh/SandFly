@@ -915,7 +915,7 @@ These need the `dialogs` permission. The title of every dialog and window starts
 *   **`sf.ui.alert(message, options)`** shows a message with an OK button, and waits until it closes. `options.title` is the title.
 *   **`sf.ui.confirm(message, options)`** shows a message with OK and Cancel buttons, and gives `true` for OK, otherwise `false`. `options` has `title`, and `ok` and `cancel`, the texts of the buttons.
 *   **`sf.ui.prompt(title, options)`** shows a text field, and gives the text entered, or `nil` if cancelled. `options` has `text`, the text to start with, and `hint`.
-*   **`sf.ui.choose(title, choices, options)`** shows a list of 1 to 500 choices, values or `{ value, label }` records, and gives the chosen value, or `nil`. `options.selected` is the value chosen at first. A list of more than 10 options has a field that filters it.
+*   **`sf.ui.choose(title, choices, options)`** shows a list of 1 to 5,000 choices (500 before SandFly 27.0), values or `{ value, label }` records, and gives the chosen value, or `nil`. `options.selected` is the value chosen at first. A list of more than 10 options has a field that filters it.
 *   **`sf.ui.text(title, text)`** *Version 2* shows text that can be read by line, word or character and selected, and waits until it closes. Use it for results too long to say.
 *   **`sf.ui.dialog(form)`** shows a form, and gives it at once, without waiting.
 *   **`sf.ui.window(form)`** *Version 2* does the same in a window that fills the screen, for a script that works as an app of its own, such as a notepad. Back closes it.
@@ -955,10 +955,12 @@ A form is `{ title, items, onClose, activity }`. `items` is a list of 1 to 50 it
 | `heading` | *Version 2.* A label that is a heading, for moving between parts of a window. |
 | `edit` | `value`, `hint`, `number`, `password`, `multiline`, `onChange`. *Version 2:* `readOnly = true` holds text to read and select, not to change; `onSubmit` is called with the text when Done or Enter on the keyboard is pressed in a field of one line. |
 | `switch` | `value`, `onChange`. |
-| `list` | `items`, values or `{ value, label }`; `value`, the chosen value; `onChange`. One item can be chosen. |
-| `items` | *Version 2.* Rows to open, such as the notes of a notepad: `items`, up to 500 values or `{ value, label }`; `empty`, the text shown when there are none; and `actions`, names of actions on each row, in the SandFly **Actions** menu. `onSelect` is called with the value of a row when it is double-tapped, `onLongPress` when it is long-pressed, and `onAction` with the action and the value of the row. |
+| `list` | `items`, up to 5,000 values or `{ value, label }` (500 before SandFly 27.0); `value`, the chosen value; `onChange`. One item can be chosen. |
+| `items` | *Version 2.* Rows to open, such as the notes of a notepad: `items`, up to 5,000 values or `{ value, label }` (500 before SandFly 27.0); `empty`, the text shown when there are none; and `actions`, names of actions on each row, in the SandFly **Actions** menu. `onSelect` is called with the value of a row when it is double-tapped, `onLongPress` when it is long-pressed, and `onAction` with the action and the value of the row. |
 | `slider` | *Version 2.* `min`, `max` and `step`, 0, 100 and 1 if left out, up to 10,000 steps; `value`, `min` if left out; `onChange`. |
 | `button` | `onClick`; `close = true` closes the form after it. |
+
+A `list` or `items` item higher than the form scrolls inside it.
 
 `onChange` is called with the new value and the form, `onClick` with the form, `onSelect`, `onLongPress` and `onSubmit` with the value and the form, and `onAction` with the action, the value and the form. All of them run as tasks and can [wait](#waiting).
 
