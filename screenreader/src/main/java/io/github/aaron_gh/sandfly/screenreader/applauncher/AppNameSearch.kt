@@ -37,7 +37,8 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Finds the apps on the home screen whose name starts with letters typed or written, says them,
- * and opens the one chosen. The surfaces that take the letters, such as handwriting and braille, use it.
+ * and opens the one chosen. The surfaces that take the letters, such as handwriting, braille and
+ * the keyboard, use it.
  */
 class AppNameSearch(
   private val service: AccessibilityService,
@@ -72,6 +73,18 @@ class AppNameSearch(
   /** Whether an app is said, which opening would open. */
   val hasApp: Boolean
     get() = matches.getOrNull(index) != null
+
+  /** The app said last, or null when none matches. */
+  val app: OpenAppActions.App?
+    get() = matches.getOrNull(index)
+
+  /** The number of [app] among the matches, from 1. */
+  val position: Int
+    get() = index + 1
+
+  /** How many apps match the letters. */
+  val count: Int
+    get() = matches.size
 
   /** Forgets the letters and reads the apps again, when the surface shows. */
   fun start() {

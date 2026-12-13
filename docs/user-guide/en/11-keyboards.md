@@ -207,6 +207,21 @@ The same screen has the gestures of each app. For gestures in apps, see [](#gest
 
 The **Search** field of **Keyboard shortcuts** finds a command by its name or keys in settings. For the default shortcuts of every keymap, see [](#appendix-keyboard-shortcuts).
 
+### Open an app by typing its name {#keyboards-app-search}
+
+**Type an app's name on the keyboard to open it**, in the **System actions** group of **Commands**, opens app search at the top of the screen. It has no default shortcut. To assign one, see [](#keyboards-change-shortcut).
+
+Type the start of the name of an app. SandFly announces each letter and the first app whose name, or a word of it, starts with the letters, such as "Calendar, 1 of 3". Case, spaces and accents don't count. A letter that matches no app is dropped, and SandFly announces "No apps".
+
+- Press Down Arrow or Up Arrow for the next or previous app.
+- Press Backspace to delete the last letter.
+- Press Enter to open the app.
+- Press Escape to close app search. SandFly announces "App search closed".
+
+While app search is open, keys don't reach the app on the screen. Keys pressed with the SandFly key, Ctrl, Meta or Left Alt run their keyboard shortcuts. App search closes when you touch the screen, when another app opens and when the screen turns off.
+
+For app search in braille, see [](#braille-commands-apps).
+
 ### Keyboard practice {#keyboards-practice}
 
 While keyboard practice is on, SandFly says each key that you press and the command that it runs, and runs nothing. Keys don't reach apps. Use it to learn the keys of a keyboard and the shortcuts of your keymap.

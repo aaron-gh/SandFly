@@ -293,6 +293,7 @@ import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.SensitiveNotifications;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.HomeScreenApps;
+import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.overview.AppSwitcherKeys;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentAppSteps;
 import io.github.aaron_gh.sandfly.screenreader.overview.RecentApps;
@@ -1042,6 +1043,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Alt+Tab through SandFly's overview. */
   @Nullable private AppSwitcherKeys appSwitcherKeys;
+  @Nullable private KeyboardAppSearch keyboardAppSearch;
   @Nullable private SplitScreen splitScreen;
   @Nullable private AccelerometerGestures accelerometerGestures;
   // Keep recognition models loaded, Until SandFly stops.
@@ -1238,6 +1240,9 @@ public class SandFlyService extends AccessibilityServiceCompat
 
     if (gestureController != null) {
       gestureController.shutdown();
+    }
+    if (keyboardAppSearch != null) {
+      keyboardAppSearch.shutdown();
     }
     AutomaticTranslation.stop();
     WordLanguageGuesser.stop();
@@ -1603,6 +1608,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     ScrollAhead.onAccessibilityEvent(event);
     if (event.getEventType() == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START) {
       ScrollEventInterpreter.onTouchInteractionStart();
+      if (keyboardAppSearch != null) {
+        keyboardAppSearch.onTouchInteractionStart();
+      }
     }
     MacroRecorder.onAccessibilityEvent(this, event);
     if (scriptHost != null) {
@@ -1662,6 +1670,9 @@ public class SandFlyService extends AccessibilityServiceCompat
                     && TextUtils.equals(lastWindowPackage, getPackageName())));
         ClipboardHistoryOverlay.onAppWindowShown(lastWindowPackage);
         ScreenGrid.onAppWindowShown(lastWindowPackage);
+        if (keyboardAppSearch != null) {
+          keyboardAppSearch.onAppWindowShown(lastWindowPackage);
+        }
         if (windowType != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
           RecentApps.onAppShown(this, lastWindowPackage);
           LeftTaskRemover.onAppShown(
@@ -2151,6 +2162,10 @@ public class SandFlyService extends AccessibilityServiceCompat
       return true;
     }
     if (ProHooks.interceptKey(keyEvent)) {
+      return true;
+    }
+    // App search for the keyboard takes the keys while it shows, also keys an app takes.
+    if (keyboardAppSearch != null && keyboardAppSearch.onKeyEvent(keyEvent)) {
       return true;
     }
     // Keys an app takes go to Android untouched, before anything in SandFly sees them.
@@ -3994,6 +4009,9 @@ public class SandFlyService extends AccessibilityServiceCompat
           if (!isInteractive && appSwitcherKeys != null) {
             appSwitcherKeys.reset();
           }
+          if (!isInteractive && keyboardAppSearch != null) {
+            keyboardAppSearch.dismiss();
+          }
           if (!isInteractive && pauseController != null) {
             pauseController.onScreenOff();
           }
@@ -4021,6 +4039,20 @@ public class SandFlyService extends AccessibilityServiceCompat
                 keyComboManager != null
                     && keyComboManager.getSandFlyKey() == SandFlyKey.ALT,
             () -> keyComboManager != null && keyComboManager.isPassingKeysToAndroid());
+    keyboardAppSearch =
+        new KeyboardAppSearch(
+            this,
+            pipeline.getFeedbackReturner(),
+            event -> {
+              if (keyComboManager == null) {
+                return false;
+              }
+              // The key events taken don't reach the key combo manager, which tracks this key.
+              keyComboManager.trackSandFlyKey(event);
+              @Nullable SandFlyKey sandFlyKey = keyComboManager.getSandFlyKey();
+              return (sandFlyKey != null && sandFlyKey.isKey(event))
+                  || keyComboManager.isSandFlyKeyPressed(event);
+            });
 
     accelerometerGestures =
         new AccelerometerGestures(
@@ -4084,6 +4116,9 @@ public class SandFlyService extends AccessibilityServiceCompat
                 }
                 ClipboardHistoryOverlay.close();
                 ScreenGrid.close();
+                if (keyboardAppSearch != null) {
+                  keyboardAppSearch.dismiss();
+                }
                 interruptFullScreenReadActor();
                 cancelContinuousCopy();
                 clearQueues();
@@ -4950,6 +4985,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     setServiceState(ServiceStateListener.SERVICE_STATE_SHUTTING_DOWN);
     ClipboardHistoryOverlay.close();
     ScreenGrid.close();
+    if (keyboardAppSearch != null) {
+      keyboardAppSearch.dismiss();
+    }
     cancelContinuousCopy();
     if (itemMonitor != null) {
       itemMonitor.shutdown();
@@ -7056,6 +7094,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     return listReader;
   }
 
+  /** App search for a physical keyboard, or null before it is set up. */
+  public @Nullable KeyboardAppSearch getKeyboardAppSearch() {
+    return keyboardAppSearch;
+  }
+
   /** Speaks the changes of the monitored item, or null before it is set up. */
   public @Nullable ItemMonitor getItemMonitor() {
     return itemMonitor;
@@ -7426,6 +7469,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       SettingsProfiles.onAppShown(frontApp, frontAppIsOverlay);
       ClipboardHistoryOverlay.onAppWindowShown(frontApp);
       ScreenGrid.onAppWindowShown(frontApp);
+      if (keyboardAppSearch != null) {
+        keyboardAppSearch.onAppWindowShown(frontApp);
+      }
       RecentApps.onAppShown(this, frontApp);
       if (!frontAppIsOverlay) {
         LeftTaskRemover.onAppShown(this, frontApp, /* ownScreen= */ true);

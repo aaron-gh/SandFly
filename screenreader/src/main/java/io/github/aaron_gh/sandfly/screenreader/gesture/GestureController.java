@@ -184,6 +184,7 @@ import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInputHost;
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
+import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
@@ -897,6 +898,12 @@ public class GestureController {
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_app_name))) {
       brailleScreenInput.showApps();
       result = true;
+    } else if (action.equals(service.getString(R.string.shortcut_value_keyboard_app_name))) {
+      @Nullable KeyboardAppSearch keyboardAppSearch = service.getKeyboardAppSearch();
+      if (keyboardAppSearch != null) {
+        keyboardAppSearch.show();
+        result = true;
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_commands))) {
       brailleScreenInput.showCommands();
       result = true;

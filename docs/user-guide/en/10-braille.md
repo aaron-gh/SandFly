@@ -275,7 +275,7 @@ In app search, type the name of an app in uncontracted braille of the braille ke
 - Hold dots 4, 5 and 6 and swipe down to change to the next braille keyboard language, as on the braille keyboard. The cells typed so far are cleared.
 - Swipe down with two fingers to close.
 
-App search closes after 15 seconds without a touch. To open app search directly, run **Type an app's name in braille to open it**, in the **System actions** group of **Commands**.
+App search closes after 15 seconds without a touch. To open app search directly, run **Type an app's name in braille to open it**, in the **System actions** group of **Commands**. To type the name of an app on a physical keyboard, see [](#keyboards-app-search).
 
 #### Find text on the screen {#braille-commands-find}
 
