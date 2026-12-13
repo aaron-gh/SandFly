@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Алдыңғы пернетақтаға оралу</string>
     <string name="title_pref_keep_open_after_sending">Жібергеннен кейін пернетақтаны ашық қалдыру</string>
     <string name="title_pref_one_dot_at_a_time">Ұяшықтарды бір-бір нүктеден құру</string>
+    <string name="title_pref_overlapping_chords">Қабаттасқан нүкте тіркестерін бөлу</string>
     <string name="one_handed_gestures_title">Бір қолмен орындалатын қимылдар</string>
     <string name="title_pref_orientation_lock_screen_away">Экран сыртқа қаратылған режимдегі бағдар құлпы</string>
     <string name="title_pref_orientation_lock_tabletop">Үстел режиміндегі бағдар құлпы</string>

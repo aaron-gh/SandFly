@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">ਪਿਛਲੇ ਕੀ-ਬੋਰਡ ’ਤੇ ਵਾਪਸ ਜਾਓ</string>
     <string name="title_pref_keep_open_after_sending">ਭੇਜਣ ਤੋਂ ਬਾਅਦ ਕੀ-ਬੋਰਡ ਖੁੱਲ੍ਹਾ ਰੱਖੋ</string>
     <string name="title_pref_one_dot_at_a_time">ਇੱਕ ਵਾਰ ਵਿੱਚ ਇੱਕ ਬਿੰਦੂ ਨਾਲ ਸੈੱਲ ਬਣਾਓ</string>
+    <string name="title_pref_overlapping_chords">ਓਵਰਲੈਪ ਹੋਣ ਵਾਲੇ ਬਿੰਦੂ ਸੰਯੋਜਨ ਵੱਖ ਕਰੋ</string>
     <string name="one_handed_gestures_title">ਇੱਕ ਹੱਥ ਵਾਲੇ ਇਸ਼ਾਰੇ</string>
     <string name="title_pref_orientation_lock_screen_away">ਸਕ੍ਰੀਨ-ਦੂਰ ਮੋਡ ਵਿੱਚ ਦਿਸ਼ਾ ਲਾਕ</string>
     <string name="title_pref_orientation_lock_tabletop">ਟੇਬਲਟੌਪ ਮੋਡ ਵਿੱਚ ਦਿਸ਼ਾ ਲਾਕ</string>

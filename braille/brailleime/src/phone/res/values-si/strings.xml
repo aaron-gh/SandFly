@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">පෙර යතුරු පුවරුවට ආපසු යන්න</string>
     <string name="title_pref_keep_open_after_sending">යැවීමෙන් පසු යතුරු පුවරුව විවෘතව තබන්න</string>
     <string name="title_pref_one_dot_at_a_time">වරකට එක් තිතක් බැගින් කොටු සාදන්න</string>
+    <string name="title_pref_overlapping_chords">අතිච්ඡාදනය වන තිත් සංයෝජන වෙන් කරන්න</string>
     <string name="one_handed_gestures_title">තනි අත් ඉංගිත</string>
     <string name="title_pref_orientation_lock_screen_away">තිරයෙන්-ඈත් ප්‍රකාරයේ දිශානති අගුල</string>
     <string name="title_pref_orientation_lock_tabletop">මේස මතුපිට ප්‍රකාරයේ දිශානති අගුල</string>

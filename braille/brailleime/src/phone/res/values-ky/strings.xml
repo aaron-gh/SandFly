@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Мурунку баскычтопко кайтуу</string>
     <string name="title_pref_keep_open_after_sending">Жөнөткөндөн кийин баскычтопту ачык калтыруу</string>
     <string name="title_pref_one_dot_at_a_time">Уячаларды бир-бир чекиттен түзүү</string>
+    <string name="title_pref_overlapping_chords">Кабатташкан чекит айкалыштарын бөлүү</string>
     <string name="one_handed_gestures_title">Бир колдук жаңсоолор</string>
     <string name="title_pref_orientation_lock_screen_away">Экран сыртка каратылган режимдеги багыт кулпусу</string>
     <string name="title_pref_orientation_lock_tabletop">Үстөл режиминдеги багыт кулпусу</string>

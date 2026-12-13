@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Vrati se na prethodnu tastaturu</string>
     <string name="title_pref_keep_open_after_sending">Zadrži tastaturu otvorenom nakon slanja</string>
     <string name="title_pref_one_dot_at_a_time">Pravljenje ćelija tačku po tačku</string>
+    <string name="title_pref_overlapping_chords">Razdvoji preklapajuće kombinacije tačaka</string>
     <string name="one_handed_gestures_title">Pokreti jednom rukom</string>
     <string name="title_pref_orientation_lock_screen_away">Zaključavanje orijentacije u načinu rada s ekranom okrenutim od korisnika</string>
     <string name="title_pref_orientation_lock_tabletop">Zaključavanje orijentacije u načinu rada na stolu</string>

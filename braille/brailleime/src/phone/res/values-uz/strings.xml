@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Avvalgi klaviaturaga qaytish</string>
     <string name="title_pref_keep_open_after_sending">Yuborgandan keyin klaviaturani ochiq qoldirish</string>
     <string name="title_pref_one_dot_at_a_time">Kataklarni bittadan nuqta bilan yaratish</string>
+    <string name="title_pref_overlapping_chords">Ustma-ust tushgan nuqta birikmalarini ajratish</string>
     <string name="one_handed_gestures_title">Bir qoʻl uchun imo-ishoralar</string>
     <string name="title_pref_orientation_lock_screen_away">Ekran tashqariga qaragan rejimda yoʻnalish qulfi</string>
     <string name="title_pref_orientation_lock_tabletop">Stol rejimida yoʻnalish qulfi</string>

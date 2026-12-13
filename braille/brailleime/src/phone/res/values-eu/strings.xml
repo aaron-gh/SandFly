@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Itzuli aurreko teklatura</string>
     <string name="title_pref_keep_open_after_sending">Mantendu teklatua irekita bidali ondoren</string>
     <string name="title_pref_one_dot_at_a_time">Osatu gelaxkak puntuz puntu</string>
+    <string name="title_pref_overlapping_chords">Bereizi gainjartzen diren puntu-konbinazioak</string>
     <string name="one_handed_gestures_title">Esku bakarreko keinuak</string>
     <string name="title_pref_orientation_lock_screen_away">Orientazio-blokeoa pantaila urrunduaren moduan</string>
     <string name="title_pref_orientation_lock_tabletop">Orientazio-blokeoa mahaigaineko moduan</string>

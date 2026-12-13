@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">წინა კლავიატურაზე დაბრუნება</string>
     <string name="title_pref_keep_open_after_sending">გაგზავნის შემდეგ კლავიატურის ღიად დატოვება</string>
     <string name="title_pref_one_dot_at_a_time">უჯრის შექმნა თითო წერტილით</string>
+    <string name="title_pref_overlapping_chords">გადაფარული წერტილოვანი კომბინაციების გამოყოფა</string>
     <string name="one_handed_gestures_title">ცალი ხელის ჟესტები</string>
     <string name="title_pref_orientation_lock_screen_away">ორიენტაციის ჩაკეტვა ეკრანით გარეთ რეჟიმში</string>
     <string name="title_pref_orientation_lock_tabletop">ორიენტაციის ჩაკეტვა მაგიდის რეჟიმში</string>

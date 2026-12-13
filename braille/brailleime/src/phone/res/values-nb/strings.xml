@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Gå tilbake til forrige tastatur</string>
     <string name="title_pref_keep_open_after_sending">La tastaturet være åpent etter sending</string>
     <string name="title_pref_one_dot_at_a_time">Bygg celler ett punkt om gangen</string>
+    <string name="title_pref_overlapping_chords">Skill overlappende punktkombinasjoner</string>
     <string name="one_handed_gestures_title">Enhåndsbevegelser</string>
     <string name="title_pref_orientation_lock_screen_away">Retningslås i skjerm vendt bort-modus</string>
     <string name="title_pref_orientation_lock_tabletop">Retningslås i skjerm vendt opp-modus</string>

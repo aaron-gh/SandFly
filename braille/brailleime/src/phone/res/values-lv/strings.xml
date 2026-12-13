@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Atgriezties pie iepriekšējās tastatūras</string>
     <string name="title_pref_keep_open_after_sending">Atstāt tastatūru atvērtu pēc nosūtīšanas</string>
     <string name="title_pref_one_dot_at_a_time">Veidot rūtiņas pa vienam punktam</string>
+    <string name="title_pref_overlapping_chords">Atdalīt pārklājošās punktu kombinācijas</string>
     <string name="one_handed_gestures_title">Žesti ar vienu roku</string>
     <string name="title_pref_orientation_lock_screen_away">Orientācijas bloķēšana, kad ekrāns vērsts prom no jums</string>
     <string name="title_pref_orientation_lock_tabletop">Orientācijas bloķēšana galda režīmā</string>

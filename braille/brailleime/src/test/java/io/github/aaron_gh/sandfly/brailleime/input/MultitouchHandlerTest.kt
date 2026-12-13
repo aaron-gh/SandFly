@@ -140,4 +140,133 @@ class MultitouchHandlerTest {
     assertEquals(0, results.size)
     assertEquals(0, handler.activePoints.size)
   }
+
+  /** Runs [steps] of (time offset, action, pointer index, fingers down then) from one gesture. */
+  private fun gesture(vararg steps: Triple<Long, Int, List<Pair<Int, Float>>>) {
+    val down = SystemClock.uptimeMillis()
+    for ((offset, action, points) in steps) {
+      handler.onTouchEvent(event(down, down + offset, action, *points.toTypedArray()))
+    }
+  }
+
+  private fun down(index: Int) = pointerAction(MotionEvent.ACTION_POINTER_DOWN, index)
+
+  private fun up(index: Int) = pointerAction(MotionEvent.ACTION_POINTER_UP, index)
+
+  private fun tapsX() = results.map { result -> result.releasedPoints!!.map { it.x }.sorted() }
+
+  @Test
+  fun overlappingChord_isTypedWhenTheLastFingerOfTheChordBeforeLifts() {
+    handler.setOverlappingChords(true)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      // The next chord goes down before the first chord's last finger lifts.
+      Triple(70L, down(1), listOf(1 to 300f, 2 to 500f)),
+      Triple(80L, up(0), listOf(1 to 300f, 2 to 500f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f)), tapsX())
+    gesture(Triple(130L, MotionEvent.ACTION_UP, listOf(2 to 500f)))
+    assertEquals(listOf(listOf(100f, 300f), listOf(500f)), tapsX())
+  }
+
+  @Test
+  fun overlappingChords_keepRolling() {
+    handler.setOverlappingChords(true)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 200f)),
+      Triple(50L, up(0), listOf(0 to 100f, 1 to 200f)),
+      Triple(55L, down(1), listOf(1 to 200f, 2 to 300f)),
+      Triple(60L, down(2), listOf(1 to 200f, 2 to 300f, 3 to 400f)),
+      Triple(65L, up(0), listOf(1 to 200f, 2 to 300f, 3 to 400f)),
+      Triple(110L, up(0), listOf(2 to 300f, 3 to 400f)),
+      Triple(115L, down(1), listOf(3 to 400f, 4 to 500f)),
+      Triple(120L, up(0), listOf(3 to 400f, 4 to 500f)),
+      Triple(170L, MotionEvent.ACTION_UP, listOf(4 to 500f)),
+    )
+    assertEquals(
+      listOf(listOf(100f, 200f), listOf(300f, 400f), listOf(500f)),
+      tapsX(),
+    )
+  }
+
+  @Test
+  fun overlappingChord_liftedBeforeTheChordBefore_isTypedAfterIt() {
+    handler.setOverlappingChords(true)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      Triple(70L, down(1), listOf(1 to 300f, 2 to 500f)),
+      Triple(90L, up(1), listOf(1 to 300f, 2 to 500f)),
+      Triple(100L, MotionEvent.ACTION_UP, listOf(1 to 300f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f), listOf(500f)), tapsX())
+  }
+
+  @Test
+  fun overlappingChord_takingTheIdOfALiftedFinger_keepsBothChords() {
+    handler.setOverlappingChords(true)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      // Android gives the next chord's finger the lifted finger's id.
+      Triple(70L, down(0), listOf(0 to 500f, 1 to 300f)),
+      Triple(80L, up(1), listOf(0 to 500f, 1 to 300f)),
+      Triple(130L, MotionEvent.ACTION_UP, listOf(0 to 500f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f), listOf(500f)), tapsX())
+  }
+
+  @Test
+  fun overlappingChord_includingAllPressedDots_startsOnADotThatLifted() {
+    handler.setOverlappingChords(true)
+    handler.setAccumulationMode(true)
+    handler.setDotFinder { point -> (point.x / 100).toInt() }
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      // A finger on another dot first, then one on the dot that lifted.
+      Triple(65L, down(0), listOf(0 to 500f, 1 to 300f)),
+      Triple(68L, down(2), listOf(0 to 500f, 1 to 300f, 2 to 100f)),
+      Triple(80L, up(1), listOf(0 to 500f, 1 to 300f, 2 to 100f)),
+      Triple(120L, up(0), listOf(0 to 500f, 2 to 100f)),
+      Triple(130L, MotionEvent.ACTION_UP, listOf(2 to 100f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f), listOf(100f, 500f)), tapsX())
+  }
+
+  @Test
+  fun overlappingChord_includingAllPressedDots_onOtherDots_joinsTheChord() {
+    handler.setOverlappingChords(true)
+    handler.setAccumulationMode(true)
+    handler.setDotFinder { point -> (point.x / 100).toInt() }
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      Triple(70L, down(0), listOf(0 to 500f, 1 to 300f)),
+      Triple(80L, up(1), listOf(0 to 500f, 1 to 300f)),
+      Triple(130L, MotionEvent.ACTION_UP, listOf(0 to 500f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f, 500f)), tapsX())
+  }
+
+  @Test
+  fun overlappingChords_off_makeOneChord() {
+    handler.setOverlappingChords(false)
+    gesture(
+      Triple(0L, MotionEvent.ACTION_DOWN, listOf(0 to 100f)),
+      Triple(5L, down(1), listOf(0 to 100f, 1 to 300f)),
+      Triple(60L, up(0), listOf(0 to 100f, 1 to 300f)),
+      Triple(70L, down(1), listOf(1 to 300f, 2 to 500f)),
+      Triple(80L, up(0), listOf(1 to 300f, 2 to 500f)),
+      Triple(130L, MotionEvent.ACTION_UP, listOf(2 to 500f)),
+    )
+    assertEquals(listOf(listOf(100f, 300f, 500f)), tapsX())
+  }
 }

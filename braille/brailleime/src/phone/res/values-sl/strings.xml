@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Vrnitev na prejšnjo tipkovnico</string>
     <string name="title_pref_keep_open_after_sending">Ohranitev odprte tipkovnice po pošiljanju</string>
     <string name="title_pref_one_dot_at_a_time">Sestavljanje celic po eno piko</string>
+    <string name="title_pref_overlapping_chords">Loči prekrivajoče se kombinacije pik</string>
     <string name="one_handed_gestures_title">Poteze z eno roko</string>
     <string name="title_pref_orientation_lock_screen_away">Zaklep usmerjenosti v načinu s proč obrnjenim zaslonom</string>
     <string name="title_pref_orientation_lock_tabletop">Zaklep usmerjenosti v namiznem načinu</string>

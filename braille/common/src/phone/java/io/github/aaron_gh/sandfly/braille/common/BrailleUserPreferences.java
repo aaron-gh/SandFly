@@ -554,6 +554,24 @@ public class BrailleUserPreferences {
             context.getString(R.string.pref_brailleime_dot_tracking), DOT_TRACKING_DEFAULT);
   }
 
+  /**
+   * Reads whether a chord that goes down before the one before it has fully lifted is typed as a
+   * character of its own.
+   */
+  public static boolean readOverlappingChords(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_brailleime_overlapping_chords), true);
+  }
+
+  /** Writes whether overlapping chords are typed as characters of their own. */
+  public static void writeOverlappingChords(Context context, boolean overlappingChords) {
+    getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .edit()
+        .putBoolean(
+            context.getString(R.string.pref_brailleime_overlapping_chords), overlappingChords)
+        .apply();
+  }
+
   /** Reads whether the braille keyboard builds each cell from dots typed one at a time. */
   public static boolean readOneDotAtATime(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)

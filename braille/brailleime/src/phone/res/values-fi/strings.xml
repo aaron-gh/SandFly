@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Palaa edelliseen näppäimistöön</string>
     <string name="title_pref_keep_open_after_sending">Pidä näppäimistö auki lähettämisen jälkeen</string>
     <string name="title_pref_one_dot_at_a_time">Muodosta solut piste kerrallaan</string>
+    <string name="title_pref_overlapping_chords">Erota päällekkäiset pisteyhdistelmät</string>
     <string name="one_handed_gestures_title">Yhden käden eleet</string>
     <string name="title_pref_orientation_lock_screen_away">Suunnan lukitus näyttö pois ‑tilassa</string>
     <string name="title_pref_orientation_lock_tabletop">Suunnan lukitus pöytätilassa</string>

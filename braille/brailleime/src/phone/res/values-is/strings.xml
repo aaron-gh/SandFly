@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Fara aftur í fyrra lyklaborð</string>
     <string name="title_pref_keep_open_after_sending">Halda lyklaborðinu opnu eftir sendingu</string>
     <string name="title_pref_one_dot_at_a_time">Byggja sellur einn punkt í einu</string>
+    <string name="title_pref_overlapping_chords">Aðskilja skarandi punktasamsetningar</string>
     <string name="one_handed_gestures_title">Einhentar bendingar</string>
     <string name="title_pref_orientation_lock_screen_away">Stefnulás í stillingunni Skjá snúið frá</string>
     <string name="title_pref_orientation_lock_tabletop">Stefnulás í borðstillingu</string>

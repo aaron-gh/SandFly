@@ -179,6 +179,16 @@ public abstract class BrailleInputPlane {
     this.resources = context.getResources();
     this.multitouchHandler =
         new MultitouchHandler(resources, holdRecognizer, multitouchResultListener);
+    multitouchHandler.setDotFinder(
+        point -> {
+          if (dotTargets == null) {
+            return 0;
+          }
+          return matchTouchToTargets(List.of(point)).stream()
+              .findFirst()
+              .map(dotTarget -> dotTarget.dotNumber)
+              .orElse(0);
+        });
     this.orientation = orientation;
     this.sizeInPixels = sizeInPixels;
     this.options = options;
@@ -452,6 +462,11 @@ public abstract class BrailleInputPlane {
     this.orientation = orientation;
     this.sizeInPixels = screenSize;
     dotTargets = buildDotTargets(screenSize);
+  }
+
+  /** See {@link MultitouchHandler#setOverlappingChords(boolean)}. */
+  void setOverlappingChords(boolean overlappingChords) {
+    multitouchHandler.setOverlappingChords(overlappingChords);
   }
 
   /** Set the accumulation mode. See {@link MultitouchHandler#setAccumulationMode(boolean)}. */

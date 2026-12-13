@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Rudi kwenye kibodi iliyotangulia</string>
     <string name="title_pref_keep_open_after_sending">Acha kibodi wazi baada ya kutuma</string>
     <string name="title_pref_one_dot_at_a_time">Unda visanduku nukta moja baada ya nyingine</string>
+    <string name="title_pref_overlapping_chords">Tenganisha michanganyiko ya nukta inayopishana</string>
     <string name="one_handed_gestures_title">Ishara za mkono mmoja</string>
     <string name="title_pref_orientation_lock_screen_away">Kufunga mkao katika hali ya skrini kuelekea nje</string>
     <string name="title_pref_orientation_lock_tabletop">Kufunga mkao katika hali ya mezani</string>

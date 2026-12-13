@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">मागील कीबोर्डवर परत जा</string>
     <string name="title_pref_keep_open_after_sending">पाठवल्यानंतर कीबोर्ड उघडा ठेवा</string>
     <string name="title_pref_one_dot_at_a_time">एका वेळी एक बिंदू जोडून सेल तयार करा</string>
+    <string name="title_pref_overlapping_chords">ओव्हरलॅप होणारी बिंदू संयोजने वेगळी करा</string>
     <string name="one_handed_gestures_title">एका हाताचे जेश्चर</string>
     <string name="title_pref_orientation_lock_screen_away">स्क्रीन-अवे मोडमध्ये ओरिएंटेशन लॉक</string>
     <string name="title_pref_orientation_lock_tabletop">टेबलटॉप मोडमध्ये ओरिएंटेशन लॉक</string>

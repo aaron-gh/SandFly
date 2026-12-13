@@ -231,6 +231,8 @@ public abstract class KeyboardView {
                       || (BrailleUserPreferences.readLayoutMode(context) == TouchDots.AUTO_DETECT
                           && tableTopMode));
           brailleInputView.setAccumulationMode(BrailleUserPreferences.readAccumulateMode(context));
+          brailleInputView.setOverlappingChords(
+              BrailleUserPreferences.readOverlappingChords(context));
           viewContainer.addView(brailleInputView, keyboardViewCallback::onViewReady);
         });
   }

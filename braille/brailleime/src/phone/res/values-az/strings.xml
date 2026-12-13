@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Əvvəlki klaviaturaya qayıt</string>
     <string name="title_pref_keep_open_after_sending">Göndərdikdən sonra klaviaturanı açıq saxla</string>
     <string name="title_pref_one_dot_at_a_time">Xanaları nöqtə-nöqtə yığın</string>
+    <string name="title_pref_overlapping_chords">Üst-üstə düşən nöqtə birləşmələrini ayır</string>
     <string name="one_handed_gestures_title">Bir əllə jestlər</string>
     <string name="title_pref_orientation_lock_screen_away">\"Ekran tərsinə\" rejimində istiqamət kilidi</string>
     <string name="title_pref_orientation_lock_tabletop">Masaüstü rejimində istiqamət kilidi</string>

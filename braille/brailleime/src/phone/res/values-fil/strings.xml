@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Bumalik sa dating keyboard</string>
     <string name="title_pref_keep_open_after_sending">Panatilihing bukas ang keyboard pagkatapos magpadala</string>
     <string name="title_pref_one_dot_at_a_time">Bumuo ng mga cell nang isang tuldok sa bawat pagkakataon</string>
+    <string name="title_pref_overlapping_chords">Paghiwalayin ang mga nagsasanib na kombinasyon ng tuldok</string>
     <string name="one_handed_gestures_title">Mga galaw na isang kamay</string>
     <string name="title_pref_orientation_lock_screen_away">Orientation lock sa screen-away mode</string>
     <string name="title_pref_orientation_lock_tabletop">Orientation lock sa tabletop mode</string>

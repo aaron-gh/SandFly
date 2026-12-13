@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">חזרה למקלדת הקודמת</string>
     <string name="title_pref_keep_open_after_sending">השארת המקלדת פתוחה אחרי השליחה</string>
     <string name="title_pref_one_dot_at_a_time">בניית תאים נקודה אחר נקודה</string>
+    <string name="title_pref_overlapping_chords">הפרדת צירופי נקודות חופפים</string>
     <string name="one_handed_gestures_title">תנועות ביד אחת</string>
     <string name="title_pref_orientation_lock_screen_away">נעילת כיוון במצב מסך הפוך</string>
     <string name="title_pref_orientation_lock_tabletop">נעילת כיוון במצב שולחני</string>

@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">മുമ്പത്തെ കീബോർഡിലേക്ക് മടങ്ങുക</string>
     <string name="title_pref_keep_open_after_sending">അയച്ചതിന് ശേഷം കീബോർഡ് തുറന്നുവെക്കുക</string>
     <string name="title_pref_one_dot_at_a_time">ഒരു സമയം ഒരു ഡോട്ട് വീതം സെല്ലുകൾ നിർമ്മിക്കുക</string>
+    <string name="title_pref_overlapping_chords">ഓവർലാപ്പ് ചെയ്യുന്ന ഡോട്ട് കോമ്പിനേഷനുകൾ വേർതിരിക്കുക</string>
     <string name="one_handed_gestures_title">ഒറ്റക്കൈ ജെസ്‌ചറുകൾ</string>
     <string name="title_pref_orientation_lock_screen_away">സ്ക്രീൻ-അകലെ മോഡിൽ ഓറിയന്റേഷൻ ലോക്ക്</string>
     <string name="title_pref_orientation_lock_tabletop">ടേബിൾടോപ്പ് മോഡിൽ ഓറിയന്റേഷൻ ലോക്ക്</string>

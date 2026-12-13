@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">ಹಿಂದಿನ ಕೀಬೋರ್ಡ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
     <string name="title_pref_keep_open_after_sending">ಕಳುಹಿಸಿದ ನಂತರ ಕೀಬೋರ್ಡ್ ಅನ್ನು ತೆರೆದಿಡಿ</string>
     <string name="title_pref_one_dot_at_a_time">ಒಂದು ಬಾರಿಗೆ ಒಂದು ಚುಕ್ಕೆಯಂತೆ ಸೆಲ್‌ಗಳನ್ನು ರಚಿಸಿ</string>
+    <string name="title_pref_overlapping_chords">ಅತಿಕ್ರಮಿಸುವ ಚುಕ್ಕೆ ಸಂಯೋಜನೆಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ</string>
     <string name="one_handed_gestures_title">ಒಂದು ಕೈಯ ಜೆಸ್ಚರ್‌ಗಳು</string>
     <string name="title_pref_orientation_lock_screen_away">ಸ್ಕ್ರೀನ್-ದೂರ ಮೋಡ್‌ನಲ್ಲಿ ಓರಿಯಂಟೇಶನ್ ಲಾಕ್</string>
     <string name="title_pref_orientation_lock_tabletop">ಟೇಬಲ್‌ಟಾಪ್ ಮೋಡ್‌ನಲ್ಲಿ ಓರಿಯಂಟೇಶನ್ ಲಾಕ್</string>

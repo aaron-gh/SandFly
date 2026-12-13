@@ -223,6 +223,8 @@
   <string name="value_ignored_edge_off">Off</string>
   <!-- Value of an Ignored edges setting of the braille keyboard: the width of the ignored margin in centimeters, such as "0.5 cm". %1$s is the number. [CHAR_LIMIT=40] -->
   <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
+  <!-- Braille keyboard setting: a chord whose fingers go down before the previous chord's fingers have all lifted is typed as a character of its own, as soon as the previous chord's last finger lifts. [CHAR_LIMIT=60] -->
+  <string name="title_pref_overlapping_chords">Separate overlapping chords</string>
   <!-- Braille keyboard setting: each tap adds its dots to a cell, a second tap of a dot takes it away, and the space gesture types the cell. -->
   <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
   <!-- Braille keyboard setting: the gestures used with the slate and stylus layouts and with Build cells one dot at a time, where one hand is on the screen; also the title of their screen. -->

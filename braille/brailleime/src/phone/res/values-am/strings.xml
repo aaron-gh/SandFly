@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">ወደ ቀዳሚው የቁልፍ ሰሌዳ ተመለስ</string>
     <string name="title_pref_keep_open_after_sending">ከመላክ በኋላ የቁልፍ ሰሌዳውን ክፍት አቆይ</string>
     <string name="title_pref_one_dot_at_a_time">ሕዋሶችን በአንድ ነጥብ በአንድ ጊዜ ገንባ</string>
+    <string name="title_pref_overlapping_chords">የሚደራረቡ የነጥብ ጥምረቶችን ለይ</string>
     <string name="one_handed_gestures_title">የአንድ እጅ የእጅ ምልክቶች</string>
     <string name="title_pref_orientation_lock_screen_away">በማያ ገጽ-ወደ-ውጭ ሁነታ የአቅጣጫ ቁልፍ</string>
     <string name="title_pref_orientation_lock_tabletop">በጠረጴዛ ላይ ሁነታ የአቅጣጫ ቁልፍ</string>
