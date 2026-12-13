@@ -578,6 +578,10 @@ public class SandFlyPreferenceFilter {
     CUSTOMIZE_GESTURE_GROUP_TAP_SWIPE(
         R.string.pref_category_tap_swipe_shortcuts_key,
         SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    // One finger held while other fingers tap or swipe, which only SandFly's own detection sees.
+    CUSTOMIZE_GESTURE_GROUP_HOLD(
+        R.string.pref_category_hold_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     CORNER_SIZE(
         R.string.pref_corner_size_mm_key, SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     CORNER_TAP_TIME(

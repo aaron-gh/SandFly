@@ -5376,6 +5376,23 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
+   * Sets whether touch exploration of the touch in progress leaves the accessibility focus where it
+   * is, while other fingers make hold gestures.
+   */
+  public void setHoldGestureFocus(boolean held) {
+    if (accessibilityFocusInterpreter != null) {
+      accessibilityFocusInterpreter.setHoverFocusHeld(held);
+    }
+  }
+
+  /** Makes lifting the finger of the touch in progress activate and type nothing. */
+  public void dropLiftActivation() {
+    if (accessibilityFocusInterpreter != null) {
+      accessibilityFocusInterpreter.dropLiftActivation();
+    }
+  }
+
+  /**
    * Shows the strip at the bottom of the screen where lifting activates nothing, while needed. The
    * strip takes the touches that reach it, so it is shown only while touch exploration is on and no
    * direct touch region passes touches to the windows under it.

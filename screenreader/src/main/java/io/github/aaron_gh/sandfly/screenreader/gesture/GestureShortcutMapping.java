@@ -2573,6 +2573,413 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.pref_shortcut_right_and_down_lift_right_and_down_key,
         R.string.pref_shortcut_right_and_down_lift_right_and_down_default),
 
+    // One finger held, then a gesture with other fingers.
+    HOLD_1_FINGER_TAP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_1tap_key,
+        R.string.pref_shortcut_hold_1finger_1tap_default),
+    HOLD_1_FINGER_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_2tap_key,
+        R.string.pref_shortcut_hold_1finger_2tap_default),
+    HOLD_1_FINGER_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_3tap_key,
+        R.string.pref_shortcut_hold_1finger_3tap_default),
+    HOLD_1_FINGER_SWIPE_UP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_up_key,
+        R.string.pref_shortcut_hold_1finger_swipe_up_default),
+    HOLD_1_FINGER_SWIPE_DOWN(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_down_key,
+        R.string.pref_shortcut_hold_1finger_swipe_down_default),
+    HOLD_1_FINGER_SWIPE_LEFT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_left_key,
+        R.string.pref_shortcut_hold_1finger_swipe_left_default),
+    HOLD_1_FINGER_SWIPE_RIGHT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_right_key,
+        R.string.pref_shortcut_hold_1finger_swipe_right_default),
+    HOLD_1_FINGER_SWIPE_UP_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_down_default),
+    HOLD_1_FINGER_SWIPE_DOWN_AND_UP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_up_default),
+    HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_right_default),
+    HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_left_default),
+    HOLD_1_FINGER_SWIPE_UP_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_left_default),
+    HOLD_1_FINGER_SWIPE_UP_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_1finger_swipe_up_and_right_default),
+    HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_left_default),
+    HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_1finger_swipe_down_and_right_default),
+    HOLD_1_FINGER_SWIPE_LEFT_AND_UP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_up_default),
+    HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_1finger_swipe_left_and_down_default),
+    HOLD_1_FINGER_SWIPE_RIGHT_AND_UP(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_up_default),
+    HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_1finger_swipe_right_and_down_default),
+    HOLD_2_FINGER_TAP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_1tap_key,
+        R.string.pref_shortcut_hold_2finger_1tap_default),
+    HOLD_2_FINGER_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_2tap_key,
+        R.string.pref_shortcut_hold_2finger_2tap_default),
+    HOLD_2_FINGER_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_3tap_key,
+        R.string.pref_shortcut_hold_2finger_3tap_default),
+    HOLD_2_FINGER_SWIPE_UP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_up_key,
+        R.string.pref_shortcut_hold_2finger_swipe_up_default),
+    HOLD_2_FINGER_SWIPE_DOWN(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_down_key,
+        R.string.pref_shortcut_hold_2finger_swipe_down_default),
+    HOLD_2_FINGER_SWIPE_LEFT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_left_key,
+        R.string.pref_shortcut_hold_2finger_swipe_left_default),
+    HOLD_2_FINGER_SWIPE_RIGHT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_right_key,
+        R.string.pref_shortcut_hold_2finger_swipe_right_default),
+    HOLD_2_FINGER_SWIPE_UP_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_down_default),
+    HOLD_2_FINGER_SWIPE_DOWN_AND_UP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_up_default),
+    HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_right_default),
+    HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_left_default),
+    HOLD_2_FINGER_SWIPE_UP_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_left_default),
+    HOLD_2_FINGER_SWIPE_UP_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_2finger_swipe_up_and_right_default),
+    HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_left_default),
+    HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_2finger_swipe_down_and_right_default),
+    HOLD_2_FINGER_SWIPE_LEFT_AND_UP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_up_default),
+    HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_2finger_swipe_left_and_down_default),
+    HOLD_2_FINGER_SWIPE_RIGHT_AND_UP(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_up_default),
+    HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_2finger_swipe_right_and_down_default),
+    HOLD_3_FINGER_TAP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_1tap_key,
+        R.string.pref_shortcut_hold_3finger_1tap_default),
+    HOLD_3_FINGER_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_2tap_key,
+        R.string.pref_shortcut_hold_3finger_2tap_default),
+    HOLD_3_FINGER_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_3tap_key,
+        R.string.pref_shortcut_hold_3finger_3tap_default),
+    HOLD_3_FINGER_SWIPE_UP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_up_key,
+        R.string.pref_shortcut_hold_3finger_swipe_up_default),
+    HOLD_3_FINGER_SWIPE_DOWN(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_down_key,
+        R.string.pref_shortcut_hold_3finger_swipe_down_default),
+    HOLD_3_FINGER_SWIPE_LEFT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_left_key,
+        R.string.pref_shortcut_hold_3finger_swipe_left_default),
+    HOLD_3_FINGER_SWIPE_RIGHT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_right_key,
+        R.string.pref_shortcut_hold_3finger_swipe_right_default),
+    HOLD_3_FINGER_SWIPE_UP_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_down_key,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_down_default),
+    HOLD_3_FINGER_SWIPE_DOWN_AND_UP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_up_key,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_up_default),
+    HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_right_key,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_right_default),
+    HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_left_key,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_left_default),
+    HOLD_3_FINGER_SWIPE_UP_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_left_key,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_left_default),
+    HOLD_3_FINGER_SWIPE_UP_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_right_key,
+        R.string.pref_shortcut_hold_3finger_swipe_up_and_right_default),
+    HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_left_key,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_left_default),
+    HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_right_key,
+        R.string.pref_shortcut_hold_3finger_swipe_down_and_right_default),
+    HOLD_3_FINGER_SWIPE_LEFT_AND_UP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_up_key,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_up_default),
+    HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_down_key,
+        R.string.pref_shortcut_hold_3finger_swipe_left_and_down_default),
+    HOLD_3_FINGER_SWIPE_RIGHT_AND_UP(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_up_key,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_up_default),
+    HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN(
+        GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_down_key,
+        R.string.pref_shortcut_hold_3finger_swipe_right_and_down_default),
+    HOLD_EDGE_SWIPE_DOWN_FROM_TOP(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_top_down_key,
+        R.string.pref_shortcut_hold_edge_top_down_default),
+    HOLD_EDGE_SWIPE_UP_FROM_BOTTOM(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_bottom_up_key,
+        R.string.pref_shortcut_hold_edge_bottom_up_default),
+    HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_left_right_key,
+        R.string.pref_shortcut_hold_edge_left_right_default),
+    HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_right_left_key,
+        R.string.pref_shortcut_hold_edge_right_left_default),
+    HOLD_EDGE_SWIPE_UP_ALONG_LEFT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_left_up_key,
+        R.string.pref_shortcut_hold_edge_along_left_up_default),
+    HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_left_down_key,
+        R.string.pref_shortcut_hold_edge_along_left_down_default),
+    HOLD_EDGE_SWIPE_UP_ALONG_RIGHT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_right_up_key,
+        R.string.pref_shortcut_hold_edge_along_right_up_default),
+    HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_right_down_key,
+        R.string.pref_shortcut_hold_edge_along_right_down_default),
+    HOLD_EDGE_SWIPE_LEFT_ALONG_TOP(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_top_left_key,
+        R.string.pref_shortcut_hold_edge_along_top_left_default),
+    HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_top_right_key,
+        R.string.pref_shortcut_hold_edge_along_top_right_default),
+    HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_bottom_left_key,
+        R.string.pref_shortcut_hold_edge_along_bottom_left_default),
+    HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_edge_along_bottom_right_key,
+        R.string.pref_shortcut_hold_edge_along_bottom_right_default),
+    HOLD_CORNER_TOP_LEFT_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_left_tap_key,
+        R.string.pref_shortcut_hold_corner_top_left_tap_default),
+    HOLD_CORNER_TOP_LEFT_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_left_double_tap_key,
+        R.string.pref_shortcut_hold_corner_top_left_double_tap_default),
+    HOLD_CORNER_TOP_LEFT_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_left_triple_tap_key,
+        R.string.pref_shortcut_hold_corner_top_left_triple_tap_default),
+    HOLD_CORNER_TOP_RIGHT_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_right_tap_key,
+        R.string.pref_shortcut_hold_corner_top_right_tap_default),
+    HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_right_double_tap_key,
+        R.string.pref_shortcut_hold_corner_top_right_double_tap_default),
+    HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_top_right_triple_tap_key,
+        R.string.pref_shortcut_hold_corner_top_right_triple_tap_default),
+    HOLD_CORNER_BOTTOM_LEFT_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_left_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_left_tap_default),
+    HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_left_double_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_left_double_tap_default),
+    HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_left_triple_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_left_triple_tap_default),
+    HOLD_CORNER_BOTTOM_RIGHT_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_right_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_right_tap_default),
+    HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_right_double_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_right_double_tap_default),
+    HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP(
+        GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP,
+        MULTI_FINGER,
+        R.string.pref_shortcut_hold_corner_bottom_right_triple_tap_key,
+        R.string.pref_shortcut_hold_corner_bottom_right_triple_tap_default),
+
     // Fingerprint.
     FINGERPRINT_SWIPE_UP(
         FingerprintGestureController.FINGERPRINT_GESTURE_SWIPE_UP,
@@ -4559,6 +4966,168 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
           context.getString(R.string.title_pref_shortcut_right_and_down_lift_right_and_up);
       case GestureManifold.GESTURE_SWIPE_RIGHT_AND_DOWN_LIFT_SWIPE_RIGHT_AND_DOWN ->
           context.getString(R.string.title_pref_shortcut_right_and_down_lift_right_and_down);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_1tap);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_2tap);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_3tap);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_up);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_down);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_left);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_right);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_up_and_down);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_down_and_up);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_left_and_right);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_right_and_left);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_up_and_left);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_UP_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_up_and_right);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_down_and_left);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_DOWN_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_down_and_right);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_left_and_up);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_LEFT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_left_and_down);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_right_and_up);
+      case GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_1finger_swipe_right_and_down);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_1tap);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_2tap);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_3tap);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_up);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_down);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_left);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_right);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_up_and_down);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_down_and_up);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_left_and_right);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_right_and_left);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_up_and_left);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_UP_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_up_and_right);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_down_and_left);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_DOWN_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_down_and_right);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_left_and_up);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_LEFT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_left_and_down);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_right_and_up);
+      case GestureManifold.GESTURE_HOLD_2_FINGER_SWIPE_RIGHT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_2finger_swipe_right_and_down);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_1tap);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_2tap);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_3tap);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_up);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_down);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_left);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_right);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_up_and_down);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_down_and_up);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_left_and_right);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_right_and_left);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_up_and_left);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_UP_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_up_and_right);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_down_and_left);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_DOWN_AND_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_down_and_right);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_left_and_up);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_LEFT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_left_and_down);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_UP ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_right_and_up);
+      case GestureManifold.GESTURE_HOLD_3_FINGER_SWIPE_RIGHT_AND_DOWN ->
+          context.getString(R.string.title_pref_shortcut_hold_3finger_swipe_right_and_down);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_top_down);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_FROM_BOTTOM ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_bottom_up);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_FROM_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_left_right);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_FROM_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_right_left);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_left_up);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_LEFT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_left_down);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_UP_ALONG_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_right_up);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_ALONG_RIGHT ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_right_down);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_TOP ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_top_left);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_TOP ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_top_right);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_LEFT_ALONG_BOTTOM ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_bottom_left);
+      case GestureManifold.GESTURE_HOLD_EDGE_SWIPE_RIGHT_ALONG_BOTTOM ->
+          context.getString(R.string.title_pref_shortcut_hold_edge_along_bottom_right);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_left_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_left_double_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_left_triple_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_right_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_right_double_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_TOP_RIGHT_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_top_right_triple_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_left_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_left_double_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_LEFT_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_left_triple_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_right_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_right_double_tap);
+      case GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP ->
+          context.getString(R.string.title_pref_shortcut_hold_corner_bottom_right_triple_tap);
       case GESTURE_SWIPE_UP_AND_HOLD ->
           context.getString(R.string.title_pref_shortcut_up_and_hold);
       case GESTURE_SWIPE_DOWN_AND_HOLD ->

@@ -71,6 +71,7 @@ import io.github.aaron_gh.sandfly.utils.Consumer;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds;
 import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds;
 import com.google.auto.value.AutoValue;
 import com.google.common.collect.ImmutableList;
@@ -1502,6 +1503,9 @@ public abstract class PageConfig {
       this.captureGestureIdToAnnouncements.put(
           GestureManifold.GESTURE_SWIPE_RIGHT_AND_LEFT_AND_RIGHT, ANNOUNCE_REAL_ACTION);
       for (int gestureId : TwoStrokeSwipeIds.twoStrokeSwipes()) {
+        this.captureGestureIdToAnnouncements.put(gestureId, ANNOUNCE_REAL_ACTION);
+      }
+      for (int gestureId : HoldGestureIds.all()) {
         this.captureGestureIdToAnnouncements.put(gestureId, ANNOUNCE_REAL_ACTION);
       }
       this.captureGestureIdToAnnouncements.put(

@@ -8,7 +8,7 @@ The commands that each gesture runs by default are listed in [](#appendix-gestur
 
 A touch that rests on the screen or moves slowly is touch exploration: SandFly reads the item under the finger. A touch that moves quickly, or taps, is a gesture. See [](#reading) for touch exploration.
 
-On Android 13 and later, SandFly recognizes gestures itself. Many gestures in this chapter need this: the rotor, edge gestures, corner gestures, the scrub, pinch and spread, swipe and hold, three-part swipes, two-stroke swipes, tap then swipe, two-finger angle gestures, the one-finger triple-tap and quadruple-tap, the quadruple-tap with three fingers, the two-finger double-tap at the top and bottom of the screen and the four-finger taps on the top or bottom half of the screen. The timing settings on the **Gestures** screen need it too. Gestures with two or more fingers need Android 11 or later.
+On Android 13 and later, SandFly recognizes gestures itself. Many gestures in this chapter need this: the rotor, edge gestures, corner gestures, the scrub, pinch and spread, swipe and hold, three-part swipes, two-stroke swipes, tap then swipe, hold gestures, two-finger angle gestures, the one-finger triple-tap and quadruple-tap, the quadruple-tap with three fingers, the two-finger double-tap at the top and bottom of the screen and the four-finger taps on the top or bottom half of the screen. The timing settings on the **Gestures** screen need it too. Gestures with two or more fingers need Android 11 or later.
 
 Recognition by SandFly is controlled by **Developer settings** > **Handle gestures in SandFly**, which is on by default. When you turn it off, Android recognizes gestures, and the gestures and settings above are not available. Turn SandFly off and on again after you change this setting.
 
@@ -173,6 +173,18 @@ The **Tap, then swipe** category has gestures that tap once, twice or three time
 
 The swipe is the next touch after the last tap and must start within 0.25 seconds of it. While one of these gestures has a command, the taps it starts with wait for the swipe. Not on watches.
 
+### Hold gestures {#gestures-hold}
+
+A hold gesture is one finger held on the screen while other fingers tap or swipe, such as **Hold, then swipe right with 1 finger**. The held finger stays down, so the gesture can be repeated: hold one finger, swipe right with another, and swipe right again. The **Hold, then gesture** category has these gestures in its **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** categories:
+
+- With 1, 2 or 3 fingers: tap, double-tap and triple-tap, the swipes up, down, left and right, and the back-and-forth and angle swipes, such as **Hold, then swipe up then left with 2 fingers**.
+- Edges: a swipe in from each edge, and a swipe along each edge, such as **Hold, then swipe up from the bottom edge** and **Hold, then swipe down along the right edge**. The swipe starts within the edge zone; see [](#gestures-edge-settings).
+- Corners: a tap, double-tap and triple-tap in each corner, such as **Hold, then tap top left corner**. The corner size is that of corner gestures.
+
+They do nothing by default. SandFly recognizes them only while one of them has a command, and only when the held finger has been down for about 0.3 seconds before the next finger lands, away from the keyboard. The gesture runs when its fingers lift. While the other fingers are down, and after a gesture runs until the held finger moves about 1 cm, the held finger doesn't move accessibility focus, and lifting it activates nothing.
+
+A tap with one finger is a split tap, which activates the item under the held finger, unless **Hold, then tap with 1 finger** has a command. Not on watches.
+
 ### Back tap {#gestures-back-tap}
 
 Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command. Taps while you touch the screen don't count.
@@ -208,7 +220,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
 - **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
-- The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
+- The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Hold, then gesture** (with **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
 The categories are collapsed each time the screen opens. Activate a category to expand it. Each gesture in a category shows the command it runs. On return from a gesture's list of commands, also one opened with **Perform gesture**, the gesture's category is expanded and focus is on the gesture. On return to the gestures that **Search** found, focus is on the gesture you chose.
 
