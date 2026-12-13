@@ -3363,8 +3363,8 @@
     <string name="picture_framing_hold_still">לא לזוז</string>
     <string name="picture_framing_no_text">לא נמצא טקסט</string>
     <string name="title_pref_caller_voice">קול המתקשר</string>
-    <string name="title_pref_caller_stream">עוצמת הקול של המתקשר</string>
-    <string name="caller_stream_speech">כמו עוצמת קול הדיבור</string>
+    <string name="title_pref_caller_stream">ערוץ האודיו של המתקשר</string>
+    <string name="caller_stream_speech">כמו ערוץ האודיו של SandFly</string>
     <string name="title_pref_command_feedback_queue">תור למשוב פקודות</string>
     <string name="title_place_markers">סימניות מיקום</string>
     <string name="summary_selector_place_markers">מעבר לסימנייה הבאה או הקודמת במסך</string>

@@ -417,8 +417,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Controlul volumului vorbirii pentru notificări</string>
-    <string name="notification_stream_speech">La fel ca vorbirea</string>
+    <string name="notification_stream_title">Canal audio pentru notificări</string>
+    <string name="notification_stream_speech">La fel ca canalul audio SandFly</string>
     <string name="notification_stream_notification">Volumul notificărilor</string>
     <string name="notification_stream_alarm">Volumul alarmei</string>
     <string name="notification_history_tile_label">Istoricul notificărilor</string>

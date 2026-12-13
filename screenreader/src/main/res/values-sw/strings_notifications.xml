@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Kidhibiti cha sauti ya matamshi ya arifa</string>
-    <string name="notification_stream_speech">Sawa na matamshi</string>
+    <string name="notification_stream_title">Kituo cha sauti cha arifa</string>
+    <string name="notification_stream_speech">Sawa na kituo cha sauti cha SandFly</string>
     <string name="notification_stream_notification">Sauti ya arifa</string>
     <string name="notification_stream_alarm">Sauti ya kengele</string>
     <string name="notification_history_tile_label">Historia ya arifa</string>

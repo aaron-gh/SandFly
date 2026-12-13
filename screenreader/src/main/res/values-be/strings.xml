@@ -3381,8 +3381,8 @@
     <string name="picture_framing_hold_still">Не рухайце</string>
     <string name="picture_framing_no_text">Тэкст не знойдзены</string>
     <string name="title_pref_caller_voice">Голас для абанента</string>
-    <string name="title_pref_caller_stream">Гучнасць для абанента</string>
-    <string name="caller_stream_speech">Як гучнасць гаворкі</string>
+    <string name="title_pref_caller_stream">Аўдыяканал для абанента</string>
+    <string name="caller_stream_speech">Як аўдыяканал SandFly</string>
     <string name="title_pref_command_feedback_queue">Чарга адказаў на каманды</string>
     <string name="title_place_markers">Пазнакі</string>
     <string name="summary_selector_place_markers">Перайсці да наступнай або папярэдняй пазнакі на экране</string>

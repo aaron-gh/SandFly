@@ -426,8 +426,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Pranešimų kalbos garsumo valdiklis</string>
-    <string name="notification_stream_speech">Toks pat kaip kalbos</string>
+    <string name="notification_stream_title">Pranešimų garso kanalas</string>
+    <string name="notification_stream_speech">Toks pat kaip SandFly garso kanalas</string>
     <string name="notification_stream_notification">Pranešimų garsumas</string>
     <string name="notification_stream_alarm">Žadintuvo garsumas</string>
     <string name="notification_history_tile_label">Pranešimų istorija</string>

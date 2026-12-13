@@ -3327,8 +3327,8 @@
     <string name="picture_framing_hold_still">မလှုပ်ဘဲ ကိုင်ထားပါ</string>
     <string name="picture_framing_no_text">စာသား မတွေ့ပါ</string>
     <string name="title_pref_caller_voice">ခေါ်ဆိုသူ အသံ</string>
-    <string name="title_pref_caller_stream">ခေါ်ဆိုသူ အသံအတိုးအကျယ်</string>
-    <string name="caller_stream_speech">စကားပြော အသံအတိုးအကျယ်နှင့် တူညီ</string>
+    <string name="title_pref_caller_stream">ခေါ်ဆိုသူ အသံချန်နယ်</string>
+    <string name="caller_stream_speech">SandFly အသံချန်နယ်နှင့် အတူတူ</string>
     <string name="title_pref_command_feedback_queue">ညွှန်ကြားချက် တုံ့ပြန်ချက်ကို တန်းစီရန်</string>
     <string name="title_place_markers">နေရာ အမှတ်အသားများ</string>
     <string name="summary_selector_place_markers">မျက်နှာပြင်ပေါ်ရှိ နောက် သို့မဟုတ် ယခင် အမှတ်အသားသို့ ရွှေ့ရန်</string>

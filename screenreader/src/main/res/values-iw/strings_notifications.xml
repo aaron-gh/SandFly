@@ -417,8 +417,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">בקרת עוצמת הקול של קריאת ההתראות</string>
-    <string name="notification_stream_speech">כמו הדיבור</string>
+    <string name="notification_stream_title">ערוץ האודיו של ההתראות</string>
+    <string name="notification_stream_speech">כמו ערוץ האודיו של SandFly</string>
     <string name="notification_stream_notification">עוצמת הקול של ההתראות</string>
     <string name="notification_stream_alarm">עוצמת השעון המעורר</string>
     <string name="notification_history_tile_label">היסטוריית התראות</string>

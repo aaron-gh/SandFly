@@ -3325,8 +3325,8 @@
     <string name="picture_framing_hold_still">そのまま動かさないでください</string>
     <string name="picture_framing_no_text">テキストが見つかりません</string>
     <string name="title_pref_caller_voice">発信者の音声</string>
-    <string name="title_pref_caller_stream">発信者の音量</string>
-    <string name="caller_stream_speech">読み上げの音量と同じ</string>
+    <string name="title_pref_caller_stream">発信者のオーディオ チャンネル</string>
+    <string name="caller_stream_speech">SandFly のオーディオ チャンネルと同じ</string>
     <string name="title_pref_command_feedback_queue">コマンドのフィードバックをキューに入れる</string>
     <string name="title_place_markers">場所マーカー</string>
     <string name="summary_selector_place_markers">画面上の次または前のマーカーに移動</string>

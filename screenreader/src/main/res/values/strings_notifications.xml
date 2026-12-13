@@ -19,7 +19,7 @@
     <string name="notification_headphones_only_with">Only with headphones</string>
     <!-- Choices of when notifications are read, by headphones. -->
     <string name="notification_headphones_always">Read with or without</string>
-    <!-- Choices of the volume notification speech plays at. -->
+    <!-- Choices of Notification audio channel. -->
     <string-array name="notification_stream_entries">
         <item>@string/notification_stream_speech</item>
         <item>@string/speech_stream_accessibility</item>
@@ -91,13 +91,13 @@
     <string name="notification_clock_voice_notifications">Notification voice</string>
     <!-- Switch: a notification read with another voice profile than the one SandFly speaks with is read at once, while SandFly speaks. When off, it is read after SandFly's speech. -->
     <string name="notification_over_other_voice_title">Read over SandFly\'s speech in a different voice</string>
-    <!-- Setting: which volume notification speech plays at: the one SandFly's speech plays at, or the accessibility, media, notification, ring, alarm or call volume. [CHAR LIMIT=60] -->
-    <string name="notification_stream_title">Volume control for notification speech</string>
-    <!-- Choice of Volume control for notification speech: the volume SandFly's speech plays at, set in Audio output > SandFly audio channel. [CHAR LIMIT=40] -->
-    <string name="notification_stream_speech">Same as speech</string>
-    <!-- Choice of Volume control for notification speech: the notification volume. [CHAR LIMIT=40] -->
+    <!-- Setting: the audio stream, and so the volume, notification speech plays on: the one SandFly's speech plays on, or the accessibility, media, notification, ring, alarm or call volume. [CHAR LIMIT=60] -->
+    <string name="notification_stream_title">Notification audio channel</string>
+    <!-- Choice of Notification audio channel: the channel SandFly's speech plays on, set in Audio output > SandFly audio channel. Same text as caller_stream_speech. "SandFly" is the app name. [CHAR LIMIT=40] -->
+    <string name="notification_stream_speech">Same as SandFly audio channel</string>
+    <!-- Choice of Notification audio channel: the notification volume. [CHAR LIMIT=40] -->
     <string name="notification_stream_notification">Notification volume</string>
-    <!-- Choice of Volume control for notification speech: the alarm volume, which plays in silent mode too. [CHAR LIMIT=40] -->
+    <!-- Choice of Notification audio channel: the alarm volume, which plays in silent mode too. [CHAR LIMIT=40] -->
     <string name="notification_stream_alarm">Alarm volume</string>
     <!-- Switch: notifications are said in the language they are written in. -->
     <string name="notification_detect_language_title">Detect language</string>

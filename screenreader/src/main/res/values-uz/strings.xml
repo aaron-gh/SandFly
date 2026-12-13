@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Qimirlatmang</string>
     <string name="picture_framing_no_text">Matn topilmadi</string>
     <string name="title_pref_caller_voice">Qoʻngʻiroq qiluvchi ovozi</string>
-    <string name="title_pref_caller_stream">Qoʻngʻiroq qiluvchi balandligi</string>
-    <string name="caller_stream_speech">Nutqning balandligi bilan bir xil</string>
+    <string name="title_pref_caller_stream">Qoʻngʻiroq qiluvchi audio kanali</string>
+    <string name="caller_stream_speech">SandFly audio kanali bilan bir xil</string>
     <string name="title_pref_command_feedback_queue">Buyruq natijalarini navbatga qoʻyish</string>
     <string name="title_place_markers">Joy markerlari</string>
     <string name="summary_selector_place_markers">Ekrandagi keyingi yoki oldingi markerga oʻtish</string>

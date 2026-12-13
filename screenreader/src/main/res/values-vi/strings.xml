@@ -3323,8 +3323,8 @@
     <string name="picture_framing_hold_still">Giữ yên</string>
     <string name="picture_framing_no_text">Không tìm thấy văn bản</string>
     <string name="title_pref_caller_voice">Giọng nói cho người gọi</string>
-    <string name="title_pref_caller_stream">Âm lượng cho người gọi</string>
-    <string name="caller_stream_speech">Giống với âm lượng lời nói</string>
+    <string name="title_pref_caller_stream">Kênh âm thanh cho người gọi</string>
+    <string name="caller_stream_speech">Giống kênh âm thanh SandFly</string>
     <string name="title_pref_command_feedback_queue">Xếp hàng phản hồi của lệnh</string>
     <string name="title_place_markers">Điểm đánh dấu vị trí</string>
     <string name="summary_selector_place_markers">Chuyển đến điểm đánh dấu tiếp theo hoặc trước trên màn hình</string>

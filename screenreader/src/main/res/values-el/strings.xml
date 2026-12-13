@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Κρατήστε σταθερά</string>
     <string name="picture_framing_no_text">Δεν βρέθηκε κείμενο</string>
     <string name="title_pref_caller_voice">Φωνή καλούντος</string>
-    <string name="title_pref_caller_stream">Ένταση καλούντος</string>
-    <string name="caller_stream_speech">Ίδια με την ένταση ομιλίας</string>
+    <string name="title_pref_caller_stream">Κανάλι ήχου καλούντος</string>
+    <string name="caller_stream_speech">Ίδιο με το κανάλι ήχου SandFly</string>
     <string name="title_pref_command_feedback_queue">Απόκριση εντολών σε ουρά</string>
     <string name="title_place_markers">Δείκτες θέσης</string>
     <string name="summary_selector_place_markers">Μετάβαση στον επόμενο ή προηγούμενο δείκτη στην οθόνη</string>

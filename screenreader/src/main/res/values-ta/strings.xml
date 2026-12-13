@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">அசையாமல் பிடிக்கவும்</string>
     <string name="picture_framing_no_text">உரை கண்டறியப்படவில்லை</string>
     <string name="title_pref_caller_voice">அழைப்பவர் குரல்</string>
-    <string name="title_pref_caller_stream">அழைப்பவர் ஒலியளவு</string>
-    <string name="caller_stream_speech">பேச்சு ஒலியளவைப் போலவே</string>
+    <string name="title_pref_caller_stream">அழைப்பவர் ஆடியோ சேனல்</string>
+    <string name="caller_stream_speech">SandFly ஆடியோ சேனலைப் போன்றது</string>
     <string name="title_pref_command_feedback_queue">கட்டளைப் பின்னூட்டத்தை வரிசைப்படுத்து</string>
     <string name="title_place_markers">இடக் குறிப்பான்கள்</string>
     <string name="summary_selector_place_markers">திரையில் அடுத்த அல்லது முந்தைய குறிப்பானுக்குச் செல்</string>

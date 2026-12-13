@@ -3334,8 +3334,8 @@
     <string name="picture_framing_hold_still">కదలకుండా పట్టుకోండి</string>
     <string name="picture_framing_no_text">టెక్స్ట్ కనుగొనబడలేదు</string>
     <string name="title_pref_caller_voice">కాలర్ వాయిస్</string>
-    <string name="title_pref_caller_stream">కాలర్ వాల్యూమ్</string>
-    <string name="caller_stream_speech">ప్రసంగ వాల్యూమ్ లాగానే</string>
+    <string name="title_pref_caller_stream">కాలర్ ఆడియో ఛానెల్</string>
+    <string name="caller_stream_speech">SandFly ఆడియో ఛానెల్ లాగానే</string>
     <string name="title_pref_command_feedback_queue">ఆదేశ ఫీడ్‌బ్యాక్‌ను క్యూలో ఉంచు</string>
     <string name="title_place_markers">స్థాన మార్కర్‌లు</string>
     <string name="summary_selector_place_markers">స్క్రీన్‌పై తర్వాతి లేదా మునుపటి మార్కర్‌కు వెళ్లు</string>

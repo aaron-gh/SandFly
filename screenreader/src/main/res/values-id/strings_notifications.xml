@@ -407,8 +407,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Kontrol volume untuk ucapan notifikasi</string>
-    <string name="notification_stream_speech">Sama dengan ucapan</string>
+    <string name="notification_stream_title">Saluran audio notifikasi</string>
+    <string name="notification_stream_speech">Sama dengan saluran audio SandFly</string>
     <string name="notification_stream_notification">Volume notifikasi</string>
     <string name="notification_stream_alarm">Volume alarm</string>
     <string name="notification_history_tile_label">Riwayat notifikasi</string>

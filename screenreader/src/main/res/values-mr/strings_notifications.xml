@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">सूचना वाचण्यासाठी व्हॉल्यूम नियंत्रण</string>
-    <string name="notification_stream_speech">स्पीचप्रमाणेच</string>
+    <string name="notification_stream_title">सूचनांसाठी ऑडिओ चॅनल</string>
+    <string name="notification_stream_speech">SandFly ऑडिओ चॅनलप्रमाणे</string>
     <string name="notification_stream_notification">सूचना व्हॉल्यूम</string>
     <string name="notification_stream_alarm">अलार्म व्हॉल्यूम</string>
     <string name="notification_history_tile_label">सूचना इतिहास</string>

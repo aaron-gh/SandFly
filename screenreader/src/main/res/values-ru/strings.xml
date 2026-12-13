@@ -3385,8 +3385,8 @@
     <string name="picture_framing_hold_still">Не двигайте</string>
     <string name="picture_framing_no_text">Текст не найден</string>
     <string name="title_pref_caller_voice">Голос для звонящего</string>
-    <string name="title_pref_caller_stream">Громкость для звонящего</string>
-    <string name="caller_stream_speech">Как громкость речи</string>
+    <string name="title_pref_caller_stream">Аудиоканал для звонящего</string>
+    <string name="caller_stream_speech">Как аудиоканал SandFly</string>
     <string name="title_pref_command_feedback_queue">Очередь ответов на команды</string>
     <string name="title_place_markers">Метки</string>
     <string name="summary_selector_place_markers">Перейти к следующей или предыдущей метке на экране</string>

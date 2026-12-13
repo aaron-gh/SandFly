@@ -1301,9 +1301,9 @@ public class FailoverTextToSpeech {
   }
 
   /**
-   * The volume the caller is said at with Caller volume set to {@code chosen} in audio mode {@code
-   * audioMode}, or null for the speech volume: only while no call has the audio mode, as while the
-   * call rings.
+   * The volume the caller is said at with Caller audio channel set to {@code chosen} in audio mode
+   * {@code audioMode}, or null for the speech volume: only while no call has the audio mode, as
+   * while the call rings.
    */
   @VisibleForTesting
   static @Nullable String callerStreamFor(@Nullable String chosen, int audioMode) {

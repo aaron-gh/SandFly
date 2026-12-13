@@ -3363,8 +3363,8 @@
     <string name="picture_framing_hold_still">Ne pomjerajte</string>
     <string name="picture_framing_no_text">Tekst nije pronađen</string>
     <string name="title_pref_caller_voice">Glas za pozivaoca</string>
-    <string name="title_pref_caller_stream">Jačina zvuka za pozivaoca</string>
-    <string name="caller_stream_speech">Ista kao jačina govora</string>
+    <string name="title_pref_caller_stream">Audio kanal za pozivaoca</string>
+    <string name="caller_stream_speech">Isto kao SandFly audio kanal</string>
     <string name="title_pref_command_feedback_queue">Red za rezultate komandi</string>
     <string name="title_place_markers">Markeri mjesta</string>
     <string name="summary_selector_place_markers">Idi na sljedeći ili prethodni marker na ekranu</string>

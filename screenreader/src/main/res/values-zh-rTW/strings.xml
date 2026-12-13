@@ -3328,8 +3328,8 @@
     <string name="picture_framing_hold_still">保持不動</string>
     <string name="picture_framing_no_text">找不到文字</string>
     <string name="title_pref_caller_voice">來電者語音</string>
-    <string name="title_pref_caller_stream">來電者音量</string>
-    <string name="caller_stream_speech">與語音音量相同</string>
+    <string name="title_pref_caller_stream">來電者音訊通道</string>
+    <string name="caller_stream_speech">與 SandFly 音訊通道相同</string>
     <string name="title_pref_command_feedback_queue">命令回饋排入佇列</string>
     <string name="title_place_markers">位置標記</string>
     <string name="summary_selector_place_markers">移至螢幕上的下一個或上一個標記</string>

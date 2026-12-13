@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Ez mugitu</string>
     <string name="picture_framing_no_text">Ez da testurik aurkitu</string>
     <string name="title_pref_caller_voice">Deitzailearen ahotsa</string>
-    <string name="title_pref_caller_stream">Deitzailearen bolumena</string>
-    <string name="caller_stream_speech">Hizketaren bolumenaren berbera</string>
+    <string name="title_pref_caller_stream">Deitzailearen audio-kanala</string>
+    <string name="caller_stream_speech">SandFly-ren audio-kanalaren berdina</string>
     <string name="title_pref_command_feedback_queue">Jarri ilaran aginduen erantzunak</string>
     <string name="title_place_markers">Markatzaileak</string>
     <string name="summary_selector_place_markers">Joan pantailako hurrengo edo aurreko markatzailera</string>

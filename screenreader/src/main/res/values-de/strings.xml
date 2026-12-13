@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">Still halten</string>
     <string name="picture_framing_no_text">Kein Text gefunden</string>
     <string name="title_pref_caller_voice">Stimme für Anrufer</string>
-    <string name="title_pref_caller_stream">Lautstärke für Anrufer</string>
-    <string name="caller_stream_speech">Wie Sprachlautstärke</string>
+    <string name="title_pref_caller_stream">Audiokanal für Anrufer</string>
+    <string name="caller_stream_speech">Wie SandFly-Audiokanal</string>
     <string name="title_pref_command_feedback_queue">Befehlsrückmeldungen nacheinander ausgeben</string>
     <string name="title_place_markers">Positionsmarken</string>
     <string name="summary_selector_place_markers">Zur nächsten oder vorherigen Marke auf dem Bildschirm</string>

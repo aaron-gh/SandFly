@@ -426,8 +426,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Рэгулятар гучнасці маўлення апавяшчэнняў</string>
-    <string name="notification_stream_speech">Як для маўлення</string>
+    <string name="notification_stream_title">Аўдыяканал апавяшчэнняў</string>
+    <string name="notification_stream_speech">Як аўдыяканал SandFly</string>
     <string name="notification_stream_notification">Гучнасць апавяшчэнняў</string>
     <string name="notification_stream_alarm">Гучнасць будзільніка</string>
     <string name="notification_history_tile_label">Гісторыя апавяшчэнняў</string>

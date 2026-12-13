@@ -3424,8 +3424,8 @@
     <string name="picture_framing_hold_still">ثبِّت الهاتف</string>
     <string name="picture_framing_no_text">لم يتم العثور على نص</string>
     <string name="title_pref_caller_voice">صوت المتصل</string>
-    <string name="title_pref_caller_stream">مستوى صوت المتصل</string>
-    <string name="caller_stream_speech">مثل مستوى صوت الكلام</string>
+    <string name="title_pref_caller_stream">قناة إخراج صوت المتصل</string>
+    <string name="caller_stream_speech">مثل قناة إخراج صوت SandFly</string>
     <string name="title_pref_command_feedback_queue">وضع نتائج الأوامر في قائمة الانتظار</string>
     <string name="title_place_markers">علامات المواضع</string>
     <string name="summary_selector_place_markers">الانتقال إلى العلامة التالية أو السابقة على الشاشة</string>

@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">දැනුම්දීම් කියවීම සඳහා හඬ පරිමා පාලනය</string>
-    <string name="notification_stream_speech">කථනයට සමානයි</string>
+    <string name="notification_stream_title">දැනුම්දීම් ශ්‍රව්‍ය නාලිකාව</string>
+    <string name="notification_stream_speech">SandFly ශ්‍රව්‍ය නාලිකාව ලෙසම</string>
     <string name="notification_stream_notification">දැනුම්දීම් හඬ පරිමාව</string>
     <string name="notification_stream_alarm">එලාම් හඬ පරිමාව</string>
     <string name="notification_history_tile_label">දැනුම්දීම් ඉතිහාසය</string>

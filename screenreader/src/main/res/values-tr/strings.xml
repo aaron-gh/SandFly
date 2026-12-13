@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">Sabit tutun</string>
     <string name="picture_framing_no_text">Metin bulunamadı</string>
     <string name="title_pref_caller_voice">Arayan sesi</string>
-    <string name="title_pref_caller_stream">Arayan ses düzeyi</string>
-    <string name="caller_stream_speech">Konuşma ses düzeyiyle aynı</string>
+    <string name="title_pref_caller_stream">Arayan ses kanalı</string>
+    <string name="caller_stream_speech">SandFly ses kanalı ile aynı</string>
     <string name="title_pref_command_feedback_queue">Komut geri bildirimini sıraya al</string>
     <string name="title_place_markers">İşaretçiler</string>
     <string name="summary_selector_place_markers">Ekrandaki sonraki veya önceki işaretçiye git</string>

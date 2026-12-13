@@ -3197,8 +3197,8 @@
     <string name="picture_framing_hold_still">Držte nehybně</string>
     <string name="picture_framing_no_text">Nenalezen žádný text</string>
     <string name="title_pref_caller_voice">Hlas volajícího</string>
-    <string name="title_pref_caller_stream">Hlasitost volajícího</string>
-    <string name="caller_stream_speech">Stejná jako hlasitost řeči</string>
+    <string name="title_pref_caller_stream">Zvukový kanál volajícího</string>
+    <string name="caller_stream_speech">Stejný jako zvukový kanál SandFly</string>
     <string name="title_pref_command_feedback_queue">Řadit odezvu příkazů do fronty</string>
     <string name="title_place_markers">Značky míst</string>
     <string name="summary_selector_place_markers">Přejít na další nebo předchozí značku na obrazovce</string>

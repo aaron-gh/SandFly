@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">ساکن رکھیں</string>
     <string name="picture_framing_no_text">کوئی متن نہیں ملا</string>
     <string name="title_pref_caller_voice">کال کرنے والے کی آواز</string>
-    <string name="title_pref_caller_stream">کال کرنے والے کا والیوم</string>
-    <string name="caller_stream_speech">اسپیچ کے والیوم جیسا</string>
+    <string name="title_pref_caller_stream">کال کرنے والے کا آڈیو چینل</string>
+    <string name="caller_stream_speech">SandFly آڈیو چینل جیسا</string>
     <string name="title_pref_command_feedback_queue">کمانڈ کے تاثرات قطار میں رکھیں</string>
     <string name="title_place_markers">مقام کے نشانات</string>
     <string name="summary_selector_place_markers">اسکرین پر اگلے یا پچھلے نشان پر جائیں</string>

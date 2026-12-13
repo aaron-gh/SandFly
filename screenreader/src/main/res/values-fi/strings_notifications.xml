@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Ilmoitusten ääneen lukemisen äänenvoimakkuuden säädin</string>
-    <string name="notification_stream_speech">Sama kuin puheella</string>
+    <string name="notification_stream_title">Ilmoitusten äänikanava</string>
+    <string name="notification_stream_speech">Sama kuin SandFlyn äänikanava</string>
     <string name="notification_stream_notification">Ilmoitusten äänenvoimakkuus</string>
     <string name="notification_stream_alarm">Herätyksen äänenvoimakkuus</string>
     <string name="notification_history_tile_label">Ilmoitushistoria</string>

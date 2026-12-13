@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Hljóðstyrksstýring fyrir upplestur tilkynninga</string>
-    <string name="notification_stream_speech">Sama og fyrir tal</string>
+    <string name="notification_stream_title">Hljóðrás tilkynninga</string>
+    <string name="notification_stream_speech">Sama og hljóðrás SandFly</string>
     <string name="notification_stream_notification">Hljóðstyrkur tilkynninga</string>
     <string name="notification_stream_alarm">Hljóðstyrkur vekjara</string>
     <string name="notification_history_tile_label">Tilkynningasaga</string>

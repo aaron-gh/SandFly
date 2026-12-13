@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">ਸਥਿਰ ਫੜੋ</string>
     <string name="picture_framing_no_text">ਕੋਈ ਲਿਖਤ ਨਹੀਂ ਮਿਲੀ</string>
     <string name="title_pref_caller_voice">ਕਾਲਰ ਦੀ ਅਵਾਜ਼</string>
-    <string name="title_pref_caller_stream">ਕਾਲਰ ਦੀ ਵੌਲਿਊਮ</string>
-    <string name="caller_stream_speech">ਸਪੀਚ ਵੌਲਿਊਮ ਵਾਂਗ</string>
+    <string name="title_pref_caller_stream">ਕਾਲਰ ਦਾ ਆਡੀਓ ਚੈਨਲ</string>
+    <string name="caller_stream_speech">SandFly ਆਡੀਓ ਚੈਨਲ ਵਾਂਗ</string>
     <string name="title_pref_command_feedback_queue">ਕਮਾਂਡ ਫੀਡਬੈਕ ਨੂੰ ਕਤਾਰ ਵਿੱਚ ਰੱਖੋ</string>
     <string name="title_place_markers">ਸਥਾਨ ਮਾਰਕਰ</string>
     <string name="summary_selector_place_markers">ਸਕ੍ਰੀਨ \'ਤੇ ਅਗਲੇ ਜਾਂ ਪਿਛਲੇ ਮਾਰਕਰ \'ਤੇ ਜਾਓ</string>

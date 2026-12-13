@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">නොසොල්වා අල්ලා ගන්න</string>
     <string name="picture_framing_no_text">පෙළ හමු නොවිණි</string>
     <string name="title_pref_caller_voice">අමතන්නාගේ හඬ</string>
-    <string name="title_pref_caller_stream">අමතන්නාගේ හඬ පරිමාව</string>
-    <string name="caller_stream_speech">කථන ශබ්ද තීව්‍රතාවයට සමානයි</string>
+    <string name="title_pref_caller_stream">අමතන්නාගේ ශ්‍රව්‍ය නාලිකාව</string>
+    <string name="caller_stream_speech">SandFly ශ්‍රව්‍ය නාලිකාව ලෙසම</string>
     <string name="title_pref_command_feedback_queue">විධාන ප්‍රතිපෝෂණය පෝලිම් කරන්න</string>
     <string name="title_place_markers">ස්ථාන සලකුණු</string>
     <string name="summary_selector_place_markers">තිරයේ ඊළඟ හෝ පෙර සලකුණට යන්න</string>

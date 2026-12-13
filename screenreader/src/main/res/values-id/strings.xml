@@ -3040,8 +3040,8 @@
   <string name="shortcut_zoom_in">Perbesar</string>
   <string name="shortcut_zoom_out">Perkecil</string>
   <string name="title_pref_caller_voice">Suara pengumuman penelepon</string>
-  <string name="title_pref_caller_stream">Volume pengumuman penelepon</string>
-  <string name="caller_stream_speech">Sama dengan volume ucapan</string>
+  <string name="title_pref_caller_stream">Saluran audio penelepon</string>
+  <string name="caller_stream_speech">Sama dengan saluran audio SandFly</string>
   <string name="title_pref_command_feedback_queue">Antrekan respons perintah</string>
   <string name="item_detail_description">Deskripsi</string>
   <string name="shortcut_toggle_explore_by_touch">Aktifkan atau nonaktifkan Jelajahi dengan sentuhan</string>

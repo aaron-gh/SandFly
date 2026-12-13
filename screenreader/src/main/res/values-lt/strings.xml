@@ -3383,8 +3383,8 @@
     <string name="picture_framing_hold_still">Laikykite nejudindami</string>
     <string name="picture_framing_no_text">Teksto nerasta</string>
     <string name="title_pref_caller_voice">Skambintojo balsas</string>
-    <string name="title_pref_caller_stream">Skambintojo garsumas</string>
-    <string name="caller_stream_speech">Toks pat kaip kalbos garsumas</string>
+    <string name="title_pref_caller_stream">Skambintojo garso kanalas</string>
+    <string name="caller_stream_speech">Toks pat kaip SandFly garso kanalas</string>
     <string name="title_pref_command_feedback_queue">Komandų rezultatus įtraukti į eilę</string>
     <string name="title_place_markers">Vietos žymės</string>
     <string name="summary_selector_place_markers">Pereiti prie kitos arba ankstesnės žymės ekrane</string>

@@ -3340,8 +3340,8 @@
     <string name="picture_framing_hold_still">স্থিৰকৈ ধৰি ৰাখক</string>
     <string name="picture_framing_no_text">কোনো পাঠ পোৱা নগ’ল</string>
     <string name="title_pref_caller_voice">কলকাৰীৰ কণ্ঠ</string>
-    <string name="title_pref_caller_stream">কলকাৰীৰ ভলিউম</string>
-    <string name="caller_stream_speech">কথনৰ ভলিউমৰ সৈতে একে</string>
+    <string name="title_pref_caller_stream">কলকাৰীৰ অডিঅ’ চেনেল</string>
+    <string name="caller_stream_speech">SandFly অডিঅ’ চেনেলৰ দৰে</string>
     <string name="title_pref_command_feedback_queue">কামাণ্ডৰ প্ৰতিক্ৰিয়া শাৰীত ৰাখক</string>
     <string name="title_place_markers">স্থান চিহ্নক</string>
     <string name="summary_selector_place_markers">স্ক্ৰীনৰ পৰৱৰ্তী বা পূৰ্বৱৰ্তী চিহ্নকলৈ যাওক</string>

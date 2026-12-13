@@ -3346,8 +3346,8 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="picture_framing_hold_still">स्थिर धरा</string>
     <string name="picture_framing_no_text">मजकूर सापडला नाही</string>
     <string name="title_pref_caller_voice">कॉलरसाठी आवाज</string>
-    <string name="title_pref_caller_stream">कॉलरसाठी व्हॉल्यूम</string>
-    <string name="caller_stream_speech">स्पीच व्हॉल्यूमप्रमाणेच</string>
+    <string name="title_pref_caller_stream">कॉलरसाठी ऑडिओ चॅनल</string>
+    <string name="caller_stream_speech">SandFly ऑडिओ चॅनलप्रमाणे</string>
     <string name="title_pref_command_feedback_queue">कमांडचा फीडबॅक रांगेत ठेवा</string>
     <string name="title_place_markers">प्लेस मार्कर</string>
     <string name="summary_selector_place_markers">स्क्रीनवरील पुढील किंवा मागील मार्करवर जा</string>

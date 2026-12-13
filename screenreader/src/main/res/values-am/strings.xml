@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">ሳያንቀሳቅሱ ይያዙ</string>
     <string name="picture_framing_no_text">ምንም ጽሑፍ አልተገኘም</string>
     <string name="title_pref_caller_voice">የደዋይ ድምፅ</string>
-    <string name="title_pref_caller_stream">የደዋይ ድምፅ መጠን</string>
-    <string name="caller_stream_speech">ከንግግር ድምፅ መጠን ጋር ተመሳሳይ</string>
+    <string name="title_pref_caller_stream">የደዋይ ኦዲዮ ቻናል</string>
+    <string name="caller_stream_speech">ከSandFly ኦዲዮ ቻናል ጋር ተመሳሳይ</string>
     <string name="title_pref_command_feedback_queue">የትዕዛዝ ግብረመልስን ወረፋ አስይዝ</string>
     <string name="title_place_markers">የቦታ ማርከሮች</string>
     <string name="summary_selector_place_markers">በማያ ገጹ ላይ ወደ ቀጣዩ ወይም ቀዳሚው ማርከር ሂድ</string>

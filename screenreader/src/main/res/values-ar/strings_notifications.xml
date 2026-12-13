@@ -444,8 +444,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">التحكّم في مستوى صوت نطق الإشعارات</string>
-    <string name="notification_stream_speech">مثل الكلام</string>
+    <string name="notification_stream_title">قناة إخراج صوت الإشعارات</string>
+    <string name="notification_stream_speech">مثل قناة إخراج صوت SandFly</string>
     <string name="notification_stream_notification">مستوى صوت الإشعارات</string>
     <string name="notification_stream_alarm">مستوى صوت المنبّه</string>
     <string name="notification_history_tile_label">سجل الإشعارات</string>

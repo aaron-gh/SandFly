@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Έλεγχος έντασης για την ομιλία ειδοποιήσεων</string>
-    <string name="notification_stream_speech">Ίδια με την ομιλία</string>
+    <string name="notification_stream_title">Κανάλι ήχου ειδοποιήσεων</string>
+    <string name="notification_stream_speech">Ίδιο με το κανάλι ήχου SandFly</string>
     <string name="notification_stream_notification">Ένταση ειδοποιήσεων</string>
     <string name="notification_stream_alarm">Ένταση ξυπνητηριού</string>
     <string name="notification_history_tile_label">Ιστορικό ειδοποιήσεων</string>

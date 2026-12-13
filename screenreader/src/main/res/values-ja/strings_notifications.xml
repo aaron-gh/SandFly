@@ -407,8 +407,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">通知の読み上げに使う音量</string>
-    <string name="notification_stream_speech">読み上げと同じ</string>
+    <string name="notification_stream_title">通知のオーディオ チャンネル</string>
+    <string name="notification_stream_speech">SandFly のオーディオ チャンネルと同じ</string>
     <string name="notification_stream_notification">通知の音量</string>
     <string name="notification_stream_alarm">アラーム音量</string>
     <string name="notification_history_tile_label">通知履歴</string>

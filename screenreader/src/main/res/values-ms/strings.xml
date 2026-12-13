@@ -3327,8 +3327,8 @@
     <string name="picture_framing_hold_still">Pegang tanpa bergerak</string>
     <string name="picture_framing_no_text">Tiada teks ditemui</string>
     <string name="title_pref_caller_voice">Suara pemanggil</string>
-    <string name="title_pref_caller_stream">Kelantangan pemanggil</string>
-    <string name="caller_stream_speech">Sama dengan kelantangan pertuturan</string>
+    <string name="title_pref_caller_stream">Saluran audio pemanggil</string>
+    <string name="caller_stream_speech">Sama seperti saluran audio SandFly</string>
     <string name="title_pref_command_feedback_queue">Baris gilir maklum balas perintah</string>
     <string name="title_place_markers">Penanda tempat</string>
     <string name="summary_selector_place_markers">Beralih ke penanda seterusnya atau sebelumnya pada skrin</string>

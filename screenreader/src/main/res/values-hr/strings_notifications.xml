@@ -417,8 +417,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Kontrola glasnoće govora obavijesti</string>
-    <string name="notification_stream_speech">Isto kao govor</string>
+    <string name="notification_stream_title">Audiokanal obavijesti</string>
+    <string name="notification_stream_speech">Isto kao SandFly audiokanal</string>
     <string name="notification_stream_notification">Glasnoća obavijesti</string>
     <string name="notification_stream_alarm">Glasnoća alarma</string>
     <string name="notification_history_tile_label">Povijest obavijesti</string>

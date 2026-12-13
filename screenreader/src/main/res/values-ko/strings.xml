@@ -3327,8 +3327,8 @@
     <string name="picture_framing_hold_still">움직이지 마세요</string>
     <string name="picture_framing_no_text">텍스트를 찾을 수 없음</string>
     <string name="title_pref_caller_voice">발신자 음성</string>
-    <string name="title_pref_caller_stream">발신자 볼륨</string>
-    <string name="caller_stream_speech">음성 볼륨과 같음</string>
+    <string name="title_pref_caller_stream">발신자 오디오 채널</string>
+    <string name="caller_stream_speech">SandFly 오디오 채널과 동일</string>
     <string name="title_pref_command_feedback_queue">명령 피드백 대기열에 추가</string>
     <string name="title_place_markers">위치 마커</string>
     <string name="summary_selector_place_markers">화면의 다음 또는 이전 마커로 이동</string>

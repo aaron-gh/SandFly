@@ -407,8 +407,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Kawalan kelantangan untuk bacaan pemberitahuan</string>
-    <string name="notification_stream_speech">Sama seperti pertuturan</string>
+    <string name="notification_stream_title">Saluran audio pemberitahuan</string>
+    <string name="notification_stream_speech">Sama seperti saluran audio SandFly</string>
     <string name="notification_stream_notification">Kelantangan pemberitahuan</string>
     <string name="notification_stream_alarm">Kelantangan penggera</string>
     <string name="notification_history_tile_label">Sejarah pemberitahuan</string>

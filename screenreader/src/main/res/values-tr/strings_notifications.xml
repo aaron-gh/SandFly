@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Bildirim konuşması için ses düzeyi kontrolü</string>
-    <string name="notification_stream_speech">Konuşmayla aynı</string>
+    <string name="notification_stream_title">Bildirim ses kanalı</string>
+    <string name="notification_stream_speech">SandFly ses kanalı ile aynı</string>
     <string name="notification_stream_notification">Bildirim ses düzeyi</string>
     <string name="notification_stream_alarm">Alarm ses düzeyi</string>
     <string name="notification_history_tile_label">Bildirim geçmişi</string>
