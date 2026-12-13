@@ -3009,6 +3009,10 @@
   <string name="shortcut_value_swipe_down_on_item" translatable="false">SWIPE_DOWN_ON_ITEM</string>
   <string name="shortcut_value_swipe_left_on_item" translatable="false">SWIPE_LEFT_ON_ITEM</string>
   <string name="shortcut_value_swipe_right_on_item" translatable="false">SWIPE_RIGHT_ON_ITEM</string>
+  <string name="shortcut_value_swipe_up_on_screen" translatable="false">SWIPE_UP_ON_SCREEN</string>
+  <string name="shortcut_value_swipe_down_on_screen" translatable="false">SWIPE_DOWN_ON_SCREEN</string>
+  <string name="shortcut_value_swipe_left_on_screen" translatable="false">SWIPE_LEFT_ON_SCREEN</string>
+  <string name="shortcut_value_swipe_right_on_screen" translatable="false">SWIPE_RIGHT_ON_SCREEN</string>
   <string name="shortcut_value_hold_swipe_up_on_item" translatable="false">HOLD_SWIPE_UP_ON_ITEM</string>
   <string name="shortcut_value_hold_swipe_down_on_item" translatable="false">HOLD_SWIPE_DOWN_ON_ITEM</string>
   <string name="shortcut_value_hold_swipe_left_on_item" translatable="false">HOLD_SWIPE_LEFT_ON_ITEM</string>

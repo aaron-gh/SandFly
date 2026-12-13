@@ -3245,6 +3245,14 @@
     <string name="shortcut_swipe_left_on_item">Swipe left on item</string>
     <!-- Command that sends a one-finger swipe right to the app, starting at the middle of the item with SandFly focus. [CHAR_LIMIT=60] -->
     <string name="shortcut_swipe_right_on_item">Swipe right on item</string>
+    <!-- Command that sends a one-finger swipe up to the app, starting at the middle of the screen, whatever has SandFly focus, as to go to the next or previous video in TikTok. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_up_on_screen">Swipe up on screen</string>
+    <!-- Command that sends a one-finger swipe down to the app, starting at the middle of the screen, whatever has SandFly focus, as to go to the next or previous video in TikTok. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_down_on_screen">Swipe down on screen</string>
+    <!-- Command that sends a one-finger swipe left to the app, starting at the middle of the screen, whatever has SandFly focus, as to go to the next or previous video in TikTok. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_left_on_screen">Swipe left on screen</string>
+    <!-- Command that sends a one-finger swipe right to the app, starting at the middle of the screen, whatever has SandFly focus, as to go to the next or previous video in TikTok. [CHAR_LIMIT=60] -->
+    <string name="shortcut_swipe_right_on_screen">Swipe right on screen</string>
     <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes up without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
     <string name="shortcut_hold_swipe_up_on_item">Hold then swipe up on item</string>
     <!-- Command that touches the item with SandFly focus, holds the touch for the long-press time, then swipes down without lifting, as to lock voice recording in a chat app. [CHAR_LIMIT=60] -->
