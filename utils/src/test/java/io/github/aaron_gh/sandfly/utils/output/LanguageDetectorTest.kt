@@ -166,11 +166,16 @@ class LanguageDetectorTest {
     val nothing = LanguageGuesser { _, _ -> null }
     val identify = state("en", "cs", identify = true)
     // "š" is a letter only Czech has of these.
-    assertEquals(listOf("Vše je u konce=cs"), detect("Vše je u konce", polish, identify, nothing))
+    assertEquals(
+      listOf("Vše je u konce dne=cs"),
+      detect("Vše je u konce dne", polish, identify, nothing),
+    )
+    // Too short to identify from words: the voice's language, as letters alone don't tell.
+    assertEquals(listOf<String>(), detect("Vše je u konce", polish, identify, nothing))
     // Polish "ł" and Czech "ř": two languages, so the voice's.
     assertEquals(
       listOf<String>(),
-      detect("Spotkałem dziś Jiřího", polish, identify, nothing),
+      detect("Spotkałem dziś Jiřího w domu", polish, identify, nothing),
     )
     // Words identified as English keep a Czech name in English.
     val english = LanguageGuesser { _, candidates -> "en".takeIf { it in candidates } }
@@ -179,7 +184,10 @@ class LanguageDetectorTest {
       detect("I met Jiří at the station", polish, identify, english),
     )
     // Off with Identify languages from words off.
-    assertEquals(listOf<String>(), detect("Vše je u konce", polish, state("en", "cs"), nothing))
+    assertEquals(
+      listOf<String>(),
+      detect("Vše je u konce dne", polish, state("en", "cs"), nothing),
+    )
   }
 
   @Test
