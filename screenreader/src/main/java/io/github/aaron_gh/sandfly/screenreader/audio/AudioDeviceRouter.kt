@@ -731,6 +731,29 @@ class AudioDeviceRouter @JvmOverloads constructor(
     }
   }
 
+  /**
+   * Whether speech plays on another output than media, as when Audio output keeps speech on the
+   * phone speaker while media plays on a Bluetooth speaker. Speech then doesn't lower media's
+   * volume.
+   */
+  fun isSpeechApartFromMedia(): Boolean {
+    if (keepAliveTrack == null || stepsAside) return false
+    val am = audioManager ?: return false
+    val speech = getTargetAudioDevice() ?: return false
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+      // The phone speaker is forced only while an external output is connected, which media uses.
+      return currentTarget is AudioTarget.PhoneSpeaker
+    }
+    val media =
+      try {
+        am.getAudioDevicesForAttributes(MEDIA_ATTRIBUTES)
+      } catch (e: RuntimeException) {
+        Log.w(TAG, "Could not read the media output", e)
+        return false
+      }
+    return isApart(speech.id, media.map { it.id })
+  }
+
   private fun setDeviceRouting(am: AudioManager, device: AudioDeviceInfo, forceSpeakerOn: Boolean) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
       // Do not touch isSpeakerphoneOn here. On Android 12+ setSpeakerphoneOn(false) removes this
@@ -915,6 +938,18 @@ class AudioDeviceRouter @JvmOverloads constructor(
     private const val TAG = "AudioDeviceRouter"
     // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
+    private val MEDIA_ATTRIBUTES by lazy {
+      AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build()
+    }
+
+    /**
+     * Whether the output [speechId] is none of the outputs [mediaIds] that media plays on. Not when
+     * the media outputs are unknown.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun isApart(speechId: Int, mediaIds: List<Int>): Boolean =
+      mediaIds.isNotEmpty() && speechId !in mediaIds
 
     @Volatile
     @JvmStatic

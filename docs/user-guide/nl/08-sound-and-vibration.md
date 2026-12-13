@@ -280,6 +280,8 @@ De leesinstelling **SandFly-audiokanaal** wisselt tussen deze volumes, en de lee
 
 **Audio-uitvoer** > **Audiovolume verlagen** verlaagt het volume van andere audio, zoals muziek, terwijl SandFly spreekt. Standaard aan. De leesinstelling **Audiovolume verlagen** en de opdracht **Audiovolume verlagen**, in de groep **Spraak** van de opdrachten, zetten dit aan en uit.
 
+Andere audio houdt zijn volume terwijl SandFly-spraak op een andere uitvoer speelt, bijvoorbeeld spraak op de telefoonluidspreker terwijl muziek op een Bluetooth-luidspreker speelt. Zie [](#sound-output-device) en [](#sound-speaker-devices).
+
 ### Audio met lage latentie {#sound-low-latency}
 
 **Audio-uitvoer** > **Audio met lage latentie** speelt SandFly-geluiden en -spraak af via het snelste audiopad van het apparaat, zodat ze sneller beginnen. Standaard aan op telefoons en tablets en standaard uit op horloges. Als spraak of geluiden stotteren of verkeerd klinken, zet je dit uit.

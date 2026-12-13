@@ -292,6 +292,8 @@ Kontrol pembacaan **Saluran audio SandFly** beralih di antara volume-volume ini,
 
 **Output audio** > **Pengecilan volume audio** mengecilkan volume audio lain, seperti musik, saat SandFly berbicara. Setelan ini aktif secara default. Kontrol pembacaan **Pengecilan volume audio** dan perintah **Pengecilan volume audio**, di grup perintah **Ucapan**, mengaktifkan dan menonaktifkannya.
 
+Audio lain tetap pada volumenya saat ucapan SandFly diputar di output lain, misalnya ucapan di speaker ponsel saat musik diputar di speaker Bluetooth. Lihat [](#sound-output-device) dan [](#sound-speaker-devices).
+
 ### Audio latensi rendah {#sound-low-latency}
 
 **Output audio** > **Audio latensi rendah** memutar suara dan ucapan SandFly melalui jalur audio tercepat di perangkat sehingga mulai terdengar lebih cepat. Setelan ini aktif secara default di ponsel dan tablet, serta nonaktif secara default di jam tangan. Jika ucapan atau suara terputus-putus atau terdengar tidak normal, nonaktifkan setelan ini.

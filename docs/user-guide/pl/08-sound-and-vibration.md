@@ -278,6 +278,8 @@ Pozycja **Kanał audio SandFly** w sterowaniu czytaniem przełącza wybór rodza
 
 **Wyjście audio** > **Wyciszanie tła** ścisza pozostałe dźwięki, np. muzykę, gdy SandFly mówi. Domyślnie opcja jest włączona. Możesz ją przełączać za pomocą pozycji **Wyciszanie tła** w sterowaniu czytaniem lub polecenia **Wyciszanie tła** w grupie **Mowa**.
 
+Inne dźwięki nie są ściszane, gdy mowa SandFly jest odtwarzana na innym wyjściu, np. mowa na głośniku telefonu, a muzyka na głośniku Bluetooth. Zobacz [](#sound-output-device) i [](#sound-speaker-devices).
+
 ### Dźwięk o niskim opóźnieniu {#sound-low-latency}
 
 **Wyjście audio** > **Dźwięk o niskim opóźnieniu** korzysta z najszybszego toru audio urządzenia, aby szybciej zacząć odtwarzanie sygnałów i mowy. Opcja jest domyślnie włączona na telefonach i tabletach, a wyłączona na zegarkach. Wyłącz ją, jeśli mowa lub sygnały się rwą albo brzmią niewłaściwie.

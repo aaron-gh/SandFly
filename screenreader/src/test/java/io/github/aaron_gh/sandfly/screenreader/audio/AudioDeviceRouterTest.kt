@@ -26,6 +26,14 @@ import org.junit.Test
 class AudioDeviceRouterTest {
 
   @Test
+  fun isApart_onlyWhenMediaUsesOtherOutputs() {
+    assertTrue(AudioDeviceRouter.isApart(2, listOf(8)))
+    assertFalse(AudioDeviceRouter.isApart(2, listOf(2)))
+    assertFalse(AudioDeviceRouter.isApart(2, listOf(8, 2)))
+    assertFalse(AudioDeviceRouter.isApart(2, emptyList()))
+  }
+
+  @Test
   fun audioTarget_standardValuesParseCorrectly() {
     assertEquals(AudioTarget.SystemDefault, AudioTarget.parse("default"))
     assertEquals(AudioTarget.PhoneSpeaker, AudioTarget.parse("speaker"))
