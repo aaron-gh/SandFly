@@ -22,6 +22,7 @@ import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
@@ -221,6 +222,11 @@ abstract class DictionaryFragment(
       if (find.isEmpty()) return@askText getString(R.string.notification_enter_text)
       if (!plainText && checks[1] && !TextMatch.isValidRegex(find)) {
         return@askText getString(R.string.notification_invalid_regex)
+      }
+      // Speech waits for each expression, so one that can take very long is refused, as in macros
+      // and imported files.
+      if (!plainText && checks[1] && Macros.compilePattern(find) == null) {
+        return@askText getString(R.string.macro_invalid_regex)
       }
       val replacement =
         if (plainText) Replacement(find, replace, regex = false, wholeWord = false)
