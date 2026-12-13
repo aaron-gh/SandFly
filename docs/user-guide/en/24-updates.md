@@ -53,7 +53,7 @@ On a watch, see [](#devices-watch-updates).
 
 ### Appear installed from Google Play {#updates-play-installer}
 
-Some apps, such as some banking apps, turn off accessibility services that Android records as installed from anywhere other than Google Play. **Updates and installation** > **Appear installed from Google Play** makes Android record Google Play as the installer of SandFly, so that those apps keep SandFly on. The setting is off by default and needs Shizuku or root.
+Some apps, such as some banking apps, turn off accessibility services that Android records as installed from anywhere other than Google Play. **Updates and installation** > **Appear installed from Google Play** makes Android record Google Play as the installer of SandFly, so that those apps keep SandFly on. The setting is off by default and needs Shizuku or root. It is on when Android records Google Play as the installer, such as after an install from [sandfly.dev/install](https://sandfly.dev/install) with **Appear installed from Google Play** selected.
 
 When you turn on the setting, SandFly installs its own APK again through Shizuku, naming Google Play as the installer. SandFly restarts during the install, so speech stops for a moment. The app and its settings stay the same. Only what other apps are told about the installer changes. An app can still find out in other ways that SandFly wasn't installed from Google Play.
 
