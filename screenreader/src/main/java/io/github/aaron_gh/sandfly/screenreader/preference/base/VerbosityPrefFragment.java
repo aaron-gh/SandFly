@@ -21,6 +21,7 @@ import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
 import android.text.TextUtils;
 import androidx.preference.ListPreference;
+import androidx.preference.MultiSelectListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceDialogFragmentCompat;
 import androidx.preference.TwoStatePreference;
@@ -39,7 +40,10 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.text.NumberFormat;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Panel holding the verbosity preferences: what is spoken for items, text and screen changes. */
@@ -72,6 +76,7 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     setupSpeakUserFocusPreference();
     setupPunctuationNonePreference();
     setupBatteryLevelVoicePreference();
+    setupBatteryLevelsPreference();
     setupCallerVoicePreference();
     setupTimeSoundPreference();
   }
@@ -132,6 +137,47 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     if (voice instanceof ListPreference voiceList && preferences != null) {
       VoiceChoices.setUp(requireContext(), preferences, voiceList, /* notificationVoice= */ true);
     }
+  }
+
+  /**
+   * Names the levels of Battery levels to announce in the device's number format, and shows the
+   * list only while Battery level is At chosen levels.
+   */
+  private void setupBatteryLevelsPreference() {
+    Preference levels = findPreference(BatteryLevelAnnouncements.KEY_LEVELS);
+    Preference interval = findPreference(BatteryLevelAnnouncements.KEY_INTERVAL);
+    if (!(levels instanceof MultiSelectListPreference levelsList)
+        || !(interval instanceof ListPreference intervalList)) {
+      return;
+    }
+    NumberFormat percent = NumberFormat.getPercentInstance();
+    CharSequence[] values = levelsList.getEntryValues();
+    CharSequence[] entries = new CharSequence[values.length];
+    for (int i = 0; i < values.length; i++) {
+      entries[i] = percent.format(Integer.parseInt(values[i].toString()) / 100.0);
+    }
+    levelsList.setEntries(entries);
+    levelsList.setSummaryProvider(
+        preference -> {
+          Set<Integer> chosen =
+              new TreeSet<>(
+                  BatteryLevelAnnouncements.parseLevels(
+                      ((MultiSelectListPreference) preference).getValues()));
+          StringBuilder summary = new StringBuilder();
+          for (int level : chosen) {
+            if (summary.length() > 0) {
+              summary.append(", ");
+            }
+            summary.append(percent.format(level / 100.0));
+          }
+          return summary;
+        });
+    levels.setVisible(BatteryLevelAnnouncements.VALUE_LEVELS.equals(intervalList.getValue()));
+    interval.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          levels.setVisible(BatteryLevelAnnouncements.VALUE_LEVELS.equals(newValue));
+          return true;
+        });
   }
 
   /** Say symbols that change meaning is shown only while Speak punctuation and symbols is None. */

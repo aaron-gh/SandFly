@@ -672,6 +672,10 @@
     <string name="battery_level_every_30_minutes">Every 30 minutes</string>
     <!-- Choice in the Battery level list: say the battery level every hour. [CHAR LIMIT=40] -->
     <string name="battery_level_every_hour">Every hour</string>
+    <!-- Choice in the Battery level list: say the battery level each time it reaches one of the levels chosen in Battery levels to announce. [CHAR LIMIT=40] -->
+    <string name="battery_level_at_chosen_levels">At chosen levels</string>
+    <!-- Multiple-choice list, shown while Battery level is At chosen levels: the battery levels, 5% to 95%, that SandFly says when the battery reaches them, charging or not. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_battery_levels">Battery levels to announce</string>
     <!-- List: the voice the Battery level announcements are said with: the notification voice, SandFly's voice or a voice profile. [CHAR LIMIT=NONE] -->
     <string name="title_pref_battery_level_voice">Battery level voice</string>
     <!-- List: how often SandFly says the caller of an incoming phone call or app call, such as a WhatsApp call: once, two to five times, repeatedly while the call rings, or not at all. [CHAR LIMIT=NONE] -->
