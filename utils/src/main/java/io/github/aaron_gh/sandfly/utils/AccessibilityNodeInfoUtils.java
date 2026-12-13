@@ -42,9 +42,14 @@ import android.graphics.RectF;
 import android.os.Bundle;
 import android.os.LocaleList;
 import android.os.Parcelable;
+import android.text.Editable;
+import android.text.NoCopySpan;
+import android.text.SpanWatcher;
 import android.text.Spannable;
 import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.text.style.ClickableSpan;
 import android.text.style.SuggestionSpan;
 import android.text.style.URLSpan;
@@ -109,9 +114,44 @@ public class AccessibilityNodeInfoUtils {
 
   private static final HashMap<Integer, String> actionIdToName = initActionIds();
 
-  /** Returns text from an accessibility-node, including spans. */
+  /**
+   * Returns text from an accessibility-node, including spans. The text of a view in SandFly's own
+   * process is the view's own text object, with the view's text watchers among its spans; it is
+   * copied without them (see {@link #withoutWatchers}).
+   */
   public static @Nullable CharSequence getText(@Nullable AccessibilityNodeInfoCompat node) {
-    return (node == null) ? null : node.getText();
+    return (node == null) ? null : withoutWatchers(node.getText());
+  }
+
+  /**
+   * Returns {@code text}, or a copy of it without text and span watchers when it is editable or has
+   * any. A watcher that a copy keeps runs the view's listeners whenever the copy changes, such as
+   * when the role of the item is appended to it, as if the field's text had changed.
+   */
+  @VisibleForTesting
+  public static @Nullable CharSequence withoutWatchers(@Nullable CharSequence text) {
+    if (!(text instanceof Spanned spanned)) {
+      return text;
+    }
+    if (!(text instanceof Editable)
+        && spanned.getSpans(0, text.length(), TextWatcher.class).length == 0
+        && spanned.getSpans(0, text.length(), SpanWatcher.class).length == 0) {
+      return text;
+    }
+    // The copy is made from the characters, and only the other spans are set on it, as removing a
+    // span from a copy that has the view's span watcher would be reported to the view.
+    SpannableString copy = new SpannableString(text.toString());
+    for (Object span : spanned.getSpans(0, text.length(), Object.class)) {
+      if (span instanceof TextWatcher || span instanceof SpanWatcher || span instanceof NoCopySpan) {
+        continue;
+      }
+      int start = spanned.getSpanStart(span);
+      int end = spanned.getSpanEnd(span);
+      if (start >= 0 && end >= start) {
+        copy.setSpan(span, start, end, spanned.getSpanFlags(span));
+      }
+    }
+    return copy;
   }
 
   @FormatMethod
