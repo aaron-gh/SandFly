@@ -8,11 +8,11 @@
     <string name="script_import_cannot_open">O arquivo não pôde ser aberto.</string>
     <string name="script_import_repository">Este link é de um repositório inteiro. Abra o script desejado e compartilhe o link dele.</string>
     <string name="script_import_summary">Arquivo .lua ou .zip com main.lua</string>
-    <string name="scripts_category_app">Scripts de aplicativos</string>
+    <string name="scripts_category_app">Scripts de apps</string>
     <string name="scripts_category_global">Plug-ins globais</string>
     <string name="scripts_none">Nenhum script instalado</string>
     <string name="scripts_all_off">Desativar todos os scripts</string>
-    <string name="scripts_all_off_summary">Os scripts continuam instalados e mantêm as próprias chaves. O gesto “Ativar ou desativar todos os scripts” faz o mesmo.</string>
+    <string name="scripts_all_off_summary">Os scripts continuam instalados e mantêm os próprios interruptores. O gesto “Ativar ou desativar todos os scripts” faz o mesmo.</string>
     <string name="shortcut_toggle_scripts">Ativar ou desativar todos os scripts</string>
     <string name="scripts_now_off">Scripts desativados</string>
     <string name="scripts_now_on">Scripts ativados</string>
@@ -92,7 +92,7 @@
     <string name="script_homepage">Abrir página inicial</string>
     <string name="script_homepage_confirm_title">Abrir este endereço?</string>
     <string name="script_homepage_open">Abrir</string>
-    <string name="script_homepage_failed">Nenhum aplicativo pode abrir <xliff:g id="address">%1$s</xliff:g></string>
+    <string name="script_homepage_failed">Nenhum app pode abrir <xliff:g id="address">%1$s</xliff:g></string>
     <string name="script_turned_off"><xliff:g id="name">%1$s</xliff:g> foi desativado após erros repetidos. Veja o registro em Scripts.</string>
     <string name="shortcut_inspect_item">Inspecionar item em foco</string>
     <string name="script_inspect_no_item">Nenhum item tem foco</string>

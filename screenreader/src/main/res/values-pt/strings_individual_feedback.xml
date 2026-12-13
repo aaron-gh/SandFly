@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="title_pref_individual_feedback">Sons e vibrações individuais</string>
-  <string name="summary_pref_individual_feedback">Desative sons e vibrações um por um. Para ouvir ou sentir um deles, use a ação Visualizar da chave correspondente.</string>
+  <string name="summary_pref_individual_feedback">Desative sons e vibrações um por um. Para ouvir ou sentir um deles, use a ação Visualizar do interruptor correspondente.</string>
   <string name="individual_feedback_sounds_category">Sons</string>
   <string name="individual_feedback_vibrations_category">Vibrações</string>
   <string name="individual_feedback_action_preview">Visualizar</string>
@@ -66,4 +66,5 @@
     <string name="individual_sound_screen_shown">Tela exibida</string>
     <string name="individual_sound_full_charge">Carga completa</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Desbloquear</string>
 </resources>

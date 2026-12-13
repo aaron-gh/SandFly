@@ -27,7 +27,7 @@
     <string name="sandfly_keyboard_tutorial_scrolling_next">Pressione <xliff:g id="keys" example="Action + Right arrow">%1$s</xliff:g> até chegar a <xliff:g id="item" example="Item 15">%2$s</xliff:g>.</string>
     <string name="sandfly_keyboard_tutorial_actions_intro">Alguns itens têm ações além de ativar, como Arquivar ou Excluir em uma mensagem. O menu de ações lista essas ações.</string>
     <string name="sandfly_keyboard_tutorial_actions_archive">Vá até a mensagem. Pressione <xliff:g id="keys" example="Action + Ctrl + A">%1$s</xliff:g> para abrir as ações dela. Escolha <xliff:g id="action" example="Arquivar">%2$s</xliff:g>.</string>
-    <string name="sandfly_keyboard_tutorial_typing_intro">Ativar um campo de texto permite digitar nele.</string>
+    <string name="sandfly_keyboard_tutorial_typing_intro">Ativar um campo de edição permite digitar nele.</string>
     <string name="sandfly_keyboard_tutorial_typing_open">Vá até o campo <xliff:g id="field" example="Nome">%2$s</xliff:g>. Pressione <xliff:g id="keys" example="Action + Space">%1$s</xliff:g> para começar a digitar.</string>
     <string name="sandfly_keyboard_tutorial_typing_delete">Apague a última letra com Backspace.</string>
     <string name="sandfly_keyboard_tutorial_system_intro">O Android tem atalhos do teclado próprios com a tecla Meta. Eles funcionam em todas as telas. Nesta lição, o tutorial diz o que cada um faz em vez de executá-lo.</string>
@@ -44,7 +44,7 @@
     <string name="sandfly_keyboard_tutorial_commands_copy">Pressione <xliff:g id="keys" example="Action + Ctrl + C">%1$s</xliff:g> para copiar o último texto falado pelo SandFly para a área de transferência.</string>
     <string name="sandfly_keyboard_tutorial_commands_search">Pressione <xliff:g id="keys" example="Action + Ctrl + /">%1$s</xliff:g> para pesquisar texto na tela. Nesta lição, o tutorial diz o que o comando faz em vez de executá-lo.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_title">Modo de navegação</string>
-    <string name="sandfly_keyboard_tutorial_browse_mode_intro">No modo de navegação, letras únicas pulam para o próximo item de um tipo, como H para títulos, K para links e B para botões. Shift com a letra pula para trás. O modo de navegação é desativado enquanto você digita em um campo de texto.</string>
+    <string name="sandfly_keyboard_tutorial_browse_mode_intro">No modo de navegação, letras únicas pulam para o próximo item de um tipo, como H para títulos, K para links e B para botões. Shift com a letra pula para trás. O modo de navegação é desativado enquanto você digita em um campo de edição.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_on">Pressione <xliff:g id="keys" example="Action twice">%1$s</xliff:g> para ativar o modo de navegação.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_heading">Pressione <xliff:g id="keys" example="H">%1$s</xliff:g> para pular para o próximo título. Pule para <xliff:g id="heading" example="Fim de semana">%2$s</xliff:g>.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_off">Pressione <xliff:g id="keys" example="Action twice">%1$s</xliff:g> para desativar o modo de navegação.</string>
@@ -56,8 +56,8 @@
     <string name="sandfly_keyboard_tutorial_numpad_insert_key_location">Inserir do teclado numérico é a tecla 0 do teclado numérico, com o Num Lock desativado.</string>
     <string name="sandfly_keyboard_tutorial_alt_key_location">A tecla Alt fica ao lado da barra de espaço.</string>
     <string name="sandfly_keyboard_tutorial_ctrl_meta_key_location">Mantenha Ctrl e Meta pressionadas juntas. As duas ficam no canto inferior esquerdo do teclado.</string>
-    <string name="sandfly_keyboard_tutorial_sym_key_location">Sym é a tecla com o rótulo Sym no teclado.</string>
-    <string name="sandfly_keyboard_tutorial_right_alt_key_location">No Zinwa Q25, o Alt direito é a tecla com o rótulo Sym, à direita da tecla de espaço.</string>
+    <string name="sandfly_keyboard_tutorial_sym_key_location">Sym é a tecla com a inscrição Sym no teclado.</string>
+    <string name="sandfly_keyboard_tutorial_right_alt_key_location">No Zinwa Q25, o Alt direito é a tecla com a inscrição Sym, à direita da tecla de espaço.</string>
     <string name="sandfly_keyboard_tutorial_ctrl_key_location">O Ctrl fica no canto inferior esquerdo do teclado. Em celulares com teclado, é a tecla Fn quando as configurações de teclado do celular definem que Fn funciona como Ctrl.</string>
     <string name="sandfly_keyboard_tutorial_right_shift_key_location">O Shift direito é a tecla Shift do lado direito do teclado.</string>
     <string name="sandfly_keyboard_tutorial_function_key_location">No BlackBerry KEY2, Fn é a tecla Speed, à direita de Sym.</string>
