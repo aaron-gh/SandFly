@@ -66,9 +66,23 @@ object PlayInstaller {
   /** Whether Android records Google Play as SandFly's installer now. */
   fun isPlay(context: Context): Boolean = installer(context) == PLAY
 
-  /** Whether the user has turned the setting on, whatever the installer reads now. */
-  fun isWanted(context: Context): Boolean =
-    SharedPreferencesUtils.getSharedPreferences(context).getBoolean(PREF_WANTED, false)
+  /**
+   * Whether the user has turned the setting on, whatever the installer reads now. Until the setting
+   * is changed, it is on when Google Play is recorded as the installer, as after an install from
+   * sandfly.dev/install with Appear installed from Google Play, and that is kept so that an update
+   * that drops it doesn't turn the setting off.
+   */
+  fun isWanted(context: Context): Boolean {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    if (prefs.contains(PREF_WANTED)) {
+      return prefs.getBoolean(PREF_WANTED, false)
+    }
+    val play = isPlay(context)
+    if (play) {
+      prefs.edit { putBoolean(PREF_WANTED, true) }
+    }
+    return play
+  }
 
   /**
    * Whether SandFly reinstalled this build through Shizuku to record Google Play, and Android still
