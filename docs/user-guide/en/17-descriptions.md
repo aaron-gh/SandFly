@@ -226,7 +226,7 @@ Images, screenshots and questions that you send are sent to the service in use. 
 
 On-device AI describes images and screens with a vision model on the phone, with no API key and nothing sent over the network after the download. It is slower than an AI service and uses more battery. It needs a phone with a 64-bit ARM processor and enough memory for the model, and isn't available on watches.
 
-While **Use on-device AI** is on, **Describe image**, **Describe screen**, questions, Live recognition and translation with the **AI service** option use the model on the phone instead of the AI service. **Detailed image descriptions** must also be on.
+While **Use on-device AI** is on, **Describe image**, **Describe screen**, questions, Live recognition and translation with the **AI service** option use the model on the phone instead of the AI service. **Detailed image descriptions** must also be on. Translation can use another downloaded model; see [](#translation-on-device-model).
 
 #### Download a model {#descriptions-on-device-download}
 

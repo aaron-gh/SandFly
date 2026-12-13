@@ -24,6 +24,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.StatFs
 import android.os.SystemClock
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
@@ -65,7 +66,16 @@ class LocalModelManager private constructor(context: Context) {
     Executors.newSingleThreadExecutor { Thread(it, "on-device-ai-close").apply { isDaemon = true } }
   private val llmLock = Any()
   @Volatile private var llm: RemoteLocalLlm? = null
-  private var llmKey: Triple<LocalModel, OnDeviceAiSettings.Processor, Long>? = null
+  private var llmKey: LlmKey? = null
+  // The model chosen in On-device model for translation, while it is another one than the model
+  // that answers other requests. It binds to the same process as [llm], which holds one model at a
+  // time: a request for the other model unloads the loaded one first, so the two are never in
+  // memory together. Guarded by llmLock.
+  @Volatile private var translationLlm: RemoteLocalLlm? = null
+  private var translationKey: LlmKey? = null
+  // Whether the last model asked for was translation's own, so that [llm]'s model is most likely
+  // unloaded.
+  @Volatile private var translationLast = false
 
   val store = LocalModelStore(File(appContext.filesDir, "models"))
 
@@ -87,6 +97,34 @@ class LocalModelManager private constructor(context: Context) {
 
   /** The installed model that will answer, or null when none is installed. */
   fun activeModel(): LocalModel? = store.installed(preferredModel())
+
+  /**
+   * The installed model that answers requests for [use]: for translation, the model chosen in
+   * On-device model for translation while it is installed. Null when [activeModel] is.
+   */
+  fun activeModel(use: AiUse): LocalModel? {
+    val active = activeModel() ?: return null
+    return if (use == AiUse.TRANSLATION) translationModel() ?: active else active
+  }
+
+  /**
+   * The installed model chosen in On-device model for translation, or null for Same as On-device
+   * AI.
+   */
+  fun translationModel(): LocalModel? =
+    OnDeviceAiSettings.translationModel(prefs, totalRamBytes()) { store.isInstalled(it) }
+
+  /** The models that On-device model for translation offers: the downloaded ones. */
+  fun translationChoices(): List<LocalModel> = availableModels().filter { store.isInstalled(it) }
+
+  /**
+   * Uses [model] for translation, or the model of On-device AI when it is null, and lets the
+   * previous model of translation go.
+   */
+  fun setTranslationModel(model: LocalModel?) {
+    OnDeviceAiSettings.setTranslationModel(prefs, model)
+    worker.execute { synchronized(llmLock) { releaseTranslationLlm() } }
+  }
 
   /** The model the user chose, or the best one for this phone when they have not chosen. */
   fun preferredModel(): LocalModel =
@@ -122,8 +160,49 @@ class LocalModelManager private constructor(context: Context) {
    * The model that answers requests, created on first use. Call this from the worker thread, not
    * the main thread. A model that no longer matches the settings is retired in the background.
    */
-  fun llm(): LocalLlm? {
-    val model = activeModel() ?: return null
+  fun llm(): LocalLlm? = llm(AiUse.GENERAL)
+
+  /**
+   * The model that answers requests for [use], as [llm]: for translation, the model chosen for it.
+   * Call this from the worker thread, not the main thread.
+   */
+  fun llm(use: AiUse): LocalLlm? {
+    val active = activeModel() ?: return null
+    val model = activeModel(use) ?: return null
+    val key = keyOf(model)
+    synchronized(llmLock) {
+      if (model != active) {
+        translationLast = true
+        val current = translationLlm
+        if (current == null || translationKey != key) {
+          current?.let { retire(it) }
+          translationLlm = RemoteLocalLlm(appContext, model, key.file, key.processor)
+          translationKey = key
+        }
+        return translationLlm
+      }
+      translationLast = false
+      // Translation uses the model of On-device AI again.
+      if (use == AiUse.TRANSLATION) releaseTranslationLlm()
+      val current = llm
+      if (current == null || llmKey != key) {
+        current?.let { retire(it) }
+        llm = RemoteLocalLlm(appContext, model, key.file, key.processor)
+        llmKey = key
+      }
+      return llm
+    }
+  }
+
+  /** What a running model is made from; another key needs another model. */
+  private data class LlmKey(
+    val model: LocalModel,
+    val processor: OnDeviceAiSettings.Processor,
+    val file: File,
+    val lastModified: Long,
+  )
+
+  private fun keyOf(model: LocalModel): LlmKey {
     // A model built for the NPU runs there; the others on the GPU when it is chosen.
     val processor =
       when {
@@ -133,23 +212,21 @@ class LocalModelManager private constructor(context: Context) {
         else -> OnDeviceAiSettings.Processor.CPU
       }
     val file = store.file(model)
-    val key = Triple(model, processor, file.lastModified())
-    synchronized(llmLock) {
-      val current = llm
-      if (current == null || llmKey != key) {
-        current?.let { retire(it) }
-        llm = RemoteLocalLlm(appContext, model, file, processor)
-        llmKey = key
-      }
-      return llm
-    }
+    return LlmKey(model, processor, file, file.lastModified())
   }
 
   /** The model that is loaded now, if any, without creating one. Never blocks. */
   fun currentLlm(): LocalLlm? = llm
 
-  /** Whether the model that answers requests is most likely loaded. Never blocks. */
-  fun isModelLoaded(): Boolean = llm?.isLoaded == true
+  /** The model for [use] that is loaded now, if any, without creating one. Never blocks. */
+  fun currentLlm(use: AiUse): LocalLlm? =
+    if (use == AiUse.TRANSLATION) translationLlm ?: llm else llm
+
+  /**
+   * Whether the model that answers requests is most likely loaded: not after a request for the
+   * model of translation, which loads in its place. Never blocks.
+   */
+  fun isModelLoaded(): Boolean = !translationLast && llm?.isLoaded == true
 
   /**
    * Loads the model that answers requests, when on-device AI answers them, so that the first
@@ -161,17 +238,26 @@ class LocalModelManager private constructor(context: Context) {
     (llm() as? RemoteLocalLlm)?.preload()
   }
 
-  /** Closes the running model and lets its process go. Call it off the main thread. */
+  /** Closes the running models and lets their process go. Call it off the main thread. */
   fun release() {
     releaseLlm()
   }
 
+  /** Closes both running models: the one that answers requests and translation's own. */
   private fun releaseLlm() {
     synchronized(llmLock) {
       llm?.let { retire(it) }
       llm = null
       llmKey = null
+      releaseTranslationLlm()
     }
+  }
+
+  // Call with llmLock held. The process keeps the model it loaded last, so translationLast stays.
+  private fun releaseTranslationLlm() {
+    translationLlm?.let { retire(it) }
+    translationLlm = null
+    translationKey = null
   }
 
   private fun retire(old: RemoteLocalLlm) {
@@ -258,7 +344,11 @@ class LocalModelManager private constructor(context: Context) {
 
   fun delete(model: LocalModel) {
     worker.execute {
-      if (activeModel() == model) releaseLlm()
+      if (activeModel() == model || translationModel() == model) releaseLlm()
+      // Translation goes back to the model of On-device AI.
+      if (OnDeviceAiSettings.isTranslationModel(prefs, model)) {
+        OnDeviceAiSettings.setTranslationModel(prefs, null)
+      }
       store.delete(model)
       // After the model closes, so that it doesn't write its caches again.
       closer.execute { LiteRtCaches.deleteUnused(appContext.cacheDir, store.installedModels()) }
@@ -278,7 +368,9 @@ class LocalModelManager private constructor(context: Context) {
         store.isInstalled(it) || store.partialBytes(it) > 0
       }
     if (replaced.isEmpty()) return
-    synchronized(llmLock) { if (llmKey?.first in replaced) releaseLlm() }
+    synchronized(llmLock) {
+      if (llmKey?.model in replaced || translationKey?.model in replaced) releaseLlm()
+    }
     replaced.forEach { store.delete(it) }
     closer.execute { LiteRtCaches.deleteUnused(appContext.cacheDir, store.installedModels()) }
   }

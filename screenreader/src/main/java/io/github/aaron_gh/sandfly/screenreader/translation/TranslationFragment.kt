@@ -37,6 +37,9 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUsePreference
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModel
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
@@ -49,6 +52,7 @@ import java.util.Locale
 class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   private lateinit var prefs: SharedPreferences
   private val onDevice: OnDeviceTranslation? by lazy { OnDeviceTranslations.get() }
+  private val models: LocalModelManager by lazy { LocalModelManager.get(requireContext()) }
   private var downloaded: Set<String> = emptySet()
   private val serviceCategories = mutableListOf<String>()
 
@@ -69,6 +73,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       AiUse.TRANSLATION,
       R.string.title_pref_ai_translation_service,
     )
+    onClick(KEY_ON_DEVICE_MODEL) { chooseOnDeviceModel() }
     onClick("pref_translation_auto_service_choice") { chooseAutoService() }
     onClick("pref_translation_untranslated_choice") { chooseUntranslated() }
     for (key in listOf(TranslationSettings.PREF_AUTO, TranslationSettings.PREF_NOTIFICATIONS)) {
@@ -119,6 +124,10 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     find(KEY_AI_SERVICE).apply {
       isVisible = service == TranslationService.AI
       AiUsePreference.refresh(this, AiUse.TRANSLATION)
+    }
+    find(KEY_ON_DEVICE_MODEL).apply {
+      isVisible = service == TranslationService.AI && models.answersRequests()
+      summary = models.translationModel()?.name ?: getString(R.string.translation_on_device_model_same)
     }
     find("pref_translation_source_choice").summary = source?.let { TranslationLanguages.name(it) } ?: getString(R.string.translation_detect)
     find("pref_translation_target_choice").summary = targetLabel()
@@ -329,6 +338,27 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
           TranslationSettings.Missing.API_KEY -> askKey(chosen)
           TranslationSettings.Missing.ADDRESS -> askAddress()
           null -> {}
+        }
+      }
+      .setNegativeButton(R.string.on_device_ai_cancel, null)
+      .show()
+  }
+
+  /** On-device model for translation: Same as On-device AI, or a downloaded model. */
+  private fun chooseOnDeviceModel() {
+    val choices: List<LocalModel?> = listOf<LocalModel?>(null) + models.translationChoices()
+    val labels =
+      choices.map { it?.name ?: getString(R.string.translation_on_device_model_same) }
+    AlertDialog.Builder(requireContext())
+      .setTitle(R.string.title_pref_translation_on_device_model)
+      .setSingleChoiceItems(labels.toTypedArray(), choices.indexOf(models.translationModel())) { dialog, which ->
+        dialog.dismiss()
+        val chosen = choices[which]
+        if (chosen != null && models.support(chosen) == OnDeviceAiSettings.Support.NOT_ENOUGH_RAM) {
+          Toast.makeText(requireContext(), R.string.on_device_ai_model_too_big, Toast.LENGTH_LONG).show()
+        } else {
+          models.setTranslationModel(chosen)
+          refresh()
         }
       }
       .setNegativeButton(R.string.on_device_ai_cancel, null)
@@ -595,6 +625,8 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     const val KEY_SECOND_TARGET = "pref_translation_second_target_choice"
     const val KEY_FIELD_TARGET = "pref_translation_field_target_choice"
     const val KEY_AI_SERVICE = "pref_translation_ai_service_choice"
+    /** On-device model for translation, shown while the AI service option uses on-device AI. */
+    const val KEY_ON_DEVICE_MODEL = "pref_translation_on_device_model_choice"
     /** Swap languages, shown while a source language is chosen. */
     const val KEY_SWAP = "pref_translation_swap_action"
     /** After Automatic translation and before Speech. */

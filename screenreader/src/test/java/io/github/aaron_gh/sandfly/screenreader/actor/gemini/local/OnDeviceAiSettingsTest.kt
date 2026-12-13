@@ -20,6 +20,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSett
 import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -255,5 +256,46 @@ class OnDeviceAiSettingsTest {
   fun npuModelsAreNotChoices() {
     assertTrue(LocalModel.choices.none { it.npuChip != null })
     assertEquals(4, LocalModel.entries.count { it.npuChip != null })
+  }
+
+  @Test
+  fun translationUsesTheOnDeviceAiModelByDefault() {
+    assertNull(OnDeviceAiSettings.translationModel(FakeSharedPreferences()) { true })
+  }
+
+  @Test
+  fun aDownloadedModelIsUsedForTranslation() {
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.E4B)
+    assertEquals(LocalModel.E4B, OnDeviceAiSettings.translationModel(prefs) { it == LocalModel.E4B })
+    assertTrue(OnDeviceAiSettings.isTranslationModel(prefs, LocalModel.E4B))
+    assertFalse(OnDeviceAiSettings.isTranslationModel(prefs, LocalModel.E2B))
+    OnDeviceAiSettings.setTranslationModel(prefs, null)
+    assertNull(OnDeviceAiSettings.translationModel(prefs) { true })
+    assertFalse(OnDeviceAiSettings.isTranslationModel(prefs, LocalModel.E4B))
+  }
+
+  @Test
+  fun aTranslationModelThatIsNotDownloadedFallsBackToTheOnDeviceAiModel() {
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.E4B)
+    assertNull(OnDeviceAiSettings.translationModel(prefs) { it == LocalModel.E2B })
+    // The choice stays, for when the model is downloaded again.
+    assertTrue(OnDeviceAiSettings.isTranslationModel(prefs, LocalModel.E4B))
+  }
+
+  @Test
+  fun aReplacedTranslationModelBecomesItsDownloadedReplacement() {
+    val prefs = FakeSharedPreferences()
+    val lfm3 = LocalModel.fromId("lfm3-vl-2b")!!
+    OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.fromId("lfm25-vl-3b")!!)
+    assertEquals(lfm3, OnDeviceAiSettings.translationModel(prefs, 8 * gib) { it == lfm3 })
+  }
+
+  @Test
+  fun npuModelsAreNotUsedForTranslation() {
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.entries.first { it.npuChip != null })
+    assertNull(OnDeviceAiSettings.translationModel(prefs) { true })
   }
 }

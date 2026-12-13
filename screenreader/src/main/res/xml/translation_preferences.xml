@@ -10,6 +10,10 @@
       android:persistent="false"
       android:title="@string/title_pref_ai_translation_service" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_translation_on_device_model_choice"
+      android:persistent="false"
+      android:title="@string/title_pref_translation_on_device_model" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="pref_translation_source_choice"
       android:persistent="false"
       android:title="@string/title_pref_translation_source" />
