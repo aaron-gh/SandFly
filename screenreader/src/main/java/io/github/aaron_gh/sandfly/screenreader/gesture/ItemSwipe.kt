@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToLong
 
 /**
  * The Swipe on item commands: a one-finger swipe sent to the app from the middle of the item with
@@ -45,11 +46,24 @@ import kotlin.math.min
 object ItemSwipe {
   private const val TAG = "ItemSwipe"
 
-  /** How long a swipe takes. */
+  /** How long a swipe of the full [DISTANCE_SHARE] takes. */
   const val SWIPE_MS = 250L
 
-  /** How far a swipe goes, as a share of the screen's width or height in its direction. */
-  const val DISTANCE_SHARE = 1f / 3
+  /**
+   * The shortest time a swipe takes: one cut short by the edge of the screen goes as fast as a full
+   * one, down to this, so that apps still take it as a fling.
+   */
+  const val MIN_SWIPE_MS = 100L
+
+  /**
+   * How far a swipe goes, as a share of the screen's width or height in its direction. A full-screen
+   * pager, such as the videos of TikTok, YouTube Shorts or Instagram Reels, turns the page on a
+   * drag past half a page even when it doesn't take the swipe as a fling.
+   */
+  const val DISTANCE_SHARE = 1f / 2
+
+  /** How far the swipe of a Hold then swipe command goes, as a share like [DISTANCE_SHARE]. */
+  const val HOLD_DISTANCE_SHARE = 1f / 3
 
   /** How far the end of a swipe stays from the edges of the screen, in millimetres. */
   const val EDGE_MARGIN_MM = 5f
@@ -77,8 +91,14 @@ object ItemSwipe {
     HOLD_SWIPE_RIGHT(R.string.shortcut_value_hold_swipe_right_on_item, R.string.shortcut_hold_swipe_right_on_item, Macros.Direction.RIGHT, true),
   }
 
-  /** A swipe from one point to another, in screen pixels. */
-  data class Line(val fromX: Float, val fromY: Float, val toX: Float, val toY: Float)
+  /** A swipe from one point to another, in screen pixels, that takes [durationMs]. */
+  data class Line(
+    val fromX: Float,
+    val fromY: Float,
+    val toX: Float,
+    val toY: Float,
+    val durationMs: Long = SWIPE_MS,
+  )
 
   /** Returns the command saved as [value], or null when it isn't one of these. */
   @JvmStatic
@@ -91,9 +111,11 @@ object ItemSwipe {
   /**
    * The swipe in [direction] on [item], the bounds of the focused item, on a screen of
    * [screenWidth] by [screenHeight] with [pxPerMm] pixels per millimetre. It starts at the middle of
-   * the part of the item on the screen and goes [DISTANCE_SHARE] of the screen's width or height,
-   * ending at least [EDGE_MARGIN_MM] from the screen's edges. Returns null when the item is off the
-   * screen, or the swipe would be shorter than [MIN_DISTANCE_MM] because the item is at the edge.
+   * the part of the item on the screen and goes [share] of the screen's width or height, ending at
+   * least [EDGE_MARGIN_MM] from the screen's edges. It takes [SWIPE_MS] for the full distance and
+   * as long for a shorter part of it at the same speed, at least [MIN_SWIPE_MS]. Returns null when
+   * the item is off the screen, or the swipe would be shorter than [MIN_DISTANCE_MM] because the
+   * item is at the edge.
    */
   fun plan(
     item: Zoom.Box,
@@ -101,6 +123,7 @@ object ItemSwipe {
     screenHeight: Int,
     pxPerMm: Float,
     direction: Macros.Direction,
+    share: Float = DISTANCE_SHARE,
   ): Line? {
     if (screenWidth <= 0 || screenHeight <= 0 || pxPerMm <= 0f) return null
     val left = max(item.left, 0)
@@ -112,10 +135,13 @@ object ItemSwipe {
     val maxY = screenHeight - 1f
     val x = ((left + right) / 2f).coerceIn(0f, maxX)
     val y = ((top + bottom) / 2f).coerceIn(0f, maxY)
-    val toX = end(x, direction.dx * screenWidth * DISTANCE_SHARE, maxX, pxPerMm)
-    val toY = end(y, direction.dy * screenHeight * DISTANCE_SHARE, maxY, pxPerMm)
-    if (hypot(toX - x, toY - y) < MIN_DISTANCE_MM * pxPerMm) return null
-    return Line(x, y, toX, toY)
+    val toX = end(x, direction.dx * screenWidth * share, maxX, pxPerMm)
+    val toY = end(y, direction.dy * screenHeight * share, maxY, pxPerMm)
+    val distance = hypot(toX - x, toY - y)
+    if (distance < MIN_DISTANCE_MM * pxPerMm) return null
+    val full = hypot(direction.dx * screenWidth * share, direction.dy * screenHeight * share)
+    val durationMs = (SWIPE_MS * distance / full).roundToLong().coerceIn(MIN_SWIPE_MS, SWIPE_MS)
+    return Line(x, y, toX, toY, durationMs)
   }
 
   /**
@@ -133,7 +159,7 @@ object ItemSwipe {
    */
   internal fun segments(line: Line, holdMs: Long?): List<TouchSegment> =
     if (holdMs == null) {
-      listOf(TouchSegment(line.fromX, line.fromY, line.toX, line.toY, SWIPE_MS, false))
+      listOf(TouchSegment(line.fromX, line.fromY, line.toX, line.toY, line.durationMs, false))
     } else {
       TouchSegment.plan(line.fromX, line.fromY, line.toX, line.toY, holdMs)
     }
@@ -154,8 +180,9 @@ object ItemSwipe {
     val bounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(focus)
     val size = ScreenUtils.getRealScreenSize(service)
     val pxPerMm = service.resources.displayMetrics.ydpi / GestureUtils.CM_PER_INCH / 10f
+    val share = if (command.hold) HOLD_DISTANCE_SHARE else DISTANCE_SHARE
     val line =
-      plan(Zoom.Box(bounds.left, bounds.top, bounds.right, bounds.bottom), size.x, size.y, pxPerMm, command.direction)
+      plan(Zoom.Box(bounds.left, bounds.top, bounds.right, bounds.bottom), size.x, size.y, pxPerMm, command.direction, share)
         ?: return unavailable
     val holdMs = if (command.hold) ViewConfiguration.getLongPressTimeout() + HOLD_MARGIN_MS else null
     LogUtils.d(TAG, "%s: %s, hold %s ms", command, line, holdMs)
