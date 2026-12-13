@@ -17,7 +17,9 @@
 package io.github.aaron_gh.sandfly.utils.output;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
 
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -108,5 +110,13 @@ public class FailoverTextToSpeechStreamTest {
         FailoverTextToSpeech.usageOf(params));
     params.put(FailoverTextToSpeech.SPEECH_PARAM_USAGE, "ring");
     assertNull(FailoverTextToSpeech.usageOf(params));
+  }
+
+  @Test
+  public void speaksWithoutLowLatency_languageSwitchingEnginesOnly() {
+    assertTrue(FailoverTextToSpeech.speaksWithoutLowLatency("com.vnspeak.autotts"));
+    assertTrue(FailoverTextToSpeech.speaksWithoutLowLatency("com.bechir.smarttts"));
+    assertFalse(FailoverTextToSpeech.speaksWithoutLowLatency("com.google.android.tts"));
+    assertFalse(FailoverTextToSpeech.speaksWithoutLowLatency(null));
   }
 }

@@ -386,6 +386,21 @@ public class FailoverTextToSpeech {
   private final Set<String> enginesWithoutFileAudio = ConcurrentHashMap.newKeySet();
 
   /**
+   * Engines that pass speech on to other engines by language, Auto TTS and Smart TTS. Asked for
+   * audio for Low-latency audio, they have the other engine play the speech itself at the media
+   * volume, which the detection of engines that play their own audio doesn't always catch. Spoken
+   * to the usual way, they play it at the speech volume.
+   */
+  private static final Set<String> LANGUAGE_SWITCHING_ENGINES =
+      Set.of("com.vnspeak.autotts", "com.vnspeak.ttsengine.autotts", "com.bechir.smarttts");
+
+  /** Whether {@code engine} always speaks the usual way, without Low-latency audio. */
+  @VisibleForTesting
+  static boolean speaksWithoutLowLatency(@Nullable String engine) {
+    return engine != null && LANGUAGE_SWITCHING_ENGINES.contains(engine);
+  }
+
+  /**
    * Utterances sent to the engine to synthesize for {@link LowLatencyAudio}, by ID, until the
    * engine finishes with them. The engine's callbacks for these go to their streams, and the streams
    * report the utterance's progress as it plays.
@@ -3633,7 +3648,8 @@ public class FailoverTextToSpeech {
         // The usual way can't leave the earpiece Android keeps after a call; the player can.
         || (audioModeSettling() && !LowLatencyAudio.isAvoidingEarpiece())
         || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R
-        || (ttsEngine != null && enginesWithoutFileAudio.contains(ttsEngine))) {
+        || (ttsEngine != null && enginesWithoutFileAudio.contains(ttsEngine))
+        || speaksWithoutLowLatency(ttsEngine)) {
       return null;
     }
     return LowLatencyAudio.get(context, speechAttributes(usage));
