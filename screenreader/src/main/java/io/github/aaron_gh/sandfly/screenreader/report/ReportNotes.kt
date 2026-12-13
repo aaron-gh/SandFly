@@ -237,6 +237,17 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      */
     @JvmField val textMoves = ReportNotes(MAX_TEXT_MOVE_ENTRIES)
 
+    /**
+     * What the search fields of settings screens did: each change of the field's text, with its
+     * length and the Unicode types of characters that aren't letters, digits or spaces but not the
+     * text, the Search key, input focus, the searches made again and why, and what the list shows
+     * then.
+     */
+    @JvmField val searchField = ReportNotes(MAX_SEARCH_FIELD_ENTRIES)
+
+    // Each letter typed is a note, and another for the results.
+    private const val MAX_SEARCH_FIELD_ENTRIES = 60
+
     // A move by the app is one note for the move and one or two for its events.
     private const val MAX_TEXT_MOVE_ENTRIES = 60
 
