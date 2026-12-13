@@ -46,7 +46,9 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
 import io.github.aaron_gh.sandfly.screenreader.preference.base.announce
 import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
+import java.util.Locale
 
 /**
  * A search field above the list of a settings screen, which stays at the top while the list
@@ -130,7 +132,7 @@ class LiveSearch(
     ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
       // Back from a dialog, such as a keyboard shortcut's, which can change what is found.
       if (hasFocus) {
-        LogUtils.d(TAG, "Window focus back: finding again")
+        note("Window focus back: finding again")
         refresh()
         chosenId = null
       }
@@ -141,6 +143,9 @@ class LiveSearch(
       LifecycleEventObserver { _, event ->
         // After the screen's own onResume, which updates its rows.
         if (event == Lifecycle.Event.ON_RESUME) {
+          if (resultsList != null && !shownWords.isNullOrEmpty()) {
+            note("Screen resumed: finding again")
+          }
           refresh(focusChosen = true)
         }
       }
@@ -221,12 +226,12 @@ class LiveSearch(
       // field of a window as it opens.
       isFocusable = false
       setOnClickListener { takeInputFocus(this) }
+      setOnFocusChangeListener { _, hasFocus -> note("Field input focus: %b", hasFocus) }
       doAfterTextChanged { text ->
         val changed = text?.toString().orEmpty()
         // Without the text itself: which change listed other results, such as a keyboard's.
         val others = changed.filter { !it.isLetterOrDigit() && it != ' ' }
-        LogUtils.d(
-          TAG,
+        note(
           "Field text: %d characters, was %d, %d not letters, digits or spaces (Unicode types %s)," +
             " composing %d-%d",
           changed.length,
@@ -243,7 +248,7 @@ class LiveSearch(
       setOnEditorActionListener { view, actionId, event ->
         when (SettingsSearch.editorAction(actionId, event?.action, event?.repeatCount ?: 0)) {
           SettingsSearch.EditorAction.SEARCH -> {
-            LogUtils.d(TAG, "Search key")
+            note("Search key")
             handler.removeCallbacks(update)
             show(announce = true)
             (context.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
@@ -300,6 +305,9 @@ class LiveSearch(
    */
   @JvmOverloads
   fun refresh(announcement: CharSequence? = null) {
+    if (resultsList != null && !shownWords.isNullOrEmpty()) {
+      note("Screen changed: finding again")
+    }
     refresh(focusChosen = false, announcement = announcement)
   }
 
@@ -337,7 +345,7 @@ class LiveSearch(
     }
     if (words.isEmpty()) {
       if (shownWords?.isNotEmpty() != false) {
-        LogUtils.d(TAG, "Showing the screen's list")
+        note("Showing the screen's list")
       }
       shownWords = words
       countPending = false
@@ -351,7 +359,7 @@ class LiveSearch(
     }
     val found = finder.find(words)
     if (found == null) {
-      LogUtils.d(TAG, "Search of %d characters waits for its items", query.trim().length)
+      note("Search of %d characters waits for its items", query.trim().length)
       countPending = countPending || announce
       return false
     }
@@ -363,7 +371,7 @@ class LiveSearch(
     val rebuilt = setResults(found)
     showResults(true)
     if (newWords) {
-      LogUtils.d(TAG, "Showing %d results for %d characters", found.size, query.trim().length)
+      note("Showing %d results for %d characters", found.size, query.trim().length)
       list.scrollToPosition(0)
     }
     if (announce || countPending) {
@@ -389,6 +397,9 @@ class LiveSearch(
     val rebuild = results.map { it.id } != found.map { it.id } || screen.preferenceCount != found.size
     results = found
     if (rebuild) {
+      if (screen.preferenceCount > 0) {
+        note("Rows made again: %d, were %d", found.size, screen.preferenceCount)
+      }
       screen.removeAll()
       for (index in found.indices) {
         screen.addPreference(row(index))
@@ -424,6 +435,16 @@ class LiveSearch(
       open.run()
     }
     return true
+  }
+
+  /**
+   * Logs [format] with [args], and adds it to the report log's search field notes, as the log has
+   * these lines only with debug logging.
+   */
+  private fun note(format: String, vararg args: Any?) {
+    val text = String.format(Locale.ROOT, format, *args)
+    LogUtils.d(TAG, "%s", text)
+    ReportNotes.searchField.add(text)
   }
 
   companion object {
