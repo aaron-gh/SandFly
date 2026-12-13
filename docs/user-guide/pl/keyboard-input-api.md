@@ -14,7 +14,7 @@ Android przekazuje każdy klawisz wszystkim usługom ułatwień dostępu, które
 - Każda aplikacja, która deklaruje przejmowanie klawiszy albo ma poniższe uprawnienie, może przejmować klawisze, dopóki użytkownik jej nie odznaczy w **Skróty klawiszowe** > **Keyboard input to apps**. Deklaracje i żądania aplikacji nie obowiązują wtedy.
 - Skrót polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly** zostaje przy SandFly. Naciśnięty, gdy aplikacja przejmuje wszystkie klawisze, sprawia, że aplikacja nie przejmuje żadnego klawisza, dopóki nie wyśle nowego żądania, nie ustawi ponownie stanu albo znów nie znajdzie się na pierwszym planie. Naciśnięty ponownie, oddaje jej klawisze.
 - Gdy urządzenie jest zablokowane, klawisze przejmuje tylko aplikacja na pierwszym planie.
-- Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Keyboard input to” i nazwę aplikacji, a gdy przestaje, mówi „SandFly keyboard input on”. Przejęcie tylko niektórych klawiszy nie jest odczytywane.
+- Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Przekazywanie naciśnięć klawiszy do aplikacji” i nazwę aplikacji, a gdy przestaje, mówi „Obsługa klawiatury przez SandFly włączona”. Przejęcie tylko niektórych klawiszy nie jest odczytywane.
 - Klawisze głośności zostają przy SandFly, chyba że aplikacja je wymieni. Odblokowanie dotyku przez przytrzymanie obu klawiszy głośności działa zawsze.
 
 ## Wybór klawiszy {#which-keys-apply}

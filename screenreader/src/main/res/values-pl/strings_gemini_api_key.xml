@@ -53,4 +53,8 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">Nie skonfigurowano żadnej usługi AI</string>
     <string name="ai_service_control_one">Skonfigurowano tylko jedną usługę AI</string>
+    <string name="ai_service_error_with_code">Usługa AI nie mogła odpowiedzieć. Kod błędu <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">Usługa AI nie mogła odpowiedzieć. Błąd <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g>.</string>
+    <string name="title_pref_ai_answer_language">Język odpowiedzi AI</string>
+    <string name="ai_answer_language_source">Język pytania lub tekstu</string>
 </resources>

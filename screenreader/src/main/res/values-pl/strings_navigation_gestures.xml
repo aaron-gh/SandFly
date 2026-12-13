@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Następny nagłówek 5</string>
   <string name="shortcut_previous_heading_6">Poprzedni nagłówek 6</string>
   <string name="shortcut_next_heading_6">Następny nagłówek 6</string>
+    <string name="shortcut_text_start">Początek tekstu</string>
+    <string name="shortcut_text_end">Koniec tekstu</string>
 </resources>

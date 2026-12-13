@@ -174,4 +174,5 @@
     <string name="reverse_slate_and_stylus">Odwrócony tryb tabliczki i rylca</string>
     <string name="reverse_slate_and_stylus_detail">Trzymaj urządzenie pionowo ekranem do siebie, punkty 1 2 3 po lewej, a 4 5 6 po prawej (odwrócony tryb tabliczki i rylca)</string>
     <string name="braille_cell_no_dots">Brak punktów</string>
+  <string name="code_user_facing_name_georgian">gruziński</string>
 </resources>

@@ -60,4 +60,5 @@
     <string name="individual_sound_screen_shown">Ekran widoczny</string>
     <string name="individual_sound_full_charge">Pełne naładowanie</string>
     <string name="individual_sound_emoji">Emoji</string>
+    <string name="individual_sound_unlock">Odblokowanie</string>
 </resources>

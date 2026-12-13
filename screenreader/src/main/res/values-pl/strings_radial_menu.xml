@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="hint_radial_menu_at_touch">Dotknij miejsca, w którym otworzyło się menu, i przesuń palec w stronę pozycji. Unieś palec, aby ją wybrać. Unieś go na środku menu, aby je zamknąć.</string>
+</resources>

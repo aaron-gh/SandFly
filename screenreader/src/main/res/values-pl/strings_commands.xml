@@ -101,4 +101,5 @@
     <string name="command_choose_quick_task">Wybierz gest Szybkich zadań</string>
     <string name="command_no_quick_tasks">Brak gestów Szybkich zadań</string>
     <string name="command_remove_quick_task">Usuń z Szybkich zadań</string>
+    <string name="commands_category_item_swipes">Przesunięcia na elemencie</string>
 </resources>

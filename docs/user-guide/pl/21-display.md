@@ -80,9 +80,9 @@ Przy włączonym **Używaj przeglądu SandFly** polecenie **Przegląd SandFly** 
 - Otwórz menu **Czynności** danej aplikacji, żeby wybrać **Zamknij**, **Podziel ekran** lub **Informacje o aplikacji**. **Podziel ekran** otwiera wybraną aplikację obok tej, z której otwarto przegląd. **Informacje o aplikacji** otwiera odpowiednią stronę ustawień Androida.
 - Naciśnij Delete na klawiaturze fizycznej, żeby zamknąć aplikację, na której jest fokus.
 - U dołu po lewej wybierz **Zamknij wszystkie**, żeby zamknąć wszystkie ostatnie aplikacje.
-- U dołu po prawej wybierz **Systemowy ekran ostatnich aplikacji**, żeby otworzyć systemową listę.
+- U dołu po prawej wybierz **Przegląd systemowy**, żeby otworzyć systemową listę.
 
-Gdy przegląd jest otwarty, ponownie uruchom **Przegląd SandFly**, żeby przejść do poprzedniej aplikacji. Osobne polecenie **Systemowy ekran ostatnich aplikacji** otwiera listę Androida także wtedy, gdy **Używaj przeglądu SandFly** jest włączone.
+Gdy przegląd jest otwarty, ponownie uruchom **Przegląd SandFly**, żeby przejść do poprzedniej aplikacji. Osobne polecenie **Przegląd systemowy** otwiera listę Androida także wtedy, gdy **Używaj przeglądu SandFly** jest włączone.
 
 #### Przełączaj się między aplikacjami {#display-switch-apps}
 
@@ -98,7 +98,7 @@ Gdy **Używaj przeglądu SandFly** jest włączone i Shizuku działa, możesz pr
 2. Naciśnij Tab ponownie, żeby przejść do starszych aplikacji, lub Shift + Tab, żeby wrócić w stronę nowszych.
 3. Puść Alt, żeby otworzyć ostatnio odczytaną aplikację. Żeby zostać w bieżącej aplikacji, naciśnij Escape przed puszczeniem Alt.
 
-Skrót Alt + Tab jest niedostępny, jeśli Alt jest [klawiszem SandFly](#keyboards).
+Skrót Alt + Tab jest niedostępny, jeśli Alt jest [modyfikatorem SandFly](#keyboards).
 
 #### Podziel ekran {#display-split-screen}
 

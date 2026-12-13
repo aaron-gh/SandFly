@@ -392,7 +392,7 @@
   <string name="script_remove">Usuń</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="script_remove_title">Usunąć skrypt <xliff:g id="name">%1$s</xliff:g>?</string>
   <string name="title_pref_radial_menu">Menu kołowe</string>
-  <string name="summary_pref_radial_menu">Wyświetlaj menu SandFly w formie koła na środku ekranu. Przesuń palec do wybranej pozycji i unieś go, aby ją wybrać.</string>
+  <string name="summary_pref_radial_menu">Wyświetlaj menu SandFly w formie koła w miejscu zakończenia gestu otwierającego. Przesuń palec w stronę pozycji i unieś go, aby ją wybrać.</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="template_radial_menu_submenu">Menu: <xliff:g id="title" example="Navigation">%1$s</xliff:g></string>
   <string name="radial_menu_cancel">Anuluj</string>
   <string name="radial_menu_closed">Menu zamknięte</string>
@@ -425,7 +425,7 @@
     <string name="summary_copy_screen_tree_menu">Kopiuj wszystkie elementy ekranu jako tekst na potrzeby tworzenia skryptów</string>
   <string name="script_inspect_clip_label">Szczegóły elementu</string>
     <string name="summary_inspect_item_menu">Pokazuje szczegóły elementu, na którym był fokus, na potrzeby tworzenia skryptów i makr</string>
-  <string name="script_keys_sandfly_modifier">Klawisz modyfikujący SandFly</string>
+  <string name="script_keys_sandfly_modifier">Modyfikator SandFly</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="script_keys_then"><xliff:g id="first">%1$s</xliff:g>, a następnie <xliff:g id="second">%2$s</xliff:g></string>
   <string name="script_commands_category">Polecenia</string>
   <string name="script_commands_summary">Gesty i skróty klawiszowe działającego skryptu mają pierwszeństwo przed przypisaniami SandFly. Wyłącz wybrane przypisanie skryptu, aby używać polecenia SandFly.</string>
@@ -439,7 +439,7 @@
   <string name="script_binding_restore">Przywróć domyślne przypisania</string>
   <string name="script_binding_restored">Domyślne przypisania przywrócone</string>
   <string name="script_binding_perform">Wykonaj gest lub naciśnij skrót</string>
-  <string name="script_binding_perform_summary">Przypisz następny gest lub skrót z klawiszem modyfikującym SandFly</string>
+  <string name="script_binding_perform_summary">Przypisz następny gest lub skrót z modyfikatorem SandFly</string>
   <string name="script_binding_perform_message">Wykonaj gest lub naciśnij kombinację klawiszy.</string>
   <string xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" name="script_binding_assign_title">Przypisać <xliff:g id="binding">%1$s</xliff:g> do polecenia <xliff:g id="command">%2$s</xliff:g>?</string>
   <string name="script_binding_assign">Przypisz</string>

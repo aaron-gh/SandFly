@@ -349,4 +349,13 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Wyświetlanie brajla na ekranie wyłączone</string>
     <string name="pref_secondary_output_code_title">Dodatkowa tabela brajlowska</string>
     <string name="pref_secondary_output_code_none">Brak</string>
+    <string name="display_access_channel">Aplikacje korzystające z monitora brajlowskiego</string>
+    <string name="display_access_ask_title">Czy zezwolić aplikacji <xliff:g id="app" example="LinDeck">%1$s</xliff:g> na korzystanie z monitora brajlowskiego?</string>
+    <string name="display_access_ask_text">SandFly korzysta z monitora do chwili, gdy udzielisz zezwolenia.</string>
+    <string name="display_access_warning">Gdy aplikacja <xliff:g id="app" example="LinDeck">%1$s</xliff:g> korzysta z monitora brajlowskiego, odbiera wszystkie naciśnięcia jego klawiszy, także podczas pisania, i może wyświetlać dowolną treść w komórkach. SandFly w tym czasie nie korzysta z monitora. Zezwalaj tylko zaufanym aplikacjom.</string>
+    <string name="display_access_allow">Zezwól</string>
+    <string name="display_access_deny">Nie zezwalaj</string>
+    <string name="display_access_apps_title">Aplikacje korzystające z monitora brajlowskiego</string>
+    <string name="display_access_apps_summary">Aplikacje, którym zezwolisz na dostęp, mogą korzystać z monitora brajlowskiego za pomocą własnego BRLTTY. Gdy aplikacja korzysta z monitora, SandFly przestaje z niego korzystać, a aplikacja odbiera wszystkie naciśnięcia jego klawiszy.</string>
+    <string name="display_access_apps_none">Żadna aplikacja nie ma dostępu do monitora brajlowskiego.</string>
 </resources>

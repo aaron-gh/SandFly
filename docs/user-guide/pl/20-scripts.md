@@ -136,7 +136,7 @@ Aby zmienić gesty lub klawisze polecenia skryptu, wykonaj poniższe czynności.
 1. Otwórz **Skrypty**, wybierz skrypt, a pod nagłówkiem **Polecenia** wybierz polecenie.
 2. Skorzystaj z jednej z dostępnych opcji.
    - Wybierz gest lub klawisz z listy. **Wyłącz** pozostawia dla niego polecenie SandFly. **Usuń** usuwa przypisanie do polecenia skryptu.
-   - **Wykonaj gest lub naciśnij skrót** zapisuje następny wykonany gest albo klawisze naciśnięte z klawiszem SandFly.
+   - **Wykonaj gest lub naciśnij skrót** zapisuje następny wykonany gest albo klawisze naciśnięte z modyfikatorem SandFly.
    - **Wybierz gest** otwiera listę gestów.
    - **Wpisz skrót klawiszowy** pozwala wpisać klawisze, np. `sf+shift+n`, `sf+t`, `s` lub `shift+n`.
    - **Przywróć domyślne przypisania** przywraca gesty i klawisze skonfigurowane w skrypcie. Opcja pojawia się po ich zmianie.

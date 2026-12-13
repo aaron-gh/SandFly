@@ -14,7 +14,7 @@
     <string name="new_features_0_8_0_blackberry_heading">Tryb BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gesty, klawisze i dźwięki podobne do tych z BlackBerry 10 Screen Reader. Wybierz Ustawienia, Profile ustawień, Tryb BlackBerry lub użyj polecenia „Włącz lub wyłącz tryb BlackBerry”.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Ćwiczenie klawiatury</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly odczytuje naciskane klawisze i przypisane do nich polecenia, bez wykonywania tych poleceń. Przejdź do sekcji Ustawienia, Pomoc i opinie, Ćwiczenie klawiatury albo w mapie klawiszy VoiceOver naciśnij klawisz SandFly + K. Aby zakończyć ćwiczenie, ponownie naciśnij ten skrót albo użyj przycisku Wstecz lub klawisza Escape.</string>
+    <string name="new_features_0_8_0_keyboard_practice">SandFly odczytuje naciskane klawisze i przypisane do nich polecenia, bez wykonywania tych poleceń. Przejdź do sekcji Ustawienia, Pomoc i opinie, Ćwiczenie klawiatury albo w mapie klawiszy VoiceOver naciśnij modyfikator SandFly + K. Aby zakończyć ćwiczenie, ponownie naciśnij ten skrót albo użyj przycisku Wstecz lub klawisza Escape.</string>
     <string name="new_features_0_8_0_suggestions_heading">Autokorekta i Podpowiedzi słów</string>
     <string name="new_features_0_8_0_suggestions">Klawiatura SandFly może poprawiać błędy w słowach i wyświetlać podpowiedzi do wpisywanego słowa. Strzałkami w górę i w dół przechodzisz między podpowiedziami, a klawiszem Enter wstawiasz wybraną. Ustawienia znajdziesz w sekcji Ustawienia, Pisanie, Klawiatura fizyczna. Obie funkcje są domyślnie wyłączone.</string>
     <string name="new_features_0_8_0_password_heading">Odczytuj znaki hasła</string>
@@ -22,7 +22,7 @@
     <string name="new_features_0_8_0_send_key_heading">Klawisz Wyślij</string>
     <string name="new_features_0_8_0_send_key">Na telefonie z klawiaturą klawisz Wyślij naciska przycisk Wyślij w komunikatorach.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Szybkie wyszukiwanie i tryb przeglądania</string>
-    <string name="new_features_0_8_0_browse_mode">W trybie przeglądania klawisz szybkiego wyszukiwania z literą przenosi do następnego elementu zaczynającego się na tę literę. Wybierz Ustawienia, Skróty klawiszowe, Szybkie wyszukiwanie. Mapa pojedynczych klawiszy telefonu ma tryb przeglądania: naciśnij dwa razy klawisz SandFly.</string>
+    <string name="new_features_0_8_0_browse_mode">W trybie przeglądania klawisz szybkiego wyszukiwania z literą przenosi do następnego elementu zaczynającego się na tę literę. Wybierz Ustawienia, Skróty klawiszowe, Szybkie wyszukiwanie. Mapa pojedynczych klawiszy telefonu ma tryb przeglądania: naciśnij dwa razy modyfikator SandFly.</string>
     <string name="new_features_0_8_0_braille_heading">Brajl</string>
     <string name="new_features_0_8_0_braille">Nowe tabele brajlowskie: indonezyjska oraz Brajl Unicode. Aby je dodać, przejdź do sekcji Ustawienia, Brajl, Klawiatura brajlowska, Języki, Dodaj język. W sekcji Ustawienia, Brajl, Klawiatura brajlowska znajdziesz też opcje „Pozostaw klawiaturę otwartą po wysłaniu” i „Wróć do poprzedniej klawiatury”.</string>
     <string name="new_features_0_8_0_voice_editing_heading">Rozpocznij edycję głosową</string>

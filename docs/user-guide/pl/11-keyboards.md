@@ -4,9 +4,9 @@ Z SandFly możesz używać klawiatury Bluetooth, USB lub wbudowanej w telefon. P
 
 Aby poznać skróty krok po kroku, skorzystaj z samouczka klawiatury. Zobacz [](#getting-started).
 
-### Klawisz SandFly {#keyboards-sandfly-key}
+### Modyfikator SandFly {#keyboards-sandfly-key}
 
-Większość skrótów składa się z klawisza SandFly i innych klawiszy. Na przykład klawisz SandFly + strzałka w prawo przenosi do następnego elementu. Klawisz SandFly to jeden klawisz lub dwa przytrzymywane razem. Wyboru dokonujesz osobno dla każdej mapy. W zależności od mapy masz do wyboru poniższe klawisze.
+Większość skrótów składa się z modyfikatora SandFly i innych klawiszy. Na przykład modyfikator SandFly + strzałka w prawo przenosi do następnego elementu. Modyfikatorem SandFly może być jeden klawisz, np. Insert, albo dwa klawisze przytrzymywane razem, np. Ctrl + Alt. Wybierasz go osobno dla każdej mapy. W zależności od mapy masz do wyboru poniższe klawisze.
 
 - **Meta** to klawisz Windows obok lewego Alt. Na klawiaturach Apple jest to Command.
 - **Alt**.
@@ -19,24 +19,24 @@ Większość skrótów składa się z klawisza SandFly i innych klawiszy. Na prz
 
 Android nie traktuje Insert, Insert na klawiaturze numerycznej, Sym, prawego Alt, prawego Shift i Fn jako klawiszy modyfikujących. Gdy je przytrzymasz, obsługuje je SandFly, więc aplikacja ich nie otrzymuje.
 
-Gdy klawiszem SandFly jest Meta, jedno naciśnięcie samego Meta otwiera listę wszystkich aplikacji tak jak w Androidzie. Dwa szybkie naciśnięcia klawisza SandFly przełączają tryb przeglądania w mapach, które mają taki skrót. Zobacz [](#keyboards-browse-mode).
+Gdy modyfikatorem SandFly jest Meta, jedno naciśnięcie samego Meta otwiera listę wszystkich aplikacji tak jak w Androidzie. Dwa szybkie naciśnięcia modyfikatora SandFly przełączają tryb przeglądania w mapach, które mają taki skrót. Zobacz [](#keyboards-browse-mode).
 
-O wyborze klawisza SandFly przeczytasz w [](#keyboards-choose-sandfly-key).
+O wyborze modyfikatora SandFly przeczytasz w [](#keyboards-choose-sandfly-key).
 
 ### Mapy klawiszy {#keyboards-keymaps}
 
 Mapa klawiszy to zestaw skrótów. W SandFly są poniższe mapy.
 
-- **Mapa klawiszy SandFly** jest domyślna. Klawiszem SandFly może być Meta, Insert lub Insert na klawiaturze numerycznej. Domyślnie jest to Meta.
-- **Mapa klawiszy VoiceOver** korzysta z poleceń klawiaturowych VoiceOver na iPhonie, z klawiszem SandFly w roli klawisza VO. Możesz wybrać Ctrl + Alt, Insert lub Insert na klawiaturze numerycznej. Domyślnie jest to Ctrl + Alt. Meta pełni rolę Command. W trybie przeglądania pojedyncze klawisze nawigują jak w trybie szybkiej nawigacji VoiceOver.
-- **Mapa klawiszy NVDA** odpowiada układowi laptopa NVDA, który nie wymaga klawiatury numerycznej. Klawisz SandFly pełni rolę klawisza NVDA. Możesz wybrać Insert (domyślnie), Insert na klawiaturze numerycznej lub Meta.
-- **Mapa klawiszy JAWS** korzysta ze skrótów układu stacjonarnego JAWS oraz klawiszy układu laptopa do kliknięć i kursorów. Klawisz SandFly pełni rolę klawisza JAWS. Możesz wybrać Insert (domyślnie), Insert na klawiaturze numerycznej lub Meta.
-- **Mapa klawiszy Orca** odpowiada układowi laptopa Orca. Klawisz SandFly jest modyfikatorem Orca. Do wyboru są Insert (domyślnie), Insert na klawiaturze numerycznej, Meta i Alt.
+- **Mapa klawiszy SandFly** jest domyślna. Modyfikatorem SandFly może być Meta, Insert lub Insert na klawiaturze numerycznej. Domyślnie jest to Meta.
+- **Mapa klawiszy VoiceOver** korzysta z poleceń klawiaturowych VoiceOver na iPhonie, z modyfikatorem SandFly w roli klawisza VO. Możesz wybrać Ctrl + Alt, Insert lub Insert na klawiaturze numerycznej. Domyślnie jest to Ctrl + Alt. Meta pełni rolę Command. W trybie przeglądania pojedyncze klawisze nawigują jak w trybie szybkiej nawigacji VoiceOver.
+- **Mapa klawiszy NVDA** odpowiada układowi laptopa NVDA, który nie wymaga klawiatury numerycznej. Modyfikator SandFly pełni rolę modyfikatora NVDA. Możesz wybrać Insert (domyślnie), Insert na klawiaturze numerycznej lub Meta.
+- **Mapa klawiszy JAWS** korzysta ze skrótów układu stacjonarnego JAWS oraz klawiszy układu laptopa do kliknięć i kursorów. Modyfikator SandFly pełni rolę klawisza JAWS. Możesz wybrać Insert (domyślnie), Insert na klawiaturze numerycznej lub Meta.
+- **Mapa klawiszy Orca** odpowiada układowi laptopa Orca. Modyfikator SandFly jest modyfikatorem Orca. Do wyboru są Insert (domyślnie), Insert na klawiaturze numerycznej, Meta i Alt.
 - **Klawiatura telefonu** oraz **Klawiatura telefonu: pojedyncze klawisze** są przeznaczone dla urządzeń z wbudowaną klawiaturą bez Ctrl, Meta i strzałek. Zobacz [](#keyboards-phones).
 - **Mapa klawiszy BlackBerry** zawiera klawisze podobne do klawiszy BlackBerry 10 Screen Reader i jest przeznaczona dla telefonów z klawiaturą. Tryb BlackBerry wybiera ją na telefonach z klawiaturą. Zobacz [](#keyboards-phones) i [](#profiles-blackberry-mode).
 - Możesz też tworzyć własne mapy. Zobacz [](#keyboards-custom-keymaps).
 
-W mapach NVDA, JAWS i Orca strzałki i Tab nawigują bez klawisza SandFly, tak jak na komputerze. Zobacz [](#keyboards-desktop).
+W mapach NVDA, JAWS i Orca strzałki i Tab nawigują bez modyfikatora SandFly, tak jak na komputerze. Zobacz [](#keyboards-desktop).
 
 Na telefonie z klawiaturą domyślna jest **Klawiatura telefonu**. Przy pierwszym uruchomieniu na takim telefonie SandFly jednorazowo przełącza mapę SandFly na mapę telefonu z klawiaturą.
 
@@ -46,26 +46,26 @@ Na telefonie z klawiaturą domyślna jest **Klawiatura telefonu**. Przy pierwszy
 2. Wybierz **Wybierz mapę klawiszy**.
 3. Wybierz mapę.
 
-SandFly odczytuje nazwę aktywnej mapy. Każda mapa przechowuje własne skróty, klawisz SandFly i ustawienia nawigacji strzałkami. Zmiana mapy nie modyfikuje innych map.
+SandFly odczytuje nazwę aktywnej mapy. Każda mapa przechowuje własne skróty, modyfikator SandFly i ustawienia nawigacji strzałkami. Zmiana mapy nie modyfikuje innych map.
 
-#### Wybierz klawisz SandFly {#keyboards-choose-sandfly-key}
+#### Wybierz modyfikator SandFly {#keyboards-choose-sandfly-key}
 
 1. W ustawieniach SandFly otwórz **Skróty klawiszowe**.
-2. Wybierz **Wybierz klawisz SandFly**.
+2. Wybierz **Wybierz modyfikator SandFly**.
 3. Wybierz klawisz.
 
-Opcja **Wybierz klawisz SandFly** zmienia klawisz dla używanej mapy. Dla wbudowanej mapy lista obejmuje tylko klawisze, przy których nadal działają wszystkie domyślne skróty mapy. Własna mapa oferuje wszystkie klawisze SandFly. Domyślne skróty zachowują pozostałe klawisze, a miejsce poprzedniego klawisza SandFly zajmuje nowy. Twoje zmiany skrótów są zapisywane osobno dla każdego klawisza SandFly w danej mapie.
+Opcja **Wybierz modyfikator SandFly** ustawia modyfikator dla aktywnej mapy. Dla wbudowanej mapy lista obejmuje tylko klawisze, przy których nadal działają wszystkie domyślne skróty mapy. We własnej mapie możesz wybrać dowolny z dostępnych modyfikatorów. Domyślne skróty zachowują pozostałe klawisze, a nowy modyfikator zastępuje poprzedni. Twoje zmiany skrótów są zapisywane osobno dla każdego modyfikatora SandFly w danej mapie.
 
 #### Własne mapy klawiszy {#keyboards-custom-keymaps}
 
-Nowa mapa jest kopią bieżącej mapy. Przejmuje jej skróty, klawisz SandFly i sposób działania klawiszy, np. nawigację strzałkami tak jak w mapie NVDA.
+Nowa mapa jest kopią bieżącej mapy. Przejmuje jej skróty, modyfikator SandFly i sposób działania klawiszy, np. nawigację strzałkami tak jak w mapie NVDA.
 
 1. Wybierz mapę do skopiowania. Zobacz [](#keyboards-choose-keymap).
 2. Na ekranie **Skróty klawiszowe** wybierz **Nowa mapa klawiszy**.
 3. Wpisz nazwę albo pozostaw pole puste, aby użyć sugerowanej nazwy, np. „Kopia mapy klawiszy NVDA”.
 4. Wybierz **OK**.
 
-Nowa mapa staje się aktywna. We własnej mapie możesz używać dowolnych klawiszy w skrótach, również bez klawisza SandFly. Skróty bez klawisza SandFly działają poza edytowanym polem tekstowym. Podczas edycji klawisze trafiają do pola. W mapach skopiowanych z SandFly lub VoiceOver skróty z Ctrl lub Alt działają także w polach tekstowych. Samodzielnie naciśnięte modyfikatory zawsze trafiają do aplikacji.
+Nowa mapa staje się aktywna. We własnej mapie możesz używać dowolnych klawiszy w skrótach, również bez modyfikatora SandFly. Skróty bez modyfikatora SandFly działają poza edytowanym polem tekstowym. Podczas edycji klawisze trafiają do pola. W mapach skopiowanych z SandFly lub VoiceOver skróty z Ctrl lub Alt działają także w polach tekstowych. Samodzielnie naciśnięte modyfikatory zawsze trafiają do aplikacji.
 
 Przy aktywnej własnej mapie na ekranie **Skróty klawiszowe** są dwie dodatkowe opcje.
 
@@ -74,7 +74,7 @@ Przy aktywnej własnej mapie na ekranie **Skróty klawiszowe** są dwie dodatkow
 
 #### Eksportuj i importuj mapy klawiszy {#keyboards-keymap-files}
 
-- **Eksportuj do pliku** zapisuje aktywną mapę wraz z jej skrótami i klawiszem SandFly we wskazanym pliku.
+- **Eksportuj do pliku** zapisuje aktywną mapę wraz z jej skrótami i modyfikatorem SandFly we wskazanym pliku.
 - **Importuj z pliku** dodaje mapę z pliku.
 
 Opcje są niedostępne na zegarkach. Format pliku opisuje [](#api-item-files).
@@ -88,7 +88,7 @@ Opcje są niedostępne na zegarkach. Format pliku opisuje [](#api-item-files).
 Na ekranie **Skróty klawiszowe** znajdziesz poniższe opcje.
 
 - **Szukaj** znajduje polecenie lub przypisanie strzałki według nazwy albo klawiszy oraz otwiera ekran skrótu.
-- **Mapa klawiszy** zawiera **Wybierz mapę klawiszy**, **Wybierz klawisz SandFly**, **Zresetuj mapę klawiszy**, **Wyświetl systemowe skróty klawiszowe**, **Nowa mapa klawiszy**, **Eksportuj do pliku** i **Importuj z pliku**. Własne mapy mają też **Zmień nazwę mapy klawiszy** i **Usuń mapę klawiszy**. Opcja **Wyświetl systemowe skróty klawiszowe** otwiera listę skrótów Androida i bieżącej aplikacji.
+- **Mapa klawiszy** zawiera **Wybierz mapę klawiszy**, **Wybierz modyfikator SandFly**, **Zresetuj mapę klawiszy**, **Wyświetl systemowe skróty klawiszowe**, **Nowa mapa klawiszy**, **Eksportuj do pliku** i **Importuj z pliku**. Własne mapy mają też **Zmień nazwę mapy klawiszy** i **Usuń mapę klawiszy**. Opcja **Wyświetl systemowe skróty klawiszowe** otwiera listę skrótów Androida i bieżącej aplikacji.
 - **Skróty klawiszowe w aplikacjach** pozwalają przypisać inne polecenia do skrótów w poszczególnych aplikacjach. Zobacz [](#keyboards-app-shortcuts).
 - **Keyboard input to apps** zawiera aplikacje, które proszą o klawisze. Zobacz [](#keyboards-apps-take-keys).
 - **Nawigacja strzałkami** jest dostępna w mapach, które ją obsługują. Zobacz [](#keyboards-arrow-keys).
@@ -114,21 +114,21 @@ W oknie skrótu możesz użyć poniższych klawiszy.
 
 Gdy klawisze są już przypisane, SandFly pokazuje nazwę polecenia, które ich używa. Przy zapisie otworzy się okno **Klucz jest już używany**. Wybierz **OK**, jeśli chcesz przypisać te klawisze do edytowanego polecenia.
 
-Skrótem polecenia **Włącz lub wyłącz tryb przeglądania** mogą być dwa naciśnięcia klawisza SandFly w ciągu pół sekundy. Ta możliwość nie działa z kombinacjami Ctrl + Alt i Ctrl + Meta.
+Skrótem polecenia **Włącz lub wyłącz tryb przeglądania** mogą być dwa naciśnięcia modyfikatora SandFly w ciągu pół sekundy. Ta możliwość nie działa z kombinacjami Ctrl + Alt i Ctrl + Meta.
 
 #### Skróty naciskane w dwóch etapach {#keyboards-sequences}
 
-W mapach SandFly i VoiceOver oraz mapach z nich skopiowanych możesz użyć klawisza SandFly + R lub klawisza SandFly + O, a następnie nacisnąć trzeci klawisz. Przykład to klawisz SandFly + O, a potem H. Naciśnij trzeci klawisz w ciągu trzech sekund, z klawiszem SandFly lub bez niego. Trzecim klawiszem nie może być Escape, Backspace, Enter ani modyfikator.
+W mapach SandFly i VoiceOver oraz mapach z nich skopiowanych możesz użyć modyfikatora SandFly + R lub modyfikatora SandFly + O, a następnie nacisnąć trzeci klawisz. Przykład to modyfikator SandFly + O, a potem H. Naciśnij trzeci klawisz w ciągu trzech sekund, z modyfikatorem SandFly lub bez niego. Trzecim klawiszem nie może być Escape, Backspace, Enter ani modyfikator.
 
-Aby zapisać taki skrót, naciśnij klawisz SandFly + R lub klawisz SandFly + O, a następnie trzeci klawisz.
+Aby zapisać taki skrót, naciśnij modyfikator SandFly + R lub modyfikator SandFly + O, a następnie trzeci klawisz.
 
 #### Skróty działające tylko podczas edycji {#keyboards-while-editing}
 
-Wybierz **Tylko podczas edycji** w oknie skrótu, aby działał wyłącznie podczas edycji pola tekstowego. Skrót naciskasz bez klawisza SandFly. Jego klawisze przejmuje SandFly, więc nie trafiają do pola. Poza polem działają jak bez skrótu. Przy nazwie skrótu jest dopisek o edycji, np. „Alt + spacja podczas edycji”.
+Wybierz **Tylko podczas edycji** w oknie skrótu, aby działał wyłącznie podczas edycji pola tekstowego. Skrót naciskasz bez modyfikatora SandFly. Jego klawisze przejmuje SandFly, więc nie trafiają do pola. Poza polem działają jak bez skrótu. Przy nazwie skrótu jest dopisek o edycji, np. „Alt + spacja podczas edycji”.
 
 #### Skróty działające tylko w trybie przeglądania {#keyboards-in-browse-mode}
 
-W mapach telefonu z klawiaturą wybierz **Tylko w trybie przeglądania** w oknie skrótu, aby działał wyłącznie w trybie przeglądania. Skrót naciskasz bez klawisza SandFly. W trybie przeglądania ma pierwszeństwo przed skrótem z tymi samymi klawiszami bez opcji **Tylko w trybie przeglądania**. Ten drugi skrót uruchamiasz wtedy klawiszem SandFly z tymi klawiszami. Poza trybem przeglądania klawisze działają jak bez skrótu. Przy nazwie skrótu jest dopisek o trybie przeglądania, np. „B w trybie przeglądania”.
+W mapach telefonu z klawiaturą wybierz **Tylko w trybie przeglądania** w oknie skrótu, aby działał wyłącznie w trybie przeglądania. Skrót naciskasz bez modyfikatora SandFly. W trybie przeglądania ma pierwszeństwo przed skrótem z tymi samymi klawiszami bez opcji **Tylko w trybie przeglądania**. Ten drugi skrót uruchamiasz wtedy modyfikatorem SandFly z tymi klawiszami. Poza trybem przeglądania klawisze działają jak bez skrótu. Przy nazwie skrótu jest dopisek o trybie przeglądania, np. „B w trybie przeglądania”.
 
 #### Naciśnięcia w mapach telefonu z klawiaturą {#keyboards-presses}
 
@@ -156,7 +156,7 @@ Na tym samym ekranie znajdziesz gesty dla aplikacji. Więcej o nich w [](#gestur
 
 ### Znajdź skrót klawiszowy {#keyboards-shortcut-list}
 
-Polecenie **Pokaż listę skrótów klawiszowych** otwiera przeszukiwalną listę poleceń z ich skrótami. Domyślnie uruchomisz je przez klawisz SandFly + Shift + / w mapach SandFly, VoiceOver, NVDA, JAWS i Orca, przez klawisz SandFly + Q w mapie telefonu z klawiaturą i mapie BlackBerry lub przez Q w mapie pojedynczych klawiszy telefonu.
+Polecenie **Pokaż listę skrótów klawiszowych** otwiera przeszukiwalną listę poleceń z ich skrótami. Domyślnie uruchomisz je przez modyfikator SandFly + Shift + / w mapach SandFly, VoiceOver, NVDA, JAWS i Orca, przez modyfikator SandFly + Q w mapie telefonu z klawiaturą i mapie BlackBerry lub przez Q w mapie pojedynczych klawiszy telefonu.
 
 Opcja **Skróty klawiszowe** > **Szukaj** pozwala znaleźć polecenie według nazwy lub jego klawiszy. Domyślne skróty każdej mapy znajdziesz w [](#appendix-keyboard-shortcuts).
 
@@ -165,16 +165,16 @@ Opcja **Skróty klawiszowe** > **Szukaj** pozwala znaleźć polecenie według na
 Gdy ćwiczenie klawiatury jest włączone, SandFly odczytuje każdy naciśnięty klawisz i polecenie, które ten klawisz uruchamia, ale niczego nie wykonuje. Klawisze nie trafiają do aplikacji. W ten sposób poznasz klawisze klawiatury i skróty używanej mapy.
 
 - Klawisze są odczytywane pod nazwami z listy skrótów klawiszowych, a po nich polecenie, np. „Prawy Shift + W, Wypowiadaj tytuł okna”. Klawisze bez polecenia są odczytywane same.
-- Modyfikator jest odczytywany po naciśnięciu razem z poleceniem przypisanym do samych modyfikatorów. Sam klawisz SandFly jest dodatkowo odczytywany jako klawisz SandFly, np. „Prawy Shift, klawisz SandFly, Następny element”.
+- Modyfikator jest odczytywany po naciśnięciu razem z poleceniem przypisanym do samych modyfikatorów. Gdy naciśniesz sam modyfikator SandFly, ćwiczenie odczytuje także jego rolę, np. „Prawy Shift, modyfikator SandFly, Następny element”.
 - Klawisze naciśnięte dwa razy, przytrzymane klawisze i drugi klawisz skrótu naciskanego w dwóch etapach są odczytywane z poleceniem, np. „Alt dwukrotnie” lub „Alt + Shift przytrzymane”.
 - Gdy nawigacja strzałkami jest włączona, strzałki są odczytywane z poleceniami nawigacji strzałkami.
 - Przytrzymany klawisz jest odczytywany raz.
 
-Aby włączyć ćwiczenie klawiatury, wybierz **Skróty klawiszowe** > **Ćwiczenie klawiatury** lub **Pomoc i opinie** > **Ćwiczenie klawiatury** albo naciśnij skrót polecenia **Włącz lub wyłącz ćwiczenie klawiatury**: klawisz SandFly + K w mapie VoiceOver, klawisz SandFly + 1 w mapach NVDA i JAWS, klawisz SandFly + H w mapie Orca oraz klawisz SandFly + Shift + K w mapach telefonu z klawiaturą. Mapa SandFly nie ma domyślnego skrótu. Usłyszysz „Ćwiczenie klawiatury włączone”.
+Aby włączyć ćwiczenie klawiatury, wybierz **Skróty klawiszowe** > **Ćwiczenie klawiatury** lub **Pomoc i opinie** > **Ćwiczenie klawiatury** albo naciśnij skrót polecenia **Włącz lub wyłącz ćwiczenie klawiatury**: modyfikator SandFly + K w mapie VoiceOver, modyfikator SandFly + 1 w mapach NVDA i JAWS, modyfikator SandFly + H w mapie Orca oraz modyfikator SandFly + Shift + K w mapach telefonu z klawiaturą. Mapa SandFly nie ma domyślnego skrótu. Usłyszysz „Ćwiczenie klawiatury włączone”.
 
 Aby wyłączyć ćwiczenie, naciśnij ponownie skrót, Wstecz lub Escape. Usłyszysz „Ćwiczenie klawiatury wyłączone”. Ćwiczenie wyłącza się też po ponownym uruchomieniu lub zawieszeniu SandFly.
 
-Polecenie **Włącz lub wyłącz ćwiczenie klawiatury** jest w grupie **SandFly**, więc możesz je też przypisać do gestu lub dodać do menu SandFly. Klawisze głośności naciśnięte bez klawisza SandFly zmieniają głośność jak zwykle. Lekcja **Ćwiczenie klawiatury** w samouczku klawiatury działa inaczej: odczytuje tylko skróty klawiszowe na ekranie samouczka. Aby ją otworzyć, wybierz **Spis treści** w samouczku klawiatury lub uruchom **Opanuj skróty klawiszowe**, w mapie SandFly klawisz SandFly + 0.
+Polecenie **Włącz lub wyłącz ćwiczenie klawiatury** jest w grupie **SandFly**, więc możesz je też przypisać do gestu lub dodać do menu SandFly. Klawisze głośności naciśnięte bez modyfikatora SandFly zmieniają głośność jak zwykle. Lekcja **Ćwiczenie klawiatury** w samouczku klawiatury działa inaczej: odczytuje tylko skróty klawiszowe na ekranie samouczka. Aby ją otworzyć, wybierz **Spis treści** w samouczku klawiatury lub uruchom **Opanuj skróty klawiszowe**, w mapie SandFly modyfikator SandFly + 0.
 
 ### Tryb przeglądania {#keyboards-browse-mode}
 
@@ -184,16 +184,16 @@ Domyślne skróty polecenia **Włącz lub wyłącz tryb przeglądania** zależą
 
 | Mapa klawiszy | Skrót |
 | --- | --- |
-| **Mapa klawiszy SandFly** | Dwa naciśnięcia klawisza SandFly |
-| **Mapa klawiszy VoiceOver** | Klawisz SandFly + Q |
-| **Mapa klawiszy NVDA** | Klawisz SandFly + spacja |
-| **Mapa klawiszy JAWS** | Klawisz SandFly + Z |
-| **Mapa klawiszy Orca** | Klawisz SandFly + A |
-| **Klawiatura telefonu: pojedyncze klawisze** | Dwa naciśnięcia klawisza SandFly; klawisz SandFly + Q, gdy klawiszem SandFly jest Alt |
+| **Mapa klawiszy SandFly** | Dwa naciśnięcia modyfikatora SandFly |
+| **Mapa klawiszy VoiceOver** | Modyfikator SandFly + Q |
+| **Mapa klawiszy NVDA** | Modyfikator SandFly + spacja |
+| **Mapa klawiszy JAWS** | Modyfikator SandFly + Z |
+| **Mapa klawiszy Orca** | Modyfikator SandFly + A |
+| **Klawiatura telefonu: pojedyncze klawisze** | Dwa naciśnięcia modyfikatora SandFly; modyfikator SandFly + Q, gdy modyfikatorem SandFly jest Alt |
 
 SandFly odtworzy dźwięk lub odczyta „Tryb przeglądania włączony” albo „Tryb przeglądania wyłączony”.
 
-W mapach telefonu z klawiaturą polecenia wymagające trybu przeglądania w pozostałych mapach działają także bez niego. W mapie pojedynczych klawiszy telefonu tryb przeglądania zmienia działanie liter: B, C, D, I, K, L, R, T, U, V, X i cyfry od 1 do 6 przenoszą tak jak w trybie przeglądania mapy SandFly, a H, F, E i G przechodzą do nagłówka, kontrolki, pola edycji i grafiki w trybie przeglądania i poza nim. Klawisz SandFly z jedną z tych liter uruchamia skrót spoza trybu przeglądania, np. klawisz SandFly + B przenosi na dół ekranu, a klawisz SandFly + K przechodzi według opcji sterowania czytaniem. K i Shift + K w trybie przeglądania to na ekranie **Skróty klawiszowe** polecenia **Przejdź do następnego linku — drugi skrót** i **Przejdź do poprzedniego linku — drugi skrót**. Zobacz [](#keyboards-phones).
+W mapach telefonu z klawiaturą polecenia wymagające trybu przeglądania w pozostałych mapach działają także bez niego. W mapie pojedynczych klawiszy telefonu tryb przeglądania zmienia działanie liter: B, C, D, I, K, L, R, T, U, V, X i cyfry od 1 do 6 przenoszą tak jak w trybie przeglądania mapy SandFly, a H, F, E i G przechodzą do nagłówka, kontrolki, pola edycji i grafiki w trybie przeglądania i poza nim. Modyfikator SandFly z jedną z tych liter uruchamia skrót spoza trybu przeglądania, np. modyfikator SandFly + B przenosi na dół ekranu, a modyfikator SandFly + K przechodzi według opcji sterowania czytaniem. K i Shift + K w trybie przeglądania to na ekranie **Skróty klawiszowe** polecenia **Przejdź do następnego linku — drugi skrót** i **Przejdź do poprzedniego linku — drugi skrót**. Zobacz [](#keyboards-phones).
 
 Na ekranie **Nawigacja** są dwie opcje dotyczące tego trybu.
 
@@ -206,7 +206,7 @@ O nawigacji po elementach stron przeczytasz w [](#web).
 
 W trybie przeglądania klawisz szybkiego wyszukiwania z literą lub cyfrą przenosi fokus SandFly do następnego elementu, który zaczyna się od tej litery lub cyfry. Shift z oboma klawiszami przenosi do poprzedniego. Wielkość liter i znaki diakrytyczne nie mają znaczenia: E znajduje „Email” i „Écran”.
 
-Klawisz wybierasz w **Skróty klawiszowe** > **Szybkie wyszukiwanie** > **Klawisz szybkiego wyszukiwania**. Domyślnie jest ustawione **Wyłączone**. Na liście są Alt, Ctrl i Meta, każdy lewy lub prawy, a także Sym i Fn, z wyjątkiem klawiszy wchodzących w skład klawisza SandFly danej mapy. Jeśli zmienisz klawisz SandFly na taki, który obejmuje klawisz szybkiego wyszukiwania, szybkie wyszukiwanie w tej mapie zostanie wyłączone.
+Klawisz wybierasz w **Skróty klawiszowe** > **Szybkie wyszukiwanie** > **Klawisz szybkiego wyszukiwania**. Domyślnie jest ustawione **Wyłączone**. Na liście są Alt, Ctrl i Meta, każdy lewy lub prawy, a także Sym i Fn, z wyjątkiem klawiszy wchodzących w skład modyfikatora SandFly danej mapy. Jeśli zmienisz modyfikator SandFly na taki, który obejmuje klawisz szybkiego wyszukiwania, szybkie wyszukiwanie w tej mapie zostanie wyłączone.
 
 Szybkie wyszukiwanie nie działa w polu tekstowym, w którym piszesz. Gdy klawisz szybkiego wyszukiwania jest przytrzymany, jego litery i cyfry nie uruchamiają innych skrótów.
 
@@ -214,7 +214,7 @@ Szybkie wyszukiwanie nie działa w polu tekstowym, w którym piszesz. Gdy klawis
 
 ### Nawigacja strzałkami {#keyboards-arrow-keys}
 
-Gdy nawigacja strzałkami jest włączona, strzałki uruchamiają polecenia bez klawisza SandFly. Naciśnij jedną, dwie jednocześnie albo połącz strzałkę z Ctrl lub Alt. Domyślne polecenia odpowiadają obsłudze strzałkami w VoiceOver na iPhonie.
+Gdy nawigacja strzałkami jest włączona, strzałki uruchamiają polecenia bez modyfikatora SandFly. Naciśnij jedną, dwie jednocześnie albo połącz strzałkę z Ctrl lub Alt. Domyślne polecenia odpowiadają obsłudze strzałkami w VoiceOver na iPhonie.
 
 | Klawisze | Polecenie |
 | --- | --- |
@@ -293,20 +293,20 @@ W mapie JAWS kursor przeglądu działa jak kursor JAWS, a w mapie Orca jak płas
 Część aplikacji używa tych samych klawiszy co SandFly. Poniższe polecenia pozwalają je przekazać aplikacji.
 
 - **Przekaż do systemu** oddaje aplikacji następny klawisz lub klawisze naciśnięte razem. Po włączeniu usłyszysz, że następne naciśnięcie będzie pominięte przez SandFly.
-- **Przekazuj tej aplikacji klawisze bez klawisza SandFly** oddaje bieżącej aplikacji wszystkie klawisze naciskane bez klawisza SandFly, np. strzałki i litery trybu przeglądania. Zmiana działa w tej aplikacji do ponownego użycia polecenia. SandFly odczytuje nazwę aplikacji i informuje, czy przekazywanie jest włączone. Zapamiętuje wybór osobno dla każdej aplikacji. Włączony kursor przeglądu nadal przejmuje własne klawisze.
-- **Włącz lub wyłącz obsługę klawiatury przez SandFly** przekazuje Androidowi wszystkie klawisze, także skróty z klawiszem SandFly, aż jeszcze raz użyjesz skrótu tego polecenia. SandFly odczytuje, czy obsługa klawiatury jest włączona. Po ponownym uruchomieniu SandFly obsługa jest znów włączona.
+- **Przekazuj tej aplikacji klawisze bez modyfikatora SandFly** oddaje bieżącej aplikacji wszystkie klawisze naciskane bez modyfikatora SandFly, np. strzałki i litery trybu przeglądania. Zmiana działa w tej aplikacji do ponownego użycia polecenia. SandFly odczytuje nazwę aplikacji i informuje, czy przekazywanie jest włączone. Zapamiętuje wybór osobno dla każdej aplikacji. Włączony kursor przeglądu nadal przejmuje własne klawisze.
+- **Włącz lub wyłącz obsługę klawiatury przez SandFly** przekazuje Androidowi wszystkie klawisze, także skróty z modyfikatorem SandFly, aż jeszcze raz użyjesz skrótu tego polecenia. SandFly odczytuje, czy obsługa klawiatury jest włączona. Po ponownym uruchomieniu SandFly obsługa jest znów włączona.
 
 Poniższa tabela podaje domyślne skróty tych poleceń.
 
-| Mapa | **Przekaż do systemu** | **Przekazuj tej aplikacji klawisze bez klawisza SandFly** | **Włącz lub wyłącz obsługę klawiatury przez SandFly** |
+| Mapa | **Przekaż do systemu** | **Przekazuj tej aplikacji klawisze bez modyfikatora SandFly** | **Włącz lub wyłącz obsługę klawiatury przez SandFly** |
 | --- | --- | --- | --- |
-| **Mapa klawiszy SandFly** | Klawisz SandFly + Shift + Escape | Brak | Klawisz SandFly + Shift + K |
-| **Mapa klawiszy VoiceOver** | Brak | Brak | Klawisz SandFly + Shift + średnik |
-| **Mapa klawiszy NVDA** | Klawisz SandFly + F2 | Klawisz SandFly + Shift + spacja | Klawisz SandFly + Shift + K |
-| **Mapa klawiszy JAWS** | Klawisz SandFly + 3 | Klawisz SandFly + Shift + Z | Klawisz SandFly + Shift + K |
-| **Mapa klawiszy Orca** | Klawisz SandFly + Backspace | Klawisz SandFly + Shift + A | Klawisz SandFly + Shift + średnik |
-| **Klawiatura telefonu** | Klawisz SandFly + P | Klawisz SandFly + Shift + Q | Klawisz SandFly + Shift + P |
-| **Klawiatura telefonu: pojedyncze klawisze** | Klawisz SandFly + P | Shift + Q | Klawisz SandFly + Shift + P |
+| **Mapa klawiszy SandFly** | Modyfikator SandFly + Shift + Escape | Brak | Modyfikator SandFly + Shift + K |
+| **Mapa klawiszy VoiceOver** | Brak | Brak | Modyfikator SandFly + Shift + średnik |
+| **Mapa klawiszy NVDA** | Modyfikator SandFly + F2 | Modyfikator SandFly + Shift + spacja | Modyfikator SandFly + Shift + K |
+| **Mapa klawiszy JAWS** | Modyfikator SandFly + 3 | Modyfikator SandFly + Shift + Z | Modyfikator SandFly + Shift + K |
+| **Mapa klawiszy Orca** | Modyfikator SandFly + Backspace | Modyfikator SandFly + Shift + A | Modyfikator SandFly + Shift + średnik |
+| **Klawiatura telefonu** | Modyfikator SandFly + P | Modyfikator SandFly + Shift + Q | Modyfikator SandFly + Shift + P |
+| **Klawiatura telefonu: pojedyncze klawisze** | Modyfikator SandFly + P | Shift + Q | Modyfikator SandFly + Shift + P |
 
 Polecenia są w grupie **Aktywacja**. Skrypt może też przekazywać wszystkie klawisze swojej aplikacji. Ponowne włączenie obsługi klawiatury przez SandFly zatrzymuje takie przekazywanie. Zobacz [](#scripts).
 
@@ -314,7 +314,7 @@ Polecenia są w grupie **Aktywacja**. Skrypt może też przekazywać wszystkie k
 
 Aplikacje mogą przejmować klawisze od SandFly, np. aplikacje pulpitu zdalnego i aplikacje przypisujące klawiszom własne działania. Deklarują to w manifeście albo proszą o to podczas działania, dla wszystkich klawiszy lub tylko niektórych, gdy są na pierwszym planie albo także wtedy, gdy na pierwszym planie jest inna aplikacja. Przejęte klawisze trafiają do Androida, a SandFly nic z nimi nie robi: żadne polecenie się nie uruchamia i mowa nie milknie. Klawisze głośności zostają przy SandFly, chyba że aplikacja je wymieni.
 
-Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Keyboard input to” i nazwę aplikacji, a gdy przestaje, mówi „SandFly keyboard input on”. Gdy urządzenie jest zablokowane, klawisze przejmuje tylko aplikacja na pierwszym planie.
+Gdy aplikacja zaczyna przejmować wszystkie klawisze, SandFly mówi „Przekazywanie naciśnięć klawiszy do aplikacji” i nazwę aplikacji, a gdy przestaje, mówi „Obsługa klawiatury przez SandFly włączona”. Gdy urządzenie jest zablokowane, klawisze przejmuje tylko aplikacja na pierwszym planie.
 
 - Skrót polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly** zostaje przy SandFly. Naciśnięty, gdy aplikacja przejmuje wszystkie klawisze, odbiera je aplikacji, dopóki ta nie poprosi o nie ponownie albo znów nie znajdzie się na pierwszym planie. Naciśnięty ponownie, oddaje je aplikacji.
 - **Skróty klawiszowe** > **Keyboard input to apps** zawiera aplikacje, które proszą o klawisze. Odznacz aplikację, aby nie przejmowała klawiszy.
@@ -325,10 +325,10 @@ Opis API znajdziesz w [](#api-keyboard-input).
 
 Polecenie **Przytrzymaj dotyk na elemencie z fokusem** umieszcza dotyk na środku elementu, na którym jest fokus, tak jak palec, i przytrzymuje go tak długo, jak chcesz. Przydaje się przy przyciskach, które działają, dopóki palec na nich spoczywa, np. przy przycisku wiadomości głosowej w Telegramie: nagrywanie trwa, dopóki dotyk jest przytrzymany, a wiadomość zostaje wysłana po zwolnieniu dotyku. Polecenie **Naciśnij i przytrzymaj** tego nie robi.
 
-- Przytrzymaj klawisze: dotyk trwa, dopóki je trzymasz. Zwolnienie ostatniego klawisza skrótu, np. V, zwalnia dotyk. Klawisz SandFly możesz zwolnić wcześniej. SandFly niczego nie odczytuje.
+- Przytrzymaj klawisze: dotyk trwa, dopóki je trzymasz. Zwolnienie ostatniego klawisza skrótu, np. V, zwalnia dotyk. Modyfikator SandFly możesz zwolnić wcześniej. SandFly niczego nie odczytuje.
 - Naciśnij i zwolnij klawisze w ciągu pół sekundy: dotyk trwa bez trzymania klawiszy. Usłyszysz „Dotyk przytrzymany”. Aby go zwolnić, naciśnij ponownie skrót, Wstecz lub Escape. Usłyszysz „Dotyk zwolniony”.
 
-Domyślny skrót to klawisz SandFly + V w mapach telefonu z klawiaturą. Inne mapy nie mają skrótu. Gdy dotyk jest przytrzymany, pozostałe klawisze działają jak zwykle, a dotknięcia na całym ekranie trafiają do aplikacji. Dotyk zwalnia się po 10 minutach, gdy elementu nie ma już na ekranie, oraz po zawieszeniu SandFly. Inny dotyk wysłany na ekran, np. przez **Aktywuj dotknięciem**, anuluje go.
+Domyślny skrót to modyfikator SandFly + V w mapach telefonu z klawiaturą. Inne mapy nie mają skrótu. Gdy dotyk jest przytrzymany, pozostałe klawisze działają jak zwykle, a dotknięcia na całym ekranie trafiają do aplikacji. Dotyk zwalnia się po 10 minutach, gdy elementu nie ma już na ekranie, oraz po zawieszeniu SandFly. Inny dotyk wysłany na ekran, np. przez **Aktywuj dotknięciem**, anuluje go.
 
 Polecenie jest w grupie **Aktywacja**, więc możesz je też przypisać do gestu lub dodać do menu SandFly. Uruchomione w ten sposób przytrzymuje dotyk, aż ponownie użyjesz polecenia albo naciśniesz Wstecz lub Escape. Wymaga Androida 11 lub nowszego. Na starszych wersjach oraz gdy elementu nie ma na ekranie usłyszysz „Niedostępne”. Gdy żaden element nie ma fokusu, usłyszysz „Żaden element nie ma fokusu”.
 
@@ -336,47 +336,47 @@ Polecenie jest w grupie **Aktywacja**, więc możesz je też przypisać do gestu
 
 Niektóre telefony mają wbudowaną klawiaturę z literami, Shift, Alt i często Sym, a bez Ctrl, Meta i strzałek. Należą do nich telefony Unihertz Titan, BlackBerry KEYone, KEY2 i KEY2 LE oraz telefony Zinwa, np. Q25. Na tych urządzeniach SandFly wykrywa klawiaturę i uruchamia **Klawiatura telefonu**. Każdą z map dla telefonów z klawiaturą możesz wybrać na dowolnym telefonie.
 
-- **Klawiatura telefonu** przypisuje najczęściej używane skróty do klawiszy, których nie potrzebujesz do pisania. Działają wszędzie, także w polach tekstowych. Sam klawisz SandFly przenosi do następnego elementu, a Shift z klawiszem SandFly do poprzedniego. Enter aktywuje element, na który przeniesiono fokus SandFly. Dwukrotny Alt odtwarza lub wstrzymuje multimedia i odbiera połączenia. Przytrzymanie Alt + Shift wybiera następny element sterowania czytaniem. Inne skróty łączą klawisz SandFly z literą, np. J, I i K do sterowania czytaniem, a T i B do początku lub końca ekranu.
-- **Mapa klawiszy BlackBerry** to mapa telefonu z klawiaturą z klawiszami podobnymi do klawiszy BlackBerry 10 Screen Reader dla klawiatury zewnętrznej, z klawiszem SandFly w miejscu Ctrl. Klawisz SandFly + A czyta od góry, a klawisz SandFly + Shift + A od elementu z fokusem. Klawisz SandFly + Enter odczytuje element z fokusem. Klawisz SandFly + S wstrzymuje mowę, a klawisz SandFly + Shift + S ukrywa lub pokazuje ekran. Klawisz SandFly + . odczytuje tytuł ekranu. Klawisz SandFly + Shift + T uruchamia szybkie zadania. Zobacz [](#gestures-quick-tasks). Strzałki, np. z gładzika Zinwa Q25, w prawo i w lewo przechodzą według ustawienia nawigacji, a w górę i w dół wybierają następne i poprzednie ustawienie nawigacji. Skróty mapy telefonu z klawiaturą przypisane do tych klawiszy zmieniają miejsce: długie naciśnięcie na klawisz SandFly + Shift + Enter, **Szukaj na ekranie** na klawisz SandFly + Shift + spacja, **Otwórz ustawienia SandFly** na klawisz SandFly + Shift + O, a **Opisz obraz** na klawisz SandFly + Z.
-- **Klawiatura telefonu: pojedyncze klawisze** pozwala uruchamiać polecenia pojedynczymi klawiszami. Spacja przechodzi do następnego elementu, Shift + spacja do poprzedniego, H do następnego nagłówka, a J, L, I i K służą do sterowania czytaniem. Pojedyncze klawisze działają poza polami tekstowymi w trakcie edycji. Z klawiszem SandFly działają także w tych polach, więc klawisz SandFly + spacja pozwala wyjść z pola. Shift + Z blokuje lub odblokowuje dotyk. Dwa naciśnięcia klawisza SandFly włączają lub wyłączają tryb przeglądania. W trybie przeglądania litery przechodzą po elementach jak w mapie SandFly, np. B do następnego przycisku, a K do następnego linku. Klawisz SandFly z literą uruchamia skrót spoza trybu przeglądania, np. klawisz SandFly + T przenosi na górę ekranu. Zobacz [](#keyboards-browse-mode).
+- **Klawiatura telefonu** przypisuje najczęściej używane skróty do klawiszy, których nie potrzebujesz do pisania. Działają wszędzie, także w polach tekstowych. Sam modyfikator SandFly przenosi do następnego elementu, a Shift z modyfikatorem SandFly do poprzedniego. Enter aktywuje element, na który przeniesiono fokus SandFly. Dwukrotny Alt odtwarza lub wstrzymuje multimedia i odbiera połączenia. Przytrzymanie Alt + Shift wybiera następny element sterowania czytaniem. Inne skróty łączą modyfikator SandFly z literą, np. J, I i K do sterowania czytaniem, a T i B do początku lub końca ekranu.
+- **Mapa klawiszy BlackBerry** to mapa telefonu z klawiaturą z klawiszami podobnymi do klawiszy BlackBerry 10 Screen Reader dla klawiatury zewnętrznej, z modyfikatorem SandFly w miejscu Ctrl. Modyfikator SandFly + A czyta od góry, a modyfikator SandFly + Shift + A od elementu z fokusem. Modyfikator SandFly + Enter odczytuje element z fokusem. Modyfikator SandFly + S wstrzymuje mowę, a modyfikator SandFly + Shift + S ukrywa lub pokazuje ekran. Modyfikator SandFly + . odczytuje tytuł ekranu. Modyfikator SandFly + Shift + T uruchamia szybkie zadania. Zobacz [](#gestures-quick-tasks). Strzałki, np. z gładzika Zinwa Q25, w prawo i w lewo przechodzą według ustawienia nawigacji, a w górę i w dół wybierają następne i poprzednie ustawienie nawigacji. Skróty mapy telefonu z klawiaturą przypisane do tych klawiszy zmieniają miejsce: długie naciśnięcie na modyfikator SandFly + Shift + Enter, **Szukaj na ekranie** na modyfikator SandFly + Shift + spacja, **Otwórz ustawienia SandFly** na modyfikator SandFly + Shift + O, a **Opisz obraz** na modyfikator SandFly + Z.
+- **Klawiatura telefonu: pojedyncze klawisze** pozwala uruchamiać polecenia pojedynczymi klawiszami. Spacja przechodzi do następnego elementu, Shift + spacja do poprzedniego, H do następnego nagłówka, a J, L, I i K służą do sterowania czytaniem. Pojedyncze klawisze działają poza polami tekstowymi w trakcie edycji. Z modyfikatorem SandFly działają także w tych polach, więc modyfikator SandFly + spacja pozwala wyjść z pola. Shift + Z blokuje lub odblokowuje dotyk. Dwa naciśnięcia modyfikatora SandFly włączają lub wyłączają tryb przeglądania. W trybie przeglądania litery przechodzą po elementach jak w mapie SandFly, np. B do następnego przycisku, a K do następnego linku. Modyfikator SandFly z literą uruchamia skrót spoza trybu przeglądania, np. modyfikator SandFly + T przenosi na górę ekranu. Zobacz [](#keyboards-browse-mode).
 
 Poniższe zasady dotyczą wszystkich trzech map.
 
 - Enter aktywuje element, na który tuż wcześniej przeszedł fokus SandFly. Po wpisaniu tekstu Enter trafia do aplikacji, np. aby wysłać wiadomość. Gdy fokus jest na edytowanym polu, Enter również trafia do aplikacji.
 - Polecenia dostępne w trybie przeglądania w innych mapach działają bez niego.
 - Nawigacja strzałkami jest domyślnie włączona. Naciśnięcie gładzika, który wysyła Enter, np. w Zinwa Q25, aktywuje element.
-- Jeśli klawiszem SandFly jest Alt, Alt z literą wpisuje w edytowane pole przypisaną cyfrę lub symbol.
+- Jeśli modyfikatorem SandFly jest Alt, Alt z literą wpisuje w edytowane pole przypisaną cyfrę lub symbol.
 - Skróty z Sym, Fn lub Ctrl działają także w polach tekstowych.
-- Klawisz SandFly + L blokuje lub odblokowuje dotyk w mapie telefonu z klawiaturą i mapie BlackBerry, a Shift + Z w mapie pojedynczych klawiszy telefonu. Zobacz [](#touch).
-- Klawisz SandFly + V przytrzymuje dotyk na elemencie z fokusem, np. na przycisku wiadomości głosowej w komunikatorze. Zobacz [](#keyboards-touch-hold).
-- Klawisz SandFly + Y literuje edytowane pole hasła, a klawisz SandFly + C włącza lub wyłącza tryb edycji. Jeśli klawiszem SandFly jest Alt, te skróty to klawisz SandFly + Shift + spacja i klawisz SandFly + Shift + Enter. Zobacz [](#keyboards-passwords) i [](#keyboards-editing-mode).
+- Modyfikator SandFly + L blokuje lub odblokowuje dotyk w mapie telefonu z klawiaturą i mapie BlackBerry, a Shift + Z w mapie pojedynczych klawiszy telefonu. Zobacz [](#touch).
+- Modyfikator SandFly + V przytrzymuje dotyk na elemencie z fokusem, np. na przycisku wiadomości głosowej w komunikatorze. Zobacz [](#keyboards-touch-hold).
+- Modyfikator SandFly + Y literuje edytowane pole hasła, a modyfikator SandFly + C włącza lub wyłącza tryb edycji. Jeśli modyfikatorem SandFly jest Alt, te skróty to modyfikator SandFly + Shift + spacja i modyfikator SandFly + Shift + Enter. Zobacz [](#keyboards-passwords) i [](#keyboards-editing-mode).
 
 Pełna lista skrótów jest w [](#appendix-keyboard-shortcuts).
 
-#### Klawisz SandFly na telefonie z klawiaturą {#keyboards-phone-sandfly-key}
+#### Modyfikator SandFly na telefonie z klawiaturą {#keyboards-phone-sandfly-key}
 
-W mapach telefonu klawiszem SandFly może być Sym, Ctrl, prawy Shift, Fn, prawy Alt, Alt lub Meta. Domyślnie SandFly wybiera dla danego modelu klawisz, którego nie potrzeba do pisania.
+W mapach telefonu modyfikatorem SandFly może być Sym, Ctrl, prawy Shift, Fn, prawy Alt, Alt lub Meta. Domyślnie SandFly wybiera dla danego modelu klawisz, którego nie potrzeba do pisania.
 
 - Ctrl na telefonach Unihertz z Fn ustawionym w opcjach klawiatury na Ctrl, z wyjątkiem Titan 2 Elite.
 - Prawy Shift na Unihertz Titan 2 Elite, Zinwa Q25 i telefonach BlackBerry z prawym Shift.
 - Sym na pozostałych telefonach z klawiszem Sym.
 - Alt na telefonach bez Sym, np. pierwszym Unihertz Titan.
 
-Gdy Sym jest klawiszem SandFly, nie otworzysz nim warstwy symboli klawiatury. W telefonie Zinwa Q25 przycisk opisany jako Sym wysyła prawy Alt. W BlackBerry KEY2 funkcję Fn pełni klawisz Speed.
+Gdy Sym jest modyfikatorem SandFly, nie otworzysz nim warstwy symboli klawiatury. W telefonie Zinwa Q25 przycisk opisany jako Sym wysyła prawy Alt. W BlackBerry KEY2 funkcję Fn pełni klawisz Speed.
 
 #### Ustawienia klawiatury fizycznej na ekranie Pisanie {#keyboards-typing-settings}
 
 Menu **Pisanie** > **Klawiatura fizyczna** pojawia się po podłączeniu klawiatury fizycznej.
 
-- **Klawisze liter naciskają przyciski klawiatury numerycznej** działa z klawiaturami, których litery mają również cyfry, np. w BlackBerry, Unihertz i Zinwa, gdzie W, E i R oznaczają 1, 2 i 3. Litery naciskają przyciski klawiatury PIN na ekranie blokady oraz klawiatury połączeń, która odtwarza przypisane tony. W kalkulatorach znaki dostępne z Alt, takie jak + i −, naciskają przyciski operatorów. Na ekranie blokady klawisze cyfr również naciskają przyciski klawiatury PIN, a Enter i Backspace naciskają jej przyciski Enter i Usuń. Gdy klawiatura PIN jest jeszcze ukryta, naciśnięcie litery lub cyfry otwiera ją i wpisuje cyfrę. Opcja pomija klawisze z modyfikatorem, klawisze cyfr poza ekranem blokady oraz znaki wpisywane do pola tekstowego, na przykład do pola hasła na ekranie blokady. Na obsługiwanych klawiaturach jest widoczna i domyślnie włączona.
+- **Obsługuj klawiaturę numeryczną klawiszami liter** działa z klawiaturami, których litery mają również cyfry, np. w BlackBerry, Unihertz i Zinwa, gdzie W, E i R oznaczają 1, 2 i 3. Litery naciskają przyciski klawiatury PIN na ekranie blokady oraz klawiatury połączeń, która odtwarza przypisane tony. W kalkulatorach znaki dostępne z Alt, takie jak + i −, naciskają przyciski operatorów. Na ekranie blokady klawisze cyfr również naciskają przyciski klawiatury PIN, a Enter i Backspace naciskają jej przyciski Enter i Usuń. Gdy klawiatura PIN jest jeszcze ukryta, naciśnięcie litery lub cyfry otwiera ją i wpisuje cyfrę. Opcja pomija klawisze z modyfikatorem, klawisze cyfr poza ekranem blokady oraz znaki wpisywane do pola tekstowego, na przykład do pola hasła na ekranie blokady. Na obsługiwanych klawiaturach jest widoczna i domyślnie włączona.
 - **Enter wysyła wiadomości** naciska przycisk wysyłania, gdy w polu wiadomości jest tekst. Działa m.in. w aplikacjach Wiadomości, WhatsApp, Telegram, Signal i Slack. Shift + Enter i Alt + Enter trafiają do aplikacji, aby wstawić nowy wiersz. Opcja działa z każdą klawiaturą fizyczną. Domyślnie jest wyłączona.
 - **Klawiatura SandFly** otwiera ustawienia klawiatur Androida, w których ją włączysz. Zobacz [](#keyboards-sandfly-keyboard).
 - **Wpisywanie po przytrzymaniu klawisza** określa, jaki znak klawiatura SandFly wpisuje po przytrzymaniu klawisza.
 - **Znaki wpisywane dwukrotnym naciśnięciem** określają, co klawiatura SandFly wpisuje po naciśnięciu klawisza dwa razy. Zobacz [](#keyboards-double-press).
 - **Podwójna spacja wstawia kropkę** sprawia, że dwukrotna spacja po słowie wpisuje kropkę i spację. Działa z klawiaturą SandFly i domyślnie jest wyłączona.
-- **Braille input**, **Braille key presses** i **Braille keys** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. **Braille input** jest domyślnie wyłączone. Zobacz [](#keyboards-braille-input).
-- **UEB contractions** i **Abbreviations** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **UEB contractions** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
-- **Autokorekta**, **Podpowiedzi słów**, **Wypowiadaj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Autokorekta** i **Podpowiedzi słów** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
+- **Wprowadzanie brajlem**, **Naciśnięcia klawiszy brajlowskich** i **Klawisze brajlowskie** sprawiają, że sześć klawiszy wpisuje komórki brajlowskie klawiaturą SandFly. Opcja **Wprowadzanie brajlem** jest domyślnie wyłączona. Zobacz [](#keyboards-braille-input).
+- **Skróty UEB** i **Skróty** sprawiają, że spacja lub Enter po skrócie wpisuje tekst, który skrót oznacza, np. today zamiast td. Działa z klawiaturą SandFly. **Skróty UEB** jest domyślnie wyłączone. Zobacz [](#keyboards-abbreviations).
+- **Autokorekta**, **Podpowiedzi słów**, **Odczytuj podpowiedź**, **Enter wpisuje wypowiedzianą podpowiedź**, **Język listy słów** i **Usuń zapamiętane słowa** dotyczą poprawek i podpowiedzi dla słowa wpisywanego klawiaturą SandFly. **Autokorekta** i **Podpowiedzi słów** są domyślnie wyłączone. Zobacz [](#keyboards-word-suggestions).
 - **Odczytuj znaki hasła** sprawia, że SandFly w polach haseł z klawiaturą SandFly odczytuje każdy wpisany, usunięty lub mijany znak zamiast „punktor”. Domyślnie opcja jest wyłączona. Zobacz [](#keyboards-passwords).
 - **Ustawienia klawiatury fizycznej Androida** otwierają systemowe ustawienia klawiatury, np. wybór układu.
 
@@ -426,24 +426,24 @@ Ta funkcja jest pomijana w polach haseł.
 
 #### Wpisywanie brajlem {#keyboards-braille-input}
 
-Gdy **Pisanie** > **Klawiatura fizyczna** > **Braille input** jest włączone, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, a klawiatura SandFly wpisuje nimi brajl. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
+Gdy włączysz **Pisanie** > **Klawiatura fizyczna** > **Wprowadzanie brajlem**, sześć klawiszy klawiatury fizycznej to klawisze brajlowskie, a klawiatura SandFly wpisuje nimi brajl. Komórki przechodzą przez tablicę brajlowską i stopień brajla klawiatury brajlowskiej, więc brajl skrótowy działa jak na ekranie. Zobacz [](#braille-keyboard-languages). Domyślnie wpisywanie brajlem jest wyłączone.
 
-**Braille keys** określa, które klawisze są punktami:
+**Klawisze brajlowskie** określa, które klawisze są punktami:
 
-- **Perkins layout: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8. Z ustawieniem **One key at a time** tymi klawiszami można pisać także jedną ręką.
-- **Left hand: Q W E A S D**: Q, W i E to punkty 1, 2 i 3, a A, S i D to punkty 4, 5 i 6.
-- **Right hand: Y U I H J K**: Y, U i I to punkty 1, 2 i 3, a H, J i K to punkty 4, 5 i 6.
+- **Układ Perkinsa: F D S J K L**, domyślnie: F, D i S to punkty 1, 2 i 3, a J, K i L to punkty 4, 5 i 6, jak na maszynie brajlowskiej Perkins. A i średnik to punkty 7 i 8. Z ustawieniem **Po jednym klawiszu** tymi klawiszami można pisać także jedną ręką.
+- **Lewa ręka: Q W E A S D**: Q, W i E to punkty 1, 2 i 3, a A, S i D to punkty 4, 5 i 6.
+- **Prawa ręka: Y U I H J K**: Y, U i I to punkty 1, 2 i 3, a H, J i K to punkty 4, 5 i 6.
 
 To klawisze klawiatury amerykańskiej, niezależnie od układu, który wpisuje klawiatura.
 
-**Braille key presses** określa sposób wpisywania komórki:
+**Naciśnięcia klawiszy brajlowskich** określa sposób wpisywania komórki:
 
-- **Keys together**, domyślnie: naciśnij klawisze komórki jednocześnie. Komórka jest wpisywana po zwolnieniu ostatniego z nich.
-- **One key at a time**: każdy klawisz brajlowski dodaje swój punkt do komórki, a SandFly wypowiada punkty, np. „dots 1 4”. Ponowne naciśnięcie klawisza usuwa jego punkt. Spacja wpisuje komórkę; spacja bez punktów wpisuje spację. Backspace czyści komórkę, a SandFly mówi „No dots”. Klawiatury, które nie rejestrują kilku klawiszy naraz, jak w niektórych telefonach z klawiaturą, wpisują brajl w ten sposób.
+- **Klawisze jednocześnie**, domyślnie: naciśnij klawisze komórki jednocześnie. Komórka jest wpisywana po zwolnieniu ostatniego z nich.
+- **Po jednym klawiszu**: każdy klawisz brajlowski dodaje swój punkt do komórki, a SandFly wypowiada punkty, np. „dots 1 4”. Ponowne naciśnięcie klawisza usuwa jego punkt. Spacja wpisuje komórkę; spacja bez punktów wpisuje spację. Backspace czyści komórkę, a SandFly mówi „Brak punktów”. Klawiatury, które nie rejestrują kilku klawiszy naraz, jak w niektórych telefonach z klawiaturą, wpisują brajl w ten sposób.
 
 Spacja wpisuje spację, a Backspace i Delete usuwają. Enter i inne klawisze kończą słowo wpisane brajlem, a potem działają jak zwykle, więc Enter nadal wysyła wiadomość lub zaczyna nowy wiersz. Klawisze liter, które nie są klawiszami brajlowskimi, wpisują swoje litery. Klawisze z Shift, Alt, Ctrl lub innym modyfikatorem trafiają do aplikacji i SandFly jak bez wpisywania brajlem.
 
-Polecenie **Turn braille input on or off** w kategorii **Edytowanie tekstu** włącza lub wyłącza to ustawienie, a SandFly mówi „Braille input on” lub „Braille input off”. Nie ma domyślnego skrótu; przypisz go w **Skróty klawiszowe**.
+Polecenie **Włącz lub wyłącz wprowadzanie brajlem** w kategorii **Edytowanie tekstu** włącza lub wyłącza to ustawienie, a SandFly mówi „Wprowadzanie brajlem włączone” lub „Wprowadzanie brajlem wyłączone”. Nie ma domyślnego skrótu; przypisz go w **Skróty klawiszowe**.
 
 Komórki i słowa są wypowiadane zgodnie z ustawieniem **Echo klawiatury brajlowskiej**. Zobacz [](#typing-keyboard-echo). Wpisywanie brajlem działa w polach tekstowych, ale nie w polach liczb, telefonów i dat.
 
@@ -451,14 +451,14 @@ Komórki i słowa są wypowiadane zgodnie z ustawieniem **Echo klawiatury brajlo
 
 Z klawiaturą SandFly spacja lub Enter po skrócie zastępuje go tekstem, który oznacza, a SandFly wypowiada ten tekst. Między nimi może być znak interpunkcyjny: td. i spacja wpisują „today. ”.
 
-- **Pisanie** > **Klawiatura fizyczna** > **UEB contractions**, domyślnie wyłączone: skróty brajla Unified English Braille, wpisywane literami ich komórek. Są to alfabetyczne skróty wyrazowe, np. b dla but, c dla can i x dla it; ch dla child, sh dla shall, th dla this, wh dla which, ou dla out, st dla still i en dla enough; oraz skróty typu shortform, np. td dla today, abv dla above i brl dla braille. Komórkę skrótu wewnątrz shortformu wpisuje się jej literami: sch dla such, shd dla should, themvs dla themselves. Skrótów z komórkami, które nie są literami, np. punkty 5-6 + n dla -ation, nie da się wpisać. Pominięto shortformy bet, ben i alt, bo są osobnymi słowami.
-- **Pisanie** > **Klawiatura fizyczna** > **Abbreviations** pokazuje dodane przez Ciebie skróty. Wybierz **Add an abbreviation**. W polu **Abbreviation** wpisz od 1 do 32 liter, a w polu **Text** do 500 znaków w jednym wierszu. Wybierz zapisany skrót, aby użyć **Edytuj** lub **Usuń**. Twoje skróty mają pierwszeństwo przed UEB contractions. Aby skrót UEB nie był rozwijany, dodaj go z nim samym jako tekstem, np. st dla st.
+- **Pisanie** > **Klawiatura fizyczna** > **Skróty UEB**, domyślnie wyłączone: skróty brajla Unified English Braille, wpisywane literami ich komórek. Są to alfabetyczne skróty wyrazowe, np. b dla but, c dla can i x dla it; ch dla child, sh dla shall, th dla this, wh dla which, ou dla out, st dla still i en dla enough; oraz skróty typu shortform, np. td dla today, abv dla above i brl dla braille. Komórkę skrótu wewnątrz shortformu wpisuje się jej literami: sch dla such, shd dla should, themvs dla themselves. Skrótów z komórkami, które nie są literami, np. punkty 5-6 + n dla -ation, nie da się wpisać. Pominięto shortformy bet, ben i alt, bo są osobnymi słowami.
+- **Pisanie** > **Klawiatura fizyczna** > **Skróty** pokazuje dodane przez Ciebie skróty. Wybierz **Dodaj skrót**. W polu **Skrót** wpisz od 1 do 32 liter, a w polu **Tekst** do 500 znaków w jednym wierszu. Wybierz zapisany skrót, aby użyć **Edytuj** lub **Usuń**. Twoje skróty mają pierwszeństwo przed skrótami UEB. Aby skrót UEB nie był rozwijany, dodaj go z nim samym jako tekstem, np. st dla st.
 
 Skrót wpisany małymi literami jest rozwijany bez zmian. Skrót wpisany wielką pierwszą literą jest rozwijany tylko na początku zdania, z wielką literą: B dla But. Skróty wpisane wielkimi literami, np. TD, zostają bez zmian. Skrót jest rozwijany tylko po spacji, otwierającym cudzysłowie lub nawiasie albo na początku tekstu, więc e.g. i 4th zostają bez zmian. Skróty wyrazowe i shortformy przyjmują 's, 'd, 'll, 're i 've: y'll dla you'll, x's dla it's.
 
 Aby cofnąć rozwinięcie, naciśnij Backspace zaraz po nim. Skrót wraca w wpisanej postaci, ze spacją, a SandFly mówi „td, expansion undone”.
 
-Gdy **Wypowiadaj podpowiedź** jest włączone, klawiatura wypowiada tekst skrótu podczas jego wpisywania. **Autokorekta** zostawia skróty bez zmian. Skróty nie działają w polach haseł, adresów e-mail, adresów internetowych i liczb ani w polach oznaczonych jako bez podpowiedzi.
+Gdy **Odczytuj podpowiedź** jest włączone, klawiatura wypowiada tekst skrótu podczas jego wpisywania. **Autokorekta** zostawia skróty bez zmian. Skróty nie działają w polach haseł, adresów e-mail, adresów internetowych i liczb ani w polach oznaczonych jako bez podpowiedzi.
 
 #### Wyszukuj emotikony i wybieraj symbole {#keyboards-emoji}
 
@@ -471,7 +471,7 @@ Polecenia **Wyszukaj emoji** i **Wybierz symbol** otwierają listę w edytowanym
 
 Alt + spacja przełącza między wyszukiwaniem emoji a listą symboli. Backspace usuwa ostatnią literę zapytania. Przy pustym zapytaniu zamyka listę. Wstecz lub Escape również zamyka listę. Jeśli w polu tekstowym nie działa klawiatura SandFly, usłyszysz „Wymaga klawiatury SandFly w polu tekstowym”.
 
-W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to klawisz SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. Jeśli klawiszem SandFly jest Alt, klawisz SandFly + O wpisuje znak w polu tekstowym; naciśnij Alt + spacja, a potem jeszcze raz Alt + spacja, aby wyszukać emoji. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
+W mapach telefonu z klawiaturą skrót **Wyszukaj emoji** to modyfikator SandFly + O, a skrót **Wybierz symbol** to Alt + spacja podczas edycji. W Zinwa Q25 Alt + spacja też otwiera listę symboli. Jeśli modyfikatorem SandFly jest Alt, modyfikator SandFly + O wpisuje znak w polu tekstowym; naciśnij Alt + spacja, a potem jeszcze raz Alt + spacja, aby wyszukać emoji. W innych mapach przypiszesz je na ekranie **Skróty klawiszowe** w grupie **Edytowanie tekstu**.
 
 #### Tryb edycji {#keyboards-editing-mode}
 
@@ -490,7 +490,7 @@ Polecenie **Włącz lub wyłącz tryb edycji** włącza tryb edycji w bieżącym
 - Klawisze usuwania kasują tekst.
 - Enter, Escape lub Wstecz wyłącza tryb edycji.
 
-Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to klawisz SandFly + C, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + Enter.
+Pozostałe klawisze wpisujące znaki są w tym trybie nieaktywne. W polu hasła R odczytuje „Nie jest odczytywane w polach haseł”, a C kopiuje bez odczytywania tekstu. Tryb wymaga klawiatury SandFly. W mapach telefonu z klawiaturą jego skrót to modyfikator SandFly + C, a jeśli modyfikatorem SandFly jest Alt, modyfikator SandFly + Shift + Enter.
 
 #### Autokorekta i podpowiedzi słów {#keyboards-word-suggestions}
 
@@ -499,7 +499,7 @@ Klawiatura SandFly może poprawiać wpisywane słowo i podpowiadać słowa. Obie
 - **Autokorekta**: gdy po błędnie napisanym słowie wpiszesz spację, znak interpunkcyjny lub Enter, poprawka zastępuje słowo, a SandFly ją odczytuje, np. „receive, poprawiono”. Słowa zaczynające się wielką literą w środku zdania, słowa z wielkimi literami po pierwszej literze i słowa pisane wielkimi literami pozostają bez zmian. Słowa napisane poprawnie, takie jak gestures i swipes, pozostają bez zmian. Angielskie i, im i dont zmieniają się w I, I'm i don't.
 - **Podpowiedzi słów**: podczas wpisywania słowa strzałki w górę i w dół przechodzą przez poprawki i dłuższe słowa zaczynające się od wpisanego tekstu, np. „keyboard, 1 z 8” dla „keyb”. W Zinwa Q25 te klawisze wysyła gładzik. Enter lub kliknięcie gładzika wpisuje podpowiedź ze spacją. Spacja lub znak interpunkcyjny wpisuje ją razem z tym znakiem. Wstecz lub Escape zamyka listę i zostawia słowo we wpisanej postaci. Każdy inny klawisz zamyka listę i działa jak zwykle, więc Backspace usuwa literę, a litera ją wpisuje. Gdy żadne słowo nie jest wpisywane, czyli po spacji, znaku interpunkcyjnym lub przesunięciu kursora, strzałki w górę i w dół poruszają się w tekście jak wcześniej.
 
-**Wypowiadaj podpowiedź**: podczas wpisywania słowa klawiatura odczytuje niższym głosem poprawkę, którą wpisałaby spacja, np. „receive, korekta”, a w przeciwnym razie pierwszą podpowiedź, np. „keyboard” dla „keyboa”. Pisz dalej, aby zachować słowo, naciśnij strzałkę w dół, aby usłyszeć inne podpowiedzi, lub spację, aby przyjąć poprawkę. Następny klawisz przerywa odczyt. Wybierz, kiedy podpowiedź jest odczytywana.
+**Odczytuj podpowiedź**: podczas wpisywania słowa klawiatura odczytuje niższym głosem poprawkę, którą wpisałaby spacja, np. „receive, korekta”, a w przeciwnym razie pierwszą podpowiedź, np. „keyboard” dla „keyboa”. Pisz dalej, aby zachować słowo, naciśnij strzałkę w dół, aby usłyszeć inne podpowiedzi, lub spację, aby przyjąć poprawkę. Następny klawisz przerywa odczyt. Wybierz, kiedy podpowiedź jest odczytywana.
 
 - **Natychmiast**: po każdym klawiszu, zaraz po echu klawiatury, a przy wyłączonym echu od razu.
 - Od 0,25 do 3 sekund: gdy przerwiesz pisanie w środku słowa na tak długo. Domyślnie 1 sekunda.
@@ -536,7 +536,7 @@ Android przekazuje czytnikom ekranu zamiast tekstu pola hasła tylko punktory, w
 
 Wklejony lub wypełniony tekst, wyczyszczone pole, zaznaczenie i przejścia o więcej niż jeden znak są odczytywane jak wcześniej, jako punktory.
 
-Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to klawisz SandFly + Y, a jeśli klawiszem SandFly jest Alt, klawisz SandFly + Shift + spacja. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
+Polecenie **Przeliteruj zawartość pola hasła** z grupy **Edytowanie tekstu** literuje cały tekst edytowanego pola hasła, każdy znak z jego pozycją, np. „1 wielka litera P, 2 a, 3 małpa, 4 1”. Wielkie litery są zawsze odczytywane jako „wielka litera”. Polecenie działa niezależnie od ustawienia **Odczytuj znaki hasła**. W polu tekstowym, które nie jest polem hasła, SandFly odczytuje „To nie jest pole hasła”, a bez klawiatury SandFly w polu tekstowym „Wymaga klawiatury SandFly w polu tekstowym”. W mapach telefonu z klawiaturą skrót polecenia to modyfikator SandFly + Y, a jeśli modyfikatorem SandFly jest Alt, modyfikator SandFly + Shift + spacja. W innych mapach przypisz go na ekranie **Skróty klawiszowe**. Możesz też przypisać polecenie do gestu lub dodać je do menu SandFly.
 
 Znaki hasła są odczytywane tylko na te dwa sposoby. Nie są zachowywane dla poleceń **Powtórz ostatnią wypowiedź**, **Przeliteruj ostatnią wypowiedź**, **Skopiuj ostatnią wypowiedź** ani **Historia mowy**, a SandFly zapisuje w dzienniku tylko liczbę znaków w polu.
 

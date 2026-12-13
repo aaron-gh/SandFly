@@ -546,7 +546,7 @@ Jeśli polecenie uruchomi się przy wyłączonym skrypcie, poza aplikacjami, w k
 
 Podaj jedną kombinację albo dwie oddzielone przecinkiem. Elementy kombinacji łączy `+`.
 
-- `sf` to klawisz SandFly. Od wersji 2 można go pominąć.
+- `sf` to modyfikator SandFly. Od wersji 2 można go pominąć.
 - Modyfikatory to `shift`, `ctrl` lub `control`, `alt` i `meta` lub `search`.
 - Możesz podać literę, cyfrę lub jeden z symboli (`.`, `/`, `;`, `'`, `-`, `=`, `[`, `]`, `\` lub znak grawisu). Możesz też użyć nazwy klawisza Androida bez prefiksu `KEYCODE_`, na przykład `space`, `enter`, `tab` lub `f5`, albo jednej z nazw `up`, `down`, `left`, `right`, `backspace`, `delete`, `esc`, `home`, `end`, `pageup`, `pagedown` i `return`.
 
@@ -711,7 +711,7 @@ sf.keys.press('enter')
 
 ### Przekazywanie wszystkich klawiszy do aplikacji {#pass-every-key-to-the-app}
 
-Od wersji 3 `sf.keys.passAll(on)` przekazuje wszystkie klawisze Androidowi i aplikacji na pierwszym planie, tak jak polecenie **Włącz lub wyłącz obsługę klawiatury przez SandFly**. Dotyczy to klawisza SandFly i jego skrótów, klawiszy trybu przeglądania, nawigacji strzałkami, kursora przeglądu oraz skrótów wszystkich skryptów, w tym bieżącego. Nadal działa przypisanie samego polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly**.
+Od wersji 3 `sf.keys.passAll(on)` przekazuje wszystkie klawisze Androidowi i aplikacji na pierwszym planie, tak jak polecenie **Włącz lub wyłącz obsługę klawiatury przez SandFly**. Dotyczy to modyfikatora SandFly i jego skrótów, klawiszy trybu przeglądania, nawigacji strzałkami, kursora przeglądu oraz skrótów wszystkich skryptów, w tym bieżącego. Nadal działa przypisanie samego polecenia **Włącz lub wyłącz obsługę klawiatury przez SandFly**.
 
 Użyj `sf.keys.passAll()` lub `sf.keys.passAll(true)`, żeby zacząć przekazywanie. `sf.keys.passAll(false)` je kończy. Wymagane jest `input`.
 
@@ -1160,7 +1160,7 @@ Przez **Skrypty** > **Nowy skrypt** możesz tworzyć skrypty bez pisania kodu. W
 ## Przykładowe skrypty {#example-scripts}
 
 - [example-plugin.lua](scripting/examples/example-plugin.lua) odczytuje nazwę aplikacji po przełączeniu i liczy jej otwarcia. Pokazuje `onAppEnter`, `sf.storage` i przełącznik. Wbudowaną kopię znajdziesz w **Skrypty** > **Dodaj przykładowy skrypt**.
-- [notepad.lua](scripting/examples/notepad.lua) otwiera notatnik z menu SandFly lub po naciśnięciu klawisza SandFly z N. Pokazuje `sf.ui.window`, listy `items` z czynnościami, okno potwierdzenia `sf.ui.confirm` otwierane nad innym oknem oraz zapisywanie danych.
+- [notepad.lua](scripting/examples/notepad.lua) otwiera notatnik z menu SandFly lub po naciśnięciu modyfikatora SandFly z N. Pokazuje `sf.ui.window`, listy `items` z czynnościami, okno potwierdzenia `sf.ui.confirm` otwierane nad innym oknem oraz zapisywanie danych.
 - [wikipedia-search.lua](scripting/examples/wikipedia-search.lua) wyszukuje artykuł i otwiera wybrany. Pokazuje ładowanie na żądanie, `sf.ui.prompt`, `sf.fetch` z JSON, `sf.ui.choose` i `sf.system.openUrl`.
 - [talking-clock.lua](scripting/examples/talking-clock.lua) odczytuje godzinę co godzinę albo pół godziny i na polecenie. Pokazuje `keepLoaded`, ustawienia listy, `onSettingChange` i liczniki.
 
