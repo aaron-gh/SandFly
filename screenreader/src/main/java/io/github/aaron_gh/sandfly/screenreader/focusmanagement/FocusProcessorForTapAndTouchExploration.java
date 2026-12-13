@@ -301,6 +301,8 @@ public class FocusProcessorForTapAndTouchExploration {
   // Whether a command ran during the touch in progress, such as a volume key long press while
   // touching the screen, so that lifting its finger activates and types nothing.
   private boolean commandDuringTouch = false;
+  // While other fingers make hold gestures, the held finger's touch exploration moves no focus.
+  private boolean hoverFocusHeld = false;
   // Plays the feedback of an activation cancelled by holding or by the edge of the screen.
   @Nullable private Runnable liftCancelledFeedback;
 
@@ -446,6 +448,7 @@ public class FocusProcessorForTapAndTouchExploration {
     isSplitTap = false;
     heldToCancel = false;
     commandDuringTouch = false;
+    hoverFocusHeld = false;
   }
 
   /**
@@ -456,6 +459,9 @@ public class FocusProcessorForTapAndTouchExploration {
   private boolean handleHoverEnterNode(
       @Nullable AccessibilityNodeInfoCompat touchedFocusableNode, EventId eventId) {
     if (isTapToType && tapToTypeKey != null) {
+      return false;
+    }
+    if (hoverFocusHeld) {
       return false;
     }
     if (fingerAtScreenEdge
@@ -782,6 +788,14 @@ public class FocusProcessorForTapAndTouchExploration {
     commandDuringTouch = true;
     postDelayHandler.cancelLongPress();
     postDelayHandler.cancelHoldToCancel();
+  }
+
+  /**
+   * Sets whether touch exploration of the touch in progress leaves the accessibility focus where it
+   * is, while other fingers make hold gestures.
+   */
+  public void setHoverFocusHeld(boolean held) {
+    hoverFocusHeld = held;
   }
 
   /**
