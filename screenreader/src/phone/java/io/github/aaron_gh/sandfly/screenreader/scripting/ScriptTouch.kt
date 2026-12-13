@@ -23,13 +23,14 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.brailleime.keyboardview.AccessibilityOverlayKeyboardView
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches
-import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
@@ -61,8 +62,8 @@ class ScriptTouch(
    * after the gesture begins. With [overKeyboard], the strokes reach the app under the braille
    * keyboard instead of typing dots. The gesture starts once no finger is on the screen: a command
    * of a hold gesture runs before the finger lifts, and a touch sent then is explored as part of
-   * that touch instead of reaching the app. After [PassThroughTouch.MAX_LIFT_WAIT_MS], or once
-   * scripts are off, it is not performed.
+   * that touch instead of reaching the app. After [MAX_LIFT_WAIT_MS], or once scripts are off, it is
+   * not performed.
    */
   fun gesture(strokes: JSONArray?, overKeyboard: Boolean, done: (Boolean) -> Unit) {
     apiCheck(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -93,8 +94,8 @@ class ScriptTouch(
       length = maxOf(length, start + duration)
     }
     val description = asApiError { builder.build() }
-    PassThroughTouch.afterLift(mainHandler, fingerDown, { closed }) { lifted ->
-      if (!lifted || closed) return@afterLift done(false)
+    afterLift(SystemClock.uptimeMillis() + MAX_LIFT_WAIT_MS, { done(false) }) {
+      if (closed) return@afterLift done(false)
       // Touch exploration would take the strokes as SandFly gestures, so touch passes through to
       // apps until the gesture ends. A lock the person or another SandFly screen holds stays theirs.
       if (gestures++ == 0) ownsPassThrough = !feedback.services.isPassThroughActive()
@@ -129,6 +130,28 @@ class ScriptTouch(
         PASS_THROUGH_WAIT_MS,
       )
     }
+  }
+
+  /**
+   * Runs [lifted] on the main thread once no finger is on the screen, or once scripts are off,
+   * looking every [LIFT_POLL_MS]; runs [timedOut] instead when a finger is still down at [deadline],
+   * in uptime.
+   */
+  private fun afterLift(deadline: Long, timedOut: () -> Unit, lifted: () -> Unit) {
+    mainHandler.post(
+      object : Runnable {
+        override fun run() {
+          when {
+            closed || !fingerDown() -> lifted()
+            SystemClock.uptimeMillis() >= deadline -> {
+              LogUtils.w(TAG, "Gesture not performed: a finger stayed on the screen")
+              timedOut()
+            }
+            else -> mainHandler.postDelayed(this, LIFT_POLL_MS)
+          }
+        }
+      }
+    )
   }
 
   /**
@@ -261,6 +284,7 @@ class ScriptTouch(
   }
 
   internal companion object {
+    private const val TAG = "ScriptTouch"
     const val MAX_STROKES = 10
     const val MAX_POINTS = 100
     const val MAX_KEYS = 100
@@ -268,6 +292,10 @@ class ScriptTouch(
     const val DEFAULT_DURATION_MS = 50L
     const val MAX_DURATION_MS = 10_000L
     const val PASS_THROUGH_WAIT_MS = 350L
+    /** How often a gesture waiting for the finger to lift looks again. */
+    const val LIFT_POLL_MS = 50L
+    /** How long a gesture waits for the finger to lift before it is given up. */
+    const val MAX_LIFT_WAIT_MS = 10_000L
     /** How long after an injected touch or key ends its events may still arrive. */
     const val INPUT_EVENT_DELAY_MS = 500L
 

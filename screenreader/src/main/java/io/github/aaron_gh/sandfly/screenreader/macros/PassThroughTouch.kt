@@ -32,7 +32,6 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
-import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -47,10 +46,6 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Touches running at the same time share the pass-through lock, which is released when the last of
  * them ends. A lock held by another feature, such as the braille keyboard, is left alone and no
  * touch is made.
- *
- * A touch starts once no finger is on the screen, as [afterLift] waits: a command of a hold
- * gesture, or a swipe run before the finger lifts, runs while the finger is still down, and a touch
- * dispatched then lands inside that touch, where touch exploration takes it instead of the app.
  */
 object PassThroughTouch {
   private const val TAG = "PassThroughTouch"
@@ -66,12 +61,6 @@ object PassThroughTouch {
    * far beside it, then back. Far less than the touch slop, so apps take it as a touch held still.
    */
   const val NUDGE_PX = 1f
-
-  /** How often a touch waiting for the finger to lift looks again. */
-  const val LIFT_POLL_MS = 50L
-
-  /** How long a touch waits for the finger to lift before it is given up. */
-  const val MAX_LIFT_WAIT_MS = 10_000L
 
   private val main = Handler(Looper.getMainLooper())
 
@@ -139,21 +128,7 @@ object PassThroughTouch {
     done: (Boolean) -> Unit,
   ): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || isLockedElsewhere(service)) return false
-    if (service.feedbackReturner == null) return false
-    afterLift(main, TouchInteractionMonitor::isFingerDown, { serviceGone(service) }) { lifted ->
-      if (lifted) startGesture(service, gesture, done) else done(false)
-    }
-    return true
-  }
-
-  /** Performs [gesture] as [performGesture] does, once no finger is on the screen. */
-  private fun startGesture(
-    service: SandFlyService,
-    gesture: GestureDescription,
-    done: (Boolean) -> Unit,
-  ) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || isLockedElsewhere(service)) return done(false)
-    val pipeline = service.feedbackReturner ?: return done(false)
+    val pipeline = service.feedbackReturner ?: return false
     acquire(service, pipeline)
     var ended = false
     val end = { performed: Boolean ->
@@ -184,39 +159,7 @@ object PassThroughTouch {
       },
       PASS_THROUGH_WAIT_MS,
     )
-  }
-
-  /** Whether SandFly is off or being turned off, so that a waiting touch is given up. */
-  private fun serviceGone(service: SandFlyService): Boolean =
-    !SandFlyService.isServiceActive() || service.feedbackReturner == null
-
-  /**
-   * Calls [then] on the main thread through [handler] with true once [fingerDown] is false, looking
-   * every [LIFT_POLL_MS], or with false when [stopped] turns true first or a finger is still down
-   * after [MAX_LIFT_WAIT_MS].
-   */
-  internal fun afterLift(
-    handler: Handler,
-    fingerDown: () -> Boolean,
-    stopped: () -> Boolean,
-    then: (Boolean) -> Unit,
-  ) {
-    val deadline = SystemClock.uptimeMillis() + MAX_LIFT_WAIT_MS
-    handler.post(
-      object : Runnable {
-        override fun run() {
-          when {
-            stopped() -> then(false)
-            !fingerDown() -> then(true)
-            SystemClock.uptimeMillis() >= deadline -> {
-              LogUtils.w(TAG, "Touch not made: a finger stayed on the screen")
-              then(false)
-            }
-            else -> handler.postDelayed(this, LIFT_POLL_MS)
-          }
-        }
-      }
-    )
+    return true
   }
 
   /** Takes the pass-through lock over the whole screen for a touch, or shares it. */
@@ -327,23 +270,7 @@ object PassThroughTouch {
     done: (Boolean) -> Unit,
   ): Boolean {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return false
-    if (service.feedbackReturner == null) return false
-    afterLift(main, TouchInteractionMonitor::isFingerDown, { stopped() || serviceGone(service) }) {
-      lifted ->
-      if (lifted) startParts(service, part, stopped, done) else done(false)
-    }
-    return true
-  }
-
-  /** Performs the touch as [performParts] does, once no finger is on the screen. */
-  private fun startParts(
-    service: SandFlyService,
-    part: (Int) -> TouchSegment?,
-    stopped: () -> Boolean,
-    done: (Boolean) -> Unit,
-  ) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || isLockedElsewhere(service)) return done(false)
-    val pipeline = service.feedbackReturner ?: return done(false)
+    val pipeline = service.feedbackReturner ?: return false
     val size = ScreenUtils.getRealScreenSize(service)
     val maxX = (size.x - 1).toFloat()
     acquire(service, pipeline)
@@ -441,5 +368,6 @@ object PassThroughTouch {
     }
     // Android applies the pass-through region a moment later.
     main.postDelayed({ dispatch(0) }, PASS_THROUGH_WAIT_MS)
+    return true
   }
 }

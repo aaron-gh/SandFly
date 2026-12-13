@@ -20,7 +20,6 @@ import android.accessibilityservice.AccessibilityService
 import android.os.Looper
 import android.view.accessibility.AccessibilityEvent
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
-import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import java.lang.reflect.Proxy
 import java.util.concurrent.TimeUnit
 import org.json.JSONArray
@@ -64,7 +63,7 @@ class ScriptTouchLiftTest {
     touch.gesture(tap(), overKeyboard = false) { results += it }
     advance(1_000)
     fingerDown = false
-    advance(PassThroughTouch.LIFT_POLL_MS + ScriptTouch.PASS_THROUGH_WAIT_MS)
+    advance(ScriptTouch.LIFT_POLL_MS + ScriptTouch.PASS_THROUGH_WAIT_MS)
 
     shadowOf(service).gesturesDispatched.single().callback().onCompleted(null)
     assertEquals(listOf(true), results)
@@ -82,7 +81,7 @@ class ScriptTouchLiftTest {
   @Test
   fun gestureIsGivenUpWhenTheFingerStaysDown() {
     touch.gesture(tap(), overKeyboard = false) { results += it }
-    advance(PassThroughTouch.MAX_LIFT_WAIT_MS + PassThroughTouch.LIFT_POLL_MS)
+    advance(ScriptTouch.MAX_LIFT_WAIT_MS + ScriptTouch.LIFT_POLL_MS)
     fingerDown = false
     advance(1_000)
 
@@ -95,7 +94,7 @@ class ScriptTouchLiftTest {
     touch.gesture(tap(), overKeyboard = false) { results += it }
     advance(500)
     touch.close()
-    advance(PassThroughTouch.LIFT_POLL_MS + ScriptTouch.PASS_THROUGH_WAIT_MS)
+    advance(ScriptTouch.LIFT_POLL_MS + ScriptTouch.PASS_THROUGH_WAIT_MS)
 
     assertTrue(shadowOf(service).gesturesDispatched.isEmpty())
     assertEquals(listOf(false), results)
