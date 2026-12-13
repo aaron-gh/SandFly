@@ -391,9 +391,9 @@ For developers, the API is described in [Using the braille display from another 
 **Braille** > **Braille dictionary** changes text on a braille display, such as a symbol into a word, or text left off the display. Its entries are separate from the speech dictionary, which changes how text is spoken.
 
 1. Choose **Add a replacement**.
-2. Enter the **Text** and what to **Replace with**. An empty replacement leaves the text off the display.
+2. Enter the **Text** and, in **Say as**, what to show instead. Leave **Say as** empty to leave the text off the display.
 3. To use the entry in one app only, choose **All apps** under **App**, then the app.
-4. Choose **Whole words only** or **Regular expression** if needed.
+4. Choose **Whole words only** or **Regular expression** if needed. See [](#speech-regular-expressions).
 5. Choose **OK**.
 
 Entries apply in order. As in the speech dictionary, entries for one app are listed under the name of the app, after the entries for **All apps**. Text being typed and the speech, symbol and braille dictionary screens are shown as they are. **Export to file** and **Import from file** save and read the list.

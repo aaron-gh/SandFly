@@ -246,7 +246,7 @@ To add an entry:
 3. In **Text**, enter the text to find. In **Say as**, enter what to say instead. Leave **Say as** empty to leave the text out.
 4. To use the entry in one app only, choose **All apps** under **App**, then the app.
 5. In **Text-to-speech engine**, choose **All engines**, or the engine the entry is for.
-6. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression.
+6. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression. See [](#speech-regular-expressions).
 7. Choose **OK**.
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
@@ -260,6 +260,46 @@ An entry for one text-to-speech engine applies only to text that engine says: as
 To speak text without the entries, such as to hear how the speech engine pronounces a word, turn off **Speech** > **Use speech dictionary**. The entries are kept. The **Turn speech dictionary on or off** command, in the **Speech** category, turns the setting on or off and announces "Speech dictionary on" or "Speech dictionary off". The symbol dictionary still applies while the speech dictionary is off.
 
 The braille dictionary, for braille displays, is in braille settings. See [](#braille).
+
+#### Regular expressions {#speech-regular-expressions}
+
+With **Regular expression** on, the text to find in the speech dictionary and the braille dictionary is a regular expression, as is the item text of macro steps and tests with **Regular expression** on. SandFly uses Java regular expressions, as Android apps do.
+
+| Expression | Matches |
+| --- | --- |
+| `.` | Any one character. |
+| `*` | The character or group before it, any number of times or not at all. |
+| `+` | The character or group before it, once or more. |
+| `?` | The character or group before it, once or not at all. |
+| `{2,4}` | The character or group before it, 2 to 4 times. |
+| `[abc]` | One of the characters in the brackets. `[a-z]` is a range. |
+| `[^abc]` | One character that isn't in the brackets. |
+| `\d` | A digit. |
+| `\s` | A space, tab or line break. |
+| `\w` | A letter, digit or underscore, in any language. |
+| `\b` | The start or end of a word. |
+| `^` and `$` | The start and end of the text. |
+| `(` and `)` | A group: `(ha)+` matches "ha", "haha" and "hahaha". |
+
+A vertical bar matches what is on either side of it: `cat|dog` matches "cat" or "dog", and `(Send|OK)` either word inside a longer expression. To match one of the characters `.*+?^$|()[]{}\` itself, put a backslash before it: `\.` matches a period and `\?` a question mark.
+
+In the speech and braille dictionaries, a regular expression matches letters only in the case you type. To ignore case, start it with `(?i)`: `(?i)wifi` matches "wifi", "WiFi" and "WIFI", also in other alphabets. Entries without **Regular expression** always ignore case. Macros always ignore case.
+
+**Whole words only** doesn't apply to a regular expression. Put `\b` at the start and end instead: `\bcat\b` matches "cat" but not "category".
+
+In **Say as**, `$1` is the text the first group matched, `$2` the second, and `$0` the whole match. To say a dollar sign, type `\$`; for a backslash, type `\\`. An entry whose replacement names a group that the expression doesn't have changes nothing.
+
+Examples for the speech dictionary:
+
+- `(?i)\bwi-?fi\b`, said as `Wi-Fi`: "wifi", "WiFi" and "wi-fi" are all said the same way.
+- `(\d+)%`, said as `$1 percent`: "50%" is said "50 percent".
+- `(\d+):(\d\d)`, said as `$1 hours $2`: "10:30" is said "10 hours 30".
+- `!{2,}`, said as `!`: "!!!" is said as one exclamation mark.
+- `\b\d{6,}\b`, said as `number`: numbers of 6 digits or more are said "number".
+
+In a macro, **Tap item** with the item text `^(Send|Submit)$` and **Regular expression** on taps an item whose whole text is "Send" or "Submit", in any case.
+
+A dictionary entry changes every match in the text. Text longer than 5,000 characters, such as a whole page read at once, isn't searched with regular expressions. Macros search the first 1,000 characters of each text. Macros and **Import from file** refuse an expression that repeats a group with repetition or a vertical bar inside it, such as `(a+)+`.
 
 #### Symbol dictionary {#speech-symbol-dictionary}
 
