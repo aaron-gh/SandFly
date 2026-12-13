@@ -4209,18 +4209,19 @@ public class SelectorController implements UserInputEventListener {
   }
 
   /**
-   * Scrolls a page forward or back. Lists that don't move for their scroll action get a swipe
-   * instead.
+   * Scrolls a page forward or back, for the Scroll reading control and the Scroll forward and Scroll
+   * back commands. Lists that don't move for their scroll action get a swipe instead. Returns
+   * whether the scroll action was performed or a swipe is waiting.
    */
-  private void scrollForwardBackward(EventId eventId, boolean forward) {
+  public boolean scrollForwardBackward(EventId eventId, boolean forward) {
     if (pageScroller != null) {
-      pageScroller.scroll(eventId, forward);
-      return;
+      return pageScroller.scroll(eventId, forward);
     }
-    pipeline.returnFeedback(eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
+    return pipeline.returnFeedback(
+        eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
   }
 
-  /** Stops a swipe that the Scroll reading control has waiting, such as when a key is pressed. */
+  /** Stops a swipe that a page scroll has waiting, such as when a key is pressed. */
   public void cancelPageScroll() {
     if (pageScroller != null) {
       pageScroller.cancel();

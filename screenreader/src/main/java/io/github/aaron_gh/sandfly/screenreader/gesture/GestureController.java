@@ -858,12 +858,12 @@ public class GestureController {
       result =
           swipeForVerticalScroll(action)
               || pullToRefresh.pullIfAtTop(eventId)
-              || pipeline.returnFeedback(eventId, Feedback.focusDirection(PREVIOUS_PAGE))
+              || scrollPage(/* forward= */ false, eventId)
               || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_forward))) {
       result =
           swipeForVerticalScroll(action)
-              || pipeline.returnFeedback(eventId, Feedback.focusDirection(NEXT_PAGE))
+              || scrollPage(/* forward= */ true, eventId)
               || swipeSidewaysForPageScroll(action);
     } else if (action.equals(service.getString(R.string.shortcut_value_scroll_up))) {
       // Scroll up moves the content up, toward the end of the list.
@@ -2130,6 +2130,18 @@ public class GestureController {
       logNoHomeScreenSwipe(action);
     }
     return sent;
+  }
+
+  /**
+   * Scrolls a page for Scroll forward or Scroll back. Outside the home screen and the lock screen, a
+   * list that doesn't move for its scroll action gets a swipe, as with the Scroll reading control.
+   */
+  private boolean scrollPage(boolean forward, EventId eventId) {
+    if (swipeUp.isHomeScreenShown() || swipeUp.isLockScreenShown()) {
+      return pipeline.returnFeedback(
+          eventId, Feedback.focusDirection(forward ? NEXT_PAGE : PREVIOUS_PAGE));
+    }
+    return selectorController.scrollForwardBackward(eventId, forward);
   }
 
   /**

@@ -160,6 +160,8 @@ In the default gesture layout, two-finger swipes go to the app and scroll it. Wi
 
 In a PDF view that offers no scroll actions, such as the PDF viewer of Google Drive and other apps that use the Android PDF viewer library, **Scroll forward**, **Scroll back**, **Scroll up**, **Scroll down**, **Scroll left** and **Scroll right** send a one-finger swipe over the PDF view instead: up for **Scroll forward** and **Scroll up**, down for **Scroll back** and **Scroll down**, and left or right for **Scroll left** and **Scroll right**. The swipe goes over most of the view, so the document moves by most of a screen. This needs Android 13 or later.
 
+When a list that scrolls up and down doesn't move for **Scroll forward** or **Scroll back**, SandFly sends a swipe up or down over the list instead, as the **Scroll** reading control does. This isn't done on the home screen or the lock screen, and needs Android 13 or later.
+
 On a phone, if a two-finger scroll moves the focused item out of view, SandFly can move focus to a visible item in the same list. When you run **Scroll forward** or **Scroll back** from a list item, focus moves with the list.
 
 When nothing on the screen can scroll that way, such as at the end of a list, **Scroll forward**, **Scroll back** and these four commands play the **Action done or end reached** sound. At the top of a list, **Scroll back** and **Scroll down** pull the list down instead, with no sound. From a braille display, **Scroll forward** and **Scroll back** play the **Braille command failed** sound instead.
