@@ -83,7 +83,11 @@ class ChoiceList(
     list.adapter =
       ArrayAdapter(list.context, AndroidR.layout.simple_list_item_single_choice, labels)
     val checked = shown.indexOfFirst { it.first == selected }
-    if (checked >= 0) list.setItemChecked(checked, true)
+    if (checked >= 0) {
+      list.setItemChecked(checked, true)
+      // In a long list, the chosen value can be far from the top.
+      list.setSelection(checked)
+    }
   }
 
   private companion object {

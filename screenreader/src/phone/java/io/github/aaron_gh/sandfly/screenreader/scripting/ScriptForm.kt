@@ -21,23 +21,28 @@ import android.content.Context
 import android.text.InputType
 import android.util.TypedValue
 import android.view.View
+import android.view.View.MeasureSpec
+import android.view.ViewGroup
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
 import android.widget.CheckedTextView
 import android.widget.EditText
 import android.view.inputmethod.EditorInfo
 import android.widget.LinearLayout
-import android.widget.ScrollView
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.widget.SwitchCompat
-import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
+import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doAfterTextChanged
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import org.json.JSONArray
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 import kotlin.math.roundToInt
@@ -56,13 +61,24 @@ class ScriptForm(
       setPadding(dp(PADDING_DP))
     }
 
+  // The height that the form shows at once, for the height of its lists.
+  private var viewport = 0
+
   val view: View =
-    ScrollView(context).apply {
-      for (spec in items.items().filterIsInstance<JSONObject>()) {
-        add(spec, after = null)
+    object : NestedScrollView(context) {
+        override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+          if (MeasureSpec.getMode(heightSpec) != MeasureSpec.UNSPECIFIED) {
+            viewport = MeasureSpec.getSize(heightSpec)
+          }
+          super.onMeasure(widthSpec, heightSpec)
+        }
       }
-      addView(column)
-    }
+      .apply {
+        for (spec in items.items().filterIsInstance<JSONObject>()) {
+          add(spec, after = null)
+        }
+        addView(column)
+      }
 
   val size: Int
     get() = controls.size
@@ -89,11 +105,12 @@ class ScriptForm(
   }
 
   /** Moves SandFly's focus to the item, or to its first row. */
-  fun focus(id: String) {
-    val target = controls[id]?.focusTarget() ?: return
-    target.post {
-      target.performAccessibilityAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS, null)
-    }
+  fun focus(id: String) = controls[id]?.focus()
+
+  /** The most a list is high: the height of the form, or of the screen before it has one. */
+  private fun maxListHeight(): Int {
+    val shown = viewport.takeIf { it > 0 } ?: context.resources.displayMetrics.heightPixels
+    return (shown - 2 * dp(PADDING_DP) - 2 * dp(GAP_DP)).coerceAtLeast(dp(MIN_LIST_DP))
   }
 
   private fun controlOf(spec: JSONObject): Control {
@@ -125,6 +142,13 @@ class ScriptForm(
     open fun value(): Any? = null
 
     open fun focusTarget(): View = view
+
+    open fun focus() {
+      val target = focusTarget()
+      target.post {
+        target.performAccessibilityAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS, null)
+      }
+    }
 
     protected abstract fun apply(props: JSONObject)
 
@@ -273,72 +297,136 @@ class ScriptForm(
   }
 
   /**
-   * Rows to activate, such as the notes of a notepad. Double-tapping a row sends its value, and
-   * the row's actions are in SandFly's Actions menu.
+   * Rows of a list, laid out only as far as they are on screen, so that a long list doesn't build
+   * thousands of views. Inside the form's scroll view, the list is at most as high as the form.
    */
-  private inner class Rows(id: String) : Control(id) {
-    private val label = TextView(context).apply { isVisible = false }
-    private val rows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-    private var options: List<Pair<String, String>> = emptyList()
-    private var actions: List<String> = emptyList()
-    private var empty = ""
+  private abstract inner class RowList(id: String) : Control(id) {
+    protected val label = TextView(context).apply { isVisible = false }
+    protected var options: List<Pair<String, String>> = emptyList()
+    private var enabled = true
+    protected val list =
+      object : RecyclerView(context) {
+        override fun onMeasure(widthSpec: Int, heightSpec: Int) {
+          // Without a limit, as in the form's scroll view, it would lay out every row.
+          val most = maxListHeight()
+          val mode = MeasureSpec.getMode(heightSpec)
+          val unlimited =
+            mode == MeasureSpec.UNSPECIFIED ||
+              (mode == MeasureSpec.AT_MOST && MeasureSpec.getSize(heightSpec) > most)
+          val capped =
+            if (unlimited) MeasureSpec.makeMeasureSpec(most, MeasureSpec.AT_MOST) else heightSpec
+          super.onMeasure(widthSpec, capped)
+        }
+      }
     override val view =
       LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(0, dp(GAP_DP), 0, dp(GAP_DP))
         addView(label)
-        addView(rows)
       }
 
     init {
-      ViewCompat.setAccessibilityDelegate(
-        rows,
-        object : AccessibilityDelegateCompat() {
-          override fun onInitializeAccessibilityNodeInfo(
+      list.layoutManager =
+        object : LinearLayoutManager(context) {
+          override fun getSelectionModeForAccessibility(
+            recycler: RecyclerView.Recycler,
+            state: RecyclerView.State,
+          ): Int = selectionMode()
+
+          override fun onInitializeAccessibilityNodeInfoForItem(
+            recycler: RecyclerView.Recycler,
+            state: RecyclerView.State,
             host: View,
             info: AccessibilityNodeInfoCompat,
           ) {
-            super.onInitializeAccessibilityNodeInfo(host, info)
-            info.setCollectionInfo(
-              CollectionInfoCompat.obtain(
-                options.size,
-                1,
-                false,
-                CollectionInfoCompat.SELECTION_MODE_NONE,
-              )
+            val index = getPosition(host)
+            info.setCollectionItemInfo(
+              CollectionItemInfoCompat.obtain(index, 1, 0, 1, false, isSelected(index))
             )
           }
-        },
-      )
+        }
+      list.itemAnimator = null
+      list.adapter =
+        object : RecyclerView.Adapter<Row>() {
+          override fun getItemCount(): Int = options.size
+
+          override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Row =
+            Row(rowView()).also { row ->
+              row.itemView.layoutParams = RecyclerView.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+              row.itemView.isFocusable = true
+              row.itemView.setPadding(dp(GAP_DP), dp(ROW_DP), dp(GAP_DP), dp(ROW_DP))
+              onCreated(row)
+            }
+
+          override fun onBindViewHolder(row: Row, position: Int) {
+            row.itemView.isEnabled = enabled
+            onBind(row, position, options[position].first)
+          }
+        }
+      view.addView(list, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     }
 
-    override fun focusTarget(): View = rows.getChildAt(0) ?: view
+    /** The value of the row that [row] shows, or null while it shows none. */
+    protected fun valueOf(row: Row): String? =
+      row.bindingAdapterPosition.takeIf { it in options.indices }?.let { options[it].first }
+
+    protected fun showRows() {
+      @Suppress("NotifyDataSetChanged") // The whole list is new.
+      list.adapter?.notifyDataSetChanged()
+    }
+
+    protected abstract fun rowView(): TextView
+
+    protected open fun onCreated(row: Row) {}
+
+    protected abstract fun onBind(row: Row, index: Int, value: String)
+
+    protected open fun selectionMode(): Int = CollectionInfoCompat.SELECTION_MODE_NONE
+
+    protected open fun isSelected(index: Int): Boolean = false
 
     override fun apply(props: JSONObject) {
       props.text("label")?.let {
         label.text = it
         label.isVisible = it.isNotEmpty()
       }
-      props.text("empty")?.let { empty = it }
-      if (props.has("actions")) actions = props.optJSONArray("actions").strings()
-      if (props.has("items")) options = props.optJSONArray("items").options()
-      if (props.has("items") || props.has("actions") || props.has("empty")) showRows()
-    }
-
-    private fun showRows() {
-      rows.removeAllViews()
-      if (options.isEmpty() && empty.isNotEmpty()) {
-        rows.addView(TextView(context).apply { text = empty })
-        return
+      if (props.has("enabled") && props.optBoolean("enabled", true) != enabled) {
+        enabled = !enabled
+        showRows()
       }
-      options.forEachIndexed { index, (value, text) -> rows.addView(row(index, value, text)) }
+    }
+  }
+
+  private class Row(view: TextView) : RecyclerView.ViewHolder(view) {
+    val text = view
+    // The ids of the row's actions in SandFly's Actions menu.
+    val actionIds = ArrayList<Int>()
+  }
+
+  /**
+   * Rows to activate, such as the notes of a notepad. Double-tapping a row sends its value, and
+   * the row's actions are in SandFly's Actions menu.
+   */
+  private inner class Rows(id: String) : RowList(id) {
+    private val emptyText = TextView(context).apply { isVisible = false }
+    private var actions: List<String> = emptyList()
+    private var empty = ""
+
+    init {
+      view.addView(emptyText)
     }
 
-    private fun row(index: Int, value: String, text: String): View =
+    override fun focus() {
+      if (options.isEmpty()) return super.focus()
+      list.scrollToPosition(0)
+      list.post {
+        val first = list.findViewHolderForAdapterPosition(0)?.itemView ?: view
+        first.performAccessibilityAction(AccessibilityNodeInfoCompat.ACTION_ACCESSIBILITY_FOCUS, null)
+      }
+    }
+
+    override fun rowView(): TextView =
       TextView(context).apply {
-        this.text = text
-        isFocusable = true
-        setPadding(dp(GAP_DP), dp(ROW_DP), dp(GAP_DP), dp(ROW_DP))
         setBackgroundResource(
           TypedValue()
             .also {
@@ -346,32 +434,41 @@ class ScriptForm(
             }
             .resourceId
         )
-        setOnClickListener { emit(this@Rows.id, "select", value) }
-        setOnLongClickListener {
-          emit(this@Rows.id, "longPress", value)
-          true
-        }
-        ViewCompat.setAccessibilityDelegate(
-          this,
-          object : AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(
-              host: View,
-              info: AccessibilityNodeInfoCompat,
-            ) {
-              super.onInitializeAccessibilityNodeInfo(host, info)
-              info.setCollectionItemInfo(
-                CollectionItemInfoCompat.obtain(index, 1, 0, 1, false, false)
-              )
+      }
+
+    override fun onCreated(row: Row) {
+      row.itemView.setOnClickListener { valueOf(row)?.let { emit(id, "select", it) } }
+      row.itemView.setOnLongClickListener {
+        valueOf(row)?.let { emit(id, "longPress", it) }
+        true
+      }
+    }
+
+    override fun onBind(row: Row, index: Int, value: String) {
+      row.text.text = options[index].second
+      row.actionIds.forEach { ViewCompat.removeAccessibilityAction(row.itemView, it) }
+      row.actionIds.clear()
+      for (action in actions) {
+        val actionId =
+          ViewCompat.addAccessibilityAction(row.itemView, action) { _, _ ->
+            valueOf(row)?.let {
+              emit(id, "action", jsonObject("value" to it, "action" to action))
             }
-          },
-        )        // After the delegate, which would otherwise replace them.
-        for (action in actions) {
-          ViewCompat.addAccessibilityAction(this, action) { _, _ ->
-            emit(this@Rows.id, "action", jsonObject("value" to value, "action" to action))
             true
           }
-        }
+        if (actionId != View.NO_ID) row.actionIds += actionId
       }
+    }
+
+    override fun apply(props: JSONObject) {
+      super.apply(props)
+      props.text("empty")?.let { empty = it }
+      if (props.has("actions")) actions = props.optJSONArray("actions").strings()
+      if (props.has("items")) options = props.optJSONArray("items").options()
+      if (props.has("items") || props.has("actions")) showRows()
+      emptyText.text = empty
+      emptyText.isVisible = options.isEmpty() && empty.isNotEmpty()
+    }
   }
 
   private inner class Switch(id: String) : Control(id) {
@@ -400,88 +497,44 @@ class ScriptForm(
     }
   }
 
-  private inner class Choices(id: String, private val selectable: Boolean) : Control(id) {
-    private val label = TextView(context).apply { isVisible = false }
-    private val rows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
-    private var options: List<Pair<String, String>> = emptyList()
+  private inner class Choices(id: String, private val selectable: Boolean) : RowList(id) {
     private var selected: String? = null
-    override val view =
-      LinearLayout(context).apply {
-        orientation = LinearLayout.VERTICAL
-        setPadding(0, dp(GAP_DP), 0, dp(GAP_DP))
-        addView(label)
-        addView(rows)
-      }
-
-    init {
-      ViewCompat.setAccessibilityDelegate(
-        rows,
-        object : AccessibilityDelegateCompat() {
-          override fun onInitializeAccessibilityNodeInfo(
-            host: View,
-            info: AccessibilityNodeInfoCompat,
-          ) {
-            super.onInitializeAccessibilityNodeInfo(host, info)
-            info.setCollectionInfo(
-              CollectionInfoCompat.obtain(options.size, 1, false, choiceMode())
-            )
-          }
-        },
-      )
-    }
 
     override fun value(): Any? = selected.takeIf { selectable }
 
-    override fun apply(props: JSONObject) {
-      props.text("label")?.let {
-        label.text = it
-        label.isVisible = it.isNotEmpty()
+    override fun rowView(): TextView =
+      if (selectable) CheckedTextView(context).apply { setCheckMarkDrawable(checkMark()) }
+      else TextView(context)
+
+    override fun onCreated(row: Row) {
+      if (!selectable) return
+      row.itemView.setOnClickListener {
+        val value = valueOf(row) ?: return@setOnClickListener
+        val before = options.indexOfFirst { it.first == selected }
+        selected = value
+        if (before >= 0) list.adapter?.notifyItemChanged(before)
+        list.adapter?.notifyItemChanged(row.bindingAdapterPosition)
+        changed(value)
       }
+    }
+
+    override fun onBind(row: Row, index: Int, value: String) {
+      row.text.text = options[index].second
+      (row.text as? CheckedTextView)?.isChecked = value == selected
+    }
+
+    override fun selectionMode(): Int =
+      if (selectable) CollectionInfoCompat.SELECTION_MODE_SINGLE
+      else CollectionInfoCompat.SELECTION_MODE_NONE
+
+    override fun isSelected(index: Int): Boolean = options.getOrNull(index)?.first == selected
+
+    override fun apply(props: JSONObject) {
+      super.apply(props)
       if (props.has("value")) selected = props.text("value")
       if (props.has("items")) options = props.optJSONArray("items").options()
       if (props.has("items") || props.has("value")) showRows()
     }
-
-    private fun showRows() {
-      rows.removeAllViews()
-      options.forEachIndexed { index, (value, text) -> rows.addView(row(index, value, text)) }
-    }
-
-    private fun row(index: Int, value: String, text: String): View =
-      (if (selectable) CheckedTextView(context) else TextView(context)).apply {
-        this.text = text
-        isFocusable = true
-        setPadding(dp(GAP_DP), dp(ROW_DP), dp(GAP_DP), dp(ROW_DP))
-        if (this is CheckedTextView) {
-          setCheckMarkDrawable(checkMark())
-          isChecked = value == selected
-          setOnClickListener {
-            selected = value
-            (0..<rows.childCount).forEach {
-              (rows.getChildAt(it) as CheckedTextView).isChecked = it == index
-            }
-            changed(value)
-          }
-        }
-        ViewCompat.setAccessibilityDelegate(
-          this,
-          object : AccessibilityDelegateCompat() {
-            override fun onInitializeAccessibilityNodeInfo(
-              host: View,
-              info: AccessibilityNodeInfoCompat,
-            ) {
-              super.onInitializeAccessibilityNodeInfo(host, info)
-              info.setCollectionItemInfo(
-                CollectionItemInfoCompat.obtain(index, 1, 0, 1, false, value == selected)
-              )
-            }
-          },
-        )
-      }
-
-    private fun choiceMode(): Int =
-      if (selectable) CollectionInfoCompat.SELECTION_MODE_SINGLE
-      else CollectionInfoCompat.SELECTION_MODE_NONE
 
     private fun checkMark(): Int =
       TypedValue()
@@ -494,7 +547,8 @@ class ScriptForm(
     private const val GAP_DP = 8
     private const val ROW_DP = 12
     private const val MAX_STEPS = 10_000
-    private const val MAX_ROWS = 500
+    private const val MIN_LIST_DP = 200
+    const val MAX_ROWS = 5000
     private val TYPES = setOf("label", "heading", "edit", "switch", "button", "list", "items", "slider")
 
     fun check(items: JSONArray?) {
