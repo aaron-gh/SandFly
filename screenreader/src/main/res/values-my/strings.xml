@@ -2284,6 +2284,7 @@
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <string name="title_pref_typing_hold_keys_down">တို့ထိ၍ ဖိထားမှု ကြာချိန်ပြီးနောက် ကီးများကို ဖိထားရန်</string>
     <string name="shortcut_move_to_item_left">ဘယ်ဘက်ရှိ အရာသို့ ရွှေ့ရန်</string>

@@ -25,7 +25,8 @@ import java.util.function.BiFunction;
  * VibrationEffect.Composition.
  *
  * <p>The Vibration type setting ({@link #setType}) can rule out the premium haptic, or both the
- * premium and the amplitude haptic.
+ * premium and the amplitude haptic, or play Android's predefined heavy click in place of every
+ * pattern.
  *
  * <p>The fallback comes first. The amplitude haptic follows a sentinel value of -9998, and the
  * premium follows a sentinel value of -9999. If there is no sentinel, the array is assumed to be a
@@ -61,6 +62,7 @@ public class HapticPatternParser {
   private float strength = 1f;
   private boolean playsPrimitives = true;
   private boolean playsAmplitudes = true;
+  private boolean playsHeavyClick = false;
 
   /** Vibration type: primitives where the vibrator has them. Also the default. */
   public static final String TYPE_EFFECTS = "effects";
@@ -70,6 +72,12 @@ public class HapticPatternParser {
 
   /** Vibration type: on and off times only. */
   public static final String TYPE_ON_OFF = "on_off";
+
+  /**
+   * Vibration type: Android's predefined {@link VibrationEffect#EFFECT_HEAVY_CLICK} in place of
+   * every pattern, from Android 10. Vibration strength doesn't change it.
+   */
+  public static final String TYPE_HEAVY_CLICK = "heavy_click";
 
   /** The primitives SandFly's own patterns use. */
   private static final int[] PATTERN_PRIMITIVES = {
@@ -125,15 +133,20 @@ public class HapticPatternParser {
   }
 
   /**
-   * Sets the Vibration type: {@link #TYPE_EFFECTS} (or null), {@link #TYPE_PULSES} or {@link
-   * #TYPE_ON_OFF}. A pattern without the form for the type plays the next simpler form it has.
+   * Sets the Vibration type: {@link #TYPE_EFFECTS} (or null), {@link #TYPE_PULSES}, {@link
+   * #TYPE_ON_OFF} or {@link #TYPE_HEAVY_CLICK}. A pattern without the form for the type plays the
+   * next simpler form it has. Before Android 10, {@link #TYPE_HEAVY_CLICK} plays as {@link
+   * #TYPE_EFFECTS}.
    */
   public void setType(@Nullable String type) {
+    playsHeavyClick = TYPE_HEAVY_CLICK.equals(type) && BuildVersionUtils.isAtLeastQ();
     playsPrimitives = !TYPE_PULSES.equals(type) && !TYPE_ON_OFF.equals(type);
     playsAmplitudes = !TYPE_ON_OFF.equals(type);
   }
 
-  /** The Vibration types [vibrator] can play, most detailed first. */
+  /**
+   * The Vibration types [vibrator] can play, most detailed first, then {@link #TYPE_HEAVY_CLICK}.
+   */
   public static List<String> availableTypes(@Nullable Vibrator vibrator) {
     List<String> types = new ArrayList<>();
     if (vibrator == null || !vibrator.hasVibrator()) {
@@ -146,6 +159,9 @@ public class HapticPatternParser {
       types.add(TYPE_PULSES);
     }
     types.add(TYPE_ON_OFF);
+    if (BuildVersionUtils.isAtLeastQ()) {
+      types.add(TYPE_HEAVY_CLICK);
+    }
     return types;
   }
 
@@ -161,6 +177,9 @@ public class HapticPatternParser {
    * <p>See the {@link HapticPatternParser} class docs for the definition spec.
    */
   public VibrationEffect parse(int[] pattern) {
+    if (playsHeavyClick) {
+      return heavyClick();
+    }
     int splitIndex = indexOf(pattern, SENTINEL_SEPARATOR);
     if (playsPrimitives && splitIndex >= 0 && BuildVersionUtils.isAtLeastR()) {
       @Nullable VibrationEffect effect = parseComposition(pattern, splitIndex + 1);
@@ -181,6 +200,11 @@ public class HapticPatternParser {
     }
 
     return parseFallback(pattern, fallbackEnd);
+  }
+
+  @TargetApi(VERSION_CODES.Q)
+  private static VibrationEffect heavyClick() {
+    return VibrationEffect.createPredefined(VibrationEffect.EFFECT_HEAVY_CLICK);
   }
 
   /**

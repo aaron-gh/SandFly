@@ -27,6 +27,7 @@ The **Vibration** group of **Sound and vibration** has these settings. On device
   - **Haptic effects**: composed effects such as clicks and ticks, on Android 11 and later with a vibrator that supports them.
   - **Pulses**: vibrations of varying strength, on vibrators that can vary their strength.
   - **On and off**: the vibrator turns on and off at full strength. Every vibrator can play this type.
+  - **Heavy click**: every vibration plays as the predefined Android heavy click, in place of its pattern. Vibrations that are off stay off. **Vibration strength** doesn't apply. On Android 10 and later.
 
 If vibrations feel weak with **Haptic effects**, choose **Pulses** and raise **Vibration strength**.
 

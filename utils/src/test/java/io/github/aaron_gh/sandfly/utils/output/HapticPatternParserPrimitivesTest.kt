@@ -16,7 +16,9 @@
 
 package io.github.aaron_gh.sandfly.utils.output
 
+import android.os.VibrationEffect
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -74,6 +76,27 @@ class HapticPatternParserPrimitivesTest {
     parser.parse(pattern)
     assertArrayEquals(longArrayOf(0, 30), fallback)
     assertNull(timings)
+  }
+
+  @Test
+  fun heavyClickReplacesEveryForm() {
+    val parser = parser()
+    parser.setType(HapticPatternParser.TYPE_HEAVY_CLICK)
+    parser.setStrength(0.5f)
+    for (p in listOf(pattern, intArrayOf(0, 30), intArrayOf(0, 30, -9998, 8, 110))) {
+      assertEquals(VibrationEffect.createPredefined(VibrationEffect.EFFECT_HEAVY_CLICK), parser.parse(p))
+    }
+    assertNull(timings)
+    assertNull(fallback)
+  }
+
+  @Test
+  fun anotherTypeAfterHeavyClickPlaysThePattern() {
+    val parser = parser()
+    parser.setType(HapticPatternParser.TYPE_HEAVY_CLICK)
+    parser.setType(HapticPatternParser.TYPE_ON_OFF)
+    parser.parse(pattern)
+    assertArrayEquals(longArrayOf(0, 30), fallback)
   }
 
   @Test

@@ -2289,6 +2289,7 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <string name="title_pref_typing_hold_keys_down">स्पर्श करून धरून ठेवण्याच्या विलंबानंतर की दाबून धरा</string>
     <string name="shortcut_move_to_item_left">डावीकडील आयटमवर जा</string>

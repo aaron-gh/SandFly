@@ -2114,6 +2114,7 @@
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <string name="title_pref_typing_hold_keys_down">Držet klávesy stisknuté po zpoždění dotyku a podržení</string>
     <string name="shortcut_move_to_item_left">Přejít na položku vlevo</string>

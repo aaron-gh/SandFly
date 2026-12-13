@@ -2335,10 +2335,13 @@
     <string name="vibration_type_pulses">Pulses</string>
     <!-- Vibration type: vibration that is only on or off, at the phone's default strength. -->
     <string name="vibration_type_on_off">On and off</string>
+    <!-- Vibration type: Android's predefined heavy click (VibrationEffect.EFFECT_HEAVY_CLICK) plays for every vibration, in place of its pattern. -->
+    <string name="vibration_type_heavy_click">Heavy click</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <!-- List setting: when the Actions available sound plays for an item with actions of its app. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_actions_available_sound">Actions available sound</string>

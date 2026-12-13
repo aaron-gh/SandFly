@@ -2296,6 +2296,7 @@
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
         <item>@string/vibration_type_on_off</item>
+        <item>@string/vibration_type_heavy_click</item>
     </string-array>
     <string name="title_pref_typing_hold_keys_down">Утрымліваць клавішы націснутымі пасля затрымкі націску і ўтрымання</string>
     <string name="shortcut_move_to_item_left">Перайсці да элемента злева</string>
