@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
 import io.github.aaron_gh.sandfly.screenreader.account.AccountException
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryBrowse
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryRights
@@ -202,7 +203,7 @@ object ItemDirectory {
       result.fold(
         { item ->
           remember(prefs(context), Origin(kind, name, item.id, item.version, description.ifBlank { null }))
-          AccountDialogs.show(fragment, context.getString(R.string.directory_uploaded_item, item.name, item.version))
+          DirectoryBrowse.uploaded(fragment, item, context.getString(R.string.directory_uploaded_item, item.name, item.version))
         },
         { error ->
           if (error is AccountException && error.code == "token") {
