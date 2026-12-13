@@ -109,6 +109,39 @@ class DictionaryRowActionsTest {
   private fun entry(find: String, replace: String) =
     DictionaryEntry(Replacement(find, replace, regex = false, wholeWord = false))
 
+  /** The views of [view] and every view inside it. */
+  private fun views(view: View): List<View> =
+    listOf(view) + if (view is android.view.ViewGroup) (0 until view.childCount).flatMap { views(view.getChildAt(it)) } else emptyList()
+
+  @Test
+  fun editDialogShowsTheAppAndKeepsIt() {
+    SpeechDictionary.write(prefs, listOf(entry("one", "first").copy(app = "com.z", appName = "Zeta")))
+    open(SpeechDictionaryFragment::class.java)
+    val row = row("first")
+    assertTrue(row.performAccessibilityAction(actions(row).getValue(context.getString(R.string.notification_edit)), null))
+    shadowOf(Looper.getMainLooper()).idle()
+    val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    val appButton =
+      views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().first { it.text.toString() == "Zeta" }
+    assertTrue(appButton.isShown)
+    dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val saved = SpeechDictionary.read(prefs).single()
+    assertEquals("com.z", saved.app)
+    assertEquals("Zeta", saved.appName)
+  }
+
+  @Test
+  fun addDialogShowsAllApps() {
+    open(SpeechDictionaryFragment::class.java)
+    val add = row(context.getString(R.string.notification_add_replacement))
+    add.performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    val allApps = context.getString(R.string.speech_dictionary_all_apps)
+    assertTrue(views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().any { it.text.toString() == allApps })
+  }
+
   @Test
   fun symbolRowsOfferEditChooseAppAndRemove() {
     SymbolDictionary.write(prefs, listOf(entry("#", "hash")))

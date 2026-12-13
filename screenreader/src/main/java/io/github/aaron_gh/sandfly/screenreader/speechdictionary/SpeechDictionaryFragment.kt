@@ -115,32 +115,44 @@ abstract class DictionaryFragment(
     }
     // Each engine's name is looked up once.
     val engineNames = HashMap<String, String>()
-    entries.forEachIndexed { index, entry ->
-      val title = describe(entry.replacement)
-      val summary =
-        listOfNotNull(
-            entry.appName.takeIf { entry.app.isNotEmpty() },
-            entry.engine.takeIf { engines && it.isNotEmpty() }?.let { engine ->
-              engineNames.getOrPut(engine) { FailoverTextToSpeech.getEngineDisplayName(requireContext(), engine) }
-            },
-            getString(R.string.notification_regex).takeIf { entry.replacement.regex },
-          )
-          .joinToString(", ")
-          .ifEmpty { null }
-      // The same actions are offered on a tap and as the row's accessibility actions.
-      val actions =
-        listOf(
-          RowAction(getString(R.string.notification_edit)) { edit(entries, index) },
-          RowAction(getString(R.string.notification_choose_app)) {
-            chooseApp { app, name -> save(entries.replace(index, entry.copy(app = app, appName = name))) }
+    entries.forEachIndexed { index, entry -> addEntry(screen, entries, index, entry, engineNames) }
+  }
+
+  /** The name an entry's app is listed under. */
+  private fun appTitle(entry: DictionaryEntry): String = entry.appName.ifEmpty { entry.app }
+
+  /** Adds the row of [entry], the one at [index] in [entries], to [group]. */
+  private fun addEntry(
+    group: PreferenceGroup,
+    entries: List<DictionaryEntry>,
+    index: Int,
+    entry: DictionaryEntry,
+    engineNames: HashMap<String, String>,
+  ) {
+    val title = describe(entry.replacement)
+    val summary =
+      listOfNotNull(
+          entry.appName.takeIf { entry.app.isNotEmpty() },
+          entry.engine.takeIf { engines && it.isNotEmpty() }?.let { engine ->
+            engineNames.getOrPut(engine) { FailoverTextToSpeech.getEngineDisplayName(requireContext(), engine) }
           },
-          RowAction(getString(R.string.notification_remove)) {
-            save(entries.filterIndexed { i, _ -> i != index })
-          },
+          getString(R.string.notification_regex).takeIf { entry.replacement.regex },
         )
-      screen.action(title, summary, actions) {
-        choose(title, actions.map { it.label }) { actions[it].run() }
-      }
+        .joinToString(", ")
+        .ifEmpty { null }
+    // The same actions are offered on a tap and as the row's accessibility actions.
+    val actions =
+      listOf(
+        RowAction(getString(R.string.notification_edit)) { edit(entries, index) },
+        RowAction(getString(R.string.notification_choose_app)) {
+          chooseApp { app, name -> save(entries.replace(index, entry.copy(app = app, appName = name))) }
+        },
+        RowAction(getString(R.string.notification_remove)) {
+          save(entries.filterIndexed { i, _ -> i != index })
+        },
+      )
+    group.action(title, summary, actions) {
+      choose(title, actions.map { it.label }) { actions[it].run() }
     }
   }
 
@@ -158,6 +170,17 @@ abstract class DictionaryFragment(
   private fun edit(entries: List<DictionaryEntry>, index: Int) {
     val current = entries.getOrNull(index)
     val engineChoice = if (engines) engineChoice(current?.engine.orEmpty()) else null
+    val allApps = getString(R.string.speech_dictionary_all_apps)
+    var app = current?.app.orEmpty()
+    var appName = current?.appName.orEmpty()
+    val appPick =
+      DialogPick(getString(R.string.macro_app), if (current == null || app.isEmpty()) allApps else appTitle(current)) { set ->
+        chooseApp { chosen, name ->
+          app = chosen
+          appName = name
+          set(if (chosen.isEmpty()) allApps else name.ifEmpty { chosen })
+        }
+      }
     askText(
       getString(if (current == null) R.string.notification_add_replacement else R.string.notification_edit),
       current?.replacement?.find.orEmpty(),
@@ -170,6 +193,7 @@ abstract class DictionaryFragment(
       checked =
         if (plainText) emptyList()
         else listOf(current?.replacement?.wholeWord ?: true, current?.replacement?.regex == true),
+      pick = appPick,
       choice = engineChoice?.first,
     ) { find, replace, checks ->
       if (find.isEmpty()) return@askText getString(R.string.notification_enter_text)
@@ -181,8 +205,8 @@ abstract class DictionaryFragment(
         else Replacement(find, replace, regex = checks[1], wholeWord = checks[0])
       val engine = engineChoice?.let { (choice, packages) -> packages[choice.selected] }.orEmpty()
       save(
-        if (current == null) entries + DictionaryEntry(replacement, engine = engine)
-        else entries.replace(index, current.copy(replacement = replacement, engine = engine))
+        if (current == null) entries + DictionaryEntry(replacement, app, appName, engine)
+        else entries.replace(index, current.copy(replacement = replacement, app = app, appName = appName, engine = engine))
       )
       null
     }

@@ -244,9 +244,10 @@ To add an entry:
 1. Go to **Speech** > **Speech dictionary**.
 2. Choose **Add a replacement**.
 3. In **Text**, enter the text to find. In **Say as**, enter what to say instead. Leave **Say as** empty to leave the text out.
-4. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression.
+4. To use the entry in one app only, choose **All apps** under **App**, then the app.
 5. In **Text-to-speech engine**, choose **All engines**, or the engine the entry is for.
-6. Choose **OK**.
+6. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression.
+7. Choose **OK**.
 
 Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
 
@@ -262,7 +263,7 @@ The braille dictionary, for braille displays, is in braille settings. See [](#br
 
 **Speech** > **Symbol dictionary** replaces symbols and sequences of symbols, in speech and on a braille display. An entry matches its exact text anywhere, including a period directly after a word, and has no whole-word or regular expression option. Entries apply in order, after the speech dictionary or braille dictionary. You can add up to 500 entries.
 
-Choose **Add a replacement**, enter the **Symbol** and what to **Replace with**, and choose **OK**. Entries have the same **Edit**, **Choose an app**, **Remove**, **Import from file** and **Export to file** options as the speech dictionary.
+Choose **Add a replacement**, enter the **Symbol** and what to **Replace with**, choose the **App** if the entry is for one app, and choose **OK**. Entries have the same **Edit**, **Choose an app**, **Remove**, **Import from file** and **Export to file** options as the speech dictionary.
 
 In speech, entries for punctuation that speech engines don't read aloud, such as a period or comma, don't apply while **Verbosity** > **Speak punctuation and symbols** leaves that punctuation out. With **None**, no entry for a single symbol applies in text, except where **Say symbols that change meaning** keeps the symbol. See [](#verbosity-text).
 
