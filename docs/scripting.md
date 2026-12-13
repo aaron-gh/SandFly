@@ -753,7 +753,7 @@ end
 
 ### Touch the screen
 
-Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that SandFly doesn't take the touches of the script as gestures. A touch of a command with `overKeyboard` also passes through the on-screen braille keyboard; see [Over the braille keyboard](#over-the-braille-keyboard).
+Touching the screen needs Android 11 or later. Points are in screen pixels, 0 or more. While a touch of a script is under way, touches on the screen pass through to apps, so that SandFly doesn't take the touches of the script as gestures. A touch starts once no finger is on the screen, so a command of a hold gesture, such as **Swipe down then left and hold**, touches after the finger lifts; if a finger stays on the screen for 10 seconds, the touch isn't made and gives `false`. A touch of a command with `overKeyboard` also passes through the on-screen braille keyboard; see [Over the braille keyboard](#over-the-braille-keyboard).
 
 *   `sf.touch.tap(x, y)` taps a point.
 *   `sf.touch.doubleTap(x, y)` taps a point twice.

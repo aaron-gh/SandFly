@@ -27,15 +27,24 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.brailleime.keyboardview.AccessibilityOverlayKeyboardView
+import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches
+import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuCommand
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import org.json.JSONArray
 
-/** Touches the screen, presses keys and types text for scripts. */
-class ScriptTouch(private val service: AccessibilityService, private val feedback: ScriptFeedback) {
+/**
+ * Touches the screen, presses keys and types text for scripts. [fingerDown] tells whether a finger
+ * is on the screen.
+ */
+class ScriptTouch(
+  private val service: AccessibilityService,
+  private val feedback: ScriptFeedback,
+  private val fingerDown: () -> Boolean = TouchInteractionMonitor::isFingerDown,
+) {
   private val mainHandler = Handler(Looper.getMainLooper())
   // Gestures under way, counted on the main thread, which share the pass-through region.
   private var gestures = 0
@@ -50,7 +59,10 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
    * Performs strokes on the screen. Each stroke is `{ points, start, duration }`: a list of
    * `{ x, y }` in screen pixels, followed in [duration] milliseconds from [start] milliseconds
    * after the gesture begins. With [overKeyboard], the strokes reach the app under the braille
-   * keyboard instead of typing dots.
+   * keyboard instead of typing dots. The gesture starts once no finger is on the screen: a command
+   * of a hold gesture runs before the finger lifts, and a touch sent then is explored as part of
+   * that touch instead of reaching the app. After [PassThroughTouch.MAX_LIFT_WAIT_MS], or once
+   * scripts are off, it is not performed.
    */
   fun gesture(strokes: JSONArray?, overKeyboard: Boolean, done: (Boolean) -> Unit) {
     apiCheck(Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -81,8 +93,8 @@ class ScriptTouch(private val service: AccessibilityService, private val feedbac
       length = maxOf(length, start + duration)
     }
     val description = asApiError { builder.build() }
-    mainHandler.post {
-      if (closed) return@post done(false)
+    PassThroughTouch.afterLift(mainHandler, fingerDown, { closed }) { lifted ->
+      if (!lifted || closed) return@afterLift done(false)
       // Touch exploration would take the strokes as SandFly gestures, so touch passes through to
       // apps until the gesture ends. A lock the person or another SandFly screen holds stays theirs.
       if (gestures++ == 0) ownsPassThrough = !feedback.services.isPassThroughActive()
