@@ -41,7 +41,7 @@ Text over 5,000 characters isn't translated; select a part of it instead. If the
 The services are:
 
 - **On-device**: translates on the phone with downloaded languages. The default on phones. Not on watches. See [](#translation-on-device).
-- **AI service**: the on-device AI model when **Use on-device AI** is on, otherwise the service in **AI service for translation**, below **Translation service**: **Same as AI services** (the default) uses the AI service in use in **AI services**, such as SandFly Pro, Gemini or Claude; or choose another service that is set up, and its model. The default on watches. See [](#descriptions-service-per-use).
+- **AI service**: the on-device AI model when **Use on-device AI** is on, otherwise the service in **AI service for translation**, below **Translation service**: **Same as AI services** (the default) uses the AI service in use in **AI services**, such as SandFly Pro, Gemini or Claude; or choose another service that is set up, and its model. The default on watches. See [](#descriptions-service-per-use) and [](#translation-on-device-model).
 - **Google Cloud Translation**, **DeepL** and **Microsoft Translator**: need your API key from the service.
 - **LibreTranslate**: needs the address of a LibreTranslate server, such as `https://libretranslate.com` or your own server, and an API key if the server needs one.
 
@@ -52,6 +52,17 @@ When you choose a service that needs an API key or an address, SandFly asks for 
 - **Region**, for Microsoft Translator: the Azure region of your Translator resource, such as `westeurope`. Leave it empty for a global resource (**Global**).
 
 A service that isn't ready shows "not set up" after its name. Text that you translate is sent to the service, except with **On-device**, or with **AI service** while on-device AI is on. API keys stay on the phone: exported settings don't include them.
+
+### Choose the on-device AI model for translation {#translation-on-device-model}
+
+While **Translation service** is **AI service** and **Use on-device AI** is on, translations are made by an on-device AI model. **On-device model for translation**, below **AI service for translation**, sets the model:
+
+1. Go to **Translation** > **On-device model for translation**.
+2. Choose **Same as On-device AI** (the default), which uses the model in **AI services** > **On-device AI** > **Model**, or a downloaded model.
+
+The list shows only downloaded models. Download models in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses the model of On-device AI again.
+
+Only one on-device AI model is loaded at a time. When the model for translation is another model than the model of On-device AI, a translation unloads the model of On-device AI and loads the model for translation, and the next request for the model of On-device AI, such as **Describe image**, unloads it again. The model that is loaded stays in memory as **Keep recognition models loaded** sets. See [](#descriptions-model-settings).
 
 ### Choose the languages {#translation-languages}
 

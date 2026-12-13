@@ -160,6 +160,7 @@ class RecognitionModelKeeper(context: Context) {
       setOf(
         OnDeviceAiSettings.PREF_PROVIDER,
         OnDeviceAiSettings.PREF_MODEL,
+        OnDeviceAiSettings.PREF_TRANSLATION_MODEL,
         OnDeviceAiSettings.PREF_PROCESSOR,
       )
   }

@@ -81,8 +81,8 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
     Handler mainHandler = new Handler(Looper.getMainLooper());
     this.runner =
         new LocalGemmaRunner(
-            () -> LocalModelManager.Companion.get(this.context).llm(),
-            () -> LocalModelManager.Companion.get(this.context).currentLlm(),
+            () -> LocalModelManager.Companion.get(this.context).llm(this.use),
+            () -> LocalModelManager.Companion.get(this.context).currentLlm(this.use),
             worker,
             canceller,
             mainHandler::post,

@@ -23,6 +23,8 @@ import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 object OnDeviceAiSettings {
   const val PREF_PROVIDER = "pref_on_device_ai_provider"
   const val PREF_MODEL = "pref_on_device_ai_model"
+  /** On-device model for translation, in Translation settings; absent for Same as On-device AI. */
+  const val PREF_TRANSLATION_MODEL = "pref_on_device_ai_translation_model"
   /** The GPU switch of earlier versions, read once to set [PREF_PROCESSOR]. */
   private const val PREF_GPU = "pref_on_device_ai_gpu"
   const val PREF_PROCESSOR = "pref_on_device_ai_processor"
@@ -127,6 +129,33 @@ object OnDeviceAiSettings {
   fun setPreferredModel(prefs: SharedPreferences, model: LocalModel) {
     prefs.edit().putString(PREF_MODEL, model.id).apply()
   }
+
+  /**
+   * The model chosen in On-device model for translation, or the model that replaced it, while it is
+   * installed. Null for Same as On-device AI, and for a chosen model that is no longer installed, so
+   * that translation uses the model of On-device AI.
+   */
+  fun translationModel(
+    prefs: SharedPreferences,
+    totalRamBytes: Long? = null,
+    isInstalled: (LocalModel) -> Boolean,
+  ): LocalModel? =
+    LocalModel.fromId(prefs.getString(PREF_TRANSLATION_MODEL, null))
+      ?.takeIf { it.npuChip == null }
+      ?.let { current(it, totalRamBytes, isInstalled) }
+      ?.takeIf(isInstalled)
+
+  /** Uses [model] for translation, or the model of On-device AI when it is null. */
+  fun setTranslationModel(prefs: SharedPreferences, model: LocalModel?) {
+    val editor = prefs.edit()
+    if (model == null) editor.remove(PREF_TRANSLATION_MODEL)
+    else editor.putString(PREF_TRANSLATION_MODEL, model.id)
+    editor.apply()
+  }
+
+  /** Whether [model] is the one chosen in On-device model for translation, installed or not. */
+  fun isTranslationModel(prefs: SharedPreferences, model: LocalModel): Boolean =
+    prefs.getString(PREF_TRANSLATION_MODEL, null) == model.id
 
   /**
    * LFM2.5-VL 450M was replaced by LFM3-VL 2B for a while: a choice of it showed LFM3-VL 2B, and

@@ -149,6 +149,7 @@ object SyncParts {
       "pref_voice_commands_call_permission_asked",
       "pref_brailleime_auto_launch_tutorial",
       "pref_on_device_ai_model",
+      "pref_on_device_ai_translation_model",
       "pref_on_device_ai_processor",
       "pref_dictation_whisper_model",
       "pref_dictation_gigaam_model",

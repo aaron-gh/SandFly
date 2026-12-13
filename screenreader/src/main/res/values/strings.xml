@@ -7223,6 +7223,10 @@
   <string name="title_pref_ai_descriptions_service">AI service for descriptions</string>
   <!-- Translation setting: the AI service and model that the AI service translation option uses. [CHAR_LIMIT=NONE] -->
   <string name="title_pref_ai_translation_service">AI service for translation</string>
+  <!-- Translation setting, shown while translation uses on-device AI: the downloaded on-device AI model that translates. [CHAR_LIMIT=NONE] -->
+  <string name="title_pref_translation_on_device_model">On-device model for translation</string>
+  <!-- On-device model for translation choice: the model chosen in the On-device AI settings. "On-device AI" is a setting name. [CHAR_LIMIT=NONE] -->
+  <string name="translation_on_device_model_same">Same as On-device AI</string>
   <!-- Summary of AI service for descriptions or translation: the chosen AI service and the model chosen for it. [CHAR_LIMIT=NONE] -->
   <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
   <!-- Model choice of AI service for descriptions or translation: the model chosen in the settings of the AI service. [CHAR_LIMIT=NONE] -->
