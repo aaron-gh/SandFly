@@ -2763,6 +2763,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_next_gesture_profile, R.string.shortcut_next_gesture_profile),
     APP_GESTURES_FOR_APP(
         R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app),
+    ITEM_GESTURES_FOR_ITEM(
+        R.string.shortcut_value_item_gestures_for_item, R.string.shortcut_item_gestures_for_item),
     LIST_GESTURES(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures),
     LIST_APP_GESTURES(
         R.string.shortcut_value_list_app_gestures, R.string.shortcut_list_app_gestures),
@@ -3197,7 +3199,12 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     if (profileAction != null) {
       return profileAction;
     }
-    @Nullable String appAction = AppGestures.action(gestureIdToKey.get(gestureId));
+    @Nullable String gestureKey = gestureIdToKey.get(gestureId);
+    @Nullable String itemAction = ItemGestures.action(gestureKey);
+    if (itemAction != null) {
+      return itemAction;
+    }
+    @Nullable String appAction = AppGestures.action(gestureKey);
     if (appAction != null) {
       return appAction;
     }
@@ -3205,8 +3212,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   /**
-   * Returns whether the gesture runs a command, from the gesture profile in use, the app shown or
-   * the gesture set in use.
+   * Returns whether the gesture runs a command, from the gesture profile in use, a rule of Gestures
+   * on items, the app shown or the gesture set in use.
    */
   public boolean isAssigned(int gestureId) {
     return !TextUtils.equals(getActionKeyFromGestureId(gestureId), actionUnassigned);
@@ -3214,13 +3221,17 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   /**
    * Returns the action of the gesture of preference key {@code key}, without a gesture set, for
-   * gestures that have no gesture ID such as back taps: the gesture profile in use first, then the
-   * app shown, then the gesture set in use.
+   * gestures that have no gesture ID such as back taps: the gesture profile in use first, then a
+   * rule of Gestures on items, then the app shown, then the gesture set in use.
    */
   public String getActionKeyFromPrefKey(String key, String defaultValue) {
     @Nullable String profileAction = GestureProfiles.action(key);
     if (profileAction != null) {
       return profileAction;
+    }
+    @Nullable String itemAction = ItemGestures.action(key);
+    if (itemAction != null) {
+      return itemAction;
     }
     @Nullable String appAction = AppGestures.action(key);
     if (appAction != null) {

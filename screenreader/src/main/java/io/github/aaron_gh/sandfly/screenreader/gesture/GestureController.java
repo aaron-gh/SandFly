@@ -117,6 +117,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback.TriggerIntent.Action;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.commands.AppGestureFragment;
+import io.github.aaron_gh.sandfly.screenreader.commands.ItemGestureRuleFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.GestureListFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.ButtonCommands;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
@@ -1181,6 +1182,13 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
+    } else if (action.equals(service.getString(R.string.shortcut_value_item_gestures_for_item))) {
+      @Nullable AccessibilityNodeInfoCompat focus = accessibilityFocusMonitor.getAccessibilityFocus(false);
+      if (focus == null) {
+        speak(service.getString(R.string.touch_hold_no_focus));
+      } else {
+        result = ItemGestureRuleFragment.openForItem(service, focus);
+      }
     } else if (action.equals(service.getString(R.string.shortcut_value_list_gestures))) {
       result = GestureListFragment.open(service, /* packageName= */ null);
     } else if (action.equals(service.getString(R.string.shortcut_value_list_app_gestures))) {

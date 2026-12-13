@@ -101,6 +101,7 @@ class CommandsTest {
         R.string.shortcut_value_delete_to_start_of_document,
         R.string.shortcut_value_delete_to_end_of_document,
         R.string.shortcut_value_app_gestures_for_app,
+        R.string.shortcut_value_item_gestures_for_item,
         R.string.shortcut_value_continuous_copy,
         R.string.shortcut_value_next_reading_control_list,
         R.string.shortcut_value_previous_reading_control_list,

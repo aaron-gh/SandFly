@@ -42,6 +42,18 @@
     <string name="app_gestures_add_app">Add app</string>
     <!-- Action on an app's screen in Gestures in apps that makes its gestures the same as elsewhere again. [CHAR LIMIT=40] -->
     <string name="app_gestures_remove_app">Remove app</string>
+    <!-- Title of the settings screen of rules that give gestures other commands while the focused item meets a condition. [CHAR LIMIT=40] -->
+    <string name="title_pref_item_gestures">Gestures on items</string>
+    <!-- SandFly menu item and command that opens a rule of Gestures on items for the focused item, to give it gestures of its own. [CHAR LIMIT=40] -->
+    <string name="shortcut_item_gestures_for_item">Gestures for this item</string>
+    <!-- Action on the Gestures on items screen that adds a rule. [CHAR LIMIT=40] -->
+    <string name="item_gestures_add_rule">Add rule</string>
+    <!-- Title of the condition of a rule of Gestures on items: the tests the focused item must meet for the rule's gestures to apply. [CHAR LIMIT=40] -->
+    <string name="item_gestures_applies_when">Applies when</string>
+    <!-- Action on a rule's screen in Gestures on items that deletes the rule. [CHAR LIMIT=40] -->
+    <string name="item_gestures_delete_rule">Delete rule</string>
+    <!-- Name of a new rule of Gestures on items, numbered. [CHAR LIMIT=40] -->
+    <string name="item_gestures_new_name">Rule <xliff:g id="number" example="2">%1$d</xliff:g></string>
     <!-- Title of the list of commands a gesture can run in an app. [CHAR LIMIT=40] -->
     <string name="app_gestures_choose_command">Choose command</string>
     <!-- Title of the settings screen of the apps in which keyboard shortcuts run other commands than elsewhere. [CHAR LIMIT=40] -->

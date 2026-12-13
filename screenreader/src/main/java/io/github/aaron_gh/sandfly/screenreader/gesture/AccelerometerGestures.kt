@@ -252,9 +252,9 @@ class AccelerometerGestures(
     readingFast = false
   }
 
-  /** Whether the gesture of [key] runs a command anywhere: in a profile, an app or the set in use. */
+  /** Whether the gesture of [key] runs a command anywhere: in a profile, an item rule, an app or the set in use. */
   private fun isUsed(prefs: SharedPreferences, key: String, gestureSet: Int): Boolean {
-    if (GestureProfiles.usesGesture(key) || AppGestures.usesGesture(key)) {
+    if (GestureProfiles.usesGesture(key) || ItemGestures.usesGesture(key) || AppGestures.usesGesture(key)) {
       return true
     }
     val unassigned = context.getString(R.string.shortcut_value_unassigned)

@@ -24,6 +24,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 
 /** Finds whether the saved settings assign a command to anything, and takes it off them. */
@@ -55,8 +56,8 @@ object CommandAssignments {
 
   /**
    * Takes the command saved as [value] off everything in [prefs] that runs it: a gesture, arrow key
-   * or edge menu item saved as the value becomes unassigned, the gestures and keys of apps and
-   * gesture profiles that run it go back to what they run without the app or profile, menus,
+   * or edge menu item saved as the value becomes unassigned, the gestures and keys of apps, rules of
+   * Gestures on items and gesture profiles that run it go back to what they run without them, menus,
    * custom reading controls and braille commands lose it, and its keyboard shortcuts are removed.
    */
   @JvmStatic
@@ -87,6 +88,10 @@ object CommandAssignments {
           )
         },
       )
+    }
+    val rules = ItemGestures.read(prefs)
+    if (rules.any { value in it.gestures.values }) {
+      ItemGestures.write(prefs, rules.map { rule -> rule.copy(gestures = rule.gestures.filterValues { it != value }) })
     }
     val profiles = GestureProfiles.read(prefs)
     if (profiles.any { value in it.gestures.values }) {

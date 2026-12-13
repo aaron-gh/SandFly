@@ -270,31 +270,35 @@ abstract class MacroEditorFragment : NotificationCodeFragment(R.string.title_pre
   /** The item type chosen in [choice], made by [kindChoice], or null for Any type. */
   protected fun chosenKind(choice: DialogChoice): Macros.Kind? = Macros.Kind.entries.getOrNull(choice.selected - 1)
 
+  /** The kinds of test [askTest] offers, by their names. */
+  protected open val testKinds: List<Int> =
+    listOf(
+      R.string.macro_test_item,
+      R.string.macro_test_focused,
+      R.string.macro_test_focus_inside,
+      R.string.macro_test_app,
+      R.string.macro_test_keyboard,
+      R.string.macro_test_locked,
+      R.string.macro_test_value,
+    )
+
   /**
    * Asks for a test, with [old] chosen, then for what it looks for, and gives it to [then].
    */
   protected fun askTest(old: Macros.Test?, then: (Macros.Test) -> Unit) {
-    val kinds =
-      listOf(
-        R.string.macro_test_item,
-        R.string.macro_test_focused,
-        R.string.macro_test_focus_inside,
-        R.string.macro_test_app,
-        R.string.macro_test_keyboard,
-        R.string.macro_test_locked,
-        R.string.macro_test_value,
-      )
-    val checked =
+    val kinds = testKinds
+    val oldKind =
       when (old) {
-        is Macros.ItemOnScreen -> 0
-        is Macros.FocusedItem -> 1
-        is Macros.FocusInside -> 2
-        is Macros.AppInFront -> 3
-        Macros.KeyboardShown -> 4
-        Macros.ScreenLocked -> 5
-        is Macros.ValueIs -> 6
-        null -> -1
+        is Macros.ItemOnScreen -> R.string.macro_test_item
+        is Macros.FocusedItem -> R.string.macro_test_focused
+        is Macros.FocusInside -> R.string.macro_test_focus_inside
+        is Macros.AppInFront -> R.string.macro_test_app
+        Macros.KeyboardShown -> R.string.macro_test_keyboard
+        Macros.ScreenLocked -> R.string.macro_test_locked
+        is Macros.ValueIs -> R.string.macro_test_value
+        null -> null
       }
+    val checked = if (oldKind == null) -1 else kinds.indexOf(oldKind)
     choose(getString(R.string.macro_choose_test), kinds.map { getString(it) }, checked) { chosen ->
       when (kinds[chosen]) {
         R.string.macro_test_item -> {
@@ -1438,52 +1442,24 @@ class MacroFragment : MacroEditorFragment() {
 }
 
 /**
- * The condition of a macro step, or for no step, the condition the macro runs on: its tests in
- * order, each of which can be edited, reversed, joined with and or or, moved or deleted.
+ * A condition: its tests in order, each of which can be edited, reversed, joined with and or or,
+ * moved or deleted. [condition] and [saveCondition] read and keep it.
  */
-class MacroConditionFragment : MacroEditorFragment() {
+abstract class ConditionEditorFragment : MacroEditorFragment() {
 
-  private val stepIndex: Int by lazy { arguments?.getInt(ARG_STEP, -1) ?: -1 }
+  /** The condition, or null when what it belongs to isn't there any more. */
+  protected abstract fun condition(): Macros.Condition?
 
-  private fun step(): Macros.Step? = macro()?.steps?.getOrNull(stepIndex)
+  /** Keeps [condition], which [save] has made valid. */
+  protected abstract fun saveCondition(condition: Macros.Condition)
 
-  override fun getTitle(): CharSequence =
-    getText(
-      when (step()) {
-        is Macros.If -> R.string.macro_step_if
-        is Macros.ElseIf -> R.string.macro_step_else_if
-        is Macros.RepeatWhile -> R.string.macro_step_repeat_while
-        is Macros.WaitUntil -> R.string.macro_step_wait_until
-        else ->
-          if (stepIndex == ACTIONS) R.string.macro_in_actions_only_when
-          else R.string.macro_run_only_when
-      }
-    )
-
-  /** The condition, or null when the step isn't there any more. */
-  private fun condition(): Macros.Condition? =
-    when {
-      stepIndex == ACTIONS -> macro()?.actionsCondition
-      stepIndex < 0 -> macro()?.condition
-      else -> Macros.conditionOf(step())
-    }
+  /** Adds the rows shown between Add test and the tests. */
+  protected open fun buildExtras(screen: PreferenceGroup) {}
 
   private fun save(condition: Macros.Condition) {
-    val macro = macro() ?: return
     val clauses = condition.clauses.take(Macros.MAX_CLAUSES)
     // The first test has nothing before it to join.
-    val saved = Macros.Condition(clauses.mapIndexed { i, clause -> if (i == 0) clause.copy(or = false) else clause })
-    if (stepIndex == ACTIONS) {
-      Macros.update(prefs, macro.copy(actionsCondition = saved))
-      return
-    }
-    if (stepIndex < 0) {
-      Macros.update(prefs, macro.copy(condition = saved))
-      return
-    }
-    val step = macro.steps.getOrNull(stepIndex) ?: return
-    val changed = Macros.withCondition(step, saved) ?: return
-    Macros.update(prefs, macro.copy(steps = macro.steps.mapIndexed { i, old -> if (i == stepIndex) changed else old }))
+    saveCondition(Macros.Condition(clauses.mapIndexed { i, clause -> if (i == 0) clause.copy(or = false) else clause }))
   }
 
   override fun build(screen: PreferenceGroup) {
@@ -1501,11 +1477,7 @@ class MacroConditionFragment : MacroEditorFragment() {
         }
       }
     }
-    (step() as? Macros.WaitUntil)?.let { wait ->
-      screen.action(getString(R.string.macro_wait_timeout), Macros.secondsText(wait.timeoutMillis)) {
-        askTimeout(wait)
-      }
-    }
+    buildExtras(screen)
     val list = screen.category(R.string.macro_tests)
     if (clauses.isEmpty()) {
       list.addPreference(
@@ -1542,29 +1514,6 @@ class MacroConditionFragment : MacroEditorFragment() {
   }
 
   private fun rowKey(index: Int): String = "macro_test_$index"
-
-  private fun askTimeout(wait: Macros.WaitUntil) {
-    askText(
-      getString(R.string.macro_wait_timeout),
-      text = Macros.secondsText(wait.timeoutMillis),
-      hint = getString(R.string.macro_seconds),
-      inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL,
-    ) { text, _, _ ->
-      val millis = Macros.parseSeconds(text)?.takeIf { it >= Macros.MIN_TAP_TIMEOUT_MS }
-      val macro = macro()
-      if (millis == null) {
-        getString(R.string.macro_invalid_seconds, (Macros.MAX_WAIT_MS / 1000).toInt())
-      } else {
-        val step = step() as? Macros.WaitUntil
-        if (macro != null && step != null) {
-          val changed = step.copy(timeoutMillis = millis)
-          Macros.update(prefs, macro.copy(steps = macro.steps.mapIndexed { i, old -> if (i == stepIndex) changed else old }))
-          rebuild()
-        }
-        null
-      }
-    }
-  }
 
   /** Saves [clauses] with [change] made to the test at [index], and moves focus to it. */
   private fun change(clauses: List<Macros.Clause>, index: Int, change: (Macros.Clause) -> Macros.Clause) {
@@ -1636,14 +1585,91 @@ class MacroConditionFragment : MacroEditorFragment() {
       }
     }
 
-    override fun move(offset: Int): Boolean = this@MacroConditionFragment.move(clauses, index, offset)
+    override fun move(offset: Int): Boolean = this@ConditionEditorFragment.move(clauses, index, offset)
 
     override fun edit(): Boolean {
-      this@MacroConditionFragment.edit(clauses, index)
+      this@ConditionEditorFragment.edit(clauses, index)
       return true
     }
 
-    override fun delete(): Boolean = this@MacroConditionFragment.delete(clauses, index, name)
+    override fun delete(): Boolean = this@ConditionEditorFragment.delete(clauses, index, name)
+  }
+}
+
+/**
+ * The condition of a macro step, or for no step, the condition the macro runs on or the condition
+ * it is shown in Actions on.
+ */
+class MacroConditionFragment : ConditionEditorFragment() {
+
+  private val stepIndex: Int by lazy { arguments?.getInt(ARG_STEP, -1) ?: -1 }
+
+  private fun step(): Macros.Step? = macro()?.steps?.getOrNull(stepIndex)
+
+  override fun getTitle(): CharSequence =
+    getText(
+      when (step()) {
+        is Macros.If -> R.string.macro_step_if
+        is Macros.ElseIf -> R.string.macro_step_else_if
+        is Macros.RepeatWhile -> R.string.macro_step_repeat_while
+        is Macros.WaitUntil -> R.string.macro_step_wait_until
+        else ->
+          if (stepIndex == ACTIONS) R.string.macro_in_actions_only_when
+          else R.string.macro_run_only_when
+      }
+    )
+
+  override fun condition(): Macros.Condition? =
+    when {
+      stepIndex == ACTIONS -> macro()?.actionsCondition
+      stepIndex < 0 -> macro()?.condition
+      else -> Macros.conditionOf(step())
+    }
+
+  override fun saveCondition(condition: Macros.Condition) {
+    val macro = macro() ?: return
+    if (stepIndex == ACTIONS) {
+      Macros.update(prefs, macro.copy(actionsCondition = condition))
+      return
+    }
+    if (stepIndex < 0) {
+      Macros.update(prefs, macro.copy(condition = condition))
+      return
+    }
+    val step = macro.steps.getOrNull(stepIndex) ?: return
+    val changed = Macros.withCondition(step, condition) ?: return
+    Macros.update(prefs, macro.copy(steps = macro.steps.mapIndexed { i, old -> if (i == stepIndex) changed else old }))
+  }
+
+  override fun buildExtras(screen: PreferenceGroup) {
+    (step() as? Macros.WaitUntil)?.let { wait ->
+      screen.action(getString(R.string.macro_wait_timeout), Macros.secondsText(wait.timeoutMillis)) {
+        askTimeout(wait)
+      }
+    }
+  }
+
+  private fun askTimeout(wait: Macros.WaitUntil) {
+    askText(
+      getString(R.string.macro_wait_timeout),
+      text = Macros.secondsText(wait.timeoutMillis),
+      hint = getString(R.string.macro_seconds),
+      inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL,
+    ) { text, _, _ ->
+      val millis = Macros.parseSeconds(text)?.takeIf { it >= Macros.MIN_TAP_TIMEOUT_MS }
+      val macro = macro()
+      if (millis == null) {
+        getString(R.string.macro_invalid_seconds, (Macros.MAX_WAIT_MS / 1000).toInt())
+      } else {
+        val step = step() as? Macros.WaitUntil
+        if (macro != null && step != null) {
+          val changed = step.copy(timeoutMillis = millis)
+          Macros.update(prefs, macro.copy(steps = macro.steps.mapIndexed { i, old -> if (i == stepIndex) changed else old }))
+          rebuild()
+        }
+        null
+      }
+    }
   }
 
   companion object {
