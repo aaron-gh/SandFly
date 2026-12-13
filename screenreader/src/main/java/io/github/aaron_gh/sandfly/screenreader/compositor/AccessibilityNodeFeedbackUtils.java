@@ -51,6 +51,7 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils;
 import io.github.aaron_gh.sandfly.utils.output.CapitalLetterSpan;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -87,8 +88,7 @@ public class AccessibilityNodeFeedbackUtils {
             AccessibilityNodeInfoUtils.getText(node),
             node,
             context,
-            globalVariables.getPreferredLocaleByNode(node),
-            globalVariables.getCountRepeatedSymbols());
+            globalVariables);
     // Only node text needs to handle emoji, other text like content description, supplemental
     // description, etc. don't need to handle emoji.
     CharSequence nodeText = CompositorUtils.enhanceEmojiFeedback(context, text);
@@ -220,8 +220,7 @@ public class AccessibilityNodeFeedbackUtils {
         node.getContentDescription(),
         node,
         context,
-        globalVariables.getPreferredLocaleByNode(node),
-        globalVariables.getCountRepeatedSymbols());
+        globalVariables);
   }
 
   /**
@@ -241,8 +240,7 @@ public class AccessibilityNodeFeedbackUtils {
         getSupplementalDescription(node),
         node,
         context,
-        globalVariables.getPreferredLocaleByNode(node),
-        globalVariables.getCountRepeatedSymbols());
+        globalVariables);
   }
 
   /** Returns the node content and supplemental description. */
@@ -259,8 +257,7 @@ public class AccessibilityNodeFeedbackUtils {
         text,
         node,
         context,
-        globalVariables.getPreferredLocaleByNode(node),
-        globalVariables.getCountRepeatedSymbols());
+        globalVariables);
   }
 
   /**
@@ -291,8 +288,7 @@ public class AccessibilityNodeFeedbackUtils {
             state,
             node,
             context,
-            globalVariables.getPreferredLocaleByNode(node),
-            globalVariables.getCountRepeatedSymbols()));
+            globalVariables));
   }
 
   /**
@@ -336,8 +332,7 @@ public class AccessibilityNodeFeedbackUtils {
             node.getRoleDescription(),
             node,
             context,
-            globalVariables.getPreferredLocaleByNode(node),
-            globalVariables.getCountRepeatedSymbols()));
+            globalVariables));
   }
 
   /**
@@ -894,26 +889,28 @@ public class AccessibilityNodeFeedbackUtils {
       @Nullable CharSequence text,
       AccessibilityNodeInfoCompat node,
       Context context,
-      Locale userPreferredLocale,
-      boolean countRepeatedSymbols) {
+      GlobalVariables globalVariables) {
     // Cleans up the edit text's text if it has just 1 symbol.
     // Do not double clean up the password.
     if (!node.isPassword()) {
       text =
           SpeechCleanupUtils.collapseRepeatedCharactersAndCleanUp(
-              context, text, countRepeatedSymbols);
+              context, text, globalVariables.getCountRepeatedSymbols());
     }
 
     // Wrap the text with user preferred locale changed using language switcher, with an exception
     // for all talkback nodes. As talkback text is always in the system language.
 
-    if (PackageManagerUtils.isSandFlyPackage(node.getPackageName())) {
+    if (text == null
+        || PackageManagerUtils.isSandFlyPackage(node.getPackageName())
+        || AccessibilityNodeInfoUtils.isKeyboard(node)) {
       return text == null ? "" : text;
     }
 
-    // UserPreferredLocale will take precedence over any LocaleSpan that is attached to the
-    // text except in case of IMEs.
-    if (!AccessibilityNodeInfoUtils.isKeyboard(node) && userPreferredLocale != null) {
+    // The language chosen from the language menu takes precedence over any LocaleSpan that is
+    // attached to the text, except in IMEs.
+    Locale userPreferredLocale = globalVariables.getUserPreferredLocale();
+    if (userPreferredLocale != null) {
       if (text instanceof Spannable) {
         Spannable ss = (Spannable) text;
         LocaleSpan[] spans = ss.getSpans(0, text.length(), LocaleSpan.class);
@@ -921,8 +918,12 @@ public class AccessibilityNodeFeedbackUtils {
           ss.removeSpan(span);
         }
       }
-      return text == null ? "" : LocaleUtils.wrapWithLocaleSpan(text, userPreferredLocale);
+      return LocaleUtils.wrapWithLocaleSpan(text, userPreferredLocale);
     }
-    return text == null ? "" : text;
+    // An app's own language is that of its text with no mark of its own. Speech still finds other
+    // languages in that text, and the app's marks are kept (GitHub #404).
+    return LanguageSwitch.markDefaultLanguage(
+        text, AccessibilityNodeInfoUtils.getLocalesByNode(node));
   }
+
 }

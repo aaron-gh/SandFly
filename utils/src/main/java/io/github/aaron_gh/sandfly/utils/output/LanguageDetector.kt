@@ -74,7 +74,22 @@ object LanguageDetector {
     voiceLocale: Locale,
     state: LanguageVoices.State,
     guesser: LanguageGuesser?,
-  ): List<LanguageSwitch.Run> = detect(text, voiceLocale, state, guesser, emptySet())
+  ): List<LanguageSwitch.Run> = detect(text, voiceLocale, null, state, guesser, emptySet())
+
+  /**
+   * Returns the runs of [text], which is in [language] where no other language is found, in
+   * another language than [language], each with the language it is in. As [detect], with
+   * [language], such as an app's own, in place of the voice's, and the voice's language,
+   * [voiceLocale], among those added in [LanguageVoices].
+   */
+  @JvmStatic
+  fun detectInDefaultLanguage(
+    text: CharSequence,
+    language: Locale,
+    voiceLocale: Locale,
+    state: LanguageVoices.State,
+    guesser: LanguageGuesser?,
+  ): List<LanguageSwitch.Run> = detect(text, language, voiceLocale, state, guesser, emptySet())
 
   /**
    * Returns the runs of [text], which an app marked as being in [marked], that are written in a
@@ -91,13 +106,17 @@ object LanguageDetector {
   ): List<LanguageSwitch.Run> {
     val scripts = scriptsOf(LanguageVoices.normalized(marked))
     if (scripts.isEmpty()) return emptyList()
-    return detect(text, marked, state, guesser, scripts)
+    return detect(text, marked, null, state, guesser, scripts)
   }
 
-  /** [detect], leaving the pieces in [skippedScripts] in the voice's language. */
+  /**
+   * [detect], with [also] among the known languages after the voice's, leaving the pieces in
+   * [skippedScripts] in the voice's language.
+   */
   private fun detect(
     text: CharSequence,
     voiceLocale: Locale,
+    also: Locale?,
     state: LanguageVoices.State,
     guesser: LanguageGuesser?,
     skippedScripts: Set<String>,
@@ -109,6 +128,10 @@ object LanguageDetector {
     val pieces = pieces(text, tokens)
     val known = LinkedHashMap<String, Locale>()
     known[voice.language] = voice
+    if (also != null) {
+      val normalized = LanguageVoices.normalized(also)
+      known.putIfAbsent(normalized.language, normalized)
+    }
     for (language in state.languages) known.putIfAbsent(language.language, language)
     val runs = ArrayList<LanguageSwitch.Run>()
     for ((i, piece) in pieces.withIndex()) {

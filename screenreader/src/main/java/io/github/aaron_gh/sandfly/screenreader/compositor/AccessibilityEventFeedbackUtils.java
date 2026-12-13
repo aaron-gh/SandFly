@@ -25,9 +25,9 @@ import androidx.core.view.accessibility.AccessibilityWindowInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
-import io.github.aaron_gh.sandfly.utils.LocaleUtils;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
 import java.util.List;
 import java.util.Locale;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -52,11 +52,12 @@ public final class AccessibilityEventFeedbackUtils {
     if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventContentDescription == null) ? "" : eventContentDescription;
     }
-    // Note: mUserPreferredLocale will not override any LocaleSpan that is already attached
-    // to the description. The content description will have just one LocaleSpan.
+    // Note: the locale doesn't override any LocaleSpan that is already attached to the
+    // description. It marks only the text without one, and speech still finds other languages in
+    // that text unless the locale is the one chosen from the language menu (GitHub #404).
     return (eventContentDescription == null)
         ? ""
-        : LocaleUtils.wrapWithLocaleSpan(eventContentDescription, locale);
+        : LanguageSwitch.markDefaultLanguage(eventContentDescription, locale);
   }
 
   /** Returns event aggregate text by the a11y event. */
@@ -69,7 +70,7 @@ public final class AccessibilityEventFeedbackUtils {
     if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventText == null) ? "" : eventText;
     }
-    return (eventText == null) ? "" : LocaleUtils.wrapWithLocaleSpan(eventText, locale);
+    return (eventText == null) ? "" : LanguageSwitch.markDefaultLanguage(eventText, locale);
   }
 
   /**
@@ -98,7 +99,7 @@ public final class AccessibilityEventFeedbackUtils {
     if (PackageManagerUtils.isSandFlyPackage(event.getPackageName())) {
       return (eventText == null) ? "" : eventText;
     }
-    return (eventText == null) ? "" : LocaleUtils.wrapWithLocaleSpan(eventText, locale);
+    return (eventText == null) ? "" : LanguageSwitch.markDefaultLanguage(eventText, locale);
   }
 
   /**
