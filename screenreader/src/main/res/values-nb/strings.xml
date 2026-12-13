@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Slett</string>
     <string name="summary_pref_tts_engine_default">Systemstandard</string>
     <string name="title_pref_speech_pitch">Talehøyde</string>
-    <string name="title_pref_speech_stream">Talevolum</string>
+    <string name="title_pref_speech_stream">SandFly-lydkanal</string>
     <string name="summary_selector_speech_stream">Bytt mellom tilgjengelighets-, media-, ringe- og anropsvolumer</string>
     <string name="speech_stream_accessibility">Tilgjengelighetsvolum</string>
     <string name="speech_stream_media">Medievolum</string>

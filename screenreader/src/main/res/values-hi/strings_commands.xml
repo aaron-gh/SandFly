@@ -46,7 +46,7 @@
     <string name="title_pref_pause">रोकें और बंद करें</string>
     <string name="title_pref_quick_settings_screen">फटाफट सेटिंग</string>
     <string name="title_pref_speech">बोली</string>
-    <string name="title_pref_speech_stream_control">बोली के लिए वॉल्यूम कंट्रोल</string>
+    <string name="title_pref_speech_stream_control">SandFly ऑडियो चैनल</string>
     <string name="title_pref_touch">टच</string>
     <string name="title_pref_typing">टाइपिंग</string>
     <string name="title_pref_updates">अपडेट और इंस्टॉलेशन</string>

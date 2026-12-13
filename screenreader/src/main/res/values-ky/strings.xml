@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Өчүрүү</string>
     <string name="summary_pref_tts_engine_default">Системанын демейкиси</string>
     <string name="title_pref_speech_pitch">Сүйлөө бийиктиги</string>
-    <string name="title_pref_speech_stream">Кептин катуулугу</string>
+    <string name="title_pref_speech_stream">SandFly аудио каналы</string>
     <string name="summary_selector_speech_stream">Атайын мүмкүнчүлүктөр, медиа, шыңгыр жана сүйлөшүү үнүнүн катуулугунун ортосунда которулуу</string>
     <string name="speech_stream_accessibility">Атайын мүмкүнчүлүктөрдүн үнүнүн катуулугу</string>
     <string name="speech_stream_media">Медианын үнү</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pristabdymas ir išjungimas</string>
     <string name="title_pref_quick_settings_screen">Greiti nustatymai</string>
     <string name="title_pref_speech">Kalba</string>
-    <string name="title_pref_speech_stream_control">Kalbos garsumo valdiklis</string>
+    <string name="title_pref_speech_stream_control">SandFly garso kanalas</string>
     <string name="title_pref_touch">Lietimas</string>
     <string name="title_pref_typing">Teksto įvedimas</string>
     <string name="title_pref_updates">Naujiniai ir diegimas</string>

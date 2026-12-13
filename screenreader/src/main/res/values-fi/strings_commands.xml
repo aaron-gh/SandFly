@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Keskeytys ja sammutus</string>
     <string name="title_pref_quick_settings_screen">Pika-asetukset</string>
     <string name="title_pref_speech">Puhe</string>
-    <string name="title_pref_speech_stream_control">Puheen äänenvoimakkuuden säädin</string>
+    <string name="title_pref_speech_stream_control">SandFlyn äänikanava</string>
     <string name="title_pref_touch">Kosketus</string>
     <string name="title_pref_typing">Kirjoittaminen</string>
     <string name="title_pref_updates">Päivitykset ja asennus</string>

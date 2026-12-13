@@ -46,7 +46,7 @@
     <string name="title_pref_pause">一時停止とオフ</string>
     <string name="title_pref_quick_settings_screen">クイック設定</string>
     <string name="title_pref_speech">読み上げ</string>
-    <string name="title_pref_speech_stream_control">読み上げに使う音量</string>
+    <string name="title_pref_speech_stream_control">SandFly のオーディオ チャンネル</string>
     <string name="title_pref_touch">タッチ</string>
     <string name="title_pref_typing">文字入力</string>
     <string name="title_pref_updates">アップデートとインストール</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Жою</string>
     <string name="summary_pref_tts_engine_default">Жүйенің әдепкі мәні</string>
     <string name="title_pref_speech_pitch">Сөйлеу биіктігі</string>
-    <string name="title_pref_speech_stream">Сөздің дыбыс деңгейі</string>
+    <string name="title_pref_speech_stream">SandFly аудиоарнасы</string>
     <string name="summary_selector_speech_stream">Арнайы мүмкіндіктер, мультимедиа, қоңырау әуені және сөйлесу дыбыс деңгейлері арасында ауысу</string>
     <string name="speech_stream_accessibility">Арнайы мүмкіндіктер дыбыс деңгейі</string>
     <string name="speech_stream_media">Медиа дыбыс деңгейі</string>

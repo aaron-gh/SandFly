@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Устгах</string>
     <string name="summary_pref_tts_engine_default">Системийн өгөгдмөл</string>
     <string name="title_pref_speech_pitch">Ярианы өндөр</string>
-    <string name="title_pref_speech_stream">Дууны түвшин</string>
+    <string name="title_pref_speech_stream">SandFly-н аудио суваг</string>
     <string name="summary_selector_speech_stream">Хүртээмж, медиа, хонх болон дуудлагын дууны хооронд сэлгэнэ үү</string>
     <string name="speech_stream_accessibility">Хандалтын дууны түвшин</string>
     <string name="speech_stream_media">Медиагийн дууны түвшин</string>

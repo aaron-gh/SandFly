@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Peatamine ja väljalülitamine</string>
     <string name="title_pref_quick_settings_screen">Kiirseaded</string>
     <string name="title_pref_speech">Kõne</string>
-    <string name="title_pref_speech_stream_control">Kõne helitugevuse juhtimine</string>
+    <string name="title_pref_speech_stream_control">SandFly helikanal</string>
     <string name="title_pref_touch">Puudutus</string>
     <string name="title_pref_typing">Sisestamine</string>
     <string name="title_pref_updates">Värskendused ja installimine</string>

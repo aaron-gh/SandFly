@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>। ছবির আরও বিস্তারিত বিবরণ পাওয়া যাচ্ছে না: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">উল্লম্ব নেভিগেশন</string>
     <string name="summary_selector_vertical_navigation">সারির অন্যান্য আইটেমগুলিকে পেরিয়ে নীচে বা উপরে আইটেমটিতে যান৷</string>
-    <string name="title_pref_speech_stream">ভাষ্যের ভলিউম</string>
+    <string name="title_pref_speech_stream">SandFly অডিও চ্যানেল</string>
     <string name="summary_selector_speech_stream">অ্যাক্সেসিবিলিটি, মিডিয়া, রিং এবং কল ভলিউমের মধ্যে স্যুইচ করুন</string>
     <string name="speech_stream_accessibility">অ্যাক্সেসিবিলিটি ভলিউম</string>
     <string name="speech_stream_media">মিডিয়া ভলিউম</string>

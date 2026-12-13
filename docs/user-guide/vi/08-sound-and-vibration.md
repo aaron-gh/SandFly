@@ -249,7 +249,7 @@ Mỗi chủ đề giữ chế độ cài đặt âm thanh chế độ điều kh
 - **Dùng loa ngoài khi đưa điện thoại ra xa tai**: chuyển cuộc gọi giữa loa thoại và loa ngoài. Xem [](#sound-calls).
 - **Giữ lời nói trên điện thoại khi truyền**: xem [](#sound-casting).
 - **Đặt lại âm thanh hỗ trợ tiếp cận sau cuộc gọi**: xem [](#sound-calls).
-- **Điều khiển âm lượng cho lời nói**: âm lượng mà lời nói và âm thanh dùng. Xem [](#sound-speech-volume).
+- **Kênh âm thanh SandFly**: âm lượng mà lời nói và âm thanh dùng. Xem [](#sound-speech-volume).
 - **Giảm âm thanh**: xem [](#sound-ducking).
 - **Âm thanh có độ trễ thấp**: xem [](#sound-low-latency).
 
@@ -273,9 +273,9 @@ Chế độ điều khiển chức năng đọc **Thiết bị đầu ra âm tha
 
 Các thiết bị được liệt kê theo tên, nên hai thiết bị cùng tên là một lựa chọn. Cho đến khi có thiết bị được kết nối, chế độ cài đặt hiển thị "Chưa kết nối thiết bị Bluetooth hoặc có dây nào".
 
-### Chọn âm lượng cho lời nói {#sound-speech-volume}
+### Chọn kênh âm thanh SandFly {#sound-speech-volume}
 
-**Đầu ra âm thanh** > **Điều khiển âm lượng cho lời nói** đặt âm lượng phát lời nói và âm thanh SandFly:
+**Đầu ra âm thanh** > **Kênh âm thanh SandFly** đặt âm lượng phát lời nói và âm thanh SandFly:
 
 - **Âm lượng hỗ trợ tiếp cận**: tùy chọn mặc định.
 - **Âm lượng nội dung nghe nhìn**.
@@ -286,7 +286,7 @@ Khi **Thiết bị đầu ra âm thanh** gửi âm thanh đến loa điện tho�
 
 Khi lời nói không dùng âm lượng hỗ trợ tiếp cận, Android phát âm thanh hỗ trợ tiếp cận của các ứng dụng khác, chẳng hạn như âm báo của tính năng nhập bằng giọng nói, ở âm lượng nội dung nghe nhìn.
 
-Chế độ điều khiển chức năng đọc **Âm lượng lời nói** chuyển giữa các mức âm lượng này, và chế độ điều khiển chức năng đọc **Âm lượng của dịch vụ Hỗ trợ tiếp cận** thay đổi âm lượng hỗ trợ tiếp cận. Xem [](#sound-reading-controls).
+Chế độ điều khiển chức năng đọc **Kênh âm thanh SandFly** chuyển giữa các mức âm lượng này, và chế độ điều khiển chức năng đọc **Âm lượng của dịch vụ Hỗ trợ tiếp cận** thay đổi âm lượng hỗ trợ tiếp cận. Xem [](#sound-reading-controls).
 
 ### Giảm âm thanh khác khi SandFly đọc {#sound-ducking}
 
@@ -324,7 +324,7 @@ SandFly dùng cảm biến tiệm cận để phát hiện điện thoại đang
 Các chế độ điều khiển chức năng đọc sau thay đổi chế độ cài đặt âm thanh và âm lượng bằng thao tác vuốt lên hoặc xuống. Thêm các chế độ này trong **Chế độ điều khiển chức năng đọc**. Xem [](#commands).
 
 - **Thiết bị đầu ra âm thanh**: chuyển giữa các lựa chọn của **Thiết bị đầu ra âm thanh**.
-- **Âm lượng lời nói**: chuyển giữa các mức âm lượng của **Điều khiển âm lượng cho lời nói**.
+- **Kênh âm thanh SandFly**: chuyển giữa các lựa chọn của **Kênh âm thanh SandFly**.
 - **Giảm âm thanh**: bật hoặc tắt **Giảm âm thanh**.
 - **Âm lượng của dịch vụ Hỗ trợ tiếp cận**: tăng hoặc giảm âm lượng hỗ trợ tiếp cận.
 - **Âm lượng nội dung nghe nhìn**, **Âm lượng cuộc gọi**, **Âm lượng chuông**, **Âm lượng thông báo** và **Âm lượng chuông báo**: tăng hoặc giảm từng mức âm lượng một bước và đọc mức âm lượng mới. Thay đổi âm lượng chuông hoặc thông báo sang hoặc khỏi chế độ im lặng cần **Quyền truy cập chế độ Không làm phiền**.

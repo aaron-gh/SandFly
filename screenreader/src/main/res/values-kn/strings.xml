@@ -1345,7 +1345,7 @@
     <string name="voice_profile_delete">ಅಳಿಸಿ</string>
     <string name="summary_pref_tts_engine_default">ಸಿಸ್ಟಮ್ ಡೀಫಾಲ್ಟ್</string>
     <string name="title_pref_speech_pitch">ಮಾತಿನ ಪಿಚ್</string>
-    <string name="title_pref_speech_stream">ಧ್ವನಿ ವಾಲ್ಯೂಮ್‌</string>
+    <string name="title_pref_speech_stream">SandFly ಆಡಿಯೊ ಚಾನಲ್</string>
     <string name="summary_selector_speech_stream">ಪ್ರವೇಶಿಸುವಿಕೆ, ಮೀಡಿಯಾ, ರಿಂಗ್ ಮತ್ತು ಕರೆ ವಾಲ್ಯೂಮ್‌ಗಳ ನಡುವೆ ಬದಲಿಸಿ</string>
     <string name="speech_stream_accessibility">ಆ್ಯಕ್ಸೆಸಿಬಿಲಿಟಿ ವಾಲ್ಯೂಮ್‌</string>
     <string name="speech_stream_media">ಮೀಡಿಯಾ ವಾಲ್ಯೂಮ್</string>

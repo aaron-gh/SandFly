@@ -482,17 +482,17 @@
     <string name="title_pref_speech_rate_step">Speech rate step</string>
     <!-- Choice of Speech rate step: each change makes the rate in use faster or slower by this percentage of it, such as "10%". [CHAR LIMIT=40] -->
     <string name="value_speech_rate_step_relative"><xliff:g id="percent" example="10%">%1$s</xliff:g> of the rate</string>
-    <!-- Title of the setting, and of the reading control, that chooses which volume speech and sounds play at: accessibility, media, ring or call. [CHAR LIMIT=40] -->
-    <string name="title_pref_speech_stream">Speech volume</string>
-    <!-- Summary of the Speech volume reading control in the reading controls settings. [CHAR LIMIT=NONE] -->
+    <!-- Title of the reading control that chooses the audio stream SandFly speech and sounds play on: the accessibility, media, ring or call volume. Same text as Audio output > SandFly audio channel (title_pref_speech_stream_control). "SandFly" is the app name. [CHAR LIMIT=40] -->
+    <string name="title_pref_speech_stream">SandFly audio channel</string>
+    <!-- Summary of the SandFly audio channel reading control in the reading controls settings. [CHAR LIMIT=NONE] -->
     <string name="summary_selector_speech_stream">Switch between the accessibility, media, ring and call volumes</string>
-    <!-- Choice of Speech volume: speech plays at the accessibility volume. [CHAR LIMIT=40] -->
+    <!-- Choice of SandFly audio channel: speech plays at the accessibility volume. [CHAR LIMIT=40] -->
     <string name="speech_stream_accessibility">Accessibility volume</string>
-    <!-- Choice of Speech volume: speech plays at the media volume. [CHAR LIMIT=40] -->
+    <!-- Choice of SandFly audio channel: speech plays at the media volume. [CHAR LIMIT=40] -->
     <string name="speech_stream_media">Media volume</string>
-    <!-- Choice of Speech volume: speech plays at the ring volume, as a ringtone does. [CHAR LIMIT=40] -->
+    <!-- Choice of SandFly audio channel: speech plays at the ring volume, as a ringtone does. [CHAR LIMIT=40] -->
     <string name="speech_stream_ring">Ring volume</string>
-    <!-- Choice of Speech volume: speech plays at the call volume, on the earpiece when no headset is connected. [CHAR LIMIT=60] -->
+    <!-- Choice of SandFly audio channel: speech plays at the call volume, on the earpiece when no headset is connected. [CHAR LIMIT=60] -->
     <string name="speech_stream_call">Call volume, earpiece</string>
     <string-array name="pref_speech_stream_entries">
         <item>@string/speech_stream_accessibility</item>
@@ -513,7 +513,7 @@
     <string name="title_pref_speech_dictionary_on">Use speech dictionary</string>
     <!-- Command that turns the Use speech dictionary setting on or off. [CHAR LIMIT=NONE] -->
     <string name="shortcut_toggle_speech_dictionary">Turn speech dictionary on or off</string>
-    <!-- Command that switches Audio output > Volume control for speech to Call volume, earpiece, and back to the volume chosen before. [CHAR LIMIT=NONE] -->
+    <!-- Command that switches Audio output > SandFly audio channel to Call volume, earpiece, and back to the volume chosen before. [CHAR LIMIT=NONE] -->
     <string name="shortcut_toggle_speech_earpiece">Speech on earpiece</string>
     <!-- Spoken when the Turn speech dictionary on or off command turns the speech dictionary on. [CHAR LIMIT=NONE] -->
     <string name="speech_dictionary_now_on">Speech dictionary on</string>
@@ -680,7 +680,7 @@
     <string name="title_pref_caller_voice">Caller voice</string>
     <!-- List, in Verbosity, next to Caller voice: the volume the caller is said at. [CHAR LIMIT=NONE] -->
     <string name="title_pref_caller_stream">Caller volume</string>
-    <!-- Choice of Caller volume: the caller is said at the volume chosen for speech, in Speech > Speech volume. [CHAR LIMIT=60] -->
+    <!-- Choice of Caller volume: the caller is said at the volume chosen for speech, in Audio output > SandFly audio channel. [CHAR LIMIT=60] -->
     <string name="caller_stream_speech">Same as the speech volume</string>
     <!-- Choice in the Announce caller list: say the caller once when the call starts ringing. [CHAR LIMIT=40] -->
     <string name="announce_caller_once">Once</string>

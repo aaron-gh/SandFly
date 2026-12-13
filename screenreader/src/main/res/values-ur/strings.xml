@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">حذف کریں</string>
     <string name="summary_pref_tts_engine_default">سسٹم ڈیفالٹ</string>
     <string name="title_pref_speech_pitch">بولنے کی پچ</string>
-    <string name="title_pref_speech_stream">اسپیچ کا والیوم</string>
+    <string name="title_pref_speech_stream">SandFly آڈیو چینل</string>
     <string name="summary_selector_speech_stream">رسائی، میڈیا، رنگ اور کال والیوم کے درمیان سوئچ کریں</string>
     <string name="speech_stream_accessibility">ایکسیسبیلٹی والیوم</string>
     <string name="speech_stream_media">میڈیا والیوم</string>

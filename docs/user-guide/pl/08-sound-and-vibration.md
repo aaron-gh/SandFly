@@ -235,7 +235,7 @@ Na ekranie **Wyjście audio** w ustawieniach SandFly znajdziesz poniższe opcje.
 - **Włączaj tryb głośnomówiący po odsunięciu telefonu od ucha** przełącza rozmowy między słuchawką telefonu a jego głośnikiem. Zobacz [](#sound-calls).
 - **Odtwarzaj mowę tylko na telefonie podczas przesyłania ekranu** pozostawia dźwięk SandFly na telefonie. Zobacz [](#sound-casting).
 - **Przywracaj prawidłowe wyjście dźwięku dostępności po rozmowach** przywraca wyjście dźwięku po rozmowie. Zobacz [](#sound-calls).
-- **Regulacja głośności mowy** ustala, której głośności używają mowa i dźwięki. Zobacz [](#sound-speech-volume).
+- **Kanał audio SandFly** ustala, której głośności używają mowa i dźwięki. Zobacz [](#sound-speech-volume).
 - **Wyciszanie tła** ścisza inne dźwięki na czas mowy SandFly. Zobacz [](#sound-ducking).
 - **Dźwięk o niskim opóźnieniu** przyspiesza rozpoczęcie odtwarzania. Zobacz [](#sound-low-latency).
 
@@ -259,9 +259,9 @@ Ekran **Wyjście audio** > **Odtwarzaj przez głośnik telefonu po połączeniu 
 
 Urządzenia są zapisywane według nazw. Dwa o tej samej nazwie mają jedną pozycję na liście. Jeśli niczego jeszcze nie podłączono, zobaczysz „Nie podłączono jeszcze żadnych urządzeń Bluetooth ani przewodowych”.
 
-### Wybierz głośność mowy {#sound-speech-volume}
+### Wybierz kanał audio SandFly {#sound-speech-volume}
 
-W menu **Wyjście audio** > **Regulacja głośności mowy** wybierz, która głośność ma regulować mowę i dźwięki SandFly.
+W menu **Wyjście audio** > **Kanał audio SandFly** wybierz, która głośność ma regulować mowę i dźwięki SandFly.
 
 - **Głośność dostępności** to wartość domyślna.
 - **Głośność multimediów** używa głośności multimediów w Androidzie.
@@ -272,7 +272,7 @@ Gdy **Urządzenie odtwarzające** kieruje dźwięk do głośnika telefonu, urzą
 
 Gdy mowa nie korzysta z głośności dostępności, Android odtwarza dźwięki ułatwień dostępu innych aplikacji, np. sygnały dyktowania, z głośnością multimediów.
 
-Pozycja **Głośność mowy** w sterowaniu czytaniem przełącza wybór rodzaju głośności. Pozycja **Głośność dostępności** podnosi lub obniża tę głośność. Zobacz [](#sound-reading-controls).
+Pozycja **Kanał audio SandFly** w sterowaniu czytaniem przełącza wybór rodzaju głośności. Pozycja **Głośność dostępności** podnosi lub obniża tę głośność. Zobacz [](#sound-reading-controls).
 
 ### Ścisz inne dźwięki podczas mowy {#sound-ducking}
 
@@ -310,7 +310,7 @@ SandFly sprawdza, czy trzymasz telefon przy uchu, za pomocą czujnika zbliżenio
 Przesunięcie palcem w górę lub w dół zmienia wartość wybranej pozycji. Poniższe pozycje możesz dodać na ekranie **Sterowanie czytaniem**. Zobacz [](#commands).
 
 - **Urządzenie odtwarzające** przełącza wartości ustawienia **Urządzenie odtwarzające**.
-- **Głośność mowy** przełącza rodzaj głośności ustawiany w opcji **Regulacja głośności mowy**.
+- **Kanał audio SandFly** przełącza rodzaj głośności ustawiany w opcji **Kanał audio SandFly**.
 - **Wyciszanie tła** włącza lub wyłącza **Wyciszanie tła**.
 - **Głośność dostępności** podnosi lub obniża głośność dostępności.
 - **Głośność multimediów**, **Głośność połączenia**, **Głośność dzwonka**, **Głośność powiadomień** i **Głośność alarmu** zmieniają odpowiednią głośność o jeden krok i podają nową wartość. Zmiana głośności dzwonka lub powiadomień z wyciszonej na słyszalną lub odwrotnie wymaga dostępu do trybu Nie przeszkadzać.

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Fshi</string>
     <string name="summary_pref_tts_engine_default">Parazgjedhja e sistemit</string>
     <string name="title_pref_speech_pitch">Lartësia e të folurit</string>
-    <string name="title_pref_speech_stream">Volumi i ligjërimit</string>
+    <string name="title_pref_speech_stream">Kanali audio i SandFly</string>
     <string name="summary_selector_speech_stream">Kaloni midis volumit të aksesueshmërisë, medias, ziles dhe thirrjeve</string>
     <string name="speech_stream_accessibility">Volumi i qasshmërisë</string>
     <string name="speech_stream_media">Volumi i medias</string>

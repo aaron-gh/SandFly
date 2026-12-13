@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Кідірту және өшіру</string>
     <string name="title_pref_quick_settings_screen">Жылдам параметрлер</string>
     <string name="title_pref_speech">Сөйлеу</string>
-    <string name="title_pref_speech_stream_control">Сөйлеу дыбысын реттеу</string>
+    <string name="title_pref_speech_stream_control">SandFly аудиоарнасы</string>
     <string name="title_pref_touch">Түрту</string>
     <string name="title_pref_typing">Теру</string>
     <string name="title_pref_updates">Жаңартулар және орнату</string>

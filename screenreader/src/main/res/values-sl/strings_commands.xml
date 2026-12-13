@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Začasna ustavitev in izklop</string>
     <string name="title_pref_quick_settings_screen">Hitre nastavitve</string>
     <string name="title_pref_speech">Govor</string>
-    <string name="title_pref_speech_stream_control">Upravljanje glasnosti govora</string>
+    <string name="title_pref_speech_stream_control">Zvočni kanal SandFly</string>
     <string name="title_pref_touch">Dotik</string>
     <string name="title_pref_typing">Tipkanje</string>
     <string name="title_pref_updates">Posodobitve in namestitev</string>

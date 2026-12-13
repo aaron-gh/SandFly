@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Eyða</string>
     <string name="summary_pref_tts_engine_default">Sjálfgefið í kerfinu</string>
     <string name="title_pref_speech_pitch">Tónhæð tals</string>
-    <string name="title_pref_speech_stream">Styrkur tals</string>
+    <string name="title_pref_speech_stream">Hljóðrás SandFly</string>
     <string name="summary_selector_speech_stream">Skipta á milli hljóðstyrks aðgengis, efnis, hringingar og símtala</string>
     <string name="speech_stream_accessibility">Hljóðstyrkur aðgengis</string>
     <string name="speech_stream_media">Hljóðstyrkur margmiðlunar</string>

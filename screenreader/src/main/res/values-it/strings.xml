@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Elimina</string>
     <string name="summary_pref_tts_engine_default">Predefinito del sistema</string>
     <string name="title_pref_speech_pitch">Tono della voce</string>
-    <string name="title_pref_speech_stream">Volume voce</string>
+    <string name="title_pref_speech_stream">Canale audio di SandFly</string>
     <string name="summary_selector_speech_stream">Passa tra i volumi di accessibilità, media, suoneria e chiamata</string>
     <string name="speech_stream_accessibility">Volume Accessibilità</string>
     <string name="speech_stream_media">Volume multimediale</string>

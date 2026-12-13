@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pauzēšana un izslēgšana</string>
     <string name="title_pref_quick_settings_screen">Ātrie iestatījumi</string>
     <string name="title_pref_speech">Runa</string>
-    <string name="title_pref_speech_stream_control">Runas skaļuma vadīkla</string>
+    <string name="title_pref_speech_stream_control">SandFly audio kanāls</string>
     <string name="title_pref_touch">Pieskāriens</string>
     <string name="title_pref_typing">Rakstīšana</string>
     <string name="title_pref_updates">Atjauninājumi un instalēšana</string>

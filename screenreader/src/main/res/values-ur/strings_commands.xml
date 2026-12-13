@@ -46,7 +46,7 @@
     <string name="title_pref_pause">موقوف کریں اور آف کریں</string>
     <string name="title_pref_quick_settings_screen">فوری ترتیبات</string>
     <string name="title_pref_speech">اسپیچ</string>
-    <string name="title_pref_speech_stream_control">اسپیچ کیلئے والیوم کنٹرول</string>
+    <string name="title_pref_speech_stream_control">SandFly آڈیو چینل</string>
     <string name="title_pref_touch">ٹچ</string>
     <string name="title_pref_typing">ٹائپنگ</string>
     <string name="title_pref_updates">اپ ڈیٹس اور انسٹالیشن</string>

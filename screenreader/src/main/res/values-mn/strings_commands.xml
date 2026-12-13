@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Түр зогсоох ба унтраах</string>
     <string name="title_pref_quick_settings_screen">Шуурхай тохиргоо</string>
     <string name="title_pref_speech">Яриа</string>
-    <string name="title_pref_speech_stream_control">Ярианы дууны түвшний удирдлага</string>
+    <string name="title_pref_speech_stream_control">SandFly-н аудио суваг</string>
     <string name="title_pref_touch">Хүрэлт</string>
     <string name="title_pref_typing">Бичих</string>
     <string name="title_pref_updates">Шинэчлэлт ба суулгалт</string>

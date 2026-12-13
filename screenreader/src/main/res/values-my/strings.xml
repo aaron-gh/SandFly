@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">ဖျက်ပါ</string>
     <string name="summary_pref_tts_engine_default">စနစ် ပုံသေ</string>
     <string name="title_pref_speech_pitch">အသံ အနိမ့်အမြင့်</string>
-    <string name="title_pref_speech_stream">အသံအတိုးအကျယ်</string>
+    <string name="title_pref_speech_stream">SandFly အသံချန်နယ်</string>
     <string name="summary_selector_speech_stream">အများသုံးစွဲနိုင်မှု၊ မီဒီယာ၊ ဖုန်းမြည်သံနှင့် ခေါ်ဆိုမှု အသံအတိုးအကျယ်များအကြား ပြောင်းရန်</string>
     <string name="speech_stream_accessibility">အများသုံးနိုင်မှု အသံ</string>
     <string name="speech_stream_media">မီဒီယာအသံအတိုးအကျယ်</string>

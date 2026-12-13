@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Întrerupere și dezactivare</string>
     <string name="title_pref_quick_settings_screen">Setări rapide</string>
     <string name="title_pref_speech">Vorbire</string>
-    <string name="title_pref_speech_stream_control">Controlul volumului vorbirii</string>
+    <string name="title_pref_speech_stream_control">Canal audio SandFly</string>
     <string name="title_pref_touch">Atingere</string>
     <string name="title_pref_typing">Introducere text</string>
     <string name="title_pref_updates">Actualizări și instalare</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">താൽക്കാലികമായി നിർത്തലും ഓഫാക്കലും</string>
     <string name="title_pref_quick_settings_screen">ദ്രുത ക്രമീകരണം</string>
     <string name="title_pref_speech">സംഭാഷണം</string>
-    <string name="title_pref_speech_stream_control">സംഭാഷണത്തിനുള്ള വോളിയം നിയന്ത്രണം</string>
+    <string name="title_pref_speech_stream_control">SandFly ഓഡിയോ ചാനൽ</string>
     <string name="title_pref_touch">സ്പർശനം</string>
     <string name="title_pref_typing">ടൈപ്പ് ചെയ്യൽ</string>
     <string name="title_pref_updates">അപ്ഡേറ്റുകളും ഇൻസ്റ്റാളേഷനും</string>

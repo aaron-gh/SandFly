@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Onderbreek en skakel af</string>
     <string name="title_pref_quick_settings_screen">Kitsinstellings</string>
     <string name="title_pref_speech">Spraak</string>
-    <string name="title_pref_speech_stream_control">Volumebeheer vir spraak</string>
+    <string name="title_pref_speech_stream_control">SandFly-oudiokanaal</string>
     <string name="title_pref_touch">Aanraking</string>
     <string name="title_pref_typing">Tik</string>
     <string name="title_pref_updates">Opdaterings en installering</string>

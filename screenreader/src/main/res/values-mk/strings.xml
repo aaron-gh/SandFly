@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Избриши</string>
     <string name="summary_pref_tts_engine_default">Стандардно на системот</string>
     <string name="title_pref_speech_pitch">Висина на говорот</string>
-    <string name="title_pref_speech_stream">Јачина на говор</string>
+    <string name="title_pref_speech_stream">Аудиоканал на SandFly</string>
     <string name="summary_selector_speech_stream">Префрлете се помеѓу јачината на звукот за пристапност, медиуми, ѕвонење и повици</string>
     <string name="speech_stream_accessibility">Јачина на звукот за пристапност</string>
     <string name="speech_stream_media">Јачина на звук на медиумите</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Odstrániť</string>
     <string name="summary_pref_tts_engine_default">Predvolené nastavenie systému</string>
     <string name="title_pref_speech_pitch">Výška reči</string>
-    <string name="title_pref_speech_stream">Hlasitosť reči</string>
+    <string name="title_pref_speech_stream">Zvukový kanál SandFly</string>
     <string name="summary_selector_speech_stream">Prepínanie medzi hlasitosťou dostupnosti, médií, zvonenia a hovorov</string>
     <string name="speech_stream_accessibility">Hlasitosť dostupnosti</string>
     <string name="speech_stream_media">Hlasitosť médií</string>

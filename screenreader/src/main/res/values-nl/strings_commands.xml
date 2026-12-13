@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pauzeren en uitzetten</string>
     <string name="title_pref_quick_settings_screen">Snelle instellingen</string>
     <string name="title_pref_speech">Spraak</string>
-    <string name="title_pref_speech_stream_control">Volumeregeling voor spraak</string>
+    <string name="title_pref_speech_stream_control">SandFly-audiokanaal</string>
     <string name="title_pref_touch">Aanraking</string>
     <string name="title_pref_typing">Typen</string>
     <string name="title_pref_updates">Updates en installatie</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Fasilə və deaktiv etmə</string>
     <string name="title_pref_quick_settings_screen">Sürətli ayarlar</string>
     <string name="title_pref_speech">Nitq</string>
-    <string name="title_pref_speech_stream_control">Nitq üçün səs səviyyəsi nizamlayıcısı</string>
+    <string name="title_pref_speech_stream_control">SandFly audio kanalı</string>
     <string name="title_pref_touch">Toxunma</string>
     <string name="title_pref_typing">Yazmaq</string>
     <string name="title_pref_updates">Yeniləmələr və quraşdırma</string>

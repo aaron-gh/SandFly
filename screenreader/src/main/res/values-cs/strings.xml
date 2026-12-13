@@ -1386,7 +1386,7 @@
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Vertikální navigace</string>
     <string name="summary_selector_vertical_navigation">Přechod na položku pod nebo nad, přes ostatní položky řádku</string>
-    <string name="title_pref_speech_stream">Hlasitost řeči</string>
+    <string name="title_pref_speech_stream">Zvukový kanál SandFly</string>
     <string name="summary_selector_speech_stream">Přepínání mezi hlasitostí přístupnosti, médií, vyzvánění a hovorů</string>
     <string name="speech_stream_accessibility">Hlasitost zvuků pro usnadnění přístupu</string>
     <string name="speech_stream_media">Hlasitost médií</string>

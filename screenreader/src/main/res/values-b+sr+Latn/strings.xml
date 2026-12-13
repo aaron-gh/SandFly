@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Izbriši</string>
     <string name="summary_pref_tts_engine_default">Podrazumevano za sistem</string>
     <string name="title_pref_speech_pitch">Visina govora</string>
-    <string name="title_pref_speech_stream">Jačina zvuka govora</string>
+    <string name="title_pref_speech_stream">SandFly audio kanal</string>
     <string name="summary_selector_speech_stream">Prebacivanje između jačine zvuka za pristupačnost, medije, zvono i pozive</string>
     <string name="speech_stream_accessibility">Jačina zvuka za pristupačnost</string>
     <string name="speech_stream_media">Jačina zvuka medija</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Șterge</string>
     <string name="summary_pref_tts_engine_default">Implicit de sistem</string>
     <string name="title_pref_speech_pitch">Tonul de vorbire</string>
-    <string name="title_pref_speech_stream">Volumul vorbirii</string>
+    <string name="title_pref_speech_stream">Canal audio SandFly</string>
     <string name="summary_selector_speech_stream">Comutare între volumul pentru accesibilitate, media, sonerie și apeluri</string>
     <string name="speech_stream_accessibility">Volumul pentru Accesibilitate</string>
     <string name="speech_stream_media">Volumul media</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">நீக்கு</string>
     <string name="summary_pref_tts_engine_default">கணினி இயல்புநிலை</string>
     <string name="title_pref_speech_pitch">பேச்சு சுருதி</string>
-    <string name="title_pref_speech_stream">பேச்சு ஒலியளவு</string>
+    <string name="title_pref_speech_stream">SandFly ஆடியோ சேனல்</string>
     <string name="summary_selector_speech_stream">அணுகல்தன்மை, மீடியா, ரிங் மற்றும் அழைப்பு ஒலியளவுகளுக்கு இடையே மாற்றுதல்</string>
     <string name="speech_stream_accessibility">அணுகல்தன்மைக்கான ஒலியளவு</string>
     <string name="speech_stream_media">மீடியா ஒலியளவு</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Jeda dan nonaktifkan</string>
     <string name="title_pref_quick_settings_screen">Setelan cepat</string>
     <string name="title_pref_speech">Ucapan</string>
-    <string name="title_pref_speech_stream_control">Kontrol volume untuk ucapan</string>
+    <string name="title_pref_speech_stream_control">Saluran audio SandFly</string>
     <string name="title_pref_touch">Sentuhan</string>
     <string name="title_pref_typing">Mengetik</string>
     <string name="title_pref_updates">Update dan penginstalan</string>

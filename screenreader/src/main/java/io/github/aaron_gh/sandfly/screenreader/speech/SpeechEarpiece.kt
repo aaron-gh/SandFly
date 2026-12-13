@@ -22,7 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
- * The Speech on earpiece command: switches Audio output > Volume control for speech to Call
+ * The Speech on earpiece command: switches Audio output > SandFly audio channel to Call
  * volume, earpiece, and back to the volume chosen before. The speech engine applies the volume
  * when the setting changes.
  */
@@ -56,7 +56,7 @@ object SpeechEarpiece {
     return next
   }
 
-  /** Returns the name of [stream], as Volume control for speech shows it. */
+  /** Returns the name of [stream], as SandFly audio channel shows it. */
   @JvmStatic
   fun streamName(context: Context, stream: String): String {
     val names = context.resources.getStringArray(R.array.pref_speech_stream_entries)

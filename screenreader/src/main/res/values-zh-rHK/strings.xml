@@ -1343,7 +1343,7 @@
     <string name="voice_profile_delete">刪除</string>
     <string name="summary_pref_tts_engine_default">系統預設</string>
     <string name="title_pref_speech_pitch">語音音調</string>
-    <string name="title_pref_speech_stream">語音音量</string>
+    <string name="title_pref_speech_stream">SandFly 音訊通道</string>
     <string name="summary_selector_speech_stream">在輔助功能、媒體、鈴聲和通話音量之間切換</string>
     <string name="speech_stream_accessibility">無障礙功能音量</string>
     <string name="speech_stream_media">媒體音量</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">I-pause at i-off</string>
     <string name="title_pref_quick_settings_screen">Mga Mabilisang Setting</string>
     <string name="title_pref_speech">Pagsasalita</string>
-    <string name="title_pref_speech_stream_control">Kontrol ng volume para sa pagsasalita</string>
+    <string name="title_pref_speech_stream_control">Audio channel ng SandFly</string>
     <string name="title_pref_touch">Pagpindot</string>
     <string name="title_pref_typing">Pagta-type</string>
     <string name="title_pref_updates">Mga update at pag-install</string>

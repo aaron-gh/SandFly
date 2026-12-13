@@ -1569,7 +1569,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Nije moguće dobiti detaljniji opis slike: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Vertikalna navigacija</string>
     <string name="summary_selector_vertical_navigation">Prelazak na stavku ispod ili iznad, preskačući ostale stavke u redu</string>
-    <string name="title_pref_speech_stream">Jačina govora</string>
+    <string name="title_pref_speech_stream">SandFly audio kanal</string>
     <string name="summary_selector_speech_stream">Prebacivanje između jačine zvuka za pristupačnost, medije, zvono i pozive</string>
     <string name="speech_stream_accessibility">Jačina zvuka za pristupačnost</string>
     <string name="speech_stream_media">Jačina zvuka medija</string>

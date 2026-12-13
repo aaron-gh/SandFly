@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Не ўдалося атрымаць больш падрабязнае апісанне відарыса: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Вертыкальная навігацыя</string>
     <string name="summary_selector_vertical_navigation">Пераход да элемента ніжэй або вышэй, мінаючы іншыя элементы радка</string>
-    <string name="title_pref_speech_stream">Гучнасць гаворкі</string>
+    <string name="title_pref_speech_stream">Аўдыяканал SandFly</string>
     <string name="summary_selector_speech_stream">Пераключэнне паміж гучнасцю спецыяльных магчымасцей, мультымедыя, званка і размовы</string>
     <string name="speech_stream_accessibility">Гучнасць для спецыяльных магчымасцей</string>
     <string name="speech_stream_media">Гучнасць мультымедыя</string>

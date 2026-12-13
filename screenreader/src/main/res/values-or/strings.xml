@@ -1343,7 +1343,7 @@
     <string name="voice_profile_delete">ଡିଲିଟ କରନ୍ତୁ</string>
     <string name="summary_pref_tts_engine_default">ସିଷ୍ଟମ୍ ଡିଫଲ୍ଟ</string>
     <string name="title_pref_speech_pitch">କଥା କହିବାର ପିଚ୍</string>
-    <string name="title_pref_speech_stream">କଥା ଭଲ୍ୟୁମ୍‌</string>
+    <string name="title_pref_speech_stream">SandFly ଅଡିଓ ଚ୍ୟାନେଲ</string>
     <string name="summary_selector_speech_stream">ଆକ୍ସେସିବିଲିଟି, ମିଡିଆ, ରିଙ୍ଗ ଏବଂ କଲ୍ ଭଲ୍ୟୁମ୍ ମଧ୍ୟରେ ସୁଇଚ୍ କରନ୍ତୁ</string>
     <string name="speech_stream_accessibility">ଆକ୍ସେସିବିଲିଟୀ ଭଲ୍ୟୁମ</string>
     <string name="speech_stream_media">ମିଡିଆ ଭଲ୍ୟୁମ୍</string>

@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">ડિલીટ કરો</string>
     <string name="summary_pref_tts_engine_default">સિસ્ટમ ડિફૉલ્ટ</string>
     <string name="title_pref_speech_pitch">સ્પીચ પિચ</string>
-    <string name="title_pref_speech_stream">વાણી વૉલ્યૂમ</string>
+    <string name="title_pref_speech_stream">SandFly ઑડિયો ચૅનલ</string>
     <string name="summary_selector_speech_stream">ઍક્સેસિબિલિટી, મીડિયા, રિંગ અને કૉલ વૉલ્યૂમ વચ્ચે સ્વિચ કરો</string>
     <string name="speech_stream_accessibility">ઍક્સેસિબિલિટી વૉલ્યૂમ</string>
     <string name="speech_stream_media">મીડિયા વોલ્યુમ</string>

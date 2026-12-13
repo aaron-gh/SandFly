@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Szüneteltetés és kikapcsolás</string>
     <string name="title_pref_quick_settings_screen">Gyors beállítások</string>
     <string name="title_pref_speech">Beszéd</string>
-    <string name="title_pref_speech_stream_control">A beszéd hangerő-szabályzója</string>
+    <string name="title_pref_speech_stream_control">SandFly hangcsatorna</string>
     <string name="title_pref_touch">Érintés</string>
     <string name="title_pref_typing">Gépelés</string>
     <string name="title_pref_updates">Frissítések és telepítés</string>

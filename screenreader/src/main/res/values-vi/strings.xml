@@ -1675,7 +1675,7 @@
     <string name="settings_import_failed">Tệp này không phải là tệp cài đặt SandFly hoặc không đọc được</string>
     <string name="title_selector_vertical_navigation">Điều hướng dọc</string>
     <string name="summary_selector_vertical_navigation">Chuyển đến mục bên dưới hoặc bên trên, bỏ qua các mục khác trong hàng</string>
-    <string name="title_pref_speech_stream">Âm lượng lời nói</string>
+    <string name="title_pref_speech_stream">Kênh âm thanh SandFly</string>
     <string name="summary_selector_speech_stream">Chuyển đổi giữa âm lượng hỗ trợ tiếp cận, nội dung nghe nhìn, chuông và cuộc gọi</string>
     <string name="speech_stream_accessibility">Âm lượng hỗ trợ tiếp cận</string>
     <string name="speech_stream_media">Âm lượng nội dung nghe nhìn</string>

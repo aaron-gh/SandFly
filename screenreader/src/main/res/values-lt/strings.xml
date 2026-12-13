@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Ištrinti</string>
     <string name="summary_pref_tts_engine_default">Numatytasis sistemos</string>
     <string name="title_pref_speech_pitch">Kalbos aukštis</string>
-    <string name="title_pref_speech_stream">Kalbos garsumas</string>
+    <string name="title_pref_speech_stream">SandFly garso kanalas</string>
     <string name="summary_selector_speech_stream">Perjunkite prieinamumo, medijos, skambėjimo ir skambučių garsumą</string>
     <string name="speech_stream_accessibility">Pritaikomumo garsumas</string>
     <string name="speech_stream_media">Medijos garsumas</string>

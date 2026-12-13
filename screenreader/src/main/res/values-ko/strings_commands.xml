@@ -46,7 +46,7 @@
     <string name="title_pref_pause">일시중지 및 끄기</string>
     <string name="title_pref_quick_settings_screen">빠른 설정</string>
     <string name="title_pref_speech">음성</string>
-    <string name="title_pref_speech_stream_control">음성에 사용할 볼륨</string>
+    <string name="title_pref_speech_stream_control">SandFly 오디오 채널</string>
     <string name="title_pref_touch">터치</string>
     <string name="title_pref_typing">입력</string>
     <string name="title_pref_updates">업데이트 및 설치</string>

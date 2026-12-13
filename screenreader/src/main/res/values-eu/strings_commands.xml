@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pausatu eta desaktibatu</string>
     <string name="title_pref_quick_settings_screen">Ezarpen bizkorrak</string>
     <string name="title_pref_speech">Hizketa</string>
-    <string name="title_pref_speech_stream_control">Hizketaren bolumen-kontrola</string>
+    <string name="title_pref_speech_stream_control">SandFly-ren audio-kanala</string>
     <string name="title_pref_touch">Ukipena</string>
     <string name="title_pref_typing">Idaztea</string>
     <string name="title_pref_updates">Eguneratzeak eta instalazioa</string>

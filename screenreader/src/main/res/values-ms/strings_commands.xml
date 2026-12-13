@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Jeda dan matikan</string>
     <string name="title_pref_quick_settings_screen">Tetapan pantas</string>
     <string name="title_pref_speech">Pertuturan</string>
-    <string name="title_pref_speech_stream_control">Kawalan kelantangan untuk pertuturan</string>
+    <string name="title_pref_speech_stream_control">Saluran audio SandFly</string>
     <string name="title_pref_touch">Sentuhan</string>
     <string name="title_pref_typing">Menaip</string>
     <string name="title_pref_updates">Kemas kini dan pemasangan</string>

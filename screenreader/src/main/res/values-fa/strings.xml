@@ -1584,7 +1584,7 @@
   </string>
   <string name="title_selector_vertical_navigation">پیمایش عمودی</string>
   <string name="summary_selector_vertical_navigation">به آیتم زیر یا بالا بروید و از دیگر موارد ردیف بگذرید</string>
-  <string name="title_pref_speech_stream">میزان صدای گفتار</string>
+  <string name="title_pref_speech_stream">کانال صوتی SandFly</string>
   <string name="summary_selector_speech_stream">جابه‌جایی بین بلندی صدای دسترس‌پذیری، رسانه، زنگ و تماس</string>
   <string name="speech_stream_accessibility">میزان صدای دسترس‌پذیری</string>
   <string name="speech_stream_media">میزان صدای رسانه</string>

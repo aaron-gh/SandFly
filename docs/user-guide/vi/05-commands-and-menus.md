@@ -196,7 +196,7 @@ Khi bạn thay đổi chế độ điều khiển chức năng đọc hoặc gi�
 - **Di chuyển theo phần tử**: **Đầu đề**, **Đường liên kết**, **Các thành phần điều khiển**, **Địa danh**, **Nút**, **Hộp đánh dấu**, **Nút chọn**, **Trường chỉnh sửa**, **Hộp kết hợp**, **Mục có thể làm tâm điểm**, **Hình ảnh và video**, **Danh sách**, **Mục trong danh sách**, **Bảng**, **Đường liên kết đã truy cập** và **Đường liên kết chưa truy cập**.
 - **Cấp độ tiêu đề**: **Tiêu đề 1** đến **Tiêu đề 6**.
 - **Bảng**: **Hàng và cột**, **Hàng** và **Cột**.
-- **Lời nói**: **Tốc độ lời nói**, **Đọc dấu câu và ký hiệu**, **Biểu tượng cảm xúc**, **Đọc định dạng văn bản**, **Ngôn ngữ nói**, **Công cụ lời nói**, **Âm lượng lời nói**, **Thiết bị đầu ra âm thanh**, **Hồ sơ giọng nói**, **Dịch tự động** và **Chỉ đọc tiêu điểm do người dùng di chuyển**.
+- **Lời nói**: **Tốc độ lời nói**, **Đọc dấu câu và ký hiệu**, **Biểu tượng cảm xúc**, **Đọc định dạng văn bản**, **Ngôn ngữ nói**, **Công cụ lời nói**, **Kênh âm thanh SandFly**, **Thiết bị đầu ra âm thanh**, **Hồ sơ giọng nói**, **Dịch tự động** và **Chỉ đọc tiêu điểm do người dùng di chuyển**.
 - **Đọc ký tự bàn phím**: tính năng đọc ký tự của bàn phím ảo, bàn phím vật lý, bàn phím chữ nổi, màn hình chữ nổi và bàn phím viết tay.
 - **Hiệu ứng giọng nói**: **Hiệu ứng giọng nói**, và một chế độ điều khiển cho mỗi dải bộ cân bằng từ 64 Hz đến 16 kHz. Xem [](#voice-effects).
 - **Mô tả hình ảnh và màn hình**: **Nhận dạng trực tiếp**, **Thao tác AI** và **Dịch vụ AI**. Xem [](#commands-ai-actions) và [](#descriptions-choose-service).

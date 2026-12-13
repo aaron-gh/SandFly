@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Tạm dừng và tắt</string>
     <string name="title_pref_quick_settings_screen">Cài đặt nhanh</string>
     <string name="title_pref_speech">Lời nói</string>
-    <string name="title_pref_speech_stream_control">Điều khiển âm lượng cho lời nói</string>
+    <string name="title_pref_speech_stream_control">Kênh âm thanh SandFly</string>
     <string name="title_pref_touch">Chạm</string>
     <string name="title_pref_typing">Nhập</string>
     <string name="title_pref_updates">Cập nhật và cài đặt</string>

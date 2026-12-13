@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Видалити</string>
     <string name="summary_pref_tts_engine_default">Системний за умовчанням</string>
     <string name="title_pref_speech_pitch">Висота мовлення</string>
-    <string name="title_pref_speech_stream">Гучність мовлення</string>
+    <string name="title_pref_speech_stream">Аудіоканал SandFly</string>
     <string name="summary_selector_speech_stream">Перемикання між гучністю спеціальних можливостей, медіа, дзвінка та розмови</string>
     <string name="speech_stream_accessibility">Спеціальні можливості: гучність</string>
     <string name="speech_stream_media">Гучність медіа</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pauza dhe çaktivizimi</string>
     <string name="title_pref_quick_settings_screen">Cilësimet e shpejta</string>
     <string name="title_pref_speech">Ligjërimi</string>
-    <string name="title_pref_speech_stream_control">Kontrolli i volumit për ligjërimin</string>
+    <string name="title_pref_speech_stream_control">Kanali audio i SandFly</string>
     <string name="title_pref_touch">Prekja</string>
     <string name="title_pref_typing">Të shkruarit</string>
     <string name="title_pref_updates">Përditësimet dhe instalimi</string>

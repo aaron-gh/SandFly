@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Radera</string>
     <string name="summary_pref_tts_engine_default">Systemstandard</string>
     <string name="title_pref_speech_pitch">Tonhöjd för tal</string>
-    <string name="title_pref_speech_stream">Talvolym</string>
+    <string name="title_pref_speech_stream">SandFly-ljudkanal</string>
     <string name="summary_selector_speech_stream">Växla mellan volymer för tillgänglighet, media, ringsignal och samtal</string>
     <string name="speech_stream_accessibility">Volym för tillgänglighetsfunktionerna</string>
     <string name="speech_stream_media">Medievolym</string>

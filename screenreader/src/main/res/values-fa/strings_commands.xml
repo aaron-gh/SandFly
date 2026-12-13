@@ -46,7 +46,7 @@
     <string name="title_pref_pause">توقف موقت و خاموش کردن</string>
     <string name="title_pref_quick_settings_screen">تنظیمات فوری</string>
     <string name="title_pref_speech">گفتار</string>
-    <string name="title_pref_speech_stream_control">کنترل میزان صدای گفتار</string>
+    <string name="title_pref_speech_stream_control">کانال صوتی SandFly</string>
     <string name="title_pref_touch">لمس</string>
     <string name="title_pref_typing">تایپ کردن</string>
     <string name="title_pref_updates">به‌روزرسانی و نصب</string>

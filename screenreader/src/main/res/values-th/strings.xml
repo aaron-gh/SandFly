@@ -1345,7 +1345,7 @@
     <string name="voice_profile_delete">ลบ</string>
     <string name="summary_pref_tts_engine_default">ค่าเริ่มต้นของระบบ</string>
     <string name="title_pref_speech_pitch">ระดับเสียงพูด</string>
-    <string name="title_pref_speech_stream">ระดับเสียงพูด</string>
+    <string name="title_pref_speech_stream">ช่องเสียงของ SandFly</string>
     <string name="summary_selector_speech_stream">สลับระหว่างระดับเสียงการช่วยเหลือพิเศษ สื่อ เสียงเรียกเข้า และการโทร</string>
     <string name="speech_stream_accessibility">ระดับเสียงการช่วยเหลือพิเศษ</string>
     <string name="speech_stream_media">ระดับเสียงสื่อ</string>

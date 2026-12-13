@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">ລຶບ</string>
     <string name="summary_pref_tts_engine_default">ຄ່າເລີ່ມຕົ້ນຂອງລະບົບ</string>
     <string name="title_pref_speech_pitch">ລະດັບສູງຕ່ຳຂອງສຽງເວົ້າ</string>
-    <string name="title_pref_speech_stream">ລະດັບສຽງ​ຂອງການເວົ້າ</string>
+    <string name="title_pref_speech_stream">ຊ່ອງສຽງ SandFly</string>
     <string name="summary_selector_speech_stream">ສະຫຼັບລະຫວ່າງລະດັບສຽງການຊ່ວຍເຂົ້າເຖິງ, ມີເດຍ, ສຽງຣິງໂທນ ແລະ ການໂທ</string>
     <string name="speech_stream_accessibility">ລະດັບສຽງການຊ່ວຍເຂົ້າເຖິງ</string>
     <string name="speech_stream_media">ລະດັບສຽງມີເດຍ</string>

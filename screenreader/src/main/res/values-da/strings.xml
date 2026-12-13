@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Der kan ikke hentes en mere detaljeret billedbeskrivelse: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Lodret navigation</string>
     <string name="summary_selector_vertical_navigation">Flyt til elementet under eller over, forbi de andre elementer i rækken</string>
-    <string name="title_pref_speech_stream">Talelydstyrke</string>
+    <string name="title_pref_speech_stream">SandFly-lydkanal</string>
     <string name="summary_selector_speech_stream">Skift mellem lydstyrke for hjælpefunktioner, medier, ringetone og opkald</string>
     <string name="speech_stream_accessibility">Lydstyrke for hjælpefunktioner</string>
     <string name="speech_stream_media">Medievolumen</string>

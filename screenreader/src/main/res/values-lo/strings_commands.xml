@@ -46,7 +46,7 @@
     <string name="title_pref_pause">ຢຸດຊົ່ວຄາວ ແລະ ປິດ</string>
     <string name="title_pref_quick_settings_screen">ການຕັ້ງຄ່າດ່ວນ</string>
     <string name="title_pref_speech">ການເວົ້າ</string>
-    <string name="title_pref_speech_stream_control">ການຄວບຄຸມລະດັບສຽງສຳລັບສຽງເວົ້າ</string>
+    <string name="title_pref_speech_stream_control">ຊ່ອງສຽງ SandFly</string>
     <string name="title_pref_touch">ການສຳຜັດ</string>
     <string name="title_pref_typing">ການພິມ</string>
     <string name="title_pref_updates">ການອັບເດດ ແລະ ການຕິດຕັ້ງ</string>

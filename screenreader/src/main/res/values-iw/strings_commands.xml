@@ -46,7 +46,7 @@
     <string name="title_pref_pause">השהיה והשבתה</string>
     <string name="title_pref_quick_settings_screen">הגדרות מהירות</string>
     <string name="title_pref_speech">דיבור</string>
-    <string name="title_pref_speech_stream_control">בקרת עוצמת הקול של הדיבור</string>
+    <string name="title_pref_speech_stream_control">ערוץ האודיו של SandFly</string>
     <string name="title_pref_touch">מגע</string>
     <string name="title_pref_typing">הקלדה</string>
     <string name="title_pref_updates">עדכונים והתקנה</string>

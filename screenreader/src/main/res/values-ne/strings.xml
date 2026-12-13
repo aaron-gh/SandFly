@@ -1345,7 +1345,7 @@
     <string name="voice_profile_delete">मेटाऊ</string>
     <string name="summary_pref_tts_engine_default">प्रणाली पूर्वनिर्धारित</string>
     <string name="title_pref_speech_pitch">बोलीको पिच</string>
-    <string name="title_pref_speech_stream">बोलीको मात्रा</string>
+    <string name="title_pref_speech_stream">SandFly अडियो च्यानल</string>
     <string name="summary_selector_speech_stream">पहुँच, मिडिया, घण्टी र कल भोल्युमहरू बीच स्विच गर्नुहोस्</string>
     <string name="speech_stream_accessibility">सर्वसुलभता सेवाको भोल्युम</string>
     <string name="speech_stream_media">मिडिया भोल्युम</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pause et désactivation</string>
     <string name="title_pref_quick_settings_screen">Paramètres rapides</string>
     <string name="title_pref_speech">Voix</string>
-    <string name="title_pref_speech_stream_control">Contrôle du volume de la voix</string>
+    <string name="title_pref_speech_stream_control">Canal audio de SandFly</string>
     <string name="title_pref_touch">Toucher</string>
     <string name="title_pref_typing">Saisie</string>
     <string name="title_pref_updates">Mises à jour et installation</string>

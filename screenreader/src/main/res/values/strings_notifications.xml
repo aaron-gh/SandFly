@@ -93,7 +93,7 @@
     <string name="notification_over_other_voice_title">Read over SandFly\'s speech in a different voice</string>
     <!-- Setting: which volume notification speech plays at: the one SandFly's speech plays at, or the accessibility, media, notification, ring, alarm or call volume. [CHAR LIMIT=60] -->
     <string name="notification_stream_title">Volume control for notification speech</string>
-    <!-- Choice of Volume control for notification speech: the volume SandFly's speech plays at, set in Audio output > Volume control for speech. [CHAR LIMIT=40] -->
+    <!-- Choice of Volume control for notification speech: the volume SandFly's speech plays at, set in Audio output > SandFly audio channel. [CHAR LIMIT=40] -->
     <string name="notification_stream_speech">Same as speech</string>
     <!-- Choice of Volume control for notification speech: the notification volume. [CHAR LIMIT=40] -->
     <string name="notification_stream_notification">Notification volume</string>

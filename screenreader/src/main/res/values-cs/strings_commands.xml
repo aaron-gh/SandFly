@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pozastavení a vypnutí</string>
     <string name="title_pref_quick_settings_screen">Rychlé nastavení</string>
     <string name="title_pref_speech">Řeč</string>
-    <string name="title_pref_speech_stream_control">Ovládání hlasitosti řeči</string>
+    <string name="title_pref_speech_stream_control">Zvukový kanál SandFly</string>
     <string name="title_pref_touch">Dotyk</string>
     <string name="title_pref_typing">Psaní</string>
     <string name="title_pref_updates">Aktualizace a instalace</string>

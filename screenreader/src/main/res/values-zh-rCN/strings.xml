@@ -2062,7 +2062,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>。无法获取更详细的图像描述：<xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">垂直导航</string>
     <string name="summary_selector_vertical_navigation">移至下方或上方的项目，越过该行的其他项目</string>
-    <string name="title_pref_speech_stream">语音音量</string>
+    <string name="title_pref_speech_stream">SandFly 音频通道</string>
     <string name="summary_selector_speech_stream">在辅助功能、媒体、铃声和通话音量之间切换</string>
     <string name="speech_stream_accessibility">无障碍功能音量</string>
     <string name="speech_stream_media">媒体音量</string>

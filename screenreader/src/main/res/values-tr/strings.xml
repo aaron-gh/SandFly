@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">Sil</string>
     <string name="summary_pref_tts_engine_default">Sistem varsayılanı</string>
     <string name="title_pref_speech_pitch">Konuşma perdesi</string>
-    <string name="title_pref_speech_stream">Konuşma ses düzeyi</string>
+    <string name="title_pref_speech_stream">SandFly ses kanalı</string>
     <string name="summary_selector_speech_stream">Erişilebilirlik, medya, zil sesi ve çağrı ses seviyeleri arasında geçiş yapın</string>
     <string name="speech_stream_accessibility">Erişilebilirlik ses düzeyi</string>
     <string name="speech_stream_media">Medya ses düzeyi</string>

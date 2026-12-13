@@ -1568,7 +1568,7 @@
     <string name="detailed_image_description_fallback_result_with_reason"><xliff:g id="fallback_result" example="Text in image: Hello world!!">%1$s</xliff:g>. Не може да се получи по-подробно описание на изображението: <xliff:g id="reason" example="Gemini is busy right now. Try again in a moment.">%2$s</xliff:g></string>
     <string name="title_selector_vertical_navigation">Вертикална навигация</string>
     <string name="summary_selector_vertical_navigation">Преминаване към елемента отдолу или отгоре, като се прескачат другите елементи от реда</string>
-    <string name="title_pref_speech_stream">Сила на звука на говора</string>
+    <string name="title_pref_speech_stream">Аудиоканал на SandFly</string>
     <string name="summary_selector_speech_stream">Превключване между силата на звука за достъпност, мултимедия, звънене и разговори</string>
     <string name="speech_stream_accessibility">Сила на звука за усл. за достъпност</string>
     <string name="speech_stream_media">Сила на звука на мултимедията</string>

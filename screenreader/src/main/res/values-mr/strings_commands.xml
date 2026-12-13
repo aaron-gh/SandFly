@@ -46,7 +46,7 @@
     <string name="title_pref_pause">थांबवणे आणि बंद करणे</string>
     <string name="title_pref_quick_settings_screen">द्रुत सेटिंग्ज</string>
     <string name="title_pref_speech">स्पीच</string>
-    <string name="title_pref_speech_stream_control">स्पीचसाठी व्हॉल्यूम नियंत्रण</string>
+    <string name="title_pref_speech_stream_control">SandFly ऑडिओ चॅनल</string>
     <string name="title_pref_touch">स्पर्श</string>
     <string name="title_pref_typing">टायपिंग</string>
     <string name="title_pref_updates">अपडेट्स आणि इंस्टॉलेशन</string>

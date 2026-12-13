@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Pauza va oʻchirish</string>
     <string name="title_pref_quick_settings_screen">Tezkor sozlamalar</string>
     <string name="title_pref_speech">Nutq</string>
-    <string name="title_pref_speech_stream_control">Nutq tovushini boshqarish</string>
+    <string name="title_pref_speech_stream_control">SandFly audio kanali</string>
     <string name="title_pref_touch">Teginish</string>
     <string name="title_pref_typing">Yozish</string>
     <string name="title_pref_updates">Yangilanishlar va oʻrnatish</string>

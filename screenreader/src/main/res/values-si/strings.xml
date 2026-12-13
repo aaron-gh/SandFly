@@ -1344,7 +1344,7 @@
     <string name="voice_profile_delete">මකන්න</string>
     <string name="summary_pref_tts_engine_default">පද්ධති පෙරනිමිය</string>
     <string name="title_pref_speech_pitch">කථන තාරතාව</string>
-    <string name="title_pref_speech_stream">කථන ශබ්ද තීව්‍රතාවය</string>
+    <string name="title_pref_speech_stream">SandFly ශ්‍රව්‍ය නාලිකාව</string>
     <string name="summary_selector_speech_stream">ප්‍රවේශ්‍යතා, මාධ්‍ය, නාද සහ ඇමතුම් හඬ පරිමා අතර මාරු වීම</string>
     <string name="speech_stream_accessibility">ප්‍රවේශ්‍යතා හඬ පරිමාව</string>
     <string name="speech_stream_media">මාධ්‍ය හඬ පරිමාව</string>

@@ -46,7 +46,7 @@
     <string name="title_pref_pause">Wstrzymywanie i wyłączanie</string>
     <string name="title_pref_quick_settings_screen">Szybkie ustawienia</string>
     <string name="title_pref_speech">Mowa</string>
-    <string name="title_pref_speech_stream_control">Regulacja głośności mowy</string>
+    <string name="title_pref_speech_stream_control">Kanał audio SandFly</string>
     <string name="title_pref_touch">Dotyk</string>
     <string name="title_pref_typing">Pisanie</string>
     <string name="title_pref_updates">Aktualizacje i instalacja</string>
