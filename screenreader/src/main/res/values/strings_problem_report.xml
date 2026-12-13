@@ -4,6 +4,14 @@
     <string name="title_pref_problem_report">Send feedback</string>
     <!-- Help & feedback item that opens SandFly's privacy policy in the browser. [CHAR LIMIT=40] -->
     <string name="title_pref_privacy_policy">Privacy policy</string>
+    <!-- Help & feedback item that shares SandFly's log as a text file through the Android share sheet. [CHAR LIMIT=40] -->
+    <string name="title_pref_share_log">Share log</string>
+    <!-- Message of the dialog shown before the log is shared the first time. [CHAR LIMIT=NONE] -->
+    <string name="share_log_note">The log can contain text from the screen and typed text.</string>
+    <!-- Announcement while the log file for Share log is being written. [CHAR LIMIT=NONE] -->
+    <string name="share_log_preparing">Preparing log</string>
+    <!-- Toast when the log could not be read, written or shared. [CHAR LIMIT=NONE] -->
+    <string name="share_log_failed">Log not shared.</string>
     <!-- Title of the list that sets the type of feedback in a problem report. [CHAR LIMIT=40] -->
     <string name="title_pref_problem_report_type">Type of feedback</string>
     <!-- Title of the list that sets the part of SandFly a problem report is about. [CHAR LIMIT=40] -->

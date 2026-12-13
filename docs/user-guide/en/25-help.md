@@ -8,6 +8,7 @@
 - **Keyboard practice**: turns on keyboard practice. SandFly says each key pressed and its command, and runs nothing. Available while SandFly is on; not shown on watches. See [](#keyboards-practice).
 - **Gesture trainer**: exercises that measure gestures against the limits SandFly uses. Not shown on watches and TVs. See [](#gestures-trainer).
 - **Send feedback**: problem reports and suggestions to the SandFly developer, and the replies. See [](#help-feedback).
+- **Share log**: the SandFly log as a text file, to send with another app. Not shown on watches. See [](#help-share-log).
 - **Version history**: the release notes of every SandFly release. See [](#help-version-history).
 - **Privacy policy**: the SandFly privacy policy. See [](#help-version-history).
 
@@ -92,6 +93,12 @@ While SandFly is on, it checks for replies and status changes every hour, and ea
 #### Report an AI response {#help-feedback-ai-response}
 
 The **Report AI response** command opens a new report with the last text that an AI model gave, such as an image or screen description, a live recognition result or the result of an agent task. Use it to report a response that is wrong or offensive. SandFly keeps only the last response, until SandFly stops. If there has been no AI response, SandFly says so. Assign the command to a gesture or key in **Commands**. See [](#commands) and [](#descriptions).
+
+### Share log {#help-share-log}
+
+**Help & feedback** > **Share log** writes the log that **Include SandFly log** adds to a report to a text file, and opens the Android share sheet with it. Use it to send the log to someone other than the SandFly developer, such as the author of a script, with a messaging or email app. The file starts with the version and build number of SandFly, the Android version and the device.
+
+The log is read when you choose **Share log**, and SandFly says "Preparing log" while it reads it. The first time, a dialog says that the log can contain text from the screen and typed text; choose **Share** to continue. SandFly keeps only the newest log file.
 
 ### Version history and privacy policy {#help-version-history}
 
