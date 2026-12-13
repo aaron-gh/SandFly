@@ -296,4 +296,6 @@
     <string name="script_builder_rule_for_row">Каждая строка, похожая на ту, в которой он находится</string>
     <string name="script_builder_rule_for_item_choice">Каждый объект, похожий на исследованный объект</string>
     <string name="script_builder_setting_command">Команда</string>
+    <string name="script_builder_steps">Шаги</string>
+    <string name="script_builder_recording_item_not_pressed">Объект правила не был нажат. Нажатия до него не записываются.</string>
 </resources>

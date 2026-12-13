@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">Следующий заголовок уровня 5</string>
   <string name="shortcut_previous_heading_6">Предыдущий заголовок уровня 6</string>
   <string name="shortcut_next_heading_6">Следующий заголовок уровня 6</string>
+    <string name="shortcut_text_start">Начало текста</string>
+    <string name="shortcut_text_end">Конец текста</string>
 </resources>
