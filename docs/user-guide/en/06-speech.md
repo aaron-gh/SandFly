@@ -299,7 +299,7 @@ Examples for the speech dictionary:
 
 In a macro, **Tap item** with the item text `^(Send|Submit)$` and **Regular expression** on taps an item whose whole text is "Send" or "Submit", in any case.
 
-A dictionary entry changes every match in the text. Text longer than 5,000 characters, such as a whole page read at once, isn't searched with regular expressions. Macros search the first 1,000 characters of each text. Macros and **Import from file** refuse an expression that repeats a group with repetition or a vertical bar inside it, such as `(a+)+`.
+A dictionary entry changes every match in the text. Text longer than 5,000 characters, such as a whole page read at once, isn't searched with regular expressions. Macros search the first 1,000 characters of each text. SandFly refuses an expression that repeats a group with repetition or a vertical bar inside it, such as `(a+)+`, in dictionary entries, imported files and macros.
 
 #### Symbol dictionary {#speech-symbol-dictionary}
 

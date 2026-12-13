@@ -177,6 +177,34 @@ class DictionaryRowActionsTest {
     assertTrue(views(dialog.window!!.decorView).filterIsInstance<android.widget.Button>().any { it.text.toString() == allApps })
   }
 
+  /** Enters [find] in the Add a replacement dialog, with Regular expression on, and chooses OK. */
+  private fun addRegex(find: String): androidx.appcompat.app.AlertDialog {
+    row(context.getString(R.string.notification_add_replacement)).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    val views = views(dialog.window!!.decorView)
+    views.filterIsInstance<android.widget.EditText>().first().setText(find)
+    views.filterIsInstance<android.widget.CheckBox>()
+      .first { it.text.toString() == context.getString(R.string.notification_regex) }
+      .isChecked = true
+    dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    return org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+  }
+
+  @Test
+  fun editorRefusesSlowExpressionsAsImportDoes() {
+    open(SpeechDictionaryFragment::class.java)
+    val reopened = addRegex("(a+)+")
+    assertTrue(SpeechDictionary.read(prefs).isEmpty())
+    val field = views(reopened.window!!.decorView).filterIsInstance<android.widget.EditText>().first()
+    assertEquals(context.getString(R.string.macro_invalid_regex), field.error?.toString())
+    reopened.dismiss()
+
+    addRegex("colou?r")
+    assertEquals(listOf("colou?r"), SpeechDictionary.read(prefs).map { it.replacement.find })
+  }
+
   @Test
   fun symbolRowsOfferEditChooseAppAndRemove() {
     SymbolDictionary.write(prefs, listOf(entry("#", "hash")))
