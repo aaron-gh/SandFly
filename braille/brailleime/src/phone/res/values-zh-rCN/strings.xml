@@ -326,6 +326,7 @@
     <string name="title_pref_return_to_previous_keyboard">返回上一个键盘</string>
     <string name="title_pref_keep_open_after_sending">发送后保持键盘打开</string>
     <string name="title_pref_one_dot_at_a_time">逐点构建盲文方</string>
+    <string name="title_pref_overlapping_chords">分开重叠的点位组合</string>
     <string name="one_handed_gestures_title">单手手势</string>
     <string name="title_pref_orientation_lock_screen_away">屏幕背向模式下的方向锁定</string>
     <string name="title_pref_orientation_lock_tabletop">桌面模式下的方向锁定</string>

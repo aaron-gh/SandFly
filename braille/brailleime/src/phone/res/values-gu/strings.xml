@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">પાછલા કીબોર્ડ પર પાછા જાઓ</string>
     <string name="title_pref_keep_open_after_sending">મોકલ્યા પછી કીબોર્ડ ખુલ્લું રાખો</string>
     <string name="title_pref_one_dot_at_a_time">એક સમયે એક ડોટથી સેલ બનાવો</string>
+    <string name="title_pref_overlapping_chords">ઓવરલેપ થતા બિંદુ સંયોજનો અલગ કરો</string>
     <string name="one_handed_gestures_title">એક હાથના સંકેતો</string>
     <string name="title_pref_orientation_lock_screen_away">સ્ક્રીન-અવે મોડમાં ઓરિએન્ટેશન લૉક</string>
     <string name="title_pref_orientation_lock_tabletop">ટેબલટૉપ મોડમાં ઓરિએન્ટેશન લૉક</string>

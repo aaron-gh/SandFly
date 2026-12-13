@@ -366,6 +366,11 @@ public class BrailleInputView extends View
    * <p>An accumulation mode set to true means that all press-and-releases contribute to a potential
    * commission even if the release occurred far before the release of the final touch point.
    */
+  /** Sets whether overlapping chords are typed as separate characters. */
+  public void setOverlappingChords(boolean overlappingChords) {
+    inputPlane.setOverlappingChords(overlappingChords);
+  }
+
   public void setAccumulationMode(boolean accumulationMode) {
     inputPlane.setAccumulationMode(accumulationMode);
   }

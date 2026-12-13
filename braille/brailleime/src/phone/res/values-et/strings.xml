@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Naase eelmise klaviatuuri juurde</string>
     <string name="title_pref_keep_open_after_sending">Hoia klaviatuur pärast saatmist avatuna</string>
     <string name="title_pref_one_dot_at_a_time">Lahtrite koostamine punkt haaval</string>
+    <string name="title_pref_overlapping_chords">Eralda kattuvad punktikombinatsioonid</string>
     <string name="one_handed_gestures_title">Ühe käe liigutused</string>
     <string name="title_pref_orientation_lock_screen_away">Suuna lukk režiimis Ekraan eemal</string>
     <string name="title_pref_orientation_lock_tabletop">Suuna lukk režiimis Laual</string>

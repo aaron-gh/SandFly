@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">ယခင် ကီးဘုတ်သို့ ပြန်သွားရန်</string>
     <string name="title_pref_keep_open_after_sending">ပို့ပြီးနောက် ကီးဘုတ်ကို ဖွင့်ထားရန်</string>
     <string name="title_pref_one_dot_at_a_time">တစ်ကြိမ်လျှင် အစက်တစ်စက်ဖြင့် ဆဲလ်များ တည်ဆောက်ရန်</string>
+    <string name="title_pref_overlapping_chords">ထပ်နေသော အစက်ပေါင်းစပ်မှုများကို ခွဲခြားရန်</string>
     <string name="one_handed_gestures_title">လက်တစ်ဖက်သုံး လက်ဟန်များ</string>
     <string name="title_pref_orientation_lock_screen_away">ဖန်သားပြင်-အဝေး မုဒ်တွင် လှည့်ပုံ လော့ခ်</string>
     <string name="title_pref_orientation_lock_tabletop">စားပွဲပေါ် မုဒ်တွင် လှည့်ပုံ လော့ခ်</string>

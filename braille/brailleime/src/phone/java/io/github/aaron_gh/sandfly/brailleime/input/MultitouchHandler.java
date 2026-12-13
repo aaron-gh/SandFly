@@ -33,9 +33,13 @@ import io.github.aaron_gh.sandfly.brailleime.Utils;
 import io.github.aaron_gh.sandfly.brailleime.input.Swipe.Direction;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 
 /**
@@ -107,7 +111,10 @@ class MultitouchHandler {
   @SuppressLint("UseSparseArrays")
   private final HashMap<Integer, PointerWithHistory> activePointers = new HashMap<>();
 
-  /** Maps pointerId's to inactive PointerWithHistory objects. */
+  /**
+   * Maps pointerId's to inactive PointerWithHistory objects. A lifted finger whose pointerId a new
+   * finger takes is kept under a negative key of its own.
+   */
   @SuppressLint("UseSparseArrays")
   private final HashMap<Integer, PointerWithHistory> inactivePointers = new HashMap<>();
 
@@ -117,6 +124,22 @@ class MultitouchHandler {
 
   private boolean isAccumulationMode;
   private boolean isProcessed;
+
+  /** Whether a finger that goes down while a chord's fingers lift starts the next chord. */
+  private boolean overlappingChords;
+
+  /**
+   * The fingers of the chord being lifted that were still down when the next chord began. Empty
+   * when no chord overlaps another.
+   */
+  private final Set<Integer> closingChordIds = new HashSet<>();
+
+  /** The fingers that went down after the chord in {@link #closingChordIds} began to lift. */
+  private final Set<PointerWithHistory> nextChord =
+      Collections.newSetFromMap(new IdentityHashMap<>());
+
+  /** The key for the next lifted finger whose pointerId a new finger takes. */
+  private int nextRetiredKey = -1;
 
   private float tapMaxDistancePixels;
   private float swipeMinSpeedPixelsPerSecond;
@@ -134,6 +157,14 @@ class MultitouchHandler {
     /** Whether a finger that goes down at ({@code x}, {@code y}) is ignored. */
     boolean contains(float x, float y);
   }
+
+  /** Gives the dot nearest to a point. */
+  interface DotFinder {
+    /** The number of the dot nearest to {@code point}, or 0 when there is none. */
+    int dotAt(PointF point);
+  }
+
+  @Nullable private DotFinder dotFinder;
 
   /** Interface for recognizing a Hold. */
   interface HoldRecognizer {
@@ -198,6 +229,22 @@ class MultitouchHandler {
    */
   void setIgnoredArea(@Nullable IgnoredArea ignoredArea) {
     this.ignoredArea = ignoredArea;
+  }
+
+  /**
+   * Sets whether a finger that goes down after a chord's first finger lifted starts the next
+   * chord, which is typed as soon as the last finger of the chord before it lifts. Fast typists
+   * put the next chord down before the last one is fully lifted. In accumulation mode, only a
+   * finger on the dot of a finger of the chord that lifted starts the next chord, as a cell has
+   * each dot once. Not while dots are held for a hold-and-swipe gesture.
+   */
+  void setOverlappingChords(boolean overlappingChords) {
+    this.overlappingChords = overlappingChords;
+  }
+
+  /** Sets how a point is matched to a dot, for overlapping chords in accumulation mode. */
+  void setDotFinder(@Nullable DotFinder dotFinder) {
+    this.dotFinder = dotFinder;
   }
 
   /** Gets the accumulation mode. */
@@ -376,13 +423,25 @@ class MultitouchHandler {
       }
     }
 
+    if (action == MotionEvent.ACTION_POINTER_DOWN) {
+      startNextChordIfOverlapping(
+          new PointF(event.getX(actionPointerIndex), event.getY(actionPointerIndex)), eventTime);
+    }
     if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
       isProcessed = false;
       handler.removeCallbacksAndMessages(null);
+      // Android gives a new finger the pointerId of one that lifted.
+      PointerWithHistory lifted = inactivePointers.remove(actionPointerId);
+      if (lifted != null) {
+        inactivePointers.put(nextRetiredKey--, lifted);
+      }
       PointF point = new PointF(event.getX(actionPointerIndex), event.getY(actionPointerIndex));
       PointerWithHistory pointerWithHistory =
           new PointerWithHistory(actionPointerId, point, eventTime);
       activePointers.put(actionPointerId, pointerWithHistory);
+      if (!closingChordIds.isEmpty()) {
+        nextChord.add(pointerWithHistory);
+      }
       handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
       if (isQuickCalibrationTiming()) {
@@ -397,8 +456,14 @@ class MultitouchHandler {
       handler.removeCallbacksAndMessages(null);
       handler.postDelayed(holdRunnable, ViewConfiguration.getLongPressTimeout());
       handler.postDelayed(longHoldRunnable, longHoldDurationMinMillis);
-      // After the holds are scheduled: a hold and swipe cancels them.
-      holdAndSwipe(eventTime);
+      if (closingChordIds.remove(actionPointerId)) {
+        if (closingChordIds.isEmpty()) {
+          finishClosingChord(eventTime);
+        }
+      } else {
+        // After the holds are scheduled: a hold and swipe cancels them.
+        holdAndSwipe(eventTime);
+      }
     } else if (action == MotionEvent.ACTION_UP) {
       // ACTION_UP: final pointer was released.
       if (isProcessed) {
@@ -406,7 +471,18 @@ class MultitouchHandler {
       } else {
         // If no previous callback is processed.
         transferPointerToInactive(actionPointerId, eventTime);
-        tapOrSwipe(eventTime);
+        if (!closingChordIds.isEmpty()) {
+          // The chord before lifted last, after the overlapping one: type them in order.
+          closingChordIds.clear();
+          finishClosingChord(eventTime);
+        }
+        nextChord.clear();
+        if (inactivePointers.isEmpty()) {
+          clearPointerCollections();
+          handler.removeCallbacksAndMessages(null);
+        } else {
+          tapOrSwipe(eventTime);
+        }
       }
     }
     // Must be true so that next touch event would come.
@@ -483,7 +559,7 @@ class MultitouchHandler {
       return Optional.empty();
     }
     Direction direction = optionalDirection.get();
-    Speed speed = inactivePointers.get(finalPointer.get().pointerId).computeSpeed();
+    Speed speed = finalPointer.get().computeSpeed();
     if (direction == Direction.LEFT || direction == Direction.RIGHT) {
       // X displacement threshold was met, and exceeds y displacement.
       if (speed.x < swipeMinSpeedPixelsPerSecond
@@ -536,7 +612,85 @@ class MultitouchHandler {
   private void clearPointerCollections() {
     activePointers.clear();
     inactivePointers.clear();
+    closingChordIds.clear();
+    nextChord.clear();
+    nextRetiredKey = -1;
     isProcessed = false;
+  }
+
+  /**
+   * Starts the next chord as a finger goes down at [point] and [eventTime], when the chord whose
+   * fingers are down has begun to lift: some of its fingers lifted, all as taps, and none is held.
+   * In accumulation mode, the finger must go down on the dot of one that lifted; the fingers that
+   * went down after the chord's first lift then go with it to the next chord.
+   */
+  private void startNextChordIfOverlapping(PointF point, long eventTime) {
+    if (!overlappingChords
+        || isProcessed
+        || !closingChordIds.isEmpty()
+        || inactivePointers.isEmpty()
+        || activePointers.isEmpty()
+        || getMaximumDistanceMovedAmongInactivePointers() > tapMaxDistancePixels) {
+      return;
+    }
+    for (PointerWithHistory pointer : activePointers.values()) {
+      if (pointer.isHoldInProgress) {
+        return;
+      }
+    }
+    if (isAccumulationMode) {
+      int dot = dotFinder == null ? 0 : dotFinder.dotAt(point);
+      if (dot == 0
+          || inactivePointers.values().stream()
+              .noneMatch(pointer -> dotFinder.dotAt(pointer.pointCurrent) == dot)) {
+        return;
+      }
+    }
+    long firstLift =
+        inactivePointers.values().stream()
+            .mapToLong(pointer -> pointer.momentMadeInactive)
+            .min()
+            .getAsLong();
+    for (PointerWithHistory pointer : activePointers.values()) {
+      if (pointer.momentMadeInitial <= firstLift) {
+        closingChordIds.add(pointer.pointerId);
+      } else {
+        nextChord.add(pointer);
+      }
+    }
+    if (closingChordIds.isEmpty()) {
+      // Every finger of the chord had lifted, while fingers of the next one were down.
+      finishClosingChord(eventTime);
+    }
+  }
+
+  /**
+   * Types the chord whose last finger lifted at [eventTime] while the next chord is down, and
+   * forgets its fingers, so that the next chord is decided on its own.
+   */
+  private void finishClosingChord(long eventTime) {
+    BrailleImeLog.d(TAG, "overlapping chord is decided.");
+    Range<Long> recentRange = new Range<>(eventTime - RECENCY_MAX_MS, eventTime);
+    ImmutableList<PointerWithHistory> chord =
+        inactivePointers.values().stream()
+            .filter(pointer -> !nextChord.contains(pointer))
+            .collect(toImmutableList());
+    inactivePointers.values().removeIf(pointer -> !nextChord.contains(pointer));
+    if (chord.stream().allMatch(pointer -> pointer.distanceMoved() <= tapMaxDistancePixels)) {
+      ImmutableList<PointF> points =
+          chord.stream()
+              .filter(
+                  pointer ->
+                      isAccumulationMode || recentRange.contains(pointer.momentMadeInactive))
+              .map(pointer -> pointer.pointCurrent)
+              .collect(toImmutableList());
+      if (!points.isEmpty()) {
+        boolean processed =
+            multitouchResultListener.detect(Optional.of(MultitouchResult.createTap(points)));
+        BrailleImeLog.d(TAG, "overlapping tap result: " + processed);
+      }
+    }
+    nextChord.clear();
   }
 
   private ImmutableList<PointF> getRecentlyInactivatedCurrentPoints(long eventTime) {

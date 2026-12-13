@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">আগৰ কীব’ৰ্ডলৈ উভতি যাওক</string>
     <string name="title_pref_keep_open_after_sending">পঠিওৱাৰ পিছত কীব’ৰ্ড খোলা ৰাখক</string>
     <string name="title_pref_one_dot_at_a_time">এবাৰত এটা বিন্দুৰে চেল গঠন কৰক</string>
+    <string name="title_pref_overlapping_chords">ওপৰা-ওপৰি হোৱা বিন্দু সংযোজন পৃথক কৰক</string>
     <string name="one_handed_gestures_title">এখন হাতৰ নিৰ্দেশ</string>
     <string name="title_pref_orientation_lock_screen_away">স্ক্ৰীন-বাহিৰমুখী ম’ডত দিশ লক</string>
     <string name="title_pref_orientation_lock_tabletop">টেবুলটপ ম’ডত দিশ লক</string>

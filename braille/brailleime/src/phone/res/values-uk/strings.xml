@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Повертатися до попередньої клавіатури</string>
     <string name="title_pref_keep_open_after_sending">Залишати клавіатуру відкритою після надсилання</string>
     <string name="title_pref_one_dot_at_a_time">Набір клітинки по одній крапці</string>
+    <string name="title_pref_overlapping_chords">Розділяти комбінації крапок, що перекриваються</string>
     <string name="one_handed_gestures_title">Жести для однієї руки</string>
     <string name="title_pref_orientation_lock_screen_away">Блокування орієнтації в режимі «Екран від себе»</string>
     <string name="title_pref_orientation_lock_tabletop">Блокування орієнтації в настільному режимі</string>

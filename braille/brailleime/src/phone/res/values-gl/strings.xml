@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Volver ao teclado anterior</string>
     <string name="title_pref_keep_open_after_sending">Manter o teclado aberto despois de enviar</string>
     <string name="title_pref_one_dot_at_a_time">Formar celas punto a punto</string>
+    <string name="title_pref_overlapping_chords">Separar combinacións de puntos superpostas</string>
     <string name="one_handed_gestures_title">Xestos cunha man</string>
     <string name="title_pref_orientation_lock_screen_away">Bloqueo da orientación no modo coa pantalla de costas a ti</string>
     <string name="title_pref_orientation_lock_tabletop">Bloqueo da orientación no modo encol da mesa</string>

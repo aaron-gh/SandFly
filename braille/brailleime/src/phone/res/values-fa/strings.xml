@@ -257,6 +257,7 @@
     <string name="title_pref_announce_field_suggestions">اعلام پیشنهادهای تکمیل خودکار</string>
     <string name="no_field_suggestions_announcement">پیشنهاد تکمیل خودکاری نیست</string>
         <string name="title_pref_one_dot_at_a_time">ساختن خانه‌ها یک نقطه در هر بار</string>
+        <string name="title_pref_overlapping_chords">جدا کردن ترکیب‌های نقطه‌ای هم‌پوشان</string>
     <string name="one_handed_gestures_title">اشاره‌های یک‌دستی</string>
     <plurals name="field_suggestions_announcement">
         <item quantity="one">%d پیشنهاد تکمیل خودکار</item>

@@ -57,6 +57,10 @@
         android:title="@string/title_pref_accumulate_presses" />
 
     <SwitchPreferenceCompat
+        android:key="@string/pref_brailleime_overlapping_chords"
+        android:title="@string/title_pref_overlapping_chords" />
+
+    <SwitchPreferenceCompat
         android:key="@string/pref_brailleime_one_dot_at_a_time"
         android:title="@string/title_pref_one_dot_at_a_time" />
 

@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Врати се на претходната тастатура</string>
     <string name="title_pref_keep_open_after_sending">Задржи ја тастатурата отворена по испраќањето</string>
     <string name="title_pref_one_dot_at_a_time">Градење ќелии точка по точка</string>
+    <string name="title_pref_overlapping_chords">Раздвој ги преклопените комбинации на точки</string>
     <string name="one_handed_gestures_title">Движења со една рака</string>
     <string name="title_pref_orientation_lock_screen_away">Заклучување на ориентацијата во режим на екран свртен обратно</string>
     <string name="title_pref_orientation_lock_tabletop">Заклучување на ориентацијата во режим за на маса</string>

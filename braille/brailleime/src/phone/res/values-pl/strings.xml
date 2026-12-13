@@ -234,5 +234,6 @@
       <item quantity="other">%d podpowiedzi autouzupełniania</item>
   </plurals>
     <string name="title_pref_one_dot_at_a_time">Tworzenie komórek po jednym punkcie</string>
+    <string name="title_pref_overlapping_chords">Rozdzielaj nakładające się kombinacje punktów</string>
     <string name="one_handed_gestures_title">Gesty jedną ręką</string>
 </resources>

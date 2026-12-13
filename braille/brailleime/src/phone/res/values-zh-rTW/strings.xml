@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">返回先前的鍵盤</string>
     <string name="title_pref_keep_open_after_sending">傳送後保持鍵盤開啟</string>
     <string name="title_pref_one_dot_at_a_time">逐點建立點字方</string>
+    <string name="title_pref_overlapping_chords">分開重疊的點位組合</string>
     <string name="one_handed_gestures_title">單手手勢</string>
     <string name="title_pref_orientation_lock_screen_away">螢幕背向模式的方向鎖定</string>
     <string name="title_pref_orientation_lock_tabletop">桌面模式的方向鎖定</string>

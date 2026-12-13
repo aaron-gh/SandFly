@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Quay lại bàn phím trước đó</string>
     <string name="title_pref_keep_open_after_sending">Giữ bàn phím mở sau khi gửi</string>
     <string name="title_pref_one_dot_at_a_time">Tạo ô từng chấm một</string>
+    <string name="title_pref_overlapping_chords">Tách các tổ hợp chấm chồng lên nhau</string>
     <string name="one_handed_gestures_title">Cử chỉ một tay</string>
     <string name="title_pref_orientation_lock_screen_away">Khoá hướng ở chế độ úp màn hình</string>
     <string name="title_pref_orientation_lock_tabletop">Khoá hướng ở chế độ đặt trên bàn</string>

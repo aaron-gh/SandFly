@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Grįžti į ankstesnę klaviatūrą</string>
     <string name="title_pref_keep_open_after_sending">Palikti klaviatūrą atidarytą po siuntimo</string>
     <string name="title_pref_one_dot_at_a_time">Kurti langelius po vieną tašką</string>
+    <string name="title_pref_overlapping_chords">Atskirti persidengiančius taškų derinius</string>
     <string name="one_handed_gestures_title">Gestai viena ranka</string>
     <string name="title_pref_orientation_lock_screen_away">Orientacijos užraktas, kai ekranas nukreiptas nuo jūsų</string>
     <string name="title_pref_orientation_lock_tabletop">Orientacijos užraktas stalo režimu</string>

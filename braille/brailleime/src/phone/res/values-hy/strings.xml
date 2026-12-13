@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Վերադառնալ նախորդ ստեղնաշարին</string>
     <string name="title_pref_keep_open_after_sending">Ուղարկելուց հետո ստեղնաշարը բաց պահել</string>
     <string name="title_pref_one_dot_at_a_time">Կազմել բջիջները մեկական կետով</string>
+    <string name="title_pref_overlapping_chords">Առանձնացնել համընկնող կետային համակցությունները</string>
     <string name="one_handed_gestures_title">Մեկ ձեռքի ժեստեր</string>
     <string name="title_pref_orientation_lock_screen_away">Կողմնորոշման կողպում էկրանը դեպի դուրս ռեժիմում</string>
     <string name="title_pref_orientation_lock_tabletop">Կողմնորոշման կողպում սեղանի ռեժիմում</string>

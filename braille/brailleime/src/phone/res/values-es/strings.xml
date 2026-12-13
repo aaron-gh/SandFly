@@ -251,6 +251,7 @@
     <string name="title_pref_dot_tracking">Actualizar posición de puntos al escribir</string>
     <string name="title_pref_keep_open_after_sending">Mantener el teclado abierto después de enviar</string>
     <string name="title_pref_one_dot_at_a_time">Formar celdas punto a punto</string>
+    <string name="title_pref_overlapping_chords">Separar combinaciones de puntos superpuestas</string>
     <string name="one_handed_gestures_title">Gestos con una mano</string>
     <string name="title_pref_orientation_lock_screen_away">Bloqueo de orientación en el modo con la pantalla hacia fuera</string>
     <string name="title_pref_orientation_lock_tabletop">Bloqueo de orientación en el modo Mesa</string>

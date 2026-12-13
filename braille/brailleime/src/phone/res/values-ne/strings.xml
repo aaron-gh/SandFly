@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">अघिल्लो किबोर्डमा फर्कनुहोस्</string>
     <string name="title_pref_keep_open_after_sending">पठाएपछि किबोर्ड खुला राख्नुहोस्</string>
     <string name="title_pref_one_dot_at_a_time">एक पटकमा एउटा डट गरी सेलहरू बनाउनुहोस्</string>
+    <string name="title_pref_overlapping_chords">ओभरल्याप हुने थोप्ला संयोजनहरू छुट्याउनुहोस्</string>
     <string name="one_handed_gestures_title">एक हाते जेस्चरहरू</string>
     <string name="title_pref_orientation_lock_screen_away">स्क्रिन टाढा मोडमा ओरिएन्टेसन लक</string>
     <string name="title_pref_orientation_lock_tabletop">टेबलटप मोडमा ओरिएन्टेसन लक</string>

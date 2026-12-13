@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Torna al teclat anterior</string>
     <string name="title_pref_keep_open_after_sending">Mantén el teclat obert després d\'enviar</string>
     <string name="title_pref_one_dot_at_a_time">Forma les cel·les punt a punt</string>
+    <string name="title_pref_overlapping_chords">Separa les combinacions de punts superposades</string>
     <string name="one_handed_gestures_title">Gestos amb una mà</string>
     <string name="title_pref_orientation_lock_screen_away">Bloqueig de l\'orientació en el mode amb pantalla allunyada</string>
     <string name="title_pref_orientation_lock_tabletop">Bloqueig de l\'orientació en el mode de taula</string>

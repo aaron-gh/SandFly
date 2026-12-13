@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Buyela kukhibhodi yangaphambilini</string>
     <string name="title_pref_keep_open_after_sending">Gcina ikhibhodi ivulekile ngemva kokuthumela</string>
     <string name="title_pref_one_dot_at_a_time">Yakha amaseli ichashazi elilodwa ngesikhathi</string>
+    <string name="title_pref_overlapping_chords">Hlukanisa ukuhlanganiswa kwamachashazi okugqagqanayo</string>
     <string name="one_handed_gestures_title">Ukunyakaza kwesandla esisodwa</string>
     <string name="title_pref_orientation_lock_screen_away">Ukukhiya ukuma kwimodi yesikrini esibheke ngaphandle</string>
     <string name="title_pref_orientation_lock_tabletop">Ukukhiya ukuma kwimodi yetafula</string>

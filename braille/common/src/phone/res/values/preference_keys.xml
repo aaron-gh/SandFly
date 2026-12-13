@@ -26,6 +26,7 @@
   <string name="pref_brailleime_quick_calibration" translatable="false">pref_brailleime_quick_calibration</string>
   <string name="pref_brailleime_dot_tracking" translatable="false">pref_brailleime_dot_tracking</string>
   <string name="pref_brailleime_one_dot_at_a_time" translatable="false">pref_brailleime_one_dot_at_a_time</string>
+  <string name="pref_brailleime_overlapping_chords" translatable="false">pref_brailleime_overlapping_chords</string>
   <!-- Widths of the ignored edges of the braille keyboard, in millimeters, as the user holds the device. -->
   <string name="pref_brailleime_ignored_edge_top" translatable="false">pref_brailleime_ignored_edge_top</string>
   <string name="pref_brailleime_ignored_edge_right" translatable="false">pref_brailleime_ignored_edge_right</string>

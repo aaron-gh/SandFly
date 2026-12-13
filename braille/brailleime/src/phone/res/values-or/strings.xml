@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">ପୂର୍ବ କୀବୋର୍ଡକୁ ଫେରନ୍ତୁ</string>
     <string name="title_pref_keep_open_after_sending">ପଠାଇବା ପରେ କୀବୋର୍ଡ ଖୋଲା ରଖନ୍ତୁ</string>
     <string name="title_pref_one_dot_at_a_time">ଥରକେ ଗୋଟିଏ ବିନ୍ଦୁ କରି ସେଲ ତିଆରି କରନ୍ତୁ</string>
+    <string name="title_pref_overlapping_chords">ଓଭରଲାପ ହେଉଥିବା ବିନ୍ଦୁ ସଂଯୋଜନ ଅଲଗା କରନ୍ତୁ</string>
     <string name="one_handed_gestures_title">ଏକ ହାତର ଜେଶ୍ଚର</string>
     <string name="title_pref_orientation_lock_screen_away">ସ୍କ୍ରିନ-ଦୂର ମୋଡରେ ଦିଗ ଲକ</string>
     <string name="title_pref_orientation_lock_tabletop">ଟେବୁଲଟପ ମୋଡରେ ଦିଗ ଲକ</string>

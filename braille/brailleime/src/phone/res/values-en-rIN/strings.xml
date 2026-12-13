@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Return to the previous keyboard</string>
     <string name="title_pref_keep_open_after_sending">Keep the keyboard open after sending</string>
     <string name="title_pref_one_dot_at_a_time">Build cells one dot at a time</string>
+    <string name="title_pref_overlapping_chords">Separate overlapping chords</string>
     <string name="one_handed_gestures_title">One-handed gestures</string>
     <string name="title_pref_orientation_lock_screen_away">Orientation lock in screen-away mode</string>
     <string name="title_pref_orientation_lock_tabletop">Orientation lock in tabletop mode</string>

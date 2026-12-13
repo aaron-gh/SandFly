@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">پچھلے کی بورڈ پر واپس جائیں</string>
     <string name="title_pref_keep_open_after_sending">بھیجنے کے بعد کی بورڈ کھلا رکھیں</string>
     <string name="title_pref_one_dot_at_a_time">ایک وقت میں ایک ڈاٹ سے سیل بنائیں</string>
+    <string name="title_pref_overlapping_chords">اوورلیپ ہونے والے نقطوں کے مجموعے الگ کریں</string>
     <string name="one_handed_gestures_title">ایک ہاتھ والے اشارے</string>
     <string name="title_pref_orientation_lock_screen_away">اسکرین سے دور موڈ میں سمت کا لاک</string>
     <string name="title_pref_orientation_lock_tabletop">ٹیبل ٹاپ موڈ میں سمت کا لاک</string>

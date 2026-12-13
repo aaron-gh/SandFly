@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">మునుపటి కీబోర్డ్‌కు తిరిగి వెళ్లు</string>
     <string name="title_pref_keep_open_after_sending">పంపిన తర్వాత కీబోర్డ్‌ను తెరిచి ఉంచు</string>
     <string name="title_pref_one_dot_at_a_time">ఒకసారి ఒక చుక్క చొప్పున సెల్‌లను రూపొందించు</string>
+    <string name="title_pref_overlapping_chords">అతివ్యాప్తి చెందే చుక్కల కలయికలను వేరు చేయండి</string>
     <string name="one_handed_gestures_title">ఒంటి చేతి సంజ్ఞలు</string>
     <string name="title_pref_orientation_lock_screen_away">స్క్రీన్-దూర మోడ్‌లో ఓరియంటేషన్ లాక్</string>
     <string name="title_pref_orientation_lock_tabletop">టేబుల్‌టాప్ మోడ్‌లో ఓరియంటేషన్ లాక్</string>

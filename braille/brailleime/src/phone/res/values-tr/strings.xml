@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Önceki klavyeye dön</string>
     <string name="title_pref_keep_open_after_sending">Gönderdikten sonra klavyeyi açık tut</string>
     <string name="title_pref_one_dot_at_a_time">Hücreleri nokta nokta oluştur</string>
+    <string name="title_pref_overlapping_chords">Çakışan nokta kombinasyonlarını ayır</string>
     <string name="one_handed_gestures_title">Tek elle kullanım hareketleri</string>
     <string name="title_pref_orientation_lock_screen_away">Ekran karşıda modunda yön kilidi</string>
     <string name="title_pref_orientation_lock_tabletop">Masa üstü modunda yön kilidi</string>

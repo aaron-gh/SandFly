@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Kthehu te tastiera e mëparshme</string>
     <string name="title_pref_keep_open_after_sending">Mbaje tastierën të hapur pas dërgimit</string>
     <string name="title_pref_one_dot_at_a_time">Ndërto qelizat pikë pas pike</string>
+    <string name="title_pref_overlapping_chords">Ndaj kombinimet e pikave që mbivendosen</string>
     <string name="one_handed_gestures_title">Gjestet me një dorë</string>
     <string name="title_pref_orientation_lock_screen_away">Kyçja e orientimit në modalitetin \"Ekranit larg\"</string>
     <string name="title_pref_orientation_lock_tabletop">Kyçja e orientimit në modalitetin \"Në tavolinë\"</string>

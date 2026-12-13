@@ -222,6 +222,7 @@
     <string name="title_pref_return_to_previous_keyboard">Vrátit se na předchozí klávesnici</string>
     <string name="title_pref_keep_open_after_sending">Ponechat klávesnici otevřenou po odeslání</string>
     <string name="title_pref_one_dot_at_a_time">Skládat buňky po jednotlivých bodech</string>
+    <string name="title_pref_overlapping_chords">Oddělovat překrývající se kombinace bodů</string>
     <string name="one_handed_gestures_title">Gesta pro jednu ruku</string>
     <string name="title_pref_orientation_lock_screen_away">Zámek orientace v režimu s obrazovkou od sebe</string>
     <string name="title_pref_orientation_lock_tabletop">Zámek orientace v režimu s obrazovkou nahoru</string>

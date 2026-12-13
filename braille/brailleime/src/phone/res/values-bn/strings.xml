@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">আগের কীবোর্ডে ফিরে যান</string>
     <string name="title_pref_keep_open_after_sending">পাঠানোর পরে কীবোর্ড খোলা রাখুন</string>
     <string name="title_pref_one_dot_at_a_time">একবারে একটি ডট দিয়ে সেল তৈরি করুন</string>
+    <string name="title_pref_overlapping_chords">ওভারল্যাপ করা ডট কম্বিনেশন আলাদা করুন</string>
     <string name="one_handed_gestures_title">এক হাতের জেসচার</string>
     <string name="title_pref_orientation_lock_screen_away">স্ক্রিন-দূরে মোডে ওরিয়েন্টেশন লক</string>
     <string name="title_pref_orientation_lock_tabletop">টেবিলটপ মোডে ওরিয়েন্টেশন লক</string>

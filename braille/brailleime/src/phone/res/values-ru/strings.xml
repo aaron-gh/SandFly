@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Возвращаться к предыдущей клавиатуре</string>
     <string name="title_pref_keep_open_after_sending">Оставлять клавиатуру открытой после отправки</string>
     <string name="title_pref_one_dot_at_a_time">Набор клетки по одной точке</string>
+    <string name="title_pref_overlapping_chords">Разделять перекрывающиеся комбинации точек</string>
     <string name="one_handed_gestures_title">Жесты для одной руки</string>
     <string name="title_pref_orientation_lock_screen_away">Фиксация ориентации в режиме «Экран от себя»</string>
     <string name="title_pref_orientation_lock_tabletop">Фиксация ориентации в настольном режиме</string>

@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Zur vorherigen Tastatur zurückkehren</string>
     <string name="title_pref_keep_open_after_sending">Tastatur nach dem Senden geöffnet lassen</string>
     <string name="title_pref_one_dot_at_a_time">Zellen Punkt für Punkt eingeben</string>
+    <string name="title_pref_overlapping_chords">Überlappende Punktkombinationen trennen</string>
     <string name="one_handed_gestures_title">Einhändige Gesten</string>
     <string name="title_pref_orientation_lock_screen_away">Ausrichtungssperre im Modus „Display weggedreht“</string>
     <string name="title_pref_orientation_lock_tabletop">Ausrichtungssperre im Modus „Auf dem Tisch“</string>

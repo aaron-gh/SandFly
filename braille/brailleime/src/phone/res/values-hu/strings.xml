@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Visszatérés az előző billentyűzetre</string>
     <string name="title_pref_keep_open_after_sending">Billentyűzet nyitva tartása küldés után</string>
     <string name="title_pref_one_dot_at_a_time">Cellák összeállítása pontonként</string>
+    <string name="title_pref_overlapping_chords">Átfedő pontkombinációk szétválasztása</string>
     <string name="one_handed_gestures_title">Egykezes kézmozdulatok</string>
     <string name="title_pref_orientation_lock_screen_away">Tájolás zárolása elfelé néző kijelzős módban</string>
     <string name="title_pref_orientation_lock_tabletop">Tájolás zárolása asztali módban</string>

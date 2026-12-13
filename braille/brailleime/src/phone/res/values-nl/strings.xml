@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Terug naar het vorige toetsenbord</string>
     <string name="title_pref_keep_open_after_sending">Toetsenbord open laten na verzenden</string>
     <string name="title_pref_one_dot_at_a_time">Cellen punt voor punt opbouwen</string>
+    <string name="title_pref_overlapping_chords">Overlappende puntcombinaties scheiden</string>
     <string name="one_handed_gestures_title">Gebaren met één hand</string>
     <string name="title_pref_orientation_lock_screen_away">Oriëntatievergrendeling in scherm weg-modus</string>
     <string name="title_pref_orientation_lock_tabletop">Oriëntatievergrendeling in tafelbladmodus</string>

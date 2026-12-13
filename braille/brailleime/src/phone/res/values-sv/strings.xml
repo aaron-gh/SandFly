@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Återgå till föregående tangentbord</string>
     <string name="title_pref_keep_open_after_sending">Håll tangentbordet öppet efter sändning</string>
     <string name="title_pref_one_dot_at_a_time">Bygg celler en punkt i taget</string>
+    <string name="title_pref_overlapping_chords">Separera överlappande punktkombinationer</string>
     <string name="one_handed_gestures_title">Enhandsrörelser</string>
     <string name="title_pref_orientation_lock_screen_away">Orienteringslås i bortvänt läge</string>
     <string name="title_pref_orientation_lock_tabletop">Orienteringslås i bordsläge</string>

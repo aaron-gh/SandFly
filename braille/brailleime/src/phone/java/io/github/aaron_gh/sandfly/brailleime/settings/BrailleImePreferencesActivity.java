@@ -299,6 +299,19 @@ public class BrailleImePreferencesActivity extends PreferencesActivity {
       }
 
       {
+        // Separate overlapping chords preference.
+        SwitchPreferenceCompat overlappingChordsPref =
+            findPreference(getString(R.string.pref_brailleime_overlapping_chords));
+        overlappingChordsPref.setChecked(BrailleUserPreferences.readOverlappingChords(getContext()));
+        overlappingChordsPref.setOnPreferenceClickListener(
+            preference -> {
+              BrailleUserPreferences.writeOverlappingChords(
+                  getContext(), ((SwitchPreferenceCompat) preference).isChecked());
+              return true;
+            });
+      }
+
+      {
         // Build cells one dot at a time preference.
         SwitchPreferenceCompat oneDotPref =
             findPreference(getString(R.string.pref_brailleime_one_dot_at_a_time));

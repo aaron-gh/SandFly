@@ -251,6 +251,7 @@
     <string name="title_pref_return_to_previous_keyboard">Vrátiť sa na predchádzajúcu klávesnicu</string>
     <string name="title_pref_keep_open_after_sending">Ponechať klávesnicu otvorenú po odoslaní</string>
     <string name="title_pref_one_dot_at_a_time">Skladanie znakov po jednom bode</string>
+    <string name="title_pref_overlapping_chords">Oddeľovať prekrývajúce sa kombinácie bodov</string>
     <string name="one_handed_gestures_title">Gestá jednou rukou</string>
     <string name="title_pref_orientation_lock_screen_away">Uzamknutie orientácie v režime obrátenia obrazovky</string>
     <string name="title_pref_orientation_lock_tabletop">Uzamknutie orientácie v stolovom režime</string>
