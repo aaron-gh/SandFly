@@ -34,8 +34,9 @@ import java.util.concurrent.ConcurrentHashMap
  * 1. the one language, of the voice's and those added in [LanguageVoices], written in its script;
  * 2. if several are, the one whose letters it uses where the others don't, such as і for Ukrainian;
  * 3. else the one [LanguageGuesser] finds from its words, if that is on and the piece is long;
- * 4. else the language set for the script, or the voice's, or the first added;
- * 5. if none is, the language of the script whose letters only it has, such as Ukrainian for є or ї,
+ * 4. else, if that is on, the one whose own letters any of its words use, if only one is;
+ * 5. else the language set for the script, or the voice's, or the first added;
+ * 6. if none is, the language of the script whose letters only it has, such as Ukrainian for є or ї,
  *    else the language most often written in the script, such as Greek for Greek letters.
  *
  * Spaces, punctuation and Western digits go with the piece before them, or at the start of the text
@@ -239,32 +240,37 @@ object LanguageDetector {
       candidates.firstOrNull { it.language == set?.language }
         ?: candidates.firstOrNull { it.language == voice.language }
         ?: candidates[0]
-    byLetters(text, piece, candidates, base)?.let {
+    val votes = letterVotes(text, piece, candidates)
+    byLetters(votes, piece, candidates, base)?.let {
       return it
     }
-    if (state.identifyFromWords && guesser != null) {
-      val pieceText = text.subSequence(piece.start, piece.end).toString()
-      if (pieceText.count { Character.isLetter(it) } >= MIN_GUESS_LETTERS) {
-        val guessed = guesser.guess(pieceText, candidates.map { it.language })
-        candidates.firstOrNull { it.language == guessed }?.let {
-          return it
+    if (state.identifyFromWords) {
+      if (guesser != null) {
+        val pieceText = text.subSequence(piece.start, piece.end).toString()
+        if (pieceText.count { Character.isLetter(it) } >= MIN_GUESS_LETTERS) {
+          val guessed = guesser.guess(pieceText, candidates.map { it.language })
+          candidates.firstOrNull { it.language == guessed }?.let {
+            return it
+          }
         }
+      }
+      // Words not identified as any of the candidates, or too short to identify.
+      onlyLanguageWithItsOwnLetters(votes, candidates)?.let {
+        return it
       }
     }
     return base
   }
 
   /**
-   * The language whose letters the words of [piece] use where the other [candidates] don't, if
-   * that is so for enough of its words; else null. A single word, such as a borrowed one, doesn't
-   * change the language of a longer piece.
+   * For each of [candidates], the number of words of [piece] whose letters only that language of
+   * [candidates] has.
    */
-  private fun byLetters(
+  private fun letterVotes(
     text: CharSequence,
     piece: Piece,
     candidates: List<Locale>,
-    base: Locale,
-  ): Locale? {
+  ): Map<String, Int> {
     val votes = HashMap<String, Int>()
     for (word in piece.words) {
       val letters = letters(text, word)
@@ -277,6 +283,20 @@ object LanguageDetector {
         }
       if (fits.size == 1) votes.merge(fits[0].language, 1, Int::plus)
     }
+    return votes
+  }
+
+  /**
+   * The language whose letters the words of [piece] use where the other [candidates] don't, by
+   * [votes], if that is so for enough of its words; else null. A single word, such as a borrowed
+   * one, doesn't change the language of a longer piece.
+   */
+  private fun byLetters(
+    votes: Map<String, Int>,
+    piece: Piece,
+    candidates: List<Locale>,
+    base: Locale,
+  ): Locale? {
     val best = votes.maxByOrNull { it.value } ?: return null
     val forBase = votes[base.language] ?: 0
     if (best.key != base.language &&
@@ -286,6 +306,18 @@ object LanguageDetector {
       return candidates.first { it.language == best.key }
     }
     return if (forBase > 0) base else null
+  }
+
+  /**
+   * The one language of [candidates] that words have letters only it has, by [votes]; null for
+   * none or several. [byLetters] has already given the base language when it has such words.
+   */
+  private fun onlyLanguageWithItsOwnLetters(
+    votes: Map<String, Int>,
+    candidates: List<Locale>,
+  ): Locale? {
+    val language = votes.keys.singleOrNull() ?: return null
+    return candidates.firstOrNull { it.language == language }
   }
 
   /**

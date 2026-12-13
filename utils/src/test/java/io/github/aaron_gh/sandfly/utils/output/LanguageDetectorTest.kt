@@ -160,6 +160,29 @@ class LanguageDetectorTest {
   }
 
   @Test
+  fun wordsNotIdentified_theOnlyLanguageWithItsOwnLettersIsUsed() {
+    val polish = Locale.forLanguageTag("pl-PL")
+    // Identifies nothing, as for words identified as a language that isn't a candidate.
+    val nothing = LanguageGuesser { _, _ -> null }
+    val identify = state("en", "cs", identify = true)
+    // "š" is a letter only Czech has of these.
+    assertEquals(listOf("Vše je u konce=cs"), detect("Vše je u konce", polish, identify, nothing))
+    // Polish "ł" and Czech "ř": two languages, so the voice's.
+    assertEquals(
+      listOf<String>(),
+      detect("Spotkałem dziś Jiřího", polish, identify, nothing),
+    )
+    // Words identified as English keep a Czech name in English.
+    val english = LanguageGuesser { _, candidates -> "en".takeIf { it in candidates } }
+    assertEquals(
+      listOf("I met Jiří at the station=en"),
+      detect("I met Jiří at the station", polish, identify, english),
+    )
+    // Off with Identify languages from words off.
+    assertEquals(listOf<String>(), detect("Vše je u konce", polish, state("en", "cs"), nothing))
+  }
+
+  @Test
   fun scriptLanguageIsUsedWhenLettersDontTell() {
     val serbianForLatin = state("sr", scripts = mapOf("Latn" to "sr"))
     assertEquals(listOf("Dobar dan=sr"), detect("Dobar dan", state = serbianForLatin))
