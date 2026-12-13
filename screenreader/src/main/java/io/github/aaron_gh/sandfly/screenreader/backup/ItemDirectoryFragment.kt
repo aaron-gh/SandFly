@@ -26,6 +26,8 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
 import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryBrowse
+import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryCategory
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryItem
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryNotificationsFragment
@@ -51,6 +53,11 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
   private var loading = false
   private var error: String? = null
   private var query: String? = null
+  /** The category listed: null for every category, [SandflyDirectory.NO_CATEGORY], or an ID. */
+  private var category: String? = null
+  private var categories: List<DirectoryCategory> = emptyList()
+  /** Counts loads, so that a page loaded for an earlier search, order or category is dropped. */
+  private var generation = 0
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
@@ -76,6 +83,17 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
       }
     }
     screen.action(getString(R.string.directory_search), query.ifEmpty { null }) { askQuery() }
+    if (categories.isNotEmpty() || category != null) {
+      screen.action(getString(R.string.directory_category), DirectoryBrowse.filterName(context, category, categories)) {
+        DirectoryBrowse.chooseFilter(this, category, categories) {
+          category = it
+          load(reset = true)
+        }
+      }
+    }
+    screen.action(getString(R.string.directory_sort), getString(DirectoryBrowse.sort(prefs).title)) {
+      DirectoryBrowse.chooseSort(this, prefs) { load(reset = true) }
+    }
     val shown = items.orEmpty()
     when {
       error != null && shown.isEmpty() -> {
@@ -113,6 +131,7 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
         else -> getString(R.string.directory_installed_version, installed)
       }
     item.uploader?.let { lines += getString(R.string.directory_uploaded_by, it) }
+    DirectoryBrowse.categoryLine(requireContext(), item)?.let { lines += it }
     lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
     item.description?.let { lines += it }
     return lines.joinToString("\n")
@@ -185,10 +204,15 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
     val offset = items?.size ?: 0
     val searched = query.orEmpty()
     val kind = kind
+    val sort = DirectoryBrowse.sort(prefs)
+    val filter = category
+    val loaded = ++generation
     // Newer versions of the items on this phone, looked up with the first page.
     val installed = if (reset) ItemDirectory.origins(prefs).filter { it.kind == kind } else emptyList()
     executor.execute {
-      val result = runCatching { SandflyDirectory.list(kind, searched, offset) }
+      val result = runCatching { SandflyDirectory.list(kind, searched, offset, sort, filter) }
+      // The categories, with how many items each holds, are loaded again with each first page.
+      val listed = if (reset) runCatching { SandflyDirectory.categories(kind) }.getOrNull() else null
       val found =
         runCatching {
           if (installed.isEmpty()) emptyList()
@@ -199,8 +223,9 @@ class ItemDirectoryFragment : NotificationCodeFragment(R.string.sandfly_director
             }
         }
       view?.post {
-        if (!isAdded || searched != query.orEmpty()) return@post
+        if (!isAdded || loaded != generation) return@post
         loading = false
+        listed?.let { categories = it }
         if (reset) updates = found.getOrDefault(emptyList()).sortedBy { it.name.lowercase() }
         result.fold(
           { page ->

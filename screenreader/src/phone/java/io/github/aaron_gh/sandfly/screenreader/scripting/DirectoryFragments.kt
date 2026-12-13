@@ -24,6 +24,7 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.account.AccountDialogs
 import io.github.aaron_gh.sandfly.screenreader.account.SandflyAccount
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.SoundThemeInstallActivity
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.util.concurrent.Executors
 
 /**
@@ -37,6 +38,12 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
   private var loading = false
   private var error: String? = null
   private var query = ""
+  /** The category listed: null for every category, [SandflyDirectory.NO_CATEGORY], or an ID. */
+  private var category: String? = null
+  private var categories: List<DirectoryCategory> = emptyList()
+  /** Counts loads, so that a page loaded for an earlier search, order or category is dropped. */
+  private var generation = 0
+  private val prefs by lazy { SharedPreferencesUtils.getSharedPreferences(requireContext()) }
 
   public override fun getTitle(): CharSequence = getText(R.string.sandfly_directory)
 
@@ -46,11 +53,22 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
   }
 
   override fun state(): Any? =
-    listOf(items, more, loading, error, query, SandflyAccount.get(requireContext()))
+    listOf(items, more, loading, error, query, category, categories, DirectoryBrowse.sort(prefs), SandflyAccount.get(requireContext()))
 
   override fun build(screen: PreferenceScreen) {
     val context = requireContext()
     screen.action(getString(R.string.directory_search), query.ifEmpty { null }) { askQuery() }
+    if (categories.isNotEmpty() || category != null) {
+      screen.action(getString(R.string.directory_category), DirectoryBrowse.filterName(context, category, categories)) {
+        DirectoryBrowse.chooseFilter(this, category, categories) {
+          category = it
+          load(reset = true)
+        }
+      }
+    }
+    screen.action(getString(R.string.directory_sort), getString(DirectoryBrowse.sort(prefs).title)) {
+      DirectoryBrowse.chooseSort(this, prefs) { load(reset = true) }
+    }
     val shown = items.orEmpty()
     when {
       error != null && shown.isEmpty() -> {
@@ -85,6 +103,7 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
       lines += getString(if (item.signed) R.string.script_signed else R.string.script_unsigned)
     }
     item.uploader?.let { lines += getString(R.string.directory_uploaded_by, it) }
+    DirectoryBrowse.categoryLine(requireContext(), item)?.let { lines += it }
     lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
     item.description?.let { lines += it }
     return lines.joinToString("\n")
@@ -156,11 +175,18 @@ open class ScriptDirectoryFragment : ScriptInstallFragment() {
     rebuild()
     val offset = items?.size ?: 0
     val searched = query
+    val sort = DirectoryBrowse.sort(prefs)
+    val filter = category
+    val kind = kind
+    val loaded = ++generation
     executor.execute {
-      val result = runCatching { SandflyDirectory.list(kind, searched, offset) }
+      val result = runCatching { SandflyDirectory.list(kind, searched, offset, sort, filter) }
+      // The categories, with how many items each holds, are loaded again with each first page.
+      val found = if (reset) runCatching { SandflyDirectory.categories(kind) }.getOrNull() else null
       view?.post {
-        if (!isAdded || searched != query) return@post
+        if (!isAdded || loaded != generation) return@post
         loading = false
+        found?.let { categories = it }
         result.fold(
           { page ->
             items = items.orEmpty() + page.items

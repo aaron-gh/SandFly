@@ -57,7 +57,7 @@ Select a source to list its scripts. Select a script to download it and open the
 
 #### SandFly directory {#scripts-directory}
 
-The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts by name, with their version, whether SandFly signed them, who uploaded them, their rating and their description. **Search** finds scripts by name, author, uploader or description; **Show more** loads the next 50.
+The SandFly directory holds scripts, sound themes and SandFly items such as macros that SandFly users upload; for items, see [](#profiles-item-directory). **Scripts** > **SandFly directory** lists its scripts, with their version, whether SandFly signed them, who uploaded them, their category, their rating and their description. **Search** finds scripts by name, author or uploader. **Category** lists the scripts of one category, or those without one. **Sort by** orders the list: **Name, A to Z**, **Name, Z to A**, **Newest added**, **Recently updated**, **Highest rated** or **Most downloaded**; the order applies to every list in the directory. **Show more** loads the next 50.
 
 Select a script, then:
 
@@ -71,7 +71,9 @@ Before every upload, SandFly shows a message about the right to distribute. Only
 
 A script is identified by the `id` in its manifest. The first account to upload an `id` owns it; only that account can upload newer versions. Each upload needs a higher `version` than the versions before it. Uploads that are the same as a script already in the directory are refused, even with another `id` or name.
 
-Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its downloads and rating; select one, then **Reviews** to read its reviews, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
+After uploading an item without a category, select **Choose category** to list it under one. SandFly's developer keeps the list of categories, and can move an upload to another category. A new version keeps the category of the one before it.
+
+Under **Uploads**, **SandFly account** signs in, changes the name shown on uploads or signs out. **Your uploads** lists what you uploaded, with its category, downloads and rating; select one, then **Reviews** to read its reviews, **Category** to change its category, or **Delete** to delete it from the directory. Installed copies stay installed. **Review notifications** lists the notifications of the account signed in; see [](#scripts-directory-reviews).
 
 SandFly's developer can sign scripts in the directory, remove uploads and ban accounts from uploading. A banned account still works for Settings sync. A new version of a script is not signed until SandFly's developer signs it. See [](#scripts-updates).
 

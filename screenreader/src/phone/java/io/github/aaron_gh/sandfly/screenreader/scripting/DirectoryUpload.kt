@@ -99,8 +99,9 @@ object DirectoryUpload {
       result.fold(
         { item ->
           val done = context.getString(R.string.directory_uploaded, item.name, item.version)
-          AccountDialogs.show(
+          DirectoryBrowse.uploaded(
             fragment,
+            item,
             if (kind == DirectoryKind.SCRIPT) done + "\n\n" + context.getString(R.string.directory_uploaded_script) else done,
           )
         },

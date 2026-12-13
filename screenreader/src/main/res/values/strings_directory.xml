@@ -245,4 +245,39 @@
         <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> new review notification</item>
         <item quantity="other"><xliff:g id="count" example="6">%1$d</xliff:g> new review notifications</item>
     </plurals>
+    <!-- Action that chooses the order of the directory's list, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort">Sort by</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name">Name, A to Z</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name_descending">Name, Z to A</string>
+    <!-- Order of the directory's list: items first uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_added">Newest added</string>
+    <!-- Order of the directory's list: items whose latest version was uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_updated">Recently updated</string>
+    <!-- Order of the directory's list: highest average rating first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_rating">Highest rated</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_downloads">Most downloaded</string>
+    <!-- Action that chooses the category listed, or an upload's category, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_category">Category</string>
+    <!-- Title of the dialog that chooses the category of the named upload. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_of">Category of <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Lists the items of every category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_all">All categories</string>
+    <!-- Items without a category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_none">No category</string>
+    <!-- A category and how many items of this kind it holds. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> item</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> items</item>
+    </plurals>
+    <!-- Line in a directory item's description: its category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_value">Category: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <!-- Button after an upload without a category that chooses one. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_choose">Choose category</string>
+    <!-- No categories exist for this kind of item. [CHAR LIMIT=NONE] -->
+    <string name="directory_no_categories">No categories</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_category">This category isn\'t available for this kind of item.</string>
 </resources>

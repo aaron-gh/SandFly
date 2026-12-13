@@ -185,7 +185,7 @@ To install an item, select **SandFly directory** on the **Macros**, **Gesture pr
 
 Items installed from the directory, and items you uploaded, show their version in the list. When a newer version is uploaded, the item is listed under **Updates** at the top of the list. Select it and choose **Install** to update it. Installed items aren't updated automatically.
 
-**Search**, **Show more**, **SandFly account**, **Your uploads** and **Review notifications** work as for scripts; see [](#scripts-directory). For reviews, see [](#scripts-directory-reviews).
+**Search**, **Category**, **Sort by**, **Show more**, **SandFly account**, **Your uploads** and **Review notifications** work as for scripts; see [](#scripts-directory). For reviews, see [](#scripts-directory-reviews).
 
 #### Write an item file {#profiles-item-reference}
 

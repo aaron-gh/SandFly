@@ -42,6 +42,19 @@ enum class DirectoryKind(val api: String, val title: Int) {
   APP("app", R.string.directory_kind_app),
 }
 
+/** The orders the SandFly directory lists items in. */
+enum class DirectorySort(val api: String, val title: Int) {
+  NAME("name", R.string.directory_sort_name),
+  NAME_DESCENDING("name_desc", R.string.directory_sort_name_descending),
+  ADDED("added", R.string.directory_sort_added),
+  UPDATED("updated", R.string.directory_sort_updated),
+  RATING("rating", R.string.directory_sort_rating),
+  DOWNLOADS("downloads", R.string.directory_sort_downloads),
+}
+
+/** A category that uploaders list their items under, with how many listed items it holds. */
+data class DirectoryCategory(val id: String, val name: String, val items: Int)
+
 /** An item in the SandFly directory, at its current version. */
 data class DirectoryItem(
   val id: String,
@@ -66,6 +79,9 @@ data class DirectoryItem(
   val rating: Double? = null,
   /** How many reviews it has. */
   val ratings: Int = 0,
+  /** The ID of its category, or null without one. */
+  val category: String? = null,
+  val categoryName: String? = null,
 )
 
 data class DirectoryPage(val items: List<DirectoryItem>, val more: Boolean)
@@ -113,11 +129,43 @@ object SandflyDirectory {
   fun fileUrl(id: String, count: Boolean): String =
     "$SERVER/directory/file/${encode(id)}" + if (count) "?count=1" else ""
 
+  /**
+   * One page of the items of [kind] found by [query], in [sort] order, in the category [category]
+   * ([NO_CATEGORY] for those without one, null for every category).
+   */
   @Throws(IOException::class)
-  fun list(kind: DirectoryKind, query: String, offset: Int): DirectoryPage {
+  fun list(
+    kind: DirectoryKind,
+    query: String,
+    offset: Int,
+    sort: DirectorySort = DirectorySort.NAME,
+    category: String? = null,
+  ): DirectoryPage {
     val q = query.trim().takeIf { it.isNotEmpty() }?.let { "&q=" + encode(it) }.orEmpty()
-    val answer = request("GET", "/directory?kind=${kind.api}$q&offset=$offset")
+    val c = category?.let { "&category=" + encode(it) }.orEmpty()
+    val answer = request("GET", "/directory?kind=${kind.api}$q$c&sort=${sort.api}&offset=$offset")
     return DirectoryPage(items(answer.optJSONArray("items")), answer.optBoolean("more"))
+  }
+
+  /** What [list] takes as the category of items without one. */
+  const val NO_CATEGORY = "none"
+
+  /** The categories for items of [kind], by name. */
+  @Throws(IOException::class)
+  fun categories(kind: DirectoryKind): List<DirectoryCategory> {
+    val array = request("GET", "/directory/categories?kind=${kind.api}").optJSONArray("categories")
+    return (0 until (array?.length() ?: 0)).mapNotNull { index ->
+      val o = array?.optJSONObject(index) ?: return@mapNotNull null
+      DirectoryCategory(o.optString("id").ifEmpty { return@mapNotNull null }, o.optString("name"), o.optInt("items"))
+    }
+  }
+
+  /** Puts the account's item [id] in the category [category], or in none when null. */
+  @Throws(IOException::class)
+  fun setCategory(context: Context, id: String, category: String?): DirectoryItem {
+    val body = JSONObject().put("id", id).put("category", category ?: JSONObject.NULL)
+    val answer = authorized(context, "POST", "/directory/item/category", body)
+    return item(answer.getJSONObject("item")) ?: throw IOException("The answer could not be read")
   }
 
   /** The item of [kind] whose key is [key], such as a script's ID, or null when there is none. */
@@ -198,6 +246,7 @@ object SandflyDirectory {
       "text" -> context.getString(R.string.directory_review_error_text)
       "revisions" -> context.getString(R.string.directory_review_error_revisions)
       "not found" -> context.getString(R.string.directory_review_error_not_found)
+      "category" -> context.getString(R.string.directory_error_category)
       else -> AccountDialogs.messageOf(context, error)
     }
   }
@@ -377,6 +426,8 @@ object SandflyDirectory {
         },
       rating = if (o.isNull("rating")) null else o.optDouble("rating").takeUnless { it.isNaN() },
       ratings = o.optInt("ratings"),
+      category = o.text("category"),
+      categoryName = o.text("category_name"),
     )
   }
 

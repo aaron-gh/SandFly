@@ -56,13 +56,21 @@ class DirectoryUploadsFragment : NotificationCodeFragment(R.string.directory_you
           lines += getString(R.string.directory_version_removed, version, reason)
         }
       }
+      DirectoryBrowse.categoryLine(requireContext(), item)?.let { lines += it }
       lines += resources.getQuantityString(R.plurals.directory_downloads, item.downloads.toInt(), item.downloads.toInt())
       lines += DirectoryReviews.ratingSummary(requireContext(), item.rating, item.ratings)
       val title = getString(R.string.directory_item_title, item.name, item.version)
       screen.action(title, lines.joinToString("\n")) {
-        choose(title, listOf(getString(R.string.directory_reviews), getString(R.string.directory_delete))) { which ->
+        val actions = listOf(getString(R.string.directory_reviews), getString(R.string.directory_delete))
+        // An item SandFly removed can't be put in a category.
+        choose(title, if (item.deleted) actions else actions + getString(R.string.directory_category)) { which ->
           if (which == 0) {
             openReviews(item.id, item.name)
+          } else if (which == 2) {
+            DirectoryBrowse.chooseCategory(this, item) { changed ->
+              items = items?.map { if (it.id == changed.id) changed.copy(deletedVersions = it.deletedVersions) else it }
+              rebuild()
+            }
           } else {
             confirm(
               getString(R.string.directory_delete_title, item.name) + "\n\n" + getString(R.string.directory_delete_message),
