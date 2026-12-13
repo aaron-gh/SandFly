@@ -18,7 +18,6 @@ package io.github.aaron_gh.sandfly.screenreader.report
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import android.os.Bundle
 import android.text.InputFilter
 import android.text.InputType
@@ -31,7 +30,6 @@ import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.PreferenceDataStore
 import androidx.preference.TwoStatePreference
-import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender.Result
@@ -95,7 +93,7 @@ class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferenc
       steps.isVisible = value != ProblemReport.SUGGESTION
       true
     }
-    device.summary = deviceInformation().joinToString("\n")
+    device.summary = ProblemReportSender.deviceInformation().joinToString("\n")
     send.setOnPreferenceClickListener {
       send()
       true
@@ -157,8 +155,8 @@ class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferenc
         description = description.text.orEmpty(),
         steps = steps.text,
         email = email.text?.trim(),
-        version = "SandFly ${BuildConfig.SANDFLY_VERSION}, build ${BuildConfig.COMMIT_COUNT}",
-        device = if (device.isChecked) deviceInformation() else emptyList(),
+        version = ProblemReportSender.versionText(),
+        device = if (device.isChecked) ProblemReportSender.deviceInformation() else emptyList(),
         log = null,
       )
     if (report.title.isBlank() || report.description.isBlank()) {
@@ -221,12 +219,6 @@ class ProblemReportFragment : SandFlyBaseFragment(R.xml.problem_report_preferenc
       .create()
       .show()
   }
-
-  private fun deviceInformation(): List<String> =
-    listOf(
-      "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
-      "${Build.MANUFACTURER} ${Build.MODEL}",
-    )
 
   /**
    * Keeps the fields of the report in the draft with [draftId], and the email address and the

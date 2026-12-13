@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.report
 import android.app.Activity
 import android.app.ActivityManager
 import android.content.Context
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -30,6 +31,7 @@ import androidx.annotation.WorkerThread
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
+import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.BufferedReader
@@ -377,6 +379,21 @@ object ProblemReportSender {
 
   /** The most of an answer that is read: 20 threads of up to 100 messages. */
   private const val MAX_ANSWER_BYTES = 4 * 1024 * 1024
+
+  /** The log that a report includes with Include SandFly log on, read now, for Share log. */
+  @WorkerThread
+  fun logForSharing(context: Context): String? = logWithCrash(context.applicationContext, null)
+
+  /** SandFly's version and build, as a report gives them. */
+  fun versionText(): String =
+    "SandFly ${BuildConfig.SANDFLY_VERSION}, build ${BuildConfig.COMMIT_COUNT}"
+
+  /** The Android version and the device, as a report gives them. */
+  fun deviceInformation(): List<String> =
+    listOf(
+      "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+      "${Build.MANUFACTURER} ${Build.MODEL}",
+    )
 
   /**
    * The log, after SandFly's last crash, last turn-off and main thread stalls if there were any,

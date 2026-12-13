@@ -25,16 +25,18 @@ import androidx.annotation.StringRes;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
+import io.github.aaron_gh.sandfly.screenreader.report.LogSharer;
 import io.github.aaron_gh.sandfly.screenreader.userguide.UserGuideActivity;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 
 /**
  * Help and feedback: the user guide, the tutorial, gesture practice, keyboard practice, problem
- * reports, the version history and the privacy policy.
+ * reports, Share log, the version history and the privacy policy.
  */
 public class HelpFragment extends AdvancedSettingFragment {
   private static final String USER_GUIDE_KEY = "pref_user_guide";
   private static final String KEY_PRACTICE_KEY = "pref_key_practice_help";
+  private static final String SHARE_LOG_KEY = "pref_share_log";
 
   public HelpFragment() {
     super(R.xml.help_and_feedback_preferences, R.string.title_pref_help_and_feedback);
@@ -59,6 +61,19 @@ public class HelpFragment extends AdvancedSettingFragment {
         keyPractice.setOnPreferenceClickListener(
             clicked -> {
               SandFlyKeyboardShortcutPreferenceFragment.startKeyPractice();
+              return true;
+            });
+      }
+    }
+    Preference shareLog = findPreference(SHARE_LOG_KEY);
+    if (shareLog != null) {
+      // Watches have no share sheet to send the file with.
+      if (FormFactorUtils.isAndroidWear()) {
+        shareLog.setVisible(false);
+      } else {
+        shareLog.setOnPreferenceClickListener(
+            clicked -> {
+              LogSharer.share(this);
               return true;
             });
       }
