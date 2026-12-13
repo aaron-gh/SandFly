@@ -53,6 +53,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 /**
@@ -173,12 +174,59 @@ public class SpellChecker {
   public static final class Misspelling {
     final int start;
     final int end;
-    final String[] suggestions;
+    private @Nullable String[] suggestions;
+    private @Nullable Supplier<String[]> finder;
 
     public Misspelling(int start, int end, String[] suggestions) {
       this.start = start;
       this.end = end;
       this.suggestions = suggestions;
+    }
+
+    /**
+     * A misspelled word whose corrections {@code finder} finds the first time they are read. Most
+     * uses need only where the misspelled words are, or the corrections of the one at the cursor.
+     */
+    public Misspelling(int start, int end, Supplier<String[]> finder) {
+      this.start = start;
+      this.end = end;
+      this.finder = finder;
+    }
+
+    synchronized String[] suggestions() {
+      @Nullable String[] found = suggestions;
+      if (found == null) {
+        @Nullable Supplier<String[]> find = finder;
+        finder = null;
+        try {
+          found = (find == null) ? null : find.get();
+        } catch (RuntimeException e) {
+          LogUtils.e(TAG, "Can't find corrections: %s", e);
+        }
+        if (found == null) {
+          found = new String[0];
+        }
+        suggestions = found;
+      }
+      return found;
+    }
+  }
+
+  /**
+   * The span of a {@link Misspelling}, whose corrections are found when they are first read rather
+   * than for every misspelled word of a text.
+   */
+  private static final class MisspellingSpan extends SuggestionSpan {
+    private final Misspelling misspelling;
+
+    MisspellingSpan(Context context, Misspelling misspelling) {
+      super(context, new String[0], FLAG_MISSPELLED);
+      this.misspelling = misspelling;
+    }
+
+    @Override
+    public String[] getSuggestions() {
+      return misspelling.suggestions();
     }
   }
 
@@ -234,7 +282,7 @@ public class SpellChecker {
               misspelling.start,
               misspelling.end,
               spanned.subSequence(misspelling.start, misspelling.end),
-              new SuggestionSpan(context, misspelling.suggestions, FLAG_MISSPELLED)));
+              new MisspellingSpan(context, misspelling)));
     }
     SuggestionSpan[] appSpans = spanned.getSpans(0, spanned.length(), SuggestionSpan.class);
     List<SpellingSuggestion> fromApp = new ArrayList<>();
@@ -255,6 +303,10 @@ public class SpellChecker {
 
   /** Dumps all {@link SuggestionSpan} within the given text. */
   public static void dumpSuggestionSpans(AccessibilityNodeInfoCompat node, CharSequence text) {
+    // Reading the corrections of every misspelled word finds those not found yet.
+    if (!LogUtils.shouldLog(Log.VERBOSE)) {
+      return;
+    }
     if (TextUtils.isEmpty(text) || !(text instanceof Spannable)) {
       LogUtils.v(TAG, "No SuggestionSpan.");
       return;
@@ -625,7 +677,8 @@ public class SpellChecker {
           suggestion.start(),
           suggestion.end(),
           Spannable.SPAN_INCLUSIVE_EXCLUSIVE);
-      LogUtils.v(TAG, suggestion.toString());
+      // Without the corrections, which a local check finds only when they are read.
+      LogUtils.v(TAG, "Misspelled [%d-%d]", suggestion.start(), suggestion.end());
     }
     return spannableString;
   }

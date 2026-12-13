@@ -229,6 +229,49 @@ public class SpellCheckerTest {
     }
   }
 
+  @Test
+  public void localChecker_findsCorrectionsOnlyWhenRead() {
+    Context context = RuntimeEnvironment.getApplication();
+    List<String> found = new ArrayList<>();
+    SpellChecker.Misspelling first =
+        new SpellChecker.Misspelling(
+            0,
+            3,
+            () -> {
+              found.add("wrd");
+              return new String[] {"word"};
+            });
+    SpellChecker.Misspelling second =
+        new SpellChecker.Misspelling(
+            4,
+            7,
+            () -> {
+              throw new IllegalStateException("closed");
+            });
+    SpellChecker.setLocalChecker(text -> ImmutableList.of(first, second));
+    try {
+      Spanned result = (Spanned) SpellChecker.getTextWithSuggestionSpans(context, "wrd tpo");
+      SuggestionSpan[] spans = result.getSpans(0, result.length(), SuggestionSpan.class);
+      assertEquals(2, spans.length);
+      assertTrue(found.isEmpty());
+
+      SuggestionSpan atStart = result.getSpanStart(spans[0]) == 0 ? spans[0] : spans[1];
+      SuggestionSpan atEnd = atStart == spans[0] ? spans[1] : spans[0];
+      assertEquals("word", atStart.getSuggestions()[0]);
+      assertEquals("word", atStart.getSuggestions()[0]);
+      assertEquals(1, found.size());
+      // Another check of the text with the same misspellings shares what was found.
+      Spanned again = (Spanned) SpellChecker.getTextWithSuggestionSpans(context, "wrd tpo");
+      for (SuggestionSpan span : again.getSpans(0, 3, SuggestionSpan.class)) {
+        assertEquals("word", span.getSuggestions()[0]);
+      }
+      assertEquals(1, found.size());
+      assertEquals(0, atEnd.getSuggestions().length);
+    } finally {
+      SpellChecker.setLocalChecker(null);
+    }
+  }
+
 
   @Test
   public void noNewSessionIsTriedForAWhileAfterOneFails() {
