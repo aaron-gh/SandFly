@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.audio
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioDeviceInfo
+import android.media.AudioManager
 import android.os.IBinder
 import java.lang.reflect.InvocationTargetException
 import java.lang.reflect.Method
@@ -82,10 +83,25 @@ object AccessibilityAudioOutput {
       .invoke(null, binder)!!
   }
 
+  /**
+   * The audio policy's strategies. Some Android builds only have the list on AudioManager, where
+   * the static method on AudioProductStrategy is missing.
+   */
+  private fun audioProductStrategies(strategyClass: Class<*>): List<*> {
+    val owner =
+      try {
+        strategyClass.getMethod("getAudioProductStrategies")
+        strategyClass
+      } catch (e: NoSuchMethodException) {
+        AudioManager::class.java
+      }
+    return owner.getMethod("getAudioProductStrategies").invoke(null) as List<*>
+  }
+
   /** The ID of the audio policy's strategy for accessibility audio. */
   private fun accessibilityStrategy(): Int? {
     val strategyClass = Class.forName("android.media.audiopolicy.AudioProductStrategy")
-    val strategies = strategyClass.getMethod("getAudioProductStrategies").invoke(null) as List<*>
+    val strategies = audioProductStrategies(strategyClass)
     val supports = strategyClass.getMethod("supportsAudioAttributes", AudioAttributes::class.java)
     val getId = strategyClass.getMethod("getId")
     val accessibility =
