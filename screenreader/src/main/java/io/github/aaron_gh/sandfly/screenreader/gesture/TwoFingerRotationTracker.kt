@@ -338,6 +338,9 @@ class TwoFingerRotationTracker(
       stepDegrees = if (degrees >= 1f) degrees else DEFAULT_STEP_DEGREES
     }
 
+    /** Returns the rotation for each step after the first, in degrees. */
+    @JvmStatic fun currentStepDegrees(): Float = stepDegrees
+
     /** Rotation that starts the rotation and reports the first step, in degrees. */
     private const val COMMIT_DEGREES = 15f
 

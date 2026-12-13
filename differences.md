@@ -308,7 +308,7 @@ Under **Gestures** > **Tap, then swipe**, there are gestures that tap once, twic
 
 ### Hold gestures
 
-Under **Gestures** > **Hold, then gesture**, there are gestures that hold one finger on the screen while other fingers tap or swipe: taps, swipes, back-and-forth and angle swipes with one, two or three fingers, swipes in from and along each edge, and taps in each corner, such as **Hold, then swipe right with 1 finger**. The held finger stays down, so a gesture can be repeated. They do nothing by default and are recognized only while one of them has a command. A one-finger tap without its own command stays a split tap. They require Android 13 or later and **Handle gestures in SandFly** turned on, and aren't on watches.
+Under **Gestures** > **Hold, then gesture**, there are gestures that hold one finger on the screen while other fingers tap or swipe: taps, swipes, back-and-forth and angle swipes with one, two or three fingers, swipes in from and along each edge, taps in each corner, and rotations of two fingers, such as **Hold, then swipe right with 1 finger**. Each also has a copy for the finger held in each half and quarter of the screen, such as **Hold in top half, then swipe right with 1 finger**; the quarter's command runs first, then the half's, then the one for anywhere. The held finger stays down, so a gesture can be repeated. They do nothing by default and are recognized only while one of them has a command. A one-finger tap without its own command stays a split tap. They require Android 13 or later and **Handle gestures in SandFly** turned on, and aren't on watches.
 
 ### Two-finger angle gestures
 

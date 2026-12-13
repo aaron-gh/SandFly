@@ -24,6 +24,7 @@ import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds
 
 @SuppressLint("InlinedApi")
@@ -45,6 +46,19 @@ object ScriptInput {
     val first: Keys
       get() = copy(next = null)
   }
+
+  // The zones of hold gestures by name, set before the gestures that use them.
+  private val HOLD_ZONE_NAMES =
+    listOf(
+      HoldGestureIds.TOP_HALF to "TopHalf",
+      HoldGestureIds.BOTTOM_HALF to "BottomHalf",
+      HoldGestureIds.LEFT_HALF to "LeftHalf",
+      HoldGestureIds.RIGHT_HALF to "RightHalf",
+      HoldGestureIds.TOP_LEFT_QUARTER to "TopLeftQuarter",
+      HoldGestureIds.TOP_RIGHT_QUARTER to "TopRightQuarter",
+      HoldGestureIds.BOTTOM_LEFT_QUARTER to "BottomLeftQuarter",
+      HoldGestureIds.BOTTOM_RIGHT_QUARTER to "BottomRightQuarter",
+    )
 
   private val gestures: Map<String, Int> =
     linkedMapOf(
@@ -363,7 +377,19 @@ object ScriptInput {
       "holdThenCornerTapBottomRight" to GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TAP,
       "holdThenCornerDoubleTapBottomRight" to GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_DOUBLE_TAP,
       "holdThenCornerTripleTapBottomRight" to GestureManifold.GESTURE_HOLD_CORNER_BOTTOM_RIGHT_TRIPLE_TAP,
+      "holdThenTwoFingerRotateClockwise" to GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE,
+      "holdThenTwoFingerRotateCounterclockwise" to GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_COUNTERCLOCKWISE,
     )
+      .apply {
+        // Hold gestures with the finger held in a half or quarter of the screen, such as
+        // holdInTopHalfThenSwipeRight.
+        val holds = filterValues { HoldGestureIds.isHoldGesture(it) }
+        for ((zone, zoneName) in HOLD_ZONE_NAMES) {
+          for ((name, gesture) in holds) {
+            put("holdIn" + zoneName + name.removePrefix("hold"), HoldGestureIds.inZone(zone, gesture))
+          }
+        }
+      }
       .apply {
         // Two-stroke swipes, named after their swipes, such as swipeUpLiftSwipeRight and
         // swipeUpThenLeftLiftSwipeRightThenDown.

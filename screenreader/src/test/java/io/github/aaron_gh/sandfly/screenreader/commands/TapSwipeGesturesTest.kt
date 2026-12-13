@@ -88,9 +88,10 @@ class TapSwipeGesturesTest {
       tapSwipe.subcategories[3].gestures.all { it.baseKey.contains("_one_finger_swipe_") }
     )
     // The other categories but the hold gestures have no categories inside them.
-    val hold = s(R.string.pref_category_hold_shortcuts_key)
     assertTrue(
-      categories.filter { it !== tapSwipe && it.key != hold }.all { it.subcategories.isEmpty() }
+      categories
+        .filter { it !== tapSwipe && it.key?.startsWith("pref_category_hold_") != true }
+        .all { it.subcategories.isEmpty() }
     )
   }
 
@@ -109,7 +110,12 @@ class TapSwipeGesturesTest {
       ),
       hold.subcategories.map { it.title.toString() },
     )
-    assertEquals(listOf(19, 19, 19, 12, 12), hold.subcategories.map { it.gestures.size })
+    assertEquals(listOf(19, 21, 19, 12, 12), hold.subcategories.map { it.gestures.size })
+    val zones = categories.filter { it.key?.startsWith("pref_category_hold_") == true && it !== hold }
+    assertEquals(8, zones.size)
+    for (zone in zones) {
+      assertEquals(listOf(19, 21, 19, 12, 12), zone.subcategories.map { it.gestures.size })
+    }
   }
 
   @Test

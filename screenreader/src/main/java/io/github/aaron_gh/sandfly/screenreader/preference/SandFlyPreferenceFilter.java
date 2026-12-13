@@ -582,6 +582,30 @@ public class SandFlyPreferenceFilter {
     CUSTOMIZE_GESTURE_GROUP_HOLD(
         R.string.pref_category_hold_shortcuts_key,
         SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_TOP_HALF(
+        R.string.pref_category_hold_top_half_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_BOTTOM_HALF(
+        R.string.pref_category_hold_bottom_half_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_LEFT_HALF(
+        R.string.pref_category_hold_left_half_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_RIGHT_HALF(
+        R.string.pref_category_hold_right_half_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_TOP_LEFT_QUARTER(
+        R.string.pref_category_hold_top_left_quarter_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_TOP_RIGHT_QUARTER(
+        R.string.pref_category_hold_top_right_quarter_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_BOTTOM_LEFT_QUARTER(
+        R.string.pref_category_hold_bottom_left_quarter_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
+    CUSTOMIZE_GESTURE_GROUP_HOLD_BOTTOM_RIGHT_QUARTER(
+        R.string.pref_category_hold_bottom_right_quarter_shortcuts_key,
+        SHOW_IF_MULTI_FINGER | SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     CORNER_SIZE(
         R.string.pref_corner_size_mm_key, SHOW_IF_SERVICE_GESTURE_DETECTION | HIDDEN_ON_WATCH),
     CORNER_TAP_TIME(
