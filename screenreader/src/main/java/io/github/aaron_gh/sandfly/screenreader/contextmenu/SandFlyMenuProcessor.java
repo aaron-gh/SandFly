@@ -20,6 +20,7 @@ import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
 import android.content.SharedPreferences;
 import android.content.res.Resources;
+import android.text.TextUtils;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -35,6 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiConfiguration;
 import io.github.aaron_gh.sandfly.screenreader.clipboard.ClipboardHistoryOverlay;
 import io.github.aaron_gh.sandfly.screenreader.commands.AppGestureFragment;
+import io.github.aaron_gh.sandfly.screenreader.commands.ItemGestureRuleFragment;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands;
@@ -264,6 +266,7 @@ public class SandFlyMenuProcessor {
     // Gesture profile and voice profile
     addGestureProfileMenuIfValid(menu);
     addAppGesturesMenuIfValid(menu);
+    addItemGesturesMenuIfValid(menu);
     addVoiceProfileMenuIfValid(menu);
     addSplitScreenMenuIfValid(menu);
     // System Action
@@ -711,6 +714,31 @@ public class SandFlyMenuProcessor {
             ORDER_GESTURE_PROFILES,
             R.string.shortcut_app_gestures_for_app);
     item.setOnMenuItemClickListener(clicked -> AppGestureFragment.open(service, packageName));
+    // Opens once the menu is closed.
+    item.setDeferredType(DeferredType.WINDOWS_STABLE);
+  }
+
+  /**
+   * Adds Gestures for this item, which opens the rule of Gestures on items for the focused item,
+   * unless no item has focus or the item is SandFly's own.
+   */
+  private void addItemGesturesMenuIfValid(ContextMenu menu) {
+    menu.removeItem(R.id.item_gestures_menu);
+    if (!showMenuItem(R.string.pref_show_context_menu_item_gestures_setting_key)
+        || currentNode == null
+        || TextUtils.equals(currentNode.getPackageName(), service.getPackageName())
+        || ScreenMonitor.isDeviceLocked(service)
+        || !SettingsUtils.allowLinksOutOfSettings(service)) {
+      return;
+    }
+    AccessibilityNodeInfoCompat node = currentNode;
+    ContextMenuItem item =
+        menu.add(
+            /* groupId= */ 0,
+            R.id.item_gestures_menu,
+            ORDER_GESTURE_PROFILES,
+            R.string.shortcut_item_gestures_for_item);
+    item.setOnMenuItemClickListener(clicked -> ItemGestureRuleFragment.openForItem(service, node));
     // Opens once the menu is closed.
     item.setDeferredType(DeferredType.WINDOWS_STABLE);
   }

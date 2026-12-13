@@ -1,0 +1,134 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.commands
+
+import android.os.Bundle
+import androidx.annotation.StringRes
+import androidx.preference.PreferenceGroup
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
+
+/**
+ * A screen with gestures that run other commands than on the Gestures screen, each named by its
+ * key on the Gestures screen without the gesture set: the screen of an app in Gestures in apps,
+ * and a rule of Gestures on items.
+ */
+abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCodeFragment(title) {
+
+  // The gestures that can be assigned, named and in order as on the Gestures screen.
+  protected var slots: List<CommandBindings.GestureSlot> = emptyList()
+    private set
+
+  override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+    preferenceManager.setStorageDeviceProtected()
+    // Read from the Gestures screen, which the screen built in code then replaces.
+    slots = readGestures(this)
+    super.onCreatePreferences(savedInstanceState, rootKey)
+  }
+
+  /**
+   * Adds Add gesture and a row for each of [gestures] to [group]; [save] keeps the gestures after a
+   * change.
+   */
+  protected fun addGestures(
+    group: PreferenceGroup,
+    gestures: Map<String, String>,
+    save: (Map<String, String>) -> Unit,
+  ) {
+    group.action(getString(R.string.command_add_gesture)) {
+      chooseGesture { slot, value -> save(gestures + (slot.baseKey to value)) }
+    }
+    for (slot in slots) {
+      val value = gestures[slot.baseKey] ?: continue
+      entry(
+        group,
+        slot.name,
+        value,
+        { chooseCommand { save(gestures + (slot.baseKey to it)) } },
+      ) {
+        save(gestures - slot.baseKey)
+      }
+    }
+  }
+
+  /** Adds a gesture or keyboard shortcut named [name] that runs [value], to change or remove. */
+  protected fun entry(
+    group: PreferenceGroup,
+    name: CharSequence,
+    value: String,
+    change: () -> Unit,
+    remove: () -> Unit,
+  ) {
+    val title = getString(R.string.command_gesture_assigned, name, label(value))
+    group.action(title) {
+      choose(
+        title,
+        listOf(getString(R.string.app_gestures_choose_command), getString(R.string.notification_remove)),
+      ) {
+        if (it == 0) change() else remove()
+      }
+    }
+  }
+
+  protected fun label(value: String): String =
+    if (value == getString(R.string.shortcut_value_unassigned)) getString(R.string.keycombo_unassigned)
+    else Commands.label(requireContext(), value) ?: value
+
+  /**
+   * Lists the gestures to choose, with Perform gesture first while the screen reader is on, then
+   * asks for the command and gives both to [assign].
+   */
+  protected fun chooseGesture(assign: (CommandBindings.GestureSlot, String) -> Unit) {
+    val context = requireContext()
+    val perform = PerformGesture.isAvailable()
+    val names =
+      listOfNotNull(if (perform) getString(R.string.command_perform_gesture) else null) +
+        slots.map { "${it.name}: ${label(it.value(context, prefs))}" }
+    choose(getString(R.string.command_choose_gesture), names) { index ->
+      if (perform && index == 0) {
+        PerformGesture.start(this, slots.map { it.baseKey }) { baseKey ->
+          slots.firstOrNull { it.baseKey == baseKey }?.let { slot ->
+            // Named by the gesture performed, to choose its command or cancel.
+            chooseCommand(slot.name) { assign(slot, it) }
+          }
+        }
+        return@choose
+      }
+      val slot = slots[if (perform) index - 1 else index]
+      chooseCommand { assign(slot, it) }
+    }
+  }
+
+  /**
+   * Asks for a command, first its group in a list titled [title], and gives its value to [then].
+   */
+  protected fun chooseCommand(
+    title: CharSequence = getString(R.string.app_gestures_choose_command),
+    then: (String) -> Unit,
+  ) {
+    val context = requireContext()
+    val categories = Commands.categories(context)
+    val groups = listOf(getString(R.string.keycombo_unassigned)) + categories.map { getString(it.titleRes) }
+    choose(title, groups) { group ->
+      if (group == 0) {
+        then(getString(R.string.shortcut_value_unassigned))
+        return@choose
+      }
+      chooseCommandIn(categories[group - 1], groups[group]) { then(it.value) }
+    }
+  }
+}

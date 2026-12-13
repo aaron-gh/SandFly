@@ -229,6 +229,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayoutActivity;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHistory;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
@@ -1216,6 +1217,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     unlockedBootHandler.removeCallbacks(checkUnlockedBoot);
     AppGestures.setFrontAppRefresh(null);
     AppGestures.setSystemUiActive(null);
+    ItemGestures.setCheck(null);
     QuickTasks.setTwoFingerSwipesListener(null);
     if (userInterface != null) {
       userInterface.unregisterAllListeners();
@@ -3170,6 +3172,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     SettingsProfiles.preload(this);
     AppGestures.setFrontAppRefresh(this::updateFrontApp);
     AppGestures.setSystemUiActive(this::isSystemUiActive);
+    ItemGestures.setCheck(test -> MacroRunner.check(this, test));
     TraversalTreeCache.startBackgroundBuilds(getPackageName());
     QuickTasks.setTwoFingerSwipesListener(this::onQuickTasksTakeTwoFingerSwipes);
     EventId sandflyOnEventId =
@@ -5529,6 +5532,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.string.pref_line_breaks_as_spaces_key, R.bool.pref_line_breaks_as_spaces_default));
     BrailleDictionary.load(this, prefs);
     AppGestures.load(prefs);
+    ItemGestures.load(prefs);
     GestureProfiles.load(prefs);
     FocusFeedbackMapper.setTouchStopsSpeech(
         getBooleanPref(

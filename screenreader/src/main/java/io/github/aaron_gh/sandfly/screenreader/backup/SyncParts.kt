@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
@@ -170,8 +171,8 @@ object SyncParts {
       Part.GESTURE_PROFILES to { key ->
         key == GestureProfiles.KEY || key == DefaultGestureProfiles.ADDED_KEY
       },
-      // Gestures in apps and Keyboard shortcuts in apps.
-      Part.APP_GESTURES to { key -> key == AppGestures.KEY },
+      // Gestures in apps, Keyboard shortcuts in apps and Gestures on items.
+      Part.APP_GESTURES to { key -> key == AppGestures.KEY || key == ItemGestures.KEY },
       Part.MACROS to { key -> key == Macros.KEY || key == Macros.FOLDERS_KEY },
       // Which reading controls are on and their settings, their order, letters and custom ones.
       Part.READING_CONTROLS to { key ->
