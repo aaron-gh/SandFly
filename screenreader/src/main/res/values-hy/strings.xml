@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Պահեք անշարժ</string>
     <string name="picture_framing_no_text">Տեքստ չի գտնվել</string>
     <string name="title_pref_caller_voice">Զանգողի ձայն</string>
-    <string name="title_pref_caller_stream">Զանգողի ձայնի բարձրություն</string>
-    <string name="caller_stream_speech">Նույնը, ինչ արտասանության բարձրությունը</string>
+    <string name="title_pref_caller_stream">Զանգողի աուդիո ալիք</string>
+    <string name="caller_stream_speech">Նույնը, ինչ SandFly-ի աուդիո ալիքը</string>
     <string name="title_pref_command_feedback_queue">Հրամանների արձագանքը հերթով</string>
     <string name="title_place_markers">Տեղի նշիչներ</string>
     <string name="summary_selector_place_markers">Անցնել էկրանի հաջորդ կամ նախորդ նշիչին</string>

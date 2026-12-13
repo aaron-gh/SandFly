@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Hoidke paigal</string>
     <string name="picture_framing_no_text">Teksti ei leitud</string>
     <string name="title_pref_caller_voice">Helistaja hääl</string>
-    <string name="title_pref_caller_stream">Helistaja helitugevus</string>
-    <string name="caller_stream_speech">Sama mis kõne helitugevus</string>
+    <string name="title_pref_caller_stream">Helistaja helikanal</string>
+    <string name="caller_stream_speech">Sama mis SandFly helikanal</string>
     <string name="title_pref_command_feedback_queue">Käskude tagasiside järjekorda</string>
     <string name="title_place_markers">Kohamärgid</string>
     <string name="summary_selector_place_markers">Liigu ekraanil järgmisele või eelmisele märgile</string>

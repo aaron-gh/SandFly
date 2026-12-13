@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">ਸੂਚਨਾ ਬੋਲੀ ਲਈ ਅਵਾਜ਼ ਕੰਟਰੋਲ</string>
-    <string name="notification_stream_speech">ਬੋਲੀ ਵਾਂਗ ਹੀ</string>
+    <string name="notification_stream_title">ਸੂਚਨਾਵਾਂ ਦਾ ਆਡੀਓ ਚੈਨਲ</string>
+    <string name="notification_stream_speech">SandFly ਆਡੀਓ ਚੈਨਲ ਵਾਂਗ</string>
     <string name="notification_stream_notification">ਸੂਚਨਾ ਵਾਲੀਅਮ</string>
     <string name="notification_stream_alarm">ਅਲਾਰਮ ਵਾਲੀਅਮ</string>
     <string name="notification_history_tile_label">ਸੂਚਨਾ ਇਤਿਹਾਸ</string>

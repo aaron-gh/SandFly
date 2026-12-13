@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">کنترل میزان صدای گفتار اعلان‌ها</string>
-    <string name="notification_stream_speech">همانند گفتار</string>
+    <string name="notification_stream_title">کانال صوتی اعلان‌ها</string>
+    <string name="notification_stream_speech">مانند کانال صوتی SandFly</string>
     <string name="notification_stream_notification">میزان صدای اعلان</string>
     <string name="notification_stream_alarm">صدای زنگ هشدار</string>
     <string name="notification_history_tile_label">تاریخچه اعلان</string>

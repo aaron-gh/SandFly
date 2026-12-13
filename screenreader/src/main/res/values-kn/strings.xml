@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">ಅಲುಗಾಡದಂತೆ ಹಿಡಿಯಿರಿ</string>
     <string name="picture_framing_no_text">ಯಾವುದೇ ಪಠ್ಯ ಕಂಡುಬಂದಿಲ್ಲ</string>
     <string name="title_pref_caller_voice">ಕರೆ ಮಾಡುವವರ ಧ್ವನಿ</string>
-    <string name="title_pref_caller_stream">ಕರೆ ಮಾಡುವವರ ವಾಲ್ಯೂಮ್</string>
-    <string name="caller_stream_speech">ಧ್ವನಿ ವಾಲ್ಯೂಮ್‌ನಂತೆಯೇ</string>
+    <string name="title_pref_caller_stream">ಕರೆ ಮಾಡುವವರ ಆಡಿಯೊ ಚಾನಲ್</string>
+    <string name="caller_stream_speech">SandFly ಆಡಿಯೊ ಚಾನಲ್‌ನಂತೆಯೇ</string>
     <string name="title_pref_command_feedback_queue">ಆಜ್ಞೆಯ ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಸರದಿಯಲ್ಲಿಡಿ</string>
     <string name="title_place_markers">ಸ್ಥಳ ಮಾರ್ಕರ್‌ಗಳು</string>
     <string name="summary_selector_place_markers">ಸ್ಕ್ರೀನ್‌ನಲ್ಲಿ ಮುಂದಿನ ಅಥವಾ ಹಿಂದಿನ ಮಾರ್ಕರ್‌ಗೆ ಸರಿಸಿ</string>

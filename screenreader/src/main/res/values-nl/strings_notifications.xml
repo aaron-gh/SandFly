@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Volumeregeling voor meldingen voorlezen</string>
-    <string name="notification_stream_speech">Zelfde als spraak</string>
+    <string name="notification_stream_title">Audiokanaal voor meldingen</string>
+    <string name="notification_stream_speech">Zelfde als SandFly-audiokanaal</string>
     <string name="notification_stream_notification">Meldingsvolume</string>
     <string name="notification_stream_alarm">Alarmvolume</string>
     <string name="notification_history_tile_label">Meldingsgeschiedenis</string>

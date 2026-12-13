@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Hou stil</string>
     <string name="picture_framing_no_text">Geen teks gevind nie</string>
     <string name="title_pref_caller_voice">Bellerstem</string>
-    <string name="title_pref_caller_stream">Bellervolume</string>
-    <string name="caller_stream_speech">Dieselfde as die spraakvolume</string>
+    <string name="title_pref_caller_stream">Oudiokanaal vir beller</string>
+    <string name="caller_stream_speech">Dieselfde as SandFly-oudiokanaal</string>
     <string name="title_pref_command_feedback_queue">Plaas opdragterugvoer in tou</string>
     <string name="title_place_markers">Plekmerkers</string>
     <string name="summary_selector_place_markers">Gaan na die volgende of vorige merker op die skerm</string>

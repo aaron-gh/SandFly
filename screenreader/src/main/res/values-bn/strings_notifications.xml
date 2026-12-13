@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">উচ্চস্বরে বিজ্ঞপ্তি পড়ার ভলিউম কন্ট্রোল</string>
-    <string name="notification_stream_speech">স্পিচের মতোই</string>
+    <string name="notification_stream_title">বিজ্ঞপ্তির অডিও চ্যানেল</string>
+    <string name="notification_stream_speech">SandFly অডিও চ্যানেলের মতো</string>
     <string name="notification_stream_notification">বিজ্ঞপ্তি ভলিউম</string>
     <string name="notification_stream_alarm">অ্যালার্ম ভলিউম</string>
     <string name="notification_history_tile_label">বিজ্ঞপ্তির ইতিহাস</string>

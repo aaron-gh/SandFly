@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">ಅಧಿಸೂಚನೆ ಮಾತಿಗಾಗಿ ವಾಲ್ಯೂಮ್ ನಿಯಂತ್ರಣ</string>
-    <string name="notification_stream_speech">ಮಾತಿನಂತೆಯೇ</string>
+    <string name="notification_stream_title">ಅಧಿಸೂಚನೆಯ ಆಡಿಯೊ ಚಾನಲ್</string>
+    <string name="notification_stream_speech">SandFly ಆಡಿಯೊ ಚಾನಲ್‌ನಂತೆಯೇ</string>
     <string name="notification_stream_notification">ಅಧಿಸೂಚನೆ ವಾಲ್ಯೂಮ್</string>
     <string name="notification_stream_alarm">ಅಲಾರಾಂ ವಾಲ್ಯೂಮ್</string>
     <string name="notification_history_tile_label">ಅಧಿಸೂಚನೆ ಇತಿಹಾಸ</string>

@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Haltu kyrru</string>
     <string name="picture_framing_no_text">Enginn texti fannst</string>
     <string name="title_pref_caller_voice">Rödd fyrir þann sem hringir</string>
-    <string name="title_pref_caller_stream">Hljóðstyrkur fyrir þann sem hringir</string>
-    <string name="caller_stream_speech">Sami og styrkur tals</string>
+    <string name="title_pref_caller_stream">Hljóðrás fyrir þann sem hringir</string>
+    <string name="caller_stream_speech">Sama og hljóðrás SandFly</string>
     <string name="title_pref_command_feedback_queue">Setja svörun skipana í biðröð</string>
     <string name="title_place_markers">Staðarmerki</string>
     <string name="summary_selector_place_markers">Fara í næsta eða fyrra staðarmerki á skjánum</string>

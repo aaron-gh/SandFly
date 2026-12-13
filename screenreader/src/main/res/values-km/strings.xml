@@ -3327,8 +3327,8 @@
     <string name="picture_framing_hold_still">កាន់ឱ្យនឹង</string>
     <string name="picture_framing_no_text">រកមិនឃើញអត្ថបទ</string>
     <string name="title_pref_caller_voice">សំឡេងអ្នកហៅ</string>
-    <string name="title_pref_caller_stream">កម្រិតសំឡេងអ្នកហៅ</string>
-    <string name="caller_stream_speech">ដូចកម្រិតសំឡេងការនិយាយ</string>
+    <string name="title_pref_caller_stream">ឆានែលសំឡេងអ្នកហៅ</string>
+    <string name="caller_stream_speech">ដូចឆានែលសំឡេង SandFly</string>
     <string name="title_pref_command_feedback_queue">តម្រៀបមតិត្រឡប់នៃពាក្យបញ្ជា</string>
     <string name="title_place_markers">សញ្ញាសម្គាល់ទីតាំង</string>
     <string name="summary_selector_place_markers">ទៅសញ្ញាសម្គាល់បន្ទាប់ ឬមុននៅលើអេក្រង់</string>

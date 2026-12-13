@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Huwag gumalaw</string>
     <string name="picture_framing_no_text">Walang nahanap na text</string>
     <string name="title_pref_caller_voice">Boses ng tumatawag</string>
-    <string name="title_pref_caller_stream">Volume ng tumatawag</string>
-    <string name="caller_stream_speech">Kapareho ng volume ng pagsasalita</string>
+    <string name="title_pref_caller_stream">Audio channel ng tumatawag</string>
+    <string name="caller_stream_speech">Kapareho ng audio channel ng SandFly</string>
     <string name="title_pref_command_feedback_queue">I-queue ang feedback ng command</string>
     <string name="title_place_markers">Mga place marker</string>
     <string name="summary_selector_place_markers">Pumunta sa susunod o nakaraang marker sa screen</string>

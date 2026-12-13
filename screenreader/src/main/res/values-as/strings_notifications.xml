@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">জাননীৰ কথনৰ ভলিউম নিয়ন্ত্ৰণ</string>
-    <string name="notification_stream_speech">কথনৰ দৰেই</string>
+    <string name="notification_stream_title">জাননীৰ অডিঅ’ চেনেল</string>
+    <string name="notification_stream_speech">SandFly অডিঅ’ চেনেলৰ দৰে</string>
     <string name="notification_stream_notification">জাননীৰ ভলিউম</string>
     <string name="notification_stream_alarm">এলাৰ্ম ভলিউম</string>
     <string name="notification_history_tile_label">অধিসূচনাৰ ইতিহাস</string>

@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Jakinarazpenen hizketaren bolumen-kontrola</string>
-    <string name="notification_stream_speech">Hizketaren berbera</string>
+    <string name="notification_stream_title">Jakinarazpenen audio-kanala</string>
+    <string name="notification_stream_speech">SandFly-ren audio-kanalaren berdina</string>
     <string name="notification_stream_notification">Jakinarazpenen bolumena</string>
     <string name="notification_stream_alarm">Alarma bolumena</string>
     <string name="notification_history_tile_label">Jakinarazpenen historia</string>

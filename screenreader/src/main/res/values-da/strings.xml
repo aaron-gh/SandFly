@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Hold stille</string>
     <string name="picture_framing_no_text">Ingen tekst fundet</string>
     <string name="title_pref_caller_voice">Stemme for opkalder</string>
-    <string name="title_pref_caller_stream">Lydstyrke for opkalder</string>
-    <string name="caller_stream_speech">Samme som talelydstyrken</string>
+    <string name="title_pref_caller_stream">Lydkanal for opkalder</string>
+    <string name="caller_stream_speech">Samme som SandFly-lydkanal</string>
     <string name="title_pref_command_feedback_queue">Sæt feedback fra kommandoer i kø</string>
     <string name="title_place_markers">Positionsmarkører</string>
     <string name="summary_selector_place_markers">Gå til næste eller forrige markør på skærmen</string>

@@ -3363,8 +3363,8 @@
     <string name="picture_framing_hold_still">Ține nemișcat</string>
     <string name="picture_framing_no_text">Nu s-a găsit text</string>
     <string name="title_pref_caller_voice">Vocea pentru apelant</string>
-    <string name="title_pref_caller_stream">Volumul pentru apelant</string>
-    <string name="caller_stream_speech">La fel ca volumul vorbirii</string>
+    <string name="title_pref_caller_stream">Canal audio pentru apelant</string>
+    <string name="caller_stream_speech">La fel ca canalul audio SandFly</string>
     <string name="title_pref_command_feedback_queue">Pune în coadă rezultatele comenzilor</string>
     <string name="title_place_markers">Marcaje</string>
     <string name="summary_selector_place_markers">Treci la marcajul următor sau anterior de pe ecran</string>

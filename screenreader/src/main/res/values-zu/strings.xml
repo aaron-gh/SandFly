@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Bamba ungazanyazanyi</string>
     <string name="picture_framing_no_text">Awukho umbhalo otholakele</string>
     <string name="title_pref_caller_voice">Izwi lofonayo</string>
-    <string name="title_pref_caller_stream">Ivolumu yofonayo</string>
-    <string name="caller_stream_speech">Iyafana nevolumu yenkulumo</string>
+    <string name="title_pref_caller_stream">Isiteshi somsindo sofonayo</string>
+    <string name="caller_stream_speech">Kufana nesiteshi somsindo se-SandFly</string>
     <string name="title_pref_command_feedback_queue">Faka impendulo yomyalo emugqeni</string>
     <string name="title_place_markers">Omaka bendawo</string>
     <string name="summary_selector_place_markers">Iya kumaka olandelayo noma owedlule esikrinini</string>

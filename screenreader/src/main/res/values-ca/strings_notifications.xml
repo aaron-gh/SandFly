@@ -416,8 +416,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Control de volum de la veu de les notificacions</string>
-    <string name="notification_stream_speech">Igual que la veu</string>
+    <string name="notification_stream_title">Canal d\'àudio de les notificacions</string>
+    <string name="notification_stream_speech">Igual que el canal d\'àudio de SandFly</string>
     <string name="notification_stream_notification">Volum de notificacions</string>
     <string name="notification_stream_alarm">Volum de l\'alarma</string>
     <string name="notification_history_tile_label">Historial de notificacions</string>

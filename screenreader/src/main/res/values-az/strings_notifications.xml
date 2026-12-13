@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Bildirişlərin oxunması üçün səs səviyyəsi nizamlayıcısı</string>
-    <string name="notification_stream_speech">Nitq ilə eyni</string>
+    <string name="notification_stream_title">Bildiriş audio kanalı</string>
+    <string name="notification_stream_speech">SandFly audio kanalı ilə eyni</string>
     <string name="notification_stream_notification">Bildiriş səsi</string>
     <string name="notification_stream_alarm">Zəngli saatın səs səviyyəsi</string>
     <string name="notification_history_tile_label">Bildiriş tarixçəsi</string>

@@ -426,8 +426,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Głośność odczytywania powiadomień</string>
-    <string name="notification_stream_speech">Taka sama jak głośność mowy</string>
+    <string name="notification_stream_title">Kanał audio powiadomień</string>
+    <string name="notification_stream_speech">Taki jak kanał audio SandFly</string>
     <string name="notification_stream_notification">Głośność powiadomień</string>
     <string name="notification_stream_alarm">Głośność alarmu</string>
     <string name="notification_history_tile_label">Historia powiadomień</string>

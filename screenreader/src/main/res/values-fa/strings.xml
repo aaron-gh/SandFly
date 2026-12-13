@@ -3151,8 +3151,8 @@
   <string name="shortcut_zoom_in">بزرگ‌نمایی</string>
   <string name="shortcut_zoom_out">کوچک‌نمایی</string>
   <string name="title_pref_caller_voice">صدای تماس‌گیرنده</string>
-  <string name="title_pref_caller_stream">میزان صدای تماس‌گیرنده</string>
-  <string name="caller_stream_speech">همانند میزان صدای گفتار</string>
+  <string name="title_pref_caller_stream">کانال صوتی تماس‌گیرنده</string>
+  <string name="caller_stream_speech">مانند کانال صوتی SandFly</string>
   <string name="title_pref_command_feedback_queue">قرار دادن بازخورد فرمان‌ها در صف</string>
   <string name="title_pref_one_finger_tap_time">طولانی‌ترین ضربه تک‌انگشتی</string>
   <string name="title_pref_volume_keys_during_calls">فرمان‌های دکمه میزان صدا هنگام تماس</string>

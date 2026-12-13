@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Volumkontroll for varseltale</string>
-    <string name="notification_stream_speech">Samme som tale</string>
+    <string name="notification_stream_title">Lydkanal for varsler</string>
+    <string name="notification_stream_speech">Samme som SandFly-lydkanal</string>
     <string name="notification_stream_notification">Varselvolum</string>
     <string name="notification_stream_alarm">Alarmvolum</string>
     <string name="notification_history_tile_label">Varslingshistorikk</string>

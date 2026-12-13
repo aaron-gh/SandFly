@@ -3346,8 +3346,8 @@
     <string name="picture_framing_hold_still">Turiet nekustīgi</string>
     <string name="picture_framing_no_text">Teksts nav atrasts</string>
     <string name="title_pref_caller_voice">Zvanītāja balss</string>
-    <string name="title_pref_caller_stream">Zvanītāja skaļums</string>
-    <string name="caller_stream_speech">Tāds pats kā runas skaļums</string>
+    <string name="title_pref_caller_stream">Zvanītāja audio kanāls</string>
+    <string name="caller_stream_speech">Tāds pats kā SandFly audio kanāls</string>
     <string name="title_pref_command_feedback_queue">Komandu rezultātus likt rindā</string>
     <string name="title_place_markers">Vietas atzīmes</string>
     <string name="summary_selector_place_markers">Pāriet uz nākamo vai iepriekšējo atzīmi ekrānā</string>

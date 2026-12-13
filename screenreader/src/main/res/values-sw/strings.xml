@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Shikilia bila kusogeza</string>
     <string name="picture_framing_no_text">Hakuna maandishi yaliyopatikana</string>
     <string name="title_pref_caller_voice">Sauti ya anayepiga simu</string>
-    <string name="title_pref_caller_stream">Kiwango cha sauti cha anayepiga simu</string>
-    <string name="caller_stream_speech">Sawa na sauti ya utamkaji</string>
+    <string name="title_pref_caller_stream">Kituo cha sauti cha anayepiga simu</string>
+    <string name="caller_stream_speech">Sawa na kituo cha sauti cha SandFly</string>
     <string name="title_pref_command_feedback_queue">Panga mrejesho wa amri kwenye foleni</string>
     <string name="title_place_markers">Alama za mahali</string>
     <string name="summary_selector_place_markers">Nenda kwenye alama inayofuata au iliyotangulia kwenye skrini</string>

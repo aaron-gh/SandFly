@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Mbaje të palëvizur</string>
     <string name="picture_framing_no_text">Nuk u gjet tekst</string>
     <string name="title_pref_caller_voice">Zëri i telefonuesit</string>
-    <string name="title_pref_caller_stream">Volumi i telefonuesit</string>
-    <string name="caller_stream_speech">Njëlloj si volumi i ligjërimit</string>
+    <string name="title_pref_caller_stream">Kanali audio i telefonuesit</string>
+    <string name="caller_stream_speech">Njësoj si kanali audio i SandFly</string>
     <string name="title_pref_command_feedback_queue">Vendos në radhë reagimin e komandave</string>
     <string name="title_place_markers">Shënuesit e vendndodhjes</string>
     <string name="summary_selector_place_markers">Shko te shënuesi tjetër ose i mëparshëm në ekran</string>

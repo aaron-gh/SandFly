@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">स्थिर रखें</string>
     <string name="picture_framing_no_text">कोई टेक्स्ट नहीं मिला</string>
     <string name="title_pref_caller_voice">कॉल करने वाले के नाम की वॉइस</string>
-    <string name="title_pref_caller_stream">कॉल करने वाले के नाम का वॉल्यूम</string>
-    <string name="caller_stream_speech">बोली के वॉल्यूम जैसा</string>
+    <string name="title_pref_caller_stream">कॉल करने वाले का ऑडियो चैनल</string>
+    <string name="caller_stream_speech">SandFly ऑडियो चैनल जैसा</string>
     <string name="title_pref_command_feedback_queue">निर्देशों के नतीजे कतार में रखें</string>
     <string name="title_place_markers">जगह के मार्कर</string>
     <string name="summary_selector_place_markers">स्क्रीन पर अगले या पिछले मार्कर पर जाएं</string>

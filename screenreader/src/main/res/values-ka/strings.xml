@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">არ გაანძრიოთ</string>
     <string name="picture_framing_no_text">ტექსტი ვერ მოიძებნა</string>
     <string name="title_pref_caller_voice">აბონენტის ხმა</string>
-    <string name="title_pref_caller_stream">აბონენტის ხმის დონე</string>
-    <string name="caller_stream_speech">იგივე, რაც წარმოთქმის ხმის დონე</string>
+    <string name="title_pref_caller_stream">აბონენტის აუდიო არხი</string>
+    <string name="caller_stream_speech">SandFly-ის აუდიო არხის მსგავსად</string>
     <string name="title_pref_command_feedback_queue">ბრძანების უკუკავშირის რიგი</string>
     <string name="title_place_markers">ადგილის მარკერები</string>
     <string name="summary_selector_place_markers">ეკრანზე შემდეგ ან წინა მარკერზე გადასვლა</string>

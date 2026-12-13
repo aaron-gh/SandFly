@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Volymreglage för uppläsning av aviseringar</string>
-    <string name="notification_stream_speech">Samma som tal</string>
+    <string name="notification_stream_title">Ljudkanal för aviseringar</string>
+    <string name="notification_stream_speech">Samma som SandFly-ljudkanal</string>
     <string name="notification_stream_notification">Aviseringsvolym</string>
     <string name="notification_stream_alarm">Larmvolym</string>
     <string name="notification_history_tile_label">Aviseringshistorik</string>

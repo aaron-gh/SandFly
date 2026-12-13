@@ -3342,8 +3342,8 @@
     <string name="picture_framing_hold_still">ସ୍ଥିର ଧରନ୍ତୁ</string>
     <string name="picture_framing_no_text">କୌଣସି ଟେକ୍ସଟ ମିଳିଲା ନାହିଁ</string>
     <string name="title_pref_caller_voice">କଲରଙ୍କ ସ୍ୱର</string>
-    <string name="title_pref_caller_stream">କଲରଙ୍କ ଭଲ୍ୟୁମ</string>
-    <string name="caller_stream_speech">କଥା ଭଲ୍ୟୁମ୍‌ ସହ ସମାନ</string>
+    <string name="title_pref_caller_stream">କଲରଙ୍କ ଅଡିଓ ଚ୍ୟାନେଲ</string>
+    <string name="caller_stream_speech">SandFly ଅଡିଓ ଚ୍ୟାନେଲ ପରି</string>
     <string name="title_pref_command_feedback_queue">କମାଣ୍ଡ ଫିଡବ୍ୟାକକୁ ଧାଡ଼ିରେ ରଖନ୍ତୁ</string>
     <string name="title_place_markers">ସ୍ଥାନ ମାର୍କର</string>
     <string name="summary_selector_place_markers">ସ୍କ୍ରିନରେ ପରବର୍ତ୍ତୀ କିମ୍ବା ପୂର୍ବବର୍ତ୍ତୀ ମାର୍କରକୁ ଯାଆନ୍ତୁ</string>

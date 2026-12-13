@@ -407,8 +407,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Điều khiển âm lượng cho việc đọc thông báo</string>
-    <string name="notification_stream_speech">Giống lời nói</string>
+    <string name="notification_stream_title">Kênh âm thanh thông báo</string>
+    <string name="notification_stream_speech">Giống kênh âm thanh SandFly</string>
     <string name="notification_stream_notification">Âm lượng thông báo</string>
     <string name="notification_stream_alarm">Âm lượng chuông báo</string>
     <string name="notification_history_tile_label">Nhật ký thông báo</string>

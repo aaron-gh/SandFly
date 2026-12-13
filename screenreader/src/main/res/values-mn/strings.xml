@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Хөдөлгөөнгүй барь</string>
     <string name="picture_framing_no_text">Текст олдсонгүй</string>
     <string name="title_pref_caller_voice">Дуудлага хийгчийн хоолой</string>
-    <string name="title_pref_caller_stream">Дуудлага хийгчийн дууны түвшин</string>
-    <string name="caller_stream_speech">Ярианы дууны түвшинтэй ижил</string>
+    <string name="title_pref_caller_stream">Дуудлага хийгчийн аудио суваг</string>
+    <string name="caller_stream_speech">SandFly-н аудио сувагтай ижил</string>
     <string name="title_pref_command_feedback_queue">Тушаалын хариуг дараалалд оруулах</string>
     <string name="title_place_markers">Байршлын тэмдэглэгээ</string>
     <string name="summary_selector_place_markers">Дэлгэц дээрх дараагийн эсвэл өмнөх тэмдэглэгээ рүү шилжих</string>

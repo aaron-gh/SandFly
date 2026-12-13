@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">Stilhouden</string>
     <string name="picture_framing_no_text">Geen tekst gevonden</string>
     <string name="title_pref_caller_voice">Stem voor beller</string>
-    <string name="title_pref_caller_stream">Volume voor beller</string>
-    <string name="caller_stream_speech">Hetzelfde als spraakvolume</string>
+    <string name="title_pref_caller_stream">Audiokanaal voor beller</string>
+    <string name="caller_stream_speech">Zelfde als SandFly-audiokanaal</string>
     <string name="title_pref_command_feedback_queue">Feedback van commando\'s in wachtrij</string>
     <string name="title_place_markers">Plaatsmarkeringen</string>
     <string name="summary_selector_place_markers">Naar volgende of vorige markering op het scherm</string>

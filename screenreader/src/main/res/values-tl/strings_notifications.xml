@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Kontrol ng volume para sa binibigkas na notification</string>
-    <string name="notification_stream_speech">Katulad ng pagsasalita</string>
+    <string name="notification_stream_title">Audio channel ng notification</string>
+    <string name="notification_stream_speech">Kapareho ng audio channel ng SandFly</string>
     <string name="notification_stream_notification">Volume ng notification</string>
     <string name="notification_stream_alarm">Volume ng alarm</string>
     <string name="notification_history_tile_label">Kasaysayan ng notification</string>

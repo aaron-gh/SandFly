@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">Tərpənmədən saxlayın</string>
     <string name="picture_framing_no_text">Mətn tapılmadı</string>
     <string name="title_pref_caller_voice">Zəng edənin səsi</string>
-    <string name="title_pref_caller_stream">Zəng edənin səs həcmi</string>
-    <string name="caller_stream_speech">Nitqin səs həcmi ilə eyni</string>
+    <string name="title_pref_caller_stream">Zəng edənin audio kanalı</string>
+    <string name="caller_stream_speech">SandFly audio kanalı ilə eyni</string>
     <string name="title_pref_command_feedback_queue">Əmr nəticələrini növbəyə qoyun</string>
     <string name="title_place_markers">Yer nişanları</string>
     <string name="summary_selector_place_markers">Ekranda növbəti və ya əvvəlki nişana keçin</string>

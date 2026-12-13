@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">შეტყობინებების მეტყველების ხმის დონის მართვა</string>
-    <string name="notification_stream_speech">მეტყველების იგივე</string>
+    <string name="notification_stream_title">შეტყობინებების აუდიო არხი</string>
+    <string name="notification_stream_speech">SandFly-ის აუდიო არხის მსგავსად</string>
     <string name="notification_stream_notification">შეტყობინებების ხმა</string>
     <string name="notification_stream_alarm">მაღვიძარას ხმა</string>
     <string name="notification_history_tile_label">შეტყობინებების ისტორია</string>

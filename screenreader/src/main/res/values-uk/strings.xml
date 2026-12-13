@@ -3373,8 +3373,8 @@
     <string name="picture_framing_hold_still">Не рухайте</string>
     <string name="picture_framing_no_text">Текст не знайдено</string>
     <string name="title_pref_caller_voice">Голос для абонента</string>
-    <string name="title_pref_caller_stream">Гучність для абонента</string>
-    <string name="caller_stream_speech">Як гучність мовлення</string>
+    <string name="title_pref_caller_stream">Аудіоканал для абонента</string>
+    <string name="caller_stream_speech">Як аудіоканал SandFly</string>
     <string name="title_pref_command_feedback_queue">Черга відповідей на команди</string>
     <string name="title_place_markers">Позначки</string>
     <string name="summary_selector_place_markers">Перейти до наступної або попередньої позначки на екрані</string>

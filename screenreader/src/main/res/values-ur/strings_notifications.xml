@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">اطلاعات کو بلند آواز سے پڑھنے کیلئے والیوم کنٹرول</string>
-    <string name="notification_stream_speech">اسپیچ جیسی</string>
+    <string name="notification_stream_title">اطلاعات کا آڈیو چینل</string>
+    <string name="notification_stream_speech">SandFly آڈیو چینل جیسا</string>
     <string name="notification_stream_notification">اطلاع کا والیوم</string>
     <string name="notification_stream_alarm">الارم والیوم</string>
     <string name="notification_history_tile_label">اطلاعات کی سرگزشت</string>

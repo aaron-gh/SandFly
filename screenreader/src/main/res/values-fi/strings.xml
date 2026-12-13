@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Pidä paikallaan</string>
     <string name="picture_framing_no_text">Tekstiä ei löytynyt</string>
     <string name="title_pref_caller_voice">Soittajan ääni</string>
-    <string name="title_pref_caller_stream">Soittajan äänenvoimakkuus</string>
-    <string name="caller_stream_speech">Sama kuin puheen äänenvoimakkuus</string>
+    <string name="title_pref_caller_stream">Soittajan äänikanava</string>
+    <string name="caller_stream_speech">Sama kuin SandFlyn äänikanava</string>
     <string name="title_pref_command_feedback_queue">Komentojen palaute jonoon</string>
     <string name="title_place_markers">Sijaintimerkit</string>
     <string name="summary_selector_place_markers">Siirry näytön seuraavaan tai edelliseen merkkiin</string>

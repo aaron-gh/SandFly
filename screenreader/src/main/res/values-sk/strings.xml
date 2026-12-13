@@ -3383,8 +3383,8 @@
     <string name="picture_framing_hold_still">Nehýbte</string>
     <string name="picture_framing_no_text">Nenašiel sa žiadny text</string>
     <string name="title_pref_caller_voice">Hlas pre volajúceho</string>
-    <string name="title_pref_caller_stream">Hlasitosť pre volajúceho</string>
-    <string name="caller_stream_speech">Rovnaká ako hlasitosť reči</string>
+    <string name="title_pref_caller_stream">Zvukový kanál volajúceho</string>
+    <string name="caller_stream_speech">Rovnaký ako zvukový kanál SandFly</string>
     <string name="title_pref_command_feedback_queue">Zaradiť odozvu príkazov do frontu</string>
     <string name="title_place_markers">Značky miest</string>
     <string name="summary_selector_place_markers">Prejsť na ďalšiu alebo predchádzajúcu značku na obrazovke</string>

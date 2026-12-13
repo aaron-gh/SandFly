@@ -2875,8 +2875,8 @@
     <string name="document_edge_edit_no_cursor">Brak kursora w tym polu</string>
     <string name="keycombo_record_dialog_keys">Uwzględniaj Enter, Backspace i Esc w skrócie</string>
     <string name="title_pref_caller_voice">Głos przy ogłaszaniu rozmówcy</string>
-    <string name="title_pref_caller_stream">Głośność ogłaszania rozmówcy</string>
-    <string name="caller_stream_speech">Taka sama jak głośność mowy</string>
+    <string name="title_pref_caller_stream">Kanał audio rozmówcy</string>
+    <string name="caller_stream_speech">Taki jak kanał audio SandFly</string>
     <string name="title_pref_command_feedback_queue">Odczytuj wyniki poleceń po kolei</string>
     <string name="title_pref_category_spelling">Pisownia</string>
     <string name="title_pref_sandfly_keyboard_spell_checker">Sprawdzanie pisowni</string>

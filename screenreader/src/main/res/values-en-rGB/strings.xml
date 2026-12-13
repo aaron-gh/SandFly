@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Hold still</string>
     <string name="picture_framing_no_text">No text found</string>
     <string name="title_pref_caller_voice">Caller voice</string>
-    <string name="title_pref_caller_stream">Caller volume</string>
-    <string name="caller_stream_speech">Same as the speech volume</string>
+    <string name="title_pref_caller_stream">Caller audio channel</string>
+    <string name="caller_stream_speech">Same as SandFly audio channel</string>
     <string name="title_pref_command_feedback_queue">Queue command feedback</string>
     <string name="title_place_markers">Place markers</string>
     <string name="summary_selector_place_markers">Move to the next or previous marker on the screen</string>

@@ -3328,8 +3328,8 @@
     <string name="picture_framing_hold_still">ถือนิ่งๆ</string>
     <string name="picture_framing_no_text">ไม่พบข้อความ</string>
     <string name="title_pref_caller_voice">เสียงของผู้โทร</string>
-    <string name="title_pref_caller_stream">ระดับเสียงของผู้โทร</string>
-    <string name="caller_stream_speech">เหมือนกับระดับเสียงพูด</string>
+    <string name="title_pref_caller_stream">ช่องเสียงของผู้โทร</string>
+    <string name="caller_stream_speech">เหมือนกับช่องเสียงของ SandFly</string>
     <string name="title_pref_command_feedback_queue">จัดคิวการตอบสนองของคำสั่ง</string>
     <string name="title_place_markers">ตัวทำเครื่องหมายตำแหน่ง</string>
     <string name="summary_selector_place_markers">ย้ายไปยังตัวทำเครื่องหมายถัดไปหรือก่อนหน้าบนหน้าจอ</string>

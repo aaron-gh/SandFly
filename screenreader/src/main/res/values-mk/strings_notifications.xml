@@ -408,8 +408,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Контрола на јачината за читањето известувања</string>
-    <string name="notification_stream_speech">Исто како говорот</string>
+    <string name="notification_stream_title">Аудиоканал за известувањата</string>
+    <string name="notification_stream_speech">Исто како аудиоканалот на SandFly</string>
     <string name="notification_stream_notification">Јачина на звук на известување</string>
     <string name="notification_stream_alarm">Јачина на аларм</string>
     <string name="notification_history_tile_label">Историја на известувања</string>

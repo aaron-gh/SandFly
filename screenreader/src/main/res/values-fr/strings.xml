@@ -3362,8 +3362,8 @@
     <string name="picture_framing_hold_still">Ne bougez plus</string>
     <string name="picture_framing_no_text">Aucun texte détecté</string>
     <string name="title_pref_caller_voice">Voix de l\'appelant</string>
-    <string name="title_pref_caller_stream">Volume de l\'appelant</string>
-    <string name="caller_stream_speech">Identique au volume de la voix</string>
+    <string name="title_pref_caller_stream">Canal audio de l\'appelant</string>
+    <string name="caller_stream_speech">Identique au canal audio de SandFly</string>
     <string name="title_pref_command_feedback_queue">Mettre en file d\'attente le retour des commandes</string>
     <string name="title_place_markers">Repères</string>
     <string name="summary_selector_place_markers">Aller au repère suivant ou précédent à l\'écran</string>

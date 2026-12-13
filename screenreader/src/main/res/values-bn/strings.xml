@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">স্থির রাখুন</string>
     <string name="picture_framing_no_text">কোনও টেক্সট পাওয়া যায়নি</string>
     <string name="title_pref_caller_voice">কলারের ভয়েস</string>
-    <string name="title_pref_caller_stream">কলারের ভলিউম</string>
-    <string name="caller_stream_speech">স্পিচ ভলিউমের মতোই</string>
+    <string name="title_pref_caller_stream">কলারের অডিও চ্যানেল</string>
+    <string name="caller_stream_speech">SandFly অডিও চ্যানেলের মতো</string>
     <string name="title_pref_command_feedback_queue">কমান্ডের ফিডব্যাক সারিতে রাখুন</string>
     <string name="title_place_markers">প্লেস মার্কার</string>
     <string name="summary_selector_place_markers">স্ক্রিনে পরের বা আগের মার্কারে যান</string>

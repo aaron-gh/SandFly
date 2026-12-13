@@ -426,8 +426,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Ovládání hlasitosti řeči oznámení</string>
-    <string name="notification_stream_speech">Stejné jako řeč</string>
+    <string name="notification_stream_title">Zvukový kanál oznámení</string>
+    <string name="notification_stream_speech">Stejný jako zvukový kanál SandFly</string>
     <string name="notification_stream_notification">Hlasitost oznámení</string>
     <string name="notification_stream_alarm">Hlasitost alarmu</string>
     <string name="notification_history_tile_label">Historie oznámení</string>

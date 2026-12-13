@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Қозғалтпаңыз</string>
     <string name="picture_framing_no_text">Мәтін табылмады</string>
     <string name="title_pref_caller_voice">Қоңырау шалушының дауысы</string>
-    <string name="title_pref_caller_stream">Қоңырау шалушының дыбыс деңгейі</string>
-    <string name="caller_stream_speech">Сөздің дыбыс деңгейімен бірдей</string>
+    <string name="title_pref_caller_stream">Қоңырау шалушының аудиоарнасы</string>
+    <string name="caller_stream_speech">SandFly аудиоарнасымен бірдей</string>
     <string name="title_pref_command_feedback_queue">Пәрмен нәтижелерін кезекке қою</string>
     <string name="title_place_markers">Орын маркерлері</string>
     <string name="summary_selector_place_markers">Экрандағы келесі немесе алдыңғы маркерге өту</string>

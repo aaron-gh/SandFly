@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">അനക്കാതെ പിടിക്കുക</string>
     <string name="picture_framing_no_text">ടെക്സ്റ്റൊന്നും കണ്ടെത്തിയില്ല</string>
     <string name="title_pref_caller_voice">വിളിക്കുന്നയാളുടെ ശബ്ദം</string>
-    <string name="title_pref_caller_stream">വിളിക്കുന്നയാളുടെ വോളിയം</string>
-    <string name="caller_stream_speech">സംഭാഷണ വോളിയത്തിന് സമാനം</string>
+    <string name="title_pref_caller_stream">വിളിക്കുന്നയാളുടെ ഓഡിയോ ചാനൽ</string>
+    <string name="caller_stream_speech">SandFly ഓഡിയോ ചാനലിന് സമാനം</string>
     <string name="title_pref_command_feedback_queue">കമാൻഡ് ഫീഡ്‌ബാക്ക് ക്യൂവിലാക്കുക</string>
     <string name="title_place_markers">സ്ഥാന മാർക്കറുകൾ</string>
     <string name="summary_selector_place_markers">സ്ക്രീനിലെ അടുത്തതോ മുമ്പത്തേതോ ആയ മാർക്കറിലേക്ക് നീങ്ങുക</string>

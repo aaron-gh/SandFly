@@ -932,7 +932,7 @@ In **Verbosity** > **Announcements**:
 - **Announce keyboard shown or hidden**: SandFly speaks when an on-screen keyboard is shown or hidden. On by default.
 - **Announce browse mode on or off**: SandFly speaks "Browse mode on" and "Browse mode off" when browse mode changes, by **Smart browse mode**, by the keyboard shortcut or command, and when Escape stops editing in web content. On by default. With it off, only the browse mode sounds play.
 - **Caller voice**: the caller of an incoming call is said in **SandFly's voice**, the default, or in a voice profile.
-- **Caller volume**: the caller is said at **Same as the speech volume**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said at the speech volume.
+- **Caller audio channel**: the caller is said at **Same as SandFly audio channel**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said on **SandFly audio channel**.
 - **Announce call length**: when a phone call ends, SandFly speaks how long it lasted, from when the call was answered or dialed. Off by default.
 - **Include seconds in the time**: the time that SandFly speaks includes the seconds. Off by default. **Include seconds when the screen turns on**, on by default, applies it to the time spoken when the screen turns on.
 - **Time format**, which TalkBack has in **Advanced settings**: **Use device time format**, **12 hour** or **24 hour**.

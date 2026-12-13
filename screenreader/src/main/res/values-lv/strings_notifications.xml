@@ -413,8 +413,8 @@
         <item>@string/notification_stream_alarm</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="notification_stream_title">Paziņojumu runas skaļuma vadīkla</string>
-    <string name="notification_stream_speech">Tāda pati kā runai</string>
+    <string name="notification_stream_title">Paziņojumu audio kanāls</string>
+    <string name="notification_stream_speech">Tāds pats kā SandFly audio kanāls</string>
     <string name="notification_stream_notification">Paziņojumu skaļums</string>
     <string name="notification_stream_alarm">Modinātāja skaļums</string>
     <string name="notification_history_tile_label">Paziņojumu vēsture</string>

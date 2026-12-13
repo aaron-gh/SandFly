@@ -3343,8 +3343,8 @@
     <string name="picture_framing_hold_still">Tartsa mozdulatlanul</string>
     <string name="picture_framing_no_text">Nem található szöveg</string>
     <string name="title_pref_caller_voice">Hívó bemondásának hangja</string>
-    <string name="title_pref_caller_stream">Hívó bemondásának hangereje</string>
-    <string name="caller_stream_speech">Ugyanaz, mint a beszéd hangereje</string>
+    <string name="title_pref_caller_stream">Hívó bemondásának hangcsatornája</string>
+    <string name="caller_stream_speech">Ugyanaz, mint a SandFly hangcsatorna</string>
     <string name="title_pref_command_feedback_queue">Parancsvisszajelzések sorba állítása</string>
     <string name="title_place_markers">Helyjelölők</string>
     <string name="summary_selector_place_markers">Ugrás a képernyő következő vagy előző jelölőjére</string>

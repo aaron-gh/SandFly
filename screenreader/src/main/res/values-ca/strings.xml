@@ -3361,8 +3361,8 @@
     <string name="picture_framing_hold_still">No et moguis</string>
     <string name="picture_framing_no_text">No s\'ha trobat cap text</string>
     <string name="title_pref_caller_voice">Veu de qui truca</string>
-    <string name="title_pref_caller_stream">Volum de qui truca</string>
-    <string name="caller_stream_speech">Igual que el volum de la parla</string>
+    <string name="title_pref_caller_stream">Canal d\'àudio de qui truca</string>
+    <string name="caller_stream_speech">Igual que el canal d\'àudio de SandFly</string>
     <string name="title_pref_command_feedback_queue">Posa a la cua la resposta de les ordres</string>
     <string name="title_place_markers">Marcadors</string>
     <string name="summary_selector_place_markers">Ves al marcador següent o anterior de la pantalla</string>

@@ -3344,8 +3344,8 @@
     <string name="picture_framing_hold_still">स्थिर राख्नुहोस्</string>
     <string name="picture_framing_no_text">कुनै टेक्स्ट भेटिएन</string>
     <string name="title_pref_caller_voice">कल गर्ने व्यक्तिको आवाज</string>
-    <string name="title_pref_caller_stream">कल गर्ने व्यक्तिको भोल्युम</string>
-    <string name="caller_stream_speech">बोलीको मात्रा जस्तै</string>
+    <string name="title_pref_caller_stream">कल गर्ने व्यक्तिको अडियो च्यानल</string>
+    <string name="caller_stream_speech">SandFly अडियो च्यानलजस्तै</string>
     <string name="title_pref_command_feedback_queue">आदेशको प्रतिक्रिया लाइनमा राख्नुहोस्</string>
     <string name="title_place_markers">स्थान मार्करहरू</string>
     <string name="summary_selector_place_markers">स्क्रिनमा अर्को वा अघिल्लो मार्करमा जानुहोस्</string>
