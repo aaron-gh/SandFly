@@ -39,12 +39,14 @@ import org.json.JSONArray
 
 /**
  * Touches the screen, presses keys and types text for scripts. [fingerDown] tells whether a finger
- * is on the screen.
+ * is on the screen; before Android 13, which has no gesture detection to tell, it is always false.
  */
 class ScriptTouch(
   private val service: AccessibilityService,
   private val feedback: ScriptFeedback,
-  private val fingerDown: () -> Boolean = TouchInteractionMonitor::isFingerDown,
+  private val fingerDown: () -> Boolean = {
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && TouchInteractionMonitor.isFingerDown()
+  },
 ) {
   private val mainHandler = Handler(Looper.getMainLooper())
   // Gestures under way, counted on the main thread, which share the pass-through region.
