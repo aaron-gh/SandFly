@@ -98,7 +98,7 @@ When a step fails, SandFly says "Macro stopped. Failed:" and the step, and the m
 The steps and tests that find an item have these fields:
 
 - **Item text**: the text to look for.
-- **Regular expression**: reads **Item text** as a regular expression, matched anywhere in the text and ignoring case. Repeated groups can't contain repetition or `|`, such as `(a+)+`.
+- **Regular expression**: reads **Item text** as a regular expression, matched anywhere in the text and ignoring case. Repeated groups can't contain repetition or `|`, such as `(a+)+`. See [](#speech-regular-expressions).
 - **Match in**: where to look. **Any text**, the default, or only **Text**, **Description**, **Hint**, **State**, **Tooltip** or **Resource ID**. A resource ID matches with or without its package, so `send` matches `com.example:id/send`.
 - **Item type**, except in **Focus is inside an item**: **Any type**, the default, or only items that are **Clickable**, **Long-clickable**, **Editable**, **Scrollable**, **Adjustable**, **Checkable**, **Checked**, **Selected**, **Heading** or **Enabled**. With **Clickable**, **Tap item** taps a button and not a heading with the same text. Tests ask for the item type after the text.
 
@@ -148,7 +148,7 @@ The tests are:
 - **App in front**: an app is in front.
 - **Keyboard shown**: the on-screen keyboard is shown.
 - **Screen locked**: the lock screen is shown.
-- **Value**: a value contains a text, or, with **Contains** empty, is set. With **Regular expression**, the text is a regular expression.
+- **Value**: a value contains a text, or, with **Contains** empty, is set. With **Regular expression**, the text is a regular expression, found anywhere in the value and ignoring case. See [](#speech-regular-expressions).
 
 When a condition has tests, **Add test** first asks for **Join with and** or **Join with or**. Choose a test for these actions:
 

@@ -355,9 +355,9 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
    * Asks for a text, with [text] filled in, and an optional switch such as "Regular expression".
    * [onDone] gets the text and the switch, and returns an error to show, or null. The dialog
    * closes before [onDone] runs, and opens again with the error shown if there is one.
-   * [inputType] and [secondInputType] are the input types of the text fields. [choice] and
-   * [secondChoice] are lists shown below the text fields. [insert] is a button that types in one of
-   * the text fields.
+   * [inputType] and [secondInputType] are the input types of the text fields. [pick] is a button
+   * shown below the text fields, and [choice] and [secondChoice] are lists shown below it. [insert]
+   * is a button that types in one of the text fields.
    */
   protected fun askText(
     title: CharSequence,
@@ -370,6 +370,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     secondText: String = "",
     inputType: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE,
     secondInputType: Int = InputType.TYPE_CLASS_TEXT,
+    pick: DialogPick? = null,
     choice: DialogChoice? = null,
     secondChoice: DialogChoice? = null,
     insert: InsertButton? = null,
@@ -387,7 +388,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     val enterPressesOk = secondHint == null && inputType and InputType.TYPE_TEXT_FLAG_MULTI_LINE == 0
     // With more than one control, each has a label shown above it, as a hint is hidden by the text
     // in the field.
-    val labelled = secondHint != null || choice != null || secondChoice != null
+    val labelled = secondHint != null || pick != null || choice != null || secondChoice != null
     val edit =
       KeyboardSafeEditText(context).apply {
         id = View.generateViewId()
@@ -410,6 +411,22 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
         }.also { layout.addView(it, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT) }
       }
     if (insert?.inSecond == true && second != null) addInsertButton(layout, insert, second)
+    if (pick != null) {
+      val button =
+        Button(context).apply {
+          id = View.generateViewId()
+          isAllCaps = false
+          this.text = pick.value
+        }
+      button.setOnClickListener {
+        pick.pick { value ->
+          pick.value = value
+          button.text = value
+        }
+      }
+      addLabel(layout, pick.label, button)
+      layout.addView(button, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+    }
     for (list in listOfNotNull(choice, secondChoice)) {
       val spinner =
         Spinner(context).apply {
@@ -472,6 +489,7 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
             secondText = secondEntered,
             inputType = inputType,
             secondInputType = secondInputType,
+            pick = pick,
             choice = choice,
             secondChoice = secondChoice,
             insert = insert,
@@ -538,6 +556,16 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     val label: CharSequence,
     val inSecond: Boolean = false,
     val choose: (insert: (String) -> Unit) -> Unit,
+  )
+
+  /**
+   * A button in a text dialog, named [label], that shows [value], and when pressed runs [pick], which
+   * asks for a new value and gives it to its argument.
+   */
+  class DialogPick(
+    val label: CharSequence,
+    var value: CharSequence,
+    val pick: (set: (CharSequence) -> Unit) -> Unit,
   )
 
   /** A list in a text dialog, named [label], of which [selected] is the item chosen. */

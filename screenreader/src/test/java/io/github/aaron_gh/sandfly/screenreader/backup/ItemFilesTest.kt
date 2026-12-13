@@ -227,6 +227,23 @@ class ItemFilesTest {
   }
 
   @Test
+  fun dictionaryEntriesForOneAppExportAndImportWithTheirApp() {
+    SpeechDictionary.write(
+      prefs,
+      SpeechDictionary.fromJson(
+        """[{"find":"ok","replace":"okay"},{"find":"ok","replace":"fine","app":"org.telegram.messenger","appName":"Telegram"}]"""
+      ),
+    )
+    val file = ItemFiles.exportDictionary(context, ItemFiles.Kind.SPEECH_DICTIONARY)
+    SpeechDictionary.write(prefs, emptyList())
+
+    assertEquals(2, imported(file).counts[ItemFiles.Kind.SPEECH_DICTIONARY])
+    val entries = SpeechDictionary.read(prefs)
+    assertEquals(listOf("", "org.telegram.messenger"), entries.map { it.app })
+    assertEquals(listOf("", "Telegram"), entries.map { it.appName })
+  }
+
+  @Test
   fun brailleCharactersReplaceTheSameTextInTheSameTableAndExport() {
     val braillePrefs = CustomBrailleCharacters.prefs(context)
     CustomBrailleCharacters.write(
