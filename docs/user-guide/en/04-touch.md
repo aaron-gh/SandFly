@@ -61,7 +61,7 @@ These commands, in the **Swipes on item** category and unassigned by default, se
 - **Swipe up on item**, **Swipe down on item**, **Swipe left on item** and **Swipe right on item** swipe in that direction, as for swiping a message to reply to it.
 - **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item** and **Hold then swipe right on item** touch the item, hold the touch for the Android long-press time, and then swipe without lifting. For example, focus the voice message button in WhatsApp and run **Hold then swipe up on item** to record with the recording locked.
 
-The swipe goes a third of the width or height of the screen and stops 5 mm from the edges of the screen. SandFly says "No item has focus" when no item has focus, and "Not available" when the item is at the edge of the screen in the direction of the swipe. They need Android 11 or later.
+The swipe goes half the width or height of the screen, a third after a hold, fast enough for apps to take it as a fling, and stops 5 mm from the edges of the screen. In apps that show one video at a time, such as TikTok, YouTube Shorts and Instagram Reels, run **Swipe up on item** or **Swipe down on item** with focus on an item of the video, such as its description, not on a tab of the app's tab bars. SandFly says "No item has focus" when no item has focus, and "Not available" when the item is at the edge of the screen in the direction of the swipe. They need Android 11 or later.
 
 #### Speech while you touch the screen {#touch-speech}
 

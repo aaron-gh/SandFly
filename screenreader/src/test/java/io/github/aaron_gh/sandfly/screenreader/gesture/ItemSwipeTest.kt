@@ -38,12 +38,36 @@ class ItemSwipeTest {
   }
 
   @Test
-  fun swipeStartsInTheMiddleOfTheItemAndGoesAThirdOfTheScreen() {
+  fun swipeStartsInTheMiddleOfTheItemAndGoesHalfTheScreen() {
+    val item = Zoom.Box(100, 700, 500, 1000)
+    assertEquals(ItemSwipe.Line(300f, 850f, 300f, 2050f, 250), plan(item, Direction.DOWN))
+    assertEquals(ItemSwipe.Line(300f, 850f, 840f, 850f, 250), plan(item, Direction.RIGHT))
+  }
+
+  @Test
+  fun swipeCutShortByTheEdgeKeepsTheSpeedOfAFullOne() {
     val item = Zoom.Box(100, 1000, 500, 1200)
-    assertEquals(ItemSwipe.Line(300f, 1100f, 300f, 300f), plan(item, Direction.UP))
-    assertEquals(ItemSwipe.Line(300f, 1100f, 300f, 1900f), plan(item, Direction.DOWN))
-    assertEquals(ItemSwipe.Line(300f, 1100f, 660f, 1100f), plan(item, Direction.RIGHT))
-    assertEquals(ItemSwipe.Line(300f, 1100f, margin, 1100f), plan(item, Direction.LEFT))
+    // 1,020 of 1,200 px.
+    assertEquals(ItemSwipe.Line(300f, 1100f, 300f, margin, 213), plan(item, Direction.UP))
+    // 220 of 540 px.
+    assertEquals(ItemSwipe.Line(300f, 1100f, margin, 1100f, 102), plan(item, Direction.LEFT))
+    // 119 of 1,200 px: no faster than the shortest time.
+    val short = plan(Zoom.Box(0, 2100, 1080, 2300), Direction.DOWN)
+    assertEquals(ItemSwipe.MIN_SWIPE_MS, short.durationMs)
+  }
+
+  @Test
+  fun holdThenSwipeGoesAThirdOfTheScreen() {
+    val line =
+      ItemSwipe.plan(
+        Zoom.Box(100, 1000, 500, 1200),
+        width,
+        height,
+        pxPerMm,
+        Direction.UP,
+        ItemSwipe.HOLD_DISTANCE_SHARE,
+      )
+    assertEquals(ItemSwipe.Line(300f, 1100f, 300f, 300f, 250), line)
   }
 
   @Test
@@ -51,7 +75,7 @@ class ItemSwipeTest {
     val line = plan(Zoom.Box(-200, 2000, 400, 2800), Direction.UP)
     assertEquals(200f, line.fromX)
     assertEquals(2200f, line.fromY)
-    assertEquals(1400f, line.toY)
+    assertEquals(1000f, line.toY)
   }
 
   @Test
