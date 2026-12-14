@@ -357,3 +357,5 @@ These reading controls change sound and volume settings with a swipe up or down.
 - **Accessibility volume**: raises or lowers the accessibility volume.
 - **Media volume**, **Call volume**, **Ring volume**, **Notification volume** and **Alarm volume**: raise or lower each volume one step and say the new volume. Changing the ring or notification volume to or from silent needs **Do Not Disturb access**.
 - **Sound mode**: sets the ringer to sound, vibrate or mute. Turning mute on or off needs **Do Not Disturb access**.
+
+The **Turn Do Not Disturb on or off** command, in **System actions**, turns Do Not Disturb on or off and says "Do Not Disturb on" or "Do Not Disturb off". It has no gesture by default. It needs **Do Not Disturb access**; without it, SandFly opens the setting that grants it. See [](#commands).
