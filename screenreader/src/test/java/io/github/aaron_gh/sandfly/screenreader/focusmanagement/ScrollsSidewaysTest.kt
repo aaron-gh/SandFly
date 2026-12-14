@@ -84,6 +84,35 @@ class ScrollsSidewaysTest {
   }
 
   @Test
+  fun renamedViewPagerScrollsSideways() {
+    // True Phone's ViewPager, renamed by the app's build, has only the forward and back actions.
+    assertTrue(
+      FocusProcessorForLogicalNavigation.scrollsSideways(
+        node("androidx.viewpager.widget.a", AccessibilityAction.ACTION_SCROLL_FORWARD)
+      )
+    )
+    assertTrue(
+      FocusProcessorForLogicalNavigation.scrollsSideways(
+        node("android.support.v4.view.b", AccessibilityAction.ACTION_SCROLL_BACKWARD)
+      )
+    )
+  }
+
+  @Test
+  fun renamedClassOfAnotherPackageDoesNotScrollSideways() {
+    assertFalse(
+      FocusProcessorForLogicalNavigation.scrollsSideways(
+        node("androidx.recyclerview.widget.a", AccessibilityAction.ACTION_SCROLL_FORWARD)
+      )
+    )
+    assertFalse(
+      FocusProcessorForLogicalNavigation.scrollsSideways(
+        node("android.support.v4.view.accessibility.a", AccessibilityAction.ACTION_SCROLL_FORWARD)
+      )
+    )
+  }
+
+  @Test
   fun horizontalScrollViewScrollsSideways() {
     assertTrue(
       FocusProcessorForLogicalNavigation.scrollsSideways(
