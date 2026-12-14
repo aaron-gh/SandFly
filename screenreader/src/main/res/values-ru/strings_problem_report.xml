@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_problem_report">Отправить отзыв</string>
+    <string name="title_pref_share_log">Поделиться журналом</string>
+    <string name="share_log_note">Журнал может содержать текст с экрана и введённый текст.</string>
+    <string name="share_log_preparing">Подготовка журнала</string>
+    <string name="share_log_failed">Журнал не отправлен.</string>
     <string name="title_pref_problem_report_type">Тип обратной связи</string>
     <string name="title_pref_problem_report_area">Раздел</string>
     <string name="title_pref_problem_report_title">Название</string>
@@ -15,6 +19,8 @@
     <string name="title_pref_problem_report_send">Отправить</string>
     <string name="summary_pref_problem_report_sending">Отправка</string>
     <string name="problem_report_missing_fields">Введите заголовок и описание.</string>
+    <string name="problem_report_missing_title">Введите название.</string>
+    <string name="problem_report_missing_description">Введите описание.</string>
     <string name="problem_report_invalid_email">Введите действительный адрес электронной почты.</string>
     <string name="problem_report_sent">Отзыв отправлен.</string>
     <string name="problem_report_rate_limited">Отправлено слишком много отзывов. Повторите попытку позже.</string>
