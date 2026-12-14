@@ -159,6 +159,39 @@ class ActivatedItemsAfterBackTest {
   }
 
   @Test
+  fun appRunsTheBackThatSandFlyNotedOnce() {
+    history.onItemActivated(item("A"))
+    back(1000)
+    // The settings screen shown again for a Back key that SandFly saw: the same Back.
+    assertTrue(history.takePendingBackForApp(1050))
+    // Navigate up right after: a new Back.
+    assertFalse(history.takePendingBackForApp(1500))
+  }
+
+  @Test
+  fun backRunByTheAppIsNotTakenAgain() {
+    history.onItemActivated(item("A"))
+    history.onItemActivated(item("B"))
+    back(1000)
+    history.onBackRunByApp()
+    assertFalse(history.takePendingBackForApp(1500))
+    // The second Back is noted, and drops the newest item of the first.
+    back(1500)
+    assertEquals(listOf("A"), history.getActivatedItemsAfterBack(1600).map { it.label })
+  }
+
+  @Test
+  fun noBackIsTakenAfterItEnds() {
+    history.onItemActivated(item("A"))
+    back(1000)
+    history.cancelBack()
+    assertFalse(history.takePendingBackForApp(1100))
+    back(2000)
+    assertFalse(
+      history.takePendingBackForApp(2001 + AccessibilityFocusActionHistory.RESTORE_AFTER_BACK_MS))
+  }
+
+  @Test
   fun backIsNotPendingWithoutItems() {
     back(1000)
     assertFalse(history.isBackPending(1100))
