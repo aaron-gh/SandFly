@@ -8391,6 +8391,22 @@ public class FocusProcessorForLogicalNavigation {
     buildWindowOrder(root, TraversalStrategy.SEARCH_FOCUS_FORWARD, /* rootRead= */ true);
   }
 
+  /**
+   * A row jump scrolls only the list. If a header pushes part of it below the screen, the list
+   * can stop at its end while the last rows are still hidden. A normal scroll lets the parent
+   * move the header out of the way.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Screen bounds alone do not give the list's full height.
+  static boolean hasClippedListViewport(AccessibilityNodeInfoCompat list, Rect visible) {
+    if (visible.top <= 0 || !isIndexedRecyclerList(list)) {
+      return false;
+    }
+    Rect full = new Rect();
+    list.getBoundsInParent(full);
+    return full.height() > visible.height();
+  }
+
   /** Most layers between a list and the focused node of one of its items. */
   private static final int MAX_ITEM_DEPTH = 3;
 
@@ -8467,6 +8483,9 @@ public class FocusProcessorForLogicalNavigation {
     int slackPx = Math.round(JUMP_BOTTOM_SLACK_DP * density());
     if (!reachesListBottom(itemBounds, listBounds, slackPx)) {
       LogUtils.v(TAG, "Not jumping: the focused item doesn't reach the list's bottom.");
+      return null;
+    }
+    if (hasClippedListViewport(list, listBounds)) {
       return null;
     }
     if (hasPartsTakingFocus(itemNode, pivot)) {
