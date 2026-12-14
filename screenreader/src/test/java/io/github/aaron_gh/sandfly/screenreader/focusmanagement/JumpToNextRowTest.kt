@@ -82,6 +82,40 @@ class JumpToNextRowTest {
     assertFalse(FocusProcessorForLogicalNavigation.hasClippedListViewport(list, shown))
   }
 
+  @Test
+  fun recheckKeepsBothRowIdentitiesEvenWhenTheListMoved() {
+    val list = node().apply { unwrap().className = "androidx.recyclerview.widget.RecyclerView" }
+    val start = node(list)
+    val next = node(list)
+    val other = node(list)
+    val rows = listOf(start, next, other)
+    assertTrue(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, start, next, true))
+    assertTrue(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, next, start, false))
+    assertFalse(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, start, other, true))
+    assertFalse(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, next, other, false))
+    assertFalse(
+      FocusProcessorForLogicalNavigation.canRecheckRows(list, listOf(start, next), start, next, true)
+    )
+  }
+
+  @Test
+  fun aChangedLabelOrNumberedRowCannotBeRechecked() {
+    val list = node().apply { unwrap().className = "androidx.recyclerview.widget.RecyclerView" }
+    val start = node(list)
+    val next = node(list)
+    val renamed = AccessibilityNodeInfoCompat.obtain(start)
+    renamed.text = "Changed"
+    assertFalse(
+      FocusProcessorForLogicalNavigation.canRecheckRows(list, listOf(start, next), renamed, next, true)
+    )
+    next.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(2, 1, 0, 1, false)
+    assertFalse(
+      FocusProcessorForLogicalNavigation.canRecheckRows(list, listOf(start, next), start, next, true)
+    )
+  }
+
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,

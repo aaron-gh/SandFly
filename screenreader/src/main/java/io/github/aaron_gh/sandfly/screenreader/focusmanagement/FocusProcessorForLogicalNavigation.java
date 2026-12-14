@@ -7343,9 +7343,29 @@ public class FocusProcessorForLogicalNavigation {
         || !track.itemParent.equals(list)
         || (action.searchDirection != SEARCH_FOCUS_FORWARD
             && action.searchDirection != SEARCH_FOCUS_BACKWARD)
-        || track.itemsComeBelow != (action.searchDirection == SEARCH_FOCUS_FORWARD)
-        || !hasAdjacentRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
+        || track.itemsComeBelow != (action.searchDirection == SEARCH_FOCUS_FORWARD)) {
       return null;
+    }
+    if (!hasAdjacentRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
+      if (!track.itemCutAtStart || !track.pivotItem.equals(track.callback.pivot)
+          || !canRecheckRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
+        return null;
+      }
+      // A child supplied later than its siblings can belong to another animation frame.
+      // Keep both identities and require them to be adjacent in the fresh frame.
+      if (!BuildVersionUtils.isAtLeastT() || !service.clearCachedSubtree(list.unwrap())
+          || !list.refresh() || list.getChildCount() < 2 || !readChildrenAtOnce(list)) {
+        return null;
+      }
+      children = childrenOf(list);
+      int old = children.indexOf(track.pivotItem);
+      int to = old + (track.itemsComeBelow ? 1 : -1);
+      if (old < 0 || to < 0 || to >= children.size()
+          || !nearest.equals(children.get(to)) || !sameLabel(nearest, children.get(to))
+          || !hasAdjacentRows(list, children, track.pivotItem, children.get(to), track.itemsComeBelow)) {
+        return null;
+      }
+      nearest = children.get(to);
     }
     AccessibilityNodeInfoCompat row = children.get(children.indexOf(track.pivotItem));
     Rect shown = new Rect();
@@ -7377,6 +7397,24 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     return fresh;
+  }
+
+  /** Allow one fresh read only if the two plain rows are already direct neighbors. */
+  @VisibleForTesting
+  static boolean canRecheckRows(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat nearest,
+      boolean below) {
+    int pos = children.indexOf(pivot);
+    int dest = pos + (below ? 1 : -1);
+    return pos >= 0 && dest >= 0 && dest < children.size()
+        && TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && children.size() == list.getChildCount()
+        && pivot.getCollectionItemInfo() == null
+        && nearest.getCollectionItemInfo() == null
+        && nearest.equals(children.get(dest)) && sameLabel(children.get(pos), pivot);
   }
 
   @VisibleForTesting
