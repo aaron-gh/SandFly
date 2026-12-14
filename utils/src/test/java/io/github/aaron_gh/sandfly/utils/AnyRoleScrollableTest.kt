@@ -212,6 +212,54 @@ class AnyRoleScrollableTest {
     assertTrue(AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(zones))
   }
 
+  private fun stackedView(vararg rows: Node) =
+    Node(
+      "android.view.View",
+      AccessibilityAction.ACTION_SCROLL_FORWARD,
+      AccessibilityAction.ACTION_SCROLL_BACKWARD,
+      AccessibilityAction.ACTION_SCROLL_TO_POSITION,
+    ).add(*rows)
+
+  private fun positioned(bounds: Rect) = item().apply { setBoundsInScreen(bounds) }
+
+  @Test
+  fun aPositionableViewWithStackedRowsScrollsInEitherDirection() {
+    val top = positioned(Rect(0, -20, 100, 40))
+    val bottom = positioned(Rect(0, 45, 100, 120))
+    val list = stackedView(top, bottom)
+
+    assertEquals(list, findAnyRole(top, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+    assertEquals(list, findAnyRole(bottom, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+    assertTrue(AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list))
+  }
+
+  @Test
+  fun aPositionActionDoesNotTurnPagesOrOverlappingViewsIntoRows() {
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    assertFalse(filter.accept(stackedView(item())))
+    assertFalse(filter.accept(stackedView(item(), item())))
+    assertFalse(
+      filter.accept(stackedView(positioned(Rect(0, 0, 50, 100)), positioned(Rect(50, 0, 100, 100))))
+    )
+    assertFalse(
+      filter.accept(stackedView(positioned(Rect(0, 0, 100, 60)), positioned(Rect(0, 55, 100, 100))))
+    )
+  }
+
+  @Test
+  fun twoVisibleRowsAndPositionSupportAreBothNeeded() {
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    val top = positioned(Rect(0, 0, 100, 50))
+    val bottom = positioned(Rect(0, 50, 100, 100))
+    val plain = Node("android.view.View", AccessibilityAction.ACTION_SCROLL_FORWARD)
+    assertFalse(filter.accept(plain.add(top, bottom)))
+    bottom.isVisibleToUser = false
+    assertFalse(filter.accept(stackedView(top, bottom)))
+    assertFalse(filter.accept(stackedView(top, positioned(Rect(0, 100, 100, 200)))))
+    assertFalse(filter.accept(stackedView(top, positioned(Rect(15, 50, 100, 100)))))
+  }
+
+
   @Test
   fun aPlainViewWithAnAxisOrCollectionInfoIsStillScrolled() {
     val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
