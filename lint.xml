@@ -47,5 +47,11 @@
         <ignore regexp="phonetic_letters_mode_after_letter_no_delay" />
         <ignore regexp="phonetic_letters_mode_instead_of_letter" />
         <ignore regexp="perform_action_no_send_button" />
+        <ignore regexp="summary_pref_gemini_model_no_fallback" />
+        <ignore regexp="summary_pref_gemini_model_chosen_no_fallback" />
+        <ignore regexp="title_pref_gemini_fallback_model" />
+        <ignore regexp="gemini_fallback_model_none" />
+        <ignore regexp="summary_pref_gemini_fallback_model_automatic" />
+        <ignore regexp="summary_pref_gemini_fallback_model_none" />
     </issue>
 </lint>
