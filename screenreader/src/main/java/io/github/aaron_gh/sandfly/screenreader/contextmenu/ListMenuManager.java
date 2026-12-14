@@ -77,6 +77,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocu
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHints;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
 import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleProcessor;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
@@ -215,6 +216,19 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     }
     commandNodes = menu.getItems();
     commandMenuTitle = menu.getName();
+    openSingleItem = false;
+    return showMenu(COMMANDS, eventId);
+  }
+
+  /** Opens the menu of the macros in the macro folder whose command is {@code command}. */
+  public boolean showMacroFolder(String command, EventId eventId) {
+    CommandMenus.Submenu folder =
+        Macros.folderMenu(SharedPreferencesUtils.getSharedPreferences(service), command);
+    if (folder == null) {
+      return false;
+    }
+    commandNodes = folder.getChildren();
+    commandMenuTitle = folder.getName();
     openSingleItem = false;
     return showMenu(COMMANDS, eventId);
   }

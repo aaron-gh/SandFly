@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Command
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Menu
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Place
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus.Submenu
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import org.json.JSONArray
@@ -185,6 +186,18 @@ class CommandMenusTest {
     assertEquals(
       listOf(Submenu("b", "B", listOf(Command("y"))), Command("x")),
       CommandMenus.expandedMenu(prefs, "a")!!.items,
+    )
+  }
+
+  @Test
+  fun macroFoldersExpandToTheirMacros() {
+    val folder = Macros.folderCommandOf("f")
+    val gone = Macros.folderCommandOf("gone")
+    val macros = Submenu("f", "Messages", listOf(Command("MACRO:a")))
+    val nodes = listOf(Command(folder), Submenu("s", "Sub", listOf(Command(folder), Command(gone))), Command("x"))
+    assertEquals(
+      listOf(macros, Submenu("s", "Sub", listOf(macros)), Command("x")),
+      CommandMenus.expanded(nodes, emptyMap(), emptySet(), 0) { if (it == folder) macros else null },
     )
   }
 

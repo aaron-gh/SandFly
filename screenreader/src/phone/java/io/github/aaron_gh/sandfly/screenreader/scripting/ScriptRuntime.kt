@@ -769,7 +769,7 @@ class ScriptRuntime(
    */
   fun mayRunStepCommand(value: String, title: String): Boolean {
     val user = "The action $title"
-    if (value in ACTIONS_MENU_COMMANDS || Macros.isCommand(value) || !isKnownCommand(value)) {
+    if (value in ACTIONS_MENU_COMMANDS || Macros.isCommand(value) || Macros.isFolderCommand(value) || !isKnownCommand(value)) {
       warnOnce("$user:$value", "$user can't run the command $value, so it is not used")
       return false
     }

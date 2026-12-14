@@ -1926,6 +1926,8 @@ public class GestureController {
         pipeline.returnFeedback(
             eventId, Feedback.speech(service.getString(R.string.script_command_not_running)));
       }
+    } else if (Macros.isFolderCommand(action)) {
+      result = menuManager.showMacroFolder(action, eventId);
     } else if (Macros.isCommand(action)) {
       result = MacroRunner.runCommand(action);
     } else if (CommandMenus.isCommand(action)) {

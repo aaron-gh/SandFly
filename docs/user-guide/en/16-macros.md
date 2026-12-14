@@ -34,7 +34,7 @@ Macros are also saved in settings backups. See [](#profiles).
 
 #### Folders {#macros-folders}
 
-Folders sort the macros of a list. The macros for all apps and the macros of each app have folders of their own. A folder only changes where a macro is listed: gestures, keyboard shortcuts, voice commands, menus and home screen shortcuts run it as before.
+Folders sort the macros of a list. The macros for all apps and the macros of each app have folders of their own. Gestures, keyboard shortcuts, voice commands, menus and home screen shortcuts run a macro in a folder as before. A folder is also a command, which opens a menu of the macros in it. See [](#macros-folder-command).
 
 To put a macro in a folder, choose **Folder** on the screen of the macro, then the folder. **No folder** takes the macro out of its folder, and **Add folder** makes a folder and puts the macro in it. Changing the **App** of a macro takes it out of its folder.
 
@@ -42,11 +42,26 @@ The screen of a folder has:
 
 - **Add macro**: makes a macro in the folder.
 - **Export to file**: saves the macros in the folder. See [](#api-item-files).
-- **Rename**: renames the folder. Renaming it to the name of another folder of the list moves its macros into that folder.
-- **Delete folder**: deletes the folder, after you confirm. Its macros aren't deleted; they move out of the folder.
+- **Gestures and keyboard shortcut**: the gestures, keyboard shortcut and menus that open the menu of the folder. See [](#macros-folder-command).
+- **Rename**: renames the folder. Renaming it to the name of another folder of the list moves its macros into that folder; the gestures, keys and menus of the renamed folder are removed.
+- **Delete folder**: deletes the folder, after you confirm. Its macros aren't deleted; they move out of the folder. The gestures, keys and menus that open the folder are removed.
 - The macros in the folder.
 
 Folders are saved in item files, settings backups and Settings sync. A macro imported from a file without a folder stays in the folder of the macro it replaces. Uploads to the SandFly directory don't include folders.
+
+#### Run a macro from a folder {#macros-folder-command}
+
+Each folder is a command in the **Macros** category: **Macro folder** and the name of the folder, and for the folders of an app, the name of the app after it. The command opens a menu of the macros in the folder, in their order on the screen of the folder. Choosing a macro runs it. A folder without macros says "No menu items."
+
+To assign a gesture or keyboard shortcut to a folder:
+
+1. In SandFly settings, choose **Macros**, then the folder. For a folder of an app, choose the app first.
+2. Choose **Gestures and keyboard shortcut**.
+3. Choose **Add gesture**, or choose **Keyboard shortcut**. See [](#commands-assign).
+
+On the same screen, **Add to SandFly menu** and **Add to edge menu** add the folder to a menu. In the SandFly menu and in custom menus, a folder is a submenu of its macros. A folder is also in the **Macros** category of **Commands**, and of the command lists of menus, custom reading controls and voice commands.
+
+The menu lists the macros in the folder when it opens, so macros added to the folder later are in it. Renaming the folder keeps its gestures, keys and menus.
 
 ### The macro screen {#macros-macro-screen}
 

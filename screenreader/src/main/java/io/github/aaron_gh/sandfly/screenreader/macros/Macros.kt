@@ -23,6 +23,7 @@ import androidx.annotation.StringRes
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
+import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import java.util.UUID
@@ -623,6 +624,7 @@ object Macros {
   fun label(context: Context, prefs: SharedPreferences, value: String?): String? {
     if (value == STOP_COMMAND) return context.getString(R.string.shortcut_stop_macro)
     if (value == RECORD_COMMAND) return context.getString(R.string.macro_record_new)
+    folderIdOf(value)?.let { id -> return findFolder(prefs, id)?.let { folderLabel(context, it) } }
     val id = idOf(value) ?: return null
     return read(prefs).firstOrNull { it.id == id }?.name
   }
@@ -742,8 +744,9 @@ object Macros {
   }
 
   /**
-   * The folders made with Add folder, as a JSON array of objects with a name and, for the macros of
-   * an app, the app. A folder that macros are in is listed whether or not it is here; one here stays
+   * The folders made with Add folder, as a JSON array of objects with a name, for the macros of an
+   * app the app, and for a folder whose ID isn't [derivedFolderId] of its name, such as a renamed
+   * one, the ID. A folder that macros are in is listed whether or not it is here; one here stays
    * when it has no macros.
    */
   const val FOLDERS_KEY = "pref_macro_folders"
@@ -751,8 +754,98 @@ object Macros {
   /** The most folders made with Add folder that are kept. */
   const val MAX_FOLDERS = 1_000
 
-  /** A folder of the macros of [app], or of the macros for all apps when [app] is null. */
-  data class Folder(val name: String, val app: String?)
+  /**
+   * A folder of the macros of [app], or of the macros for all apps when [app] is null. [id] is the ID
+   * that its command keeps when it is renamed; null for [derivedFolderId] of its name.
+   */
+  data class Folder(val name: String, val app: String?, val id: String? = null)
+
+  private const val FOLDER_COMMAND_PREFIX = "MACRO_FOLDER:"
+  private val FOLDER_ID = Regex("^[A-Za-z0-9-]{1,64}$")
+
+  /** Returns the value of the command that opens the menu of the macros in the folder [id]. */
+  @JvmStatic fun folderCommandOf(id: String): String = FOLDER_COMMAND_PREFIX + id
+
+  /** Returns whether [value] is the command of a folder of macros. */
+  @JvmStatic
+  fun isFolderCommand(value: String?): Boolean = value != null && value.startsWith(FOLDER_COMMAND_PREFIX)
+
+  /** Returns the ID of the folder whose command is [value], or null for other commands. */
+  @JvmStatic
+  fun folderIdOf(value: String?): String? =
+    value?.takeIf { it.startsWith(FOLDER_COMMAND_PREFIX) }?.substring(FOLDER_COMMAND_PREFIX.length)
+
+  /**
+   * The ID of the folder [name] of the macros of [app] when none is kept for it: the same for the
+   * name, ignoring case, on every device, so commands of folders sync and import with gestures.
+   */
+  internal fun derivedFolderId(app: String?, name: String): String =
+    UUID.nameUUIDFromBytes("${app.orEmpty()}/${name.lowercase()}".toByteArray(Charsets.UTF_8)).toString()
+
+  /**
+   * The folders of the macros of all apps and of each app, each with its ID: those made with Add
+   * folder, then those that macros are in. A folder whose ID another folder has is left out.
+   */
+  fun foldersWithIds(prefs: SharedPreferences): List<Folder> {
+    val names = HashSet<Pair<String?, String>>()
+    val ids = HashSet<String>()
+    val folders = ArrayList<Folder>()
+    fun add(name: String, app: String?, id: String) {
+      if (names.add(app to name.lowercase()) && ids.add(id)) folders += Folder(name, app, id)
+    }
+    val stored = storedFolders(prefs)
+    // Kept IDs first, so that a renamed folder keeps its ID when a new folder has its old name.
+    for (folder in stored) folder.id?.let { add(folder.name, folder.app, it) }
+    for (folder in stored) if (folder.id == null) add(folder.name, folder.app, derivedFolderId(folder.app, folder.name))
+    for (macro in read(prefs)) {
+      val name = macro.folder ?: continue
+      add(name, macro.app, derivedFolderId(macro.app, name))
+    }
+    return folders
+  }
+
+  /** The folder [id] of [foldersWithIds], or null. */
+  fun findFolder(prefs: SharedPreferences, id: String): Folder? = foldersWithIds(prefs).firstOrNull { it.id == id }
+
+  /** The folder [name] of the macros of [app], ignoring case, with its ID, or null. */
+  fun findFolder(prefs: SharedPreferences, app: String?, name: String): Folder? =
+    foldersWithIds(prefs).firstOrNull { it.app == app && it.name.equals(name, ignoreCase = true) }
+
+  /** The macros in [folder], in their order. */
+  fun macrosIn(prefs: SharedPreferences, folder: Folder): List<Macro> =
+    read(prefs).filter { it.app == folder.app && isIn(it, folder.name) }
+
+  /** The name of the command of [folder]. */
+  fun folderLabel(context: Context, folder: Folder): String =
+    if (folder.app == null) context.getString(R.string.macro_folder_command, folder.name)
+    else context.getString(R.string.macro_app_folder_command, folder.name, appName(context, folder.app))
+
+  /**
+   * The menu that the folder command [value] opens: the folder's name and a command for each of its
+   * macros. Null when no folder has the ID.
+   */
+  @JvmStatic
+  fun folderMenu(prefs: SharedPreferences, value: String?): CommandMenus.Submenu? {
+    val id = folderIdOf(value) ?: return null
+    val folder = findFolder(prefs, id) ?: return null
+    return CommandMenus.Submenu(id, folder.name, macrosIn(prefs, folder).map { CommandMenus.Command(commandOf(it.id)) })
+  }
+
+  /**
+   * Takes the command of the folder [id] off the gestures, keys, menus and other settings that run
+   * it when no folder has the ID any more, such as after the folder is deleted or merged into
+   * another.
+   */
+  fun unassignFolderIfGone(context: Context, prefs: SharedPreferences, id: String?) {
+    if (id != null && findFolder(prefs, id) == null) CommandAssignments.unassign(context, prefs, folderCommandOf(id))
+  }
+
+  /**
+   * The ID to keep for a new folder [name] of [app]: null for [derivedFolderId], or a new one when
+   * another folder has that ID, such as a folder renamed from [name].
+   */
+  private fun newFolderId(taken: Set<String>, app: String?, name: String): String? =
+    if (derivedFolderId(app, name) in taken) newId() else null
 
   /** [text] as the name of a folder: trimmed and at most [MAX_FOLDER_NAME] characters, or null when empty. */
   @JvmStatic
@@ -782,7 +875,8 @@ object Macros {
       val name = folderName(item.optString("name")) ?: continue
       val app = item.optString("app").takeIf { it.isNotEmpty() }
       if (app != null && !isPackageName(app)) continue
-      if (seen.add(app to name.lowercase())) folders += Folder(name, app)
+      val id = item.optString("id").takeIf { FOLDER_ID.matches(it) }
+      if (seen.add(app to name.lowercase())) folders += Folder(name, app, id)
     }
     return folders
   }
@@ -794,7 +888,12 @@ object Macros {
       } else {
         val array = JSONArray()
         for (folder in folders.take(MAX_FOLDERS)) {
-          array.put(JSONObject().put("name", folder.name).apply { folder.app?.let { put("app", it) } })
+          array.put(
+            JSONObject().put("name", folder.name).apply {
+              folder.app?.let { put("app", it) }
+              folder.id?.let { put("id", it) }
+            }
+          )
         }
         putString(FOLDERS_KEY, array.toString())
       }
@@ -827,7 +926,9 @@ object Macros {
     if (stored.none { it.app == app && it.name.equals(name, ignoreCase = true) }) {
       // At the limit, a folder that macros are in can still be chosen; a new one isn't added.
       if (stored.size >= MAX_FOLDERS) return existing
-      writeFolders(prefs, stored + Folder(existing ?: name, app))
+      // A folder that macros are in keeps the ID it has.
+      val id = if (existing == null) newFolderId(foldersWithIds(prefs).mapNotNullTo(HashSet()) { it.id }, app, name) else null
+      writeFolders(prefs, stored + Folder(existing ?: name, app, id))
     }
     return existing ?: name
   }
@@ -840,22 +941,30 @@ object Macros {
   fun keepFolders(prefs: SharedPreferences, macros: List<Macro>) {
     val stored = storedFolders(prefs)
     val known = stored.map { it.app to it.name.lowercase() }.toMutableSet()
-    val added = macros.mapNotNull { macro -> macro.folder?.let { Folder(it, macro.app) } }.filter { known.add(it.app to it.name.lowercase()) }
+    val listed = foldersWithIds(prefs).mapTo(HashSet()) { it.app to it.name.lowercase() }
+    val added =
+      macros
+        .mapNotNull { macro -> macro.folder?.let { Folder(it, macro.app) } }
+        .filter { known.add(it.app to it.name.lowercase()) }
+        // A folder left out of foldersWithIds has the ID of another folder, so it gets one of its own.
+        .map { if (it.app to it.name.lowercase() in listed) it else it.copy(id = newId()) }
     if (added.isNotEmpty()) writeFolders(prefs, stored + added)
   }
 
   /**
    * Renames the folder [old] of the macros of [app] to [new], with the macros in it, and returns
    * the name it has: that of another folder with the name [new], ignoring case, which then gets the
-   * macros.
+   * macros. The folder keeps its ID, or takes that of the other folder.
    */
   fun renameFolder(prefs: SharedPreferences, app: String?, old: String, new: String): String {
-    val target = folders(prefs, app).firstOrNull { it.equals(new, ignoreCase = true) && !it.equals(old, ignoreCase = true) } ?: new
+    val other = folders(prefs, app).firstOrNull { it.equals(new, ignoreCase = true) && !it.equals(old, ignoreCase = true) }
+    val target = other ?: new
+    val id = findFolder(prefs, app, other ?: old)?.id
     val stored =
       storedFolders(prefs).filterNot {
         it.app == app && (it.name.equals(old, ignoreCase = true) || it.name.equals(target, ignoreCase = true))
       }
-    writeFolders(prefs, stored + Folder(target, app))
+    writeFolders(prefs, stored + Folder(target, app, id?.takeIf { it != derivedFolderId(app, target) }))
     val macros = read(prefs)
     if (macros.any { it.app == app && isIn(it, old) }) {
       write(prefs, macros.map { if (it.app == app && isIn(it, old)) it.copy(folder = target) else it })

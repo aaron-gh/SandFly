@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import java.util.UUID
 import org.json.JSONArray
@@ -304,37 +305,42 @@ object CommandMenus {
   }
 
   /**
-   * Returns [nodes] with each custom menu's command replaced by that menu as a submenu. A menu
-   * inside itself is left out.
+   * Returns [nodes] with each custom menu's command replaced by that menu as a submenu, and each
+   * macro folder's command by a submenu of its macros. A menu inside itself is left out, and so is
+   * a folder that is gone.
    */
   @JvmStatic
   fun expanded(prefs: SharedPreferences, nodes: List<Node>): List<Node> =
-    expanded(nodes, custom(prefs).associateBy { it.id }, emptySet(), 0)
+    expanded(nodes, custom(prefs).associateBy { it.id }, emptySet(), 0) { Macros.folderMenu(prefs, it) }
 
-  /** Returns the custom menu [menuId] with custom menus in it expanded, or null without it. */
+  /** Returns the custom menu [menuId] with custom menus and macro folders in it expanded, or null without it. */
   @JvmStatic
   fun expandedMenu(prefs: SharedPreferences, menuId: String): Menu? {
     val menus = custom(prefs).associateBy { it.id }
     val menu = menus[menuId] ?: return null
-    return menu.copy(items = expanded(menu.items, menus, setOf(menuId), 0))
+    return menu.copy(items = expanded(menu.items, menus, setOf(menuId), 0) { Macros.folderMenu(prefs, it) })
   }
 
-  private fun expanded(
+  /** [folder] gives the submenu of the macro folder command it gets, or null when it is gone. */
+  internal fun expanded(
     nodes: List<Node>,
     menus: Map<String, Menu>,
     open: Set<String>,
     depth: Int,
+    folder: (String) -> Submenu?,
   ): List<Node> {
     if (depth >= MAX_DEPTH) return emptyList()
     return nodes.mapNotNull { node ->
       when {
-        node is Submenu -> node.copy(children = expanded(node.children, menus, open, depth + 1))
+        node is Submenu -> node.copy(children = expanded(node.children, menus, open, depth + 1, folder))
         node is Command && isCommand(node.value) -> {
           val id = idOf(node.value)
           val menu = menus[id]
           if (menu == null || id in open) null
-          else Submenu(id, menu.name, expanded(menu.items, menus, open + id, depth + 1))
+          else Submenu(id, menu.name, expanded(menu.items, menus, open + id, depth + 1, folder))
         }
+        // Macros are plain commands, so the submenu of a folder needs no expanding.
+        node is Command && Macros.isFolderCommand(node.value) -> folder(node.value)
         else -> node
       }
     }
