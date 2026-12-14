@@ -72,6 +72,16 @@ constructor(
     geminiRequest: JSONObject,
     callback: GeminiRestResponseCallback,
   ) {
+    performRequest(address, model, GeminiApiKey.parseKeys(apiKey), geminiRequest, callback)
+  }
+
+  fun performRequest(
+    address: String,
+    model: String,
+    apiKeys: List<String>,
+    geminiRequest: JSONObject,
+    callback: GeminiRestResponseCallback,
+  ) {
     val gen = cancelGeneration.get()
     val retryGen = retryGeneration.get()
     if (!AiService.isValidAddress(address)) {
@@ -79,7 +89,8 @@ constructor(
       return
     }
     val prefs = SharedPreferencesUtils.getSharedPreferences(appContext)
-    val sandflyPro = use.provider(prefs) == AiProvider.SANDFLY_PRO
+    val provider = use.provider(prefs)
+    val sandflyPro = provider == AiProvider.SANDFLY_PRO
     if (sandflyPro) {
       SandflyAi.features?.aiServiceUnavailable(appContext)?.let {
         failLater(callback, GeminiFailure.spoken(it), gen)
@@ -94,10 +105,16 @@ constructor(
         return
       }
     val wantsJson = AiService.wantsJson(geminiRequest)
+    val scope = provider.id
+    val keysToTry =
+      if (apiKeys.isEmpty()) listOf("") else ApiKeyPool.availableKeys(scope, apiKeys, model)
     send(
       address,
       model,
-      apiKey,
+      scope,
+      keysToTry,
+      apiKeys.size,
+      0,
       chatRequest,
       wantsJson,
       sandflyPro,
@@ -112,7 +129,10 @@ constructor(
   private fun send(
     address: String,
     model: String,
-    apiKey: String,
+    scope: String,
+    keysToTry: List<String>,
+    totalKeys: Int,
+    keyIndex: Int,
     chatRequest: JSONObject,
     wantsJson: Boolean,
     sandflyPro: Boolean,
@@ -123,6 +143,7 @@ constructor(
     retryGen: Long,
   ) {
     if (gen != cancelGeneration.get()) return
+    val apiKey = keysToTry[keyIndex]
     val request =
       object :
         JsonObjectRequest(
@@ -132,7 +153,9 @@ constructor(
           { response ->
             if (gen == cancelGeneration.get()) {
               try {
-                callback.onResponse(AiService.parseChatResponse(response, wantsJson))
+                val parsed = AiService.parseChatResponse(response, wantsJson)
+                ApiKeyPool.noteSuccess(scope, apiKey)
+                callback.onResponse(parsed)
               } catch (e: JSONException) {
                 callback.onFailure(GeminiFailure.other("Could not read the answer: $e"))
               }
@@ -141,6 +164,29 @@ constructor(
           { error ->
             if (gen == cancelGeneration.get()) {
               val failure = failure(error, sandflyPro)
+              if (
+                !sandflyPro &&
+                  ApiKeyPool.onFailure(scope, apiKey, model, failure, totalKeys) &&
+                  keyIndex + 1 < keysToTry.size
+              ) {
+                LogUtils.w(TAG, "AI service quota reached, trying next API key: %s", failure.logMessage)
+                send(
+                  address,
+                  model,
+                  scope,
+                  keysToTry,
+                  totalKeys,
+                  keyIndex + 1,
+                  chatRequest,
+                  wantsJson,
+                  false,
+                  callback,
+                  round,
+                  firstAt,
+                  gen,
+                  retryGen,
+                )
+              } else {
               val headers = error.networkResponse?.headers
               val now = SystemClock.uptimeMillis()
               val elapsedMs = maxOf(0L, now - firstAt)
@@ -168,7 +214,10 @@ constructor(
                       send(
                         address,
                         model,
-                        apiKey,
+                        scope,
+                        keysToTry,
+                        totalKeys,
+                        keyIndex,
                         chatRequest,
                         wantsJson,
                         false,
@@ -185,6 +234,7 @@ constructor(
                 )
               } else {
                 callback.onFailure(failure)
+              }
               }
             }
           },

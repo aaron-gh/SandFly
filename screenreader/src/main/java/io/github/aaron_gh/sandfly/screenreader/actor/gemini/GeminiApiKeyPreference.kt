@@ -52,13 +52,15 @@ object GeminiApiKeyPreference {
 
   private fun updateSummary(preference: Preference) {
     val prefs = SharedPreferencesUtils.getSharedPreferences(preference.context)
-    preference.setSummary(
-      when {
-        GeminiApiKey.userKey(prefs).isNotEmpty() -> R.string.ai_provider_set
-        BuildConfig.GEMINI_API_KEY.isNotBlank() -> R.string.summary_pref_gemini_api_key_built_in
-        else -> R.string.ai_provider_not_set
-      }
-    )
+    val keys = GeminiApiKey.userKeys(prefs)
+    when {
+      keys.size > 1 ->
+        preference.summary = preference.context.getString(R.string.ai_provider_keys_set, keys.size)
+      keys.isNotEmpty() -> preference.setSummary(R.string.ai_provider_set)
+      BuildConfig.GEMINI_API_KEY.isNotBlank() ->
+        preference.setSummary(R.string.summary_pref_gemini_api_key_built_in)
+      else -> preference.setSummary(R.string.ai_provider_not_set)
+    }
   }
 
   private fun showDialog(fragment: PreferenceFragmentCompat, preference: Preference, onSaved: () -> Unit) {
@@ -68,10 +70,15 @@ object GeminiApiKeyPreference {
     // suggestion, but can still be read back after pasting it.
     val field =
       KeyboardSafeEditText(context).apply {
-        inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
-        isSingleLine = true
+        inputType =
+          InputType.TYPE_CLASS_TEXT or
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
+            InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        isSingleLine = false
+        minLines = 2
+        maxLines = 6
         setHint(R.string.gemini_api_key_hint)
-        setText(GeminiApiKey.userKey(prefs))
+        setText(GeminiApiKey.rawUserKeys(prefs))
         // Android offers Paste only for a field with input focus.
         post { requestFocus() }
       }

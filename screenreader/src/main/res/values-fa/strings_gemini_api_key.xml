@@ -47,6 +47,7 @@
     <string name="ai_provider_address_message">آدرس سرویسی با API چت سازگار با OpenAI و ورودی تصویر، مانند https://example.com/v1.</string>
     <string name="ai_provider_not_set">تنظیم نشده است</string>
     <string name="ai_provider_set">پیکربندی شده است</string>
+    <string name="ai_provider_keys_set"><xliff:g id="count" example="3">%1$d</xliff:g> کلید پیکربندی شده است</string>
     <string name="title_pref_gemini_api_key_of">کلید API سرویس <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="title_pref_gemini_model_of">مدل <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="ai_provider_choose_model">انتخاب نشده است</string>

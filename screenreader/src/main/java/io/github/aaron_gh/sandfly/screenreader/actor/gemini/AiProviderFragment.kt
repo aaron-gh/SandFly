@@ -69,10 +69,17 @@ class AiProviderFragment : SandFlyBaseFragment() {
         }
       )
     }
+    val keys = provider.apiKeys(prefs)
+    val keySummary =
+      when {
+        keys.size > 1 -> getString(R.string.ai_provider_keys_set, keys.size)
+        keys.isNotEmpty() -> getString(R.string.ai_provider_set)
+        else -> getString(R.string.ai_provider_not_set)
+      }
     screen.addPreference(
       row(
         getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)),
-        getString(if (provider.apiKey(prefs).isEmpty()) R.string.ai_provider_not_set else R.string.ai_provider_set),
+        keySummary,
       ) {
         askKey()
       }
@@ -134,11 +141,19 @@ class AiProviderFragment : SandFlyBaseFragment() {
     // A visible password field, so that the key is not learned by the keyboard or offered as a
     // suggestion, but can still be read back after pasting it.
     val key =
-      field(
-        R.string.gemini_api_key_hint,
-        provider.apiKey(prefs),
-        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD,
-      )
+      KeyboardSafeEditText(requireContext()).apply {
+        inputType =
+          InputType.TYPE_CLASS_TEXT or
+            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
+            InputType.TYPE_TEXT_FLAG_MULTI_LINE
+        isSingleLine = false
+        minLines = 2
+        maxLines = 6
+        setHint(R.string.gemini_api_key_hint)
+        setText(provider.rawApiKeys(prefs))
+        // Android offers Paste only for a field with input focus.
+        post { requestFocus() }
+      }
     val dialog =
       AlertDialog.Builder(requireContext())
         .setTitle(getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)))

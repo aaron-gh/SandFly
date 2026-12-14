@@ -119,7 +119,7 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
       aiService.performRequest(
           AiService.INSTANCE.address(prefs, use),
           AiService.INSTANCE.model(prefs, use),
-          AiService.INSTANCE.apiKey(prefs, use),
+          AiService.INSTANCE.apiKeys(prefs, use),
           postData,
           loggingFailures(callback));
     } else {
