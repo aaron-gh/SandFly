@@ -827,6 +827,10 @@ object Commands {
           Key.ANNOUNCE_BATTERY_STATE,
           available = FeatureFlagReader.enableAnnounceBatteryState(context),
         )
+        gesture(
+          R.string.shortcut_value_speak_bluetooth_battery,
+          R.string.shortcut_speak_bluetooth_battery,
+        )
         gesture(R.string.shortcut_value_say_caller, R.string.shortcut_say_caller)
         gesture(
           R.string.shortcut_value_announce_current_title,

@@ -53,9 +53,12 @@
     <!-- AI services, feedback, updates and downloads. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Notification rules that check the Bluetooth device or Wi-Fi network connected. Asked
-         for only when the user adds such a rule. -->
+    <!-- Notification rules that check the Bluetooth device or Wi-Fi network connected, and the
+         Speak Bluetooth battery percentage command. Asked for only when the user adds such a rule
+         or gives the command. BLUETOOTH lists bonded devices up to API 30. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
     <!-- Time announcements and the daily notification summary on the minute. -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
 
