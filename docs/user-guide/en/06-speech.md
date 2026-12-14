@@ -77,7 +77,7 @@ A voice profile is a set of speech settings that you can switch to at once: a sp
 
 **SandFly default** is always in the list. It uses the settings on the **Speech** screen. While a profile is in use, all speech uses the engine and voice of the profile, so SandFly doesn't switch language or dialect, except for languages that have a voice of their own in **Voices by language**. See [](#speech-voices-by-language).
 
-Voice profiles are also used for emoji and for languages: see [](#speech-emoji) and [](#speech-voices-by-language).
+Voice profiles are also used for emoji, numbers and languages: see [](#speech-emoji), [](#speech-numbers) and [](#speech-voices-by-language).
 
 #### Add a voice profile {#speech-add-voice-profile}
 
@@ -129,6 +129,12 @@ Two settings in the **Voice** group change how emoji sound:
 - **Emoji speech rate**: the rate of emoji as a percentage of the speech rate, from 50% to 300%. The default is 100%.
 
 They apply whether the speech engine reads the emoji or SandFly replaces them with their names. Whether emoji are read, and how, is set in **Verbosity** > **Emoji**. See [](#verbosity-emoji).
+
+### Number voice {#speech-numbers}
+
+**Speech** > **Number voice** sets a voice profile for numbers written in Western digits, such as "2", "2:30", "1,000.5", "10-20" or "2 PM", in text that is spoken with another voice, such as Bengali or Hindi text with a voice of its own in **Voices by language**. **Same as speech**, the default, speaks numbers with the voice of the text around them.
+
+With a voice profile chosen, each number in text spoken with another voice is spoken as a separate utterance with the voice of the profile. Numbers in text spoken with the voice of the profile stay in the text. A number includes the punctuation between its digits (`:` `.` `,` `-` `/`), a `+` before it, a `%` after it, and AM or PM after it. Digits that are part of a word, such as "mp3", are not numbers. See [](#speech-voices-by-language).
 
 ### Command feedback and text editing voice {#speech-command-feedback}
 

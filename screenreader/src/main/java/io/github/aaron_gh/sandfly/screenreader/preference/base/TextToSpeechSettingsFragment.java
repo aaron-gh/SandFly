@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.NumberSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
@@ -64,8 +65,8 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
           // Switched by a gesture, keyboard shortcut or the Backtalk menu.
           updateVoiceProfileSummary();
         } else if (TextUtils.equals(key, VoiceProfiles.PREF_IDS)) {
-          // A profile chosen as the emoji voice or the command feedback voice may have been removed.
-          setUpEmojiVoice();
+          // A profile chosen as the emoji, number or command feedback voice may have been removed.
+          setUpEmojiAndNumberVoices();
           setUpCommandFeedbackVoice();
           setUpPopupVoice();
           setUpKeyboardEchoVoice();
@@ -143,7 +144,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     updateVoiceProfileSummary();
     updateEqualizerSummary();
     // Profiles may have been added, renamed or removed on their own screen.
-    setUpEmojiVoice();
+    setUpEmojiAndNumberVoices();
     setUpCommandFeedbackVoice();
     setUpPopupVoice();
     setUpKeyboardEchoVoice();
@@ -248,9 +249,15 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
         });
   }
 
-  /** Lists the speech voice and the voice profiles, by name, to speak emoji with. */
-  private void setUpEmojiVoice() {
-    if (!(findPreference(EmojiSpeech.PREF_VOICE_PROFILE) instanceof ListPreference list)) {
+  /** Lists the speech voice and the voice profiles, by name, to speak emoji and numbers with. */
+  private void setUpEmojiAndNumberVoices() {
+    setUpProfileList(EmojiSpeech.PREF_VOICE_PROFILE);
+    setUpProfileList(NumberSpeech.PREF_VOICE_PROFILE);
+  }
+
+  /** Lists the speech voice and the voice profiles, by name, in the list setting {@code key}. */
+  private void setUpProfileList(String key) {
+    if (!(findPreference(key) instanceof ListPreference list)) {
       return;
     }
     Map<String, String> names = VoiceProfileNames.names(requireContext(), prefs);
@@ -268,7 +275,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     list.setEntryValues(values);
     String value = list.getValue();
     if (value == null || list.findIndexOfValue(value) < 0) {
-      // A removed profile: emoji are spoken with the speech voice, as the service reads it.
+      // A removed profile: the speech voice is used, as the service reads it.
       list.setValue("");
     }
   }

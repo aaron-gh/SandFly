@@ -67,6 +67,12 @@
         android:key="pref_emoji_rate"
         android:summary="%s"
         android:title="@string/title_pref_emoji_rate" />
+    <!-- Key matches NumberSpeech. TextToSpeechSettingsFragment lists the voices. -->
+    <ListPreference
+        android:defaultValue=""
+        android:key="pref_number_voice_profile"
+        android:summary="%s"
+        android:title="@string/title_pref_number_voice" />
     <!-- Keys match NotificationReader. TextToSpeechSettingsFragment lists the voices. -->
     <ListPreference
         android:defaultValue=""

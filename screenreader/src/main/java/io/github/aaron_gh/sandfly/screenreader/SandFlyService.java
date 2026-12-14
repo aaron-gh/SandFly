@@ -431,6 +431,7 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackProcessingUtils;
 import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio;
+import io.github.aaron_gh.sandfly.utils.output.NumberSpeech;
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord;
 import io.github.aaron_gh.sandfly.utils.output.SelectionStateReader;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
@@ -5188,6 +5189,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       feedbackController.shutdown();
     }
     EmojiSpeech.release();
+    NumberSpeech.release();
     if (accessibilityAudioVolumeKeys != null) {
       accessibilityAudioVolumeKeys.stop();
       accessibilityAudioVolumeKeys = null;
@@ -5701,6 +5703,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_punctuation_none_keep_meaning_key,
             R.bool.pref_punctuation_none_keep_meaning_default));
+    NumberSpeech.setVoice(prefs);
     // Before the mode, which keeps the emoji loaded while emoji have a voice or rate of their own,
     // or a sound after them.
     EmojiSpeech.setVoice(prefs);

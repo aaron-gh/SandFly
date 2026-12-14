@@ -2680,8 +2680,12 @@ public class SpeechControllerImpl implements SpeechController {
     // pitch, changed as this fragment's are.
     VoiceProfiles.@Nullable VoiceProfile languageProfile =
         text == null ? null : LanguageVoices.profileFor(locale);
-    if (languageProfile != null) {
-      params.put(LanguageVoices.SPEECH_PARAM_PROFILE, languageProfile.id());
+    // A number said with the number voice is changed as this fragment is, too.
+    if (languageProfile != null
+        || (text != null && params.containsKey(NumberSpeech.SPEECH_PARAM_NUMBER))) {
+      if (languageProfile != null) {
+        params.put(LanguageVoices.SPEECH_PARAM_PROFILE, languageProfile.id());
+      }
       params.put(LanguageVoices.SPEECH_PARAM_RATE, String.valueOf(rate / Math.max(speechRate, 0.1f)));
       params.put(
           LanguageVoices.SPEECH_PARAM_PITCH, String.valueOf(pitch / Math.max(speechPitch, 0.1f)));

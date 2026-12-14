@@ -480,6 +480,8 @@ public class FeedbackProcessingUtils {
     formattingClasses.add(BASE_CLICKABLE_SPAN);
     // Emoji are fragments of their own while they have their own voice or rate, or a sound after.
     formattingClasses.add(EmojiSpeech.Mark.class);
+    // Numbers are fragments of their own where the number voice says them.
+    formattingClasses.add(NumberSpeech.Mark.class);
     LanguageSwitch.startUtterance();
     for (int i = 0; i < item.getFragments().size(); ++i) {
       final FeedbackFragment fragment = item.getFragments().get(i);
@@ -494,12 +496,24 @@ public class FeedbackProcessingUtils {
         fragment.setText(detected);
       }
       if (!(fragmentText instanceof Spannable)) {
-        continue;
+        // Plain text is split only for numbers said with the number voice.
+        if (!NumberSpeech.mayMark(fragmentText)) {
+          continue;
+        }
+        Spannable plain = new SpannableString(fragmentText);
+        Spannable numbers = NumberSpeech.markNumbers(plain);
+        if (numbers == plain) {
+          continue;
+        }
+        fragmentText = numbers;
+        fragment.setText(numbers);
       }
       Spannable spannable = LanguageSwitch.markSpokenLanguages((Spannable) fragmentText);
       // SandFly: the text is split where a link starts and ends, so a link that starts or ends
       // inside a word would split the word (GitHub #337).
       spannable = linksOnWholeWords(spannable);
+      // Once the languages speech uses are marked, which say the voice around each number.
+      spannable = NumberSpeech.markNumbers(spannable);
       if (spannable != fragmentText) {
         fragmentText = spannable;
         fragment.setText(spannable);
@@ -525,6 +539,7 @@ public class FeedbackProcessingUtils {
             && !isPrecedingCharSpace
             && next < len
             && !EmojiSpeech.startsMark(spannable, next)
+            && !NumberSpeech.startsMark(spannable, next)
             && SpeechCleanupUtils.characterToName(context, fragmentText.charAt(next)) != null
             && !SpannableUtils.isWrappedWithTargetSpan(
                 fragmentText.subSequence(next, next + 1),
@@ -534,6 +549,7 @@ public class FeedbackProcessingUtils {
         }
         // The fragment of a mark, with any punctuation added to it above.
         boolean isEmoji = EmojiSpeech.isMarked(spannable, begin, begin + 1);
+        boolean isNumber = !isEmoji && NumberSpeech.isMarked(spannable, begin, begin + 1);
         // Use CharacterStyle to find all the text formatting in character level.
         CharacterStyle[] spans = spannable.getSpans(begin, next, CharacterStyle.class);
         boolean isClickableSpan = false;
@@ -602,6 +618,11 @@ public class FeedbackProcessingUtils {
           Bundle emojiParams = new Bundle(newFragment.getSpeechParams());
           emojiParams.putBoolean(EmojiSpeech.SPEECH_PARAM_EMOJI, true);
           newFragment.setSpeechParams(emojiParams);
+        }
+        if (isNumber) {
+          Bundle numberParams = new Bundle(newFragment.getSpeechParams());
+          numberParams.putBoolean(NumberSpeech.SPEECH_PARAM_NUMBER, true);
+          newFragment.setSpeechParams(numberParams);
         }
         formattingInfos.put(i, textFormattingInline);
       }
@@ -726,7 +747,8 @@ public class FeedbackProcessingUtils {
   private static boolean isValidSpan(Spannable spannable, int index, Class<?> type, int options) {
     if (type == ClickableSpan.class
         || type == LocaleSpan.class
-        || type == EmojiSpeech.Mark.class) {
+        || type == EmojiSpeech.Mark.class
+        || type == NumberSpeech.Mark.class) {
       return true;
     }
     Object[] spans = spannable.getSpans(index, index, type);
