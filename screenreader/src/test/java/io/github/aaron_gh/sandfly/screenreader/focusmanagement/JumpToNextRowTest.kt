@@ -37,6 +37,39 @@ import org.robolectric.annotation.Config
 class JumpToNextRowTest {
 
   @Test
+  fun letsTheParentExposeTheBottomOfAClippedList() {
+    val list = node()
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(24, 1, false)
+    list.unwrap().setBoundsInParent(Rect(0, 0, 100, 200))
+    assertTrue(
+      FocusProcessorForLogicalNavigation.hasClippedListViewport(list, Rect(0, 40, 100, 200))
+    )
+    // Once the header has collapsed, jumps are available again.
+    assertFalse(
+      FocusProcessorForLogicalNavigation.hasClippedListViewport(list, Rect(0, 0, 100, 200))
+    )
+    // A list entirely below a fixed toolbar can still show all of its own viewport.
+    assertFalse(
+      FocusProcessorForLogicalNavigation.hasClippedListViewport(list, Rect(0, 40, 100, 240))
+    )
+  }
+
+  @Test
+  fun leavesOtherListsAndGridsAlone() {
+    val list = node()
+    val shown = Rect(0, 20, 100, 100)
+    list.unwrap().setBoundsInParent(Rect(0, 0, 100, 100))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(40, 1, false)
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedListViewport(list, shown))
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(40, 2, false)
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedListViewport(list, shown))
+    list.unwrap().collectionInfo = null
+    assertFalse(FocusProcessorForLogicalNavigation.hasClippedListViewport(list, shown))
+  }
+
+  @Test
   fun recognizesOnlyTheMissingPartOfTheFocusedRow() {
     val list = Rect(46, 434, 1175, 2400)
     val full = Rect(0, 0, 1129, 239)
