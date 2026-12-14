@@ -861,8 +861,15 @@ public abstract class Feedback {
     return Part.builder().setGeminiRequest(GeminiRequest.builder().setAction(action).build());
   }
 
+  /**
+   * Describes the screen in {@code screenshot}. A description saved under {@code descriptionKey}
+   * is given instead of a request.
+   */
   public static Part.Builder geminiScreenOverview(
-      int requestId, AccessibilityNodeInfoCompat focusedNode, byte[] screenshot) {
+      int requestId,
+      AccessibilityNodeInfoCompat focusedNode,
+      byte[] screenshot,
+      @Nullable String descriptionKey) {
     return Part.builder()
         .setGeminiRequest(
             GeminiRequest.builder()
@@ -870,6 +877,7 @@ public abstract class Feedback {
                 .setRequestId(requestId)
                 .setFocusedNode(focusedNode)
                 .setImageBytes(screenshot)
+                .setDescriptionKey(descriptionKey)
                 .build());
   }
 
@@ -2586,6 +2594,9 @@ public abstract class Feedback {
     @Nullable
     public abstract List<ChatHistoryItem> chatHistory();
 
+    /** The key the description is saved under, or null when it isn't saved. */
+    public abstract @Nullable String descriptionKey();
+
     public static GeminiRequest.Builder builder() {
       return new AutoValue_Feedback_GeminiRequest.Builder()
           .setRequestId(-1)
@@ -2614,6 +2625,8 @@ public abstract class Feedback {
       public abstract Builder setManualTrigger(boolean manualTrigger);
 
       public abstract Builder setChatHistory(List<ChatHistoryItem> chatHistory);
+
+      public abstract Builder setDescriptionKey(@Nullable String descriptionKey);
 
       public abstract GeminiRequest build();
     }

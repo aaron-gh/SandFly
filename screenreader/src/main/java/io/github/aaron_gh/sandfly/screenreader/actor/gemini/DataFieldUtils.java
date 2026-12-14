@@ -33,7 +33,9 @@ import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -161,6 +163,19 @@ public class DataFieldUtils {
    */
   public static void encodeImageInBackground(
       @Nullable Bitmap image, boolean recycle, Consumer<byte @Nullable []> then) {
+    encodeImageInBackground(image, recycle, /* keyOf= */ null, (bytes, key) -> then.accept(bytes));
+  }
+
+  /**
+   * {@link #encodeImageInBackground(Bitmap, boolean, Consumer)}, which also gives {@code then} the
+   * key that {@code keyOf} makes of the image on the background thread before compression, or null
+   * without {@code keyOf} or when it fails.
+   */
+  public static void encodeImageInBackground(
+      @Nullable Bitmap image,
+      boolean recycle,
+      @Nullable Function<Bitmap, @Nullable String> keyOf,
+      BiConsumer<byte @Nullable [], @Nullable String> then) {
     Handler main = new Handler(Looper.getMainLooper());
     @Nullable Bitmap source = image;
     if (image != null && !recycle) {
@@ -172,7 +187,7 @@ public class DataFieldUtils {
                   /* isMutable= */ false);
     }
     if (source == null) {
-      main.post(() -> then.accept(null));
+      main.post(() -> then.accept(null, null));
       return;
     }
     Bitmap toEncode = source;
@@ -180,9 +195,13 @@ public class DataFieldUtils {
       IMAGE_ENCODER.execute(
           () -> {
             byte @Nullable [] bytes = null;
+            @Nullable String key = null;
             // An OutOfMemoryError while compressing would otherwise stop SandFly.
             try {
               if (!toEncode.isRecycled()) {
+                if (keyOf != null) {
+                  key = keyOf.apply(toEncode);
+                }
                 bytes = encodeImageToByteArray(toEncode);
               }
             } catch (Throwable e) {
@@ -193,12 +212,13 @@ public class DataFieldUtils {
               }
             }
             byte @Nullable [] result = bytes;
-            main.post(() -> then.accept(result));
+            @Nullable String resultKey = key;
+            main.post(() -> then.accept(result, resultKey));
           });
     } catch (RejectedExecutionException e) {
       LogUtils.e(TAG, "Too many images waiting for compression");
       toEncode.recycle();
-      main.post(() -> then.accept(null));
+      main.post(() -> then.accept(null, null));
     }
   }
 

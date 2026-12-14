@@ -2622,6 +2622,15 @@
   -->
   <string name="title_pref_detailed_image_description">Detailed image descriptions</string>
 
+  <!-- Image and screen descriptions: keeps the results of Describe image and Describe screen on the phone, and gives them again for the same image or screen without a request. -->
+  <string name="title_pref_save_descriptions">Save descriptions</string>
+  <!-- Image and screen descriptions: deletes the descriptions that Save descriptions kept. -->
+  <string name="title_pref_delete_saved_descriptions">Delete saved descriptions</string>
+  <!-- Question before Delete saved descriptions deletes them. -->
+  <string name="delete_saved_descriptions_confirm">Delete all saved descriptions?</string>
+  <!-- Shown after Delete saved descriptions. -->
+  <string name="saved_descriptions_deleted">Saved descriptions deleted</string>
+
 
   <!-- Message for dialog shown when a user wants to enable detailed image description. [CHAR LIMIT=NONE]  -->
   <string name="dialog_message_detailed_ai_description">Selected images are sent to Google\'s Gemini API to be described. With On-device AI turned on, they\'re described on this phone instead and aren\'t sent.\n\nWith a free API key, Google may keep what it receives, use it to improve its products, and have people review it. Generative AI is experimental, so it will make mistakes. The <xliff:g id="Gemini API terms" example="Gemini API Additional Terms of Service">%1$s</xliff:g> apply.</string>

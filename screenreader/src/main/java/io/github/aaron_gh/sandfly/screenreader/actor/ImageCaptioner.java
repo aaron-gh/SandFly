@@ -101,11 +101,14 @@ import io.github.aaron_gh.sandfly.screenreader.PrimesController;
 import io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.UserInterface.UserInputEventListener;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiAnswerLanguage;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiResultOutput;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DataFieldUtils;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.DescriptionKey;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.FinishReason;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiOptInDialog;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.SavedDescriptions;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.AiQuestionDialog;
 import io.github.aaron_gh.sandfly.screenreader.dictation.SandflyDictation;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
@@ -172,6 +175,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Function;
 import kotlin.Unit;
 
 /** Performs image caption and manages related state. */
@@ -1175,11 +1179,12 @@ public class ImageCaptioner extends Handler
       handleScreenshotCaptureFailure(request, isUserRequested);
       return;
     }
-    // The capture is compressed, then recycled, off the main thread.
+    // The capture is compressed, then recycled, off the main thread, where its key is made too.
     DataFieldUtils.encodeImageInBackground(
         screenCapture,
         /* recycle= */ true,
-        imageBytes -> {
+        screenKey(focusedNode, screenCapture, captureByWindow),
+        (imageBytes, key) -> {
           if (isShutdown) {
             return;
           }
@@ -1191,9 +1196,49 @@ public class ImageCaptioner extends Handler
           AiResultOutput.claim(requestId);
           pipeline.returnFeedback(
               EVENT_ID_UNTRACKED,
-              Feedback.geminiScreenOverview(requestId, focusedNode, imageBytes));
+              Feedback.geminiScreenOverview(requestId, focusedNode, imageBytes, key));
           screenshotRequests.performNextRequest(request);
         });
+  }
+
+  /**
+   * Makes the key that a description of the screenshot {@code screenCapture} is saved under, or
+   * null while Save descriptions is off. The status bar and the navigation bar, whose clock and
+   * icons change while the screen stays the same, are left out of a screenshot of the whole screen.
+   */
+  private @Nullable Function<Bitmap, String> screenKey(
+      @Nullable AccessibilityNodeInfoCompat node, Bitmap screenCapture, boolean captureByWindow) {
+    if (!SavedDescriptions.isOn(service, prefs)) {
+      return null;
+    }
+    int height = screenCapture.getHeight();
+    int width = screenCapture.getWidth();
+    int top = 0;
+    int bottom = 0;
+    if (!captureByWindow) {
+      Rect bounds = new Rect();
+      for (AccessibilityWindowInfo window :
+          AccessibilityServiceCompatUtils.getSystemWindows(service)) {
+        window.getBoundsInScreen(bounds);
+        // A bar across the screen at its top or bottom; not the notification shade.
+        if (bounds.height() >= height / 4 || bounds.width() < width / 2) {
+          continue;
+        }
+        if (bounds.top <= 0) {
+          top = Math.max(top, bounds.bottom);
+        } else if (bounds.bottom >= height) {
+          bottom = Math.max(bottom, height - bounds.top);
+        }
+      }
+    }
+    String details =
+        AiAnswerLanguage.phrase(service, AiAnswerLanguage.Subject.SCREEN)
+            + "\n"
+            + (node == null ? "" : String.valueOf(node.getPackageName()));
+    int skipTop = top;
+    int skipBottom = bottom;
+    return bitmap ->
+        DescriptionKey.of(bitmap, DescriptionKey.SCREEN, details, skipTop, skipBottom);
   }
 
   /**
