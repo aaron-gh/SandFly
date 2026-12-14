@@ -657,6 +657,7 @@ public class GestureController {
     R.string.shortcut_value_toggle_double_tap_taps_app,
     R.string.shortcut_value_toggle_ctrl_to_app,
     R.string.shortcut_value_toggle_color_inversion,
+    R.string.shortcut_value_toggle_do_not_disturb,
     R.string.shortcut_value_toggle_auto_translation,
     R.string.shortcut_value_toggle_equalizer,
     R.string.shortcut_value_toggle_switch_languages,
@@ -1448,6 +1449,10 @@ public class GestureController {
       result =
           ColorInversionToggle.toggle(
               service, said -> pipeline.returnFeedback(eventId, Feedback.speech(said)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_toggle_do_not_disturb))) {
+      DoNotDisturbToggle.Result toggled = DoNotDisturbToggle.toggle(service);
+      pipeline.returnFeedback(eventId, Feedback.speech(toggled.text));
+      result = toggled.changed;
     } else if (action.equals(service.getString(R.string.shortcut_value_pause_or_resume_feedback))) {
       pipeline.returnFeedback(eventId, Feedback.speech(Feedback.Speech.Action.PAUSE_OR_RESUME));
     } else if (action.equals(service.getString(R.string.shortcut_value_start_selection_mode))) {

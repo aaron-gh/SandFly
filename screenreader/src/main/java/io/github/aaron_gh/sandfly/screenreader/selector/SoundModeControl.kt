@@ -22,6 +22,7 @@ import android.content.Intent
 import android.media.AudioManager
 import android.os.Vibrator
 import android.provider.Settings
+import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SoundMode
 import io.github.aaron_gh.sandfly.utils.ValueSteps
@@ -74,7 +75,14 @@ internal object SoundModeControl {
     return context.getString(mode.title)
   }
 
-  private fun needsAccess(context: Context): String {
+  /**
+   * Opens the system setting for Do Not Disturb access and returns [message], which asks for it,
+   * to speak.
+   */
+  fun needsAccess(
+    context: Context,
+    @StringRes message: Int = R.string.sound_mode_needs_access,
+  ): String {
     try {
       context.startActivity(
         Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS)
@@ -83,6 +91,6 @@ internal object SoundModeControl {
     } catch (e: RuntimeException) {
       LogUtils.w(TAG, "No Do Not Disturb access settings: %s", e)
     }
-    return context.getString(R.string.sound_mode_needs_access)
+    return context.getString(message)
   }
 }

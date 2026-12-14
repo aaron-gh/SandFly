@@ -1177,6 +1177,10 @@ object Commands {
           R.string.shortcut_toggle_color_inversion,
         )
         gesture(
+          R.string.shortcut_value_toggle_do_not_disturb,
+          R.string.shortcut_toggle_do_not_disturb,
+        )
+        gesture(
           R.string.shortcut_value_system_actions_menu,
           R.string.system_actions,
           available = systemActions,
