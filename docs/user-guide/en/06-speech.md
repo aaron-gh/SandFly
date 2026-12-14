@@ -249,9 +249,9 @@ To add an entry:
 6. Choose **Whole words only**, on by default, to match only whole words, and **Regular expression** to match a regular expression. See [](#speech-regular-expressions).
 7. Choose **OK**.
 
-Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown.
+The screen lists **All apps**, then each app that has entries, by name, with the number of entries. Choose one to open its entries. **Add a replacement** on that screen adds an entry for that app, or for **All apps**.
 
-When some entries are for one app, the list shows the entries for **All apps** first, then the entries of each app under the name of the app. Entries apply in the order they were added, whichever group they are in.
+Choose an entry for **Edit**, **Choose an app** and **Remove**. **Choose an app** limits the entry to one app, or **All apps**. An entry for one app applies while a window of that app is the last window shown. Entries apply in the order they were added, whichever app they are for.
 
 An entry for one text-to-speech engine applies only to text that engine says: as SandFly's engine, as the engine SandFly switches to when an engine fails, or as the engine of a voice profile that says it, such as one chosen in **Voice for command feedback and text editing**, **Emoji voice** or **Voices by language**. For that engine, it replaces the entries for **All engines** that find the same text. Entries for one engine apply after the entries for all engines.
 
@@ -305,7 +305,7 @@ A dictionary entry changes every match in the text. Text longer than 5,000 chara
 
 **Speech** > **Symbol dictionary** replaces symbols and sequences of symbols, in speech and on a braille display. An entry matches its exact text anywhere, including a period directly after a word, and has no whole-word or regular expression option. Entries apply in order, after the speech dictionary or braille dictionary. You can add up to 500 entries.
 
-Choose **Add a replacement**, enter the **Symbol** and what to **Replace with**, choose the **App** if the entry is for one app, and choose **OK**. Entries have the same **Edit**, **Choose an app**, **Remove**, **Import from file** and **Export to file** options as the speech dictionary.
+Choose **Add a replacement**, enter the **Symbol** and what to **Replace with**, choose the **App** if the entry is for one app, and choose **OK**. Entries are listed by app and have the same **Edit**, **Choose an app**, **Remove**, **Import from file** and **Export to file** options as the speech dictionary.
 
 In speech, entries for punctuation that speech engines don't read aloud, such as a period or comma, don't apply while **Verbosity** > **Speak punctuation and symbols** leaves that punctuation out. With **None**, no entry for a single symbol applies in text, except where **Say symbols that change meaning** keeps the symbol. See [](#verbosity-text).
 

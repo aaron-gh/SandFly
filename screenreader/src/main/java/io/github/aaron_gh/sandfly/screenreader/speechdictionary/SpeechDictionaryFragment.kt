@@ -17,7 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.speechdictionary
 
 import androidx.annotation.StringRes
-import androidx.preference.PreferenceCategory
+import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFra
 import io.github.aaron_gh.sandfly.screenreader.notifications.Replacement
 import io.github.aaron_gh.sandfly.screenreader.notifications.RowAction
 import io.github.aaron_gh.sandfly.screenreader.notifications.TextMatch
+import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /** Speech > Speech dictionary: the entries, each with the app and the speech engine it is used with. */
@@ -72,9 +73,10 @@ class SymbolDictionaryFragment :
 
 /**
  * A dictionary's entries, each with the app it is used in, and with [engines], the speech engine.
- * With [plainText], an entry has no Whole words or Regular expression option. When some entries
- * are for one app, the entries for all apps are listed first, then those of each app under its
- * name.
+ * With [plainText], an entry has no Whole words or Regular expression option.
+ *
+ * The dictionary's screen lists All apps, then each app that has entries, by name, with the number
+ * of entries. Each opens the same screen with [ARG_APP], which lists the entries of that app only.
  */
 abstract class DictionaryFragment(
   @StringRes private val titleRes: Int,
@@ -88,6 +90,12 @@ abstract class DictionaryFragment(
 ) : NotificationCodeFragment(titleRes) {
 
   private val files = ItemFileLauncher(this) { rebuild() }
+
+  /** The app whose entries this screen lists, empty for All apps, or null on the dictionary's screen. */
+  private val app: String? by lazy { arguments?.getString(ARG_APP) }
+
+  /** The key of the app row whose screen was opened last, focused when this screen shows again. */
+  private var openedRow: String? = null
 
   protected abstract fun read(): List<DictionaryEntry>
 
@@ -104,8 +112,29 @@ abstract class DictionaryFragment(
     super.onStop()
   }
 
+  override fun getTitle(): CharSequence =
+    when (val app = app) {
+      null -> super.getTitle()
+      "" -> getString(R.string.speech_dictionary_all_apps)
+      else -> arguments?.getString(ARG_APP_NAME).orEmpty().ifEmpty { app }
+    }
+
+  override fun onResume() {
+    super.onResume()
+    // Back from an app's entries, focus goes to the row of the app, if it still has entries.
+    val key = openedRow ?: return
+    openedRow = null
+    val row = findPreference<Preference>(key) ?: return
+    listView?.let { focusAfterLayout(it, row, null) }
+  }
+
   override fun build(screen: PreferenceGroup) {
     val entries = read()
+    val app = app
+    if (app != null) {
+      buildApp(screen, entries, app)
+      return
+    }
     if (entries.size < maxEntries) {
       screen.action(getString(R.string.notification_add_replacement)) { edit(entries, -1) }
     }
@@ -117,33 +146,45 @@ abstract class DictionaryFragment(
         }
       }
     }
-    // Each engine's name is looked up once.
-    val engineNames = HashMap<String, String>()
-    val byApp = entries.withIndex().groupBy { it.value.app }
-    if (byApp.keys.all { it.isEmpty() }) {
-      entries.forEachIndexed { index, entry -> addEntry(screen, entries, index, entry, engineNames) }
-      return
-    }
-    val allApps = byApp[""].orEmpty()
+    val byApp = entries.groupBy { it.app }
     val apps =
-      byApp.filterKeys { it.isNotEmpty() }.values.sortedWith(
-        compareBy(String.CASE_INSENSITIVE_ORDER) { group -> appTitle(group.first().value) }
-      )
-    for (group in listOf(allApps) + apps) {
-      if (group.isEmpty()) continue
-      val first = group.first().value
-      val category =
-        PreferenceCategory(screen.context).also {
-          it.title = if (first.app.isEmpty()) getString(R.string.speech_dictionary_all_apps) else appTitle(first)
-          it.isIconSpaceReserved = false
-          screen.addPreference(it)
+      byApp.filterKeys { it.isNotEmpty() }.map { (app, group) -> Triple(app, appTitle(group), group.size) }
+        .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.second })
+    val allApps = getString(R.string.speech_dictionary_all_apps)
+    for ((app, name, count) in listOf(Triple("", allApps, byApp[""].orEmpty().size)) + apps) {
+      val key = "$APP_ROW$app"
+      val summary = resources.getQuantityString(R.plurals.speech_dictionary_entry_count, count, count)
+      screen.link(name, summary, javaClass) {
+        putString(ARG_APP, app)
+        if (app.isNotEmpty()) putString(ARG_APP_NAME, name)
+      }.also {
+        it.key = key
+        // The row is noted before the app's screen opens, so that Back focuses it again.
+        it.setOnPreferenceClickListener {
+          openedRow = key
+          false
         }
-      for ((index, entry) in group) addEntry(category, entries, index, entry, engineNames)
+      }
     }
   }
 
-  /** The name an entry's app is listed under. */
-  private fun appTitle(entry: DictionaryEntry): String = entry.appName.ifEmpty { entry.app }
+  /** Builds the screen of the entries of [app], empty for All apps. */
+  private fun buildApp(screen: PreferenceGroup, entries: List<DictionaryEntry>, app: String) {
+    if (entries.size < maxEntries) {
+      screen.action(getString(R.string.notification_add_replacement)) {
+        edit(entries, -1, app, arguments?.getString(ARG_APP_NAME).orEmpty())
+      }
+    }
+    // Each engine's name is looked up once.
+    val engineNames = HashMap<String, String>()
+    entries.forEachIndexed { index, entry ->
+      if (entry.app == app) addEntry(screen, entries, index, entry, engineNames)
+    }
+  }
+
+  /** The name the app of [group], entries of one app, is listed under. */
+  private fun appTitle(group: List<DictionaryEntry>): String =
+    group.firstNotNullOfOrNull { it.appName.ifEmpty { null } } ?: group.first().app
 
   /** Adds the row of [entry], the one at [index] in [entries], to [group]. */
   private fun addEntry(
@@ -190,14 +231,18 @@ abstract class DictionaryFragment(
         )
     }
 
-  private fun edit(entries: List<DictionaryEntry>, index: Int) {
+  /**
+   * Opens the dialog of the entry at [index] in [entries], or with -1, of a new entry for [newApp],
+   * empty for all apps, named [newAppName].
+   */
+  private fun edit(entries: List<DictionaryEntry>, index: Int, newApp: String = "", newAppName: String = "") {
     val current = entries.getOrNull(index)
     val engineChoice = if (engines) engineChoice(current?.engine.orEmpty()) else null
     val allApps = getString(R.string.speech_dictionary_all_apps)
-    var app = current?.app.orEmpty()
-    var appName = current?.appName.orEmpty()
+    var app = current?.app ?: newApp
+    var appName = current?.appName ?: newAppName
     val appPick =
-      DialogPick(getString(R.string.macro_app), if (current == null || app.isEmpty()) allApps else appTitle(current)) { set ->
+      DialogPick(getString(R.string.macro_app), if (app.isEmpty()) allApps else appName.ifEmpty { app }) { set ->
         chooseApp { chosen, name ->
           app = chosen
           appName = name
@@ -269,4 +314,15 @@ abstract class DictionaryFragment(
 
   private fun <T> List<T>.replace(index: Int, item: T): List<T> =
     mapIndexed { i, old -> if (i == index) item else old }
+
+  companion object {
+    /** The argument naming the app whose entries a screen lists, empty for All apps. */
+    const val ARG_APP = "dictionary_app"
+
+    /** The argument with the name of the app whose entries a screen lists. */
+    const val ARG_APP_NAME = "dictionary_app_name"
+
+    /** The start of the key of an app's row on the dictionary's screen. */
+    private const val APP_ROW = "app_row:"
+  }
 }
