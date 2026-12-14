@@ -7365,6 +7365,7 @@ public class FocusProcessorForLogicalNavigation {
         return null;
       }
     }
+    WindowNodePrefetcher.readRowParts(row, nearest, service.getPackageName());
     AccessibilityNodeInfoCompat pivot = track.callback.pivot;
     AccessibilityNodeInfoCompat target = nextInRows(row, nearest, pivot, action.searchDirection);
     if (target == null || target.equals(pivot)) {

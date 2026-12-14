@@ -269,6 +269,32 @@ object WindowNodePrefetcher {
     return true
   }
 
+  /** Read the parts of two adjacent rows using the same per-row reads as [prefetchListRows]. */
+  @JvmStatic
+  fun readRowParts(
+    row: AccessibilityNodeInfoCompat,
+    neighbor: AccessibilityNodeInfoCompat,
+    ownPackage: String,
+  ) {
+    if (
+      Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        row.packageName == null ||
+        !TextUtils.equals(row.packageName, neighbor.packageName) ||
+        TextUtils.equals(row.packageName, ownPackage) ||
+        running.get() >= THREADS ||
+        row.childCount + neighbor.childCount !in 2..16
+    ) {
+      return
+    }
+    val walk = Walk(SystemClock.uptimeMillis() + MAX_WAIT_MS, stopOnFailure = true)
+    for (parent in listOf(row.unwrap(), neighbor.unwrap())) {
+      for (index in 0 until parent.childCount) {
+        walk.submit(parent, inLongItem = false, rowIndex = index)
+      }
+    }
+    walk.await()
+  }
+
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   private class Walk(
     private val deadline: Long,
