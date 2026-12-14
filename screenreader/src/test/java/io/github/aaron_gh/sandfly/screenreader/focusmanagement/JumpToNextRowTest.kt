@@ -49,8 +49,6 @@ class JumpToNextRowTest {
     assertFalse(canCheck(row, 14, 5000))
   }
 
-
-
   @Test
   fun letsTheParentExposeTheBottomOfAClippedList() {
     val list = node()

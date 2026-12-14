@@ -8513,6 +8513,7 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     if (hasClippedListViewport(list, listBounds)) {
+      LogUtils.d(TAG, "Not jumping: the list is clipped by its parent.");
       return null;
     }
     if (hasPartsTakingFocus(itemNode, pivot)) {
