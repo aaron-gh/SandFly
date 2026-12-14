@@ -6,4 +6,5 @@
     <string name="radial_menu_cancel">لغو</string>
     <string name="radial_menu_closed">منو بسته شد</string>
     <string name="hint_radial_menu">وسط صفحه را لمس کنید و انگشت را به‌سمت موردی بلغزانید، سپس برای انتخاب آن بلند کنید. برای بستن، در وسط بلند کنید.</string>
+  <string name="hint_radial_menu_at_touch">جایی که منو باز شد لمس کنید و به سمت یک مورد بکشید، سپس برای انتخاب رها کنید. برای بستن، در مرکز رها کنید.</string>
 </resources>

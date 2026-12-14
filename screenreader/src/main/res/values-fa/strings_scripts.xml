@@ -187,4 +187,5 @@
     <string name="script_permission_files">خواندن، تغییر و حذف فایل‌ها در فضای ذخیره‌سازی مشترک</string>
     <string name="script_files_access">این اسکریپت برای SandFly به «دسترسی به همه فایل‌ها» نیاز دارد.</string>
     <string name="script_files_access_java">اسکریپت‌هایی که کد Java اجرا می‌کنند نیز این دسترسی را می‌گیرند: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+  <string name="item_details_properties">ویژگی‌ها</string>
 </resources>

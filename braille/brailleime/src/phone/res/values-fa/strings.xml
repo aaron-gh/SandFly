@@ -263,4 +263,13 @@
         <item quantity="one">%d پیشنهاد تکمیل خودکار</item>
         <item quantity="other">%d پیشنهاد تکمیل خودکار</item>
     </plurals>
+  <string name="title_pref_braille_word_suggestions">پیشنهادهای کلمه</string>
+  <string name="title_pref_braille_next_word_suggestions">پیشنهادهای کلمه بعدی</string>
+  <string name="title_pref_ignored_edges">لبه‌های نادیده‌گرفته‌شده</string>
+  <string name="title_pref_ignored_edge_top">لبه بالایی</string>
+  <string name="title_pref_ignored_edge_bottom">لبه پایینی</string>
+  <string name="title_pref_ignored_edge_left">لبه چپ</string>
+  <string name="title_pref_ignored_edge_right">لبه راست</string>
+  <string name="value_ignored_edge_off">خاموش</string>
+  <string name="value_ignored_edge_cm">%1$s سانتی‌متر</string>
 </resources>

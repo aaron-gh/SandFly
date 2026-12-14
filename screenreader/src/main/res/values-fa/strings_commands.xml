@@ -99,4 +99,11 @@
     <string name="command_choose_quick_task">انتخاب اشاره کارهای سریع</string>
     <string name="command_no_quick_tasks">بدون اشاره کارهای سریع</string>
     <string name="command_remove_quick_task">برداشتن از کارهای سریع</string>
+  <string name="commands_category_item_swipes">کشیدن روی مورد</string>
+  <string name="title_pref_item_gestures">ژست‌ها روی موارد</string>
+  <string name="shortcut_item_gestures_for_item">ژست‌ها برای این مورد</string>
+  <string name="item_gestures_add_rule">افزودن قانون</string>
+  <string name="item_gestures_applies_when">اعمال می‌شود وقتی</string>
+  <string name="item_gestures_delete_rule">حذف قانون</string>
+  <string name="item_gestures_new_name">قانون %1$d</string>
 </resources>

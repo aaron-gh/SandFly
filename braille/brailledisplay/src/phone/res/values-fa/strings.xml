@@ -345,4 +345,13 @@
     <string name="bd_turn_braille_on_screen_overlay_off">خروجی بریل در صفحه‌نمایش خاموش</string>
     <string name="pref_secondary_output_code_title">جدول بریل ثانویه</string>
     <string name="pref_secondary_output_code_none">هیچ‌کدام</string>
+  <string name="display_access_channel">برنامه‌های استفاده‌کننده از نمایشگر بریل</string>
+  <string name="display_access_ask_title">به %1$s اجازه داده شود از نمایشگر بریل شما استفاده کند؟</string>
+  <string name="display_access_ask_text">SandFly تا زمانی که اجازه دهید نمایشگر را نگه می‌دارد.</string>
+  <string name="display_access_warning">وقتی %1$s از نمایشگر بریل استفاده می‌کند، همه کلیدهای فشرده‌شده روی نمایشگر از جمله آنچه تایپ می‌کنید را دریافت می‌کند و آنچه انتخاب کند را روی سلول‌ها نشان می‌دهد. در این مدت SandFly از نمایشگر استفاده نمی‌کند. فقط به برنامه‌های مورد اعتماد اجازه دهید.</string>
+  <string name="display_access_allow">اجازه دادن</string>
+  <string name="display_access_deny">اجازه ندادن</string>
+  <string name="display_access_apps_title">برنامه‌های استفاده‌کننده از نمایشگر بریل</string>
+  <string name="display_access_apps_summary">برنامه‌هایی که اجازه می‌دهید می‌توانند با BRLTTY خودشان از نمایشگر بریل استفاده کنند. در این مدت SandFly از نمایشگر استفاده نمی‌کند و برنامه همه کلیدهای فشرده‌شده روی آن را دریافت می‌کند.</string>
+  <string name="display_access_apps_none">هیچ برنامه‌ای نمی‌تواند از نمایشگر بریل استفاده کند.</string>
 </resources>

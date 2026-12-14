@@ -55,4 +55,6 @@
   <string name="shortcut_next_heading_5">عنوان بعدی سطح ۵</string>
   <string name="shortcut_previous_heading_6">عنوان قبلی سطح ۶</string>
   <string name="shortcut_next_heading_6">عنوان بعدی سطح ۶</string>
+  <string name="shortcut_text_start">ابتدای متن</string>
+  <string name="shortcut_text_end">انتهای متن</string>
 </resources>

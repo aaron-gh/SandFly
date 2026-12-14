@@ -127,4 +127,19 @@
         <item quantity="one">‏<xliff:g id="count" example="1">%1$d</xliff:g> اعلان نقد جدید</item>
         <item quantity="other">‏<xliff:g id="count" example="6">%1$d</xliff:g> اعلان نقد جدید</item>
     </plurals>
+  <string name="directory_sort">مرتب‌سازی بر اساس</string>
+  <string name="directory_sort_name">نام، الف تا ی</string>
+  <string name="directory_sort_name_descending">نام، ی تا الف</string>
+  <string name="directory_sort_added">جدیدترین اضافه‌شده‌ها</string>
+  <string name="directory_sort_updated">به‌تازگی به‌روزشده‌ها</string>
+  <string name="directory_sort_rating">بالاترین امتیاز</string>
+  <string name="directory_sort_downloads">پربارگیری‌ترین‌ها</string>
+  <string name="directory_category">دسته‌بندی</string>
+  <string name="directory_category_of">دسته‌بندی %1$s</string>
+  <string name="directory_category_all">همه دسته‌ها</string>
+  <string name="directory_category_none">بدون دسته‌بندی</string>
+  <string name="directory_category_value">دسته‌بندی: %1$s</string>
+  <string name="directory_category_choose">انتخاب دسته‌بندی</string>
+  <string name="directory_no_categories">دسته‌بندی وجود ندارد</string>
+  <string name="directory_error_category">این دسته‌بندی برای این نوع مورد در دسترس نیست.</string>
 </resources>
