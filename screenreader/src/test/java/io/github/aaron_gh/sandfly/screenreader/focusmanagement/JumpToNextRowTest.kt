@@ -978,6 +978,76 @@ class JumpToNextRowTest {
     )
   }
 
+  @Test
+  fun aListViewOpenedOnTheCheckedRowCanJumpBackWithoutHistory() {
+    val (list, rows) = listViewOpenedAt(8)
+    assertEquals(7, FocusProcessorForLogicalNavigation.previousPlainListViewRow(list, rows.first()))
+  }
+
+  @Test
+  fun theTopListViewRowCanBePartlyClipped() {
+    val (list, rows) = listViewOpenedAt(4)
+    val pivot = rows.first()
+    pivot.unwrap().setBoundsInParent(Rect(0, -8, 100, 20))
+    assertEquals(3, FocusProcessorForLogicalNavigation.previousPlainListViewRow(list, pivot))
+  }
+
+  @Test
+  fun aCompoundOrUnindexedVisibleRowKeepsThePageScroll() {
+    val (compoundList, compoundRows) = listViewOpenedAt(4)
+    node(compoundRows[1])
+    assertEquals(
+      -1,
+      FocusProcessorForLogicalNavigation.previousPlainListViewRow(compoundList, compoundRows.first()),
+    )
+
+    val (unindexedList, unindexedRows) = listViewOpenedAt(4)
+    unindexedRows[1].unwrap().collectionItemInfo = null
+    assertEquals(
+      -1,
+      FocusProcessorForLogicalNavigation.previousPlainListViewRow(unindexedList, unindexedRows.first()),
+    )
+  }
+
+  @Test
+  fun onlyTheFirstVisibleItemOfAPositionableListViewCanJumpBack() {
+    val (list, rows) = listViewOpenedAt(4)
+    assertEquals(-1, FocusProcessorForLogicalNavigation.previousPlainListViewRow(list, rows[1]))
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertEquals(-1, FocusProcessorForLogicalNavigation.previousPlainListViewRow(list, rows.first()))
+    val (firstPage, firstRows) = listViewOpenedAt(0)
+    assertEquals(
+      -1,
+      FocusProcessorForLogicalNavigation.previousPlainListViewRow(firstPage, firstRows.first()),
+    )
+  }
+
+  private fun listViewOpenedAt(
+    first: Int,
+  ): Pair<AccessibilityNodeInfoCompat, List<AccessibilityNodeInfoCompat>> {
+    val list = node()
+    list.unwrap().apply {
+      className = "android.widget.ListView"
+      isScrollable = true
+      collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(14, 1, false)
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+    }
+    val rows = List(3) { index ->
+      node(list).also { row ->
+        row.unwrap().apply {
+          collectionItemInfo =
+            AccessibilityNodeInfo.CollectionItemInfo.obtain(first + index, 1, 0, 1, false, false)
+          val bounds = Rect(0, index * 20, 100, (index + 1) * 20)
+          setBoundsInScreen(bounds)
+          setBoundsInParent(bounds)
+        }
+      }
+    }
+    return list to rows
+  }
+
   private fun node(parent: AccessibilityNodeInfoCompat? = null): AccessibilityNodeInfoCompat {
     val raw = AccessibilityNodeInfo.obtain()
     // Distinct sources keep the nodes unequal.
