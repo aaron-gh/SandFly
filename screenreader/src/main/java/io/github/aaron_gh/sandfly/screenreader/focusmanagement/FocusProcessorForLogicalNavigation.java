@@ -6596,6 +6596,12 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the pivot filled the list when the scroll started, so no new item comes soon. */
     boolean pivotFillsList;
 
+    /** Whether the row structure or identity ruled out the neighboring-row search. */
+    boolean rejectedTwoRows;
+
+    /** Whether the two rows have already been reread after inconsistent bounds. */
+    boolean rereadTwoRows;
+
     /** Whether the pivot's item was cut off by the list's edge the scroll goes toward. */
     boolean itemCutAtStart;
 
@@ -6724,14 +6730,16 @@ public class FocusProcessorForLogicalNavigation {
    */
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   private static boolean readScrollChildren(
-      AccessibilityNodeInfoCompat parent, AccessibilityNodeInfoCompat list) {
+      AccessibilityNodeInfoCompat parent, AccessibilityNodeInfoCompat list, long deadline) {
     if (readChildrenAtOnce(parent)) {
       return true;
     }
     return parent.equals(list)
         && TextUtils.equals(parent.getClassName(), RecyclerView.class.getName())
+        && SystemClock.uptimeMillis() < deadline
         && parent.refresh()
         && parent.getChildCount() >= 3
+        && SystemClock.uptimeMillis() < deadline
         && readChildrenAtOnce(parent, parent.getChildCount() / 2);
   }
 
@@ -6754,6 +6762,7 @@ public class FocusProcessorForLogicalNavigation {
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
     AccessibilityNodeInfoCompat list = track.scrollable;
+    long readDeadline = WindowNodePrefetcher.readDeadline();
     // The items and their parts in one request, rather than a request per item below: while the
     // app lays out the scrolled page, each request waits for it.
     boolean itemsRead = BuildVersionUtils.isAtLeastT();
@@ -6765,7 +6774,7 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     if (itemsRead && track.itemParent.getChildCount() > 0) {
-      itemsRead = readScrollChildren(track.itemParent, list);
+      itemsRead = readScrollChildren(track.itemParent, list, readDeadline);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
     boolean childrenChanged = !children.equals(track.children);
@@ -6875,17 +6884,24 @@ public class FocusProcessorForLogicalNavigation {
         next = null;
       }
     }
-    if (next == null && shownItem == null && cleared && itemsRead && itemBounds != null) {
-      @Nullable TwoRowResult result = inTwoRows(track, children, nearest, sourceAction);
-      if (result != null) {
-        if (result.waitForRow()) {
-          return false;
-        }
-        next = result.target();
+    @Nullable TwoRowResult twoRows = null;
+    if (next == null && shownItem == null && cleared && itemsRead && itemBounds != null
+        && canLookInTwoRows(track, sourceAction)) {
+      twoRows = inTwoRows(track, children, nearest, sourceAction, readDeadline);
+      if (twoRows.decision() == TwoRowDecision.WAIT_FOR_ROW) {
+        return false;
       }
+      track.rejectedTwoRows = twoRows.decision() == TwoRowDecision.SKIP_FOR_SCROLL;
+      next = twoRows.target();
     }
     if (next == null) {
-      if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
+      if (twoRows != null && twoRows.prefetched()) {
+        // These rows were read after clearing the list's cache. Keep them and wait for any
+        // missing nodes only within the original scroll check's remaining budget.
+        WindowNodePrefetcher.prefetch(list, service.getPackageName(), readDeadline);
+      } else if (twoRows != null) {
+        readListAgain(list, readDeadline);
+      } else if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
         readListAgain(list);
       }
       // Prefetch can span frames; use the list's current child IDs for the reading order.
@@ -7352,95 +7368,166 @@ public class FocusProcessorForLogicalNavigation {
     return nearest;
   }
 
-  private record TwoRowResult(@Nullable AccessibilityNodeInfoCompat target, boolean waitForRow) {}
+  @VisibleForTesting
+  enum TwoRowDecision {
+    SEARCH,
+    USE_FULL_ORDER,
+    SKIP_FOR_SCROLL,
+    WAIT_FOR_ROW
+  }
+
+  @VisibleForTesting
+  record TwoRowResult(
+      TwoRowDecision decision, @Nullable AccessibilityNodeInfoCompat target, boolean prefetched) {
+    private TwoRowResult(TwoRowDecision decision, @Nullable AccessibilityNodeInfoCompat target) {
+      this(decision, target, false);
+    }
+  }
+
+  private boolean canLookInTwoRows(ScrollTrack track, NavigationAction action) {
+    AccessibilityNodeInfoCompat list = track.scrollable;
+    return !track.rejectedTwoRows
+        && action.inputMode == INPUT_MODE_TOUCH && isMoveToNextOrPreviousItem(action)
+        && track.pivotItem != null && track.headerToPass == null && !track.pivotFillsList
+        && list.equals(track.itemParent)
+        && TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        && (action.searchDirection == SEARCH_FOCUS_FORWARD
+            || action.searchDirection == SEARCH_FOCUS_BACKWARD)
+        && track.itemsComeBelow == (action.searchDirection == SEARCH_FOCUS_FORWARD)
+        && list.equals(listAtScrollStart) && childrenNotedForAction == track.actionCountAtStart
+        && track.actionCountAtStart == scrollActionCount;
+  }
 
   /**
    * Once an item comes on screen, try the remaining stops in the starting row and then the
    * adjoining row. A clipped starting row may have gained buttons since the swipe started.
-   * If either row is incomplete or has a custom order, leave it to the full list search.
    */
-  @SuppressWarnings("deprecation") // The unclipped row height is in its parent coordinates.
-  private @Nullable TwoRowResult inTwoRows(
+  private TwoRowResult inTwoRows(
       ScrollTrack track,
       List<AccessibilityNodeInfoCompat> children,
       AccessibilityNodeInfoCompat nearest,
-      NavigationAction action) {
+      NavigationAction action,
+      long readDeadline) {
     AccessibilityNodeInfoCompat list = track.scrollable;
-    if (action.inputMode != INPUT_MODE_TOUCH || !isMoveToNextOrPreviousItem(action)
-        || track.pivotItem == null
-        || track.headerToPass != null
-        || track.pivotFillsList
-        || !track.itemParent.equals(list)
-        || (action.searchDirection != SEARCH_FOCUS_FORWARD
-            && action.searchDirection != SEARCH_FOCUS_BACKWARD)
-        || track.itemsComeBelow != (action.searchDirection == SEARCH_FOCUS_FORWARD)) {
-      return null;
+    int position = children.indexOf(track.pivotItem);
+    int step = track.itemsComeBelow ? 1 : -1;
+    int to = position + step;
+    if (position < 0 || to < 0 || to >= children.size()) {
+      return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
     }
-    if (!hasAdjacentRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
-      int oldPosition = children.indexOf(track.pivotItem);
-      int step = track.itemsComeBelow ? 1 : -1;
-      int nextPosition = oldPosition + step;
-      if (oldPosition < 0 || nextPosition < 0 || nextPosition >= children.size()) {
-        return null;
+    AccessibilityNodeInfoCompat row = children.get(position);
+    AccessibilityNodeInfoCompat adjacent = children.get(to);
+    TwoRowDecision decision = twoRowDecision(
+        list, children, row, adjacent, track.listBounds, childTextsAtScrollStart, track.itemsComeBelow);
+    if (decision == TwoRowDecision.SKIP_FOR_SCROLL) {
+      return new TwoRowResult(decision, null);
+    }
+
+    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)) {
+      if (track.rereadTwoRows || !track.itemCutAtStart || !row.equals(track.callback.pivot)
+          || !canRecheckRows(list, children, row, adjacent, track.itemsComeBelow)
+          || SystemClock.uptimeMillis() >= readDeadline) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      AccessibilityNodeInfoCompat adjacent = children.get(nextPosition);
-      if (!track.itemCutAtStart || !track.pivotItem.equals(track.callback.pivot)
-          || !canRecheckRows(list, children, track.pivotItem, adjacent, track.itemsComeBelow)) {
-        return null;
+      String adjacentText = firstText(adjacent);
+      if (adjacentText.isEmpty() || SystemClock.uptimeMillis() >= readDeadline) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      // Bounds supplied on different frames can appear out of order. Use the same two IDs in
-      // consecutive slots of a complete, fresh read before choosing the target.
+      // A fresh cache read can reconcile bounds taken on two frames. Verify both the reading
+      // order and the text again, since a RecyclerView can reuse an attached node's ID.
+      track.rereadTwoRows = true;
       if (!BuildVersionUtils.isAtLeastT() || !service.clearCachedSubtree(list.unwrap())
-          || !list.refresh() || list.getChildCount() < 2 || !readScrollChildren(list, list)) {
-        return null;
+          || !list.refresh() || list.getChildCount() < 2
+          || SystemClock.uptimeMillis() >= readDeadline
+          || !readScrollChildren(list, list, readDeadline)) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
       children = childrenOf(list);
-      int old = children.indexOf(track.pivotItem);
-      int to = old + step;
-      if (old < 0 || to < 0 || to >= children.size()
-          || !adjacent.equals(children.get(to)) || !sameLabel(adjacent, children.get(to))
-          || !hasAdjacentRows(list, children, track.pivotItem, children.get(to), track.itemsComeBelow)) {
-        return null;
+      position = children.indexOf(row);
+      to = position + step;
+      if (position < 0 || to < 0 || to >= children.size()
+          || !adjacent.equals(children.get(to))
+          || !hasAdjacentRows(list, children, row, children.get(to), track.itemsComeBelow)) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      nearest = children.get(to);
-      if (!track.itemsComeBelow) {
-        Rect bounds = new Rect();
-        nearest.getBoundsInScreen(bounds);
-        if (bounds.top <= track.listBounds.top + 1 && hasHiddenPartsTakingFocus(nearest)) {
-          return new TwoRowResult(null, true);
-        }
+      row = children.get(position);
+      adjacent = children.get(to);
+      decision = twoRowDecision(
+          list, children, row, adjacent, track.listBounds, childTextsAtScrollStart, track.itemsComeBelow);
+      if (decision == TwoRowDecision.SEARCH && !adjacentText.equals(firstText(adjacent))) {
+        return new TwoRowResult(TwoRowDecision.SKIP_FOR_SCROLL, null);
       }
     }
-    AccessibilityNodeInfoCompat row = children.get(children.indexOf(track.pivotItem));
-    Rect shown = new Rect();
-    Rect size = new Rect();
-    row.getBoundsInScreen(shown);
-    row.getBoundsInParent(size);
-    if (size.isEmpty() || !isShownWhole(size, shown, track.listBounds)
-        || shown.width() * 10 < track.listBounds.width() * 9
-        || !sameLabel(row, track.pivotItem)
-        || hasExplicitRowOrder(list)) {
-      return null;
+    if (decision != TwoRowDecision.SEARCH) {
+      return new TwoRowResult(decision, null);
+    }
+    if (SystemClock.uptimeMillis() >= readDeadline) {
+      return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
+    }
+    boolean prefetched =
+        WindowNodePrefetcher.readRowParts(row, adjacent, service.getPackageName(), readDeadline);
+    if (SystemClock.uptimeMillis() >= readDeadline) {
+      return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null, prefetched);
+    }
+    AccessibilityNodeInfoCompat pivot = track.callback.pivot;
+    TwoRowResult result = nextInRows(row, adjacent, pivot, action.searchDirection);
+    AccessibilityNodeInfoCompat target = result.target();
+    if (target == null) {
+      return new TwoRowResult(result.decision(), null, prefetched);
+    }
+    AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(target);
+    if (target.equals(pivot) || !fresh.refresh() || !sameLabel(fresh, target)
+        || !AccessibilityNodeInfoUtils.isVisible(fresh)) {
+      return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null, prefetched);
+    }
+    return new TwoRowResult(TwoRowDecision.SEARCH, fresh, prefetched);
+  }
+
+  /** Which row shapes and texts let the usual reading order be searched within these two rows. */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent give the unclipped height.
+  static TwoRowDecision twoRowDecision(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat row,
+      AccessibilityNodeInfoCompat adjacent,
+      Rect viewport,
+      Map<AccessibilityNodeInfoCompat, String> initialTexts,
+      boolean below) {
+    if (hasExplicitRowOrder(list)) {
+      return TwoRowDecision.SKIP_FOR_SCROLL;
     }
     for (AccessibilityNodeInfoCompat child : children) {
       if (hasExplicitRowOrder(child)
           || LocalTraversalOrder.isCompose(child)
           || WebInterfaceUtils.supportsWebActions(child)) {
-        return null;
+        return TwoRowDecision.SKIP_FOR_SCROLL;
       }
     }
-    WindowNodePrefetcher.readRowParts(row, nearest, service.getPackageName());
-    AccessibilityNodeInfoCompat pivot = track.callback.pivot;
-    AccessibilityNodeInfoCompat target = nextInRows(row, nearest, pivot, action.searchDirection);
-    if (target == null || target.equals(pivot)) {
-      return null;
+    String start = initialTexts.get(row);
+    if (TextUtils.isEmpty(start) || !start.equals(firstText(row))) {
+      return TwoRowDecision.SKIP_FOR_SCROLL;
     }
-    AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(target);
-    if (!fresh.refresh() || !sameLabel(fresh, target)
-        || !AccessibilityNodeInfoUtils.isVisible(fresh)) {
-      return null;
+    if (!below) {
+      Rect bounds = new Rect();
+      adjacent.getBoundsInScreen(bounds);
+      if (bounds.top <= viewport.top + 1 && hasHiddenPartsTakingFocus(adjacent)) {
+        return TwoRowDecision.WAIT_FOR_ROW;
+      }
     }
-    return new TwoRowResult(fresh, false);
+    String adjacentStart = initialTexts.get(adjacent);
+    if (!TextUtils.isEmpty(adjacentStart) && !adjacentStart.equals(firstText(adjacent))) {
+      return TwoRowDecision.SKIP_FOR_SCROLL;
+    }
+    Rect shown = new Rect();
+    Rect size = new Rect();
+    row.getBoundsInScreen(shown);
+    row.getBoundsInParent(size);
+    if (size.isEmpty() || !isShownWhole(size, shown, viewport)
+        || shown.width() * 10 < viewport.width() * 9) {
+      return TwoRowDecision.USE_FULL_ORDER;
+    }
+    return TwoRowDecision.SEARCH;
   }
 
   /** Allow one fresh read only if the two plain rows are already direct neighbors. */
@@ -7462,32 +7549,39 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   @VisibleForTesting
-  static @Nullable AccessibilityNodeInfoCompat nextInRows(
+  static TwoRowResult nextInRows(
       AccessibilityNodeInfoCompat row,
       AccessibilityNodeInfoCompat nearest,
       AccessibilityNodeInfoCompat pivot,
       @SearchDirection int direction) {
     OrderedTraversalStrategy from = new OrderedTraversalStrategy(row);
-    if (from.missesChildren() || !from.containsNode(pivot) || !plainRow(from)) {
-      return null;
+    TwoRowDecision fromDecision = rowOrderDecision(from);
+    if (fromDecision != TwoRowDecision.SEARCH) {
+      return new TwoRowResult(fromDecision, null);
+    }
+    if (!from.containsNode(pivot)) {
+      return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
     }
     AccessibilityNodeInfoCompat target =
         TraversalStrategyUtils.searchFocus(
             from, pivot, direction,
             NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, from.getSpeakingNodesCache()));
-    if (target == null) {
-      OrderedTraversalStrategy to = new OrderedTraversalStrategy(nearest);
-      if (to.missesChildren() || !plainRow(to)) {
-        return null;
-      }
-      target = TraversalStrategyUtils.findFirstFocusInNodeTree(
-          to, nearest, direction,
-          NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, to.getSpeakingNodesCache()));
+    if (target != null) {
+      return new TwoRowResult(TwoRowDecision.SEARCH, target);
     }
-    return target;
+    OrderedTraversalStrategy to = new OrderedTraversalStrategy(nearest);
+    TwoRowDecision toDecision = rowOrderDecision(to);
+    if (toDecision != TwoRowDecision.SEARCH) {
+      return new TwoRowResult(toDecision, null);
+    }
+    target = TraversalStrategyUtils.findFirstFocusInNodeTree(
+        to, nearest, direction,
+        NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, to.getSpeakingNodesCache()));
+    return new TwoRowResult(
+        target == null ? TwoRowDecision.USE_FULL_ORDER : TwoRowDecision.SEARCH, target);
   }
 
-  private static boolean plainRow(OrderedTraversalStrategy order) {
+  private static TwoRowDecision rowOrderDecision(OrderedTraversalStrategy order) {
     // missesChildren() only reports parents for which every child was unreadable.
     // Count edges in this small subtree to catch a single missing child as well.
     List<AccessibilityNodeInfoCompat> nodes = order.dumpTree();
@@ -7497,12 +7591,12 @@ public class FocusProcessorForLogicalNavigation {
       if (hasExplicitRowOrder(element) || element.isScrollable()
           || LocalTraversalOrder.isCompose(element)
           || WebInterfaceUtils.supportsWebActions(element)) {
-        return false;
+        return TwoRowDecision.SKIP_FOR_SCROLL;
       }
     }
-    return expected == nodes.size();
+    return !order.missesChildren() && expected == nodes.size()
+        ? TwoRowDecision.SEARCH : TwoRowDecision.USE_FULL_ORDER;
   }
-
 
   /**
    * Check adjacency on the list's children, before mixing in later bounds from a refresh.
@@ -9615,11 +9709,15 @@ public class FocusProcessorForLogicalNavigation {
    * the app's. Android 12 and older can't clear part of the cache, so this does nothing there.
    */
   private void readListAgain(AccessibilityNodeInfoCompat scrollable) {
+    readListAgain(scrollable, WindowNodePrefetcher.readDeadline());
+  }
+
+  private void readListAgain(AccessibilityNodeInfoCompat scrollable, long deadline) {
     if (!BuildVersionUtils.isAtLeastT()) {
       return;
     }
     service.clearCachedSubtree(scrollable.unwrap());
-    WindowNodePrefetcher.prefetch(scrollable, service.getPackageName());
+    WindowNodePrefetcher.prefetch(scrollable, service.getPackageName(), deadline);
   }
 
   /**

@@ -176,17 +176,22 @@ object WindowNodePrefetcher {
       else -> false
     }
 
+  /** A scroll check can share this deadline between a row read and the full list read. */
   @JvmStatic
-  fun prefetch(root: AccessibilityNodeInfoCompat, ownPackage: String) {
+  fun readDeadline(): Long = SystemClock.uptimeMillis() + MAX_WAIT_MS
+
+  @JvmStatic
+  @JvmOverloads
+  fun prefetch(root: AccessibilityNodeInfoCompat, ownPackage: String, deadline: Long = readDeadline()) {
+    val start = SystemClock.uptimeMillis()
     if (
       Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         TextUtils.equals(root.packageName, ownPackage) ||
-        running.get() >= THREADS
+        running.get() >= THREADS || start >= deadline
     ) {
       return
     }
-    val start = SystemClock.uptimeMillis()
-    val walk = Walk(start + MAX_WAIT_MS)
+    val walk = Walk(deadline)
     walk.submit(root.unwrap(), inLongItem = LongItem.isInLongItem(root) || LongItem.isLongItem(root))
     walk.await()
     if (LogUtils.shouldLog(Log.DEBUG)) {
@@ -275,24 +280,27 @@ object WindowNodePrefetcher {
     row: AccessibilityNodeInfoCompat,
     neighbor: AccessibilityNodeInfoCompat,
     ownPackage: String,
-  ) {
+    deadline: Long,
+  ): Boolean {
     if (
       Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         row.packageName == null ||
         !TextUtils.equals(row.packageName, neighbor.packageName) ||
         TextUtils.equals(row.packageName, ownPackage) ||
         running.get() >= THREADS ||
-        row.childCount + neighbor.childCount !in 2..16
+        row.childCount + neighbor.childCount !in 2..16 ||
+        SystemClock.uptimeMillis() >= deadline
     ) {
-      return
+      return false
     }
-    val walk = Walk(SystemClock.uptimeMillis() + MAX_WAIT_MS, stopOnFailure = true)
+    val walk = Walk(deadline, stopOnFailure = true)
     for (parent in listOf(row.unwrap(), neighbor.unwrap())) {
       for (index in 0 until parent.childCount) {
         walk.submit(parent, inLongItem = false, rowIndex = index)
       }
     }
     walk.await()
+    return true
   }
 
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
