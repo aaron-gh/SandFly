@@ -35,6 +35,21 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class JumpToNextRowTest {
+  @Test
+  fun onlyTheRevealedRowCanBeStaleAfterMovingToItsControl() {
+    val row = node()
+    val other = node()
+    fun canCheck(pivot: AccessibilityNodeInfoCompat?, serial: Int, elapsed: Long) =
+      FocusProcessorForLogicalNavigation.canCheckRowAfterChildMove(row, pivot, 12, serial, elapsed)
+    assertTrue(canCheck(row, 14, 80))
+    assertFalse(canCheck(row, 13, 80))
+    assertFalse(canCheck(row, 15, 80))
+    assertFalse(canCheck(other, 14, 80))
+    assertFalse(canCheck(null, 14, 80))
+    assertFalse(canCheck(row, 14, 5000))
+  }
+
+
 
   @Test
   fun recognizesOnlyTheMissingPartOfTheFocusedRow() {

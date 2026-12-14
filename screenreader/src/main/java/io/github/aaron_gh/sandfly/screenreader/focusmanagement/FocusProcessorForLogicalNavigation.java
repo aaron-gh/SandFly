@@ -1274,9 +1274,10 @@ public class FocusProcessorForLogicalNavigation {
         pivot == null ? AccessibilityServiceCompatUtils.getRootInActiveWindow(service) : null;
     // A scroll focus can have succeeded while Android's cached focus is missing or still on the
     // old node. Check our last successful native move only when it disagrees with that cache.
+    boolean recentScroll = lastAutoScrollUptime != 0
+        && SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS;
     if (isMoveToNextOrPreviousItem(navigationAction)
-        && lastAutoScrollUptime != 0
-        && SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
+        && (recentScroll || mayStillReportRevealedRow(navigationAction, pivot))
         && (pivot == null || !WebInterfaceUtils.supportsWebActions(pivot))
         && actorState != null
         && actorState.getFocusHistory() != null) {
@@ -1290,7 +1291,8 @@ public class FocusProcessorForLogicalNavigation {
             && !WebInterfaceUtils.supportsWebActions(latest)
             && latest.refresh()
             && latest.isAccessibilityFocused()
-            && AccessibilityNodeInfoUtils.isVisible(latest)) {
+            && AccessibilityNodeInfoUtils.isVisible(latest)
+            && (recentScroll || (pivot != null && pivot.equals(latest.getParent())))) {
           LogUtils.d(TAG, "Continuing from the native focus set after the scroll.");
           pivot = latest;
         }
@@ -5849,6 +5851,31 @@ public class FocusProcessorForLogicalNavigation {
         && callback.previousRowJump.list().unwrap().equals(event.getSource())) {
       processor.scrollCallback = null;
     }
+  }
+
+  /**
+   * Showing a clipped row and moving into one of its controls can finish before the focus event
+   * for that control arrives. Only the next move can still start from the row in this sequence.
+   * Check the control with the app before using it, just as after a normal list scroll.
+   */
+  private boolean mayStillReportRevealedRow(
+      NavigationAction action, @Nullable AccessibilityNodeInfoCompat pivot) {
+    FocusedRowReveal reveal = focusedRowReveal;
+    return action.inputMode == INPUT_MODE_TOUCH
+        && reveal != null && reveal.record != null
+        && canCheckRowAfterChildMove(
+            reveal.focus, pivot, reveal.navigationAtStart, navigationSerial,
+            SystemClock.uptimeMillis() - reveal.record.autoScrolledTime);
+  }
+
+  @VisibleForTesting
+  static boolean canCheckRowAfterChildMove(
+      AccessibilityNodeInfoCompat row,
+      @Nullable AccessibilityNodeInfoCompat pivot,
+      int revealSerial,
+      int currentSerial,
+      long elapsed) {
+    return currentSerial == revealSerial + 2 && row.equals(pivot) && elapsed < MAX_DEFER_MS;
   }
 
   private boolean canJumpAfterFocusedRowReveal(
