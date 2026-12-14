@@ -93,9 +93,14 @@ class JumpToNextRowTest {
     assertTrue(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, next, start, false))
     assertFalse(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, start, other, true))
     assertFalse(FocusProcessorForLogicalNavigation.canRecheckRows(list, rows, next, other, false))
-    assertFalse(
-      FocusProcessorForLogicalNavigation.canRecheckRows(list, listOf(start, next), start, next, true)
-    )
+    start.unwrap().setBoundsInScreen(Rect(0, 0, 100, 40))
+    next.unwrap().setBoundsInScreen(Rect(0, 40, 100, 80))
+    val partial = listOf(start, next)
+    assertTrue(FocusProcessorForLogicalNavigation.canRecheckRows(list, partial, start, next, true))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, partial, start, next, true))
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, start, next, true))
+    node(list)
+    assertFalse(FocusProcessorForLogicalNavigation.canRecheckRows(list, partial, start, next, true))
   }
 
   @Test

@@ -6698,11 +6698,16 @@ public class FocusProcessorForLogicalNavigation {
    */
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   private static boolean readChildrenAtOnce(AccessibilityNodeInfoCompat parent) {
+    return readChildrenAtOnce(parent, 0);
+  }
+
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private static boolean readChildrenAtOnce(AccessibilityNodeInfoCompat parent, int firstChild) {
     try {
       return parent
               .unwrap()
               .getChild(
-                  0,
+                  firstChild,
                   AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS
                       | AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
                       | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
@@ -6711,6 +6716,23 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.w(TAG, "Could not read the list's items at once: %s", e);
       return false;
     }
+  }
+
+  /**
+   * Retry a batch when the first row could not be read from a RecyclerView. A row inside the
+   * list's visible range is less likely to be detached by the current scroll.
+   */
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private static boolean readScrollChildren(
+      AccessibilityNodeInfoCompat parent, AccessibilityNodeInfoCompat list) {
+    if (readChildrenAtOnce(parent)) {
+      return true;
+    }
+    return parent.equals(list)
+        && TextUtils.equals(parent.getClassName(), RecyclerView.class.getName())
+        && parent.refresh()
+        && parent.getChildCount() >= 3
+        && readChildrenAtOnce(parent, parent.getChildCount() / 2);
   }
 
   private static List<AccessibilityNodeInfoCompat> childrenOf(AccessibilityNodeInfoCompat node) {
@@ -6743,7 +6765,7 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     if (itemsRead && track.itemParent.getChildCount() > 0) {
-      itemsRead = readChildrenAtOnce(track.itemParent);
+      itemsRead = readScrollChildren(track.itemParent, list);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
     boolean childrenChanged = !children.equals(track.children);
@@ -6854,7 +6876,13 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (next == null && shownItem == null && cleared && itemsRead && itemBounds != null) {
-      next = inTwoRows(track, children, nearest, sourceAction);
+      @Nullable TwoRowResult result = inTwoRows(track, children, nearest, sourceAction);
+      if (result != null) {
+        if (result.waitForRow()) {
+          return false;
+        }
+        next = result.target();
+      }
     }
     if (next == null) {
       if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
@@ -7324,13 +7352,15 @@ public class FocusProcessorForLogicalNavigation {
     return nearest;
   }
 
+  private record TwoRowResult(@Nullable AccessibilityNodeInfoCompat target, boolean waitForRow) {}
+
   /**
    * Once an item comes on screen, try the remaining stops in the starting row and then the
    * adjoining row. A clipped starting row may have gained buttons since the swipe started.
    * If either row is incomplete or has a custom order, leave it to the full list search.
    */
   @SuppressWarnings("deprecation") // The unclipped row height is in its parent coordinates.
-  private @Nullable AccessibilityNodeInfoCompat inTwoRows(
+  private @Nullable TwoRowResult inTwoRows(
       ScrollTrack track,
       List<AccessibilityNodeInfoCompat> children,
       AccessibilityNodeInfoCompat nearest,
@@ -7347,25 +7377,39 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     if (!hasAdjacentRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
-      if (!track.itemCutAtStart || !track.pivotItem.equals(track.callback.pivot)
-          || !canRecheckRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
+      int oldPosition = children.indexOf(track.pivotItem);
+      int step = track.itemsComeBelow ? 1 : -1;
+      int nextPosition = oldPosition + step;
+      if (oldPosition < 0 || nextPosition < 0 || nextPosition >= children.size()) {
         return null;
       }
-      // A child supplied later than its siblings can belong to another animation frame.
-      // Keep both identities and require them to be adjacent in the fresh frame.
+      AccessibilityNodeInfoCompat adjacent = children.get(nextPosition);
+      if (!track.itemCutAtStart || !track.pivotItem.equals(track.callback.pivot)
+          || !canRecheckRows(list, children, track.pivotItem, adjacent, track.itemsComeBelow)) {
+        return null;
+      }
+      // Bounds supplied on different frames can appear out of order. Use the same two IDs in
+      // consecutive slots of a complete, fresh read before choosing the target.
       if (!BuildVersionUtils.isAtLeastT() || !service.clearCachedSubtree(list.unwrap())
-          || !list.refresh() || list.getChildCount() < 2 || !readChildrenAtOnce(list)) {
+          || !list.refresh() || list.getChildCount() < 2 || !readScrollChildren(list, list)) {
         return null;
       }
       children = childrenOf(list);
       int old = children.indexOf(track.pivotItem);
-      int to = old + (track.itemsComeBelow ? 1 : -1);
+      int to = old + step;
       if (old < 0 || to < 0 || to >= children.size()
-          || !nearest.equals(children.get(to)) || !sameLabel(nearest, children.get(to))
+          || !adjacent.equals(children.get(to)) || !sameLabel(adjacent, children.get(to))
           || !hasAdjacentRows(list, children, track.pivotItem, children.get(to), track.itemsComeBelow)) {
         return null;
       }
       nearest = children.get(to);
+      if (!track.itemsComeBelow) {
+        Rect bounds = new Rect();
+        nearest.getBoundsInScreen(bounds);
+        if (bounds.top <= track.listBounds.top + 1 && hasHiddenPartsTakingFocus(nearest)) {
+          return new TwoRowResult(null, true);
+        }
+      }
     }
     AccessibilityNodeInfoCompat row = children.get(children.indexOf(track.pivotItem));
     Rect shown = new Rect();
@@ -7396,7 +7440,7 @@ public class FocusProcessorForLogicalNavigation {
         || !AccessibilityNodeInfoUtils.isVisible(fresh)) {
       return null;
     }
-    return fresh;
+    return new TwoRowResult(fresh, false);
   }
 
   /** Allow one fresh read only if the two plain rows are already direct neighbors. */
@@ -7411,7 +7455,7 @@ public class FocusProcessorForLogicalNavigation {
     int dest = pos + (below ? 1 : -1);
     return pos >= 0 && dest >= 0 && dest < children.size()
         && TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
-        && children.size() == list.getChildCount()
+        && Math.abs(children.size() - list.getChildCount()) <= 1
         && pivot.getCollectionItemInfo() == null
         && nearest.getCollectionItemInfo() == null
         && nearest.equals(children.get(dest)) && sameLabel(children.get(pos), pivot);
