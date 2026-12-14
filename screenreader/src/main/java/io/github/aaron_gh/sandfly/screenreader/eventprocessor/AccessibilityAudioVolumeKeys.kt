@@ -57,8 +57,6 @@ class AccessibilityAudioVolumeKeys(
   private var started = false
   private var playing = false
   private var stoppedAt = NEVER
-  // Whether the only accessibility audio playing is the Bluetooth keep-awake track.
-  private var keepAwakeOnly = false
 
   /** Volume keys > Volume keys change speech volume while speaking. */
   var speechVolumeWhileSpeaking = false
@@ -124,19 +122,27 @@ class AccessibilityAudioVolumeKeys(
    * left to it.
    */
   fun suggestedStream(): Int {
+    if (!started) return AudioManager.USE_DEFAULT_STREAM_TYPE
     if (
-      !started ||
-        !FailoverTextToSpeech.shouldUseAccessibilityStream(context) ||
-        !(keepAwakeOnly ||
-          keepsFromAccessibilityStream(
-            playing,
-            stoppedAt,
-            SystemClock.uptimeMillis(),
-            speechVolumeWhileSpeaking && isSamsung(),
-          ))
+      FailoverTextToSpeech.shouldUseAccessibilityStream(context) &&
+        keepsFromAccessibilityStream(
+          playing,
+          stoppedAt,
+          SystemClock.uptimeMillis(),
+          speechVolumeWhileSpeaking && isSamsung(),
+        )
     ) {
-      return AudioManager.USE_DEFAULT_STREAM_TYPE
+      return idleStream()
     }
+    // The Bluetooth keep-awake track is media audio, which makes Android change the media volume
+    // for presses as if media played. Presses go where they would go without it.
+    val audio = audioManager ?: return AudioManager.USE_DEFAULT_STREAM_TYPE
+    if (BluetoothKeepAwake.isOnlyMusic(audio)) return streamBesideKeepAwake(idleStream())
+    return AudioManager.USE_DEFAULT_STREAM_TYPE
+  }
+
+  /** The stream Android changes for a press while no audio plays. */
+  private fun idleStream(): Int {
     val samsung = isSamsung()
     return streamWithoutAccessibilityAudio(
       samsung,
@@ -156,15 +162,12 @@ class AccessibilityAudioVolumeKeys(
   }
 
   private fun onPlaybackChanged(configs: List<AudioPlaybackConfiguration>) {
-    val players =
-      configs.count { it.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY }
-    val keepAwake = BluetoothKeepAwake.playingUsage() == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
-    val nowPlaying = speechPlays(players, keepAwake)
+    val nowPlaying =
+      configs.any { it.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY }
     if (playing && !nowPlaying) {
       stoppedAt = SystemClock.uptimeMillis()
     }
     playing = nowPlaying
-    keepAwakeOnly = players > 0 && !nowPlaying
   }
 
   /** Reads One UI's Settings > Sounds and vibration > Volume > Use Volume keys for media. */
@@ -193,14 +196,14 @@ class AccessibilityAudioVolumeKeys(
     @JvmStatic fun isSamsung(): Boolean = Build.MANUFACTURER.equals(SAMSUNG, ignoreCase = true)
 
     /**
-     * Whether speech or sounds play, with [players] accessibility players playing, one of them the
-     * Bluetooth keep-awake track if [keepAwake]. The keep-awake track keeps One UI on the
-     * accessibility stream, so presses are kept from it, but it isn't speech.
+     * The stream to suggest while the Bluetooth keep-awake track is the only media playing, with
+     * [idle] the stream presses change while no audio plays: that stream, or Android's choice when
+     * it is the media volume, which the track makes Android change anyway.
      */
     @VisibleForTesting
     @JvmStatic
-    fun speechPlays(players: Int, keepAwake: Boolean): Boolean =
-      players > (if (keepAwake) 1 else 0)
+    fun streamBesideKeepAwake(idle: Int): Int =
+      if (idle == AudioManager.STREAM_MUSIC) AudioManager.USE_DEFAULT_STREAM_TYPE else idle
 
     /** Whether the accessibility stream counts as active at [now], as One UI counts it. */
     @VisibleForTesting

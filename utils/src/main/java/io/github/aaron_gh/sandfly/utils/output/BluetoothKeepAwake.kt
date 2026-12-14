@@ -47,9 +47,10 @@ import kotlin.random.Random
  * Audio output > Keep Bluetooth devices awake: while speech plays on a Bluetooth output, plays a
  * looping near-silent track for the chosen time after SandFly's last speech or sound, so that the
  * headphones keep their audio stream and don't cut off the start of the next speech as they wake.
- * The track uses the usage of speech ([FailoverTextToSpeech.speechUsage]), so it keeps the same
- * stream active, and plays digital silence or quiet white noise at the chosen level, for
- * headphones whose noise gate treats very quiet audio as silence.
+ * The track is media audio, which shares the Bluetooth output with speech, and plays digital
+ * silence or quiet white noise at the chosen level, for headphones whose noise gate treats very
+ * quiet audio as silence. It is registered with [OwnPlayback], so that what watches the audio of
+ * other apps leaves it out, and [isMusicActive] leaves it out of whether media plays.
  *
  * The track is a static buffer that loops, so no thread writes to it. It stops when the time
  * passes, when it moves off Bluetooth, during calls, while an app records from the microphone,
@@ -88,8 +89,8 @@ object BluetoothKeepAwake {
 
   @Volatile private var session: Session? = null
 
-  // The usage of the track playing now, or null while none plays.
-  @Volatile private var playingUsage: Int? = null
+  // Whether the track plays now.
+  @Volatile private var playing = false
 
   // How long tracks that have stopped played, since SandFly started, and when the one playing now
   // started, in elapsed realtime, or 0.
@@ -97,6 +98,17 @@ object BluetoothKeepAwake {
   @Volatile private var playingSince = 0L
 
   private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+
+  /**
+   * Media audio, which shares the Bluetooth output with speech. Its content type sets it apart from
+   * the music of other apps in [OwnPlayback].
+   */
+  private val ATTRIBUTES: AudioAttributes by lazy {
+    AudioAttributes.Builder()
+      .setUsage(AudioAttributes.USAGE_MEDIA)
+      .setContentType(AudioAttributes.CONTENT_TYPE_UNKNOWN)
+      .build()
+  }
 
   // Makes and releases the track off the main thread. Its thread ends when it has nothing to do.
   private val worker: Executor =
@@ -140,8 +152,8 @@ object BluetoothKeepAwake {
     session?.queueUpdate()
   }
 
-  /** The usage of the keep-awake track playing now, or null while none plays. */
-  @JvmStatic fun playingUsage(): Int? = playingUsage
+  /** Whether the keep-awake track plays now. */
+  @JvmStatic fun isPlaying(): Boolean = playing
 
   /** How long the keep-awake track has played since SandFly started, in milliseconds. */
   @JvmStatic
@@ -151,16 +163,15 @@ object BluetoothKeepAwake {
   }
 
   /**
-   * [AudioManager.isMusicActive], leaving out the keep-awake track while it plays at the media
-   * volume, so that it doesn't count as media playing.
+   * [AudioManager.isMusicActive], leaving out the keep-awake track while it plays and for
+   * [OwnPlayback.END_MS] after, so that it doesn't count as media playing.
    */
   @JvmStatic
   fun isMusicActive(audio: AudioManager): Boolean {
     if (!audio.isMusicActive) return false
-    val usage = playingUsage ?: return true
-    if (streamOfUsage(usage) != AudioManager.STREAM_MUSIC) return true
+    if (!OwnPlayback.hasPlayers()) return true
     return try {
-      OwnPlayback.others(audio.activePlaybackConfigurations).any {
+      OwnPlayback.withoutPlayers(audio.activePlaybackConfigurations).any {
         it.audioAttributes.volumeControlStream == AudioManager.STREAM_MUSIC
       }
     } catch (e: RuntimeException) {
@@ -168,9 +179,9 @@ object BluetoothKeepAwake {
     }
   }
 
-  /** The volume stream of [usage], for the usages SandFly audio channel uses. */
-  private fun streamOfUsage(usage: Int): Int =
-    AudioAttributes.Builder().setUsage(usage).build().volumeControlStream
+  /** Whether the keep-awake track is the only media playing now. */
+  @JvmStatic
+  fun isOnlyMusic(audio: AudioManager): Boolean = playing && !isMusicActive(audio)
 
   /** The duration of the list value [value], [OFF] for none or one not known. */
   @JvmStatic
@@ -240,7 +251,7 @@ object BluetoothKeepAwake {
   }
 
   /** Follows the setting while the service runs. */
-  private class Session(private val context: Context) {
+  private class Session(context: Context) {
     private val prefs: SharedPreferences = SharedPreferencesUtils.getSharedPreferences(context)
     private val audio: AudioManager? = context.getSystemService(AudioManager::class.java)
     @Volatile private var durationMs = OFF
@@ -265,7 +276,6 @@ object BluetoothKeepAwake {
 
     // Used on the worker thread.
     private var track: AudioTrack? = null
-    private var trackUsage = 0
     private var trackNoise: Int? = null
     private var failedAt = NEVER
     private val routing = AudioRouting.OnRoutingChangedListener { queueUpdate() }
@@ -279,14 +289,13 @@ object BluetoothKeepAwake {
       durationMs = duration
       noiseDb = noise
       mainHandler.post { watch(!stopped && durationMs != OFF) }
-      // The audio channel may have changed, which the track follows.
-      if (changed || durationMs != OFF) queueUpdate()
+      if (changed) queueUpdate()
     }
 
     fun noteAudio() {
       if (durationMs == OFF || stopped) return
       lastAudioAt = SystemClock.elapsedRealtime()
-      if (playingUsage == null && bluetoothConnected) queueUpdate()
+      if (!playing && bluetoothConnected) queueUpdate()
     }
 
     /** Notes whether a Bluetooth output is connected, and checks the track. On the main thread. */
@@ -354,43 +363,39 @@ object BluetoothKeepAwake {
     /** Starts, keeps or stops the track. On the worker thread. */
     private fun update() {
       val now = SystemClock.elapsedRealtime()
-      val usage = FailoverTextToSpeech.speechUsage(context)
       val wanted =
         !stopped &&
           bluetoothConnected &&
           withinDuration(durationMs, lastAudioAt, now) &&
           !LowLatencyAudio.isMicrophoneInUse() &&
           audio?.mode == AudioManager.MODE_NORMAL &&
-          playsOnBluetooth(usage)
+          playsOnBluetooth()
       if (!wanted) {
         mainHandler.removeCallbacks(timeUp)
         release()
         return
       }
-      if (track != null && (trackUsage != usage || trackNoise != noiseDb)) release()
+      if (track != null && trackNoise != noiseDb) release()
       if (track == null) {
         if (failedAt != NEVER && now - failedAt < RETRY_MS) return
-        create(usage)
+        create()
       }
       mainHandler.removeCallbacks(timeUp)
       remainingMs(durationMs, lastAudioAt, now)?.let { mainHandler.postDelayed(timeUp, it) }
     }
 
     /**
-     * Whether audio of [usage] plays on a Bluetooth output: where the track plays, while it does,
-     * otherwise where Android routes the usage, or before Android 13, whether a Bluetooth output
-     * other than a call headset is connected.
+     * Whether media plays on a Bluetooth output: where the track plays, while it does, otherwise
+     * where Android routes media, or before Android 13, whether a Bluetooth output other than a
+     * call headset is connected.
      */
-    private fun playsOnBluetooth(usage: Int): Boolean {
+    private fun playsOnBluetooth(): Boolean {
       track?.routedDevice?.let {
-        return isBluetooth(it.type)
-      }
-      LowLatencyAudio.detourFor(usage)?.let {
         return isBluetooth(it.type)
       }
       val audio = audio ?: return false
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        audio.getAudioDevicesForAttributes(attributes(usage)).firstOrNull()?.let {
+        audio.getAudioDevicesForAttributes(ATTRIBUTES).firstOrNull()?.let {
           return isBluetooth(it.type)
         }
       }
@@ -399,14 +404,14 @@ object BluetoothKeepAwake {
       }
     }
 
-    private fun create(usage: Int) {
+    private fun create() {
       val noise = noiseDb
       val samples = noise(noise, LOOP_FRAMES)
       var made: AudioTrack? = null
       try {
         val created =
           AudioTrack.Builder()
-            .setAudioAttributes(attributes(usage))
+            .setAudioAttributes(ATTRIBUTES)
             .setAudioFormat(
               AudioFormat.Builder()
                 .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
@@ -422,20 +427,17 @@ object BluetoothKeepAwake {
           throw IllegalStateException("the track took only part of the buffer")
         }
         created.setLoopPoints(0, LOOP_FRAMES, -1)
-        // The low-latency track can play away from where Android routes speech.
-        LowLatencyAudio.detourFor(usage)?.let { created.preferredDevice = it }
         created.addOnRoutingChangedListener(routing, mainHandler)
         // Before it plays, so that what watches the audio of other apps leaves it out. The volume
         // stays at 1: a muted track doesn't count as playing.
-        OwnPlayback.update(this, setOf(usage))
-        playingUsage = usage
+        OwnPlayback.setPlayer(this, ATTRIBUTES.usage, ATTRIBUTES.contentType)
+        playing = true
         created.play()
         track = created
-        trackUsage = usage
         trackNoise = noise
         failedAt = NEVER
         playingSince = SystemClock.elapsedRealtime()
-        LogUtils.d(TAG, "Track started, usage %d, noise %s dBFS", usage, noise ?: "none")
+        LogUtils.d(TAG, "Track started, noise %s dBFS", noise ?: "none")
       } catch (e: Throwable) {
         LogUtils.e(TAG, "Cannot play the keep-awake track: %s", e)
         failedAt = SystemClock.elapsedRealtime()
@@ -443,35 +445,29 @@ object BluetoothKeepAwake {
           it.removeOnRoutingChangedListener(routing)
           it.release()
         }
-        playingUsage = null
-        OwnPlayback.update(this, emptySet())
+        playing = false
+        OwnPlayback.removePlayer(this)
       }
     }
 
     /** Stops and releases the track. On the worker thread. */
     private fun release() {
-      val playing = track ?: return
+      val current = track ?: return
       track = null
       try {
-        playing.removeOnRoutingChangedListener(routing)
-        playing.stop()
+        current.removeOnRoutingChangedListener(routing)
+        current.stop()
       } catch (e: IllegalStateException) {
         // Stopped already.
       } finally {
-        playing.release()
+        current.release()
       }
       val since = playingSince
       if (since != 0L) playedMs += SystemClock.elapsedRealtime() - since
       playingSince = 0L
-      playingUsage = null
-      OwnPlayback.update(this, emptySet())
+      playing = false
+      OwnPlayback.removePlayer(this)
       LogUtils.d(TAG, "Track stopped")
     }
-
-    private fun attributes(usage: Int): AudioAttributes =
-      AudioAttributes.Builder()
-        .setUsage(usage)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-        .build()
   }
 }

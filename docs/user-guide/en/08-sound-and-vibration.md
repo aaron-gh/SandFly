@@ -337,7 +337,7 @@ Some Bluetooth headphones and speakers turn off their audio after a time without
 - **30 seconds**, **1 minute**, **5 minutes** or **15 minutes**: the track plays for that time after the last SandFly speech or sound. The next speech or sound starts it again.
 - **Always while connected**: the track plays the whole time SandFly audio goes to a connected Bluetooth device.
 
-The track plays at the volume chosen in **SandFly audio channel**. It stops when speech moves to another output, during calls and while an app records with the microphone. It doesn't lower other audio.
+The track plays as media audio, at the media volume. It stops when media moves to another output, during calls and while an app records with the microphone. It doesn't lower other audio. SandFly doesn't count it as media playing: the **Media playing** condition of rules, **While media plays** for notifications and volume keys work as without it. Android and other apps count it as media playing, so with the screen off, volume keys change the media volume while it plays.
 
 **Audio output** > **Keep-awake noise level** sets what the track plays: **Silent**, the default, or quiet noise at -90 to -50 dBFS. Some devices treat very quiet audio as silence and turn off their audio anyway; for those, choose a higher level. Start at -90 dBFS and choose the next level until speech starts in full. The setting is shown while **Keep Bluetooth devices awake** isn't **Off**.
 

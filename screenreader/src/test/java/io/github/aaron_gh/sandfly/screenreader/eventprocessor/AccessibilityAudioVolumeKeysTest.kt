@@ -16,11 +16,12 @@
 
 package io.github.aaron_gh.sandfly.screenreader.eventprocessor
 
+import android.media.AudioManager
 import android.media.AudioManager.STREAM_MUSIC
 import android.media.AudioManager.STREAM_RING
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.isAccessibilityStreamActive
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.keepsFromAccessibilityStream
-import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.speechPlays
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.streamBesideKeepAwake
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.streamWithoutAccessibilityAudio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -32,19 +33,13 @@ import org.junit.runners.JUnit4
 @RunWith(JUnit4::class)
 class AccessibilityAudioVolumeKeysTest {
   @Test
-  fun keepAwakeTrackAlone_isNotSpeech() {
-    assertFalse(speechPlays(players = 1, keepAwake = true))
+  fun keepAwakeTrack_ringerStreamIsKept() {
+    assertEquals(STREAM_RING, streamBesideKeepAwake(STREAM_RING))
   }
 
   @Test
-  fun speechWithKeepAwakeTrack_isSpeech() {
-    assertTrue(speechPlays(players = 2, keepAwake = true))
-  }
-
-  @Test
-  fun anyPlayerWithoutKeepAwakeTrack_isSpeech() {
-    assertTrue(speechPlays(players = 1, keepAwake = false))
-    assertFalse(speechPlays(players = 0, keepAwake = false))
+  fun keepAwakeTrack_mediaStreamIsLeftToAndroid() {
+    assertEquals(AudioManager.USE_DEFAULT_STREAM_TYPE, streamBesideKeepAwake(STREAM_MUSIC))
   }
 
   @Test

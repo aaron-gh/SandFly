@@ -28,6 +28,7 @@ import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 
 /**
  * Changes the volume for a volume key press kept from Android, as Android does for the key.
@@ -63,7 +64,7 @@ class VolumeKeyVolume(private val context: Context) {
     val session = session
     val info = session?.playbackInfo
     if (session == null || info == null) {
-      val suggested = streamWithoutSession(stream, audio.isMusicActive)
+      val suggested = streamWithoutSession(stream, BluetoothKeepAwake.isMusicActive(audio))
       note(repeated, "suggests ${VolumeKeyLog.streamName(suggested)}")
       audio.adjustSuggestedStreamVolume(direction, suggested, flags)
       return
@@ -74,7 +75,11 @@ class VolumeKeyVolume(private val context: Context) {
       return
     }
     val suggested =
-      localSessionStream(info.audioAttributes.volumeControlStream, stream, audio.isMusicActive)
+      localSessionStream(
+        info.audioAttributes.volumeControlStream,
+        stream,
+        BluetoothKeepAwake.isMusicActive(audio),
+      )
     note(repeated, "suggests ${VolumeKeyLog.streamName(suggested)} for ${session.packageName}")
     audio.adjustSuggestedStreamVolume(direction, suggested, flags)
   }
@@ -92,7 +97,7 @@ class VolumeKeyVolume(private val context: Context) {
    */
   private fun prefersStream(stream: Int, audio: AudioManager): Boolean =
     stream == AudioManager.STREAM_VOICE_CALL ||
-      (stream == AudioManager.STREAM_MUSIC && audio.isMusicActive)
+      (stream == AudioManager.STREAM_MUSIC && BluetoothKeepAwake.isMusicActive(audio))
 
   /** The session Android gives volume keys to, or null when none plays or none can be seen. */
   private fun volumeSession(): MediaController? {
