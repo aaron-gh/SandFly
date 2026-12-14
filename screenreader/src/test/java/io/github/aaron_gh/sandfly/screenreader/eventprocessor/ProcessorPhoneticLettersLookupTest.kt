@@ -24,6 +24,7 @@ import java.util.function.Function
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -167,5 +168,50 @@ class ProcessorPhoneticLettersLookupTest {
     assertEquals("Bravo", ProcessorPhoneticLetters.getPhoneticLetterWithMap("ru-RU", "B", map)?.toString())
     assertEquals("Bravo", ProcessorPhoneticLetters.getPhoneticLetterWithMap("ru", "b", map)?.toString())
     assertEquals("Борис", ProcessorPhoneticLetters.getPhoneticLetterWithMap("ru-RU", "Б", map)?.toString())
+  }
+
+  @Test
+  fun kanaWithASystemLanguageWithoutThemUsesTheSpokenLanguage() {
+    // The system language is Mongolian, which has no phonetic words; the kana is spoken in Japanese.
+    val cs =
+      ProcessorPhoneticLetters.getPhoneticLetterWithMap(
+        listOf("mn-MN", "ja-JP"),
+        "あ",
+        realPhoneticLetterMap(),
+      )
+    assertEquals("アサヒノ ア", cs?.toString())
+    assertEquals(Locale.forLanguageTag("ja-JP"), localeSpanOf(cs))
+  }
+
+  @Test
+  fun firstLocaleWithAWordWins() {
+    val cs =
+      ProcessorPhoneticLetters.getPhoneticLetterWithMap(
+        listOf("ja-JP", "en-US"),
+        "a",
+        realPhoneticLetterMap(),
+      )
+    assertEquals("アルファー", cs?.toString())
+    assertEquals(Locale.forLanguageTag("ja-JP"), localeSpanOf(cs))
+  }
+
+  @Test
+  fun englishComesAfterEveryLocale() {
+    val map =
+      Function<String, Map<String, String>> { locale ->
+        when (locale) {
+          "ru" -> mapOf("б" to "Борис")
+          "en-US" -> mapOf("b" to "Bravo")
+          else -> emptyMap()
+        }
+      }
+    val cs = ProcessorPhoneticLetters.getPhoneticLetterWithMap(listOf("mn", "ru-RU"), "Б", map)
+    assertEquals("Борис", cs?.toString())
+    assertEquals(Locale.forLanguageTag("ru-RU"), localeSpanOf(cs))
+    val latin = ProcessorPhoneticLetters.getPhoneticLetterWithMap(listOf("mn", "ru-RU"), "b", map)
+    assertEquals("Bravo", latin?.toString())
+    assertEquals(Locale.forLanguageTag("mn"), localeSpanOf(latin))
+    // Mongolian has no phonetic words of its own.
+    assertNull(ProcessorPhoneticLetters.getPhoneticLetterWithMap(listOf("mn"), "ө", map))
   }
 }

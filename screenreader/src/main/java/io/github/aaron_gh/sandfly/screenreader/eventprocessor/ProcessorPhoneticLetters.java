@@ -51,6 +51,7 @@ import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.output.CapitalLetterSpan;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl;
@@ -59,6 +60,7 @@ import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -269,8 +271,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
         || globalVariables.getPhoneticLetterTakesPlaceOfLetter(/* typing= */ false)) {
       return;
     }
-    String locale = traversalLocale(isSandFlyPackage);
-    CharSequence phoneticLetter = getPhoneticLetter(locale, letter);
+    CharSequence phoneticLetter = getTraversedPhoneticLetter(isSandFlyPackage, letter);
     if (phoneticLetter != null) {
       postPhoneticLetterRunnable(phoneticLetter, eventId);
       pendingUntil = SystemClock.uptimeMillis() + DELAY_READING_PHONETIC_LETTER;
@@ -280,7 +281,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
           "No phonetic letter for U+"
               + Integer.toHexString(letter.codePointAt(0)).toUpperCase(Locale.ROOT)
               + " in "
-              + locale);
+              + traversalLocale(isSandFlyPackage));
     }
   }
 
@@ -296,7 +297,7 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
       return Optional.empty();
     }
     return inPlaceOf(
-        letter, getPhoneticLetter(traversalLocale(isSandFlyPackage), letter.toString()), typing);
+        letter, getTraversedPhoneticLetter(isSandFlyPackage, letter.toString()), typing);
   }
 
   /**
@@ -406,6 +407,22 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   }
 
   /**
+   * Returns the phonetic word for a letter that the user moved over, typed or deleted: in the
+   * language picked with the language switcher, or the system language for SandFly's own text or
+   * when none is picked, else in the language the letter is spoken in, such as Japanese for kana
+   * with a system language that has no phonetic words for them.
+   */
+  private @Nullable CharSequence getTraversedPhoneticLetter(
+      boolean isSandFlyPackage, String letter) {
+    return getPhoneticLetterWithMap(
+        Arrays.asList(
+            traversalLocale(isSandFlyPackage),
+            LanguageSwitch.spokenLanguageOf(letter).toLanguageTag()),
+        letter,
+        this::getPhoneticLetterMap);
+  }
+
+  /**
    * Returns the locale of text that the user moves through: the one the user picked with the
    * language switcher, except for Backtalk's own text, which is always in the system language.
    */
@@ -511,29 +528,56 @@ public class ProcessorPhoneticLetters implements AccessibilityEventListener {
   @VisibleForTesting
   static @Nullable CharSequence getPhoneticLetterWithMap(
       String locale, String letter, Function<String, Map<String, String>> phoneticLetterMap) {
+    return getPhoneticLetterWithMap(Arrays.asList(locale), letter, phoneticLetterMap);
+  }
+
+  /**
+   * Maps a character to a phonetic letter in the first of {@code locales} that has one, as {@link
+   * #getPhoneticLetterWithMap(String, String, Function)} does for one locale, marked with that
+   * locale. English is tried after all of them, marked with the first.
+   */
+  @VisibleForTesting
+  static @Nullable CharSequence getPhoneticLetterWithMap(
+      List<String> locales,
+      String letter,
+      Function<String, Map<String, String>> phoneticLetterMap) {
+    for (String locale : locales) {
+      @Nullable String value = lookUpPhoneticLetter(locale, letter, phoneticLetterMap);
+      if (value != null) {
+        return withLocale(value, locale);
+      }
+    }
+    // As a last resort, fall back to English, so that Latin letters get phonetic words in a
+    // language with a country, such as ru-RU, as they do in one without, such as ru.
+    String first = locales.get(0);
+    @Nullable String value =
+        phoneticLetterMap
+            .apply(FALLBACK_LOCALE)
+            .get(letter.toLowerCase(Locale.forLanguageTag(first)));
+    return value == null ? null : withLocale(value, first);
+  }
+
+  /** Returns the phonetic word for {@code letter} in {@code locale} or its base language. */
+  private static @Nullable String lookUpPhoneticLetter(
+      String locale, String letter, Function<String, Map<String, String>> phoneticLetterMap) {
     String normalizedLocale = normalizePhoneticLocale(locale);
-    Locale spanLocale = Locale.forLanguageTag(locale);
     Locale normalizedParsed = LocaleUtils.parseLocaleString(normalizedLocale);
     if (normalizedParsed == null) {
       normalizedParsed = Locale.getDefault();
     }
-    String normalizedLetter = letter.toLowerCase(spanLocale);
+    String normalizedLetter = letter.toLowerCase(Locale.forLanguageTag(locale));
     String value = phoneticLetterMap.apply(normalizedLocale).get(normalizedLetter);
     if (value == null && !normalizedParsed.getCountry().isEmpty()) {
       // Get the letter for the base language, if possible.
       value = phoneticLetterMap.apply(normalizedParsed.getLanguage()).get(normalizedLetter);
     }
-    if (value == null) {
-      // As a last resort, fall back to English, so that Latin letters get phonetic words in a
-      // language with a country, such as ru-RU, as they do in one without, such as ru.
-      value = phoneticLetterMap.apply(FALLBACK_LOCALE).get(normalizedLetter);
-    }
-    // Attach the original locale to the phonetic letter so TTS keeps the user's voice.
-    SpannableString ss = null;
-    if (value != null) {
-      ss = new SpannableString(value);
-      ss.setSpan(new LocaleSpan(spanLocale), 0, ss.length(), 0);
-    }
+    return value;
+  }
+
+  /** Returns {@code word} marked with {@code locale}, so that TTS keeps the user's voice. */
+  private static CharSequence withLocale(String word, String locale) {
+    SpannableString ss = new SpannableString(word);
+    ss.setSpan(new LocaleSpan(Locale.forLanguageTag(locale)), 0, ss.length(), 0);
     return ss;
   }
 

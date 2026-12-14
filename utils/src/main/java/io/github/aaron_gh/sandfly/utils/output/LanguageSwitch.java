@@ -219,6 +219,32 @@ public final class LanguageSwitch {
     }
   }
 
+  /**
+   * Returns the language {@code text} is spoken in on its own, such as a letter: the language found
+   * from its writing while language switching is on, else the chosen language or the voice's.
+   */
+  public static Locale spokenLanguageOf(CharSequence text) {
+    @Nullable Locale found = null;
+    if (switchLanguages && text.length() > 0) {
+      Locale chosen = chosenLanguage;
+      // No guesser: it guesses from words, and keeps state for the utterance being spoken.
+      CharSequence marked =
+          markDetectedLanguages(
+              text,
+              chosen,
+              chosen != null ? chosen : voiceLanguage,
+              LanguageVoices.state(),
+              /* guesser= */ null);
+      if (marked instanceof Spanned spanned) {
+        LocaleSpan[] marks = spanned.getSpans(0, spanned.length(), LocaleSpan.class);
+        if (marks.length > 0) {
+          found = marks[0].getLocale();
+        }
+      }
+    }
+    return spokenLanguage(found);
+  }
+
   /** Tells the language guesser that the texts of a new utterance follow. */
   static void startUtterance() {
     if (!switchLanguages) {

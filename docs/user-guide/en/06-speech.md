@@ -235,6 +235,8 @@ The two phonetic letter settings each have four choices:
 - **After the letter, no delay, like "h hotel"**.
 - **Instead of the letter, like "hotel"**.
 
+Phonetic words are in the language chosen with the language switcher, else the system language. A letter that language has none for gets one in the language the letter is spoken in, such as Japanese for kana. Not every language has phonetic words.
+
 ### Speech dictionary {#speech-dictionary}
 
 **Speech** > **Speech dictionary** changes how text is spoken in all speech, such as a word said as another word, or a symbol said as a space. Entries apply in order, each to the text that the one before it left. They apply in SandFly settings too, except on the speech, symbol and braille dictionary screens and their dialogs, which are read as written.
