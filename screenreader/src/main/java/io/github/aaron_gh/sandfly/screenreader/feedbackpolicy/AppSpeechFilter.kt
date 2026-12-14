@@ -17,9 +17,12 @@
 package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.accessibilityservice.AccessibilityService
+import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
@@ -93,7 +96,8 @@ object AppSpeechFilter {
     val assistantPlaying: Boolean = false,
     /**
      * Whether an assistant's window is shown, a voice interaction window such as Gemini's over an
-     * app or the lock screen. The assistant plays no audio while it records.
+     * app or the lock screen, or a window of the assistant app over the lock screen. The assistant
+     * plays no audio while it records.
      */
     val assistantShown: Boolean = false,
     /** The package of the keyboard with its own speech that is shown, or null. */
@@ -214,6 +218,48 @@ object AppSpeechFilter {
   }
 
   /**
+   * Whether an app window with [packageName] at its root, shown over the lock screen, counts as an
+   * assistant's: the app is one of [assistantPackages], the apps that handle the assist and voice
+   * command intents, such as Gemini, whose window on Pixel phones is an activity, not a voice
+   * interaction window.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun isAssistantAppWindow(
+    packageName: CharSequence?,
+    assistantPackages: Set<String>,
+    ownPackage: String?,
+  ): Boolean {
+    val pkg = packageName?.toString() ?: return false
+    return pkg in assistantPackages && isAssistantWindowPackage(pkg, ownPackage)
+  }
+
+  /** The packages of the default handlers of the assist and voice command intents. */
+  @VisibleForTesting
+  @JvmStatic
+  fun assistantPackages(context: Context): Set<String> {
+    val packageManager = context.packageManager
+    val packages = HashSet<String>()
+    for (action in arrayOf(Intent.ACTION_ASSIST, Intent.ACTION_VOICE_COMMAND)) {
+      val pkg =
+        try {
+          packageManager
+            .resolveActivity(Intent(action), PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo
+            ?.packageName
+        } catch (e: RuntimeException) {
+          null
+        }
+      // "android" is the chooser, shown when no app is the default.
+      if (pkg != null && pkg != "android") packages += pkg
+    }
+    return packages
+  }
+
+  private fun isKeyguardLocked(context: Context): Boolean =
+    context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+
+  /**
    * Notes whether an assistant's window is shown, after the windows changed. Returns true when one
    * has just been shown, as speech playing then would be recorded with what the user says.
    */
@@ -223,20 +269,34 @@ object AppSpeechFilter {
     if (!watchesAssistant) return false
     var shownId = -1
     val seen = HashSet<Int>()
+    // Read once, and only when an app window not yet decided is listed.
+    var locked: Boolean? = null
     for (window in AccessibilityServiceCompatUtils.getWindows(service)) {
-      if (!isVoiceInteractionType(window.type)) continue
+      val voiceInteraction = isVoiceInteractionType(window.type)
+      if (!voiceInteraction && window.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
       val id = window.id
-      seen += id
       val counts =
         assistantWindows[id]
-          ?: run {
+          ?: if (voiceInteraction) {
             val pkg = window.root?.packageName
             val result = isAssistantWindowPackage(pkg, service.packageName)
             LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
             // A window without content yet is asked again at the next change.
             if (pkg != null) assistantWindows[id] = result
             result
+          } else {
+            // An app window is decided only over the lock screen, where an assistant's activity,
+            // such as Gemini's, is shown after its hotword. Unlocked, it would be the app itself.
+            val isLocked = locked ?: isKeyguardLocked(service).also { locked = it }
+            if (!isLocked) continue
+            val pkg = window.root?.packageName
+            val result =
+              isAssistantAppWindow(pkg, assistantPackages(service), service.packageName)
+            LogUtils.i(TAG, "App window %d of %s over the lock screen: assistant %b", id, pkg, result)
+            if (pkg != null) assistantWindows[id] = result
+            result
           }
+      seen += id
       if (counts && shownId == -1) shownId = id
     }
     assistantWindows.keys.retainAll(seen)
