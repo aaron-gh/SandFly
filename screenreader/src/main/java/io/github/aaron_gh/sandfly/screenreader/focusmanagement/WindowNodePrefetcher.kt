@@ -246,8 +246,34 @@ object WindowNodePrefetcher {
     stopped.set(true)
   }
 
+  /**
+   * Fills Android's cache for a small, positionable list. Start the reads of its top-level rows
+   * together because each request can wait for the app's next frame.
+   */
+  @JvmStatic
+  fun prefetchListRows(root: AccessibilityNodeInfoCompat, ownPackage: String): Boolean {
+    if (
+      Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        TextUtils.equals(root.packageName, ownPackage) ||
+        running.get() >= THREADS ||
+        root.childCount !in 2..16
+    ) {
+      return false
+    }
+    val walk = Walk(SystemClock.uptimeMillis() + MAX_WAIT_MS, stopOnFailure = true)
+    val raw = root.unwrap()
+    for (index in 0 until raw.childCount) {
+      walk.submit(raw, inLongItem = false, rowIndex = index)
+    }
+    walk.await()
+    return true
+  }
+
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
-  private class Walk(private val deadline: Long) {
+  private class Walk(
+    private val deadline: Long,
+    private val stopOnFailure: Boolean = false,
+  ) {
     private val lock = ReentrantLock()
     private val finished = lock.newCondition()
     private var pending = 0
@@ -256,14 +282,20 @@ object WindowNodePrefetcher {
     private val seen = ConcurrentHashMap.newKeySet<AccessibilityNodeInfo>()
     val nodes = AtomicInteger()
 
-    fun submit(node: AccessibilityNodeInfo, inLongItem: Boolean) {
+    fun submit(node: AccessibilityNodeInfo, inLongItem: Boolean, rowIndex: Int = -1) {
       lock.withLock { pending++ }
       try {
         executor.execute {
           running.incrementAndGet()
           try {
-            readChildren(node, inLongItem)
-          } catch (e: RuntimeException) {
+            if (rowIndex < 0) {
+              readChildren(node, inLongItem)
+            } else if (!stopped) {
+              readChild(node, rowIndex, inLongItem)
+            }
+          } catch (e: Throwable) {
+            if (!stopOnFailure && e !is RuntimeException) throw e
+            if (stopOnFailure) stopped = true
             Log.w(TAG, "Could not read nodes", e)
           } finally {
             running.decrementAndGet()
@@ -294,16 +326,20 @@ object WindowNodePrefetcher {
         if (stopped) {
           return
         }
-        val child = node.getChild(i, FLAGS) ?: continue
-        if (nodes.incrementAndGet() >= MAX_NODES) {
-          stopped = true
-          return
-        }
-        val compat = AccessibilityNodeInfoCompat.wrap(child)
-        // The order is not built inside web content, which is read through its own actions.
-        if (child.childCount > 0 && seen.add(child) && !WebInterfaceUtils.supportsWebActions(compat)) {
-          submit(child, inLongItem || LongItem.isLongItem(compat))
-        }
+        readChild(node, i, inLongItem)
+      }
+    }
+
+    private fun readChild(node: AccessibilityNodeInfo, index: Int, inLongItem: Boolean) {
+      val child = node.getChild(index, FLAGS) ?: return
+      if (nodes.incrementAndGet() >= MAX_NODES) {
+        stopped = true
+        return
+      }
+      val compat = AccessibilityNodeInfoCompat.wrap(child)
+      // The order is not built inside web content, which is read through its own actions.
+      if (child.childCount > 0 && seen.add(child) && !WebInterfaceUtils.supportsWebActions(compat)) {
+        submit(child, inLongItem || LongItem.isLongItem(compat))
       }
     }
 
