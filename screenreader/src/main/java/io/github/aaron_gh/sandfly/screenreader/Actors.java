@@ -644,6 +644,11 @@ class Actors {
             success &=
                 focuser.restoreActivatedItemAfterBack(eventId)
                     || focuserWindowChange.restoreLastFocusedNode(focus.screenState(), eventId);
+        case RESTORE_FOCUS_KEPT_AFTER_BACK ->
+            success &=
+                focuser.restoreActivatedItemAfterBack(eventId)
+                    || focuserWindowChange.restoreLastFocusedNodeAfterBack(
+                        focus.screenState(), eventId);
         case INITIAL_FOCUS_FOLLOW_INPUT ->
             success &=
                 focuserWindowChange.syncAccessibilityFocusAndInputFocus(

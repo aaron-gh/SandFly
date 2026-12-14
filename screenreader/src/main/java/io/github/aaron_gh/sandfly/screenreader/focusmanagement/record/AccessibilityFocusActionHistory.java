@@ -244,6 +244,9 @@ public final class AccessibilityFocusActionHistory {
   /** The window focus was in at the last Back. */
   private int backWindowId = -1;
 
+  /** Whether the app has run the pending Back, such as SandFly's settings showing a screen. */
+  private boolean backRunByApp;
+
   /** Focus at the last Back, and its item label then. */
   private @Nullable AccessibilityNodeInfoCompat focusAtBack;
 
@@ -601,6 +604,7 @@ public final class AccessibilityFocusActionHistory {
     }
     backTime = time;
     backWindowId = windowId;
+    backRunByApp = false;
     focusAtBack = (focus == null) ? null : AccessibilityNodeInfoCompat.obtain(focus);
     focusLabelAtBack = focusLabel;
   }
@@ -635,7 +639,26 @@ public final class AccessibilityFocusActionHistory {
     clearBack();
   }
 
+  /**
+   * Notes that the app runs a Back. Returns true when it runs the pending Back, one that SandFly ran
+   * or saw as a key, which the app runs once: otherwise the app's Back is a new one, to be noted
+   * with {@link #onBack} and {@link #onBackRunByApp()}.
+   */
+  public boolean takePendingBackForApp(long now) {
+    if (backRunByApp || !isBackPending(now)) {
+      return false;
+    }
+    backRunByApp = true;
+    return true;
+  }
+
+  /** Notes that the app runs the Back just noted with {@link #onBack}. */
+  public void onBackRunByApp() {
+    backRunByApp = true;
+  }
+
   private void clearBack() {
+    backRunByApp = false;
     backTime = -1;
     focusAtBack = null;
     focusLabelAtBack = null;
@@ -777,6 +800,7 @@ public final class AccessibilityFocusActionHistory {
 
     activatedItems.clear();
     backTime = -1;
+    backRunByApp = false;
     focusAtBack = null;
     focusLabelAtBack = null;
 

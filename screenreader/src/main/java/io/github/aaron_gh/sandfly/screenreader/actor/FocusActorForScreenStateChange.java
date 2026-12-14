@@ -23,6 +23,7 @@ import static io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARC
 
 import android.accessibilityservice.AccessibilityService;
 import android.graphics.Rect;
+import android.os.SystemClock;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
@@ -168,8 +169,41 @@ public class FocusActorForScreenStateChange {
     return found;
   }
 
+  /**
+   * Whether accessibility focus is still the node focused at the pending Back in the window with
+   * {@code windowId}, where the Back left it.
+   */
+  private boolean keepsFocusOfBack(int windowId) {
+    AccessibilityNodeInfoCompat focus =
+        focusFinder.findFocusCompat(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
+    boolean kept =
+        (focus != null)
+            && actorState
+                .getFocusHistory()
+                .isBackPendingAtFocus(SystemClock.uptimeMillis(), windowId, focus);
+    if (!kept) {
+      LogUtils.d(TAG, "Focus after Back left alone: focus moved since the Back");
+    }
+    return kept;
+  }
+
   /** Restores last focus from {@link AccessibilityFocusActionHistory} to the active window. */
   public boolean restoreLastFocusedNode(ScreenState screenState, EventId eventId) {
+    return restoreLastFocusedNode(screenState, eventId, /* afterBack= */ false);
+  }
+
+  /**
+   * After a Back that showed the screen before in the same window and left accessibility focus on
+   * the node focused at the Back, a control that both screens show, such as Navigate up, moves
+   * focus to the node focused last on the screen shown again, as when the Back takes focus away.
+   * Focus that moved since the Back is left alone.
+   */
+  public boolean restoreLastFocusedNodeAfterBack(ScreenState screenState, EventId eventId) {
+    return restoreLastFocusedNode(screenState, eventId, /* afterBack= */ true);
+  }
+
+  private boolean restoreLastFocusedNode(
+      ScreenState screenState, EventId eventId, boolean afterBack) {
 
     AccessibilityWindowInfo currentActiveWindow = screenState.getActiveWindow();
     AccessibilityFocusActionHistory.Reader history = actorState.getFocusHistory();
@@ -261,7 +295,10 @@ public class FocusActorForScreenStateChange {
       LogUtils.e(TAG, "Do not restore focus from the invalid node " + nodeToRestoreFocus);
       return false;
     }
-    if (hasFocusInWindow(windowId)) {
+    if (afterBack ? !keepsFocusOfBack(windowId) : hasFocusInWindow(windowId)) {
+      return true;
+    }
+    if (afterBack && nodeToRestoreFocus.isAccessibilityFocused()) {
       return true;
     }
     boolean success =

@@ -161,7 +161,7 @@ public class FocusProcessorForScreenStateChange {
       }
 
       if (hasValidAccessibilityFocusInWindow(currentActiveWindow)) {
-        returnToActivatedItemAfterBack(currentActiveWindow, history, eventId);
+        returnFocusAfterBack(screenState, currentActiveWindow, history, eventId);
         return FocusResult.FAIL_HAS_VALID_FOCUS;
       }
 
@@ -189,9 +189,11 @@ public class FocusProcessorForScreenStateChange {
   /**
    * A Back that shows the screen before in the same window, as SandFly's settings do, can leave
    * focus on a control that both screens show, such as Navigate up. Focus then still goes to the
-   * list item activated before, as when the Back takes focus away.
+   * list item activated before, or else to the item focused last on that screen, as when the Back
+   * takes focus away.
    */
-  private void returnToActivatedItemAfterBack(
+  private void returnFocusAfterBack(
+      ScreenState screenState,
       AccessibilityWindowInfo window,
       AccessibilityFocusActionHistory.Reader history,
       EventId eventId) {
@@ -203,7 +205,7 @@ public class FocusProcessorForScreenStateChange {
     AccessibilityNodeInfoCompat focus =
         accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
     if (focus != null && history.isBackPendingAtFocus(now, window.getId(), focus)) {
-      pipeline.input(eventId, new Interpretation.ID(Interpretation.ID.Value.FOCUS_KEPT_AFTER_BACK));
+      pipeline.input(eventId, Interpretation.WindowChange.focusKeptAfterBack(screenState));
     }
   }
 

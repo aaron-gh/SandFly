@@ -571,15 +571,18 @@ public class FocusManagerInternal {
 
   /**
    * Notes a Back that an app runs itself, such as SandFly's settings showing the screen before,
-   * unless a Back that SandFly ran or saw still waits for its list: that Back is the same one.
-   * Backs from the navigation bar or the system Back gesture don't reach SandFly otherwise.
+   * unless a Back that SandFly ran or saw still waits for its list and the app hasn't run it yet:
+   * that Back is the same one. Backs from the navigation bar or the system Back gesture don't
+   * reach SandFly otherwise. Each Back the app runs after that is a new one, such as Navigate up
+   * used twice in a row.
    */
   void onBackInApp() {
-    if (history.isBackPending(SystemClock.uptimeMillis())) {
+    if (history.takePendingBackForApp(SystemClock.uptimeMillis())) {
       return;
     }
     noteBack("Back run by the app");
     onBack();
+    history.onBackRunByApp();
   }
 
   /** Ends the pending Back, given up before it ran, without dropping an activated item. */
