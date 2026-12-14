@@ -3560,4 +3560,66 @@
         <item>Раскладка Перкинса: F D S J K L</item>
         <item>Левая рука: Q W E A S D</item>
         <item>Правая рука: Y U I H J K</item>
-    </string-array></resources>
+    </string-array>
+    <string name="bluetooth_battery_no_device">Нет подключённых Bluetooth-устройств</string>
+    <string name="delete_saved_descriptions_confirm">Удалить все сохранённые описания?</string>
+    <string name="do_not_disturb_needs_access">Разрешите SandFly доступ к режиму «Не беспокоить», чтобы включать и выключать его</string>
+    <string name="do_not_disturb_turned_off">Режим «Не беспокоить» выключен</string>
+    <string name="do_not_disturb_turned_on">Режим «Не беспокоить» включён</string>
+    <string-array name="pref_bluetooth_keep_awake_entries">
+        <item>@string/value_bluetooth_keep_awake_off</item>
+        <item>@string/value_bluetooth_keep_awake_30_seconds</item>
+        <item>@string/value_bluetooth_keep_awake_1_minute</item>
+        <item>@string/value_keep_models_5</item>
+        <item>@string/value_keep_models_15</item>
+        <item>@string/value_bluetooth_keep_awake_always</item>
+    </string-array>
+    <string-array name="pref_bluetooth_keep_awake_noise_entries">
+        <item>@string/value_bluetooth_keep_awake_noise_silent</item>
+        <item>@string/value_bluetooth_keep_awake_noise_90</item>
+        <item>@string/value_bluetooth_keep_awake_noise_80</item>
+        <item>@string/value_bluetooth_keep_awake_noise_70</item>
+        <item>@string/value_bluetooth_keep_awake_noise_60</item>
+        <item>@string/value_bluetooth_keep_awake_noise_50</item>
+    </string-array>
+    <string name="saved_descriptions_deleted">Сохранённые описания удалены</string>
+    <string name="shortcut_speak_bluetooth_battery">Озвучить процент заряда Bluetooth-устройств</string>
+    <string name="shortcut_toggle_do_not_disturb">Включить или выключить режим «Не беспокоить»</string>
+    <plurals name="speech_dictionary_entry_count">
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> запись</item>
+        <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> записи</item>
+        <item quantity="many"><xliff:g id="count" example="5">%d</xliff:g> записей</item>
+        <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> записей</item>
+    </plurals>
+    <string name="title_pref_bluetooth_keep_awake">Не отключать Bluetooth-устройства</string>
+    <string name="title_pref_bluetooth_keep_awake_noise">Громкость фонового шума</string>
+    <string name="title_pref_delete_saved_descriptions">Удалить сохранённые описания</string>
+    <string name="title_pref_number_voice">Голос для чисел</string>
+    <string name="title_pref_save_descriptions">Сохранять описания</string>
+    <string name="value_bluetooth_keep_awake_1_minute">1 минута</string>
+    <string name="value_bluetooth_keep_awake_30_seconds">30 секунд</string>
+    <string name="value_bluetooth_keep_awake_always">Всё время подключения</string>
+    <string name="value_bluetooth_keep_awake_noise_silent">Тишина</string>
+    <string name="value_bluetooth_keep_awake_off">Выключено</string>
+    <string name="directory_category">Категория</string>
+    <string name="directory_category_all">Все категории</string>
+    <string name="directory_category_choose">Выбрать категорию</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> элемент</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элемента</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элементов</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="12">%2$d</xliff:g> элемента</item>
+    </plurals>
+    <string name="directory_category_none">Без категории</string>
+    <string name="directory_category_of">Категория для <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_value">Категория: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_error_category">Эта категория недоступна для такого вида элементов.</string>
+    <string name="directory_no_categories">Нет категорий</string>
+    <string name="directory_sort">Сортировка</string>
+    <string name="directory_sort_added">По дате добавления</string>
+    <string name="directory_sort_downloads">По числу скачиваний</string>
+    <string name="directory_sort_name">По названию, от А до Я</string>
+    <string name="directory_sort_name_descending">По названию, от Я до А</string>
+    <string name="directory_sort_rating">По оценке</string>
+    <string name="directory_sort_updated">По дате обновления</string>
+</resources>
