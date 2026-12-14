@@ -35,6 +35,7 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
@@ -944,6 +945,53 @@ class TouchInteractionMonitorTest {
 
     assertEquals(listOf<Thread>(), reporter.requests)
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  /**
+   * Android holds a touch back, as it does to check for a magnification triple tap, and starts its
+   * interaction at [passedOnMs]: its events, which happened at their own times, come one after
+   * another from then on.
+   */
+  private fun heldBackTouch(passedOnMs: Long, vararg events: Pair<Int, Long>) {
+    main.postAtTime({ monitor.onTouchInteractionStart(start + passedOnMs) }, start + passedOnMs)
+    stateChangeAt(STATE_TOUCH_INTERACTING, passedOnMs)
+    events.forEachIndexed { index, (action, timeMs) ->
+      val eventTime = start + timeMs
+      if (action == ACTION_DOWN) {
+        downTime = eventTime
+      }
+      val event = MotionEvent.obtain(downTime, eventTime, action, 160f, 200f, 0)
+      main.postAtTime(
+        { callController("onMotionEvent", MotionEvent::class.java, event) },
+        start + passedOnMs + 1 + index,
+      )
+    }
+  }
+
+  @Test
+  fun doubleTapThatAndroidHeldBackIsADoubleTapWithoutExploringTheFirstTap() {
+    heldBackTouch(
+      400,
+      ACTION_DOWN to 0L,
+      ACTION_UP to 50L,
+      ACTION_DOWN to 150L,
+      ACTION_UP to 200L,
+    )
+    runUntil(800)
+
+    assertEquals(listOf<Thread>(), reporter.requests)
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun tapThatAndroidHeldBackIsStillExplored() {
+    heldBackTouch(400, ACTION_DOWN to 0L, ACTION_UP to 50L)
+    runUntil(400 + LateTouchTimers.BURST_WAIT_MS)
+    assertEquals(listOf<Thread>(), reporter.requests)
+    runUntil(500)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(1, service.tapExplorations)
   }
 
   /**

@@ -1561,6 +1561,16 @@ public class SandFlyService extends AccessibilityServiceCompat
         displayIdToTouchInteractionMonitors.valueAt(i).onWindowsChanged();
       }
     }
+    if (event.getEventType() == AccessibilityEvent.TYPE_TOUCH_INTERACTION_START
+        && FeatureSupport.supportGestureDetection()) {
+      // Before the touch's first motion event: a touch that Android held back is told by when its
+      // interaction started.
+      TouchInteractionMonitor touchInteractionMonitor =
+          displayIdToTouchInteractionMonitors.get(event.getDisplayId());
+      if (touchInteractionMonitor != null) {
+        touchInteractionMonitor.onTouchInteractionStart(event.getEventTime());
+      }
+    }
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
         && FeatureSupport.supportGestureDetection()) {
       // The focused item may have moved, so single taps go by where it is once it is focused
