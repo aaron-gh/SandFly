@@ -11,7 +11,7 @@ Profil setelan hanya menyimpan setelan yang diubah di dalamnya. Setiap setelan l
 Profil dapat digunakan dengan dua cara:
 
 - **Gunakan sekarang** menggunakan profil di semua tempat, sampai Anda menghentikannya. Hanya satu profil dalam satu waktu yang digunakan dengan cara ini. Lihat [](#profiles-use).
-- **Gunakan otomatis** dan **Aplikasi** menggunakan profil di konten web, selama pembacaan berkelanjutan, saat mengedit teks, di aplikasi yang Anda pilih, atau saat keyboard yang Anda pilih ditampilkan. Lihat [](#profiles-automatic).
+- **Gunakan otomatis** dan **Aplikasi** menggunakan profil di konten web, selama pembacaan berkelanjutan, saat mengedit teks, dalam mode pemilihan, di aplikasi yang Anda pilih, atau saat keyboard yang Anda pilih ditampilkan. Lihat [](#profiles-automatic).
 
 Profil dapat menyimpan setelan utama SandFly, setelan keyboard braille, dan setelan penampil braille, termasuk gerakan, pintasan keyboard, profil gerakan, dan profil gerakan yang sedang digunakan. Profil tidak menyimpan kunci API, lisensi SandFly Pro, waktu pemeriksaan pembaruan terakhir, skrip yang terinstal beserta setelannya, draf tema suara, atau status ponsel ini, seperti tutorial dan dialog mana saja yang sudah pernah ditampilkan.
 
@@ -68,6 +68,7 @@ Di layar profil:
 - **Gunakan otomatis** > **Konten web**: menggunakan profil saat fokus berada di konten web.
 - **Gunakan otomatis** > **Pembacaan berkelanjutan**: menggunakan profil selama pembacaan berkelanjutan, seperti Baca dari atas.
 - **Gunakan otomatis** > **Pengeditan teks**: menggunakan profil saat fokus berada di kolom teks, atau di keyboard yang mengetik di dalamnya.
+- **Gunakan otomatis** > **Mode pemilihan teks**: menggunakan profil saat mode pemilihan aktif. Lihat [](#typing-select-text).
 - **Aplikasi** > **Tambahkan aplikasi**: menggunakan profil saat aplikasi yang Anda pilih ditampilkan. Untuk menghapus aplikasi, pilih aplikasinya, lalu pilih **Hapus**.
 - **Keyboard** > **Tambahkan keyboard**: menggunakan profil saat keyboard yang Anda pilih ditampilkan. Daftarnya memuat keyboard yang diaktifkan di setelan Android. Untuk menghapus keyboard, pilih keyboardnya, lalu pilih **Hapus**.
 
@@ -162,7 +163,7 @@ File item tidak tersedia di jam tangan.
 2. Pilih **Impor dari file**.
 3. Pilih file item.
 
-SandFly mengimpor semua item dalam file, dari layar mana pun Anda mengimpornya, dan menyebutkan apa yang diimpor, seperti "Mengimpor 2 makro, 1 profil gerakan". Item yang diimpor menggantikan item sejenis dengan nama yang sama, tanpa membedakan huruf besar/kecil. Item lainnya tetap ada. Entri kamus menggantikan entri dengan teks pencarian yang sama di aplikasi yang sama. Karakter braille kustom menggantikan karakter dengan teks yang sama di tabel braille yang sama. Perintah suara kustom menggantikan perintah dengan frasa yang sama. Peta tombol yang diimpor selalu menjadi peta tombol kustom.
+SandFly mengimpor semua item dalam file, dari layar mana pun Anda mengimpornya, kecuali di layar **Gerakan**, tempat profil gerakan mengubah gerakan pada tata letak yang sedang digunakan; lihat [](#gestures-files). SandFly menyebutkan apa yang diimpor, seperti "Mengimpor 2 makro, 1 profil gerakan". Item yang diimpor menggantikan item sejenis dengan nama yang sama, tanpa membedakan huruf besar/kecil. Item lainnya tetap ada. Entri kamus menggantikan entri dengan teks pencarian yang sama di aplikasi yang sama. Karakter braille kustom menggantikan karakter dengan teks yang sama di tabel braille yang sama. Perintah suara kustom menggantikan perintah dengan frasa yang sama. Peta tombol yang diimpor selalu menjadi peta tombol kustom.
 
 Setelah impor selesai, SandFly mencantumkan apa yang dilewati, seperti perintah, gerakan, tombol, dan setelan yang tidak dikenal, serta ekspresi reguler yang ditolak. Jika file tersebut adalah file setelan, SandFly akan mengucapkan "Ini adalah file setelan. Impor melalui Cadangkan dan pulihkan > Impor setelan".
 
@@ -182,7 +183,7 @@ Untuk menginstal item, pilih **Direktori SandFly** di layar **Makro**, **Profil 
 
 Item yang diinstal dari direktori, dan item yang Anda unggah, menampilkan versinya di daftar. Saat versi yang lebih baru diunggah, item itu dicantumkan di bawah **Pembaruan** di bagian atas daftar. Pilih item itu lalu **Instal** untuk memperbaruinya. Item yang terinstal tidak diperbarui secara otomatis.
 
-**Telusuri**, **Tampilkan lainnya**, **Akun SandFly**, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory). Untuk ulasan, lihat [](#scripts-directory-reviews).
+**Telusuri**, **Kategori**, **Urutkan menurut**, **Tampilkan lainnya**, **Akun SandFly**, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory). Untuk ulasan, lihat [](#scripts-directory-reviews).
 
 #### Menulis file item {#profiles-item-reference}
 

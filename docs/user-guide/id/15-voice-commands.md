@@ -1,6 +1,6 @@
 ## Perintah suara {#voice-commands}
 
-Perintah suara menjalankan perintah SandFly dari ucapan: memindahkan fokus, membaca, mengedit teks, membuka aplikasi, mengaktifkan item di layar, menelepon kontak, mengirim pesan, atau mendeskripsikan layar. Satu perintah suara dapat berisi beberapa perintah secara berurutan. Di setelan SandFly, layar **Perintah suara** mengaktifkan AI untuk perintah yang tidak dipahami SandFly, mengatur batas waktu pengeditan suara, dan menyimpan perintah suara yang Anda buat. Layar **Perintah suara** tidak ditampilkan di jam tangan.
+Perintah suara menjalankan perintah SandFly dari ucapan: memindahkan fokus, membaca, mengedit teks, membuka aplikasi, mengaktifkan item di layar, menelepon kontak, mengirim pesan, atau mendeskripsikan layar. Satu perintah suara dapat berisi beberapa perintah secara berurutan. Di setelan SandFly, layar **Perintah suara** mengaktifkan AI untuk perintah yang tidak dipahami SandFly, mengatur batas waktu pengeditan suara, menyimpan perintah suara yang Anda buat, dan mencantumkan frasa yang tidak dipahami SandFly. Layar **Perintah suara** tidak ditampilkan di jam tangan.
 
 Untuk daftar lengkap frasa, lihat [](#appendix-voice-commands).
 
@@ -31,7 +31,7 @@ SandFly mencocokkan ucapan Anda dengan urutan berikut:
 
 Huruf besar-kecil dan tanda baca yang ditambahkan pengenal ucapan tidak berpengaruh. Kata-kata seperti "tolong", "bisakah kamu", "bisakah Anda", "maukah kamu", "maukah Anda", "saya ingin", "saya mau", dan "sekarang" di awal, serta "tolong", "untuk saya", dan "sekarang" di akhir, diabaikan.
 
-Jika SandFly tidak memahami perintah, SandFly mengucapkan "Tidak dapat mengenali perintah ini" beserta cara melihat daftar perintah.
+Jika SandFly tidak memahami perintah, SandFly mengucapkan "Tidak dapat mengenali perintah ini" beserta cara melihat daftar perintah. Saat ketiga kalinya SandFly tidak memahami frasa yang sama, SandFly juga mengucapkan "Ditambahkan ke Frasa yang tidak dipahami". Lihat [](#voice-commands-not-understood).
 
 #### Aplikasi, item, dan teks {#voice-commands-sandfly}
 

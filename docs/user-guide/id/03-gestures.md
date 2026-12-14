@@ -8,7 +8,7 @@ Perintah yang dijalankan setiap gerakan secara default tercantum di [](#appendix
 
 Sentuhan yang diam di layar atau bergerak perlahan adalah eksplorasi sentuhan: SandFly membacakan item di bawah jari. Sentuhan yang bergerak cepat, atau ketukan, adalah gerakan. Lihat [](#reading) untuk eksplorasi sentuhan.
 
-Di Android 13 dan yang lebih baru, SandFly mengenali gerakan sendiri. Banyak gerakan dalam bab ini memerlukannya: rotor, gerakan tepi, gerakan sudut, usap bolak-balik, jepit dan rentangkan, geser dan tahan, geseran tiga bagian, geseran dua tarikan, ketuk lalu geser, gerakan berbentuk sudut dua jari, ketuk tiga kali dan ketuk empat kali dengan satu jari, ketuk empat kali dengan tiga jari, ketuk dua kali dengan dua jari di bagian atas dan bawah layar, serta ketukan empat jari di separuh atas atau bawah layar. Setelan waktu pada layar **Gerakan** juga memerlukannya. Gerakan dengan dua jari atau lebih memerlukan Android 11 atau yang lebih baru.
+Di Android 13 dan yang lebih baru, SandFly mengenali gerakan sendiri. Banyak gerakan dalam bab ini memerlukannya: rotor, gerakan tepi, gerakan sudut, usap bolak-balik, jepit dan rentangkan, geser dan tahan, geseran tiga bagian, geseran dua tarikan, ketuk lalu geser, gerakan tahan, gerakan berbentuk sudut dua jari, ketuk tiga kali dan ketuk empat kali dengan satu jari, ketuk empat kali dengan tiga jari, ketuk dua kali dengan dua jari di bagian atas dan bawah layar, serta ketukan empat jari di separuh atas atau bawah layar. Setelan waktu pada layar **Gerakan** juga memerlukannya. Gerakan dengan dua jari atau lebih memerlukan Android 11 atau yang lebih baru.
 
 Pengenalan oleh SandFly dikendalikan oleh **Setelan developer** > **Kelola gerakan di SandFly**, yang aktif secara default. Saat Anda menonaktifkannya, Android yang mengenali gerakan, sehingga gerakan dan setelan di atas tidak tersedia. Nonaktifkan lalu aktifkan kembali SandFly setelah Anda mengubah setelan ini.
 
@@ -16,8 +16,8 @@ Pengenalan oleh SandFly dikendalikan oleh **Setelan developer** > **Kelola gerak
 
 - **Satu jari**: ketuk dua kali mengaktifkan item yang difokuskan, dan ketuk dua kali lalu tahan menyentuh lama item tersebut. Gerakan ini tidak dapat diubah. **Ketuk tiga kali** dan **Ketuk empat kali**, dalam kategori **1 jari**, tidak melakukan apa pun secara default dan berfungsi di mana saja di layar. Keduanya tidak tersedia di jam tangan.
 - **Dua, tiga, dan empat jari**: ketuk, ketuk dua kali, dan ketuk tiga kali dengan masing-masing jumlah jari, serta ketuk dua kali lalu tahan. Dua dan tiga jari juga memiliki ketuk tiga kali lalu tahan, sedangkan tiga jari juga memiliki ketuk lalu tahan serta ketuk empat kali.
-- **Dua jari di atas dan bawah**: **Ketuk dua kali dengan 2 jari, atas dan bawah** adalah gerakan terpisah. Selama gerakan ini memiliki perintah, ketukan dua kali dengan dua jari, satu jari di sepertiga atas layar dan jari lainnya di sepertiga bawah, menjalankan gerakan ini, bukan **Ketuk dua kali dengan 2 jari**. Atas dan bawah mengikuti layar sebagaimana ditampilkan, juga dalam mode lanskap.
-- **Empat jari di separuh layar**: **Ketuk dengan 4 jari di separuh atas** dan **Ketuk dengan 4 jari di separuh bawah** adalah gerakan terpisah. Selama salah satunya memiliki perintah, ketukan empat jari di separuh layar tersebut menjalankan gerakan itu, bukan **Ketuk dengan 4 jari**.
+- **Dua jari di atas dan bawah**: **Ketuk dua kali dengan 2 jari, atas dan bawah** adalah gerakan terpisah. Selama gerakan ini memiliki perintah, ketukan dua kali dengan dua jari, satu jari di sepertiga atas layar dan jari lainnya di sepertiga bawah, menjalankan gerakan ini, bukan **Ketuk dua kali dengan 2 jari**. Atas dan bawah adalah ujung perangkat saat dipegang tegak: di ponsel, ujung lubang suara telepon dan ujung port pengisian daya, juga saat layar diputar menyamping.
+- **Empat jari di separuh layar**: **Ketuk dengan 4 jari di separuh atas** dan **Ketuk dengan 4 jari di separuh bawah** adalah gerakan terpisah. Selama salah satunya memiliki perintah, ketukan empat jari dengan keempat jari di separuh layar tersebut menjalankan gerakan itu, bukan **Ketuk dengan 4 jari**. Ketukan empat jari dengan jari di kedua separuh layar adalah **Ketuk dengan 4 jari**.
 
 Ketukan dengan dua, tiga, atau empat jari menjalankan perintahnya segera setelah jari diangkat, kecuali jika gerakan yang lebih panjang dengan awalan ketukan yang sama memiliki perintah, seperti ketukan lanjutan, ketuk lalu tahan, atau ketuk lalu geser. Jika demikian, SandFly menunggu ketukan berikutnya. Jika ada jari yang bergerak selama ketukan beberapa jari, sentuhan tersebut tidak lagi dihitung sebagai ketukan. Ketukan empat kali dengan tiga jari selalu langsung dijalankan.
 
@@ -77,7 +77,7 @@ Gerakan usap bolak-balik, jepit, dan rentangkan tidak tersedia di jam tangan.
 
 ### Gerakan tepi {#gestures-edges}
 
-Gerakan tepi dimulai tepat dari tepi layar, seperti pada bilah navigasi gerakan atau bilah status. Gerakan ini berada di kategori **Tepi** pada layar **Gerakan** dan tidak tersedia di jam tangan.
+Gerakan tepi dimulai tepat dari tepi layar, seperti pada bilah navigasi gerakan atau bilah status. Gerakan ini berada di kategori **Tepi** pada layar **Gerakan** dan tidak tersedia di jam tangan. **Gunakan gerakan navigasi Android** menonaktifkan dan menyembunyikannya. Lihat [](#gestures-android-navigation).
 
 #### Menggeser masuk dari tepi {#gestures-edges-slide-in}
 
@@ -107,21 +107,38 @@ Saat suatu tepi digunakan untuk menggulir, gerakan yang menggeser menyusuri tepi
 
 #### Menu tepi {#gestures-edge-menus}
 
-Tepi kiri dan tepi kanan masing-masing dapat dijadikan menu perintah. Untuk menyiapkan menu tepi:
+Tepi kiri, kanan, atas, dan bawah masing-masing dapat dijadikan menu perintah. Untuk menyiapkan menu tepi:
 
-1. Buka **Gerakan** > **Tepi** > **Menu tepi kiri** atau **Menu tepi kanan**.
-2. Aktifkan **Gunakan tepi kiri sebagai menu** atau **Gunakan tepi kanan sebagai menu**.
+1. Buka **Gerakan** > **Tepi** > **Menu tepi kiri**, **Menu tepi kanan**, **Menu tepi atas**, atau **Menu tepi bawah**.
+2. Aktifkan **Gunakan tepi kiri sebagai menu**, atau tombol beralih untuk tepi tersebut.
 3. Pilih **Tambahkan perintah**, lalu pilih perintah dari daftar yang sama seperti untuk gerakan. Perintah yang sudah ada di menu tidak dicantumkan. Daftar tetap terbuka, sehingga Anda dapat memilih perintah lain; kembali setelah selesai. Satu menu menampung hingga 20 perintah.
 
-Setiap perintah memiliki **Ubah perintah**, **Pindahkan ke atas**, **Pindahkan ke bawah**, dan **Hapus**.
+Setiap perintah memiliki **Ubah perintah**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Pindahkan ke paling atas**, **Pindahkan ke paling bawah**, **Pindahkan sebelum…**, dan **Hapus**. **Pindahkan sebelum…** mencantumkan item lain di menu dan memindahkan perintah tepat sebelum item yang Anda pilih. Setelah dipindahkan, SandFly mengucapkan posisi barunya, seperti "Posisi 1 dari 15".
 
-Untuk menggunakan menu, mulai tepat dari tepi lalu geser ke atas atau ke bawah menyusurinya. Perintah membagi panjang tepi secara merata dari atas, sehingga setiap perintah selalu berada di posisi yang sama. Saat jari mencapai suatu perintah, SandFly mengucapkan namanya disertai bunyi klik ringan. Mengangkat jari menjalankan perintah di bawah jari. Jika Anda menggerakkan jari menjauh dari tepi lebih dari tiga kali lebar tepi, SandFly mengucapkan "Batal", dan mengangkat jari di sana tidak menjalankan apa pun. Kembali ke tepi mengembalikan Anda ke daftar perintah.
+Untuk menggunakan menu, mulai tepat dari tepi lalu geser menyusurinya: ke atas atau ke bawah di tepi kiri dan kanan, ke kiri atau ke kanan di tepi atas dan bawah. Perintah membagi panjang tepi secara merata, dari atas atau dari kiri, sehingga setiap perintah selalu berada di posisi yang sama. Saat jari mencapai suatu perintah, SandFly mengucapkan namanya disertai bunyi klik ringan, dan mengangkat jari menjalankan perintah di bawah jari. Perintah yang mengganti profil atau membuka aplikasi diawali namanya, seperti "Spanyol, profil suara" atau "Gmail", dan perintah daftar web tidak menyertakan "Tampilkan", seperti "Daftar tautan". Jika Anda menggerakkan jari menjauh dari tepi lebih dari tiga kali lebar tepi, dan setidaknya 1,5 cm, SandFly mengucapkan "Batal", dan mengangkat jari di sana tidak menjalankan apa pun; kembali ke tepi mengembalikan Anda ke daftar perintah.
 
-Saat suatu tepi dijadikan menu, gerakan yang menggeser menyusuri tepi itu dan pengguliran menyusuri tepi itu tidak digunakan. Geseran masuk dari tepi tersebut tetap menjadi gerakan. Geseran yang dimulai di keyboard tidak membuka menu, sehingga tombol di tepi keyboard tetap mengetik seperti biasa.
+Menu tepi kiri dan kanan dimulai agak jauh dari sudut, karena sudut menjadi bagian tepi atas dan bawah. Menu tepi atas dan bawah dapat dimulai di mana saja di sepanjang tepinya, termasuk sudut.
+
+Saat suatu tepi dijadikan menu, gerakan yang menggeser menyusuri tepi itu dan pengguliran menyusuri tepi itu tidak digunakan. Geseran masuk dari tepi tersebut tetap menjadi gerakan, kecuali jika menu dibuka dengan menggeser masuk dari tepi, seperti dijelaskan di bawah. Geseran yang dimulai di keyboard tidak membuka menu, sehingga tombol di tepi keyboard tetap mengetik seperti biasa, juga untuk menu tepi bawah.
+
+Untuk menggeser masuk dari tepi sebagai gantinya, aktifkan **Geser masuk dari tepi** di layar yang sama; setelan ini dapat diubah selagi tepi tersebut menjadi menu. Setiap tepi memiliki tombol beralihnya sendiri, nonaktif secara default. Mulai tepat dari tepi lalu geser masuk ke arah tengah layar. Menu dimulai pada jarak ke klik pertama, dan perintah membagi sisa lebar layar, atau tinggi layar untuk tepi atas dan bawah, secara merata, dari jarak ke klik pertama hingga tepi layar di seberangnya, sehingga setiap perintah selalu berada di posisi yang sama. Menggeser kembali ke arah tepi akan menelusuri kembali perintah-perintahnya. Jika Anda menggerakkan jari menyamping dari arah geseran lebih dari tiga kali lebar tepi, dan setidaknya 1,5 cm, SandFly mengucapkan "Batal", dan mengangkat jari di sana tidak menjalankan apa pun; kembali ke arah semula mengembalikan Anda ke daftar perintah. Menu lalu menggantikan geseran masuk dari tepi tersebut, termasuk dari sudutnya, beserta gerakan dan skrip yang memakainya, seperti Layar utama dan Ringkasan dari tepi bawah atau panel notifikasi dari tepi atas. Di sudut, geseran masuk dari tepi samping yang memiliki gerakan diprioritaskan sebelum menu di sepanjang tepi atas atau bawah. Gerakan yang menggeser menyusuri tepi dan pengguliran menyusuri tepi kembali berfungsi. Jika pengguliran di sepanjang tepi itu aktif, geseran masuk yang sejak awal melenceng menyusuri tepi akan menggulir sebagai gantinya.
+
+#### Membagi menu tepi samping menjadi dua bagian {#gestures-edge-menu-halves}
+
+Menu tepi kiri dan kanan dapat dibagi menjadi separuh atas dan separuh bawah, masing-masing dengan perintahnya sendiri:
+
+1. Buka **Gerakan** > **Tepi** > **Menu tepi kiri** atau **Menu tepi kanan**.
+2. Aktifkan **Bagi menjadi separuh atas dan separuh bawah**. Setelan ini dapat diubah selagi tepi tersebut menjadi menu.
+
+Layar lalu menampilkan **Separuh atas** dan **Separuh bawah**, masing-masing dengan perintah dan submenunya, **Tambahkan perintah**, dan **Tambahkan submenu**. Perintah yang sebelumnya ada di menu dipindahkan ke separuh atas. Setiap separuh menampung hingga 20 item. Menonaktifkan tombol beralih ini tetap menyimpan separuh bawah, dan hanya separuh atas yang digunakan.
+
+Jika **Geser masuk dari tepi** aktif, geseran masuk dari separuh atas tepi menelusuri perintah separuh atas, dan geseran masuk dari separuh bawah menelusuri perintah separuh bawah. Geseran masuk dari separuh yang tidak memiliki perintah adalah gerakan tepi, seperti **Geser ke kanan dari tepi kiri, separuh bawah**. Jika **Geser masuk dari tepi** nonaktif, perintah separuh atas membagi separuh atas tepi secara merata, dan perintah separuh bawah membagi separuh bawahnya; menggeser menyusuri tepi berpindah dari satu separuh ke separuh lainnya.
+
+**Tambahkan ke menu tepi** di layar sebuah perintah mencantumkan kedua separuh secara terpisah, seperti **Menu tepi kiri** > **Separuh atas**. Submenu yang dibuka dari salah satu separuh, atau dari tepi lainnya, memakai seluruh tepi hingga tepi tersebut kembali ke menunya sendiri.
 
 #### Submenu tepi {#gestures-edge-submenus}
 
-Menu tepi dapat berisi submenu, dan submenu dapat berisi perintah serta submenu lain. Pilih **Tambahkan submenu** di layar menu lalu ketik namanya. Submenu berisi hingga 20 item dan dihitung sebagai salah satu dari 20 item menu yang memuatnya. Setiap submenu memiliki **Buka**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Ganti nama**, dan **Hapus**. Layar submenu memiliki **Buka di tepi lainnya**, nonaktif secara default, **Tambahkan perintah**, **Tambahkan submenu**, **Ganti nama**, dan **Hapus**.
+Menu tepi dapat berisi submenu, dan submenu dapat berisi perintah serta submenu lain. Pilih **Tambahkan submenu** di layar menu lalu ketik namanya. Submenu berisi hingga 20 item dan dihitung sebagai salah satu dari 20 item menu yang memuatnya. Setiap submenu memiliki **Buka**, tindakan pemindahan yang sama seperti perintah, **Ganti nama**, dan **Hapus**. Layar submenu memiliki **Buka di tepi lainnya**, nonaktif secara default, **Tambahkan perintah**, **Tambahkan submenu**, **Ganti nama**, dan **Hapus**.
 
 SandFly mengucapkan submenu dengan kata "menu" sebelum namanya, seperti "Menu Media". Mengangkat jari di sana akan membukanya:
 
@@ -134,27 +151,42 @@ SandFly lalu mengucapkan submenu dan tepinya, seperti "Menu Media, tepi kanan". 
 
 Di bawah **Tepi** pada layar **Gerakan**:
 
-- **Lebar tepi**: seberapa jauh dari tepi sentuhan dapat dimulai, dari 0,5 hingga 2 cm. Default-nya adalah 0,5 cm.
+- **Lebar tepi**: seberapa jauh dari tepi sentuhan dapat dimulai, dari 0,2 hingga 2 cm. Default-nya adalah 0,5 cm.
 - **Jarak ke klik pertama**: seberapa jauh Anda menggeser masuk dari tepi, atau menyusurinya, menuju klik pertama, dari 0,5 hingga 2 cm. Default-nya adalah 1 cm.
 - **Jarak dari klik pertama ke kedua**: seberapa jauh Anda terus menggeser menuju klik kedua, dari 1 hingga 5 cm. Default-nya adalah 4 cm.
 - **Ucapkan perintah di setiap klik**: pada setiap klik saat menggeser masuk dari tepi, SandFly mengucapkan perintah yang akan dijalankan jika jari diangkat di sana, seperti "Layar utama". Nonaktif secara default.
 
 ### Gerakan sudut {#gestures-corners}
 
-Setiap sudut layar memiliki lima gerakan satu jari, di bawah **Sudut**: ketuk, ketuk dua kali, ketuk tiga kali, ketuk dua kali lalu tahan, serta ketuk tiga kali lalu tahan, seperti **Ketuk dua kali sudut kiri atas**. Secara default tidak melakukan apa pun.
+Setiap sudut layar memiliki lima gerakan satu jari, di bawah **Sudut**: ketuk, ketuk dua kali, ketuk tiga kali, ketuk dua kali lalu tahan, serta ketuk tiga kali lalu tahan, seperti **Ketuk dua kali sudut kiri atas**. Secara default tidak melakukan apa pun. **Gunakan gerakan navigasi Android** menonaktifkan dan menyembunyikannya. Lihat [](#gestures-android-navigation).
 
 Sudut tanpa perintah yang ditetapkan bekerja seperti biasa. Di sudut yang memiliki perintah, ketukan yang tidak dipakai SandFly tetap menjadi ketukan biasa: ketuk dua kali tetap mengaktifkan. Ketuk dua kali hanya menunggu ketukan ketiga jika sudut tersebut memiliki perintah ketuk tiga kali. Sentuhan yang bergerak, menambah jari, atau diam tanpa gerakan tahan adalah sentuhan biasa, sehingga geseran dan gerakan tepi dari sudut tetap berfungsi. Gerakan sudut tidak dimulai di atas keyboard.
 
-- **Ukuran sudut**: ukuran persegi di setiap sudut, dari 0,5 hingga 2 cm. Default-nya adalah **Sama dengan lebar tepi**.
-- **Batas waktu ketukan sudut**: berapa lama ketukan di sudut boleh tetap menempel sebelum dihitung sebagai tahan, dari 0,15 hingga 0,5 detik. Default-nya adalah **Default sistem**.
+- **Ukuran sudut**: ukuran persegi di setiap sudut, dari 0,5 hingga 2 cm. Default-nya adalah **Sama dengan lebar tepi**, yang setidaknya 0,5 cm.
+- **Batas waktu ketukan sudut**: berapa lama ketukan di sudut boleh tetap menempel sebelum dihitung sebagai tahan, dari 0,15 hingga 0,5 detik. Default-nya adalah **Default sistem**. Ketukan yang gerakan tahannya memiliki perintah menjadi gerakan tahan tersebut setelah **Waktu sentuh lama** jika waktu itu lebih singkat.
 
 Tidak tersedia di jam tangan.
 
 ### Ketuk, lalu geser {#gestures-tap-then-swipe}
 
-Kategori **Ketuk, lalu geser** memuat gerakan yang mengetuk satu, dua, atau tiga kali dengan dua, tiga, atau empat jari lalu menggeser dengan jumlah jari yang sama, seperti **Ketuk dua kali, lalu geser ke atas dengan 2 jari**. Kategori ini juga memuat gerakan yang mengetuk dengan dua jari lalu menggeser dengan satu jari, seperti **Ketuk dengan 2 jari, lalu geser ke atas**. Secara default tidak melakukan apa pun.
+Kategori **Ketuk, lalu geser** memuat gerakan yang mengetuk satu, dua, atau tiga kali dengan dua, tiga, atau empat jari lalu menggeser dengan jumlah jari yang sama, seperti **Ketuk dua kali, lalu geser ke atas dengan 2 jari**, di dalam kategori **2 jari**, **3 jari**, dan **4 jari** di dalamnya. Kategori **Ketuk 2 jari, geser 1 jari** di dalamnya memuat gerakan yang mengetuk dengan dua jari lalu menggeser dengan satu jari, seperti **Ketuk dengan 2 jari, lalu geser ke atas dengan 1 jari**. Secara default tidak melakukan apa pun.
 
 Geseran adalah sentuhan berikutnya setelah ketukan terakhir dan harus dimulai dalam 0,25 detik setelahnya. Selama salah satu gerakan ini memiliki perintah, ketukan awalannya akan menunggu geseran. Tidak tersedia di jam tangan.
+
+### Gerakan tahan {#gestures-hold}
+
+Gerakan tahan adalah satu jari yang ditahan di layar selagi jari lain mengetuk atau menggeser, seperti **Tahan, lalu geser ke kanan dengan 1 jari**. Jari yang ditahan tetap menempel, sehingga gerakan dapat diulang: tahan satu jari, geser ke kanan dengan jari lain, lalu geser ke kanan lagi. Kategori **Tahan, lalu lakukan gerakan** memuat gerakan berikut di kategori **1 jari**, **2 jari**, **3 jari**, **Tepi**, dan **Sudut** di dalamnya:
+
+- Dengan 1, 2, atau 3 jari: ketuk, ketuk dua kali, dan ketuk tiga kali, geseran ke atas, ke bawah, ke kiri, dan ke kanan, serta geseran bolak-balik dan sudut, seperti **Tahan, lalu geser ke atas lalu ke kiri dengan 2 jari**.
+- Dengan 2 jari: **Tahan, lalu putar searah jarum jam dengan 2 jari** dan **Tahan, lalu putar berlawanan arah jarum jam dengan 2 jari**. Kedua jari berputar mengelilingi satu sama lain, seperti pada rotor. Langkah pertama terjadi setelah putaran 20 derajat, dan setiap langkah berikutnya setelah **Putaran rotor per langkah**, selama jari tetap menempel.
+- Tepi: geseran masuk dari setiap tepi, dan geseran menyusuri setiap tepi, seperti **Tahan, lalu geser ke atas dari tepi bawah** dan **Tahan, lalu geser ke bawah di sepanjang tepi kanan**. Geseran dimulai di dalam zona tepi. Lihat [](#gestures-edge-settings).
+- Sudut: ketuk, ketuk dua kali, dan ketuk tiga kali di setiap sudut, seperti **Tahan, lalu ketuk sudut kiri atas**. Ukuran sudutnya sama dengan ukuran untuk gerakan sudut.
+
+Secara default, gerakan ini tidak melakukan apa pun. SandFly hanya mengenalinya selama salah satunya memiliki perintah, dan hanya jika jari yang ditahan sudah menempel sekitar 0,3 detik sebelum jari berikutnya menyentuh layar, di luar keyboard. Gerakan dijalankan saat jari-jarinya diangkat. Selama jari lain menempel, dan setelah gerakan dijalankan hingga jari yang ditahan bergerak sekitar 1 cm, jari yang ditahan tidak memindahkan fokus aksesibilitas, dan mengangkatnya tidak mengaktifkan apa pun.
+
+Setiap gerakan ini juga dapat memiliki perintah untuk jari yang ditahan di separuh atau seperempat layar tertentu, di kategori **Tahan di separuh atas, lalu lakukan gerakan**, **Tahan di separuh bawah, lalu lakukan gerakan**, **Tahan di separuh kiri, lalu lakukan gerakan**, **Tahan di separuh kanan, lalu lakukan gerakan**, **Tahan di seperempat kiri atas, lalu lakukan gerakan**, **Tahan di seperempat kanan atas, lalu lakukan gerakan**, **Tahan di seperempat kiri bawah, lalu lakukan gerakan**, dan **Tahan di seperempat kanan bawah, lalu lakukan gerakan**, seperti **Tahan di separuh atas, lalu geser ke kanan dengan 1 jari**. Yang menentukan adalah posisi jari yang ditahan saat jari lain menyentuh layar. Perintah untuk seperempat layarnya dijalankan lebih dulu; jika tidak ada, perintah untuk separuh atas atau bawahnya, lalu separuh kiri atau kanannya, lalu perintah di **Tahan, lalu lakukan gerakan**.
+
+Ketukan dengan satu jari adalah ketukan terpisah, yang mengaktifkan item di bawah jari yang ditahan, kecuali jika **Tahan, lalu ketuk dengan 1 jari** memiliki perintah. Tidak tersedia di jam tangan.
 
 ### Ketuk belakang {#gestures-back-tap}
 
@@ -180,17 +212,20 @@ Di ponsel yang sensor sidik jarinya melaporkan geseran, kategori **Gerakan sidik
 
 **Gerakan** di setelan SandFly berisi, dari atas:
 
-- **Telusuri**: mencari gerakan berdasarkan namanya atau perintah yang dijalankannya, lalu membuka daftar perintahnya.
+- **Telusuri**: kolom yang tetap berada di atas selagi daftar digulir. Selagi Anda mengetik, kolom ini mencantumkan gerakan yang nama atau perintah yang dijalankannya memuat setiap kata yang Anda ketik, sebagai ganti daftar di layar, dan SandFly mengucapkan jumlah yang ditemukan. Memilih sebuah gerakan membuka daftar perintahnya. Kosongkan kolom untuk melihat daftar layar lagi. Lihat [](#getting-started-search).
 - **Lakukan gerakan**: membuka daftar perintah dari gerakan yang Anda lakukan. Lihat [](#gestures-perform).
 - **Berlatih gerakan**: membuka halaman tempat SandFly menyebutkan fungsi setiap gerakan yang Anda buat. Lihat [](#gestures-practice).
+- **Uji ketepatan gerakan**: lihat [](#gestures-trainer).
 - **Reset setelan gerakan**: lihat [](#gestures-reset).
+- **Ekspor ke file** dan **Impor dari file**: lihat [](#gestures-files).
 - **Tata letak gerakan** dan **SandFly menangani geser dua jari**: lihat [](#gestures-layout) dan [](#gestures-two-finger-swipes).
 - Setelan waktu: lihat [](#gestures-timing).
 - **Kenali geseran sebelum jari diangkat**: lihat [](#gestures-swipes-before-lift).
-- **Gerakan di aplikasi**, **Profil gerakan**, dan **Pintasan aplikasi**: lihat [](#gestures-in-apps), [](#gestures-profiles), dan [](#gestures-app-shortcuts).
-- Kategori gerakan: **1 jari**, **1 jari bolak-balik**, **Gerakan berbentuk sudut dengan 1 jari**, **Tepi**, **Sudut**, **2 jari**, **Gerakan berbentuk sudut dengan 2 jari**, **3 jari**, **4 jari**, **Ketuk, lalu geser**, **Gerakan sidik jari**, **Ketuk belakang**, **Goyangkan**, **Geseran tiga bagian**, **Geseran dua tarikan**, **Geseran dua tarikan yang diakhiri bolak-balik atau sudut**, serta kategori **Geseran dua tarikan diawali** untuk setiap geseran bolak-balik dan sudut.
+- **Gunakan gerakan navigasi Android**: lihat [](#gestures-android-navigation).
+- **Gerakan di aplikasi**, **Gerakan pada item**, **Profil gerakan**, **Tugas Cepat**, dan **Pintasan aplikasi**: lihat [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-quick-tasks), dan [](#gestures-app-shortcuts).
+- Kategori gerakan: **1 jari**, **1 jari bolak-balik**, **Gerakan berbentuk sudut dengan 1 jari**, **Tepi**, **Sudut**, **2 jari**, **Gerakan berbentuk sudut dengan 2 jari**, **3 jari**, **4 jari**, **Ketuk, lalu geser** (dengan **2 jari**, **3 jari**, **4 jari**, dan **Ketuk 2 jari, geser 1 jari** di dalamnya), **Tahan, lalu lakukan gerakan** dan kategori **Tahan di …, lalu lakukan gerakan** untuk setiap separuh dan seperempat layar (masing-masing dengan **1 jari**, **2 jari**, **3 jari**, **Tepi**, dan **Sudut** di dalamnya), **Gerakan sidik jari**, **Ketuk belakang**, **Goyangkan**, **Geseran tiga bagian**, **Geseran dua tarikan**, **Geseran dua tarikan yang diakhiri bolak-balik atau sudut**, serta kategori **Geseran dua tarikan diawali** untuk setiap geseran bolak-balik dan sudut.
 
-Kategori-kategori tersebut dalam keadaan diciutkan. Aktifkan kategori untuk meluaskannya. Setiap gerakan dalam kategori menampilkan perintah yang dijalankannya.
+Kategori-kategori tersebut diciutkan setiap kali layar dibuka. Aktifkan kategori untuk meluaskannya. Setiap gerakan dalam kategori menampilkan perintah yang dijalankannya. Saat kembali dari daftar perintah sebuah gerakan, termasuk yang dibuka dengan **Lakukan gerakan**, kategori gerakan itu diluaskan dan fokus berada pada gerakan tersebut. Saat kembali ke gerakan yang ditemukan **Telusuri**, fokus berada pada gerakan yang Anda pilih.
 
 Di jam tangan, layar ini juga memiliki **Cadangkan gerakan untuk Vibration Watch**. Lihat [](#devices).
 
@@ -199,7 +234,7 @@ Di jam tangan, layar ini juga memiliki **Cadangkan gerakan untuk Vibration Watch
 **Lakukan gerakan** memilih gerakan dengan melakukannya, alih-alih mencarinya di daftar. Item ini ada di bagian atas:
 
 - **Pilih gerakan** dan **Pilih gerakan Tugas Cepat** di layar sebuah perintah di **Perintah**. SandFly lalu menawarkan untuk menetapkan gerakan itu, atau mengganti perintah yang dijalankannya. Lihat [](#commands-assign).
-- **Pilih gerakan** di layar sebuah aplikasi di **Gerakan di aplikasi**. Daftar kategori perintah lalu terbuka, dengan nama gerakan sebagai judulnya. Lihat [](#gestures-in-apps).
+- **Pilih gerakan** di layar sebuah aplikasi di **Gerakan di aplikasi** dan di layar sebuah aturan di **Gerakan pada item**. Daftar kategori perintah lalu terbuka, dengan nama gerakan sebagai judulnya. Lihat [](#gestures-in-apps) dan [](#gestures-on-items).
 - Layar **Gerakan**, layar profil gerakan, dan **Gerakan** > **Tugas Cepat**. Daftar perintah dari gerakan itu lalu terbuka.
 - **Gerakan** di bawah **Default saat dibagikan** pada layar perintah sebuah skrip buatan. SandFly lalu menawarkan untuk menjadikannya gerakan default. Lihat [](#scripts-builder-commands).
 
@@ -223,7 +258,7 @@ Saat pertama kali SandFly dimulai, dialog **Pilih gerakan** terbuka agar Anda da
 
 #### Tugas cepat {#gestures-quick-tasks}
 
-**Tugas Cepat** mirip dengan mode Quick Tasks pada BlackBerry 10 Screen Reader. SandFly mengucapkan "Tugas cepat", dan selama 3 detik gerakan berikut menjalankan perintah berikut:
+**Tugas Cepat** mirip dengan mode Quick Tasks pada BlackBerry 10 Screen Reader. SandFly mengucapkan "Tugas cepat", dan selama 3 detik gerakan di **Gerakan** > **Tugas Cepat** menjalankan perintah yang ditetapkan di sana. Secara default, gerakan berikut menjalankan perintah berikut:
 
 | Gerakan | Perintah |
 | --- | --- |
@@ -239,17 +274,20 @@ Setiap gerakan ini memberi tambahan 3 detik. Gerakan lain mengakhiri Tugas cepat
 
 #### Tangani geseran dua jari di SandFly {#gestures-two-finger-swipes}
 
-Saat **SandFly menangani geser dua jari** nonaktif, geseran dua jari diteruskan ke aplikasi, yang menggunakannya untuk menggulir, dan keempat geseran dua jari di layar **Gerakan** menampilkan "tidak dapat disesuaikan". Saat aktif, geseran dua jari menjalankan perintah yang ditetapkan padanya, dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tersedia. Di layar kunci dan layar utama, gerakan untuk **Gulir ke atas** mengirim geseran ke atas sebagai gantinya, yang membuka kunci ponsel atau menampilkan PIN, pola, atau sandi, atau membuka daftar aplikasi. Setelan ini memerlukan Android 11 atau yang lebih baru.
+Saat **SandFly menangani geser dua jari** nonaktif, geseran dua jari diteruskan ke aplikasi, yang menggunakannya untuk menggulir, dan keempat geseran dua jari di layar **Gerakan** menampilkan "tidak dapat disesuaikan", kecuali selama Tugas Cepat dengan geseran dua jari aktif. Lihat [](#gestures-quick-tasks). Saat aktif, geseran dua jari menjalankan perintah yang ditetapkan padanya, dan gerakan **Gerakan berbentuk sudut dengan 2 jari** tersedia. Setelan ini memerlukan Android 11 atau yang lebih baru.
+
+Di layar kunci dan layar utama, perintah gulir mengirim geseran, apa pun gerakan yang menjalankannya. Gerakan untuk **Gulir ke atas** mengirim geseran ke atas, yang membuka kunci ponsel atau menampilkan PIN, pola, atau sandi, atau membuka daftar aplikasi. Di layar utama, gerakan untuk **Gulir ke bawah** mengirim geseran ke bawah, yang membuka panel notifikasi jika aplikasi layar utama melakukannya, dan **Gulir ke kiri** serta **Gulir ke kanan** mengirim geseran melintasi layar jika tidak ada lagi halaman yang dapat digulir, seperti halaman di sebelah kiri halaman pertama di One UI Home. **Gulir maju** dan **Gulir mundur** pada geseran lurus melakukan hal yang sama seperti perintah gulir untuk arah geseran tersebut, seperti **Gulir ke atas** untuk geseran tiga jari ke atas pada tata letak gerakan VoiceOver. Daftar di aplikasi layar utama, seperti daftar aplikasi, daftar widget, dan setelannya, bergulir seperti di aplikasi lain, begitu pula daftar di layar kunci, seperti notifikasi, hingga mencapai ujungnya.
 
 #### Setelan waktu {#gestures-timing}
 
 - **Waktu antara ketukan satu jari**: berapa lama SandFly menunggu ketukan lanjutan sebelum memutuskan bahwa gerakan ketukan satu jari selesai, dari 0,1 hingga 2 detik. Default-nya adalah 0,25 detik. Waktu lebih singkat membuat ketukan dua kali satu jari merespons lebih cepat, tetapi ketukan dua kali yang lambat dapat terhitung sebagai dua ketukan terpisah. Dengan waktu lebih lama, dua ketukan pada item dalam rentang itu akan mengaktifkannya, dan ketukan sudut serta ketukan tunggal multijari menunggu lebih lama. Dengan waktu lebih dari 0,3 detik, ketukan tunggal memfokuskan item di bawah jari 0,25 detik setelah jari diangkat, dan ketukan kedua dalam rentang waktu itu tetap mengaktifkan item tersebut. Ketukan dengan dua jari atau lebih selalu memberi waktu setidaknya 0,25 detik antar-ketukan.
 - **Ketukan satu jari terlama**: berapa lama jari boleh menempel pada setiap ketukan dari ketuk dua kali, ketuk tiga kali, atau ketuk dua kali lalu tahan dengan satu jari: **Default sistem**, 0,15, 0,2, atau 0,25 detik. Default-nya, **Default sistem**, adalah batas waktu ketukan Android, 0,1 detik di sebagian besar ponsel. Ketukan yang menempel lebih lama bukan ketukan, sehingga ketuk dua kali dengan ketukan itu tidak melakukan apa pun. Pilih waktu yang lebih lama jika pelatih gerakan mengatakan jari terlalu lama menempel saat mengetuk. Dengan waktu yang lebih lama, jari yang ditahan diam baru memulai eksplorasi sentuhan setelah waktu itu, kecuali di keyboard.
 - **Waktu tahan setelah geser**: berapa lama jari diam setelah geseran untuk gerakan geser dan tahan, dari 0,1 hingga 0,5 detik. Default-nya adalah 0,25 detik. Lihat [](#gestures-swipe-and-hold).
-- **Waktu mulai gerakan**: berapa lama geseran satu jari boleh bergerak pada sentimeter pertamanya sebelum sentuhan berubah menjadi eksplorasi sentuhan, dari 0,15 hingga 2 detik. Default-nya adalah 0,15 detik. Pilih waktu lebih lama jika geseran yang lambat sering memicu eksplorasi sentuhan.
+- **Waktu sentuh lama**: berapa lama ketukan terakhir dari gerakan ketuk lalu tahan, seperti ketuk dua kali lalu tahan dengan satu jari yang menyentuh lama item yang difokuskan, **Ketuk dua kali lalu tahan dengan 2 jari**, atau ketuk dua kali lalu tahan di sudut, tetap menempel sebelum gerakan dijalankan, dari 0,2 hingga 2 detik. Default-nya, **Default sistem**, adalah jeda sentuh lama Android. Tahan dengan 2, 3, atau 4 jari berlangsung setidaknya 0,25, 0,35, atau 0,45 detik. Menahan 2 jari selama 5 detik untuk menonaktifkan SandFly tidak berubah.
+- **Waktu mulai gerakan**: berapa lama geseran satu jari boleh bergerak pada sentimeter pertamanya, atau 8,5 mm di jam tangan, sebelum sentuhan berubah menjadi eksplorasi sentuhan, dari 0,15 hingga 2 detik. Default-nya adalah 0,15 detik. Pilih waktu lebih lama jika geseran yang lambat sering memicu eksplorasi sentuhan.
 - **Waktu antara geseran dua tarikan**: berapa lama setelah satu geseran, geseran kedua dari geseran dua tarikan dapat dimulai: **Nonaktif**, 0,25, 0,5, 1, 1,5, atau 2 detik. Default-nya adalah **Nonaktif**, yang menonaktifkan geseran dua tarikan dan menyembunyikan kategorinya. Lihat [](#gestures-two-stroke).
 
-Setelan ini memerlukan pengenalan gerakan oleh SandFly. Lihat [](#gestures-recognition). **Waktu tahan setelah geser**, **Waktu mulai gerakan**, dan **Waktu antara geseran dua tarikan** tidak tersedia di jam tangan.
+Setelan ini memerlukan pengenalan gerakan oleh SandFly. Lihat [](#gestures-recognition). **Waktu tahan setelah geser**, **Waktu sentuh lama**, dan **Waktu antara geseran dua tarikan** tidak tersedia di jam tangan.
 
 #### Kenali geseran sebelum jari diangkat {#gestures-swipes-before-lift}
 
@@ -261,7 +299,7 @@ Setiap profil gerakan dapat mengaktifkan atau menonaktifkan setelan ini untuk di
 
 #### Menggunakan gerakan navigasi Android {#gestures-android-navigation}
 
-Jika **Gunakan gerakan navigasi Android** aktif, sentuhan yang dimulai di area navigasi gestur Android, di tepi bawah, kiri, dan kanan layar, langsung diteruskan ke Android tanpa eksplorasi sentuhan. Gerakan navigasi Android lalu berfungsi di semua aplikasi, termasuk SandFly: geser ke atas dari bawah untuk **Layar utama**, geser ke atas dari bawah lalu tahan untuk **Aplikasi terbaru**, dan geser masuk dari tepi kiri atau kanan untuk **Kembali**. Ketukan di area ini dapat mengaktifkan item di bawah jari tanpa memfokuskannya lebih dulu. Android yang menentukan ukuran area tersebut.
+Jika **Gunakan gerakan navigasi Android** aktif, sentuhan yang dimulai di area navigasi gerakan Android, di tepi bawah, kiri, dan kanan layar, langsung diteruskan ke Android tanpa eksplorasi sentuhan. Gerakan navigasi Android lalu berfungsi di semua aplikasi, termasuk SandFly: geser ke atas dari bawah untuk **Layar utama**, geser ke atas dari bawah lalu tahan untuk **Aplikasi terbaru**, dan geser masuk dari tepi kiri atau kanan untuk **Kembali**. Ketukan di area ini dapat mengaktifkan item di bawah jari tanpa memfokuskannya lebih dulu. Android yang menentukan ukuran area tersebut.
 
 Setelan ini menonaktifkan dan menyembunyikan kategori **Tepi** dan **Sudut**, serta grup tepi dan sudut di pelatih gerakan. Setelan ini berlaku apa pun mode navigasi yang dipakai Android; dengan navigasi tiga tombol, ketukan di bilah navigasi diteruskan ke Android tanpa eksplorasi sentuhan. Nonaktif secara default. Memerlukan Android 11 atau yang lebih baru. Tidak tersedia di jam tangan atau TV.
 
@@ -272,7 +310,7 @@ Setelan ini menonaktifkan dan menyembunyikan kategori **Tepi** dan **Sudut**, se
 3. Aktifkan gerakan yang diinginkan. Daftar perintah akan terbuka.
 4. Pilih perintah. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun.
 
-Daftar diawali **Telusuri** dan **Tidak ditetapkan**, diikuti kategori perintah. Setiap kategori diciutkan saat daftar terbuka, juga kategori yang memuat perintah yang saat ini dijalankan gerakan tersebut. Untuk mencari gerakan berdasarkan perintah yang dijalankannya, gunakan **Telusuri** di bagian atas layar **Gerakan**.
+Kolom **Telusuri** di bagian atas mencari perintah berdasarkan nama atau kategorinya; memilih salah satunya akan menetapkannya. Daftar diawali **Coba gerakan** dan **Tidak ditetapkan**, diikuti kategori perintah. **Coba gerakan** membuka uji ketepatan gerakan pada latihan untuk gerakan tersebut; Kembali membawa Anda ke daftar. Item ini hanya ditampilkan untuk gerakan yang memiliki latihan di uji ketepatan gerakan dengan setelan yang sedang digunakan. Lihat [](#gestures-trainer). Setiap kategori diciutkan saat daftar terbuka, kecuali kategori yang memuat perintah yang saat ini dijalankan gerakan tersebut, yang diluaskan dengan fokus pada perintah itu. Untuk mencari gerakan berdasarkan perintah yang dijalankannya, gunakan **Telusuri** di bagian atas layar **Gerakan**.
 
 Anda juga dapat memberi gerakan pada suatu perintah dari layar **Perintah**. Lihat [](#commands).
 
@@ -302,7 +340,35 @@ Setiap gerakan pada layar aplikasi menampilkan perintahnya di aplikasi itu. Akti
 
 Perintah **Atur gerakan aplikasi saat ini** membuka layar untuk aplikasi yang sedang berada di depan, sehingga Anda dapat menambahkan gerakan sambil menggunakan aplikasi.
 
-**Ekspor ke file** dan **Impor dari file** menyimpan gerakan aplikasi ke file dan membacanya kembali. Lihat [](#api-item-files). Profil gerakan diprioritaskan sebelum gerakan di aplikasi. Lihat [](#gestures-profiles).
+**Ekspor ke file** dan **Impor dari file** menyimpan gerakan aplikasi ke file dan membacanya kembali. Lihat [](#api-item-files). **Direktori SandFly** mencantumkan gerakan dan pintasan keyboard aplikasi yang diunggah pengguna SandFly; di layar sebuah aplikasi, yang untuk aplikasi tersebut. **Unggah ke direktori SandFly** di layar sebuah aplikasi mengunggah gerakan dan pintasan keyboard-nya, beserta makro yang dijalankannya. Lihat [](#profiles-item-directory). Profil gerakan diprioritaskan sebelum gerakan di aplikasi. Lihat [](#gestures-profiles).
+
+### Gerakan pada item {#gestures-on-items}
+
+Suatu gerakan dapat menjalankan perintah berbeda selama item yang difokuskan memenuhi suatu kondisi, seperti tombol dengan ID sumber daya tertentu, item di sebuah daftar di satu aplikasi, atau item di panel notifikasi. Setiap aturan di **Gerakan** > **Gerakan pada item** memiliki kondisi, **Berlaku saat**, dan gerakan yang menjalankan perintah lain selama kondisi itu terpenuhi. Gerakan yang tidak ada di aturan mana pun untuk item yang difokuskan menjalankan perintahnya di aplikasi atau di layar **Gerakan**. Profil gerakan diprioritaskan sebelum aturan. Lihat [](#gestures-profiles).
+
+Untuk menambahkan aturan bagi suatu item:
+
+1. Pindahkan fokus ke item tersebut.
+2. Jalankan perintah **Gerakan untuk item ini**, atau buka Menu SandFly lalu pilih **Gerakan untuk item ini**. Secara default, item ini nonaktif di Menu SandFly. Lihat [](#commands-edit-menu).
+3. Layar aturan terbuka, dinamai sesuai deskripsi, teks, atau ID sumber daya item tersebut. Jika ada aturan dengan kondisi yang sama, layar aturan itu yang terbuka, bukan aturan baru.
+4. Di bawah **Gerakan**, pilih **Tambahkan gerakan**, lalu pilih gerakan, atau pilih **Lakukan gerakan** lalu lakukan gerakannya. Lihat [](#gestures-perform).
+5. Pilih kategori perintah, lalu perintahnya. **Tidak ditetapkan** membuat gerakan tidak melakukan apa pun pada item tersebut.
+
+Kondisi aturan baru memiliki pengujian berikut:
+
+- **Aplikasi di depan**, dengan aplikasi item tersebut, jika item berada di jendela aplikasi. Item di panel notifikasi, bilah status, dan bilah navigasi berada di jendela System UI dan tidak mendapat pengujian ini.
+- **Item yang difokuskan**, dengan ID sumber daya item tersebut sebagai ekspresi reguler yang hanya cocok dengan ID itu. Item tanpa ID sumber daya memakai deskripsinya, atau jika tidak ada, teksnya, sebagai pengganti ID.
+- **Fokus ada di dalam item**, dengan ID sumber daya daftar tempat item itu berada, jika item berada di daftar yang memiliki ID sumber daya.
+
+Untuk menambahkan aturan tanpa item, buka **Gerakan** > **Gerakan pada item**, pilih **Tambahkan aturan**, lalu ketik nama, atau biarkan nama yang disarankan. Lalu pilih **Berlaku saat** dan tambahkan pengujian.
+
+Layar aturan memiliki:
+
+- **Berlaku saat**: kondisinya. Pengujiannya dapat berupa **Item yang difokuskan**, **Fokus ada di dalam item**, **Aplikasi di depan**, **Keyboard ditampilkan**, dan **Layar terkunci**, serta ditambahkan dan diubah seperti di makro. Lihat [](#macros-conditions). Aturan tanpa pengujian tidak berlaku di mana pun.
+- **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, dan **Hapus aturan**.
+- **Gerakan**: **Tambahkan gerakan**, dan setiap gerakan aturan beserta perintahnya. Aktifkan sebuah gerakan untuk **Pilih perintah** dan **Hapus**.
+
+Jika lebih dari satu aturan untuk item yang difokuskan memiliki sebuah gerakan, aturan yang lebih tinggi di daftar yang menentukan. Untuk menemukan ID sumber daya sebuah item dan item di sekitarnya, gunakan **Periksa item yang difokuskan**. Lihat [](#macros-inspect). Untuk membatasi aturan bagi tombol di bilah navigasi hanya pada bilah navigasi, tambahkan **Fokus ada di dalam item** dengan ID sumber daya bilah tersebut, di **Cocokkan di** > **ID sumber daya**.
 
 ### Profil gerakan {#gestures-profiles}
 
@@ -321,15 +387,17 @@ SandFly menyertakan dua profil gerakan, **Navigasi menurut teks** dan **Navigasi
 | Geser ke kanan lalu ke atas | Salin | Default |
 | Geser ke kiri lalu ke bawah | Gunakan profil gerakan Default | Gunakan profil gerakan Default |
 
+Di profil gerakan, perintah yang berpindah per karakter, kata, baris, kalimat, atau paragraf tetap berada di item yang difokuskan: setelah melewati awal atau akhir teksnya, setiap geseran memutar suara **Tindakan selesai atau sudah di akhir**. Untuk berpindah ke item lain, gunakan profil gerakan lain atau sentuh layar. Teks yang tidak dapat dijelajahi SandFly berlanjut ke item berikutnya atau sebelumnya, seperti pada kontrol pembacaan.
+
 Untuk menambahkan profil gerakan:
 
 1. Buka **Gerakan** > **Profil gerakan**.
 2. Pilih **Tambahkan profil gerakan**, lalu ketik nama, atau biarkan nama yang disarankan.
 3. Buka profil tersebut, lalu ubah gerakan yang Anda inginkan seperti di layar **Gerakan**. **Lakukan gerakan**, di bagian atas layar profil, membuka daftar perintah dari gerakan yang Anda lakukan; lihat [](#gestures-perform).
 
-Setiap gerakan dalam profil awalnya bernilai **Default** dan menjalankan perintah yang sama seperti tanpa profil: perintahnya di layar **Gerakan**, di **Gerakan di aplikasi**, atau di skrip. Gerakan yang ditetapkan ke suatu perintah akan menjalankan perintah itu, mendahului gerakan di aplikasi dan skrip. Daftar perintah menampilkan **Default** di urutan pertama.
+Setiap gerakan dalam profil awalnya bernilai **Default** dan menjalankan perintah yang sama seperti tanpa profil: perintahnya di layar **Gerakan**, di **Gerakan di aplikasi**, di **Gerakan pada item**, atau di skrip. Gerakan yang ditetapkan ke suatu perintah akan menjalankan perintah itu, mendahului gerakan pada item, gerakan di aplikasi, dan skrip. Daftar perintah menampilkan **Default** di urutan pertama.
 
-Layar profil juga memiliki **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Ekspor ke file**, dan **Hapus profil gerakan**, serta tombol beralih **Kenali geseran sebelum jari diangkat** tersendiri yang mengikuti layar **Gerakan** hingga Anda mengubahnya.
+Layar **Profil gerakan** juga memiliki **Direktori SandFly**, yang berisi profil gerakan yang diunggah pengguna SandFly. Layar profil juga memiliki **Ganti nama**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Ekspor ke file**, **Unggah ke direktori SandFly**, dan **Hapus profil gerakan**, serta tombol beralih **Kenali geseran sebelum jari diangkat** tersendiri yang mengikuti layar **Gerakan** hingga Anda mengubahnya.
 
 Untuk mengubah profil yang sedang digunakan:
 
@@ -361,7 +429,7 @@ Pintasan ditambahkan ke daftar, tempat Anda dapat mengganti nama atau menghapusn
 
 ### Uji ketepatan gerakan {#gestures-trainer}
 
-**Bantuan & masukan** > **Uji ketepatan gerakan** mengukur gerakan Anda berdasarkan batas yang dipakai SandFly dengan setelan Anda. Fitur ini memerlukan Android 13 atau yang lebih baru, dan tidak tersedia di jam tangan atau TV.
+**Gerakan** > **Uji ketepatan gerakan** dan **Bantuan & masukan** > **Uji ketepatan gerakan** mengukur gerakan Anda berdasarkan batas yang dipakai SandFly dengan setelan Anda. Fitur ini memerlukan Android 13 atau yang lebih baru, dan tidak tersedia di jam tangan atau TV.
 
 1. Pilih grup, misalnya **Satu jari**, **Menu tepi**, atau **Ketuk belakang**.
 2. Baca penjelasan gerakannya, lalu pilih **Mulai**.
@@ -369,4 +437,6 @@ Pintasan ditambahkan ke daftar, tempat Anda dapat mengganti nama atau menghapusn
 
 Selama percobaan berlangsung, setiap sentuhan dihitung sebagai percobaan, dan gerakan tidak menjalankan perintah apa pun. Sentuhan yang dibatalkan Android sebelum jari diangkat, seperti yang dilakukan Android pada sentuhan yang dianggap telapak tangan, bukan gerakan, dan hasil percobaan menyebutkannya. Setelah percobaan terakhir, layar mencantumkan ukuran setiap percobaan, apa yang perlu diubah, dan setelan yang mengubah batasnya, masing-masing dengan tombol. **Ulangi** mengulang percobaan, **Latihan berikutnya** berpindah ke gerakan berikutnya, dan **Daftar isi** mencantumkan latihan dalam grup tersebut.
 
-Grup tidak menyertakan gerakan yang dinonaktifkan oleh setelan Anda, dan menyebutkan setelan mana yang menonaktifkannya. Tepi yang tidak memiliki menu tepi dilatih dengan item contoh, yang tidak menjalankan perintah apa pun.
+**Statistik**, di hasil dan daftar grup, mencantumkan percobaan yang dilakukan sejak uji ketepatan gerakan dibuka, menurut jenis gerakan dan jumlah jari: jumlah percobaan dan percobaan yang dikenali, serta waktu terpendek, median, dan terpanjang dari jari pertama menyentuh layar hingga jari terakhir diangkat. Untuk gerakan yang terdiri dari beberapa sentuhan, seperti ketuk dua kali, statistik ini juga memberikan waktu setiap sentuhan. Statistik dihapus saat uji ketepatan gerakan ditutup.
+
+Grup tidak menyertakan gerakan yang dinonaktifkan oleh setelan Anda, dan menyebutkan setelan mana yang menonaktifkannya. Grup **Menu tepi** melatih menu tepi kiri dan kanan. Tepi yang tidak memiliki menu tepi dilatih dengan item contoh, yang tidak menjalankan perintah apa pun. Menu tepi dengan **Geser masuk dari tepi** aktif dilatih dengan menggeser masuk dari tepi, dan **Geseran dari tepi** tidak menyertakan geseran masuk dari tepi tersebut.

@@ -96,7 +96,7 @@ Jika **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis** aktif, S
 
 ### Mode penjelajahan {#web-browse-mode}
 
-Mode penjelajahan mengubah fungsi tombol keyboard fisik dan perintah penampil braille. Saat mode penjelajahan aktif, tombol tunggal berpindah menurut elemen, seperti H untuk judul berikutnya, dan tidak dikirim ke halaman. Saat mode penjelajahan nonaktif, tombol dikirim ke halaman untuk mengetik di kolom teks dan untuk kontrol yang menggunakan tombol panah. Saat statusnya berubah, SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". **Panjang respons** > **Announce browse mode on or off** dapat disetel ke **Putar suara** untuk memutar suara sebagai gantinya, atau ke **Nonaktif**.
+Mode penjelajahan mengubah fungsi tombol keyboard fisik dan perintah penampil braille. Saat mode penjelajahan aktif, tombol tunggal berpindah menurut elemen, seperti H untuk judul berikutnya, dan tidak dikirim ke halaman. Saat mode penjelajahan nonaktif, tombol dikirim ke halaman untuk mengetik di kolom teks dan untuk kontrol yang menggunakan tombol panah. Saat statusnya berubah, SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** dapat disetel ke **Putar suara** untuk memutar suara sebagai gantinya, atau ke **Nonaktif**.
 
 Untuk mengaktifkan atau menonaktifkan mode penjelajahan, gunakan perintah **Aktifkan atau nonaktifkan mode penjelajahan** di kategori **Web**, yang dapat Anda tetapkan ke gerakan. Setiap peta tombol juga memiliki pintasan keyboard untuk perintah ini. Lihat [](#keyboards).
 
@@ -117,7 +117,7 @@ Dengan keyboard fisik, perintah berikut di kategori **Web** mencantumkan elemen 
 - **Tampilkan daftar kontrol**
 - **Tampilkan daftar tabel**
 
-Setiap perintah membuka penelusuran layar dengan daftar satu jenis elemen. Pilih elemen untuk memindahkan fokus ke elemen tersebut. Saat keyboard fisik terhubung, penelusuran layar juga memiliki tombol **Semua**, **Judul**, **Penunjuk**, **Tautan**, **Kontrol**, dan **Tabel**. Setiap tombol menampilkan satu jenis elemen. Lihat [](#reading-search).
+Setiap perintah membuka penelusuran layar dengan daftar satu jenis elemen. Pilih elemen untuk memindahkan fokus ke elemen tersebut. Di luar konten web, daftar tautan berisi setiap tautan dalam teks sebuah item, seperti tautan dalam pesan chat, yang dicantumkan menurut teksnya. Memilih salah satunya akan memindahkan fokus ke item tersebut dan membuka tautannya. Item yang seluruh teksnya berupa satu tautan dicantumkan sebagai item itu sendiri. Saat keyboard fisik terhubung, penelusuran layar juga memiliki tombol **Semua**, **Judul**, **Penunjuk**, **Tautan**, **Kontrol**, dan **Tabel**. Setiap tombol menampilkan satu jenis elemen. Lihat [](#reading-search).
 
 **Ucapkan URL** membacakan alamat tautan yang difokuskan, dan **Ucapkan URL halaman** membacakan alamat halaman. Keduanya adalah perintah keyboard. Lihat [](#keyboards).
 

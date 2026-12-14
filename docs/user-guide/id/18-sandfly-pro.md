@@ -6,6 +6,7 @@ SandFly Pro adalah add-on berbayar yang menambahkan fitur AI ke SandFly:
 - Pengenalan layar: menemukan tombol dan elemen lain yang digambar aplikasi tanpa membuatnya aksesibel, lalu menambahkannya sebagai item yang dapat Anda baca, sentuh, dan aktifkan. Lihat [](#pro-screen-recognition).
 - Agen skrip: menulis skrip SandFly dari deskripsi tentang apa yang harus dilakukannya, untuk Anda tinjau di pembuat skrip. Lihat [](#pro-scripts).
 - SandFly Pro sebagai layanan AI: deskripsi gambar dan layar, pertanyaan, Pengenalan langsung, dan terjemahan tanpa kunci API Anda sendiri. Lihat [](#pro-ai-service).
+- Kontrol jarak jauh: mengontrol ponsel lain yang menjalankan SandFly, yang tidak memerlukan SandFly Pro. Lihat [](#pro-remote).
 
 SandFly Pro memerlukan koneksi internet. Agen AI, pengenalan layar, dan agen skrip memerlukan Android 11 atau versi lebih baru. Setiap kode memiliki batas penggunaan bulanan. Lihat [](#pro-usage).
 
@@ -39,12 +40,23 @@ Jika kode tidak dapat diaktifkan, SandFly menjelaskan alasannya, misalnya:
 - Kode sudah digunakan pada jumlah maksimum perangkat yang diizinkan. Lihat [](#pro-devices).
 - Terlalu banyak kode yang dicoba dari jaringan ini: tunggu satu menit, lalu coba lagi.
 
+#### Mengirim kode lewat email {#pro-send-codes}
+
+Jika Anda tidak lagi memiliki kode Anda, SandFly Pro dapat mengirim kode yang dibeli dengan suatu alamat email ke alamat tersebut:
+
+1. Buka **SandFly Pro** > **Send codes by email**. Item ini ditampilkan selama SandFly Pro tidak aktif di perangkat ini.
+2. Ketik alamat email yang digunakan untuk pembayaran.
+3. Pilih **Send**.
+
+Email tersebut mencantumkan setiap kode yang dibeli dengan alamat itu, beserta tingkat dan tanggal berakhirnya. Kode yang diperpanjang dengan alamat itu tetapi dibeli dengan alamat lain tidak dicantumkan, begitu juga kode yang dibatalkan setelah pengembalian dana atau oleh tim dukungan. Setiap kode dikirim paling banyak satu kali dalam 10 menit. Anda juga dapat mengirim kode dari halaman https://sandfly.dev/recover.
+
 ### Setelan SandFly Pro {#pro-settings}
 
 **SandFly Pro** memiliki item berikut:
 
 - Status: **Aktif hingga** diikuti tanggal, **Aktif. Diperpanjang pada** diikuti tanggal, **Pembayaran gagal. Aktif hingga** diikuti tanggal, **Berakhir pada** diikuti tanggal, atau **Tidak aktif**. Saat SandFly Pro aktif, status juga menyebutkan berapa banyak batas penggunaan bulanan yang telah terpakai.
 - **Masukkan kode**: mengaktifkan kode di perangkat ini.
+- **Send codes by email**: mengirim kode yang dibeli dengan suatu alamat email ke alamat tersebut. Ditampilkan selama SandFly Pro tidak aktif. Lihat [](#pro-send-codes).
 - **Hapus perangkat ini**: menonaktifkan SandFly Pro di perangkat ini, sehingga kode dapat diaktifkan di perangkat lain. Ditampilkan saat ada kode di perangkat.
 - **Beli**: membuka halaman pembelian. Saat ada kode di perangkat, item ini berubah menjadi **Perpanjang**, yang menambah waktu ke kode tersebut. Saat kode diperpanjang otomatis, item ini menjadi **Kelola langganan**.
 - **Aktifkan perpanjangan otomatis**: ditampilkan untuk kode yang tidak diperpanjang secara otomatis. Lihat [](#pro-auto-renewal).

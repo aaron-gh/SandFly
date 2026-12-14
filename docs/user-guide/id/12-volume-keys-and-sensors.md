@@ -4,7 +4,7 @@
 
 ### Tombol volume dan volume ucapan {#buttons-speech-volume}
 
-Untuk mengubah volume ucapan dari layar mana pun, tahan satu jari di layar lalu tekan tombol naikkan volume atau turunkan volume. Tombol volume juga mengubah volume ucapan selama pembacaan berkelanjutan. Volume ucapan dan setelan volume lainnya dijelaskan di [](#sound).
+Untuk mengubah volume ucapan dari layar mana pun, tahan satu jari di layar lalu tekan tombol naikkan volume atau turunkan volume. Jika tombol ditahan, tombol dapat menjalankan perintah. Lihat [](#buttons-commands). Tombol volume juga mengubah volume ucapan selama pembacaan berkelanjutan. Volume ucapan dan setelan volume lainnya dijelaskan di [](#sound).
 
 Menekan kedua tombol volume secara bersamaan tidak menjalankan perintah SandFly apa pun, sehingga pintasan aksesibilitas Android tetap berfungsi. Tindakan ini juga membuka kunci sentuhan. Lihat [](#touch-lock).
 
@@ -19,7 +19,7 @@ Saat fokus berada pada item lain, atau saat layar mati, tombol volume mengubah v
 
 ### Menjalankan perintah dengan tombol volume {#buttons-commands}
 
-Setiap tombol volume dapat menjalankan perintah untuk tekan dua kali, tekan tiga kali, dan tekan lama: **Tekan dua kali tombol naikkan volume**, **Tekan tiga kali tombol naikkan volume**, **Tekan lama tombol naikkan volume**, **Tekan dua kali tombol turunkan volume**, **Tekan tiga kali tombol turunkan volume**, dan **Tekan lama tombol turunkan volume**. Semuanya belum ditetapkan secara default.
+Setiap tombol volume dapat menjalankan perintah untuk tekan dua kali, tekan tiga kali, tekan lama, dan tekan lama dengan satu jari di layar: **Tekan dua kali tombol naikkan volume**, **Tekan tiga kali tombol naikkan volume**, **Tekan lama tombol naikkan volume**, **Tekan dua kali tombol turunkan volume**, **Tekan tiga kali tombol turunkan volume**, **Tekan lama tombol turunkan volume**, **Tekan lama tombol naikkan volume sambil menyentuh layar**, dan **Tekan lama tombol turunkan volume sambil menyentuh layar**. Semuanya belum ditetapkan secara default.
 
 Untuk menetapkan perintah ke suatu penekanan:
 
@@ -31,16 +31,18 @@ Tombol yang tidak memiliki perintah sama sekali langsung mengubah volume seperti
 
 **Durasi tekan lama tombol volume** mengatur berapa lama Anda harus menahan tombol agar dihitung sebagai tekan lama: **Default sistem**, atau dari 0,3 hingga 1 detik.
 
+**Tekan lama tombol naikkan volume sambil menyentuh layar** dan **Tekan lama tombol turunkan volume sambil menyentuh layar** menjalankan perintahnya saat Anda menahan satu jari di layar dan menahan tombol volume, misalnya **Tambah kecepatan bicara** dan **Kurangi kecepatan bicara**. Perintah dijalankan satu kali untuk setiap tekan lama. Penekanan yang lebih singkat mengubah volume ucapan, seperti saat ada satu jari di layar. Setelah perintah dijalankan, mengangkat jari tidak mengaktifkan apa pun dan tidak mengetik apa pun. Selama panggilan, keduanya hanya berjalan jika **Perintah tombol volume saat panggilan** aktif.
+
 Dalam kondisi berikut, penekanan tidak menjalankan perintah, dan tombol mengubah volume seperti biasa:
 
 - Saat layar mati, kecuali jika layar kunci tampil di layar selalu aktif (always-on display), atau jika **Pintasan tombol volume saat layar mati** aktif. Lihat [](#buttons-screen-off).
 - Selama panggilan telepon, atau saat aplikasi memutar audio panggilan, kecuali **Perintah tombol volume saat panggilan** aktif.
-- Saat ada jari di layar, atau selama pembacaan berkelanjutan.
+- Saat ada jari di layar, kecuali untuk tekan lama sambil menyentuh layar, atau selama pembacaan berkelanjutan.
 - Saat aplikasi Shortcut Menu ditampilkan.
 
 **Perintah tombol volume saat panggilan**: selama panggilan telepon, atau saat aplikasi seperti WhatsApp atau Telegram memutar audio panggilan, tekan dua kali, tekan tiga kali, dan tekan lama menjalankan perintahnya. Tekan sekali, dan tekanan yang tidak membentuk perintah, mengubah volume panggilan, 0,3 detik setelah Anda melepas tombol jika tombol itu memiliki perintah tekan dua kali atau tekan tiga kali. **Tekan volume naik** dan **Tekan volume turun** tidak berjalan selama panggilan. Tombol tanpa perintah tekan dua kali, tekan tiga kali, atau tekan lama langsung mengubah volume panggilan. Nonaktif secara default. Saat layar mati selama panggilan, misalnya saat ponsel di dekat telinga, tombol mengubah volume seperti biasa.
 
-Saat panggilan telepon berdering, hanya tombol volume yang memiliki perintah **Jawab panggilan** atau **Akhiri panggilan** pada salah satu penekanannya yang menjalankan perintah.
+Di sebagian besar ponsel, saat panggilan telepon berdering, Android menggunakan setiap penekanan tombol volume untuk membisukan nada dering, dan penekanan itu tidak sampai ke SandFly. Untuk menjawab panggilan telepon, tetapkan **Jawab panggilan** ke sebuah gerakan. Lihat [](#commands-assign). Di ponsel yang penekanannya sampai ke SandFly, hanya tombol volume yang memiliki perintah **Jawab panggilan**, **Akhiri panggilan**, atau **Ucapkan penelepon** pada salah satu penekanannya yang menjalankan perintah saat panggilan telepon berdering.
 
 ### Mencegah penekanan tombol volume diteruskan ke Android {#buttons-take-all}
 

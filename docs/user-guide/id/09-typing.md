@@ -10,7 +10,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan SandFly. Layar ini 
 
 - **Gema keyboard**: apa yang dibacakan SandFly saat Anda mengetik dengan setiap jenis keyboard. Lihat [](#typing-keyboard-echo).
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
-- **Keyboard virtual**: **Metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
+- **Keyboard virtual**: **Metode pengetikan** (dengan **Pengetikan di papan PIN**), **Geser dari tombol ke tombol dengan setiap metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
 - **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Gerakan keyboard tulisan tangan**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
@@ -27,10 +27,20 @@ Sentuh keyboard dan geser jari Anda di atas tombol-tombolnya. SandFly membacakan
    - **Tahan jari untuk memilih tombol, lalu angkat**: mengangkat jari Anda mengetikkan tombol apa saja. Metode ini memiliki jeda paling rendah.
    - **Tahan jari untuk memilih tombol mana saja, lalu angkat. Ketuk dua kali untuk Enter, Selesai, atau Kirim.**: mengangkat jari Anda mengetikkan tombol apa saja kecuali tombol yang mengirim atau menyerahkan, seperti Enter, Selesai, Kirim, Cari, atau Buka, yang memerlukan ketuk dua kali. SandFly mengenali tombol ini di Gboard. Di keyboard lain, setiap tombol diketik saat Anda mengangkat jari.
    - **Ketuk tombol apa saja untuk mengetiknya, atau tahan jari untuk memilih tombol apa saja, lalu angkat**: ketukan cepat pada tombol langsung mengetiknya, sehingga huruf ganda yang diketik cepat langsung terketik dua kali. Menahan jari di keyboard menjelajahi tombol-tombol, dan mengangkatnya mengetikkan tombol di bawah jari. Metode ini tersedia di Android 13 dan yang lebih baru.
+   - **Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa gerakan di keyboard**: sentuhan yang dimulai di keyboard tidak pernah menjadi gerakan, sehingga SandFly membacakan tombol di bawah jari Anda begitu jari menyentuh layar, tanpa menunggu **Penundaan fokus pengetikan**. Mengangkat jari Anda mengetikkan tombol, sehingga ketukan juga mengetiknya. Ketuk terpisah tetap mengetik. Geseran dan ketuk dua kali yang dimulai di keyboard tidak melakukan apa pun. Metode ini tersedia di Android 13 dan yang lebih baru.
+   - **Ketuk atau angkat jari di tombol apa saja untuk mengetiknya, tanpa eksplorasi sentuhan di keyboard**: keyboard menerima sentuhan secara langsung, seperti saat SandFly nonaktif. Ketukan pada tombol mengetiknya, begitu juga mengangkat jari di sebuah tombol setelah menggeser jari ke tombol itu. Tombol di bawah jari Anda tidak dibacakan; karakter yang diketik diucapkan sesuai setelan **Mengetik** > **Gema keyboard**. Gerakan dan eksplorasi sentuhan tetap berfungsi di bagian layar lainnya. Keyboard SandFly sendiri tetap memakai eksplorasi sentuhan. Metode ini tersedia di Android 11 dan yang lebih baru.
 
 Dengan metode mana pun, Anda juga dapat menggunakan ketuk terpisah (split-tap): tahan satu jari pada tombol, lalu ketuk layar dengan jari lain untuk mengetiknya.
 
-Di Android 13 dan yang lebih baru, memilih salah satu dari tiga metode terakhir menetapkan **Penundaan fokus pengetikan** ke 0,15 detik. Lihat [](#typing-focus-delay).
+**Mengetik** > **Metode pengetikan** > **Pengetikan di papan PIN** mengatur cara tombol papan PIN di luar keyboard diketik, seperti papan PIN di layar kunci:
+
+- **Sama seperti keyboard**: mengangkat jari mengetikkan tombol, kecuali dengan metode pengetikan **Tahan jari untuk memilih tombol, lalu ketuk dua kali**, yang memerlukan ketuk dua kali untuk tombol. Ini adalah setelan default.
+- **Angkat jari untuk mengetik**: mengangkat jari mengetikkan tombol, apa pun metode pengetikannya.
+- **Ketuk dua kali**: tombol memerlukan ketuk dua kali, apa pun metode pengetikannya.
+
+Keyboard yang dibuat dari keyboard sumber terbuka Android, seperti HeliBoard, OpenBoard, FUTO Keyboard, dan Simple Keyboard, mengetikkan sendiri tombol di bawah jari Anda saat jari diangkat, apa pun metode pengetikannya. Dengan keyboard ini, SandFly tidak mengetik tombol itu lagi saat jari diangkat.
+
+Di Android 13 dan yang lebih baru, memilih **Tahan jari untuk memilih tombol, lalu angkat**, **Tahan jari untuk memilih tombol mana saja, lalu angkat. Ketuk dua kali untuk Enter, Selesai, atau Kirim.**, atau **Ketuk tombol apa saja untuk mengetiknya, atau tahan jari untuk memilih tombol apa saja, lalu angkat** menetapkan **Penundaan fokus pengetikan** ke 0,15 detik. Lihat [](#typing-focus-delay).
 
 #### Menyentuh lama tombol {#typing-touch-and-hold}
 
@@ -96,7 +106,9 @@ Saat **Mengetik** > **Ketuk dua kali memindahkan kursor ke awal atau akhir** akt
 - Jika kursor tidak berada di awal, ketuk dua kali memindahkannya ke awal teks, dan SandFly mengumumkan "Awal kolom".
 - Jika kursor berada di awal, ketuk dua kali memindahkannya ke akhir, dan SandFly mengumumkan "Akhir kolom".
 
-Perintah **Aktifkan** melakukan hal yang sama saat dijalankan dari gerakan lain, perintah suara, perintah braille, atau skrip.
+Perintah **Aktifkan** melakukan hal yang sama saat dijalankan dari gerakan lain, pintasan keyboard, perintah suara, penampil braille, atau skrip.
+
+Saat kontrol pembacaan **Tindakan** dipilih, ini berfungsi jika tindakan yang dipilih adalah **Aktifkan**; tindakan lain yang dipilih akan dijalankan sebagai gantinya.
 
 Pada kontrol lainnya, atau pada kolom teks tanpa fokus input dan keyboard yang tampil, ketuk dua kali mengaktifkan item seperti biasa. Setelan ini nonaktif secara default, dan tersedia di Android 13 dan yang lebih baru.
 
@@ -139,14 +151,17 @@ Grup **Pengeditan teks** pada **Perintah** juga memiliki:
 - **Kirim teks**: menekan tombol yang mengirim atau menyerahkan teks di keyboard, seperti Kirim, Cari, atau Selesai.
 - **Baris baru**: melakukan hal yang sama seperti Enter. Di kolom teks dengan beberapa baris, perintah ini mengetikkan baris baru di posisi kursor, dan SandFly mengucapkan "Baris baru". Di kolom teks satu baris, perintah ini menjalankan tindakan kolom, seperti Cari atau Berikutnya, atau jika tidak ada, melakukan hal yang sama seperti **Kirim teks**. Melalui suara, juga "paragraf baru" atau "tekan enter".
 - **Hapus teks**: menghapus semua teks di kolom teks.
+- **Salin ke awal dokumen** dan **Salin ke akhir dokumen**: menyalin teks dari kursor ke awal atau akhir teks di kolom teks, tanpa spasi dan baris baru di kedua ujungnya. Jika ada teks yang dipilih, dari awal atau akhir pilihan.
+- **Hapus ke awal dokumen** dan **Hapus ke akhir dokumen**: menghapus teks dari kursor ke awal atau akhir teks di kolom teks, dan SandFly mengucapkan teks yang dihapus. Perintah ini hanya berfungsi di kolom yang sedang diketik. Di kolom lain, atau kolom tanpa kursor, SandFly mengucapkan "Tidak ada kursor di kolom ini". Keempat perintah ini tidak berfungsi di kolom sandi, dan jika kursor sudah berada di awal atau akhir, SandFly mengucapkan "Awal kolom" atau "Akhir kolom". Perintah suara "copy to the start" dan "delete to the end" melakukan hal yang sama. Lihat [](#voice-commands-editing).
 - **Jumlah karakter**: membacakan panjang teks, seperti "12 karakter, 3 kata". Di kolom sandi, hanya karakter yang dihitung.
 - **Baca kolom teks**: membacakan seluruh teks dalam kolom teks, atau "Kosong" beserta petunjuknya jika tidak ada teks.
 - **Terjemahkan kolom teks**: mengganti teks di kolom teks, atau teks yang dipilih, dengan terjemahannya. Lihat [](#translation-text-field).
 - **Saran ejaan/tata bahasa**: membuka saran untuk kesalahan ketik di posisi kursor. Kontrol pembacaan **Periksa tata bahasa** berpindah di antara kesalahan ketik. **Mengetik** > **Ejaan** menentukan pemeriksa ejaan yang menemukannya; lihat [](#keyboards-word-suggestions).
 - **Dikte**: lihat [](#typing-dictate).
 - **Mulai pengeditan suara**: merekam perintah suara untuk kolom teks satu per satu. Lihat [](#voice-commands-editing).
-- **Ganti keyboard**: beralih ke keyboard berikutnya. Tersedia di Android 11 dan yang lebih baru.
-- **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Saran kata berikutnya**, **Saran kata sebelumnya**, dan **Ketik saran kata**: perintah dari Keyboard SandFly. Lihat [](#keyboards).
+- **Ganti keyboard**: beralih ke keyboard berikutnya. Metode input ketikan suara, seperti Google voice typing, dilewati. Tersedia di Android 11 dan yang lebih baru.
+- **Keyboard sebelumnya**: beralih ke keyboard sebelum keyboard saat ini, kebalikan arah dari **Ganti keyboard**. Tersedia di Android 11 dan yang lebih baru.
+- **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Saran kata berikutnya**, **Saran kata sebelumnya**, **Ketik saran kata**, **Bahasa keyboard berikutnya**, dan **Bahasa keyboard sebelumnya**: perintah dari Keyboard SandFly. Lihat [](#keyboards).
 
 Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan gerakan, lihat [](#commands).
 
@@ -156,15 +171,17 @@ Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, *
 
 ### Histori papan klip {#typing-clipboard-history}
 
-SandFly menyimpan histori hingga 50 teks yang disalin, dari yang terbaru. Setiap teks disimpan hingga 200.000 karakter, dan histori secara keseluruhan hingga 1.000.000 karakter: teks lama yang melebihi batas itu dihapus. **Tambahkan ke papan klip** juga berhenti pada 200.000 karakter. Histori ini menyimpan teks yang disalin SandFly, dan teks yang disalin aplikasi lain saat jendela SandFly memiliki fokus. Android tidak mengizinkan aplikasi membaca papan klip di latar belakang, jadi dengan Shizuku atau root, tombol beralih **Tambahkan salinan dari aplikasi lain** di bagian atas histori akan menambahkan setiap teks yang disalin oleh aplikasi lain. Histori disimpan terpisah dari setelan dan tidak disertakan dalam cadangan setelan.
+SandFly menyimpan histori teks yang disalin, dari yang terbaru: hingga 50 teks, kecuali diatur lain di **Setelan** histori. Setiap teks disimpan hingga 200.000 karakter, dan histori secara keseluruhan hingga 1.000.000 karakter: teks lama yang melebihi batas itu dihapus. **Tambahkan ke papan klip** juga berhenti pada 200.000 karakter. Histori ini menyimpan teks yang disalin SandFly, dan teks yang disalin aplikasi lain saat jendela SandFly memiliki fokus. Android tidak mengizinkan aplikasi membaca papan klip di latar belakang, jadi dengan Shizuku atau root, tombol beralih **Tambahkan salinan dari aplikasi lain** di **Setelan** histori akan menambahkan setiap teks yang disalin oleh aplikasi lain. Histori disimpan terpisah dari setelan dan tidak disertakan dalam cadangan setelan.
 
 Untuk membuka histori, jalankan **Histori papan klip**, dari perintah **Pengeditan teks** atau **Menu pengeditan**. Histori terbuka di atas layar saat ini.
 
+- Kolom penelusuran di bagian atas hanya mencantumkan teks yang memuat apa yang diketik di kolom itu, tanpa membedakan huruf besar dan kecil, dan SandFly membacakan jumlah teks yang ditemukan. Kosongkan kolom untuk mencantumkan semua teks lagi. Selama penelusuran, **Pilih** dan **Ekspor ke file** memakai teks yang ditemukan, dan **Hapus histori** tidak ditampilkan.
 - Ketuk dua kali teks untuk menempelkannya ke kolom teks tempat histori dibuka. Jika histori dibuka tanpa kolom teks, ketuk dua kali akan membuka tindakan teks tersebut.
 - Ketuk dua kali lalu tahan teks untuk membuka tindakannya: **Tempel**, **Salin** lagi, **Tambahkan ke papan klip**, **Edit** teksnya, **Ekspor ke file**, atau **Hapus**. Tindakan ini juga ada di **Tindakan** setiap teks.
 - **Pilih** menampilkan teks sebagai kotak centang. Ketuk dua kali teks untuk mencentangnya, lalu pilih **Hapus** atau **Ekspor ke file** untuk teks yang dicentang. Jika lebih dari satu teks dicentang, **Hapus** meminta konfirmasi lebih dulu.
 - **Ekspor ke file** menyimpan seluruh histori sebagai file teks. Beberapa teks dipisahkan oleh baris berisi tiga tanda hubung di antara baris kosong.
 - **Hapus histori** menghapus semua teks, setelah Anda mengonfirmasi jika teksnya lebih dari satu.
+- **Setelan** mengatur **Jumlah teks maksimum**, dari 1 sampai 5000, dan **Lama disimpan (hari)**. Teks yang disalin lebih dari jumlah hari itu dihapus, meskipun histori berisi lebih sedikit teks daripada jumlah maksimum. Menyalin sebuah teks lagi memulai hitungan harinya dari awal. Biarkan **Lama disimpan (hari)** kosong untuk menyimpan teks sampai dihapus. Dengan Shizuku atau root, **Setelan** juga memiliki **Tambahkan salinan dari aplikasi lain**. **Simpan** menerapkan perubahan.
 
 Untuk menempel tanpa membuka histori, tambahkan kontrol pembacaan **Histori papan klip**, di grup **Tindakan untuk item saat ini** pada **Kontrol pembacaan**. Di kolom teks, geser ke atas atau ke bawah untuk menelusuri teks dalam histori, lalu ketuk dua kali untuk menempelkan teks yang terakhir dibacakan SandFly. Kontrol pembacaan ini nonaktif secara default. Lihat [](#commands).
 
@@ -173,6 +190,7 @@ Untuk menempel tanpa membuka histori, tambahkan kontrol pembacaan **Histori papa
 Perintah-perintah ini berada di grup **Pengeditan teks** pada **Perintah**:
 
 - **Salin frasa yang terakhir diucapkan**: menyalin teks terakhir yang dibacakan SandFly. Secara default, ketuk tiga kali dengan tiga jari menjalankannya.
+- **Tambahkan frasa yang terakhir diucapkan ke papan klip**: menambahkan teks terakhir yang dibacakan SandFly ke akhir teks di papan klip, pada baris baru, seperti yang dilakukan **Tambahkan ke papan klip**.
 - **Pilih frasa yang terakhir diucapkan kata demi kata**: membuka daftar kata dari frasa terakhir, agar Anda dapat mencentang kata yang ingin disalin.
 - **Salin teks dari layar**: membuka daftar teks di layar, dibagi menjadi alamat dan nomor, karakter, kata, atau paragraf, agar Anda dapat mencentang bagian yang ingin disalin. Lihat [](#reading-copy-text).
 - **Salin berkelanjutan**: memindahkan fokus dari item yang difokuskan melewati setiap item setelahnya, tanpa ucapan, menggulir daftar dan halaman di sepanjang jalan, dan mengumpulkan teks setiap item. SandFly mengucapkan "Menyalin" di awal dan memutar suara gulir untuk setiap pengguliran. Sentuh layar, tekan tombol, atau jalankan perintah lain untuk berhenti; judul jendela lalu diawali "Penyalinan dihentikan". Di akhir, setiap teks ditampilkan dengan kotak centang. Centang teks yang ingin disalin, lalu pilih **Simpan**. Judul menampilkan jumlah teks yang dicentang, dan **Simpan** menampilkan jumlah karakter yang disalinnya. **Perubahan kotak centang** menentukan apa yang diubah sebuah kotak centang: **Item ini**, **Item ini dan semua di bawahnya**, atau **Semua item jenis ini**, yaitu item dengan jenis kontrol dan ID tampilan yang sama di aplikasi, seperti pesan-pesan dalam sebuah chat. **Pilih lagi** menutup jendela dan melanjutkan pengumpulan dari item setelah teks terakhir, seperti perintahnya; jendela lalu menampilkan teks dari keduanya, dengan teks sebelumnya tetap dicentang seperti semula. Salin berkelanjutan berhenti setelah 2.000 item atau 10 menit.
@@ -209,22 +227,25 @@ Perekaman berhenti dengan sendirinya setelah 15 menit, atau setelah durasi henin
 
 Secara default, ketuk dua kali dengan dua jari menjalankan **Dikte, putar, atau jeda media**. Perintah ini memulai **Dikte** saat kolom teks memiliki fokus input, keyboard tampil atau terhubung, dan tidak ada panggilan aktif. Jika dikte sedang merekam, perintah ini menghentikannya. Dalam kondisi lain, perintah ini memutar atau menjeda media. Untuk gerakan default, lihat [](#appendix-gestures).
 
+Di keyboard braille, tahan titik 4 lalu geser ke kanan untuk memulai dan menghentikan **Dikte**. Lihat [](#braille-keyboard-dictate).
+
 Di ponsel yang memiliki tombol bisukan, seperti Zinwa Q25, tahan tombol bisukan di kolom teks untuk mendikte: perekaman dimulai saat Anda menekan tombol dan berhenti saat Anda melepaskannya. Setelannya adalah **Tombol volume** > **Tahan tombol bisukan untuk mendikte di kolom teks**, yang aktif secara default. Lihat [](#buttons-mute-key).
 
 #### Memilih cara ucapan dikenali {#typing-speech-recognition}
 
 Buka **Mengetik** > **Dikte** > **Pengenalan ucapan**, lalu pilih salah satu opsi berikut:
 
-- **Otomatis**: setelan default. SandFly menggunakan pengenalan ucapan Google di perangkat jika terinstal dan mendukung bahasa ponsel. Jika tidak, SandFly menggunakan Rambler jika ada kunci API Gemini dan Rambler mendukung bahasanya. Jika tidak, SandFly menggunakan GigaAM untuk bahasa Rusia jika model GigaAM sudah diunduh. Jika tidak, SandFly menggunakan Whisper jika model sudah diunduh. Jika semuanya tidak tersedia, SandFly menggunakan pengenalan ucapan Android. Layar menampilkan mana yang sedang digunakan, seperti "Otomatis: Rambler".
+- **Otomatis**: setelan default. SandFly menggunakan pengenalan ucapan Google di perangkat jika terinstal dan mendukung bahasa ponsel. Jika tidak, SandFly menggunakan Rambler jika ada kunci API Gemini dan Rambler mendukung bahasanya. Jika tidak, SandFly menggunakan GigaAM untuk bahasa Rusia jika model GigaAM sudah diunduh. Jika tidak, SandFly menggunakan Parakeet untuk bahasa-bahasanya jika model Parakeet sudah diunduh. Jika tidak, SandFly menggunakan Whisper jika model sudah diunduh. Jika semuanya tidak tersedia, SandFly menggunakan pengenalan ucapan Android. Layar menampilkan mana yang sedang digunakan, seperti "Otomatis: Rambler".
 - **Pengenalan ucapan Google di perangkat**: pengenal dari aplikasi Speech Recognition & Synthesis, dengan paket bahasa luringnya, dalam bahasa ponsel. Di Android 13 dan yang lebih baru, ini menambahkan tanda baca dan huruf kapital saat **Tanda baca otomatis** aktif. Jika bahasa ponsel tidak memiliki paket bahasa, baris **Unduh** (bahasa) **untuk pengenalan di perangkat** membuka layar unduhan Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: model Gemini 3.5 Transcribe, melalui kunci API Gemini yang diatur di layanan AI. Model ini menghapus kata pengisi, menyelesaikan koreksi diri, serta memformat tanda baca, angka, dan daftar. Lihat [](#descriptions) untuk kunci API Gemini.
 - **Whisper**: pengenalan di ponsel, menggunakan model Whisper yang diunduh. Lihat [](#typing-whisper-models).
 - **Pengenalan ucapan Android**: layanan pengenalan ucapan yang dipilih di setelan Android.
 - **GigaAM (Rusia)**: pengenalan bahasa Rusia di ponsel, dengan model GigaAM yang sudah diunduh. Dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-gigaam-models).
+- **Parakeet (25 bahasa)**: pengenalan 25 bahasa Eropa di ponsel, dengan model Parakeet yang sudah diunduh. Hanya ditampilkan di ponsel dengan prosesor ARM 64-bit dan memori 6 GB atau lebih. Parakeet mendeteksi bahasa mana yang diucapkan di antara bahasa-bahasanya. Parakeet digunakan jika bahasa keyboard atau ponsel termasuk bahasanya; dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-parakeet-models).
 
-Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte, dan dapat memutar suara mulainya setiap kali. Pengenalan ucapan Google di perangkat, serta pengenalan ucapan Android jika layanan Google yang dipilih di setelan Android, terus berjalan melewati jeda di Android 13 dan yang lebih baru, dan mulai lagi setiap lima menit; di versi sebelumnya, keduanya mulai lagi setelah setiap jeda. Jika pengenal ucapan terus berhenti seketika tanpa teks apa pun, dikte berhenti. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
+Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte, dan dapat memutar suara mulainya setiap kali. Pengenalan ucapan Google di perangkat, serta pengenalan ucapan Android jika layanan Google yang dipilih di setelan Android, terus berjalan melewati jeda di Android 13 dan yang lebih baru, dan mulai lagi setiap lima menit; di versi sebelumnya, keduanya mulai lagi setelah setiap jeda. Jika pengenal ucapan terus berhenti seketika tanpa teks apa pun, dikte berhenti. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Parakeet untuk bahasa-bahasanya jika model Parakeet sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
 
-**Dikte** mengenali bahasa keyboard, seperti bahasa yang dipilih di Gboard, jika berbeda dari bahasa ponsel. Pengenalan ucapan Google di perangkat kemudian memerlukan paket bahasa untuk bahasa keyboard; tanpa paket itu, cara pengenalan ucapan berikutnya dalam urutan **Otomatis** yang digunakan. Perintah suara dan input suara lainnya menggunakan bahasa ponsel.
+**Dikte** mengenali bahasa keyboard, seperti bahasa yang dipilih di Gboard, jika berbeda dari bahasa ponsel. Jika **Bahasa dikte** dipilih, bahasa keyboard yang tidak termasuk di dalamnya tidak digunakan: **Dikte** mengenali bahasa ponsel, atau, jika bahasa ponsel juga tidak termasuk dan hanya satu bahasa yang dipilih, bahasa tersebut. Pengenalan ucapan Google di perangkat kemudian memerlukan paket bahasa untuk bahasa keyboard; tanpa paket itu, cara pengenalan ucapan berikutnya dalam urutan **Otomatis** yang digunakan. Perintah suara dan input suara lainnya menggunakan bahasa ponsel.
 
 Saat **Transkripsi langsung Rambler** aktif, SandFly mengalirkan rekaman saat Anda berbicara dan menerima teks sejauh ini setiap kali Anda jeda, sehingga teks diketik lebih cepat setelah Anda berhenti. Jika aliran gagal, SandFly mengirimkan seluruh rekaman saat Anda berhenti. Setelan ini aktif secara default, dan hanya ditampilkan jika ada kunci API Gemini.
 
@@ -242,7 +263,7 @@ Untuk menggunakan model:
 1. Pilih sebuah model. SandFly akan mengunduhnya, setelah konfirmasi jika menggunakan data seluler.
 2. Untuk beralih ke model lain yang sudah diunduh, pilih modelnya, lalu pilih **Gunakan**. Untuk menghapus model, pilih modelnya, lalu pilih **Hapus**.
 
-Model pertama yang Anda unduh akan langsung digunakan. Whisper mengenali bahasa seperti yang dijelaskan di [](#typing-speech-recognition).
+Model pertama yang Anda unduh akan langsung digunakan. Whisper mengenali bahasa seperti yang dijelaskan di [](#typing-speech-recognition). Jika dua **Bahasa dikte** atau lebih dipilih, model multibahasa mendeteksi bahasa mana yang diucapkan di antaranya dan mengenali bahasa tersebut. Model khusus bahasa Inggris mengenali bahasa Inggris.
 
 **File model** menambahkan model Whisper milik Anda sendiri dalam format whisper.cpp, seperti model yang dilatih untuk bahasa tertentu, dari file di ponsel, hingga 4 GB. Setelah ditambahkan, Anda dapat menggunakannya, menggantinya dengan **Pilih file lain**, atau menghapusnya. File yang bukan model whisper.cpp akan ditolak.
 
@@ -257,13 +278,21 @@ GigaAM v3 dari Sber mengenali bahasa Rusia di ponsel, dengan tanda baca, huruf k
 
 Unduh, ganti, dan hapus model seperti model Whisper. Model pertama yang Anda unduh yang digunakan. GigaAM berjalan di CPU dan mentranskripsikan rekaman panjang dalam bagian hingga 20 detik, dipisah di tempat jeda.
 
+#### Model Parakeet {#typing-parakeet-models}
+
+Parakeet TDT v3 dari NVIDIA mengenali ucapan di ponsel dalam 25 bahasa Eropa, dengan tanda baca dan huruf kapital, sehingga rekaman tetap berada di ponsel. Parakeet mendeteksi bahasa yang diucapkan, sehingga Anda dapat mendikte dalam bahasa mana pun yang didukungnya tanpa mengubah bahasa keyboard. Bahasanya adalah Bulgaria, Kroasia, Ceko, Denmark, Belanda, Inggris, Estonia, Finlandia, Prancis, Jerman, Yunani, Hungaria, Italia, Latvia, Lituania, Malta, Polandia, Portugis, Rumania, Rusia, Slowakia, Slovenia, Spanyol, Swedia, dan Ukraina.
+
+Parakeet memerlukan ponsel dengan prosesor ARM 64-bit dan memori 6 GB atau lebih. Di ponsel lain, pilihan dan model Parakeet tidak ditampilkan, dan **Otomatis** tidak menggunakan Parakeet.
+
+**Mengetik** > **Dikte** > **Model Parakeet (25 bahasa)** mencantumkan **Parakeet TDT 0.6B v3 (8-bit)** (671 MB). Unduh dan hapus model ini seperti model Whisper. Parakeet berjalan di CPU dan mentranskripsikan rekaman panjang dalam bagian hingga 20 detik, dipisah di tempat jeda.
+
 #### Mengoreksi dikte dengan AI {#typing-dictation-correction}
 
-Saat **Mengetik** > **Dikte** > **Koreksi dikte dengan AI** aktif, SandFly mengirimkan teks dari pengenalan ucapan Google di perangkat, GigaAM, Whisper, atau Android ke layanan AI sebelum mengetiknya, beserta hingga 300 karakter dari teks sebelum kursor. Layanan tersebut menghapus kata pengisi, gagap, dan awal yang salah, menyelesaikan koreksi diri ("dua, bukan, tiga" menjadi "tiga"), menambahkan tanda baca dan huruf kapital, memperbaiki kata yang salah dengar, serta memformat angka, tanggal, dan daftar. Setelan ini aktif secara default. Teks dari Rambler tidak dikirim lagi, dan dikte ke kolom sandi tidak dikirim.
+Saat **Mengetik** > **Dikte** > **Koreksi dikte dengan AI** aktif, SandFly mengirimkan teks dari pengenalan ucapan Google di perangkat, GigaAM, Parakeet, Whisper, atau Android ke layanan AI sebelum mengetiknya, beserta hingga 300 karakter dari teks sebelum kursor. Layanan tersebut menghapus kata pengisi, gagap, dan awal yang salah, menyelesaikan koreksi diri ("dua, bukan, tiga" menjadi "tiga"), menambahkan tanda baca dan huruf kapital, memperbaiki kata yang salah dengar, serta memformat angka, tanggal, dan daftar. Setelan ini aktif secara default. Teks dari Rambler tidak dikirim lagi, dan dikte ke kolom sandi tidak dikirim.
 
 - **Layanan AI untuk dikte**: **Sama dengan Layanan AI** (default), layanan AI mana pun yang sudah disiapkan, atau **AI di perangkat** jika modelnya sudah diunduh. Dengan AI di perangkat, seluruh proses dikte tetap berada di ponsel. Lihat [](#descriptions).
 - **Instruksi koreksi**: instruksi yang diterima layanan AI, seperti bahasa atau gaya. Kolom ini dimulai dengan perintah bawaan. Menyimpannya tanpa perubahan atau kosong akan tetap menggunakan perintah bawaan.
-- **Bahasa dikte**: bahasa yang Anda gunakan saat mendikte. Bahasa ini dikirim ke Rambler dan ke layanan AI yang mengoreksi dikte, sehingga ucapan ditulis dalam bahasa dan aksaranya sendiri. Secara default tidak ada: bahasa dideteksi. Jika Rambler tidak mendukung salah satu bahasa yang dipilih, Rambler mendeteksi bahasanya. Perintah suara tidak memakai setelan ini.
+- **Bahasa dikte**: bahasa yang Anda gunakan saat mendikte. Bahasa ini dikirim ke Rambler dan ke layanan AI yang mengoreksi dikte, sehingga ucapan ditulis dalam bahasa dan aksaranya sendiri. Bahasa ini juga membatasi bahasa keyboard yang dikenali **Dikte** (lihat [](#typing-dictation)), dan jika dua bahasa atau lebih dipilih, Whisper mendeteksi bahasa mana yang diucapkan di antaranya (lihat [](#typing-whisper-models)). Secara default tidak ada: bahasa dideteksi. Jika Rambler tidak mendukung salah satu bahasa yang dipilih, Rambler mendeteksi bahasanya. Perintah suara tidak memakai setelan ini.
 
 Jika layanan tidak merespons dalam 20 detik (60 detik untuk AI di perangkat), atau mengembalikan teks yang jauh lebih panjang dari ucapannya, SandFly mengetikkan teks sesuai hasil pengenalan aslinya. Menjalankan **Dikte** sebelum layanan merespons akan langsung melakukan hal yang sama.
 
@@ -275,7 +304,7 @@ Di **Mengetik** > **Dikte**:
 - **Blokir kata-kata kasar**: pengenalan ucapan Google menyensor kata-kata kasar. Aktif secara default. Ditampilkan bersama **Tanda baca otomatis**.
 - **Berhenti otomatis setelah hening**: menghentikan perekaman setelah 1, 2, 3, 5, 10, 15, atau 30 detik, atau 1 menit tanpa ucapan. Defaultnya adalah **Nonaktif**.
 - **Ucapkan teks yang didiktekan**: membacakan teks setelah SandFly mengetiknya, kecuali di kolom sandi. Nonaktif secara default.
-- **Biarkan model pengenalan tetap dimuat**: berapa lama model Whisper atau GigaAM dan model AI di perangkat tetap berada di memori setelah digunakan: **Keluarkan dari memori setelah digunakan** (default), 5, 15, atau 30 menit, atau **Sampai SandFly berhenti**. Model yang tetap dimuat mulai lebih cepat tetapi menggunakan memori.
+- **Biarkan model pengenalan tetap dimuat**: berapa lama model Whisper, GigaAM, atau Parakeet dan model AI di perangkat tetap berada di memori setelah digunakan: **Keluarkan dari memori setelah digunakan** (default), 5, 15, atau 30 menit, atau **Sampai SandFly berhenti**. Model yang tetap dimuat mulai lebih cepat tetapi menggunakan memori.
 - **Server unduhan model**: tempat model diunduh, **Hugging Face** (default) atau **hf-mirror.com**.
 
 ### Keyboard tulisan tangan {#typing-handwriting}
@@ -335,6 +364,6 @@ Tutorial mengajarkan gerakan default. Di kolom teks SandFly, hanya **Pilih semua
 
 ### Keyboard fisik {#typing-physical-keyboard}
 
-Saat keyboard fisik terhubung, grup **Keyboard fisik** di **Mengetik** berisi **Tombol huruf menekan tombol keypad**, **Enter mengirim pesan**, **Keyboard SandFly**, **Ketikan tombol yang ditahan**, **Karakter saat tombol ditekan dua kali**, **Spasi dua kali mengetikkan titik**, **Input braille**, **Penekanan tombol braille**, **Tombol braille**, **Kontraksi UEB**, **Singkatan**, **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, **Hapus kata yang dipelajari**, **Ucapkan karakter sandi**, dan **Setelan keyboard fisik Android**. Setelan-setelan ini dijelaskan di [](#keyboards).
+Saat keyboard fisik terhubung, grup **Keyboard fisik** di **Mengetik** berisi **Tombol huruf menekan tombol keypad**, **Enter mengirim pesan**, **Keyboard SandFly**, **Ketikan tombol yang ditahan**, **Karakter saat tombol ditekan dua kali**, **Spasi dua kali mengetikkan titik**, **Input braille**, **Penekanan tombol braille**, **Tombol braille**, **Kontraksi UEB**, **Singkatan**, **Koreksi otomatis**, **Saran kata**, **Prediksi kata berikutnya**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, **Hapus kata yang dipelajari**, **Ucapkan karakter sandi**, dan **Setelan keyboard fisik Android**. Setelan-setelan ini dijelaskan di [](#keyboards).
 
 Grup **Ejaan** di **Mengetik** berisi **Pemeriksa ejaan**, **Bahasa pemeriksa ejaan**, dan **Unduh kamus**, untuk keyboard SandFly, pemeriksaan tata bahasa, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. Setelan ini dijelaskan di [](#keyboards-word-suggestions).

@@ -24,6 +24,7 @@ Layar **Skrip** juga memiliki:
 - **Skrip baru dari kode**: menginstal skrip yang Anda masukkan sebagai kode. Lihat [](#scripts-code).
 - **Buat skrip dengan SandFly Pro**: SandFly Pro menulis skrip berdasarkan deskripsi Anda. Lihat [](#scripts-builder-pro).
 - **Impor skrip**: menginstal file skrip. Lihat [](#scripts-install).
+- **Direktori SandFly**: skrip yang diunggah pengguna SandFly. Lihat [](#scripts-directory).
 - **Sumber skrip**: menampilkan daftar tempat untuk menemukan skrip. Lihat [](#scripts-sources).
 - **Perbarui skrip secara otomatis** dan **Periksa pembaruan**. Lihat [](#scripts-updates).
 - **Tambahkan contoh skrip**: menginstal skrip yang mengucapkan nama setiap aplikasi yang Anda buka, sebagai skrip awal untuk dipelajari. Opsi ini ditampilkan hingga Anda menginstalnya.
@@ -56,7 +57,7 @@ Pilih sebuah sumber untuk melihat daftar skripnya. Pilih skrip untuk mengunduhny
 
 #### Direktori SandFly {#scripts-directory}
 
-Direktori SandFly menyimpan skrip, tema suara, dan item SandFly seperti makro yang diunggah pengguna SandFly; untuk item, lihat [](#profiles-item-directory). **Skrip** > **Direktori SandFly** mencantumkan skripnya menurut nama, dengan versinya, apakah SandFly menandatanganinya, siapa yang mengunggahnya, penilaiannya, dan deskripsinya. **Telusuri** mencari skrip menurut nama, penulis, pengunggah, atau deskripsi; **Tampilkan lainnya** memuat 50 skrip berikutnya.
+Direktori SandFly menyimpan skrip, tema suara, dan item SandFly seperti makro yang diunggah pengguna SandFly; untuk item, lihat [](#profiles-item-directory). **Skrip** > **Direktori SandFly** mencantumkan skripnya, dengan versinya, apakah SandFly menandatanganinya, siapa yang mengunggahnya, kategorinya, penilaiannya, dan deskripsinya. **Telusuri** mencari skrip menurut nama, penulis, atau pengunggah. **Kategori** mencantumkan skrip dari satu kategori, atau skrip yang tidak memiliki kategori. **Urutkan menurut** mengatur urutan daftar: **Nama, A ke Z**, **Nama, Z ke A**, **Terbaru ditambahkan**, **Terakhir diperbarui**, **Penilaian tertinggi**, atau **Paling banyak diunduh**; urutan ini berlaku untuk setiap daftar di direktori. **Tampilkan lainnya** memuat 50 skrip berikutnya.
 
 Pilih sebuah skrip, lalu:
 
@@ -68,7 +69,9 @@ Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke dire
 
 Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun itu yang dapat mengunggah versi yang lebih baru. Setiap unggahan memerlukan `version` yang lebih tinggi dari versi-versi sebelumnya. Unggahan yang sama dengan skrip yang sudah ada di direktori ditolak, walaupun dengan `id` atau nama yang berbeda.
 
-Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta jumlah unduhan dan penilaiannya; pilih salah satunya, lalu **Ulasan** untuk membaca ulasannya, atau **Hapus** untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal. **Notifikasi ulasan** mencantumkan notifikasi untuk akun yang sedang masuk; lihat [](#scripts-directory-reviews).
+Setelah mengunggah item tanpa kategori, pilih **Pilih kategori** untuk mencantumkannya di bawah salah satu kategori. Developer SandFly mengelola daftar kategori, dan dapat memindahkan unggahan ke kategori lain. Versi baru mempertahankan kategori versi sebelumnya.
+
+Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta kategori, jumlah unduhan, dan penilaiannya; pilih salah satunya, lalu **Ulasan** untuk membaca ulasannya, **Kategori** untuk mengubah kategorinya, atau **Hapus** untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal. **Notifikasi ulasan** mencantumkan notifikasi untuk akun yang sedang masuk; lihat [](#scripts-directory-reviews).
 
 Developer SandFly dapat menandatangani skrip di direktori, menghapus unggahan, dan memblokir akun agar tidak dapat mengunggah. Akun yang diblokir tetap dapat dipakai untuk Settings sync. Versi baru sebuah skrip belum ditandatangani sampai developer SandFly menandatanganinya. Lihat [](#scripts-updates).
 
@@ -173,6 +176,8 @@ Izinkan akses internet, papan klip, sandi, tindakan sistem, notifikasi, semua ak
 
 Skrip dapat menambahkan perintah yang bisa Anda jalankan dengan gerakan, pintasan keyboard, Menu SandFly, atau kontrol pembacaan. Perintah dari skrip terinstal juga terdapat dalam kelompok **Skrip** di **Perintah**, tempat Anda dapat menetapkannya seperti perintah lainnya. Daftar perintah, seperti daftar untuk sebuah gerakan, **Gerakan di aplikasi**, pintasan keyboard, menu, makro, dan perintah suara, menampilkan skrip di bawah **Skrip**, masing-masing dengan perintahnya sendiri. Di tempat lain, seperti pada perintah yang dijalankan sebuah gerakan dan di hasil penelusuran, perintah skrip dinamai "Nama skrip: perintah". Lihat [](#commands).
 
+Skrip juga dapat menambahkan kontrol pembacaan yang mencantumkan tindakan untuk item yang difokuskan, seperti kontrol pemutaran untuk pesan suara. **Kontrol pembacaan** mencantumkannya di bawah **Skrip**, tempat Anda dapat menambahkan, menghapus, dan memindahkannya. Lihat [](#commands-reading-control-groups).
+
 Untuk mengubah gerakan dan tombol dari perintah skrip:
 
 1. Buka **Skrip**, pilih skripnya, lalu pilih perintah di bawah **Perintah**.
@@ -241,13 +246,13 @@ Aturan menentukan suatu item dan mengubahnya. Pilih **Tambahkan aturan** untuk m
 Untuk merekam tindakan:
 
 1. Di bawah **Tindakan**, pilih **Rekam tindakan**. Aplikasi tujuan skrip akan terbuka.
-2. Tekan atau sentuh lama item yang disebutkan aturan, lalu setiap item setelahnya, seperti entri menu yang terbuka, dengan SandFly atau dengan sentuhan.
+2. Tekan atau sentuh lama item yang disebutkan aturan, lalu setiap item setelahnya, seperti entri menu yang terbuka, dengan SandFly atau dengan sentuhan. Perintah **Tindakan sistem** yang Anda jalankan dengan gerakan, tombol, atau menu SandFly, seperti **Setelan Cepat**, **Notifikasi**, **Kembali**, dan **Layar utama**, juga menjadi langkah.
 3. Buka notifikasi **Merekam tindakan**.
 4. Pilih **Simpan**, atau **Rekam lagi**.
 
-Penekanan sebelum penekanan pada item aturan tidak direkam, begitu juga penekanan di SandFly, System UI, dan aplikasi layar utama. Penekanan di aplikasi lain, seperti lembar berbagi, ikut direkam. Penekanan pada item tanpa ID atau label tidak direkam, karena tindakan tidak dapat menemukan item itu lagi; langkah yang direkam lalu diakhiri dengan catatan.
+Penekanan dan perintah sebelum penekanan pada item aturan tidak direkam; jika item aturan tidak ditekan, perekaman berakhir dengan **Tidak ada langkah yang direkam**. Jika item aturan ada di layar tetapi tidak dapat ditekan, seperti ikon bilah status, perekaman dimulai dari perintah atau penekanan pertama. Penekanan di SandFly, System UI, dan aplikasi layar utama juga tidak direkam, kecuali item aturan berada di salah satunya, dan penekanan pada notifikasi **Merekam tindakan** tidak pernah direkam. Penekanan di System UI direkam setelah perintah yang membuka panel notifikasi atau Setelan Cepat, sehingga sebuah tindakan dapat membuka Setelan Cepat lalu menekan sebuah kotak. Penekanan di aplikasi lain, seperti lembar berbagi, ikut direkam. Penekanan pada item tanpa ID atau label tidak direkam, karena tindakan tidak dapat menemukan item itu lagi; langkah yang direkam lalu diakhiri dengan catatan. Perintah yang membuka panel notifikasi, Setelan Cepat, aplikasi terbaru, atau semua aplikasi di akhir perekaman tidak disimpan, karena perintah itulah cara mengakhiri perekaman, begitu juga **Kembali** yang dijalankan tepat sebelum perekaman berakhir. Sebelum perekaman dimulai, perintah yang dijalankan di layar SandFly, seperti **Layar utama** untuk keluar dari SandFly, tidak memulainya, kecuali perintah yang membuka panel notifikasi atau Setelan Cepat. **Mulai ulang ponsel**, **Matikan ponsel**, dan tindakan sistem yang membuka jendela SandFly tidak direkam.
 
-Saat sebuah tindakan berjalan, setiap langkah menunggu itemnya hingga 2 detik. Langkah yang menekan item di dalam item aturan mencari di seluruh layar setelah item aturan hilang, seperti setelah langkah yang membuka layar lain. Jika sebuah langkah tidak menemukan item, tindakan berhenti dan memutar suara, Kembali menutup apa yang dibuka langkah-langkah sebelumnya, dan log skrip menyebutkan langkah tersebut.
+Saat sebuah tindakan berjalan, setiap langkah menunggu itemnya hingga 2 detik, dan langkah setelah sebuah perintah hingga 3 detik. Langkah yang menekan item di dalam item aturan mencari di seluruh layar setelah item aturan hilang, seperti setelah langkah yang membuka layar lain. Jika sebuah langkah tidak menemukan item, tindakan berhenti dan memutar suara, Kembali menutup apa yang dibuka langkah-langkah sebelumnya, dan log skrip menyebutkan langkah tersebut.
 
 Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diperiksa** menyediakan **Baca sebagai satu item, dengan tombolnya sebagai tindakan** dan **Pilih yang dibaca**, yang mencantumkan bagian-bagian yang dibacakan SandFly untuk item tersebut: bagian yang tidak dicentang akan dihapus dari setiap item serupa. **Aturan untuk** menentukan apakah aturan berlaku bagi **Setiap baris seperti baris tempatnya berada** atau **Setiap item seperti item yang diperiksa**.
 
@@ -307,7 +312,7 @@ Skrip kemudian terbuka di pembuat skrip di bawah **Ditulis oleh SandFly Pro**, b
 
 Perintah berikut menampilkan detail yang digunakan skrip dan makro untuk mengenali item. Perintah ini ada di kelompok perintah **Setelan developer**. Secara default, perintah ini belum ditetapkan, dan dapat ditambahkan ke Menu SandFly. Lihat [](#commands).
 
-- **Periksa item yang difokuskan**: membuka jendela **Detail item** untuk item yang sedang difokuskan, berisi **Teks**, **Jenis item**, **Item di dalamnya**, **Detail skrip**, dan **Aplikasi**. Ketuk dua kali sebuah baris untuk menyalin nilainya. **Salin semua** menyalin semua detail. **Tambahkan aturan untuk item ini** menambahkan aturan untuk item tersebut ke skrip buatan yang ada atau ke skrip baru untuk aplikasinya, lalu membukanya.
+- **Periksa item yang difokuskan**: membuka jendela **Detail item** untuk item yang sedang difokuskan, berisi **Teks**, **Jenis item**, **Item di dalamnya**, **Detail skrip**, **Properti**, dan **Aplikasi**. Ketuk dua kali sebuah baris untuk menyalin nilainya. **Salin semua** menyalin semua detail. **Tambahkan aturan untuk item ini** menambahkan aturan untuk item tersebut ke skrip buatan yang ada atau ke skrip baru untuk aplikasinya, lalu membukanya.
 - **Salin detail item**: menyalin detail yang sama sebagai teks, lalu mengucapkan "Detail item disalin".
 - **Salin hierarki layar**: menyalin semua item di layar sebagai teks, satu baris untuk setiap item, lalu menyebutkan jumlah item yang disalin.
 

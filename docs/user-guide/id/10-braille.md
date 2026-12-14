@@ -69,7 +69,7 @@ Keyboard braille memiliki gerakannya sendiri. Yang paling umum, dengan gerakan d
 | Geser ke bawah dengan tiga jari | Beralih ke keyboard berikutnya |
 | Geser ke kanan atau ke kiri dengan tiga jari | Beralih ke perincian berikutnya atau sebelumnya |
 
-Ada juga gerakan yang dimulai dengan menahan titik. Misalnya, tahan titik 4, 5, atau 6 lalu geser ke atas atau ke bawah untuk berpindah per baris, kata, atau karakter dan untuk memilih teks. Tahan titik 4 lalu geser dengan tiga jari untuk memotong, menyalin, menempel, atau memilih semua. Tahan titik 4, 5, dan 6 lalu geser untuk menjalankan tindakan berikut:
+Ada juga gerakan yang dimulai dengan menahan titik. Misalnya, tahan titik 4, 5, atau 6 lalu geser ke atas atau ke bawah untuk berpindah per baris, kata, atau karakter dan untuk memilih teks. Tahan titik 4 lalu geser dengan tiga jari untuk memotong, menyalin, menempel, atau memilih semua, dan tahan titik 4 lalu geser ke kanan untuk memulai atau menghentikan dikte. Lihat [](#braille-keyboard-dictate). Tahan titik 4, 5, dan 6 lalu geser untuk menjalankan tindakan berikut:
 
 | Gerakan | Tindakan |
 | --- | --- |
@@ -77,6 +77,8 @@ Ada juga gerakan yang dimulai dengan menahan titik. Misalnya, tahan titik 4, 5, 
 | Tahan titik 4, 5, dan 6, geser ke bawah | Beralih ke tabel braille berikutnya |
 | Tahan titik 4, 5, dan 6, geser ke kanan | Telusuri emoji |
 | Tahan titik 4, 5, dan 6, geser ke kiri | Mode braille berikutnya |
+
+Menahan titik 5 dan 6 lalu menggeser akan menelusuri saran isi otomatis dari aplikasi, atau saran kata; lihat [](#braille-keyboard-suggestions).
 
 Setiap gerakan dengan titik yang ditahan juga berfungsi dengan titik padanan dari tangan lainnya, seperti titik 1, 2, dan 3 untuk titik 4, 5, dan 6. Geseran tetap dikenali meskipun menyimpang hingga sekitar 35 derajat dari arah horizontal atau vertikal.
 
@@ -123,6 +125,8 @@ SandFly mengumumkan posisi port pengisian daya saat mode berubah dan setelah set
 
 Untuk mempertahankan arah titik seperti sekarang, tahan titik 4, 5, dan 6 lalu geser ke atas. SandFly mengumumkan "Orientasi dikunci". Lakukan hal yang sama lagi untuk membuka kunci. Ada kunci terpisah untuk setiap ukuran layar dan mode, sehingga Anda dapat mengunci ponsel lipat dengan satu arah saat dilipat dan arah lain saat dibuka.
 
+Anda juga dapat menyetel kunci di **Braille** > **Keyboard braille** > **Kunci orientasi dalam mode layar membelakangi** dan **Kunci orientasi dalam mode di atas meja**: **Tidak dikunci**, atau sisi port pengisian daya, seperti **Port pengisian daya di sebelah kiri**. Di ponsel, port dapat berada di kiri atau kanan. Di tablet, port juga dapat mengarah ke bawah atau ke atas dalam mode layar jauh, serta mengarah ke Anda atau menjauh dari Anda dalam mode di atas meja. Tablet yang orientasi alaminya lanskap mencantumkan rotasi layar sebagai gantinya, seperti **Rotasi layar 90°**. Setelan ini mengubah kunci untuk ukuran layar yang sedang digunakan, terlipat atau terbuka, dan gerakan tadi mengubah kunci yang sama.
+
 Saat Anda meletakkan ponsel rata setelah memegangnya, SandFly menganggap ponsel tadi menghadap Anda, kecuali Anda mengetik di atasnya dalam mode layar jauh. Tablet atau ponsel lipat terbuka yang dipegang potret dianggap menghadap Anda, sedangkan yang dipegang menyamping dianggap menghadap menjauh, seperti saat mengetik dalam mode layar jauh. Jika Anda memegang atau menyandarkan tablet menghadap Anda, nonaktifkan **Braille** > **Keyboard braille** > **Layar tablet yang diangkat membelakangi Anda**. Setelah itu, tablet yang diangkat dalam posisi apa pun menggunakan tata letak di atas meja yang menghadap Anda, dengan ibu jari di tepi bawah. Setelan ini aktif secara default, dan juga tersedia sebagai kontrol pembacaan di grup **Tampilan** pada **Kontrol pembacaan**.
 
 Batasan:
@@ -132,9 +136,22 @@ Batasan:
 - Putaran di atas meja memerlukan sensor vektor rotasi game. Perangkat tanpa sensor ini tetap mengikuti cara perangkat diangkat.
 - Karena SandFly mencatat cara perangkat dipegang, akselerometer tetap aktif selama layar menyala.
 
+#### Tepi yang diabaikan {#braille-keyboard-ignored-edges}
+
+Agar tangan yang memegang perangkat tidak ikut mengetik, atur lebar untuk setiap tepi keyboard braille di grup **Tepi yang diabaikan** pada **Braille** > **Keyboard braille**: **Tepi atas**, **Tepi bawah**, **Tepi kiri**, dan **Tepi kanan**, dari **Nonaktif** hingga 3 cm. Jari yang turun dalam jarak tersebut dari tepi akan diabaikan hingga diangkat, meskipun jari itu bergerak ke tengah: jari itu tidak mengetik titik, tidak membuat gerakan, dan tidak dihitung sebagai jari untuk gerakan, penahanan, atau pembaruan posisi titik. Jari lainnya mengetik seperti biasa. Keempatnya nonaktif secara default.
+
+Tepi dinamai sesuai cara Anda memegang perangkat, sama seperti arah geseran: tepi atas adalah tepi yang dituju oleh geseran ke atas.
+
+- Dalam mode layar jauh, tepi kiri berada di sebelah kiri Anda saat memegang perangkat, yaitu sisi kanan layar jika dilihat dari depan.
+- Dalam mode di atas meja, tepi bawah adalah tepi yang paling dekat dengan Anda.
+- Dalam mode reglet dan stilus, tepinya adalah tepi layar sebagaimana ditampilkan.
+- Saat titik ikut berputar bersama perangkat, tepinya juga ikut berputar.
+
+Lebar yang jika digabungkan menutupi seluruh lebar atau seluruh tinggi keyboard tidak diterapkan.
+
 #### Bahasa braille {#braille-keyboard-languages}
 
-- **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh SandFly saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan SandFly sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
+- **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh SandFly saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Afrikaans** mengikuti Unified Braille Code Afrika Selatan: braille tidak singkat adalah UEB tingkat 1, dan braille singkat memiliki singkatan bahasa Afrikaans. **Georgia** adalah braille 6 titik tidak singkat dengan titik 3456 sebagai tanda angka. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan SandFly sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**. Defaultnya adalah tidak singkat.
 
@@ -180,6 +197,12 @@ Beberapa aplikasi menampilkan saran untuk teks yang Anda ketik, seperti kontak y
 
 Gerakan berikutnya dan sebelumnya membacakan sarannya. Di saran pertama atau terakhir, SandFly membacakannya lagi. **Pilih saran isi otomatis** mengetikkan braille yang sudah diketik ke kolom, mengetuk saran yang Anda tuju, atau saran pertama, lalu membacakannya. Jika tidak ada saran, SandFly mengucapkan "Tidak ada saran isi otomatis". Menahan titik 2 dan 3 bekerja dengan cara yang sama.
 
+Saat **Braille** > **Keyboard braille** > **Saran kata** aktif, gerakan yang sama menelusuri saran kata jika aplikasi tidak menampilkan saran isi otomatis: koreksi dan kata yang lebih panjang untuk kata yang Anda ketik, seperti "keyboard" untuk "keyb", dari daftar kata Keyboard SandFly. **Pilih saran isi otomatis** mengetikkan braille yang sudah diketik ke kolom, menempatkan saran kata yang Anda tuju, atau saran pertama, sebagai pengganti kata tersebut, diikuti spasi, lalu membacakannya. Jika aplikasi menampilkan saran isi otomatis, gerakan menelusuri saran tersebut. **Saran kata** nonaktif secara default.
+
+Jika **Braille** > **Keyboard braille** > **Prediksi kata berikutnya** juga aktif, setelah sebuah kata dan spasi, atau di awal kalimat, gerakan menelusuri kata yang paling mungkin muncul berikutnya, seperti "kasih" setelah "terima", dan **Pilih saran isi otomatis** mengetikkan kata tersebut dengan spasi setelahnya. Fitur ini memerlukan model konteks bahasa tersebut, yang disertakan dalam kamus yang diunduh: setel **Mengetik** > **Ejaan** > **Pemeriksa ejaan** ke **Kamus yang diunduh** lalu pilih **Unduh kamus**. **Prediksi kata berikutnya** nonaktif secara default.
+
+Saran kata menggunakan daftar kata dari bahasa pengetikan braille, atau **Bahasa daftar kata** jika bahasanya sama, seperti Inggris (Inggris Raya) dengan Unified English Braille. Bahasa pengetikan braille tanpa daftar kata tidak memiliki saran kata. Setelan pemeriksa ejaan di **Mengetik** > **Ejaan** berlaku. Saran kata tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, serta di kolom yang ditandai tanpa saran. Lihat [](#keyboards-word-suggestions).
+
 Saat jumlah saran berubah selama Anda mengetik, SandFly mengucapkannya, seperti "3 saran isi otomatis". Untuk menonaktifkannya, nonaktifkan **Braille** > **Keyboard braille** > **Umumkan saran isi otomatis**. Aktif secara default.
 
 SandFly menganggap sebagai saran sebuah jendela pop-up di atas aplikasi, seperti daftar pilihan, atau jika tidak ada, daftar pertama setelah kolom teks di jendelanya. Hanya saran yang ada di layar yang dapat dijangkau; jumlah yang diucapkan dapat mencakup saran yang ada lebih ke bawah di daftar. Untuk mengubah gerakannya, buka **Braille** > **Keyboard braille** > **Gerakan** > **Kontrol dasar**.
@@ -193,12 +216,15 @@ Di **Braille** > **Keyboard braille**:
 - **Suara pengetikan**: memutar suara untuk setiap karakter, serta suara tersendiri untuk spasi, hapus, dan baris baru, dengan volume suara SandFly. Tema suara dapat menggantikannya. Nonaktif secara default. Lihat [](#sound).
 - **Ucapkan "Mengirim teks"**: mengumumkan "Mengirim teks" saat Anda mengirim teks dengan geser ke atas menggunakan dua jari. Aktif secara default.
 - **Biarkan keyboard tetap terbuka setelah mengirim**: keyboard braille tetap terbuka setelah Kirim teks menekan tombol kirim di sebelah kolom. Jika nonaktif, keyboard disembunyikan setiap kali Kirim teks dijalankan. Nonaktif secara default.
+- **Umumkan saran isi otomatis**: mengumumkan jumlah saran isi otomatis dari aplikasi saat jumlahnya berubah. Aktif secara default. Lihat [](#braille-keyboard-suggestions).
+- **Saran kata**: gerakan saran isi otomatis menelusuri koreksi dan kata yang lebih panjang untuk kata yang diketik jika aplikasi tidak menampilkan saran. Nonaktif secara default. Lihat [](#braille-keyboard-suggestions).
+- **Prediksi kata berikutnya**: saat **Saran kata** aktif, gerakan menelusuri kata yang mungkin muncul berikutnya setelah sebuah kata dan spasi. Nonaktif secara default. Lihat [](#braille-keyboard-suggestions).
 - **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. **Beralih ke keyboard berikutnya** juga kembali ke keyboard itu. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
 - **Awali kalimat dengan huruf kapital**: mengetikkan huruf pertama kalimat sebagai huruf kapital, di awal kolom, setelah baris baru, dan setelah titik, tanda tanya, atau tanda seru yang diikuti spasi. Setelan ini tidak mengubah kolom sandi, alamat email, alamat web, atau angka. Nonaktif secara default.
 
 Keyboard braille menggunakan efek getaran yang sama dengan bagian SandFly lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
 
-Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi dan kontrol pembacaan. Dengan begitu, tidak ada jendela yang menutupi keyboard. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
+Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi, kontrol pembacaan, dan **Dikte**. Dengan begitu, tidak ada jendela yang menutupi keyboard. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
 
 ### Perintah braille {#braille-commands}
 
@@ -249,7 +275,7 @@ Di pencarian aplikasi, ketik nama aplikasi dalam braille tidak singkat sesuai ba
 - Tahan titik 4, 5, dan 6 lalu geser ke bawah untuk beralih ke bahasa keyboard braille berikutnya, seperti di keyboard braille. Sel yang sudah diketik dikosongkan.
 - Geser ke bawah dengan dua jari untuk menutup.
 
-Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Untuk membuka pencarian aplikasi secara langsung, jalankan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**.
+Pencarian aplikasi menutup setelah 15 detik tanpa sentuhan. Untuk membuka pencarian aplikasi secara langsung, jalankan **Ketik nama aplikasi dalam braille untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**. Untuk mengetik nama aplikasi di keyboard fisik, lihat [](#keyboards-app-search).
 
 #### Menemukan teks di layar {#braille-commands-find}
 
@@ -305,6 +331,7 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 
 - **Bahasa**: tabel braille yang digunakan, dipakai bersama dengan keyboard braille. Lihat [](#braille-keyboard-languages).
 - **Bahasa pembacaan pilihan** dan **Bahasa pengetikan pilihan**: tabel untuk teks yang ditampilkan pada penampil braille dan untuk pengetikan di atasnya. Saat Anda mengetik dalam braille Unicode, penampil braille menampilkan teks kolom dalam bahasa pembacaan.
+- **Tabel braille sekunder**: tabel kedua, dari **Bahasa**, untuk karakter yang tidak didefinisikan oleh tabel bahasa pembacaan, seperti karakter Tionghoa dalam teks bahasa Inggris. Huruf lain dari aksara yang sama dalam kata yang memuat karakter tersebut, seperti kata Yunani yang beraksen, juga ditampilkan dengan tabel ini. Kolom teks, pengetikan, dan keyboard braille hanya menggunakan bahasa pembacaan dan bahasa pengetikan. **Tidak ada** secara default.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
 - **Elemen braille**: singkatan yang ditampilkan penampil braille untuk elemen di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
@@ -333,9 +360,11 @@ Jika tombol tersebut sudah menjalankan perintah lain, dialog menawarkan untuk me
 
 **Perintah SandFly** mencantumkan perintah yang dijalankan gerakan, seperti **Buka menu SandFly**, **Notifikasi**, atau **Baca dari atas**, menurut grup, sehingga Anda dapat menetapkan tombol penampil braille untuk masing-masing perintah. Perintah tanpa tombol pada penampil braille yang terhubung tercantum dengan "Tidak ada tombol".
 
-Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks. Enter dan titik 8 saja membuat baris baru di kolom yang memiliki beberapa baris, seperti kolom pesan; di kolom lain, seperti kolom penelusuran, keduanya menekan Enter.
+Tombol geser (panning) dan tombol routing tidak dapat diubah, kecuali arah kiri dan kanan joystick kanan pada penampil braille EuroBraille, serta arah kiri dan kanan pad navigasi pada Orbit Reader dan Orbit Writer. Tombol tanpa Spasi tetap mengetikkan titiknya di dalam kolom teks. Enter dan titik 8 saja membuat baris baru di kolom yang memiliki beberapa baris, seperti kolom pesan; di kolom lain, seperti kolom penelusuran, keduanya menekan Enter.
 
 Pada penampil braille EuroBraille, Spasi dengan titik 2, 3, 5, atau 6, serta Backspace dengan titik, tidak menjalankan apa pun sampai Anda menetapkan perintah padanya. Tombol routing kursor memindahkan kursor dan mengaktifkan item. Menekan joystick kanan mengaktifkan item, dan mendorongnya ke kiri atau kanan menggeser tampilan. Mendorong joystick kiri ke kiri atau kanan berpindah per karakter, sedangkan ke atas atau bawah berpindah per kata.
+
+Pada Orbit Reader dan Orbit Writer, bagian tengah pad navigasi mengaktifkan item, kiri dan kanan menggeser tampilan, serta atas dan bawah berpindah per baris. Masing-masing dari kelima tombol ini dapat ditetapkan terpisah dari tombol lain pada perintahnya.
 
 #### Penampil dari aplikasi lain {#braille-displays-other-apps}
 
@@ -362,10 +391,11 @@ Untuk developer, API-nya dijelaskan di [Using the braille display from another a
 **Braille** > **Kamus braille** mengubah teks di penampil braille, misalnya mengganti simbol dengan kata, atau menghilangkan teks dari tampilan. Entrinya terpisah dari kamus ucapan, yang mengubah cara teks diucapkan.
 
 1. Pilih **Tambahkan pengganti**.
-2. Masukkan **Teks** dan **Ganti dengan**. Pengganti kosong akan menghilangkan teks dari tampilan.
-3. Pilih **Hanya kata utuh** atau **Ekspresi reguler** jika perlu.
-4. Pilih **Semua aplikasi** atau **Pilih aplikasi**.
+2. Masukkan **Teks** dan, di **Ucapkan sebagai**, apa yang ditampilkan sebagai gantinya. Kosongkan **Ucapkan sebagai** untuk menghilangkan teks dari tampilan.
+3. Untuk menggunakan entri di satu aplikasi saja, pilih **Semua aplikasi** di bawah **Aplikasi**, lalu pilih aplikasinya.
+4. Pilih **Hanya kata utuh** atau **Ekspresi reguler** jika perlu. Lihat [](#speech-regular-expressions).
+5. Pilih **Oke**.
 
-Entri diterapkan secara berurutan. Teks yang sedang Anda ketik serta layar kamus ucapan, kamus simbol, dan kamus braille ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
+Entri diterapkan secara berurutan. Seperti di kamus ucapan, layar ini mencantumkan **Semua aplikasi** dan setiap aplikasi yang memiliki entri, beserta jumlah entrinya. Pilih salah satunya untuk membuka entrinya. Teks yang sedang Anda ketik serta layar kamus ucapan, kamus simbol, dan kamus braille ditampilkan apa adanya. **Ekspor ke file** dan **Impor dari file** menyimpan dan membaca daftar.
 
 **Braille** > **Kamus simbol** membuka daftar yang sama dengan **Ucapan** > **Kamus simbol**: simbol atau urutan simbol yang diganti dalam ucapan maupun di penampil braille, seperti tanda titik yang diganti dengan spasi. Sebuah entri cocok dengan teks persisnya di mana saja, termasuk langsung setelah sebuah kata, dan diterapkan setelah kamus braille. Lihat [](#speech).

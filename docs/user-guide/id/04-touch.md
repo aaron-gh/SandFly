@@ -8,7 +8,7 @@ Secara default, menyentuh suatu item akan memfokuskannya dan SandFly membacakann
 
 #### Penundaan fokus {#touch-focus-delay}
 
-**Sentuhan** > **Penundaan fokus** mengatur berapa lama jari diam di atas suatu item sebelum SandFly memfokuskan dan membacakannya, dari **Tanpa penundaan** (0,01 detik) hingga 2 detik. Default-nya adalah 0,1 detik. Penundaan yang lebih singkat membuat SandFly berbicara lebih cepat setelah Anda menyentuh layar. Geseran yang mulai bergerak dalam waktu penundaan tetap menjadi geseran; dengan 0,05 detik atau kurang, gerakan 0,4 mm dalam waktu penundaan sudah dihitung. Penundaan singkat ini tidak pernah lebih singkat dari waktu yang dibutuhkan layar sentuh untuk melaporkan bahwa jari geseran bergerak; SandFly mempelajarinya dari geseran yang dikenalinya, dan di beberapa ponsel waktunya sekitar 0,05 detik. Memilih penundaan yang lebih singkat dari 0,1 detik mengaktifkan **Satu ketukan untuk mengaktifkan**, setelah peringatan, karena ketukan pertama dari ketuk dua kali sudah akan memfokuskan item di bawah jari. Memerlukan Android 13 atau yang lebih baru.
+**Sentuhan** > **Penundaan fokus** mengatur berapa lama jari diam di atas suatu item sebelum SandFly memfokuskan dan membacakannya, dari **Tanpa penundaan** (0,01 detik) hingga 2 detik. Default-nya adalah 0,1 detik. Penundaan yang lebih singkat membuat SandFly berbicara lebih cepat setelah Anda menyentuh layar. Geseran yang mulai bergerak dalam waktu penundaan tetap menjadi geseran; dengan 0,05 detik atau kurang, gerakan 0,4 mm dalam waktu penundaan sudah dihitung. Penundaan singkat ini tidak pernah lebih singkat dari waktu yang dibutuhkan layar sentuh untuk melaporkan bahwa jari geseran bergerak; SandFly mempelajarinya dari geseran yang dikenalinya, dan di beberapa ponsel waktunya sekitar 0,05 detik. Memilih penundaan yang lebih singkat dari 0,1 detik mengaktifkan **Satu ketukan untuk mengaktifkan** dan **Ketuk dua kali setelah geseran**, setelah peringatan, karena ketukan langsung memfokuskan item di bawah jari. Memilih 0,1 detik atau lebih lagi akan menonaktifkan setelan yang tadi diaktifkannya, kecuali jika Anda sendiri mengubahnya sementara itu. Saat **Satu ketukan untuk mengaktifkan** dinonaktifkan lagi, ketukan hanya memfokuskan item di bawah jari dan dua ketukan cepat dihitung sebagai dua ketukan, sehingga item diaktifkan dengan gerakan lain, seperti ketukan sudut; di keyboard, metode pengetikan yang berlaku. Memerlukan Android 13 atau yang lebih baru.
 
 **Penundaan fokus** juga merupakan kontrol pembacaan, yang nonaktif secara default. Lihat [](#commands).
 
@@ -18,7 +18,7 @@ Dengan **Sentuhan** > **Satu ketukan untuk mengaktifkan** aktif, satu ketukan pa
 
 - **Jarak satu ketukan**: seberapa jauh dari item yang difokuskan ketukan masih dihitung: **Di item**, 0,5 cm, 1 cm, 1,5 cm, atau 2 cm. Default-nya adalah 0,5 cm. Di sekitar item yang menutupi lebih dari separuh layar, hanya ketukan pada item yang dihitung. Ketukan pada item lain dalam jarak tersebut, atau pada kontrol di dalam item yang difokuskan, memfokuskan item itu. Hanya item yang Anda fokuskan sendiri yang dihitung, bukan item yang difokuskan oleh SandFly atau aplikasi, seperti item pertama di layar baru, dan hanya selama item itu masih menampilkan item yang sama.
 - **Satu ketukan hanya dalam waktu antara ketukan**: ketukan hanya dihitung dalam **Waktu antara ketukan satu jari** setelah sentuhan sebelumnya; ketukan yang lebih lambat memfokuskan item di bawah jari. Setelan ini nonaktif secara default.
-- **Ketuk dua kali setelah geseran**: setelah geseran atau perintah memfokuskan sebuah item, ketuk dua kali di mana saja di layar menjalankan perintah ketuk dua kali pada item itu. Ketukan yang jauh dari item lalu menunggu kemungkinan ketukan kedua sebelum dijelajahi, dan jari yang ditahan di layar baru dijelajahi setelah menempel lebih lama dari sebuah ketukan, walaupun **Penundaan fokus** lebih singkat. Ini berakhir saat Anda menyentuh sebuah item. Nonaktif secara default.
+- **Ketuk dua kali setelah geseran**: setelah geseran atau perintah memfokuskan sebuah item, atau geseran satu jari berpindah di dalam item yang difokuskan, seperti per kata atau baris, ketuk dua kali di mana saja di layar menjalankan perintah ketuk dua kali pada item itu. Ketukan yang jauh dari item lalu menunggu kemungkinan ketukan kedua sebelum dijelajahi, dan jari yang ditahan di layar baru dijelajahi setelah menempel lebih lama dari sebuah ketukan, walaupun **Penundaan fokus** lebih singkat. Ini berakhir saat Anda menyentuh sebuah item. Nonaktif secara default, dan aktif dengan **Penundaan fokus** yang lebih singkat dari 0,1 detik.
 - **Berhenti menunggu ketuk dua kali setelah**: mengakhiri **Ketuk dua kali setelah geseran** 1, 2, 3, atau 5 detik setelah geseran atau perintah, walaupun Anda belum menyentuh item. Default-nya adalah **Nonaktif**.
 
 #### Angkat untuk mengaktifkan {#touch-lift-to-activate}
@@ -54,13 +54,24 @@ Beberapa kontrol mengabaikan aktivasi yang dikirim SandFly dan hanya bereaksi te
 
 Untuk aplikasi yang tidak bereaksi saat item diaktifkan, aktifkan aplikasi tersebut di **Sentuhan** > **Ketuk dua kali mengetuk layar**, atau jalankan perintah **Ketuk dua kali mengetuk layar di aplikasi ini**, yang tidak ditetapkan secara default, di aplikasi tersebut. Mengaktifkan item di aplikasi itu kemudian mengetuk item tersebut. Perintah ini mengucapkan "Ketuk dua kali mengetuk layar aktif" atau "Ketuk dua kali mengetuk layar nonaktif", atau "Tidak ada aplikasi di depan" jika tidak ada aplikasi di depan. Fitur ini juga memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan atau TV.
 
+#### Menggeser pada item yang difokuskan {#touch-swipe-on-item}
+
+Perintah berikut, di kategori **Geseran pada item** dan tidak ditetapkan secara default, mengirim geseran satu jari ke aplikasi, dimulai dari bagian tengah item yang difokuskan:
+
+- **Geser ke atas pada item**, **Geser ke bawah pada item**, **Geser ke kiri pada item**, dan **Geser ke kanan pada item** menggeser ke arah tersebut, seperti saat menggeser pesan untuk membalasnya.
+- **Tahan lalu geser ke atas pada item**, **Tahan lalu geser ke bawah pada item**, **Tahan lalu geser ke kiri pada item**, dan **Tahan lalu geser ke kanan pada item** menyentuh item, menahan sentuhan selama waktu tekan lama Android, lalu menggeser tanpa mengangkat jari. Misalnya, fokuskan tombol pesan suara di WhatsApp lalu jalankan **Tahan lalu geser ke atas pada item** untuk merekam dengan perekaman terkunci.
+
+**Geser ke atas pada layar**, **Geser ke bawah pada layar**, **Geser ke kiri pada layar**, dan **Geser ke kanan pada layar**, di kategori yang sama, mengirim geseran yang sama dari bagian tengah area layar milik aplikasi, apa pun yang difokuskan. Di aplikasi yang menampilkan satu video dalam satu waktu, seperti TikTok, YouTube Shorts, dan Instagram Reels, **Geser ke atas pada layar** dan **Geser ke bawah pada layar** berpindah ke video berikutnya atau sebelumnya. Untuk memakai geseran satu jari bagi perintah ini di aplikasi seperti itu, tetapkan di **Gerakan** > **Gerakan di aplikasi**. Lihat [](#gestures-in-apps).
+
+Geseran menempuh separuh lebar atau tinggi layar, sepertiga setelah tahan, cukup cepat agar aplikasi menganggapnya sebagai sentakan, dan berhenti 5 mm dari tepi layar. Di aplikasi video tersebut, **Geser ke atas pada item** dan **Geser ke bawah pada item** hanya mengganti video jika fokus berada pada item video, seperti deskripsinya, bukan pada tab di bilah tab aplikasi. Untuk perintah pada item, SandFly mengucapkan "Tidak ada item yang difokuskan" jika tidak ada item yang difokuskan, dan "Tidak tersedia" jika item berada di tepi layar ke arah geseran. Semua perintah ini memerlukan Android 11 atau yang lebih baru.
+
 #### Ucapan saat Anda menyentuh layar {#touch-speech}
 
-Secara default, menyentuh layar menghentikan ucapan. Agar ucapan tetap berlanjut hingga sentuhan memfokuskan suatu item, nonaktifkan **Ucapan** > **Hentikan ucapan saat menyentuh layar**. Lihat [](#speech).
+Secara default, menyentuh layar menghentikan ucapan. Agar ucapan tetap berlanjut hingga sentuhan memfokuskan suatu item, nonaktifkan **Ucapan** > **Menghentikan ucapan** > **Hentikan ucapan saat menyentuh layar**. Saat setelan ini nonaktif, gerakan yang menjalankan perintah tetap menghentikan ucapan, kecuali perintah yang menyesuaikan ucapan atau audio, seperti volume, kecepatan bicara, tinggi nada, jeda atau lanjutkan, serta memilih atau menyesuaikan kontrol pembacaan yang mengubah ucapan atau audio. Lihat [](#speech).
 
 ### Mengunci sentuhan {#touch-lock}
 
-Saat sentuhan dikunci, sentuhan dan gerakan di layar tidak melakukan apa pun, dan tidak ada yang diteruskan ke aplikasi. Tombol fisik, perintah tombol volume, gerakan sidik jari, ketuk belakang, dan goyangkan tetap berfungsi. Perintah yang menyentuh layar, seperti **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, dan sentuhan di makro, tetap diteruskan ke aplikasi. Kunci sentuhan memerlukan Android 13 atau yang lebih baru serta **Setelan developer** > **Kelola gerakan di SandFly**.
+Saat sentuhan dikunci, sentuhan dan gerakan di layar tidak melakukan apa pun, dan tidak ada yang diteruskan ke aplikasi. Tombol fisik, perintah tombol volume, gerakan sidik jari, ketuk belakang, dan goyangkan tetap berfungsi. Perintah yang menyentuh layar, seperti **Aktifkan dengan ketukan**, **Tahan sentuhan pada item yang difokuskan**, perintah geser pada item dan geser pada layar, serta sentuhan di makro, tetap diteruskan ke aplikasi. Kunci sentuhan memerlukan Android 13 atau yang lebih baru serta **Setelan developer** > **Kelola gerakan di SandFly**.
 
 Untuk mengunci atau membuka kunci sentuhan, gunakan perintah **Kunci atau buka kunci sentuhan**. SandFly mengucapkan "Sentuhan dikunci" atau "Kunci sentuhan dibuka". Tetapkan perintah ini ke penekanan tombol volume, pintasan keyboard, atau ketuk belakang, agar Anda dapat membuka kunci sentuhan tanpa menggunakan layar. Lihat [](#buttons) dan [](#gestures-back-tap). Menekan kedua tombol volume bersamaan selalu membuka kunci sentuhan.
 
@@ -122,7 +133,7 @@ Aplikasi dapat menyatakan bahwa dirinya memerlukan sentuhan langsung. SandFly me
 
 ### Kisi layar {#touch-screen-grid}
 
-Beberapa aplikasi, seperti game, menggambar kontrolnya dengan cara yang tidak dapat dibaca SandFly, sehingga eksplorasi sentuhan tidak menemukan apa pun di layarnya. Kisi layar membagi layar menjadi sel yang dapat Anda jelajahi dan ketuk, serta menyimpan titik bernama untuk setiap aplikasi. Fitur ini memerlukan Android 11 atau yang lebih baru dan tidak tersedia di jam tangan atau TV.
+Beberapa aplikasi, seperti game, menggambar kontrolnya dengan cara yang tidak dapat dibaca SandFly, sehingga eksplorasi sentuhan tidak menemukan apa pun di layarnya. Kisi layar membagi layar menjadi sel yang dapat Anda jelajahi dan ketuk, serta menyimpan titik bernama untuk setiap layar aplikasi. Fitur ini memerlukan Android 11 atau yang lebih baru dan tidak tersedia di jam tangan atau TV.
 
 #### Menggunakan kisi layar {#touch-screen-grid-use}
 
@@ -131,14 +142,18 @@ Beberapa aplikasi, seperti game, menggambar kontrolnya dengan cara yang tidak da
 
 - Setiap sel dibacakan sebagai baris dan kolomnya, seperti "Baris 3, kolom 2", diikuti nama titik tersimpan di dalamnya. Jelajahi dengan sentuhan, atau geser untuk berpindah sel demi sel, dari kiri ke kanan dan dari atas ke bawah.
 - Ketuk dua kali sebuah sel untuk menutup kisi dan mengetuk layar di tengah sel itu, sehingga Anda dapat menjelajahi apa yang ditampilkan aplikasi berikutnya.
-- Untuk menyimpan sebuah sel sebagai titik aplikasi, fokuskan sel itu, buka Menu SandFly, lalu pilih **Beri nama titik ini**. Masukkan nama lalu pilih **Oke**. SandFly menyimpan titik tengah sel itu. Jika titik tengah sel itu sudah menjadi sebuah titik, namanya sudah terisi dan nama baru menggantikannya. **Beri nama titik ini** ada di Menu SandFly hanya pada sel kisi. Item ini juga merupakan perintah di kategori **Aktivasi**.
+- Untuk menyimpan sebuah sel sebagai titik layar, fokuskan sel itu, buka Menu SandFly, lalu pilih **Beri nama titik ini**. Masukkan nama lalu pilih **Oke**. SandFly menyimpan titik tengah sel itu untuk layar aplikasi di bawah kisi. Jika titik tengah sel itu sudah menjadi sebuah titik di layar tersebut, namanya sudah terisi dan nama baru menggantikannya. **Beri nama titik ini** ada di Menu SandFly hanya pada sel kisi. Item ini juga merupakan perintah di kategori **Aktivasi**.
 - Untuk menutup kisi, gunakan gerakan **Kembali**, tekan Kembali atau Escape, atau jalankan **Kisi layar** lagi. SandFly mengucapkan "Kisi layar ditutup".
 
-Kisi menutupi seluruh layar, termasuk bilah status dan bilah navigasi. Kisi menampilkan garis sel dan teks setiap sel, sehingga orang yang dapat melihat bisa memberi tahu Anda di sel mana sebuah kontrol berada. Kisi tertutup saat aplikasi lain muncul di depan, layar mati, panggilan dimulai, atau SandFly dijeda atau dimatikan.
+Kisi menutupi seluruh layar, termasuk bilah status dan bilah navigasi. Kisi hanya menggambar garis tipis dan tembus pandang di antara sel, sehingga aplikasi tetap terlihat di bawahnya dan orang yang dapat melihat bisa memberi tahu Anda di sel mana sebuah kontrol berada. Baris, kolom, dan nama titik diucapkan, tidak ditampilkan. Kisi tertutup saat aplikasi lain muncul di depan, layar mati, panggilan dimulai, atau SandFly dijeda atau dimatikan.
+
+Saat keyboard di layar ditampilkan, **Kisi layar** menyembunyikannya sebelum kisi terbuka, dan **Titik tersimpan** menyembunyikannya sebelum ketukan, seperti yang dilakukan Kembali. Aplikasi dapat memindahkan kontrolnya selagi keyboard ditampilkan, sehingga titik disimpan dan diketuk dengan keyboard tersembunyi. Jendela keyboard yang tingginya kurang dari seperenam layar, seperti bilah alat yang ditampilkan saat memakai keyboard fisik, tetap ditampilkan.
 
 #### Mengetuk titik tersimpan {#touch-screen-grid-tap-point}
 
-Perintah **Titik tersimpan**, di kategori **Aktivasi**, membuka menu titik tersimpan dari aplikasi di depan. Pilih sebuah titik untuk mengetuk layar di sana. Selama kisi terbuka, menu berisi titik dari aplikasi di bawah kisi, dan kisi tetap terbuka setelah ketukan. Jika aplikasi tidak memiliki titik, SandFly mengucapkan "Tidak ada titik tersimpan di aplikasi ini".
+Perintah **Titik tersimpan**, di kategori **Aktivasi**, membuka menu titik tersimpan dari layar di depan. Pilih sebuah titik untuk mengetuk layar di sana; SandFly mengucapkan nama titik itu diikuti "diketuk", seperti "Putar diketuk". Selama kisi terbuka, menu berisi titik dari layar di bawah kisi, dan memilih sebuah titik menutup kisi sebelum ketukan. Jika aplikasi tidak memiliki titik, SandFly mengucapkan "Tidak ada titik tersimpan di aplikasi ini"; jika layar tidak memilikinya, "Tidak ada titik tersimpan".
+
+Setiap layar aplikasi, seperti layar utamanya dan layar chat, memiliki titiknya sendiri. Titik yang disimpan saat SandFly tidak mengenali layarnya, seperti di aplikasi yang sudah terbuka sebelum SandFly dimulai, ditampilkan di setiap layar aplikasi itu, kecuali jika ada titik milik layar tersebut di tempat yang sama. Aplikasi yang menampilkan semua layarnya dalam satu jendela, seperti banyak game, memiliki satu kumpulan titik.
 
 Titik disimpan sebagai bagian dari lebar dan tinggi layar, sehingga berada di tempat yang sama di layar setelah layar berputar atau ponsel dibuka lipatannya. Aplikasi yang menata kontrolnya secara berbeda pada layar dengan bentuk lain memerlukan titik tersendiri untuk bentuk itu.
 
@@ -154,9 +169,9 @@ Buka **Kisi layar** di setelan SandFly:
 
 #### Mengelola titik tersimpan {#touch-screen-grid-saved-points}
 
-**Kisi layar** > **Titik tersimpan** mencantumkan titik tersimpan di bawah nama setiap aplikasi. Setiap titik menampilkan nama dan posisinya di layar ini dalam piksel, seperti "Ketuk di 540, 1200". Ketuk dua kali sebuah titik lalu pilih **Ganti nama** atau **Hapus**. Keduanya juga ada di **Tindakan** setiap titik.
+**Kisi layar** > **Titik tersimpan** mencantumkan titik tersimpan di bawah nama setiap aplikasi: pertama titik untuk semua layar, lalu titik untuk setiap layar. Setiap titik menampilkan namanya, nama layarnya, dan posisinya di layar ini dalam piksel, seperti "Main, Ketuk di 540, 1200". Ketuk dua kali sebuah titik lalu pilih **Ganti nama** atau **Hapus**. Keduanya juga ada di **Tindakan** setiap titik.
 
-Setiap aplikasi menyimpan hingga 100 titik, dan titik disimpan untuk hingga 200 aplikasi; aplikasi yang paling lama tidak mendapat titik baru dihapus lebih dulu. Titik tersimpan disertakan dalam cadangan setelan, dan profil setelan tidak mengubahnya.
+Setiap aplikasi menyimpan hingga 100 titik, untuk semua layarnya sekaligus, dan titik disimpan untuk hingga 200 aplikasi; aplikasi yang paling lama tidak mendapat titik baru dihapus lebih dulu. Titik tersimpan disertakan dalam cadangan setelan, dan profil setelan tidak mengubahnya.
 
 ### Memperbaiki eksplorasi sentuhan yang macet {#touch-stuck}
 

@@ -8,6 +8,7 @@
 - **Latihan keyboard**: mengaktifkan latihan keyboard. SandFly mengucapkan setiap tombol yang ditekan beserta perintahnya, tanpa menjalankan apa pun. Tersedia saat SandFly aktif; tidak ditampilkan di jam tangan. Lihat [](#keyboards-practice).
 - **Uji ketepatan gerakan**: latihan yang mengukur gerakan Anda berdasarkan batas yang dipakai SandFly. Tidak ditampilkan di jam tangan dan TV. Lihat [](#gestures-trainer).
 - **Kirim masukan**: laporan masalah dan saran kepada pengembang SandFly, beserta balasannya. Lihat [](#help-feedback).
+- **Bagikan log**: log SandFly sebagai file teks, untuk dikirim dengan aplikasi lain. Tidak ditampilkan di jam tangan. Lihat [](#help-share-log).
 - **Riwayat versi**: catatan rilis dari setiap rilis SandFly. Lihat [](#help-version-history).
 - **Kebijakan privasi**: kebijakan privasi SandFly. Lihat [](#help-version-history).
 
@@ -64,6 +65,7 @@ Laporan selalu menyertakan kolom yang Anda isi serta versi dan nomor build SandF
 - Crash terakhir dan waktu terakhir SandFly nonaktif, serta saat-saat SandFly sempat berhenti merespons.
 - Layanan aksesibilitas yang aktif serta penekanan tombol volume dan tombol Enter terakhir.
 - Pengumuman, notifikasi, toast, dan nama jendela terakhir yang dikirim aplikasi, masing-masing dengan aplikasi pengirimnya dan awal teksnya.
+- Jendela di layar setiap kali laporan masalah dibuka dari menu SandFly atau dengan perintahnya, beserta jumlah item di jendela aplikasi, bukan teksnya.
 - Ke mana fokus berpindah setelah Kembali, waktu yang diperlukan untuk memeriksa kondisi **Tampilkan di Tindakan hanya jika** pada makro, apa yang memutar dan merekam audio, serta pengetikan dari pop-up karakter alternatif Gboard.
 - Log dari proses SandFly lain, seperti AI di perangkat.
 
@@ -91,6 +93,12 @@ Selama SandFly aktif, SandFly memeriksa balasan dan perubahan status setiap jam,
 #### Melaporkan respons AI {#help-feedback-ai-response}
 
 Perintah **Laporkan respons AI** membuka laporan baru yang sudah terisi teks terakhir dari model AI, seperti deskripsi gambar atau layar, hasil pengenalan langsung, atau hasil tugas agen. Gunakan perintah ini untuk melaporkan respons yang salah atau menyinggung. SandFly hanya menyimpan respons terakhir sampai SandFly berhenti. Jika belum ada respons AI, SandFly akan memberi tahu. Tetapkan perintah ini ke gerakan atau tombol di **Perintah**. Lihat [](#commands) dan [](#descriptions).
+
+### Bagikan log {#help-share-log}
+
+**Bantuan & masukan** > **Bagikan log** menulis log yang ditambahkan **Sertakan log SandFly** ke laporan ke dalam file teks, lalu membuka lembar berbagi Android dengan file tersebut. Gunakan untuk mengirim log kepada orang selain pengembang SandFly, seperti penulis skrip, dengan aplikasi pesan atau email. File diawali dengan versi dan nomor build SandFly, versi Android, dan perangkat.
+
+Log dibaca saat Anda memilih **Bagikan log**, dan SandFly mengucapkan "Menyiapkan log" selama membacanya. Pada kali pertama, sebuah dialog memberi tahu bahwa log dapat berisi teks dari layar dan teks yang diketik; pilih **Bagikan** untuk melanjutkan. SandFly hanya menyimpan file log terbaru.
 
 ### Riwayat versi dan kebijakan privasi {#help-version-history}
 

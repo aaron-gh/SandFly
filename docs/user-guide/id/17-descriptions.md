@@ -26,16 +26,27 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, SandFly menampilkan d
 
 - **Deskripsi gambar mendetail** (nonaktif secara default): **Deskripsikan gambar** mengirim gambar yang difokuskan ke layanan AI untuk deskripsi, atau ke model di perangkat, untuk mendapatkan deskripsi lengkap.
 - **Layanan AI untuk deskripsi**: layanan AI dan model yang mendeskripsikan gambar dan layar, menjawab pertanyaan tentang keduanya, dan mendeskripsikan tampilan kamera di Pengenalan langsung. Lihat [](#descriptions-service-per-use).
+- **Simpan deskripsi** (aktif secara default): SandFly menyimpan deskripsi yang didapat **Deskripsikan gambar** dan **Deskripsikan layar** di ponsel, dan memberikan lagi deskripsi tersimpan untuk gambar atau layar yang sama tanpa mengirim permintaan. Lihat [](#descriptions-describe-image).
+- **Hapus deskripsi tersimpan**: menghapus semua deskripsi tersimpan.
 - **Deskripsi otomatis untuk teks dalam gambar**: SandFly membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
-- **Pengenalan teks Sirilik**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, seperti Rusia, Ukraina, dan Serbia. Lihat [](#descriptions-text-models). Tidak tersedia di jam tangan.
+- **Model pengenalan teks**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, Arab, Ibrani, Yunani, Thai, dan aksara lainnya. Lihat [](#descriptions-text-models). Tidak tersedia di jam tangan.
 - **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
+- **Ambil foto dan deskripsikan** > **Panduan posisi kamera** (nonaktif secara default) dan **Nyalakan senter saat gelap** (nonaktif secara default): lihat [](#descriptions-take-picture-framing). Hanya tersedia di perangkat dengan kamera.
 
-### Pengenalan teks Sirilik {#descriptions-text-models}
+### Model pengenalan teks {#descriptions-text-models}
 
-Pengenalan teks membaca teks Sirilik dengan model untuk bahasa tersebut, yang perlu Anda unduh terlebih dahulu. SandFly menggunakan model bahasa ucapan, atau model bahasa ponsel pertama, yang ditulis dalam aksara Sirilik. Tanpa model, hanya huruf Latin yang dibaca, dan SandFly mengucapkan satu kali bahwa model belum diunduh.
+Pengenalan teks di ponsel membaca huruf Latin, Tionghoa, Jepang, Korea, dan Dewanagari. Untuk aksara lain, pengenalan teks menggunakan model untuk bahasa tersebut, yang perlu Anda unduh terlebih dahulu. Model tersedia untuk:
 
-1. Buka **Deskripsi gambar dan layar** > **Pengenalan teks Sirilik**.
-2. Pilih bahasanya. Model bahasa tersebut, berukuran beberapa megabyte, diunduh bersama model huruf Latin pada kali pertama, sehingga teks dalam kedua aksara dapat dibaca. Jika menggunakan data seluler, dialog konfirmasi terbuka terlebih dahulu.
+- Sirilik: Rusia, Ukraina, Belarus, Bulgaria, Serbia, Makedonia, Kazakh, Kirgiz, Tajik, Mongolia, Tatar, serta Uzbek dan Azerbaijan dalam aksara Sirilik. Bahasa lain yang ditulis dalam aksara Sirilik menggunakan model Rusia.
+- Aksara Arab: Arab, Persia, Urdu, Pashto, Sindhi, dan Uighur.
+- Aksara Ibrani: Ibrani dan Yiddish.
+- Aksara Asia Selatan dan Asia Tenggara: Bangla, Assam, Punjabi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burma, Tibet, Dzongkha, dan Dhivehi.
+- Aksara lainnya: Yunani, Armenia, Georgia, Amhara, Tigrinya, Suryani, Cherokee, dan Inuktitut.
+
+SandFly menggunakan model bahasa ucapan, atau model bahasa ponsel pertama, yang ditulis dalam salah satu aksara ini. Tanpa model, hanya huruf Latin yang dibaca, dan SandFly mengucapkan satu kali bahwa model belum diunduh.
+
+1. Buka **Deskripsi gambar dan layar** > **Model pengenalan teks**.
+2. Pilih bahasanya. Ukuran modelnya ditampilkan di bawah nama bahasa. Model tersebut diunduh bersama model huruf Latin pada kali pertama, sehingga teks dalam kedua aksara dapat dibaca. Jika menggunakan data seluler, dialog konfirmasi yang menampilkan ukurannya terbuka terlebih dahulu.
 
 Untuk menghentikan unduhan, pilih bahasa itu lagi. Untuk menghapus model, pilih bahasa yang sudah diunduh, lalu **Hapus**. Model huruf Latin dihapus bersama bahasa terakhir.
 
@@ -52,6 +63,10 @@ Jika deskripsi mendetail tidak dapat dibuat, SandFly membacakan teks dalam gamba
 
 Agar deskripsi dibacakan lantang tanpa membuka jendela, jalankan **Ucapkan deskripsi gambar** sebagai gantinya.
 
+Saat **Simpan deskripsi** aktif, SandFly menyimpan setiap deskripsi di ponsel. Saat Anda menjalankan **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Deskripsikan layar**, atau **Ucapkan deskripsi layar** lagi pada gambar atau layar yang persis sama, SandFly langsung menampilkan atau mengucapkan deskripsi tersimpan, tanpa mengirim permintaan ke layanan AI, SandFly Pro, atau model di perangkat. Gambar dianggap sama hanya jika setiap pikselnya sama, sehingga gambar yang sama yang ditampilkan dengan ukuran lain, atau layar yang berubah selain pada bilah status dan bilah navigasi, mendapatkan deskripsi baru. Deskripsi tersimpan hanya diberikan selama **Bahasa jawaban AI** sama dengan saat deskripsi itu dibuat.
+
+Untuk mendapatkan deskripsi baru sebagai pengganti deskripsi tersimpan, jalankan perintah itu lagi dalam 2 menit. Deskripsi baru menggantikan deskripsi tersimpan. SandFly menyimpan hingga 2.000 deskripsi. Jika lebih dari itu, SandFly menghapus deskripsi yang paling jarang digunakan lebih dulu. Pertanyaan tentang gambar atau layar selalu dikirim.
+
 ### Mendeskripsikan layar {#descriptions-describe-screen}
 
 Jalankan **Deskripsikan layar**. SandFly mengambil screenshot, mengirimkannya bersama item di layar, lalu membuka jendela **Deskripsi layar** berisi deskripsi layar. Anda dapat mengajukan pertanyaan tentang layar di jendela tersebut. Lihat [](#descriptions-questions).
@@ -59,6 +74,29 @@ Jalankan **Deskripsikan layar**. SandFly mengambil screenshot, mengirimkannya be
 Agar deskripsi dibacakan lantang tanpa membuka jendela, jalankan **Ucapkan deskripsi layar** sebagai gantinya.
 
 **Deskripsikan layar** hanya tersedia jika bahasa ponsel Anda didukung. Screenshot jendela aman, seperti di beberapa aplikasi perbankan, tidak dapat diambil.
+
+### Membaca teks dalam gambar atau di layar {#descriptions-read-text}
+
+**Baca teks dalam gambar** membacakan teks dalam item yang difokuskan, dan **Baca teks di layar** membacakan teks di seluruh layar. SandFly mengambil screenshot, mengenali teks di ponsel, lalu membacakannya dari atas ke bawah. Teks dalam aksara Sirilik, Arab, Ibrani, Yunani, Thai, dan aksara lainnya memerlukan model bahasa tersebut. Lihat [](#descriptions-text-models).
+
+Layanan AI untuk deskripsi, SandFly Pro, atau model di perangkat akan mentranskripsikan screenshot sebagai gantinya:
+
+- jika tidak ada teks yang dikenali di ponsel
+- lebih dulu, jika bahasa ucapan, bahasa SandFly, atau bahasa ponsel ditulis dalam aksara yang tidak dikenali di ponsel: aksara dengan model yang belum diunduh, seperti aksara Arab sebelum modelnya diunduh, atau aksara tanpa model
+
+SandFly memutar suara progres sampai teks dibacakan. Screenshot hanya dikirim setelah Anda setuju untuk mengirim gambar, untuk **Baca teks dalam gambar**, atau screenshot, untuk **Baca teks di layar**: aktifkan **Deskripsi gambar mendetail**, atau pilih **Aktifkan** di dialog **Deskripsi layar**. Lihat [](#descriptions-set-up). Dengan AI di perangkat, tidak ada yang dikirim. Jika tidak ada teks, atau tidak satu pun dari cara ini dapat mentranskripsikannya, SandFly mengucapkan "Tidak ada teks yang ditemukan".
+
+Kedua perintah memerlukan Android 11 atau yang lebih baru. Screenshot jendela aman, seperti di beberapa aplikasi perbankan, tidak dapat diambil.
+
+### Membaca subtitel {#descriptions-subtitles}
+
+**Baca subtitel** mengaktifkan atau menonaktifkan pembacaan subtitel. Selama aktif, SandFly mengambil screenshot sekitar sekali per detik, mengenali teks di sepertiga bagian bawah layar di ponsel, lalu membacakan baris yang tidak ada di screenshot sebelumnya. Teks yang sama seperti sebelumnya, atau yang hanya berbeda beberapa huruf, tidak dibacakan lagi. Baris tanpa huruf, seperti waktu video, tidak dibacakan.
+
+**Baca subtitel pada item yang difokuskan** melakukan hal yang sama pada item yang difokuskan, seperti pemutar video yang tidak memenuhi layar. Pindahkan fokus ke item tersebut terlebih dahulu.
+
+SandFly mengucapkan "Pembacaan subtitel aktif" dan "Pembacaan subtitel nonaktif". Pembacaan subtitel berhenti saat Anda menjalankan salah satu perintah itu lagi, saat aplikasi lain tampil di depan, atau saat layar mati. Jika **Terjemahan otomatis** aktif, subtitel diterjemahkan. Lihat [](#translation-automatic).
+
+Teks dikenali seperti pada **Baca teks di layar**, tanpa layanan AI. Kedua perintah memerlukan Android 11 atau yang lebih baru. Aplikasi yang memblokir screenshot, seperti beberapa aplikasi streaming video, tidak menampilkan teks.
 
 ### Mengajukan pertanyaan tentang gambar atau layar {#descriptions-questions}
 
@@ -86,6 +124,8 @@ Perintah berikut berada dalam kategori **Deskripsi gambar dan layar** di **Perin
 - **Ambil foto dan deskripsikan**: mengambil foto dengan kamera belakang dan mendeskripsikannya. Lihat [](#descriptions-take-picture).
 - **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, dan **Tanyakan tentang gambar**: mendeskripsikan gambar yang difokuskan dalam jendela, mendeskripsikannya secara lisan, atau menjawab pertanyaan lisan tentangnya.
 - **Deskripsikan layar**, **Ucapkan deskripsi layar**, dan **Tanyakan tentang layar**: sama seperti di atas, untuk seluruh layar.
+- **Baca teks dalam gambar** dan **Baca teks di layar**: membacakan teks dalam item yang difokuskan atau di seluruh layar. Lihat [](#descriptions-read-text).
+- **Baca subtitel** dan **Baca subtitel pada item yang difokuskan**: mengaktifkan atau menonaktifkan pembacaan subtitel. Lihat [](#descriptions-subtitles).
 - **Bagikan gambar item yang difokuskan** dan **Bagikan screenshot**: mengambil screenshot item yang difokuskan atau seluruh layar, lalu membuka sheet berbagi Android agar screenshot itu dapat dikirim ke aplikasi lain. Memerlukan Android 11 atau yang lebih baru. Jendela aman tampil hitam di screenshot.
 - **Laporkan respons AI**: membuka laporan masalah berisi teks terakhir yang diberikan model AI, seperti deskripsi atau jawaban. Lihat [](#help).
 
@@ -97,7 +137,7 @@ Untuk gerakan dan pintasan keyboard default, lihat [](#appendix-gestures) dan []
 
 #### Kontrol pembacaan Tindakan AI {#descriptions-ai-actions}
 
-Kontrol pembacaan **Tindakan AI** menjalankan **Deskripsikan layar**, **Ucapkan deskripsi layar**, **Tanyakan tentang layar**, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Tanyakan tentang gambar**, **Bagikan gambar item yang difokuskan**, dan **Bagikan screenshot**. Dengan SandFly Pro, kontrol ini juga menjalankan **Mulai atau hentikan tugas agen AI** dan **Ketik tugas agen AI**. Fitur ini memerlukan Android 11 atau versi lebih baru.
+Kontrol pembacaan **Tindakan AI** menjalankan **Deskripsikan layar**, **Ucapkan deskripsi layar**, **Tanyakan tentang layar**, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Tanyakan tentang gambar**, **Baca teks dalam gambar**, **Baca teks di layar**, **Bagikan gambar item yang difokuskan**, dan **Bagikan screenshot**. Dengan SandFly Pro, kontrol ini juga menjalankan **Mulai atau hentikan tugas agen AI** dan **Ketik tugas agen AI**. Fitur ini memerlukan Android 11 atau versi lebih baru.
 
 1. Pilih kontrol pembacaan **Tindakan AI**.
 2. Geser ke atas atau ke bawah untuk memilih tindakan.
@@ -205,6 +245,12 @@ Saat **Gunakan AI di perangkat** aktif, **Deskripsikan gambar**, **Deskripsikan 
 
 Model yang hanya menerjemahkan, seperti **Hy-MT3 1.8B**, tidak ada dalam daftar ini. Pilih model tersebut di **Terjemahan** > **Layanan terjemahan**. Lihat [](#translation-on-device-model).
 
+**LFM3-VL 2B** menggantikan **LFM2.5-VL 1.6B** dan **LFM2.5-VL 3B**, yang tidak lagi ada di daftar. Jika salah satunya adalah model yang dipilih, **Model** menampilkan **LFM3-VL 2B**, dan model LFM2.5-VL yang sudah diunduh tetap mendeskripsikan gambar sampai **LFM3-VL 2B** diunduh. Setelah itu, SandFly menghapus model LFM2.5-VL. **LFM3-VL 2B** memerlukan memori sekitar 6 GB. Di ponsel dengan memori lebih kecil, **LFM2.5-VL 1.6B** yang sudah diunduh tetap digunakan sampai Anda menghapusnya di **Kelola model**. Tanpa model itu, default-nya adalah model terbesar yang muat, seperti **Qwen2-VL 2B** di ponsel dengan memori 4 GB dan **LLaVA-OneVision 0.5B** di ponsel dengan memori 3 GB.
+
+**LFM2.5-VL 450M** (0,4 GB) tetap ada di daftar sebagai model yang lebih kecil di samping **LFM3-VL 2B**. Mengunduh **LFM3-VL 2B** tidak menghapusnya.
+
+Beberapa model hanya mendukung bahasa tertentu. Misalnya, model **SmolVLM2** hanya mendukung bahasa Inggris, dan **LFM3-VL 2B** tidak mendukung bahasa Belanda. Jika bahasa ponsel tidak didukung oleh model dan bahasa tersebut sudah diunduh di **Terjemahan** > **Bahasa di perangkat**, SandFly menerjemahkan pertanyaan ke bahasa Inggris di ponsel dan menerjemahkan jawabannya kembali ke bahasa ponsel, untuk **Deskripsikan gambar**, **Deskripsikan layar**, pertanyaan, dan Pengenalan langsung. Tanpa bahasa yang sudah diunduh, pertanyaan dan jawaban dikirim ke model tanpa diterjemahkan. Lihat [](#translation-on-device).
+
 Selama model diunduh, item tersebut menampilkan progres dan sisa waktu. SandFly mengumumkan setiap kali unduhan mencapai seperempat bagian, lalu mengucapkan "Model diunduh" di akhir. Sebuah notifikasi juga menampilkan progresnya. Ketuk item untuk menghentikan unduhan. Saat Anda memulainya lagi, unduhan dilanjutkan dari titik terakhir. SandFly memeriksa file yang diunduh dan menghapusnya jika tidak cocok dengan modelnya.
 
 Untuk menggunakan file yang Anda unduh sendiri, pilih **Gunakan file model dari penyimpanan** lalu pilih file `.litertlm` Gemma 4. SandFly mengucapkan "Model diinstal" atau memberi tahu bahwa file tersebut bukan model yang didukung.
@@ -246,11 +292,14 @@ Setiap mode diaktifkan dan dinonaktifkan secara terpisah dengan kotak centang di
 - **Tunjuk dan Baca**: membacakan teks di ujung jari Anda dalam tampilan kamera. Pilih **Baca di atas ujung jari** (default) atau **Baca di bawah ujung jari**.
 - **Deteksi orang**: mendeskripsikan orang dalam tampilan kamera.
 - **Deteksi pintu**: mendeskripsikan pintu dalam tampilan kamera.
+- **Tanyakan**: menjawab pertanyaan atau permintaan tentang setiap tampilan kamera baru, seperti "Apakah lampunya menyala?" atau "Beri tahu saya saat Anda melihat rambu halte bus". Lihat [](#descriptions-live-recognition-ask).
 - **Deteksi warna**: menyebutkan warna di bagian tengah tampilan kamera, seperti "Biru tua", "Abu-abu muda", atau "Merah dan putih", atau mengucapkan "Warna campuran" jika tidak ada warna yang cukup menutupi bagian tersebut. Warna diucapkan saat berubah dan sudah bertahan sekitar setengah detik. Terang dan gelapnya bergantung pada cahaya dan eksposur otomatis kamera. Warna dikenali di ponsel.
 - **Tingkat cahaya**: membacakan tingkat cahaya dari sensor cahaya: **Gelap**, **Cahaya redup**, **Cahaya normal**, **Cahaya terang**, atau **Cahaya sangat terang**. Mode ini tidak menggunakan kamera.
 - **Nada tingkat cahaya**: memutar nada terus-menerus yang tinggi nadanya naik sesuai kecerahan tampilan kamera belakang, dari 200 Hz dalam gelap hingga 1600 Hz di bawah sinar matahari. Nada diputar pada volume suara SandFly, dan berhenti saat mode dinonaktifkan atau layar ditinggalkan.
 
 Baris status menampilkan **Kamera aktif** atau **Kamera nonaktif**. SandFly meminta izin kamera saat pertama kali suatu mode membutuhkannya.
+
+Di perangkat yang memiliki lampu kilat kamera, dua kotak centang muncul setelah mode-mode tersebut. Lihat [](#descriptions-live-recognition-torch).
 
 Deskripsi bisa saja salah. Jangan mengandalkannya agar dapat bergerak dengan aman. Orang dan pintu dideskripsikan hanya dari gambar, tanpa informasi jarak.
 
@@ -265,7 +314,7 @@ Saat layar terbuka:
 - Ketuk dengan dua jari: menghentikan ucapan dan membacakan hasil berikutnya.
 - Gosok dengan dua jari: menonaktifkan semua mode dan menutup layar.
 
-Hasil dibacakan dengan suara SandFly, termasuk saat audio lain sedang diputar. Mikrofon tidak digunakan. Meninggalkan layar, mengunci ponsel, menjeda SandFly, atau menonaktifkan semua mode akan mematikan kamera.
+Hasil dibacakan dengan suara SandFly, termasuk saat audio lain sedang diputar. Mikrofon hanya digunakan oleh **Diktekan pertanyaan**. Meninggalkan layar, mengunci ponsel, menjeda SandFly, atau menonaktifkan semua mode akan mematikan kamera.
 
 #### Senter {#descriptions-live-recognition-torch}
 
@@ -289,7 +338,7 @@ Saat **Tanyakan** diaktifkan, SandFly mengucapkan pertanyaannya, atau **Belum ad
 
 #### Apa yang mendeskripsikan tampilan kamera {#descriptions-live-recognition-ai}
 
-**Pemandangan**, **Tunjuk dan Baca**, **Deteksi orang**, dan **Deteksi pintu** menggunakan sumber yang sama dengan **Deskripsikan gambar**:
+**Pemandangan**, **Tunjuk dan Baca**, **Deteksi orang**, **Deteksi pintu**, dan **Tanyakan** menggunakan sumber yang sama dengan **Deskripsikan gambar**:
 
 - Jika **Gunakan AI di perangkat** aktif, SandFly memakai model di ponsel. Tidak ada data yang keluar dari ponsel.
 - Jika tidak, SandFly memakai layanan AI yang sedang digunakan, seperti SandFly Pro atau Claude. Layanan ini menerima gambar kamera setiap beberapa detik.
