@@ -594,8 +594,8 @@ public class AccessibilityNodeInfoUtils {
    * passes {@link #FILTER_AUTO_SCROLL}, such as NestedScrollView, Compose scrollables and custom
    * lists. Accepts visible nodes with a scroll action whatever their role, except pagers, tab bars,
    * pickers, seek controls, edit texts, web views, nodes that scroll only sideways and plain views
-   * that scroll with no axis ({@link #isPlainViewScrollingWithoutAxis}), so that the scroll doesn't
-   * switch pages or tabs or change a value.
+   * that scroll with no axis, unless the position action and visible rows identify a vertical list.
+   * This keeps a swipe from switching pages or tabs or changing a value.
    */
   public static final Filter<AccessibilityNodeInfoCompat> FILTER_AUTO_SCROLL_ANY_ROLE =
       Filter.node(
@@ -616,8 +616,44 @@ public class AccessibilityNodeInfoUtils {
                 && role != Role.ROLE_EDIT_TEXT
                 && role != Role.ROLE_WEB_VIEW
                 && !scrollsOnlySideways(node)
-                && !isPlainViewScrollingWithoutAxis(node);
+                && (!isPlainViewScrollingWithoutAxis(node) || hasStackedRows(node));
           });
+
+  /**
+   * Some virtual lists report neither a collection nor an axis. A position action alone
+   * doesn't distinguish a horizontal pager. Require two distinct full-width rows in view,
+   * one above the other. A plain View without that evidence is still left alone.
+   */
+  private static boolean hasStackedRows(AccessibilityNodeInfoCompat node) {
+    if (!supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        || node.getChildCount() < 2) {
+      return false;
+    }
+    Rect list = new Rect();
+    node.getBoundsInScreen(list);
+    if (list.isEmpty()) {
+      return false;
+    }
+    Rect first = null;
+    Rect row = new Rect();
+    int count = Math.min(node.getChildCount(), 4);
+    for (int i = 0; i < count; i++) {
+      AccessibilityNodeInfoCompat item = node.getChild(i);
+      if (item == null || !item.isVisibleToUser()) {
+        continue;
+      }
+      item.getBoundsInScreen(row);
+      if (!row.intersect(list) || row.left != list.left || row.right != list.right) {
+        return false;
+      }
+      if (first != null) {
+        return first.bottom <= row.top || row.bottom <= first.top;
+      }
+      first = new Rect(row);
+    }
+    return false;
+  }
+
 
   /**
    * Returns whether {@code node} is a plain android.view.View that scrolls only forward and back:

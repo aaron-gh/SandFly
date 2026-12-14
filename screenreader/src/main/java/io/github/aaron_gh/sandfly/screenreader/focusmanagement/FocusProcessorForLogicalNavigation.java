@@ -6708,8 +6708,9 @@ public class FocusProcessorForLogicalNavigation {
     // The items and their parts in one request, rather than a request per item below: while the
     // app lays out the scrolled page, each request waits for it.
     boolean itemsRead = BuildVersionUtils.isAtLeastT();
+    boolean cleared = false;
     if (itemsRead) {
-      service.clearCachedSubtree(track.itemParent.unwrap());
+      cleared = service.clearCachedSubtree(track.itemParent.unwrap());
     }
     if (!track.itemParent.refresh()) {
       return false;
@@ -6826,7 +6827,9 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     if (next == null) {
-      readListAgain(list);
+      if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
+        readListAgain(list);
+      }
       // Prefetch can span frames; use the list's current child IDs for the reading order.
       if (!list.refresh()) {
         return false;
@@ -9297,6 +9300,26 @@ public class FocusProcessorForLogicalNavigation {
   static int edgeShift(int startBefore, int startAfter, int endBefore, int endAfter) {
     int shift = startBefore - startAfter;
     return shift != 0 ? shift : endBefore - endAfter;
+  }
+
+  /**
+   * Warms the rows of a newly supported axisless list without changing how focus is selected.
+   * The original traversal reads anything still missing from Android's cache.
+   */
+  private boolean readPositionableRowsAgain(ScrollTrack track, NavigationAction action) {
+    AccessibilityNodeInfoCompat list = track.scrollable;
+    return BuildVersionUtils.isAtLeastT()
+        && action.inputMode == INPUT_MODE_TOUCH
+        && isMoveToNextOrPreviousItem(action)
+        && list.equals(track.itemParent)
+        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        && AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        && !TextUtils.equals(service.getPackageName(), list.getPackageName())
+        && list.getChildCount() >= 2 && list.getChildCount() <= 16
+        && service.clearCachedSubtree(list.unwrap())
+        && list.refresh()
+        && WindowNodePrefetcher.prefetchListRows(list, service.getPackageName());
   }
 
   /**
