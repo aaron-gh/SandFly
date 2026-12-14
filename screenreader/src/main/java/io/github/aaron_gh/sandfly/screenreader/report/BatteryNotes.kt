@@ -30,6 +30,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio
 import java.io.File
@@ -160,6 +161,8 @@ object BatteryNotes {
       "Low-latency track: played ${duration(LowLatencyAudio.playedMs())}, " +
         "started ${LowLatencyAudio.trackStarts()} times",
       "Audio output keep-alive track: played ${duration(AudioDeviceRouter.keepAlivePlayedMs())}",
+      "Bluetooth keep-awake track: played ${duration(BluetoothKeepAwake.playedMs())}, setting " +
+        (prefs.getString(BluetoothKeepAwake.PREF_DURATION, null) ?: "0"),
     )
   }
 

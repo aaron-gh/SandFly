@@ -46,6 +46,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.WeakReferenceHandler;
 import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
 import io.github.aaron_gh.sandfly.utils.compat.media.AudioManagerCompatUtils;
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
@@ -417,7 +418,7 @@ public class VolumeMonitor extends SameThreadBroadcastReceiver {
     return switch (streamType) {
       case AudioManager.STREAM_MUSIC ->
           // Only announce music stream if it's not being used.
-          !audioManager.isMusicActive();
+          !BluetoothKeepAwake.isMusicActive(audioManager);
       default ->
           // Announce all other streams by default. The VOICE_CALL and
           // RING streams are handled by checking the telephony state in

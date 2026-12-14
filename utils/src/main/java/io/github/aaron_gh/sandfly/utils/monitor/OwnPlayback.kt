@@ -35,6 +35,10 @@ import java.util.concurrent.CopyOnWriteArrayList
  * types, still count. A usage stays counted for [END_MS] after its text ends, as Android can report
  * the end of the player after the engine reports the end of the text; the listeners are told once
  * that time is over, to check the players again.
+ *
+ * SandFly's own players, such as the Bluetooth keep-awake track, are registered with [setPlayer]
+ * by their usage and content type, and one player of each such pair is left out, also for
+ * [END_MS] after [removePlayer].
  */
 object OwnPlayback {
   @VisibleForTesting const val END_MS = 1_000L
@@ -44,6 +48,10 @@ object OwnPlayback {
   private val usagesByOwner = HashMap<Any, Set<Int>>()
   /** Usages whose text ended, with when they stop counting. */
   private val ended = ArrayList<Pair<Int, Long>>()
+  /** SandFly's own players by owner: their usage and content type. */
+  private val players = HashMap<Any, Pair<Int, Int>>()
+  /** Own players that stopped, with when they stop counting. */
+  private val endedPlayers = ArrayList<Pair<Pair<Int, Int>, Long>>()
   private val listeners = CopyOnWriteArrayList<Runnable>()
   private val handler by lazy { Handler(Looper.getMainLooper()) }
   private val endedCheck = Runnable { onEndedCheck() }
@@ -64,10 +72,44 @@ object OwnPlayback {
       gone.forEach { ended += it to until }
       ending = gone.isNotEmpty()
     }
-    if (ending) {
-      handler.removeCallbacks(endedCheck)
-      handler.postDelayed(endedCheck, END_MS)
+    if (ending) checkWhenEnded()
+  }
+
+  /** Registers [owner]'s player of [usage] and [contentType], which plays or is about to. */
+  @JvmStatic
+  fun setPlayer(owner: Any, usage: Int, contentType: Int) {
+    synchronized(lock) { players[owner] = usage to contentType }
+  }
+
+  /** [owner]'s player stopped. It still counts for [END_MS]. */
+  @JvmStatic
+  fun removePlayer(owner: Any) {
+    synchronized(lock) {
+      val player = players.remove(owner) ?: return
+      endedPlayers += player to SystemClock.uptimeMillis() + END_MS
     }
+    checkWhenEnded()
+  }
+
+  /** Whether an own player is registered or stopped less than [END_MS] ago. */
+  @JvmStatic
+  fun hasPlayers(): Boolean =
+    synchronized(lock) {
+      val now = SystemClock.uptimeMillis()
+      endedPlayers.removeAll { it.second <= now }
+      players.isNotEmpty() || endedPlayers.isNotEmpty()
+    }
+
+  private fun ownPlayers(now: Long = SystemClock.uptimeMillis()): List<Pair<Int, Int>> =
+    synchronized(lock) {
+      endedPlayers.removeAll { it.second <= now }
+      if (players.isEmpty() && endedPlayers.isEmpty()) emptyList()
+      else players.values + endedPlayers.map { it.first }
+    }
+
+  private fun checkWhenEnded() {
+    handler.removeCallbacks(endedCheck)
+    handler.postDelayed(endedCheck, END_MS)
   }
 
   /** Adds [listener], run on the main thread once an ended usage no longer counts. */
@@ -97,14 +139,54 @@ object OwnPlayback {
   /** The players of [configs] that aren't SandFly's own. */
   @JvmStatic
   fun others(configs: List<AudioPlaybackConfiguration>): List<AudioPlaybackConfiguration> {
+    val rest = withoutPlayers(configs)
     val own = counts()
-    if (own.isEmpty()) return configs
+    if (own.isEmpty()) return rest
     return withoutOwn(
-      configs,
+      rest,
       own,
       usageOf = { it.audioAttributes.usage },
       isSpeech = { it.audioAttributes.contentType == AudioAttributes.CONTENT_TYPE_SPEECH },
     )
+  }
+
+  /**
+   * [configs] without SandFly's own players registered with [setPlayer], leaving the speech of its
+   * engine connections in.
+   */
+  @JvmStatic
+  fun withoutPlayers(configs: List<AudioPlaybackConfiguration>): List<AudioPlaybackConfiguration> {
+    val own = ownPlayers()
+    if (own.isEmpty()) return configs
+    return withoutPlayers(
+      configs,
+      own,
+      usageOf = { it.audioAttributes.usage },
+      contentTypeOf = { it.audioAttributes.contentType },
+    )
+  }
+
+  /** [items] without one item of each usage and content type pair in [own]. */
+  @VisibleForTesting
+  @JvmStatic
+  fun <T> withoutPlayers(
+    items: List<T>,
+    own: List<Pair<Int, Int>>,
+    usageOf: (T) -> Int,
+    contentTypeOf: (T) -> Int,
+  ): List<T> {
+    if (own.isEmpty()) return items
+    val left = own.groupingBy { it }.eachCount().toMutableMap()
+    return items.filter { item ->
+      val key = usageOf(item) to contentTypeOf(item)
+      val count = left[key] ?: 0
+      if (count > 0) {
+        left[key] = count - 1
+        false
+      } else {
+        true
+      }
+    }
   }
 
   /** The usages of the players of [configs] that aren't SandFly's own. */
@@ -144,6 +226,8 @@ object OwnPlayback {
     synchronized(lock) {
       usagesByOwner.clear()
       ended.clear()
+      players.clear()
+      endedPlayers.clear()
     }
     handler.removeCallbacks(endedCheck)
   }
@@ -153,7 +237,8 @@ object OwnPlayback {
     var next: Long? = null
     synchronized(lock) {
       ended.removeAll { it.second <= now }
-      next = ended.minOfOrNull { it.second }
+      endedPlayers.removeAll { it.second <= now }
+      next = (ended.map { it.second } + endedPlayers.map { it.second }).minOrNull()
     }
     next?.let { handler.postDelayed(endedCheck, maxOf(it - now, 1L)) }
     listeners.forEach { it.run() }

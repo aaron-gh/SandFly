@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphoneSettings
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake;
 import io.github.aaron_gh.sandfly.utils.output.CapturePolicy;
 import io.github.aaron_gh.sandfly.utils.output.HapticPatternParser;
 import java.util.ArrayList;
@@ -99,6 +100,8 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
           updateSpeakerDevicesOutputPreference();
         } else if (TextUtils.equals(key, getString(R.string.pref_speaker_devices_output_key))) {
           updateSpeakerDevicesOutputPreference();
+        } else if (TextUtils.equals(key, BluetoothKeepAwake.PREF_DURATION)) {
+          updateKeepAwakeNoisePreference();
         }
       };
 
@@ -312,6 +315,17 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
           getContext(), getPreferenceScreen(), R.string.pref_vibration_strength_key);
     }
     setUpVibrationType(vibrator);
+    updateKeepAwakeNoisePreference();
+  }
+
+  /** Shows Keep-awake noise level only while Keep Bluetooth devices awake isn't off. */
+  private void updateKeepAwakeNoisePreference() {
+    Preference noise = findPreference(BluetoothKeepAwake.PREF_NOISE);
+    if (noise != null) {
+      noise.setVisible(
+          BluetoothKeepAwake.durationOf(prefs.getString(BluetoothKeepAwake.PREF_DURATION, null))
+              != BluetoothKeepAwake.OFF);
+    }
   }
 
   /** Lists only the Vibration types the vibrator can play, and hides the list if there is one. */

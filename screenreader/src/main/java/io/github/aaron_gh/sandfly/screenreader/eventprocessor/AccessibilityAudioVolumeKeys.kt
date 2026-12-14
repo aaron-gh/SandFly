@@ -30,6 +30,7 @@ import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
@@ -121,18 +122,27 @@ class AccessibilityAudioVolumeKeys(
    * left to it.
    */
   fun suggestedStream(): Int {
+    if (!started) return AudioManager.USE_DEFAULT_STREAM_TYPE
     if (
-      !started ||
-        !FailoverTextToSpeech.shouldUseAccessibilityStream(context) ||
-        !keepsFromAccessibilityStream(
+      FailoverTextToSpeech.shouldUseAccessibilityStream(context) &&
+        keepsFromAccessibilityStream(
           playing,
           stoppedAt,
           SystemClock.uptimeMillis(),
           speechVolumeWhileSpeaking && isSamsung(),
         )
     ) {
-      return AudioManager.USE_DEFAULT_STREAM_TYPE
+      return idleStream()
     }
+    // The Bluetooth keep-awake track is media audio, which makes Android change the media volume
+    // for presses as if media played. Presses go where they would go without it.
+    val audio = audioManager ?: return AudioManager.USE_DEFAULT_STREAM_TYPE
+    if (BluetoothKeepAwake.isOnlyMusic(audio)) return streamBesideKeepAwake(idleStream())
+    return AudioManager.USE_DEFAULT_STREAM_TYPE
+  }
+
+  /** The stream Android changes for a press while no audio plays. */
+  private fun idleStream(): Int {
     val samsung = isSamsung()
     return streamWithoutAccessibilityAudio(
       samsung,
@@ -184,6 +194,16 @@ class AccessibilityAudioVolumeKeys(
      * accessibility audio plays, and chooses the stream for presses without it by its own setting.
      */
     @JvmStatic fun isSamsung(): Boolean = Build.MANUFACTURER.equals(SAMSUNG, ignoreCase = true)
+
+    /**
+     * The stream to suggest while the Bluetooth keep-awake track is the only media playing, with
+     * [idle] the stream presses change while no audio plays: that stream, or Android's choice when
+     * it is the media volume, which the track makes Android change anyway.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun streamBesideKeepAwake(idle: Int): Int =
+      if (idle == AudioManager.STREAM_MUSIC) AudioManager.USE_DEFAULT_STREAM_TYPE else idle
 
     /** Whether the accessibility stream counts as active at [now], as One UI counts it. */
     @VisibleForTesting

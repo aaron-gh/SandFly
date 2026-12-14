@@ -43,6 +43,7 @@ import androidx.preference.ListPreference
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.report.AudioNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.ValueSteps
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -179,8 +180,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
         // Another app (a media player, say) starting or stopping makes Android re-pick routes,
         // which can silently drop ours. Re-assert when the set of other players changes; our own
         // accessibility-usage tracks are ignored so we do not react to ourselves.
+        // The Bluetooth keep-awake track is left out too.
         val count =
-          configs?.count {
+          configs?.let { OwnPlayback.withoutPlayers(it) }?.count {
             it.audioAttributes.usage != AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
           } ?: 0
         if (count == otherPlaybackCount) return

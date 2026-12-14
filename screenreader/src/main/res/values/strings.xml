@@ -6519,6 +6519,36 @@
     <string name="title_pref_low_latency_audio">Low-latency audio</string>
     <!-- Reduce delays: summary of the low-latency audio switch. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_low_latency_audio">Play SandFly\'s sounds and speech through the phone\'s fastest audio path, so you hear them sooner. Turn it off if speech or sounds break up or sound wrong.</string>
+    <!-- List in Audio output: while speech plays on Bluetooth headphones or speakers, SandFly plays a near-silent track for the chosen time after its last speech or sound, so that the device doesn't switch off its audio and cut off the start of the next speech. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_bluetooth_keep_awake">Keep Bluetooth devices awake</string>
+    <!-- Choice of Keep Bluetooth devices awake: the setting is off. [CHAR LIMIT=40] -->
+    <string name="value_bluetooth_keep_awake_off">Off</string>
+    <!-- Choice of Keep Bluetooth devices awake: for 30 seconds after the last speech or sound. [CHAR LIMIT=40] -->
+    <string name="value_bluetooth_keep_awake_30_seconds">30 seconds</string>
+    <!-- Choice of Keep Bluetooth devices awake: for 1 minute after the last speech or sound. [CHAR LIMIT=40] -->
+    <string name="value_bluetooth_keep_awake_1_minute">1 minute</string>
+    <!-- Choice of Keep Bluetooth devices awake: the whole time a Bluetooth device is connected and plays SandFly audio. [CHAR LIMIT=40] -->
+    <string name="value_bluetooth_keep_awake_always">Always while connected</string>
+    <!-- List in Audio output: how loud the track that keeps Bluetooth devices awake is: digital silence, or quiet noise at a level in dBFS, for devices that switch off during silence. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_bluetooth_keep_awake_noise">Keep-awake noise level</string>
+    <!-- Choice of Keep-awake noise level: the track is digital silence, with no noise. [CHAR LIMIT=40] -->
+    <string name="value_bluetooth_keep_awake_noise_silent">Silent</string>
+    <string-array name="pref_bluetooth_keep_awake_entries">
+        <item>@string/value_bluetooth_keep_awake_off</item>
+        <item>@string/value_bluetooth_keep_awake_30_seconds</item>
+        <item>@string/value_bluetooth_keep_awake_1_minute</item>
+        <item>@string/value_keep_models_5</item>
+        <item>@string/value_keep_models_15</item>
+        <item>@string/value_bluetooth_keep_awake_always</item>
+    </string-array>
+    <string-array name="pref_bluetooth_keep_awake_noise_entries">
+        <item>@string/value_bluetooth_keep_awake_noise_silent</item>
+        <item>@string/value_bluetooth_keep_awake_noise_90</item>
+        <item>@string/value_bluetooth_keep_awake_noise_80</item>
+        <item>@string/value_bluetooth_keep_awake_noise_70</item>
+        <item>@string/value_bluetooth_keep_awake_noise_60</item>
+        <item>@string/value_bluetooth_keep_awake_noise_50</item>
+    </string-array>
 
     <!-- Label for touch explore time out. [CHAR LIMIT=NONE]-->
     <string name="value_touch_explore_time_out_150ms">0.15 seconds</string>

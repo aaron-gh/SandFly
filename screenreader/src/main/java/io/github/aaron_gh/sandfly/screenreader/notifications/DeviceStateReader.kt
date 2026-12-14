@@ -31,6 +31,7 @@ import android.net.wifi.WifiManager
 import android.os.BatteryManager
 import android.os.Build
 import android.os.PowerManager
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 import java.util.Calendar
 
 /**
@@ -90,7 +91,7 @@ class DeviceStateReader(private val context: Context) {
       ringerVibrate = ringer == AudioManager.RINGER_MODE_VIBRATE,
       mediaPlaying =
         needs(RuleCondition.Type.MEDIA_PLAYING, settings?.media == MediaBehavior.SKIP) &&
-          audio?.isMusicActive == true,
+          audio?.let { BluetoothKeepAwake.isMusicActive(it) } == true,
       carMode =
         (settings == null || settings.skipInCar) &&
           context.getSystemService(UiModeManager::class.java)?.currentModeType ==

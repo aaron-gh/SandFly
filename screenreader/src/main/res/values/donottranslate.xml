@@ -163,6 +163,27 @@
         <item>media</item>
         <item>ring</item>
     </string-array>
+    <string-array name="pref_bluetooth_keep_awake_values" translatable="false">
+        <item>0</item>
+        <item>30000</item>
+        <item>60000</item>
+        <item>300000</item>
+        <item>900000</item>
+        <item>-1</item>
+    </string-array>
+    <string-array name="pref_bluetooth_keep_awake_noise_values" translatable="false">
+        <item>silent</item>
+        <item>-90</item>
+        <item>-80</item>
+        <item>-70</item>
+        <item>-60</item>
+        <item>-50</item>
+    </string-array>
+    <string name="value_bluetooth_keep_awake_noise_90" translatable="false">-90 dBFS</string>
+    <string name="value_bluetooth_keep_awake_noise_80" translatable="false">-80 dBFS</string>
+    <string name="value_bluetooth_keep_awake_noise_70" translatable="false">-70 dBFS</string>
+    <string name="value_bluetooth_keep_awake_noise_60" translatable="false">-60 dBFS</string>
+    <string name="value_bluetooth_keep_awake_noise_50" translatable="false">-50 dBFS</string>
     <string-array name="pref_speech_stream_values" translatable="false">
         <item>accessibility</item>
         <item>media</item>

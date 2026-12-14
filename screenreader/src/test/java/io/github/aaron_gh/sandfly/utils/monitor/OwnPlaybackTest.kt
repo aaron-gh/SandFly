@@ -16,6 +16,8 @@
 
 package io.github.aaron_gh.sandfly.utils.monitor
 
+import android.media.AudioAttributes.CONTENT_TYPE_MUSIC
+import android.media.AudioAttributes.CONTENT_TYPE_UNKNOWN
 import android.media.AudioAttributes.USAGE_ALARM
 import android.media.AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
 import android.media.AudioAttributes.USAGE_MEDIA
@@ -150,5 +152,48 @@ class OwnPlaybackTest {
     } finally {
       OwnPlayback.removeListener(listener)
     }
+  }
+
+  private data class Typed(val usage: Int, val contentType: Int)
+
+  @Test
+  fun ownPlayerIsLeftOutByUsageAndContentType() {
+    val track = Typed(USAGE_MEDIA, CONTENT_TYPE_UNKNOWN)
+    val music = Typed(USAGE_MEDIA, CONTENT_TYPE_MUSIC)
+    assertEquals(
+      listOf(music),
+      OwnPlayback.withoutPlayers(
+        listOf(music, track),
+        listOf(USAGE_MEDIA to CONTENT_TYPE_UNKNOWN),
+        usageOf = { it.usage },
+        contentTypeOf = { it.contentType },
+      ),
+    )
+  }
+
+  @Test
+  fun onlyOnePlayerIsLeftOutForEachOwnPlayer() {
+    val track = Typed(USAGE_MEDIA, CONTENT_TYPE_UNKNOWN)
+    assertEquals(
+      listOf(track),
+      OwnPlayback.withoutPlayers(
+        listOf(track, track),
+        listOf(USAGE_MEDIA to CONTENT_TYPE_UNKNOWN),
+        usageOf = { it.usage },
+        contentTypeOf = { it.contentType },
+      ),
+    )
+  }
+
+  @Test
+  fun removedPlayerCountsForAMoment() {
+    val owner = Any()
+    assertFalse(OwnPlayback.hasPlayers())
+    OwnPlayback.setPlayer(owner, USAGE_MEDIA, CONTENT_TYPE_UNKNOWN)
+    assertTrue(OwnPlayback.hasPlayers())
+    OwnPlayback.removePlayer(owner)
+    assertTrue(OwnPlayback.hasPlayers())
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(OwnPlayback.END_MS))
+    assertFalse(OwnPlayback.hasPlayers())
   }
 }
