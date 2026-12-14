@@ -155,6 +155,7 @@ import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
 import io.github.aaron_gh.sandfly.screenreader.menurules.RuleTextFormatting;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
+import io.github.aaron_gh.sandfly.screenreader.monitor.BluetoothBattery;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor.VolumeChangedListener;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
@@ -636,6 +637,7 @@ public class GestureController {
     R.string.shortcut_value_describe_text_formatting,
     R.string.shortcut_value_announce_current_time_and_date,
     R.string.shortcut_value_announce_battery_state,
+    R.string.shortcut_value_speak_bluetooth_battery,
     R.string.shortcut_value_say_caller,
     R.string.shortcut_value_announce_status,
     R.string.shortcut_value_announce_current_title,
@@ -1815,6 +1817,10 @@ public class GestureController {
       result =
           pipeline.returnFeedback(
               eventId, Feedback.requestedSpeech(batteryMonitor.getBatteryStateDescription()));
+    } else if (action.equals(service.getString(R.string.shortcut_value_speak_bluetooth_battery))) {
+      String text = BluetoothBattery.announcement(service);
+      // Without the Nearby devices permission, Android's permission dialog opens instead.
+      result = text == null || pipeline.returnFeedback(eventId, Feedback.requestedSpeech(text));
     } else if (action.equals(service.getString(R.string.shortcut_value_say_caller))) {
       CallerAnnouncer callerAnnouncer = service.getCallerAnnouncer();
       result =

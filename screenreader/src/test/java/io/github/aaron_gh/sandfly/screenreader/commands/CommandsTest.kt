@@ -83,6 +83,7 @@ class CommandsTest {
         R.string.shortcut_value_toggle_identify_languages_from_words,
         R.string.shortcut_value_toggle_speech_dictionary,
         R.string.shortcut_value_toggle_speech_earpiece,
+        R.string.shortcut_value_speak_bluetooth_battery,
         R.string.shortcut_value_toggle_focus_text_inside_items,
         R.string.shortcut_value_settings_profiles,
         R.string.shortcut_value_next_settings_profile,

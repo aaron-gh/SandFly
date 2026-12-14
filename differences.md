@@ -668,6 +668,8 @@ Handwriting is recognized on the phone by Google ML Kit, in the language of the 
 
 **Verbosity** > **Status readout** sets what **Speak status** reads and in what order; each item has **Move up** and **Move down** actions. **Read from focused item**, the action of this gesture in TalkBack, is in the SandFly menu by default.
 
+**Speak Bluetooth battery percentage**, in the **Reading** category, says the battery level of each connected Bluetooth device, such as headphones, or "No Bluetooth device connected". It needs the Nearby devices permission, which SandFly asks for the first time.
+
 ### More commands
 
 SandFly adds these commands, which you can assign to gestures, keyboard shortcuts and menus. None has a gesture by default. Commands for typing are in [Editing commands](#editing-commands).
