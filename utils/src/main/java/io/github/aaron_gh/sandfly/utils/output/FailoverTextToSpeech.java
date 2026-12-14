@@ -791,6 +791,9 @@ public class FailoverTextToSpeech {
           // Also a voice profile key, handled below too.
           this.emojiVoice.read(sharedPrefs);
         }
+        if (NumberSpeech.isVoiceKey(key)) {
+          readNumberVoice(sharedPrefs);
+        }
         if (LanguageVoices.isKey(key) || SpeechEqualizer.isKey(key)) {
           readLanguageVoices(sharedPrefs);
         }
@@ -855,10 +858,23 @@ public class FailoverTextToSpeech {
    */
   private EmojiVoice emojiVoice;
 
+  /**
+   * Says numbers with the voice profile chosen for them. Set in the constructor; not final, as the
+   * preference listener above, a lambda, reads it.
+   */
+  private ProfileVoice numberVoice;
+
+  /** Reads the voice profile chosen as the number voice. */
+  private void readNumberVoice(SharedPreferences prefs) {
+    @Nullable VoiceProfile profile = NumberSpeech.readProfile(prefs);
+    numberVoice.setProfile(
+        profile, profile == null ? null : EmojiVoice.profileEqualizer(prefs, profile.id()));
+  }
+
   /** The voices of languages said with a voice profile of their own, by the profile's ID. */
   private final Map<String, ProfileVoice> languageVoices = new HashMap<>();
 
-  /** Hands over the reports of the emoji and language voices as the main engine's are. */
+  /** Hands over the reports of the emoji, number and language voices as the main engine's are. */
   private final ProfileVoice.Listener profileVoiceListener =
       new ProfileVoice.Listener() {
         @Override
@@ -1091,6 +1107,8 @@ public class FailoverTextToSpeech {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     emojiVoice = new EmojiVoice(context, mHandler, profileVoiceListener);
     emojiVoice.read(prefs);
+    numberVoice = new ProfileVoice(context, mHandler, profileVoiceListener, "NumberVoice");
+    readNumberVoice(prefs);
     readLanguageVoices(prefs);
     preferredTtsEngine = readPreferredEngine(prefs);
     speakInPhrases = prefs.getBoolean(PREF_SPEAK_IN_PHRASES_KEY, SPEAK_IN_PHRASES_DEFAULT);
@@ -1522,9 +1540,26 @@ public class FailoverTextToSpeech {
           eventId);
       return;
     }
-    if (emoji && emojiVoice.isMainVoice()) {
-      // The emoji voice is the voice in use: the main engine says the emoji in its own language,
-      // not the voice of the language of the text around them.
+    boolean number =
+        utteranceId != null && !blank && params.containsKey(NumberSpeech.SPEECH_PARAM_NUMBER);
+    if (number && numberVoice.isInUse()) {
+      speakNumber(
+          text,
+          locale,
+          pitch,
+          rate,
+          params,
+          customFlags,
+          stream,
+          volume,
+          preventDeviceSleep,
+          flushGlobalTtsQueue,
+          eventId);
+      return;
+    }
+    if ((emoji && emojiVoice.isMainVoice()) || (number && numberVoice.isActiveVoice())) {
+      // The emoji or number voice is the voice in use: the main engine says the emoji or number
+      // in its own language, not the voice of the language of the text around them.
       removeLanguageVoice(params);
       locale = null;
     }
@@ -1547,8 +1582,9 @@ public class FailoverTextToSpeech {
       return;
     }
     if (flushGlobalTtsQueue) {
-      // New speech replaces what the emoji and language voices are saying.
+      // New speech replaces what the emoji, number and language voices are saying.
       emojiVoice.stop();
+      numberVoice.stop();
       stopLanguageVoices();
     }
     text = withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, ttsEngine));
@@ -1638,6 +1674,7 @@ public class FailoverTextToSpeech {
     dropHeldSpeech();
     if (flushGlobalTtsQueue) {
       speechGeneration.incrementAndGet();
+      numberVoice.stop();
     }
     if (flushGlobalTtsQueue && tts != null) {
       stopLowLatencySpeech();
@@ -1683,6 +1720,77 @@ public class FailoverTextToSpeech {
   }
 
   /**
+   * Says a number fragment with the number voice, at the rate and pitch of the fragment, as for a
+   * language voice. The main engine's speech is flushed first if the fragment would flush it. If
+   * the number voice can't say it, the main engine does, with the same arguments.
+   */
+  private void speakNumber(
+      CharSequence text,
+      @Nullable Locale locale,
+      float pitch,
+      float rate,
+      Map<String, String> params,
+      Map<String, Integer> customFlags,
+      int stream,
+      float volume,
+      boolean preventDeviceSleep,
+      boolean flushGlobalTtsQueue,
+      EventId eventId) {
+    String utteranceId = params.get(Engine.KEY_PARAM_UTTERANCE_ID);
+    // New speech ends a pause.
+    dropHeldSpeech();
+    if (flushGlobalTtsQueue) {
+      speechGeneration.incrementAndGet();
+      emojiVoice.stop();
+      stopLanguageVoices();
+      if (tts != null) {
+        stopLowLatencySpeech();
+        try {
+          engineRequests.incrementAndGet();
+          tts.speak("", SPEECH_FLUSH_ALL, null);
+          unfinishedUtterances.clear();
+        } catch (Exception e) {
+          // Not speaking.
+        }
+      }
+    }
+    if (preventDeviceSleep) {
+      preventDeviceSleep();
+    }
+    float rateFactor = parseFloat(params.get(LanguageVoices.SPEECH_PARAM_RATE), 1f);
+    float pitchFactor = parseFloat(params.get(LanguageVoices.SPEECH_PARAM_PITCH), 1f);
+    // Copies: the speech controller fills the same maps again for each later utterance. The main
+    // engine, if it says the number instead, says it as text that isn't a number.
+    Map<String, String> mainParams = new HashMap<>(params);
+    mainParams.remove(NumberSpeech.SPEECH_PARAM_NUMBER);
+    Map<String, Integer> mainFlags =
+        customFlags == null ? new HashMap<>() : new HashMap<>(customFlags);
+    LogUtils.d(TAG, "Saying %s with the number voice", utteranceId);
+    // The main engine gets the text as it was, if it says it instead.
+    CharSequence said =
+        withSpanTextWritten(utteranceId, SpeechControllerImpl.forEngine(text, numberVoice.engine()));
+    numberVoice.speak(
+        utteranceId,
+        said,
+        rateFactor * defaultRate,
+        pitchFactor * defaultPitch,
+        usageOf(params),
+        () ->
+            speakNow(
+                text,
+                locale,
+                pitch,
+                rate,
+                mainParams,
+                mainFlags,
+                stream,
+                volume,
+                preventDeviceSleep,
+                /* flushGlobalTtsQueue= */ false,
+                eventId));
+  }
+
+  /**
    * Says a fragment in a language that has a voice profile of its own with that profile's voice.
    * The main engine's speech is flushed first if the fragment would flush it. If the language voice
    * can't say it, the main engine does, with the same arguments.
@@ -1706,6 +1814,7 @@ public class FailoverTextToSpeech {
     if (flushGlobalTtsQueue) {
       speechGeneration.incrementAndGet();
       emojiVoice.stop();
+      numberVoice.stop();
       if (tts != null) {
         stopLowLatencySpeech();
         try {
@@ -1959,6 +2068,7 @@ public class FailoverTextToSpeech {
   public void stopAll() {
     speechGeneration.incrementAndGet();
     emojiVoice.stop();
+    numberVoice.stop();
     stopLanguageVoices();
     dropAfterCallSpeech();
     dropHeldSpeech();
@@ -1992,6 +2102,7 @@ public class FailoverTextToSpeech {
   public void stopFromSandFly(boolean holdForPause) {
     speechGeneration.incrementAndGet();
     emojiVoice.stop();
+    numberVoice.stop();
     stopLanguageVoices();
     dropAfterCallSpeech();
     // Speech held already stays held, for a pause that may still follow.
@@ -2040,6 +2151,7 @@ public class FailoverTextToSpeech {
     releaseSessionEqualizer();
     speechOutput.stop();
     emojiVoice.shutdown();
+    numberVoice.shutdown();
     for (ProfileVoice voice : languageVoices.values()) {
       voice.shutdown();
     }
@@ -2351,6 +2463,7 @@ public class FailoverTextToSpeech {
   private void readOutputEffects() {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
     emojiVoice.read(prefs);
+    readNumberVoice(prefs);
     readLanguageVoices(prefs);
     readEqualizer(prefs);
   }
