@@ -400,6 +400,13 @@ public class SandFlyPreferenceFilter {
     CUSTOMIZE_SANDFLY_SERVER_SIDE_GEMINI(
         R.string.pref_detailed_image_description_key,
         HIDDEN_ON_TV | HIDE_SERVER_SIDE_GEMINI | HIDDEN_ON_XR),
+    // Descriptions are saved from Describe image and Describe screen, which use the AI service.
+    SAVE_DESCRIPTIONS(
+        R.string.pref_save_descriptions_key,
+        HIDDEN_ON_TV | HIDE_SERVER_SIDE_GEMINI | HIDDEN_ON_XR),
+    DELETE_SAVED_DESCRIPTIONS(
+        R.string.pref_delete_saved_descriptions_key,
+        HIDDEN_ON_TV | HIDE_SERVER_SIDE_GEMINI | HIDDEN_ON_XR),
 
     CUSTOMIZE_READING_MENU_ADJUST_VOLUME(
         R.string.pref_selector_change_a11y_volume_key, HIDE_NO_ACCESSIBILITY_AUDIO_STREAM),

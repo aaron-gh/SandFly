@@ -72,8 +72,10 @@ import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstant
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.ImageCaptionPreferenceKeys;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionConstants.UninstallDialogResources;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageCaptionUtils.CaptionType;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.SavedDescriptions;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.Request.ErrorCode;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
+import io.github.aaron_gh.sandfly.utils.material.A11yAlertDialogWrapper;
 import io.github.aaron_gh.sandfly.utils.ocr.TesseractRecognizer;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
@@ -188,6 +190,46 @@ public class AutomaticDescriptionsFragment extends SandFlyBaseFragment {
     setupTextRecognitionPreference();
     setupDetailedImageDescriptionPreference(
         FeatureSwitchDialogResources.DETAILED_IMAGE_DESCRIPTION);
+    Preference saveDescriptions = findPreferenceByResId(R.string.pref_save_descriptions_key);
+    if (saveDescriptions != null) {
+      saveDescriptions.setOnPreferenceChangeListener(
+          (preference, newValue) -> {
+            if (Boolean.FALSE.equals(newValue)) {
+              // Frees the memory now; they are read again when the setting is turned on.
+              SavedDescriptions.get(context).release();
+            }
+            return true;
+          });
+    }
+    Preference deleteSaved =
+        findPreferenceByResId(R.string.pref_delete_saved_descriptions_key);
+    if (deleteSaved != null) {
+      deleteSaved.setOnPreferenceClickListener(
+          preference -> {
+            confirmDeleteSavedDescriptions();
+            return true;
+          });
+    }
+  }
+
+  /** Asks before deleting the saved descriptions. */
+  private void confirmDeleteSavedDescriptions() {
+    Context context = getContext();
+    if (context == null) {
+      return;
+    }
+    A11yAlertDialogWrapper.materialDialogBuilder(context, getChildFragmentManager())
+        .setTitle(R.string.delete_saved_descriptions_confirm)
+        .setPositiveButton(
+            R.string.confirm_delete,
+            (dialog, which) -> {
+              SavedDescriptions.get(context).clear();
+              Toast.makeText(context, R.string.saved_descriptions_deleted, Toast.LENGTH_SHORT)
+                  .show();
+            })
+        .setNegativeButton(android.R.string.cancel, null)
+        .create()
+        .show();
   }
 
   @Override

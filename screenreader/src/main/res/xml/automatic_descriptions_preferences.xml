@@ -14,6 +14,14 @@
       android:key="pref_ai_descriptions_service_choice"
       android:persistent="false"
       android:title="@string/title_pref_ai_descriptions_service" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_save_descriptions_default"
+      android:key="@string/pref_save_descriptions_key"
+      android:title="@string/title_pref_save_descriptions" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_delete_saved_descriptions_key"
+      android:persistent="false"
+      android:title="@string/title_pref_delete_saved_descriptions" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_image_description_key"
       android:title="@string/title_pref_image_description" />

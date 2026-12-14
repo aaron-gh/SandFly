@@ -68,6 +68,11 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProg
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressToneProvider.Tone;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.OverviewResponse;
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.screenqa.ScreenTree;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.gemineye.api.AccessibilityTree;
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ParseException;
+import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.Parser;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.BottomSheetResultOverlay;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.CaptionResultDialog;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.ui.ImageQnaChatAdapter.ImageQnaMessage;
@@ -308,31 +313,60 @@ public class GeminiActor {
     analytics.onGeminiEvent(
         SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
-    // Only the first answer counts: a request that the timeout ended is not ended again when its
-    // cancelled request reports.
-    OneAnswer responseListener =
-        new OneAnswer(
-            new GeminiResponseListener() {
-              @Override
-              public void onResponse(FinishReason finishReason, String text) {
-                // Instead of providing direct feedback, #handleImageCaptionResponse will send the
-                // result to the pipeline and rearrange it in ImageCaptioner. For use cases other
-                // than image captioning, we need another method to handle the result.
-                handleImageCaptionResponse(
-                    requestId, finishReason, text, /* manualTrigger= */ true);
-              }
 
-              @Override
-              public void onError(ErrorReason errorReason) {
-                handleImageCaptionErrorResponse(requestId, errorReason, /* manualTrigger= */ true);
-              }
-            });
-
+    // Only Describe image is saved, not a voice command about the screen. The key of the image is
+    // made where it is compressed, off the main thread.
+    @Nullable
+    SavedDescriptions saved =
+        TextUtils.equals(text, context.getString(R.string.image_caption_with_gemini_prefix))
+            ? savedDescriptions()
+            : null;
+    String details = AiAnswerLanguage.phrase(context, AiAnswerLanguage.Subject.IMAGE) + "\n" + text;
     // The caller keeps the image, so a copy is compressed.
     DataFieldUtils.encodeImageInBackground(
         image,
         /* recycle= */ false,
-        imageBytes -> {
+        saved == null ? null : bitmap -> DescriptionKey.of(bitmap, DescriptionKey.IMAGE, details),
+        (imageBytes, key) -> {
+          @Nullable String savedText = (saved == null || key == null) ? null : saved.find(key);
+          if (savedText != null && imageBytes != null) {
+            // Described before: the saved description, without a request.
+            LogUtils.d(TAG, "Saved description for request %d", requestId);
+            requestIdMap.put(requestId, /* isServerSide= */ true);
+            cachedImageMap.put(requestId, imageBytes);
+            responseImageCaptionResult(
+                requestId,
+                savedText,
+                /* isSuccess= */ true,
+                STOP,
+                /* errorReason= */ null,
+                /* manualTrigger= */ true);
+            return;
+          }
+          // Only the first answer counts: a request that the timeout ended is not ended again
+          // when its cancelled request reports.
+          OneAnswer responseListener =
+              new OneAnswer(
+                  new GeminiResponseListener() {
+                    @Override
+                    public void onResponse(FinishReason finishReason, String text) {
+                      if (saved != null && key != null && finishReason == STOP && text != null) {
+                        saved.put(key, text);
+                      }
+                      // Instead of providing direct feedback, #handleImageCaptionResponse will send
+                      // the result to the pipeline and rearrange it in ImageCaptioner. For use
+                      // cases other than image captioning, we need another method to handle the
+                      // result.
+                      handleImageCaptionResponse(
+                          requestId, finishReason, text, /* manualTrigger= */ true);
+                    }
+
+                    @Override
+                    public void onError(ErrorReason errorReason) {
+                      handleImageCaptionErrorResponse(
+                          requestId, errorReason, /* manualTrigger= */ true);
+                    }
+                  });
           if (geminiEndpoint.createRequestGeminiCommand(
               new CommonRequest(
                   action, text, imageBytes, /* manualTrigger= */ true, responseListener))) {
@@ -348,6 +382,20 @@ public class GeminiActor {
             cachedImageMap.put(requestId, imageBytes);
           }
         });
+  }
+
+  /**
+   * The saved descriptions, read if they aren't yet, while Save descriptions is on; null while it
+   * is off, when they are released.
+   */
+  private @Nullable SavedDescriptions savedDescriptions() {
+    SavedDescriptions saved = SavedDescriptions.get(context);
+    if (!SavedDescriptions.isOn(context, SharedPreferencesUtils.getSharedPreferences(context))) {
+      saved.release();
+      return null;
+    }
+    saved.load();
+    return saved;
   }
 
   /**
@@ -376,6 +424,22 @@ public class GeminiActor {
       LogUtils.e(TAG, "Invalid request for requestScreenOverview: required fields are null");
       return;
     }
+    // Only a description of the screen is saved, not answers to questions about it.
+    @Nullable String key = TextUtils.isEmpty(query) ? request.descriptionKey() : null;
+    @Nullable SavedDescriptions saved = key == null ? null : savedDescriptions();
+    if (saved != null && focusedNode != null) {
+      @Nullable String savedText = saved.find(key);
+      OverviewResponse.@Nullable Success savedOverview =
+          savedText == null ? null : savedScreenOverview(savedText, focusedNode, imageBytes);
+      if (savedOverview != null) {
+        // Described before: the saved description, without a request.
+        LogUtils.d(TAG, "Saved screen description for request %d", requestId);
+        requestIdMap.put(requestId, /* isServerSide= */ true);
+        responseScreenOverviewResult(requestId, savedOverview);
+        requestIdMap.remove(requestId);
+        return;
+      }
+    }
 
     if (requestIdMap.size() > REQUEST_ID_MAP_CAPACITY) {
       LogUtils.w(TAG, "The requestIdMap reaches its max capacity.");
@@ -389,6 +453,11 @@ public class GeminiActor {
         new GeminiResponseCallback<OverviewResponse>() {
           @Override
           public void onResponse(FinishReason finishReason, OverviewResponse response) {
+            if (saved != null
+                && finishReason == STOP
+                && response instanceof OverviewResponse.Success success) {
+              saved.put(key, saveableScreenOverview(success));
+            }
             // Instead of providing direct feedback, #handleImageCaptionResponse will send the
             // result to the pipeline and rearrange it in ImageCaptioner. For use cases other than
             // image captioning, we need another method to handle the result.
@@ -423,6 +492,52 @@ public class GeminiActor {
       startProgressTones();
     }
 
+  }
+
+  /**
+   * The text a screen description is saved as: a hash of the items of the screen it was made for,
+   * then the description as JSON.
+   */
+  private static String saveableScreenOverview(OverviewResponse.Success success) {
+    return treeHash(success.getA11yTree())
+        + "\n"
+        + new Parser().serialize(success.getOverview());
+  }
+
+  /**
+   * The saved screen description {@code saved} for the screen of {@code focusedNode}, or null when
+   * it can't be read. Its list of controls points at items by their place in the list of items, so
+   * it is left out when the items of the screen aren't those it was made for.
+   */
+  private static OverviewResponse.@Nullable Success savedScreenOverview(
+      String saved, AccessibilityNodeInfoCompat focusedNode, byte[] imageBytes) {
+    int newline = saved.indexOf('\n');
+    if (newline < 0) {
+      return null;
+    }
+    io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenOverview overview;
+    try {
+      overview = new Parser().parseScreenOverview(saved.substring(newline + 1));
+    } catch (ParseException e) {
+      LogUtils.w(TAG, "Saved screen description not read: %s", e);
+      return null;
+    }
+    if (overview == null) {
+      return null;
+    }
+    ScreenTree tree = ScreenTree.fromNode(focusedNode);
+    if (!treeHash(tree).equals(saved.substring(0, newline))) {
+      overview =
+          new io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ScreenOverview(
+              overview.getSummary(), overview.getTopImages(), null);
+    }
+    return new OverviewResponse.Success(overview, tree, imageBytes);
+  }
+
+  /** A hash of the items of {@code tree} as they are sent with a screen description. */
+  private static String treeHash(@Nullable AccessibilityTree tree) {
+    String items = tree instanceof ScreenTree screenTree ? screenTree.getDescription() : "";
+    return DescriptionKey.ofText(items);
   }
 
   /**
@@ -704,6 +819,8 @@ public class GeminiActor {
     }
     cachedImageMap.clear();
     AiResultOutput.clear();
+    // Writes what changed and frees the memory, since the store outlives the service.
+    SavedDescriptions.get(context).release();
   }
 
   private boolean isServerSideRequest(int requestId) {

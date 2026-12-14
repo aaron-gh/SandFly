@@ -26,6 +26,8 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 
 - **Detailed image descriptions** (off by default): **Describe image** sends the focused image to the AI service for descriptions, or to the on-device model, for a full description.
 - **AI service for descriptions**: the AI service and model that describe images and screens, answer questions about them and describe the camera view in Live recognition. See [](#descriptions-service-per-use).
+- **Save descriptions** (on by default): SandFly keeps the descriptions that **Describe image** and **Describe screen** get on the phone, and gives a saved description again for the same image or screen without sending a request. See [](#descriptions-describe-image).
+- **Delete saved descriptions**: deletes every saved description.
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
 - **Text recognition models**: downloads and deletes the text recognition models for languages written in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts. See [](#descriptions-text-models). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
@@ -60,6 +62,10 @@ SandFly opens the **Image description** window with the description, and the tex
 When no detailed description can be made, SandFly reads the text in the image and says why, for example "Can't get a more detailed image description" with the reason, or "Connect to the internet for a more detailed image description."
 
 To have the description read aloud without the window, run **Speak image description** instead.
+
+With **Save descriptions** on, SandFly keeps each description on the phone. When you run **Describe image**, **Speak image description**, **Describe screen** or **Speak screen description** again on exactly the same image or screen, SandFly shows or says the saved description at once, without sending a request to the AI service, SandFly Pro or the on-device model. An image counts as the same only when every pixel is the same, so the same picture shown at another size, or a screen where anything other than the status bar and the navigation bar changed, gets a new description. A saved description is given only while **Language of AI answers** is the same as when it was made.
+
+To get a new description instead of a saved one, run the command again within 2 minutes. The new description replaces the saved one. SandFly keeps up to 2,000 descriptions; when there are more, it deletes the least used ones first. Questions about an image or the screen are always sent.
 
 ### Describe the screen {#descriptions-describe-screen}
 
