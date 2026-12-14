@@ -188,6 +188,18 @@ public class EmojiSpeechTest {
   }
 
   @Test
+  public void namesAreInTheEmojiVoicesLanguage() {
+    // The emoji voice is English: it says the names of emoji in German text too.
+    EmojiSpeech.setOwnSpeech(/* voice= */ true, Locale.US, /* multiple= */ 1f);
+    EmojiSpeech.setMode(context, EmojiSpeech.MODE_NAMES);
+    SpannableStringBuilder text = new SpannableStringBuilder("Hallo 👍");
+    text.setSpan(new LocaleSpan(Locale.GERMANY), 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    CharSequence spoken = EmojiSpeech.process(context, text);
+    assertEquals("Hallo thumbs up", spoken.toString());
+    assertEquals(List.of("thumbs up"), marks(spoken));
+  }
+
+  @Test
   public void markOfOnlyTheEmojiCoversItsName() {
     SpannableStringBuilder text = new SpannableStringBuilder("ok 👍");
     LocaleSpan german = new LocaleSpan(Locale.GERMAN);

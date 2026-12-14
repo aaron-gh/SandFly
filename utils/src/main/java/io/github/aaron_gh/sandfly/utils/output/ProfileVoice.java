@@ -246,6 +246,12 @@ final class ProfileVoice {
     return failedAt == 0 || SystemClock.uptimeMillis() - failedAt >= RETRY_AFTER_FAILURE_MS;
   }
 
+  /** Returns whether this voice has a profile with the voice of the voice profile in use. */
+  boolean isActiveVoice() {
+    @Nullable VoiceProfile voiceProfile = profile;
+    return voiceProfile != null && voiceProfile.sameVoiceAs(VoiceProfiles.active());
+  }
+
   /**
    * Says {@code text}, a fragment of utterance {@code utteranceId}, with this voice, stopping any
    * fragment it is saying. {@code rateFactor} and {@code pitchFactor} multiply the profile's rate

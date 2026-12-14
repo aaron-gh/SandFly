@@ -921,10 +921,15 @@ public class FailoverTextToSpeech {
     if (voice != null && voice.isInUse()) {
       return voice;
     }
+    removeLanguageVoice(params);
+    return null;
+  }
+
+  /** Removes the voice profile of a language, and its rate and pitch, from {@code params}. */
+  private static void removeLanguageVoice(Map<String, String> params) {
     params.remove(LanguageVoices.SPEECH_PARAM_PROFILE);
     params.remove(LanguageVoices.SPEECH_PARAM_RATE);
     params.remove(LanguageVoices.SPEECH_PARAM_PITCH);
-    return null;
   }
 
   /** The number of time the current TTS has failed consecutively. */
@@ -1499,10 +1504,9 @@ public class FailoverTextToSpeech {
     // Line breaks and spaces on their own, such as a blank line between paragraphs, are silence
     // from the main engine.
     boolean blank = LineBreaks.isBlank(text);
-    if (utteranceId != null
-        && !blank
-        && params.containsKey(EmojiSpeech.SPEECH_PARAM_EMOJI)
-        && emojiVoice.isInUse()) {
+    boolean emoji =
+        utteranceId != null && !blank && params.containsKey(EmojiSpeech.SPEECH_PARAM_EMOJI);
+    if (emoji && emojiVoice.isInUse()) {
       speakEmoji(
           text,
           locale,
@@ -1516,6 +1520,12 @@ public class FailoverTextToSpeech {
           flushGlobalTtsQueue,
           eventId);
       return;
+    }
+    if (emoji && emojiVoice.isMainVoice()) {
+      // The emoji voice is the voice in use: the main engine says the emoji in its own language,
+      // not the voice of the language of the text around them.
+      removeLanguageVoice(params);
+      locale = null;
     }
     @Nullable ProfileVoice languageVoice =
         utteranceId == null || blank ? null : languageVoiceFor(params);

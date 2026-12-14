@@ -63,6 +63,14 @@ final class EmojiVoice {
     return voice.isInUse();
   }
 
+  /**
+   * Returns whether the emoji voice is the voice of the voice profile in use, so that the main
+   * engine says emoji. See {@link ProfileVoice#isActiveVoice}.
+   */
+  boolean isMainVoice() {
+    return voice.isActiveVoice();
+  }
+
   /** See {@link ProfileVoice#engine}. */
   @Nullable String engine() {
     return voice.engine();
