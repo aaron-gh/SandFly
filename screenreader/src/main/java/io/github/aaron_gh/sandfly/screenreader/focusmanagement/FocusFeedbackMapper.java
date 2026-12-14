@@ -23,6 +23,7 @@ import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.INIT
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.INITIAL_FOCUS_FOLLOW_INPUT;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.INITIAL_FOCUS_RESTORE;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.LONG_CLICK_NODE;
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.RESTORE_FOCUS_KEPT_AFTER_BACK;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.RESTORE_TO_CACHE;
 
 import android.graphics.Rect;
@@ -71,6 +72,12 @@ public class FocusFeedbackMapper {
     LogDepth.logFunc(Mappers.LOG_TAG, ++depth, "mapWindowChangeToFocusAction");
 
     @Nullable ScreenState screenState = variables.screenState(depth);
+
+    // A Back left focus on a control that both screens show, such as Navigate up: focus returns to
+    // the screen shown again, or stays on the control when nothing there is found.
+    if (variables.focusKeptAfterBack(depth)) {
+      return Feedback.create(eventId, toFeedbackPart(RESTORE_FOCUS_KEPT_AFTER_BACK, screenState));
+    }
 
     // On TV, we only try to follow input focus.
     if (FormFactorUtils.isAndroidTv()) {

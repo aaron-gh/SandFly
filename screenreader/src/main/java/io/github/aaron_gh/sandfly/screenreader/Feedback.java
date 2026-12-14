@@ -1849,6 +1849,8 @@ public abstract class Feedback {
       RESTORE_TO_CACHE,
       CLEAR_CACHED,
       INITIAL_FOCUS_RESTORE,
+      // After a Back that left focus on a control both screens show, such as Navigate up.
+      RESTORE_FOCUS_KEPT_AFTER_BACK,
       INITIAL_FOCUS_FOLLOW_INPUT,
       INITIAL_FOCUS_FIRST_CONTENT,
       FOCUS_FOR_TOUCH,

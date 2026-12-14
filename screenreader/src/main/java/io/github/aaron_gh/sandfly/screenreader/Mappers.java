@@ -171,7 +171,7 @@ public final class Mappers {
           case ACCESSIBILITY_FOCUSED -> {
             // do nothing
           }
-          case SUBTREE_CHANGED, ACCESSIBILITY_EVENT_IDLE, FOCUS_KEPT_AFTER_BACK -> {
+          case SUBTREE_CHANGED, ACCESSIBILITY_EVENT_IDLE -> {
             return Feedback.create(
                 eventId,
                 Feedback.part()
@@ -547,6 +547,14 @@ public final class Mappers {
 
       LogDepth.logVar(LOG_TAG, ++depth, "stateDescription", state);
       return state;
+    }
+
+    public boolean focusKeptAfterBack(int depth) {
+      boolean kept =
+          (interpretation instanceof Interpretation.WindowChange)
+              && ((Interpretation.WindowChange) interpretation).focusKeptAfterBack();
+      LogDepth.logVar(LOG_TAG, ++depth, "focusKeptAfterBack", kept);
+      return kept;
     }
 
     public boolean forceRestoreFocus(int depth) {

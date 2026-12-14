@@ -58,7 +58,6 @@ public abstract class Interpretation {
       SUBTREE_CHANGED,
       ACCESSIBILITY_EVENT_IDLE,
       SPELLING_SUGGESTION_HINT,
-      FOCUS_KEPT_AFTER_BACK,
     }
 
     public final Value value;
@@ -508,9 +507,22 @@ public abstract class Interpretation {
 
     public abstract @Nullable ScreenState screenState();
 
+    /**
+     * Whether a Back showed the screen before in the same window and left accessibility focus on
+     * the node focused at the Back, a control that both screens show, such as Navigate up.
+     */
+    public abstract boolean focusKeptAfterBack();
+
     public static WindowChange create(
         boolean forceRestoreFocus, @Nullable ScreenState screenState) {
-      return new AutoValue_Interpretation_WindowChange(forceRestoreFocus, screenState);
+      return new AutoValue_Interpretation_WindowChange(
+          forceRestoreFocus, screenState, /* focusKeptAfterBack= */ false);
+    }
+
+    /** A window change after a Back that left focus on the node focused at the Back. */
+    public static WindowChange focusKeptAfterBack(@Nullable ScreenState screenState) {
+      return new AutoValue_Interpretation_WindowChange(
+          /* forceRestoreFocus= */ false, screenState, /* focusKeptAfterBack= */ true);
     }
   }
 
