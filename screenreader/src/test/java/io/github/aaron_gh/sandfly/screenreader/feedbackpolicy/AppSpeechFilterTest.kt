@@ -170,6 +170,19 @@ class AppSpeechFilterTest {
   }
 
   @Test
+  fun assistantAppWindow_countsOverTheLockScreenOrActiveWhileAnAppRecords() {
+    // Over the lock screen, whether it records or not.
+    assertTrue(AppSpeechFilter.assistantAppWindowCounts(locked = true, active = true, recording = false))
+    assertTrue(AppSpeechFilter.assistantAppWindowCounts(locked = true, active = false, recording = false))
+    // Gemini over an app, unlocked, while it records.
+    assertTrue(AppSpeechFilter.assistantAppWindowCounts(locked = false, active = true, recording = true))
+    // The Google app opened by the user, not recording.
+    assertFalse(AppSpeechFilter.assistantAppWindowCounts(locked = false, active = true, recording = false))
+    // Not the active window, such as the other half of split screen, while an app records.
+    assertFalse(AppSpeechFilter.assistantAppWindowCounts(locked = false, active = false, recording = true))
+  }
+
+  @Test
   fun assistantPackages_areTheDefaultAssistAndVoiceCommandHandlers() {
     val app = RuntimeEnvironment.getApplication()
     val packageManager = shadowOf(app.packageManager)

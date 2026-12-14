@@ -60,7 +60,7 @@ public class MediaRecorderMonitor {
           public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
             super.onRecordingConfigChanged(configs);
             isVoiceRecognitionActive = containsAudioSourceVoiceRecognition(configs);
-            final boolean isRecording = containsAudioSources(configs);
+            final boolean isRecording = recordsMicrophone(configs);
             LowLatencyAudio.setMicrophoneInUse(isRecording);
             if (!MediaRecorderMonitor.this.isRecording && isRecording && (listener != null)) {
               listener.onMicrophoneActivated();
@@ -85,7 +85,7 @@ public class MediaRecorderMonitor {
       List<AudioRecordingConfiguration> audioRecordingConfigurations =
           audioManager.getActiveRecordingConfigurations();
       isVoiceRecognitionActive = containsAudioSourceVoiceRecognition(audioRecordingConfigurations);
-      isRecording = containsAudioSources(audioRecordingConfigurations);
+      isRecording = recordsMicrophone(audioRecordingConfigurations);
       LowLatencyAudio.setMicrophoneInUse(isRecording);
       audioManager.registerAudioRecordingCallback(audioRecordingCallback, null);
     }
@@ -102,7 +102,11 @@ public class MediaRecorderMonitor {
     this.listener = listener;
   }
 
-  private static boolean containsAudioSources(List<AudioRecordingConfiguration> configs) {
+  /**
+   * Whether any of the recordings in {@code configs} picks up what the phone plays, as {@link
+   * #recordsMicrophone(int, boolean)} decides.
+   */
+  public static boolean recordsMicrophone(@Nullable List<AudioRecordingConfiguration> configs) {
     if (configs == null) {
       return false;
     }

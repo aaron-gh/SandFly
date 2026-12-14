@@ -26,11 +26,13 @@ import android.content.pm.PackageManager
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
+import android.media.AudioRecordingConfiguration
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.utils.AudioModes
@@ -39,6 +41,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import io.github.aaron_gh.sandfly.utils.KeyboardUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.ValueSteps
+import io.github.aaron_gh.sandfly.utils.monitor.MediaRecorderMonitor
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -51,7 +54,9 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * - Speak only focus moved by the user while an assistant or call plays audio: the same in all
  *   apps, while another app plays audio with the assistant or voice communication usage, or while
  *   an assistant's window is shown, such as Gemini over an app or the lock screen while it
- *   records. The screen-on and unlock readouts are left out then too.
+ *   records. The default assistant app's own window counts over the lock screen, and unlocked
+ *   while it is the active window and an app records. The screen-on and unlock readouts are left
+ *   out then too.
  * - Keyboards with their own speech: while one of them is shown, its keys, typed and deleted text
  *   and cursor movement are not spoken.
  *
@@ -96,8 +101,8 @@ object AppSpeechFilter {
     val assistantPlaying: Boolean = false,
     /**
      * Whether an assistant's window is shown, a voice interaction window such as Gemini's over an
-     * app or the lock screen, or a window of the assistant app over the lock screen. The assistant
-     * plays no audio while it records.
+     * app or the lock screen, or a window of the assistant app over the lock screen or, active,
+     * while an app records. The assistant plays no audio while it records.
      */
     val assistantShown: Boolean = false,
     /** The package of the keyboard with its own speech that is shown, or null. */
@@ -120,11 +125,16 @@ object AppSpeechFilter {
   // Normalized input method IDs of the keyboards with their own speech.
   @Volatile private var keyboards: Set<String> = emptySet()
   private var assistantAudio: AssistantAudio? = null
+  private var recordingWatch: RecordingWatch? = null
+  // Whether an app records from the microphone, while assistant windows are watched. Main thread
+  // only.
+  private var recording = false
   // Whether assistant windows are watched, as Speak only focus moved by the user while an
   // assistant or call plays audio is on.
   @Volatile private var watchesAssistant = false
-  // Voice interaction windows on screen by ID, and whether each counts as an assistant's: false
-  // for System UI's and SandFly's own. Main thread only.
+  // Voice interaction windows and app windows on screen by ID, and whether each is an assistant's:
+  // for a voice interaction window, not System UI's or SandFly's own; for an app window, the
+  // default assistant app's. Main thread only.
   private val assistantWindows = HashMap<Int, Boolean>()
 
   /** Whether any speech can be left unsaid now; false while the settings are at their defaults. */
@@ -256,6 +266,17 @@ object AppSpeechFilter {
     return packages
   }
 
+  /**
+   * Whether a window of the assistant app counts as an assistant window: over the lock screen
+   * ([locked]) always, as the user didn't open the app there; unlocked only while it is the
+   * [active] window and an app is [recording], so that the app opened by the user is spoken.
+   * Android doesn't tell other apps which app records.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun assistantAppWindowCounts(locked: Boolean, active: Boolean, recording: Boolean): Boolean =
+    locked || (active && recording)
+
   private fun isKeyguardLocked(context: Context): Boolean =
     context.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
 
@@ -269,41 +290,49 @@ object AppSpeechFilter {
     if (!watchesAssistant) return false
     var shownId = -1
     val seen = HashSet<Int>()
-    // Read once, and only when an app window not yet decided is listed.
+    // Read once, and only when an app window is listed.
     var locked: Boolean? = null
     for (window in AccessibilityServiceCompatUtils.getWindows(service)) {
       val voiceInteraction = isVoiceInteractionType(window.type)
       if (!voiceInteraction && window.type != AccessibilityWindowInfo.TYPE_APPLICATION) continue
       val id = window.id
-      val counts =
-        assistantWindows[id]
-          ?: if (voiceInteraction) {
-            val pkg = window.root?.packageName
-            val result = isAssistantWindowPackage(pkg, service.packageName)
-            LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
-            // A window without content yet is asked again at the next change.
-            if (pkg != null) assistantWindows[id] = result
-            result
-          } else {
-            // An app window is decided only over the lock screen, where an assistant's activity,
-            // such as Gemini's, is shown after its hotword. Unlocked, it would be the app itself.
-            val isLocked = locked ?: isKeyguardLocked(service).also { locked = it }
-            if (!isLocked) continue
-            val pkg = window.root?.packageName
-            val result =
-              isAssistantAppWindow(pkg, assistantPackages(service), service.packageName)
-            LogUtils.i(TAG, "App window %d of %s over the lock screen: assistant %b", id, pkg, result)
-            if (pkg != null) assistantWindows[id] = result
-            result
-          }
       seen += id
+      val counts =
+        if (voiceInteraction) {
+          assistantWindows[id]
+            ?: run {
+              val pkg = window.root?.packageName
+              val result = isAssistantWindowPackage(pkg, service.packageName)
+              LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
+              // A window without content yet is asked again at the next change.
+              if (pkg != null) assistantWindows[id] = result
+              result
+            }
+        } else {
+          val active = window.isActive
+          // The keyguard is read only when it decides.
+          val isLocked =
+            !(active && recording) && (locked ?: isKeyguardLocked(service).also { locked = it })
+          // Otherwise it is the app opened by the user, whatever its package, and isn't looked up.
+          if (!assistantAppWindowCounts(isLocked, active, recording)) continue
+          assistantWindows[id]
+            ?: run {
+              val pkg = window.root?.packageName
+              val result =
+                isAssistantAppWindow(pkg, assistantPackages(service), service.packageName)
+              LogUtils.i(TAG, "App window %d of %s: assistant app %b", id, pkg, result)
+              // A window without content yet is asked again at the next change.
+              if (pkg != null) assistantWindows[id] = result
+              result
+            }
+        }
       if (counts && shownId == -1) shownId = id
     }
     assistantWindows.keys.retainAll(seen)
     val shown = shownId != -1
     if (shown == state.assistantShown) return false
     if (shown) {
-      LogUtils.i(TAG, "Assistant window %d shown", shownId)
+      LogUtils.i(TAG, "Assistant window %d shown, an app records: %b", shownId, recording)
     } else {
       LogUtils.i(TAG, "Assistant window closed")
     }
@@ -446,6 +475,21 @@ object AppSpeechFilter {
       assistantAudio?.stop()
       assistantAudio = null
     }
+    if (watchAudio && recordingWatch == null) {
+      recordingWatch =
+        RecordingWatch(service.getSystemService(AudioManager::class.java)) { records ->
+          if (records == recording) return@RecordingWatch
+          recording = records
+          // The assistant app's active window counts while an app records.
+          if (onWindowsChanged(service)) {
+            (service as? SandFlyService)?.interruptAllFeedback(/* stopTtsSpeechCompletely= */ false)
+          }
+        }
+    } else if (!watchAudio) {
+      recordingWatch?.stop()
+      recordingWatch = null
+      recording = false
+    }
     val wasWatchingAssistant = watchesAssistant
     watchesAssistant = watchAudio
     if (!watchAudio) {
@@ -463,6 +507,7 @@ object AppSpeechFilter {
     }
     // Started after the state is set, as it reports what plays now at once.
     assistantAudio?.start()
+    recordingWatch?.start()
     if (watchAudio && !wasWatchingAssistant) {
       onWindowsChanged(service)
     }
@@ -474,6 +519,9 @@ object AppSpeechFilter {
   fun stop() {
     assistantAudio?.stop()
     assistantAudio = null
+    recordingWatch?.stop()
+    recordingWatch = null
+    recording = false
     keyboards = emptySet()
     watchesAssistant = false
     assistantWindows.clear()
@@ -554,6 +602,39 @@ object AppSpeechFilter {
       val manager = audioManager ?: return
       val usages = OwnPlayback.otherUsages(configs)
       onChange(othersPlayAssistantOrCall(usages, ownUsage(), AudioModes.current(manager)))
+    }
+  }
+
+  /**
+   * Watches whether apps record from the microphone with an [AudioManager.AudioRecordingCallback],
+   * while registered, and tells [onChange], on the main thread. SandFly's own recordings count too,
+   * as Android doesn't say which app records.
+   */
+  private class RecordingWatch(
+    private val audioManager: AudioManager?,
+    private val onChange: (Boolean) -> Unit,
+  ) {
+    private var registered = false
+    private val callback =
+      object : AudioManager.AudioRecordingCallback() {
+        override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>?) {
+          if (registered) onChange(MediaRecorderMonitor.recordsMicrophone(configs))
+        }
+      }
+
+    fun start() {
+      val manager = audioManager ?: return
+      if (registered) return
+      registered = true
+      // The callback runs on the main thread.
+      manager.registerAudioRecordingCallback(callback, null)
+      onChange(MediaRecorderMonitor.recordsMicrophone(manager.activeRecordingConfigurations))
+    }
+
+    fun stop() {
+      if (!registered) return
+      registered = false
+      audioManager?.unregisterAudioRecordingCallback(callback)
     }
   }
 }
