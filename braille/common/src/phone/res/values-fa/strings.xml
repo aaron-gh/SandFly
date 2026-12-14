@@ -173,4 +173,5 @@
     <string name="reverse_slate_and_stylus">حالت معکوس لوح و قلم</string>
     <string name="reverse_slate_and_stylus_detail">دستگاه را عمودی و رو به خود نگه دارید، نقطه‌های ۱ ۲ ۳ در چپ و ۴ ۵ ۶ در راست (حالت معکوس لوح و قلم)</string>
     <string name="braille_cell_no_dots">بدون نقطه</string>
+  <string name="code_user_facing_name_georgian">گرجی</string>
 </resources>

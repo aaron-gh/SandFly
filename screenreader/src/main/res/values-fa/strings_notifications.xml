@@ -413,4 +413,5 @@
     <string name="notification_stream_notification">میزان صدای اعلان</string>
     <string name="notification_stream_alarm">صدای زنگ هشدار</string>
     <string name="notification_history_tile_label">تاریخچه اعلان</string>
+  <string name="notification_summary_lock_screen_title">خواندن اعلان‌های صفحه قفل هنگام روشن شدن صفحه</string>
 </resources>

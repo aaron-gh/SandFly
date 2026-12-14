@@ -236,4 +236,13 @@
     <string name="macro_list_on_screen">فهرست روی صفحه</string>
     <string name="macro_insert_value">درج مقدار</string>
     <string name="macro_value_clipboard">بریده‌دان</string>
+  <string name="macro_do_ask_ai">پرسش از هوش مصنوعی</string>
+  <string name="macro_add_folder">افزودن پوشه</string>
+  <string name="macro_folders">پوشه‌ها</string>
+  <string name="macro_folder">پوشه</string>
+  <string name="macro_no_folder">بدون پوشه</string>
+  <string name="macro_delete_folder">حذف پوشه</string>
+  <string name="macro_delete_folder_confirm">پوشه %1$s حذف شود؟ ماکروهای آن به بیرون از پوشه منتقل می‌شوند.</string>
+  <string name="macro_silent_stop">توقف بی‌صدا هنگام پیدا نشدن یا اتمام زمان</string>
+  <string name="macro_folders_full">اضافه نشد: %1$d پوشه وجود دارد</string>
 </resources>

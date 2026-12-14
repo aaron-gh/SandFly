@@ -283,4 +283,5 @@
   <string name="script_builder_rule_for_item_choice">هر مورد مشابه مورد بررسی‌شده</string>
   <string name="script_builder_setting_command">فرمان</string>
   <string name="script_builder_steps">مراحل</string>
+  <string name="script_builder_recording_item_not_pressed">روی مورد مربوط به قانون ضربه زده نشد. ضربه‌های پیش از آن ضبط نمی‌شوند.</string>
 </resources>

@@ -66,4 +66,5 @@
     <string name="individual_sound_screen_shown">صفحه‌نمایش نشان داده شد</string>
     <string name="individual_sound_full_charge">شارژ کامل</string>
     <string name="individual_sound_emoji">اموجی</string>
+  <string name="individual_sound_unlock">باز کردن قفل</string>
 </resources>
