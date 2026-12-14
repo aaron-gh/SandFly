@@ -20,6 +20,7 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.ProgressBar;
 import android.widget.SeekBar;
 import androidx.annotation.IntDef;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionInfoCompat;
@@ -661,6 +662,31 @@ public class Role {
     return getRole(AccessibilityEventUtils.getSource(event));
   }
 
+  /**
+   * Returns whether {@code className} is that of a ViewPager in an app that renames its classes,
+   * such as "androidx.viewpager.widget.a" in True Phone (SandFly report #1035). ViewPager gives its
+   * node the name of its own class, which keeps its package; no other class of its package names a
+   * node.
+   */
+  @VisibleForTesting
+  static boolean isRenamedViewPager(@Nullable CharSequence className) {
+    if (className == null) {
+      return false;
+    }
+    String name = className.toString();
+    for (String pkg : VIEW_PAGER_PACKAGES) {
+      if (name.startsWith(pkg) && name.indexOf('.', pkg.length()) < 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** The packages of ViewPager in AndroidX and in the older support library. */
+  private static final String[] VIEW_PAGER_PACKAGES = {
+    "androidx.viewpager.widget.", "android.support.v4.view."
+  };
+
   /** Find role from source event's class name string. */
   @RoleName
   private static int sourceClassNameToRole(AccessibilityEvent event) {
@@ -906,7 +932,8 @@ public class Role {
     if (ClassLoadingCache.checkInstanceOf(className, androidx.viewpager.widget.ViewPager.class)
         || ClassLoadingCache.checkInstanceOf(className, "android.support.v4.view.ViewPager")
         || ClassLoadingCache.checkInstanceOf(className, "androidx.core.view.ViewPager")
-        || ClassLoadingCache.checkInstanceOf(className, "com.android.internal.widget.ViewPager")) {
+        || ClassLoadingCache.checkInstanceOf(className, "com.android.internal.widget.ViewPager")
+        || isRenamedViewPager(className)) {
       return ROLE_PAGER;
     }
 
