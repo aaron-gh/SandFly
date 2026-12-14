@@ -16,6 +16,10 @@
 
 package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
+import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.ApplicationInfo
+import android.content.pm.ResolveInfo
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.view.accessibility.AccessibilityWindowInfo
@@ -35,6 +39,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -150,6 +155,46 @@ class AppSpeechFilterTest {
     assertFalse(AppSpeechFilter.isAssistantWindowPackage("com.android.systemui", own))
     assertFalse(AppSpeechFilter.isAssistantWindowPackage(own, own))
   }
+
+  @Test
+  fun assistantAppWindow_onlyTheAssistantAppCounts() {
+    val gemini = "com.google.android.googlequicksearchbox"
+    val assistants = setOf(gemini)
+    assertTrue(AppSpeechFilter.isAssistantAppWindow(gemini, assistants, own))
+    // A phone app's call screen over the lock screen is not an assistant's.
+    assertFalse(AppSpeechFilter.isAssistantAppWindow("com.google.android.dialer", assistants, own))
+    // A window without content yet is decided at the next change.
+    assertFalse(AppSpeechFilter.isAssistantAppWindow(null, assistants, own))
+    assertFalse(AppSpeechFilter.isAssistantAppWindow(gemini, emptySet(), own))
+    assertFalse(AppSpeechFilter.isAssistantAppWindow(own, setOf(own), own))
+  }
+
+  @Test
+  fun assistantPackages_areTheDefaultAssistAndVoiceCommandHandlers() {
+    val app = RuntimeEnvironment.getApplication()
+    val packageManager = shadowOf(app.packageManager)
+    assertTrue(AppSpeechFilter.assistantPackages(app).isEmpty())
+    packageManager.addResolveInfoForIntent(
+      Intent(Intent.ACTION_ASSIST), resolveInfo("com.google.android.googlequicksearchbox"))
+    packageManager.addResolveInfoForIntent(
+      Intent(Intent.ACTION_VOICE_COMMAND), resolveInfo("com.example.voice"))
+    assertEquals(
+      setOf("com.google.android.googlequicksearchbox", "com.example.voice"),
+      AppSpeechFilter.assistantPackages(app),
+    )
+  }
+
+  private fun resolveInfo(pkg: String) =
+    ResolveInfo().apply {
+      isDefault = true
+      activityInfo =
+        ActivityInfo().apply {
+          packageName = pkg
+          name = "$pkg.Assist"
+          applicationInfo = ApplicationInfo().apply { packageName = pkg }
+        }
+    }
+
 
   @Test
   fun keyboardWithOwnSpeech_mutesItsKeysAndTextEditing() {
