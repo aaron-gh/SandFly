@@ -6853,6 +6853,9 @@ public class FocusProcessorForLogicalNavigation {
         next = null;
       }
     }
+    if (next == null && shownItem == null && cleared && itemsRead && itemBounds != null) {
+      next = inTwoRows(track, children, nearest, sourceAction);
+    }
     if (next == null) {
       if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
         readListAgain(list);
@@ -7320,6 +7323,158 @@ public class FocusProcessorForLogicalNavigation {
     }
     return nearest;
   }
+
+  /**
+   * Once an item comes on screen, try the remaining stops in the starting row and then the
+   * adjoining row. A clipped starting row may have gained buttons since the swipe started.
+   * If either row is incomplete or has a custom order, leave it to the full list search.
+   */
+  @SuppressWarnings("deprecation") // The unclipped row height is in its parent coordinates.
+  private @Nullable AccessibilityNodeInfoCompat inTwoRows(
+      ScrollTrack track,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat nearest,
+      NavigationAction action) {
+    AccessibilityNodeInfoCompat list = track.scrollable;
+    if (action.inputMode != INPUT_MODE_TOUCH || !isMoveToNextOrPreviousItem(action)
+        || track.pivotItem == null
+        || track.headerToPass != null
+        || track.pivotFillsList
+        || !track.itemParent.equals(list)
+        || (action.searchDirection != SEARCH_FOCUS_FORWARD
+            && action.searchDirection != SEARCH_FOCUS_BACKWARD)
+        || track.itemsComeBelow != (action.searchDirection == SEARCH_FOCUS_FORWARD)
+        || !hasAdjacentRows(list, children, track.pivotItem, nearest, track.itemsComeBelow)) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat row = children.get(children.indexOf(track.pivotItem));
+    Rect shown = new Rect();
+    Rect size = new Rect();
+    row.getBoundsInScreen(shown);
+    row.getBoundsInParent(size);
+    if (size.isEmpty() || !isShownWhole(size, shown, track.listBounds)
+        || shown.width() * 10 < track.listBounds.width() * 9
+        || !sameLabel(row, track.pivotItem)
+        || hasExplicitRowOrder(list)) {
+      return null;
+    }
+    for (AccessibilityNodeInfoCompat child : children) {
+      if (hasExplicitRowOrder(child)
+          || LocalTraversalOrder.isCompose(child)
+          || WebInterfaceUtils.supportsWebActions(child)) {
+        return null;
+      }
+    }
+    AccessibilityNodeInfoCompat pivot = track.callback.pivot;
+    AccessibilityNodeInfoCompat target = nextInRows(row, nearest, pivot, action.searchDirection);
+    if (target == null || target.equals(pivot)) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat fresh = AccessibilityNodeInfoCompat.obtain(target);
+    if (!fresh.refresh() || !sameLabel(fresh, target)
+        || !AccessibilityNodeInfoUtils.isVisible(fresh)) {
+      return null;
+    }
+    return fresh;
+  }
+
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat nextInRows(
+      AccessibilityNodeInfoCompat row,
+      AccessibilityNodeInfoCompat nearest,
+      AccessibilityNodeInfoCompat pivot,
+      @SearchDirection int direction) {
+    OrderedTraversalStrategy from = new OrderedTraversalStrategy(row);
+    if (from.missesChildren() || !from.containsNode(pivot) || !plainRow(from)) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat target =
+        TraversalStrategyUtils.searchFocus(
+            from, pivot, direction,
+            NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, from.getSpeakingNodesCache()));
+    if (target == null) {
+      OrderedTraversalStrategy to = new OrderedTraversalStrategy(nearest);
+      if (to.missesChildren() || !plainRow(to)) {
+        return null;
+      }
+      target = TraversalStrategyUtils.findFirstFocusInNodeTree(
+          to, nearest, direction,
+          NavigationTarget.createNodeFilter(NavigationTarget.TARGET_DEFAULT, to.getSpeakingNodesCache()));
+    }
+    return target;
+  }
+
+  private static boolean plainRow(OrderedTraversalStrategy order) {
+    // missesChildren() only reports parents for which every child was unreadable.
+    // Count edges in this small subtree to catch a single missing child as well.
+    List<AccessibilityNodeInfoCompat> nodes = order.dumpTree();
+    int expected = 1;
+    for (AccessibilityNodeInfoCompat element : nodes) {
+      expected += element.getChildCount();
+      if (hasExplicitRowOrder(element) || element.isScrollable()
+          || LocalTraversalOrder.isCompose(element)
+          || WebInterfaceUtils.supportsWebActions(element)) {
+        return false;
+      }
+    }
+    return expected == nodes.size();
+  }
+
+
+  /**
+   * Check adjacency on the list's children, before mixing in later bounds from a refresh.
+   * During an animation the far end of the list can lose a child. In that case also require
+   * consecutive collection indices and consecutive slots in the original (uncompacted) list.
+   */
+  @VisibleForTesting
+  static boolean hasAdjacentRows(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat nearest,
+      boolean below) {
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    int missing = list.getChildCount() - children.size();
+    int index = children.indexOf(pivot);
+    int target = index + (below ? 1 : -1);
+    if (!TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        || (collection != null && collection.getColumnCount() > 1)
+        || missing < 0 || missing > 1
+        || index < 0 || target < 0 || target >= children.size()
+        || !children.get(target).equals(nearest)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat row = children.get(index);
+    if (!row.isVisibleToUser() || !nearest.isVisibleToUser()) {
+      return false;
+    }
+    Rect a = new Rect();
+    Rect b = new Rect();
+    row.getBoundsInScreen(a);
+    nearest.getBoundsInScreen(b);
+    if (a.isEmpty() || b.isEmpty() || a.left != b.left || a.right != b.right
+        || (below ? a.bottom != b.top : a.top != b.bottom)) {
+      return false;
+    }
+    CollectionItemInfoCompat start = row.getCollectionItemInfo();
+    CollectionItemInfoCompat end = nearest.getCollectionItemInfo();
+    if (start == null || end == null) {
+      return missing == 0 && start == null && end == null;
+    }
+    if (start.getRowIndex() < 0 || end.getRowIndex() < 0
+        || start.getRowSpan() != 1 || end.getRowSpan() != 1
+        || start.getColumnIndex() != end.getColumnIndex()
+        || start.getRowIndex() + (below ? 1 : -1) != end.getRowIndex()) {
+      return false;
+    }
+    if (missing == 0) {
+      return true;
+    }
+    int offset = row.equals(list.getChild(index)) ? 0 : 1;
+    return collection != null && collection.getColumnCount() == 1
+        && row.equals(list.getChild(index + offset)) && nearest.equals(list.getChild(target + offset));
+  }
+
 
   /** How far apart two neighbouring items of a list {@code listHeight} tall can be. */
   private static int meetSlack(int listHeight) {

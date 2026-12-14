@@ -58,6 +58,61 @@ class EarlyScrollOrderTest {
     }
   }
 
+  @Test
+  fun aNewlyVisibleActionInTheStartingRowPrecedesTheNextRow() {
+    val first = Node("Title", Rect(0, 0, 50, 20))
+    val more = Node("More", Rect(50, 0, 100, 20))
+    val current = Node(null, Rect(0, 0, 100, 20)).add(first, more)
+    val below = Node("Below", Rect(0, 20, 100, 40))
+    val above = Node("Above", Rect(0, -20, 100, 0))
+    assertEquals(
+      more,
+      FocusProcessorForLogicalNavigation.nextInRows(current, below, first, SEARCH_FOCUS_FORWARD),
+    )
+    assertEquals(
+      first,
+      FocusProcessorForLogicalNavigation.nextInRows(current, above, more, SEARCH_FOCUS_BACKWARD),
+    )
+  }
+
+  @Test
+  fun enteringTheAdjacentRowKeepsItsFirstAndLastActions() {
+    val first = Node("First", Rect(0, 20, 50, 40))
+    val last = Node("Last", Rect(50, 20, 100, 40))
+    val row = Node(null, Rect(0, 20, 100, 40)).add(first, last)
+    val top = Node("Top", Rect(0, 0, 100, 20))
+    val end = Node("Bottom", Rect(0, 40, 100, 60))
+    assertEquals(
+      first,
+      FocusProcessorForLogicalNavigation.nextInRows(top, row, top, SEARCH_FOCUS_FORWARD),
+    )
+    assertEquals(
+      last,
+      FocusProcessorForLogicalNavigation.nextInRows(end, row, end, SEARCH_FOCUS_BACKWARD),
+    )
+  }
+
+  @Test
+  fun missingPivotUnreadChildAndNestedScrollersUseTheFullOrder() {
+    val first = Node("Title", Rect(0, 0, 100, 20))
+    val current = Node(null, Rect(0, 0, 100, 20)).add(first)
+    val next = Node("Next", Rect(0, 20, 100, 40))
+    val missing = Node("Missing", Rect(0, 0, 100, 20))
+    assertNull(
+      FocusProcessorForLogicalNavigation.nextInRows(current, next, missing, SEARCH_FOCUS_FORWARD)
+    )
+    current.add(null)
+    assertNull(
+      FocusProcessorForLogicalNavigation.nextInRows(current, next, first, SEARCH_FOCUS_FORWARD)
+    )
+    val bottom = Node("Last", Rect(0, 40, 100, 60))
+    next.isScrollable = true
+    assertNull(
+      FocusProcessorForLogicalNavigation.nextInRows(bottom, next, bottom, SEARCH_FOCUS_BACKWARD)
+    )
+  }
+
+
   private fun checkDirection(forward: Boolean, unreadChild: Boolean = true) {
     val first = Node("First", Rect(0, 0, 100, 100))
     val middle = Node("Middle", Rect(0, 100, 100, 200))

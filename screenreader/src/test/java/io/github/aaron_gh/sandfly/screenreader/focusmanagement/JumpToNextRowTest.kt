@@ -82,6 +82,106 @@ class JumpToNextRowTest {
     assertFalse(FocusProcessorForLogicalNavigation.hasClippedListViewport(list, shown))
   }
 
+  private fun numberedRow(
+    list: AccessibilityNodeInfoCompat,
+    index: Int,
+    y: Int,
+  ) = node(list).apply {
+    unwrap().setBoundsInScreen(Rect(0, y, 100, y + 40))
+    unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(index, 1, 0, 1, false)
+  }
+
+  private fun numberedList() = node().apply {
+    unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(40, 1, false)
+  }
+
+  @Test
+  fun aDepartingRowOutsideThePairCanBeAbsentOnEitherSide() {
+    val list = numberedList()
+    val a = numberedRow(list, 8, 0)
+    val b = numberedRow(list, 9, 40)
+    val c = numberedRow(list, 10, 80)
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), b, a, false))
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(b, c), b, c, true))
+  }
+
+  @Test
+  fun neverInferAdjacencyWhenTheMissingChildIsInBetween() {
+    val list = numberedList()
+    val a = numberedRow(list, 8, 0)
+    node(list)
+    val b = numberedRow(list, 9, 40)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), a, b, true))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), b, a, false))
+  }
+
+  @Test
+  fun touchingRowsMayStillHaveANumberingGapOrBeInReverseOrder() {
+    for (index in listOf(7, 8, 10)) {
+      val list = numberedList()
+      val a = numberedRow(list, 8, 0)
+      val b = numberedRow(list, index, 40)
+      assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), a, b, true))
+    }
+  }
+
+  @Test
+  fun doNotUseARecycledOrPartiallyNumberedPair() {
+    val list = numberedList()
+    val a = numberedRow(list, 8, 0)
+    val b = numberedRow(list, 9, 40)
+    val rows = listOf(a, b)
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, node(), true))
+    b.unwrap().collectionItemInfo = null
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+  }
+
+
+  @Test
+  fun acceptsTouchingRowsOfTheSameBatchInEitherDirection() {
+    val list = node()
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    val a = node(list)
+    val b = node(list)
+    a.unwrap().setBoundsInScreen(Rect(0, 0, 100, 40))
+    b.unwrap().setBoundsInScreen(Rect(0, 40, 100, 90))
+    val rows = listOf(a, b)
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+    assertTrue(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, false))
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, b, a, true))
+    node(list)
+    // A missing child can be a previously hidden control.
+    assertFalse(FocusProcessorForLogicalNavigation.hasAdjacentRows(list, rows, a, b, true))
+  }
+
+  @Test
+  fun rejectsAnInvisibleRowAGridAndInconsistentBounds() {
+    val list = node()
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    val a = node(list)
+    val b = node(list)
+    a.unwrap().setBoundsInScreen(Rect(0, 0, 100, 40))
+    fun eligible() =
+      FocusProcessorForLogicalNavigation.hasAdjacentRows(list, listOf(a, b), a, b, true)
+    b.unwrap().setBoundsInScreen(Rect(0, 41, 100, 90))
+    assertFalse(eligible())
+    b.unwrap().setBoundsInScreen(Rect(0, 25, 100, 90))
+    assertFalse(eligible())
+    b.unwrap().setBoundsInScreen(Rect(0, 40, 50, 90))
+    assertFalse(eligible())
+    b.unwrap().setBoundsInScreen(Rect(0, 40, 100, 90))
+    b.unwrap().isVisibleToUser = false
+    assertFalse(eligible())
+    b.unwrap().isVisibleToUser = true
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(eligible())
+    list.unwrap().collectionInfo = null
+    list.unwrap().className = "android.widget.ScrollView"
+    assertFalse(eligible())
+  }
+
   @Test
   fun recognizesOnlyTheMissingPartOfTheFocusedRow() {
     val list = Rect(46, 434, 1175, 2400)
