@@ -267,6 +267,7 @@ Control sounds play from the position of the control on the screen: from the lef
 - **Reset accessibility audio after calls**: see [](#sound-calls).
 - **SandFly audio channel**: the volume that speech and sounds play at. See [](#sound-speech-volume).
 - **Audio ducking**: see [](#sound-ducking).
+- **Keep Bluetooth devices awake** and **Keep-awake noise level**: see [](#sound-bluetooth-keep-awake).
 - **Low-latency audio**: see [](#sound-low-latency).
 
 ### Choose the audio output device {#sound-output-device}
@@ -327,6 +328,20 @@ Other audio keeps its volume while SandFly speech plays on another output, such 
 - Speech uses the fast path on Android 11 and later. On earlier versions, only sounds use it.
 - Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio.
 - Resuming speech mid-word after a pause needs **Low-latency audio**. See [](#speech-pause). With it off, voice effects work only where the device supports them as an audio effect. See [](#voice-effects).
+
+### Keep Bluetooth devices awake {#sound-bluetooth-keep-awake}
+
+Some Bluetooth headphones and speakers turn off their audio after a time without sound and cut off the start of the next speech while it turns on again. **Audio output** > **Keep Bluetooth devices awake** plays a near-silent track while SandFly speech plays on a Bluetooth device, so the device keeps its audio on:
+
+- **Off**: the default.
+- **30 seconds**, **1 minute**, **5 minutes** or **15 minutes**: the track plays for that time after the last SandFly speech or sound. The next speech or sound starts it again.
+- **Always while connected**: the track plays the whole time SandFly audio goes to a connected Bluetooth device.
+
+The track plays at the volume chosen in **SandFly audio channel**. It stops when speech moves to another output, during calls and while an app records with the microphone. It doesn't lower other audio.
+
+**Audio output** > **Keep-awake noise level** sets what the track plays: **Silent**, the default, or quiet noise at -90 to -50 dBFS. Some devices treat very quiet audio as silence and turn off their audio anyway; for those, choose a higher level. Start at -90 dBFS and choose the next level until speech starts in full. The setting is shown while **Keep Bluetooth devices awake** isn't **Off**.
+
+While the track plays, the phone keeps its audio connection to the device open. Headphones connected to two devices at once stay with the phone and may not switch to audio from the other device. The open connection uses more battery on the phone and the device, most of all with **Always while connected**.
 
 ### Keep speech on the phone while casting {#sound-casting}
 

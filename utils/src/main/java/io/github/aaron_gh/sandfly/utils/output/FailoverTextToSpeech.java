@@ -1495,6 +1495,7 @@ public class FailoverTextToSpeech {
     }
     // For every voice, the emoji and language voices too.
     speechOutput.speechStarted();
+    BluetoothKeepAwake.noteAudio();
 
     // Line breaks and spaces on their own, such as a blank line between paragraphs, are silence
     // from the main engine.
@@ -5013,6 +5014,8 @@ public class FailoverTextToSpeech {
     }
     allowDeviceSleep(utteranceId);
     flattenedTexts.remove(utteranceId);
+    // The time Bluetooth devices are kept awake counts from the end of speech.
+    BluetoothKeepAwake.noteAudio();
     for (FailoverTtsListener mListener : listeners) {
       mListener.onUtteranceCompleted(utteranceId, success);
     }

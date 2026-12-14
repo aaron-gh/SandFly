@@ -1404,7 +1404,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     @JvmStatic
     fun setMicrophoneInUse(inUse: Boolean) {
       if (inUse && !microphoneInUse) microphoneSince = SystemClock.uptimeMillis()
+      val changed = inUse != microphoneInUse
       microphoneInUse = inUse
+      // The Bluetooth keep-awake track stops while an app records, for the same reason.
+      if (changed) BluetoothKeepAwake.microphoneChanged()
     }
 
     // When the recording under way started, in uptime milliseconds.

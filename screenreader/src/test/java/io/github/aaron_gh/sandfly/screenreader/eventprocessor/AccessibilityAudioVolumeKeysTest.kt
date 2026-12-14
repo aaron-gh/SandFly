@@ -20,6 +20,7 @@ import android.media.AudioManager.STREAM_MUSIC
 import android.media.AudioManager.STREAM_RING
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.isAccessibilityStreamActive
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.keepsFromAccessibilityStream
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.speechPlays
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.AccessibilityAudioVolumeKeys.Companion.streamWithoutAccessibilityAudio
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -30,6 +31,22 @@ import org.junit.runners.JUnit4
 
 @RunWith(JUnit4::class)
 class AccessibilityAudioVolumeKeysTest {
+  @Test
+  fun keepAwakeTrackAlone_isNotSpeech() {
+    assertFalse(speechPlays(players = 1, keepAwake = true))
+  }
+
+  @Test
+  fun speechWithKeepAwakeTrack_isSpeech() {
+    assertTrue(speechPlays(players = 2, keepAwake = true))
+  }
+
+  @Test
+  fun anyPlayerWithoutKeepAwakeTrack_isSpeech() {
+    assertTrue(speechPlays(players = 1, keepAwake = false))
+    assertFalse(speechPlays(players = 0, keepAwake = false))
+  }
+
   @Test
   fun playing_isActive() {
     assertTrue(isAccessibilityStreamActive(playing = true, stoppedAt = 0L, now = 100_000L))

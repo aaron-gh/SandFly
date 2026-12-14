@@ -30,6 +30,7 @@ import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 
 /**
@@ -56,6 +57,8 @@ class AccessibilityAudioVolumeKeys(
   private var started = false
   private var playing = false
   private var stoppedAt = NEVER
+  // Whether the only accessibility audio playing is the Bluetooth keep-awake track.
+  private var keepAwakeOnly = false
 
   /** Volume keys > Volume keys change speech volume while speaking. */
   var speechVolumeWhileSpeaking = false
@@ -124,12 +127,13 @@ class AccessibilityAudioVolumeKeys(
     if (
       !started ||
         !FailoverTextToSpeech.shouldUseAccessibilityStream(context) ||
-        !keepsFromAccessibilityStream(
-          playing,
-          stoppedAt,
-          SystemClock.uptimeMillis(),
-          speechVolumeWhileSpeaking && isSamsung(),
-        )
+        !(keepAwakeOnly ||
+          keepsFromAccessibilityStream(
+            playing,
+            stoppedAt,
+            SystemClock.uptimeMillis(),
+            speechVolumeWhileSpeaking && isSamsung(),
+          ))
     ) {
       return AudioManager.USE_DEFAULT_STREAM_TYPE
     }
@@ -152,12 +156,15 @@ class AccessibilityAudioVolumeKeys(
   }
 
   private fun onPlaybackChanged(configs: List<AudioPlaybackConfiguration>) {
-    val nowPlaying =
-      configs.any { it.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY }
+    val players =
+      configs.count { it.audioAttributes.usage == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY }
+    val keepAwake = BluetoothKeepAwake.playingUsage() == AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY
+    val nowPlaying = speechPlays(players, keepAwake)
     if (playing && !nowPlaying) {
       stoppedAt = SystemClock.uptimeMillis()
     }
     playing = nowPlaying
+    keepAwakeOnly = players > 0 && !nowPlaying
   }
 
   /** Reads One UI's Settings > Sounds and vibration > Volume > Use Volume keys for media. */
@@ -184,6 +191,16 @@ class AccessibilityAudioVolumeKeys(
      * accessibility audio plays, and chooses the stream for presses without it by its own setting.
      */
     @JvmStatic fun isSamsung(): Boolean = Build.MANUFACTURER.equals(SAMSUNG, ignoreCase = true)
+
+    /**
+     * Whether speech or sounds play, with [players] accessibility players playing, one of them the
+     * Bluetooth keep-awake track if [keepAwake]. The keep-awake track keeps One UI on the
+     * accessibility stream, so presses are kept from it, but it isn't speech.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun speechPlays(players: Int, keepAwake: Boolean): Boolean =
+      players > (if (keepAwake) 1 else 0)
 
     /** Whether the accessibility stream counts as active at [now], as One UI counts it. */
     @VisibleForTesting

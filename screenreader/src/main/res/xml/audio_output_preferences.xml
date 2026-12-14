@@ -43,6 +43,20 @@
       android:key="@string/pref_use_audio_focus_key"
       android:title="@string/title_pref_use_audio_focus"
       android:summary="@string/summary_audio_ducking" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="0"
+      android:entries="@array/pref_bluetooth_keep_awake_entries"
+      android:entryValues="@array/pref_bluetooth_keep_awake_values"
+      android:key="pref_bluetooth_keep_awake"
+      android:summary="%s"
+      android:title="@string/title_pref_bluetooth_keep_awake" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="silent"
+      android:entries="@array/pref_bluetooth_keep_awake_noise_entries"
+      android:entryValues="@array/pref_bluetooth_keep_awake_noise_values"
+      android:key="pref_bluetooth_keep_awake_noise"
+      android:summary="%s"
+      android:title="@string/title_pref_bluetooth_keep_awake_noise" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
       android:defaultValue="true"
       android:title="@string/title_pref_low_latency_audio"

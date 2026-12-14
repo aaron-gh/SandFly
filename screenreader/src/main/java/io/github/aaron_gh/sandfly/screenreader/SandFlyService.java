@@ -424,6 +424,7 @@ import io.github.aaron_gh.sandfly.utils.monitor.SpeechStateMonitor;
 import io.github.aaron_gh.sandfly.utils.monitor.TouchMonitor;
 import io.github.aaron_gh.sandfly.utils.output.ActorStateProvider;
 import io.github.aaron_gh.sandfly.utils.output.BeforeUnlockSpeech;
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake;
 import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
 import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
@@ -1322,6 +1323,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
     }
+    BluetoothKeepAwake.shutdown();
 
     if (passThroughModeActor != null) {
       passThroughModeActor.onDestroy();
@@ -3450,6 +3452,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         });
     audioDeviceRouter = new AudioDeviceRouter(this);
     audioDeviceRouter.startMonitoring();
+    BluetoothKeepAwake.start(this);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       accessibilityAudioWatcher = new AccessibilityAudioWatcher(this);
       accessibilityAudioWatcher.start();
@@ -5204,6 +5207,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
     }
+    BluetoothKeepAwake.shutdown();
     if (keyComboManager != null) {
       keyComboManager.shutdown();
     }
@@ -5877,6 +5881,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         prefs.getBoolean(
             FailoverTextToSpeech.PREF_LOW_LATENCY_AUDIO_KEY,
             FailoverTextToSpeech.lowLatencyAudioDefault(this)));
+    BluetoothKeepAwake.reload();
     IndividualFeedbackSettings.INSTANCE.migrate(prefs);
     Set<String> mutedSounds = IndividualFeedbackSettings.INSTANCE.mutedSoundResources(prefs);
     feedbackController.setMutedAuditory(mutedSounds);

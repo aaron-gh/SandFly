@@ -23,6 +23,7 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 
 /**
  * Whether reading a notification under "Pause the media while reading" takes transient audio
@@ -57,7 +58,8 @@ internal object MediaPause {
 
   /** Reads the device and decides as [shouldPause] does. */
   fun shouldPause(context: Context, sinceFocusAbandoned: Long): Boolean {
-    val musicActive = context.getSystemService(AudioManager::class.java)?.isMusicActive == true
+    val musicActive =
+      context.getSystemService(AudioManager::class.java)?.let { BluetoothKeepAwake.isMusicActive(it) } == true
     val states =
       try {
         context
