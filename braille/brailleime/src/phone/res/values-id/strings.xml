@@ -263,4 +263,13 @@
   <string name="title_pref_one_dot_at_a_time">Bentuk sel satu titik demi satu titik</string>
   <string name="title_pref_overlapping_chords">Pisahkan kombinasi titik yang tumpang tindih</string>
   <string name="one_handed_gestures_title">Gerakan satu tangan</string>
+  <string name="title_pref_braille_word_suggestions">Saran kata</string>
+  <string name="title_pref_braille_next_word_suggestions">Prediksi kata berikutnya</string>
+  <string name="title_pref_ignored_edges">Tepi yang diabaikan</string>
+  <string name="title_pref_ignored_edge_top">Tepi atas</string>
+  <string name="title_pref_ignored_edge_bottom">Tepi bawah</string>
+  <string name="title_pref_ignored_edge_left">Tepi kiri</string>
+  <string name="title_pref_ignored_edge_right">Tepi kanan</string>
+  <string name="value_ignored_edge_off">Nonaktif</string>
+  <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> cm</string>
 </resources>
