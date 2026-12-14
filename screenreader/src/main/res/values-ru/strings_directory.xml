@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="directory_sort">Сортировать по</string>
+    <string name="directory_sort_name">Название, от А до Я</string>
+    <string name="directory_sort_name_descending">Название, от Я до А</string>
+    <string name="directory_sort_added">Сначала новые</string>
+    <string name="directory_sort_updated">Недавно обновлённые</string>
+    <string name="directory_sort_rating">По рейтингу</string>
+    <string name="directory_sort_downloads">По числу загрузок</string>
+    <string name="directory_category">Категория</string>
+    <string name="directory_category_of">Категория для <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <string name="directory_category_all">Все категории</string>
+    <string name="directory_category_none">Без категории</string>
+    <plurals name="directory_category_items">
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="1">%2$d</xliff:g> элемент</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элемента</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элементов</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>, <xliff:g id="count" example="4">%2$d</xliff:g> элемента</item>
+    </plurals>
+    <string name="directory_category_value">Категория: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <string name="directory_category_choose">Выбрать категорию</string>
+    <string name="directory_no_categories">Категорий нет</string>
+    <string name="directory_error_category">Эта категория недоступна для этого типа элементов.</string>
+</resources>
