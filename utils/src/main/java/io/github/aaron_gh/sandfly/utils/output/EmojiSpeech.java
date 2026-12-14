@@ -120,6 +120,9 @@ public final class EmojiSpeech {
   /** Whether emoji are spoken with a voice profile of their own. */
   private static volatile boolean ownVoice;
 
+  /** The language of the emoji voice, or null if it has none of its own or there is none. */
+  private static volatile @Nullable Locale ownVoiceLanguage;
+
   /** The emoji speech rate, as a multiple of the speech rate. */
   private static volatile float rate = 1f;
 
@@ -180,7 +183,7 @@ public final class EmojiSpeech {
         clear();
       }
     } else {
-      preload(app, LanguageSwitch.spokenLanguage(null));
+      preload(app, namesLanguage(null));
     }
   }
 
@@ -191,7 +194,7 @@ public final class EmojiSpeech {
   static void onLanguageChanged() {
     @Nullable Context app = appContext;
     if (app != null && !mode.equals(MODE_ENGINE)) {
-      preload(app, LanguageSwitch.spokenLanguage(null));
+      preload(app, namesLanguage(null));
     }
   }
 
@@ -213,6 +216,7 @@ public final class EmojiSpeech {
   public static void release() {
     mode = MODE_ENGINE;
     ownVoice = false;
+    ownVoiceLanguage = null;
     rate = 1f;
     afterName = AFTER_NAME_NOTHING;
     clear();
@@ -226,12 +230,26 @@ public final class EmojiSpeech {
   public static void setVoice(SharedPreferences prefs) {
     String profile = prefs.getString(PREF_VOICE_PROFILE, "");
     boolean voice = !TextUtils.isEmpty(profile) && VoiceProfiles.ids(prefs).contains(profile);
-    setOwnSpeech(voice, rateMultiple(prefs.getString(PREF_RATE, RATE_DEFAULT)));
+    String language = voice ? VoiceProfiles.read(prefs, profile).language() : "";
+    setOwnSpeech(
+        voice,
+        language.isEmpty() ? null : Locale.forLanguageTag(language),
+        rateMultiple(prefs.getString(PREF_RATE, RATE_DEFAULT)));
   }
 
   @VisibleForTesting
   static void setOwnSpeech(boolean voice, float multiple) {
+    setOwnSpeech(voice, /* language= */ null, multiple);
+  }
+
+  /**
+   * Sets whether emoji have a voice of their own, in {@code language}, or null if it has none of
+   * its own, and the emoji speech rate as a multiple of the speech rate.
+   */
+  @VisibleForTesting
+  static void setOwnSpeech(boolean voice, @Nullable Locale language, float multiple) {
     ownVoice = voice;
+    ownVoiceLanguage = voice ? language : null;
     rate = multiple;
     if (!marksEmoji() && mode.equals(MODE_ENGINE)) {
       clear();
@@ -800,12 +818,21 @@ public final class EmojiSpeech {
     List<Found> all = new ArrayList<>();
     // Text in one language is matched as one piece.
     for (LanguageSwitch.Run run : LanguageSwitch.runs(text)) {
-      Locale language = LanguageSwitch.spokenLanguage(run.locale());
+      Locale language = namesLanguage(run.locale());
       for (EmojiNames.Match m : emoji.findAll(text.subSequence(run.start(), run.end()))) {
         all.add(new Found(run.start() + m.start(), run.start() + m.end(), m.emoji(), language));
       }
     }
     return all;
+  }
+
+  /**
+   * Returns the language emoji in text marked as {@code marked} are named in: the emoji voice's,
+   * as that voice says them, else the language the text is spoken in.
+   */
+  private static Locale namesLanguage(@Nullable Locale marked) {
+    @Nullable Locale own = ownVoiceLanguage;
+    return own != null ? own : LanguageSwitch.spokenLanguage(marked);
   }
 
   /** Returns the name of an emoji found in text, or null if the names couldn't be read. */
