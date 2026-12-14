@@ -140,10 +140,18 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
         files.export(folder) { ItemFiles.exportMacros(it, ids) }
       }
     }
+    // The command that opens a menu of the macros in the folder.
+    val id = Macros.findFolder(prefs, app, folder)?.id
+    if (id != null) {
+      screen.link(getString(R.string.menu_assign), null, CommandFragment::class.java) {
+        putString(CommandFragment.ARG_COMMAND, Macros.folderCommandOf(id))
+      }
+    }
     screen.action(getString(R.string.menu_rename)) { renameFolder(app, folder) }
     screen.action(getString(R.string.macro_delete_folder)) {
       confirm(getString(R.string.macro_delete_folder_confirm, folder), R.string.menu_delete) {
         Macros.deleteFolder(prefs, app, folder)
+        Macros.unassignFolderIfGone(requireContext(), prefs, id)
         requireActivity().onBackPressedDispatcher.onBackPressed()
       }
     }
@@ -156,7 +164,10 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   private fun renameFolder(app: String?, folder: String) {
     askText(getString(R.string.menu_rename), folder, hint = getString(R.string.menu_name)) { name, _, _ ->
       val renamed = Macros.folderName(name) ?: return@askText ""
+      val id = Macros.findFolder(prefs, app, folder)?.id
       val target = Macros.renameFolder(prefs, app, folder, renamed)
+      // Merged into another folder, whose ID it takes.
+      Macros.unassignFolderIfGone(requireContext(), prefs, id)
       arguments?.putString(ARG_FOLDER, target)
       activity?.title = target
       rebuild()
@@ -535,8 +546,11 @@ class MacroFragment : MacroEditorFragment() {
         chooseApp(getString(R.string.macro_all_apps)) { packageName, _ ->
           macro()?.let {
             val app = packageName.ifEmpty { null }
-            // The folders are those of the list of the app, so the macro leaves its folder.
-            if (app != it.app) Macros.update(prefs, it.copy(app = app, folder = null))
+            // The folders are those of the list of the app, so the macro leaves its folder, which stays.
+            if (app != it.app) {
+              Macros.keepFolders(prefs, listOf(it))
+              Macros.update(prefs, it.copy(app = app, folder = null))
+            }
           }
           rebuild()
         }
@@ -1377,7 +1391,11 @@ class MacroFragment : MacroEditorFragment() {
   }
 
   private fun setFolder(folder: String?) {
-    macro()?.let { Macros.update(prefs, it.copy(folder = folder)) }
+    macro()?.let {
+      // The folder it leaves stays, with the gestures and menus that open it.
+      Macros.keepFolders(prefs, listOf(it))
+      Macros.update(prefs, it.copy(folder = folder))
+    }
     rebuild()
   }
 

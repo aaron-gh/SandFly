@@ -741,4 +741,141 @@ class MacrosTest {
       .commit()
     assertEquals(listOf(Macros.Folder("A", null)), Macros.storedFolders(prefs))
   }
+
+  @Test
+  fun folderCommandsAreNotMacroCommands() {
+    val value = Macros.folderCommandOf("f")
+    assertTrue(Macros.isFolderCommand(value))
+    assertEquals("f", Macros.folderIdOf(value))
+    assertFalse(Macros.isCommand(value))
+    assertNull(Macros.idOf(value))
+    assertFalse(Macros.isFolderCommand(Macros.commandOf("f")))
+    assertNull(Macros.folderIdOf(Macros.commandOf("f")))
+    assertFalse(Macros.isFolderCommand(null))
+  }
+
+  @Test
+  fun aFolderIdIsTheSameForItsNameOnEveryDevice() {
+    Macros.write(prefs, listOf(Macro("a", "Call", emptyList(), app = "com.whatsapp", folder = "Calls")))
+    Macros.addFolder(prefs, "Messages", null)
+    assertEquals(Macros.derivedFolderId(null, "messages"), Macros.findFolder(prefs, null, "MESSAGES")!!.id)
+    assertEquals(Macros.derivedFolderId("com.whatsapp", "Calls"), Macros.findFolder(prefs, "com.whatsapp", "Calls")!!.id)
+    // The same name in another list is another folder.
+    assertFalse(Macros.derivedFolderId(null, "Calls") == Macros.derivedFolderId("com.whatsapp", "Calls"))
+    assertNull(Macros.findFolder(prefs, null, "Calls"))
+  }
+
+  @Test
+  fun aRenamedFolderKeepsItsId() {
+    Macros.write(prefs, listOf(Macro("a", "Reply", emptyList(), folder = "Messages")))
+    val id = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    Macros.renameFolder(prefs, null, "Messages", "Chats")
+    assertEquals("Chats", Macros.findFolder(prefs, id)!!.name)
+    assertEquals(id, Macros.findFolder(prefs, null, "Chats")!!.id)
+    // A new folder with the old name gets an ID of its own.
+    Macros.addFolder(prefs, "Messages", null)
+    val other = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    assertFalse(other == id)
+    assertEquals("Chats", Macros.findFolder(prefs, id)!!.name)
+    // Renamed back over its own ID, it is found by name and ID.
+    Macros.deleteFolder(prefs, null, "Messages")
+    Macros.renameFolder(prefs, null, "Chats", "messages")
+    assertEquals("messages", Macros.findFolder(prefs, id)!!.name)
+  }
+
+  @Test
+  fun aFolderMergedIntoAnotherTakesItsIdAndLosesItsCommand() {
+    Macros.write(
+      prefs,
+      listOf(Macro("a", "Reply", emptyList(), folder = "Messages"), Macro("b", "Call", emptyList(), folder = "Calls")),
+    )
+    val messages = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    val calls = Macros.findFolder(prefs, null, "Calls")!!.id!!
+    prefs
+      .edit()
+      .putString("pref_shortcut_up", Macros.folderCommandOf(messages))
+      .putString("pref_shortcut_down", Macros.folderCommandOf(calls))
+      .commit()
+    Macros.renameFolder(prefs, null, "Messages", "calls")
+    Macros.unassignFolderIfGone(context, prefs, messages)
+    Macros.unassignFolderIfGone(context, prefs, calls)
+    assertNull(Macros.findFolder(prefs, messages))
+    assertEquals(listOf("a", "b"), Macros.macrosIn(prefs, Macros.findFolder(prefs, calls)!!).map { it.id })
+    assertEquals(unassigned(), prefs.getString("pref_shortcut_up", null))
+    assertEquals(Macros.folderCommandOf(calls), prefs.getString("pref_shortcut_down", null))
+  }
+
+  @Test
+  fun deletingAFolderUnassignsItsCommand() {
+    Macros.write(prefs, listOf(Macro("a", "Reply", emptyList(), folder = "Messages")))
+    Macros.addFolder(prefs, "Messages", null)
+    val id = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    prefs.edit().putString("pref_shortcut_up", Macros.folderCommandOf(id)).commit()
+    Macros.deleteFolder(prefs, null, "Messages")
+    Macros.unassignFolderIfGone(context, prefs, id)
+    assertEquals(unassigned(), prefs.getString("pref_shortcut_up", null))
+  }
+
+  @Test
+  fun aFolderMenuListsItsMacrosInOrder() {
+    Macros.write(
+      prefs,
+      listOf(
+        Macro("a", "Reply", emptyList(), folder = "Messages"),
+        Macro("b", "Read", emptyList()),
+        Macro("c", "Forward", emptyList(), folder = "messages"),
+        Macro("d", "Call", emptyList(), app = "com.whatsapp", folder = "Messages"),
+      ),
+    )
+    val id = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    assertEquals(
+      CommandMenus.Submenu(
+        id,
+        "Messages",
+        listOf(CommandMenus.Command(Macros.commandOf("a")), CommandMenus.Command(Macros.commandOf("c"))),
+      ),
+      Macros.folderMenu(prefs, Macros.folderCommandOf(id)),
+    )
+    assertNull(Macros.folderMenu(prefs, Macros.folderCommandOf("gone")))
+    assertNull(Macros.folderMenu(prefs, Macros.commandOf("a")))
+  }
+
+  @Test
+  fun foldersAreCommandsOfTheMacrosCategory() {
+    val shared = SharedPreferencesUtils.getSharedPreferences(context)
+    val macro = Macros.add(shared, "Reply", null, "Messages")
+    Macros.addFolder(shared, "Calls", "com.whatsapp")
+    try {
+      val messages = Macros.folderCommandOf(Macros.findFolder(shared, null, "Messages")!!.id!!)
+      val calls = Macros.folderCommandOf(Macros.findFolder(shared, "com.whatsapp", "Calls")!!.id!!)
+      val category = Commands.categories(context).single { it.titleRes == R.string.title_pref_macros }
+      assertEquals(
+        listOf(Macros.commandOf(macro.id), messages, calls, Macros.STOP_COMMAND, Macros.RECORD_COMMAND),
+        category.commands.map { it.value },
+      )
+      assertEquals(context.getString(R.string.macro_folder_command, "Messages"), Commands.label(context, messages))
+      assertEquals(
+        context.getString(R.string.macro_app_folder_command, "Calls", Macros.appName(context, "com.whatsapp")),
+        Commands.find(context, calls)!!.label,
+      )
+      assertNull(Commands.label(context, Macros.folderCommandOf("gone")))
+    } finally {
+      shared.edit().remove(Macros.KEY).remove(Macros.FOLDERS_KEY).commit()
+    }
+  }
+
+  @Test
+  fun folderIdsSurviveTheirJson() {
+    prefs.edit()
+      .putString(Macros.FOLDERS_KEY, """[{"name":"A","id":"abc-1"},{"name":"B","id":"bad id"},{"name":"C"}]""")
+      .commit()
+    assertEquals(
+      listOf(Macros.Folder("A", null, "abc-1"), Macros.Folder("B", null), Macros.Folder("C", null)),
+      Macros.storedFolders(prefs),
+    )
+    // Written again by Add folder, the ID stays.
+    Macros.addFolder(prefs, "D", null)
+    assertEquals("abc-1", Macros.storedFolders(prefs)[0].id)
+    assertEquals("A", Macros.findFolder(prefs, "abc-1")!!.name)
+  }
 }

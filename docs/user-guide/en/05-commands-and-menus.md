@@ -44,7 +44,7 @@ These categories list what you add yourself, and are shown only when they have c
 
 - **Scripts**: the commands that installed scripts add, listed by script. See [](#scripts).
 - **Custom menus**: one command for each custom menu, which opens it. See [](#commands-custom-menus).
-- **Macros**: one command for each macro, **Stop macro**, and **Record a macro**. See [](#macros).
+- **Macros**: one command for each macro, one for each folder of macros, **Stop macro**, and **Record a macro**. See [](#macros) and [](#macros-folder-command).
 - **Gesture profiles**, **Braille command profiles** and **Voice profiles**: one command for each profile, which puts it in use.
 - **Reading control lists**: **Next item in** and **Previous item in** a list, for each list. See [](#commands-reading-control-lists).
 - **Open app**: one command for each installed app, named **Open** and the name of the app, such as **Open Gmail**.

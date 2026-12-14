@@ -527,7 +527,7 @@ object MacroRunner {
               return
             }
             // A macro started from a macro would stop it, and could start itself again and again.
-            if (Macros.isCommand(step.value)) {
+            if (Macros.isCommand(step.value) || Macros.isFolderCommand(step.value)) {
               fail(index, step, "macro run from a macro")
               return
             }

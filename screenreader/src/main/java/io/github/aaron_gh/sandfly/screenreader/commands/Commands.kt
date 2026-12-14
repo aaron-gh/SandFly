@@ -337,7 +337,7 @@ object Commands {
     CommandMenus.label(SharedPreferencesUtils.getSharedPreferences(context), value)
 
   private fun macroLabel(context: Context, value: String): String? =
-    if (Macros.isCommand(value)) {
+    if (Macros.isCommand(value) || Macros.isFolderCommand(value)) {
       Macros.label(context, SharedPreferencesUtils.getSharedPreferences(context), value)
     } else {
       null
@@ -1570,6 +1570,12 @@ object Commands {
         val macros = Macros.read(SharedPreferencesUtils.getSharedPreferences(context))
         for (macro in macros) {
           commands.add(Command(Macros.commandOf(macro.id), macro.name, keyboardAction = null))
+        }
+        // Each folder opens a menu of its macros: the folders for all apps first, then those of apps.
+        val folders = Macros.foldersWithIds(SharedPreferencesUtils.getSharedPreferences(context))
+        val order = compareBy<Macros.Folder>({ it.app != null }, { it.app }).thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
+        for (folder in folders.sortedWith(order)) {
+          commands.add(Command(Macros.folderCommandOf(folder.id!!), Macros.folderLabel(context, folder), keyboardAction = null))
         }
         // Without a macro, there is nothing to stop.
         if (macros.isNotEmpty()) {

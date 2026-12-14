@@ -478,4 +478,8 @@
     <string name="macro_list_on_screen">List on screen</string>
     <!-- Shown when Add folder can't add a folder of macros, as there are as many as are kept. count is that number. [CHAR LIMIT=NONE] -->
     <string name="macro_folders_full">Not added: there are <xliff:g id="count" example="1000">%1$d</xliff:g> folders</string>
+    <!-- Name of the command that opens a menu of the macros in a folder of macros for all apps, in command lists and gesture settings. name is the folder's name. [CHAR LIMIT=NONE] -->
+    <string name="macro_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <!-- Name of the command that opens a menu of the macros in a folder of the macros of an app. name is the folder's name, app the app's name. [CHAR LIMIT=NONE] -->
+    <string name="macro_app_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
 </resources>
