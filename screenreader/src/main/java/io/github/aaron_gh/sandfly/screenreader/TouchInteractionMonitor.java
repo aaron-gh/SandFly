@@ -132,6 +132,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
+import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PinchTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
@@ -346,6 +347,8 @@ public class TouchInteractionMonitor
   private boolean touchExplorationHeldForEdgeSwipe;
   // Ends the wait for an edge swipe when the finger stops moving.
   private final Runnable edgeSwipeStallCheck = this::checkEdgeSwipeStall;
+  // Puts the timers of a touch that Android passed on late after the rest of its events.
+  private final LateTouchTimers lateTouchTimers = new LateTouchTimers();
   // Taps in the corners of the screen, when a corner gesture has an action.
   private final CornerTapTracker cornerTapTracker;
   // One finger held while other fingers tap or swipe.
@@ -1185,9 +1188,25 @@ public class TouchInteractionMonitor
 
   @MainThread
   @SuppressWarnings("Override")
+  /**
+   * Called when Android starts a touch interaction on this display, at {@code eventTimeMs} in
+   * {@link SystemClock#uptimeMillis()} time, before it passes on the touch's first event.
+   */
+  public void onTouchInteractionStart(long eventTimeMs) {
+    lateTouchTimers.onTouchInteractionStart(eventTimeMs);
+  }
+
   @Override
   public void onMotionEvent(MotionEvent event) {
     int action = event == null ? -1 : event.getActionMasked();
+    if (event != null) {
+      long heldMs = lateTouchTimers.onMotionEvent(event.getEventTime());
+      if (action == ACTION_DOWN && lateTouchTimers.getLate() && GestureLog.getEnabled()) {
+        Log.d(
+            DEBUG_GESTURE_TAG,
+            "Touch passed on late: interaction started " + heldMs + " ms after the down");
+      }
+    }
     if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) {
       fingerDownWhileInteracting = true;
     }
@@ -1438,7 +1457,8 @@ public class TouchInteractionMonitor
           int longPressMs = ViewConfiguration.getLongPressTimeout();
           requestTouchExplorationDelayed.extendTo(longPressMs + LONG_TAP_EXPLORE_MARGIN_MS);
           mainHandler.removeCallbacks(singleTapHold);
-          mainHandler.postAtTime(singleTapHold, event.getDownTime() + longPressMs);
+          mainHandler.postAtTime(
+              singleTapHold, lateTouchTimers.runTime(event.getDownTime() + longPressMs));
         } else if (doubleTapAfterSwipe.waits(event.getEventTime())
             && !isLiftToType
             && !downOnKeyboard) {
@@ -2927,7 +2947,8 @@ public class TouchInteractionMonitor
 
   private void scheduleEdgeSwipeStallCheck() {
     mainHandler.removeCallbacks(edgeSwipeStallCheck);
-    mainHandler.postAtTime(edgeSwipeStallCheck, edgeSwipeTracker.stallTime() + 1);
+    mainHandler.postAtTime(
+        edgeSwipeStallCheck, lateTouchTimers.runTime(edgeSwipeTracker.stallTime() + 1));
   }
 
   private void checkEdgeSwipeStall() {
@@ -4401,13 +4422,14 @@ public class TouchInteractionMonitor
 
     /**
      * Runs the timer {@code delayMs} after {@code baseTime}, in {@link SystemClock#uptimeMillis()}
-     * time, or at once if that has passed.
+     * time, or at once if that has passed, unless the touch was passed on late: see {@link
+     * LateTouchTimers}.
      */
     public void postAt(long baseTime, int delayMs) {
       mainHandler.removeCallbacks(this);
       this.baseTime = baseTime;
       deadline = baseTime + delayMs;
-      mainHandler.postAtTime(this, deadline);
+      mainHandler.postAtTime(this, lateTouchTimers.runTime(deadline));
     }
 
     /** Fires no sooner than [totalMs] after the time it counts from. */
@@ -4418,7 +4440,7 @@ public class TouchInteractionMonitor
       }
       mainHandler.removeCallbacks(this);
       deadline = extended;
-      mainHandler.postAtTime(this, deadline);
+      mainHandler.postAtTime(this, lateTouchTimers.runTime(deadline));
     }
 
     public int remainingTime() {
