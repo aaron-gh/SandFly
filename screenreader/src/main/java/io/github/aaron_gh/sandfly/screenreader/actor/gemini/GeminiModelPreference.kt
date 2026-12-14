@@ -36,26 +36,54 @@ object GeminiModelPreference {
   private val executor = Executors.newSingleThreadExecutor()
   private val main = Handler(Looper.getMainLooper())
 
-  /** Sets up the preference, if the [fragment] has it. */
+  /** Sets up the primary and fallback model preferences, if the [fragment] has them. */
   @JvmStatic
   fun setUp(fragment: PreferenceFragmentCompat) {
-    val preference = fragment.findPreference<Preference>(GeminiModel.PREF_KEY) ?: return
-    updateSummary(preference)
-    preference.setOnPreferenceClickListener {
-      choose(fragment, preference)
+    val primary = fragment.findPreference<Preference>(GeminiModel.PREF_KEY)
+    val fallback = fragment.findPreference<Preference>(GeminiModel.FALLBACK_PREF_KEY)
+    if (primary == null && fallback == null) return
+    updateSummaries(primary, fallback)
+    primary?.setOnPreferenceClickListener {
+      choose(fragment, primary, fallback, isFallback = false)
+      true
+    }
+    fallback?.setOnPreferenceClickListener {
+      choose(fragment, primary, fallback, isFallback = true)
       true
     }
   }
 
-  private fun updateSummary(preference: Preference) {
-    val prefs = SharedPreferencesUtils.getSharedPreferences(preference.context)
+  private fun updateSummaries(primary: Preference?, fallback: Preference?) {
+    val context = (primary ?: fallback)?.context ?: return
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val chosen = GeminiModel.chosen(prefs)
-    preference.summary =
-      if (chosen.isEmpty()) preference.context.getString(R.string.summary_pref_gemini_model_automatic)
-      else preference.context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
+    val fb = GeminiModel.fallback(prefs)
+    primary?.summary =
+      when {
+        chosen.isEmpty() && fb.isEmpty() ->
+          context.getString(R.string.summary_pref_gemini_model_automatic)
+        chosen.isEmpty() ->
+          context.getString(R.string.summary_pref_gemini_model_no_fallback)
+        fb.isEmpty() ->
+          context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
+        else ->
+          context.getString(R.string.summary_pref_gemini_model_chosen_no_fallback, chosen)
+      }
+    fallback?.summary =
+      when (fb) {
+        "" -> context.getString(R.string.summary_pref_gemini_fallback_model_automatic)
+        GeminiModel.FALLBACK_NONE ->
+          context.getString(R.string.summary_pref_gemini_fallback_model_none)
+        else -> fb
+      }
   }
 
-  private fun choose(fragment: PreferenceFragmentCompat, preference: Preference) {
+  private fun choose(
+    fragment: PreferenceFragmentCompat,
+    primary: Preference?,
+    fallback: Preference?,
+    isFallback: Boolean,
+  ) {
     val context = fragment.requireContext().applicationContext
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val key = GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
@@ -69,7 +97,7 @@ object GeminiModelPreference {
       main.post {
         if (!fragment.isAdded) return@post
         result.fold(
-          { models -> showChoices(fragment, preference, models) },
+          { models -> showChoices(fragment, primary, fallback, models, isFallback) },
           { error ->
             val reason = (error as? IOException)?.message ?: error.javaClass.simpleName
             Toast.makeText(context, context.getString(R.string.gemini_model_list_failed, reason), Toast.LENGTH_LONG)
@@ -82,22 +110,37 @@ object GeminiModelPreference {
 
   private fun showChoices(
     fragment: PreferenceFragmentCompat,
-    preference: Preference,
+    primary: Preference?,
+    fallback: Preference?,
     listed: List<GeminiModel.Choice>,
+    isFallback: Boolean,
   ) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val chosen = GeminiModel.chosen(prefs)
-    val models = AiModels.withChosen(listed, chosen)
-    val ids = listOf("") + models.map { it.id }
-    val labels =
-      listOf(context.getString(R.string.gemini_model_automatic)) +
-        models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
+    val current = if (isFallback) GeminiModel.fallback(prefs) else GeminiModel.chosen(prefs)
+    val chosenForList = if (current == GeminiModel.FALLBACK_NONE) "" else current
+    val models = AiModels.withChosen(listed, chosenForList)
+    val ids: List<String>
+    val labels: List<String>
+    if (isFallback) {
+      ids = listOf("", GeminiModel.FALLBACK_NONE) + models.map { it.id }
+      labels =
+        listOf(
+          context.getString(R.string.gemini_model_automatic),
+          context.getString(R.string.gemini_fallback_model_none),
+        ) + models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
+    } else {
+      ids = listOf("") + models.map { it.id }
+      labels =
+        listOf(context.getString(R.string.gemini_model_automatic)) +
+          models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
+    }
     AlertDialog.Builder(context)
-      .setTitle(R.string.title_pref_gemini_model)
-      .setSingleChoiceItems(labels.toTypedArray(), ids.indexOf(chosen).coerceAtLeast(0)) { dialog, which ->
-        GeminiModel.setChosen(prefs, ids[which])
-        updateSummary(preference)
+      .setTitle(if (isFallback) R.string.title_pref_gemini_fallback_model else R.string.title_pref_gemini_model)
+      .setSingleChoiceItems(labels.toTypedArray(), ids.indexOf(current).coerceAtLeast(0)) { dialog, which ->
+        if (isFallback) GeminiModel.setFallback(prefs, ids[which])
+        else GeminiModel.setChosen(prefs, ids[which])
+        updateSummaries(primary, fallback)
         dialog.dismiss()
       }
       .setNegativeButton(android.R.string.cancel, null)

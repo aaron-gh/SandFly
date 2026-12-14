@@ -20,6 +20,18 @@
     <string name="summary_pref_gemini_model_automatic">Automatic: Gemini Flash, then Flash-Lite when Flash is busy</string>
     <!-- Summary of the Gemini model setting when the user chose a model, such as gemini-3.6-flash. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_gemini_model_chosen"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g>, then Flash-Lite when it is busy</string>
+    <!-- Summary of the Gemini model setting on Automatic when the fallback model is disabled. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_model_no_fallback">Automatic: Gemini Flash</string>
+    <!-- Summary of the Gemini model setting when the user chose a model and disabled or customized the fallback model. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_model_chosen_no_fallback"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g></string>
+    <!-- Title of the setting, and of its list, for the Gemini fallback model. [CHAR LIMIT=40] -->
+    <string name="title_pref_gemini_fallback_model">Fallback model</string>
+    <!-- Choice of the Gemini fallback model setting that disables fallback. [CHAR LIMIT=40] -->
+    <string name="gemini_fallback_model_none">None (do not fall back)</string>
+    <!-- Summary of the Gemini fallback model setting on Automatic. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_fallback_model_automatic">Automatic: Flash-Lite when primary is busy</string>
+    <!-- Summary of the Gemini fallback model setting when disabled. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_fallback_model_none">Disabled</string>
     <!-- Shown while SandFly gets the list of Gemini models from Google. [CHAR LIMIT=NONE] -->
     <string name="gemini_model_loading">Getting the models…</string>
     <!-- Shown when the list of Gemini models could not be got, with the reason. [CHAR LIMIT=NONE] -->
