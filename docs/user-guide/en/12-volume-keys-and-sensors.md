@@ -70,7 +70,7 @@ Outside continuous reading, and with no finger on the screen, the volume keys ch
 
 To have them change the speech volume while SandFly speaks, turn on **Volume keys change speech volume while speaking**. Presses that follow each other within a second change the same volume. Off by default.
 
-Samsung phones, and some other phones, change the speech volume when you press a volume key while SandFly speaks, and for a second after. SandFly keeps these presses from Android and changes the media volume instead, or the ring volume where One UI uses it. With the setting on, it does this only after speech ends.
+Samsung phones, and some other phones, change the speech volume when you press a volume key while SandFly speaks, and for a second after. SandFly keeps these presses from Android and changes the media volume instead, or the ring volume where One UI uses it. With the setting on, it does this only after speech ends. While an app plays media or a voice assistant answers, and SandFly has notification access, the presses go to Android and change that app's volume.
 
 ### Volume change feedback {#buttons-feedback}
 

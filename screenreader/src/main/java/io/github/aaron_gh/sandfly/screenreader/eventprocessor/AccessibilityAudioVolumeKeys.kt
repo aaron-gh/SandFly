@@ -28,6 +28,7 @@ import android.provider.Settings
 import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
+import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
 import io.github.aaron_gh.sandfly.utils.FeatureSupport
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
@@ -40,6 +41,10 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
  * presses are kept from Android and adjust the stream that Android uses when accessibility audio is
  * not active: on Samsung phones the one One UI chooses, on other phones the media volume, which
  * Android changes by default from Android 9.
+ *
+ * Presses that Android gives to a playing media session, which changes its own volume or that of
+ * its stream, pass to Android, as do presses during an app call. Sessions are seen only with
+ * notification access.
  *
  * With [speechVolumeWhileSpeaking], presses while accessibility audio plays are left to One UI on
  * Samsung phones. On other phones, [SpeechVolumeKeys] takes the presses while SandFly speaks before
@@ -101,7 +106,10 @@ class AccessibilityAudioVolumeKeys(
         if (!repeated) {
           keptKeys.remove(event.keyCode)
           if (
-            suggestedStream() != AudioManager.USE_DEFAULT_STREAM_TYPE && !isAppCall() && canUse()
+            suggestedStream() != AudioManager.USE_DEFAULT_STREAM_TYPE &&
+              !isAppCall() &&
+              !leftToSession() &&
+              canUse()
           ) {
             keptKeys.add(event.keyCode)
           }
@@ -149,6 +157,17 @@ class AccessibilityAudioVolumeKeys(
       mediaVolumeOnly = samsung && adjustsMediaVolumeOnly(),
       voiceCapable = isVoiceCapable(),
     )
+  }
+
+  /**
+   * Whether a press is left to the media session that Android gives it to, such as the assistant's
+   * while it answers: the session's volume changes, not the accessibility volume, and an app on
+   * screen that takes the key gets it.
+   */
+  private fun leftToSession(): Boolean {
+    val session = volume.sessionTakingPress() ?: return false
+    VolumeKeyLog.note("Volume key press left to the media session of $session")
+    return true
   }
 
   /** Whether an app call is going on, whose volume the keys are left to change. */
