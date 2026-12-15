@@ -67,6 +67,12 @@
         android:key="pref_emoji_rate"
         android:summary="%s"
         android:title="@string/title_pref_emoji_rate" />
+    <!-- Key matches SpellingRate. TextToSpeechSettingsFragment lists the rates. -->
+    <ListPreference
+        android:defaultValue="100"
+        android:key="pref_spelling_rate"
+        android:summary="%s"
+        android:title="@string/title_pref_spelling_rate" />
     <!-- Key matches NumberSpeech. TextToSpeechSettingsFragment lists the voices. -->
     <ListPreference
         android:defaultValue=""

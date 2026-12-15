@@ -30,6 +30,7 @@ import android.view.inputmethod.InputMethodSubtype
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.keyboard.words.WordLanguage
+import io.github.aaron_gh.sandfly.screenreader.speech.SpellingRate
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.EmojiSearch
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -174,6 +175,7 @@ open class SandFlyKeyboard : InputMethodService(), SandFlyKeyboardHost.Keyboard 
         SandFlyKeyboardHost.speakPassword(
           PasswordSpeech.spell(this, field.text),
           queueMode = SpeechController.QUEUE_MODE_INTERRUPT_AND_UNINTERRUPTIBLE_BY_NEW_SPEECH,
+          rateMultiple = SpellingRate.rateMultiple(prefs),
         )
     }
     return true

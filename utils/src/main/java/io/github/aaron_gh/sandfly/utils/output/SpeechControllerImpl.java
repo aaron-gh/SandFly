@@ -1120,19 +1120,19 @@ public class SpeechControllerImpl implements SpeechController {
     letterSpeller = speller;
   }
 
-  /** Spells the last spoken utterance. */
-  public boolean spellLastUtterance() {
+  /** Spells the last spoken utterance at {@code rateMultiple} times the speech rate. */
+  public boolean spellLastUtterance(float rateMultiple) {
     FeedbackItem last = getLastUtterance();
-    return (last == null) ? false : spellUtterance(last);
+    return (last == null) ? false : spellUtterance(last, rateMultiple);
   }
 
-  /** Announces the spelling of saved talkback speech. */
-  public boolean spellSavedUtterance() {
-    return (savedUtterance == null) ? false : spellUtterance(savedUtterance);
+  /** Spells the saved speech at {@code rateMultiple} times the speech rate. */
+  public boolean spellSavedUtterance(float rateMultiple) {
+    return (savedUtterance == null) ? false : spellUtterance(savedUtterance, rateMultiple);
   }
 
-  /** Spells the given utterance. */
-  public boolean spellUtterance(FeedbackItem utterance) {
+  /** Spells the given utterance at {@code rateMultiple} times the speech rate. */
+  public boolean spellUtterance(FeedbackItem utterance, float rateMultiple) {
     // Spell what was on screen, such as emoji, not the words speech used for it.
     CharSequence text = EmojiSpeech.restoreOriginalText(utterance.getAggregateText());
     /*
@@ -1141,7 +1141,7 @@ public class SpeechControllerImpl implements SpeechController {
      * Otherwise the window title will be spoken when the context menu closes
      * and if the user invokes this action again, it will spell the window title.
      */
-    boolean result = spellUtterance(text);
+    boolean result = spellUtterance(text, rateMultiple);
     final FeedbackItem newUtterance = new FeedbackItem(utterance);
     while (mFeedbackHistory.size() >= MAX_HISTORY_ITEMS) {
       mFeedbackHistory.remove(mFeedbackHistory.peek());
@@ -1150,8 +1150,8 @@ public class SpeechControllerImpl implements SpeechController {
     return result;
   }
 
-  /** Spells the text. */
-  public boolean spellUtterance(CharSequence text) {
+  /** Spells the text at {@code rateMultiple} times the speech rate. */
+  public boolean spellUtterance(CharSequence text, float rateMultiple) {
     if (TextUtils.isEmpty(text)) {
       return false;
     }
@@ -1199,6 +1199,7 @@ public class SpeechControllerImpl implements SpeechController {
             | FeedbackItem.FLAG_FORCE_FEEDBACK_ALL
             | FeedbackItem.FLAG_CAPITAL_LETTERS_APART;
     options.mUtteranceGroup = UTTERANCE_GROUP_DEFAULT;
+    options.mRateMultiple = rateMultiple;
     speak(builder, /* eventId= */ null, options);
     return true;
   }
@@ -1321,6 +1322,7 @@ public class SpeechControllerImpl implements SpeechController {
         options.mStartingAction,
         options.mRangeStartCallback,
         options.mCompletedAction,
+        options.mRateMultiple,
         eventId);
   }
 
@@ -1451,6 +1453,37 @@ public class SpeechControllerImpl implements SpeechController {
       @Nullable UtteranceRangeStartCallback rangeStartCallback,
       @Nullable UtteranceCompleteRunnable completedAction,
       @Nullable EventId eventId) {
+    speak(
+        text,
+        earcons,
+        haptics,
+        queueMode,
+        flags,
+        utteranceGroup,
+        speechParams,
+        nonSpeechParams,
+        startAction,
+        rangeStartCallback,
+        completedAction,
+        /* rateMultiple= */ 1f,
+        eventId);
+  }
+
+  /** Speaks {@code text} at {@code rateMultiple} times the speech rate. */
+  private void speak(
+      CharSequence text,
+      @Nullable Set<Integer> earcons,
+      @Nullable Set<Integer> haptics,
+      int queueMode,
+      int flags,
+      int utteranceGroup,
+      @Nullable Bundle speechParams,
+      @Nullable Bundle nonSpeechParams,
+      @Nullable UtteranceStartRunnable startAction,
+      @Nullable UtteranceRangeStartCallback rangeStartCallback,
+      @Nullable UtteranceCompleteRunnable completedAction,
+      float rateMultiple,
+      @Nullable EventId eventId) {
 
     OutputMirror.speech(text, queueMode, flags);
     if (isMuteSpeech) {
@@ -1577,6 +1610,7 @@ public class SpeechControllerImpl implements SpeechController {
             nonSpeechParams,
             eventId);
     pendingItem.setTextBeforeProcessing(textBeforeProcessing);
+    pendingItem.setRateMultiple(rateMultiple);
     updateInlineFormattingHistory(text, flags);
     makeSpeakablePunctuation(pendingItem);
     speak(pendingItem, queueMode, startAction, rangeStartCallback, completedAction);

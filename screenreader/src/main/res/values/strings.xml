@@ -476,6 +476,8 @@
     <string name="value_emoji_voice_same">Same as speech</string>
     <!-- Title of the text-to-speech setting for the rate emoji are spoken at, as a percentage of the speech rate. [CHAR LIMIT=40] -->
     <string name="title_pref_emoji_rate">Emoji speech rate</string>
+    <!-- Title of the setting for the speech rate of spelled text, as a percentage of the speech rate. [CHAR LIMIT=40] -->
+    <string name="title_pref_spelling_rate">Spelling speech rate</string>
     <!-- Title of the text-to-speech setting that chooses the voice profile numbers in ASCII digits, such as "2:30 PM", are spoken with where the text around them is spoken with another voice. [CHAR LIMIT=40] -->
     <string name="title_pref_number_voice">Number voice</string>
     <!-- Title of the text-to-speech setting for how much slower the Repeat last spoken phrase slower command says the phrase, as a percentage of the rate it was said at. [CHAR LIMIT=40] -->

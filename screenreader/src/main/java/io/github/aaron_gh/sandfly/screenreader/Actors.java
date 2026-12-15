@@ -39,6 +39,7 @@ import android.view.View.OnClickListener;
 import android.widget.Toast;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpellingRate;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity;
 import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher;
@@ -416,8 +417,13 @@ class Actors {
                 speaker.repeatLastUtteranceSlower(
                     SlowerRepeat.rateMultiple(
                         context, SharedPreferencesUtils.getSharedPreferences(context)));
-        case SPELL_SAVED -> speaker.spellSavedUtterance();
-        case SPELL_LAST -> unused = speaker.spellLastUtterance();
+        case SPELL_SAVED ->
+            speaker.spellSavedUtterance(
+                SpellingRate.rateMultiple(SharedPreferencesUtils.getSharedPreferences(context)));
+        case SPELL_LAST ->
+            unused =
+                speaker.spellLastUtterance(
+                    SpellingRate.rateMultiple(SharedPreferencesUtils.getSharedPreferences(context)));
         case PAUSE_OR_RESUME -> {
           boolean doPause = speaker.readyToPause();
           continuousReader.pauseOrResumeContinuousReadingState(doPause);

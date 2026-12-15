@@ -35,7 +35,8 @@ public class SpeakOptionsCopyTest {
         .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_NOTIFICATIONS)
         .setStartingAction(() -> {})
         .setRangeStartCallback((start, end) -> {})
-        .setCompletedAction(status -> {});
+        .setCompletedAction(status -> {})
+        .setRateMultiple(0.5f);
   }
 
   @Test
@@ -49,6 +50,7 @@ public class SpeakOptionsCopyTest {
     assertSame(original.mStartingAction, copy.mStartingAction);
     assertSame(original.mRangeStartCallback, copy.mRangeStartCallback);
     assertSame(original.mCompletedAction, copy.mCompletedAction);
+    assertEquals(0.5f, copy.mRateMultiple, 0f);
   }
 
   @Test

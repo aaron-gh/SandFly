@@ -306,6 +306,8 @@ public interface SpeechController {
     public @Nullable UtteranceStartRunnable mStartingAction = null;
     public @Nullable UtteranceRangeStartCallback mRangeStartCallback = null;
     public @Nullable UtteranceCompleteRunnable mCompletedAction = null;
+    /** The multiple of the speech rate the text is said at, 1 for the usual rate. */
+    public float mRateMultiple = 1f;
 
     private SpeakOptions() {} // To instantiate, use create().
 
@@ -329,6 +331,7 @@ public interface SpeechController {
       copy.mStartingAction = mStartingAction;
       copy.mRangeStartCallback = mRangeStartCallback;
       copy.mCompletedAction = mCompletedAction;
+      copy.mRateMultiple = mRateMultiple;
       return copy;
     }
 
@@ -392,6 +395,12 @@ public interface SpeechController {
       return this;
     }
 
+    @CanIgnoreReturnValue
+    public SpeakOptions setRateMultiple(float rateMultiple) {
+      mRateMultiple = rateMultiple;
+      return this;
+    }
+
     @Override
     public boolean equals(Object o) {
       if (this == o) {
@@ -410,7 +419,8 @@ public interface SpeechController {
           && Objects.equals(mNonSpeechParams, that.mNonSpeechParams)
           && Objects.equals(mStartingAction, that.mStartingAction)
           && Objects.equals(mRangeStartCallback, that.mRangeStartCallback)
-          && Objects.equals(mCompletedAction, that.mCompletedAction);
+          && Objects.equals(mCompletedAction, that.mCompletedAction)
+          && mRateMultiple == that.mRateMultiple;
     }
 
     @Override
@@ -425,7 +435,8 @@ public interface SpeechController {
           mNonSpeechParams,
           mStartingAction,
           mRangeStartCallback,
-          mCompletedAction);
+          mCompletedAction,
+          mRateMultiple);
     }
 
     @Override
