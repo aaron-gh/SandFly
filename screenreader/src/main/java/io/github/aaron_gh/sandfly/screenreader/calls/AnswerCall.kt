@@ -56,15 +56,31 @@ object AnswerCall {
   @JvmStatic
   @MainThread
   fun answer(context: Context, callState: Int, result: Consumer<Result>) {
+    answer(context, callState, "Answer call", connect = true, result)
+  }
+
+  /**
+   * Answers the ringing call as the Answer call command does, logged as [command]. With [connect]
+   * false, the notification listener is connected only to check an app's call that rang.
+   */
+  @JvmStatic
+  @MainThread
+  fun answer(
+    context: Context,
+    callState: Int,
+    command: String,
+    connect: Boolean,
+    result: Consumer<Result>,
+  ) {
     val done = Consumer<Result> {
-      log(context, "Answer call", callState, it)
+      log(context, command, callState, it)
       result.accept(it)
     }
     if (callState == TelephonyManager.CALL_STATE_RINGING) {
       done.accept(answerByTelecom(context))
       return
     }
-    CallNotifications.answer(context) { sent ->
+    CallNotifications.answer(context, connect) { sent ->
       done.accept(
         when (sent) {
           Sent.SENT -> Result.DONE
@@ -97,7 +113,7 @@ object AnswerCall {
     }
   }
 
-  /** Logs the result of the Answer call or End call [command], and what it was found with. */
+  /** Logs the result of the call [command], and what it was found with. */
   @MainThread
   internal fun log(context: Context, command: String, callState: Int, result: Result) {
     Log.i(

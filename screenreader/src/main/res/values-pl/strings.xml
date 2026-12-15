@@ -2181,12 +2181,8 @@
     <string name="command_add_braille_cell">Dodaj komórkę brajlowską</string>
     <string name="command_remove_braille_cell">Usuń komórkę brajlowską</string>
     <string name="shortcut_read_from_current_by_reading_control">Czytaj od bieżącego elementu według opcji czytania</string>
-    <string name="shortcut_activate_confirm_button">Aktywuj przycisk potwierdzenia</string>
-    <string name="shortcut_activate_cancel_button">Aktywuj przycisk anulowania</string>
     <string name="confirm_button_words_default">OK\nTak\nWyślij\nGotowe\nKontynuuj\nDalej\nZapisz\nZezwól\nAkceptuj\nPotwierdź\nPrześlij\nOdpowiedz</string>
     <string name="cancel_button_words_default">Anuluj\nNie\nZamknij\nWstecz\nOdrzuć\nOdmów\nNie zezwalaj\nNie teraz\nPomiń\nPóźniej</string>
-    <string name="no_confirm_button">Brak przycisku potwierdzenia</string>
-    <string name="no_cancel_button">Brak przycisku anulowania</string>
     <string name="title_button_command_words">Etykiety przycisków</string>
     <string name="shortcut_select_first_setting">Pierwszy element sterowania czytaniem</string>
     <string name="shortcut_character_count">Liczba znaków</string>

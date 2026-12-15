@@ -2339,12 +2339,8 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="command_add_braille_cell">ब्रेल सेल जोडा</string>
     <string name="command_remove_braille_cell">ब्रेल सेल काढा</string>
     <string name="shortcut_read_from_current_by_reading_control">वाचन नियंत्रणानुसार फोकस केलेल्या आयटमपासून वाचा</string>
-    <string name="shortcut_activate_confirm_button">पुष्टी बटण सक्रिय करा</string>
-    <string name="shortcut_activate_cancel_button">रद्द बटण सक्रिय करा</string>
     <string name="confirm_button_words_default">ठीक आहे\nहोय\nपाठवा\nपूर्ण झाले\nसुरू ठेवा\nपुढील\nसेव्ह करा\nअनुमती द्या\nस्वीकारा\nपुष्टी करा\nसबमिट करा\nउत्तर द्या\nOK\nपुढे\nजतन करा</string>
     <string name="cancel_button_words_default">रद्द करा\nनाही\nबंद करा\nमागे\nडिसमिस करा\nनकार द्या\nअनुमती देऊ नका\nआता नाही\nवगळा\nनंतर\nपरत जा</string>
-    <string name="no_confirm_button">पुष्टी बटण नाही</string>
-    <string name="no_cancel_button">रद्द बटण नाही</string>
     <string name="title_button_command_words">बटण लेबले</string>
     <string name="shortcut_select_first_setting">पहिले वाचन नियंत्रण</string>
     <string name="shortcut_character_count">वर्ण संख्या</string>

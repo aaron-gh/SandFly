@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">بریل سیل شامل کریں</string>
     <string name="command_remove_braille_cell">بریل سیل ہٹائیں</string>
     <string name="shortcut_read_from_current_by_reading_control">ریڈنگ کنٹرول کے مطابق فوکس کردہ آئٹم سے پڑھیں</string>
-    <string name="shortcut_activate_confirm_button">تصدیقی بٹن فعال کریں</string>
-    <string name="shortcut_activate_cancel_button">منسوخی بٹن فعال کریں</string>
     <string name="confirm_button_words_default">ٹھیک ہے\nہاں\nبھیجیں\nہو گیا\nجاری رکھیں\nآگے\nمحفوظ کریں\nاجازت دیں\nقبول کریں\nتصدیق کریں\nجمع کرائیں\nجواب دیں\nمکمل\nاگلا</string>
     <string name="cancel_button_words_default">منسوخ کریں\nنہیں\nبند کریں\nپیچھے\nبرخاست کریں\nمسترد کریں\nاجازت نہ دیں\nابھی نہیں\nنظر انداز کریں\nبعد میں\nچھوڑیں</string>
-    <string name="no_confirm_button">کوئی تصدیقی بٹن نہیں</string>
-    <string name="no_cancel_button">کوئی منسوخی بٹن نہیں</string>
     <string name="title_button_command_words">بٹن لیبلز</string>
     <string name="shortcut_select_first_setting">پہلا ریڈنگ کنٹرول</string>
     <string name="shortcut_character_count">حروف کی تعداد</string>

@@ -20,26 +20,37 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Rect
+import android.media.AudioManager
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.calls.AnswerCall
+import io.github.aaron_gh.sandfly.screenreader.calls.EndCall
+import java.util.function.Consumer
 
 /**
- * Activate confirm button and Activate cancel button: find a button on the screen whose label is
- * one of a list of labels, such as OK or Cancel.
+ * Primary action and Secondary action: answer a ringing call, or decline it or end the call in
+ * progress, as Answer call and End call do; without a call, find a button on the screen whose label
+ * is one of a list of labels, such as OK or Cancel.
  */
 object ButtonCommands {
 
-  /** The two commands, with the setting that holds their labels and the built-in labels. */
+  /**
+   * The two commands, with the setting that holds their labels, the built-in labels, what is
+   * spoken when there is nothing to do, the permission message and the name in the log.
+   */
   enum class Kind(
     @StringRes val valueRes: Int,
     @StringRes val labelRes: Int,
     @StringRes val wordsKeyRes: Int,
     @StringRes val defaultsRes: Int,
     @StringRes val noneRes: Int,
+    @StringRes val permissionRes: Int,
+    val logName: String,
   ) {
     CONFIRM(
       R.string.shortcut_value_activate_confirm_button,
@@ -47,6 +58,8 @@ object ButtonCommands {
       R.string.pref_confirm_button_words_key,
       R.string.confirm_button_words_default,
       R.string.no_confirm_button,
+      R.string.answer_call_permission,
+      "Primary action",
     ),
     CANCEL(
       R.string.shortcut_value_activate_cancel_button,
@@ -54,6 +67,8 @@ object ButtonCommands {
       R.string.pref_cancel_button_words_key,
       R.string.cancel_button_words_default,
       R.string.no_cancel_button,
+      R.string.end_call_permission,
+      "Secondary action",
     ),
   }
 
@@ -67,6 +82,34 @@ object ButtonCommands {
 
   private val WHITESPACE = Regex("\\s+")
   private val TRAILING_PUNCTUATION = Regex("[\\p{P}\\p{S}\\s]+$")
+
+  /**
+   * For [Kind.CONFIRM], answers a ringing call; for [Kind.CANCEL], declines a ringing call or ends
+   * the call in progress; through Telecom or the app's call notification, as Answer call and End
+   * call do. Passes the result to [result], [AnswerCall.Result.NO_CALL] when there is no call.
+   * [callState] is the TelephonyManager call state SandFly follows.
+   */
+  @JvmStatic
+  @MainThread
+  fun handleCall(context: Context, kind: Kind, callState: Int, result: Consumer<AnswerCall.Result>) {
+    val connect = connectsListener(kind, AnswerCall.audioMode(context))
+    when (kind) {
+      Kind.CONFIRM -> AnswerCall.answer(context, callState, kind.logName, connect, result)
+      Kind.CANCEL -> EndCall.end(context, callState, kind.logName, connect, result)
+    }
+  }
+
+  /**
+   * Whether [kind] connects the notification listener to look for an app's call when none is
+   * found, which takes up to two seconds: only while the [audioMode] is a ringing call's, or for
+   * [Kind.CANCEL], any call's. Outside calls the command then finds a button without waiting.
+   */
+  @VisibleForTesting
+  fun connectsListener(kind: Kind, audioMode: Int): Boolean =
+    when (kind) {
+      Kind.CONFIRM -> audioMode == AudioManager.MODE_RINGTONE
+      Kind.CANCEL -> audioMode != AudioManager.MODE_NORMAL
+    }
 
   /** Returns the command saved as [value], or null when it is neither of the two. */
   @JvmStatic

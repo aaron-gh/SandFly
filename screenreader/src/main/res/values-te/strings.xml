@@ -2327,12 +2327,8 @@
     <string name="command_add_braille_cell">బ్రెయిలీ సెల్‌ను జోడించండి</string>
     <string name="command_remove_braille_cell">బ్రెయిలీ సెల్‌ను తీసివేయండి</string>
     <string name="shortcut_read_from_current_by_reading_control">రీడింగ్ కంట్రోల్ ద్వారా ఫోకస్ చేసిన ఐటెమ్ నుండి చదవండి</string>
-    <string name="shortcut_activate_confirm_button">నిర్ధారణ బటన్‌ను యాక్టివేట్ చేయండి</string>
-    <string name="shortcut_activate_cancel_button">రద్దు బటన్‌ను యాక్టివేట్ చేయండి</string>
     <string name="confirm_button_words_default">సరే\nఅవును\nపంపు\nపూర్తయింది\nకొనసాగించు\nతదుపరి\nసేవ్ చేయి\nఅనుమతించు\nఆమోదించు\nనిర్ధారించు\nసమర్పించు\nప్రత్యుత్తరం ఇవ్వు\nపంపండి\nకొనసాగించండి\nసేవ్ చేయండి\nఅనుమతించండి\nనిర్ధారించండి</string>
     <string name="cancel_button_words_default">రద్దు చేయి\nవద్దు\nమూసివేయి\nవెనుకకు\nవిస్మరించు\nతిరస్కరించు\nఅనుమతించవద్దు\nఇప్పుడు కాదు\nస్కిప్ చేయి\nతర్వాత\nరద్దు చేయండి\nమూసివేయండి\nదాటవేయి</string>
-    <string name="no_confirm_button">నిర్ధారణ బటన్ లేదు</string>
-    <string name="no_cancel_button">రద్దు బటన్ లేదు</string>
     <string name="title_button_command_words">బటన్ లేబుల్‌లు</string>
     <string name="shortcut_select_first_setting">మొదటి రీడింగ్ కంట్రోల్</string>
     <string name="shortcut_character_count">అక్షరాల సంఖ్య</string>

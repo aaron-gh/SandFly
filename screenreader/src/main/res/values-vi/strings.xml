@@ -2329,12 +2329,8 @@
     <string name="command_add_braille_cell">Thêm ô chữ nổi</string>
     <string name="command_remove_braille_cell">Xoá ô chữ nổi</string>
     <string name="shortcut_read_from_current_by_reading_control">Đọc từ mục được đặt tiêu điểm theo chế độ điều khiển chức năng đọc</string>
-    <string name="shortcut_activate_confirm_button">Kích hoạt nút xác nhận</string>
-    <string name="shortcut_activate_cancel_button">Kích hoạt nút huỷ</string>
     <string name="confirm_button_words_default">OK\nCó\nGửi\nXong\nTiếp tục\nTiếp theo\nLưu\nCho phép\nChấp nhận\nXác nhận\nĐồng ý\nTrả lời</string>
     <string name="cancel_button_words_default">Huỷ\nKhông\nĐóng\nQuay lại\nLoại bỏ\nTừ chối\nKhông cho phép\nKhông phải bây giờ\nBỏ qua\nĐể sau\nHủy\nLúc khác</string>
-    <string name="no_confirm_button">Không có nút xác nhận</string>
-    <string name="no_cancel_button">Không có nút huỷ</string>
     <string name="title_button_command_words">Nhãn nút</string>
     <string name="shortcut_select_first_setting">Chế độ điều khiển chức năng đọc đầu tiên</string>
     <string name="shortcut_character_count">Số ký tự</string>

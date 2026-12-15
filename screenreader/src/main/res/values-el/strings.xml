@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Προσθήκη κελιού μπράιγ</string>
     <string name="command_remove_braille_cell">Κατάργηση κελιού μπράιγ</string>
     <string name="shortcut_read_from_current_by_reading_control">Ανάγνωση από το εστιασμένο στοιχείο ανά στοιχείο ελέγχου ανάγνωσης</string>
-    <string name="shortcut_activate_confirm_button">Ενεργοποίηση κουμπιού επιβεβαίωσης</string>
-    <string name="shortcut_activate_cancel_button">Ενεργοποίηση κουμπιού ακύρωσης</string>
     <string name="confirm_button_words_default">OK\nΝαι\nΑποστολή\nΤέλος\nΣυνέχεια\nΕπόμενο\nΑποθήκευση\nΝα επιτρέπεται\nΑποδοχή\nΕπιβεβαίωση\nΥποβολή\nΑπάντηση</string>
     <string name="cancel_button_words_default">Ακύρωση\nΌχι\nΚλείσιμο\nΠίσω\nΠαράβλεψη\nΑπόρριψη\nΝα μην επιτρέπεται\nΌχι τώρα\nΠαράλειψη\nΑργότερα</string>
-    <string name="no_confirm_button">Δεν υπάρχει κουμπί επιβεβαίωσης</string>
-    <string name="no_cancel_button">Δεν υπάρχει κουμπί ακύρωσης</string>
     <string name="title_button_command_words">Ετικέτες κουμπιών</string>
     <string name="shortcut_select_first_setting">Πρώτο στοιχείο ελέγχου ανάγνωσης</string>
     <string name="shortcut_character_count">Πλήθος χαρακτήρων</string>

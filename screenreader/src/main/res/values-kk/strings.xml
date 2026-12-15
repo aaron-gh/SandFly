@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Брайль ұяшығын қосу</string>
     <string name="command_remove_braille_cell">Брайль ұяшығын алып тастау</string>
     <string name="shortcut_read_from_current_by_reading_control">Фокустағы элементтен оқуды басқару элементі бойынша оқу</string>
-    <string name="shortcut_activate_confirm_button">Растау түймесін іске қосу</string>
-    <string name="shortcut_activate_cancel_button">Бас тарту түймесін іске қосу</string>
     <string name="confirm_button_words_default">OK\nИә\nЖіберу\nДайын\nЖалғастыру\nКелесі\nСақтау\nРұқсат беру\nҚабылдау\nРастау\nЖіберу\nЖауап беру\nМақұл\nЖарайды</string>
     <string name="cancel_button_words_default">Бас тарту\nЖоқ\nЖабу\nАртқа\nЖасыру\nТыйым салу\nРұқсат бермеу\nҚазір емес\nӨткізіп жіберу\nКейінірек\nҚабылдамау</string>
-    <string name="no_confirm_button">Растау түймесі жоқ</string>
-    <string name="no_cancel_button">Бас тарту түймесі жоқ</string>
     <string name="title_button_command_words">Түйме белгілері</string>
     <string name="shortcut_select_first_setting">Бірінші оқуды басқару элементі</string>
     <string name="shortcut_character_count">Таңбалар саны</string>

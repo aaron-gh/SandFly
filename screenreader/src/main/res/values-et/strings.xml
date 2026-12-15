@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Lisa punktkirjalahter</string>
     <string name="command_remove_braille_cell">Eemalda punktkirjalahter</string>
     <string name="shortcut_read_from_current_by_reading_control">Loe fookuses olevast üksusest lugemise juhtelemendi järgi</string>
-    <string name="shortcut_activate_confirm_button">Aktiveeri kinnitusnupp</string>
-    <string name="shortcut_activate_cancel_button">Aktiveeri tühistusnupp</string>
     <string name="confirm_button_words_default">OK\nJah\nSaada\nValmis\nJätka\nJärgmine\nSalvesta\nLuba\nNõustu\nKinnita\nEsita\nVasta</string>
     <string name="cancel_button_words_default">Tühista\nEi\nSule\nTagasi\nLoobu\nKeela\nÄra luba\nMitte praegu\nJäta vahele\nHiljem</string>
-    <string name="no_confirm_button">Kinnitusnuppu pole</string>
-    <string name="no_cancel_button">Tühistusnuppu pole</string>
     <string name="title_button_command_words">Nupusildid</string>
     <string name="shortcut_select_first_setting">Esimene lugemise juhtelement</string>
     <string name="shortcut_character_count">Tähemärkide arv</string>

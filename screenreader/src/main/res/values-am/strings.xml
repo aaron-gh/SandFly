@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">የብሬይል ሕዋስ አክል</string>
     <string name="command_remove_braille_cell">የብሬይል ሕዋስ አስወግድ</string>
     <string name="shortcut_read_from_current_by_reading_control">ከትኩረት ንጥል በንባብ መቆጣጠሪያ አንብብ</string>
-    <string name="shortcut_activate_confirm_button">የማረጋገጫ አዝራርን አግብር</string>
-    <string name="shortcut_activate_cancel_button">የሰርዝ አዝራርን አግብር</string>
     <string name="confirm_button_words_default">እሺ\nአዎ\nላክ\nተከናውኗል\nቀጥል\nቀጣይ\nአስቀምጥ\nፍቀድ\nተቀበል\nአረጋግጥ\nአስገባ\nመልስ</string>
     <string name="cancel_button_words_default">ይቅር\nአይ\nዝጋ\nተመለስ\nአሰናብት\nከልክል\nአትፍቀድ\nአሁን አይደለም\nዝለል\nበኋላ</string>
-    <string name="no_confirm_button">የማረጋገጫ አዝራር የለም</string>
-    <string name="no_cancel_button">የሰርዝ አዝራር የለም</string>
     <string name="title_button_command_words">የአዝራር መሰየሚያዎች</string>
     <string name="shortcut_select_first_setting">የመጀመሪያው የንባብ መቆጣጠሪያ</string>
     <string name="shortcut_character_count">የቁምፊ ብዛት</string>

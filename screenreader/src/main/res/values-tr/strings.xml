@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">Braille hücresi ekle</string>
     <string name="command_remove_braille_cell">Braille hücresini kaldır</string>
     <string name="shortcut_read_from_current_by_reading_control">Odaklanan öğeden okuma kontrolüne göre oku</string>
-    <string name="shortcut_activate_confirm_button">Onay düğmesini etkinleştir</string>
-    <string name="shortcut_activate_cancel_button">İptal düğmesini etkinleştir</string>
     <string name="confirm_button_words_default">Tamam\nEvet\nGönder\nBitti\nDevam\nİleri\nKaydet\nİzin ver\nKabul et\nOnayla\nDevam et\nYanıtla</string>
     <string name="cancel_button_words_default">İptal\nHayır\nKapat\nGeri\nYok say\nReddet\nİzin verme\nŞimdi değil\nAtla\nDaha sonra</string>
-    <string name="no_confirm_button">Onay düğmesi yok</string>
-    <string name="no_cancel_button">İptal düğmesi yok</string>
     <string name="title_button_command_words">Düğme etiketleri</string>
     <string name="shortcut_select_first_setting">İlk okuma kontrolü</string>
     <string name="shortcut_character_count">Karakter sayısı</string>

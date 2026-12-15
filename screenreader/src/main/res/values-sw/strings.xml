@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Ongeza seli ya nukta nundu</string>
     <string name="command_remove_braille_cell">Ondoa seli ya nukta nundu</string>
     <string name="shortcut_read_from_current_by_reading_control">Soma kuanzia kipengee kilichoangaziwa kwa kidhibiti cha kusoma</string>
-    <string name="shortcut_activate_confirm_button">Washa kitufe cha kuthibitisha</string>
-    <string name="shortcut_activate_cancel_button">Washa kitufe cha kughairi</string>
     <string name="confirm_button_words_default">Sawa\nNdiyo\nTuma\nNimemaliza\nEndelea\nInayofuata\nHifadhi\nRuhusu\nKubali\nThibitisha\nWasilisha\nJibu</string>
     <string name="cancel_button_words_default">Ghairi\nHapana\nFunga\nRudi\nOndoa\nKataa\nUsiruhusu\nSi sasa\nRuka\nBaadaye</string>
-    <string name="no_confirm_button">Hakuna kitufe cha kuthibitisha</string>
-    <string name="no_cancel_button">Hakuna kitufe cha kughairi</string>
     <string name="title_button_command_words">Lebo za vitufe</string>
     <string name="shortcut_select_first_setting">Kidhibiti cha kwanza cha kusoma</string>
     <string name="shortcut_character_count">Idadi ya herufi</string>

@@ -2335,12 +2335,8 @@
     <string name="command_add_braille_cell">ବ୍ରେଲି ସେଲ ଯୋଡ଼ନ୍ତୁ</string>
     <string name="command_remove_braille_cell">ବ୍ରେଲି ସେଲ କାଢ଼ନ୍ତୁ</string>
     <string name="shortcut_read_from_current_by_reading_control">ପଢ଼ିବା ନିୟନ୍ତ୍ରଣ ଅନୁସାରେ ଫୋକସ ହୋଇଥିବା ଆଇଟମରୁ ପଢ଼ନ୍ତୁ</string>
-    <string name="shortcut_activate_confirm_button">ନିଶ୍ଚିତ ବଟନ ସକ୍ରିୟ କରନ୍ତୁ</string>
-    <string name="shortcut_activate_cancel_button">ବାତିଲ ବଟନ ସକ୍ରିୟ କରନ୍ତୁ</string>
     <string name="confirm_button_words_default">ଠିକ ଅଛି\nOK\nହଁ\nପଠାନ୍ତୁ\nହୋଇଗଲା\nଜାରି ରଖନ୍ତୁ\nପରବର୍ତ୍ତୀ\nସେଭ କରନ୍ତୁ\nଅନୁମତି ଦିଅନ୍ତୁ\nଗ୍ରହଣ କରନ୍ତୁ\nନିଶ୍ଚିତ କରନ୍ତୁ\nଦାଖଲ କରନ୍ତୁ\nଉତ୍ତର ଦିଅନ୍ତୁ</string>
     <string name="cancel_button_words_default">ବାତିଲ କରନ୍ତୁ\nବାତିଲ\nନା\nନାହିଁ\nବନ୍ଦ କରନ୍ତୁ\nପଛକୁ\nଖାରଜ କରନ୍ତୁ\nଅସ୍ୱୀକାର କରନ୍ତୁ\nଅନୁମତି ଦିଅନ୍ତୁ ନାହିଁ\nବର୍ତ୍ତମାନ ନୁହେଁ\nବାଦ ଦିଅନ୍ତୁ\nପରେ</string>
-    <string name="no_confirm_button">କୌଣସି ନିଶ୍ଚିତ ବଟନ ନାହିଁ</string>
-    <string name="no_cancel_button">କୌଣସି ବାତିଲ ବଟନ ନାହିଁ</string>
     <string name="title_button_command_words">ବଟନ ଲେବଲ</string>
     <string name="shortcut_select_first_setting">ପ୍ରଥମ ପଢ଼ିବା ନିୟନ୍ତ୍ରଣ</string>
     <string name="shortcut_character_count">ଅକ୍ଷର ସଂଖ୍ୟା</string>

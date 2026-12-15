@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">점자 셀 추가</string>
     <string name="command_remove_braille_cell">점자 셀 삭제</string>
     <string name="shortcut_read_from_current_by_reading_control">읽기 제어 설정별로 포커스가 설정된 항목부터 읽기</string>
-    <string name="shortcut_activate_confirm_button">확인 버튼 활성화</string>
-    <string name="shortcut_activate_cancel_button">취소 버튼 활성화</string>
     <string name="confirm_button_words_default">확인\n예\n보내기\n전송\n완료\n계속\n다음\n저장\n허용\n수락\n동의\n제출\n답장</string>
     <string name="cancel_button_words_default">취소\n아니요\n닫기\n뒤로\n뒤로 가기\n무시\n거부\n허용 안함\n허용 안 함\n나중에\n건너뛰기\n다음에</string>
-    <string name="no_confirm_button">확인 버튼 없음</string>
-    <string name="no_cancel_button">취소 버튼 없음</string>
     <string name="title_button_command_words">버튼 라벨</string>
     <string name="shortcut_select_first_setting">첫 번째 읽기 제어 설정</string>
     <string name="shortcut_character_count">글자 수</string>

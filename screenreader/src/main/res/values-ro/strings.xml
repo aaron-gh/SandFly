@@ -2343,12 +2343,8 @@
     <string name="command_add_braille_cell">Adaugă o celulă braille</string>
     <string name="command_remove_braille_cell">Elimină celula braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Citește din elementul focalizat după comanda pentru citire</string>
-    <string name="shortcut_activate_confirm_button">Activează butonul de confirmare</string>
-    <string name="shortcut_activate_cancel_button">Activează butonul de anulare</string>
     <string name="confirm_button_words_default">OK\nDa\nTrimite\nGata\nContinuă\nÎnainte\nSalvează\nPermite\nAcceptă\nConfirmă\nTrimite\nRăspunde</string>
     <string name="cancel_button_words_default">Anulează\nNu\nÎnchide\nÎnapoi\nRespinge\nRefuză\nNu permite\nNu acum\nOmite\nMai târziu</string>
-    <string name="no_confirm_button">Niciun buton de confirmare</string>
-    <string name="no_cancel_button">Niciun buton de anulare</string>
     <string name="title_button_command_words">Etichete de butoane</string>
     <string name="shortcut_select_first_setting">Prima comandă pentru citire</string>
     <string name="shortcut_character_count">Numărul de caractere</string>

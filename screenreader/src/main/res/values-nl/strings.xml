@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">Braillecel toevoegen</string>
     <string name="command_remove_braille_cell">Braillecel verwijderen</string>
     <string name="shortcut_read_from_current_by_reading_control">Voorlezen vanaf gefocust item per leesinstelling</string>
-    <string name="shortcut_activate_confirm_button">Bevestigingsknop activeren</string>
-    <string name="shortcut_activate_cancel_button">Annuleerknop activeren</string>
     <string name="confirm_button_words_default">OK\nJa\nVerzenden\nKlaar\nDoorgaan\nVolgende\nOpslaan\nToestaan\nAccepteren\nBevestigen\nIndienen\nBeantwoorden</string>
     <string name="cancel_button_words_default">Annuleren\nNee\nSluiten\nTerug\nNegeren\nWeigeren\nNiet toestaan\nNiet nu\nOverslaan\nLater</string>
-    <string name="no_confirm_button">Geen bevestigingsknop</string>
-    <string name="no_cancel_button">Geen annuleerknop</string>
     <string name="title_button_command_words">Knoplabels</string>
     <string name="shortcut_select_first_setting">Eerste leesinstelling</string>
     <string name="shortcut_character_count">Aantal tekens</string>

@@ -2365,12 +2365,8 @@
     <string name="command_add_braille_cell">إضافة خلية برايل</string>
     <string name="command_remove_braille_cell">إزالة خلية برايل</string>
     <string name="shortcut_read_from_current_by_reading_control">القراءة من العنصر المركَّز عليه حسب عنصر التحكّم في القراءة</string>
-    <string name="shortcut_activate_confirm_button">تفعيل زر التأكيد</string>
-    <string name="shortcut_activate_cancel_button">تفعيل زر الإلغاء</string>
     <string name="confirm_button_words_default">حسنًا\nنعم\nإرسال\nتم\nمتابعة\nالتالي\nحفظ\nالسماح\nقبول\nتأكيد\nتقديم\nرد</string>
     <string name="cancel_button_words_default">إلغاء\nلا\nإغلاق\nرجوع\nتجاهل\nرفض\nعدم السماح\nليس الآن\nتخطي\nلاحقًا</string>
-    <string name="no_confirm_button">لا يوجد زر تأكيد</string>
-    <string name="no_cancel_button">لا يوجد زر إلغاء</string>
     <string name="title_button_command_words">تسميات الأزرار</string>
     <string name="shortcut_select_first_setting">العنصر الأول للتحكّم في القراءة</string>
     <string name="shortcut_character_count">عدد الأحرف</string>

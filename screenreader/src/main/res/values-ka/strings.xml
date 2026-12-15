@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">ბრაილის უჯრის დამატება</string>
     <string name="command_remove_braille_cell">ბრაილის უჯრის ამოშლა</string>
     <string name="shortcut_read_from_current_by_reading_control">ფოკუსში მოქცეული ერთეულიდან წაკითხვა კითხვის მართვით</string>
-    <string name="shortcut_activate_confirm_button">დადასტურების ღილაკის გააქტიურება</string>
-    <string name="shortcut_activate_cancel_button">გაუქმების ღილაკის გააქტიურება</string>
     <string name="confirm_button_words_default">OK\nდიახ\nგაგზავნა\nმზადაა\nგაგრძელება\nშემდეგი\nშენახვა\nდაშვება\nმიღება\nდადასტურება\nწარდგენა\nპასუხი\nკარგი\nვეთანხმები</string>
     <string name="cancel_button_words_default">გაუქმება\nარა\nდახურვა\nუკან\nუგულებელყოფა\nუარყოფა\nარ დაიშვას\nახლა არა\nგამოტოვება\nმოგვიანებით</string>
-    <string name="no_confirm_button">დადასტურების ღილაკი არ არის</string>
-    <string name="no_cancel_button">გაუქმების ღილაკი არ არის</string>
     <string name="title_button_command_words">ღილაკების წარწერები</string>
     <string name="shortcut_select_first_setting">კითხვის მართვის პირველი საშუალება</string>
     <string name="shortcut_character_count">სიმბოლოების რაოდენობა</string>

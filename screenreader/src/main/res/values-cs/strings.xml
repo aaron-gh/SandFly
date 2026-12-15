@@ -2166,12 +2166,8 @@
     <string name="command_add_braille_cell">Přidat braillskou buňku</string>
     <string name="command_remove_braille_cell">Odebrat braillskou buňku</string>
     <string name="shortcut_read_from_current_by_reading_control">Přečíst od zaměřené položky podle ovládání čtení</string>
-    <string name="shortcut_activate_confirm_button">Aktivovat potvrzovací tlačítko</string>
-    <string name="shortcut_activate_cancel_button">Aktivovat tlačítko zrušení</string>
     <string name="confirm_button_words_default">OK\nAno\nOdeslat\nHotovo\nPokračovat\nDalší\nUložit\nPovolit\nPřijmout\nPotvrdit\nPoslat\nOdpovědět</string>
     <string name="cancel_button_words_default">Zrušit\nNe\nZavřít\nZpět\nZamítnout\nOdmítnout\nNepovolovat\nTeď ne\nPřeskočit\nPozději</string>
-    <string name="no_confirm_button">Žádné potvrzovací tlačítko</string>
-    <string name="no_cancel_button">Žádné tlačítko zrušení</string>
     <string name="title_button_command_words">Popisky tlačítek</string>
     <string name="shortcut_select_first_setting">První ovládací prvek čtení</string>
     <string name="shortcut_character_count">Počet znaků</string>

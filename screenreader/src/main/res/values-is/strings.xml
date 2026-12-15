@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Bæta við blindraletursreit</string>
     <string name="command_remove_braille_cell">Fjarlægja blindraletursreit</string>
     <string name="shortcut_read_from_current_by_reading_control">Lesa frá atriði í fókus eftir lesstýringu</string>
-    <string name="shortcut_activate_confirm_button">Virkja staðfestingarhnapp</string>
-    <string name="shortcut_activate_cancel_button">Virkja hætta við-hnapp</string>
     <string name="confirm_button_words_default">OK\nÍ lagi\nJá\nSenda\nLokið\nHalda áfram\nÁfram\nNæsta\nVista\nLeyfa\nSamþykkja\nStaðfesta\nSenda inn\nSvara</string>
     <string name="cancel_button_words_default">Hætta við\nNei\nLoka\nTil baka\nHunsa\nHafna\nEkki leyfa\nEkki núna\nSleppa\nSeinna</string>
-    <string name="no_confirm_button">Enginn staðfestingarhnappur</string>
-    <string name="no_cancel_button">Enginn hætta við-hnappur</string>
     <string name="title_button_command_words">Hnappaheiti</string>
     <string name="shortcut_select_first_setting">Fyrsta lesstýring</string>
     <string name="shortcut_character_count">Stafafjöldi</string>

@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">බ්‍රේල් කොටුව එක් කරන්න</string>
     <string name="command_remove_braille_cell">බ්‍රේල් කොටුව ඉවත් කරන්න</string>
     <string name="shortcut_read_from_current_by_reading_control">කියවීම් පාලනය අනුව අවධානය යොමු කළ අයිතමයෙන් කියවන්න</string>
-    <string name="shortcut_activate_confirm_button">තහවුරු කිරීමේ බොත්තම සක්‍රිය කරන්න</string>
-    <string name="shortcut_activate_cancel_button">අවලංගු කිරීමේ බොත්තම සක්‍රිය කරන්න</string>
     <string name="confirm_button_words_default">හරි\nඔව්\nයවන්න\nනිමයි\nඉදිරියට\nඊළඟ\nසුරකින්න\nඉඩ දෙන්න\nපිළිගන්න\nතහවුරු කරන්න\nඉදිරිපත් කරන්න\nපිළිතුරු දෙන්න</string>
     <string name="cancel_button_words_default">අවලංගු කරන්න\nනැත\nවසන්න\nආපසු\nඉවත ලන්න\nප්‍රතික්ෂේප කරන්න\nඉඩ නොදෙන්න\nදැන් නොවේ\nමඟ හරින්න\nපසුව</string>
-    <string name="no_confirm_button">තහවුරු කිරීමේ බොත්තමක් නැත</string>
-    <string name="no_cancel_button">අවලංගු කිරීමේ බොත්තමක් නැත</string>
     <string name="title_button_command_words">බොත්තම් ලේබල</string>
     <string name="shortcut_select_first_setting">පළමු කියවීම් පාලනය</string>
     <string name="shortcut_character_count">අනුලකුණු ගණන</string>

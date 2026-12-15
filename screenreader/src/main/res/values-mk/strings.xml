@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Додај брајова ќелија</string>
     <string name="command_remove_braille_cell">Отстрани брајова ќелија</string>
     <string name="shortcut_read_from_current_by_reading_control">Читај од нагласената ставка по контрола за читање</string>
-    <string name="shortcut_activate_confirm_button">Активирај копче за потврда</string>
-    <string name="shortcut_activate_cancel_button">Активирај копче за откажување</string>
     <string name="confirm_button_words_default">Во ред\nДа\nИспрати\nГотово\nПродолжи\nСледно\nЗачувај\nДозволи\nПрифати\nПотврди\nПоднеси\nОдговори\nOK</string>
     <string name="cancel_button_words_default">Откажи\nНе\nЗатвори\nНазад\nОтфрли\nОдбиј\nНе дозволувај\nНе сега\nПрескокни\nПодоцна</string>
-    <string name="no_confirm_button">Нема копче за потврда</string>
-    <string name="no_cancel_button">Нема копче за откажување</string>
     <string name="title_button_command_words">Натписи на копчињата</string>
     <string name="shortcut_select_first_setting">Прва контрола за читање</string>
     <string name="shortcut_character_count">Број на знаци</string>

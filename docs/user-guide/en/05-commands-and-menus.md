@@ -19,7 +19,7 @@ Commands and SandFly menu items that open a settings screen, such as **Speech hi
 - **Navigation**: next and previous item, the item above, below, left and right, first and last item on the screen, containers, windows, and **Focus text inside items separately**.
 - **Navigation setting**: the **Navigation** menu, **Page navigation**, and next and previous navigation setting.
 - **Object navigation** and **Screen review**: commands for desktop-style object navigation and the review cursor, mostly for keyboards. See [](#keyboards).
-- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Activate confirm button**, **Activate cancel button**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open SandFly menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, **Double tap taps the screen in this app**, **Ctrl in this app**, **Screen grid**, **Saved points** and **Name this point**.
+- **Activation**: **Activate**, **Touch and hold**, **Activate with a tap**, **Hold a touch on the focused item**, **Primary action**, **Secondary action**, **Show custom actions**, **Addresses and numbers**, **Add or edit labels**, **Open SandFly menu**, **Pass through system gesture**, **Turn direct touch on or off for this app**, **Double tap taps the screen in this app**, **Ctrl in this app**, **Screen grid**, **Saved points** and **Name this point**.
 - **Swipes on item**: **Swipe up on item**, **Swipe down on item**, **Swipe left on item**, **Swipe right on item**, **Hold then swipe up on item**, **Hold then swipe down on item**, **Hold then swipe left on item**, **Hold then swipe right on item**, **Swipe up on screen**, **Swipe down on screen**, **Swipe left on screen** and **Swipe right on screen**. See [](#touch-swipe-on-item).
 - **Scrolling**: scroll forward, back, up, down, left and right, to the top and to the bottom, **Refresh**, **Zoom in** and **Zoom out**.
 - **Navigate by text** and **Navigate by element**: next and previous character, word, line, sentence, paragraph, heading, link, control, button, list, table, landmark and other kinds of item.
@@ -70,11 +70,14 @@ These categories list what you add yourself, and are shown only when they have c
 
 When none of these applies, SandFly says "No position". With VoiceOver gestures, a three-finger tap runs it.
 
-#### Activate confirm button and Activate cancel button {#commands-button-commands}
+#### Primary action and Secondary action {#commands-button-commands}
 
-**Activate confirm button** and **Activate cancel button**, in the **Activation** category and unassigned by default, activate a button on the screen by its label, without moving focus. **Activate confirm button** looks for labels such as **OK**, **Yes**, **Send**, **Done**, **Next**, **Save** and **Allow**; **Activate cancel button** for labels such as **Cancel**, **No**, **Close**, **Back**, **Not now** and **Skip**. A label matches when it is the same word, ignoring case and punctuation at the end.
+**Primary action** and **Secondary action**, in the **Activation** category and unassigned by default, answer and end calls, or activate a button on the screen by its label.
 
-SandFly looks in the active window first, such as a dialog, then in the other app windows from the top. When several buttons match, the one nearest to the focused item is activated; with no focused item, the lowest one on the screen. When no button matches, SandFly says "No confirm button" or "No cancel button".
+- While a call rings, **Primary action** answers it and **Secondary action** declines it. During a call, **Secondary action** ends it. Calls are answered and ended as with **Answer call** and **End call**, including the calls of apps such as WhatsApp; see [](#commands-calls).
+- Otherwise, they activate a button on the screen by its label, without moving focus. **Primary action** looks for labels such as **OK**, **Yes**, **Send**, **Done**, **Next**, **Save** and **Allow**; **Secondary action** for labels such as **Cancel**, **No**, **Close**, **Back**, **Not now** and **Skip**. A label matches when it is the same word, ignoring case and punctuation at the end.
+
+SandFly looks in the active window first, such as a dialog, then in the other app windows from the top. When several buttons match, the one nearest to the focused item is activated; with no focused item, the lowest one on the screen. When no button matches, SandFly says "No primary action" or "No secondary action".
 
 To change the labels, choose the command in **Commands**, then **Button labels**, and enter one label per line. Your list replaces the built-in one. To use the built-in list again, delete every label.
 
@@ -85,6 +88,8 @@ To change the labels, choose the command in **Commands**, then **Button labels**
 - **Answer call** answers the ringing call. SandFly says "No incoming call" when none rings.
 - **End call** declines the ringing call, or else ends the call in progress. SandFly says "No call" when there is none.
 - **Say caller** says the caller of the ringing call, also with **Verbosity** > **Announce caller** off. SandFly says "No incoming call" when none rings. See [](#verbosity-announcements).
+
+**Primary action** and **Secondary action** also answer, decline and end calls. See [](#commands-button-commands).
 
 Phone calls are answered and ended through Android. The first time, SandFly requests permission to answer calls. The calls of apps are answered, declined and ended with the buttons of their call notification. Ending a call in progress needs notification access for SandFly. See [](#notifications-access).
 
@@ -100,7 +105,7 @@ The command screen has these items and groups:
 - **Run command**: closes SandFly settings, which brings back the app shown before, and runs the command there after one second. Available only while SandFly is on.
 - **Add to SandFly menu**: adds the command at the end of the SandFly menu. While the command is in the SandFly menu or one of its submenus, the item is **Remove from SandFly menu**, which takes it out of the SandFly menu and its submenus. Custom menus aren't changed. See [](#commands-edit-menu).
 - **Add to edge menu**: adds the command at the end of the edge menu or submenu you choose. The edge is a menu while its switch is on. See [](#gestures-edge-menus).
-- **Button labels**: only for **Activate confirm button** and **Activate cancel button**, the labels that the command looks for. See [](#commands-button-commands).
+- **Button labels**: only for **Primary action** and **Secondary action**, the labels that the command looks for. See [](#commands-button-commands).
 - **Gestures**: the gestures that run the command. To remove one, choose it, then **Remove gesture**.
 - **Quick Tasks**: the gestures that run the command while Quick Tasks are on, with **Add Quick Tasks gesture**. To take one out of Quick Tasks, choose it, then **Remove from Quick Tasks**. See [](#gestures-quick-tasks).
 - **Arrow key navigation**: the arrow keys of arrow key navigation that run the command, with **Add arrow keys** and **Remove arrow keys**. The group is shown only with a keymap that has arrow key navigation. See [](#keyboards).

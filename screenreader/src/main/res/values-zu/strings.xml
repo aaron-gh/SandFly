@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Engeza iseli le-braille</string>
     <string name="command_remove_braille_cell">Susa iseli le-braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Funda okuvela entweni egxilisiwe ngesilawuli sokufunda</string>
-    <string name="shortcut_activate_confirm_button">Sebenzisa inkinobho yokuqinisekisa</string>
-    <string name="shortcut_activate_cancel_button">Sebenzisa inkinobho yokukhansela</string>
     <string name="confirm_button_words_default">Kulungile\nYebo\nThumela\nKwenziwe\nQhubeka\nOkulandelayo\nLondoloza\nVumela\nYamukela\nQinisekisa\nHambisa\nPhendula\nOK\nKulandelayo</string>
     <string name="cancel_button_words_default">Khansela\nCha\nVala\nEmuva\nCashisa\nYenqaba\nUngavumeli\nHhayi manje\nYeqa\nKamuva\nBuyela emuva</string>
-    <string name="no_confirm_button">Ayikho inkinobho yokuqinisekisa</string>
-    <string name="no_cancel_button">Ayikho inkinobho yokukhansela</string>
     <string name="title_button_command_words">Amalebula ezinkinobho</string>
     <string name="shortcut_select_first_setting">Isilawuli sokufunda sokuqala</string>
     <string name="shortcut_character_count">Inani lezinhlamvu</string>

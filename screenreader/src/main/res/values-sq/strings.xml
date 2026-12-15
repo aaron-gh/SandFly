@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Shto qelizë breil</string>
     <string name="command_remove_braille_cell">Hiq qelizën breil</string>
     <string name="shortcut_read_from_current_by_reading_control">Lexo nga artikulli në fokus sipas kontrollit të leximit</string>
-    <string name="shortcut_activate_confirm_button">Aktivizo butonin e konfirmimit</string>
-    <string name="shortcut_activate_cancel_button">Aktivizo butonin e anulimit</string>
     <string name="confirm_button_words_default">OK\nPo\nDërgo\nU krye\nVazhdo\nTjetër\nRuaj\nLejo\nPranoj\nKonfirmo\nParaqit\nPërgjigju\nNë rregull\nPrano</string>
     <string name="cancel_button_words_default">Anulo\nJo\nMbyll\nPrapa\nHiq\nRefuzo\nMos lejo\nJo tani\nKapërce\nMë vonë\nKthehu</string>
-    <string name="no_confirm_button">Nuk ka buton konfirmimi</string>
-    <string name="no_cancel_button">Nuk ka buton anulimi</string>
     <string name="title_button_command_words">Etiketat e butonave</string>
     <string name="shortcut_select_first_setting">Kontrolli i parë i leximit</string>
     <string name="shortcut_character_count">Numri i karaktereve</string>

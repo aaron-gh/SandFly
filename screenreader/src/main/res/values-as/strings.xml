@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">ব্ৰেইল ঘৰ যোগ দিয়ক</string>
     <string name="command_remove_braille_cell">ব্ৰেইল ঘৰ আঁতৰাওক</string>
     <string name="shortcut_read_from_current_by_reading_control">পঢ়াৰ নিয়ন্ত্ৰণ অনুসৰি ফ’কাছ কৰা বস্তুৰ পৰা পঢ়ক</string>
-    <string name="shortcut_activate_confirm_button">নিশ্চিত কৰা বুটাম সক্ৰিয় কৰক</string>
-    <string name="shortcut_activate_cancel_button">বাতিল কৰা বুটাম সক্ৰিয় কৰক</string>
     <string name="confirm_button_words_default">ঠিক আছে\nহয়\nপঠিয়াওক\nহ’ল\nঅব্যাহত ৰাখক\nপৰৱৰ্তী\nছেভ কৰক\nঅনুমতি দিয়ক\nগ্ৰহণ কৰক\nনিশ্চিত কৰক\nদাখিল কৰক\nউত্তৰ দিয়ক</string>
     <string name="cancel_button_words_default">বাতিল কৰক\nনহয়\nবন্ধ কৰক\nউভতি যাওক\nঅগ্ৰাহ্য কৰক\nঅস্বীকাৰ কৰক\nঅনুমতি নিদিব\nএতিয়া নহয়\nএৰি যাওক\nপিছত</string>
-    <string name="no_confirm_button">নিশ্চিত কৰা বুটাম নাই</string>
-    <string name="no_cancel_button">বাতিল কৰা বুটাম নাই</string>
     <string name="title_button_command_words">বুটামৰ লেবেল</string>
     <string name="shortcut_select_first_setting">পঢ়াৰ প্ৰথম নিয়ন্ত্ৰণ</string>
     <string name="shortcut_character_count">বৰ্ণৰ সংখ্যা</string>

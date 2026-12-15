@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Gehitu braille-gelaxka</string>
     <string name="command_remove_braille_cell">Kendu braille-gelaxka</string>
     <string name="shortcut_read_from_current_by_reading_control">Irakurri fokutik irakurketa kontrolatzeko aukeraren arabera</string>
-    <string name="shortcut_activate_confirm_button">Aktibatu berresteko botoia</string>
-    <string name="shortcut_activate_cancel_button">Aktibatu uzteko botoia</string>
     <string name="confirm_button_words_default">Ados\nBai\nBidali\nEginda\nJarraitu\nHurrengoa\nGorde\nBaimendu\nOnartu\nBerretsi\nIgorri\nErantzun</string>
     <string name="cancel_button_words_default">Utzi\nEz\nItxi\nAtzera\nBaztertu\nUkatu\nEz baimendu\nOrain ez\nSaltatu\nGeroago</string>
-    <string name="no_confirm_button">Ez dago berresteko botoirik</string>
-    <string name="no_cancel_button">Ez dago uzteko botoirik</string>
     <string name="title_button_command_words">Botoien etiketak</string>
     <string name="shortcut_select_first_setting">Irakurketa kontrolatzeko lehen aukera</string>
     <string name="shortcut_character_count">Karaktere kopurua</string>

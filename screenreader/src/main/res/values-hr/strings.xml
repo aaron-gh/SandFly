@@ -2343,12 +2343,8 @@
     <string name="command_add_braille_cell">Dodaj brajičnu ćeliju</string>
     <string name="command_remove_braille_cell">Ukloni brajičnu ćeliju</string>
     <string name="shortcut_read_from_current_by_reading_control">Čitanje od fokusirane stavke po kontroli za čitanje</string>
-    <string name="shortcut_activate_confirm_button">Aktiviraj gumb za potvrdu</string>
-    <string name="shortcut_activate_cancel_button">Aktiviraj gumb za odustajanje</string>
     <string name="confirm_button_words_default">U redu\nDa\nPošalji\nGotovo\nNastavi\nDalje\nSpremi\nDopusti\nPrihvati\nPotvrdi\nPredaj\nOdgovori</string>
     <string name="cancel_button_words_default">Odustani\nNe\nZatvori\nNatrag\nOdbaci\nOdbij\nNemoj dopustiti\nNe sada\nPreskoči\nKasnije</string>
-    <string name="no_confirm_button">Nema gumba za potvrdu</string>
-    <string name="no_cancel_button">Nema gumba za odustajanje</string>
     <string name="title_button_command_words">Oznake gumba</string>
     <string name="shortcut_select_first_setting">Prva kontrola za čitanje</string>
     <string name="shortcut_character_count">Broj znakova</string>

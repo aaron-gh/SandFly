@@ -2331,12 +2331,8 @@
     <string name="command_add_braille_cell">点字のマスを追加</string>
     <string name="command_remove_braille_cell">点字のマスを削除</string>
     <string name="shortcut_read_from_current_by_reading_control">フォーカスした項目から読み上げコントロール単位で読み上げ</string>
-    <string name="shortcut_activate_confirm_button">確定ボタンを有効にする</string>
-    <string name="shortcut_activate_cancel_button">キャンセル ボタンを有効にする</string>
     <string name="confirm_button_words_default">OK\nはい\n送信\n完了\n続行\n次へ\n保存\n許可\n同意する\n確認\n送信\n返信\n確定\n同意</string>
     <string name="cancel_button_words_default">キャンセル\nいいえ\n閉じる\n戻る\n閉じる\n拒否\n許可しない\n今はしない\nスキップ\n後で</string>
-    <string name="no_confirm_button">確定ボタンがありません</string>
-    <string name="no_cancel_button">キャンセル ボタンがありません</string>
     <string name="title_button_command_words">ボタンのラベル</string>
     <string name="shortcut_select_first_setting">最初の読み上げコントロール</string>
     <string name="shortcut_character_count">文字数</string>
