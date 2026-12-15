@@ -38,4 +38,36 @@ class MainThreadStallLoggerTest {
 
     assertEquals(12, note.split(" < ").size)
   }
+
+  @Test
+  fun describeMessage_namesTheCallbackClass() {
+    assertEquals(
+      "FocusProcessorForLogicalNavigation\$\$ExternalSyntheticLambda28",
+      MainThreadStallLogger.describeMessage(
+        "<<<<< Finished to Handler (android.os.Handler) {b542f04} " +
+          "io.github.aaron_gh.sandfly.screenreader.focusmanagement." +
+          "FocusProcessorForLogicalNavigation\$\$ExternalSyntheticLambda28@880e57"
+      ),
+    )
+  }
+
+  @Test
+  fun describeMessage_withoutCallback_namesTheHandlerClass() {
+    assertEquals(
+      "HandlerCaller\$MyHandler",
+      MainThreadStallLogger.describeMessage(
+        "<<<<< Finished to Handler (com.android.internal.os.HandlerCaller\$MyHandler) {7211cb4} null"
+      ),
+    )
+  }
+
+  @Test
+  fun describeMessage_unknownFormat_isKeptShort() {
+    assertEquals("x".repeat(80), MainThreadStallLogger.describeMessage("x".repeat(200)))
+  }
+
+  @Test
+  fun workSince_whileStallsAreNotLogged_isNull() {
+    assertEquals(null, MainThreadStallLogger.workSince(0))
+  }
 }

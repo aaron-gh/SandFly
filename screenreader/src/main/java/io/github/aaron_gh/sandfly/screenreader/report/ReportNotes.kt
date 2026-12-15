@@ -267,6 +267,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     private const val MAX_WINDOW_ENTRIES = 10
 
     /**
+     * Touch ends that the main thread handled late and hovers that took long to focus their item;
+     * see [LateInputNotes].
+     */
+    @JvmField val lateInput = ReportNotes(MAX_ENTRIES)
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.
