@@ -158,14 +158,21 @@ class MathEditorActivity : AppCompatActivity() {
     val text = input.text.toString()
     if (text.isBlank()) {
       result = ""
-      spoken.text = ""
-      written.text = ""
+      setValue(spoken, "")
+      setValue(written, "")
       return
     }
     val math: MathNode = MathEditor.parse(text)
-    spoken.text = speech.speak(math)
+    setValue(spoken, speech.speak(math))
     result = format.write(math)
-    written.text = result
+    setValue(written, result)
+  }
+
+  /** Shows [text]; an empty value is left out of what screen readers read. */
+  private fun setValue(view: TextView, text: String) {
+    view.text = text
+    view.importantForAccessibility =
+      if (text.isEmpty()) View.IMPORTANT_FOR_ACCESSIBILITY_NO else View.IMPORTANT_FOR_ACCESSIBILITY_YES
   }
 
   private fun chooseFormat(anchor: View) {
