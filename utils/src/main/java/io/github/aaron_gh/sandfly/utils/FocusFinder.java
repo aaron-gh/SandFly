@@ -27,6 +27,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.function.Function;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
@@ -76,7 +77,14 @@ public class FocusFinder {
    */
   public @Nullable AccessibilityNodeInfoCompat findAccessibilityFocus(
       Filter<AccessibilityNodeInfoCompat> isCurrent) {
-    return getAccessibilityFocusNode(service, /* fallbackOnRoot= */ false, isCurrent);
+    return findAccessibilityFocus(isCurrent, null);
+  }
+
+  /** As above, with a refresh of the same node that may already have finished during findFocus. */
+  public @Nullable AccessibilityNodeInfoCompat findAccessibilityFocus(
+      Filter<AccessibilityNodeInfoCompat> isCurrent,
+      @Nullable Function<AccessibilityNodeInfoCompat, AccessibilityNodeInfoCompat> refreshedNode) {
+    return getAccessibilityFocusNode(service, /* fallbackOnRoot= */ false, isCurrent, refreshedNode);
   }
 
   /**
@@ -87,13 +95,14 @@ public class FocusFinder {
    */
   public static @Nullable AccessibilityNodeInfoCompat getAccessibilityFocusNode(
       AccessibilityService service, boolean fallbackOnRoot) {
-    return getAccessibilityFocusNode(service, fallbackOnRoot, /* isCurrent= */ null);
+    return getAccessibilityFocusNode(service, fallbackOnRoot, /* isCurrent= */ null, null);
   }
 
   private static @Nullable AccessibilityNodeInfoCompat getAccessibilityFocusNode(
       AccessibilityService service,
       boolean fallbackOnRoot,
-      @Nullable Filter<AccessibilityNodeInfoCompat> isCurrent) {
+      @Nullable Filter<AccessibilityNodeInfoCompat> isCurrent,
+      @Nullable Function<AccessibilityNodeInfoCompat, AccessibilityNodeInfoCompat> refreshedNode) {
     AccessibilityNodeInfo ret = null;
     AccessibilityNodeInfo focused = service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
     if (focused == null) {
@@ -126,7 +135,15 @@ public class FocusFinder {
     if (ret != null) {
       AccessibilityNodeInfoCompat node = AccessibilityNodeInfoUtils.toCompat(ret);
       // When AccessibilityNodeProvider is used, the returned node may be stale.
-      boolean refreshed = (isCurrent != null && isCurrent.accept(node)) || ret.refresh();
+      boolean refreshed = isCurrent != null && isCurrent.accept(node);
+      if (!refreshed && fromFocus && refreshedNode != null && ret.isAccessibilityFocused()) {
+        AccessibilityNodeInfoCompat checked = refreshedNode.apply(node);
+        if (checked != null && checked.equals(node) && checked.isAccessibilityFocused()
+            && checked.isVisibleToUser()) {
+          return checked;
+        }
+      }
+      refreshed = refreshed || ret.refresh();
       if (fromFocus && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
           && WebInterfaceUtils.supportsWebActions(node)
           && (!refreshed || !ret.isAccessibilityFocused())) {

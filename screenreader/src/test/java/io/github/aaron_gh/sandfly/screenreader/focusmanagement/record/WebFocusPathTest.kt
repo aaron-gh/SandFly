@@ -16,10 +16,15 @@
 
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record
 
+import android.accessibilityservice.AccessibilityService
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder
+import java.util.concurrent.FutureTask
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -121,6 +126,197 @@ class WebFocusPathTest {
 
   private fun record(node: AccessibilityNodeInfoCompat) =
     FocusActionRecord(node, FocusActionInfo.builder().build(), /* actionTime= */ 1000)
+
+  private fun pathOf(hint: WebTreeOrder.ParentHint): List<AccessibilityNodeInfoCompat> =
+    ReflectionHelpers.getField(hint, "path")
+
+  @Test
+  fun failedOrUnfinishedRefreshFallsBackWithoutWaiting() {
+    val pivot = Node("pivot", web = true, window = 3)
+    val read = WebTreeOrder.ParentHint.FocusRead()
+    assertNull(read.apply(pivot))
+    shadowOf(pivot.unwrap()).setRefreshReturnValue(false)
+    read.refresh(pivot)
+    assertNull(read.apply(pivot))
+  }
+
+  @Test
+  fun completedRefreshCanOnlyConfirmTheSameVisibleFocusedWebItem() {
+    val pivot = Node("pivot", web = true, window = 3)
+    val other = Node("moved", web = true, window = 3)
+    val read = WebTreeOrder.ParentHint.FocusRead()
+    shadowOf(pivot.unwrap()).setRefreshReturnValue(true)
+    read.refresh(pivot)
+    pivot.isAccessibilityFocused = true
+    pivot.isVisibleToUser = true
+    assertSame(pivot, read.apply(pivot))
+    assertNull(read.apply(other))
+    pivot.isVisibleToUser = false
+    assertNull(read.apply(pivot))
+    pivot.isVisibleToUser = true
+    pivot.isAccessibilityFocused = false
+    assertNull(read.apply(pivot))
+  }
+
+  @Test
+  fun parentHintOnlyChecksTheRecordedPivotAndLeavesCachedAncestorsAlone() {
+    val leaf = Node("leaf", web = true, window = 3)
+    val group = Node("group", web = true, window = 3)
+    val root = Node("root", web = true, window = 3)
+    val hint = WebTreeOrder.ParentHint()
+    hint.remember(listOf(leaf, group, root))
+    val checked = mutableListOf<CharSequence>()
+    val service = object : AccessibilityService() {
+      override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+      override fun onInterrupt() {}
+      override fun isNodeInCache(node: AccessibilityNodeInfo): Boolean {
+        checked.add(node.text)
+        return true
+      }
+    }
+
+    hint.warm(service, Node("other item", web = true, window = 3))
+    assertTrue(checked.isEmpty())
+    hint.warm(service, leaf)
+    assertEquals(listOf("group", "root"), checked)
+    assertTrue(leaf.parentReads.isEmpty() && group.parentReads.isEmpty())
+    checked.clear()
+    assertNull(hint.startRead(service, leaf))
+    assertEquals(listOf("leaf"), checked)
+  }
+
+  @Test
+  fun slowParentReadsLimitAllPivotsToOneBatchUntilItsLastReadFinishes() {
+    val service = object : AccessibilityService() {
+      override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
+      override fun onInterrupt() {}
+      override fun isNodeInCache(node: AccessibilityNodeInfo) = false
+    }
+    val first = Node("first", web = true, window = 3)
+    val next = Node("next", web = true, window = 3)
+    val group = Node("group", web = true, window = 3)
+    val root = Node("root", web = true, window = 3)
+    val one = WebTreeOrder.ParentHint().apply { remember(listOf(first, group, root)) }
+    val two = WebTreeOrder.ParentHint().apply { remember(listOf(next, group, root)) }
+    val jobs = mutableListOf<FutureTask<Unit>>()
+    val submit = { _: AccessibilityNodeInfoCompat -> FutureTask { Unit }.also { jobs.add(it) } }
+    try {
+      one.warm(service, first, submit)
+      assertEquals(2, jobs.size)
+      jobs.last().run()
+      repeat(20) {
+        one.warm(service, first, submit)
+        two.warm(service, next, submit)
+      }
+      assertEquals(2, jobs.size)
+      jobs.first().run()
+      two.warm(service, next, submit)
+      assertEquals(4, jobs.size)
+
+      // Service shutdown cancels outstanding reads. Rejections must not block a later batch.
+      jobs.forEach { it.cancel(false) }
+      var rejected = 0
+      two.warm(service, next) { rejected++; null }
+      assertEquals(2, rejected)
+      one.warm(service, first, submit)
+      assertEquals(6, jobs.size)
+    } finally {
+      jobs.forEach { it.cancel(false) }
+    }
+  }
+
+  @Test
+  fun parentHintUsesTheExistingReadsAndKeepsTheRecoveryPathIntact() {
+    val tree = Tree()
+    tree.root.isClickable = true
+    val outer = Node("frame", web = true)
+    outer.add(tree.root)
+    val hint = WebTreeOrder.ParentHint()
+    val path = NodePathDescription.obtainWithoutSiblingContext(tree.leaf, hint)
+    assertEquals(listOf("leaf", "group", "root"), pathOf(hint).map { it.text })
+    assertEquals(listOf("leaf", "group", "root", "frame"), path.savedAncestorNodes.map { it.text })
+    for (node in listOf(tree.leaf, tree.group, tree.root, outer)) {
+      assertEquals(listOf(ancestorsAndUninterruptible), node.parentReads)
+    }
+    assertEquals(0, tree.root.childReads + outer.childReads)
+    assertEquals(path, NodePathDescription.obtainWithoutSiblingContext(tree.leaf))
+  }
+
+  @Test
+  fun parentHintIgnoresPlainTextLinksAndANativeParent() {
+    val tree = Tree()
+    val native = Node("native").apply { isClickable = true }
+    native.add(tree.root)
+    val hint = WebTreeOrder.ParentHint()
+    NodePathDescription.obtainWithoutSiblingContext(tree.leaf, hint)
+    assertTrue(pathOf(hint).isEmpty())
+    tree.root.isClickable = true
+    tree.root.extras.putString("AccessibilityNodeInfo.chromeRole", "link")
+    NodePathDescription.obtainWithoutSiblingContext(tree.leaf, hint)
+    assertTrue(pathOf(hint).isEmpty())
+  }
+
+  @Test
+  fun ambiguityAtThePivotOrItsParentDoesNotWarmMoreDistantParents() {
+    for (atPivot in listOf(true, false)) {
+      val tree = Tree()
+      tree.root.isClickable = true
+      if (atPivot) {
+        tree.leaf.isClickable = true
+        tree.leaf.add(Node("label", web = true))
+      } else {
+        tree.group.isClickable = true
+      }
+      // Check just the hint here. Saving the focused item's text separately reads its children.
+      val hint = WebTreeOrder.ParentHint()
+      listOf(tree.leaf, tree.group, tree.root).forEachIndexed { depth, node ->
+        assertFalse(hint.needsPath(node, depth))
+      }
+      assertEquals(0, tree.childReads + tree.leaf.childReads)
+      val recorded = WebTreeOrder.ParentHint()
+      val path = NodePathDescription.obtainWithoutSiblingContext(tree.leaf, recorded)
+      assertTrue(pathOf(recorded).isEmpty())
+      assertEquals(listOf("leaf", "group", "root"), path.savedAncestorNodes.map { it.text })
+    }
+  }
+
+  @Test
+  fun inlineTextBoxesDoNotHideADeeperAmbiguity() {
+    val tree = Tree()
+    tree.leaf.isFocusable = true
+    tree.leaf.extras.putString("AccessibilityNodeInfo.chromeRole", "staticText")
+    tree.leaf.add(Node("line", web = true))
+    tree.root.isClickable = true
+    val hint = WebTreeOrder.ParentHint()
+    NodePathDescription.obtainWithoutSiblingContext(tree.leaf, hint)
+    assertEquals(listOf("leaf", "group", "root"), pathOf(hint).map { it.text })
+  }
+
+  @Test
+  fun parentHintIsBoundedAndOnlyRemembersTheNearestAmbiguity() {
+    val tree = Tree()
+    val hint = WebTreeOrder.ParentHint()
+    tree.root.isClickable = true
+    assertTrue(!WebTreeOrder.ParentHint().needsPath(tree.root, 1))
+    assertTrue(WebTreeOrder.ParentHint().needsPath(tree.root, 5))
+    assertTrue(!WebTreeOrder.ParentHint().needsPath(tree.root, 6))
+    val outer = Node("outer", web = true).apply { isClickable = true }
+    outer.add(tree.root)
+    NodePathDescription.obtainWithoutSiblingContext(tree.leaf, hint)
+    assertEquals(3, pathOf(hint).size)
+    assertTrue(!hint.needsPath(outer, 3))
+  }
+
+  @Test
+  fun parentHintRejectsPathsAcrossWindowsAndNonWebContent() {
+    val hint = WebTreeOrder.ParentHint()
+    val child = Node("child", web = true, window = 3)
+    val parent = Node("parent", web = true, window = 3)
+    hint.remember(listOf(child, parent, Node("other window", web = true, window = 4)))
+    assertTrue(pathOf(hint).isEmpty())
+    hint.remember(listOf(child, parent, Node("native", window = 3)))
+    assertTrue(pathOf(hint).isEmpty())
+  }
 
   @Test
   fun recordingWebFocusReadsOnlyTheSiblingsOfTheFocusedItem() {
