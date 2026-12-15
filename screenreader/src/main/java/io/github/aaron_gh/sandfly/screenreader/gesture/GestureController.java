@@ -1059,14 +1059,10 @@ public class GestureController {
       result = dispatchMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
     } else if (action.equals(service.getString(R.string.shortcut_value_rewind))
         || action.equals(service.getString(R.string.shortcut_value_fast_forward))) {
-      boolean forward = action.equals(service.getString(R.string.shortcut_value_fast_forward));
-      if (MediaSeek.seek(service, forward, AppGestures.appShown())
-          == MediaSeek.Result.NO_ACCESS) {
-        // Without the session, only apps that take the media key move.
-        pipeline.returnFeedback(
-            eventId,
-            Feedback.requestedSpeech(service.getString(R.string.notification_summary_no_access)));
-      }
+      MediaSeek.seek(
+          service,
+          action.equals(service.getString(R.string.shortcut_value_fast_forward)),
+          AppGestures.appShown());
     } else if (action.equals(service.getString(R.string.shortcut_value_back))) {
       result =
           pipeline.returnFeedback(

@@ -27,31 +27,16 @@ object MediaSeek {
   /** How far a step moves the position. */
   const val STEP_MS = 10_000L
 
-  /** What a step did. */
-  enum class Result {
-    /** The playing app's session moved the position, or ran its own rewind or fast forward. */
-    SESSION,
-    /** No session could, and the media key was sent. */
-    MEDIA_KEY,
-    /** Notification access is off, so no session was seen, and the media key was sent. */
-    NO_ACCESS,
-  }
-
   /**
    * Moves the playing media [STEP_MS] forward, or back if not [forward], and notes for problem
    * reports which session it used, in [app], the app shown, and what it did.
    */
   @JvmStatic
-  fun seek(context: Context, forward: Boolean, app: String): Result {
+  fun seek(context: Context, forward: Boolean, app: String) {
     val command = if (forward) "Fast forward" else "Rewind"
     val sessions = sessions(context)
     val controller = sessions?.let { activeController(it) }
-    val result =
-      when {
-        controller != null && seek(controller, forward) -> Result.SESSION
-        sessions == null -> Result.NO_ACCESS
-        else -> Result.MEDIA_KEY
-      }
+    val bySession = controller != null && seek(controller, forward)
     ReportNotes.mediaCommands.add(
       "$command in ${app.ifEmpty { "no app" }}: " +
         when {
@@ -59,12 +44,11 @@ object MediaSeek {
           controller == null -> "no media session"
           else -> describe(controller)
         } +
-        if (result == Result.SESSION) "; done by the session" else "; media key sent"
+        if (bySession) "; done by the session" else "; media key sent"
     )
-    if (result != Result.SESSION) {
+    if (!bySession) {
       sendMediaKey(context, forward)
     }
-    return result
   }
 
   private fun sendMediaKey(context: Context, forward: Boolean) {
