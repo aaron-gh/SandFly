@@ -46,6 +46,7 @@ import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusFeedbackMapper
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TAP_TO_TYPE
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
@@ -140,6 +141,12 @@ class TouchInteractionMonitorTest {
     override fun onGestureDetectionStarted() {
       threads.add(Thread.currentThread())
     }
+
+    var doubleTapStarts = 0
+
+    override fun onDoubleTapStarted() {
+      doubleTapStarts++
+    }
   }
 
   /** Records the threads that ask the controller for touch exploration. */
@@ -215,6 +222,7 @@ class TouchInteractionMonitorTest {
 
   @After
   fun tearDown() {
+    FocusFeedbackMapper.setTouchStopsSpeech(true)
     monitor.stop()
     controller.unregisterCallback(monitor)
   }
@@ -1153,6 +1161,77 @@ class TouchInteractionMonitorTest {
 
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
     assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  /** Two taps at ([x], [y]), the second going down at 150 ms; returns the speech stops by then. */
+  private fun doubleTapStartsAtSecondDown(x: Float = 160f, y: Float = 200f): Int {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, x, y, 0)
+    touchAt(ACTION_UP, x, y, 50)
+    runUntil(149)
+    assertEquals(0, service.doubleTapStarts)
+    touchAt(ACTION_DOWN, x, y, 150)
+    runUntil(151)
+    val starts = service.doubleTapStarts
+    touchAt(ACTION_UP, x, y, 200)
+    runUntil(700)
+    return starts
+  }
+
+  @Test
+  fun secondFingerOfADoubleTapStopsSpeechAsItGoesDownWithTouchNotStoppingSpeech() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+
+    assertEquals(1, doubleTapStartsAtSecondDown())
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(1, service.doubleTapStarts)
+  }
+
+  @Test
+  fun doubleTapLeavesSpeechToTheTouchWhenTouchStopsSpeech() {
+    assertEquals(0, doubleTapStartsAtSecondDown())
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun singleTapDoesNotStopSpeechAsADoubleTap() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 160f, 200f, 0)
+    touchAt(ACTION_UP, 160f, 200f, 50)
+    runUntil(700)
+
+    assertEquals(0, service.doubleTapStarts)
+  }
+
+  @Test
+  fun twoTapsWithSingleTapToActivateDoNotStopSpeechAsADoubleTap() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    singleTapToActivateAfterASwipe(afterSwipe = false)
+
+    assertEquals(0, doubleTapStartsAtSecondDown())
+  }
+
+  @Test
+  fun doubleTapAfterASwipeWithSingleTapToActivateStopsSpeechAsItsSecondFingerGoesDown() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    singleTapToActivateAfterASwipe()
+
+    assertEquals(1, doubleTapStartsAtSecondDown())
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+  }
+
+  @Test
+  fun twoQuickTapsWithAShortFocusDelayDoNotStopSpeechAsADoubleTap() {
+    FocusFeedbackMapper.setTouchStopsSpeech(false)
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), false)
+      .putString(service.getString(R.string.pref_touch_focus_time_out_key), "60")
+      .commit()
+    mainLooper.idle()
+
+    assertEquals(0, doubleTapStartsAtSecondDown())
   }
 
   @Test

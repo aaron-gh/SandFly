@@ -101,6 +101,9 @@ class DoubleTapAfterSwipe {
    */
   fun onDoubleTap(): Boolean = firstTapWaits.also { firstTapWaits = false }
 
+  /** Returns whether the last tap waits for its second tap, without ending the wait. */
+  fun firstTapWaits(): Boolean = firstTapWaits
+
   private fun stop() {
     item = null
     focusedTime = NONE

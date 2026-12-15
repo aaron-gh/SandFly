@@ -108,6 +108,7 @@ import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusFeedbackMapper;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation;
@@ -2140,13 +2141,7 @@ public class TouchInteractionMonitor
         "TalkBack gesture id:%s detected",
         AccessibilityServiceCompatUtils.gestureIdToString(gestureEvent.getGestureId()));
     keepMonitorTouchExplore = false;
-    // As the state is controlled in controller, it could be switched to CLEAR by its internal
-    // handling. We have to honor the gesture detection in CLEAR state unless the previous state is
-    // dragging or delegating.
-    if (state == STATE_DRAGGING
-        || state == STATE_DELEGATING
-        || (state == STATE_CLEAR && (previousState == STATE_DRAGGING)
-            || (previousState == STATE_DELEGATING))) {
+    if (dropsGestures()) {
       // Gestures are expected when controller's state is either interacting or touch exploring.
       LogUtils.w(
           LOG_TAG,
@@ -2238,6 +2233,58 @@ public class TouchInteractionMonitor
     } else {
       dispatchGestureToMainThreadAndClear(gestureEvent);
     }
+  }
+
+  /**
+   * Whether a gesture completed now is dropped. As the state is controlled in controller, it could
+   * be switched to CLEAR by its internal handling. We have to honor the gesture detection in CLEAR
+   * state unless the previous state is dragging or delegating.
+   */
+  private boolean dropsGestures() {
+    return state == STATE_DRAGGING
+        || state == STATE_DELEGATING
+        || (state == STATE_CLEAR && (previousState == STATE_DRAGGING)
+            || (previousState == STATE_DELEGATING));
+  }
+
+  /**
+   * Whether the double tap whose second finger has just gone down runs the double-tap command as
+   * it ends, rather than being taken as two taps, as {@link #onGestureCompleted} decides then. With
+   * Single-tap to activate, only a double tap after a swipe is known to run it at this point.
+   */
+  private boolean doubleTapRunsCommand() {
+    if (dropsGestures() || GestureTrainerHooks.isWaitingForAttempts()) {
+      return false;
+    }
+    boolean afterSwipe = doubleTapAfterSwipe.firstTapWaits();
+    if (singleTapActivation) {
+      return afterSwipe;
+    }
+    return touchFocusUserIntentTimeout >= SINGLE_TAP_FOCUS_DELAY_MS
+        || !service.shouldUseSandFlyGestureDetection()
+        || isOnKeyboard(touchDownX, touchDownY)
+        || afterSwipe;
+  }
+
+  /**
+   * Stops speech as the second finger of a double tap goes down, with Stop speech when touching
+   * the screen off, rather than when the double tap ends. The touch may still go on as a double tap
+   * and hold, Android's long press, or a triple tap.
+   */
+  private void stopSpeechForDoubleTap() {
+    if (FocusFeedbackMapper.touchStopsSpeech() || !doubleTapRunsCommand()) {
+      return;
+    }
+    if (gestureAppThisInteraction == null) {
+      gestureAppThisInteraction = AppGestures.appForGestures();
+    }
+    boolean unused =
+        AppGestures.withApp(
+            gestureAppThisInteraction,
+            () -> {
+              service.onDoubleTapStarted();
+              return true;
+            });
   }
 
   /**
@@ -3824,6 +3871,9 @@ public class TouchInteractionMonitor
     // TYPE_GESTURE_DETECTION_END when using TalkBack gesture detection. So the module has to
     // manually notify the service that gesture detection has been started.
     service.onGestureDetectionStarted();
+    if (gestureId == GESTURE_DOUBLE_TAP) {
+      stopSpeechForDoubleTap();
+    }
   }
 
   public void setMultiFingerGesturesEnabled(boolean mode) {
