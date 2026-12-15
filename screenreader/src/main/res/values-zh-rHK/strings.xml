@@ -3199,7 +3199,6 @@
     <string name="keep_screen_on_now_on">螢幕保持開啟</string>
     <string name="keep_screen_on_now_off">已允許螢幕超時</string>
     <string name="title_pref_ai_descriptions_service">用於描述的 AI 服務</string>
-    <string name="title_pref_ai_translation_service">用於翻譯的 AI 服務</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>，<xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> 設定中的模型</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android 在手指離開前取消了這次觸控，就像處理被判定為手掌的觸控一樣。</string>

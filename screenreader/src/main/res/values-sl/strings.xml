@@ -3250,7 +3250,6 @@
     <string name="keep_screen_on_now_on">Zaslon ostane vklopljen</string>
     <string name="keep_screen_on_now_off">Časovna omejitev zaslona dovoljena</string>
     <string name="title_pref_ai_descriptions_service">Storitev UI za opise</string>
-    <string name="title_pref_ai_translation_service">Storitev UI za prevajanje</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Model v nastavitvah storitve <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android je preklical dotik pred dvigom prsta, kot to stori z dotikom, ki ga ima za dlan.</string>

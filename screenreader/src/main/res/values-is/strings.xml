@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Kveikt áfram á skjá</string>
     <string name="keep_screen_on_now_off">Tímamörk skjásins leyfð</string>
     <string name="title_pref_ai_descriptions_service">Gervigreindarþjónusta fyrir lýsingar</string>
-    <string name="title_pref_ai_translation_service">Gervigreindarþjónusta fyrir þýðingar</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Líkan í stillingum <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android hætti við snertinguna áður en fingri var lyft, eins og gert er við snertingu sem er talin lófi.</string>

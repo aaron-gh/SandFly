@@ -32,8 +32,11 @@ enum class TranslationService(
   val keyUrl: String = "",
 ) {
   /** ML Kit on the phone, with a model per language downloaded from Google when first used. */
-  ON_DEVICE("on_device", R.string.translation_service_on_device),
-  /** The on-device model or AI service that Automatic descriptions uses. */
+  ON_DEVICE("on_device", R.string.translation_service_ml_kit),
+  /**
+   * An AI model or service: the model or AI service chosen for translation, or else what AI
+   * services use. See [TranslationChoice].
+   */
   AI("ai", R.string.translation_service_ai),
   GOOGLE_CLOUD(
     "google_cloud",
@@ -78,6 +81,15 @@ object TranslationSettings {
   const val PREF_NOTIFICATIONS = "pref_translation_notifications"
   const val PREF_AUTO_SERVICE = "pref_translation_auto_service"
   const val PREF_UNTRANSLATED = "pref_translation_untranslated"
+
+  /** The services on the web that need a key or an address. */
+  val WEB_SERVICES =
+    listOf(
+      TranslationService.GOOGLE_CLOUD,
+      TranslationService.DEEPL,
+      TranslationService.MICROSOFT,
+      TranslationService.LIBRETRANSLATE,
+    )
 
   /** The services Automatic translation can use; AI services take too long for every utterance. */
   val AUTO_SERVICES = TranslationService.entries.filter { it != TranslationService.AI }

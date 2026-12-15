@@ -3200,7 +3200,6 @@
     <string name="keep_screen_on_now_on">អេក្រង់ត្រូវបានទុកឱ្យបើក</string>
     <string name="keep_screen_on_now_off">បានអនុញ្ញាតការអស់ពេលអេក្រង់</string>
     <string name="title_pref_ai_descriptions_service">សេវា AI សម្រាប់ការពណ៌នា</string>
-    <string name="title_pref_ai_translation_service">សេវា AI សម្រាប់ការបកប្រែ</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">ម៉ូដែលក្នុងការកំណត់ <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android បានបោះបង់ការប៉ះមុនពេលវាត្រូវបានលើក ដូចដែលវាធ្វើចំពោះការប៉ះដែលវាចាត់ទុកថាជាបាតដៃ។</string>

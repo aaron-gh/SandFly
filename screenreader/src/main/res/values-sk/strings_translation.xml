@@ -72,7 +72,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, nenastavené</string>
-    <string name="translation_service_on_device">V zariadení</string>
     <string name="translation_swapped">Preklad z: <xliff:g id="source" example="German">%1$s</xliff:g>, do: <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Preklad</string>
     <string name="translation_untranslated_none">Žiadne</string>

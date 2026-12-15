@@ -3232,7 +3232,6 @@
     <string name="keep_screen_on_now_on">Ecranul rămâne pornit</string>
     <string name="keep_screen_on_now_off">Timeoutul ecranului este permis</string>
     <string name="title_pref_ai_descriptions_service">Serviciu AI pentru descrieri</string>
-    <string name="title_pref_ai_translation_service">Serviciu AI pentru traducere</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Modelul din setările <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android a anulat atingerea înainte de ridicarea degetului, ca în cazul unei atingeri considerate palmă.</string>

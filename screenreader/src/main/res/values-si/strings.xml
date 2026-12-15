@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">තිරය ක්‍රියාත්මකව තබා ඇත</string>
     <string name="keep_screen_on_now_off">තිර කල් ඉකුත්වීමට ඉඩ දී ඇත</string>
     <string name="title_pref_ai_descriptions_service">විස්තර සඳහා AI සේවාව</string>
-    <string name="title_pref_ai_translation_service">පරිවර්තනය සඳහා AI සේවාව</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> සැකසීම්වල මාදිලිය</string>
     <string name="gesture_trainer_finding_touch_cancelled">ස්පර්ශය ඔසවන්නට පෙර Android එය අවලංගු කළේය, අත්ලක් ලෙස සලකන ස්පර්ශයකට කරන පරිදි.</string>

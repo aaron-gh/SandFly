@@ -3287,7 +3287,6 @@
     <string name="keep_screen_on_now_on">الشاشة تبقى قيد التشغيل</string>
     <string name="keep_screen_on_now_off">تم السماح بمهلة الشاشة</string>
     <string name="title_pref_ai_descriptions_service">خدمة الذكاء الاصطناعي للأوصاف</string>
-    <string name="title_pref_ai_translation_service">خدمة الذكاء الاصطناعي للترجمة</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>، <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">النموذج المحدد في إعدادات <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">ألغى Android اللمسة قبل رفع الإصبع، كما يفعل مع لمسة يعتبرها لمسة راحة اليد.</string>

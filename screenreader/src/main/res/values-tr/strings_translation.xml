@@ -68,7 +68,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, ayarlanmadı</string>
-    <string name="translation_service_on_device">Cihaz içi</string>
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> dilinden <xliff:g id="target" example="English">%2$s</xliff:g> diline</string>
     <string name="translation_title">Çeviri</string>
     <string name="translation_untranslated_none">Yok</string>

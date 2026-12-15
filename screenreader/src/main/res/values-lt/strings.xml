@@ -3250,7 +3250,6 @@
     <string name="keep_screen_on_now_on">Ekranas laikomas įjungtas</string>
     <string name="keep_screen_on_now_off">Ekrano skirtasis laikas leidžiamas</string>
     <string name="title_pref_ai_descriptions_service">AI paslauga aprašams</string>
-    <string name="title_pref_ai_translation_service">AI paslauga vertimui</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Modelis <xliff:g id="service" example="Claude">%1$s</xliff:g> nustatymuose</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android atšaukė prisilietimą prieš pakeliant pirštą, kaip daro su prisilietimu, kurį laiko delnu.</string>

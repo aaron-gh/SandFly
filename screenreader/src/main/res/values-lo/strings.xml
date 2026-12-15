@@ -3200,7 +3200,6 @@
     <string name="keep_screen_on_now_on">ເປີດໜ້າຈໍຄ້າງໄວ້ແລ້ວ</string>
     <string name="keep_screen_on_now_off">ອະນຸຍາດໃຫ້ໜ້າຈໍໝົດເວລາແລ້ວ</string>
     <string name="title_pref_ai_descriptions_service">ບໍລິການ AI ສຳລັບຄຳອະທິບາຍ</string>
-    <string name="title_pref_ai_translation_service">ບໍລິການ AI ສຳລັບການແປ</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">ໂມເດວໃນການຕັ້ງຄ່າ <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android ຍົກເລີກການສຳຜັດກ່ອນທີ່ມັນຈະຖືກຍົກຂຶ້ນ, ຄືກັບທີ່ມັນເຮັດກັບການສຳຜັດທີ່ຖືວ່າເປັນຝ່າມື.</string>

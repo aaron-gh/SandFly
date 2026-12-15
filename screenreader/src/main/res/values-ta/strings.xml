@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">திரை இயக்கத்தில் வைக்கப்பட்டுள்ளது</string>
     <string name="keep_screen_on_now_off">திரை நேர முடிவு அனுமதிக்கப்பட்டது</string>
     <string name="title_pref_ai_descriptions_service">விளக்கங்களுக்கான AI சேவை</string>
-    <string name="title_pref_ai_translation_service">மொழிபெயர்ப்புக்கான AI சேவை</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> அமைப்புகளில் உள்ள மாடல்</string>
     <string name="gesture_trainer_finding_touch_cancelled">தொடுதல் உயர்த்தப்படும் முன் Android அதை ரத்துசெய்தது, உள்ளங்கை என்று கருதும் தொடுதலுக்கு அது செய்வது போல.</string>

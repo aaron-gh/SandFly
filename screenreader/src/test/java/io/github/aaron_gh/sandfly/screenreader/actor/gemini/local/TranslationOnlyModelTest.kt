@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -32,7 +33,10 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
-/** A model that only translates answers translations on its own, and nothing else. */
+/**
+ * A model chosen for translation answers translations on its own, without on-device AI, and
+ * nothing else; an AI service chosen for translation is used instead of on-device AI.
+ */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class TranslationOnlyModelTest {
@@ -44,14 +48,13 @@ class TranslationOnlyModelTest {
   @Before
   fun installTheModel() {
     // A sparse file of the right size counts as installed.
-    val file = manager.store.file(hyMt)
-    file.parentFile!!.mkdirs()
-    RandomAccessFile(file, "rw").use { it.setLength(hyMt.sizeBytes) }
+    install(hyMt)
   }
 
   @After
   fun cleanUp() {
     manager.store.delete(hyMt)
+    manager.store.delete(LocalModel.E2B)
     prefs.edit().clear().commit()
   }
 
@@ -93,7 +96,35 @@ class TranslationOnlyModelTest {
   fun itIsNotUsedUntilItIsChosen() {
     assertFalse(manager.answersRequests(AiUse.TRANSLATION))
     assertNull(manager.translationOnlyModel())
-    // Offered while on-device AI is off; the models of On-device AI are not.
-    assertEquals(listOf(hyMt), manager.translationChoices())
+    assertEquals(listOf(hyMt), manager.translationOnlyChoices())
+    assertTrue(manager.downloadedModels().isEmpty())
+  }
+
+  @Test
+  fun aModelOfOnDeviceAiChosenForTranslationTranslatesWithOnDeviceAiOff() {
+    install(LocalModel.E2B)
+    OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.E2B)
+    assertFalse(manager.answersRequests())
+    assertTrue(manager.answersRequests(AiUse.TRANSLATION))
+    assertEquals(LocalModel.E2B, manager.activeModel(AiUse.TRANSLATION))
+    assertNull(manager.translationOnlyModel())
+    assertFalse(manager.answersRequests(AiUse.DESCRIPTIONS))
+    assertEquals(listOf(LocalModel.E2B), manager.downloadedModels())
+  }
+
+  @Test
+  fun anAiServiceChosenForTranslationIsUsedInsteadOfOnDeviceAi() {
+    install(LocalModel.E2B)
+    OnDeviceAiSettings.setOnDevice(prefs, true)
+    assertTrue(manager.answersRequests(AiUse.TRANSLATION))
+    AiUse.TRANSLATION.setChoice(prefs, AiProvider.CLAUDE, "claude-haiku-5")
+    assertFalse(manager.answersRequests(AiUse.TRANSLATION))
+    assertTrue(manager.answersRequests(AiUse.DESCRIPTIONS))
+  }
+
+  private fun install(model: LocalModel) {
+    val file = manager.store.file(model)
+    file.parentFile!!.mkdirs()
+    RandomAccessFile(file, "rw").use { it.setLength(model.sizeBytes) }
   }
 }

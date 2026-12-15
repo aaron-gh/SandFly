@@ -3055,7 +3055,6 @@
   <string name="keep_screen_on_now_on">Layar tetap menyala</string>
   <string name="keep_screen_on_now_off">Waktu tunggu layar diizinkan</string>
   <string name="title_pref_ai_descriptions_service">Layanan AI untuk deskripsi</string>
-  <string name="title_pref_ai_translation_service">Layanan AI untuk terjemahan</string>
   <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
   <string name="ai_use_settings_model">Model di setelan <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
   <string name="gesture_trainer_finding_touch_cancelled">Android membatalkan sentuhan sebelum jari diangkat, seperti yang dilakukannya pada sentuhan yang dianggap telapak tangan.</string>

@@ -68,7 +68,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, тохируулаагүй</string>
-    <string name="translation_service_on_device">Төхөөрөмж дээр</string>
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> хэлнээс <xliff:g id="target" example="English">%2$s</xliff:g> хэл рүү</string>
     <string name="translation_title">Орчуулга</string>
     <string name="translation_untranslated_none">Байхгүй</string>

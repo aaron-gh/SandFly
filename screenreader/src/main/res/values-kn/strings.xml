@@ -3215,7 +3215,6 @@
     <string name="keep_screen_on_now_on">ಸ್ಕ್ರೀನ್ ಆನ್ ಇರಿಸಲಾಗಿದೆ</string>
     <string name="keep_screen_on_now_off">ಸ್ಕ್ರೀನ್ ಟೈಮ್‌ಔಟ್ ಅನುಮತಿಸಲಾಗಿದೆ</string>
     <string name="title_pref_ai_descriptions_service">ವಿವರಣೆಗಳಿಗಾಗಿ AI ಸೇವೆ</string>
-    <string name="title_pref_ai_translation_service">ಅನುವಾದಕ್ಕಾಗಿ AI ಸೇವೆ</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿನ ಮಾಡೆಲ್</string>
     <string name="gesture_trainer_finding_touch_cancelled">ಸ್ಪರ್ಶ ಎತ್ತುವ ಮೊದಲೇ Android ಅದನ್ನು ರದ್ದುಗೊಳಿಸಿತು, ಅಂಗೈ ಎಂದು ಪರಿಗಣಿಸುವ ಸ್ಪರ್ಶಕ್ಕೆ ಮಾಡುವಂತೆ.</string>

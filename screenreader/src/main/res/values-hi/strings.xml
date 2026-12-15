@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">स्क्रीन चालू रखी गई</string>
     <string name="keep_screen_on_now_off">स्क्रीन टाइमआउट की अनुमति है</string>
     <string name="title_pref_ai_descriptions_service">जानकारी के लिए एआई सेवा</string>
-    <string name="title_pref_ai_translation_service">अनुवाद के लिए एआई सेवा</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> की सेटिंग में चुना गया मॉडल</string>
     <string name="gesture_trainer_finding_touch_cancelled">उंगली उठने से पहले Android ने टच रद्द कर दिया, जैसा हथेली माने गए टच के लिए होता है.</string>

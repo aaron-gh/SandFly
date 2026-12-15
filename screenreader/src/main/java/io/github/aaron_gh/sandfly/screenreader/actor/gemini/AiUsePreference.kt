@@ -36,7 +36,7 @@ import java.util.concurrent.Executors
 
 /**
  * A setting that chooses the AI service and model of one [AiUse], such as AI service for
- * translation: Same as AI services, or a service that is set up, then its model from the service's
+ * descriptions: Same as AI services, or a service that is set up, then its model from the service's
  * list, typed, or the one in the service's settings.
  */
 object AiUsePreference {
@@ -104,19 +104,22 @@ object AiUsePreference {
           use.setChoice(prefs, service)
           refresh(preference, use)
         } else {
-          chooseModel(fragment, preference, use, service)
+          chooseModel(fragment, use, service) { refresh(preference, use) }
         }
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()
   }
 
-  /** Lists the models of [service] once fetched; the service is used once a model is chosen. */
-  private fun chooseModel(
+  /**
+   * Lists the models of [service] once fetched; the service is used for [use] once a model is
+   * chosen, and then [onChosen] runs.
+   */
+  fun chooseModel(
     fragment: PreferenceFragmentCompat,
-    preference: Preference,
     use: AiUse,
     service: AiProvider,
+    onChosen: () -> Unit,
   ) {
     val context = fragment.requireContext().applicationContext
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
@@ -144,17 +147,17 @@ object AiUsePreference {
             )
             .show()
         }
-        showModels(fragment, preference, use, service, result.getOrNull().orEmpty())
+        showModels(fragment, use, service, result.getOrNull().orEmpty(), onChosen)
       }
     }
   }
 
   private fun showModels(
     fragment: PreferenceFragmentCompat,
-    preference: Preference,
     use: AiUse,
     service: AiProvider,
     models: List<GeminiModel.Choice>,
+    onChosen: () -> Unit,
   ) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
@@ -178,12 +181,12 @@ object AiUsePreference {
         when (which) {
           0 -> {
             use.setChoice(prefs, service)
-            refresh(preference, use)
+            onChosen()
           }
-          1 -> askModel(fragment, preference, use, service, chosen.orEmpty())
+          1 -> askModel(fragment, use, service, chosen.orEmpty(), onChosen)
           else -> {
             use.setChoice(prefs, service, models[which - 2].id)
-            refresh(preference, use)
+            onChosen()
           }
         }
       }
@@ -193,10 +196,10 @@ object AiUsePreference {
 
   private fun askModel(
     fragment: PreferenceFragmentCompat,
-    preference: Preference,
     use: AiUse,
     service: AiProvider,
     value: String,
+    onChosen: () -> Unit,
   ) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
@@ -220,7 +223,7 @@ object AiUsePreference {
       .setView(frame)
       .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
         use.setChoice(prefs, service, field.text.toString())
-        refresh(preference, use)
+        onChosen()
       }
       .setNegativeButton(android.R.string.cancel, null)
       .show()

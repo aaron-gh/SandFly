@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Skrini inabaki ikiwa imewashwa</string>
     <string name="keep_screen_on_now_off">Muda wa skrini kuisha umeruhusiwa</string>
     <string name="title_pref_ai_descriptions_service">Huduma ya AI ya maelezo</string>
-    <string name="title_pref_ai_translation_service">Huduma ya AI ya tafsiri</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Muundo katika mipangilio ya <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android ilighairi mguso kabla kidole hakijainuliwa, kama inavyofanya kwa mguso inaouchukulia kuwa kiganja.</string>

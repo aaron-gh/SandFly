@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Ekran yoniq saqlanmoqda</string>
     <string name="keep_screen_on_now_off">Ekranning kutish vaqtiga ruxsat berildi</string>
     <string name="title_pref_ai_descriptions_service">Tavsiflar uchun AI xizmati</string>
-    <string name="title_pref_ai_translation_service">Tarjima uchun AI xizmati</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> sozlamalaridagi model</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android teginishni barmoq koʻtarilishidan oldin bekor qildi, kaft deb hisoblagan teginishlarda shunday qiladi.</string>
