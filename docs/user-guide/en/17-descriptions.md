@@ -220,8 +220,8 @@ When the chosen service is no longer set up, the setting shows "not set up", and
 **Gemini settings** has three items:
 
 - **Gemini API key**: the key from Google AI Studio. **Get a key** opens the page that creates one.
-- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and the Gemini fallback model when Flash is busy. You can choose another model from the list Google gives for your key; SandFly asks the Gemini fallback model when that model is busy or takes too long. The list shows only Gemini models that describe images, and the model in use.
-- **Gemini fallback model**: **Automatic** (the default) uses Gemini Flash-Lite when the Gemini model is busy, hits a usage limit or takes too long. Choose **None** to stop after the Gemini model, or choose another model from the list Google gives for your key.
+- **Gemini model**: **Automatic** (the default) uses Gemini Flash, and the **Gemini fallback model** when Flash is busy. You can choose another model from the list Google gives for your key; SandFly asks the **Gemini fallback model** when that model is busy or takes too long. The list shows only Gemini models that describe images, and the model in use.
+- **Gemini fallback model**: **Automatic** (the default) uses Gemini Flash-Lite when the **Gemini model** is busy, hits a usage limit or takes too long. Choose **None** to stop after the **Gemini model**, or choose another model from the list Google gives for your key.
 
 On the free tier of the Gemini API, Google can keep what it receives and use it to improve its products.
 
