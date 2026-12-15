@@ -1332,17 +1332,12 @@ public class GestureController {
       }
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
-      ButtonCommands.handleCall(
+      ButtonCommands.perform(
           service,
           kind,
           service.getVoiceActionMonitor().getCurrentCallState(),
-          callResult -> {
-            if (callResult == AnswerCall.Result.NO_CALL) {
-              activateButton(kind, eventId);
-            } else {
-              onCallResult(callResult, kind.getNoneRes(), kind.getPermissionRes());
-            }
-          });
+          () -> activateButton(kind, eventId),
+          callResult -> onCallResult(callResult, kind.getNoneRes(), kind.getPermissionRes()));
     } else if (action.equals(service.getString(R.string.shortcut_value_select_previous_setting))) {
       selectorController.selectPreviousOrNextSetting(
           eventId, AnnounceType.DESCRIPTION_AND_HINT, false);
@@ -2724,21 +2719,21 @@ public class GestureController {
   }
 
   /**
-   * Activates the button of Primary action or Secondary action, or says there is none. Plays the
-   * failure sound when the click fails.
+   * Activates the button of Primary action or Secondary action, and returns whether there is one.
+   * Plays the failure sound when the click fails.
    */
-  private void activateButton(ButtonCommands.Kind kind, EventId eventId) {
+  private boolean activateButton(ButtonCommands.Kind kind, EventId eventId) {
     AccessibilityNodeInfoCompat button =
         ButtonCommands.find(service, SharedPreferencesUtils.getSharedPreferences(service), kind);
     if (button == null) {
-      speak(service.getString(kind.getNoneRes()));
-      return;
+      return false;
     }
     // Activating stops speech, as double tap does.
     pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
     if (!pipeline.returnFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(button))) {
       pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
     }
+    return true;
   }
 
   /** voice feedback function */

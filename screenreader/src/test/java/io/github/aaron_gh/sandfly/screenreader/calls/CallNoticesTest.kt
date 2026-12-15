@@ -190,4 +190,16 @@ class CallNoticesTest {
     val notices = listOf(ongoingCallStyle("ongoing", 200), incomingCallStyle("ringing", 100))
     assertEquals(CallTarget("ringing", CallIntent.Answer), CallNotices.answerTarget(notices, own))
   }
+
+  @Test
+  fun declineTarget_leavesACallInProgressAlone() {
+    val notices = listOf(ongoingCallStyle("ongoing", 200))
+    assertNull(CallNotices.declineTarget(notices, own))
+    assertEquals(CallTarget("ongoing", CallIntent.HangUp), CallNotices.endTarget(notices, own))
+    val ringing = listOf(ongoingCallStyle("ongoing", 200), incomingCallStyle("ringing", 100))
+    assertEquals(
+      CallTarget("ringing", CallIntent.Decline),
+      CallNotices.declineTarget(ringing, own),
+    )
+  }
 }

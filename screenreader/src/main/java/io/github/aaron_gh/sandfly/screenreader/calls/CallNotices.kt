@@ -159,8 +159,13 @@ object CallNotices {
    */
   @JvmStatic
   fun endTarget(notices: List<CallNotice>, ownPackage: String): CallTarget? =
-    newest(notices, ownPackage) { if (isIncoming(it)) endIntent(it) else null }
+    declineTarget(notices, ownPackage)
       ?: newest(notices, ownPackage) { if (isOngoing(it)) endIntent(it) else null }
+
+  /** The incoming call among [notices] to decline, leaving out those of [ownPackage]: the newest. */
+  @JvmStatic
+  fun declineTarget(notices: List<CallNotice>, ownPackage: String): CallTarget? =
+    newest(notices, ownPackage) { if (isIncoming(it)) endIntent(it) else null }
 
   private fun newest(
     notices: List<CallNotice>,
