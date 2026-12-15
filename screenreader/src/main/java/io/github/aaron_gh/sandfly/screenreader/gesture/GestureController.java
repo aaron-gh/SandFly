@@ -2193,7 +2193,9 @@ public class GestureController {
    * Scroll left or Scroll right on the home screen that scrolled nothing, as Scroll right does on
    * the first page, sends a one-finger swipe across the screen, as a two-finger swipe passed to the
    * launcher does, whatever gesture or key ran it: One UI Home shows Samsung Free or Google
-   * Discover to the left of the first page. Returns whether the swipe was sent.
+   * Discover to the left of the first page. The swipe isn't sent if the launcher reports a scroll
+   * or an announcement first: its scroll action moved the page although it reported failure, and
+   * the swipe would move a second page (report 1044). Returns whether the swipe is to be sent.
    */
   private boolean swipeSidewaysOnHomeScreen(String action, boolean left) {
     if (!swipeUp.isHomeScreenShown()) {
@@ -2203,7 +2205,7 @@ public class GestureController {
     DisplayMetrics metrics = service.getResources().getDisplayMetrics();
     Rect screen = new Rect(0, 0, metrics.widthPixels, metrics.heightPixels);
     float[] line = SidewaysSwipe.swipeLine(screen, screen, left);
-    boolean sent = line != null && SidewaysSwipe.send(service, line);
+    boolean sent = line != null && SidewaysSwipe.sendUnlessHomeScreenMoves(service, line);
     if (sent) {
       LogUtils.i(LOG_TAG, "%s sent a swipe %s to the launcher", action, left ? "left" : "right");
     } else {

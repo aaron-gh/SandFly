@@ -18,11 +18,16 @@ package io.github.aaron_gh.sandfly.screenreader.gesture
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.GestureDescription
+import android.content.Context
 import android.graphics.Path
 import android.graphics.Rect
 import android.os.Handler
 import android.os.Looper
+import android.view.accessibility.AccessibilityEvent
+import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
  * The swipe Scroll left and Scroll right send to a pager that has no scroll actions, such as the
@@ -31,15 +36,66 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
  * item.
  */
 object SidewaysSwipe {
+  private const val TAG = "SidewaysSwipe"
+
   private val handler = Handler(Looper.getMainLooper())
   private var pending: Runnable? = null
+
+  /**
+   * Whether the swipe waiting is dropped if the home app reports that it moved; see
+   * [sendUnlessHomeScreenMoves].
+   */
+  private var unlessHomeScreenMoves = false
 
   /**
    * Sends [line], from [swipeLine], once the gesture that asked for it has ended. Returns false
    * when SandFly can't send touches.
    */
   @JvmStatic
-  fun send(service: AccessibilityService, line: FloatArray): Boolean {
+  fun send(service: AccessibilityService, line: FloatArray): Boolean =
+    send(service, line, GESTURE_END_WAIT_MS)
+
+  /**
+   * Like [send], for a scroll command whose scroll action the home app reported as failed, but
+   * waits longer and sends nothing if the home app reports a scroll or an announcement meanwhile:
+   * the page moved after all, and the swipe would move it a second page.
+   */
+  @JvmStatic
+  fun sendUnlessHomeScreenMoves(service: AccessibilityService, line: FloatArray): Boolean {
+    if (!send(service, line, HOME_MOVE_WAIT_MS)) return false
+    unlessHomeScreenMoves = true
+    return true
+  }
+
+  /**
+   * Drops the swipe waiting from [sendUnlessHomeScreenMoves] when [event] says the home app moved.
+   */
+  @JvmStatic
+  fun onAccessibilityEvent(context: Context, event: AccessibilityEvent) {
+    if (
+      !unlessHomeScreenMoves ||
+        pending == null ||
+        !movesHomeScreen(event.eventType) ||
+        !HomeScreenPages.isHomeAppPackage(context, event.packageName)
+    ) {
+      return
+    }
+    LogUtils.i(
+      TAG,
+      "Home app sent %s after its scroll action failed: no swipe sent.",
+      AccessibilityEvent.eventTypeToString(event.eventType),
+    )
+    cancel()
+  }
+
+  /** Whether an event of [eventType] from the home app shows that its page moved. */
+  @VisibleForTesting
+  @JvmStatic
+  fun movesHomeScreen(eventType: Int): Boolean =
+    eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED ||
+      eventType == AccessibilityEvent.TYPE_ANNOUNCEMENT
+
+  private fun send(service: AccessibilityService, line: FloatArray, waitMs: Long): Boolean {
     if (!SyntheticTouches.isAvailable()) return false
     cancel()
     val path =
@@ -53,16 +109,18 @@ object SidewaysSwipe {
         .build()
     val send = Runnable {
       pending = null
+      unlessHomeScreenMoves = false
       SyntheticTouches.dispatch(service, gesture, SWIPE_DURATION_MS)
     }
     pending = send
-    handler.postDelayed(send, GESTURE_END_WAIT_MS)
+    handler.postDelayed(send, waitMs)
     return true
   }
 
   /** Stops a swipe that is waiting, such as when the user touches the screen or presses a key. */
   @JvmStatic
   fun cancel() {
+    unlessHomeScreenMoves = false
     pending?.let {
       handler.removeCallbacks(it)
       pending = null
@@ -145,4 +203,10 @@ object SidewaysSwipe {
 
   /** How long the gesture that asked for the swipe has to end. */
   private const val GESTURE_END_WAIT_MS = 150L
+
+  /**
+   * How long the home app has to report that its page moved, after its scroll action reported
+   * failure. A view reports a scroll about 100 ms after it starts to move.
+   */
+  private const val HOME_MOVE_WAIT_MS = 400L
 }
