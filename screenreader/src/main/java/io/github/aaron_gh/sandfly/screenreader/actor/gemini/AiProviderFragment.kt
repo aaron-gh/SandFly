@@ -138,29 +138,14 @@ class AiProviderFragment : SandFlyBaseFragment() {
   }
 
   private fun askKey() {
-    // A visible password field, so that the key is not learned by the keyboard or offered as a
-    // suggestion, but can still be read back after pasting it.
-    val key =
-      KeyboardSafeEditText(requireContext()).apply {
-        inputType =
-          InputType.TYPE_CLASS_TEXT or
-            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
-            InputType.TYPE_TEXT_FLAG_MULTI_LINE
-        isSingleLine = false
-        minLines = 2
-        maxLines = 6
-        setHint(R.string.gemini_api_key_hint)
-        setText(provider.rawApiKeys(prefs))
-        // Android offers Paste only for a field with input focus.
-        post { requestFocus() }
-      }
+    val editor = ApiKeyBoxes.create(requireContext(), provider.apiKeys(prefs), R.string.gemini_api_key_hint)
     val dialog =
       AlertDialog.Builder(requireContext())
         .setTitle(getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)))
         .setMessage(getString(R.string.ai_provider_key_message, getString(provider.label)))
-        .setView(padded(key))
+        .setView(editor.view)
         .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
-          provider.setApiKey(prefs, key.text.toString())
+          provider.setApiKeys(prefs, editor.keys())
           AiProvider.afterSetUpChanged(prefs, provider)
           build()
         }

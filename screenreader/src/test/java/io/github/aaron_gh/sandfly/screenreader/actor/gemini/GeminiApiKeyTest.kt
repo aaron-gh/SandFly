@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 SandFly contributors
+ * Copyright 2026 Backtalk contributors
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not
  * use this file except in compliance with the License. You may obtain a copy of
@@ -18,9 +18,60 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 
 import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Test
 
 class GeminiApiKeyTest {
+  @Test
+  fun noKeyByDefault() {
+    val prefs = FakeSharedPreferences()
+    assertEquals("", GeminiApiKey.userKey(prefs))
+    assertEquals("", GeminiApiKey.effectiveKey(prefs, builtInKey = ""))
+  }
+
+  @Test
+  fun builtInKeyIsUsedWithoutAUserKey() {
+    assertEquals("built-in", GeminiApiKey.effectiveKey(FakeSharedPreferences(), "built-in"))
+  }
+
+  @Test
+  fun userKeyWinsOverBuiltInKey() {
+    val prefs = FakeSharedPreferences()
+    GeminiApiKey.setUserKey(prefs, "mine")
+    assertEquals("mine", GeminiApiKey.effectiveKey(prefs, "built-in"))
+  }
+
+  @Test
+  fun pastedKeyIsTrimmed() {
+    val prefs = FakeSharedPreferences()
+    GeminiApiKey.setUserKey(prefs, "  mine\n")
+    assertEquals("mine", GeminiApiKey.userKey(prefs))
+  }
+
+  @Test
+  fun lineBreaksAndInvisibleCharactersAreRemoved() {
+    val prefs = FakeSharedPreferences()
+    GeminiApiKey.setUserKey(prefs, "sk-proj-ab\ncd\u200B ef\u00A0")
+    assertEquals("sk-proj-abcdef", GeminiApiKey.userKey(prefs))
+  }
+
+  @Test
+  fun aStoredKeyIsCleanedWhenRead() {
+    val prefs = FakeSharedPreferences()
+    prefs.edit().putString(GeminiApiKey.PREF_KEY, "ab\r\ncd").apply()
+    assertEquals(listOf("ab", "cd"), GeminiApiKey.userKeys(prefs))
+    assertEquals("ab", GeminiApiKey.userKey(prefs))
+  }
+
+  @Test
+  fun blankKeyRemovesTheUserKey() {
+    val prefs = FakeSharedPreferences()
+    GeminiApiKey.setUserKey(prefs, "mine")
+    GeminiApiKey.setUserKey(prefs, "   ")
+    assertFalse(prefs.contains(GeminiApiKey.PREF_KEY))
+    assertEquals("built-in", GeminiApiKey.effectiveKey(prefs, "built-in"))
+  }
+
   @Test
   fun parseKeysSplitsOnNewlinesAndDeduplicates() {
     assertEquals(
@@ -31,21 +82,14 @@ class GeminiApiKeyTest {
 
   @Test
   fun parseKeysPreservesCommasAndSemicolonsInsideSingleKey() {
-    assertEquals(
-      listOf("abc;def,ghi"),
-      GeminiApiKey.parseKeys("abc;def,ghi"),
-    )
-    assertEquals(
-      listOf("abc;def", "sk-short"),
-      GeminiApiKey.parseKeys("abc;def\nsk-short"),
-    )
+    assertEquals(listOf("abc;def,ghi"), GeminiApiKey.parseKeys("abc;def,ghi"))
+    assertEquals(listOf("abc;def", "sk-short"), GeminiApiKey.parseKeys("abc;def\nsk-short"))
   }
 
   @Test
   fun storageRoundTripsShortAndLongKeys() {
     val prefs = FakeSharedPreferences()
-    val input = "sk-local\nAIzaSyD1234567890abcdef\nabc;def"
-    GeminiApiKey.setUserKey(prefs, input)
+    GeminiApiKey.setUserKeys(prefs, listOf("sk-local", "AIzaSyD1234567890abcdef", "abc;def"))
     assertEquals(
       listOf("sk-local", "AIzaSyD1234567890abcdef", "abc;def"),
       GeminiApiKey.userKeys(prefs),
@@ -61,12 +105,12 @@ class GeminiApiKeyTest {
   @Test
   fun aiProviderStoresAndReadsMultipleKeysOnePerLine() {
     val prefs = FakeSharedPreferences()
-    AiProvider.OPENAI.setApiKey(prefs, "sk-1\nsk-2\nsk-1")
+    AiProvider.OPENAI.setApiKeys(prefs, listOf("sk-1", "sk-2", "sk-1"))
     assertEquals(listOf("sk-1", "sk-2"), AiProvider.OPENAI.apiKeys(prefs))
     assertEquals("sk-1", AiProvider.OPENAI.apiKey(prefs))
     assertEquals("sk-1\nsk-2", AiProvider.OPENAI.rawApiKeys(prefs))
 
-    AiProvider.OPENAI.setApiKey(prefs, "   \n  ")
+    AiProvider.OPENAI.setApiKeys(prefs, listOf("   ", ""))
     assertEquals(emptyList<String>(), AiProvider.OPENAI.apiKeys(prefs))
     assertEquals("", AiProvider.OPENAI.apiKey(prefs))
   }

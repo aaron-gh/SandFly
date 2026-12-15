@@ -19,16 +19,12 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
-import android.text.InputType
-import android.widget.EditText
-import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
-import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /** The "Gemini API key" preference in Automatic descriptions settings. */
 object GeminiApiKeyPreference {
@@ -67,35 +63,13 @@ object GeminiApiKeyPreference {
   private fun showDialog(fragment: PreferenceFragmentCompat, preference: Preference, onSaved: () -> Unit) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    // A visible password field, so that the key is not learned by the keyboard or offered as a
-    // suggestion, but can still be read back after pasting it.
-    val field =
-      KeyboardSafeEditText(context).apply {
-        inputType =
-          InputType.TYPE_CLASS_TEXT or
-            InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or
-            InputType.TYPE_TEXT_FLAG_MULTI_LINE
-        isSingleLine = false
-        minLines = 2
-        maxLines = 6
-        setHint(R.string.gemini_api_key_hint)
-        setText(GeminiApiKey.rawUserKeys(prefs))
-        // Android offers Paste only for a field with input focus.
-        post { requestFocus() }
-      }
-    // Lines the field up with the dialog's message.
-    val padding = (24 * context.resources.displayMetrics.density).toInt()
-    val container =
-      FrameLayout(context).apply {
-        setPadding(padding, 0, padding, 0)
-        addView(field)
-      }
+    val editor = ApiKeyBoxes.create(context, GeminiApiKey.userKeys(prefs), R.string.gemini_api_key_hint)
     AlertDialog.Builder(context)
       .setTitle(R.string.title_pref_gemini_api_key)
       .setMessage(R.string.gemini_api_key_dialog_message)
-      .setView(container)
+      .setView(editor.view)
       .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
-        GeminiApiKey.setUserKey(prefs, field.text.toString())
+        GeminiApiKey.setUserKeys(prefs, editor.keys())
         updateSummary(preference)
         onSaved()
       }

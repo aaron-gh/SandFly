@@ -41,13 +41,23 @@ object GeminiApiKey {
   /** All user-entered keys formatted one per line for editing. */
   fun rawUserKeys(prefs: SharedPreferences): String = userKeys(prefs).joinToString("\n")
 
-  /** Saves [key] (which may contain multiple keys, one per line), or removes it when blank. */
+  /** Saves a single [key] (cleaning line breaks and invisible characters), or removes it when blank. */
   fun setUserKey(prefs: SharedPreferences, key: String) {
-    val cleaned = cleanKeys(key)
+    val cleaned = clean(key)
     if (cleaned.isEmpty()) {
       prefs.edit().remove(PREF_KEY).apply()
     } else {
       prefs.edit().putString(PREF_KEY, cleaned).apply()
+    }
+  }
+
+  /** Saves [keys] one per line, or removes the preference when none are non-blank. */
+  fun setUserKeys(prefs: SharedPreferences, keys: List<String>) {
+    val joined = joinKeys(keys)
+    if (joined.isEmpty()) {
+      prefs.edit().remove(PREF_KEY).apply()
+    } else {
+      prefs.edit().putString(PREF_KEY, joined).apply()
     }
   }
 
@@ -61,6 +71,11 @@ object GeminiApiKey {
     if (raw.isNullOrBlank()) return emptyList()
     return raw.split('\n').map { clean(it) }.filter { it.isNotEmpty() }.distinct()
   }
+
+  /** Normalizes [keys] into newline-separated storage form. */
+  @JvmStatic
+  fun joinKeys(keys: List<String>): String =
+    keys.map { clean(it) }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
 
   /** Normalizes one or more keys into newline-separated storage form. */
   @JvmStatic

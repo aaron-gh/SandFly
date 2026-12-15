@@ -145,7 +145,15 @@ enum class AiProvider(
     if (this == GEMINI) {
       GeminiApiKey.setUserKey(prefs, key)
     } else {
-      prefs.putOrRemove(keyPref, GeminiApiKey.cleanKeys(key))
+      prefs.putOrRemove(keyPref, GeminiApiKey.clean(key))
+    }
+  }
+
+  fun setApiKeys(prefs: SharedPreferences, keys: List<String>) {
+    if (this == GEMINI) {
+      GeminiApiKey.setUserKeys(prefs, keys)
+    } else {
+      prefs.putOrRemove(keyPref, GeminiApiKey.joinKeys(keys))
     }
   }
 
