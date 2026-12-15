@@ -35,6 +35,7 @@ import android.media.session.MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE
 import android.media.session.PlaybackState.STATE_BUFFERING
 import android.media.session.PlaybackState.STATE_PAUSED
 import android.media.session.PlaybackState.STATE_PLAYING
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands.Companion.describeCommands
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands.Companion.longPressDuration
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands.Companion.otherPresses
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.Companion.isAppCall
@@ -47,6 +48,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Co
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.volumeFlags
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -54,6 +56,22 @@ import org.junit.runners.JUnit4
 
 @RunWith(JUnit4::class)
 class VolumeKeyCommandsTest {
+  @Test
+  fun describeCommands_noneAssigned_isNull() {
+    val none = VolumeKeyPresses.KeyCommands.NONE
+    assertNull(describeCommands(none, none, null, null))
+  }
+
+  @Test
+  fun describeCommands_namesEachPressWithItsCommand() {
+    val up = VolumeKeyPresses.KeyCommands(double = null, triple = null, long = "READ_FROM_TOP")
+    val down = VolumeKeyPresses.KeyCommands(double = "NEXT", triple = null, long = null)
+    assertEquals(
+      "up long press READ_FROM_TOP, down double press NEXT, down long press while touching MENU",
+      describeCommands(up, down, null, "MENU"),
+    )
+  }
+
   @Test
   fun longPressDuration_fixedValueUsed() {
     assertEquals(700L, longPressDuration("700", 400L))
