@@ -21,6 +21,7 @@ import android.accessibilityservice.GestureDescription
 import android.content.Context
 import android.graphics.Path
 import android.graphics.Rect
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.VisibleForTesting
@@ -127,7 +128,11 @@ object LauncherFling {
         fallback.run()
       }
     }
-    if (!TouchInteractionMonitor.isFingerDown()) {
+    // Before Android 13 the system recognises gestures after the fingers lift.
+    val fingerDown =
+      Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        TouchInteractionMonitor.isFingerDown()
+    if (!fingerDown) {
       send.run()
       return true
     }
