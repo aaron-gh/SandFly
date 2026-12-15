@@ -338,12 +338,14 @@ Science notation is read too:
 - **Chemistry**, from LaTeX's `\ce{…}`: "2 H 2 plus O 2 yields 2 H 2 O", charges such as "S O 4 2 minus", states such as "aqueous", and the equilibrium arrow.
 - **Units** after numbers, from `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, or typed text such as 9.8 m/s²: "9.8 meters per second squared".
 - **Vectors**: bold letters ("bold v"), arrows ("vector v"), hats ("i hat"), "dot" and "cross" between vectors, and "magnitude of" between bars.
+- **Physics**: derivatives, such as "the derivative of y with respect to x" and "the second partial derivative of f with respect to x", the physics package's `\dv`, `\pdv`, `\abs`, `\norm` and `\braket`, Dirac notation ("bra psi", "ket psi"), and nuclides ("C 14, atomic number 6").
+- **Biology**: DNA, RNA and protein sequences in text, of 12 bases or 20 amino acids or more. See [](#reading-math-explore).
 
 Short parts are read in short forms, such as "x squared", "a over b" and "square root of x". A longer part ends with "end fraction", "end root", "end power", "end sub" or "end absolute value". A matrix is read row by row, such as "the 2 by 2 matrix; row 1; a, b; row 2; c, d"; a larger matrix, or one with longer entries, says the column of each entry. A function defined by cases is read as "2 cases; case 1; x if x is greater than or equal to 0; case 2; …". On a braille display, equations and LaTeX are shown in the **Math braille code**. A braille display has one line, so a matrix is shown row after row, each row between enlarged brackets; in UEB, rows are separated by dots 4-5-6 and a space. See [](#braille-displays-settings).
 
 #### Explore math {#reading-math-explore}
 
-**Explore math** moves through the parts of the equation in the focused item, as MathCAT does in NVDA. Choose **Math** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
+**Explore math** moves through the parts of the equation in the focused item, as MathCAT does in NVDA. Choose **Math and science** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
 
 - Swipe right or left: the next or previous part on the same level, such as the next term of a sum. Past the last part of a fraction, root or other part, the explorer moves out of it and on, such as "out of numerator, in denominator, 2".
 - Swipe down: into the current part, such as "in numerator, x plus 1". A number or name of several characters, such as 365 or sin, is entered character by character.
@@ -354,11 +356,13 @@ A part is read with its place when you move into it: "in numerator", "in denomin
 
 On a braille display, the whole equation is shown in the **Math braille code** while you explore, with dots 7 and 8 under the first and last cells of the current part.
 
+On an item with a DNA, RNA or protein sequence and no math, **Math and science** has **Explore sequence**: swipe right or left moves codon by codon, such as "codon 1, A T G, methionine", or amino acid by amino acid in a protein; swipe down moves into a codon base by base, and double-tap gives the kind, the length, the number of codons and the GC content.
+
 In an item with text, the explorer reads the LaTeX in it, or else the parts of the text with math symbols, such as x² + 2x + 1 = 0, without the words around them.
 
 #### Copy math {#reading-math-copy}
 
-**Math** in the SandFly menu also has **Copy as LaTeX**, **Copy as Nemeth braille** and **Copy as plain text**, such as x² + √2. The **Math** item appears when the focused item has math. To write math, see [](#typing-math).
+**Math and science** in the SandFly menu also has **Copy as LaTeX**, **Copy as Nemeth braille** and **Copy as plain text**, such as x² + √2. The **Math and science** item appears when the focused item has math or a sequence. To write math, see [](#typing-math).
 
 ### Copy text from screen {#reading-copy-text}
 

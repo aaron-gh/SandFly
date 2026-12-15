@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.R
 import io.github.aaron_gh.sandfly.utils.math.AccessibilityMath
+import io.github.aaron_gh.sandfly.utils.math.BioSequences
 import io.github.aaron_gh.sandfly.utils.math.MathNode
 import io.github.aaron_gh.sandfly.utils.math.MathSpeech
 import io.github.aaron_gh.sandfly.utils.math.MathText
@@ -46,6 +47,11 @@ object MathReading {
    * The math of [node] to explore: the equation it is in or holds, or the math in its text. Null
    * when it has none.
    */
+  /** The first DNA, RNA or protein sequence in [node]'s text, or null. */
+  @JvmStatic
+  fun sequenceOf(node: AccessibilityNodeInfoCompat): BioSequences.Sequence? =
+    BioSequences.find(node.text).firstOrNull() ?: BioSequences.find(node.contentDescription).firstOrNull()
+
   @JvmStatic
   fun mathOf(node: AccessibilityNodeInfoCompat): MathNode? {
     AccessibilityMath.mathRootOf(node)?.let { root ->

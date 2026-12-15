@@ -9,6 +9,8 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.math.MathNavigator
+import io.github.aaron_gh.sandfly.utils.math.PartExplorer
+import io.github.aaron_gh.sandfly.utils.math.SequenceNavigator
 import io.github.aaron_gh.sandfly.utils.math.NemethWriter
 import io.github.aaron_gh.sandfly.utils.math.UebMathWriter
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
@@ -22,7 +24,7 @@ import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
  * item, ends it.
  */
 object MathExplorer {
-  private var navigator: MathNavigator? = null
+  private var navigator: PartExplorer? = null
   private var source: AccessibilityNodeInfoCompat? = null
 
   @JvmStatic val isActive: Boolean
@@ -32,11 +34,13 @@ object MathExplorer {
   @JvmStatic
   fun start(service: AccessibilityService, node: AccessibilityNodeInfoCompat?): Boolean {
     val math = node?.let { MathReading.mathOf(it) }
-    if (node == null || math == null) {
+    val sequence = if (math == null) node?.let { MathReading.sequenceOf(it) } else null
+    if (node == null || math == null && sequence == null) {
       speak(service.getString(R.string.math_none))
       return false
     }
-    val explorer = MathNavigator(service, math)
+    val explorer: PartExplorer =
+      if (math != null) MathNavigator(service, math) else SequenceNavigator(service, sequence!!)
     navigator = explorer
     source = AccessibilityNodeInfoCompat.obtain(node)
     speak(service.getString(R.string.math_explorer_started, explorer.speakCurrent()))
@@ -52,7 +56,8 @@ object MathExplorer {
   }
 
   /** The whole equation on the braille display, with the current part marked. */
-  private fun showBraille(explorer: MathNavigator) {
+  private fun showBraille(explorer: PartExplorer) {
+    if (explorer !is MathNavigator) return
     val service = SandFlyService.getInstance() ?: return
     val part = explorer.current.node
     service.showMathOnBrailleDisplay(

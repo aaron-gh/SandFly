@@ -357,6 +357,18 @@ object LatexParser {
             over = MathNode.Op(MathSymbols.HAT),
           )
         "displaystyle" -> null
+        // physics package: derivatives, bars and Dirac notation.
+        "dv", "dd", "odv", "pdv", "pd" -> derivative(if (name.startsWith("p")) MathSymbols.PARTIAL else "d")
+        "abs", "Abs" -> MathNode.Fenced("|", "|", argument())
+        "norm", "Norm" -> MathNode.Fenced("\u2016", "\u2016", argument())
+        "bra" -> MathNode.Fenced("\u27e8", "|", argument())
+        "ket" -> MathNode.Fenced("|", "\u27e9", argument())
+        "braket", "ip", "innerproduct" -> {
+          val left = argument()
+          val right = if (isSpecial('{')) argument() else left
+          MathNode.Fenced("\u27e8", "\u27e9", MathNode.Row(listOf(left, MathNode.Op("|"), right)))
+        }
+        "expval", "ev" -> MathNode.Fenced("\u27e8", "\u27e9", argument())
         // mhchem chemistry, and its physical units.
         "ce" -> ScienceNotation.parseChemistry(rawBraced(verbatim = true))
         "pu", "si", "unit" -> {
@@ -415,6 +427,29 @@ object LatexParser {
         }
         else -> MathNode.Ident(name)
       }
+    }
+
+    /**
+     * \dv{f}{x}, \dv[2]{f}{x} and \dv{x}: a derivative as the fraction it stands for, d f over
+     * d x, which speech reads as "the derivative of f with respect to x".
+     */
+    private fun derivative(d: String): MathNode {
+      var order: MathNode? = null
+      if ((peek() as? Tok.Chars)?.text == "[") {
+        pos++
+        order = rowUntilBracket()
+      }
+      val first = argument()
+      val second = if (isSpecial('{')) argument() else null
+      val dNode = MathNode.Ident(d)
+      val top = if (order != null) MathNode.Scripts(dNode, sup = order) else dNode
+      val (function, variable) = if (second != null) first to second else null to first
+      val bottom =
+        MathNode.Row(listOf(dNode, if (order != null) MathNode.Scripts(variable, sup = order) else variable))
+      return MathNode.Frac(
+        if (function != null) MathNode.Row(listOf(top, function)) else top,
+        bottom,
+      )
     }
 
     /** Items up to an unbraced `]`, for the index of \sqrt[n]. */

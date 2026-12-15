@@ -574,9 +574,11 @@ Touching between the icons of the home screen doesn't read the page, such as "Ho
 
 SandFly reads MathML equations in Chrome and WebView, and LaTeX in the text of any item, as math: "x squared plus 1", "fraction x plus 1 over 2, end fraction". **Verbosity** > **Read LaTeX as math** turns LaTeX reading off. See the [user guide](docs/user-guide/en/02-reading.md#reading-math).
 
-- **Explore math**, in the **Math** item of the SandFly menu and a command in **Reading**: swipe right and left between the parts on one level, swipe down into a part, such as a numerator, and swipe up out of it.
-- **Math** in the SandFly menu also copies the math as LaTeX, Nemeth braille or plain text.
+- **Explore math**, in the **Math and science** item of the SandFly menu and a command in **Reading**: swipe right and left between the parts on one level, swipe down into a part, such as a numerator, and swipe up out of it.
+- **Math and science** in the SandFly menu also copies the math as LaTeX, Nemeth braille or plain text.
 - **Braille** > **Braille display** > **Math braille code**: **Nemeth** or **UEB technical** for math on a braille display. **Show LaTeX as math** shows LaTeX in items as math braille.
+- Science: chemistry from `\ce`, units, vectors, derivatives, Dirac notation and nuclides are read as such; DNA, RNA and protein sequences in text can be explored codon by codon.
+- Scripts can read, convert and find math and sequences with `sf.math`, `sf.science` and `item:math()`.
 - **Insert math**, in the actions of a text field and a command in **Text editing**: write math in words ("x squared over 2"), symbols (`x^2/2`), LaTeX, or Nemeth on the braille keyboard, hear it read back, and insert it as LaTeX, plain text, Nemeth or UEB.
 
 ## Web pages

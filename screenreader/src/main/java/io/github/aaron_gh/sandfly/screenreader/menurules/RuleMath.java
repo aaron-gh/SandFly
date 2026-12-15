@@ -22,8 +22,9 @@ import java.util.List;
 import java.util.function.Function;
 
 /**
- * Math, in the SandFly menu when the focused item has math: Explore math, and copying the math as
- * LaTeX, Nemeth braille or plain text.
+ * Math and science, in the SandFly menu when the focused item has math or a DNA, RNA or protein
+ * sequence: Explore math or Explore sequence, and copying the math as LaTeX, Nemeth braille or
+ * plain text.
  */
 public class RuleMath extends NodeMenuRule {
 
@@ -35,7 +36,7 @@ public class RuleMath extends NodeMenuRule {
 
   @Override
   public boolean accept(Context context, AccessibilityNodeInfoCompat node) {
-    return MathReading.mathOf(node) != null;
+    return MathReading.mathOf(node) != null || MathReading.sequenceOf(node) != null;
   }
 
   @Override
@@ -43,7 +44,7 @@ public class RuleMath extends NodeMenuRule {
       Context context, AccessibilityNodeInfoCompat node, boolean includeAncestors) {
     List<ContextMenuItem> items = new ArrayList<>();
     MathNode math = MathReading.mathOf(node);
-    if (math == null) {
+    if (math == null && MathReading.sequenceOf(node) == null) {
       return items;
     }
     ContextMenuItem explore =
@@ -52,7 +53,7 @@ public class RuleMath extends NodeMenuRule {
             Menu.NONE,
             R.id.math_explore_menu,
             Menu.NONE,
-            context.getString(R.string.math_explore));
+            context.getString(math != null ? R.string.math_explore : R.string.math_explore_sequence));
     explore.setOnMenuItemClickListener(
         clicked -> {
           SandFlyService service = SandFlyService.getInstance();
@@ -61,6 +62,9 @@ public class RuleMath extends NodeMenuRule {
     // The explorer speaks once the menu has closed and focus is back on the item.
     explore.setDeferredType(DeferredType.WINDOWS_STABLE);
     items.add(explore);
+    if (math == null) {
+      return items;
+    }
     items.add(
         copyItem(
             context,

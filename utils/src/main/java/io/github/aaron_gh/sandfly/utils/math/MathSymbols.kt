@@ -9,6 +9,7 @@ internal object MathSymbols {
   const val INVISIBLE_SEPARATOR = "\u2063"
   const val INVISIBLE_PLUS = "\u2064"
   const val PRIME = "\u2032"
+  const val PARTIAL = "\u2202"
 
   /** Operators with no print form, which MathML puts between items. */
   val INVISIBLE = setOf(FUNCTION_APPLICATION, INVISIBLE_TIMES, INVISIBLE_SEPARATOR, INVISIBLE_PLUS)

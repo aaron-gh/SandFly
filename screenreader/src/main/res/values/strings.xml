@@ -9085,9 +9085,11 @@
   <!-- Shown when braille table files were chosen for import, before liblouis compiles them, which can take minutes for large tables. [CHAR LIMIT=NONE] -->
   <string name="braille_tables_compiling">Compiling tables</string>
     <!-- SandFly menu submenu for an item with math in it, such as an equation on a web page or LaTeX in a message. [CHAR_LIMIT=NONE] -->
-    <string name="math_menu">Math</string>
+    <string name="math_menu">Math and science</string>
     <!-- Command and menu item that starts moving through the parts of an equation with swipes. [CHAR_LIMIT=NONE] -->
     <string name="math_explore">Explore math</string>
+    <!-- Menu item that moves through a DNA, RNA or protein sequence codon by codon with swipes. [CHAR_LIMIT=NONE] -->
+    <string name="math_explore_sequence">Explore sequence</string>
     <!-- Menu item that copies the focused equation as LaTeX. [CHAR_LIMIT=NONE] -->
     <string name="math_copy_latex">Copy as LaTeX</string>
     <!-- Menu item that copies the focused equation as Nemeth braille (Unicode braille characters). [CHAR_LIMIT=NONE] -->

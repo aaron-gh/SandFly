@@ -70,6 +70,17 @@ class MathSpeech(private val context: Context) {
         i = end
         continue
       }
+      // A nuclide: ¹⁴₆C, "C 14, atomic number 6".
+      if (item is MathNode.Scripts && item.base == MathNode.EMPTY && item.sup != null &&
+        (next is MathNode.Ident || next is MathNode.Styled)) {
+        val element = (next as? MathNode.Ident)?.text?.toList()?.joinToString(" ") ?: say(next!!)
+        parts.add(
+          if (item.sub != null) s(R.string.math_nuclide, element, say(item.sup), say(item.sub))
+          else "$element ${say(item.sup)}"
+        )
+        i += 2
+        continue
+      }
       when {
         item is MathNode.Op && item.text in MathSymbols.INVISIBLE -> {}
         item.isMinus() && isUnaryPosition(previous) -> parts.add(s(R.string.math_negative))
@@ -147,12 +158,46 @@ class MathSpeech(private val context: Context) {
   }
 
   private fun fraction(node: MathNode.Frac): String {
+    derivative(node)?.let {
+      return it
+    }
     val num = node.num
     val den = node.den
     if (num.isSimple() && num !is MathNode.Op && den.isSimple() && den !is MathNode.Op) {
       return s(R.string.math_fraction_simple, say(num), say(den))
     }
     return s(R.string.math_fraction, say(num), say(den))
+  }
+
+  /**
+   * d y over d x, d²y over dx², ∂f over ∂x: "the derivative of y with respect to x", "the second
+   * derivative ...", "the partial derivative ...". Null for other fractions.
+   */
+  private fun derivative(node: MathNode.Frac): String? {
+    fun dOf(item: MathNode?): Pair<String, MathNode?>? {
+      val base = if (item is MathNode.Scripts) item.base else item
+      val text = (base as? MathNode.Ident)?.text ?: (base as? MathNode.Op)?.text ?: return null
+      if (text != "d" && text != MathSymbols.PARTIAL) return null
+      return text to (item as? MathNode.Scripts)?.sup
+    }
+    val top = node.num.items
+    val bottom = node.den.items
+    val (d, order) = dOf(top.firstOrNull()) ?: return null
+    if (bottom.size != 2 || dOf(bottom[0])?.first != d) return null
+    val variableNode = bottom[1].let { if (order != null && it is MathNode.Scripts) it.base else it }
+    val variable = say(variableNode)
+    val function = MathNode.row(top.drop(1)).takeIf { top.size > 1 }?.let { say(it) }
+    val partial = d == MathSymbols.PARTIAL
+    val kind =
+      when ((order as? MathNode.Num)?.text) {
+        null, "1" -> if (partial) R.string.math_partial_derivative else R.string.math_derivative
+        "2" -> if (partial) R.string.math_second_partial_derivative else R.string.math_second_derivative
+        else -> return null
+      }
+    if (function != null) return s(kind, function, variable)
+    // d/dx alone, applied to what follows it.
+    if (order != null && (order as? MathNode.Num)?.text != "1") return null
+    return s(if (partial) R.string.math_partial_derivative_by else R.string.math_derivative_by, variable)
   }
 
   private fun root(node: MathNode.Root): String {
@@ -273,6 +318,14 @@ class MathSpeech(private val context: Context) {
     }
     val inner = say(body)
     val simple = body.isSimple()
+    // Dirac notation: ⟨a|, |b⟩ and ⟨a|b⟩.
+    if (node.open == "\u27e8" && node.close == "|") return s(R.string.math_bra, inner)
+    if (node.open == "|" && node.close == "\u27e9") return s(R.string.math_ket, inner)
+    val braket = body.items
+    if (node.open == "\u27e8" && node.close == "\u27e9" && braket.size == 3 &&
+      (braket[1] as? MathNode.Op)?.text == "|") {
+      return s(R.string.math_braket, say(braket[0]), say(braket[2]))
+    }
     return when (node.open) {
       "|" ->
         if (isVector(body)) s(R.string.math_magnitude, inner)
@@ -398,7 +451,9 @@ class MathSpeech(private val context: Context) {
   /** A chemical formula or equation: "2 H 2 plus O 2 yields 2 H 2 O". */
   private fun chemistry(node: MathNode): String =
     when (node) {
-      is MathNode.Row -> node.children.joinToString(" ") { chemistry(it) }
+      is MathNode.Row ->
+        if (node.children.any { it is MathNode.Scripts && it.base == MathNode.EMPTY }) row(node.children)
+        else node.children.joinToString(" ") { chemistry(it) }
       // An element's letters one by one, as in "N a".
       is MathNode.Ident -> node.text.toList().joinToString(" ")
       is MathNode.Num -> node.text

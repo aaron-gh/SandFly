@@ -11,7 +11,7 @@ import io.github.aaron_gh.sandfly.utils.R
  * ("in numerator"), and out moves back. A number or name of several characters can be entered
  * character by character. Each move returns what to say.
  */
-class MathNavigator(private val context: Context, val root: MathNode) {
+class MathNavigator(private val context: Context, val root: MathNode) : PartExplorer {
   private val speech = MathSpeech(context)
 
   /**
@@ -37,9 +37,9 @@ class MathNavigator(private val context: Context, val root: MathNode) {
     get() = levels.last().current
 
   /** What to say for the current part: its place, when it has one, and its words. */
-  fun speakCurrent(): String = speakEntering(current)
+  override fun speakCurrent(): String = speakEntering(current)
 
-  fun speakAll(): String = speech.speak(root)
+  override fun speakAll(): String = speech.speak(root)
 
   private fun speakEntering(part: Part): String {
     val words = speech.speakPart(part.node, null)
@@ -50,9 +50,9 @@ class MathNavigator(private val context: Context, val root: MathNode) {
    * Moves to the next part, leaving the parts it is in when this was their last ("out of
    * denominator"). At the last part of all, stays and says "end of math".
    */
-  fun next(): String = move(forward = true)
+  override fun next(): String = move(forward = true)
 
-  fun previous(): String = move(forward = false)
+  override fun previous(): String = move(forward = false)
 
   private fun move(forward: Boolean): String {
     // How many levels to leave to find a part after this one.
@@ -77,7 +77,7 @@ class MathNavigator(private val context: Context, val root: MathNode) {
   }
 
   /** Moves into the current part, to its first part. */
-  fun zoomIn(): String {
+  override fun zoomIn(): String {
     val parts = current.parts ?: partsOf(current.node)
     if (parts.isEmpty()) return s(R.string.math_zoomed_in)
     levels.add(Level(parts, 0))
@@ -85,7 +85,7 @@ class MathNavigator(private val context: Context, val root: MathNode) {
   }
 
   /** Moves out to the part this one is in, and says it whole. */
-  fun zoomOut(): String {
+  override fun zoomOut(): String {
     if (levels.size <= 1) return s(R.string.math_zoomed_out) + ", " + speakAll()
     levels.removeAt(levels.size - 1)
     val parent = current

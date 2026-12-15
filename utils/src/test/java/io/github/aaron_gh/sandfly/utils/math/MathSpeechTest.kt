@@ -122,4 +122,38 @@ class MathSpeechTest {
     assertEquals("bold u cross bold v", typed("bold u cross bold v"))
     assertEquals("i hat plus j hat", typed("i hat plus j hat"))
   }
+
+  @Test
+  fun speaksPhysics() {
+    assertEquals("the derivative of y with respect to x", say("\\frac{dy}{dx}"))
+    assertEquals("the second derivative of y with respect to x", say("\\frac{d^2y}{dx^2}"))
+    assertEquals("the partial derivative of f with respect to x", say("\\pdv{f}{x}"))
+    assertEquals("the derivative of f with respect to t", say("\\dv{f}{t}"))
+    assertEquals("the derivative with respect to x of x squared", say("\\dv{x}x^2"))
+    assertEquals("bra psi", say("\\bra{\\psi}"))
+    assertEquals("ket psi", say("\\ket{\\psi}"))
+    assertEquals("bra phi ket psi", say("\\braket{\\phi}{\\psi}"))
+    assertEquals("C 14, atomic number 6", say("{}^{14}_{6}\\mathrm{C}"))
+    assertEquals("C 14, atomic number 6", say("\\ce{^{14}_{6}C}"))
+  }
+
+  @Test
+  fun exploresSequences() {
+    val found = BioSequences.find("The gene starts ATGGCCAAGTAA and ends.")
+    assertEquals(1, found.size)
+    assertEquals(BioSequences.Kind.DNA, found[0].kind)
+    val nav = SequenceNavigator(context, found[0])
+    assertEquals("codon 1, A T G, methionine", nav.speakCurrent())
+    assertEquals("codon 2, G C C, alanine", nav.next())
+    assertEquals("base 4, G", nav.zoomIn())
+    assertEquals("base 5, C", nav.next())
+    assertEquals("codon 2, G C C, alanine", nav.zoomOut())
+    assertEquals("codon 3, A A G, lysine", nav.next())
+    assertEquals("codon 4, T A A, stop", nav.next())
+    assertEquals("end of sequence", nav.next())
+    assertEquals("DNA sequence, 12 bases, 4 codons, GC content 42 percent", nav.speakAll())
+    // Words are not sequences, nor numbered lines of prose.
+    assertTrue(BioSequences.find("A cat sat on a mat today.").isEmpty())
+    assertEquals("ACGUACGUACGUACGU", BioSequences.find("1 acgu acgu 9 acgu acgu").first().residues)
+  }
 }
