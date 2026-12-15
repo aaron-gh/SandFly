@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
+import io.github.aaron_gh.sandfly.screenreader.gesture.HoldGestureTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoStrokeSwipes
 import io.github.aaron_gh.sandfly.screenreader.trainer.Direction.DOWN
@@ -43,6 +44,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
 import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import io.github.aaron_gh.sandfly.utils.gestures.TwoStrokeSwipeIds
 
 /** A direction on the screen, where y grows downward. */
@@ -141,6 +143,49 @@ sealed interface Shape {
         else -> names.size - topHalfItems
       }
   }
+
+  /**
+   * One finger held on the screen, in [zone], a zone of [HoldGestureIds] such as
+   * [HoldGestureIds.TOP_HALF] or [HoldGestureIds.ANYWHERE], while other fingers make [stroke].
+   */
+  data class Hold(val zone: Int, val stroke: HoldStroke) : Shape
+}
+
+/** What the other fingers do while one finger is held, in a hold gesture. */
+sealed interface HoldStroke {
+  /** The number of fingers that make the stroke. */
+  val fingers: Int
+
+  /** [taps] taps of [fingers] fingers. */
+  data class Taps(override val fingers: Int, val taps: Int) : HoldStroke
+
+  /** A swipe of [fingers] in one direction, or in two: back and forth, or at an angle. */
+  data class Swipe(override val fingers: Int, val directions: List<Direction>) : HoldStroke
+
+  /** One finger that starts at [side] and swipes [direction], into the screen or along the edge. */
+  data class EdgeSwipe(val side: ScreenSide, val direction: Direction) : HoldStroke {
+    override val fingers: Int
+      get() = 1
+
+    val along: Boolean
+      get() =
+        when (side) {
+          ScreenSide.LEFT, ScreenSide.RIGHT -> direction == UP || direction == DOWN
+          ScreenSide.TOP, ScreenSide.BOTTOM -> direction == LEFT || direction == RIGHT
+        }
+  }
+
+  /** [taps] taps of one finger in [corner]. */
+  data class CornerTaps(val corner: Corner, val taps: Int) : HoldStroke {
+    override val fingers: Int
+      get() = 1
+  }
+
+  /** Two fingers that turn around each other. */
+  data class Rotate(val clockwise: Boolean) : HoldStroke {
+    override val fingers: Int
+      get() = 2
+  }
 }
 
 enum class ScreenHalf {
@@ -160,6 +205,8 @@ enum class TrainerGroup(val title: Int) {
   FOUR_FINGERS(R.string.gesture_trainer_group_four_fingers),
   PINCH_ROTATE_SCRUB(R.string.gesture_trainer_group_pinch_rotate_scrub),
   TAP_SWIPE(R.string.gesture_trainer_group_tap_swipe),
+  HOLD(R.string.hold_gestures_title),
+  HOLD_IN_ZONES(R.string.gesture_trainer_group_hold_zones),
   THREE_PART_SWIPES(R.string.gesture_trainer_group_three_part),
   TWO_STROKE_SWIPES(R.string.gesture_trainer_group_two_stroke),
   EDGE_SWIPES(R.string.gesture_trainer_group_edge_swipes),
@@ -184,8 +231,12 @@ object TrainerExercises {
   private val EDGE_AND_CORNER_GROUPS =
     setOf(TrainerGroup.EDGE_SWIPES, TrainerGroup.ALONG_EDGES, TrainerGroup.EDGE_MENUS, TrainerGroup.CORNERS)
 
-  /** The exercises of [group] that SandFly recognizes with the settings in use. */
-  fun of(context: Context, group: TrainerGroup): ExerciseList {
+  /**
+   * The exercises of [group] that SandFly recognizes with the settings in use. When [gestureKey] is
+   * the preference key of a hold gesture in a half or quarter, [TrainerGroup.HOLD_IN_ZONES] has
+   * that gesture in place of its exercise for that half or quarter.
+   */
+  fun of(context: Context, group: TrainerGroup, gestureKey: String? = null): ExerciseList {
     // SandFly recognizes gestures itself from Android 13.
     if (!BuildVersionUtils.isAtLeastT()) return ExerciseList(emptyList(), emptyList())
     if (isOff(context, group)) return ExerciseList(emptyList(), emptyList())
@@ -289,6 +340,8 @@ object TrainerExercises {
         for (fingers in 2..4) exercises += tapSwipes(fingers, swipeFingers = fingers)
         exercises += tapSwipes(2, swipeFingers = 1)
       }
+      TrainerGroup.HOLD -> exercises += holdExercises(HoldGestureIds.ANYWHERE)
+      TrainerGroup.HOLD_IN_ZONES -> exercises += holdInZones(zonedHoldGesture(context, gestureKey))
       TrainerGroup.THREE_PART_SWIPES ->
         if (twoDirectionSwipes) {
           exercises += threePartSwipes()
@@ -448,6 +501,123 @@ object TrainerExercises {
       }
     }
   }
+
+  /**
+   * Every hold gesture with the finger held in [zone], in the order of the Gestures screen: for 1,
+   * 2 and 3 fingers the taps, then the swipes, with the rotations after those of 2 fingers; then the
+   * edge swipes and the corner taps.
+   */
+  private fun holdExercises(zone: Int): List<Exercise> {
+    val exercises = ArrayList<Exercise>()
+    for (fingers in 1..HoldGestureIds.MAX_FINGERS) {
+      for (taps in 1..HoldGestureIds.MAX_TAPS) {
+        exercises += holdExercise(zone, HoldGestureIds.tap(fingers, taps), HoldStroke.Taps(fingers, taps))
+      }
+      for (swipe in HoldGestureIds.SWIPES) {
+        exercises +=
+          holdExercise(
+            zone,
+            HoldGestureIds.swipe(fingers, swipe),
+            HoldStroke.Swipe(fingers, swipeDirections(swipe)),
+          )
+      }
+      if (fingers == 2) {
+        for (clockwise in listOf(true, false)) {
+          exercises +=
+            holdExercise(zone, HoldGestureIds.rotate(clockwise), HoldStroke.Rotate(clockwise))
+        }
+      }
+    }
+    for ((side, edge) in HOLD_EDGES) {
+      val into =
+        when (side) {
+          ScreenSide.TOP -> DOWN
+          ScreenSide.BOTTOM -> UP
+          ScreenSide.LEFT -> RIGHT
+          ScreenSide.RIGHT -> LEFT
+        }
+      exercises += holdExercise(zone, HoldGestureIds.edgeSwipeIn(edge), HoldStroke.EdgeSwipe(side, into))
+    }
+    // Along the side edges first, as the Gestures screen lists them.
+    for ((side, edge) in HOLD_EDGES.sortedBy { it.first != ScreenSide.LEFT && it.first != ScreenSide.RIGHT }) {
+      val ways = if (side == ScreenSide.LEFT || side == ScreenSide.RIGHT) listOf(UP, DOWN) else listOf(LEFT, RIGHT)
+      for (way in ways) {
+        exercises +=
+          holdExercise(
+            zone,
+            HoldGestureIds.edgeSwipeAlong(edge, swipeId(1, way)),
+            HoldStroke.EdgeSwipe(side, way),
+          )
+      }
+    }
+    for ((corner, holdCorner) in HOLD_CORNERS) {
+      for (taps in 1..HoldGestureIds.MAX_TAPS) {
+        exercises +=
+          holdExercise(zone, HoldGestureIds.cornerTap(holdCorner, taps), HoldStroke.CornerTaps(corner, taps))
+      }
+    }
+    return exercises
+  }
+
+  private fun holdExercise(zone: Int, anywhereId: Int, stroke: HoldStroke): Exercise =
+    Exercise(HoldGestureIds.inZone(zone, anywhereId), Shape.Hold(zone, stroke))
+
+  /** The halves and quarters, in the order of [HoldGestureIds]. */
+  private val HOLD_ZONES = (HoldGestureIds.TOP_HALF..HoldGestureIds.BOTTOM_RIGHT_QUARTER).toList()
+
+  /**
+   * One exercise for each half and quarter: a tap with one finger while the finger is held there.
+   * The gestures of the other fingers are those of the whole screen, practised in
+   * [TrainerGroup.HOLD]; here the place of the held finger is practised. [chosen], a hold gesture in
+   * a half or quarter, takes the place of the exercise of its half or quarter.
+   */
+  private fun holdInZones(chosen: Int): List<Exercise> {
+    val chosenZone = if (chosen == 0) HoldGestureIds.ANYWHERE else HoldGestureIds.zoneOf(chosen)
+    val all = if (chosenZone == HoldGestureIds.ANYWHERE) emptyList() else holdExercises(chosenZone)
+    return HOLD_ZONES.map { zone ->
+      all.firstOrNull { zone == chosenZone && it.gestureId == chosen }
+        ?: holdExercise(zone, GestureManifold.GESTURE_HOLD_1_FINGER_TAP, HoldStroke.Taps(1, 1))
+    }
+  }
+
+  /**
+   * The hold gesture in a half or quarter whose preference key is [gestureKey], or 0 when it is
+   * none.
+   */
+  private fun zonedHoldGesture(context: Context, gestureKey: String?): Int {
+    if (gestureKey == null || !gestureKey.startsWith(HOLD_KEY_PREFIX)) return 0
+    return HoldGestureIds.all().firstOrNull { id ->
+      HoldGestureIds.zoneOf(id) != HoldGestureIds.ANYWHERE &&
+        GestureShortcutMapping.getGestureBaseKey(context, id, false) == gestureKey
+    } ?: 0
+  }
+
+  private const val HOLD_KEY_PREFIX = "pref_shortcut_hold_"
+
+  private val HOLD_EDGES =
+    listOf(
+      ScreenSide.TOP to HoldGestureIds.TOP,
+      ScreenSide.BOTTOM to HoldGestureIds.BOTTOM,
+      ScreenSide.LEFT to HoldGestureIds.LEFT,
+      ScreenSide.RIGHT to HoldGestureIds.RIGHT,
+    )
+
+  private val HOLD_CORNERS =
+    listOf(
+      Corner.TOP_LEFT to HoldGestureIds.TOP_LEFT,
+      Corner.TOP_RIGHT to HoldGestureIds.TOP_RIGHT,
+      Corner.BOTTOM_LEFT to HoldGestureIds.BOTTOM_LEFT,
+      Corner.BOTTOM_RIGHT to HoldGestureIds.BOTTOM_RIGHT,
+    )
+
+  /**
+   * The directions of the one-finger swipe [swipeId]: one direction, back and forth, or an angle,
+   * or none for any other gesture.
+   */
+  fun swipeDirections(swipeId: Int): List<Direction> =
+    (swipes(1) + backAndForth() + oneFingerAngles())
+      .firstOrNull { it.gestureId == swipeId }
+      ?.let { (it.shape as Shape.Swipe).directions } ?: emptyList()
 
   /** Time between two-stroke swipes, in ms, or 0 while they are off, as TwoStrokeSwipes takes it. */
   fun twoStrokeSwipeTimeMs(context: Context): Int {
@@ -652,7 +822,8 @@ object TrainerExercises {
     for (group in TrainerGroup.entries) {
       // Edge menu choices are no gestures, and their items are drawn anew each time.
       if (group == TrainerGroup.EDGE_MENUS) continue
-      val index = of(context, group).exercises.indexOfFirst { gestureKey(context, it) == gestureKey }
+      val index =
+        of(context, group, gestureKey).exercises.indexOfFirst { gestureKey(context, it) == gestureKey }
       if (index >= 0) return group to index
     }
     return null
@@ -778,7 +949,22 @@ class TrainerLimits(
   val rotation: Int = 0,
   /** How long the finger of each tap of a one-finger double tap or other multi-tap stays down. */
   val oneFingerTapMs: Long = tapTimeoutMs,
+  /** How long the held finger of a hold gesture is down, at least, before the next finger lands. */
+  val holdStartMs: Long = multiTapGapMs + 50,
+  /**
+   * How long a tap of the other fingers of a hold gesture lasts, at most, from the first finger
+   * landing to the last lifting.
+   */
+  val holdTapMs: Long = tapTimeoutMs,
 ) {
+  /** How far the other fingers of a hold gesture move, on average, for a swipe. */
+  val holdSwipeMinPx: Float
+    get() = pxPerCm * HoldGestureTracker.SWIPE_MIN_CM
+
+  /** How close to an edge the swipe of a hold gesture starts, as the edge menus' zone. */
+  val holdEdgeZonePx: Float
+    get() = edgeMenuZonePx
+
   fun toMm(px: Float): Float = px / pxPerCm * 10f
 
   /**
@@ -858,6 +1044,13 @@ class TrainerLimits(
         twoStrokeMs = TrainerExercises.twoStrokeSwipeTimeMs(context).toLong(),
         rotation = rotation,
         oneFingerTapMs = GestureConfiguration.getOneFingerTapTimeMs().toLong(),
+        holdStartMs = GestureConfiguration.getMultiTapCompletionTimeoutMs().toLong(),
+        holdTapMs =
+          maxOf(
+              ViewConfiguration.getTapTimeout(),
+              GestureConfiguration.getLongOneFingerTapTimeMs(),
+            )
+            .toLong(),
       )
     }
   }

@@ -225,9 +225,8 @@ public class TouchInteractionMonitor
   // How close to an edge a one-finger edge gesture must start, about the height of the gesture
   // navigation bar, until the Edge width setting is read.
   private static final float EDGE_GESTURE_ZONE_CM = 0.5f;
-  // How far the other fingers of a hold gesture swipe, and how far the held finger then moves before
-  // touch exploration moves the focus again.
-  private static final float HOLD_SWIPE_MIN_CM = 0.8f;
+  // How far the held finger of a hold gesture moves after a gesture before touch exploration moves
+  // the focus again.
   private static final float HOLD_RESUME_EXPLORE_CM = 1.0f;
   // How close to an edge of the screen a finger lifts for lifting it, such as by sliding it off the
   // screen, to activate nothing with Lift to activate or lift to type.
@@ -778,7 +777,7 @@ public class TouchInteractionMonitor
     holdGestureTracker =
         new HoldGestureTracker(
             touchSlop,
-            pixelsPerCm * HOLD_SWIPE_MIN_CM,
+            pixelsPerCm * HoldGestureTracker.SWIPE_MIN_CM,
             pixelsPerCm * HOLD_RESUME_EXPLORE_CM,
             this::maxTapMs,
             () -> (long) GestureConfiguration.getMultiFingerTapTimeoutMs(),

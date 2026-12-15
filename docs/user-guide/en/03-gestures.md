@@ -188,6 +188,8 @@ Each of these gestures can also have a command for the finger held in one half o
 
 A tap with one finger is a split tap, which activates the item under the held finger, unless **Hold, then tap with 1 finger** has a command. Not on watches.
 
+To practise hold gestures, use the **Hold, then gesture** and **Hold in a half or quarter, then gesture** groups of the gesture trainer, or **Try gesture** in the list of commands of a hold gesture. See [](#gestures-trainer).
+
 ### Back tap {#gestures-back-tap}
 
 Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command. Taps while you touch the screen don't count.
@@ -438,5 +440,7 @@ The shortcut is added to the list, where you can rename or delete it. See [](#co
 While the tries are taken, each touch is a try, and gestures run no commands. A touch that Android cancels before it lifts, as Android does for a touch it takes for a palm, is no gesture, and the result of the try says so. After the last try, the screen lists the measurements of each try, what to change, and the settings that change the limits, with a button for each. **Repeat** takes the tries again, **Next exercise** goes to the next gesture, and **Contents** lists the exercises of the group.
 
 **Statistics**, on the results and the list of groups, lists the tries made since the trainer opened, by kind of gesture and number of fingers: the number of tries and recognized tries, and the shortest, median and longest time from the first finger landing to the last lifting. For gestures of several touches, such as a double tap, it also gives the time of each touch. The statistics are cleared when the trainer closes.
+
+**Hold, then gesture** has an exercise for each hold gesture with the finger held anywhere. **Hold in a half or quarter, then gesture** has one exercise for each half and quarter of the screen: a tap with one finger while the finger is held there. **Try gesture** for a hold gesture in a half or quarter opens that group with the gesture in place of the tap for its half or quarter. In the trainer, SandFly recognizes the hold gesture of the exercise without a command. The results say when the other fingers landed too soon after the held finger, when the held finger lifted before the other fingers finished, and when it was in another half or quarter.
 
 A group leaves out gestures that your settings turn off, and says which setting. The **Edge menus** group practises the left and right edge menus. An edge without an edge menu is practised with sample items, which run no commands. An edge menu with **Slide in from the edge** on is practised by sliding in from the edge, and **Swipes from the edges** leaves out the swipes in from that edge.

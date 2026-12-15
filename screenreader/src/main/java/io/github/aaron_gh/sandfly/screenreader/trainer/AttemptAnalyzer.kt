@@ -23,9 +23,11 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.FourFingerTapHalf
+import io.github.aaron_gh.sandfly.screenreader.gesture.HoldGestureTracker
 import io.github.aaron_gh.sandfly.screenreader.gesture.TopAndBottomTap
 import io.github.aaron_gh.sandfly.screenreader.gesture.ShakeDetector
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
@@ -117,6 +119,17 @@ enum class FindingKind {
   SHAKE_TOO_FEW_SWINGS,
   /** Android cancelled a touch before it lifted, as it does for a touch it takes for a palm. */
   TOUCH_CANCELLED,
+  /** The other fingers of a hold gesture landed too soon after the held finger. */
+  HOLD_START_TOO_SOON,
+  /** The held finger of a hold gesture lifted before the other fingers' taps or swipe started. */
+  HOLD_LIFTED_EARLY,
+  /** The other fingers of a hold gesture were too many or too few: value fingers, limit wanted. */
+  HOLD_WRONG_FINGER_COUNT,
+  /**
+   * The held finger of a hold gesture was in another half or quarter: value is the zone it was in,
+   * limit the exercise's, zones of [io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds].
+   */
+  HOLD_WRONG_ZONE,
 }
 
 /** A side of the screen. */
@@ -175,6 +188,8 @@ enum class MeasureKind {
   SECOND_STROKE_MS,
   /** From the first finger landing to the last lifting, over all touches of the gesture. */
   WHOLE_GESTURE_MS,
+  /** How long the held finger of a hold gesture was down before the other fingers landed. */
+  HOLD_FIRST_MS,
 }
 
 class Measure(val kind: MeasureKind, val value: Float)
@@ -222,6 +237,7 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
         is Shape.BackTaps -> {}
         Shape.Shake -> {}
         is Shape.TwoStroke -> twoStroke(check, shape, usable)
+        is Shape.Hold -> hold(check, shape, usable)
       }
     }
     // A cancelled touch ends no gesture, however its taps or swipes measure.
@@ -516,6 +532,229 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     )
   }
 
+  // Hold gestures
+
+  /**
+   * The taps or swipe of the other fingers while one finger is held: [fingers], each landing while
+   * another of them was down, from the first landing to the last lifting.
+   */
+  private class Stroke(val fingers: List<FingerPath>) {
+    val downMs: Long = fingers.minOf { it.downMs }
+    val upMs: Long = fingers.maxOf { it.upMs }
+
+    /** The most fingers of the stroke that were down at once. */
+    val fingersAtOnce: Int =
+      fingers.maxOf { finger -> fingers.count { it.downMs <= finger.downMs && it.upMs > finger.downMs } }
+  }
+
+  /**
+   * Checks a hold gesture, as HoldGestureTracker recognizes it: the first finger of a touch is held,
+   * and the fingers that land while it is down make strokes.
+   */
+  private fun hold(check: Checks, shape: Shape.Hold, touches: List<Touch>) {
+    val stroke = shape.stroke
+    val mainIndex = touches.indexOfFirst { it.mostFingersAtOnce >= 2 && it.fingers.size >= 2 }
+    if (mainIndex < 0) {
+      // No other finger landed while the first was down.
+      if (touches.size >= 2) {
+        check.problem(FindingKind.HOLD_LIFTED_EARLY)
+      } else {
+        check.problem(
+          FindingKind.WRONG_FINGER_COUNT,
+          touches.first().mostFingersAtOnce.toFloat(),
+          (stroke.fingers + 1).toFloat(),
+        )
+      }
+      return
+    }
+    val touch = touches[mainIndex]
+    val anchor = touch.fingers.first()
+    val strokes = strokesOf(touch.fingers.drop(1))
+    // Strokes that start after the held finger lifted, and touches after it, belong to no gesture.
+    val held = strokes.filter { it.downMs <= anchor.upMs }
+    val afterLift = strokes.size > held.size || mainIndex < touches.size - 1
+    if (held.isEmpty()) {
+      check.problem(FindingKind.HOLD_LIFTED_EARLY)
+      return
+    }
+    val first = held.first()
+    val waitedMs = (first.downMs - anchor.downMs).toFloat()
+    check.measure(MeasureKind.HOLD_FIRST_MS, waitedMs)
+    check.atLeast(FindingKind.HOLD_START_TOO_SOON, waitedMs, limits.holdStartMs.toFloat())
+    if (shape.zone != HoldGestureIds.ANYWHERE) {
+      val at = anchor.points.lastOrNull { it.timeMs <= first.downMs } ?: anchor.start
+      val zone = sameKindOfZone(shape.zone, at)
+      if (zone != shape.zone) {
+        check.problem(FindingKind.HOLD_WRONG_ZONE, zone.toFloat(), shape.zone.toFloat())
+      }
+    }
+    when (stroke) {
+      is HoldStroke.Taps -> holdTaps(check, held, stroke.fingers, stroke.taps, corner = null, afterLift)
+      is HoldStroke.CornerTaps -> holdTaps(check, held, 1, stroke.taps, stroke.corner, afterLift)
+      is HoldStroke.Swipe -> holdSwipe(check, moved(held), stroke.fingers, stroke.directions)
+      is HoldStroke.EdgeSwipe -> holdEdgeSwipe(check, moved(held), stroke)
+      is HoldStroke.Rotate -> holdRotate(check, held.maxBy { it.fingersAtOnce }, stroke.clockwise)
+    }
+  }
+
+  /** Splits [fingers], in the order they landed, into strokes: a stroke ends when all are up. */
+  private fun strokesOf(fingers: List<FingerPath>): List<Stroke> {
+    val strokes = ArrayList<Stroke>()
+    var current = ArrayList<FingerPath>()
+    var upMs = Long.MIN_VALUE
+    for (finger in fingers.sortedBy { it.downMs }) {
+      if (current.isNotEmpty() && finger.downMs > upMs) {
+        strokes += Stroke(current)
+        current = ArrayList()
+      }
+      current += finger
+      upMs = maxOf(upMs, finger.upMs)
+    }
+    if (current.isNotEmpty()) strokes += Stroke(current)
+    return strokes
+  }
+
+  /**
+   * The zone of [HoldGestureIds] of the kind of [wanted] that [point] is in: the top or bottom
+   * half, the left or right half, or the quarter.
+   */
+  private fun sameKindOfZone(wanted: Int, point: TouchPoint): Int {
+    val zones = HoldGestureIds.zonesAt(point.x, point.y, limits.screenWidth, limits.screenHeight)
+    return when (wanted) {
+      HoldGestureIds.TOP_HALF, HoldGestureIds.BOTTOM_HALF -> zones[1]
+      HoldGestureIds.LEFT_HALF, HoldGestureIds.RIGHT_HALF -> zones[2]
+      else -> zones[0]
+    }
+  }
+
+  /**
+   * The average movement of the fingers of [stroke] from where each landed, as HoldGestureTracker
+   * follows it: a point each quarter of the touch slop, and where the fingers last were.
+   */
+  private fun averagePath(stroke: Stroke): List<FloatArray> {
+    val times = stroke.fingers.flatMap { finger -> finger.points.map { it.timeMs } }.distinct().sorted()
+    val path = arrayListOf(floatArrayOf(0f, 0f))
+    var tail = floatArrayOf(0f, 0f)
+    // For each finger, its last point at or before the time.
+    val at = IntArray(stroke.fingers.size) { -1 }
+    for (time in times) {
+      var sumX = 0f
+      var sumY = 0f
+      var count = 0
+      stroke.fingers.forEachIndexed { i, finger ->
+        val points = finger.points
+        while (at[i] + 1 < points.size && points[at[i] + 1].timeMs <= time) at[i]++
+        if (at[i] < 0 || time > finger.upMs) return@forEachIndexed
+        sumX += points[at[i]].x - finger.start.x
+        sumY += points[at[i]].y - finger.start.y
+        count++
+      }
+      if (count == 0) continue
+      tail = floatArrayOf(sumX / count, sumY / count)
+      val last = path.last()
+      if (path.size < MAX_HOLD_PATH_POINTS && hypot(tail[0] - last[0], tail[1] - last[1]) >= limits.touchSlopPx / 4) {
+        path += tail
+      }
+    }
+    if (path.last() !== tail) path += tail
+    return path
+  }
+
+  /** How far the average movement of [stroke] got from where it started, at most. */
+  private fun farthest(stroke: Stroke): Float = averagePath(stroke).maxOf { hypot(it[0], it[1]) }
+
+  /** The stroke that moved the most, as the strokes that don't move are taps. */
+  private fun moved(strokes: List<Stroke>): Stroke = strokes.maxBy { farthest(it) }
+
+  private fun checkStrokeFingers(check: Checks, stroke: Stroke, fingers: Int) {
+    if (stroke.fingersAtOnce != fingers) {
+      check.problem(FindingKind.HOLD_WRONG_FINGER_COUNT, stroke.fingersAtOnce.toFloat(), fingers.toFloat())
+    }
+  }
+
+  private fun holdTaps(
+    check: Checks,
+    strokes: List<Stroke>,
+    fingers: Int,
+    taps: Int,
+    corner: Corner?,
+    afterLift: Boolean,
+  ) {
+    if (strokes.size < taps && afterLift) check.problem(FindingKind.HOLD_LIFTED_EARLY)
+    tapCount(check, strokes.size, taps)
+    for (stroke in strokes) {
+      checkStrokeFingers(check, stroke, fingers)
+      check.atMost(FindingKind.TAP_MOVED, limits.toMm(farthest(stroke)), limits.toMm(limits.touchSlopPx))
+      val ms = (stroke.upMs - stroke.downMs).toFloat()
+      check.measure(MeasureKind.TAP_MS, ms)
+      check.atMost(FindingKind.TAP_HELD_LONG, ms, limits.holdTapMs.toFloat())
+      if (corner != null) {
+        val p = stroke.fingers.first().start
+        val left = corner == Corner.TOP_LEFT || corner == Corner.BOTTOM_LEFT
+        val top = corner == Corner.TOP_LEFT || corner == Corner.TOP_RIGHT
+        val dx = if (left) p.x else limits.screenWidth - p.x
+        val dy = if (top) p.y else limits.screenHeight - p.y
+        val outside = limits.toMm(maxOf(dx, dy, 0f))
+        check.measure(MeasureKind.CORNER_DISTANCE_MM, outside)
+        check.atMost(FindingKind.CORNER_MISSED, outside, limits.toMm(limits.cornerSizePx))
+      }
+    }
+    for ((before, after) in strokes.zipWithNext()) {
+      val gap = (after.downMs - before.upMs).toFloat()
+      check.measure(MeasureKind.GAP_MS, gap)
+      check.atMost(FindingKind.TAPS_TOO_SLOW, gap, limits.multiFingerTapGapMs.toFloat())
+    }
+  }
+
+  /** Checks the swipe of [stroke] against [directions], as HoldGestureTracker classifies it. */
+  private fun holdSwipe(check: Checks, stroke: Stroke, fingers: Int, directions: List<Direction>) {
+    checkStrokeFingers(check, stroke, fingers)
+    val path = averagePath(stroke)
+    val farthest = path.maxOf { hypot(it[0], it[1]) }
+    check.measure(MeasureKind.LENGTH_MM, limits.toMm(farthest))
+    check.measure(MeasureKind.DURATION_MS, (stroke.upMs - stroke.downMs).toFloat())
+    check.atLeast(FindingKind.TOO_SHORT, limits.toMm(farthest), limits.toMm(limits.holdSwipeMinPx))
+    val made = HoldGestureTracker.classifySwipe(path, limits.holdSwipeMinPx)
+    if (made == 0) return
+    val went = TrainerExercises.swipeDirections(made)
+    if (went.isEmpty()) return
+    if (went[0] != directions[0]) {
+      check.problem(FindingKind.WRONG_DIRECTION, direction = went[0])
+      return
+    }
+    when {
+      went.size < directions.size -> check.problem(FindingKind.TURN_MISSING)
+      went.size > directions.size ->
+        check.problem(FindingKind.CURVED, went.size.toFloat(), directions.size.toFloat())
+      went.size > 1 && went[1] != directions[1] ->
+        check.problem(FindingKind.SECOND_PART_WRONG, direction = went[1])
+    }
+  }
+
+  private fun holdEdgeSwipe(check: Checks, stroke: Stroke, edge: HoldStroke.EdgeSwipe) {
+    val start = stroke.fingers.first().start
+    if (!startedAtOtherSide(check, start, edge.side, limits.holdEdgeZonePx)) {
+      val fromEdge = limits.toMm(distanceTo(edge.side, start))
+      check.measure(MeasureKind.EDGE_DISTANCE_MM, fromEdge)
+      check.atMost(FindingKind.EDGE_START_TOO_FAR, fromEdge, limits.toMm(limits.holdEdgeZonePx))
+    }
+    holdSwipe(check, stroke, 1, listOf(edge.direction))
+  }
+
+  private fun holdRotate(check: Checks, stroke: Stroke, clockwise: Boolean) {
+    checkStrokeFingers(check, stroke, 2)
+    if (stroke.fingers.size < 2) return
+    val degrees = turnDegrees(stroke.fingers[0], stroke.fingers[1])
+    check.measure(MeasureKind.ROTATION_DEGREES, abs(degrees))
+    val wanted = if (clockwise) degrees else -degrees
+    val step = HoldGestureTracker.FIRST_ROTATION_STEP_DEGREES
+    if (wanted < 0 && -wanted >= step) {
+      check.problem(FindingKind.ROTATE_WRONG_WAY)
+      return
+    }
+    check.atLeast(FindingKind.ROTATE_TOO_SMALL, maxOf(wanted, 0f), step)
+  }
+
   private fun tapCount(check: Checks, made: Int, wanted: Int) {
     if (made < wanted) check.problem(FindingKind.TOO_FEW_TAPS, made.toFloat(), wanted.toFloat())
     if (made > wanted) check.problem(FindingKind.TOO_MANY_TAPS, made.toFloat(), wanted.toFloat())
@@ -713,9 +952,14 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
    * Reports a finger that started at another edge than [expected], beyond the edge zone of
    * [expected] and nearer to the other edge: then its distance from [expected] means nothing.
    */
-  private fun startedAtOtherSide(check: Checks, start: TouchPoint, expected: ScreenSide): Boolean {
+  private fun startedAtOtherSide(
+    check: Checks,
+    start: TouchPoint,
+    expected: ScreenSide,
+    zonePx: Float = limits.edgeZonePx,
+  ): Boolean {
     val nearest = ScreenSide.entries.minBy { distanceTo(it, start) }
-    if (nearest == expected || distanceTo(expected, start) <= limits.edgeZonePx) return false
+    if (nearest == expected || distanceTo(expected, start) <= zonePx) return false
     check.problem(FindingKind.WRONG_EDGE, side = nearest, expectedSide = expected)
     return true
   }
@@ -1005,6 +1249,8 @@ class AttemptAnalyzer(private val limits: TrainerLimits) {
     private const val SCRUB_RETURN_FRACTION = 0.6f
     private const val SCRUB_MAX_MS = 1200f
     private const val MENU_ZONE_FACTOR = 3f
+    /** The most points of the average movement of a hold gesture's stroke, as HoldGestureTracker keeps. */
+    private const val MAX_HOLD_PATH_POINTS = 512
     /** How far a touch must move to be taken as the swipe after the taps, not as a tap. */
     private const val TAP_SWIPE_MOVED_MM = 5f
 

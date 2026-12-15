@@ -22,6 +22,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.CornerTapTracker.Corner
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.Edge
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
@@ -726,6 +727,181 @@ class AttemptAnalyzerTest {
   }
 
   // A finger moving evenly from (x1, y1) to (x2, y2), sampled every 10 ms.
+  // Hold gestures. The screen is 1000 by 2000 px; the held finger waits at least 300 ms.
+
+  private fun holdExercise(id: Int, stroke: HoldStroke, zone: Int = HoldGestureIds.ANYWHERE) =
+    Exercise(HoldGestureIds.inZone(zone, id), Shape.Hold(zone, stroke))
+
+  private val holdSwipeRight =
+    holdExercise(GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT, HoldStroke.Swipe(1, listOf(Direction.RIGHT)))
+
+  /** A finger held still at ([x], [y]) from [startMs] for [durationMs]. */
+  private fun held(x: Float, y: Float, startMs: Long = 0, durationMs: Long = 1500): FingerPath =
+    line(startMs, x, y, x, y, durationMs, pointerId = 0)
+
+  @Test
+  fun holdThenSwipe_isPrecise() {
+    val touch = touch(held(300f, 1000f), line(500, 500f, 1000f, 800f, 1000f, 120, pointerId = 1))
+    val report = analyzer.analyze(holdSwipeRight, listOf(touch), listOf(holdSwipeRight.gestureId))
+    assertTrue(report.success)
+    assertTrue(report.problems.isEmpty())
+  }
+
+  @Test
+  fun holdThenSwipe_tooSoonAfterTheHeldFinger() {
+    val touch = touch(held(300f, 1000f), line(100, 500f, 1000f, 800f, 1000f, 120, pointerId = 1))
+    val report = analyzer.analyze(holdSwipeRight, listOf(touch), emptyList())
+    val finding = report.problems.single { it.kind == FindingKind.HOLD_START_TOO_SOON }
+    assertEquals(100f, finding.value)
+    assertEquals(300f, finding.limit)
+  }
+
+  @Test
+  fun holdThenSwipe_theOtherWay() {
+    val touch = touch(held(300f, 1000f), line(500, 800f, 1000f, 500f, 1000f, 120, pointerId = 1))
+    val report = analyzer.analyze(holdSwipeRight, listOf(touch), emptyList())
+    val finding = report.problems.single()
+    assertEquals(FindingKind.WRONG_DIRECTION, finding.kind)
+    assertEquals(Direction.LEFT, finding.direction)
+  }
+
+  @Test
+  fun holdThenSwipe_tooShort() {
+    val touch = touch(held(300f, 1000f), line(500, 500f, 1000f, 550f, 1000f, 120, pointerId = 1))
+    val report = analyzer.analyze(holdSwipeRight, listOf(touch), emptyList())
+    assertEquals(FindingKind.TOO_SHORT, report.problems.single().kind)
+  }
+
+  @Test
+  fun holdThenBackAndForth_madeStraight_isMissingTheTurn() {
+    val exercise =
+      holdExercise(
+        GestureManifold.GESTURE_HOLD_1_FINGER_SWIPE_RIGHT_AND_LEFT,
+        HoldStroke.Swipe(1, listOf(Direction.RIGHT, Direction.LEFT)),
+      )
+    val touch = touch(held(300f, 1000f), line(500, 500f, 1000f, 800f, 1000f, 120, pointerId = 1))
+    val report = analyzer.analyze(exercise, listOf(touch), emptyList())
+    assertEquals(FindingKind.TURN_MISSING, report.problems.single().kind)
+  }
+
+  @Test
+  fun holdThenTap_withTheWrongNumberOfFingers() {
+    val exercise = holdExercise(GestureManifold.GESTURE_HOLD_2_FINGER_TAP, HoldStroke.Taps(2, 1))
+    val touch = touch(held(300f, 1000f), tap(500, 600f, 1000f, 60).withId(1))
+    val report = analyzer.analyze(exercise, listOf(touch), emptyList())
+    val finding = report.problems.single()
+    assertEquals(FindingKind.HOLD_WRONG_FINGER_COUNT, finding.kind)
+    assertEquals(1f, finding.value)
+    assertEquals(2f, finding.limit)
+  }
+
+  @Test
+  fun holdThenDoubleTap_heldFingerLiftedBetweenTheTaps() {
+    val exercise = holdExercise(GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP, HoldStroke.Taps(1, 2))
+    val first = touch(held(300f, 1000f, durationMs = 500), tap(400, 600f, 1000f, 60).withId(1))
+    val second = touch(tap(600, 600f, 1000f, 60))
+    val report = analyzer.analyze(exercise, listOf(first, second), emptyList())
+    val kinds = report.problems.map { it.kind }
+    assertTrue(FindingKind.HOLD_LIFTED_EARLY in kinds)
+    assertTrue(FindingKind.TOO_FEW_TAPS in kinds)
+  }
+
+  @Test
+  fun holdThenDoubleTap_withTheHeldFingerDown_isRecognized() {
+    val exercise = holdExercise(GestureManifold.GESTURE_HOLD_1_FINGER_DOUBLE_TAP, HoldStroke.Taps(1, 2))
+    val touch =
+      touch(held(300f, 1000f), tap(400, 600f, 1000f, 60).withId(1), tap(600, 600f, 1000f, 60).withId(2))
+    val report = analyzer.analyze(exercise, listOf(touch), listOf(exercise.gestureId))
+    assertTrue(report.success)
+    assertTrue(report.problems.isEmpty())
+  }
+
+  @Test
+  fun onlyOneFinger_isTheWrongNumberOfFingers() {
+    val report = analyzer.analyze(holdSwipeRight, listOf(touch(held(300f, 1000f))), emptyList())
+    val finding = report.problems.single()
+    assertEquals(FindingKind.WRONG_FINGER_COUNT, finding.kind)
+    assertEquals(2f, finding.limit)
+  }
+
+  @Test
+  fun holdInTheTopHalf_heldInTheBottomHalf() {
+    val exercise =
+      holdExercise(GestureManifold.GESTURE_HOLD_1_FINGER_TAP, HoldStroke.Taps(1, 1), HoldGestureIds.TOP_HALF)
+    val touch = touch(held(300f, 1500f), tap(500, 600f, 1500f, 60).withId(1))
+    val finding = analyzer.analyze(exercise, listOf(touch), emptyList()).problems.single()
+    assertEquals(FindingKind.HOLD_WRONG_ZONE, finding.kind)
+    assertEquals(HoldGestureIds.BOTTOM_HALF.toFloat(), finding.value)
+    assertEquals(HoldGestureIds.TOP_HALF.toFloat(), finding.limit)
+  }
+
+  @Test
+  fun holdInTheLeftHalf_heldInTheTopLeftQuarter_isInTheLeftHalf() {
+    val exercise =
+      holdExercise(GestureManifold.GESTURE_HOLD_1_FINGER_TAP, HoldStroke.Taps(1, 1), HoldGestureIds.LEFT_HALF)
+    val touch = touch(held(300f, 500f), tap(500, 600f, 500f, 60).withId(1))
+    assertTrue(analyzer.analyze(exercise, listOf(touch), emptyList()).problems.isEmpty())
+  }
+
+  @Test
+  fun holdInAQuarter_heldInAnotherQuarter() {
+    val exercise =
+      holdExercise(
+        GestureManifold.GESTURE_HOLD_1_FINGER_TAP,
+        HoldStroke.Taps(1, 1),
+        HoldGestureIds.TOP_LEFT_QUARTER,
+      )
+    val touch = touch(held(800f, 500f), tap(500, 400f, 500f, 60).withId(1))
+    val finding = analyzer.analyze(exercise, listOf(touch), emptyList()).problems.single()
+    assertEquals(HoldGestureIds.TOP_RIGHT_QUARTER.toFloat(), finding.value)
+  }
+
+  @Test
+  fun holdThenEdgeSwipe_startedTooFarFromTheEdge() {
+    val exercise =
+      holdExercise(
+        GestureManifold.GESTURE_HOLD_EDGE_SWIPE_DOWN_FROM_TOP,
+        HoldStroke.EdgeSwipe(ScreenSide.TOP, Direction.DOWN),
+      )
+    val touch = touch(held(300f, 1000f), line(500, 600f, 200f, 600f, 500f, 120, pointerId = 1))
+    val finding = analyzer.analyze(exercise, listOf(touch), emptyList()).problems.single()
+    assertEquals(FindingKind.EDGE_START_TOO_FAR, finding.kind)
+    assertEquals(20f, finding.value, 0.01f)
+  }
+
+  @Test
+  fun holdThenCornerTap_outsideTheCorner() {
+    val exercise =
+      holdExercise(
+        GestureManifold.GESTURE_HOLD_CORNER_TOP_LEFT_TAP,
+        HoldStroke.CornerTaps(Corner.TOP_LEFT, 1),
+      )
+    val touch = touch(held(500f, 1000f), tap(500, 120f, 30f, 60).withId(1))
+    val finding = analyzer.analyze(exercise, listOf(touch), emptyList()).problems.single()
+    assertEquals(FindingKind.CORNER_MISSED, finding.kind)
+  }
+
+  @Test
+  fun holdThenRotate_theOtherWay() {
+    val exercise =
+      holdExercise(GestureManifold.GESTURE_HOLD_2_FINGER_ROTATE_CLOCKWISE, HoldStroke.Rotate(true))
+    // Two fingers 200 px apart turning a quarter turn counterclockwise around (500, 1000).
+    val a = FingerPath(1)
+    val b = FingerPath(2)
+    for (i in 0..20) {
+      val angle = -Math.PI / 2 * i / 20
+      val t = 500L + i * 10
+      a.points += TouchPoint(t, (500 + 100 * cos(angle)).toFloat(), (1000 + 100 * sin(angle)).toFloat())
+      b.points += TouchPoint(t, (500 - 100 * cos(angle)).toFloat(), (1000 - 100 * sin(angle)).toFloat())
+    }
+    a.upMs = 700
+    b.upMs = 700
+    val touch = touch(held(300f, 1500f), a, b)
+    touch.mostFingersAtOnce = 3
+    val report = analyzer.analyze(exercise, listOf(touch), emptyList())
+    assertEquals(FindingKind.ROTATE_WRONG_WAY, report.problems.single().kind)
+  }
+
   private fun line(
     startMs: Long,
     x1: Float,

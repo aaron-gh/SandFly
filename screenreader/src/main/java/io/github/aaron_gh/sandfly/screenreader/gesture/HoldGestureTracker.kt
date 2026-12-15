@@ -557,6 +557,9 @@ class HoldGestureTracker(
     private const val NO_CORNER = -1
     private const val MAX_PATH_POINTS = 512
 
+    /** How far the other fingers move, on average, for a swipe, in cm. */
+    const val SWIPE_MIN_CM = 0.8f
+
     /** The turn of two fingers that reports the first step of a rotation, in degrees. */
     const val FIRST_ROTATION_STEP_DEGREES = 20f
 
