@@ -56,26 +56,26 @@ object GeminiModelPreference {
   private fun updateSummaries(primary: Preference?, fallback: Preference?) {
     val context = (primary ?: fallback)?.context ?: return
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    primary?.summary = primarySummary(context, prefs)
+    fallback?.summary = fallbackSummary(context, prefs)
+  }
+
+  internal fun primarySummary(context: android.content.Context, prefs: android.content.SharedPreferences): String {
     val chosen = GeminiModel.chosen(prefs)
+    return if (chosen.isEmpty()) {
+      context.getString(R.string.summary_pref_gemini_model_automatic)
+    } else {
+      context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
+    }
+  }
+
+  internal fun fallbackSummary(context: android.content.Context, prefs: android.content.SharedPreferences): String {
     val fb = GeminiModel.fallback(prefs)
-    primary?.summary =
-      when {
-        chosen.isEmpty() && fb.isEmpty() ->
-          context.getString(R.string.summary_pref_gemini_model_automatic)
-        chosen.isEmpty() ->
-          context.getString(R.string.summary_pref_gemini_model_no_fallback)
-        fb.isEmpty() ->
-          context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
-        else ->
-          context.getString(R.string.summary_pref_gemini_model_chosen_no_fallback, chosen)
-      }
-    fallback?.summary =
-      when (fb) {
-        "" -> context.getString(R.string.summary_pref_gemini_fallback_model_automatic)
-        GeminiModel.FALLBACK_NONE ->
-          context.getString(R.string.summary_pref_gemini_fallback_model_none)
-        else -> fb
-      }
+    return when (fb) {
+      "" -> context.getString(R.string.summary_pref_gemini_fallback_model_automatic)
+      GeminiModel.FALLBACK_NONE -> context.getString(R.string.summary_pref_gemini_fallback_model_none)
+      else -> fb
+    }
   }
 
   private fun choose(
@@ -88,7 +88,11 @@ object GeminiModelPreference {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
     val key = GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
     if (key.isEmpty()) {
-      Toast.makeText(context, R.string.gemini_model_needs_key, Toast.LENGTH_LONG).show()
+      if (isFallback) {
+        showChoices(fragment, primary, fallback, emptyList(), isFallback = true)
+      } else {
+        Toast.makeText(context, R.string.gemini_model_needs_key, Toast.LENGTH_LONG).show()
+      }
       return
     }
     Toast.makeText(context, R.string.gemini_model_loading, Toast.LENGTH_SHORT).show()
@@ -102,6 +106,9 @@ object GeminiModelPreference {
             val reason = (error as? IOException)?.message ?: error.javaClass.simpleName
             Toast.makeText(context, context.getString(R.string.gemini_model_list_failed, reason), Toast.LENGTH_LONG)
               .show()
+            if (isFallback) {
+              showChoices(fragment, primary, fallback, emptyList(), isFallback = true)
+            }
           },
         )
       }

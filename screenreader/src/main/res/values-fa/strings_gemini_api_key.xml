@@ -11,12 +11,6 @@
     <string name="gemini_model_automatic">خودکار</string>
     <string name="summary_pref_gemini_model_automatic">خودکار: Gemini Flash، سپس Flash-Lite وقتی Flash مشغول است</string>
     <string name="summary_pref_gemini_model_chosen"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g>، سپس Flash-Lite وقتی مشغول است</string>
-    <string name="summary_pref_gemini_model_no_fallback">خودکار: Gemini Flash</string>
-    <string name="summary_pref_gemini_model_chosen_no_fallback"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g></string>
-    <string name="title_pref_gemini_fallback_model">مدل جایگزین</string>
-    <string name="gemini_fallback_model_none">هیچ‌کدام (بدون مدل جایگزین)</string>
-    <string name="summary_pref_gemini_fallback_model_automatic">خودکار: Flash-Lite وقتی مدل اصلی مشغول است</string>
-    <string name="summary_pref_gemini_fallback_model_none">غیرفعال</string>
     <string name="gemini_model_loading">در حال دریافت مدل‌ها…</string>
     <string name="gemini_model_list_failed">مدل‌ها دریافت نشد: <xliff:g id="reason" example="HTTP 403">%1$s</xliff:g></string>
     <string name="gemini_model_needs_key">ابتدا یک کلید API Gemini تنظیم کنید</string>
