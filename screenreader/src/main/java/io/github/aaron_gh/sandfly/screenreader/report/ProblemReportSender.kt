@@ -435,6 +435,7 @@ object ProblemReportSender {
     val searchField = ReportNotes.searchField.read()
     val proofreading = ReportNotes.proofreading.read()
     val windows = ReportNotes.windows.read()
+    val lateInput = ReportNotes.lateInput.read()
     val others = snapshot?.others ?: otherProcessLogs(context)
     val log = snapshot?.main ?: readLog(Process.myPid(), LOG_LINES, MAIN_LOG_PRIORITY)
     val gestures = snapshot?.gestures ?: readGestureLog(Process.myPid()).orEmpty()
@@ -458,6 +459,7 @@ object ProblemReportSender {
         "Passthrough region log" to passthrough,
         "Edge menu log" to edgeMenu,
         "Short main thread stalls" to shortStalls,
+        "Late touch log" to lateInput,
         "Send button log" to sendButton,
         "Screen off log" to screenOff,
         "Keyboard shortcut dialog log" to shortcutDialog,

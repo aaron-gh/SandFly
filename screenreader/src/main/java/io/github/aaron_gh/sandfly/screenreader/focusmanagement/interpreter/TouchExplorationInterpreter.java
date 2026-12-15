@@ -29,6 +29,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.HomeScreenPages;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.TouchExplorationAction;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
+import io.github.aaron_gh.sandfly.screenreader.report.LateInputNotes;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -153,12 +154,15 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
         }
       }
       default -> {
-        if (SystemClock.uptimeMillis() - event.getEventTime() > LATE_HOVER_MS) {
+        long startMs = SystemClock.uptimeMillis();
+        if (startMs - event.getEventTime() > LATE_HOVER_MS) {
           setHoverAside(event, eventId);
           result = false;
         } else {
           pendingHover = null;
           result = handleHoverEnterEvent(event, eventId);
+          LateInputNotes.onHoverHandled(
+              event.getEventTime(), startMs, SystemClock.uptimeMillis());
         }
       }
     }
@@ -186,7 +190,10 @@ public class TouchExplorationInterpreter implements AccessibilityEventListener {
       return;
     }
     pendingHover = null;
-    if (handleHoverEnterEvent(event, pendingHoverEventId)) {
+    long startMs = SystemClock.uptimeMillis();
+    boolean result = handleHoverEnterEvent(event, pendingHoverEventId);
+    LateInputNotes.onHoverHandled(event.getEventTime(), startMs, SystemClock.uptimeMillis());
+    if (result) {
       setInputTouchMode();
     }
   }

@@ -345,6 +345,7 @@ import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TutorialShortcuts;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
+import io.github.aaron_gh.sandfly.screenreader.report.LateInputNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.PreferenceChangeLog;
 import io.github.aaron_gh.sandfly.screenreader.report.ProblemReportSender;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportInbox;
@@ -1546,8 +1547,20 @@ public class SandFlyService extends AccessibilityServiceCompat
     return (diff & screenConfigFlags) != 0;
   }
 
+  /** Notes window changes and touch ends handled late for problem reports. */
+  private static void noteLateInput(AccessibilityEvent event) {
+    int eventType = event.getEventType();
+    if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        || eventType == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+      LateInputNotes.onWindowChange(SystemClock.uptimeMillis());
+    } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
+      LateInputNotes.onTouchEnd(event.getEventTime(), SystemClock.uptimeMillis());
+    }
+  }
+
   @Override
   public void onAccessibilityEvent(AccessibilityEvent event) {
+    noteLateInput(event);
     ProHooks.onAccessibilityEvent(event);
     // Keeps the text of new notifications that Android hides from the notification list.
     SensitiveNotifications.onAccessibilityEvent(this, event);

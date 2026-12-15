@@ -44,7 +44,11 @@ internal class MainThreadStallLogger private constructor(private val watchdog: H
       watchdog.postDelayed(logStack, STALL_THRESHOLD_MS)
     } else if (message.startsWith("<<<<<")) {
       watchdog.removeCallbacks(logStack)
-      val blockedMs = SystemClock.uptimeMillis() - dispatchStartMs
+      val now = SystemClock.uptimeMillis()
+      val blockedMs = now - dispatchStartMs
+      if (blockedMs >= RECENT_MIN_MS) {
+        addRecent(Work(now, blockedMs, describeMessage(message)))
+      }
       if (blockedMs >= STALL_THRESHOLD_MS) {
         Log.w(TAG, "Main thread was blocked for $blockedMs ms by $message")
         ReportNotes.shortStalls.add(stallNote(blockedMs, stalledAt))
@@ -66,6 +70,57 @@ internal class MainThreadStallLogger private constructor(private val watchdog: H
     private const val STALL_THRESHOLD_MS = 100L
 
     private const val NOTED_FRAMES = 12
+
+    /** How long a message runs for [workSince] to name it. */
+    @VisibleForTesting const val RECENT_MIN_MS = 25L
+
+    /** The most messages [workSince] keeps and names. */
+    @VisibleForTesting const val MAX_RECENT = 16
+
+    /** A message that ran for [ms] until [endMs], in [SystemClock.uptimeMillis] time. */
+    private class Work(val endMs: Long, val ms: Long, val what: String)
+
+    // The last messages that ran for RECENT_MIN_MS or more, oldest first. Main thread.
+    private val recent = ArrayDeque<Work>()
+
+    private fun addRecent(work: Work) {
+      recent.addLast(work)
+      while (recent.size > MAX_RECENT) recent.removeFirst()
+    }
+
+    /**
+     * The messages of [RECENT_MIN_MS] or more that the main thread finished from [startMs] on, in
+     * [SystemClock.uptimeMillis] time, as "180 ms HandlerCaller$MyHandler, ...", oldest first, or
+     * null when there were none or stalls aren't logged. Main thread.
+     */
+    @JvmStatic
+    fun workSince(startMs: Long): String? {
+      if (installed == null) return null
+      val since = recent.filter { it.endMs >= startMs }
+      return if (since.isEmpty()) null else since.joinToString(", ") { "${it.ms} ms ${it.what}" }
+    }
+
+    /**
+     * What a message was, from the line Android's looper logs when it finishes, such as "<<<<<
+     * Finished to Handler (android.os.Handler) {b542f04} com.example.Foo$$Lambda3@880e57": the
+     * class of its callback, or of its handler when it has none.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun describeMessage(message: String): String {
+      val handlerStart = message.indexOf(" (")
+      val handlerEnd = message.indexOf(") {", handlerStart + 1)
+      if (handlerStart < 0 || handlerEnd < 0) return message.take(MAX_DESCRIPTION)
+      val handler = message.substring(handlerStart + 2, handlerEnd)
+      val callbackStart = message.indexOf("} ", handlerEnd)
+      val callback =
+        if (callbackStart < 0) "null"
+        else message.substring(callbackStart + 2).substringBefore(' ').substringBefore(':')
+      val name = if (callback == "null" || callback.isEmpty()) handler else callback
+      return name.substringBefore('@').substringAfterLast('.').take(MAX_DESCRIPTION)
+    }
+
+    private const val MAX_DESCRIPTION = 80
 
     /** A note of a stall of [blockedMs] with the innermost frames of [stack], on one line. */
     @VisibleForTesting
@@ -89,6 +144,7 @@ internal class MainThreadStallLogger private constructor(private val watchdog: H
         return
       }
       installed?.watchdog?.looper?.quit()
+      recent.clear()
       installed =
         if (enabled) MainThreadStallLogger(Handler(HandlerThread(TAG).apply { start() }.looper))
         else null
