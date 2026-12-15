@@ -40,10 +40,24 @@ class VolumeKeyLogTest {
   @Test
   fun keepsTheLastEntries_oldestFirst() {
     for (i in 1..VolumeKeyLog.MAX_ENTRIES + 5) VolumeKeyLog.note("entry $i")
-    val lines = VolumeKeyLog.read()!!.lines()
+    val lines = VolumeKeyLog.read()!!.lines().drop(1)
     assertEquals(VolumeKeyLog.MAX_ENTRIES, lines.size)
     assertTrue(lines.first().endsWith(" entry 6"))
     assertTrue(lines.last().endsWith(" entry ${VolumeKeyLog.MAX_ENTRIES + 5}"))
+  }
+
+  @Test
+  fun entries_followTheCommands() {
+    VolumeKeyLog.note("entry")
+    val lines = VolumeKeyLog.read()!!.lines()
+    assertEquals("Commands: none", lines.first())
+    assertTrue(lines[1].endsWith(" entry"))
+  }
+
+  @Test
+  fun commandsWithoutEntries_areRead() {
+    VolumeKeyLog.setCommands("up long press READ_FROM_TOP")
+    assertEquals("Commands: up long press READ_FROM_TOP", VolumeKeyLog.read())
   }
 
   @Test

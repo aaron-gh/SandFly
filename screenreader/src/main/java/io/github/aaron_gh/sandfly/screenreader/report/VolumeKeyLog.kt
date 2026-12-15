@@ -24,15 +24,27 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * The last volume key events the screen reader received, whether each was kept from Android, and
- * why presses passed, for problem reports. On some phones the log reaches back only a few seconds
- * at Debug level, so a report sent after the volume key commands stopped working has none of the
- * presses in it. Kept in memory only.
+ * The volume key presses that have commands, then the last volume key events the screen reader
+ * received, whether each was kept from Android, and why presses passed, for problem reports. On
+ * some phones the log reaches back only a few seconds at Debug level, so a report sent after the
+ * volume key commands stopped working has none of the presses in it. Kept in memory only.
  */
 object VolumeKeyLog {
   @VisibleForTesting internal const val MAX_ENTRIES = 60
 
   private val entries = ArrayDeque<String>()
+
+  /** The volume key presses that have commands, as [setCommands] last gave them. */
+  @Volatile private var commands: String? = null
+
+  /**
+   * Sets [text], the volume key presses that have commands and their command values, or null for
+   * none, which [read] gives before the entries.
+   */
+  @JvmStatic
+  fun setCommands(text: String?) {
+    commands = text
+  }
 
   /**
    * Records [event], a volume key event, and whether it was [kept] from Android, with [state], the
@@ -83,13 +95,21 @@ object VolumeKeyLog {
     }
   }
 
-  /** The entries, oldest first, or null if there are none. */
+  /**
+   * The volume key presses that have commands, then the entries, oldest first, or null if no press
+   * has a command and there are no entries.
+   */
   @JvmStatic
-  fun read(): String? =
-    synchronized(entries) { if (entries.isEmpty()) null else entries.joinToString("\n") }
+  fun read(): String? {
+    val commands = commands
+    val lines = synchronized(entries) { entries.toList() }
+    if (commands == null && lines.isEmpty()) return null
+    return (listOf("Commands: ${commands ?: "none"}") + lines).joinToString("\n")
+  }
 
   @VisibleForTesting
   internal fun clear() {
+    commands = null
     synchronized(entries) { entries.clear() }
   }
 }

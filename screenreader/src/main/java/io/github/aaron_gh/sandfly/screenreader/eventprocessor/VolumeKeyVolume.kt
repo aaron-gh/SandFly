@@ -28,6 +28,7 @@ import android.view.KeyEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog
+import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.output.BluetoothKeepAwake
 
 /**
@@ -83,6 +84,40 @@ class VolumeKeyVolume(private val context: Context) {
     note(repeated, "suggests ${VolumeKeyLog.streamName(suggested)} for ${session.packageName}")
     audio.adjustSuggestedStreamVolume(direction, suggested, flags)
   }
+
+  /**
+   * The package of the media session that Android gives a volume key press to now, which changes
+   * its own volume or the volume of a stream that plays rather than the stream Android chooses, or
+   * null when there is none or none can be seen.
+   */
+  fun sessionTakingPress(): String? {
+    val audio = audioManager ?: return null
+    val session = volumeSession() ?: return null
+    val info = session.playbackInfo ?: return null
+    if (info.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) {
+      return session.packageName
+    }
+    // Android changes a local session's stream only while it plays, else the stream it chooses.
+    val stream = info.audioAttributes.volumeControlStream
+    val playing =
+      if (stream == AudioManager.STREAM_MUSIC) {
+        BluetoothKeepAwake.isMusicActive(audio)
+      } else {
+        stream in otherStreams(audio)
+      }
+    return if (playing) session.packageName else null
+  }
+
+  /** The streams of the audio that other apps play. */
+  private fun otherStreams(audio: AudioManager): List<Int> =
+    try {
+      OwnPlayback.others(audio.activePlaybackConfigurations).map {
+        it.audioAttributes.volumeControlStream
+      }
+    } catch (e: RuntimeException) {
+      Log.w(TAG, "Playback unavailable", e)
+      emptyList()
+    }
 
   /** Logs what a press, not a repeat while the key is held, changes. */
   private fun note(repeated: Boolean, change: String) {

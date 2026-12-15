@@ -217,11 +217,10 @@ class VolumeKeyCommands(
       repeatStart = systemLongPress,
     )
     presses.setCommands(up, down, timeouts)
-    touchLongPresses.setCommands(
-      command(R.string.pref_volume_up_long_press_touching_key),
-      command(R.string.pref_volume_down_long_press_touching_key),
-      timeouts.longPress,
-    )
+    val upTouching = command(R.string.pref_volume_up_long_press_touching_key)
+    val downTouching = command(R.string.pref_volume_down_long_press_touching_key)
+    touchLongPresses.setCommands(upTouching, downTouching, timeouts.longPress)
+    VolumeKeyLog.setCommands(describeCommands(up, down, upTouching, downTouching))
     screenOffKeys.configure(
       prefs.getBoolean(context.getString(R.string.pref_volume_keys_screen_off_key), false),
       up,
@@ -400,6 +399,31 @@ class VolumeKeyCommands(
     @JvmStatic
     internal fun longPressDuration(stored: String?, systemDefault: Long): Long =
       stored?.toLongOrNull()?.takeIf { it in MIN_LONG_PRESS_MS..MAX_LONG_PRESS_MS } ?: systemDefault
+
+    /**
+     * The presses of [up] and [down] that have commands, and the long presses while touching the
+     * screen, [upTouching] and [downTouching], with their command values, for problem reports, such
+     * as "up long press READ_FROM_TOP", or null when none has one.
+     */
+    @JvmStatic
+    internal fun describeCommands(
+      up: VolumeKeyPresses.KeyCommands,
+      down: VolumeKeyPresses.KeyCommands,
+      upTouching: String?,
+      downTouching: String?,
+    ): String? {
+      fun pressesOf(key: String, commands: VolumeKeyPresses.KeyCommands, touching: String?) =
+        listOf(
+          "press" to commands.single,
+          "double press" to commands.double,
+          "triple press" to commands.triple,
+          "long press" to commands.long,
+          "long press while touching" to touching,
+        ).mapNotNull { (press, command) -> command?.let { "$key $press $it" } }
+      return (pressesOf("up", up, upTouching) + pressesOf("down", down, downTouching))
+        .joinToString(", ")
+        .ifEmpty { null }
+    }
 
     /**
      * Whether presses may be counted while the device is not interactive. Android passes the volume
