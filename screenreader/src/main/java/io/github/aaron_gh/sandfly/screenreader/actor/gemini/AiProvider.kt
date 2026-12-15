@@ -124,8 +124,6 @@ enum class AiProvider(
 
   fun apiKey(prefs: SharedPreferences): String = apiKeys(prefs).firstOrNull().orEmpty()
 
-  fun rawApiKeys(prefs: SharedPreferences): String = apiKeys(prefs).joinToString("\n")
-
   fun model(prefs: SharedPreferences): String =
     when (this) {
       GEMINI -> GeminiModel.chosen(prefs)

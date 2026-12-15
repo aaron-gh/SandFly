@@ -138,7 +138,7 @@ class AiProviderFragment : SandFlyBaseFragment() {
   }
 
   private fun askKey() {
-    val editor = ApiKeyBoxes.create(requireContext(), provider.apiKeys(prefs), R.string.gemini_api_key_hint)
+    val editor = ApiKeyBoxes.create(requireContext(), provider.apiKeys(prefs))
     val dialog =
       AlertDialog.Builder(requireContext())
         .setTitle(getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)))

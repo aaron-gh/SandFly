@@ -95,10 +95,9 @@ class GeminiApiKeyTest {
       GeminiApiKey.userKeys(prefs),
     )
     assertEquals("sk-local", GeminiApiKey.userKey(prefs))
-    assertEquals("sk-local\nAIzaSyD1234567890abcdef\nabc;def", GeminiApiKey.rawUserKeys(prefs))
     assertEquals(
       GeminiApiKey.userKeys(prefs),
-      GeminiApiKey.parseKeys(GeminiApiKey.rawUserKeys(prefs)),
+      GeminiApiKey.parseKeys(GeminiApiKey.joinKeys(GeminiApiKey.userKeys(prefs))),
     )
   }
 
@@ -108,7 +107,6 @@ class GeminiApiKeyTest {
     AiProvider.OPENAI.setApiKeys(prefs, listOf("sk-1", "sk-2", "sk-1"))
     assertEquals(listOf("sk-1", "sk-2"), AiProvider.OPENAI.apiKeys(prefs))
     assertEquals("sk-1", AiProvider.OPENAI.apiKey(prefs))
-    assertEquals("sk-1\nsk-2", AiProvider.OPENAI.rawApiKeys(prefs))
 
     AiProvider.OPENAI.setApiKeys(prefs, listOf("   ", ""))
     assertEquals(emptyList<String>(), AiProvider.OPENAI.apiKeys(prefs))

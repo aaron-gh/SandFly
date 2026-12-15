@@ -38,9 +38,6 @@ object GeminiApiKey {
   /** The first key the user entered, or an empty string. */
   fun userKey(prefs: SharedPreferences): String = userKeys(prefs).firstOrNull().orEmpty()
 
-  /** All user-entered keys formatted one per line for editing. */
-  fun rawUserKeys(prefs: SharedPreferences): String = userKeys(prefs).joinToString("\n")
-
   /** Saves a single [key] (cleaning line breaks and invisible characters), or removes it when blank. */
   fun setUserKey(prefs: SharedPreferences, key: String) {
     val cleaned = clean(key)
@@ -77,10 +74,6 @@ object GeminiApiKey {
   fun joinKeys(keys: List<String>): String =
     keys.map { clean(it) }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
 
-  /** Normalizes one or more keys into newline-separated storage form. */
-  @JvmStatic
-  fun cleanKeys(raw: String?): String = parseKeys(raw).joinToString("\n")
-
   /**
    * An API key without the spaces, line breaks and invisible characters a paste can bring along. Keys
    * of all these services are printable ASCII, and a request header with anything else fails with
@@ -89,13 +82,8 @@ object GeminiApiKey {
   @JvmStatic
   fun clean(key: String?): String = key.orEmpty().filter { it in '!'..'~' }
 
-  /** All keys to use: the user's, or else [builtInKey], which may be empty. */
-  @JvmStatic
-  fun effectiveKeys(prefs: SharedPreferences, builtInKey: String): List<String> =
-    userKeys(prefs).ifEmpty { parseKeys(builtInKey) }
-
   /** The primary key to use: the user's first key, or else the [builtInKey], which may be empty. */
   @JvmStatic
   fun effectiveKey(prefs: SharedPreferences, builtInKey: String): String =
-    effectiveKeys(prefs, builtInKey).firstOrNull().orEmpty()
+    userKeys(prefs).firstOrNull() ?: clean(builtInKey)
 }

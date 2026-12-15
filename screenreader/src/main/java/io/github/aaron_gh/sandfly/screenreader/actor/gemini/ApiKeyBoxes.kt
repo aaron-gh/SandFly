@@ -23,17 +23,17 @@ import android.text.TextWatcher
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.ScrollView
-import androidx.annotation.StringRes
+import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.widget.KeyboardSafeEditText
 
 /**
  * Dialog editor showing one single-line edit box per saved API key plus one trailing empty box.
- * Typing a key into the last box appends a new empty box below; clearing any earlier box removes
- * it so the boxes below move up. Line breaks and invisible characters are stripped on save.
+ * Typing a key into the last box appends a new empty box below; clearing an earlier box removes it
+ * when focus leaves that box so the boxes below move up and renumber. Line breaks and invisible
+ * characters are stripped on save.
  */
 internal class ApiKeyBoxes private constructor(
   private val context: Context,
-  @param:StringRes private val hintRes: Int,
   val view: View,
   private val container: LinearLayout,
 ) {
@@ -51,12 +51,17 @@ internal class ApiKeyBoxes private constructor(
     }
   }
 
+  private fun renumberHints() {
+    boxes.forEachIndexed { index, box ->
+      box.hint = context.getString(R.string.gemini_api_key_hint_numbered, index + 1)
+    }
+  }
+
   private fun addBox(initialText: String, focus: Boolean) {
     val box =
       KeyboardSafeEditText(context).apply {
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
         isSingleLine = true
-        setHint(hintRes)
         setText(initialText)
         if (focus) {
           post { requestFocus() }
@@ -74,16 +79,8 @@ internal class ApiKeyBoxes private constructor(
           try {
             val cleaned = GeminiApiKey.clean(s?.toString())
             val index = boxes.indexOf(box)
-            if (index == -1) return
-            if (cleaned.isNotEmpty() && index == boxes.lastIndex) {
+            if (index != -1 && cleaned.isNotEmpty() && index == boxes.lastIndex) {
               addBox("", focus = false)
-            } else if (cleaned.isEmpty() && index < boxes.lastIndex && boxes.size > 1) {
-              val hadFocus = box.hasFocus()
-              boxes.removeAt(index)
-              container.removeView(box)
-              if (hadFocus) {
-                boxes[index.coerceAtMost(boxes.lastIndex)].requestFocus()
-              }
             }
           } finally {
             updating = false
@@ -91,12 +88,25 @@ internal class ApiKeyBoxes private constructor(
         }
       }
     )
+    box.setOnFocusChangeListener { _, hasFocus ->
+      if (hasFocus || updating) return@setOnFocusChangeListener
+      val index = boxes.indexOf(box)
+      if (index != -1 && index < boxes.lastIndex && boxes.size > 1) {
+        val cleaned = GeminiApiKey.clean(box.text?.toString())
+        if (cleaned.isEmpty()) {
+          boxes.removeAt(index)
+          container.removeView(box)
+          renumberHints()
+        }
+      }
+    }
     boxes.add(box)
     container.addView(box)
+    renumberHints()
   }
 
   companion object {
-    fun create(context: Context, savedKeys: List<String>, @StringRes hintRes: Int): ApiKeyBoxes {
+    fun create(context: Context, savedKeys: List<String>): ApiKeyBoxes {
       val padding = (24 * context.resources.displayMetrics.density).toInt()
       val container =
         LinearLayout(context).apply {
@@ -104,7 +114,7 @@ internal class ApiKeyBoxes private constructor(
           setPadding(padding, 0, padding, 0)
         }
       val scrollView = ScrollView(context).apply { addView(container) }
-      return ApiKeyBoxes(context, hintRes, scrollView, container).apply { populate(savedKeys) }
+      return ApiKeyBoxes(context, scrollView, container).apply { populate(savedKeys) }
     }
   }
 }

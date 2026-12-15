@@ -8,6 +8,8 @@
     <string name="gemini_api_key_dialog_message">Get a free API key from Google AI Studio, at aistudio.google.com/apikey, and paste it here. To remove your key, clear the field and save.\n\nImages and screens that you describe are sent to Google. On the free tier, Google can use them to improve its products.</string>
     <!-- Hint in the empty field for the Gemini API key. [CHAR LIMIT=30] -->
     <string name="gemini_api_key_hint">API key</string>
+    <!-- Hint in a numbered API key field when multiple keys can be entered. [CHAR LIMIT=30] -->
+    <string name="gemini_api_key_hint_numbered">API key <xliff:g id="number" example="1">%1$d</xliff:g></string>
     <!-- Button that saves the Gemini API key. [CHAR LIMIT=20] -->
     <string name="gemini_api_key_save">Save</string>
     <!-- Button that opens Google AI Studio in the browser to get a Gemini API key. [CHAR LIMIT=20] -->

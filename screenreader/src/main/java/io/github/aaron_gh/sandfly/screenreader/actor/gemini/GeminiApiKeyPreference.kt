@@ -63,7 +63,7 @@ object GeminiApiKeyPreference {
   private fun showDialog(fragment: PreferenceFragmentCompat, preference: Preference, onSaved: () -> Unit) {
     val context = fragment.requireContext()
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    val editor = ApiKeyBoxes.create(context, GeminiApiKey.userKeys(prefs), R.string.gemini_api_key_hint)
+    val editor = ApiKeyBoxes.create(context, GeminiApiKey.userKeys(prefs))
     AlertDialog.Builder(context)
       .setTitle(R.string.title_pref_gemini_api_key)
       .setMessage(R.string.gemini_api_key_dialog_message)
