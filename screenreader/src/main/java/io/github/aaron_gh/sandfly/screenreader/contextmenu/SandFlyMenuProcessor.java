@@ -201,6 +201,8 @@ public class SandFlyMenuProcessor {
         R.id.screen_grid_name_point_menu,
         R.string.screen_grid_name_point,
         ORDER_PAGE_NAVIGATION);
+    // Math, on an item with math in it
+    addItemOrSubMenuForCurrentNode(menu, R.id.math_menu, R.string.math_menu, ORDER_PAGE_NAVIGATION);
     // Labeling
     addItemOrSubMenuForCurrentNode(
         menu, R.id.labeling_breakout_add_label, R.string.title_labeling_controls, ORDER_LABELS);

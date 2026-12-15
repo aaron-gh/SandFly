@@ -936,4 +936,12 @@
   <string name="display_access_apps_summary">Apps that you allow can use the braille display with BRLTTY of their own. While one does, SandFly doesn\'t use the display, and the app receives every key pressed on it.</string>
   <!-- Shown when no installed app can use the braille display.  [CHAR_LIMIT=60] -->
   <string name="display_access_apps_none">No apps can use the braille display.</string>
+    <!-- Title of the setting that chooses the braille code for math on a braille display. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_title">Math braille code</string>
+    <!-- Title of the switch that shows LaTeX in items, such as $x^2$ in a message, as math braille instead of its characters. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_latex_as_math_title">Show LaTeX as math</string>
+    <!-- Math braille code: Nemeth Code. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <!-- Math braille code: Unified English Braille technical notation. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_ueb_title">UEB technical</string>
 </resources>

@@ -326,6 +326,32 @@ The **Addresses and numbers** reading control lists the web addresses, email add
 
 Phone numbers are found by the text classifier of Android, which also finds dates, times, street addresses and flight numbers. Digits in any of these, and digits joined to a word, a user name, a time or an amount, aren't listed as codes. Other numbers of 4 to 8 digits, such as a year in a headline, are listed as codes. The text is read when you swipe the reading control or open the SandFly menu, which can take up to a second. On Android 8, and when the text classifier doesn't answer within a second, only web and email addresses are listed.
 
+### Math {#reading-math}
+
+SandFly reads math in any app:
+
+- **Equations on web pages**: MathML in Chrome, WebView and apps that show web pages, including MathJax and KaTeX pages. An equation is one item, read as math and followed by "math", such as "x squared plus 1 equals 0, math".
+- **LaTeX in text**: LaTeX between `$` signs, `$$` signs, `\(` and `\)`, or `\[` and `\]`, or in an environment such as `\begin{equation}`, in the text of any item, such as an AI chat answer. **Verbosity** > **Read LaTeX as math** turns this off. Moving by character in a text field reads the characters.
+
+Short parts are read in short forms, such as "x squared", "a over b" and "square root of x". A longer part ends with "end fraction", "end root", "end power", "end sub" or "end absolute value". On a braille display, equations and LaTeX are shown in the **Math braille code**. See [](#braille-displays-settings).
+
+#### Explore math {#reading-math-explore}
+
+**Explore math** moves through the parts of the equation in the focused item. Choose **Math** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
+
+- Swipe right or left: the next or previous part on the same level, such as the next term of a sum.
+- Swipe down: the parts inside the current part, such as the numerator and denominator of a fraction.
+- Swipe up: back to the level above.
+- Double-tap: reads the whole equation.
+
+At the first or last part, or a part with nothing inside it, SandFly reads the part again. A part inside another is read with its place: "numerator", "denominator", "base", "exponent", "subscript", "radicand", "index", "lower limit", "upper limit", "below" or "above"; in a matrix, "row" and "column". Any other gesture, or moving focus to another item, ends the explorer.
+
+In an item with text, the explorer reads the LaTeX in it, or else the parts of the text with math symbols, such as x² + 2x + 1 = 0, without the words around them.
+
+#### Copy math {#reading-math-copy}
+
+**Math** in the SandFly menu also has **Copy as LaTeX**, **Copy as Nemeth braille** and **Copy as plain text**, such as x² + √2. The **Math** item appears when the focused item has math. To write math, see [](#typing-math).
+
 ### Copy text from screen {#reading-copy-text}
 
 **Copy text from screen**, a command in the **Text editing** category with no gesture by default, opens a window with the text on the screen as a list of check boxes.

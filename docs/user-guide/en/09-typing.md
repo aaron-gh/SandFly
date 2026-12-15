@@ -140,7 +140,7 @@ By default, a three-finger double-tap and hold runs **Cut**, and a three-finger 
 
 #### Editing actions and the editing menu {#typing-editing-actions}
 
-When focus is on a text field, the **Actions** reading control and the **Actions** item of the SandFly menu include editing actions: **Move cursor to beginning**, **Move cursor to end**, **Start or end selection mode**, **Cut**, **Copy**, **Paste**, **Select all** and **Granular editing**. **Granular editing** isn't offered in password fields.
+When focus is on a text field, the **Actions** reading control and the **Actions** item of the SandFly menu include editing actions: **Move cursor to beginning**, **Move cursor to end**, **Start or end selection mode**, **Cut**, **Copy**, **Paste**, **Select all**, **Granular editing** and **Insert math**. **Granular editing** and **Insert math** aren't offered in password fields.
 
 The **Editing menu** command opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 
@@ -211,6 +211,23 @@ Granular editing opens the text of the focused text field, or of any focused ite
 - Back opens a dialog to save or discard the changes.
 
 Text that isn't in a text field, such as a message, can be edited and copied but not saved.
+
+### Insert math {#typing-math}
+
+**Insert math** writes math into the focused text field, as LaTeX or another form, without knowing LaTeX. Choose **Insert math** in the actions of a text field, or use the **Insert math** command from the **Text editing** group of **Commands**. Text selected in the field opens for editing, and is replaced.
+
+Write the math in the **Math** field, typed, dictated or brailled, in any of these forms:
+
+- **Words**: "x squared plus 2 x plus 1 equals 0", "a over b", "x to the power of n", "x sub 1", "square root of x", "cube root of 8", "absolute value of x", "f of x", "sine of x", "natural log of x", "sum from i equals 1 to n of i squared", "integral from 0 to 1 of x d x", "limit as x approaches 0 of …", "plus or minus", "is less than or equal to", "pi", "infinity", Greek letter names such as "theta", and "capital delta".
+- **Symbols**: `x^2 + 1`, `(x+1)/2`, `sqrt(x)`, `x_1`, `<=`, `>=`, `!=`, `+-`, `->`, and math characters such as ² and √.
+- **LaTeX**.
+- **Nemeth braille**: turn on **Type Nemeth braille** and type on the SandFly braille keyboard, which types braille cells in this field whatever its braille table. Comparison signs such as equals need a space on each side.
+
+**over** and `/` take the single item on each side: "1 over 2 x" is a half of x. For longer parts, use brackets, which aren't written when they hold a whole numerator, denominator, exponent or root, or "fraction … over … end fraction". **to the power of**, **sub**, **square root of** and **absolute value of** take one item, or everything up to **end power**, **end sub**, **end root** or **end absolute value**.
+
+**Spoken** shows how SandFly reads the math, and **Text to insert** the text that **Insert** writes. **Write as** chooses the form: **LaTeX between $ signs**, the default, **LaTeX between $$ signs**, **LaTeX between \( and \)**, **LaTeX without delimiters**, **Plain text**, such as x² + √2, **Nemeth braille** or **UEB braille**. SandFly keeps your last choice.
+
+**Insert** writes the text at the cursor of the text field and closes the screen. If the text field is gone, the text is copied instead. **Copy** copies it. Opened when focus isn't on a text field, the screen has no **Insert**.
 
 ### Dictation {#typing-dictation}
 
