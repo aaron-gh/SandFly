@@ -300,13 +300,12 @@ public final class ScrollAhead {
     }
     deltaSumAtScroll = FocusProcessorForLogicalNavigation.scrollDeltaSumY();
     quietAtPage = isQuiet(now, FocusProcessorForLogicalNavigation.lastScrollEventUptime());
-    if (!navigation.scrollListAhead(plan)) {
+    if (!navigation.scrollListAhead(plan.list, plan.scrollAction)) {
       focused = null;
       return;
     }
     actionCountAtPage = FocusProcessorForLogicalNavigation.scrollActionCount();
-    // A partial return cannot tell us the size of a page.
-    scrolledList = plan.args == null ? plan.list : null;
+    scrolledList = plan.list;
     pageItemBounds = plan.itemBounds;
     pageList = plan.list;
     plan.list.getBoundsInScreen(pageListBounds);

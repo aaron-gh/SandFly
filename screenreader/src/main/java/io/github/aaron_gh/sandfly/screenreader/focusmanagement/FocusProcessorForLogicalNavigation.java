@@ -384,9 +384,9 @@ public class FocusProcessorForLogicalNavigation {
     previousScrollStep = lastScrollStep;
     lastScrollStep = step;
     FocusProcessorForLogicalNavigation processor = current;
-    if (deltaX == 0 && deltaY == 0 && processor != null && processor.swipePivotRow != null
-        && confirmsPreviousRow(processor.swipePivotRow, event)) {
-      processor.previousRowEvent = scrollEventCount;
+    if (processor != null && processor.clippedReveal != null) {
+      processor.clippedReveal.noteScroll(
+          processor.swipePivotRow, event, scrollEventCount, deltaX, deltaY);
     }
     if (watchedScrollViewEnd != null) {
       watchedScrollViewEnd.noteEvent(event);
@@ -400,11 +400,7 @@ public class FocusProcessorForLogicalNavigation {
 
   private @Nullable FocusedRowReveal focusedRowReveal;
   private final PreviousListRows previousListRows = new PreviousListRows();
-  // Only the very next swipe on the same list can continue a confirmed reveal.
-  private int previousRowRevealedAt = -2;
-  // Only a list which has needed a confirmed reveal can ask for a shorter page on the way back.
-  private @Nullable AccessibilityNodeInfoCompat listWithClippedRow;
-  private int previousRowEvent = -1;
+  private @Nullable ClippedRowReveal clippedReveal;
   private static final int PREVIOUS_ROW_CHECKS = 6;
 
   /** Scrolls lists ahead of the focused item. */
@@ -453,15 +449,12 @@ public class FocusProcessorForLogicalNavigation {
     final AccessibilityNodeInfoCompat list;
     final int scrollAction;
     final int pagePx;
-    final @Nullable Bundle args;
 
     /** Where the focused item was on screen before the page. */
     final Rect itemBounds;
 
     ScrollAheadPlan(
-        AccessibilityNodeInfoCompat list, int scrollAction, int pagePx, Rect itemBounds,
-        @Nullable Bundle args) {
-      this.args = args;
+        AccessibilityNodeInfoCompat list, int scrollAction, int pagePx, Rect itemBounds) {
       this.list = list;
       this.scrollAction = scrollAction;
       this.pagePx = pagePx;
@@ -567,9 +560,7 @@ public class FocusProcessorForLogicalNavigation {
         && clippedPreviousRow(list, focused, /* continuing= */ false) >= 0) {
       return null;
     }
-    return new ScrollAheadPlan(
-        list, scrollAction, page, itemBounds,
-        shortReturnArgs(list, focused, scrollAction, listWithClippedRow));
+    return new ScrollAheadPlan(list, scrollAction, page, itemBounds);
   }
 
   /**
@@ -611,21 +602,19 @@ public class FocusProcessorForLogicalNavigation {
     return parent == null ? null : item;
   }
 
-  /** Runs the planned silent scroll ahead of the focused item. */
-  boolean scrollListAhead(ScrollAheadPlan plan) {
+  /** Scrolls {@code list} ahead of the focused item, as SandFly's own silent scroll. */
+  boolean scrollListAhead(AccessibilityNodeInfoCompat list, int scrollAction) {
     countScrollAction();
-    noteScrollWindow(plan.list.getWindowId());
+    noteScrollWindow(list.getWindowId());
     return pipeline.returnFeedback(
         EVENT_ID_UNTRACKED,
         Feedback.scroll(
-            plan.list,
+            list,
             ScrollActionRecord.ACTION_AUTO_SCROLL,
-            plan.scrollAction,
+            scrollAction,
             ScrollActionRecord.SCROLL_AHEAD,
             ScrollTimeout.SCROLL_TIMEOUT_SHORT,
-            /* autoScrollAttempt= */ 0,
-            /* autoScrollSuccessChecker= */ null,
-            plan.args));
+            /* autoScrollAttempt= */ 0));
   }
 
   // The last list whose items showed which way their indexes run, and which way they run.
@@ -6115,6 +6104,9 @@ public class FocusProcessorForLogicalNavigation {
     }
     AutoScrollCallback callback = scrollCallback;
     callback.previousRowJump = jump;
+    if (jump.clippedPredecessor()) {
+      clippedReveal = new ClippedRowReveal(navigationSerial, scrollStartEventCount);
+    }
     LogUtils.d(TAG, "Showing previous row %d from row %d.", jump.wanted(), jump.original());
     earlyScrollCheckHandler.post(
         () -> checkPreviousRowJump(callback, listInfo, eventId, PREVIOUS_ROW_CHECKS, false));
@@ -6165,9 +6157,8 @@ public class FocusProcessorForLogicalNavigation {
             if (!restoring) {
               if (!setAccessibilityFocusInternal(target, callback.sourceAction, eventId)) {
                 restoreBeforePaging(callback, listInfo, eventId);
-              } else if (jump.clippedPredecessor()) {
-                previousRowRevealedAt = navigationSerial;
-                listWithClippedRow = AccessibilityNodeInfoCompat.obtain(list);
+              } else if (clippedReveal != null && jump.clippedPredecessor()) {
+                clippedReveal.focused = true;
               }
               return;
             }
@@ -6252,97 +6243,43 @@ public class FocusProcessorForLogicalNavigation {
     return clippedFocusedRowDelta(viewport, visible, full) > 0;
   }
 
-  /**
-   * A full page when only a few short rows precede the pivot can run into the start of
-   * the list. Some lists then accept the next forward scroll without moving. Request part of
-   * a page on the first attempt only. The app still handles the scroll and can ignore the hint.
-   */
+  /** A position event can arrive before or after focus. Only the next swipe may use it. */
   @VisibleForTesting
-  static @Nullable Bundle shortReturnArgs(
-      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot, int scrollAction,
-      @Nullable AccessibilityNodeInfoCompat revealedList) {
-    // Reject an ordinary list before reading a parent, any children or their traversal order.
-    if (scrollAction != ACTION_SCROLL_BACKWARD.getId() || revealedList == null
-        || Build.VERSION.SDK_INT < Build.VERSION_CODES.P
-        || !list.equals(revealedList) || !isIndexedRecyclerList(list)
-        || revealedList.getCollectionInfo() == null
-        || list.getCollectionInfo().getRowCount() != revealedList.getCollectionInfo().getRowCount()) {
-      return null;
-    }
-    Rect viewport = new Rect();
-    Rect current = new Rect();
-    list.getBoundsInScreen(viewport);
-    pivot.getBoundsInScreen(current);
-    if (viewport.top != 0 || current.isEmpty() || !viewport.contains(current)
-        || current.bottom > viewport.height() / 4
-        || !pivot.isVisibleToUser() || pivot.isScrollable()
-        || !AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_FORWARD.getId())
-        || !AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_BACKWARD.getId())
-        || !AccessibilityNodeInfoUtils.supportsAction(
-            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
-        || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
-        || list.getChildCount() > MAX_LIST_CHILDREN_CHECKED
-        || hasExplicitRowOrder(list) || !list.equals(pivot.getParent())
-        || !nearStartOfList(list, pivot, current, viewport)
-        || !Boolean.FALSE.equals(AutoScrollSuccessCheckerImpl.indexesRunUpwardIfKnown(list))
-        || hasPartsTakingFocus(pivot, pivot)) {
-      return null;
-    }
-    Bundle args = new Bundle();
-    // More than the first quarter, but less than the half page used by learnPage.
-    args.putFloat(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SCROLL_AMOUNT_FLOAT, 1f / 3);
-    return args;
-  }
+  static final class ClippedRowReveal {
+    private final int navigation;
+    private final int firstEvent;
+    private boolean confirmed;
+    boolean focused;
 
-  /** Estimate the remaining distance only to choose a page size, never to choose a target. */
-  private static boolean nearStartOfList(
-      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot, Rect bounds, Rect viewport) {
-    AccessibilityNodeInfoCompat row = pivot;
-    if (pivot.getCollectionItemInfo() == null) {
-      // A section label may have no index. Use the row immediately below it as an upper
-      // bound only when the two surrounding rows identify a single gap in the sequence.
-      if (pivot.isClickable() || pivot.isEditable() || pivot.getChildCount() != 0
-          || TextUtils.isEmpty(pivot.getText()) || hasExplicitRowOrder(pivot)
-          || list.getChildCount() < 3 || !pivot.equals(list.getChild(1))) {
-        return false;
-      }
-      AccessibilityNodeInfoCompat before = list.getChild(0);
-      row = list.getChild(2);
-      if (before == null || before.isVisibleToUser() || before.getCollectionItemInfo() == null
-          || row == null || row.getCollectionItemInfo() == null
-          || before.getCollectionItemInfo().getRowIndex() < 0
-          || before.getCollectionItemInfo().getRowIndex() + 2
-              != row.getCollectionItemInfo().getRowIndex()) {
-        return false;
-      }
-      Rect below = new Rect();
-      row.getBoundsInScreen(below);
-      if (below.top != bounds.bottom || !viewport.contains(below)) {
-        return false;
-      }
-      bounds = below;
+    ClippedRowReveal(int navigation, int eventsBeforeScroll) {
+      this.navigation = navigation;
+      firstEvent = eventsBeforeScroll + 1;
     }
-    CollectionItemInfoCompat info = row.getCollectionItemInfo();
-    return info != null && info.getRowIndex() > 0
-        && info.getRowIndex() < list.getCollectionInfo().getRowCount()
-        && info.getColumnSpan() == 1 && row.isClickable() && !row.isHeading()
-        && !bounds.isEmpty() && (long) info.getRowIndex() * bounds.height() <= viewport.height() / 2
-        && isSimpleIndexedRow(row, info.getRowIndex());
-  }
 
-  /** A delayed position event reports the row at the top even though both deltas are zero. */
-  @VisibleForTesting
-  static boolean confirmsPreviousRow(ListRow from, AccessibilityEvent event) {
-    return from.row() > 0 && event.getFromIndex() == from.row() - 1
-        && event.getWindowId() == from.list().getWindowId()
-        && TextUtils.equals(event.getClassName(), from.list().getClassName())
-        && isIndexedRecyclerList(from.list())
-        && event.getItemCount() == from.list().getCollectionInfo().getRowCount();
+    void noteScroll(
+        @Nullable ListRow from, AccessibilityEvent event, int count, int deltaX, int deltaY) {
+      if (count != firstEvent || from == null || deltaX != 0 || deltaY != 0) {
+        return;
+      }
+      confirmed = from.row() > 0 && event.getFromIndex() == from.row() - 1
+          && event.getWindowId() == from.list().getWindowId()
+          && TextUtils.equals(event.getClassName(), from.list().getClassName())
+          && isIndexedRecyclerList(from.list())
+          && event.getItemCount() == from.list().getCollectionInfo().getRowCount();
+    }
+
+    boolean canContinue(int serial) {
+      return focused && navigation + 1 == serial;
+    }
+
+    boolean canSkipWait(int serial, int events) {
+      return canContinue(serial) && confirmed && events == firstEvent;
+    }
   }
 
   private boolean justRevealedPreviousRow(
       AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
-    if (previousRowRevealedAt + 1 != navigationSerial
+    if (clippedReveal == null || !clippedReveal.canContinue(navigationSerial)
         || swipePivotRow == null || !list.equals(swipePivotRow.list())
         || focusMovedElsewhereSince(lastAutoScrollUptime)) {
       return false;
@@ -6516,9 +6453,6 @@ public class FocusProcessorForLogicalNavigation {
     // of that scroll, past the rows between: page it instead. For a plain ListView, a position
     // request can replace an automatic reveal of the same list.
     AccessibilityNodeInfoCompat list = scrollableNodeInfo.getNode();
-    if (listWithClippedRow != null && !list.equals(listWithClippedRow)) {
-      listWithClippedRow = null;
-    }
     boolean itemSwipe = navigationAction.inputMode == INPUT_MODE_TOUCH
         && isMoveToNextOrPreviousItem(navigationAction);
     if (navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
@@ -6526,10 +6460,9 @@ public class FocusProcessorForLogicalNavigation {
         && navigationAction.autoScrollAttempt == 0
         && (SystemClock.uptimeMillis() - lastScrollEventUptime >= LIST_STOPPED_MS
             || (itemSwipe && canJumpAfterFocusedRowReveal(list, pivot, supportedDirection))
-            // A confirmed position change can send its only event after focus has moved.
             || (itemSwipe && supportedDirection == SEARCH_FOCUS_BACKWARD
-                && scrollEventCount == scrollStartEventCount + 1
-                && previousRowEvent == scrollEventCount
+                && clippedReveal != null
+                && clippedReveal.canSkipWait(navigationSerial, scrollEventCount)
                 && justRevealedPreviousRow(list, pivot))
             || (itemSwipe && supportedDirection == SEARCH_FOCUS_BACKWARD
                 && isIndexedListView(list) && canPositionTextRow(list)))) {
@@ -7062,24 +6995,6 @@ public class FocusProcessorForLogicalNavigation {
         && readChildrenAtOnce(parent, parent.getChildCount() / 2);
   }
 
-  /** Match the row to the same set of bounds that will be used to find its neighbor. */
-  @VisibleForTesting
-  static @Nullable AccessibilityNodeInfoCompat pivotInRows(
-      List<AccessibilityNodeInfoCompat> rows, AccessibilityNodeInfoCompat pivot) {
-    CollectionItemInfoCompat start = pivot.getCollectionItemInfo();
-    if (start == null || start.getRowIndex() < 0 || start.getRowSpan() != 1) {
-      return null;
-    }
-    int index = rows.indexOf(pivot);
-    if (index < 0) {
-      return null;
-    }
-    AccessibilityNodeInfoCompat current = rows.get(index);
-    CollectionItemInfoCompat info = current.getCollectionItemInfo();
-    return info != null && current.isVisibleToUser() && info.getRowIndex() == start.getRowIndex()
-        && info.getRowSpan() == 1 ? current : null;
-  }
-
   private static List<AccessibilityNodeInfoCompat> childrenOf(AccessibilityNodeInfoCompat node) {
     int count = Math.min(node.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
     List<AccessibilityNodeInfoCompat> children = new ArrayList<>(count);
@@ -7111,12 +7026,7 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     if (itemsRead && track.itemParent.getChildCount() > 0) {
-      // While the top of a list reappears, fetching its children one by one can span the
-      // whole animation. Start those reads together for the short return.
-      itemsRead =
-          (track.callback.partialReturn && cleared && list.equals(track.itemParent)
-              && WindowNodePrefetcher.prefetchListRows(list, service.getPackageName()))
-              || readScrollChildren(track.itemParent, list, readDeadline);
+      itemsRead = readScrollChildren(track.itemParent, list, readDeadline);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
     boolean childrenChanged = !children.equals(track.children);
@@ -7125,19 +7035,8 @@ public class FocusProcessorForLogicalNavigation {
     // pivot's item then leaves room past it in the list.
     Rect itemBounds = null;
     if (track.pivotItem != null) {
-      AccessibilityNodeInfoCompat item = track.pivotItem;
-      if (track.callback.partialReturn && itemsRead && cleared && list.equals(track.itemParent)
-          && item.getCollectionItemInfo() != null) {
-        // Refreshing just the pivot during the animation can put it a row or more past
-        // its neighbors. Without a matching row, leave the choice to the full reading order.
-        item = pivotInRows(children, item);
-      } else {
-        item = AccessibilityNodeInfoCompat.obtain(item);
-        if (!item.refresh()) {
-          item = null;
-        }
-      }
-      if (item != null && item.isVisibleToUser()) {
+      AccessibilityNodeInfoCompat item = AccessibilityNodeInfoCompat.obtain(track.pivotItem);
+      if (item.refresh() && item.isVisibleToUser()) {
         itemBounds = new Rect();
         item.getBoundsInScreen(itemBounds);
       }
@@ -10145,13 +10044,6 @@ public class FocusProcessorForLogicalNavigation {
     } else {
       scrollCallback = new AutoScrollCallback(this, sourceAction, pivotNode);
     }
-    Bundle args = null;
-    if (scrollCallback != null && userAction == ScrollActionRecord.ACTION_AUTO_SCROLL
-        && sourceAction.inputMode == INPUT_MODE_TOUCH && sourceAction.autoScrollAttempt == 0
-        && isMoveToNextOrPreviousItem(sourceAction)) {
-      args = shortReturnArgs(scrollableNode, pivotNode, scrollAction, listWithClippedRow);
-      scrollCallback.partialReturn = args != null;
-    }
     boolean scrolled =
         pipeline.returnFeedback(
             eventId,
@@ -10162,8 +10054,7 @@ public class FocusProcessorForLogicalNavigation {
                 ScrollActionRecord.FOCUS,
                 scrollTimeout,
                 sourceAction.autoScrollAttempt,
-                autoScrollSuccessChecker,
-                args));
+                autoScrollSuccessChecker));
     scrollActionReturnedUptime = SystemClock.uptimeMillis();
     if (!scrolled) {
       dropFailedScrollCallback(autoScrollUptimeBefore);
@@ -11600,7 +11491,6 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the scroll was a jump to a row, which keeps searching with a page scroll. */
     private boolean isJump;
     private boolean verifyingTextRow;
-    private boolean partialReturn;
     private @Nullable PreviousRowJump previousRowJump;
     private boolean requestedPreviousRowReveal;
 
@@ -11626,6 +11516,7 @@ public class FocusProcessorForLogicalNavigation {
       watchedScrollViewEnd = null;
       parent.lastAutoScrollUptime = SystemClock.uptimeMillis();
       parent.scrollStartEventCount = scrollEventCount;
+      parent.clippedReveal = null;
       parent.scrollStartDeltaSumY = scrollDeltaSumY;
       parent.listSettled = false;
       parent.listJumped = false;
