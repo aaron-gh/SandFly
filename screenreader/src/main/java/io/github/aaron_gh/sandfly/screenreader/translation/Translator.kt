@@ -166,10 +166,8 @@ class Translator(context: Context) {
   }
 
   /** Whether the AI service's translations come from an on-device model that only translates. */
-  private fun usesTranslationModel(): Boolean {
-    val models = LocalModelManager.get(appContext)
-    return models.answersRequests() && models.activeModel(AiUse.TRANSLATION)?.translationOnly == true
-  }
+  private fun usesTranslationModel(): Boolean =
+    LocalModelManager.get(appContext).translationOnlyModel() != null
 
   /**
    * Translates [text] with an on-device model that only translates, such as Hy-MT3, which is told

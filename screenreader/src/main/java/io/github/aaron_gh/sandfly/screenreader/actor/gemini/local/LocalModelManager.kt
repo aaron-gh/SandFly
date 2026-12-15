@@ -100,12 +100,17 @@ class LocalModelManager private constructor(context: Context) {
 
   /**
    * The installed model that answers requests for [use]: for translation, the model chosen in
-   * On-device model for translation while it is installed. Null when [activeModel] is.
+   * On-device model for translation while it is installed. Null when [activeModel] is, except for
+   * a model that only translates, which needs no model of On-device AI.
    */
   fun activeModel(use: AiUse): LocalModel? {
+    if (use == AiUse.TRANSLATION) translationOnlyModel()?.let { return it }
     val active = activeModel() ?: return null
     return if (use == AiUse.TRANSLATION) translationModel() ?: active else active
   }
+
+  /** The installed model chosen in On-device model for translation when it only translates. */
+  fun translationOnlyModel(): LocalModel? = translationModel()?.takeIf { it.translationOnly }
 
   /**
    * The installed model chosen in On-device model for translation, or null for Same as On-device
@@ -115,11 +120,11 @@ class LocalModelManager private constructor(context: Context) {
     OnDeviceAiSettings.translationModel(prefs, totalRamBytes()) { store.isInstalled(it) }
 
   /**
-   * The models that On-device model for translation offers: the downloaded models of On-device AI,
-   * and the models that only translate, downloaded or not.
+   * The models that On-device model for translation offers: the downloaded models of On-device AI
+   * while it answers requests, and the models that only translate, downloaded or not.
    */
   fun translationChoices(): List<LocalModel> =
-    availableModels().filter { store.isInstalled(it) } +
+    (if (answersRequests()) availableModels().filter { store.isInstalled(it) } else emptyList()) +
       if (OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
         LocalModel.translationOnlyChoices
       } else {
@@ -156,6 +161,14 @@ class LocalModelManager private constructor(context: Context) {
    */
   fun answersRequests(): Boolean = OnDeviceAiSettings.isOnDevice(prefs) && isReady()
 
+  /**
+   * Whether requests for [use] go to a model on the phone: as [answersRequests], and for
+   * translation also whenever a model that only translates is chosen for it and installed, with or
+   * without on-device AI.
+   */
+  fun answersRequests(use: AiUse): Boolean =
+    (use == AiUse.TRANSLATION && translationOnlyModel() != null) || answersRequests()
+
   fun support(model: LocalModel): OnDeviceAiSettings.Support =
     OnDeviceAiSettings.support(model, totalRamBytes(), Build.SUPPORTED_ABIS.toList())
 
@@ -176,8 +189,9 @@ class LocalModelManager private constructor(context: Context) {
    * Call this from the worker thread, not the main thread.
    */
   fun llm(use: AiUse): LocalLlm? {
-    val active = activeModel() ?: return null
     val model = activeModel(use) ?: return null
+    // Null when only a model that only translates is installed.
+    val active = activeModel()
     val key = keyOf(model)
     synchronized(llmLock) {
       if (model != active) {

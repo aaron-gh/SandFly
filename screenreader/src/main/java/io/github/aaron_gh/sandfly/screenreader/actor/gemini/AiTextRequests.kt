@@ -107,7 +107,7 @@ class AiTextRequests(
     @JvmOverloads
     fun isSetUp(context: Context, use: AiUse = AiUse.GENERAL): Boolean {
       val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-      return LocalModelManager.get(context).answersRequests() ||
+      return LocalModelManager.get(context).answersRequests(use) ||
         AiService.isSetUp(prefs, use) ||
         geminiKey(prefs, use).isNotEmpty()
     }

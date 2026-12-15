@@ -100,7 +100,7 @@ public class LocalGemmaRequestPerformer extends GeminiRestRequestPerformer {
   }
 
   private boolean useOnDevice() {
-    return LocalModelManager.Companion.get(context).answersRequests();
+    return LocalModelManager.Companion.get(context).answersRequests(use);
   }
 
   @Override

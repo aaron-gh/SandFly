@@ -516,8 +516,9 @@ data class LocalModel(
       note = "Translation only. About 100 languages.",
       experimental = true,
       translationOnly = true,
-      // Tencent's recommendation, less its repetition penalty of 1.05.
-      sampler = Sampler(topK = 20, topP = 0.6, temperature = 0.7),
+      // Greedy, as in the checks of the LiteRT conversion. With one candidate, the temperature
+      // changes nothing; 0 would be a divisor.
+      sampler = Sampler(topK = 1, topP = 1.0, temperature = 1.0),
     ),
     )
 
