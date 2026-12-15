@@ -29,13 +29,14 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 - **Save descriptions** (on by default): SandFly keeps the descriptions that **Describe image** and **Describe screen** get on the phone, and gives a saved description again for the same image or screen without sending a request. See [](#descriptions-describe-image).
 - **Delete saved descriptions**: deletes every saved description.
 - **Automatic descriptions for text in images**: SandFly reads the text in an image when focus moves to it. Choose **All images**, **Unlabelled images only** (the default) or **Don't describe images**. Text is recognized on the phone.
+- **Text recognition script**: the script that text recognition on the phone reads for languages without a text recognition model: **Automatic** (the default), **Latin**, **Devanagari**, **Chinese**, **Japanese** or **Korean**. See [](#descriptions-text-models).
 - **Text recognition models**: downloads and deletes the text recognition models for languages written in Cyrillic, Arabic, Hebrew, Greek, Thai and other scripts. See [](#descriptions-text-models). Not on watches.
 - **Live recognition**: opens the Live recognition screen. See [](#descriptions-live-recognition). Only on devices with a camera.
 - **Take picture and describe** > **Framing guidance** (off by default) and **Turn on the torch when dark** (off by default): see [](#descriptions-take-picture-framing). Only on devices with a camera.
 
 ### Text recognition models {#descriptions-text-models}
 
-Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. Chinese, Japanese, Korean or Devanagari is read when the speech language or a phone language is written in it. When those are all written in Latin letters, the first language in **Speech** > **Voices by language** or of an enabled keyboard that is written in one of these four scripts chooses it, such as Nepali for Devanagari. Latin letters are read with each of them. For other scripts, it uses a model for the language, which you download first. Models are available for:
+Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. Chinese, Japanese, Korean or Devanagari is read when the speech language or a phone language is written in it. When those are all written in Latin letters, the first language in **Speech** > **Voices by language** or of an enabled keyboard that is written in one of these four scripts chooses it, such as Nepali for Devanagari. Latin letters are read with each of them. To read one of these scripts regardless of the languages, choose it in **Image and screen descriptions** > **Text recognition script**; **Automatic** (the default) chooses it from the languages. For other scripts, it uses a model for the language, which you download first. Models are available for:
 
 - Cyrillic: Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Tajik, Mongolian, Tatar, and Uzbek and Azerbaijani in Cyrillic. Other languages written in Cyrillic use the Russian model.
 - Arabic script: Arabic, Persian, Urdu, Pashto, Sindhi and Uyghur.
@@ -43,7 +44,7 @@ Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and
 - Scripts of South and Southeast Asia: Bangla, Assamese, Punjabi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burmese, Tibetan, Dzongkha and Dhivehi.
 - Other scripts: Greek, Armenian, Georgian, Amharic, Tigrinya, Syriac, Cherokee and Inuktitut.
 
-SandFly uses the model of the speech language, or of the first phone language, that is written in one of these scripts. Without the model, only Latin letters are read, and SandFly says once that the model isn't downloaded.
+SandFly uses the model of the speech language, or of the first phone language, that is written in one of these scripts, also when **Text recognition script** is set to a script. Without the model, only Latin letters, or the script chosen in **Text recognition script**, are read, and SandFly says once that the model isn't downloaded.
 
 1. Go to **Image and screen descriptions** > **Text recognition models**.
 2. Choose the language. The size of its model is shown under it. The model is downloaded, with the model of Latin letters the first time, so that text in both is read. On mobile data, a confirmation dialog with the size opens first.

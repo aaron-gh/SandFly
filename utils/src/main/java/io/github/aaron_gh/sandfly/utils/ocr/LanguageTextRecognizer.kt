@@ -5,6 +5,7 @@ import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.SystemClock
 import android.view.inputmethod.InputMethodManager
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper
 import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
 import io.github.aaron_gh.sandfly.utils.output.LanguageVoices
@@ -22,14 +23,17 @@ import java.util.concurrent.atomic.AtomicBoolean
  * language, then the system languages. When all of them are written in Latin letters, the languages
  * in Voices by language and those of the enabled keyboards choose among the Chinese, Japanese,
  * Korean and Devanagari recognizers. The recognizers other than the Latin one also read Latin
- * letters. The ML Kit recognizers and their models are in the app, not loaded from Google Play
+ * letters. The setting Text recognition script ([PREF_SCRIPT]) can fix the ML Kit recognizer
+ * instead. The ML Kit recognizers and their models are in the app, not loaded from Google Play
  * services, so they work without it.
  *
  * ML Kit has no recognizer for other scripts, such as Cyrillic, Arabic, Hebrew, Greek and Thai:
  * their text is read with Tesseract, with the model of the language that the user downloads
- * ([TesseractOcr]). Until it is downloaded, the Latin recognizer reads the image, and
- * [MissingModelListener] is told once. When Tesseract can't be loaded, the
- * Latin recognizer reads the image for a minute before Tesseract is tried again.
+ * ([TesseractOcr]). A language with a Tesseract model is read with it also when Text recognition
+ * script fixes an ML Kit recognizer, since that recognizer can't read its script. Until the model
+ * is downloaded, the Latin recognizer, or the one Text recognition script fixes, reads the image,
+ * and [MissingModelListener] is told once. When Tesseract can't be loaded, that recognizer reads
+ * the image for a minute before Tesseract is tried again.
  *
  * The recognizers run in the `:mlkit` process, through [MlKitHelper], so that a crash in their
  * native code stops only that process. Images are taken as bitmaps, not as ML Kit InputImages:
@@ -47,6 +51,8 @@ constructor(
   private val modelInstalled: (String) -> Boolean = { TesseractOcr.isInstalled(context, it) },
   /** The languages the user reads besides [languages], which only choose an ML Kit recognizer. */
   private val otherLanguages: () -> List<Locale> = { otherLanguagesOf(context) },
+  /** The ML Kit recognizer fixed in Text recognition script, or null for Automatic. */
+  private val fixedScript: () -> Script? = { fixedScriptOf(context) },
 ) : Closeable {
 
   /**
@@ -62,7 +68,7 @@ constructor(
     TESSERACT,
   }
 
-  /** Told when text is read with the Latin recognizer, since its Tesseract model is missing. */
+  /** Told when text is read with an ML Kit recognizer, since its Tesseract model is missing. */
   fun interface MissingModelListener {
     /** [language] is the language whose model is missing. */
     fun onMissingModel(language: Locale)
@@ -74,20 +80,26 @@ constructor(
   private var latinUntil = 0L
   private var closed = false
 
-  /** The script recognized next, which is Latin while Tesseract can't read the text. */
+  /**
+   * The script recognized next, which is the Latin one, or the one Text recognition script fixes,
+   * while Tesseract can't read the text.
+   */
   @Synchronized fun script(): Script = choose().script
 
   @Synchronized
   private fun choose(): Choice {
     val languages = languages()
     val wanted = scriptFor(languages)
+    val fixed = fixedScript()
+    if (wanted != Script.TESSERACT && fixed != null) return Choice(fixed)
     if (wanted == Script.LATIN) return Choice(mlKitScriptFor(otherLanguages()) ?: Script.LATIN)
     if (wanted != Script.TESSERACT) return Choice(wanted)
-    if (clock() < latinUntil) return Choice(Script.LATIN)
+    val standIn = fixed ?: Script.LATIN
+    if (clock() < latinUntil) return Choice(standIn)
     val language = languages.first { scriptOf(it) == Script.TESSERACT }
     val model = TesseractOcr.modelFor(language)
     if (!TesseractRecognizer.IS_AVAILABLE || model == null || !modelInstalled(model)) {
-      return Choice(Script.LATIN, missing = language.takeIf { TesseractRecognizer.IS_AVAILABLE })
+      return Choice(standIn, missing = language.takeIf { TesseractRecognizer.IS_AVAILABLE })
     }
     return Choice(
       Script.TESSERACT,
@@ -110,12 +122,14 @@ constructor(
     if (choice.script != Script.TESSERACT) return task
     return task.continueWithTask { result ->
       if (result.isSuccessful || !isUnavailable(result.exception)) return@continueWithTask result
+      val standIn: Script
       synchronized(this) {
         if (closed) return@continueWithTask result
-        LogUtils.w(TAG, "Tesseract not available, Latin is used")
+        standIn = fixedScript() ?: Script.LATIN
+        LogUtils.w(TAG, "Tesseract not available, %s is used", standIn)
         latinUntil = clock() + TESSERACT_RETRY_MS
       }
-      helper.recognizeText(bitmap, rotation, Script.LATIN)
+      helper.recognizeText(bitmap, rotation, standIn)
     }
   }
 
@@ -128,7 +142,13 @@ constructor(
   companion object {
     private const val TAG = "LanguageTextRecognizer"
 
-    /** How long the Latin recognizer stands in after Tesseract couldn't be loaded. */
+    /**
+     * The setting Text recognition script: "automatic", the default, or the ML Kit recognizer
+     * used for every language without a Tesseract model, such as "devanagari".
+     */
+    const val PREF_SCRIPT = "pref_text_recognition_script"
+
+    /** How long an ML Kit recognizer stands in after Tesseract couldn't be loaded. */
     private const val TESSERACT_RETRY_MS = 60_000L
 
     @Volatile private var missingModelListener: MissingModelListener? = null
@@ -153,6 +173,23 @@ constructor(
         LogUtils.w(TAG, "Missing model not reported: %s", e)
       }
     }
+
+    /** The ML Kit recognizer fixed in Text recognition script, or null for Automatic. */
+    @JvmStatic
+    fun fixedScriptOf(context: Context): Script? =
+      fixedScript(SharedPreferencesUtils.getSharedPreferences(context).getString(PREF_SCRIPT, null))
+
+    /** The ML Kit recognizer of the value of Text recognition script, or null for Automatic. */
+    @JvmStatic
+    fun fixedScript(value: String?): Script? =
+      when (value) {
+        "latin" -> Script.LATIN
+        "chinese" -> Script.CHINESE
+        "devanagari" -> Script.DEVANAGARI
+        "japanese" -> Script.JAPANESE
+        "korean" -> Script.KOREAN
+        else -> null
+      }
 
     /** The speech language, then the system languages. */
     @JvmStatic

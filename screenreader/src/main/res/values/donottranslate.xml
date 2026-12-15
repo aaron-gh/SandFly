@@ -45,6 +45,23 @@
     <string name="pref_problem_report_log_key" translatable="false">pref_problem_report_log</string>
     <string name="pref_problem_report_send_key" translatable="false">pref_problem_report_send</string>
     <string name="pref_problem_report_clear_key" translatable="false">pref_problem_report_clear</string>
+    <string-array name="pref_text_recognition_script_entries" translatable="false">
+        <item>@string/value_text_recognition_script_automatic</item>
+        <item>@string/value_text_recognition_script_latin</item>
+        <item>@string/value_text_recognition_script_devanagari</item>
+        <item>@string/value_text_recognition_script_chinese</item>
+        <item>@string/value_text_recognition_script_japanese</item>
+        <item>@string/value_text_recognition_script_korean</item>
+    </string-array>
+    <!-- Values read by LanguageTextRecognizer.fixedScript. -->
+    <string-array name="pref_text_recognition_script_values" translatable="false">
+        <item>automatic</item>
+        <item>latin</item>
+        <item>devanagari</item>
+        <item>chinese</item>
+        <item>japanese</item>
+        <item>korean</item>
+    </string-array>
     <!-- English names written into the GitHub issue. Must match problem_report_type_entries. -->
     <string-array name="pref_keep_models_loaded_entries" translatable="false">
         <item>@string/value_keep_models_unload</item>

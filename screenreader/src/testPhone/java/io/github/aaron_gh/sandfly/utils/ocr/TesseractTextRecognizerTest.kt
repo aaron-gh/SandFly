@@ -24,6 +24,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelperService
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitProtocol
@@ -81,6 +83,8 @@ class TesseractTextRecognizerTest {
   private val missing = mutableListOf<Locale>()
   /** The languages in Voices by language and of the enabled keyboards. */
   private var other = listOf<Locale>()
+  /** The recognizer fixed in Text recognition script, or null for Automatic. */
+  private var fixed: Script? = null
 
   private fun recognizer(vararg tags: String) =
     LanguageTextRecognizer(
@@ -90,6 +94,7 @@ class TesseractTextRecognizerTest {
       helper,
       { it in installed },
       { other },
+      { fixed },
     )
 
   private fun textReply(): Message =
@@ -113,6 +118,7 @@ class TesseractTextRecognizerTest {
   @After
   fun tearDown() {
     LanguageTextRecognizer.setMissingModelListener(null)
+    SharedPreferencesUtils.getSharedPreferences(context).edit().clear().commit()
   }
 
   @Test
@@ -260,5 +266,100 @@ class TesseractTextRecognizerTest {
 
     assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "LATIN", null)), asked())
     assertTrue(missing.isEmpty())
+  }
+
+  @Test
+  fun fixedScript_replacesTheScriptOfTheLanguages() {
+    fixed = Script.DEVANAGARI
+    other = listOf(Locale.forLanguageTag("ja-JP"))
+    val recognizer = recognizer("en-GB", "ko-KR")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "DEVANAGARI", null)), asked())
+  }
+
+  @Test
+  fun fixedLatin_replacesALanguageWrittenInDevanagari() {
+    fixed = Script.LATIN
+    val recognizer = recognizer("hi-IN")
+
+    assertEquals(Script.LATIN, recognizer.script())
+  }
+
+  @Test
+  fun fixedScript_keepsTesseractForALanguageWithADownloadedModel() {
+    installed += setOf("rus", "eng")
+    fixed = Script.DEVANAGARI
+    val recognizer = recognizer("ru-RU")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "TESSERACT", "rus+eng")), asked())
+  }
+
+  @Test
+  fun fixedScript_readsWhileTheModelIsMissingAndTheModelIsReported() {
+    LanguageTextRecognizer.setMissingModelListener { missing += it }
+    fixed = Script.DEVANAGARI
+    val recognizer = recognizer("bg-BG")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "DEVANAGARI", null)), asked())
+    assertEquals(listOf(Locale.forLanguageTag("bg-BG")), missing)
+  }
+
+  @Test
+  fun fixedScript_readsWhenTesseractIsUnavailable() {
+    installed += "srp"
+    fixed = Script.KOREAN
+    answer = { request ->
+      if (request.data.getString(MlKitProtocol.KEY_SCRIPT) == "TESSERACT") {
+        Message.obtain(null, MlKitProtocol.MSG_ERROR).apply {
+          arg2 = MlKitException.UNAVAILABLE
+          data.putString(MlKitProtocol.KEY_ERROR, "Not loaded")
+        }
+      } else {
+        textReply()
+      }
+    }
+    val recognizer = recognizer("sr-RS")
+
+    val task = recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(
+      listOf(
+        Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "TESSERACT", "srp"),
+        Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "KOREAN", null),
+      ),
+      asked(),
+    )
+    assertTrue(task.isSuccessful)
+    assertEquals(Script.KOREAN, recognizer.script())
+  }
+
+  @Test
+  fun setting_choosesTheFixedScript() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs.edit().putString(LanguageTextRecognizer.PREF_SCRIPT, "devanagari").commit()
+    assertEquals(Script.DEVANAGARI, LanguageTextRecognizer.fixedScriptOf(context))
+    prefs.edit().putString(LanguageTextRecognizer.PREF_SCRIPT, "automatic").commit()
+    assertEquals(null, LanguageTextRecognizer.fixedScriptOf(context))
+    prefs.edit().remove(LanguageTextRecognizer.PREF_SCRIPT).commit()
+    assertEquals(null, LanguageTextRecognizer.fixedScriptOf(context))
+  }
+
+  @Test
+  fun everySettingValueButAutomaticFixesARecognizer() {
+    val values = context.resources.getStringArray(R.array.pref_text_recognition_script_values)
+    assertEquals("automatic", values.first())
+    for (value in values.drop(1)) {
+      assertTrue(value, LanguageTextRecognizer.fixedScript(value) != null)
+    }
   }
 }

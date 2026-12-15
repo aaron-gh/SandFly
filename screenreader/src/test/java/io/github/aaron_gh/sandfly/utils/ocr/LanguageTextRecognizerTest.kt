@@ -156,4 +156,16 @@ class LanguageTextRecognizerTest {
     assertEquals("안녕 하세요", OcrController.removeSpacesBetweenIdeographs("안녕 하세요"))
     assertEquals("12 34", OcrController.removeSpacesBetweenIdeographs("12 34"))
   }
+
+  @Test
+  fun settingValuesChooseTheirRecognizers() {
+    assertEquals(Script.LATIN, LanguageTextRecognizer.fixedScript("latin"))
+    assertEquals(Script.DEVANAGARI, LanguageTextRecognizer.fixedScript("devanagari"))
+    assertEquals(Script.CHINESE, LanguageTextRecognizer.fixedScript("chinese"))
+    assertEquals(Script.JAPANESE, LanguageTextRecognizer.fixedScript("japanese"))
+    assertEquals(Script.KOREAN, LanguageTextRecognizer.fixedScript("korean"))
+    assertEquals(null, LanguageTextRecognizer.fixedScript("automatic"))
+    assertEquals(null, LanguageTextRecognizer.fixedScript(null))
+    assertEquals(null, LanguageTextRecognizer.fixedScript("tesseract"))
+  }
 }

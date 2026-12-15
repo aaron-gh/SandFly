@@ -9013,6 +9013,20 @@
     <!-- One line of that notification for each deprecated name the app used: the deprecated name, then the name to use instead. [CHAR LIMIT=NONE] -->
     <string name="deprecated_api_replace">Replace <xliff:g id="deprecated_name" example="fyi.quin.backtalk.action.SPEAK">%1$s</xliff:g> with <xliff:g id="name" example="io.github.aaron_gh.sandfly.action.SPEAK">%2$s</xliff:g>.</string>
   <!-- Image and screen descriptions settings: title of the screen that lists the languages, such as Russian, Arabic, Hebrew, Greek and Thai, whose text recognition models can be downloaded and deleted there. [CHAR LIMIT=NONE] -->
+  <!-- Image and screen descriptions setting: which text recognizer on the phone reads text in images and on the screen, for languages without a downloadable text recognition model: Automatic, or one script such as Devanagari. [CHAR LIMIT=NONE] -->
+  <string name="title_pref_text_recognition_script">Text recognition script</string>
+  <!-- Text recognition script choice: the script is chosen from the speech language, the phone languages, the languages in Voices by language and the keyboard languages. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_automatic">Automatic</string>
+  <!-- Text recognition script choice: Latin letters, as in English. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_latin">Latin</string>
+  <!-- Text recognition script choice: Devanagari, the script of Hindi, Marathi and Nepali, and Latin letters. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_devanagari">Devanagari</string>
+  <!-- Text recognition script choice: Chinese characters and Latin letters. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_chinese">Chinese</string>
+  <!-- Text recognition script choice: Japanese script and Latin letters. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_japanese">Japanese</string>
+  <!-- Text recognition script choice: Korean script and Latin letters. [CHAR LIMIT=NONE] -->
+  <string name="value_text_recognition_script_korean">Korean</string>
   <string name="title_pref_text_recognition_models">Text recognition models</string>
   <!-- Spoken once after SandFly starts, when text in an image or on the screen is recognized for a language, such as Russian or Arabic, whose text recognition model isn't downloaded, so only Latin letters are read. The language's name is filled in. "Image and screen descriptions" and "Text recognition models" are the titles of the settings screens where the model is downloaded. [CHAR LIMIT=NONE] -->
   <string name="text_recognition_model_missing">No text recognition model for <xliff:g id="language" example="Arabic">%1$s</xliff:g>. Download it in Image and screen descriptions, Text recognition models.</string>
