@@ -1248,6 +1248,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (gestureController != null) {
       gestureController.shutdown();
     }
+    HomeScreenPages.stopWatchingPackages(this);
     if (keyboardAppSearch != null) {
       keyboardAppSearch.shutdown();
     }
@@ -4149,6 +4150,7 @@ public class SandFlyService extends AccessibilityServiceCompat
           }
         });
 
+    HomeScreenPages.startWatchingPackages(this);
     gestureController =
         new GestureController(
             this,

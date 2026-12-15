@@ -383,6 +383,7 @@ public class GestureController {
     swipeUp.cancel();
     SidewaysSwipe.cancel();
     PdfViewSwipe.cancel();
+    LauncherFling.cancel(/* runFallback= */ false);
     handwritingCommand.shutdown();
     handwritingAppLauncher.shutdown();
     brailleScreenInput.shutdown();
@@ -406,6 +407,8 @@ public class GestureController {
     swipeUp.cancel();
     SidewaysSwipe.cancel();
     PdfViewSwipe.cancel();
+    // A fling still waiting moves the page with the page action instead.
+    LauncherFling.cancel(/* runFallback= */ true);
     selectorController.cancelPageScroll();
   }
 

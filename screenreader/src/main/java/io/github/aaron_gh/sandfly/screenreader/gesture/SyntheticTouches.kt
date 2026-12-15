@@ -53,7 +53,8 @@ object SyntheticTouches {
 
   /**
    * Sends [gesture], which lasts [durationMs], to the app under it, and runs [onEnd] when it ends
-   * or is cancelled. Returns false when it couldn't be sent.
+   * or is cancelled, and then [onCancelled] if it was cancelled, such as by the user's own touch.
+   * Returns false when it couldn't be sent.
    */
   @JvmStatic
   fun dispatch(
@@ -61,6 +62,7 @@ object SyntheticTouches {
     gesture: GestureDescription,
     durationMs: Long,
     onEnd: Runnable? = null,
+    onCancelled: Runnable? = null,
   ): Boolean {
     if (!isAvailable()) return false
     expectedUntil = SystemClock.uptimeMillis() + durationMs + START_MARGIN_MS
@@ -74,6 +76,7 @@ object SyntheticTouches {
         override fun onCancelled(description: GestureDescription) {
           expectedUntil = 0L
           onEnd?.run()
+          onCancelled?.run()
         }
       }
     if (!service.dispatchGesture(gesture, callback, handler)) {

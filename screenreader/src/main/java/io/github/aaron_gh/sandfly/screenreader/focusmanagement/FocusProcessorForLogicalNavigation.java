@@ -89,6 +89,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorAccessibi
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.NavigationTarget.TargetType;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction;
+import io.github.aaron_gh.sandfly.screenreader.gesture.LauncherFling;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PdfViewSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
@@ -2036,30 +2037,30 @@ public class FocusProcessorForLogicalNavigation {
       }
       case NavigationAction.SCROLL_LEFT -> {
         if (AccessibilityNodeInfoUtils.supportsAction(scrollableNode, ACTION_PAGE_RIGHT.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_PAGE_RIGHT.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_PAGE_RIGHT.getId(), eventId);
         } else if (AccessibilityNodeInfoUtils.supportsAction(
             scrollableNode, ACTION_SCROLL_RIGHT.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_SCROLL_RIGHT.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_SCROLL_RIGHT.getId(), eventId);
         } else if (AccessibilityNodeInfoUtils.supportsAction(
             scrollableNode, ACTION_SCROLL_FORWARD.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_SCROLL_FORWARD.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_SCROLL_FORWARD.getId(), eventId);
         }
       }
       case NavigationAction.SCROLL_RIGHT -> {
         if (AccessibilityNodeInfoUtils.supportsAction(scrollableNode, ACTION_PAGE_LEFT.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_PAGE_LEFT.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_PAGE_LEFT.getId(), eventId);
         } else if (AccessibilityNodeInfoUtils.supportsAction(
             scrollableNode, ACTION_SCROLL_LEFT.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_SCROLL_LEFT.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_SCROLL_LEFT.getId(), eventId);
         } else if (AccessibilityNodeInfoUtils.supportsAction(
             scrollableNode, ACTION_SCROLL_BACKWARD.getId())) {
-          return pipeline.returnFeedback(
-              eventId, Feedback.nodeAction(scrollableNode, ACTION_SCROLL_BACKWARD.getId()));
+          return performSidewaysAction(
+              navigationAction, scrollableNode, ACTION_SCROLL_BACKWARD.getId(), eventId);
         }
       }
       default -> {
@@ -2067,6 +2068,38 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     return false;
+  }
+
+  /**
+   * Performs {@code actionId} on {@code node} for Scroll left or Scroll right. On the pages of the
+   * home screen, sends a fling to the home app instead, which moves the page faster than the action
+   * does, and performs the action only if the fling can't be sent or is cancelled; see {@link
+   * LauncherFling}.
+   */
+  private boolean performSidewaysAction(
+      NavigationAction navigationAction,
+      AccessibilityNodeInfoCompat node,
+      int actionId,
+      EventId eventId) {
+    if (LauncherFling.isWorkspace(service, node)) {
+      Rect bounds = new Rect();
+      node.getBoundsInScreen(bounds);
+      DisplayMetrics metrics = service.getResources().getDisplayMetrics();
+      float[] line =
+          LauncherFling.flingLine(
+              bounds,
+              new Rect(0, 0, metrics.widthPixels, metrics.heightPixels),
+              navigationAction.actionType == NavigationAction.SCROLL_LEFT);
+      if (line != null
+          && LauncherFling.send(
+              service,
+              line,
+              () -> pipeline.returnFeedback(eventId, Feedback.nodeAction(node, actionId)))) {
+        LogUtils.d(TAG, "Fling over the home screen %s for %s.", bounds, navigationAction);
+        return true;
+      }
+    }
+    return pipeline.returnFeedback(eventId, Feedback.nodeAction(node, actionId));
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////
