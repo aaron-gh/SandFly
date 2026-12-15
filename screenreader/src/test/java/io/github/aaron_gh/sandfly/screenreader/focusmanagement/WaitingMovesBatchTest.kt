@@ -203,6 +203,28 @@ class WaitingMovesBatchTest {
   }
 
   @Test
+  fun onlyTheQueueBehindARecoveredPageVisitsEachWaitingTarget() {
+    val rows = rows(8)
+    window(rows)
+    focusedNode = rows[0]
+    startScrollWait()
+    val serial = ReflectionHelpers.getField<Int>(processor, "navigationSerial")
+    ReflectionHelpers.setField(processor, "recoveredPageAt", serial)
+    repeat(3) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
+    endScrollWait()
+    runWaitingMoves()
+    assertEquals(rows.slice(1..3), focusTargets())
+    assertEquals(0, waiting())
+
+    startScrollWait()
+    repeat(2) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
+    endScrollWait()
+    runWaitingMoves()
+    assertEquals(listOf(rows[1], rows[2], rows[3], rows[5]), focusTargets())
+    assertEquals(0, waiting())
+  }
+
+  @Test
   fun threeWaitingMovesFocusOnlyTheThirdItem() {
     val rows = rows(6)
     window(rows)
