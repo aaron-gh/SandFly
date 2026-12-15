@@ -170,14 +170,21 @@ public class FocusActor implements UserInputEventListener {
       noteActivation("Activate: no focused item", null, false);
     }
     ActivatedItem item = focusManagerInternal.describeActivatedItem(currentFocus);
-    boolean activated =
-        (currentFocus != null
-                && DoubleTapTapsApps.tapsToActivate(
-                    SharedPreferencesUtils.getSharedPreferences(service),
-                    Scripts.touchesToActivate(currentFocus),
-                    currentFocus.getPackageName())
-                && touchFocus(currentFocus, eventId))
-            || clickNode(currentFocus, eventId);
+    boolean scriptTouches = Scripts.touchesToActivate(currentFocus);
+    boolean taps =
+        currentFocus != null
+            && DoubleTapTapsApps.tapsToActivate(
+                SharedPreferencesUtils.getSharedPreferences(service),
+                scriptTouches,
+                currentFocus.getPackageName());
+    boolean activated;
+    if (!taps) {
+      activated = clickNode(currentFocus, eventId);
+    } else if (!scriptTouches) {
+      activated = clickThenTap(currentFocus, eventId);
+    } else {
+      activated = touchFocus(currentFocus, eventId) || clickNode(currentFocus, eventId);
+    }
     if (activated && item != null) {
       focusManagerInternal.onItemActivated(item);
     }
@@ -243,12 +250,39 @@ public class FocusActor implements UserInputEventListener {
     return true;
   }
 
+  /**
+   * Activates {@code focus} in an app with Double tap taps the screen on. An item whose click the
+   * app handles itself ({@link DoubleTapTapsApps#clicksFirst}) is clicked, and tapped only when the
+   * app doesn't take the click; other items are tapped. Where the item can't be tapped, it is
+   * clicked as usual.
+   */
+  private boolean clickThenTap(AccessibilityNodeInfoCompat focus, EventId eventId) {
+    if (pipeline == null) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat target = Scripts.actionTarget(focus, false);
+    if (!DoubleTapTapsApps.clicksFirst(
+        target.isClickable(),
+        AccessibilityNodeInfoUtils.getActionLabelById(target, ACTION_CLICK.getId()))) {
+      return touchFocus(focus, eventId) || clickNode(focus, eventId);
+    }
+    return sendClick(target, eventId) || touchFocus(focus, eventId) || tapForClick(target);
+  }
+
   public boolean clickNode(AccessibilityNodeInfoCompat node, EventId eventId) {
     if (node == null || pipeline == null) {
       return false;
     }
     node = Scripts.actionTarget(node, false);
+    return sendClick(node, eventId) || tapForClick(node);
+  }
 
+  /**
+   * Activates {@code node} with a click the app answers: a link inside it, its click action, or the
+   * click action of the item around it when it is text inside an item. Returns whether the app took
+   * the click.
+   */
+  private boolean sendClick(AccessibilityNodeInfoCompat node, EventId eventId) {
     // Drop the focused item's usage hint, which would otherwise be spoken after the item is
     // activated, ahead of the next window's name.
     pipeline.returnFeedback(eventId, Feedback.interrupt(Feedback.HINT, /* level= */ 2));
@@ -275,6 +309,14 @@ public class FocusActor implements UserInputEventListener {
         return true;
       }
     }
+    return false;
+  }
+
+  /**
+   * Activates {@code node} without a click the app took: Android's tap on the focus where SandFly
+   * detects gestures itself, otherwise a simulated double tap.
+   */
+  private boolean tapForClick(AccessibilityNodeInfoCompat node) {
     if (gestureDetectionState.gestureDetector()) {
       TouchInteractionController controller =
           service.getTouchInteractionController(

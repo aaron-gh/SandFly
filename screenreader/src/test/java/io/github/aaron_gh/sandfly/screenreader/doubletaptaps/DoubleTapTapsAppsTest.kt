@@ -60,4 +60,12 @@ class DoubleTapTapsAppsTest {
     assertFalse(DoubleTapTapsApps.tapsToActivate(prefs, scriptTouches = false, pkg = null))
     assertTrue(DoubleTapTapsApps.tapsToActivate(prefs, scriptTouches = true, pkg = "other.app"))
   }
+
+  @Test
+  fun clicksFirstOnlyForUnclickableItemsWithALabelledClick() {
+    assertTrue(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = "Play"))
+    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = true, clickLabel = "Play"))
+    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = null))
+    assertFalse(DoubleTapTapsApps.clicksFirst(clickable = false, clickLabel = ""))
+  }
 }

@@ -53,6 +53,16 @@ object DoubleTapTapsApps {
     pkg: CharSequence?,
   ): Boolean = scriptTouches || isOn(prefs, pkg)
 
+  /**
+   * Whether an item in an app with the setting on is clicked first, and tapped only when the app
+   * doesn't take the click: an item that isn't marked clickable but has a click action with a label
+   * from the app, such as Play on a Telegram voice message. The app handles that click itself, while
+   * a tap on the middle of the item can miss the control the click acts on.
+   */
+  @JvmStatic
+  fun clicksFirst(clickable: Boolean, clickLabel: CharSequence?): Boolean =
+    !clickable && !clickLabel.isNullOrEmpty()
+
   // A copy: the set that SharedPreferences returns must not be changed.
   private fun apps(prefs: SharedPreferences): Set<String> =
     prefs.getStringSet(PREF_APPS, emptySet()).orEmpty().toSet()
