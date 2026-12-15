@@ -3927,9 +3927,9 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private boolean supportClickableLinks(int targetType) {
-    return globalVariables.supportClickableLinks()
-        && (targetType == NavigationTarget.TARGET_LINK
-            || targetType == NavigationTarget.TARGET_HTML_ELEMENT_UNVISITED_LINK);
+    return (targetType == NavigationTarget.TARGET_LINK
+            || targetType == NavigationTarget.TARGET_HTML_ELEMENT_UNVISITED_LINK)
+        && globalVariables.supportClickableLinks();
   }
 
   /**
