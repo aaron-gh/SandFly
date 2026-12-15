@@ -9136,4 +9136,14 @@
     <string name="math_format_nemeth">Nemeth braille</string>
     <!-- Form of math: Unified English Braille as Unicode braille characters. [CHAR_LIMIT=NONE] -->
     <string name="math_format_ueb">UEB braille</string>
+    <!-- Command and menu item that moves through the bars, points or slices of a chart with swipes. [CHAR_LIMIT=NONE] -->
+    <string name="math_explore_chart">Explore chart</string>
+    <!-- Spoken when the chart explorer starts; %1$s is the summary of the chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_explorer_started">Chart explorer. %1$s</string>
+    <!-- Spoken when Explore chart finds no chart data in the focused item. [CHAR_LIMIT=NONE] -->
+    <string name="chart_none">No chart</string>
+    <!-- Spoken when Explore chart is used on an image and no AI service for image descriptions can be asked. [CHAR_LIMIT=NONE] -->
+    <string name="chart_ai_unavailable">Reading a chart in an image needs AI image descriptions</string>
+    <!-- Spoken when the AI service finds no chart in the image. [CHAR_LIMIT=NONE] -->
+    <string name="chart_ai_no_data">No chart data in this image</string>
 </resources>

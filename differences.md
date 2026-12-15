@@ -578,6 +578,7 @@ SandFly reads MathML equations in Chrome and WebView, and LaTeX in the text of a
 - **Math and science** in the SandFly menu also copies the math as LaTeX, Nemeth braille or plain text.
 - **Braille** > **Braille display** > **Math braille code**: **Nemeth** or **UEB technical** for math on a braille display. **Show LaTeX as math** shows LaTeX in items as math braille.
 - Science: chemistry from `\ce`, units, vectors, derivatives, Dirac notation and nuclides are read as such; DNA, RNA and protein sequences in text can be explored codon by codon.
+- **Explore chart**: the data of tables, labelled chart points on web pages, lists of values in text, and, with AI image descriptions, charts drawn as images, explored point by point with tones, series by series, with a summary and an audio graph.
 - Scripts can read, convert and find math and sequences with `sf.math`, `sf.science` and `item:math()`.
 - **Insert math**, in the actions of a text field and a command in **Text editing**: write math in words ("x squared over 2"), symbols (`x^2/2`), LaTeX, or Nemeth on the braille keyboard, hear it read back, and insert it as LaTeX, plain text, Nemeth or UEB.
 

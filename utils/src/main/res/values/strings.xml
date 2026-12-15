@@ -1109,4 +1109,66 @@
         <item quantity="one">%d residue</item>
         <item quantity="other">%d residues</item>
     </plurals>
+    <!-- Spoken: the kind of a chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_bar">bar chart</string>
+    <!-- Spoken: the kind of a chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_line">line chart</string>
+    <!-- Spoken: the kind of a chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_pie">pie chart</string>
+    <!-- Spoken: the kind of a chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_scatter">scatter plot</string>
+    <!-- Spoken: a chart of an unknown kind. [CHAR_LIMIT=NONE] -->
+    <string name="chart_chart">chart</string>
+    <!-- Spoken: a series of a chart that has no name. [CHAR_LIMIT=NONE] -->
+    <string name="chart_unnamed_series">series</string>
+    <!-- Chart summary: the largest slice of a pie chart, %1$s its label, %2$d its share in percent. [CHAR_LIMIT=NONE] -->
+    <string name="chart_largest">largest %1$s, %2$d percent</string>
+    <!-- Chart summary: the lowest point, %1$s its label, %2$s its value. [CHAR_LIMIT=NONE] -->
+    <string name="chart_lowest">lowest %1$s, %2$s</string>
+    <!-- Chart summary: the highest point, %1$s its label, %2$s its value. [CHAR_LIMIT=NONE] -->
+    <string name="chart_highest">highest %1$s, %2$s</string>
+    <!-- Chart summary: the values go up overall. [CHAR_LIMIT=NONE] -->
+    <string name="chart_trend_rising">rising</string>
+    <!-- Chart summary: the values go down overall. [CHAR_LIMIT=NONE] -->
+    <string name="chart_trend_falling">falling</string>
+    <!-- Chart summary: the values neither go up nor down overall. [CHAR_LIMIT=NONE] -->
+    <string name="chart_trend_flat">no clear trend</string>
+    <!-- Chart explorer: the share of a slice of a pie chart. [CHAR_LIMIT=NONE] -->
+    <string name="chart_percent">%1$d percent</string>
+    <!-- Chart explorer: on a line chart, how much higher this point is than the one before. [CHAR_LIMIT=NONE] -->
+    <string name="chart_up">up %1$s</string>
+    <!-- Chart explorer: on a line chart, how much lower this point is than the one before. [CHAR_LIMIT=NONE] -->
+    <string name="chart_down">down %1$s</string>
+    <!-- Chart explorer: there is no point after the last one. [CHAR_LIMIT=NONE] -->
+    <string name="chart_end">end of series</string>
+    <!-- Chart explorer: there is no point before the first one. [CHAR_LIMIT=NONE] -->
+    <string name="chart_start">start of series</string>
+    <!-- Chart explorer: the chart has one series to move between. [CHAR_LIMIT=NONE] -->
+    <string name="chart_one_series">only series</string>
+    <!-- Chart explorer: there is no series after this one. [CHAR_LIMIT=NONE] -->
+    <string name="chart_last_series">last series</string>
+    <!-- Chart explorer: there is no series before this one. [CHAR_LIMIT=NONE] -->
+    <string name="chart_first_series">first series</string>
+    <!-- Chart explorer: moved to series %1$d of %2$d, named %3$s. [CHAR_LIMIT=NONE] -->
+    <string name="chart_series">series %1$d of %2$d, %3$s</string>
+    <!-- Chart summary: how many series the chart has. [CHAR_LIMIT=NONE] -->
+    <plurals name="chart_series_count">
+        <item quantity="one">%d series</item>
+        <item quantity="other">%d series</item>
+    </plurals>
+    <!-- Chart summary: how many bars a series has. [CHAR_LIMIT=NONE] -->
+    <plurals name="chart_bars">
+        <item quantity="one">%d bar</item>
+        <item quantity="other">%d bars</item>
+    </plurals>
+    <!-- Chart summary: how many slices a pie chart has. [CHAR_LIMIT=NONE] -->
+    <plurals name="chart_slices">
+        <item quantity="one">%d slice</item>
+        <item quantity="other">%d slices</item>
+    </plurals>
+    <!-- Chart summary: how many points a series has. [CHAR_LIMIT=NONE] -->
+    <plurals name="chart_points">
+        <item quantity="one">%d point</item>
+        <item quantity="other">%d points</item>
+    </plurals>
 </resources>

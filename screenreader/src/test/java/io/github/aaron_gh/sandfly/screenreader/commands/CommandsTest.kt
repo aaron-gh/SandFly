@@ -126,6 +126,7 @@ class CommandsTest {
         R.string.shortcut_value_math_menu,
         R.string.shortcut_value_explore_math,
         R.string.shortcut_value_insert_math,
+        R.string.shortcut_value_explore_chart,
         R.string.shortcut_value_list_gestures,
         R.string.shortcut_value_list_app_gestures,
         R.string.shortcut_value_zoom_in,

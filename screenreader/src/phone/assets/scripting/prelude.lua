@@ -716,6 +716,10 @@ function Node:child(index)
   return self:children()[index]
 end
 
+function Node:chart()
+  return call('node.chart', { handle = self.handle })
+end
+
 function Node:math()
   return call('node.math', { handle = self.handle })
 end
@@ -1841,6 +1845,11 @@ local sf = {
     text = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).text end,
     find = function(text) return call('math.find', { text = tostring(text or '') }) end,
     has = function(text) return call('math.has', { text = tostring(text or '') }) end,
+  },
+  chart = {
+    parse = function(text) return call('chart.parse', { text = tostring(text or '') }) end,
+    summary = function(chart) return call('chart.summary', { chart = chart }) end,
+    explore = function(chart) return call('chart.explore', { chart = chart }) end,
   },
   science = {
     sequences = function(text) return call('science.sequences', { text = tostring(text or '') }) end,

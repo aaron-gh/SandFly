@@ -50,8 +50,12 @@ import java.util.concurrent.Future
 import java.util.concurrent.atomic.AtomicInteger
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptBuilder.objects
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock
+import io.github.aaron_gh.sandfly.screenreader.math.ChartReading
+import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading
 import io.github.aaron_gh.sandfly.screenreader.math.MathScripting
+import io.github.aaron_gh.sandfly.utils.chart.Chart
+import io.github.aaron_gh.sandfly.utils.chart.ChartSpeech
 import io.github.aaron_gh.sandfly.utils.math.MathText
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
 import io.github.aaron_gh.sandfly.utils.output.OutputMute
@@ -410,6 +414,14 @@ class ScriptRuntime(
     on("math.has") { args -> MathText.hasMath(args.optString("text").take(MAX_TEXT_EDIT)) }
     on("science.sequences") { args -> MathScripting.sequences(manager.service, args.optString("text")) }
     on("science.protein") { args -> MathScripting.protein(args.optString("text")) }
+    on("chart.parse") { args -> Chart.fromText(args.optString("text").take(MAX_TEXT_EDIT))?.toJson() }
+    on("chart.summary") { args ->
+      args.optJSONObject("chart")?.let { Chart.fromJson(it) }?.let { ChartSpeech(manager.service).summary(it) }
+    }
+    on("chart.explore", SCREEN) { args ->
+      val chart = args.optJSONObject("chart")?.let { Chart.fromJson(it) }
+      chart != null && MathExplorer.exploreChart(manager.service, chart)
+    }
     on("text.find") { args ->
       val find = args.optString("pattern")
       apiCheck(Macros.compilePattern(find) != null) { "Not a usable regular expression: $find" }
@@ -577,6 +589,7 @@ class ScriptRuntime(
     }
     on("node.parent", SCREEN) { nodes.snapshot(node(it).parent) }
     on("node.children", SCREEN) { nodes.children(handle(it)) }
+    on("node.chart", SCREEN) { args -> ChartReading.chartOf(node(args))?.toJson() }
     on("node.math", SCREEN) { args ->
       MathReading.mathOf(node(args))?.let { MathScripting.describe(manager.service, it) }
     }

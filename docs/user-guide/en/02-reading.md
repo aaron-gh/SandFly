@@ -364,6 +364,23 @@ In an item with text, the explorer reads the LaTeX in it, or else the parts of t
 
 **Math and science** in the SandFly menu also has **Copy as LaTeX**, **Copy as Nemeth braille** and **Copy as plain text**, such as x² + √2. The **Math and science** item appears when the focused item has math or a sequence. To write math, see [](#typing-math).
 
+### Charts {#reading-charts}
+
+**Explore chart** moves through the data of a chart. Choose **Math and science** > **Explore chart** in the SandFly menu, or use the **Explore chart** command from the **Reading** group of **Commands**. SandFly finds the data in:
+
+- a table of numbers, with labels in the first column and a series in each column of numbers;
+- a chart whose bars, points or slices are labelled with their values, as accessible chart libraries such as Highcharts label them on web pages;
+- a list of labelled values in text, such as "Jan: 32, Feb: 40, Mar: 28";
+- a chart drawn as an image, read by the AI service for image descriptions, when on-device AI answers or **Describe image** may send images to it. SandFly plays the progress tones while it waits.
+
+SandFly says "Chart explorer" and what the chart shows: its kind, title, the number of bars, points or slices, the lowest and highest values with their labels, and whether the values are rising, falling or show no clear trend; for a pie chart, the largest slice and its share. Then:
+
+- Swipe right or left: the next or previous point, such as "Feb, 40", with a tone whose pitch rises with the value, from 220 Hz for the lowest value of the chart to 1760 Hz for the highest. On a line chart, the change from the point before follows, such as "up 8"; on a pie chart, the slice's share, such as "25 percent".
+- Swipe down or up: the next or previous series, at the same point, such as "series 2 of 3, Osaka".
+- Double-tap: plays the series as tones, one for each point, as an audio graph.
+
+Any other gesture, or moving focus to another item, ends the explorer. The **Math and science** item offers **Explore chart** when the focused item has chart data, or is an image named as a chart, such as "Bar chart of sales"; the command tries any image.
+
 ### Copy text from screen {#reading-copy-text}
 
 **Copy text from screen**, a command in the **Text editing** category with no gesture by default, opens a window with the text on the screen as a list of check boxes.
