@@ -237,36 +237,15 @@ object MacroRunner {
     private fun fill(text: String): String {
       if ('{' !in text) return text
       val all = HashMap(values)
-      val now = java.util.Date()
-      for (value in Macros.RunValue.entries) {
-        if ("{${value.key}}" !in text) continue
-        when (value) {
-          Macros.RunValue.ITEM -> all[value.key] = focusedText()
-          Macros.RunValue.CLIPBOARD ->
-            all[value.key] =
-              service.getSystemService(android.content.ClipboardManager::class.java)
-                ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
-          Macros.RunValue.BATTERY -> DeviceActions.batteryLevel(service)?.let { all[value.key] = it.toString() }
-          Macros.RunValue.TIME -> all.putIfAbsent(value.key, android.text.format.DateFormat.getTimeFormat(service).format(now))
-          Macros.RunValue.DATE -> all.putIfAbsent(value.key, android.text.format.DateFormat.getLongDateFormat(service).format(now))
-        }
-      }
-      // {device.wifi} and the like: the state of a device control.
-      Regex("\\{device\\.([A-Za-z]+)\\}").findAll(text).forEach { match ->
-        val name = match.groupValues[1]
-        DeviceActions.state(service, name)?.let { all[Macros.DEVICE_VALUE_PREFIX + name] = it.text }
+      val names =
+        Macros.RunValue.entries.map { it.key }.filter { "{$it}" in text } +
+          // {device.wifi} and the like: the state of a device control.
+          Regex("\\{(device\\.[A-Za-z]+)\\}").findAll(text).map { it.groupValues[1] }
+      for (name in names) {
+        runValue(service, name, values)?.let { all[name] = it }
       }
       return Macros.fill(text, all)
     }
-
-    private fun focusedText(): String =
-      try {
-        service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let { node ->
-          (node.contentDescription?.takeIf { it.isNotBlank() } ?: node.text)?.toString() ?: innerText(node)
-        }.orEmpty()
-      } catch (e: RuntimeException) {
-        ""
-      }
 
     private fun keep(name: String, value: String) {
       values[name] = value.take(Macros.MAX_VALUE_CHARS)
@@ -1160,7 +1139,7 @@ object MacroRunner {
   private fun check(service: SandFlyService, test: Macros.Test, values: Map<String, String>): Boolean =
     when (test) {
       is Macros.ValueIs -> {
-        val value = values[test.name].orEmpty()
+        val value = (runValue(service, test.name, values) ?: values[test.name]).orEmpty()
         if (test.label.isEmpty()) value.isNotEmpty() else LabelMatch(test.label, test.regex).isIn(value)
       }
       is Macros.ItemOnScreen ->
@@ -1181,6 +1160,36 @@ object MacroRunner {
       is Macros.AppInFront -> activePackage(service) == test.packageName
       Macros.KeyboardShown -> service.windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
       Macros.ScreenLocked -> service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true
+    }
+
+  /**
+   * The value [name] has as one every run has, such as battery or device.wifi, or null when it
+   * isn't one or can't be read. Time and date kept in [values] by a step are used instead of the
+   * current ones.
+   */
+  private fun runValue(service: SandFlyService, name: String, values: Map<String, String>): String? {
+    if (name.startsWith(Macros.DEVICE_VALUE_PREFIX)) {
+      return DeviceActions.state(service, name.removePrefix(Macros.DEVICE_VALUE_PREFIX))?.text
+    }
+    return when (Macros.RunValue.entries.firstOrNull { it.key == name }) {
+      Macros.RunValue.ITEM -> focusedText(service)
+      Macros.RunValue.CLIPBOARD ->
+        service.getSystemService(android.content.ClipboardManager::class.java)
+          ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
+      Macros.RunValue.BATTERY -> DeviceActions.batteryLevel(service)?.toString()
+      Macros.RunValue.TIME -> values[name] ?: android.text.format.DateFormat.getTimeFormat(service).format(java.util.Date())
+      Macros.RunValue.DATE -> values[name] ?: android.text.format.DateFormat.getLongDateFormat(service).format(java.util.Date())
+      null -> null
+    }
+  }
+
+  private fun focusedText(service: SandFlyService): String =
+    try {
+      service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.let { node ->
+        (node.contentDescription?.takeIf { it.isNotBlank() } ?: node.text)?.toString() ?: innerText(node)
+      }.orEmpty()
+    } catch (e: RuntimeException) {
+      ""
     }
 
   /** The package of the app in the active window, or of the top app window when none is active. */
