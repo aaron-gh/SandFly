@@ -5765,6 +5765,75 @@ public class FocusProcessorForLogicalNavigation {
         && collection != null && collection.getColumnCount() == 1;
   }
 
+  private static boolean isIndexedListView(AccessibilityNodeInfoCompat list) {
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    return TextUtils.equals(list.getClassName(), "android.widget.ListView")
+        && collection != null && collection.getColumnCount() == 1 && collection.getRowCount() > 1;
+  }
+
+  /**
+   * Returns the previous row of a plain ListView whose first visible item has focus. A dialog can
+   * open at a checked row with the earlier rows off screen, so this uses the current visible rows.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Bounds in parent give the unclipped height.
+  static int previousPlainListViewRow(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot) {
+    if (!isIndexedListView(list)
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        || !VerticalNavigation.scrollsVertically(list)
+        || scrollsSideways(list)
+        || hasExplicitRowOrder(list)) {
+      return -1;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    CollectionItemInfoCompat item = pivot.getCollectionItemInfo();
+    if (collection == null || item == null) {
+      return -1;
+    }
+    int from = item.getRowIndex();
+    if (from <= 0 || from >= collection.getRowCount()) {
+      return -1;
+    }
+    Rect viewport = new Rect();
+    Rect shown = new Rect();
+    Rect size = new Rect();
+    list.getBoundsInScreen(viewport);
+    pivot.getBoundsInScreen(shown);
+    pivot.getBoundsInParent(size);
+    boolean atTop = shown.top == viewport.top && !size.isEmpty() && viewport.contains(shown);
+    if (!atTop || size.width() != shown.width() || size.height() >= viewport.height()
+        || (size.height() != shown.height() && clippedFocusedRowDelta(viewport, shown, size) >= 0)) {
+      return -1;
+    }
+
+    int count = list.getChildCount();
+    if (count > MAX_LIST_CHILDREN_CHECKED) {
+      return -1;
+    }
+    int expected = from;
+    for (int index = 0; index < count; index++) {
+      AccessibilityNodeInfoCompat row = list.getChild(index);
+      if (row == null) {
+        return -1;
+      }
+      if (!row.isVisibleToUser()) {
+        continue;
+      }
+      CollectionItemInfoCompat info = row.getCollectionItemInfo();
+      if (expected >= collection.getRowCount()
+          || (expected == from && !row.equals(pivot))
+          || !isSimpleIndexedRow(row, expected)
+          || info == null || info.getColumnSpan() != 1 || info.isHeading()
+          || row.getChildCount() != 0) {
+        return -1;
+      }
+      expected++;
+    }
+    return expected > from ? from - 1 : -1;
+  }
+
   private @Nullable FocusedRowReveal prepareFocusedRowReveal(
       AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat item) {
     if (!isIndexedRecyclerList(list) || !VerticalNavigation.scrollsVertically(list)) {
@@ -6210,21 +6279,30 @@ public class FocusProcessorForLogicalNavigation {
     // Only the first attempt jumps. A jump that left the focused item where it was is repeated with
     // a page scroll, as a list can accept the action without moving.
     // A list still moving from an earlier scroll or a fling carries a row jumped to off by the rest
-    // of that scroll, past the rows between: page it instead.
+    // of that scroll, past the rows between: page it instead. For a plain ListView, a position
+    // request can replace an automatic reveal of the same list.
+    AccessibilityNodeInfoCompat list = scrollableNodeInfo.getNode();
     boolean itemSwipe = navigationAction.inputMode == INPUT_MODE_TOUCH
         && isMoveToNextOrPreviousItem(navigationAction);
     if (navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
         && navigationAction.targetType == NavigationTarget.TARGET_DEFAULT
         && navigationAction.autoScrollAttempt == 0
         && (SystemClock.uptimeMillis() - lastScrollEventUptime >= LIST_STOPPED_MS
-            || (itemSwipe && canJumpAfterFocusedRowReveal(
-                scrollableNodeInfo.getNode(), pivot, supportedDirection)))) {
-      AccessibilityNodeInfoCompat list = scrollableNodeInfo.getNode();
+            || (itemSwipe && canJumpAfterFocusedRowReveal(list, pivot, supportedDirection))
+            || (itemSwipe && supportedDirection == SEARCH_FOCUS_BACKWARD
+                && isIndexedListView(list) && canPositionTextRow(list)))) {
       if (itemSwipe && supportedDirection == SEARCH_FOCUS_BACKWARD) {
-        PreviousRowJump previous = previousRowJump(list, pivot);
-        if (previous != null
-            && jumpToPreviousRow(scrollableNodeInfo, pivot, previous, navigationAction, eventId)) {
-          return true;
+        if (isIndexedListView(list)) {
+          int previous = previousPlainListViewRow(list, pivot);
+          if (previous >= 0 && jumpToRow(list, pivot, previous, supportedNavigationAction, eventId)) {
+            return true;
+          }
+        } else {
+          PreviousRowJump previous = previousRowJump(list, pivot);
+          if (previous != null
+              && jumpToPreviousRow(scrollableNodeInfo, pivot, previous, navigationAction, eventId)) {
+            return true;
+          }
         }
       }
       Integer row = rowToJumpTo(list, pivot, supportedDirection);
@@ -6288,7 +6366,6 @@ public class FocusProcessorForLogicalNavigation {
       // This list accepted a scroll from its last row before without moving or a scroll event:
       // look a few frames after the scroll rather than when the list is overdue.
       AutoScrollCallback callback = scrollCallback;
-      AccessibilityNodeInfoCompat list = scrollableNodeInfo.getNode();
       int bit = endBit(supportedDirection == SEARCH_FOCUS_FORWARD
           || supportedDirection == SEARCH_FOCUS_DOWN);
       earlyScrollCheckHandler.postDelayed(
