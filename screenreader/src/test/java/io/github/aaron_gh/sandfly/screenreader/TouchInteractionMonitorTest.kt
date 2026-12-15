@@ -567,6 +567,8 @@ class TouchInteractionMonitorTest {
 
   @Test
   fun whenTheStationaryLookupFindsNothingAndroidStillExploresTheTap() {
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
     service.stationaryTargetFound = false
     swipeThenTouch()
     touchAt(ACTION_UP, 170f, 230f, 230)
@@ -575,6 +577,67 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf(170f to 230f), service.stationaryTouches)
     assertEquals(listOf(mainThread), reporter.requests)
     assertEquals(1, service.tapExplorations)
+  }
+
+  private fun swipeThenMissInApp() {
+    service.displayWindows =
+      listOf(window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)))
+    service.stationaryTargetFound = false
+    swipeThenTouch()
+    runUntil(350)
+  }
+
+  @Test
+  fun movingAfterAMissStartsExplorationOnTheFirstMove() {
+    swipeThenMissInApp()
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+    assertEquals(listOf(170f to 230f), service.stationaryTouches)
+    assertEquals(emptyList<Thread>(), reporter.requests)
+
+    touchAt(ACTION_MOVE, 175f, 230f, 365)
+    touchAt(ACTION_MOVE, 181f, 242f, 375)
+    runUntil(400)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(0, service.tapExplorations)
+  }
+
+  @Test
+  fun liftingAfterAMissStillRequestsExplorationWithoutTurningAHoldIntoATap() {
+    swipeThenMissInApp()
+    assertEquals(emptyList<Thread>(), reporter.requests)
+    touchAt(ACTION_UP, 170f, 230f, 410)
+    runUntil(450)
+
+    assertEquals(listOf(mainThread), reporter.requests)
+    assertEquals(0, service.tapExplorations)
+  }
+
+  @Test
+  fun cancellingAfterAMissDoesNotExploreTheNextTouch() {
+    swipeThenMissInApp()
+    touchAt(MotionEvent.ACTION_CANCEL, 170f, 240f, 360)
+    stateChangeAt(STATE_CLEAR, 361)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 420)
+    touchAt(ACTION_DOWN, 210f, 260f, 420)
+    touchAt(ACTION_MOVE, 215f, 260f, 440)
+    runUntil(465)
+    assertEquals(emptyList<Thread>(), reporter.requests)
+    runUntil(600)
+    assertEquals(listOf(mainThread), reporter.requests)
+  }
+
+  @Test
+  fun aContinuedTouchOverAnAccessibilityOverlayStillUsesAndroidAtOnce() {
+    service.displayWindows =
+      listOf(
+        window(AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY, Rect(0, 0, 1080, 2400)),
+        window(AccessibilityWindowInfo.TYPE_APPLICATION, Rect(0, 0, 1080, 2400)),
+      )
+    service.stationaryTargetFound = false
+    swipeThenTouch()
+    runUntil(350)
+    assertEquals(listOf(mainThread), reporter.requests)
   }
 
   @Test
