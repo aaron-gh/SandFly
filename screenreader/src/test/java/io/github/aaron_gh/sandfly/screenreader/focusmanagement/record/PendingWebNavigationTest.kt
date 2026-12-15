@@ -30,8 +30,9 @@ class PendingWebNavigationTest {
     FormFactorUtils.initialize(RuntimeEnvironment.getApplication())
   }
   private val history = AccessibilityFocusActionHistory(RuntimeEnvironment.getApplication())
-  private fun node(label: String, web: Boolean = true): AccessibilityNodeInfoCompat {
+  private fun node(label: String, web: Boolean = true, window: Int = -1): AccessibilityNodeInfoCompat {
     val info = AccessibilityNodeInfo.obtain(View(RuntimeEnvironment.getApplication())).apply {
+      if (window >= 0) ReflectionHelpers.setField(this, "mWindowId", window)
       text = label
       className = "android.widget.TextView"
       packageName = "example.web"
@@ -51,6 +52,43 @@ class PendingWebNavigationTest {
       this.action = action
       shadowOf(this).setSourceNode(node.unwrap())
     }
+
+  @Test fun onlyAnEarlierEventInTheSameWindowCanOverlapTheFocusRead() {
+    val pivot = node("pivot", window = 3)
+    val reader = history.reader
+    assertFalse(reader.hasNewerPendingWebNavigation(3, 99))
+    history.onPendingWebNavigationAction(info(), 100, null, pivot)
+
+    // The usual case: this event belongs to the only pending move.
+    assertFalse(reader.hasNewerPendingWebNavigation(3, 117))
+    assertFalse(reader.hasNewerPendingWebNavigation(3, 100))
+    assertFalse(reader.hasNewerPendingWebNavigation(3, 0))
+    assertFalse(reader.hasNewerPendingWebNavigation(4, 99))
+    assertTrue(reader.hasNewerPendingWebNavigation(3, 99))
+    history.clear()
+    assertFalse(reader.hasNewerPendingWebNavigation(3, 99))
+  }
+
+  @Test fun aSecondMoveCanOvertakeAFocusEventWithoutConsumingIt() {
+    val start = node("start", window = 3)
+    val middle = node("middle", window = 3)
+    val end = node("end", window = 3)
+    val time = SystemClock.uptimeMillis()
+    history.onPendingWebNavigationAction(info(), time, null, start)
+    ShadowSystemClock.advanceBy(Duration.ofMillis(30))
+    history.completePendingWebFocusFromPivot(middle)
+    val next = info()
+    history.onPendingWebNavigationAction(next, time + 30, null, middle)
+    ShadowSystemClock.advanceBy(Duration.ofMillis(10))
+    assertTrue(history.reader.hasNewerPendingWebNavigation(3, time + 10))
+    assertNotNull(history.reader.matchFocusActionRecordFromEvent(event(middle, time + 10)))
+    assertSame(next, history.pendingWebFocusActionInfo)
+    assertFalse(history.reader.hasNewerPendingWebNavigation(3, time + 40))
+    assertNotNull(history.reader.matchFocusActionRecordFromEvent(event(end, time + 40)))
+    assertFalse(history.reader.hasNewerPendingWebNavigation(3, time + 10))
+    history.onPendingAccessibilityFocusActionOnWebElement(info(), time + 50, null)
+    assertFalse(history.reader.hasNewerPendingWebNavigation(3, time + 40))
+  }
 
   private fun boundaryAction() = NavigationAction.Builder()
     .setAction(NavigationAction.DIRECTIONAL_NAVIGATION)
