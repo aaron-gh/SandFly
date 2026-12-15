@@ -217,6 +217,12 @@ class RemoteLocalLlm(
       model.maxTokens ?: LocalModelService.NO_MAX_TOKENS,
     )
     data.putBoolean(LocalModelService.KEY_NO_THINKING, model.thinksByDefault)
+    data.putBoolean(LocalModelService.KEY_TEXT_ONLY, model.translationOnly)
+    model.sampler?.let {
+      data.putInt(LocalModelService.KEY_TOP_K, it.topK)
+      data.putDouble(LocalModelService.KEY_TOP_P, it.topP)
+      data.putDouble(LocalModelService.KEY_TEMPERATURE, it.temperature)
+    }
     data.putBoolean(
       LocalModelService.KEY_CHECK_MEMORY,
       !OnDeviceAiSettings.ignoreMemoryLimits(prefs),

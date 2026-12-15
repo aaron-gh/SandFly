@@ -158,6 +158,34 @@ class TranslationTest {
   }
 
   @Test
+  fun translationModelPrompt_usesThePublishersPrompt() {
+    assertEquals(
+      "Translate the following text into German. Note that you should only output the translated " +
+        "result without any additional explanation:\n\nHello",
+      AiTranslationPrompt.translationModelPrompt("Hello", "de"),
+    )
+    assertEquals(
+      "将以下文本翻译为中文，注意只需要输出翻译后的结果，不要额外解释：\n\nHello",
+      AiTranslationPrompt.translationModelPrompt("Hello", TranslationLanguages.CHINESE_SIMPLIFIED),
+    )
+    assertTrue(
+      AiTranslationPrompt.translationModelPrompt("Hello", TranslationLanguages.CHINESE_TRADITIONAL)
+        .startsWith("将以下文本翻译为繁体中文，")
+    )
+    assertTrue(AiTranslationPrompt.translationModelPrompt("Hallo", "fil").contains("into Filipino."))
+  }
+
+  @Test
+  fun translationModelAnswer_isTheWholeAnswer() {
+    // JSON in the text to translate stays as it is.
+    assertEquals(
+      Translation("Il dit {\"a\": 1}", "en", "fr"),
+      AiTranslationPrompt.parseTranslationModel(" Il dit {\"a\": 1}\n", "en", "fr"),
+    )
+    assertEquals(Translation("Hallo", null, "de"), AiTranslationPrompt.parseTranslationModel("Hallo", null, "de"))
+  }
+
+  @Test
   fun settings_defaultToDetectingIntoTheDeviceLanguage() {
     assertNull(TranslationSettings.source(prefs))
     assertEquals(TranslationLanguages.of(Locale.getDefault()), TranslationSettings.target(prefs))

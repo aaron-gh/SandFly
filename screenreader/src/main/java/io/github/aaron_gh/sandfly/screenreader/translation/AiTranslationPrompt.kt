@@ -65,5 +65,31 @@ object AiTranslationPrompt {
     return Translation(answer.trim(), null, to)
   }
 
+  /**
+   * The longest text for a model that only translates. Its 4,096 tokens hold the prompt and the
+   * answer, which is about as long as the text.
+   */
+  const val TRANSLATION_MODEL_MAX_TEXT = 1_500
+
+  /**
+   * Asks a model that only translates, such as Hy-MT3, for [text] in [to], with its publisher's
+   * prompt: in English with the language's English name, or in Chinese for Chinese.
+   */
+  fun translationModelPrompt(text: String, to: String): String =
+    when (to) {
+      TranslationLanguages.CHINESE_SIMPLIFIED -> chinesePrompt("中文", text)
+      TranslationLanguages.CHINESE_TRADITIONAL -> chinesePrompt("繁体中文", text)
+      else ->
+        "Translate the following text into ${english(to)}. Note that you should only output the " +
+          "translated result without any additional explanation:\n\n$text"
+    }
+
+  private fun chinesePrompt(language: String, text: String): String =
+    "将以下文本翻译为$language，注意只需要输出翻译后的结果，不要额外解释：\n\n$text"
+
+  /** The translation in the answer of a model that only translates: the whole answer. */
+  fun parseTranslationModel(answer: String, from: String?, to: String): Translation =
+    Translation(answer.trim(), from, to)
+
   private fun english(code: String): String = TranslationLanguages.name(code, Locale.ENGLISH)
 }

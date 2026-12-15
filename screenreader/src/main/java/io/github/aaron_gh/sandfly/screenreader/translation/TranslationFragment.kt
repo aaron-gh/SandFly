@@ -37,8 +37,10 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUsePreference
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.DownloadProgress
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModel
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiFragment
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -88,13 +90,20 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   override fun onStart() {
     super.onStart()
     AllLanguageDownloads.addListener(downloadsChanged)
+    models.addListener(modelsChanged)
     refresh()
     refreshDownloaded()
   }
 
   override fun onStop() {
     AllLanguageDownloads.removeListener(downloadsChanged)
+    models.removeListener(modelsChanged)
     super.onStop()
+  }
+
+  /** Shows the download of a model for translation as it goes. */
+  private val modelsChanged: () -> Unit = {
+    if (isAdded) find(KEY_ON_DEVICE_MODEL).summary = onDeviceModelSummary()
   }
 
   /** Lists the downloaded languages again as each downloads, and says each quarter of the way. */
@@ -127,7 +136,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     }
     find(KEY_ON_DEVICE_MODEL).apply {
       isVisible = service == TranslationService.AI && models.answersRequests()
-      summary = models.translationModel()?.name ?: getString(R.string.translation_on_device_model_same)
+      summary = onDeviceModelSummary()
     }
     find("pref_translation_source_choice").summary = source?.let { TranslationLanguages.name(it) } ?: getString(R.string.translation_detect)
     find("pref_translation_target_choice").summary = targetLabel()
@@ -344,23 +353,70 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       .show()
   }
 
-  /** On-device model for translation: Same as On-device AI, or a downloaded model. */
+  /**
+   * The model for translation; for a model that only translates and isn't downloaded, its download
+   * progress or the size to download.
+   */
+  private fun onDeviceModelSummary(): String {
+    models.translationModel()?.let { return it.name }
+    val chosen =
+      LocalModel.translationOnlyChoices.firstOrNull { OnDeviceAiSettings.isTranslationModel(prefs, it) }
+        ?: return getString(R.string.translation_on_device_model_same)
+    val state = models.state
+    val status =
+      if (state is LocalModelManager.State.Downloading && state.model == chosen) {
+        getString(R.string.pref_on_device_ai_downloading, DownloadProgress.percent(state.bytes, chosen.sizeBytes))
+      } else {
+        getString(R.string.pref_on_device_ai_download, OnDeviceAiFragment.sizeLabel(chosen))
+      }
+    return getString(R.string.on_device_ai_model_summary, chosen.name, status)
+  }
+
+  /**
+   * Chooses the model for translation: Same as On-device AI, a downloaded model, or a model that
+   * only translates, which downloads when it isn't on the phone.
+   */
   private fun chooseOnDeviceModel() {
+    val context = requireContext()
     val choices: List<LocalModel?> = listOf<LocalModel?>(null) + models.translationChoices()
     val labels =
-      choices.map { it?.name ?: getString(R.string.translation_on_device_model_same) }
-    AlertDialog.Builder(requireContext())
+      choices.map {
+        when {
+          it == null -> getString(R.string.translation_on_device_model_same)
+          it.translationOnly -> OnDeviceAiFragment.modelLabel(context, models, it)
+          else -> it.name
+        }
+      }
+    // A model that only translates is chosen while it downloads.
+    val checked =
+      models.translationModel()?.let { choices.indexOf(it) }
+        ?: choices.indexOfFirst { it != null && OnDeviceAiSettings.isTranslationModel(prefs, it) }.coerceAtLeast(0)
+    AlertDialog.Builder(context)
       .setTitle(R.string.title_pref_translation_on_device_model)
-      .setSingleChoiceItems(labels.toTypedArray(), choices.indexOf(models.translationModel())) { dialog, which ->
+      .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, which ->
         dialog.dismiss()
         val chosen = choices[which]
-        if (chosen != null && models.support(chosen) == OnDeviceAiSettings.Support.NOT_ENOUGH_RAM) {
-          Toast.makeText(requireContext(), R.string.on_device_ai_model_too_big, Toast.LENGTH_LONG).show()
+        if (chosen != null && OnDeviceAiFragment.support(models, prefs, chosen) == OnDeviceAiSettings.Support.NOT_ENOUGH_RAM) {
+          Toast.makeText(context, R.string.on_device_ai_model_too_big, Toast.LENGTH_LONG).show()
         } else {
           models.setTranslationModel(chosen)
+          if (chosen != null && !models.store.isInstalled(chosen)) download(chosen)
           refresh()
         }
       }
+      .setNegativeButton(R.string.on_device_ai_cancel, null)
+      .show()
+  }
+
+  /** Downloads [model], after asking when the connection is metered. */
+  private fun download(model: LocalModel) {
+    val state = models.state
+    if (state is LocalModelManager.State.Downloading || state == LocalModelManager.State.Importing) return
+    if (!OnDeviceAiFragment.isMetered(requireContext())) return models.startDownload(model)
+    AlertDialog.Builder(requireContext())
+      .setTitle(R.string.on_device_ai_metered_title)
+      .setMessage(R.string.on_device_ai_metered_message)
+      .setPositiveButton(R.string.on_device_ai_metered_download) { _, _ -> models.startDownload(model) }
       .setNegativeButton(R.string.on_device_ai_cancel, null)
       .show()
   }

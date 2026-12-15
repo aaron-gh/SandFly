@@ -59,7 +59,7 @@ object OnDeviceAiSettings {
   ): LocalModel =
     npuModel().takeIf { processor(prefs) == Processor.NPU }
       ?: LocalModel.fromId(prefs.getString(PREF_MODEL, null))
-        ?.takeIf { it.npuChip == null }
+        ?.takeIf { it.npuChip == null && !it.translationOnly }
         ?.let { current(it, totalRamBytes, isInstalled) }
       ?: totalRamBytes?.let { defaultModel(it) }
       ?: LocalModel.E2B
@@ -101,6 +101,16 @@ object OnDeviceAiSettings {
   fun modelsFor(totalRamBytes: Long, isInstalled: (LocalModel) -> Boolean): List<LocalModel> =
     LocalModel.choices.filter { fits(it, totalRamBytes) || isInstalled(it) } +
       replacedInUse(totalRamBytes, isInstalled)
+
+  /**
+   * The models that only translate to offer in On-device model for translation on a phone with
+   * [totalRamBytes] of RAM: the ones that fit and any that are already on the phone.
+   */
+  fun translationOnlyModelsFor(
+    totalRamBytes: Long,
+    isInstalled: (LocalModel) -> Boolean,
+  ): List<LocalModel> =
+    LocalModel.translationOnlyChoices.filter { fits(it, totalRamBytes) || isInstalled(it) }
 
   /**
    * The replaced models that stay in use on a phone with [totalRamBytes] of RAM, as [current] keeps
