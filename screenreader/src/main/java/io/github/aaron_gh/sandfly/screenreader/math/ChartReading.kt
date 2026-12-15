@@ -37,7 +37,7 @@ object ChartReading {
   private const val MAX_NODES = 300
 
   /** How many items up from a point or cell a chart or table is looked for. */
-  private const val MAX_ANCESTORS = 6
+  private const val MAX_ANCESTORS = 12
 
   /**
    * The chart [node] shows or holds, or the chart it is a point of, or the table it is a cell
@@ -71,14 +71,16 @@ object ChartReading {
   private fun chartAround(node: AccessibilityNodeInfoCompat): Chart? {
     val inTable = node.collectionItemInfo != null
     var best: Chart? = null
-    var named: Pair<Chart.Kind, String?>? = null
+    // The outermost name of a kind of chart, as Highcharts names its whole chart around the
+    // names of its series. Chrome gives an item the title of the group it is in.
+    var named: Pair<Chart.Kind, String?>? = nameIn(node.containerTitle)
     var current = node.parent
     var steps = 0
     while (current != null && steps++ < MAX_ANCESTORS) {
-      val label = (current.contentDescription ?: current.text)?.toString()
+      val label = labelOf(current)
       val kind = Chart.kindIn(label)
       // A chart's label can describe it at length: its title is the first part.
-      val title = label?.substringBefore(", ")?.take(MAX_TITLE)
+      val title = titleOf(label)
       // The table, not a row, which Chrome also gives collection info.
       if (inTable && current.collectionInfo != null && current.collectionInfo.rowCount > 1) {
         return table(current)?.let { Chart.fromTable(it, kind, label) }
@@ -91,22 +93,33 @@ object ChartReading {
           if (best == null || it.allPoints.size > best!!.allPoints.size) best = it
         }
       }
-      if (named == null && kind != Chart.Kind.UNKNOWN) named = kind to title
+      (nameIn(label) ?: nameIn(current.containerTitle))?.let { named = it }
       current = current.parent
     }
-    // The kind and title from the nearest item that names them, as a chart's container does.
     val found = best ?: return null
     val (kind, title) = named ?: return found
-    return found.copy(
-      kind = if (found.kind == Chart.Kind.UNKNOWN) kind else found.kind,
-      title = found.title?.takeIf { it.isNotBlank() } ?: title,
-    )
+    // A series' name, from the group it is in, isn't the chart's title.
+    val chartTitle = title?.takeIf { name -> found.series.none { it.name == name } }
+    return found.copy(kind = kind, title = chartTitle ?: found.title)
   }
+
+  /** The kind and title a chart's name gives, such as "Sales, Bar chart with 4 bars", or null. */
+  private fun nameIn(label: CharSequence?): Pair<Chart.Kind, String?>? {
+    val kind = Chart.kindIn(label?.toString())
+    return if (kind == Chart.Kind.UNKNOWN) null else kind to titleOf(label?.toString())
+  }
+
+  private fun titleOf(label: String?): String? =
+    label?.substringBefore(", ")?.take(MAX_TITLE)?.takeIf { it.isNotBlank() }
 
   private const val MAX_TITLE = 100
 
   /** Longest label of a single point; longer ones describe a whole series or chart. */
   private const val MAX_POINT_LABEL = 200
+
+  /** The name of a container: its description, text, or the title Chrome gives a region. */
+  private fun labelOf(node: AccessibilityNodeInfoCompat): String? =
+    (node.contentDescription ?: node.text ?: node.containerTitle)?.toString()?.takeIf { it.isNotBlank() }
 
   /** Chrome roles of the containers of charts drawn with SVG and ARIA graphics roles. */
   private val GRAPHICS_ROLES = setOf("graphicsDocument", "graphicsObject", "figure")
