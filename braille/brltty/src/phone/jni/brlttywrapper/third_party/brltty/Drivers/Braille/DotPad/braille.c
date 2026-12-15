@@ -87,6 +87,10 @@ BEGIN_KEY_NAME_TABLE(navigation)
 END_KEY_NAME_TABLE
 
 BEGIN_KEY_NAME_TABLE(function)
+  {.value = {.group=DP_GRP_FunctionKeys, .number=0}, .name="F1"},
+  {.value = {.group=DP_GRP_FunctionKeys, .number=1}, .name="F2"},
+  {.value = {.group=DP_GRP_FunctionKeys, .number=2}, .name="F3"},
+  {.value = {.group=DP_GRP_FunctionKeys, .number=3}, .name="F4"},
   KEY_GROUP_ENTRY(DP_GRP_FunctionKeys, "FunctionKey"),
 END_KEY_NAME_TABLE
 
@@ -175,6 +179,8 @@ struct BrailleDataStruct {
 
     unsigned char *statusCells;
   } arrays;;
+
+  unsigned char graphicShown;
 };
 
 static void
@@ -741,8 +747,29 @@ writeInternalCells (BrailleDisplay *brl, const InternalRowEntry *internalRow, un
   return 1;
 }
 
+static void
+clearGraphic (BrailleDisplay *brl) {
+  if (!brl->data->graphicShown) return;
+  brl->data->graphicShown = 0;
+
+  memset(brl->data->arrays.externalCells, 0,
+    brl->data->display.externalRows * brl->data->display.externalColumns);
+  memset(brl->data->arrays.internalCells, 0,
+    brl->data->display.internalRows * brl->data->display.internalColumns);
+
+  for (unsigned int index=0; index<brl->data->display.externalRows; index+=1) {
+    writeExternalRow(brl, getExternalRow(brl, index));
+  }
+
+  for (unsigned int index=0; index<brl->data->display.internalRows; index+=1) {
+    getInternalRow(brl, index)->hasChanged = 1;
+  }
+}
+
 static int
 brl_writeWindow (BrailleDisplay *brl, const wchar_t *text) {
+  clearGraphic(brl);
+
   unsigned char *cells = brl->buffer;
   unsigned char rowLength = brl->data->display.internalColumns;
 
@@ -1176,4 +1203,56 @@ brl_destruct (BrailleDisplay *brl) {
 
   deallocateArrays(brl);
   free(brl->data);
+}
+
+/* SandFly: raw pin graphics on the graphic display. */
+
+int
+dotPadGetGraphicSize (BrailleDisplay *brl, int *width, int *height) {
+  if (!brl->data || !brl->data->display.destination) return 0;
+  if (!brl->data->display.horizontalSpacing) return 0;
+
+  *width = brl->data->display.externalColumns * 2;
+  *height = brl->data->display.externalRows * 4;
+  return 1;
+}
+
+int
+dotPadWriteGraphic (BrailleDisplay *brl, const unsigned char *pins, int width, int height) {
+  int graphicWidth;
+  int graphicHeight;
+  if (!dotPadGetGraphicSize(brl, &graphicWidth, &graphicHeight)) return 0;
+
+  static const unsigned char leftBits[] = {0X01, 0X02, 0X04, 0X08};
+  static const unsigned char rightBits[] = {0X10, 0X20, 0X40, 0X80};
+
+  for (unsigned int rowIndex=0; rowIndex<brl->data->display.externalRows; rowIndex+=1) {
+    ExternalRowEntry *row = getExternalRow(brl, rowIndex);
+    int changed = 0;
+
+    for (unsigned int column=0; column<brl->data->display.externalColumns; column+=1) {
+      unsigned char cell = 0;
+
+      for (int dy=0; dy<4; dy+=1) {
+        int y = (rowIndex * 4) + dy;
+        if (y >= height) break;
+
+        int x = column * 2;
+        if ((x < width) && pins[(y * width) + x]) cell |= leftBits[dy];
+        if ((x + 1 < width) && pins[(y * width) + x + 1]) cell |= rightBits[dy];
+      }
+
+      if (row->cells[column] != cell) {
+        row->cells[column] = cell;
+        changed = 1;
+      }
+    }
+
+    if (changed || !brl->data->graphicShown) {
+      if (!writeExternalRow(brl, row)) return 0;
+    }
+  }
+
+  brl->data->graphicShown = 1;
+  return 1;
 }

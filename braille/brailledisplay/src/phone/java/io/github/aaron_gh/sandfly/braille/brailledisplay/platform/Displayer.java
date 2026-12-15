@@ -72,6 +72,10 @@ public class Displayer implements DisplayerInterface {
     int readCommand();
 
     void writeBrailleDots(byte[] brailleDotBytes);
+
+    void writeStatusDots(byte[] brailleDotBytes);
+
+    void writeGraphic(byte[] pins, int width, int height);
   }
 
   private final Callback callback;
@@ -166,6 +170,24 @@ public class Displayer implements DisplayerInterface {
         bgHandler.removeMessages(MessageBg.WRITE_BRAILLE_DOTS.what());
       }
       bgHandler.obtainMessage(MessageBg.WRITE_BRAILLE_DOTS.what(), brailleDotBytes).sendToTarget();
+    }
+  }
+
+  @Override
+  public void writeStatusDots(byte[] brailleDotBytes) {
+    if (isReady()) {
+      bgHandler.removeMessages(MessageBg.WRITE_STATUS_DOTS.what());
+      bgHandler.obtainMessage(MessageBg.WRITE_STATUS_DOTS.what(), brailleDotBytes).sendToTarget();
+    }
+  }
+
+  @Override
+  public void writeGraphic(byte[] pins, int width, int height) {
+    if (isReady()) {
+      bgHandler.removeMessages(MessageBg.WRITE_GRAPHIC.what());
+      bgHandler
+          .obtainMessage(MessageBg.WRITE_GRAPHIC.what(), width, height, pins)
+          .sendToTarget();
     }
   }
 
@@ -321,6 +343,18 @@ public class Displayer implements DisplayerInterface {
       public void handle(Displayer displayer, Message message) {
         byte[] brailleDotBytes = (byte[]) message.obj;
         displayer.callback.writeBrailleDots(brailleDotBytes);
+      }
+    },
+    WRITE_STATUS_DOTS {
+      @Override
+      public void handle(Displayer displayer, Message message) {
+        displayer.callback.writeStatusDots((byte[]) message.obj);
+      }
+    },
+    WRITE_GRAPHIC {
+      @Override
+      public void handle(Displayer displayer, Message message) {
+        displayer.callback.writeGraphic((byte[]) message.obj, message.arg1, message.arg2);
       }
     },
     READ_COMMAND {

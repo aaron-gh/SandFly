@@ -25,6 +25,8 @@ import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmOldBrai
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmOrbit;
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmVarioConnect;
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceBmVarioUltra;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceCn;
+import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceDp;
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceEu;
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceFs;
 import io.github.aaron_gh.sandfly.braille.brltty.device.SupportedDeviceHid;
@@ -60,6 +62,8 @@ public class SupportedDevicesHelper {
           new SupportedDeviceSk(),
           new SupportedDeviceSkDisplay(),
           new SupportedDeviceMm(),
+          new SupportedDeviceDp(),
+          new SupportedDeviceCn(),
           new SupportedDeviceHid());
   private static final String HID_STUB_DEVICE_NAME = "HID";
 

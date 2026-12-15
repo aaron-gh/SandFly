@@ -944,4 +944,12 @@
     <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
     <!-- Math braille code: Unified English Braille technical notation. [CHAR_LIMIT=NONE] -->
     <string name="pref_bd_math_code_ueb_title">UEB technical</string>
+    <!-- Title of the switch that shows the items after the focused one on the other rows of a multi-line braille display, such as a Canute or Monarch. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_following_items_title">Show following items on multi-line displays</string>
+    <!-- Title of the setting that chooses what the pin graphic area of a Dot Pad braille display shows. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_title">Dot Pad graphic area</string>
+    <!-- Dot Pad graphic area: braille text, the lines after the braille line. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_text_title">Text</string>
+    <!-- Dot Pad graphic area: a tactile picture of the focused item, made from the screen. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_focused_image_title">Picture of focused item</string>
 </resources>

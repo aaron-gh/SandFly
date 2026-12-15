@@ -76,6 +76,15 @@ static char** driverParameters = NULL;
  */
 static Queue *commandQueue = NULL;
 
+static int isDotPad = 0;
+
+int
+dotPadGetGraphicSize(BrailleDisplay *brl, int *width, int *height);
+
+int
+dotPadWriteGraphic(BrailleDisplay *brl, const unsigned char *pins,
+                   int width, int height);
+
 static const PreferenceSettings prefSettings = {
              .autoreleaseTime = DEFAULT_AUTORELEASE_TIME,
              .autorepeatInterval = 30, // 30 centiseconds = 300 ms
@@ -143,11 +152,13 @@ brltty_initialize (const char* driverCode, const char* brailleDevice,
     goto freeParameters;
   }
 
-  if (brltty_getTextCells() > BRLTTY_MAX_TEXT_CELLS) {
+  if (brailleDisplay.textColumns > BRLTTY_MAX_TEXT_CELLS) {
     logMessage(LOG_ERR, "Unsupported display size: %d",
-               brltty_getTextCells());
+               brailleDisplay.textColumns);
     goto destructBraille;
   }
+
+  isDotPad = strcmp(driverCode, "dp") == 0;
 
   if (!compileKeys(tablesDir)) {
     goto destructBraille;
@@ -215,6 +226,7 @@ brltty_destroy(void) {
 
   freeDriverParameters();
   braille = NULL;
+  isDotPad = 0;
 
   forgetDevices();
   return 0;
@@ -309,6 +321,53 @@ brltty_getTextCells(void) {
 int
 brltty_getStatusCells(void) {
   return brailleDisplay.statusRows * brailleDisplay.statusColumns;
+}
+
+int
+brltty_getTextRows(void) {
+  return brailleDisplay.textRows;
+}
+
+int
+brltty_getTextColumns(void) {
+  return brailleDisplay.textColumns;
+}
+
+int
+brltty_writeStatus(unsigned char *dotPattern, size_t patternSize) {
+  if (braille == NULL || braille->writeStatus == NULL) {
+    return 0;
+  }
+  size_t bufSize = brailleDisplay.statusColumns * brailleDisplay.statusRows;
+  if (bufSize == 0) {
+    return 0;
+  }
+  unsigned char cells[bufSize];
+  if (patternSize > bufSize) {
+    patternSize = bufSize;
+  }
+  memcpy(cells, dotPattern, patternSize);
+  if (patternSize < bufSize) {
+    memset(cells + patternSize, 0, bufSize - patternSize);
+  }
+  return braille->writeStatus(&brailleDisplay, cells);
+}
+
+int
+brltty_getGraphicSize(int *width, int *height) {
+  if (braille == NULL || !isDotPad) {
+    return 0;
+  }
+  return dotPadGetGraphicSize(&brailleDisplay, width, height);
+}
+
+int
+brltty_writeGraphic(unsigned char *pins, size_t size, int width, int height) {
+  if (braille == NULL || !isDotPad || width <= 0 || height <= 0 ||
+      size < (size_t)width * height) {
+    return 0;
+  }
+  return dotPadWriteGraphic(&brailleDisplay, pins, width, height);
 }
 
 static void

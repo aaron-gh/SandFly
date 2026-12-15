@@ -302,4 +302,54 @@
     <!-- Name for pressing right end on a right rocker on a Seika Braille display. -->
     <string translatable="false" name="key_skbdp_RightRockerRight">RightCtrlRight</string>
 
+    <!-- Dot Pad and Canute keys -->
+    <!-- Name for the left control key on a Dot Pad. -->
+    <string translatable="false" name="key_dp_LeftControl">LeftControl</string>
+    <!-- Name for the right control key on a Dot Pad. -->
+    <string translatable="false" name="key_dp_RightControl">RightControl</string>
+    <!-- Name for the navigation key left on a Dot Pad. -->
+    <string translatable="false" name="key_dp_NavLeft">NavLeft</string>
+    <!-- Name for the navigation key right on a Dot Pad. -->
+    <string translatable="false" name="key_dp_NavRight">NavRight</string>
+    <!-- Name for the navigation key up on a Dot Pad. -->
+    <string translatable="false" name="key_dp_NavUp">NavUp</string>
+    <!-- Name for the navigation key down on a Dot Pad. -->
+    <string translatable="false" name="key_dp_NavDown">NavDown</string>
+    <!-- Name for the navigation key center on a Dot Pad. -->
+    <string translatable="false" name="key_dp_NavCenter">NavCenter</string>
+    <!-- Name for the left scroll key, previous, on a Dot Pad. -->
+    <string translatable="false" name="key_dp_LeftPrev">LeftPrev</string>
+    <!-- Name for the left scroll key, next, on a Dot Pad. -->
+    <string translatable="false" name="key_dp_LeftNext">LeftNext</string>
+    <!-- Name for the right scroll key, previous, on a Dot Pad. -->
+    <string translatable="false" name="key_dp_RightPrev">RightPrev</string>
+    <!-- Name for the right scroll key, next, on a Dot Pad. -->
+    <string translatable="false" name="key_dp_RightNext">RightNext</string>
+    <!-- Name for the Back key on a Canute. -->
+    <string translatable="false" name="key_cn_Back">Back</string>
+    <!-- Name for the Menu key on a Canute. -->
+    <string translatable="false" name="key_cn_Menu">Menu</string>
+    <!-- Name for the Help key on a Canute. -->
+    <string translatable="false" name="key_cn_Help">Help</string>
+    <!-- Name for the Refresh key on a Canute. -->
+    <string translatable="false" name="key_cn_Refresh">Refresh</string>
+    <!-- Name for the row 1 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line1">Line1</string>
+    <!-- Name for the row 2 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line2">Line2</string>
+    <!-- Name for the row 3 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line3">Line3</string>
+    <!-- Name for the row 4 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line4">Line4</string>
+    <!-- Name for the row 5 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line5">Line5</string>
+    <!-- Name for the row 6 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line6">Line6</string>
+    <!-- Name for the row 7 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line7">Line7</string>
+    <!-- Name for the row 8 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line8">Line8</string>
+    <!-- Name for the row 9 selection key on a Canute. -->
+    <string translatable="false" name="key_cn_Line9">Line9</string>
+
 </resources>

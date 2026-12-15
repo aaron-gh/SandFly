@@ -381,6 +381,16 @@ public class BrailleDisplayManager {
         public void writeBrailleDots(byte[] brailleDotBytes) {
           connectioneer.aspectDisplayer.writeBrailleDots(brailleDotBytes);
         }
+
+        @Override
+        public void writeStatusDots(byte[] brailleDotBytes) {
+          connectioneer.aspectDisplayer.writeStatusDots(brailleDotBytes);
+        }
+
+        @Override
+        public void writeGraphic(byte[] pins, int width, int height) {
+          connectioneer.aspectDisplayer.writeGraphic(pins, width, height);
+        }
       };
 
   /** The display as {@link DisplayAccess} reports it to apps. */

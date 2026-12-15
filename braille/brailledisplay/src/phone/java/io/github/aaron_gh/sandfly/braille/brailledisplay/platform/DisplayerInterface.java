@@ -33,4 +33,10 @@ public interface DisplayerInterface {
 
   /** Shows the given dot patterns on the display's cells. */
   void writeBrailleDots(byte[] brailleDotBytes);
+
+  /** Shows the given dot patterns on the status cells, the braille text line on a Dot Pad. */
+  default void writeStatusDots(byte[] brailleDotBytes) {}
+
+  /** Shows pins, one byte per pin, row by row, on the pin graphic area. */
+  default void writeGraphic(byte[] pins, int width, int height) {}
 }

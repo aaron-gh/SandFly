@@ -159,6 +159,8 @@ import io.github.aaron_gh.sandfly.utils.material.MaterialComponentUtils;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy;
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 /** An event consumer digests calls not handled by the hosted IME. */
@@ -808,6 +810,7 @@ class DefaultConsumer implements EventConsumer {
     AccessibilityNodeInfoCompat focused = getFocusedNode(/* fallbackOnRoot= */ false);
     if (focused != null) {
       CellsContent content = nodeBrailler.brailleNodeAndEvent(focused, event);
+      content.setFollowingItems(followingItems(focused));
       if (focused.equals(lastFocusedNode.get())
           && (content.getPanStrategy() == CellsContent.PAN_RESET)) {
         content.setPanStrategy(CellsContent.PAN_KEEP);
@@ -836,6 +839,7 @@ class DefaultConsumer implements EventConsumer {
         }
       }
       CellsContent content = nodeBrailler.brailleNodeAndEvent(toBraille, event);
+      content.setFollowingItems(followingItems(toBraille));
       if (AccessibilityNodeInfoRef.isNull(lastFocusedNode)
           && (content.getPanStrategy() == CellsContent.PAN_RESET)) {
         content.setPanStrategy(CellsContent.PAN_KEEP);
@@ -843,6 +847,42 @@ class DefaultConsumer implements EventConsumer {
       lastFocusedNode.clear();
       cellsContentConsumer.setContent(content, reason);
     }
+  }
+
+  /**
+   * The items after {@code node} on the screen, one more than a multi-line display has rows for
+   * after the braille line, so that a page down knows where to go.
+   */
+  private List<FollowingItem> followingItems(AccessibilityNodeInfoCompat node) {
+    List<FollowingItem> items = new ArrayList<>();
+    int count = cellsContentConsumer.getRowsAfterLine();
+    if (count <= 0) {
+      return items;
+    }
+    AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(node);
+    if (root == null) {
+      return items;
+    }
+    TraversalStrategy traversal =
+        TraversalStrategyUtils.getTraversalStrategy(
+            root, behaviorFocus.createFocusFinder(), TraversalStrategy.SEARCH_FOCUS_FORWARD);
+    AccessibilityNodeInfoCompat current = node;
+    while (items.size() <= count) {
+      current =
+          TraversalStrategyUtils.searchFocus(
+              traversal,
+              current,
+              TraversalStrategy.SEARCH_FOCUS_FORWARD,
+              AccessibilityNodeInfoUtils.FILTER_SHOULD_FOCUS);
+      if (current == null) {
+        break;
+      }
+      CharSequence text = nodeBrailler.brailleNode(current).getText();
+      if (text != null && text.length() > 0) {
+        items.add(new FollowingItem(text, current));
+      }
+    }
+    return items;
   }
 
   private void brailleFocusedEventTimedMessage(AccessibilityEvent event) {
