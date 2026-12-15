@@ -31,6 +31,7 @@ import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.BrailleDisplayLog;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.DisplayInfo.Source;
+import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.RowWrapper;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.wrapping.WrapStrategy;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleWord;
@@ -39,8 +40,11 @@ import io.github.aaron_gh.sandfly.braille.translate.TranslationResult;
 import com.google.common.collect.ImmutableList;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
 import java.nio.ByteBuffer;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 // TODO: Make this class more readable.
@@ -66,6 +70,14 @@ public class ContentHelper {
   private boolean isSplitParagraphs;
   private final TranslatorManager translatorManager;
   private final WrapStrategyRetriever wrapStrategyRetriever;
+
+  /** Rows of a multi-line display after the shown line, as cell ranges, for routing keys. */
+  private List<int[]> rowsAfterWindow = new ArrayList<>();
+
+  /** The routing position of the first cell of the first row after the shown line. */
+  private int rowsAfterWindowBase;
+
+  private int rowsAfterWindowWidth;
 
   /** Callback for ContentHelper. */
   interface WrapStrategyRetriever {
@@ -195,8 +207,59 @@ public class ContentHelper {
     return displayToTextPosition(currentTranslationResult, bytePosition);
   }
 
+  /**
+   * Breaks the content after the shown line into rows of a multi-line display. A routing key at
+   * {@code lineWidth + row * width + column} afterwards routes to the cell in that row.
+   */
+  public RowWrapper.Result rowsAfterWindow(int lineWidth, int width, int maxRows) {
+    rowsAfterWindowBase = lineWidth;
+    rowsAfterWindowWidth = width;
+    if (currentTranslationResult == null) {
+      rowsAfterWindow = new ArrayList<>();
+      return new RowWrapper.Result(rowsAfterWindow, false);
+    }
+    int start = wrapStrategyRetriever.getWrapStrategy().getNextLineStart();
+    RowWrapper.Result result =
+        RowWrapper.wrap(brailleContent, forcedBreaks(), start, width, maxRows);
+    rowsAfterWindow = result.rows;
+    return result;
+  }
+
+  /** The cells of a range of the content, with dots for cursors and selections. */
+  public byte[] overlaidCells(int start, int end) {
+    return overlaidBrailleContent.subword(start, end).toByteArray();
+  }
+
+  private Set<Integer> forcedBreaks() {
+    Set<Integer> breaks = new HashSet<>();
+    if (!isSplitParagraphs || currentTranslationResult == null) {
+      return breaks;
+    }
+    CharSequence text = currentTranslationResult.text();
+    ImmutableList<Integer> textToCell = currentTranslationResult.textToBraillePositions();
+    int numCells = currentTranslationResult.cells().size();
+    for (int i = 0; i < text.length(); ++i) {
+      if (text.charAt(i) == '\n') {
+        breaks.add((i + 1 < textToCell.size()) ? textToCell.get(i + 1) : numCells);
+      }
+    }
+    return breaks;
+  }
+
   /** Converts to the byte index of whole content. */
   public int toWholeContentIndex(int routingPosition) {
+    if (!rowsAfterWindow.isEmpty()
+        && rowsAfterWindowWidth > 0
+        && routingPosition >= rowsAfterWindowBase) {
+      int offset = routingPosition - rowsAfterWindowBase;
+      int row = offset / rowsAfterWindowWidth;
+      if (row < rowsAfterWindow.size()) {
+        int[] range = rowsAfterWindow.get(row);
+        int index = range[0] + offset % rowsAfterWindowWidth;
+        return index < range[1] ? index : NO_CURSOR;
+      }
+      return NO_CURSOR;
+    }
     // Offset argument by pan position and make sure it is less than the next split position.
     // For example it's 4-cell braille display. "hello" will be displayed in two pages.
     // First page: "hell"

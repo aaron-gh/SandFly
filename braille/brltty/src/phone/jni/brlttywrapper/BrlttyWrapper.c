@@ -103,6 +103,7 @@ static jint cmdActivateCurrent = -1;
 static jint cmdLongPressRouteCurrent = -1;
 static jint cmdRoute = -1;
 static jint cmdLongPressRoute = -1;
+static jint cmdRouteLine = -1;
 static jlong nativeData;
 
 static jclass class_BrlttyWrapper;
@@ -294,6 +295,56 @@ jint JNIMETHOD(getTextCellsNative)(JNIEnv* env, jobject thiz) {
 
 jint JNIMETHOD(getStatusCellsNative)(JNIEnv* env, jobject thiz) {
   return brltty_getStatusCells();
+}
+
+jint JNIMETHOD(getTextRowsNative)(JNIEnv* env, jobject thiz) {
+  return brltty_getTextRows();
+}
+
+jint JNIMETHOD(getTextColumnsNative)(JNIEnv* env, jobject thiz) {
+  return brltty_getTextColumns();
+}
+
+jint JNIMETHOD(getGraphicWidthNative)(JNIEnv* env, jobject thiz) {
+  int width = 0;
+  int height = 0;
+  return brltty_getGraphicSize(&width, &height) ? width : 0;
+}
+
+jint JNIMETHOD(getGraphicHeightNative)(JNIEnv* env, jobject thiz) {
+  int width = 0;
+  int height = 0;
+  return brltty_getGraphicSize(&width, &height) ? height : 0;
+}
+
+jboolean JNIMETHOD(writeStatusNative)(
+    JNIEnv* env, jobject thiz, jbyteArray pattern) {
+  jboolean ret = JNI_FALSE;
+  jsize patternLen = (*env)->GetArrayLength(env, pattern);
+  jbyte *bytes = (*env)->GetByteArrayElements(env, pattern, NULL);
+  if (!bytes) {
+    return ret;
+  }
+  if (brltty_writeStatus((unsigned char *)bytes, patternLen)) {
+    ret = JNI_TRUE;
+  }
+  (*env)->ReleaseByteArrayElements(env, pattern, bytes, JNI_ABORT);
+  return ret;
+}
+
+jboolean JNIMETHOD(writeGraphicNative)(
+    JNIEnv* env, jobject thiz, jbyteArray pins, jint width, jint height) {
+  jboolean ret = JNI_FALSE;
+  jsize pinsLen = (*env)->GetArrayLength(env, pins);
+  jbyte *bytes = (*env)->GetByteArrayElements(env, pins, NULL);
+  if (!bytes) {
+    return ret;
+  }
+  if (brltty_writeGraphic((unsigned char *)bytes, pinsLen, width, height)) {
+    ret = JNI_TRUE;
+  }
+  (*env)->ReleaseByteArrayElements(env, pins, bytes, JNI_ABORT);
+  return ret;
 }
 
 jobjectArray JNIMETHOD(getKeyMapNative)(JNIEnv* env, jobject thiz) {
@@ -772,6 +823,10 @@ initCommandTables(JNIEnv* env) {
   if ((*env)->ExceptionCheck(env)) {
     goto cleanup;
   }
+  cmdRouteLine = getStaticIntField(env, cls, "CMD_ROUTE_LINE");
+  if ((*env)->ExceptionCheck(env)) {
+    goto cleanup;
+  }
   ret = JNI_TRUE;
   goto out;
 
@@ -865,6 +920,9 @@ mapBrlttyCommand(int brlttyCommand,
       *outCommand = commandMapGet(brlttyKeyMap, brlttyArg);
     }
     *outArg = 0;
+  } else if (maskedCommand == BRL_CMD_BLK(ROUTE_LINE)) {
+    *outCommand = cmdRouteLine;
+    *outArg = brlttyArg;
   } else if (maskedCommand == BRL_CMD_BLK(ROUTE)) {
     int longPress = (brlttyArg & BRLTTY_ROUTE_ARG_FLG_LONG_PRESS);
     brlttyArg &= ~BRLTTY_ROUTE_ARG_FLG_LONG_PRESS;
