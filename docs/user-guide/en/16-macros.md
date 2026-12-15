@@ -228,6 +228,13 @@ Recorded steps find items by their whole text, as a regular expression. Edit the
 - A voice command: say the name of the macro, or "run the" name "macro". A custom voice command can run it too. See [](#voice-commands).
 - **Run now** on the macro screen.
 
+In the **Macros** category of command lists, such as when you add a gesture or keyboard shortcut, the macros are listed by folder and app, in this order:
+
+- Each folder of the macros for all apps, named **Macro folder** and the name of the folder.
+- **All apps**: the macros for all apps that aren't in a folder.
+- For each app: each of its folders, named **Macro folder**, the name of the folder and the name of the app, then the app, with its macros that aren't in a folder.
+- **Macros**: the folder commands, **Stop macro** and **Record a macro**.
+
 Starting a macro stops the macro that is running. The **Stop macro** command stops the macro running. Deleting a macro removes it from the gestures, keys and menus that run it.
 
 ### Inspect items for macros {#macros-inspect}

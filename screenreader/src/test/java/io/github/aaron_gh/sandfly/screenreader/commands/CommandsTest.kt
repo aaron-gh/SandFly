@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
+import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
@@ -304,5 +305,59 @@ class CommandsTest {
     assertFalse(AppGestureFragment.canOpen(context, ""))
     assertFalse(AppGestureFragment.canOpen(context, context.packageName))
     assertTrue(AppGestureFragment.canOpen(context, "com.example.player"))
+  }
+
+  @Test
+  fun macrosAreGroupedByFolderAndApp() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    val app = "com.example.chat"
+    val general = Macros.add(prefs, "Battery")
+    val inFolder = Macros.add(prefs, "Reply", folder = "Messages")
+    val ofApp = Macros.add(prefs, "Send", app = app)
+    val inAppFolder = Macros.add(prefs, "Call", app = app, folder = "Calls")
+    Macros.addFolder(prefs, "Empty", null)
+    val messages = Macros.findFolder(prefs, null, "Messages")!!.id!!
+    val calls = Macros.findFolder(prefs, app, "Calls")!!.id!!
+    val empty = Macros.findFolder(prefs, null, "Empty")!!.id!!
+    val category = Commands.categories(context).single { it.titleRes == R.string.title_pref_macros }
+    assertEquals(
+      listOf("Macro folder Messages", "All apps", "Macro folder Calls, $app", app, "Macros"),
+      category.groups.map { it.group.title },
+    )
+    assertEquals(
+      listOf(
+        listOf(Macros.commandOf(inFolder.id)),
+        listOf(Macros.commandOf(general.id)),
+        listOf(Macros.commandOf(inAppFolder.id)),
+        listOf(Macros.commandOf(ofApp.id)),
+        listOf(
+          Macros.folderCommandOf(empty),
+          Macros.folderCommandOf(messages),
+          Macros.folderCommandOf(calls),
+          Macros.STOP_COMMAND,
+          Macros.RECORD_COMMAND,
+        ),
+      ),
+      category.groups.map { part -> part.commands.map { it.value } },
+    )
+    // Voice commands and search name a macro by its name alone.
+    val reply = category.commands.single { it.value == Macros.commandOf(inFolder.id) }
+    assertEquals("Reply", reply.label)
+    assertEquals("Reply", reply.labelInGroup)
+    Macros.write(prefs, emptyList())
+    prefs.edit().remove(Macros.FOLDERS_KEY).commit()
+  }
+
+  @Test
+  fun macroCommandsHaveNoGroupsWithoutAMacro() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    Macros.addFolder(prefs, "Empty", null)
+    val category = Commands.categories(context).single { it.titleRes == R.string.title_pref_macros }
+    assertTrue(category.groups.isEmpty())
+    assertEquals(
+      listOf(Macros.folderCommandOf(Macros.findFolder(prefs, null, "Empty")!!.id!!), Macros.RECORD_COMMAND),
+      category.commands.map { it.value },
+    )
+    prefs.edit().remove(Macros.FOLDERS_KEY).commit()
   }
 }
