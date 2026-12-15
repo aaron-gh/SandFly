@@ -108,6 +108,23 @@ class VolumeKeyVolume(private val context: Context) {
     return if (playing) session.packageName else null
   }
 
+  /**
+   * Whether another app plays audio on the assistant stream, such as Gemini while it answers.
+   * Android changes that stream only for a press it gets itself or for an app with a system
+   * permission, so a press SandFly keeps can't change it.
+   */
+  fun assistantPlaying(): Boolean {
+    val audio = audioManager ?: return false
+    return try {
+      OwnPlayback.others(audio.activePlaybackConfigurations).any {
+        it.audioAttributes.volumeControlStream == STREAM_ASSISTANT && isStarted(it.toString())
+      }
+    } catch (e: RuntimeException) {
+      Log.w(TAG, "Playback unavailable", e)
+      false
+    }
+  }
+
   /** The streams of the audio that other apps play. */
   private fun otherStreams(audio: AudioManager): List<Int> =
     try {
@@ -162,6 +179,25 @@ class VolumeKeyVolume(private val context: Context) {
 
     /** AudioManager.FLAG_FROM_KEY, hidden: the change is for a hardware key press. */
     @VisibleForTesting const val FLAG_FROM_KEY = 1 shl 12
+
+    /**
+     * AudioSystem.STREAM_ASSISTANT, hidden. Android changes it only for callers with the
+     * MODIFY_AUDIO_ROUTING permission, and for the volume keys it handles itself.
+     */
+    const val STREAM_ASSISTANT = 11
+
+    /** The player state in [android.media.AudioPlaybackConfiguration.toString], not public. */
+    private val STATE = Regex("""state:(\w+)""")
+
+    /**
+     * Whether the player that [description], an AudioPlaybackConfiguration's text, describes has
+     * started. True when the text names no state.
+     */
+    @JvmStatic
+    internal fun isStarted(description: String): Boolean {
+      val state = STATE.find(description)?.groupValues?.get(1) ?: return true
+      return state == "started"
+    }
 
     @JvmStatic
     internal fun direction(keyCode: Int): Int =

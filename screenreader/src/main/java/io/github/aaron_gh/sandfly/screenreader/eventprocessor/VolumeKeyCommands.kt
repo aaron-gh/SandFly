@@ -321,7 +321,8 @@ class VolumeKeyCommands(
         }
         presses.onKeyDown(keyCode, repeated, others) {
           val reason =
-            offReason(call) ?: if (!call && isInCall()) "app call audio playing" else null
+            offReason(call)
+              ?: if (call) null else if (isInCall()) "app call audio playing" else assistantReason()
           if (reason != null) {
             logOff(keyCode, reason)
           }
@@ -369,6 +370,14 @@ class VolumeKeyCommands(
     presses.onScreenOff()
     touchLongPresses.onScreenOff()
   }
+
+  /**
+   * Why presses are left to Android while another app plays assistant audio, or null when none
+   * does: only Android can change the assistant volume for a press, so a press kept for a long press
+   * and then changing the volume itself would change nothing.
+   */
+  private fun assistantReason(): String? =
+    if (volume.assistantPlaying()) "assistant audio playing" else null
 
   /**
    * Whether an app call is going on, which the volume keys are left to unless Volume key commands

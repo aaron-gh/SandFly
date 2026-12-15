@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses.O
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.FLAG_FROM_KEY
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.handlesVolumeKeys
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.isPlaybackActive
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.isStarted
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.localSessionStream
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.streamWithoutSession
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyVolume.Companion.volumeFlags
@@ -198,5 +199,14 @@ class VolumeKeyCommandsTest {
     assertEquals(STREAM_MUSIC, streamWithoutSession(USE_DEFAULT_STREAM_TYPE, true))
     assertEquals(USE_DEFAULT_STREAM_TYPE, streamWithoutSession(USE_DEFAULT_STREAM_TYPE, false))
     assertEquals(STREAM_ALARM, streamWithoutSession(STREAM_ALARM, true))
+  }
+
+  @Test
+  fun isStarted_readsThePlayerState() {
+    val player = "AudioPlaybackConfiguration piid:79 type:android.media.AudioTrack"
+    assertTrue(isStarted("$player state:started attr:x"))
+    assertFalse(isStarted("$player state:paused attr:x"))
+    assertFalse(isStarted("$player state:idle attr:x"))
+    assertTrue(isStarted(player))
   }
 }
