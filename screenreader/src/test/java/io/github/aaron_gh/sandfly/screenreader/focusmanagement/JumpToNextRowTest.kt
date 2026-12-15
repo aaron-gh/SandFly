@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
 import android.view.View
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.junit.Assert.assertEquals
@@ -1159,6 +1160,327 @@ class JumpToNextRowTest {
       -1,
       FocusProcessorForLogicalNavigation.previousPlainListViewRow(firstPage, firstRows.first()),
     )
+  }
+
+  private fun listWithHiddenPredecessor():
+    Pair<AccessibilityNodeInfoCompat, List<AccessibilityNodeInfoCompat>> {
+    val (list, rows) = listViewOpenedAt(4)
+    list.unwrap().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    }
+    rows[0].unwrap().apply {
+      isVisibleToUser = false
+      isClickable = true
+      setBoundsInScreen(Rect(0, 0, 100, 10))
+    }
+    rows[1].unwrap().apply {
+      isClickable = true
+      setBoundsInScreen(Rect(0, 10, 100, 30))
+    }
+    return list to rows
+  }
+
+  @Test
+  fun aClippedPredecessorAtTheEndOfAListCanBeRevealedByIndex() {
+    val (list, rows) = listWithHiddenPredecessor()
+    assertEquals(4, FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false))
+    assertEquals(-1, FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[2], false))
+    rows[0].unwrap().isVisibleToUser = true
+    assertEquals(-1, FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false))
+  }
+
+  @Test
+  fun keepPagingUnlessAtTheEndOfAPositionableSingleColumnRecyclerView() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    assertEquals(-1, target())
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(14, 2, false)
+    assertEquals(-1, target())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(14, 1, false)
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun keepPagingIfTheClippedRowIsNotAnImmediatePredecessor() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    rows[0].unwrap().setBoundsInScreen(Rect(0, 0, 100, 8))
+    assertEquals(-1, target())
+    rows[0].unwrap().setBoundsInScreen(Rect(0, 0, 100, 10))
+    for (index in listOf(3, 5, 6)) {
+      rows[0].unwrap().collectionItemInfo =
+        AccessibilityNodeInfo.CollectionItemInfo.obtain(index, 1, 0, 1, false, false)
+      assertEquals(-1, target())
+    }
+    rows[0].unwrap().collectionItemInfo = null
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun aLaterStepStillRequiresAClippedAndConsecutivePredecessor() {
+    val (list, rows) = listWithHiddenPredecessor()
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], true)
+    assertEquals(4, target())
+    rows[0].unwrap().setBoundsInScreen(Rect(0, 0, 100, -29))
+    assertEquals(-1, target())
+    rows[0].unwrap().setBoundsInScreen(Rect(0, 0, 100, 10))
+    rows[0].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(3, 1, 0, 1, false, false)
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun rejectClippedRowsThatWouldPushThePivotOutOfTheViewport() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    rows[0].unwrap().setBoundsInParent(Rect(0, 0, 100, 80))
+    assertEquals(-1, target())
+    rows[0].unwrap().setBoundsInParent(Rect(0, 0, 100, 20))
+    rows[1].unwrap().setBoundsInScreen(Rect(0, 10, 100, 22))
+    assertEquals(-1, target())
+    rows[1].unwrap().setBoundsInScreen(Rect(1, 10, 101, 30))
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun ignoreRowsWithSeparateClickTargetsOrNoAction() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    rows[0].unwrap().isClickable = false
+    assertEquals(-1, target())
+    rows[0].unwrap().isClickable = true
+    rows[0].unwrap().isScrollable = true
+    assertEquals(-1, target())
+    rows[0].unwrap().isScrollable = false
+    node(rows[0]).unwrap().isClickable = true
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun ignoreOtherContainersAndRowsSpanningMultipleCells() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    list.unwrap().className = "android.widget.ListView"
+    assertEquals(-1, target())
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    rows[0].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(4, 2, 0, 1, false, false)
+    assertEquals(-1, target())
+    rows[0].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(4, 1, 1, 1, false, false)
+    assertEquals(-1, target())
+    rows[0].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(4, 1, 0, 1, false, false)
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+    assertEquals(-1, target())
+  }
+
+  @Test
+  fun leaveAnExpandedHeaderAndANonActionablePivotAlone() {
+    val (list, rows) = listWithHiddenPredecessor()
+    fun target() = FocusProcessorForLogicalNavigation.clippedPreviousRow(list, rows[1], false)
+    rows[1].unwrap().isClickable = false
+    assertEquals(-1, target())
+    rows[1].unwrap().isClickable = true
+    list.unwrap().setBoundsInScreen(Rect(0, 20, 100, 100))
+    list.unwrap().setBoundsInParent(Rect(0, 0, 100, 100))
+    rows[0].unwrap().setBoundsInScreen(Rect(0, 20, 100, 30))
+    rows[1].unwrap().setBoundsInScreen(Rect(0, 30, 100, 50))
+    assertEquals(-1, target())
+    list.unwrap().setBoundsInParent(Rect(0, 0, 100, 80))
+    assertEquals(4, target())
+  }
+
+  private fun nearStart(first: Int):
+    Pair<AccessibilityNodeInfoCompat, List<AccessibilityNodeInfoCompat>> {
+    val (list, rows) = listViewOpenedAt(first)
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    rows.forEach { it.unwrap().isClickable = true }
+    return list to rows
+  }
+
+  private fun shortReturn(
+    list: AccessibilityNodeInfoCompat,
+    row: AccessibilityNodeInfoCompat,
+    action: Int = AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD,
+    revealedList: AccessibilityNodeInfoCompat? = list,
+  ) = FocusProcessorForLogicalNavigation.shortReturnArgs(list, row, action, revealedList)
+
+  @Test
+  fun ordinaryListsKeepPagingEvenWhenTheFirstRowIsNearTheTop() {
+    val (list, rows) = nearStart(1)
+    val pivot = rows.first()
+    assertNull(shortReturn(list, pivot, revealedList = null))
+    assertNull(shortReturn(list, pivot, revealedList = nearStart(1).first))
+    val confirmed = AccessibilityNodeInfoCompat.obtain(list)
+    assertTrue(shortReturn(list, pivot, revealedList = confirmed) != null)
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(15, 1, false)
+    assertNull(shortReturn(list, pivot, revealedList = confirmed))
+  }
+
+  @Test
+  fun shortenOnlyTheBackwardPageNearTheFirstRows() {
+    for (first in 1..2) {
+      val (list, rows) = nearStart(first)
+      val args = requireNotNull(shortReturn(list, rows.first()))
+      val fraction = args.getFloat(AccessibilityNodeInfoCompat.ACTION_ARGUMENT_SCROLL_AMOUNT_FLOAT)
+      assertTrue(fraction > 0f && fraction < 0.5f)
+      assertNull(shortReturn(list, rows.first(), AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))
+      assertNull(shortReturn(list, rows[1]))
+    }
+    for (first in listOf(0, 3, 10)) {
+      val (list, rows) = nearStart(first)
+      assertNull(shortReturn(list, rows.first()))
+    }
+  }
+
+  @Test
+  fun keepOrdinaryPagesForOtherListTypesMissingIndexesAndNestedControls() {
+    val (list, rows) = nearStart(1)
+    val pivot = rows.first()
+    val otherList = nearStart(1).first
+    assertNull(shortReturn(otherList, pivot))
+    assertNull(shortReturn(list, node(pivot)))
+    val old = pivot.unwrap().collectionItemInfo
+    pivot.unwrap().collectionItemInfo = null
+    assertNull(shortReturn(list, pivot))
+    pivot.unwrap().collectionItemInfo = old
+    list.unwrap().className = "android.widget.ListView"
+    assertNull(shortReturn(list, pivot))
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(14, 2, false)
+    assertNull(shortReturn(list, pivot))
+  }
+
+  @Test
+  fun keepOrdinaryPagesForTallRowsOrAnExpandedHeader() {
+    val (list, rows) = nearStart(1)
+    val pivot = rows.first()
+    pivot.unwrap().setBoundsInScreen(Rect(0, 0, 100, 84))
+    assertNull(shortReturn(list, pivot))
+    pivot.unwrap().setBoundsInScreen(Rect(0, 0, 100, 20))
+    pivot.unwrap().isVisibleToUser = false
+    assertNull(shortReturn(list, pivot))
+    pivot.unwrap().isVisibleToUser = true
+    list.unwrap().setBoundsInScreen(Rect(0, 24, 100, 124))
+    pivot.unwrap().setBoundsInScreen(Rect(0, 24, 100, 44))
+    assertNull(shortReturn(list, pivot))
+  }
+
+  @Test
+  fun keepOrdinaryPagesIfTheListDoesNotSupportBothDirectionsAndPositioning() {
+    for (action in listOf(
+      AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION,
+      AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD,
+      AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD,
+    )) {
+      val (list, rows) = nearStart(1)
+      list.unwrap().removeAction(action)
+      assertNull(shortReturn(list, rows.first()))
+    }
+  }
+
+  @Test
+  fun takeThePositionOfThePivotFromTheSameReadAsItsNeighbors() {
+    val (_, rows) = nearStart(1)
+    val pivot = AccessibilityNodeInfoCompat.obtain(rows[0])
+    pivot.unwrap().setBoundsInScreen(Rect(0, 60, 100, 80))
+    fun pick() = FocusProcessorForLogicalNavigation.pivotInRows(rows, pivot)
+    assertTrue(pick() === rows[0])
+    assertNull(FocusProcessorForLogicalNavigation.pivotInRows(rows.drop(1), pivot))
+    assertNull(FocusProcessorForLogicalNavigation.pivotInRows(rows, nearStart(1).second.first()))
+    rows[0].unwrap().isVisibleToUser = false
+    assertNull(pick())
+    rows[0].unwrap().isVisibleToUser = true
+    rows[0].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(2, 1, 0, 1, false)
+    assertNull(pick())
+    rows[0].unwrap().collectionItemInfo = null
+    assertNull(pick())
+  }
+
+  @Test
+  fun doNotShortenReverseOrUnorderedLists() {
+    val (list, rows) = nearStart(2)
+    rows[1].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(1, 1, 0, 1, false)
+    assertNull(shortReturn(list, rows[0]))
+    rows[1].unwrap().collectionItemInfo = null
+    rows[2].unwrap().collectionItemInfo = null
+    assertNull(shortReturn(list, rows[0]))
+  }
+
+  @Test
+  fun aPositionEventHasToDescribeTheSameListAndTheExpectedRow() {
+    val (list, _) = nearStart(3)
+    val from = FocusProcessorForLogicalNavigation.ListRow(list, 3, 1)
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED)
+    event.className = list.className
+    event.itemCount = 14
+    event.fromIndex = 2
+    event.setSource(View(RuntimeEnvironment.getApplication()))
+    fun matches() = FocusProcessorForLogicalNavigation.confirmsPreviousRow(from, event)
+    assertTrue(matches())
+    event.fromIndex = 3
+    assertFalse(matches())
+    event.fromIndex = 2
+    event.itemCount = 12
+    assertFalse(matches())
+    event.itemCount = 14
+    event.className = "android.widget.ListView"
+    assertFalse(matches())
+  }
+
+  @Test
+  fun doNotShortenAPageForAHeadingOrARowHoldingAnotherControl() {
+    val (list, rows) = nearStart(1)
+    val row = rows.first()
+    row.unwrap().isHeading = true
+    assertNull(shortReturn(list, row))
+    row.unwrap().isHeading = false
+    node(row).unwrap().isClickable = true
+    assertNull(shortReturn(list, row))
+  }
+
+  @Test
+  fun handleASectionLabelBetweenTwoIndexedRowsWithoutJumpingOverIt() {
+    val (list, rows) = nearStart(3)
+    list.unwrap().setBoundsInScreen(Rect(0, 0, 100, 240))
+    rows[0].unwrap().isVisibleToUser = false
+    val label = rows[1]
+    label.unwrap().apply {
+      isClickable = false
+      collectionItemInfo = null
+      text = "Section"
+    }
+    assertTrue(shortReturn(list, label) != null)
+    assertNull(shortReturn(list, label, AccessibilityNodeInfo.ACTION_SCROLL_FORWARD))
+    rows[0].unwrap().isVisibleToUser = true
+    assertNull(shortReturn(list, label))
+    rows[0].unwrap().isVisibleToUser = false
+    rows[2].unwrap().setBoundsInScreen(Rect(0, 55, 100, 75))
+    assertNull(shortReturn(list, label))
+    rows[2].unwrap().setBoundsInScreen(Rect(0, 40, 100, 60))
+    rows[2].unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(6, 1, 0, 1, false)
+    assertNull(shortReturn(list, label))
+    rows[2].unwrap().collectionItemInfo = null
+    assertNull(shortReturn(list, label))
+  }
+
+  @Test
+  fun doNotRequestShortPagesFarFromTheStartOrWithoutARowCount() {
+    val (list, rows) = nearStart(5)
+    assertNull(shortReturn(list, rows.first()))
+    list.unwrap().setBoundsInScreen(Rect(0, 0, 100, 240))
+    assertTrue(shortReturn(list, rows.first()) != null)
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(-1, 1, false)
+    assertNull(shortReturn(list, rows.first()))
   }
 
   private fun listViewOpenedAt(

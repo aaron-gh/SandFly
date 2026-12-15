@@ -360,7 +360,8 @@ public abstract class Feedback {
         source,
         scrollTimeout,
         autoScrollAttempt,
-        /* autoScrollSuccessChecker= */ null);
+        /* autoScrollSuccessChecker= */ null,
+        /* args= */ null);
   }
 
   public static Part.Builder scroll(
@@ -370,7 +371,8 @@ public abstract class Feedback {
       @Nullable String source,
       ScrollTimeout scrollTimeout,
       int autoScrollAttempt,
-      AutoScrollSuccessChecker autoScrollSuccessChecker) {
+      @Nullable AutoScrollSuccessChecker autoScrollSuccessChecker,
+      @Nullable Bundle args) {
     return Part.builder()
         .setScroll(
             Scroll.builder()
@@ -382,6 +384,7 @@ public abstract class Feedback {
                 .setTimeout(scrollTimeout)
                 .setAutoScrollAttempt(autoScrollAttempt)
                 .setAutoScrollChecker(autoScrollSuccessChecker)
+                .setArgs(args)
                 .build());
   }
 
