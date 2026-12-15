@@ -133,6 +133,15 @@ class MathReadWriteTest {
   }
 
   @Test
+  fun marksExploredPart() {
+    val math = LatexParser.parse("x^2+10")
+    val ten = (math as MathNode.Row).children.last()
+    // ⠭⠘⠆⠐⠬⠂⠴ with dots 7 and 8 on the first and last cells of 10.
+    assertEquals("⠭⠘⠆⠐⠬⣂⣴", NemethWriter.write(math, ten))
+    assertEquals("⠰⠰⠭⠔⠼⠃⠐⠖⣼⠁⣚", UebMathWriter.write(math, ten))
+  }
+
+  @Test
   fun matrices() {
     val matrix = LatexParser.parse("\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}")
     // Each row between enlarged parentheses; a numeral at the start of a row takes the indicator.

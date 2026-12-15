@@ -9,13 +9,17 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.Performance
 import io.github.aaron_gh.sandfly.utils.math.MathNavigator
+import io.github.aaron_gh.sandfly.utils.math.NemethWriter
+import io.github.aaron_gh.sandfly.utils.math.UebMathWriter
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 
 /**
- * The math explorer: moves through the parts of the equation in the focused item. Swipe right and
- * left move between the items on one level, swipe down moves into an item, such as a fraction's
- * numerator, swipe up moves back out, and double tap reads the whole equation. Any other gesture,
- * or focus moving to another item, ends it.
+ * The math explorer: moves through the parts of the equation in the focused item, as MathCAT does
+ * for NVDA. Swipe right and left move between the items on one level, and past the end of a part
+ * out to the level above; swipe down moves into an item, such as a fraction's numerator, swipe up
+ * moves back out, and double tap reads the whole equation. A braille display shows the equation
+ * with the current part marked by dots 7 and 8. Any other gesture, or focus moving to another
+ * item, ends it.
  */
 object MathExplorer {
   private var navigator: MathNavigator? = null
@@ -36,13 +40,25 @@ object MathExplorer {
     navigator = explorer
     source = AccessibilityNodeInfoCompat.obtain(node)
     speak(service.getString(R.string.math_explorer_started, explorer.speakCurrent()))
+    showBraille(explorer)
     return true
   }
 
   @JvmStatic
   fun stop() {
+    if (navigator != null) SandFlyService.getInstance()?.showMathOnBrailleDisplay(null, null)
     navigator = null
     source = null
+  }
+
+  /** The whole equation on the braille display, with the current part marked. */
+  private fun showBraille(explorer: MathNavigator) {
+    val service = SandFlyService.getInstance() ?: return
+    val part = explorer.current.node
+    service.showMathOnBrailleDisplay(
+      NemethWriter.write(explorer.root, part),
+      UebMathWriter.write(explorer.root, part),
+    )
   }
 
   /** Handles [gestureId] while exploring. Returns false for gestures it leaves to SandFly. */
@@ -53,23 +69,21 @@ object MathExplorer {
       stop()
       return false
     }
-    when (gestureId) {
-      AccessibilityService.GESTURE_SWIPE_RIGHT -> explorer.next()
-      AccessibilityService.GESTURE_SWIPE_LEFT -> explorer.previous()
-      AccessibilityService.GESTURE_SWIPE_DOWN -> explorer.down()
-      AccessibilityService.GESTURE_SWIPE_UP -> explorer.up()
-      AccessibilityService.GESTURE_DOUBLE_TAP -> {
-        speak(explorer.speakAll())
-        return true
+    val words =
+      when (gestureId) {
+        AccessibilityService.GESTURE_SWIPE_RIGHT -> explorer.next()
+        AccessibilityService.GESTURE_SWIPE_LEFT -> explorer.previous()
+        AccessibilityService.GESTURE_SWIPE_DOWN -> explorer.zoomIn()
+        AccessibilityService.GESTURE_SWIPE_UP -> explorer.zoomOut()
+        AccessibilityService.GESTURE_DOUBLE_TAP -> explorer.speakAll()
+        else -> {
+          stop()
+          speak(service.getString(R.string.math_explorer_stopped))
+          return false
+        }
       }
-      else -> {
-        stop()
-        speak(service.getString(R.string.math_explorer_stopped))
-        return false
-      }
-    }
-    // At an end, the current part is read again.
-    speak(explorer.speakCurrent())
+    speak(words)
+    showBraille(explorer)
     return true
   }
 

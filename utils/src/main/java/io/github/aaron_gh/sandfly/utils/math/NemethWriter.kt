@@ -149,10 +149,17 @@ object NemethWriter {
       MathSymbols.UNDERLINE to "\u2831",
     )
 
-  fun write(node: MathNode): String {
+  fun write(node: MathNode): String = write(node, null)
+
+  /**
+   * [node] in Nemeth, with the first and last cells of [highlight], a part of it, marked with
+   * dots 7 and 8, as MathCAT marks the part being explored.
+   */
+  fun write(node: MathNode, highlight: MathNode?): String {
     val out = Writer()
+    out.highlight = highlight
     out.node(node, level = "")
-    return out.result()
+    return out.result(MathBrailleMarks.mark(out.sb.toString(), out.marks))
   }
 
   /** What was written last, for the indicators that depend on it. */
@@ -188,9 +195,10 @@ object NemethWriter {
     /** How many radicals the current one is inside. */
     var radicalDepth = 0
 
-    fun result(): String {
+    /** [cells], the marked output, with runs of spaces made one and no space at the ends. */
+    fun result(cells: String): String {
       pendingLevel = null
-      var text = sb.toString().replace(Regex("⠀+"), "⠀").trim(SPACE)
+      var text = cells.replace(Regex("\u2800+"), "\u2800").trim(SPACE)
       // A single letter standing alone takes the English-letter indicator.
       if (text.length == 1 && text[0] in LETTERS) text = ENGLISH_LETTER + text
       return text
@@ -221,7 +229,22 @@ object NemethWriter {
       last = Last.OTHER
     }
 
+    var highlight: MathNode? = null
+
+    /** Positions of the highlighted part, with marks where the result cuts spaces. */
+    val marks = MathBrailleMarks()
+
     fun node(node: MathNode, level: String) {
+      if (node === highlight) {
+        marks.start(sb)
+        nodeUnmarked(node, level)
+        marks.end(sb)
+      } else {
+        nodeUnmarked(node, level)
+      }
+    }
+
+    private fun nodeUnmarked(node: MathNode, level: String) {
       if (node !is MathNode.Row && node !is MathNode.Num && !node.isMinus()) rowStart = false
       if (pendingLevel != null) {
         val invisible = node is MathNode.Op && node.text in MathSymbols.INVISIBLE

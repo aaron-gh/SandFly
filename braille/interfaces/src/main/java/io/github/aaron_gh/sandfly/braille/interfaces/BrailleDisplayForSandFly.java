@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.braille.interfaces;
 
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 
 /** Exposes some BrailleDisplay behavior to TalkBack. */
 public interface BrailleDisplayForSandFly {
@@ -47,4 +48,10 @@ public interface BrailleDisplayForSandFly {
 
   /** Toggles braille on screen overlay. */
   void toggleBrailleOnScreenOverlay();
+
+  /**
+   * Shows an equation being explored, in Nemeth or UEB braille as the Math braille code setting
+   * says, with the current part marked by dots 7 and 8; null for both removes it.
+   */
+  default void showMath(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {}
 }

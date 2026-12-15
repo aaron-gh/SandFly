@@ -5,9 +5,11 @@ import android.content.Context
 import io.github.aaron_gh.sandfly.utils.R
 
 /**
- * Moves through the parts of an equation: next and previous move between the items on one level,
- * such as the terms of a sum; down moves into an item, such as from a fraction to its numerator,
- * and up moves back out.
+ * Moves through the parts of an equation, as MathCAT does for NVDA: next and previous move between
+ * the items on one level, such as the terms of a sum, and past the last item of a part out to the
+ * level above ("out of numerator"); in moves into an item, such as from a fraction to its numerator
+ * ("in numerator"), and out moves back. A number or name of several characters can be entered
+ * character by character. Each move returns what to say.
  */
 class MathNavigator(private val context: Context, val root: MathNode) {
   private val speech = MathSpeech(context)
@@ -18,48 +20,77 @@ class MathNavigator(private val context: Context, val root: MathNode) {
    */
   data class Part(val node: MathNode, val place: String?, val parts: List<Part>? = null)
 
-  private class Level(val parts: List<Part>, var index: Int)
+  private class Level(val parts: List<Part>, var index: Int) {
+    val current: Part
+      get() = parts[index]
+  }
 
   private val levels = ArrayList<Level>()
 
   init {
-    levels.add(Level(partsOf(root).ifEmpty { listOf(Part(root, null)) }, 0))
+    // The items of a row, or the whole of anything else, such as a lone fraction or matrix.
+    val top = if (root is MathNode.Row) partsOf(root) else emptyList()
+    levels.add(Level(top.ifEmpty { listOf(Part(root, null)) }, 0))
   }
 
   val current: Part
-    get() = levels.last().let { it.parts[it.index] }
+    get() = levels.last().current
 
-  fun speakCurrent(): String = speech.speakPart(current.node, current.place)
+  /** What to say for the current part: its place, when it has one, and its words. */
+  fun speakCurrent(): String = speakEntering(current)
 
   fun speakAll(): String = speech.speak(root)
 
-  /** Moves to the next part on this level; false at the last. */
-  fun next(): Boolean {
-    val level = levels.last()
-    if (level.index + 1 >= level.parts.size) return false
-    level.index++
-    return true
+  private fun speakEntering(part: Part): String {
+    val words = speech.speakPart(part.node, null)
+    return if (part.place.isNullOrEmpty()) words else s(R.string.math_in, part.place) + ", " + words
   }
 
-  fun previous(): Boolean {
+  /**
+   * Moves to the next part, leaving the parts it is in when this was their last ("out of
+   * denominator"). At the last part of all, stays and says "end of math".
+   */
+  fun next(): String = move(forward = true)
+
+  fun previous(): String = move(forward = false)
+
+  private fun move(forward: Boolean): String {
+    // How many levels to leave to find a part after this one.
+    var depth = levels.size - 1
+    while (depth >= 0) {
+      val level = levels[depth]
+      val target = level.index + if (forward) 1 else -1
+      if (target in level.parts.indices) break
+      depth--
+    }
+    if (depth < 0) {
+      return s(if (forward) R.string.math_end else R.string.math_start)
+    }
+    val left = ArrayList<String>()
+    while (levels.size - 1 > depth) {
+      levels.removeAt(levels.size - 1)
+      levels.last().current.place?.let { left.add(s(R.string.math_out_of, it)) }
+    }
     val level = levels.last()
-    if (level.index == 0) return false
-    level.index--
-    return true
+    level.index += if (forward) 1 else -1
+    return (left + speakEntering(level.current)).joinToString(", ")
   }
 
-  /** Moves into the current part; false when it has no parts. */
-  fun down(): Boolean {
+  /** Moves into the current part, to its first part. */
+  fun zoomIn(): String {
     val parts = current.parts ?: partsOf(current.node)
-    if (parts.isEmpty()) return false
+    if (parts.isEmpty()) return s(R.string.math_zoomed_in)
     levels.add(Level(parts, 0))
-    return true
+    return speakCurrent()
   }
 
-  fun up(): Boolean {
-    if (levels.size <= 1) return false
+  /** Moves out to the part this one is in, and says it whole. */
+  fun zoomOut(): String {
+    if (levels.size <= 1) return s(R.string.math_zoomed_out) + ", " + speakAll()
     levels.removeAt(levels.size - 1)
-    return true
+    val parent = current
+    val words = speech.speakPart(parent.node, null)
+    return listOfNotNull(parent.place, words).joinToString(", ")
   }
 
   private fun s(id: Int, vararg args: Any) = context.getString(id, *args)
@@ -116,6 +147,13 @@ class MathNavigator(private val context: Context, val root: MathNode) {
           val cells = row.mapIndexed { c, cell -> Part(cell, s(R.string.math_column, c + 1)) }
           Part(spoken, s(R.string.math_row, r + 1), cells)
         }
+      // A number or name of several characters, character by character.
+      is MathNode.Num ->
+        if (node.text.length > 1) node.text.map { Part(MathNode.Num(it.toString()), null) }
+        else emptyList()
+      is MathNode.Ident ->
+        if (node.text.length > 1) node.text.map { Part(MathNode.Ident(it.toString()), null) }
+        else emptyList()
       else -> emptyList()
     }
 }

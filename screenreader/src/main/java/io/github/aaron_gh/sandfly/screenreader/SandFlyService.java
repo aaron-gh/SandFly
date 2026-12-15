@@ -3385,6 +3385,16 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /** Returns the active TalkBack instance, or {@code null} if not available. */
+  /**
+   * Shows an equation being explored on the braille display, in Nemeth or UEB as its Math braille
+   * code setting says; null for both removes it.
+   */
+  public void showMathOnBrailleDisplay(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (brailleDisplay != null) {
+      brailleDisplay.showMath(nemeth, ueb);
+    }
+  }
+
   public static @Nullable SandFlyService getInstance() {
     return instance;
   }

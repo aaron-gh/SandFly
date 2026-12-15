@@ -337,14 +337,16 @@ Short parts are read in short forms, such as "x squared", "a over b" and "square
 
 #### Explore math {#reading-math-explore}
 
-**Explore math** moves through the parts of the equation in the focused item. Choose **Math** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
+**Explore math** moves through the parts of the equation in the focused item, as MathCAT does in NVDA. Choose **Math** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
 
-- Swipe right or left: the next or previous part on the same level, such as the next term of a sum.
-- Swipe down: the parts inside the current part, such as the numerator and denominator of a fraction.
-- Swipe up: back to the level above.
+- Swipe right or left: the next or previous part on the same level, such as the next term of a sum. Past the last part of a fraction, root or other part, the explorer moves out of it and on, such as "out of numerator, in denominator, 2".
+- Swipe down: into the current part, such as "in numerator, x plus 1". A number or name of several characters, such as 365 or sin, is entered character by character.
+- Swipe up: back out to the part around it.
 - Double-tap: reads the whole equation.
 
-At the first or last part, or a part with nothing inside it, SandFly reads the part again. A part inside another is read with its place: "numerator", "denominator", "base", "exponent", "subscript", "radicand", "index", "lower limit", "upper limit", "below" or "above"; in a matrix, "row" and "column". Any other gesture, or moving focus to another item, ends the explorer.
+A part is read with its place when you move into it: "in numerator", "in denominator", "in base", "in exponent", "in subscript", "in radicand", "in index", "in lower limit", "in upper limit", "in below" or "in above", and "in row" and "in column" in a matrix. At either end of the equation, SandFly says "start of math" or "end of math"; at a part with nothing inside it, "zoomed in all the way"; and at the whole equation, "zoomed out all the way". Any other gesture, or moving focus to another item, ends the explorer.
+
+On a braille display, the whole equation is shown in the **Math braille code** while you explore, with dots 7 and 8 under the first and last cells of the current part.
 
 In an item with text, the explorer reads the LaTeX in it, or else the parts of the text with math symbols, such as x² + 2x + 1 = 0, without the words around them.
 

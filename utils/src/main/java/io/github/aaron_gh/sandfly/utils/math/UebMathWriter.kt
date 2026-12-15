@@ -164,10 +164,16 @@ object UebMathWriter {
   /** Relations, written with a space on each side as in print. */
   private val SPACED = MathSymbols.RELATIONS
 
-  fun write(node: MathNode): String {
+  fun write(node: MathNode): String = write(node, null)
+
+  /** [node] in UEB, with the first and last cells of [highlight] marked with dots 7 and 8. */
+  fun write(node: MathNode, highlight: MathNode?): String {
     val writer = Writer()
+    writer.highlight = highlight
     writer.node(node)
-    var text = writer.sb.toString().replace(Regex("\u2800+"), "\u2800").trim(SPACE)
+    var text = MathBrailleMarks.mark(writer.sb.toString(), writer.marks)
+      .replace(Regex("\u2800+"), "\u2800")
+      .trim(SPACE)
     if (writer.hasLetters) {
       // Grade 1: a word indicator, or a passage for an expression with spaces.
       text = if (text.contains(SPACE)) "$GRADE1$GRADE1$GRADE1$text$SPACE${dots("56-3")}"
@@ -183,7 +189,20 @@ object UebMathWriter {
     /** Whether the last cells written are digits in numeric mode. */
     var numeric = false
 
+    var highlight: MathNode? = null
+    val marks = MathBrailleMarks()
+
     fun node(node: MathNode) {
+      if (node === highlight) {
+        marks.start(sb)
+        nodeUnmarked(node)
+        marks.end(sb)
+      } else {
+        nodeUnmarked(node)
+      }
+    }
+
+    private fun nodeUnmarked(node: MathNode) {
       when (node) {
         is MathNode.Row -> node.children.forEach { node(it) }
         is MathNode.Num -> number(node.text)

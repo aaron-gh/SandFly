@@ -67,29 +67,33 @@ class MathSpeechTest {
   fun navigatesParts() {
     val nav = MathNavigator(context, LatexParser.parse("\\frac{x+1}{2}=y"))
     assertEquals("fraction x plus 1 over 2, end fraction", nav.speakCurrent())
-    assertTrue(nav.down())
-    assertEquals("numerator, x plus 1", nav.speakCurrent())
-    assertTrue(nav.down())
-    assertEquals("x", nav.speakCurrent())
-    assertTrue(nav.next())
-    assertEquals("plus", nav.speakCurrent())
-    assertTrue(nav.up())
-    assertTrue(nav.next())
-    assertEquals("denominator, 2", nav.speakCurrent())
-    assertFalse(nav.next())
-    assertFalse(nav.down())
-    assertTrue(nav.up())
-    assertTrue(nav.next())
-    assertEquals("equals", nav.speakCurrent())
-    assertFalse(nav.up())
+    assertEquals("start of math", nav.previous())
+    assertEquals("in numerator, x plus 1", nav.zoomIn())
+    assertEquals("x", nav.zoomIn())
+    assertEquals("zoomed in all the way", nav.zoomIn())
+    assertEquals("plus", nav.next())
+    assertEquals("1", nav.next())
+    // Past the end of the numerator: out of it, into the denominator.
+    assertEquals("out of numerator, in denominator, 2", nav.next())
+    assertEquals("equals", nav.next())
+    assertEquals("y", nav.next())
+    assertEquals("end of math", nav.next())
+    assertEquals("zoomed out all the way, fraction x plus 1 over 2, end fraction equals y", nav.zoomOut())
   }
 
   @Test
   fun navigatesTables() {
     val nav = MathNavigator(context, LatexParser.parse("\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}"))
-    assertEquals("row 1, 1, 2", nav.speakCurrent())
-    assertTrue(nav.down())
-    assertTrue(nav.next())
-    assertEquals("column 2, 2", nav.speakCurrent())
+    assertEquals("in row 1, 1, 2", nav.zoomIn())
+    assertEquals("in column 1, 1", nav.zoomIn())
+    assertEquals("in column 2, 2", nav.next())
+    assertEquals("out of row 1, in row 2, 3, 4", nav.next())
+  }
+
+  @Test
+  fun navigatesDigits() {
+    val nav = MathNavigator(context, LatexParser.parse("123"))
+    assertEquals("1", nav.zoomIn())
+    assertEquals("2", nav.next())
   }
 }
