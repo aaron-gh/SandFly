@@ -123,6 +123,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
         .append('"')
       return note.toString()
     }
+    /**
+     * Each Rewind and Fast forward: the app shown, the media session used and its playback state,
+     * and whether the session or the media key did it.
+     */
+    @JvmField val mediaCommands = ReportNotes(MAX_ENTRIES)
+
     /** What played and recorded, each time that changed; see [AudioNotes]. */
     @JvmField val audio = ReportNotes(MAX_AUDIO_ENTRIES)
 

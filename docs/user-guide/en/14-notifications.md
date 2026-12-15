@@ -16,6 +16,7 @@ Some features need notification access for SandFly, which Android settings give:
 - The SandFly notification list.
 - Ending the call in progress of an app, such as WhatsApp, with **End call**. See [](#commands-calls).
 - Repeating the caller of an app's call with **Verbosity** > **Announce caller**. See [](#verbosity-announcements).
+- **Rewind** and **Fast forward** in most apps. Without notification access, these commands send the rewind or fast forward media key, which few apps take, and say "Notification access is off".
 
 To give notification access, select **Turn on notification access** on the **When to read**, **Stop reading** or **Summary and time** screen, and turn on SandFly in the list. The item is shown only while SandFly has no notification access. SandFly connects to notifications only while SandFly is on.
 

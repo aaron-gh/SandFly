@@ -54,6 +54,19 @@ class MediaSeekTest {
     assertEquals(65_000, MediaSeek.newPosition(55_000, MediaSeek.STEP_MS, duration = null))
   }
 
+  @Test
+  fun noteSaysWhichStepsTheSessionTakes() {
+    assertEquals(
+      "com.example.player, state 3, position -1, seek yes, rewind no, fast forward no",
+      MediaSeek.describe(
+        "com.example.player",
+        PlaybackState.STATE_PLAYING,
+        position = -1,
+        actions = PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_PLAY,
+      ),
+    )
+  }
+
   private fun state(state: Int, position: Long, updated: Long, speed: Float): PlaybackState =
     PlaybackState.Builder()
       .setState(state, position, speed, updated)

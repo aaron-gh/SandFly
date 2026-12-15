@@ -10,6 +10,7 @@ import android.media.session.PlaybackState
 import android.os.SystemClock
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
@@ -26,19 +27,52 @@ object MediaSeek {
   /** How far a step moves the position. */
   const val STEP_MS = 10_000L
 
-  /** Moves the playing media [STEP_MS] forward, or back if not [forward]. */
+  /** What a step did. */
+  enum class Result {
+    /** The playing app's session moved the position, or ran its own rewind or fast forward. */
+    SESSION,
+    /** No session could, and the media key was sent. */
+    MEDIA_KEY,
+    /** Notification access is off, so no session was seen, and the media key was sent. */
+    NO_ACCESS,
+  }
+
+  /**
+   * Moves the playing media [STEP_MS] forward, or back if not [forward], and notes for problem
+   * reports which session it used, in [app], the app shown, and what it did.
+   */
   @JvmStatic
-  fun seek(context: Context, forward: Boolean): Boolean {
-    val controller = activeController(context)
-    if (controller != null && seek(controller, forward)) {
-      return true
+  fun seek(context: Context, forward: Boolean, app: String): Result {
+    val command = if (forward) "Fast forward" else "Rewind"
+    val sessions = sessions(context)
+    val controller = sessions?.let { activeController(it) }
+    val result =
+      when {
+        controller != null && seek(controller, forward) -> Result.SESSION
+        sessions == null -> Result.NO_ACCESS
+        else -> Result.MEDIA_KEY
+      }
+    ReportNotes.mediaCommands.add(
+      "$command in ${app.ifEmpty { "no app" }}: " +
+        when {
+          sessions == null -> "no notification access"
+          controller == null -> "no media session"
+          else -> describe(controller)
+        } +
+        if (result == Result.SESSION) "; done by the session" else "; media key sent"
+    )
+    if (result != Result.SESSION) {
+      sendMediaKey(context, forward)
     }
-    val audioManager = context.getSystemService(AudioManager::class.java) ?: return false
+    return result
+  }
+
+  private fun sendMediaKey(context: Context, forward: Boolean) {
+    val audioManager = context.getSystemService(AudioManager::class.java) ?: return
     val keyCode =
       if (forward) KeyEvent.KEYCODE_MEDIA_FAST_FORWARD else KeyEvent.KEYCODE_MEDIA_REWIND
     audioManager.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, keyCode))
     audioManager.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, keyCode))
-    return true
   }
 
   private fun seek(controller: MediaController, forward: Boolean): Boolean {
@@ -67,6 +101,12 @@ object MediaSeek {
     return false
   }
 
+  /** The session's package and the playback state a step depends on, for problem reports. */
+  private fun describe(controller: MediaController): String {
+    val state = controller.playbackState ?: return "${controller.packageName}, no playback state"
+    return describe(controller.packageName, state.state, state.position, state.actions)
+  }
+
   /** The position at [now], in [SystemClock.elapsedRealtime] terms, of media in [state]. */
   internal fun currentPosition(state: PlaybackState, now: Long): Long {
     if (state.state != PlaybackState.STATE_PLAYING || state.lastPositionUpdateTime <= 0) {
@@ -82,18 +122,37 @@ object MediaSeek {
     return if (duration == null) moved else moved.coerceAtMost(duration)
   }
 
-  /** The session of the app playing media, or the most recent one, if SandFly may see them. */
-  private fun activeController(context: Context): MediaController? {
-    val manager = context.getSystemService(MediaSessionManager::class.java) ?: return null
-    val sessions =
-      try {
-        manager.getActiveSessions(ComponentName(context, NotificationListService.COMPONENT_CLASS))
-      } catch (e: SecurityException) {
-        // Notification access is off.
-        LogUtils.d(TAG, "No access to media sessions")
-        return null
-      }
-    return sessions.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
-      ?: sessions.firstOrNull()
+  /**
+   * The playback state of the session of [packageName], in [playbackState] at [position] with
+   * [actions], as a problem report note says it.
+   */
+  internal fun describe(
+    packageName: String,
+    playbackState: Int,
+    position: Long,
+    actions: Long,
+  ): String {
+    fun has(action: Long) = if (actions and action != 0L) "yes" else "no"
+    return "$packageName, state $playbackState, position $position, " +
+      "seek ${has(PlaybackState.ACTION_SEEK_TO)}, " +
+      "rewind ${has(PlaybackState.ACTION_REWIND)}, " +
+      "fast forward ${has(PlaybackState.ACTION_FAST_FORWARD)}"
   }
+
+  /** The active media sessions, or null when SandFly may not see them. */
+  private fun sessions(context: Context): List<MediaController>? {
+    val manager = context.getSystemService(MediaSessionManager::class.java) ?: return null
+    return try {
+      manager.getActiveSessions(ComponentName(context, NotificationListService.COMPONENT_CLASS))
+    } catch (e: SecurityException) {
+      // Notification access is off.
+      LogUtils.d(TAG, "No access to media sessions")
+      null
+    }
+  }
+
+  /** The session of the app playing media, or the most recent one. */
+  private fun activeController(sessions: List<MediaController>): MediaController? =
+    sessions.firstOrNull { it.playbackState?.state == PlaybackState.STATE_PLAYING }
+      ?: sessions.firstOrNull()
 }
