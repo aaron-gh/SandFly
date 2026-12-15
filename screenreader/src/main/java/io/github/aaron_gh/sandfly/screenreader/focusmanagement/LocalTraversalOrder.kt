@@ -252,6 +252,9 @@ private constructor(
   override fun containsNode(node: AccessibilityNodeInfoCompat): Boolean =
     fullOrder("whether a node is in the order")?.containsNode(node) == true
 
+  override fun isBuiltWithout(node: AccessibilityNodeInfoCompat): Boolean =
+    full?.containsNode(node) == false
+
   override fun getSpeakingNodesCache(): MutableMap<AccessibilityNodeInfoCompat, Boolean> =
     tree.speakingNodes
 

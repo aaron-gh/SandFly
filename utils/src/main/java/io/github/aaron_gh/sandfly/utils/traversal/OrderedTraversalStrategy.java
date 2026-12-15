@@ -132,6 +132,14 @@ public class OrderedTraversalStrategy implements TraversalStrategy {
   }
 
   /**
+   * Returns whether the whole order is built and {@code node} is not in it. Unlike {@link
+   * #containsNode}, never builds an order that is not built yet.
+   */
+  public boolean isBuiltWithout(AccessibilityNodeInfoCompat node) {
+    return !containsNode(node);
+  }
+
+  /**
    * Whether a node in the order lists children of which none could be read from the app, so that
    * the order is incomplete.
    */
