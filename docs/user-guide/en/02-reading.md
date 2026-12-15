@@ -393,7 +393,8 @@ In an item with text, the explorer reads the LaTeX in it, or else the parts of t
 - a table of numbers, with labels in the first column and a series in each column of numbers;
 - a chart whose bars, points or slices are labelled with their values, as accessible chart libraries such as Highcharts label them on web pages;
 - a list of labelled values in text, such as "Jan: 32, Feb: 40, Mar: 28";
-- a chart drawn as an image, read by the AI service for image descriptions, when on-device AI answers or **Describe image** may send images to it. SandFly plays the progress tones while it waits.
+- the description of an item named as a chart, with values in a list such as "Awake 19%, REM 6%, Light 50%, Deep 23%", as in Samsung Health;
+- a chart drawn as an image, or an item of an app whose description begins with "Chart" or whose resource ID names a chart, with no data in its description: read by the AI service for image descriptions, when on-device AI answers or **Describe image** may send images to it. SandFly plays the progress tones while it waits.
 
 SandFly says "Chart explorer" and what the chart shows: its kind, title, the number of bars, points or slices, the lowest and highest values with their labels, and whether the values are rising, falling or show no clear trend; for a pie chart, the largest slice and its share. Then:
 
@@ -401,7 +402,7 @@ SandFly says "Chart explorer" and what the chart shows: its kind, title, the num
 - Swipe down or up: the next or previous series, at the same point, such as "series 2 of 3, Osaka".
 - Double-tap: plays the series as tones, one for each point, as an audio graph.
 
-Any other gesture, or moving focus to another item, ends the explorer. The **Math and science** item offers **Explore chart** when the focused item has chart data, or is an image named as a chart, such as "Bar chart of sales"; the command tries any image.
+Any other gesture, or moving focus to another item, ends the explorer. The **Math and science** item offers **Explore chart** when the focused item has chart data, is an image named as a chart, such as "Bar chart of sales", or is a chart of an app, such as "Chart, Blood oxygen"; the command tries any image.
 
 ### Copy text from screen {#reading-copy-text}
 

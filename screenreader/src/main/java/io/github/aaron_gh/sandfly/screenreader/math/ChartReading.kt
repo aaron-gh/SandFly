@@ -62,6 +62,9 @@ object ChartReading {
       ?: Chart.fromPointLabels(leafLabels(node), kind, label)
       ?: node.text?.let { Chart.fromText(it.toString(), kind) }
       ?: node.contentDescription?.let { Chart.fromText(it.toString(), kind) }
+      // A chart of an app that describes its data in a list, as Samsung Health does:
+      // "Chart from Galaxy Watch9, Sleep time 6 hours 51 minutes, ..., Awake19%,REM6%,Light50%".
+      ?: label?.takeIf { Chart.namesChart(it) }?.let { Chart.fromList(it, kind, titleOf(it)) }
   }
 
   /**
@@ -129,6 +132,34 @@ object ChartReading {
   fun isImage(node: AccessibilityNodeInfoCompat): Boolean =
     Role.getRole(node) == Role.ROLE_IMAGE || Role.getRole(node) == Role.ROLE_IMAGE_BUTTON ||
       chromeRole(node) in setOf("image", "img", "graphicsDocument", "canvas")
+
+  /**
+   * Whether [node] is a chart of an app drawn without its data, to read with AI: an item of an
+   * app, not a web page, that isn't a control, has no text, and whose description begins with
+   * "Chart" or "Graph", as "Chart, Blood oxygen" in Samsung Health, or whose resource ID or class
+   * names a chart, as id_xy_chart or LineChart.
+   */
+  @JvmStatic
+  fun isAppChart(node: AccessibilityNodeInfoCompat): Boolean {
+    // A chart is drawn: an item with text, such as a heading "Chart", isn't one.
+    if (chromeRole(node).isNotEmpty() || !node.text.isNullOrEmpty()) return false
+    if (Role.getRole(node) !in CHART_ROLES) return false
+    val label = node.contentDescription?.toString()?.trim()
+    if (label != null && CHART_NAME.containsMatchIn(label)) return true
+    val id = node.viewIdResourceName?.substringAfterLast('/')
+    if (id != null && CHART_ID.matches(id)) return true
+    val className = node.className?.toString()?.substringAfterLast('.')
+    return className != null && (className.endsWith("Chart") || className.endsWith("Graph"))
+  }
+
+  /** Roles of the views apps draw charts in, not controls. */
+  private val CHART_ROLES = setOf(Role.ROLE_NONE, Role.ROLE_VIEW_GROUP, Role.ROLE_IMAGE)
+
+  /** A description that begins by naming its item a chart: "Chart, Blood oxygen". */
+  private val CHART_NAME = Regex("^(chart|graph)\\b", RegexOption.IGNORE_CASE)
+
+  /** A resource ID whose last word is chart or graph: id_xy_chart, sleepChart. */
+  private val CHART_ID = Regex("(.*[_.])?(chart|graph)|.*[a-z0-9](Chart|Graph)")
 
   /** Chrome's role of [node], or "" for a node that isn't a web element, which has none. */
   private fun chromeRole(node: AccessibilityNodeInfoCompat): String =

@@ -67,7 +67,7 @@ object MathExplorer {
       beginChart(service, node, it)
       return true
     }
-    if (!ChartReading.isImage(node)) {
+    if (!ChartReading.isImage(node) && !ChartReading.isAppChart(node)) {
       speak(service.getString(R.string.chart_none))
       return false
     }
