@@ -115,6 +115,46 @@ class ScriptBuilderLuaTest {
   }
 
   @Test
+  fun audioDeviceTriggers_runForTheirChangeAndName_withTheDeviceValues() {
+    val macro = JSONObject(BuiltScriptMacros.macroJson(Macros.Macro("m", "", listOf(Macros.SpeakText("Hi")))))
+    val draft =
+      JSONObject()
+        .put(
+          "triggers",
+          JSONArray()
+            .put(JSONObject().put("id", "on").put("when", ScriptBuilder.WHEN_AUDIO_CONNECT).put("text", "Buds").put("macro", macro))
+            .put(JSONObject().put("id", "off").put("when", ScriptBuilder.WHEN_AUDIO_DISCONNECT).put("text", "").put("macro", macro)),
+        )
+    val host = Host()
+    val engine = LuaEngine(host, false)
+    engine.start(prelude, 32L * 1024 * 1024)
+    engine.runMain("local manifest = {}\n" + ScriptBuilder.code(draft), "main.lua")
+
+    fun device(name: String, connected: Boolean) =
+      engine.dispatch(
+        JSONObject()
+          .put("type", "audioDevice")
+          .put("data", JSONObject().put("name", name).put("type", "bluetooth").put("connected", connected))
+          .toString()
+      )
+    device("Galaxy Buds2", connected = true)
+    device("Car kit", connected = true)
+    device("Car kit", connected = false)
+    engine.close()
+
+    assertEquals(emptyList<String>(), host.errors)
+    val hooks = host.calls.last { it.first == "hooks" }.second!!.getJSONArray("names")
+    assertEquals(listOf("audioDevice"), (0 until hooks.length()).map { hooks.getString(it) })
+    val runs = host.calls.filter { it.first == "macros.run" }.map { it.second!! }
+    assertEquals(listOf("macros/on.json", "macros/off.json"), runs.map { it.getString("file") })
+    assertEquals(listOf(true, true), runs.map { it.optBoolean("ifNoneRunning") })
+    val values = runs.map { it.getJSONObject("values") }
+    assertEquals(listOf("Galaxy Buds2", "Car kit"), values.map { it.getString("audio.device") })
+    assertEquals(listOf("on", "off"), values.map { it.getString("audio.connected") })
+    assertEquals("bluetooth", values[0].getString("audio.type"))
+  }
+
+  @Test
   fun macrosRun_passesIfNoneRunningOnlyWhenTrue() {
     val host = Host()
     val engine = LuaEngine(host, false)

@@ -22,6 +22,7 @@ import android.content.pm.PackageManager
 import androidx.annotation.StringRes
 import androidx.core.content.edit
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
@@ -264,6 +265,7 @@ object Macros {
     TIME("time", R.string.notification_summary_time_title),
     DATE("date", R.string.status_item_date),
     BATTERY("battery", R.string.title_pref_battery_level_interval),
+    AUDIO("audio", R.string.macro_value_audio),
   }
 
   /** A device control [DeviceActions.CONTROLS] names is the value with this before its name. */
@@ -481,6 +483,8 @@ object Macros {
    * checks, or null when it has none. With [silentStop], the macro stops without speech when the
    * item of a step isn't found or a Wait until times out. [folder] is the name of the folder it is
    * listed in among the macros of [app], or null for none; it changes only where it is listed.
+   * [onConnect] and [onDisconnect] run it when an audio output they match connects or
+   * disconnects, or are null when it doesn't run then.
    */
   data class Macro(
     val id: String,
@@ -493,7 +497,53 @@ object Macros {
     val actionsCondition: Condition = Condition(),
     val silentStop: Boolean = false,
     val folder: String? = null,
+    val onConnect: AudioDevices? = null,
+    val onDisconnect: AudioDevices? = null,
   )
+
+  /**
+   * The audio outputs that run a macro when they connect or disconnect: any output, any Bluetooth
+   * output, any wired one, or the output named [name], ignoring case.
+   */
+  data class AudioDevices(val kind: Kind, val name: String = "") {
+    enum class Kind(val key: String) {
+      ANY("any"),
+      BLUETOOTH("bluetooth"),
+      WIRED("wired"),
+      NAMED("named"),
+    }
+
+    fun matches(change: AudioDeviceChanges.Change): Boolean =
+      when (kind) {
+        Kind.ANY -> true
+        Kind.BLUETOOTH -> change.kind == AudioDeviceChanges.Kind.BLUETOOTH
+        Kind.WIRED -> change.kind == AudioDeviceChanges.Kind.WIRED
+        Kind.NAMED -> change.name.equals(name, ignoreCase = true)
+      }
+  }
+
+  /** The values a run started by an audio output change has: its name, kind, and on or off. */
+  const val AUDIO_DEVICE_VALUE = "audio.device"
+  const val AUDIO_TYPE_VALUE = "audio.type"
+  const val AUDIO_CONNECTED_VALUE = "audio.connected"
+
+  /** The values of a run started by [change]. */
+  fun audioValues(change: AudioDeviceChanges.Change): Map<String, String> =
+    mapOf(
+      AUDIO_DEVICE_VALUE to change.name.take(MAX_VALUE_CHARS),
+      AUDIO_TYPE_VALUE to change.kind.key,
+      AUDIO_CONNECTED_VALUE to if (change.connected) "on" else "off",
+    )
+
+  /**
+   * The macros among [macros] that [change] runs, in their order. A script's macros, which aren't
+   * among the user's, never are.
+   */
+  fun runBy(macros: List<Macro>, change: AudioDeviceChanges.Change): List<Macro> =
+    macros.filter { (if (change.connected) it.onConnect else it.onDisconnect)?.matches(change) == true }
+
+  /** Whether one of [macros] runs when an audio output connects or disconnects. */
+  fun useAudioDevices(macros: List<Macro>): Boolean = macros.any { it.onConnect != null || it.onDisconnect != null }
 
   /** Why the steps of a macro can't run, at the step [index]. */
   data class Problem(val index: Int, @StringRes val message: Int)
@@ -1527,10 +1577,25 @@ object Macros {
               .apply { if (shortcuts) macro.shortcutToken?.let { put("shortcut", it) } }
               .apply { if (macro.silentStop) put("silentStop", true) }
               .apply { macro.folder?.let { put("folder", it) } }
+              .apply { macro.onConnect?.let { put("onConnect", audioDevicesToJson(it)) } }
+              .apply { macro.onDisconnect?.let { put("onDisconnect", audioDevicesToJson(it)) } }
           )
         }
       }
       .toString()
+
+  private fun audioDevicesToJson(outputs: AudioDevices): JSONObject =
+    JSONObject().put("kind", outputs.kind.key).apply {
+      if (outputs.kind == AudioDevices.Kind.NAMED) put("name", outputs.name)
+    }
+
+  /** The outputs saved by [audioDevicesToJson], or null for none or a kind this version lacks. */
+  private fun audioDevicesFromJson(json: JSONObject?): AudioDevices? {
+    val kind = AudioDevices.Kind.entries.firstOrNull { it.key == json?.optString("kind") } ?: return null
+    if (kind != AudioDevices.Kind.NAMED) return AudioDevices(kind)
+    val name = json!!.optString("name").trim().take(MAX_LABEL)
+    return if (name.isEmpty()) null else AudioDevices(kind, name)
+  }
 
   private fun stepToJson(step: Step): JSONObject =
     when (step) {
@@ -1733,6 +1798,8 @@ object Macros {
             conditionFromJson(item.optJSONArray("actionsCondition")),
             item.optBoolean("silentStop", false),
             if (item.isNull("folder")) null else folderName(item.optString("folder")),
+            audioDevicesFromJson(item.optJSONObject("onConnect")),
+            audioDevicesFromJson(item.optJSONObject("onDisconnect")),
           )
         if (moveAppTests && !item.has("app")) withAppOfCondition(macro) else macro
       } catch (e: JSONException) {

@@ -154,6 +154,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.search.UniversalSearchManag
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandActor;
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandProcessor;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.PeriodicDataProvider;
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges;
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter;
 import io.github.aaron_gh.sandfly.screenreader.audio.AccessibilityAudioWatcher;
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
@@ -970,6 +971,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   private @Nullable TouchExplorerReset touchExplorerReset;
   private PauseController pauseController;
   private AudioDeviceRouter audioDeviceRouter;
+  // Audio outputs that connect and disconnect, for the macros and scripts that run then.
+  private @Nullable AudioDeviceChanges audioDeviceChanges;
   private @Nullable AccessibilityAudioWatcher accessibilityAudioWatcher;
   private @Nullable AccessibilityAudioVolumeKeys accessibilityAudioVolumeKeys;
 
@@ -1327,6 +1330,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (audioDeviceRouter != null) {
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
+    }
+    if (audioDeviceChanges != null) {
+      audioDeviceChanges.shutdown();
+      audioDeviceChanges = null;
     }
     BluetoothKeepAwake.shutdown();
 
@@ -3515,6 +3522,30 @@ public class SandFlyService extends AccessibilityServiceCompat
         });
     audioDeviceRouter = new AudioDeviceRouter(this);
     audioDeviceRouter.startMonitoring();
+    audioDeviceChanges =
+        new AudioDeviceChanges(
+            this,
+            new AudioDeviceChanges.Listener() {
+              @Override
+              public boolean wantsChanges() {
+                return isServiceActive()
+                    && !PauseController.isPaused()
+                    && (MacroRunner.runsOnAudioDevices(SandFlyService.this)
+                        || (scriptHost != null && scriptHost.wantsAudioDevices()));
+              }
+
+              @Override
+              public void onChanges(List<AudioDeviceChanges.Change> changes) {
+                MacroRunner.runOnAudioDevices(SandFlyService.this, changes);
+                if (scriptHost != null) {
+                  for (AudioDeviceChanges.Change change : changes) {
+                    scriptHost.onAudioDevice(
+                        change.getName(), change.getKind().getKey(), change.getConnected());
+                  }
+                }
+              }
+            });
+    audioDeviceChanges.start();
     BluetoothKeepAwake.start(this);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
       accessibilityAudioWatcher = new AccessibilityAudioWatcher(this);
@@ -5272,6 +5303,10 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (audioDeviceRouter != null) {
       audioDeviceRouter.shutdown();
       audioDeviceRouter = null;
+    }
+    if (audioDeviceChanges != null) {
+      audioDeviceChanges.shutdown();
+      audioDeviceChanges = null;
     }
     BluetoothKeepAwake.shutdown();
     if (keyComboManager != null) {

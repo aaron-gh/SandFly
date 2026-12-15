@@ -822,7 +822,7 @@ end
 local HOOKS = {
   'focus', 'speech', 'notification', 'announcement', 'windowChange', 'appEnter', 'appLeave',
   'settingChange', 'button', 'textChange', 'contentChange', 'event', 'actions', 'scroll',
-  'selectionChange', 'click', 'longClick', 'inputFocus',
+  'selectionChange', 'click', 'longClick', 'inputFocus', 'audioDevice',
 }
 local handlers = {}
 for _, name in ipairs(HOOKS) do
@@ -1983,6 +1983,7 @@ local dispatchers = {
   windowChange = plain('windowChange'),
   appEnter = plain('appEnter'),
   appLeave = plain('appLeave'),
+  audioDevice = plain('audioDevice'),
   settingChange = function(data) notify('settingChange', data.key, data.value) end,
   button = function(data) notify('button', data.key) end,
   command = run_command,

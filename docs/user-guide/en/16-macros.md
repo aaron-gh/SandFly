@@ -73,6 +73,7 @@ The screen of a macro has:
 - **Run only when**: a condition that has to be met for the macro to run. **Always** by default. When the condition isn't met, the macro does nothing, and **Run now** says "Macro not run. Run only when: not met". See [](#macros-conditions).
 - **App**: the app the macro runs in, or **All apps**, the default. A macro with an app runs only while that app is in front; elsewhere, **Run now** says "Macro not run. Runs only in" and the name of the app.
 - **Folder**: the folder that the macro is listed in, or **No folder**. See [](#macros-folders).
+- **Run when an audio device connects** and **Run when an audio device disconnects**: run the macro when an audio device connects or disconnects: **Any device**, **Bluetooth device**, **Wired headphones**, which includes USB audio devices, or one device by name. The list names the devices connected now and those connected before. **Off** by default. See [](#macros-audio-devices).
 - **Show in Actions**: lists the macro in the **Actions** menu and the **Actions** reading control of every item in its app, or in every app for **All apps**, after the actions of the app. Choosing it there runs the macro. Off by default.
 - **Show in Actions only when**: shown with **Show in Actions** on. A condition that has to be met for the focused item to list the macro. With a condition, the macro counts as an action of the item for **Change reading control automatically**, so the **Actions** reading control is selected on it; without one it doesn't.
 - **Stop silently on Not found or Timed out**: the macro stops without speech when the item of a step isn't found or a **Wait until** runs out of time. Off by default.
@@ -145,7 +146,7 @@ To see what an item has in each field and which item types it is, use **Inspect 
 
 Value names use letters, digits, dots, dashes and underscores. Values are kept between runs, for all your macros together.
 
-The texts of **Speak text**, **Type text** and the steps above can hold values as `{name}`, and these values that every run has: `{item}`, the text of the focused item; `{clipboard}`; `{time}`; `{date}`; `{battery}`, the battery level; and `{device.wifi}` and the like, the state of a device setting.
+The texts of **Speak text**, **Type text** and the steps above can hold values as `{name}`, and these values that every run has: `{item}`, the text of the focused item; `{clipboard}`; `{time}`; `{date}`; `{battery}`, the battery level; `{audio}`, the names of the connected audio devices, such as Bluetooth headphones, separated by commas; and `{device.wifi}` and the like, the state of a device setting.
 
 To add a value to a text, choose **Insert value** under the text field, then the value. The values that your steps keep are listed first. SandFly types the name of the value at the cursor, in braces. A text can have up to 10,000 characters, and so can a value.
 
@@ -163,7 +164,7 @@ The tests are:
 - **App in front**: an app is in front.
 - **Keyboard shown**: the on-screen keyboard is shown.
 - **Screen locked**: the lock screen is shown.
-- **Value**: a value contains a text, or, with **Contains** empty, is set. The name can also be one of the values every run has, without braces, such as `battery` or `device.bluetooth`; a device setting that is a switch is `on` or `off`. With **Regular expression**, the text is a regular expression, found anywhere in the value and ignoring case. See [](#speech-regular-expressions).
+- **Value**: a value contains a text, or, with **Contains** empty, is set. The name can also be one of the values every run has, without braces, such as `battery`, `audio` or `device.bluetooth`; a device setting that is a switch is `on` or `off`, so `device.bluetooth` is whether Bluetooth is on, not whether a device is connected. `audio` is set while an audio device is connected. With **Regular expression**, the text is a regular expression, found anywhere in the value and ignoring case. See [](#speech-regular-expressions).
 
 When a condition has tests, **Add test** first asks for **Join with and** or **Join with or**. Choose a test for these actions:
 
@@ -226,6 +227,7 @@ Recorded steps find items by their whole text, as a regular expression. Edit the
 - The **Actions** menu or reading control, with **Show in Actions** on.
 - A home screen shortcut, with **Add to home screen**.
 - A voice command: say the name of the macro, or "run the" name "macro". A custom voice command can run it too. See [](#voice-commands).
+- An audio device that connects or disconnects, with **Run when an audio device connects** or **Run when an audio device disconnects**. See [](#macros-audio-devices).
 - **Run now** on the macro screen.
 
 In the **Macros** category of command lists, such as when you add a gesture or keyboard shortcut, the macros are listed by folder and app, in this order:
@@ -236,6 +238,18 @@ In the **Macros** category of command lists, such as when you add a gesture or k
 - **Macros**: the folder commands, **Stop macro** and **Record a macro**.
 
 Starting a macro stops the macro that is running. The **Stop macro** command stops the macro running. Deleting a macro removes it from the gestures, keys and menus that run it.
+
+### Run a macro when an audio device connects {#macros-audio-devices}
+
+To run a macro when headphones connect, such as one with a **Speak text** step that says `{battery}` and a step that runs the **Read notifications** command:
+
+1. Open the macro.
+2. Choose **Run when an audio device connects**.
+3. Choose **Any device**, **Bluetooth device**, **Wired headphones** or the name of the device.
+
+The macro runs about 1.5 seconds after the device connects, with the screen on or off, and also while the phone is locked. A device that disconnects and connects again within that time doesn't run it. It doesn't run for devices connected when SandFly starts, while SandFly is paused, or while another macro runs. **Run only when** and **App** still apply. When one device runs several macros, they run one after another.
+
+A run started this way has these values: `{audio.device}`, the name of the device; `{audio.type}`, `bluetooth` or `wired`; and `{audio.connected}`, `on` when it connected and `off` when it disconnected.
 
 ### Inspect items for macros {#macros-inspect}
 

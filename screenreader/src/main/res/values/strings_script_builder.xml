@@ -551,4 +551,14 @@
     <string name="script_builder_rule_for_row">Each row like the one it is in</string>
     <!-- Script builder: a rule for every item like the inspected one. -->
     <string name="script_builder_rule_for_item_choice">Each item like the inspected one</string>
+    <!-- Kind of trigger: an audio device, such as Bluetooth headphones, connects. [CHAR LIMIT=60] -->
+    <string name="script_builder_when_audio_connect">When an audio device connects</string>
+    <!-- Kind of trigger: an audio device, such as Bluetooth headphones, disconnects. [CHAR LIMIT=60] -->
+    <string name="script_builder_when_audio_disconnect">When an audio device disconnects</string>
+    <!-- A trigger. %1$s is a text the name of the audio device has. [CHAR LIMIT=NONE] -->
+    <string name="script_builder_when_audio_connect_value">When an audio device connects: %1$s</string>
+    <!-- A trigger. %1$s is a text the name of the audio device has. [CHAR LIMIT=NONE] -->
+    <string name="script_builder_when_audio_disconnect_value">When an audio device disconnects: %1$s</string>
+    <!-- Option of an audio device trigger: a text the name of the device has, such as Buds. [CHAR LIMIT=40] -->
+    <string name="script_builder_device_name">Device name</string>
 </resources>
