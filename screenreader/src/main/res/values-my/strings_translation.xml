@@ -66,7 +66,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>၊ စနစ်ထည့်သွင်းမထားပါ</string>
-    <string name="translation_service_on_device">စက်ပေါ်တွင်</string>
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g> မှ <xliff:g id="target" example="English">%2$s</xliff:g> သို့</string>
     <string name="translation_title">ဘာသာပြန်ခြင်း</string>
     <string name="translation_untranslated_none">မရှိ</string>

@@ -3215,7 +3215,6 @@
     <string name="keep_screen_on_now_on">स्क्रिन अन राखियो</string>
     <string name="keep_screen_on_now_off">स्क्रिन टाइमआउट हुन दिइयो</string>
     <string name="title_pref_ai_descriptions_service">वर्णनका लागि एआई सेवा</string>
-    <string name="title_pref_ai_translation_service">अनुवादका लागि एआई सेवा</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> का सेटिङहरूमा भएको मोडेल</string>
     <string name="gesture_trainer_finding_touch_cancelled">औंला उठ्नुअघि नै Android ले स्पर्श रद्द गर्‍यो, जसरी यसले हत्केला ठानेको स्पर्शका लागि गर्छ।</string>

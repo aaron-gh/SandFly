@@ -3211,7 +3211,6 @@
     <string name="keep_screen_on_now_on">স্ক্ৰীন অন ৰখা হৈছে</string>
     <string name="keep_screen_on_now_off">স্ক্ৰীনৰ সময়সীমা অনুমতি দিয়া হৈছে</string>
     <string name="title_pref_ai_descriptions_service">বিৱৰণৰ বাবে এআই সেৱা</string>
-    <string name="title_pref_ai_translation_service">অনুবাদৰ বাবে এআই সেৱা</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>ৰ ছেটিঙত থকা মডেল</string>
     <string name="gesture_trainer_finding_touch_cancelled">আঙুলি উঠোৱাৰ আগতেই Androidএ স্পৰ্শটো বাতিল কৰিলে, যিদৰে ই হাতৰ তলুৱা বুলি ধৰা স্পৰ্শৰ ক্ষেত্ৰত কৰে।</string>

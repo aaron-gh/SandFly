@@ -135,7 +135,7 @@ When an account is signed in, **SandFly account** shows its name and address. Ch
 
 ### SandFly Pro as the AI service {#pro-ai-service}
 
-With SandFly Pro active, you can choose **SandFly Pro** in **AI services** > **AI service**. SandFly Pro then describes images and screens, answers questions about them, describes the camera view in Live recognition and translates with the **AI service** option, without an API key. When you activate a code and no other service is in use, SandFly uses SandFly Pro. For the AI services, see [](#descriptions-ai-services).
+With SandFly Pro active, you can choose **SandFly Pro** in **AI services** > **AI service**. SandFly Pro then describes images and screens, answers questions about them, describes the camera view in Live recognition and translates with **Same as AI services** in **Translation** > **Translation service**, without an API key. When you activate a code and no other service is in use, SandFly uses SandFly Pro. For the AI services, see [](#descriptions-ai-services).
 
 While SandFly Pro is the AI service and isn't active, SandFly says "SandFly Pro is not active. Enter a code in SandFly Pro settings."
 

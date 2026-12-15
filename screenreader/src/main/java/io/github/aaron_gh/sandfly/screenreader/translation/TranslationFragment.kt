@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferen
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
@@ -63,19 +64,13 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     super.onCreatePreferences(savedInstanceState, rootKey)
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext())
-    onClick("pref_translation_service_choice") { chooseService() }
+    TranslationChoice.migrate(requireContext())
+    onClick(KEY_SERVICE) { chooseService() }
     onClick("pref_translation_source_choice") { chooseSource() }
     onClick("pref_translation_target_choice") { chooseTarget() }
     onClick(KEY_SECOND_TARGET) { chooseSecondTarget() }
     onClick(KEY_SWAP) { swap() }
     onClick(KEY_FIELD_TARGET) { chooseFieldTarget() }
-    AiUsePreference.setUp(
-      this,
-      find(KEY_AI_SERVICE),
-      AiUse.TRANSLATION,
-      R.string.title_pref_ai_translation_service,
-    )
-    onClick(KEY_ON_DEVICE_MODEL) { chooseOnDeviceModel() }
     onClick("pref_translation_auto_service_choice") { chooseAutoService() }
     onClick("pref_translation_untranslated_choice") { chooseUntranslated() }
     for (key in listOf(TranslationSettings.PREF_AUTO, TranslationSettings.PREF_NOTIFICATIONS)) {
@@ -103,7 +98,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
 
   /** Shows the download of a model for translation as it goes. */
   private val modelsChanged: () -> Unit = {
-    if (isAdded) find(KEY_ON_DEVICE_MODEL).summary = onDeviceModelSummary()
+    if (isAdded) find(KEY_SERVICE).summary = choiceSummary(choice())
   }
 
   /** Lists the downloaded languages again as each downloads, and says each quarter of the way. */
@@ -126,18 +121,8 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
 
   private fun refresh() {
     if (!isAdded) return
-    val service = service()
     val source = TranslationSettings.source(prefs)
-    find("pref_translation_service_choice").summary = serviceSummary(service)
-    // Automatic translation never uses the AI service.
-    find(KEY_AI_SERVICE).apply {
-      isVisible = service == TranslationService.AI
-      AiUsePreference.refresh(this, AiUse.TRANSLATION)
-    }
-    find(KEY_ON_DEVICE_MODEL).apply {
-      isVisible = service == TranslationService.AI && (models.answersRequests() || models.translationChoices().isNotEmpty())
-      summary = onDeviceModelSummary()
-    }
+    find(KEY_SERVICE).summary = choiceSummary(choice())
     find("pref_translation_source_choice").summary = source?.let { TranslationLanguages.name(it) } ?: getString(R.string.translation_detect)
     find("pref_translation_target_choice").summary = targetLabel()
     find(KEY_SECOND_TARGET).apply {
@@ -331,91 +316,120 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   private fun languages(): List<String> =
     TranslationLanguages.sorted(if (service() == TranslationService.ON_DEVICE) onDevice?.languages else null)
 
-  private fun chooseService() {
-    val choices = TranslationService.entries.filter { it != TranslationService.ON_DEVICE || onDevice != null }
-    AlertDialog.Builder(requireContext())
-      .setTitle(R.string.title_pref_translation_service)
-      .setSingleChoiceItems(choices.map { getString(it.label) }.toTypedArray(), choices.indexOf(service())) {
-        dialog,
-        which ->
-        dialog.dismiss()
-        val chosen = choices[which]
-        TranslationSettings.setService(prefs, chosen)
-        refresh()
-        // A service that needs a key asks for it at once.
-        when (TranslationSettings.missing(prefs, chosen)) {
-          TranslationSettings.Missing.API_KEY -> askKey(chosen)
-          TranslationSettings.Missing.ADDRESS -> askAddress()
-          null -> {}
-        }
-      }
-      .setNegativeButton(R.string.on_device_ai_cancel, null)
-      .show()
-  }
+  private fun choice(): TranslationChoice = TranslationChoice.current(prefs, onDevice != null)
 
   /**
-   * The model for translation; for a model that only translates and isn't downloaded, its download
-   * progress or the size to download.
+   * What translates, as Translation service shows it: the service, model or AI service and its
+   * model, with "not set up", or the download of a model that isn't on the phone yet.
    */
-  private fun onDeviceModelSummary(): String {
-    (if (models.answersRequests()) models.translationModel() else models.translationOnlyModel())?.let { return it.name }
-    val chosen =
-      LocalModel.translationOnlyChoices.firstOrNull { OnDeviceAiSettings.isTranslationModel(prefs, it) }
-        ?: return sameLabel()
+  private fun choiceSummary(choice: TranslationChoice): String =
+    when (choice) {
+      TranslationChoice.MlKit -> serviceSummary(TranslationService.ON_DEVICE)
+      is TranslationChoice.Web -> serviceSummary(choice.service)
+      is TranslationChoice.Model -> modelSummary(choice.model)
+      is TranslationChoice.Provider -> AiUsePreference.summary(requireContext(), prefs, AiUse.TRANSLATION)
+      TranslationChoice.SameAsAiServices -> {
+        val label = getString(R.string.dictation_ai_same)
+        if (AiTextRequests.isSetUp(requireContext(), AiUse.TRANSLATION)) label
+        else getString(R.string.translation_service_not_set_up, label)
+      }
+    }
+
+  /** The name of [model], with its download progress or size while it isn't on the phone. */
+  private fun modelSummary(model: LocalModel): String {
+    if (models.store.isInstalled(model)) return model.name
     val state = models.state
     val status =
-      if (state is LocalModelManager.State.Downloading && state.model == chosen) {
-        getString(R.string.pref_on_device_ai_downloading, DownloadProgress.percent(state.bytes, chosen.sizeBytes))
+      if (state is LocalModelManager.State.Downloading && state.model == model) {
+        getString(R.string.pref_on_device_ai_downloading, DownloadProgress.percent(state.bytes, model.sizeBytes))
       } else {
-        getString(R.string.pref_on_device_ai_download, OnDeviceAiFragment.sizeLabel(chosen))
+        getString(R.string.pref_on_device_ai_download, OnDeviceAiFragment.sizeLabel(model))
       }
-    return getString(R.string.on_device_ai_model_summary, chosen.name, status)
+    return getString(R.string.on_device_ai_model_summary, model.name, status)
   }
 
   /**
-   * The choice of no model of its own: the model of On-device AI while it answers requests,
-   * otherwise AI service for translation.
+   * Chooses what translates, from one list: ML Kit, the models that only translate, the downloaded
+   * models of On-device AI, Same as AI services, the AI services that are set up, then the web
+   * services.
    */
-  private fun sameLabel(): String =
-    getString(
-      if (models.answersRequests()) R.string.translation_on_device_model_same
-      else R.string.title_pref_ai_translation_service
-    )
-
-  /**
-   * Chooses the model for translation: Same as On-device AI, a downloaded model, or a model that
-   * only translates, which downloads when it isn't on the phone.
-   */
-  private fun chooseOnDeviceModel() {
+  private fun chooseService() {
     val context = requireContext()
-    val choices: List<LocalModel?> = listOf<LocalModel?>(null) + models.translationChoices()
+    val providers =
+      AiProvider.entries.filter { it != AiProvider.NONE && it.isOffered && it.isReady(prefs) }
+    val choices: List<TranslationChoice> =
+      listOfNotNull(TranslationChoice.MlKit.takeIf { onDevice != null }) +
+        models.translationOnlyChoices().map { TranslationChoice.Model(it) } +
+        models.downloadedModels().map { TranslationChoice.Model(it) } +
+        TranslationChoice.SameAsAiServices +
+        providers.map { TranslationChoice.Provider(it) } +
+        TranslationSettings.WEB_SERVICES.map { TranslationChoice.Web(it) }
     val labels =
       choices.map {
-        when {
-          it == null -> sameLabel()
-          it.translationOnly -> OnDeviceAiFragment.modelLabel(context, models, it)
-          else -> it.name
+        when (it) {
+          TranslationChoice.MlKit -> getString(TranslationService.ON_DEVICE.label)
+          is TranslationChoice.Web -> getString(it.service.label)
+          is TranslationChoice.Model ->
+            if (it.model.translationOnly) OnDeviceAiFragment.modelLabel(context, models, it.model)
+            else it.model.name
+          TranslationChoice.SameAsAiServices -> getString(R.string.dictation_ai_same)
+          is TranslationChoice.Provider -> getString(it.provider.label)
         }
       }
-    // A model that only translates is chosen while it downloads.
+    val current = choice()
     val checked =
-      choices.indexOf(models.translationModel()).takeIf { it > 0 }
-        ?: choices.indexOfFirst { it != null && OnDeviceAiSettings.isTranslationModel(prefs, it) }.coerceAtLeast(0)
+      choices.indexOfFirst {
+        it == current || (it is TranslationChoice.Provider && current is TranslationChoice.Provider && it.provider == current.provider)
+      }
     AlertDialog.Builder(context)
-      .setTitle(R.string.title_pref_translation_on_device_model)
+      .setTitle(R.string.title_pref_translation_service)
       .setSingleChoiceItems(labels.toTypedArray(), checked) { dialog, which ->
         dialog.dismiss()
-        val chosen = choices[which]
-        if (chosen != null && OnDeviceAiFragment.support(models, prefs, chosen) == OnDeviceAiSettings.Support.NOT_ENOUGH_RAM) {
-          Toast.makeText(context, R.string.on_device_ai_model_too_big, Toast.LENGTH_LONG).show()
-        } else {
-          models.setTranslationModel(chosen)
-          if (chosen != null && !models.store.isInstalled(chosen)) download(chosen)
-          refresh()
-        }
+        choose(choices[which])
       }
       .setNegativeButton(R.string.on_device_ai_cancel, null)
       .show()
+  }
+
+  private fun choose(chosen: TranslationChoice) {
+    when (chosen) {
+      is TranslationChoice.Model -> {
+        if (OnDeviceAiFragment.support(models, prefs, chosen.model) == OnDeviceAiSettings.Support.NOT_ENOUGH_RAM) {
+          Toast.makeText(requireContext(), R.string.on_device_ai_model_too_big, Toast.LENGTH_LONG).show()
+          return
+        }
+        TranslationChoice.set(prefs, chosen)
+        // Lets the previous model for translation go.
+        models.setTranslationModel(chosen.model)
+        if (!models.store.isInstalled(chosen.model)) download(chosen.model)
+      }
+      // SandFly Pro's server chooses its model; the others go on to the choice of model.
+      is TranslationChoice.Provider ->
+        if (chosen.provider != AiProvider.SANDFLY_PRO) {
+          AiUsePreference.chooseModel(this, AiUse.TRANSLATION, chosen.provider) {
+            TranslationChoice.set(prefs, TranslationChoice.Provider(chosen.provider, AiUse.TRANSLATION.chosenModel(prefs)))
+            models.setTranslationModel(null)
+            refresh()
+          }
+          return
+        } else {
+          TranslationChoice.set(prefs, chosen)
+          models.setTranslationModel(null)
+        }
+      else -> {
+        TranslationChoice.set(prefs, chosen)
+        models.setTranslationModel(null)
+      }
+    }
+    refresh()
+    // A service that needs a key asks for it at once.
+    if (chosen is TranslationChoice.Web) {
+      when (TranslationSettings.missing(prefs, chosen.service)) {
+        TranslationSettings.Missing.API_KEY -> askKey(chosen.service)
+        TranslationSettings.Missing.ADDRESS -> askAddress()
+        null -> {}
+      }
+    }
   }
 
   /** Downloads [model], after asking when the connection is metered. */
@@ -690,9 +704,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     /** Second language, shown while the source language is detected. */
     const val KEY_SECOND_TARGET = "pref_translation_second_target_choice"
     const val KEY_FIELD_TARGET = "pref_translation_field_target_choice"
-    const val KEY_AI_SERVICE = "pref_translation_ai_service_choice"
-    /** On-device model for translation, shown while the AI service option uses on-device AI. */
-    const val KEY_ON_DEVICE_MODEL = "pref_translation_on_device_model_choice"
+    const val KEY_SERVICE = "pref_translation_service_choice"
     /** Swap languages, shown while a source language is chosen. */
     const val KEY_SWAP = "pref_translation_swap_action"
     /** After Automatic translation and before Speech. */

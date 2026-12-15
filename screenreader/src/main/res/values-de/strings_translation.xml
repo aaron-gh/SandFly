@@ -68,7 +68,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, nicht eingerichtet</string>
-    <string name="translation_service_on_device">Auf dem Gerät</string>
     <string name="translation_swapped">Von <xliff:g id="source" example="German">%1$s</xliff:g> nach <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Übersetzung</string>
     <string name="translation_untranslated_none">Keine</string>

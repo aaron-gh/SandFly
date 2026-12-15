@@ -68,7 +68,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, ekki uppsett</string>
-    <string name="translation_service_on_device">Í tækinu</string>
     <string name="translation_swapped">Þýða úr: <xliff:g id="source" example="German">%1$s</xliff:g>. Þýða yfir á: <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Þýðing</string>
     <string name="translation_untranslated_none">Ekkert</string>

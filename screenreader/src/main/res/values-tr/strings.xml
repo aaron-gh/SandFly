@@ -3215,7 +3215,6 @@
     <string name="keep_screen_on_now_on">Ekran açık tutuluyor</string>
     <string name="keep_screen_on_now_off">Ekran zaman aşımına izin verildi</string>
     <string name="title_pref_ai_descriptions_service">Açıklamalar için yapay zeka hizmeti</string>
-    <string name="title_pref_ai_translation_service">Çeviri için yapay zeka hizmeti</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> ayarlarındaki model</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android, dokunmayı parmak kalkmadan iptal etti. Avuç içi olarak algıladığı dokunmalarda bunu yapar.</string>

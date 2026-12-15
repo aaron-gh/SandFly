@@ -3200,7 +3200,6 @@
     <string name="keep_screen_on_now_on">ဖန်သားပြင်ကို ဖွင့်ထားသည်</string>
     <string name="keep_screen_on_now_off">ဖန်သားပြင် အချိန်ကုန်ခွင့်ပြုထားသည်</string>
     <string name="title_pref_ai_descriptions_service">ရှင်းလင်းချက်များအတွက် AI ဝန်ဆောင်မှု</string>
-    <string name="title_pref_ai_translation_service">ဘာသာပြန်ရန်အတွက် AI ဝန်ဆောင်မှု</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>၊ <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> ဆက်တင်များရှိ မော်ဒယ်</string>
     <string name="gesture_trainer_finding_touch_cancelled">တို့ထိမှုကို မကြွမီ Android က ပယ်ဖျက်လိုက်သည်၊ လက်ဖဝါးဟု ယူဆသော တို့ထိမှုအတွက် ပြုလုပ်သကဲ့သို့။</string>

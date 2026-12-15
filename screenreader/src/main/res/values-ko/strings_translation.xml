@@ -66,7 +66,6 @@
     <string name="translation_service_libretranslate">LibreTranslate</string>
     <string name="translation_service_microsoft">Microsoft Translator</string>
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, 설정되지 않음</string>
-    <string name="translation_service_on_device">온디바이스</string>
     <string name="translation_swapped"><xliff:g id="source" example="German">%1$s</xliff:g>에서 <xliff:g id="target" example="English">%2$s</xliff:g>(으)로</string>
     <string name="translation_title">번역</string>
     <string name="translation_untranslated_none">없음</string>

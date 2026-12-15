@@ -173,7 +173,7 @@ The guidance uses the text that text recognition finds on the phone, a few frame
 
 ### AI services {#descriptions-ai-services}
 
-**AI services**, in the main SandFly settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with the **AI service** option and by other features that use AI. Descriptions and translation can each use another service; see [](#descriptions-service-per-use).
+**AI services**, in the main SandFly settings, chooses what describes images and screens and answers questions about them. The same service is used by Live recognition, by translation with **Same as AI services** and by other features that use AI. Descriptions and translation can each use another service; see [](#descriptions-service-per-use).
 
 The screen has these items:
 
@@ -209,11 +209,11 @@ The **AI service** reading control, off by default, changes the same setting. Sw
 
 Descriptions and translation can each use a service other than the one in **AI services** > **AI service**, such as Gemini for descriptions and DeepSeek for translation:
 
-1. Go to **Image and screen descriptions** > **AI service for descriptions**, or **Translation** > **AI service for translation**. The translation setting is shown while **Translation service** is **AI service**.
+1. Go to **Image and screen descriptions** > **AI service for descriptions**. For translation, choose the service in **Translation** > **Translation service**; see [](#translation-service).
 2. Choose **Same as AI services** (the default), or a service that is set up.
 3. For a service, choose its model: **Model in** _service_ **settings**, a model from the list of the service, or **Enter a model name**. SandFly Pro has no model choice.
 
-When the chosen service is no longer set up, the setting shows "not set up", and the service in **AI services** is used. While **Use on-device AI** is on, the on-device model is used for both. Other features, such as voice commands with AI, use the service in **AI services**. The **AI service** reading control changes only the service in **AI services**.
+When the chosen service is no longer set up, the setting shows "not set up", and the service in **AI services** is used. While **Use on-device AI** is on, the on-device model is used for descriptions, and for translation with **Same as AI services**. Other features, such as voice commands with AI, use the service in **AI services**. The **AI service** reading control changes only the service in **AI services**.
 
 #### Gemini settings {#descriptions-gemini}
 
@@ -232,7 +232,7 @@ Images, screenshots and questions that you send are sent to the service in use. 
 
 On-device AI describes images and screens with a vision model on the phone, with no API key and nothing sent over the network after the download. It is slower than an AI service and uses more battery. It needs a phone with a 64-bit ARM processor and enough memory for the model, and isn't available on watches.
 
-While **Use on-device AI** is on, **Describe image**, **Describe screen**, questions, Live recognition and translation with the **AI service** option use the model on the phone instead of the AI service. **Detailed image descriptions** must also be on. Translation can use another downloaded model; see [](#translation-on-device-model).
+While **Use on-device AI** is on, **Describe image**, **Describe screen**, questions, Live recognition and translation with **Same as AI services** use the model on the phone instead of the AI service. **Detailed image descriptions** must also be on. Translation can use another downloaded model, also while **Use on-device AI** is off; see [](#translation-on-device-model).
 
 #### Download a model {#descriptions-on-device-download}
 
@@ -243,7 +243,7 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 
 **Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
 
-Models that only translate, such as **Hy-MT3 1.8B**, aren't in this list. Choose them in **Translation** > **On-device model for translation**. See [](#translation-on-device-model).
+Models that only translate, such as **Hy-MT3 1.8B**, aren't in this list. Choose them in **Translation** > **Translation service**. See [](#translation-on-device-model).
 
 **LFM3-VL 2B** replaces **LFM2.5-VL 1.6B** and **LFM2.5-VL 3B**, which are no longer in the list. When one of them is the chosen model, **Model** shows **LFM3-VL 2B**, and the downloaded LFM2.5-VL model describes images until **LFM3-VL 2B** is downloaded. SandFly then deletes the LFM2.5-VL model. **LFM3-VL 2B** needs about 6 GB of memory. On a phone with less, a downloaded **LFM2.5-VL 1.6B** stays in use until you delete it in **Manage models**; without it, the default is the largest model that fits, such as **Qwen2-VL 2B** on a phone with 4 GB and **LLaVA-OneVision 0.5B** on a phone with 3 GB.
 

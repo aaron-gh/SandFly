@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Pantalla sempre acendida</string>
     <string name="keep_screen_on_now_off">Tempo de espera da pantalla permitido</string>
     <string name="title_pref_ai_descriptions_service">Servizo de IA para descricións</string>
-    <string name="title_pref_ai_translation_service">Servizo de IA para tradución</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Modelo da configuración de <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android cancelou o toque antes de levantar o dedo, como fai cun toque que interpreta como a palma da man.</string>

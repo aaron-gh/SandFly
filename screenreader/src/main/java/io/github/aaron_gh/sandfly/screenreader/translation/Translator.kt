@@ -46,6 +46,11 @@ import org.json.JSONException
 class Translator(context: Context) {
   private val appContext = context.applicationContext
   private val prefs: SharedPreferences = SharedPreferencesUtils.getSharedPreferences(appContext)
+
+  init {
+    TranslationChoice.migrate(appContext)
+  }
+
   private val handler = Handler(Looper.getMainLooper())
   // One thread, which ends when it has been idle for a while.
   private val worker =

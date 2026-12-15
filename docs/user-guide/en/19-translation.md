@@ -11,7 +11,7 @@ The command is in the **Reading** category in **Commands** and has no gesture by
 1. Move focus to an item, or let SandFly read something.
 2. Run **Translate last spoken phrase**.
 
-SandFly reads the translation. When the text is already in the target language, SandFly says "Already in" and the language. With **On-device** and **Detect language**, text with letters in two scripts, such as English text with its role said in Arabic, is translated from the language of the script that has most of its letters. When there is nothing to translate, SandFly says "Nothing to translate".
+SandFly reads the translation. When the text is already in the target language, SandFly says "Already in" and the language. With **On-device (ML Kit)** and **Detect language**, text with letters in two scripts, such as English text with its role said in Arabic, is translated from the language of the script that has most of its letters. When there is nothing to translate, SandFly says "Nothing to translate".
 
 If you run the command again right after, SandFly translates the same original text again, not the translation, so a language you changed in between takes effect. A translation is kept until the text or the settings change, so running the command again doesn't send the text to the service again.
 
@@ -36,38 +36,35 @@ Text over 5,000 characters isn't translated; select a part of it instead. If the
 ### Choose the translation service {#translation-service}
 
 1. Go to **Translation** > **Translation service**.
-2. Choose a service.
+2. Choose what translates.
 
-The services are:
+The list has, in this order:
 
-- **On-device**: translates on the phone with downloaded languages. The default on phones. Not on watches. See [](#translation-on-device).
-- **AI service**: **Hy-MT3 1.8B** when it is chosen in **On-device model for translation** and downloaded; the on-device AI model when **Use on-device AI** is on; otherwise the service in **AI service for translation**, below **Translation service**: **Same as AI services** (the default) uses the AI service in use in **AI services**, such as SandFly Pro, Gemini or Claude; or choose another service that is set up, and its model. The default on watches. See [](#descriptions-service-per-use) and [](#translation-on-device-model).
+- **On-device (ML Kit)**: translates on the phone with downloaded languages. The default on phones. Not on watches. See [](#translation-on-device).
+- The models that only translate, such as **Hy-MT3 1.8B**, with their size and the memory they need. See [](#translation-on-device-model).
+- The downloaded models of On-device AI, such as **Gemma 4 E2B**. See [](#translation-on-device-model).
+- **Same as AI services**: what **AI services** uses: the on-device AI model while **Use on-device AI** is on, otherwise the AI service in use, such as SandFly Pro, Gemini or Claude. The default on watches. See [](#descriptions-ai-services).
+- The AI services that are set up, such as **Gemini** or **Claude**. After a service, choose its model: **Model in** _service_ **settings**, a model from the list of the service, or **Enter a model name**. SandFly Pro has no model choice. The service translates also while **Use on-device AI** is on.
 - **Google Cloud Translation**, **DeepL** and **Microsoft Translator**: need your API key from the service.
 - **LibreTranslate**: needs the address of a LibreTranslate server, such as `https://libretranslate.com` or your own server, and an API key if the server needs one.
 
-When you choose a service that needs an API key or an address, SandFly asks for it at once. The settings of the service are then in a category of their own on the **Translation** screen, such as **DeepL settings**:
+**Translation service** shows what translates, with the model of an AI service when one is chosen. When you choose a service that needs an API key or an address, SandFly asks for it at once. The settings of the service are then in a category of their own on the **Translation** screen, such as **DeepL settings**:
 
 - The API key item, such as **DeepL API key**: paste the key and choose **Save**. To remove it, clear the field and choose **Save**.
 - **Address**, for LibreTranslate: the address of the server. It must start with `https://`.
 - **Region**, for Microsoft Translator: the Azure region of your Translator resource, such as `westeurope`. Leave it empty for a global resource (**Global**).
 
-A service that isn't ready shows "not set up" after its name. Text that you translate is sent to the service, except with **On-device**, or with **AI service** while on-device AI is on or **Hy-MT3 1.8B** translates. API keys stay on the phone: exported settings don't include them.
+A service that isn't ready shows "not set up" after its name. An AI service that is no longer set up shows "not set up", and the service in **AI services** is used. Text that you translate is sent to the service, except with **On-device (ML Kit)**, an on-device model, or **Same as AI services** while on-device AI is on. API keys stay on the phone: exported settings don't include them.
 
-### Choose the on-device AI model for translation {#translation-on-device-model}
+### On-device AI models for translation {#translation-on-device-model}
 
-While **Translation service** is **AI service**, **On-device model for translation**, below **AI service for translation**, sets the on-device AI model for translations:
+A model in **Translation service** translates on the phone, with **Use on-device AI** on or off, and needs no other model of On-device AI. It isn't used for **Describe image** or other requests unless it is also the model of On-device AI.
 
-1. Go to **Translation** > **On-device model for translation**.
-2. Choose a model:
-  - **Same as On-device AI** (the default): the model in **AI services** > **On-device AI** > **Model**. While **Use on-device AI** is off, this item is **AI service for translation**, and translations go to that service.
-  - A downloaded model of On-device AI. Listed only while **Use on-device AI** is on.
-  - **Hy-MT3 1.8B**: a model that only translates. It works with **Use on-device AI** on or off, and with no model of On-device AI downloaded.
+The downloaded models of On-device AI are listed. Download them in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, **Translation service** is **Same as AI services**.
 
-Download models of On-device AI in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses **Same as On-device AI** again.
+**Hy-MT3 1.8B** (1.8 GB, experimental) is a translation model from Tencent for about 100 languages. It needs about 4 GB of memory, and is listed when the phone has enough memory or it is downloaded. When you choose it and it isn't downloaded, SandFly downloads it; on mobile data, SandFly asks first. **Translation service** shows the download progress, and translations use **Same as AI services** until the download finishes. Delete it in **AI services** > **On-device AI** > **Manage models**.
 
-**Hy-MT3 1.8B** (1.8 GB, experimental) is a translation model from Tencent for about 100 languages. It needs about 4 GB of memory and isn't used for **Describe image** or other requests. When you choose it and it isn't downloaded, SandFly downloads it; on mobile data, SandFly asks first. **On-device model for translation** shows the download progress, and translations use **Same as On-device AI** until the download finishes. Delete it in **AI services** > **On-device AI** > **Manage models**.
-
-**Hy-MT3 1.8B** is told only the target language. When **Translate from** is **Detect language** and **Translate text in the target language into** sets a language, SandFly identifies the language of the text on the phone, as for **On-device**, and translates text that is already in the target language into that language. Text longer than 1,500 characters is cut to its first 1,500 characters.
+**Hy-MT3 1.8B** is told only the target language. When **Translate from** is **Detect language** and **Translate text in the target language into** sets a language, SandFly identifies the language of the text on the phone, as for **On-device (ML Kit)**, and translates text that is already in the target language into that language. Text longer than 1,500 characters is cut to its first 1,500 characters.
 
 Only one on-device AI model is loaded at a time. When the model for translation is another model than the model of On-device AI, a translation unloads the model of On-device AI and loads the model for translation, and the next request for the model of On-device AI, such as **Describe image**, unloads it again. The model that is loaded stays in memory as **Keep recognition models loaded** sets. See [](#descriptions-model-settings).
 
@@ -78,11 +75,11 @@ Only one on-device AI model is loaded at a time. When the model for translation 
 - **Translate text in the target language into**: a second language for text that is already in the target language, or **Don't translate** (the default). For example, an English speaker who reads German and English can choose German here. Shown only while **Translate from** is **Detect language**.
 - **Swap languages**: swaps the languages of **Translate from** and **Translate into**, and SandFly says the new pair. Shown only while **Translate from** is a language.
 
-With **On-device**, the lists show the languages that on-device translation supports. Language detection runs on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
+With **On-device (ML Kit)**, the lists show the languages that on-device translation supports. Language detection runs on the phone. The first time, SandFly may say "Language detection is downloading. Try again in a moment."
 
 ### On-device languages {#translation-on-device}
 
-With **On-device** as the translation service or the automatic translation service, the **On-device settings** category has these items:
+With **On-device (ML Kit)** as the translation service or the automatic translation service, the **On-device (ML Kit) settings** category has these items:
 
 - **On-device languages**: lists the languages and which are downloaded. Choose a language that isn't downloaded to download it, about 30 MB, or a downloaded one to delete it.
 - **Download all languages**: downloads every language that isn't downloaded, one at a time, after a dialog with their number and size. While they download, the item shows how many are done, and SandFly announces each quarter while the **Translation** screen is open. The downloads continue after you leave the screen. Choose the item again to stop them.
@@ -96,7 +93,7 @@ The **Automatic translation** category has these settings:
 
 - **Automatic translation** (off by default): speech in another language than **Translate into** is translated before SandFly reads it, notifications included.
 - **Translate notifications** (off by default): translates only notifications, while **Automatic translation** is off.
-- **Automatic translation service**: **On-device**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** or **LibreTranslate**. **AI service** isn't offered. The default is the translation service, or **On-device** when the translation service is **AI service**.
+- **Automatic translation service**: **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** or **LibreTranslate**. AI models and services aren't offered. The default is the translation service, or **On-device (ML Kit)** when the translation service is an AI model or service.
 - **Languages not translated**: languages that SandFly reads as they are, such as languages you understand. None by default.
 
 The last two settings are available while **Automatic translation** or **Translate notifications** is on.
@@ -109,7 +106,7 @@ SandFly identifies the language of each utterance on the phone. Text that is in 
 
 The sounds and vibrations of an utterance play at once, and the words follow when the translation is ready. A translation that takes longer than 3 seconds, or fails, is replaced by the original text. SandFly keeps recent translations, so moving back to an item doesn't translate it again.
 
-With **On-device**, a language that isn't downloaded starts to download once SandFly is sure of it. While it downloads, speech is read untranslated, and when it has downloaded, SandFly reads the item you are on again, translated, unless you moved on. A notification waits for the download for up to 30 seconds.
+With **On-device (ML Kit)**, a language that isn't downloaded starts to download once SandFly is sure of it. While it downloads, speech is read untranslated, and when it has downloaded, SandFly reads the item you are on again, translated, unless you moved on. A notification waits for the download for up to 30 seconds.
 
 Notifications are translated before they are queued, so they keep their place. A notification read with a voice profile keeps the voice of that profile. Private notifications aren't translated, so their text is never sent to a service. See [](#notifications).
 

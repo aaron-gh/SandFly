@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">اسکرین آن رکھی گئی</string>
     <string name="keep_screen_on_now_off">اسکرین کا ٹائم آؤٹ فعال</string>
     <string name="title_pref_ai_descriptions_service">تفصیلات کیلئے AI سروس</string>
-    <string name="title_pref_ai_translation_service">ترجمے کیلئے AI سروس</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>، <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model"><xliff:g id="service" example="Claude">%1$s</xliff:g> کی ترتیبات والا ماڈل</string>
     <string name="gesture_trainer_finding_touch_cancelled">‏Android نے ٹچ کو اٹھنے سے پہلے منسوخ کر دیا، جیسا کہ وہ ہتھیلی سمجھے جانے والے ٹچ کے لیے کرتا ہے۔</string>

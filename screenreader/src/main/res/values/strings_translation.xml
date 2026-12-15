@@ -5,8 +5,8 @@
     <!-- Title of the settings entry and screen for translation. [CHAR LIMIT=40] -->
     <string name="translation_title">Translation</string>
 
-    <!-- Translation service: ML Kit translation on the phone, with downloaded language models. [CHAR LIMIT=40] -->
-    <string name="translation_service_on_device">On-device</string>
+    <!-- Translation service: ML Kit translation on the phone, with downloaded language models. "ML Kit" is Google's name for it. [CHAR LIMIT=40] -->
+    <string name="translation_service_ml_kit">On-device (ML Kit)</string>
     <!-- Translation service: the on-device AI model or AI service (Gemini, Claude and others) set up in Automatic descriptions. [CHAR LIMIT=40] -->
     <string name="translation_service_ai">AI service</string>
     <!-- Translation service. Product name. [CHAR LIMIT=40] -->

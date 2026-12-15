@@ -3163,7 +3163,6 @@
   <string name="dictation_gigaam_needs_model">‏GigaAM، به مدل بارگیری‌شده نیاز دارد</string>
   <string name="title_pref_gigaam_models">‏مدل‌های GigaAM (روسی)</string>
   <string name="title_pref_ai_descriptions_service">سرویس هوش مصنوعی برای توصیف‌ها</string>
-  <string name="title_pref_ai_translation_service">سرویس هوش مصنوعی برای ترجمه</string>
   <string name="ai_use_service_model">‏<ns0:g id="service" example="Claude">%1$s</ns0:g>، <ns0:g id="model" example="claude-haiku-5">%2$s</ns0:g>
   </string>
   <string name="ai_use_settings_model">مدل در تنظیمات <ns0:g id="service" example="Claude">%1$s</ns0:g>
@@ -3403,8 +3402,6 @@
   <string name="dictation_recognition_parakeet">Parakeet (۲۵ زبان)</string>
   <string name="dictation_parakeet_needs_model">Parakeet، نیاز به دانلود مدل دارد</string>
   <string name="title_pref_parakeet_models">مدل‌های Parakeet (۲۵ زبان)</string>
-  <string name="title_pref_translation_on_device_model">مدل روی دستگاه برای ترجمه</string>
-  <string name="translation_on_device_model_same">همانند هوش مصنوعی روی دستگاه</string>
   <string name="settings_profile_selection_mode">حالت انتخاب متن</string>
   <string name="title_pref_ctrl_to_apps">کلید Ctrl در برنامه‌ها</string>
   <string name="summary_pref_ctrl_to_apps">برنامه‌هایی که فشار تکی کلید Ctrl را دریافت می‌کنند، مانند برنامه‌های دسکتاپ از راه دور</string>

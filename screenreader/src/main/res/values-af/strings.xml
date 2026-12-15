@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Skerm bly aan</string>
     <string name="keep_screen_on_now_off">Skermuitteltyd toegelaat</string>
     <string name="title_pref_ai_descriptions_service">KI-diens vir beskrywings</string>
-    <string name="title_pref_ai_translation_service">KI-diens vir vertaling</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Model in <xliff:g id="service" example="Claude">%1$s</xliff:g>-instellings</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android het die aanraking gekanselleer voordat dit opgelig is, soos vir ’n aanraking wat as ’n handpalm beskou word.</string>

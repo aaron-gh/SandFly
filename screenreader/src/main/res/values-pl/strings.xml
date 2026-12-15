@@ -2910,7 +2910,6 @@
     <string name="dictation_gigaam_needs_model">GigaAM wymaga pobrania modelu</string>
     <string name="title_pref_gigaam_models">Modele GigaAM (rosyjski)</string>
     <string name="title_pref_ai_descriptions_service">Usługa AI do opisów obrazów i ekranów</string>
-    <string name="title_pref_ai_translation_service">Usługa AI do tłumaczenia</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Model wybrany w ustawieniach usługi „<xliff:g id="service" example="Claude">%1$s</xliff:g>”</string>
     <string name="live_recognition_torch">Latarka</string>

@@ -3231,7 +3231,6 @@
     <string name="keep_screen_on_now_on">Écran maintenu allumé</string>
     <string name="keep_screen_on_now_off">Mise en veille de l\'écran autorisée</string>
     <string name="title_pref_ai_descriptions_service">Service d\'IA pour les descriptions</string>
-    <string name="title_pref_ai_translation_service">Service d\'IA pour la traduction</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Modèle défini dans les paramètres de <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android a annulé l\'appui avant le relâchement, comme pour un appui interprété comme une paume.</string>

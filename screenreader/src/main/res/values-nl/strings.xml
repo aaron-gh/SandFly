@@ -3215,7 +3215,6 @@
     <string name="keep_screen_on_now_on">Scherm blijft aan</string>
     <string name="keep_screen_on_now_off">Time-out van scherm toegestaan</string>
     <string name="title_pref_ai_descriptions_service">AI-service voor beschrijvingen</string>
-    <string name="title_pref_ai_translation_service">AI-service voor vertaling</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Model in instellingen van <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android heeft de aanraking geannuleerd voordat deze werd losgelaten, zoals bij een aanraking die als handpalm wordt gezien.</string>

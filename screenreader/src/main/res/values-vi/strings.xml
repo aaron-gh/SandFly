@@ -3196,7 +3196,6 @@
     <string name="keep_screen_on_now_on">Đã giữ màn hình luôn bật</string>
     <string name="keep_screen_on_now_off">Đã cho phép thời gian chờ khoá màn hình</string>
     <string name="title_pref_ai_descriptions_service">Dịch vụ AI cho nội dung mô tả</string>
-    <string name="title_pref_ai_translation_service">Dịch vụ AI cho bản dịch</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Mô hình trong cài đặt <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android đã huỷ thao tác chạm trước khi nhấc ngón tay, như với thao tác chạm được coi là lòng bàn tay.</string>

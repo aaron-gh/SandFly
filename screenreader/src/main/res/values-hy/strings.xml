@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Էկրանը պահվում է միացված</string>
     <string name="keep_screen_on_now_off">Էկրանի անջատման ժամանակը թույլատրված է</string>
     <string name="title_pref_ai_descriptions_service">AI ծառայություն նկարագրությունների համար</string>
-    <string name="title_pref_ai_translation_service">AI ծառայություն թարգմանության համար</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Մոդել <xliff:g id="service" example="Claude">%1$s</xliff:g>-ի կարգավորումներում</string>
     <string name="gesture_trainer_finding_touch_cancelled">Android-ը չեղարկեց հպումը մինչև մատը բարձրացնելը, ինչպես անում է ափի հպման դեպքում։</string>

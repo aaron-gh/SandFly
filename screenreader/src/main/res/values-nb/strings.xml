@@ -3214,7 +3214,6 @@
     <string name="keep_screen_on_now_on">Skjermen holdes på</string>
     <string name="keep_screen_on_now_off">Skjermtidsavbrudd tillatt</string>
     <string name="title_pref_ai_descriptions_service">AI-tjeneste for beskrivelser</string>
-    <string name="title_pref_ai_translation_service">AI-tjeneste for oversettelse</string>
     <string name="ai_use_service_model"><xliff:g id="service" example="Claude">%1$s</xliff:g>, <xliff:g id="model" example="claude-haiku-5">%2$s</xliff:g></string>
     <string name="ai_use_settings_model">Modell i innstillingene for <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="gesture_trainer_finding_touch_cancelled">Android avbrøt berøringen før fingeren ble løftet, slik det gjør for en berøring som tolkes som en håndflate.</string>
