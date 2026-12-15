@@ -1178,11 +1178,12 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
   /**
    * Sends the track to the media output while Android puts accessibility audio on the earpiece
-   * outside a call, and back to Android's choice when it stops. After a call on One UI, accessibility
-   * audio can stay on the earpiece while other audio goes back to Bluetooth or the speaker. Runs on
-   * [ROUTES]: asking Android for outputs can take hundreds of milliseconds while a call starts. With
-   * Keep speech on the phone while casting, also sends the track to a local output while Android
-   * routes it to a Wi-Fi display, which the capture policy does not cover.
+   * outside a call or while a call rings, and back to Android's choice when it stops. After a call
+   * on One UI, accessibility audio can stay on the earpiece while other audio goes back to Bluetooth
+   * or the speaker. Runs on [ROUTES]: asking Android for outputs can take hundreds of milliseconds
+   * while a call starts. With Keep speech on the phone while casting, also sends the track to a
+   * local output while Android routes it to a Wi-Fi display, which the capture policy does not
+   * cover.
    */
   private fun followMedia() {
     val am = audioManager ?: return
@@ -1390,8 +1391,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
     /**
      * Whether a track should play on the media output, of type [mediaOutput], rather than where
-     * Android routes it: outside a call, while Android routes accessibility audio ([ours]) or the
-     * track itself ([routed]) to the earpiece. [sticky] keeps it there after the track went to the
+     * Android routes it: outside a call, ringing included, while Android routes accessibility audio
+     * ([ours]) or the track itself ([routed]) to the earpiece. While a call rings, the Pixel with
+     * Android 17 already sets the earpiece as the communication device, which accessibility audio
+     * follows. [sticky] keeps it there after the track went to the
      * earpiece, until a call starts or the media output goes. A track already sent there
      * ([detoured]) stays while Android routes accessibility audio to the media output as well.
      */
@@ -1405,7 +1408,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       sticky: Boolean,
       detoured: Boolean = false,
     ): Boolean =
-      mode == AudioManager.MODE_NORMAL &&
+      (mode == AudioManager.MODE_NORMAL || mode == AudioManager.MODE_RINGTONE) &&
         mediaOutput != null &&
         mediaOutput != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE &&
         (ours == AudioDeviceInfo.TYPE_BUILTIN_EARPIECE ||
