@@ -219,8 +219,9 @@ Text that isn't in a text field, such as a message, can be edited and copied but
 Write the math in the **Math** field, typed, dictated or brailled, in any of these forms:
 
 - **Words**: "x squared plus 2 x plus 1 equals 0", "a over b", "x to the power of n", "x sub 1", "square root of x", "cube root of 8", "absolute value of x", "f of x", "sine of x", "natural log of x", "sum from i equals 1 to n of i squared", "integral from 0 to 1 of x d x", "limit as x approaches 0 of …", "plus or minus", "is less than or equal to", "pi", "infinity", Greek letter names such as "theta", and "capital delta".
+- **Science words**: units after a number, such as "9.8 meters per second squared" or "9.8 m/s^2"; "vector v", "bold v", "unit vector i" or "i hat", "cross" and "dot" between vectors, and "magnitude of v". A one-letter unit symbol, such as m, needs a space after the number: "2 m" is 2 meters, "2m" is 2 times m.
 - **Symbols**: `x^2 + 1`, `(x+1)/2`, `sqrt(x)`, `x_1`, `<=`, `>=`, `!=`, `+-`, `->`, and math characters such as ² and √.
-- **LaTeX**.
+- **LaTeX**, including `\ce{…}` for chemistry and `\SI{…}{…}` for units.
 - **Nemeth braille**: turn on **Type Nemeth braille** and type on the SandFly braille keyboard, which types braille cells in this field whatever its braille table. Comparison signs such as equals need a space on each side.
 
 **over** and `/` take the single item on each side: "1 over 2 x" is a half of x. For longer parts, use brackets, which aren't written when they hold a whole numerator, denominator, exponent or root, or "fraction … over … end fraction". **to the power of**, **sub**, **square root of** and **absolute value of** take one item, or everything up to **end power**, **end sub**, **end root** or **end absolute value**.

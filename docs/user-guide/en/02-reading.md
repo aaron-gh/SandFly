@@ -333,6 +333,12 @@ SandFly reads math in any app:
 - **Equations on web pages**: MathML in Chrome, WebView and apps that show web pages, including MathJax and KaTeX pages. An equation is one item, read as math and followed by "math", such as "x squared plus 1 equals 0, math".
 - **LaTeX in text**: LaTeX between `$` signs, `$$` signs, `\(` and `\)`, or `\[` and `\]`, or in an environment such as `\begin{equation}`, in the text of any item, such as an AI chat answer. **Verbosity** > **Read LaTeX as math** turns this off. Moving by character in a text field reads the characters.
 
+Science notation is read too:
+
+- **Chemistry**, from LaTeX's `\ce{…}`: "2 H 2 plus O 2 yields 2 H 2 O", charges such as "S O 4 2 minus", states such as "aqueous", and the equilibrium arrow.
+- **Units** after numbers, from `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, or typed text such as 9.8 m/s²: "9.8 meters per second squared".
+- **Vectors**: bold letters ("bold v"), arrows ("vector v"), hats ("i hat"), "dot" and "cross" between vectors, and "magnitude of" between bars.
+
 Short parts are read in short forms, such as "x squared", "a over b" and "square root of x". A longer part ends with "end fraction", "end root", "end power", "end sub" or "end absolute value". A matrix is read row by row, such as "the 2 by 2 matrix; row 1; a, b; row 2; c, d"; a larger matrix, or one with longer entries, says the column of each entry. A function defined by cases is read as "2 cases; case 1; x if x is greater than or equal to 0; case 2; …". On a braille display, equations and LaTeX are shown in the **Math braille code**. A braille display has one line, so a matrix is shown row after row, each row between enlarged brackets; in UEB, rows are separated by dots 4-5-6 and a space. See [](#braille-displays-settings).
 
 #### Explore math {#reading-math-explore}

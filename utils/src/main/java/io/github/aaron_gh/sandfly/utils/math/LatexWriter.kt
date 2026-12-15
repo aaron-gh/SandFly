@@ -10,6 +10,8 @@ object LatexWriter {
       is MathNode.Row -> {
         var previous: MathNode? = null
         for (child in node.children) {
+          // 9.8\,\mathrm{m}: a thin space between a number and its units.
+          if (previous is MathNode.Num && isUnit(child)) sb.append("\\,")
           // x^2 y and \frac{1}{2} x: a space after a script or structure keeps items apart.
           if (previous != null && child !is MathNode.Op && child !is MathNode.Fenced &&
             sb.isNotEmpty() && sb.last() != ' ' &&
@@ -64,8 +66,48 @@ object LatexWriter {
       is MathNode.UnderOver -> underOver(sb, node)
       is MathNode.Fenced -> fenced(sb, node)
       is MathNode.Table -> environment(sb, "matrix", node)
+      is MathNode.Chem -> appendPiece(sb, "\\ce{" + chemistry(node.body).trim() + "}")
+      is MathNode.Unit -> appendPiece(sb, "\\mathrm{" + escapeText(node.symbol) + "}")
+      is MathNode.Styled -> {
+        appendPiece(
+          sb,
+          when (node.style) {
+            MathNode.Style.BOLD -> "\\mathbf"
+            MathNode.Style.SCRIPT -> "\\mathcal"
+            MathNode.Style.FRAKTUR -> "\\mathfrak"
+          },
+        )
+        braced(sb, node.body)
+      }
     }
   }
+
+  /** mhchem's text for a chemical formula or equation, such as 2H2 + O2 -> 2H2O. */
+  private fun chemistry(node: MathNode): String =
+    when (node) {
+      is MathNode.Row -> node.children.joinToString("") { chemistry(it) }
+      is MathNode.Num, is MathNode.Ident, is MathNode.Text ->
+        (node as? MathNode.Num)?.text ?: (node as? MathNode.Ident)?.text ?: (node as MathNode.Text).text
+      is MathNode.Op ->
+        when (node.text) {
+          "+" -> " + "
+          "\u2192" -> " -> "
+          "\u2190" -> " <- "
+          "\u21cc" -> " <=> "
+          "\u2194" -> " <-> "
+          "\u00b7" -> "*"
+          MathSymbols.MINUS -> "-"
+          else -> node.text
+        }
+      is MathNode.Scripts -> {
+        val base = chemistry(node.base)
+        val sub = node.sub?.let { chemistry(it) }.orEmpty()
+        val sup = node.sup?.let { "^{" + chemistry(it).trim() + "}" }.orEmpty()
+        base + sub + sup
+      }
+      is MathNode.Fenced -> node.open + chemistry(node.body) + node.close
+      else -> write(node)
+    }
 
   private fun underOver(sb: StringBuilder, node: MathNode.UnderOver) {
     val base = node.base
@@ -254,6 +296,9 @@ object LatexWriter {
   }
 
   private fun appendPiece(sb: StringBuilder, node: MathNode) = append(sb, node)
+
+  internal fun isUnit(node: MathNode): Boolean =
+    node is MathNode.Unit || node is MathNode.Scripts && node.base is MathNode.Unit
 
   private fun endsWithCommandName(sb: StringBuilder): Boolean {
     var i = sb.length - 1

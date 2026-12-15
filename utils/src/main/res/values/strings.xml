@@ -669,4 +669,345 @@
     <!-- Spoken math: the name of a math symbol, operator, function or letter in an equation. [CHAR_LIMIT=NONE] -->
     <string name="math_aleph">aleph</string>
 
+    <!-- Spoken unit of measure, symbol m, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_m">
+        <item quantity="one">meter</item>
+        <item quantity="other">meters</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol cm, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_cm">
+        <item quantity="one">centimeter</item>
+        <item quantity="other">centimeters</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mm, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_mm">
+        <item quantity="one">millimeter</item>
+        <item quantity="other">millimeters</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol km, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometer</item>
+        <item quantity="other">kilometers</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol μm, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_um">
+        <item quantity="one">micrometer</item>
+        <item quantity="other">micrometers</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol nm, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometer</item>
+        <item quantity="other">nanometers</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol s, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_s">
+        <item quantity="one">second</item>
+        <item quantity="other">seconds</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol ms, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ms">
+        <item quantity="one">millisecond</item>
+        <item quantity="other">milliseconds</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol μs, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_us">
+        <item quantity="one">microsecond</item>
+        <item quantity="other">microseconds</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol ns, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanosecond</item>
+        <item quantity="other">nanoseconds</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol min, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_min">
+        <item quantity="one">minute</item>
+        <item quantity="other">minutes</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol h, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_h">
+        <item quantity="one">hour</item>
+        <item quantity="other">hours</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol g, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_g">
+        <item quantity="one">gram</item>
+        <item quantity="other">grams</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kg, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogram</item>
+        <item quantity="other">kilograms</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mg, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_mg">
+        <item quantity="one">milligram</item>
+        <item quantity="other">milligrams</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol μg, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ug">
+        <item quantity="one">microgram</item>
+        <item quantity="other">micrograms</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol N, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="other">newtons</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kN, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="other">kilonewtons</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol J, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="other">joules</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kJ, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="other">kilojoules</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol MJ, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="other">megajoules</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol W, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="other">watts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kW, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="other">kilowatts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol MW, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="other">megawatts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol Pa, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="other">pascals</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kPa, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="other">kilopascals</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol hPa, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hectopascal</item>
+        <item quantity="other">hectopascals</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol Hz, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="other">hertz</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kHz, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="other">kilohertz</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol MHz, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="other">megahertz</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol GHz, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="other">gigahertz</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol V, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mV, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_m_v">
+        <item quantity="one">millivolt</item>
+        <item quantity="other">millivolts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kV, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="other">kilovolts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol A, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__a">
+        <item quantity="one">ampere</item>
+        <item quantity="other">amperes</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mA, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_m_a">
+        <item quantity="one">milliampere</item>
+        <item quantity="other">milliamperes</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol Ω, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="other">ohms</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kΩ, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kilohm</item>
+        <item quantity="other">kilohms</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol MΩ, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megohm</item>
+        <item quantity="other">megohms</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol K, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelvins</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol °C, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_degc">
+        <item quantity="one">degree Celsius</item>
+        <item quantity="other">degrees Celsius</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol °F, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_degf">
+        <item quantity="one">degree Fahrenheit</item>
+        <item quantity="other">degrees Fahrenheit</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mol, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_mol">
+        <item quantity="one">mole</item>
+        <item quantity="other">moles</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mmol, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_mmol">
+        <item quantity="one">millimole</item>
+        <item quantity="other">millimoles</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol L, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__l">
+        <item quantity="one">liter</item>
+        <item quantity="other">liters</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mL, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_m_l">
+        <item quantity="one">milliliter</item>
+        <item quantity="other">milliliters</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol eV, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_e_v">
+        <item quantity="one">electronvolt</item>
+        <item quantity="other">electronvolts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol keV, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelectronvolt</item>
+        <item quantity="other">kiloelectronvolts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol MeV, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelectronvolt</item>
+        <item quantity="other">megaelectronvolts</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol C, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="other">coulombs</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol T, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">teslas</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol cd, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_cd">
+        <item quantity="one">candela</item>
+        <item quantity="other">candelas</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol lb, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_lb">
+        <item quantity="one">pound</item>
+        <item quantity="other">pounds</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol ft, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_ft">
+        <item quantity="one">foot</item>
+        <item quantity="other">feet</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol in, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_in">
+        <item quantity="one">inch</item>
+        <item quantity="other">inches</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol mi, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_mi">
+        <item quantity="one">mile</item>
+        <item quantity="other">miles</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kWh, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowatt hour</item>
+        <item quantity="other">kilowatt hours</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol Wh, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit__wh">
+        <item quantity="one">watt hour</item>
+        <item quantity="other">watt hours</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol dB, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_d_b">
+        <item quantity="one">decibel</item>
+        <item quantity="other">decibels</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol atm, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosphere</item>
+        <item quantity="other">atmospheres</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol bar, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bars</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol cal, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_cal">
+        <item quantity="one">calorie</item>
+        <item quantity="other">calories</item>
+    </plurals>
+    <!-- Spoken unit of measure, symbol kcal, after a number, as in "9.8 meters per second squared". [CHAR_LIMIT=NONE] -->
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilocalorie</item>
+        <item quantity="other">kilocalories</item>
+    </plurals>
+    <!-- Spoken math: a letter in bold, as vectors are written, as in "bold v". [CHAR_LIMIT=NONE] -->
+    <string name="math_bold">bold %1$s</string>
+    <!-- Spoken math: a letter in script, as in "script L". [CHAR_LIMIT=NONE] -->
+    <string name="math_script">script %1$s</string>
+    <!-- Spoken math: a letter in Fraktur (German) type. [CHAR_LIMIT=NONE] -->
+    <string name="math_fraktur">fraktur %1$s</string>
+    <!-- Spoken math: the dot product between two vectors, as in "bold u dot bold v". [CHAR_LIMIT=NONE] -->
+    <string name="math_dot_product">dot</string>
+    <!-- Spoken math: the cross product between two vectors, as in "bold u cross bold v". [CHAR_LIMIT=NONE] -->
+    <string name="math_cross_product">cross</string>
+    <!-- Spoken math: the magnitude (length) of a vector %1$s, written between bars. [CHAR_LIMIT=NONE] -->
+    <string name="math_magnitude">magnitude of %1$s</string>
+    <!-- Spoken units: between units, as in "meters per second". [CHAR_LIMIT=NONE] -->
+    <string name="math_per">per</string>
+    <!-- Spoken chemistry: the reaction arrow, as in "2 H 2 plus O 2 yields 2 H 2 O". [CHAR_LIMIT=NONE] -->
+    <string name="math_yields">yields</string>
+    <!-- Spoken chemistry: the equilibrium arrow of a reversible reaction. [CHAR_LIMIT=NONE] -->
+    <string name="math_equilibrium">is in equilibrium with</string>
+    <!-- Spoken chemistry: the state (aq) after a formula. [CHAR_LIMIT=NONE] -->
+    <string name="math_state_aq">aqueous</string>
+    <!-- Spoken chemistry: the state (s) after a formula. [CHAR_LIMIT=NONE] -->
+    <string name="math_state_s">solid</string>
+    <!-- Spoken chemistry: the state (l) after a formula. [CHAR_LIMIT=NONE] -->
+    <string name="math_state_l">liquid</string>
+    <!-- Spoken chemistry: the state (g) after a formula. [CHAR_LIMIT=NONE] -->
+    <string name="math_state_g">gas</string>
 </resources>

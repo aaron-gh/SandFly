@@ -37,6 +37,17 @@ class MathSpeech(private val context: Context) {
       is MathNode.UnderOver -> underOver(node)
       is MathNode.Fenced -> fenced(node)
       is MathNode.Table -> table(node, R.string.math_table)
+      is MathNode.Chem -> chemistry(node.body)
+      is MathNode.Unit -> unit(node.symbol, plural = true)
+      is MathNode.Styled ->
+        s(
+          when (node.style) {
+            MathNode.Style.BOLD -> R.string.math_bold
+            MathNode.Style.SCRIPT -> R.string.math_script
+            MathNode.Style.FRAKTUR -> R.string.math_fraktur
+          },
+          say(node.body),
+        )
     }
 
   private fun row(items: List<MathNode>): String {
@@ -46,9 +57,26 @@ class MathSpeech(private val context: Context) {
       val item = items[i]
       val previous = items.getOrNull(i - 1)
       val next = items.getOrNull(i + 1)
+      if (isUnit(item)) {
+        // Units after a number: "9.8 meters per second squared".
+        var end = i + 1
+        while (end < items.size && (isUnit(items[end]) ||
+            items[end] is MathNode.Op && (items[end] as MathNode.Op).text in UNIT_OPERATORS &&
+            end + 1 < items.size && isUnit(items[end + 1]))) {
+          end++
+        }
+        val one = (previous as? MathNode.Num)?.text == "1"
+        parts.add(units(items.subList(i, end), plural = !one))
+        i = end
+        continue
+      }
       when {
         item is MathNode.Op && item.text in MathSymbols.INVISIBLE -> {}
         item.isMinus() && isUnaryPosition(previous) -> parts.add(s(R.string.math_negative))
+        // u · v and u × v between vectors: dot and cross products.
+        item is MathNode.Op && isVector(previous) && isVector(next) &&
+          item.text in setOf("\u00b7", "\u22c5", "\u00d7") ->
+          parts.add(s(if (item.text == "\u00d7") R.string.math_cross_product else R.string.math_dot_product))
         // f(x): a one-letter function applied to its argument.
         isAppliedFunction(item, next, items.getOrNull(i + 2)) -> {
           val argument = if (next is MathNode.Fenced) next else items[i + 2]
@@ -247,7 +275,8 @@ class MathSpeech(private val context: Context) {
     val simple = body.isSimple()
     return when (node.open) {
       "|" ->
-        s(if (simple) R.string.math_absolute_value_simple else R.string.math_absolute_value, inner)
+        if (isVector(body)) s(R.string.math_magnitude, inner)
+        else s(if (simple) R.string.math_absolute_value_simple else R.string.math_absolute_value, inner)
       "\u2016" -> s(R.string.math_norm, inner)
       "\u230a" -> s(R.string.math_floor, inner)
       "\u2308" -> s(R.string.math_ceiling, inner)
@@ -315,6 +344,89 @@ class MathSpeech(private val context: Context) {
     return parts.joinToString("; ")
   }
 
+  private fun isUnit(node: MathNode?): Boolean =
+    node is MathNode.Unit || node is MathNode.Scripts && node.base is MathNode.Unit
+
+  /** A vector: bold, or with an arrow over it. */
+  private fun isVector(node: MathNode?): Boolean =
+    node is MathNode.Styled && node.style == MathNode.Style.BOLD ||
+      node is MathNode.UnderOver && node.over is MathNode.Op &&
+      MathSymbols.accent((node.over as MathNode.Op).text) == MathSymbols.VECTOR ||
+      node is MathNode.UnderOver && isVector(node.base)
+
+  /** A unit by its name, or its symbol when SandFly has no name for it. */
+  private fun unit(symbol: String, plural: Boolean): String {
+    val names = UNIT_NAMES[symbol] ?: return symbol
+    return context.resources.getQuantityString(names, if (plural) 2 else 1)
+  }
+
+  /**
+   * Units in words: the last unit before "per" in the plural after a number other than 1, units
+   * after "per" in the singular, and powers as "squared" and "cubed": "kilogram meters per second
+   * squared".
+   */
+  private fun units(run: List<MathNode>, plural: Boolean): String {
+    // Where "per" starts: a slash, or a unit with a negative power, as in N m^-1.
+    val per =
+      run.indexOfFirst {
+          it is MathNode.Op && it.text == "/" ||
+            it is MathNode.Scripts && it.sup?.items?.firstOrNull()?.isMinus() == true
+        }
+        .let { if (it < 0) run.size else it }
+    val lastBeforePer = (0 until per).lastOrNull { isUnit(run[it]) } ?: -1
+    val words = ArrayList<String>()
+    run.forEachIndexed { k, part ->
+      val pluralHere = plural && k == lastBeforePer
+      when {
+        part is MathNode.Op && part.text == "/" -> words.add(s(R.string.math_per))
+        part is MathNode.Op -> {}
+        part is MathNode.Unit -> words.add(unit(part.symbol, pluralHere))
+        part is MathNode.Scripts -> {
+          val symbol = (part.base as MathNode.Unit).symbol
+          val sup = part.sup
+          val negative = sup?.items?.firstOrNull()?.isMinus() == true
+          val power = if (negative) MathNode.row(sup!!.items.drop(1)) else sup
+          if (negative) words.add(s(R.string.math_per))
+          val name = unit(symbol, pluralHere && !negative)
+          words.add(if (power == null || power == MathNode.Num("1")) name else power(name, power))
+        }
+      }
+    }
+    return words.joinToString(" ")
+  }
+
+  /** A chemical formula or equation: "2 H 2 plus O 2 yields 2 H 2 O". */
+  private fun chemistry(node: MathNode): String =
+    when (node) {
+      is MathNode.Row -> node.children.joinToString(" ") { chemistry(it) }
+      // An element's letters one by one, as in "N a".
+      is MathNode.Ident -> node.text.toList().joinToString(" ")
+      is MathNode.Num -> node.text
+      is MathNode.Text -> STATE_WORDS[node.text]?.let { s(it) } ?: node.text
+      is MathNode.Op ->
+        when (node.text) {
+          "\u2192" -> s(R.string.math_yields)
+          "\u21cc" -> s(R.string.math_equilibrium)
+          "\u00b7" -> s(R.string.math_dot_product)
+          else -> op(node.text)
+        }
+      is MathNode.Scripts ->
+        listOfNotNull(
+            chemistry(node.base),
+            node.sub?.let { chemistry(it) },
+            node.sup?.let { chemistry(it) },
+          )
+          .joinToString(" ")
+      // A state, as in (aq), is said alone; a group in its brackets.
+      is MathNode.Fenced ->
+        if (node.body is MathNode.Text && (node.body as MathNode.Text).text in STATE_WORDS) {
+          chemistry(node.body)
+        } else {
+          listOf(op(node.open), chemistry(node.body), op(node.close)).joinToString(" ")
+        }
+      else -> say(node)
+    }
+
   private fun textOf(node: MathNode): String? =
     when (node) {
       is MathNode.Op -> node.text
@@ -323,6 +435,84 @@ class MathSpeech(private val context: Context) {
     }
 
   companion object {
+    /** Operators between units: per, and the dot of a product. */
+    private val UNIT_OPERATORS = setOf("/", "\u00b7", "\u22c5")
+
+    private val STATE_WORDS =
+      mapOf(
+        "aq" to R.string.math_state_aq,
+        "s" to R.string.math_state_s,
+        "l" to R.string.math_state_l,
+        "g" to R.string.math_state_g,
+      )
+
+    private val UNIT_NAMES: Map<String, Int> =
+      mapOf(
+        "m" to R.plurals.math_unit_m,
+        "cm" to R.plurals.math_unit_cm,
+        "mm" to R.plurals.math_unit_mm,
+        "km" to R.plurals.math_unit_km,
+        "\u03bcm" to R.plurals.math_unit_um,
+        "nm" to R.plurals.math_unit_nm,
+        "s" to R.plurals.math_unit_s,
+        "ms" to R.plurals.math_unit_ms,
+        "\u03bcs" to R.plurals.math_unit_us,
+        "ns" to R.plurals.math_unit_ns,
+        "min" to R.plurals.math_unit_min,
+        "h" to R.plurals.math_unit_h,
+        "g" to R.plurals.math_unit_g,
+        "kg" to R.plurals.math_unit_kg,
+        "mg" to R.plurals.math_unit_mg,
+        "\u03bcg" to R.plurals.math_unit_ug,
+        "N" to R.plurals.math_unit__n,
+        "kN" to R.plurals.math_unit_k_n,
+        "J" to R.plurals.math_unit__j,
+        "kJ" to R.plurals.math_unit_k_j,
+        "MJ" to R.plurals.math_unit__m_j,
+        "W" to R.plurals.math_unit__w,
+        "kW" to R.plurals.math_unit_k_w,
+        "MW" to R.plurals.math_unit__m_w,
+        "Pa" to R.plurals.math_unit__pa,
+        "kPa" to R.plurals.math_unit_k_pa,
+        "hPa" to R.plurals.math_unit_h_pa,
+        "Hz" to R.plurals.math_unit__hz,
+        "kHz" to R.plurals.math_unit_k_hz,
+        "MHz" to R.plurals.math_unit__m_hz,
+        "GHz" to R.plurals.math_unit__g_hz,
+        "V" to R.plurals.math_unit__v,
+        "mV" to R.plurals.math_unit_m_v,
+        "kV" to R.plurals.math_unit_k_v,
+        "A" to R.plurals.math_unit__a,
+        "mA" to R.plurals.math_unit_m_a,
+        "\u03a9" to R.plurals.math_unit_ohm,
+        "k\u03a9" to R.plurals.math_unit_kohm,
+        "M\u03a9" to R.plurals.math_unit_megohm,
+        "K" to R.plurals.math_unit__k,
+        "\u00b0C" to R.plurals.math_unit_degc,
+        "\u00b0F" to R.plurals.math_unit_degf,
+        "mol" to R.plurals.math_unit_mol,
+        "mmol" to R.plurals.math_unit_mmol,
+        "L" to R.plurals.math_unit__l,
+        "mL" to R.plurals.math_unit_m_l,
+        "eV" to R.plurals.math_unit_e_v,
+        "keV" to R.plurals.math_unit_ke_v,
+        "MeV" to R.plurals.math_unit__me_v,
+        "C" to R.plurals.math_unit__c,
+        "T" to R.plurals.math_unit__t,
+        "cd" to R.plurals.math_unit_cd,
+        "lb" to R.plurals.math_unit_lb,
+        "ft" to R.plurals.math_unit_ft,
+        "in" to R.plurals.math_unit_in,
+        "mi" to R.plurals.math_unit_mi,
+        "kWh" to R.plurals.math_unit_k_wh,
+        "Wh" to R.plurals.math_unit__wh,
+        "dB" to R.plurals.math_unit_d_b,
+        "atm" to R.plurals.math_unit_atm,
+        "bar" to R.plurals.math_unit_bar,
+        "cal" to R.plurals.math_unit_cal,
+        "kcal" to R.plurals.math_unit_kcal,
+      )
+
     /** Letters read as functions before brackets: f of x. */
     private val FUNCTION_LETTERS = setOf("f", "g", "h", "F", "G", "H", "\u03c6", "\u03c8")
 

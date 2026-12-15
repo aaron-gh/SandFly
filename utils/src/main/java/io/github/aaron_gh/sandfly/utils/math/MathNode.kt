@@ -40,6 +40,21 @@ sealed class MathNode {
   /** A matrix or other grid, row by row. */
   data class Table(val rows: List<List<MathNode>>) : MathNode()
 
+  /** A chemical formula or equation, as mhchem's \ce writes it: elements, counts, charges, arrows. */
+  data class Chem(val body: MathNode) : MathNode()
+
+  /** A unit of measure by its symbol, such as "m", "kg" or "°C". */
+  data class Unit(val symbol: String) : MathNode()
+
+  /** Letters in bold or another style, as vectors and sets are written. */
+  data class Styled(val style: Style, val body: MathNode) : MathNode()
+
+  enum class Style {
+    BOLD,
+    SCRIPT,
+    FRAKTUR,
+  }
+
   companion object {
     /** A row of [items], without nested rows; a single item stands for itself. */
     fun row(items: List<MathNode>): MathNode {
@@ -74,6 +89,8 @@ fun MathNode.isSimple(): Boolean =
     is MathNode.Ident -> true
     is MathNode.Op -> true
     is MathNode.Text -> true
+    is MathNode.Unit -> true
+    is MathNode.Styled -> body.isSimple()
     is MathNode.Row ->
       children.size == 2 && children[0].isMinus() && children[1] is MathNode.Num ||
         children.size == 1 && children[0].isSimple()
@@ -106,6 +123,8 @@ fun MathNode.groupBrackets(): MathNode =
       MathNode.UnderOver(base.groupBrackets(), under?.groupBrackets(), over?.groupBrackets())
     is MathNode.Fenced -> MathNode.Fenced(open, close, body.groupBrackets())
     is MathNode.Table -> MathNode.Table(rows.map { row -> row.map { it.groupBrackets() } })
+    is MathNode.Chem -> MathNode.Chem(body.groupBrackets())
+    is MathNode.Styled -> MathNode.Styled(style, body.groupBrackets())
     else -> this
   }
 

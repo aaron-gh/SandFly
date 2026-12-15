@@ -142,6 +142,20 @@ class MathReadWriteTest {
   }
 
   @Test
+  fun science() {
+    assertEquals("\\ce{2H2 + O2 -> 2H2O}", latex("\\ce{2H2 + O2 -> 2H2O}"))
+    assertEquals("\\ce{SO4^{2-}}", latex("\\ce{SO4^{2-}}"))
+    assertEquals("H\u2082O", UnicodeMathWriter.write(LatexParser.parse("\\ce{H2O}")))
+    assertEquals("⠠⠓⠆⠠⠕", NemethWriter.write(LatexParser.parse("\\ce{H2O}")))
+    assertEquals("9.8\\,\\mathrm{m}/\\mathrm{s}^2", latex("\\SI{9.8}{m/s^2}"))
+    assertEquals("9.8 m/s\u00b2", UnicodeMathWriter.write(LatexParser.parse("\\SI{9.8}{m/s^2}")))
+    assertEquals("\\mathbf{v}", latex("\\mathbf{v}"))
+    assertEquals("\\uD835\\uDC2F".let { "\uD835\uDC2F" }, UnicodeMathWriter.write(LatexParser.parse("\\mathbf{v}")))
+    // Boldface type indicator.
+    assertEquals("⠸⠧", NemethWriter.write(LatexParser.parse("\\mathbf{v}")))
+  }
+
+  @Test
   fun matrices() {
     val matrix = LatexParser.parse("\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}")
     // Each row between enlarged parentheses; a numeral at the start of a row takes the indicator.

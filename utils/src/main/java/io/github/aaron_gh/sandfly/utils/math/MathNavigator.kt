@@ -147,6 +147,8 @@ class MathNavigator(private val context: Context, val root: MathNode) {
           val cells = row.mapIndexed { c, cell -> Part(cell, s(R.string.math_column, c + 1)) }
           Part(spoken, s(R.string.math_row, r + 1), cells)
         }
+      is MathNode.Chem -> partsOf(node.body).ifEmpty { listOf(Part(node.body, null)) }
+      is MathNode.Styled -> partsOf(node.body)
       // A number or name of several characters, character by character.
       is MathNode.Num ->
         if (node.text.length > 1) node.text.map { Part(MathNode.Num(it.toString()), null) }

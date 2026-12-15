@@ -313,6 +313,7 @@ internal object MathSymbols {
       "\u2192",
       "\u2190",
       "\u2194",
+      "\u21cc",
       "\u21d2",
       "\u21d0",
       "\u21d4",

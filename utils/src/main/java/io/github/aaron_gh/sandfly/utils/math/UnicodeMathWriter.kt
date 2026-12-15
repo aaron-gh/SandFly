@@ -10,7 +10,12 @@ object UnicodeMathWriter {
 
   private fun text(node: MathNode): String =
     when (node) {
-      is MathNode.Row -> node.children.joinToString("") { item(it) }
+      is MathNode.Row ->
+        node.children.withIndex().joinToString("") { (i, child) ->
+          // A space between a number and its units: 9.8 m/s².
+          val space = i > 0 && node.children[i - 1] is MathNode.Num && LatexWriter.isUnit(child)
+          (if (space) " " else "") + item(child)
+        }
       is MathNode.Num -> node.text
       is MathNode.Ident -> node.text
       is MathNode.Op -> item(node)
@@ -69,6 +74,22 @@ object UnicodeMathWriter {
           node.open + text(node.body) + node.close
         }
       is MathNode.Table -> "[" + table(node) + "]"
+      is MathNode.Chem -> text(node.body)
+      is MathNode.Unit -> node.symbol
+      is MathNode.Styled ->
+        if (node.style == MathNode.Style.BOLD) bold(text(node.body)) else text(node.body)
+    }
+
+  /** Mathematical bold letters, such as 𝐯 for a vector v. */
+  private fun bold(text: String): String =
+    buildString {
+      for (c in text) {
+        when (c) {
+          in 'a'..'z' -> appendCodePoint(0x1D41A + (c - 'a'))
+          in 'A'..'Z' -> appendCodePoint(0x1D400 + (c - 'A'))
+          else -> append(c)
+        }
+      }
     }
 
   private fun table(table: MathNode.Table): String =

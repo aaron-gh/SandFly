@@ -34,7 +34,8 @@ object LinearMathParser {
   private sealed class Tok {
     data class Number(val text: String) : Tok()
 
-    data class Word(val text: String) : Tok()
+    /** Letters; [spaceBefore] tells "2 m", meters, from "2m", 2 times m. */
+    data class Word(val text: String, val spaceBefore: Boolean = false) : Tok()
 
     data class Symbol(val text: String) : Tok()
 
@@ -73,7 +74,7 @@ object LinearMathParser {
             j++
           }
           // Keep an apostrophe inside a word, as in "f'" stays a prime below.
-          out.add(Tok.Word(text.substring(i, j)))
+          out.add(Tok.Word(text.substring(i, j), i > 0 && text[i - 1].isWhitespace()))
           i = j
         }
         c in MathSymbols.SUPERSCRIPTS || c in MathSymbols.SUBSCRIPTS -> {
@@ -282,6 +283,17 @@ object LinearMathParser {
       "implies" to "implies",
       "if and only if" to "iff",
       "therefore" to "therefore",
+      "unit vector" to "unitvector",
+      "vector" to "vector",
+      "bold" to "bold",
+      "hat" to "hat",
+      "cross product" to "cross",
+      "cross" to "cross",
+      "dot product" to "dot",
+      "dot" to "dot",
+      "the magnitude of" to "abs",
+      "magnitude of" to "abs",
+      "end magnitude" to "endabs",
       "for all" to "forall",
       "there exists" to "exists",
     ).map { (phrase, id) -> phrase.split(' ') to id }.sortedByDescending { it.first.size }
@@ -413,8 +425,87 @@ object LinearMathParser {
           current = MathNode.Frac(current.withoutGroupingParens(), den.withoutGroupingParens())
         }
         items.add(current)
+        // Units after a number: 9.8 m/s^2, 3 meters per second.
+        if (current is MathNode.Num) measureUnits()?.let { items.addAll(it.items) }
       }
       return MathNode.row(items)
+    }
+
+    /** Units of measure here, or null, reading nothing. */
+    private fun measureUnits(): MathNode? {
+      val start = pos
+      val out = ArrayList<MathNode>()
+      var first = true
+      while (true) {
+        val unit = unitHere(first) ?: break
+        first = false
+        var node: MathNode = unit
+        val next = peek()
+        when {
+          peekKey() == "squared" -> {
+            pos++
+            node = MathNode.Scripts(unit, sup = MathNode.Num("2"))
+          }
+          peekKey() == "cubed" -> {
+            pos++
+            node = MathNode.Scripts(unit, sup = MathNode.Num("3"))
+          }
+          peekSymbol() == "^" -> {
+            pos++
+            node = MathNode.Scripts(unit, sup = operand())
+          }
+          next is Tok.Scripted && next.sup -> {
+            pos++
+            node = MathNode.Scripts(unit, sup = LinearMathParser.parse(next.text))
+          }
+        }
+        out.add(node)
+        val per = peekSymbol() == "/" || (peek() as? Tok.Word)?.text.equals("per", ignoreCase = true)
+        if (per) {
+          val before = pos
+          pos++
+          if (unitHere(false, look = true) != null) {
+            out.add(MathNode.Op("/"))
+            continue
+          }
+          pos = before
+          break
+        }
+        if (unitHere(false, look = true) != null && (peek() as? Tok.Word)?.spaceBefore == true) {
+          out.add(MathNode.Op("\u00b7"))
+          continue
+        }
+        break
+      }
+      if (out.isEmpty()) {
+        pos = start
+        return null
+      }
+      return MathNode.row(out)
+    }
+
+    /**
+     * The unit here, read unless [look]: a unit word such as "meters", or a symbol such as "kg";
+     * a one-letter symbol right after the number only with a space before it.
+     */
+    private fun unitHere(afterNumber: Boolean, look: Boolean = false): MathNode.Unit? {
+      val tok = peek()
+      val symbol =
+        when {
+          tok is Tok.Word -> {
+            ScienceNotation.unitForWord(tok.text)
+              ?: tok.text.takeIf {
+                it in ScienceNotation.UNIT_SYMBOLS && (it.length > 1 || !afterNumber || tok.spaceBefore)
+              }
+          }
+          tok is Tok.Symbol && tok.text == "\u00b0" -> {
+            val letter = (toks.getOrNull(pos + 1) as? Tok.Word)?.text
+            if (letter == "C" || letter == "F") "\u00b0$letter" else null
+          }
+          else -> null
+        } ?: return null
+      if (!look) pos += if (symbol.startsWith("\u00b0")) 2 else 1
+      return MathNode.Unit(symbol)
     }
 
     /** One operand with its scripts, primes and factorials. */
@@ -462,7 +553,13 @@ object LinearMathParser {
             pos++
             base = withSup(base, MathNode.Op(MathSymbols.PRIME + MathSymbols.PRIME))
           }
-          key == "deg" || symbol == "\u00b0" -> {
+          key == "hat" -> {
+            pos++
+            base = MathNode.UnderOver(base, over = MathNode.Op(MathSymbols.HAT))
+          }
+          // ° before C or F is a temperature unit, read with the units.
+          (key == "deg" || symbol == "\u00b0") &&
+            (toks.getOrNull(pos + 1) as? Tok.Word)?.text.let { it != "C" && it != "F" } -> {
             pos++
             base = MathNode.row(listOf(base, MathNode.Op("\u00b0")))
           }
@@ -651,6 +748,11 @@ object LinearMathParser {
         "implies" -> MathNode.Op("\u21d2")
         "iff" -> MathNode.Op("\u21d4")
         "therefore" -> MathNode.Op("\u2234")
+        "vector" -> MathNode.UnderOver(operand(), over = MathNode.Op(MathSymbols.VECTOR))
+        "unitvector" -> MathNode.UnderOver(operand(), over = MathNode.Op(MathSymbols.HAT))
+        "bold" -> MathNode.Styled(MathNode.Style.BOLD, operand())
+        "cross" -> MathNode.Op("\u00d7")
+        "dot" -> MathNode.Op("\u00b7")
         "forall" -> MathNode.Op("\u2200")
         "exists" -> MathNode.Op("\u2203")
         "(", "[", "{" -> bracketed(id)

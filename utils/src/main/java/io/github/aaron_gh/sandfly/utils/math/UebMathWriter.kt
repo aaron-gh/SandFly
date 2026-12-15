@@ -224,6 +224,24 @@ object UebMathWriter {
           }
         }
         is MathNode.Table -> table(node, null, null)
+        is MathNode.Chem -> node(node.body)
+        is MathNode.Unit -> {
+          if (numeric) cells(SPACE.toString())
+          for (c in node.symbol) {
+            val sign = SYMBOLS[c.toString()]
+            if (sign != null && !c.isLetter()) cells(sign) else letter(c)
+          }
+        }
+        is MathNode.Styled -> {
+          when (node.style) {
+            // Bold symbol indicator.
+            MathNode.Style.BOLD -> cells(dots("45-23"))
+            // Script symbol indicator.
+            MathNode.Style.SCRIPT -> cells(dots("4-23"))
+            MathNode.Style.FRAKTUR -> {}
+          }
+          node(node.body)
+        }
       }
     }
 

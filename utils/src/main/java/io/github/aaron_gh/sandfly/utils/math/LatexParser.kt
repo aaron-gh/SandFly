@@ -112,8 +112,20 @@ object LatexParser {
         if (tok is Tok.Command && tok.name in stops) break
         val item = scripted() ?: continue
         items.add(item)
+        previousItem = item
       }
       return MathNode.row(items)
+    }
+
+    /** The item read last in the row being read, to tell units after a number. */
+    var previousItem: MathNode? = null
+
+    /** [text] as units when it follows a number, as in 9.8\,\mathrm{m/s^2}, else null. */
+    private fun unitsAfterNumber(text: String): MathNode? {
+      val previous = previousItem
+      val afterNumber = previous is MathNode.Num ||
+        previous is MathNode.Row && previous.children.lastOrNull() is MathNode.Num
+      return if (afterNumber) ScienceNotation.parseUnits(text) else null
     }
 
     /** An item with any subscripts, superscripts and primes after it. */
@@ -181,13 +193,17 @@ object LatexParser {
     }
 
     /** The text of a braced group, for \text and environment names, with the braces read. */
-    fun rawBraced(): String {
+    /**
+     * The text of a braced group, for \text and environment names, with the braces read.
+     * [verbatim] keeps commands and inner braces, for chemistry and units.
+     */
+    fun rawBraced(verbatim: Boolean = false): String {
       if (!isSpecial('{')) return (atom() as? MathNode.Ident)?.text ?: ""
       pos++
-      return rawGroupContent()
+      return rawGroupContent(verbatim)
     }
 
-    private fun rawGroupContent(): String {
+    private fun rawGroupContent(verbatim: Boolean = false): String {
       val sb = StringBuilder()
       var level = 0
       while (pos < toks.size) {
@@ -196,6 +212,7 @@ object LatexParser {
             when (tok.char) {
               '{' -> {
                 level++
+                if (verbatim) sb.append('{')
               }
               '}' -> {
                 if (level == 0) {
@@ -203,6 +220,7 @@ object LatexParser {
                   return sb.toString()
                 }
                 level--
+                if (verbatim) sb.append('}')
               }
               '~' -> sb.append(' ')
               else -> sb.append(tok.char)
@@ -212,8 +230,11 @@ object LatexParser {
             sb.append(tok.text)
           }
           is Tok.Command ->
-            when (tok.name) {
-              " ", ",", ";", ":", "quad", "qquad" -> sb.append(' ')
+            when {
+              verbatim -> {
+                sb.append('\\').append(tok.name)
+              }
+              tok.name in setOf(" ", ",", ";", ":", "quad", "qquad") -> sb.append(' ')
               else ->
                 sb.append(
                   if (tok.name.length == 1 && !tok.name[0].isLetter()) tok.name else " "
@@ -305,10 +326,15 @@ object LatexParser {
           val d = delimiter()
           if (d.isEmpty()) null else MathNode.Op(d)
         }
-        "text", "textrm", "textit", "textbf", "mbox", "textnormal", "hbox" ->
-          MathNode.Text(rawBraced().trim())
+        "text", "textrm", "textit", "textbf", "mbox", "textnormal", "hbox" -> {
+          val text = rawBraced().trim()
+          unitsAfterNumber(text) ?: MathNode.Text(text)
+        }
         "mathrm", "operatorname", "mathit", "mathsf", "mathtt" -> {
           val text = rawBraced().trim()
+          unitsAfterNumber(text)?.let {
+            return it
+          }
           when {
             text.isEmpty() -> null
             text.all { it.isDigit() || it == '.' } -> MathNode.Num(text)
@@ -320,8 +346,31 @@ object LatexParser {
           val letter = text.singleOrNull()
           MathNode.Ident(letter?.let { MathSymbols.DOUBLE_STRUCK[it] } ?: text)
         }
-        "mathbf", "boldsymbol", "bm", "mathcal", "mathscr", "mathfrak", "pmb", "displaystyle" ->
-          if (name == "displaystyle") null else argument()
+        "mathbf", "boldsymbol", "bm", "pmb", "vb", "vec*", "symbf", "mathbfit" ->
+          MathNode.Styled(MathNode.Style.BOLD, argument())
+        "mathcal", "mathscr", "symscr" -> MathNode.Styled(MathNode.Style.SCRIPT, argument())
+        "mathfrak", "symfrak" -> MathNode.Styled(MathNode.Style.FRAKTUR, argument())
+        // physics package: a unit vector, bold with a hat.
+        "vu" ->
+          MathNode.UnderOver(
+            MathNode.Styled(MathNode.Style.BOLD, argument()),
+            over = MathNode.Op(MathSymbols.HAT),
+          )
+        "displaystyle" -> null
+        // mhchem chemistry, and its physical units.
+        "ce" -> ScienceNotation.parseChemistry(rawBraced(verbatim = true))
+        "pu", "si", "unit" -> {
+          val text = rawBraced(verbatim = true)
+          ScienceNotation.parseUnits(text) ?: MathNode.Text(text)
+        }
+        // siunitx quantities: a number and its units.
+        "SI", "qty", "SIrange", "qtyrange" -> {
+          val number = LatexParser.parse(rawBraced(verbatim = true))
+          val text = rawBraced(verbatim = true)
+          val units = ScienceNotation.parseUnits(text) ?: MathNode.Text(text)
+          MathNode.row(listOf(number, units))
+        }
+        "num" -> MathNode.Num(rawBraced().trim().replace(" ", ""))
         "bar", "overline" -> MathNode.UnderOver(argument(), over = MathNode.Op(MathSymbols.BAR))
         "hat", "widehat" -> MathNode.UnderOver(argument(), over = MathNode.Op(MathSymbols.HAT))
         "vec", "overrightarrow" ->

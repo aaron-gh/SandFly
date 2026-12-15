@@ -96,4 +96,30 @@ class MathSpeechTest {
     assertEquals("1", nav.zoomIn())
     assertEquals("2", nav.next())
   }
+
+  private fun typed(text: String) = speech.speak(LinearMathParser.parse(text))
+
+  @Test
+  fun speaksScience() {
+    assertEquals("9.8 meters per second squared", say("9.8\\,\\mathrm{m/s^2}"))
+    assertEquals("9.8 meters per second squared", say("\\SI{9.8}{\\meter\\per\\second\\squared}"))
+    assertEquals("1 kilogram", say("\\qty{1}{kg}"))
+    assertEquals("5 kilogram meters per second squared", say("\\SI{5}{kg.m/s^2}"))
+    assertEquals("3 newtons per meter", say("\\qty{3}{N m^{-1}}"))
+    assertEquals("9.8 meters per second squared", typed("9.8 m/s^2"))
+    assertEquals("9.8 meters per second squared", typed("9.8 meters per second squared"))
+    assertEquals("25 degrees Celsius", typed("25 °C"))
+    // Without a space, 2m is 2 times m.
+    assertEquals("2 m", typed("2m"))
+    assertEquals("2 H 2 plus O 2 yields 2 H 2 O", say("\\ce{2H2 + O2 -> 2H2O}"))
+    assertEquals("S O 4 2 minus", say("\\ce{SO4^{2-}}"))
+    assertEquals("N a plus", say("\\ce{Na+}"))
+    assertEquals("N a C l aqueous", say("\\ce{NaCl(aq)}"))
+    assertEquals("C a open paren O H close paren 2", say("\\ce{Ca(OH)2}"))
+    assertEquals("bold u dot bold v", say("\\mathbf{u}\\cdot\\mathbf{v}"))
+    assertEquals("vector a cross vector b", say("\\vec{a}\\times\\vec{b}"))
+    assertEquals("magnitude of vector v", say("|\\vec{v}|"))
+    assertEquals("bold u cross bold v", typed("bold u cross bold v"))
+    assertEquals("i hat plus j hat", typed("i hat plus j hat"))
+  }
 }

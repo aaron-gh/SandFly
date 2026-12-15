@@ -129,6 +129,7 @@ object NemethWriter {
       "\u21d2" to "\u282b\u2836\u2836\u2815",
       "\u21d4" to "\u282b\u282a\u2836\u2836\u2815",
       "\u21a6" to "\u282b\u2833\u2812\u2812\u2815",
+      "\u21cc" to "\u282b\u282a\u2812\u2812\u2815",
       "\u2223" to "\u2833",
       "\u22a5" to "\u282b\u280f",
       "\u2225" to "\u282b\u2807",
@@ -268,6 +269,26 @@ object NemethWriter {
         is MathNode.UnderOver -> underOver(node, level)
         is MathNode.Fenced -> fenced(node, level)
         is MathNode.Table -> table(node, level, null)
+        is MathNode.Chem -> node(node.body, level)
+        is MathNode.Unit -> {
+          // Units are written after a space, as abbreviations.
+          if (last == Last.DIGIT) space()
+          for (c in node.symbol) {
+            val sign = OPERATORS[c.toString()]
+            if (sign != null && !c.isLetter()) sb.append(sign) else letter(c)
+          }
+          last = Last.OTHER
+        }
+        is MathNode.Styled -> {
+          when (node.style) {
+            // Boldface type indicator.
+            MathNode.Style.BOLD -> sb.append("\u2838")
+            // Script type indicator.
+            MathNode.Style.SCRIPT -> sb.append("\u2808")
+            MathNode.Style.FRAKTUR -> {}
+          }
+          node(node.body, level)
+        }
       }
     }
 
@@ -496,7 +517,8 @@ object NemethWriter {
       if (sub != null) {
         val numericSubscript = sub is MathNode.Num && sub.text.all { it.isDigit() } &&
           level.isEmpty() &&
-          (base is MathNode.Ident && (base.text.length == 1 || base.text in MathSymbols.FUNCTIONS))
+          (base is MathNode.Ident &&
+            (base.text.length == 1 || base.text in MathSymbols.FUNCTIONS || base.text.all { it.isLetter() }))
         if (numericSubscript) {
           // x1 and log10: a first-level numeric subscript needs no indicator.
           digits((sub as MathNode.Num).text)
