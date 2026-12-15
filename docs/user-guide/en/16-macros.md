@@ -163,7 +163,7 @@ The tests are:
 - **App in front**: an app is in front.
 - **Keyboard shown**: the on-screen keyboard is shown.
 - **Screen locked**: the lock screen is shown.
-- **Value**: a value contains a text, or, with **Contains** empty, is set. With **Regular expression**, the text is a regular expression, found anywhere in the value and ignoring case. See [](#speech-regular-expressions).
+- **Value**: a value contains a text, or, with **Contains** empty, is set. The name can also be one of the values every run has, without braces, such as `battery` or `device.bluetooth`; a device setting that is a switch is `on` or `off`. With **Regular expression**, the text is a regular expression, found anywhere in the value and ignoring case. See [](#speech-regular-expressions).
 
 When a condition has tests, **Add test** first asks for **Join with and** or **Join with or**. Choose a test for these actions:
 
