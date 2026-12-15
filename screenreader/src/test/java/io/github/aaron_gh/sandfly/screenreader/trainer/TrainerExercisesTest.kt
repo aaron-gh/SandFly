@@ -20,6 +20,8 @@ import android.content.Context
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
+import io.github.aaron_gh.sandfly.utils.gestures.HoldGestureIds
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -43,7 +45,10 @@ class TrainerExercisesTest {
 
   private fun foundKey(gestureKey: String): String? {
     val (group, index) = TrainerExercises.find(context, gestureKey) ?: return null
-    return TrainerExercises.gestureKey(context, TrainerExercises.of(context, group).exercises[index])
+    return TrainerExercises.gestureKey(
+      context,
+      TrainerExercises.of(context, group, gestureKey).exercises[index],
+    )
   }
 
   @Test
@@ -71,6 +76,50 @@ class TrainerExercisesTest {
       TrainerExercises.find(context, "pref_shortcut_two_finger_double_tap_swipe_up")?.first,
     )
     assertEquals("pref_shortcut_two_finger_double_tap_swipe_up", foundKey("pref_shortcut_two_finger_double_tap_swipe_up"))
+  }
+
+  @Test
+  fun holdGroup_hasEveryHoldGestureForAnywhere() {
+    val ids = TrainerExercises.of(context, TrainerGroup.HOLD).exercises.map { it.gestureId }
+    assertEquals(HoldGestureIds.PER_ZONE, ids.size)
+    assertEquals(HoldGestureIds.all().take(HoldGestureIds.PER_ZONE).toSet(), ids.toSet())
+  }
+
+  @Test
+  fun holdInZonesGroup_hasATapForEachHalfAndQuarter() {
+    val exercises = TrainerExercises.of(context, TrainerGroup.HOLD_IN_ZONES).exercises
+    assertEquals(HoldGestureIds.ZONES, exercises.size)
+    exercises.forEachIndexed { i, exercise ->
+      assertEquals(
+        HoldGestureIds.inZone(i + 1, GestureManifold.GESTURE_HOLD_1_FINGER_TAP),
+        exercise.gestureId,
+      )
+      assertEquals(Shape.Hold(i + 1, HoldStroke.Taps(1, 1)), exercise.shape)
+    }
+  }
+
+  @Test
+  fun findsHoldGestures() {
+    assertEquals(TrainerGroup.HOLD, TrainerExercises.find(context, "pref_shortcut_hold_2finger_swipe_up")?.first)
+    assertEquals("pref_shortcut_hold_2finger_swipe_up", foundKey("pref_shortcut_hold_2finger_swipe_up"))
+    assertEquals("pref_shortcut_hold_edge_along_left_up", foundKey("pref_shortcut_hold_edge_along_left_up"))
+  }
+
+  @Test
+  fun findsAHoldGestureInAHalfOrQuarter_inPlaceOfItsZonesExercise() {
+    val key = "pref_shortcut_hold_top_half_2finger_swipe_up"
+    val (group, index) = TrainerExercises.find(context, key)!!
+    assertEquals(TrainerGroup.HOLD_IN_ZONES, group)
+    assertEquals(HoldGestureIds.TOP_HALF - 1, index)
+    assertEquals(key, foundKey(key))
+    val exercises = TrainerExercises.of(context, group, key).exercises
+    assertEquals(HoldGestureIds.ZONES, exercises.size)
+    assertEquals(
+      Shape.Hold(HoldGestureIds.TOP_HALF, HoldStroke.Swipe(2, listOf(Direction.UP))),
+      exercises[index].shape,
+    )
+    val corner = "pref_shortcut_hold_bottom_right_quarter_corner_top_left_double_tap"
+    assertEquals(corner, foundKey(corner))
   }
 
   @Test

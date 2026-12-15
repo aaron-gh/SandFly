@@ -30,6 +30,8 @@ enum class StatKind {
   TWO_PART_SWIPE,
   THREE_PART_SWIPE,
   TAP_SWIPE,
+  /** Hold gestures, by the number of fingers besides the held one. */
+  HOLD,
   TWO_STROKE_SWIPE,
   PINCH,
   SPREAD,
@@ -162,6 +164,7 @@ class GestureStatistics {
           (if (shape.edge.along) StatKind.ALONG_EDGE else StatKind.EDGE_SWIPE) to 1
         is Shape.EdgeMenu -> StatKind.EDGE_MENU to 1
         is Shape.CornerTaps -> StatKind.CORNER to 1
+        is Shape.Hold -> StatKind.HOLD to shape.stroke.fingers
         is Shape.BackTaps,
         Shape.Shake -> null
       }
