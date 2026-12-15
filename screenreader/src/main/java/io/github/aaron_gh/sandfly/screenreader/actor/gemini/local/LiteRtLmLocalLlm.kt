@@ -28,6 +28,7 @@ import com.google.ai.edge.litertlm.Engine
 import com.google.ai.edge.litertlm.EngineConfig
 import com.google.ai.edge.litertlm.ExperimentalApi
 import com.google.ai.edge.litertlm.ExperimentalFlags
+import com.google.ai.edge.litertlm.SamplerConfig
 import io.github.aaron_gh.sandfly.screenreader.dictation.ModelRetention
 import java.io.File
 import java.util.concurrent.Executors
@@ -49,6 +50,10 @@ class LiteRtLmLocalLlm(
   private val maxTokens: Int? = null,
   /** Whether to turn off the thinking of a model whose template thinks by default. */
   private val noThinking: Boolean = false,
+  /** Whether the model reads only text, so that it loads with no image encoder. */
+  private val textOnly: Boolean = false,
+  /** The sampling for its answers, or null for LiteRT-LM's default. */
+  private val sampler: LocalModel.Sampler? = null,
   @Volatile var idleUnloadMs: Long = DEFAULT_IDLE_UNLOAD_MS,
   /** Runs before each load, and throws [LocalLlmMemoryException] to stop it. */
   private val beforeLoad: () -> Unit = {},
@@ -88,6 +93,7 @@ class LiteRtLmLocalLlm(
       unloadTask?.cancel(false)
       try {
         if (isCancelled()) throw LocalLlmCancelledException()
+        if (textOnly && jpeg != null) throw LocalLlmException("The model reads no images")
         val started = SystemClock.elapsedRealtime()
         if (engine == null) onLoading()
         val loaded = loadEngine()
@@ -160,8 +166,11 @@ class LiteRtLmLocalLlm(
   }
 
   private fun conversationConfig(): ConversationConfig =
-    if (noThinking) ConversationConfig(extraContext = mapOf("enable_thinking" to false))
-    else ConversationConfig()
+    ConversationConfig(
+      samplerConfig =
+        sampler?.let { SamplerConfig(topK = it.topK, topP = it.topP, temperature = it.temperature) },
+      extraContext = if (noThinking) mapOf("enable_thinking" to false) else emptyMap(),
+    )
 
   private fun loadEngine(): Engine {
     engine?.let {
@@ -178,9 +187,9 @@ class LiteRtLmLocalLlm(
       EngineConfig(
         modelPath = modelFile.path,
         backend = backend,
-        visionBackend = backend,
+        visionBackend = if (textOnly) null else backend,
         maxNumTokens = maxTokens,
-        maxNumImages = 1,
+        maxNumImages = if (textOnly) null else 1,
         cacheDir = cacheDir,
       )
     setNpuFlags(processor == OnDeviceAiSettings.Processor.NPU)

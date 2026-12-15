@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini.local
 import io.github.aaron_gh.sandfly.screenreader.acceleration.Accelerators
 
 /**
- * A vision model that Backtalk can run on the phone. The files come from the LiteRT community on
+ * A model that Backtalk can run on the phone: a vision model, or a model that only translates. The files come from the LiteRT community on
  * Hugging Face, and Backtalk checks each download against the hash recorded here.
  *
  * Only Gemma 4 E2B and E4B have been tried by the Backtalk developers. The others are community
@@ -69,7 +69,16 @@ data class LocalModel(
    * file keeps answering until the replacement is downloaded, and is then deleted.
    */
   val replacedBy: String? = null,
+  /**
+   * Whether the model only translates text. It is offered only in On-device model for translation,
+   * never for On-device AI's other requests, and loads with no image encoder.
+   */
+  val translationOnly: Boolean = false,
+  /** The sampling that the model's publisher recommends, or null for LiteRT-LM's default. */
+  val sampler: Sampler? = null,
 ) {
+  data class Sampler(val topK: Int, val topP: Double, val temperature: Double)
+
   val localFileName: String
     get() = localName ?: "$id.litertlm"
 
@@ -493,11 +502,35 @@ data class LocalModel(
       experimental = true,
       npuChip = Accelerators.SNAPDRAGON_8_ELITE_GEN_5,
     ),
+    // Translation only: asked with its publisher's prompt instead of the JSON prompt. See
+    // AiTranslationPrompt.translationModelPrompt.
+    LocalModel(
+      id = "hy-mt3-1.8b",
+      name = "Hy-MT3 1.8B",
+      repo = "litert-community/Hy-MT3-1.8B",
+      fileName = "Hy-MT3-1.8B_int8.litertlm",
+      revision = "e5979123dc5c341fe7a1247585aa62109ee3b92b",
+      sizeBytes = 1_827_115_008L,
+      sha256 = "3f85ee21ad6b1b86991a5510ec4669098cea54763a9c46b6aad4d8936d265963",
+      minTotalRamGib = 4,
+      note = "Translation only. About 100 languages.",
+      experimental = true,
+      translationOnly = true,
+      // Tencent's recommendation, less its repetition penalty of 1.05.
+      sampler = Sampler(topK = 20, topP = 0.6, temperature = 0.7),
+    ),
     )
 
-    /** The models the user can choose: those that run on the CPU and GPU and are not replaced. */
+    /**
+     * The models the user can choose for On-device AI: those that run on the CPU and GPU, are not
+     * replaced and do more than translate.
+     */
     val choices: List<LocalModel>
-      get() = entries.filter { it.npuChip == null && it.replacedBy == null }
+      get() = entries.filter { it.npuChip == null && it.replacedBy == null && !it.translationOnly }
+
+    /** The models that only translate, offered in On-device model for translation. */
+    val translationOnlyChoices: List<LocalModel>
+      get() = entries.filter { it.npuChip == null && it.replacedBy == null && it.translationOnly }
 
     val E2B: LocalModel = entries.first { it.id == "e2b" }
     val E4B: LocalModel = entries.first { it.id == "e4b" }

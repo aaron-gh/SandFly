@@ -52,6 +52,8 @@ class LocalModelService : Service() {
     val processor: OnDeviceAiSettings.Processor,
     val maxTokens: Int?,
     val noThinking: Boolean,
+    val textOnly: Boolean,
+    val sampler: LocalModel.Sampler?,
   )
 
   private lateinit var ipcThread: HandlerThread
@@ -209,7 +211,19 @@ class LocalModelService : Service() {
       OnDeviceAiSettings.Processor.entries.firstOrNull { it.id == data.getString(KEY_PROCESSOR) }
         ?: OnDeviceAiSettings.Processor.CPU
     val noThinking = data.getBoolean(KEY_NO_THINKING, false)
-    val config = Config(file.path, file.lastModified(), processor, maxTokens, noThinking)
+    val textOnly = data.getBoolean(KEY_TEXT_ONLY, false)
+    val sampler =
+      if (data.containsKey(KEY_TOP_K)) {
+        LocalModel.Sampler(
+          data.getInt(KEY_TOP_K),
+          data.getDouble(KEY_TOP_P),
+          data.getDouble(KEY_TEMPERATURE),
+        )
+      } else {
+        null
+      }
+    val config =
+      Config(file.path, file.lastModified(), processor, maxTokens, noThinking, textOnly, sampler)
     val idleUnloadMs = data.getLong(KEY_IDLE_UNLOAD_MS, LiteRtLmLocalLlm.DEFAULT_IDLE_UNLOAD_MS)
     llm?.let {
       if (config == llmConfig) {
@@ -235,6 +249,8 @@ class LocalModelService : Service() {
         },
         maxTokens,
         noThinking,
+        textOnly,
+        sampler,
         idleUnloadMs,
         beforeLoad = { if (checkMemory) checkFreeMemory(appContext, file.length()) },
       )
@@ -351,6 +367,14 @@ class LocalModelService : Service() {
 
     /** True to turn off the thinking of a model that thinks before it answers by default. */
     const val KEY_NO_THINKING = "no_thinking"
+
+    /** True for a model that reads only text, which loads with no image encoder. */
+    const val KEY_TEXT_ONLY = "text_only"
+
+    /** The sampling of [LocalModel.sampler], absent for LiteRT-LM's default. */
+    const val KEY_TOP_K = "top_k"
+    const val KEY_TOP_P = "top_p"
+    const val KEY_TEMPERATURE = "temperature"
     const val KEY_PROMPT = "prompt"
 
     /** False to load without checking for free memory, to test running out. */

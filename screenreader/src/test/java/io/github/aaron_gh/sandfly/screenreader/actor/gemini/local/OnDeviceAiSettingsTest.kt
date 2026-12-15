@@ -293,6 +293,30 @@ class OnDeviceAiSettingsTest {
   }
 
   @Test
+  fun translationOnlyModelsAreOfferedOnlyForTranslation() {
+    val hyMt = LocalModel.fromId("hy-mt3-1.8b")!!
+    assertTrue(hyMt.translationOnly)
+    assertEquals(listOf(hyMt), LocalModel.translationOnlyChoices)
+    assertTrue(LocalModel.choices.none { it.translationOnly })
+    assertTrue(OnDeviceAiSettings.modelsFor(64 * gib) { true }.none { it.translationOnly })
+    assertFalse(OnDeviceAiSettings.defaultModel(4 * gib).translationOnly)
+    // A choice of it for On-device AI, as from an older settings file, is not used.
+    val prefs = FakeSharedPreferences()
+    OnDeviceAiSettings.setPreferredModel(prefs, hyMt)
+    assertEquals(LocalModel.E2B, OnDeviceAiSettings.preferredModel(prefs))
+    OnDeviceAiSettings.setTranslationModel(prefs, hyMt)
+    assertEquals(hyMt, OnDeviceAiSettings.translationModel(prefs) { it == hyMt })
+  }
+
+  @Test
+  fun translationOnlyModelsAreOfferedWhenTheyFitOrAreDownloaded() {
+    val hyMt = LocalModel.fromId("hy-mt3-1.8b")!!
+    assertEquals(listOf(hyMt), OnDeviceAiSettings.translationOnlyModelsFor(4 * gib) { false })
+    assertTrue(OnDeviceAiSettings.translationOnlyModelsFor(3 * gib) { false }.isEmpty())
+    assertEquals(listOf(hyMt), OnDeviceAiSettings.translationOnlyModelsFor(3 * gib) { it == hyMt })
+  }
+
+  @Test
   fun npuModelsAreNotUsedForTranslation() {
     val prefs = FakeSharedPreferences()
     OnDeviceAiSettings.setTranslationModel(prefs, LocalModel.entries.first { it.npuChip != null })

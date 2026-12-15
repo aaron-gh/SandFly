@@ -114,8 +114,17 @@ class LocalModelManager private constructor(context: Context) {
   fun translationModel(): LocalModel? =
     OnDeviceAiSettings.translationModel(prefs, totalRamBytes()) { store.isInstalled(it) }
 
-  /** The models that On-device model for translation offers: the downloaded ones. */
-  fun translationChoices(): List<LocalModel> = availableModels().filter { store.isInstalled(it) }
+  /**
+   * The models that On-device model for translation offers: the downloaded models of On-device AI,
+   * and the models that only translate, downloaded or not.
+   */
+  fun translationChoices(): List<LocalModel> =
+    availableModels().filter { store.isInstalled(it) } +
+      if (OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
+        LocalModel.translationOnlyChoices
+      } else {
+        OnDeviceAiSettings.translationOnlyModelsFor(totalRamBytes()) { store.isInstalled(it) }
+      }
 
   /**
    * Uses [model] for translation, or the model of On-device AI when it is null, and lets the

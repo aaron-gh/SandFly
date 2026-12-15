@@ -328,36 +328,9 @@ class OnDeviceAiFragment : SandFlyBaseFragment() {
     return resources.getQuantityString(R.plurals.on_device_ai_timeout_minutes, minutes, minutes)
   }
 
-  private fun isMetered(): Boolean =
-    (requireContext().getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
-      .isActiveNetworkMetered
+  private fun isMetered(): Boolean = isMetered(requireContext())
 
-  /** One line for the model picker, such as "SmolVLM2 500M, 0.4 GB (experimental). Tiny and fast." */
-  private fun modelLabel(model: LocalModel): String {
-    val tags =
-      listOfNotNull(
-        getString(R.string.on_device_ai_tag_downloaded).takeIf { manager.store.isInstalled(model) },
-        getString(R.string.on_device_ai_tag_experimental).takeIf { model.experimental },
-        model.license.takeIf { it != "Apache-2.0" },
-      )
-    val tagText = if (tags.isEmpty()) "" else " (${tags.joinToString(", ")})"
-    val memory =
-      if (support(model) == Support.NOT_ENOUGH_RAM) {
-        getString(R.string.on_device_ai_tag_not_enough_memory)
-      } else {
-        getString(R.string.on_device_ai_tag_needs_memory, model.minTotalRamGib)
-      }
-    return getString(
-      R.string.on_device_ai_model_entry,
-      model.name,
-      sizeLabel(model),
-      tagText,
-      model.note,
-      memory,
-    )
-  }
-
-  private fun sizeLabel(model: LocalModel) = "%.1f GB".format(model.sizeBytes / 1_000_000_000.0)
+  private fun modelLabel(model: LocalModel): String = modelLabel(requireContext(), manager, model)
 
   private fun errorText(failure: ModelFiles.Failure) =
     when (failure) {
@@ -399,20 +372,61 @@ class OnDeviceAiFragment : SandFlyBaseFragment() {
    * Whether this phone can run [model]. The developer setting to ignore memory limits lets any
    * model be chosen, to test what happens when Android stops it.
    */
-  private fun support(model: LocalModel): Support =
-    manager.support(model).let {
-      if (it == Support.NOT_ENOUGH_RAM && OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
-        Support.OK
-      } else {
-        it
-      }
-    }
+  private fun support(model: LocalModel): Support = support(manager, prefs, model)
 
   private fun toast(message: Int) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_LONG).show()
   }
 
   companion object {
+    /**
+     * Whether this phone can run [model]. The developer setting to ignore memory limits lets any
+     * model be chosen, to test what happens when Android stops it.
+     */
+    fun support(manager: LocalModelManager, prefs: SharedPreferences, model: LocalModel): Support =
+      manager.support(model).let {
+        if (it == Support.NOT_ENOUGH_RAM && OnDeviceAiSettings.ignoreMemoryLimits(prefs)) {
+          Support.OK
+        } else {
+          it
+        }
+      }
+
+    /**
+     * One line for a model picker, such as "SmolVLM2 500M, 0.4 GB (experimental). Tiny and fast.
+     * Needs about 3 GB of memory."
+     */
+    fun modelLabel(context: Context, manager: LocalModelManager, model: LocalModel): String {
+      val tags =
+        listOfNotNull(
+          context.getString(R.string.on_device_ai_tag_downloaded).takeIf { manager.store.isInstalled(model) },
+          context.getString(R.string.on_device_ai_tag_experimental).takeIf { model.experimental },
+          model.license.takeIf { it != "Apache-2.0" },
+        )
+      val tagText = if (tags.isEmpty()) "" else " (${tags.joinToString(", ")})"
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      val memory =
+        if (support(manager, prefs, model) == Support.NOT_ENOUGH_RAM) {
+          context.getString(R.string.on_device_ai_tag_not_enough_memory)
+        } else {
+          context.getString(R.string.on_device_ai_tag_needs_memory, model.minTotalRamGib)
+        }
+      return context.getString(
+        R.string.on_device_ai_model_entry,
+        model.name,
+        sizeLabel(model),
+        tagText,
+        model.note,
+        memory,
+      )
+    }
+
+    fun sizeLabel(model: LocalModel) = "%.1f GB".format(model.sizeBytes / 1_000_000_000.0)
+
+    fun isMetered(context: Context): Boolean =
+      (context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager)
+        .isActiveNetworkMetered
+
     internal fun shouldAnnounceDownloadDone(
       state: State,
       downloadingModel: LocalModel?,

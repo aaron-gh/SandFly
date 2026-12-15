@@ -58,9 +58,13 @@ A service that isn't ready shows "not set up" after its name. Text that you tran
 While **Translation service** is **AI service** and **Use on-device AI** is on, translations are made by an on-device AI model. **On-device model for translation**, below **AI service for translation**, sets the model:
 
 1. Go to **Translation** > **On-device model for translation**.
-2. Choose **Same as On-device AI** (the default), which uses the model in **AI services** > **On-device AI** > **Model**, or a downloaded model.
+2. Choose **Same as On-device AI** (the default), which uses the model in **AI services** > **On-device AI** > **Model**, a downloaded model, or **Hy-MT3 1.8B**.
 
-The list shows only downloaded models. Download models in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses the model of On-device AI again.
+The list shows the downloaded models of On-device AI and the models that only translate. Download other models in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses the model of On-device AI again.
+
+**Hy-MT3 1.8B** (1.8 GB, experimental) is a translation model from Tencent for about 100 languages. It needs about 4 GB of memory and isn't offered for **Describe image** or other requests. When you choose it and it isn't downloaded, SandFly downloads it; on mobile data, SandFly asks first. **On-device model for translation** shows the download progress, and translation uses the model of On-device AI until the download finishes. Delete it in **AI services** > **On-device AI** > **Manage models**. **Use on-device AI** must be on, with a model of On-device AI downloaded.
+
+**Hy-MT3 1.8B** is told only the target language. When **Translate from** is **Detect language** and **Translate text in the target language into** sets a language, SandFly identifies the language of the text on the phone, as for **On-device**, and translates text that is already in the target language into that language. Text longer than 1,500 characters is cut to its first 1,500 characters.
 
 Only one on-device AI model is loaded at a time. When the model for translation is another model than the model of On-device AI, a translation unloads the model of On-device AI and loads the model for translation, and the next request for the model of On-device AI, such as **Describe image**, unloads it again. The model that is loaded stays in memory as **Keep recognition models loaded** sets. See [](#descriptions-model-settings).
 

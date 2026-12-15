@@ -243,6 +243,8 @@ While **Use on-device AI** is on, **Describe image**, **Describe screen**, quest
 
 **Gemma 4 E2B** is the recommended model, and the default on phones with enough memory for it. On other phones the default is the largest model that fits. Experimental models may not work well.
 
+Models that only translate, such as **Hy-MT3 1.8B**, aren't in this list. Choose them in **Translation** > **On-device model for translation**. See [](#translation-on-device-model).
+
 **LFM3-VL 2B** replaces **LFM2.5-VL 1.6B** and **LFM2.5-VL 3B**, which are no longer in the list. When one of them is the chosen model, **Model** shows **LFM3-VL 2B**, and the downloaded LFM2.5-VL model describes images until **LFM3-VL 2B** is downloaded. SandFly then deletes the LFM2.5-VL model. **LFM3-VL 2B** needs about 6 GB of memory. On a phone with less, a downloaded **LFM2.5-VL 1.6B** stays in use until you delete it in **Manage models**; without it, the default is the largest model that fits, such as **Qwen2-VL 2B** on a phone with 4 GB and **LLaVA-OneVision 0.5B** on a phone with 3 GB.
 
 **LFM2.5-VL 450M** (0.4 GB) stays in the list as a smaller model next to **LFM3-VL 2B**. Downloading **LFM3-VL 2B** doesn't delete it.

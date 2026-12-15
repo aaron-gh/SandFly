@@ -24,6 +24,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiUse
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiFailure
+import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFailure.Kind
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -143,14 +144,18 @@ class Translator(context: Context) {
     when (service) {
       TranslationService.ON_DEVICE -> onDevice(input, source, target, second, downloads, onDownloaded, report, fail)
       TranslationService.AI ->
-        enqueue(appContext, Ask(this, AiTranslationPrompt.prompt(input, source, target, second)) { answer, failure ->
-          when {
-            answer != null -> report(Result.Done(AiTranslationPrompt.parse(answer, target)))
-            failure != null -> fail(Kind.OTHER, failure.userMessage(appContext))
-            // Cancelled by another user of the AI service, such as the on-device model's.
-            else -> fail(Kind.OTHER, "")
-          }
-        })
+        if (usesTranslationModel()) {
+          translationModel(text, source, target, second, report, fail)
+        } else {
+          enqueue(appContext, Ask(this, AiTranslationPrompt.prompt(input, source, target, second), json = true) { answer, failure ->
+            when {
+              answer != null -> report(Result.Done(AiTranslationPrompt.parse(answer, target)))
+              failure != null -> fail(Kind.OTHER, failure.userMessage(appContext))
+              // Cancelled by another user of the AI service, such as the on-device model's.
+              else -> fail(Kind.OTHER, "")
+            }
+          })
+        }
       else -> web(service, input, source, target, second, report)
     }
   }
@@ -158,6 +163,50 @@ class Translator(context: Context) {
   fun cancel() {
     request++
     cancelAsks(this)
+  }
+
+  /** Whether the AI service's translations come from an on-device model that only translates. */
+  private fun usesTranslationModel(): Boolean {
+    val models = LocalModelManager.get(appContext)
+    return models.answersRequests() && models.activeModel(AiUse.TRANSLATION)?.translationOnly == true
+  }
+
+  /**
+   * Translates [text] with an on-device model that only translates, such as Hy-MT3, which is told
+   * the target language and not asked for the source. With [second] and no [source], the language
+   * of the text is identified as for On-device translation, so that text in [target] goes into
+   * [second].
+   */
+  private fun translationModel(
+    text: String,
+    source: String?,
+    target: String,
+    second: String?,
+    report: (Result) -> Unit,
+    fail: (Kind, String) -> Unit,
+  ) {
+    val input = text.take(AiTranslationPrompt.TRANSLATION_MODEL_MAX_TEXT)
+    val asked = request
+    val ask: (String?) -> Unit = ask@{ from ->
+      // Cancelled while the language was identified.
+      if (asked != request) return@ask
+      val to = if (second != null && TranslationLanguages.same(from, target)) second else target
+      if (TranslationLanguages.same(from, to)) return@ask report(Result.Done(Translation(text, from, to)))
+      enqueue(appContext, Ask(this, AiTranslationPrompt.translationModelPrompt(input, to), json = false) { answer, failure ->
+        when {
+          answer != null -> report(Result.Done(AiTranslationPrompt.parseTranslationModel(answer, from, to)))
+          failure != null -> fail(Kind.OTHER, failure.userMessage(appContext))
+          else -> fail(Kind.OTHER, "")
+        }
+      })
+    }
+    val identification = OnDeviceTranslations.get()
+    if (source != null || second == null || identification == null) return ask(source)
+    usedOnDevice = true
+    identification.detect(input) { detected, _ ->
+      if (detected != null && detected == target) withMajorityScript(identification, input, detected, ask)
+      else ask(detected)
+    }
   }
 
   fun shutdown() {
@@ -353,6 +402,8 @@ class Translator(context: Context) {
     private class Ask(
       val owner: Translator,
       val prompt: String,
+      /** Whether the answer is JSON, which the on-device model's answer is cut down to. */
+      val json: Boolean,
       val done: (String?, GeminiFailure?) -> Unit,
     ) {
       var ended = false
@@ -377,7 +428,7 @@ class Translator(context: Context) {
           if (asking != null) return
           asks.removeFirstOrNull()?.also { asking = it } ?: return
         }
-      ai(context).ask(ask.prompt, json = true) { answer, failure -> end(context, ask, answer, failure) }
+      ai(context).ask(ask.prompt, ask.json) { answer, failure -> end(context, ask, answer, failure) }
     }
 
     private fun end(context: Context, ask: Ask, answer: String?, failure: GeminiFailure?) {
