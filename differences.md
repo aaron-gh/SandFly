@@ -9,6 +9,7 @@ Settings paths start at the main SandFly settings screen, such as **Touch** > **
 - **Speed**: SandFly speaks sooner after swipes, double taps and screen changes, prepares the next swipe in advance, scrolls lists ahead of focus, and plays speech and sounds through a low-latency audio path. See [Speed](#speed).
 - **Gestures**: SandFly adds a two-finger rotor, edge gestures and edge menus, a two-finger scrub, corner gestures, swipe and hold, three-part and two-stroke swipes, tap then swipe, pinch and spread, back tap, shake, VoiceOver and BlackBerry gesture layouts, gestures for single apps and gesture profiles. See [Gestures](#gestures) and [Defaults that differ from TalkBack](#defaults-that-differ-from-talkback).
 - **Navigation**: wrap around can be turned off, element navigation works in apps as on web pages, and SandFly adds sentences, vertical navigation, and addresses and numbers in text. See [Navigation](#navigation) and [Web pages](#web-pages).
+- **Math**: SandFly reads equations on web pages and LaTeX in any app as math, explores their parts, shows them in Nemeth or UEB braille, and writes math into text fields from words, symbols, LaTeX or Nemeth. See [Math](#math).
 - **Commands and menus**: every command can be put in the SandFly menu, in custom menus, edge menus and custom reading controls. The SandFly menu can show as a circle. See [Commands and menus](#commands-and-menus).
 - **Speech**: SandFly has its own speech engine setting, voice profiles, voices by language, voice effects, a speech dictionary, a speech history, and settings for emoji, phonetic letters and apps that speak by themselves. See [Speech](#speech) and [Verbosity](#verbosity).
 - **Sound and vibration**: every sound has a vibration of its own, sound themes replace the sounds, and control sounds play in 3D audio. Speech and sounds can play on a chosen output device and at another volume. See [Sound and vibration](#sound-and-vibration) and [Audio output and calls](#audio-output-and-calls).
@@ -568,6 +569,17 @@ Apps built with Lynx, such as the Shop tab of TikTok, can draw a card, such as a
 ### Touching the home screen
 
 Touching between the icons of the home screen doesn't read the page, such as "Home screen 1 of 2". Swiping still reaches it. On Android 13 and later, SandFly clears the cached copy of the home screen when it opens again, so that its icons can be reached after you leave the app list of a launcher, as in Hyperion.
+
+## Math
+
+SandFly reads MathML equations in Chrome and WebView, and LaTeX in the text of any item, as math: "x squared plus 1", "fraction x plus 1 over 2, end fraction". **Verbosity** > **Read LaTeX as math** turns LaTeX reading off. See the [user guide](docs/user-guide/en/02-reading.md#reading-math).
+
+- **Explore math**, in the **Math and science** item of the SandFly menu and a command in **Reading**: swipe right and left between the parts on one level, swipe down into a part, such as a numerator, and swipe up out of it.
+- **Math and science** in the SandFly menu also copies the math as LaTeX, Nemeth braille or plain text.
+- **Braille** > **Braille display** > **Math braille code**: **Nemeth** or **UEB technical** for math on a braille display. **Show LaTeX as math** shows LaTeX in items as math braille.
+- Science: chemistry from `\ce`, units, vectors, derivatives, Dirac notation and nuclides are read as such; DNA, RNA and protein sequences in text can be explored codon by codon.
+- Scripts can read, convert and find math and sequences with `sf.math`, `sf.science` and `item:math()`.
+- **Insert math**, in the actions of a text field and a command in **Text editing**: write math in words ("x squared over 2"), symbols (`x^2/2`), LaTeX, or Nemeth on the braille keyboard, hear it read back, and insert it as LaTeX, plain text, Nemeth or UEB.
 
 ## Web pages
 

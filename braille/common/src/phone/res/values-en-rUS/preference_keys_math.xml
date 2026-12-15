@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Nemeth is the math code taught with UEB in the United States. -->
+  <string name="pref_bd_math_code_default" translatable="false">@string/pref_bd_math_code_nemeth</string>
+</resources>

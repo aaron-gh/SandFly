@@ -29,6 +29,7 @@ import android.os.Build.VERSION_CODES;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.Settings;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
@@ -400,6 +401,23 @@ public class BdController implements Controller {
                 : R.string.bd_switch_to_uncontracted);
     BrailleCommonSandFlySpeaker.getInstance().speak(feedback, AnnounceType.INTERRUPT);
     displayTimedMessage(feedback);
+  }
+
+  /** How long an explored equation stays on the display without another move. */
+  private static final int MATH_DURATION_MS = 10 * 60 * 1000;
+
+  /** Shows an explored equation in the Math braille code, or removes it when both are null. */
+  public void showMath(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (!behaviorDisplayer.isBrailleDisplayConnected()) {
+      return;
+    }
+    CharSequence cells = BrailleUserPreferences.readMathCodeIsNemeth(context) ? nemeth : ueb;
+    if (cells == null) {
+      cellsContentManager.dismissTimedMessage();
+      return;
+    }
+    cellsContentManager.setTimedContent(
+        TimedMessager.Type.POPUP, new CellsContent(cells), MATH_DURATION_MS);
   }
 
   protected void displayTimedMessage(String timedMessage) {

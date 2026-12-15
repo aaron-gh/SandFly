@@ -716,6 +716,10 @@ function Node:child(index)
   return self:children()[index]
 end
 
+function Node:math()
+  return call('node.math', { handle = self.handle })
+end
+
 function Node:refresh()
   return node(call('node.refresh', { handle = self.handle }))
 end
@@ -1827,6 +1831,20 @@ local sf = {
       return call('sharedFiles.list', { path = tostring(path or ''), user = by_user() })
     end,
     delete = function(path) return call('sharedFiles.delete', { path = tostring(path), user = by_user() }) end,
+  },
+  math = {
+    parse = function(text) return call('math.parse', { text = tostring(text or '') }) end,
+    speak = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).speech end,
+    latex = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).latex end,
+    nemeth = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).nemeth end,
+    ueb = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).ueb end,
+    text = function(text) return (call('math.parse', { text = tostring(text or '') }) or {}).text end,
+    find = function(text) return call('math.find', { text = tostring(text or '') }) end,
+    has = function(text) return call('math.has', { text = tostring(text or '') }) end,
+  },
+  science = {
+    sequences = function(text) return call('science.sequences', { text = tostring(text or '') }) end,
+    protein = function(text) return call('science.protein', { text = tostring(text or '') }) end,
   },
   text = {
     edit = function(text, edits) return call('text.edit', { text = tostring(text or ''), edits = edits }) end,

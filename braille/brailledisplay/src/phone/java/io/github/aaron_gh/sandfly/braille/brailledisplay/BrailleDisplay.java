@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.braille.brailledisplay;
 import android.accessibilityservice.AccessibilityService;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.controller.BdController;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.BrailleDisplayManager;
 import io.github.aaron_gh.sandfly.braille.brailledisplay.platform.external.ExternalBrailleDisplays;
@@ -115,6 +116,13 @@ public class BrailleDisplay implements BrailleDisplayForSandFly, BrailleDisplayF
   public void onReadingControlValueChanged() {
     if (isRunning) {
       controller.onReadingControlValueChanged();
+    }
+  }
+
+  @Override
+  public void showMath(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (isRunning) {
+      controller.showMath(nemeth, ueb);
     }
   }
 

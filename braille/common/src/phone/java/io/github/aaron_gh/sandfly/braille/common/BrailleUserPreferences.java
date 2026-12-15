@@ -1271,6 +1271,24 @@ public class BrailleUserPreferences {
   }
 
   /** Reads whether the cursor is shown on items that aren't editable. */
+  /** Whether math on a braille display is in Nemeth Code rather than UEB technical notation. */
+  public static boolean readMathCodeIsNemeth(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_math_code_key),
+                context.getString(R.string.pref_bd_math_code_default));
+    return context.getString(R.string.pref_bd_math_code_nemeth).equals(value);
+  }
+
+  /** Whether LaTeX in items is shown as math braille rather than as its characters. */
+  public static boolean readLatexAsMath(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(
+            context.getString(R.string.pref_bd_latex_as_math_key),
+            context.getResources().getBoolean(R.bool.pref_bd_latex_as_math_default));
+  }
+
   public static boolean readCursorOnNonEditable(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
         .getBoolean(

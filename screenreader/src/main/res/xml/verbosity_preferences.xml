@@ -71,6 +71,10 @@
         android:defaultValue="@bool/pref_punctuation_none_keep_meaning_default"
         android:key="@string/pref_punctuation_none_keep_meaning_key"
         android:title="@string/title_pref_punctuation_none_keep_meaning" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_latex_as_math_default"
+        android:key="@string/pref_latex_as_math_key"
+        android:title="@string/title_pref_latex_as_math" />
     <ListPreference
         android:defaultValue="@string/pref_capital_letters_default"
         android:entries="@array/pref_capital_letters_entries"

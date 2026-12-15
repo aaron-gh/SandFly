@@ -154,6 +154,24 @@ class LuaEngineTest {
   }
 
   @Test
+  fun mathAndScienceGoThroughTheHost() {
+    host.answers["math.parse"] = { args ->
+      """{"latex":"x^2","speech":"x squared","nemeth":"\u282d\u2818\u2806","ueb":"","text":"x\u00b2"}"""
+        .takeIf { args!!.getString("text") == "x squared" }
+    }
+    host.answers["science.protein"] = { "\"MA\"" }
+    run(
+      """
+      sf.speak(sf.math.latex('x squared'))
+      sf.speak(sf.math.speak('x squared'))
+      sf.speak(tostring(sf.math.latex('nothing')))
+      sf.speak(sf.science.protein('ATGGCCTAA'))
+      """
+    )
+    assertEquals(listOf("x^2", "x squared", "nil", "MA"), host.spoken())
+  }
+
+  @Test
   fun aTouchLockHasATimeAndItsHandleReleasesIt() {
     host.answers["touch.lock"] = { "4" }
     run(

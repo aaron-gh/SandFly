@@ -106,7 +106,10 @@ public class NodeBrailler {
       return "";
     }
     SpannableStringBuilder result;
-    if (shouldAppendChildrenText(node)) {
+    CharSequence math = MathBraille.format(context, node);
+    if (math != null) {
+      result = new SpannableStringBuilder(math);
+    } else if (shouldAppendChildrenText(node)) {
       List<AccessibilityNodeInfoCompat> nodeTree = obtainNodeTreePreorder(node);
       result = new SpannableStringBuilder(formatAndRemoveContinuousSameTextNode(nodeTree));
     } else {
@@ -115,6 +118,11 @@ public class NodeBrailler {
     }
     if (TextUtils.isEmpty(result) && event != null) {
       result = new SpannableStringBuilder(AccessibilityEventUtils.getEventTextOrDescription(event));
+    }
+    // LaTeX in an item, such as a chat message, shows as math; a text field keeps its characters,
+    // where the cursor is.
+    if (math == null && !node.isEditable()) {
+      MathBraille.replaceLatex(context, result);
     }
     if (node.isAccessibilityFocused()
         && !TextUtils.isEmpty(result)

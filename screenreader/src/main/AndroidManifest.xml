@@ -589,6 +589,17 @@
             android:theme="@style/NotificationListTheme"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Insert math: math typed, dictated or brailled, inserted into a text field. -->
+        <activity
+            android:name="io.github.aaron_gh.sandfly.screenreader.math.MathEditorActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|fontScale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:label="@string/math_editor_title"
+            android:taskAffinity="io.github.aaron_gh.sandfly.screenreader.MathEditorAffinity"
+            android:theme="@style/NotificationListTheme"
+            android:windowSoftInputMode="adjustResize|stateVisible" />
+
         <!-- Inspect focused item: the details of an item, under a heading for each part. -->
         <activity
             android:name="io.github.aaron_gh.sandfly.screenreader.scripting.ItemDetailsActivity"
