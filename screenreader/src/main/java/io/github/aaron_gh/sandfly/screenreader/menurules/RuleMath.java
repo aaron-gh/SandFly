@@ -10,9 +10,11 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenu;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
+import io.github.aaron_gh.sandfly.screenreader.math.ChartReading;
 import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
 import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
+import io.github.aaron_gh.sandfly.utils.chart.Chart;
 import io.github.aaron_gh.sandfly.utils.math.LatexWriter;
 import io.github.aaron_gh.sandfly.utils.math.MathNode;
 import io.github.aaron_gh.sandfly.utils.math.NemethWriter;
@@ -36,7 +38,20 @@ public class RuleMath extends NodeMenuRule {
 
   @Override
   public boolean accept(Context context, AccessibilityNodeInfoCompat node) {
-    return MathReading.mathOf(node) != null || MathReading.sequenceOf(node) != null;
+    return MathReading.mathOf(node) != null
+        || MathReading.sequenceOf(node) != null
+        || hasChart(node);
+  }
+
+  /** A chart: data on screen, or an image named as a chart, such as "Bar chart of sales". */
+  private static boolean hasChart(AccessibilityNodeInfoCompat node) {
+    if (ChartReading.chartOf(node) != null) {
+      return true;
+    }
+    CharSequence label = node.getContentDescription();
+    return ChartReading.isImage(node)
+        && label != null
+        && Chart.Companion.kindIn(label.toString()) != Chart.Kind.UNKNOWN;
   }
 
   @Override
@@ -44,6 +59,22 @@ public class RuleMath extends NodeMenuRule {
       Context context, AccessibilityNodeInfoCompat node, boolean includeAncestors) {
     List<ContextMenuItem> items = new ArrayList<>();
     MathNode math = MathReading.mathOf(node);
+    if (hasChart(node)) {
+      ContextMenuItem chart =
+          ContextMenu.createMenuItem(
+              context,
+              Menu.NONE,
+              R.id.math_explore_chart_menu,
+              Menu.NONE,
+              context.getString(R.string.math_explore_chart));
+      chart.setOnMenuItemClickListener(
+          clicked -> {
+            SandFlyService service = SandFlyService.getInstance();
+            return service != null && MathExplorer.startChart(service, node);
+          });
+      chart.setDeferredType(DeferredType.WINDOWS_STABLE);
+      items.add(chart);
+    }
     if (math == null && MathReading.sequenceOf(node) == null) {
       return items;
     }

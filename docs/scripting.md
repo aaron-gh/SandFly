@@ -1161,6 +1161,10 @@ end)
 *   **`sf.math.has(text)`** gives whether a text has math: LaTeX, math characters such as ² and √, or an equation.
 *   **`item:math()`** gives the math of an item, as `sf.math.parse` does: the MathML equation it is in or holds, or the math in its text. `nil` when it has none.
 *   **`sf.science.sequences(text)`** lists the DNA, RNA and protein sequences of a text: `{ kind = 'dna', residues = ..., summary = ..., gc = ... }`, with `kind` `dna`, `rna` or `protein`, the letters without spaces or numbers, what SandFly says for **Explore sequence**'s double-tap, and the GC content in percent.
+*   **`item:chart()`** gives the chart of an item, as **Explore chart** finds it: `{ kind = 'bar', title = ..., x = ..., y = ..., series = { { name = ..., points = { { label = ..., value = ..., text = ... } } } } }`, with `kind` `bar`, `line`, `pie`, `scatter` or `unknown`, and `text` the value as written, such as `45%`. `nil` when it has none. Charts drawn as images aren't read.
+*   **`sf.chart.parse(text)`** gives the chart of a list of labelled values in a text, such as `'Jan: 32, Feb: 40, Mar: 28'`, or `nil`.
+*   **`sf.chart.summary(chart)`** gives what SandFly says for a chart: its kind, points, lowest and highest values and trend.
+*   **`sf.chart.explore(chart)`** starts the chart explorer with a chart, such as one a script builds from an app's data, on the focused item. It gives `false` when no item has focus. Needs the screen.
 *   **`sf.science.protein(text)`** gives the protein that the first DNA or RNA sequence of a text codes for, in one-letter codes, up to its first stop codon.
 
 ```lua

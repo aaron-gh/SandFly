@@ -812,6 +812,7 @@ object Commands {
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)
         gesture(R.string.shortcut_value_toggle_list_reading, R.string.list_reading_action_on)
         gesture(R.string.shortcut_value_explore_math, R.string.math_explore)
+        gesture(R.string.shortcut_value_explore_chart, R.string.math_explore_chart)
         gesture(R.string.shortcut_value_math_menu, R.string.math_menu)
         gesture(
           R.string.shortcut_value_toggle_item_monitoring,

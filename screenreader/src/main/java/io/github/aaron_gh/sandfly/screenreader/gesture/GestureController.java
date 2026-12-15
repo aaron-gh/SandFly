@@ -1494,6 +1494,11 @@ public class GestureController {
       AccessibilityNodeInfoCompat editing =
           accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
       result = MathEditor.open(service, editing != null ? editing : focus);
+    } else if (action.equals(service.getString(R.string.shortcut_value_explore_chart))) {
+      result =
+          MathExplorer.startChart(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
     } else if (action.equals(service.getString(R.string.shortcut_value_explore_math))) {
       result =
           MathExplorer.start(

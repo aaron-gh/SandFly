@@ -228,4 +228,10 @@ interface PartExplorer {
   fun zoomIn(): String
 
   fun zoomOut(): String
+
+  /** Double tap: reads the whole by default. */
+  fun activate(): String = speakAll()
+
+  /** Ends the explorer: stops what it plays. */
+  fun stop() {}
 }

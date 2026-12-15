@@ -23,6 +23,7 @@
     <item name="math_copy_latex_menu" type="id"/>
     <item name="math_copy_nemeth_menu" type="id"/>
     <item name="math_copy_text_menu" type="id"/>
+    <item name="math_explore_chart_menu" type="id"/>
     <item name="edittext_breakout_insert_math" type="id"/>
     <item name="seekbar_menu" type="id"/>
     <item name="granularity_menu" type="id"/>

@@ -8,6 +8,8 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.utils.Performance
+import io.github.aaron_gh.sandfly.utils.chart.Chart
+import io.github.aaron_gh.sandfly.utils.chart.ChartNavigator
 import io.github.aaron_gh.sandfly.utils.math.MathNavigator
 import io.github.aaron_gh.sandfly.utils.math.PartExplorer
 import io.github.aaron_gh.sandfly.utils.math.SequenceNavigator
@@ -41,16 +43,71 @@ object MathExplorer {
     }
     val explorer: PartExplorer =
       if (math != null) MathNavigator(service, math) else SequenceNavigator(service, sequence!!)
+    begin(node, explorer, service.getString(R.string.math_explorer_started, explorer.speakCurrent()))
+    return true
+  }
+
+  private var chartImages: ChartImageReader? = null
+
+  /**
+   * Starts exploring the chart of [node]: its data, or for an image, the data the AI service for
+   * image descriptions reads from it. Returns false, after saying so, when there is none.
+   */
+  @JvmStatic
+  fun startChart(service: AccessibilityService, node: AccessibilityNodeInfoCompat?): Boolean {
+    if (node == null) {
+      speak(service.getString(R.string.chart_none))
+      return false
+    }
+    ChartReading.chartOf(node)?.let {
+      beginChart(service, node, it)
+      return true
+    }
+    if (!ChartReading.isImage(node)) {
+      speak(service.getString(R.string.chart_none))
+      return false
+    }
+    val pipeline = SandFlyService.getInstance()?.feedbackReturner ?: return false
+    val reader = chartImages ?: ChartImageReader(service, pipeline) { speak(it) }.also { chartImages = it }
+    val target = AccessibilityNodeInfoCompat.obtain(node)
+    return reader.read(node) { chart -> beginChart(service, target, chart) }
+  }
+
+  /** Explores [chart], given by a script, on the item that has focus. */
+  @JvmStatic
+  fun exploreChart(service: AccessibilityService, chart: Chart): Boolean {
+    val focused =
+      try {
+        service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)
+      } catch (e: RuntimeException) {
+        null
+      } ?: return false
+    beginChart(service, AccessibilityNodeInfoCompat.wrap(focused), chart)
+    return true
+  }
+
+  private fun beginChart(service: AccessibilityService, node: AccessibilityNodeInfoCompat, chart: Chart) {
+    val explorer = ChartNavigator(service, chart)
+    begin(
+      node,
+      explorer,
+      service.getString(R.string.chart_explorer_started, explorer.speakAll()) + ". " + explorer.speakCurrent(),
+    )
+  }
+
+  private fun begin(node: AccessibilityNodeInfoCompat, explorer: PartExplorer, intro: String) {
+    stop()
     navigator = explorer
     source = AccessibilityNodeInfoCompat.obtain(node)
-    speak(service.getString(R.string.math_explorer_started, explorer.speakCurrent()))
+    speak(intro)
     showBraille(explorer)
-    return true
   }
 
   @JvmStatic
   fun stop() {
-    if (navigator != null) SandFlyService.getInstance()?.showMathOnBrailleDisplay(null, null)
+    navigator?.stop()
+    chartImages?.stop()
+    if (navigator is MathNavigator) SandFlyService.getInstance()?.showMathOnBrailleDisplay(null, null)
     navigator = null
     source = null
   }
@@ -80,14 +137,14 @@ object MathExplorer {
         AccessibilityService.GESTURE_SWIPE_LEFT -> explorer.previous()
         AccessibilityService.GESTURE_SWIPE_DOWN -> explorer.zoomIn()
         AccessibilityService.GESTURE_SWIPE_UP -> explorer.zoomOut()
-        AccessibilityService.GESTURE_DOUBLE_TAP -> explorer.speakAll()
+        AccessibilityService.GESTURE_DOUBLE_TAP -> explorer.activate()
         else -> {
           stop()
           speak(service.getString(R.string.math_explorer_stopped))
           return false
         }
       }
-    speak(words)
+    if (words.isNotEmpty()) speak(words)
     showBraille(explorer)
     return true
   }

@@ -7289,6 +7289,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     NAME_GRID_POINT(R.string.shortcut_value_name_grid_point, R.string.screen_grid_name_point),
     MATH_MENU(R.string.shortcut_value_math_menu, R.string.math_menu),
     EXPLORE_MATH(R.string.shortcut_value_explore_math, R.string.math_explore),
+    EXPLORE_CHART(R.string.shortcut_value_explore_chart, R.string.math_explore_chart),
     TOGGLE_CTRL_TO_APP(
         R.string.shortcut_value_toggle_ctrl_to_app, R.string.shortcut_toggle_ctrl_to_app),
     PRINT_NODE_TREE(R.string.shortcut_value_print_node_tree, R.string.shortcut_print_node_tree),

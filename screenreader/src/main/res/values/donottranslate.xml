@@ -7229,6 +7229,7 @@
   <string name="shortcut_value_math_menu" translatable="false">MATH_MENU</string>
   <string name="shortcut_value_explore_math" translatable="false">EXPLORE_MATH</string>
   <string name="shortcut_value_insert_math" translatable="false">INSERT_MATH</string>
+  <string name="shortcut_value_explore_chart" translatable="false">EXPLORE_CHART</string>
   <string name="pref_show_context_menu_math_setting_key" translatable="false">pref_math_menu_setting_key</string>
   <bool name="pref_show_context_menu_math_default">true</bool>
   <string name="pref_show_context_menu_name_grid_point_setting_key" translatable="false">pref_name_grid_point_menu_setting_key</string>
