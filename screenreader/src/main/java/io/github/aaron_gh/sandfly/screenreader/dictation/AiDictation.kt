@@ -924,15 +924,23 @@ class AiDictation(
     fun textBeforeCursor(node: AccessibilityNodeInfoCompat): String {
       if (node.isShowingHintText || AccessibilityNodeInfoUtils.isEmptyEditTextRegardlessOfHint(node)) return ""
       val text = node.text?.toString() ?: return ""
-      val cursor = node.textSelectionStart.takeIf { it in 0..text.length } ?: text.length
-      return text.substring(0, cursor)
+      return text.substring(0, insertedAt(node, text).first)
     }
 
     fun textAfterCursor(node: AccessibilityNodeInfoCompat): String {
       if (node.isShowingHintText || AccessibilityNodeInfoUtils.isEmptyEditTextRegardlessOfHint(node)) return ""
       val text = node.text?.toString() ?: return ""
-      val cursor = node.textSelectionEnd.takeIf { it in 0..text.length } ?: text.length
-      return text.substring(cursor)
+      return text.substring(insertedAt(node, text).second)
+    }
+
+    /**
+     * The part of [text] that typed text replaces, as TextEditActor.insert takes it: the
+     * selection, or the start of the field when it reports no cursor, as a field without input
+     * focus can.
+     */
+    private fun insertedAt(node: AccessibilityNodeInfoCompat, text: String): Pair<Int, Int> {
+      val selection = AccessibilityNodeInfoUtils.getSelectionIndexesSafe(node)
+      return minOf(selection.first, text.length) to minOf(selection.second, text.length)
     }
 
     /** [text] with a space before it and after it where the text around it needs one. */

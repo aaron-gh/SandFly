@@ -1486,7 +1486,7 @@ public class GestureController {
           accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
       result = GranularEditing.open(service, editing != null ? editing : focus);
     } else if (action.equals(service.getString(R.string.shortcut_value_dictate))) {
-      result = dictation.start(dictationTarget());
+      result = dictation.start(dictationField());
     } else if (action.equals(service.getString(R.string.shortcut_value_voice_editing))) {
       result = VoiceEditing.toggle(dictationTarget());
     } else if (action.equals(service.getString(R.string.shortcut_value_switch_keyboard))) {
@@ -2572,6 +2572,22 @@ public class GestureController {
     AccessibilityNodeInfoCompat editing =
         accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
     return editing != null ? editing : focus;
+  }
+
+  /**
+   * The field that Dictate types into: the focused text field, or the one that the keyboard in
+   * focus types into, or else, as for Paste and Clear text, the text field with input focus or the
+   * first one on screen. Without one, the focused node, which dictation says isn't editable. A
+   * dictation that is on is stopped, without looking for a field.
+   */
+  private @Nullable AccessibilityNodeInfoCompat dictationField() {
+    AccessibilityNodeInfoCompat target = dictationTarget();
+    if (dictation.isActive() || Role.getRole(target) == Role.ROLE_EDIT_TEXT) {
+      return target;
+    }
+    AccessibilityNodeInfoCompat field =
+        accessibilityFocusMonitor.getTextFieldForEditingCommands(target);
+    return field != null ? field : target;
   }
 
   /**
