@@ -55,7 +55,8 @@ object GeminiApiKeyPreference {
     val keys = GeminiApiKey.userKeys(prefs)
     when {
       keys.size > 1 ->
-        preference.summary = preference.context.getString(R.string.ai_provider_keys_set, keys.size)
+        preference.summary =
+          preference.context.resources.getQuantityString(R.plurals.ai_provider_keys_set, keys.size, keys.size)
       keys.isNotEmpty() -> preference.setSummary(R.string.ai_provider_set)
       BuildConfig.GEMINI_API_KEY.isNotBlank() ->
         preference.setSummary(R.string.summary_pref_gemini_api_key_built_in)

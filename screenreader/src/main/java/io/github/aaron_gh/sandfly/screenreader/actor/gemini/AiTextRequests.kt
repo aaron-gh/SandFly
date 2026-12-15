@@ -115,6 +115,6 @@ class AiTextRequests(
     // Gemini is asked only while it is the service for [use], as for Describe image.
     private fun geminiKey(prefs: SharedPreferences, use: AiUse): String =
       if (use.provider(prefs) != AiProvider.GEMINI) ""
-      else GeminiApiKey.effectiveKeys(prefs, BuildConfig.GEMINI_API_KEY).joinToString("\n")
+      else GeminiApiKey.effectiveKey(prefs, BuildConfig.GEMINI_API_KEY)
   }
 }

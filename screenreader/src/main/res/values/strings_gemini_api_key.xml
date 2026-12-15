@@ -5,7 +5,7 @@
     <!-- Summary of the Gemini API key setting when the user has not entered a key, but the app was built with one. [CHAR LIMIT=NONE] -->
     <string name="summary_pref_gemini_api_key_built_in">Using the key built into this app</string>
     <!-- Message in the dialog where the user enters a Gemini API key. [CHAR LIMIT=NONE] -->
-    <string name="gemini_api_key_dialog_message">Get a free API key from Google AI Studio, at aistudio.google.com/apikey, and paste it here. You can enter multiple keys separated by new lines or commas. To remove your keys, clear the field and save.\n\nImages and screens that you describe are sent to Google. On the free tier, Google can use them to improve its products.</string>
+    <string name="gemini_api_key_dialog_message">Get a free API key from Google AI Studio, at aistudio.google.com/apikey, and paste it here. To remove your key, clear the field and save.\n\nImages and screens that you describe are sent to Google. On the free tier, Google can use them to improve its products.</string>
     <!-- Hint in the empty field for the Gemini API key. [CHAR LIMIT=30] -->
     <string name="gemini_api_key_hint">API key</string>
     <!-- Button that saves the Gemini API key. [CHAR LIMIT=20] -->
@@ -118,8 +118,11 @@
     <string name="ai_provider_not_set">Not set</string>
     <!-- Summary of the API key setting when a key is saved. [CHAR LIMIT=NONE] -->
     <string name="ai_provider_set">Set</string>
-    <!-- Summary of the API key setting when multiple keys are saved. [CHAR LIMIT=NONE] -->
-    <string name="ai_provider_keys_set"><xliff:g id="count" example="3">%1$d</xliff:g> keys set</string>
+    <!-- Summary of the API key setting when multiple keys are saved, one per line. [CHAR LIMIT=NONE] -->
+    <plurals name="ai_provider_keys_set">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> key set</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> keys set</item>
+    </plurals>
     <!-- Setting and dialog: an AI service's API key, such as "Claude API key". [CHAR LIMIT=50] -->
     <string name="title_pref_gemini_api_key_of"><xliff:g id="service" example="Claude">%1$s</xliff:g> API key</string>
     <!-- Setting and dialog: an AI service's model, such as "Claude model". [CHAR LIMIT=50] -->
@@ -127,7 +130,7 @@
     <!-- Summary of the model setting when no model is chosen. [CHAR LIMIT=NONE] -->
     <string name="ai_provider_choose_model">Not chosen</string>
     <!-- Message of the dialog where the user enters an AI service's API key. [CHAR LIMIT=NONE] -->
-    <string name="ai_provider_key_message">Paste your <xliff:g id="service" example="Claude">%1$s</xliff:g> API key. You can enter multiple keys separated by new lines or commas. To remove them, clear the field and save. Images and screens that you describe are sent to <xliff:g id="service" example="Claude">%1$s</xliff:g>.</string>
+    <string name="ai_provider_key_message">Paste your <xliff:g id="service" example="Claude">%1$s</xliff:g> API key. To remove it, clear the field and save. Images and screens that you describe are sent to <xliff:g id="service" example="Claude">%1$s</xliff:g>.</string>
     <!-- Shown when the model setting is opened before the service's API key is set, such as "Set the Claude API key first". [CHAR LIMIT=NONE] -->
     <string name="ai_provider_needs_key">Set the <xliff:g id="service" example="Claude">%1$s</xliff:g> API key first</string>
     <!-- Shown when the other service's model setting is opened before its address is set. [CHAR LIMIT=NONE] -->

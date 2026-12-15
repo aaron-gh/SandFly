@@ -72,7 +72,7 @@ class AiProviderFragment : SandFlyBaseFragment() {
     val keys = provider.apiKeys(prefs)
     val keySummary =
       when {
-        keys.size > 1 -> getString(R.string.ai_provider_keys_set, keys.size)
+        keys.size > 1 -> resources.getQuantityString(R.plurals.ai_provider_keys_set, keys.size, keys.size)
         keys.isNotEmpty() -> getString(R.string.ai_provider_set)
         else -> getString(R.string.ai_provider_not_set)
       }

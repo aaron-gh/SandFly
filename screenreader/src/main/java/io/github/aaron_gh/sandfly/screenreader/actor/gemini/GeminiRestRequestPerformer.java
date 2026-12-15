@@ -172,18 +172,9 @@ public class GeminiRestRequestPerformer {
       loggingFailures(unloggedCallback).onFailure(GeminiFailure.other("No AI service is set up"));
       return;
     }
-    List<String> parsedKeys = GeminiApiKey.parseKeys(apiKey);
-    List<String> allKeys = parsedKeys.isEmpty() ? ImmutableList.of("") : parsedKeys;
-    List<String> initialKeys =
-        allKeys.get(0).isEmpty()
-            ? allKeys
-            : ApiKeyPool.availableKeys(
-                AiProvider.GEMINI.getId(), allKeys, modelOf(urls.get(0)));
     send(
         urls,
-        allKeys,
-        initialKeys,
-        0,
+        apiKey,
         postData,
         loggingFailures(unloggedCallback),
         0,
@@ -195,9 +186,7 @@ public class GeminiRestRequestPerformer {
 
   private void send(
       List<String> urls,
-      List<String> allKeys,
-      List<String> keysForModel,
-      int keyIndex,
+      String apiKey,
       JSONObject postData,
       GeminiRestResponseCallback callback,
       int model,
@@ -208,7 +197,6 @@ public class GeminiRestRequestPerformer {
     if (gen != cancelGeneration.get()) {
       return;
     }
-    String apiKey = keysForModel.get(keyIndex);
     String url = urls.get(model);
     String modelName = modelOf(url);
     boolean thinkingSetting = !modelsWithoutThinkingSetting.contains(modelName);
@@ -232,7 +220,6 @@ public class GeminiRestRequestPerformer {
               }
               try {
                 GeminiResponse result = DataFieldUtils.parseGeminiResponse(response);
-                ApiKeyPool.noteSuccess(AiProvider.GEMINI.getId(), apiKey);
                 callback.onResponse(result);
               } catch (JSONException e) {
                 callback.onFailure(GeminiFailure.other("Could not read the answer: " + e));
@@ -252,43 +239,7 @@ public class GeminiRestRequestPerformer {
                     modelName,
                     failure.getLogMessage());
                 modelsWithoutThinkingSetting.add(modelName);
-                send(
-                    urls,
-                    allKeys,
-                    keysForModel,
-                    keyIndex,
-                    postData,
-                    callback,
-                    model,
-                    round,
-                    firstAt,
-                    gen,
-                    sawBusy);
-                return;
-              }
-              boolean rotateKey =
-                  ApiKeyPool.onFailure(
-                      AiProvider.GEMINI.getId(), apiKey, modelName, failure, allKeys.size());
-              if (rotateKey
-                  && keyIndex + 1 < keysForModel.size()
-                  && now - firstAt < RETRY_WINDOW_MS) {
-                LogUtils.w(
-                    TAG,
-                    "%s, quota reached, trying next API key: %s",
-                    modelName,
-                    failure.getLogMessage());
-                send(
-                    urls,
-                    allKeys,
-                    keysForModel,
-                    keyIndex + 1,
-                    postData,
-                    callback,
-                    model,
-                    round,
-                    firstAt,
-                    gen,
-                    sawBusy);
+                send(urls, apiKey, postData, callback, model, round, firstAt, gen, sawBusy);
                 return;
               }
               boolean busy = kind == GeminiFailure.Kind.BUSY;
@@ -300,24 +251,7 @@ public class GeminiRestRequestPerformer {
               if (another && model + 1 < urls.size() && now - firstAt < RETRY_WINDOW_MS) {
                 LogUtils.w(
                     TAG, "%s, asking the next model: %s", modelName, failure.getLogMessage());
-                String nextModelName = modelOf(urls.get(model + 1));
-                List<String> nextKeys =
-                    allKeys.get(0).isEmpty()
-                        ? allKeys
-                        : ApiKeyPool.availableKeys(
-                            AiProvider.GEMINI.getId(), allKeys, nextModelName);
-                send(
-                    urls,
-                    allKeys,
-                    nextKeys,
-                    0,
-                    postData,
-                    callback,
-                    model + 1,
-                    round,
-                    firstAt,
-                    gen,
-                    nextSawBusy);
+                send(urls, apiKey, postData, callback, model + 1, round, firstAt, gen, nextSawBusy);
                 return;
               }
               boolean hasRetryAfter =
@@ -343,23 +277,7 @@ public class GeminiRestRequestPerformer {
                 handler.postAtTime(
                     () -> {
                       if (gen == cancelGeneration.get()) {
-                        List<String> retryKeys =
-                            allKeys.get(0).isEmpty()
-                                ? allKeys
-                                : ApiKeyPool.availableKeys(
-                                    AiProvider.GEMINI.getId(), allKeys, modelOf(urls.get(0)));
-                        send(
-                            urls,
-                            allKeys,
-                            retryKeys,
-                            0,
-                            postData,
-                            callback,
-                            0,
-                            round + 1,
-                            firstAt,
-                            gen,
-                            false);
+                        send(urls, apiKey, postData, callback, 0, round + 1, firstAt, gen, false);
                       }
                     },
                     retryToken,

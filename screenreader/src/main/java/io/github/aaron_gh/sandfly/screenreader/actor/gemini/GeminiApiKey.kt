@@ -41,7 +41,7 @@ object GeminiApiKey {
   /** All user-entered keys formatted one per line for editing. */
   fun rawUserKeys(prefs: SharedPreferences): String = userKeys(prefs).joinToString("\n")
 
-  /** Saves [key] (which may contain multiple keys separated by newlines or commas), or removes it when blank. */
+  /** Saves [key] (which may contain multiple keys, one per line), or removes it when blank. */
   fun setUserKey(prefs: SharedPreferences, key: String) {
     val cleaned = cleanKeys(key)
     if (cleaned.isEmpty()) {
@@ -49,40 +49,22 @@ object GeminiApiKey {
     } else {
       prefs.edit().putString(PREF_KEY, cleaned).apply()
     }
-    ApiKeyPool.clearScope(AiProvider.GEMINI.id)
   }
 
   /**
-   * Parses one or more API keys. Commas and semicolons always separate keys. Newlines or spaces
-   * separate keys when every part looks like a complete key (at least [MIN_MULTI_KEY_LENGTH]
-   * characters); shorter wrapped fragments are joined into a single key so line-wrapped pastes keep
-   * working.
+   * Parses one or more API keys stored one per line. Each line is cleaned with [clean]; blank lines
+   * and duplicates are dropped while preserving order. Commas and semicolons are left intact so
+   * existing single-key values containing them keep working.
    */
   @JvmStatic
   fun parseKeys(raw: String?): List<String> {
     if (raw.isNullOrBlank()) return emptyList()
-    if (raw.any { it == ',' || it == ';' }) {
-      return raw
-        .split(EXPLICIT_SEPARATORS)
-        .map { clean(it) }
-        .filter { it.isNotEmpty() }
-        .distinct()
-    }
-    val parts = raw.trim().split(WHITESPACE_SEPARATORS).map { clean(it) }.filter { it.isNotEmpty() }
-    if (parts.size > 1 && parts.all { it.length >= MIN_MULTI_KEY_LENGTH }) {
-      return parts.distinct()
-    }
-    val single = clean(raw)
-    return if (single.isEmpty()) emptyList() else listOf(single)
+    return raw.split('\n').map { clean(it) }.filter { it.isNotEmpty() }.distinct()
   }
 
   /** Normalizes one or more keys into newline-separated storage form. */
   @JvmStatic
   fun cleanKeys(raw: String?): String = parseKeys(raw).joinToString("\n")
-
-  private const val MIN_MULTI_KEY_LENGTH = 12
-  private val EXPLICIT_SEPARATORS = Regex("[,;\\r\\n]+")
-  private val WHITESPACE_SEPARATORS = Regex("\\s+")
 
   /**
    * An API key without the spaces, line breaks and invisible characters a paste can bring along. Keys
