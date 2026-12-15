@@ -38,9 +38,14 @@ public class RuleMath extends NodeMenuRule {
 
   @Override
   public boolean accept(Context context, AccessibilityNodeInfoCompat node) {
-    return MathReading.mathOf(node) != null
-        || MathReading.sequenceOf(node) != null
-        || hasChart(node);
+    // The SandFly menu asks every rule: a node it can't read leaves this item out, not the menu.
+    try {
+      return MathReading.mathOf(node) != null
+          || MathReading.sequenceOf(node) != null
+          || hasChart(node);
+    } catch (RuntimeException e) {
+      return false;
+    }
   }
 
   /** A chart: data on screen, or an image named as a chart, such as "Bar chart of sales". */

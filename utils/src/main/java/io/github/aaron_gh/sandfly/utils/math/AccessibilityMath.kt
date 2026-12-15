@@ -3,6 +3,7 @@ package io.github.aaron_gh.sandfly.utils.math
 
 import android.text.TextUtils
 import android.util.LruCache
+import java.text.Normalizer
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.MathInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
@@ -202,12 +203,21 @@ object AccessibilityMath {
     }
   }
 
-  /** The text of a token, from the node or the text nodes inside it. */
-  private fun text(node: AccessibilityNodeInfoCompat, budget: IntArray): String {
+  /**
+   * The text of a token, from the node or the text nodes inside it. Chrome writes MathML letters
+   * as mathematical italic characters, such as 𝑥, which are read as the plain letters.
+   */
+  private fun text(node: AccessibilityNodeInfoCompat, budget: IntArray): String =
+    plainLetters(rawText(node, budget))
+
+  private fun plainLetters(text: String): String =
+    if (text.any { Character.isSurrogate(it) }) Normalizer.normalize(text, Normalizer.Form.NFKC) else text
+
+  private fun rawText(node: AccessibilityNodeInfoCompat, budget: IntArray): String {
     val own = node.text ?: node.contentDescription
     if (!own.isNullOrEmpty()) return own.toString().trim()
     val sb = StringBuilder()
-    for (child in children(node, budget)) sb.append(text(child, budget))
+    for (child in children(node, budget)) sb.append(rawText(child, budget))
     return sb.toString()
   }
 

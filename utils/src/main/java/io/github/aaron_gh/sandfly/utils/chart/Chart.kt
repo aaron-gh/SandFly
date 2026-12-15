@@ -63,6 +63,10 @@ data class Chart(
 
     fun findNumber(text: String): Pair<Double, MatchResult>? {
       val match = NUMBER.find(text) ?: return null
+      return valueOf(match)?.let { it to match }
+    }
+
+    private fun valueOf(match: MatchResult): Double? {
       val (sign, whole, fraction, suffix) = match.destructured
       var value = (whole.replace(",", "") + fraction).toDoubleOrNull() ?: return null
       if (sign == "-" || sign == "\u2212") value = -value
@@ -73,7 +77,7 @@ data class Chart(
           "B", "bn" -> 1e9
           else -> 1.0
         }
-      return value to match
+      return value
     }
 
     /**
@@ -81,17 +85,37 @@ data class Chart(
      * "Apples: 30%", "x, 5, y, 10". The label is what comes before the first number, the series
      * what comes after it.
      */
+    /** What follows the value of a point label, such as the series in "Jan, 7. Tokyo.". */
+    fun seriesOf(label: String): String? {
+      val match = NUMBER.findAll(label).lastOrNull() ?: return null
+      return label.substring(match.range.last + 1).trim().trim('.', ',', ' ').trim()
+    }
+
+    /**
+     * Whether [labels] read as the points of one series: each has a value, and most share what
+     * follows it, as "Users." follows every point of a series in Highcharts.
+     */
+    fun isSeries(labels: List<String>): Boolean {
+      if (labels.size < MIN_POINTS) return false
+      val rests = labels.map { seriesOf(it) ?: return false }
+      val common = rests.groupingBy { it }.eachCount().maxOf { it.value }
+      return common * 5 >= rests.size * 4
+    }
+
     fun fromPointLabels(labels: List<String>, kind: Kind, title: String?): Chart? {
       val bySeries = LinkedHashMap<String?, MutableList<Point>>()
       for (raw in labels.take(MAX_POINTS)) {
         val text = raw.trim()
-        val (value, match) = findNumber(text) ?: continue
+        // The value is the last number: "Thursday, Jan 1, 12:00 AM, 990. Users."
+        val match = NUMBER.findAll(text).lastOrNull() ?: continue
+        val value = valueOf(match) ?: continue
         val label = text.substring(0, match.range.first).trim().trimEnd(',', ':', '.', '=', ' ').trim()
         val rest = text.substring(match.range.last + 1).trim().trim('.', ',', ' ').trim()
-        val series = rest.takeIf { it.isNotEmpty() && findNumber(it) == null }
+        val series = rest.takeIf { it.isNotEmpty() }
         if (label.isEmpty() && series == null) continue
         if (bySeries.size >= MAX_SERIES && series !in bySeries) continue
-        bySeries.getOrPut(series) { ArrayList() }.add(Point(label.ifEmpty { "${bySeries.size + 1}" }, value, match.value.trim()))
+        val points = bySeries.getOrPut(series) { ArrayList() }
+        points.add(Point(label.ifEmpty { "${points.size + 1}" }, value, match.value.trim()))
       }
       if (bySeries.values.sumOf { it.size } < MIN_POINTS) return null
       return Chart(kind, title, bySeries.map { (name, points) -> Series(name, points) })

@@ -1664,9 +1664,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       // Other focus events retain Android's default prefetch. For browser navigation, finish
       // only its ancestor reads before the later collection and hint listeners need them.
       AccessibilityNodeInfo source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
-          ? event.getSource(AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
-              | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
-          : event.getSource();
+          ? AccessibilityEventUtils.getSource(
+              event,
+              AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
+                  | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
+          : AccessibilityEventUtils.getSource(event);
       FocusActionRecord record = pipeline.getActorState().getFocusHistory().getLastFocusActionRecord();
       if (source != null && record != null
           && source.getWindowId() == record.getFocusedNode().getWindowId()
@@ -7482,7 +7484,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Whether the window of [event]'s source has input focus. */
   private static boolean isSourceWindowFocused(AccessibilityEvent event) {
-    @Nullable AccessibilityNodeInfo source = event.getSource();
+    @Nullable AccessibilityNodeInfo source = AccessibilityEventUtils.getSource(event);
     @Nullable AccessibilityWindowInfo window = source == null ? null : source.getWindow();
     return window != null && window.isFocused();
   }
