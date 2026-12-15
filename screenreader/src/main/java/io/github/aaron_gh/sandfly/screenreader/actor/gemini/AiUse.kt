@@ -85,8 +85,7 @@ enum class AiUse(private val servicePref: String?, private val modelPref: String
   /** The Gemini models to ask, in order, when [provider] is Gemini. */
   fun geminiChain(prefs: SharedPreferences): List<String> {
     val own = ownModel(prefs, AiProvider.GEMINI)
-    return if (own.isEmpty()) GeminiModel.chain(prefs)
-    else listOf(own, GeminiModel.FALLBACK).distinct()
+    return if (own.isEmpty()) GeminiModel.chain(prefs) else GeminiModel.chainFor(own, prefs)
   }
 
   // The chosen model, while [provider] is the chosen service and in use. SandFly Pro's server

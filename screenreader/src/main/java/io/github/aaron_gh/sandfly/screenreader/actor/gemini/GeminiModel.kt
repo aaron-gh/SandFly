@@ -33,9 +33,13 @@ import org.json.JSONObject
  */
 object GeminiModel {
   const val PREF_KEY = "pref_gemini_model"
+  const val FALLBACK_PREF_KEY = "pref_gemini_fallback_model"
 
   /** The model asked when the others are busy, which is much less in demand. */
   const val FALLBACK = "gemini-flash-lite-latest"
+
+  /** Stored in [FALLBACK_PREF_KEY] when the user turns off the fallback model. */
+  const val FALLBACK_NONE = "none"
 
   private const val LIST_URL = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
   private const val API_KEY_HEADER = "x-goog-api-key"
@@ -68,10 +72,25 @@ object GeminiModel {
   fun setChosen(prefs: SharedPreferences, id: String) =
     prefs.edit { if (id.isBlank()) remove(PREF_KEY) else putString(PREF_KEY, id.trim()) }
 
-  /** The models to ask, in order: the chosen one or the built-in one, then [FALLBACK]. */
+  /** The fallback model the user chose, [FALLBACK_NONE] when disabled, or empty for Automatic. */
+  fun fallback(prefs: SharedPreferences): String =
+    prefs.getString(FALLBACK_PREF_KEY, null)?.trim().orEmpty()
+
+  fun setFallback(prefs: SharedPreferences, id: String) =
+    prefs.edit { if (id.isBlank()) remove(FALLBACK_PREF_KEY) else putString(FALLBACK_PREF_KEY, id.trim()) }
+
+  /** The models to ask for [primary], in order, applying the fallback model preference. */
+  @JvmStatic
+  fun chainFor(primary: String, prefs: SharedPreferences): List<String> {
+    val fb = fallback(prefs)
+    return if (fb == FALLBACK_NONE) listOf(primary)
+    else listOf(primary, fb.ifEmpty { FALLBACK }).distinct()
+  }
+
+  /** The models to ask, in order: the chosen one or the built-in one, then the fallback if enabled. */
   @JvmStatic
   fun chain(prefs: SharedPreferences): List<String> =
-    listOf(chosen(prefs).ifEmpty { BuildConfig.GEMINI_MODEL }, FALLBACK).distinct()
+    chainFor(chosen(prefs).ifEmpty { BuildConfig.GEMINI_MODEL }, prefs)
 
   /**
    * The models [apiKey] can use to describe images, newest first as Google lists them. Throws

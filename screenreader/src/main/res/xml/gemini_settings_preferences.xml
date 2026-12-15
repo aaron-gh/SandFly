@@ -7,4 +7,7 @@
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="pref_gemini_model"
       android:title="@string/title_pref_gemini_model" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_gemini_fallback_model"
+      android:title="@string/title_pref_gemini_fallback_model" />
 </PreferenceScreen>
