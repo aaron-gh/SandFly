@@ -29,6 +29,17 @@ class LanguageTextRecognizerTest {
   }
 
   @Test
+  fun otherLanguagesChooseOnlyAnMlKitRecognizer() {
+    fun mlKitScriptFor(vararg tags: String) =
+      LanguageTextRecognizer.mlKitScriptFor(tags.map(Locale::forLanguageTag))
+    assertEquals(Script.DEVANAGARI, mlKitScriptFor("en-US", "ne-NP"))
+    assertEquals(Script.DEVANAGARI, mlKitScriptFor("ru-RU", "hi"))
+    assertEquals(Script.JAPANESE, mlKitScriptFor("ja-JP", "hi-IN"))
+    assertEquals(null, mlKitScriptFor("en-US", "uk-UA", "ar"))
+    assertEquals(null, mlKitScriptFor())
+  }
+
+  @Test
   fun latinLettersAndScriptsWithoutARecognizerUseLatin() {
     assertEquals(Script.LATIN, scriptFor("en-US"))
     assertEquals(Script.LATIN, scriptFor("de-DE", "fr-FR"))

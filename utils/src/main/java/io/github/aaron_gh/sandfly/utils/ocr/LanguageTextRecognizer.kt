@@ -4,8 +4,10 @@ import android.content.Context
 import android.content.res.Resources
 import android.graphics.Bitmap
 import android.os.SystemClock
+import android.view.inputmethod.InputMethodManager
 import io.github.aaron_gh.sandfly.utils.mlkit.MlKitHelper
 import io.github.aaron_gh.sandfly.utils.output.LanguageSwitch
+import io.github.aaron_gh.sandfly.utils.output.LanguageVoices
 import com.google.android.gms.tasks.Task
 import com.google.android.gms.tasks.Tasks
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -17,7 +19,9 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * Recognizes text with the ML Kit recognizer for the script of the languages in use: the speech
- * language, then the system languages. The recognizers other than the Latin one also read Latin
+ * language, then the system languages. When all of them are written in Latin letters, the languages
+ * in Voices by language and those of the enabled keyboards choose among the Chinese, Japanese,
+ * Korean and Devanagari recognizers. The recognizers other than the Latin one also read Latin
  * letters. The ML Kit recognizers and their models are in the app, not loaded from Google Play
  * services, so they work without it.
  *
@@ -41,6 +45,8 @@ constructor(
   private val helper: MlKitHelper = MlKitHelper.get(context),
   /** Whether a Tesseract model, such as "rus", is downloaded. */
   private val modelInstalled: (String) -> Boolean = { TesseractOcr.isInstalled(context, it) },
+  /** The languages the user reads besides [languages], which only choose an ML Kit recognizer. */
+  private val otherLanguages: () -> List<Locale> = { otherLanguagesOf(context) },
 ) : Closeable {
 
   /**
@@ -75,6 +81,7 @@ constructor(
   private fun choose(): Choice {
     val languages = languages()
     val wanted = scriptFor(languages)
+    if (wanted == Script.LATIN) return Choice(mlKitScriptFor(otherLanguages()) ?: Script.LATIN)
     if (wanted != Script.TESSERACT) return Choice(wanted)
     if (clock() < latinUntil) return Choice(Script.LATIN)
     val language = languages.first { scriptOf(it) == Script.TESSERACT }
@@ -158,6 +165,39 @@ constructor(
       }
       return languages
     }
+
+    /**
+     * The languages in Voices by language, then those of the enabled keyboards, such as Nepali for a
+     * reader who speaks Nepali with automatic language switching but keeps English as the speech
+     * and system language.
+     */
+    @JvmStatic
+    fun otherLanguagesOf(context: Context): List<Locale> {
+      val languages = ArrayList<Locale>(LanguageVoices.state().languages)
+      try {
+        val keyboards = context.getSystemService(InputMethodManager::class.java) ?: return languages
+        for (keyboard in keyboards.enabledInputMethodList) {
+          for (subtype in keyboards.getEnabledInputMethodSubtypeList(keyboard, true)) {
+            val tag = subtype.languageTag
+            if (tag.isNotEmpty()) languages.add(Locale.forLanguageTag(tag))
+          }
+        }
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Keyboard languages not read: %s", e)
+      }
+      return languages
+    }
+
+    /**
+     * The ML Kit recognizer of the first of [languages] written in Chinese, Japanese, Korean or
+     * Devanagari, or null. Those recognizers also read Latin letters and take no download, so a
+     * language the user reads chooses one even when it isn't the speech or system language.
+     */
+    @JvmStatic
+    fun mlKitScriptFor(languages: List<Locale>): Script? =
+      languages.firstNotNullOfOrNull { language ->
+        scriptOf(language).takeIf { it != Script.LATIN && it != Script.TESSERACT }
+      }
 
     /**
      * The script of the first language that isn't written in Latin letters, or Latin. The other

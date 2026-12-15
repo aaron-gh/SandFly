@@ -35,7 +35,7 @@ The first time you run **Describe screen**, SandFly shows the **Screen descripti
 
 ### Text recognition models {#descriptions-text-models}
 
-Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. For other scripts, it uses a model for the language, which you download first. Models are available for:
+Text recognition on the phone reads Latin letters, Chinese, Japanese, Korean and Devanagari. Chinese, Japanese, Korean or Devanagari is read when the speech language or a phone language is written in it. When those are all written in Latin letters, the first language in **Speech** > **Voices by language** or of an enabled keyboard that is written in one of these four scripts chooses it, such as Nepali for Devanagari. Latin letters are read with each of them. For other scripts, it uses a model for the language, which you download first. Models are available for:
 
 - Cyrillic: Russian, Ukrainian, Belarusian, Bulgarian, Serbian, Macedonian, Kazakh, Kyrgyz, Tajik, Mongolian, Tatar, and Uzbek and Azerbaijani in Cyrillic. Other languages written in Cyrillic use the Russian model.
 - Arabic script: Arabic, Persian, Urdu, Pashto, Sindhi and Uyghur.

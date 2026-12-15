@@ -79,6 +79,8 @@ class TesseractTextRecognizerTest {
   private val helper = MlKitHelper(context, main, connector)
   private val installed = mutableSetOf<String>()
   private val missing = mutableListOf<Locale>()
+  /** The languages in Voices by language and of the enabled keyboards. */
+  private var other = listOf<Locale>()
 
   private fun recognizer(vararg tags: String) =
     LanguageTextRecognizer(
@@ -87,6 +89,7 @@ class TesseractTextRecognizerTest {
       { 0L },
       helper,
       { it in installed },
+      { other },
     )
 
   private fun textReply(): Message =
@@ -219,5 +222,43 @@ class TesseractTextRecognizerTest {
     )
     assertTrue(task.isSuccessful)
     assertEquals(Script.LATIN, recognizer.script())
+  }
+
+  @Test
+  fun keyboardLanguageInDevanagari_readsWithTheDevanagariRecognizer() {
+    other = listOf(Locale.forLanguageTag("ne-NP"))
+    val recognizer = recognizer("en-GB")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(Script.DEVANAGARI, recognizer.script())
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "DEVANAGARI", null)), asked())
+  }
+
+  @Test
+  fun otherLanguagesDoNotReplaceTheSpeechOrSystemLanguageScript() {
+    installed += setOf("rus", "eng")
+    other = listOf(Locale.forLanguageTag("hi-IN"))
+    val recognizer = recognizer("ru-RU")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(Script.TESSERACT, recognizer.script())
+  }
+
+  @Test
+  fun otherLanguagesWithATesseractModel_keepLatinWithoutAMissingModelReport() {
+    LanguageTextRecognizer.setMissingModelListener { missing += it }
+    installed += setOf("ukr", "eng")
+    other = listOf(Locale.forLanguageTag("uk-UA"), Locale.forLanguageTag("fr-FR"))
+    val recognizer = recognizer("en-US")
+
+    recognizer.process(bitmap(), 0)
+    idle()
+
+    assertEquals(listOf(Triple(MlKitProtocol.MSG_RECOGNIZE_TEXT, "LATIN", null)), asked())
+    assertTrue(missing.isEmpty())
   }
 }
