@@ -3192,6 +3192,17 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
+    // The links of the focused item come before anything after it, so a move to one of them
+    // doesn't scroll or search the window first.
+    if (supportClickableLinks(navigationAction.targetType)
+        && !WebInterfaceUtils.supportsWebActions(pivot)) {
+      int linkIndex = getLinkIndexFromPivot(pivot, navigationAction);
+      if (linkIndex >= 0) {
+        announceSingleLinkFocused(LinkUtils.getLinkText(pivot, linkIndex), eventId);
+        return setAccessibilityFocusInternal(pivot, navigationAction, linkIndex, eventId);
+      }
+    }
+
     // At the end of a list on screen, scroll at once rather than build the window's order first,
     // which the scroll makes out of date anyway.
     if (!revealingOffscreen
@@ -3306,21 +3317,16 @@ public class FocusProcessorForLogicalNavigation {
               traversalStrategy,
               eventId);
     } else {
-      int linkIndex = getLinkIndexFromPivot(pivot, navigationAction);
-      if (linkIndex >= 0) {
-        navigationResult = NavigationResult.create(pivot);
-        navigationResult.setLinkIndex(linkIndex);
-      } else {
-        navigationResult =
-            findTargetFromNativeElement(
-                pivot,
-                ignoreDescendantsOfPivot,
-                navigationAction,
-                nodeFilter,
-                traversalStrategy,
-                edgeSearch,
-                eventId);
-      }
+      // A link in the pivot was taken above, before any scroll.
+      navigationResult =
+          findTargetFromNativeElement(
+              pivot,
+              ignoreDescendantsOfPivot,
+              navigationAction,
+              nodeFilter,
+              traversalStrategy,
+              edgeSearch,
+              eventId);
     }
     if (navigationResult.shouldSkipNavigation()) {
       if (navigationResult.isWebElement()) {
@@ -3483,7 +3489,7 @@ public class FocusProcessorForLogicalNavigation {
     }
 
     if (target != null) {
-      int linkIndexToFocus = getLinkIndexForFocus(pivot, navigationResult, navigationAction);
+      int linkIndexToFocus = getLinkIndexFromTarget(target, navigationAction);
       if (linkIndexToFocus >= 0) {
         // Announce the single link feedback instead of a11y focus feedback.
         announceSingleLinkFocused(LinkUtils.getLinkText(target, linkIndexToFocus), eventId);
@@ -3833,6 +3839,11 @@ public class FocusProcessorForLogicalNavigation {
     if (!supportClickableLinks(navigationAction.targetType) || reachEdge) {
       return FocusActionInfo.LINK_INDEX_NOT_SET;
     }
+    // Only the item SandFly focused, not a pivot such as a list that focus was lost from.
+    FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
+    if (record == null || !nativePivot.equals(record.getFocusedNode())) {
+      return FocusActionInfo.LINK_INDEX_NOT_SET;
+    }
     int linkSpanCount = LinkUtils.getLinkSpansInNodeGroup(nativePivot).size();
     if (linkSpanCount == 0) {
       return FocusActionInfo.LINK_INDEX_NOT_SET;
@@ -3840,21 +3851,30 @@ public class FocusProcessorForLogicalNavigation {
     int logicalDirection =
         TraversalStrategyUtils.getLogicalDirection(
             navigationAction.searchDirection, WindowUtils.isScreenLayoutRTL(service));
-    FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
     int oldIndex = record.getExtraInfo().getFocusedLinkIndex();
-    int newIndex = -1;
-    if (oldIndex >= 0 && nativePivot.equals(record.getFocusedNode())) {
-      if (logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD) {
-        newIndex = oldIndex + 1;
-      } else {
-        newIndex = oldIndex - 1;
-      }
+    int newIndex =
+        nextLinkIndexInPivot(
+            oldIndex, linkSpanCount, logicalDirection == TraversalStrategy.SEARCH_FOCUS_FORWARD);
+    LogUtils.v(TAG, "getLinkIndexFromPivot=" + newIndex);
+    return newIndex;
+  }
+
+  /**
+   * The index of the link in the focused item that a move by link goes to, from {@code oldIndex},
+   * the focused link of that item, or a negative index when the item was focused as a whole, or
+   * {@link FocusActionInfo#LINK_INDEX_NOT_SET} when the move leaves the item. An item focused as a
+   * whole comes before its links, so a move forward goes to its first link, and a move back leaves
+   * it.
+   */
+  @VisibleForTesting
+  static int nextLinkIndexInPivot(int oldIndex, int linkCount, boolean forward) {
+    int newIndex;
+    if (oldIndex < 0) {
+      newIndex = forward ? 0 : FocusActionInfo.LINK_INDEX_NOT_SET;
+    } else {
+      newIndex = forward ? oldIndex + 1 : oldIndex - 1;
     }
-    if (newIndex >= 0 && newIndex < linkSpanCount) {
-      LogUtils.v(TAG, "getLinkIndexFromPivot=" + newIndex);
-      return newIndex;
-    }
-    return FocusActionInfo.LINK_INDEX_NOT_SET;
+    return newIndex >= 0 && newIndex < linkCount ? newIndex : FocusActionInfo.LINK_INDEX_NOT_SET;
   }
 
   /**
@@ -3881,23 +3901,6 @@ public class FocusProcessorForLogicalNavigation {
     }
     LogUtils.v(TAG, "getLinkIndexFromTarget=" + newIndex);
     return newIndex;
-  }
-
-  /**
-   * Returns the next/previous link index for focus from the pivot or the target. Otherwise returns
-   * -1.
-   */
-  private int getLinkIndexForFocus(
-      AccessibilityNodeInfoCompat pivot,
-      NavigationResult navigationResult,
-      NavigationAction navigationAction) {
-    int linkIndex;
-    if (navigationResult.getLinkIndex() >= 0 && pivot.equals(navigationResult.getNode())) {
-      linkIndex = navigationResult.getLinkIndex();
-    } else {
-      linkIndex = getLinkIndexFromTarget(navigationResult.getNode(), navigationAction);
-    }
-    return linkIndex;
   }
 
   private boolean supportClickableLinks(int targetType) {
@@ -11480,12 +11483,10 @@ public class FocusProcessorForLogicalNavigation {
 
     private Type type;
     private AccessibilityNodeInfoCompat node;
-    private int linkIndex;
 
     private NavigationResult(Type type, AccessibilityNodeInfoCompat node) {
       this.type = type;
       this.node = node;
-      this.linkIndex = -1;
     }
 
     /** Convenient method to create an instance for the certain type without the node. */
@@ -11529,14 +11530,6 @@ public class FocusProcessorForLogicalNavigation {
           || isWebElement()
           || Type.REACH_EDGE.equals(type)
           || Type.EXCEPTION.equals(type);
-    }
-
-    public void setLinkIndex(int linkIndex) {
-      this.linkIndex = linkIndex;
-    }
-
-    public int getLinkIndex() {
-      return linkIndex;
     }
   }
 
