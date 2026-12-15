@@ -17,13 +17,16 @@
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.pm.ResolveInfo
 import android.graphics.Rect
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
@@ -43,6 +46,61 @@ object HomeScreenPages {
   private var homeCheckedAt = 0L
   private var launchersInUse: Set<String> = emptySet()
   private var launchersCheckedAt = 0L
+
+  /** Most home apps kept when there is no default home app. */
+  @VisibleForTesting const val MAX_LAUNCHERS = 20
+
+  /** Whether [packageReceiver] is registered. */
+  private var watchingPackages = false
+
+  private val packageReceiver =
+    object : BroadcastReceiver() {
+      override fun onReceive(context: Context, intent: Intent) {
+        invalidate()
+      }
+    }
+
+  /**
+   * Looks up the home app again after a package is added, changed or removed, such as a launcher
+   * being installed, until [stopWatchingPackages]. Changing the default home app sends no
+   * broadcast; the home app is looked up again after a minute.
+   */
+  @JvmStatic
+  fun startWatchingPackages(context: Context) {
+    if (watchingPackages) return
+    val filter =
+      IntentFilter().apply {
+        addAction(Intent.ACTION_PACKAGE_ADDED)
+        addAction(Intent.ACTION_PACKAGE_REPLACED)
+        addAction(Intent.ACTION_PACKAGE_CHANGED)
+        addAction(Intent.ACTION_PACKAGE_REMOVED)
+        addDataScheme("package")
+      }
+    ContextCompat.registerReceiver(
+      context,
+      packageReceiver,
+      filter,
+      ContextCompat.RECEIVER_NOT_EXPORTED,
+    )
+    watchingPackages = true
+  }
+
+  /** Stops [startWatchingPackages], given the same [context]. */
+  @JvmStatic
+  fun stopWatchingPackages(context: Context) {
+    if (!watchingPackages) return
+    watchingPackages = false
+    try {
+      context.unregisterReceiver(packageReceiver)
+    } catch (_: IllegalArgumentException) {}
+  }
+
+  /** Looks up the home app again on next use. */
+  @JvmStatic
+  fun invalidate() {
+    homeCheckedAt = 0L
+    launchersCheckedAt = 0L
+  }
 
   /**
    * Whether [node] can't be clicked and either belongs to the home app and holds items that can
@@ -152,7 +210,14 @@ object HomeScreenPages {
   ): Set<String> {
     val resolvedPackage = resolved?.takeIf(::isLauncher)?.activityInfo?.packageName
     return if (resolvedPackage != null) setOf(resolvedPackage)
-    else homeActivities().filter(::isLauncher).mapNotNull { it.activityInfo?.packageName }.toSet()
+    else
+      homeActivities()
+        .asSequence()
+        .filter(::isLauncher)
+        .mapNotNull { it.activityInfo?.packageName }
+        .distinct()
+        .take(MAX_LAUNCHERS)
+        .toSet()
   }
 
   /**
