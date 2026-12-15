@@ -52,7 +52,7 @@ SandFly doesn't read the buttons as you touch them, but speaks the button that a
 
 Some controls ignore the activation that SandFly sends and react only to a finger on the screen. The **Activate with a tap** command, unassigned by default, taps the middle of the focused item instead. Assign it to a gesture or keyboard shortcut; see [](#gestures). A script can do the same for chosen items whenever they are activated; see [](#scripts). Both need Android 11 or later; otherwise the item is activated as usual.
 
-For apps where activating an item does nothing, turn the app on under **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, unassigned by default, in the app. Activating an item in that app then taps it. The command says "Double tap taps the screen on" or "Double tap taps the screen off", or "No app in front" when no app is in front. This also needs Android 11 or later, and isn't on watches or TVs.
+For apps where activating an item does nothing, turn the app on under **Touch** > **Double tap taps the screen**, or run the **Double tap taps the screen in this app** command, unassigned by default, in the app. Activating an item in that app then taps it. An item that the app gives a named activation action of its own, such as Play on a Telegram voice message, is activated with that action instead, and tapped only when the app doesn't take it. The command says "Double tap taps the screen on" or "Double tap taps the screen off", or "No app in front" when no app is in front. This also needs Android 11 or later, and isn't on watches or TVs.
 
 #### Swipe on the focused item {#touch-swipe-on-item}
 
