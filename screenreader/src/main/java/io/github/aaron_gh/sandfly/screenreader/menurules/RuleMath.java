@@ -48,15 +48,19 @@ public class RuleMath extends NodeMenuRule {
     }
   }
 
-  /** A chart: data on screen, or an image named as a chart, such as "Bar chart of sales". */
+  /**
+   * A chart: data on screen, an image named as a chart, such as "Bar chart of sales", or a chart
+   * an app draws, such as "Chart, Blood oxygen" in Samsung Health.
+   */
   private static boolean hasChart(AccessibilityNodeInfoCompat node) {
     if (ChartReading.chartOf(node) != null) {
       return true;
     }
     CharSequence label = node.getContentDescription();
-    return ChartReading.isImage(node)
-        && label != null
-        && Chart.Companion.kindIn(label.toString()) != Chart.Kind.UNKNOWN;
+    return (ChartReading.isImage(node)
+            && label != null
+            && Chart.Companion.kindIn(label.toString()) != Chart.Kind.UNKNOWN)
+        || ChartReading.isAppChart(node);
   }
 
   @Override

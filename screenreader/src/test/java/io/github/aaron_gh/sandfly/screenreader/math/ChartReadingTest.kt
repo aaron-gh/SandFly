@@ -146,4 +146,64 @@ class ChartReadingTest {
     assertEquals("Application users last 24 hours", chart.title)
     assertEquals(990.0, chart.series[0].points[0].value, 0.0)
   }
+
+  @Test
+  fun readsSamsungHealthCharts() {
+    // The trees of Samsung Health's Sleep screen and expanded sleep chart (GitHub issue 438).
+    val summary =
+      "Chart from Galaxy Watch9, Sleep time 6 hours 51 minutes, Bedtime 9:08\u202fPM, wake-up time " +
+        "5:16\u202fAM,Awake19%,REM6%,Light50%,Deep23%,Galaxy Watch9, Double tap other records on " +
+        "chart to view details."
+    val sleep =
+      Node(summary, null, Node(), Node(), Node(), Node()).apply { className = "android.widget.FrameLayout" }
+    Node(summary, null, Node(null, null, sleep))
+    val chart = ChartReading.chartOf(sleep)!!
+    assertEquals("Chart from Galaxy Watch9", chart.title)
+    assertEquals(listOf("Awake", "REM", "Light", "Deep"), chart.series.single().points.map { it.label })
+    val menu = io.github.aaron_gh.sandfly.screenreader.menurules.RuleMath()
+    val context = org.robolectric.RuntimeEnvironment.getApplication()
+    assertEquals(true, menu.accept(context, sleep))
+
+    // A chart with no data in the tree: read with AI.
+    val oxygen = Node("Chart, Blood oxygen").apply { className = "android.view.View" }
+    Node(null, null, oxygen, Node(null, null, Node(text = "100"), Node(text = "80")))
+    assertEquals(null, ChartReading.chartOf(oxygen))
+    assertEquals(true, ChartReading.isAppChart(oxygen))
+    assertEquals(true, menu.accept(context, oxygen))
+
+    val expanded =
+      Node(
+          ", Sleep time 6 hours 51 minutes, Bedtime 9:08\u202fPM, wake-up time 5:16\u202fAM,, Double " +
+            "tap other records on chart to view details.",
+          null,
+          Node(),
+          Node(),
+        )
+        .apply {
+          className = "android.widget.FrameLayout"
+          viewIdResourceName = "com.sec.android.app.shealth:id/id_xy_chart"
+        }
+    Node(null, null, expanded)
+    assertEquals(null, ChartReading.chartOf(expanded))
+    assertEquals(true, ChartReading.isAppChart(expanded))
+
+    // Not charts: the Expand chart button, the sleep stages list, a heading.
+    val button =
+      Node("Expand chart").apply {
+        className = "android.widget.Button"
+        viewIdResourceName = "com.sec.android.app.shealth:id/sleep_menu_chart"
+      }
+    assertEquals(false, ChartReading.isAppChart(button))
+    assertEquals(false, menu.accept(context, button))
+    val stages =
+      Node(
+          "Awake, 1 hour 20 minutes, 19 percent,  Typical range,  REM, 25 minutes, 6 percent,  " +
+            "Typical range,  Light, 3 hours 29 minutes, 52 percent,  Typical range,  Deep, 1 hour " +
+            "37 minutes, 23 percent"
+        )
+        .apply { className = "android.view.View" }
+    assertEquals(false, menu.accept(context, stages))
+    assertEquals(false, ChartReading.isAppChart(Node("Chart", "Chart")))
+    assertEquals(false, ChartReading.isAppChart(Node("Paragraph").apply { viewIdResourceName = "app:id/paragraph" }))
+  }
 }

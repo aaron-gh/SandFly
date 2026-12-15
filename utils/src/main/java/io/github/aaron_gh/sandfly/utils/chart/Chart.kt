@@ -127,11 +127,57 @@ data class Chart(
       val points =
         pairs.findAll(text.take(50_000)).mapNotNull { match ->
           val label = match.groupValues[1].trim()
+          // A time, such as "Bedtime 9:08 PM", isn't a label and a value.
+          val colon = match.groups[2]!!.range.first - 1
+          if (colon > 0 && text[colon] == ':' && text[colon - 1].isDigit()) return@mapNotNull null
           val (value, number) = findNumber(match.groupValues[2]) ?: return@mapNotNull null
           if (label.isEmpty()) null else Point(label, value, number.value.trim())
         }.take(MAX_POINTS).toList()
       if (points.size < MIN_POINTS) return null
       return Chart(kind, title, listOf(Series(null, points)))
+    }
+
+    /** A chart's name: the word chart or graph, as in "Chart, Blood oxygen" or "Sleep chart". */
+    private val CHART_WORD = Regex("\\b(chart|graph)\\b", RegexOption.IGNORE_CASE)
+
+    /** Whether [text] names its item as a chart or graph. */
+    fun namesChart(text: String?): Boolean = text != null && CHART_WORD.containsMatchIn(text)
+
+    /** A part of a list that is a label and a value: "Awake19%", "REM 6%", "Deep: 23 %". */
+    private val LIST_POINT =
+      Regex("\\s*(\\p{L}[\\p{L}\\p{M} '\u2019&/-]{0,39}?)\\s*:?\\s*([-\u2212]?\\d+(?:\\.\\d+)?)\\s?(%?)\\s*")
+
+    /**
+     * The points of a list of labels and values separated by commas, such as the description of
+     * a chart in Samsung Health: "Chart from Galaxy Watch9, Sleep time 6 hours 51 minutes,
+     * Awake19%,REM6%,Light50%,Deep23%,Galaxy Watch9". The longest run of parts that are each a
+     * label of letters and a value, all with % or all without, and all with different labels.
+     */
+    fun fromList(text: String, kind: Kind, title: String?): Chart? {
+      var best: List<Point> = emptyList()
+      var run = ArrayList<Point>()
+      val labels = HashSet<String>()
+      var percent = false
+      for (part in text.take(10_000).split(',', ';', '\n')) {
+        val match = LIST_POINT.matchEntire(part)
+        val value = match?.groupValues?.get(2)?.replace('\u2212', '-')?.toDoubleOrNull()
+        val isPercent = match?.groupValues?.get(3) == "%"
+        val label = match?.groupValues?.get(1)?.trim()
+        if (match == null || value == null || label == null ||
+          (run.isNotEmpty() && (isPercent != percent || label in labels))) {
+          if (run.size > best.size) best = run
+          run = ArrayList()
+          labels.clear()
+        }
+        if (match == null || value == null || label == null) continue
+        if (run.isEmpty()) percent = isPercent
+        if (run.size < MAX_POINTS && labels.add(label)) {
+          run.add(Point(label, value, match.groupValues[2] + match.groupValues[3]))
+        }
+      }
+      if (run.size > best.size) best = run
+      if (best.size < MIN_POINTS) return null
+      return Chart(kind, title, listOf(Series(null, best)))
     }
 
     /**

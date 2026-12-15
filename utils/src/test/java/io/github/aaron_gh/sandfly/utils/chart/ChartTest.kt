@@ -64,6 +64,40 @@ class ChartTest {
   }
 
   @Test
+  fun readsListsInChartDescriptions() {
+    // Samsung Health's sleep chart (GitHub issue 438), with its narrow no-break spaces.
+    val sleep =
+      "Chart from Galaxy Watch9, Sleep time 6 hours 51 minutes, Bedtime 9:08\u202fPM, wake-up time " +
+        "5:16\u202fAM,Awake19%,REM6%,Light50%,Deep23%,Galaxy Watch9, Double tap other records on " +
+        "chart to view details."
+    assertEquals(true, Chart.namesChart(sleep))
+    assertNull(Chart.fromText(sleep))
+    val chart = Chart.fromList(sleep, Chart.kindIn(sleep), "Chart from Galaxy Watch9")!!
+    assertEquals(Chart.Kind.UNKNOWN, chart.kind)
+    val points = chart.series.single().points
+    assertEquals(listOf("Awake", "REM", "Light", "Deep"), points.map { it.label })
+    assertEquals(listOf(19.0, 6.0, 50.0, 23.0), points.map { it.value })
+    assertEquals("19%", points[0].text)
+    assertEquals(
+      "chart, Chart from Galaxy Watch9, 4 points, lowest REM, 6%, highest Light, 50%, no clear trend",
+      speech.summary(chart),
+    )
+    // The expanded chart describes no stages.
+    val expanded =
+      ", Sleep time 6 hours 51 minutes, Bedtime 9:08\u202fPM, wake-up time 5:16\u202fAM,, Double tap " +
+        "other records on chart to view details."
+    assertNull(Chart.fromList(expanded, Chart.Kind.UNKNOWN, null))
+    assertNull(Chart.fromText(expanded))
+    assertNull(Chart.fromList("Chart, Blood oxygen", Chart.Kind.UNKNOWN, null))
+    assertEquals(false, Chart.namesChart("Charts, Top 40"))
+    // Repeated labels are a list of names, not a chart.
+    assertNull(Chart.fromList("Chart hits, Song 1, Song 2, Song 3", Chart.Kind.UNKNOWN, null))
+    // Times aren't labels with values.
+    assertNull(Chart.fromText("Bedtime 9:08 PM, wake-up time 5:16 AM, nap 1:30 PM"))
+    assertEquals(3, Chart.fromText("Q1: 30, Q2: 40, Q3: 35")!!.series[0].points.size)
+  }
+
+  @Test
   fun roundTripsJson() {
     val chart = Chart.fromText("Jan: 10, Feb: 20, Mar: 15", Chart.Kind.LINE)!!
     assertEquals(chart, Chart.fromJson(JSONObject(chart.toJson().toString())))
