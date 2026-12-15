@@ -41,7 +41,18 @@ class MathSpeechTest {
     assertEquals("x bar", say("\\bar{x}"))
     assertEquals("vector v", say("\\vec{v}"))
     assertEquals("capital delta x", say("\\Delta x"))
-    assertEquals("2 by 2 matrix, row 1: a, b; row 2: c, d", say("\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"))
+    assertEquals("the 2 by 2 matrix; row 1; a, b; row 2; c, d", say("\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}"))
+    assertEquals("the 2 by 2 determinant; row 1; 2, 1; row 2; 7, 5", say("\\begin{vmatrix}2&1\\\\7&5\\end{vmatrix}"))
+    assertEquals("the 3 by 1 column matrix; 1; 2; 3", say("\\begin{pmatrix}1\\\\2\\\\3\\end{pmatrix}"))
+    assertEquals("the 1 by 2 row matrix; 3, 5", say("\\begin{bmatrix}3&5\\end{bmatrix}"))
+    assertEquals(
+      "the 2 by 2 matrix; row 1; column 1; x plus 1, column 2; 0; row 2; column 1; 0, column 2; 1",
+      say("\\begin{pmatrix}x+1&0\\\\0&1\\end{pmatrix}"),
+    )
+    assertEquals(
+      "f of x equals 2 cases; case 1; x if x greater than or equal to 0; case 2; negative x if x less than 0",
+      say("f(x)=\\begin{cases}x & x\\ge 0\\\\-x & x<0\\end{cases}"),
+    )
     assertEquals("open paren x plus 1 close paren squared", say("(x+1)^2"))
     assertEquals("x less than or equal to 3", say("x \\le 3"))
   }

@@ -255,18 +255,65 @@ class MathSpeech(private val context: Context) {
     }
   }
 
+  /**
+   * A matrix as MathCAT reads it: small matrices of simple entries row by row, others with the
+   * column of each entry; one-column and one-row matrices by their entries.
+   */
   private fun table(table: MathNode.Table, @StringRes kind: Int): String {
+    val rows = table.rows.size
     val columns = table.rows.maxOfOrNull { it.size } ?: 0
-    val rows =
-      table.rows.mapIndexed { r, row ->
-        s(R.string.math_row, r + 1) + ": " + row.joinToString(", ") { say(it) }
+    val simple = table.rows.all { row -> row.all { it.isSimple() } }
+    val parts = ArrayList<String>()
+    fun entry(cell: MathNode) = if (cell == MathNode.EMPTY) s(R.string.math_empty) else say(cell)
+    when {
+      columns == 1 && rows > 1 && kind == R.string.math_matrix -> {
+        parts.add(s(R.string.math_column_matrix, rows, columns))
+        table.rows.forEachIndexed { r, row ->
+          if (!(simple && rows <= 3)) parts.add(s(R.string.math_row, r + 1))
+          parts.add(row.firstOrNull()?.let { entry(it) } ?: s(R.string.math_empty))
+        }
       }
-    return s(kind, table.rows.size, columns) + ", " + rows.joinToString("; ")
+      rows == 1 && columns > 1 && kind == R.string.math_matrix -> {
+        parts.add(s(R.string.math_row_matrix, rows, columns))
+        val row = table.rows[0]
+        parts.add(
+          if (simple && columns <= 3) row.joinToString(", ") { entry(it) }
+          else row.mapIndexed { c, cell -> s(R.string.math_column, c + 1) + "; " + entry(cell) }
+            .joinToString(", ")
+        )
+      }
+      else -> {
+        parts.add(s(kind, rows, columns))
+        val small = simple && rows <= 3 && columns <= 3
+        table.rows.forEachIndexed { r, row ->
+          parts.add(s(R.string.math_row, r + 1))
+          parts.add(
+            if (small) row.joinToString(", ") { entry(it) }
+            else row.mapIndexed { c, cell -> s(R.string.math_column, c + 1) + "; " + entry(cell) }
+              .joinToString(", ")
+          )
+        }
+      }
+    }
+    return parts.joinToString("; ")
   }
 
-  private fun cases(table: MathNode.Table): String =
-    s(R.string.math_cases) + ", " +
-      table.rows.joinToString("; ") { row -> row.joinToString(", ") { say(it) } }
+  /** Cases: "2 cases; case 1; x if x is at least 0; case 2; negative x if x is less than 0". */
+  private fun cases(table: MathNode.Table): String {
+    val parts = ArrayList<String>()
+    parts.add(context.resources.getQuantityString(R.plurals.math_cases, table.rows.size, table.rows.size))
+    table.rows.forEachIndexed { r, row ->
+      parts.add(s(R.string.math_case, r + 1))
+      val value = row.firstOrNull()?.let { say(it) }.orEmpty()
+      val condition = row.drop(1).joinToString(" ") { say(it) }.trim()
+      val ifWord = s(R.string.math_if)
+      // A condition already written with "if", or "otherwise", takes no other.
+      val needsIf = condition.isNotEmpty() && !condition.startsWith("$ifWord ") &&
+        (row.getOrNull(1) as? MathNode.Text)?.text?.startsWith("otherwise") != true
+      parts.add(if (needsIf) "$value $ifWord $condition" else "$value $condition".trim())
+    }
+    return parts.joinToString("; ")
+  }
 
   private fun textOf(node: MathNode): String? =
     when (node) {

@@ -61,11 +61,21 @@ object LatexParser {
         }
         c.isDigit() || c == '.' && i + 1 < text.length && text[i + 1].isDigit() -> {
           var j = i
-          while (j < text.length && (text[j].isDigit() || text[j] == '.' && j + 1 < text.length &&
-              text[j + 1].isDigit())) {
-            j++
+          val number = StringBuilder()
+          while (j < text.length) {
+            when {
+              text[j].isDigit() -> number.append(text[j++])
+              text[j] == '.' && j + 1 < text.length && text[j + 1].isDigit() ->
+                number.append(text[j++])
+              // 123{,}456: a comma that groups digits.
+              text.startsWith("{,}", j) && j + 3 < text.length && text[j + 3].isDigit() -> {
+                number.append(',')
+                j += 3
+              }
+              else -> break
+            }
           }
-          out.add(Tok.Chars(text.substring(i, j), true, spaceBefore))
+          out.add(Tok.Chars(number.toString(), true, spaceBefore))
           i = j
         }
         c in "{}^_&'~" -> {
@@ -112,6 +122,8 @@ object LatexParser {
       var sub: MathNode? = null
       var sup: MathNode? = null
       var primes = 0
+      // \limits puts the limits of an integral below and above it.
+      var limits = false
       while (true) {
         when {
           isSpecial('_') && sub == null -> {
@@ -126,7 +138,11 @@ object LatexParser {
             pos++
             primes++
           }
-          isCommand("limits") || isCommand("nolimits") -> pos++
+          isCommand("limits") -> {
+            pos++
+            limits = true
+          }
+          isCommand("nolimits") -> pos++
           else -> break
         }
       }
@@ -135,6 +151,7 @@ object LatexParser {
         sup = if (sup == null) primeOp else MathNode.row(listOf(primeOp, sup))
       }
       if (sub == null && sup == null) return base
+      if (limits && primes == 0) return MathNode.UnderOver(base, sub, sup)
       return MathNode.Scripts(base, sub, sup)
     }
 

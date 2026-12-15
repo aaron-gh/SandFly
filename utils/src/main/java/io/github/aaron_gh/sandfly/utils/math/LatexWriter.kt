@@ -26,7 +26,7 @@ object LatexWriter {
           if (spaced || child is MathNode.Op && child.text == ",") sb.append(' ')
         }
       }
-      is MathNode.Num -> appendPiece(sb, node.text)
+      is MathNode.Num -> appendPiece(sb, node.text.replace(",", "{,}"))
       is MathNode.Ident -> appendPiece(sb, ident(node.text))
       is MathNode.Op -> appendPiece(sb, op(node.text))
       is MathNode.Text -> appendPiece(sb, "\\text{" + escapeText(node.text) + "}")
@@ -72,6 +72,8 @@ object LatexWriter {
     val baseText = (base as? MathNode.Op)?.text ?: (base as? MathNode.Ident)?.text
     if (baseText in MathSymbols.LARGE_OPERATORS || baseText in MathSymbols.LIMIT_FUNCTIONS) {
       append(sb, base)
+      // An integral with its limits below and above it.
+      if (baseText in MathSymbols.INTEGRALS) sb.append("\\limits")
       node.under?.let {
         sb.append('_')
         script(sb, it)

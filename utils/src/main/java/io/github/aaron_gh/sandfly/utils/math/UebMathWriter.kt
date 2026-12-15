@@ -144,6 +144,23 @@ object UebMathWriter {
       )
       .mapValues { dots(it.value) }
 
+  /** Enlarged grouping symbols for matrices. */
+  private val ENLARGED =
+    mapOf(
+        "(" to "6-5-126",
+        ")" to "6-5-345",
+        "[" to "6-46-126",
+        "]" to "6-46-345",
+        "{" to "6-456-126",
+        "}" to "6-456-345",
+        "|" to "6-456-1256",
+        "\u2016" to "6-456-1256-456-1256",
+      )
+      .mapValues { dots(it.value) }
+
+  /** Ends a row of a matrix: dots 456 and a space. */
+  private val ROW_SEPARATOR = dots("456") + SPACE
+
   /** Relations, written with a space on each side as in print. */
   private val SPACED = MathSymbols.RELATIONS
 
@@ -178,18 +195,35 @@ object UebMathWriter {
         is MathNode.Scripts -> scripts(node)
         is MathNode.UnderOver -> underOver(node)
         is MathNode.Fenced -> {
-          op(node.open)
-          node(node.body)
-          if (node.close.isNotEmpty()) op(node.close)
-        }
-        is MathNode.Table ->
-          node.rows.forEachIndexed { r, row ->
-            if (r > 0) cells("$SPACE$SPACE")
-            row.forEachIndexed { c, cell ->
-              if (c > 0) cells(SPACE.toString())
-              node(cell)
-            }
+          val body = node.body
+          if (body is MathNode.Table) {
+            table(body, node.open, node.close)
+          } else {
+            op(node.open)
+            node(body)
+            if (node.close.isNotEmpty()) op(node.close)
           }
+        }
+        is MathNode.Table -> table(node, null, null)
+      }
+    }
+
+    /**
+     * A matrix or table row after row, as MathCAT writes it: between brackets, each row between
+     * enlarged brackets; rows separated by dots 456 and a space; each row of cases starting with
+     * an enlarged brace.
+     */
+    fun table(table: MathNode.Table, open: String?, close: String?) {
+      val opener = open?.let { ENLARGED[it] ?: SYMBOLS[it] ?: it }
+      val closer = close?.takeIf { it.isNotEmpty() }?.let { ENLARGED[it] ?: SYMBOLS[it] ?: it }
+      table.rows.forEachIndexed { r, row ->
+        if (r > 0 && closer != null) cells(ROW_SEPARATOR)
+        if (opener != null) cells(opener)
+        row.forEachIndexed { c, cell ->
+          if (c > 0) cells(SPACE.toString())
+          node(cell)
+        }
+        if (closer != null) cells(closer) else cells(ROW_SEPARATOR)
       }
     }
 

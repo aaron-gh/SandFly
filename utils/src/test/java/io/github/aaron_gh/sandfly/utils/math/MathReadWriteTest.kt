@@ -133,6 +133,23 @@ class MathReadWriteTest {
   }
 
   @Test
+  fun matrices() {
+    val matrix = LatexParser.parse("\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}")
+    // Each row between enlarged parentheses; a numeral at the start of a row takes the indicator.
+    assertEquals("⠠⠷⠼⠂⠀⠼⠴⠠⠾⠀⠠⠷⠼⠴⠀⠼⠂⠠⠾", NemethWriter.write(matrix))
+    assertEquals(LatexWriter.write(matrix), LatexWriter.write(NemethReader.parse(NemethWriter.write(matrix))))
+    // As MathCAT writes UEB (ICEB example): I = (1 0; 0 1).
+    assertEquals(
+      "⠠⠊⠀⠐⠶⠀⠠⠐⠣⠼⠁⠀⠼⠚⠠⠐⠜⠸⠀⠠⠐⠣⠼⠚⠀⠼⠁⠠⠐⠜",
+      UebMathWriter.write(LatexParser.parse("I = \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}")).removePrefix("⠰⠰⠰").removeSuffix("⠀⠰⠄"),
+    )
+    val determinant = LatexParser.parse("\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}")
+    assertEquals("⠠⠳⠁⠀⠃⠠⠳⠀⠠⠳⠉⠀⠙⠠⠳", NemethWriter.write(determinant))
+    val cases = LatexParser.parse("\\begin{cases}x & x>0\\\\0 & x=0\\end{cases}")
+    assertEquals(LatexWriter.write(cases), LatexWriter.write(NemethReader.parse(NemethWriter.write(cases))))
+  }
+
+  @Test
   fun nemeth_detectsBraille() {
     assertTrue(NemethReader.isBraille("\u282d\u2800\u2828\u2805\u2800\u283c\u2822"))
     assertFalse(NemethReader.isBraille("x = 5"))
