@@ -124,7 +124,7 @@ Khi đã đăng nhập, **SandFly account** hiển thị tên và địa chỉ c
 
 ### SandFly Pro làm dịch vụ AI {#pro-ai-service}
 
-Khi SandFly Pro đang hoạt động, bạn có thể chọn **SandFly Pro** trong **Dịch vụ AI** > **Dịch vụ AI**. Khi đó, SandFly Pro mô tả hình ảnh và màn hình, trả lời câu hỏi về chúng, mô tả khung cảnh camera trong Nhận dạng trực tiếp và dịch với tuỳ chọn **Dịch vụ AI**, mà không cần khoá API. Khi bạn kích hoạt một mã và chưa có dịch vụ nào khác đang dùng, SandFly dùng SandFly Pro. Về dịch vụ AI, xem [](#descriptions-ai-services).
+Khi SandFly Pro đang hoạt động, bạn có thể chọn **SandFly Pro** trong **Dịch vụ AI** > **Dịch vụ AI**. Khi đó, SandFly Pro mô tả hình ảnh và màn hình, trả lời câu hỏi về chúng, mô tả khung cảnh camera trong Nhận dạng trực tiếp và dịch với **Giống như Dịch vụ AI** trong **Dịch** > **Dịch vụ dịch**, mà không cần khoá API. Khi bạn kích hoạt một mã và chưa có dịch vụ nào khác đang dùng, SandFly dùng SandFly Pro. Về dịch vụ AI, xem [](#descriptions-ai-services).
 
 Khi SandFly Pro là dịch vụ AI nhưng không hoạt động, SandFly đọc “SandFly Pro chưa hoạt động. Hãy nhập mã trong Cài đặt > SandFly Pro.”
 

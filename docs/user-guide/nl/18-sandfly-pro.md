@@ -123,7 +123,7 @@ Als een account is aangemeld, toont **SandFly account** de naam en het adres. Ki
 
 ### SandFly Pro als de AI-service {#pro-ai-service}
 
-Terwijl SandFly Pro actief is, kun je **SandFly Pro** kiezen bij **AI-diensten** > **AI-service**. SandFly Pro beschrijft dan afbeeldingen en schermen, beantwoordt vragen daarover, beschrijft het camerabeeld in Live herkenning en vertaalt met de optie **AI-service**, zonder API-sleutel. Als je een code activeert en geen andere service in gebruik is, gebruikt SandFly SandFly Pro. Voor de AI-diensten, zie [](#descriptions-ai-services).
+Terwijl SandFly Pro actief is, kun je **SandFly Pro** kiezen bij **AI-diensten** > **AI-service**. SandFly Pro beschrijft dan afbeeldingen en schermen, beantwoordt vragen daarover, beschrijft het camerabeeld in Live herkenning en vertaalt met **Zelfde als AI-diensten** bij **Vertaling** > **Vertaalservice**, zonder API-sleutel. Als je een code activeert en geen andere service in gebruik is, gebruikt SandFly SandFly Pro. Voor de AI-diensten, zie [](#descriptions-ai-services).
 
 Terwijl SandFly Pro de AI-service is en niet actief is, zegt SandFly "SandFly Pro is niet actief. Voer een code in bij de instellingen van SandFly Pro."
 

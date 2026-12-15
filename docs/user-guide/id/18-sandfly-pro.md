@@ -123,7 +123,7 @@ Saat akun sudah masuk, **Akun SandFly** menampilkan nama dan alamatnya. Pilih, l
 
 ### SandFly Pro sebagai layanan AI {#pro-ai-service}
 
-Saat SandFly Pro aktif, Anda dapat memilih **SandFly Pro** di **Layanan AI** > **Layanan AI**. SandFly Pro kemudian mendeskripsikan gambar dan layar, menjawab pertanyaan tentangnya, mendeskripsikan tampilan kamera di Pengenalan langsung, serta menerjemahkan dengan opsi **Layanan AI**, tanpa kunci API. Saat Anda mengaktifkan kode dan belum ada layanan lain yang digunakan, SandFly langsung memakai SandFly Pro. Untuk layanan AI, lihat [](#descriptions-ai-services).
+Saat SandFly Pro aktif, Anda dapat memilih **SandFly Pro** di **Layanan AI** > **Layanan AI**. SandFly Pro kemudian mendeskripsikan gambar dan layar, menjawab pertanyaan tentangnya, mendeskripsikan tampilan kamera di Pengenalan langsung, serta menerjemahkan dengan **Sama dengan Layanan AI** di **Terjemahan** > **Layanan terjemahan**, tanpa kunci API. Saat Anda mengaktifkan kode dan belum ada layanan lain yang digunakan, SandFly langsung memakai SandFly Pro. Untuk layanan AI, lihat [](#descriptions-ai-services).
 
 Jika SandFly Pro dipilih sebagai layanan AI tetapi sedang tidak aktif, SandFly mengucapkan "SandFly Pro tidak aktif. Masukkan kode di setelan SandFly Pro."
 

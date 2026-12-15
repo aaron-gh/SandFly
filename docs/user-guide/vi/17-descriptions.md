@@ -134,7 +134,7 @@ Phần hướng dẫn dùng văn bản mà tính năng nhận dạng văn bản 
 
 ### Dịch vụ AI {#descriptions-ai-services}
 
-**Dịch vụ AI**, trong màn hình cài đặt chính của SandFly, chọn nguồn mô tả hình ảnh và màn hình và trả lời câu hỏi về chúng. Cùng dịch vụ này được dùng cho Nhận dạng trực tiếp, cho tính năng dịch với tuỳ chọn **Dịch vụ AI** và cho các tính năng khác dùng AI. Tính năng mô tả và tính năng dịch có thể dùng dịch vụ riêng; xem [](#descriptions-service-per-use).
+**Dịch vụ AI**, trong màn hình cài đặt chính của SandFly, chọn nguồn mô tả hình ảnh và màn hình và trả lời câu hỏi về chúng. Cùng dịch vụ này được dùng cho Nhận dạng trực tiếp, cho tính năng dịch với **Giống như Dịch vụ AI** và cho các tính năng khác dùng AI. Tính năng mô tả và tính năng dịch có thể dùng dịch vụ riêng; xem [](#descriptions-service-per-use).
 
 Màn hình này có các mục sau:
 
@@ -169,11 +169,11 @@ Chế độ điều khiển chức năng đọc **Dịch vụ AI**, mặc địn
 
 Tính năng mô tả và tính năng dịch có thể dùng một dịch vụ khác với dịch vụ trong **Dịch vụ AI** > **Dịch vụ AI**, chẳng hạn như Gemini cho tính năng mô tả và DeepSeek cho tính năng dịch:
 
-1. Chuyển đến **Mô tả hình ảnh và màn hình** > **AI service for descriptions**, hoặc **Dịch** > **AI service for translation**. Chế độ cài đặt cho tính năng dịch hiển thị khi **Dịch vụ dịch** là **Dịch vụ AI**.
+1. Chuyển đến **Mô tả hình ảnh và màn hình** > **Dịch vụ AI cho nội dung mô tả**. Với tính năng dịch, chọn dịch vụ trong **Dịch** > **Dịch vụ dịch**; xem [](#translation-service).
 2. Chọn **Giống như Dịch vụ AI** (mặc định), hoặc một dịch vụ đã thiết lập.
 3. Với một dịch vụ, chọn mô hình: **Model in** _dịch vụ_ **settings**, một mô hình trong danh sách của dịch vụ, hoặc **Nhập tên mô hình**. SandFly Pro không có lựa chọn mô hình.
 
-Khi dịch vụ đã chọn không còn được thiết lập, chế độ cài đặt hiển thị “not set up”, và dịch vụ trong **Dịch vụ AI** được dùng. Khi **Dùng AI trên thiết bị** đang bật, mô hình trên thiết bị được dùng cho cả hai. Các tính năng khác, chẳng hạn như lệnh thoại dùng AI, dùng dịch vụ trong **Dịch vụ AI**. Chế độ điều khiển chức năng đọc **Dịch vụ AI** chỉ thay đổi dịch vụ trong **Dịch vụ AI**.
+Khi dịch vụ đã chọn không còn được thiết lập, chế độ cài đặt hiển thị “not set up”, và dịch vụ trong **Dịch vụ AI** được dùng. Khi **Dùng AI trên thiết bị** đang bật, mô hình trên thiết bị được dùng cho tính năng mô tả, và cho tính năng dịch với **Giống như Dịch vụ AI**. Các tính năng khác, chẳng hạn như lệnh thoại dùng AI, dùng dịch vụ trong **Dịch vụ AI**. Chế độ điều khiển chức năng đọc **Dịch vụ AI** chỉ thay đổi dịch vụ trong **Dịch vụ AI**.
 
 #### Cài đặt Gemini {#descriptions-gemini}
 
@@ -192,7 +192,7 @@ Hình ảnh, ảnh chụp màn hình và câu hỏi mà bạn gửi được g�
 
 AI trên thiết bị mô tả hình ảnh và màn hình bằng một mô hình thị giác trên điện thoại, không cần khoá API và không gửi gì qua mạng sau khi tải xuống. Tính năng này chậm hơn dịch vụ AI và tốn pin hơn. Tính năng này cần điện thoại có bộ xử lý ARM 64 bit và đủ bộ nhớ cho mô hình, và không có trên đồng hồ.
 
-Khi **Dùng AI trên thiết bị** đang bật, **Mô tả hình ảnh**, **Mô tả nội dung trên màn hình**, câu hỏi, Nhận dạng trực tiếp và tính năng dịch với tuỳ chọn **Dịch vụ AI** dùng mô hình trên điện thoại thay cho dịch vụ AI. **Mô tả chi tiết về hình ảnh** cũng phải được bật.
+Khi **Dùng AI trên thiết bị** đang bật, **Mô tả hình ảnh**, **Mô tả nội dung trên màn hình**, câu hỏi, Nhận dạng trực tiếp và tính năng dịch với **Giống như Dịch vụ AI** dùng mô hình trên điện thoại thay cho dịch vụ AI. **Mô tả chi tiết về hình ảnh** cũng phải được bật. Tính năng dịch có thể dùng một mô hình khác đã tải xuống, kể cả khi **Dùng AI trên thiết bị** đang tắt; xem [](#translation-on-device-model).
 
 #### Tải mô hình xuống {#descriptions-on-device-download}
 
@@ -202,6 +202,8 @@ Khi **Dùng AI trên thiết bị** đang bật, **Mô tả hình ảnh**, **Mô
 4. Khi tải xuống xong, bật **Dùng AI trên thiết bị**.
 
 **Gemma 4 E2B** là mô hình được đề xuất, và là mô hình mặc định trên điện thoại có đủ bộ nhớ cho mô hình này. Trên các điện thoại khác, mô hình mặc định là mô hình lớn nhất vừa với bộ nhớ. Các mô hình thử nghiệm có thể hoạt động không tốt.
+
+Các mô hình chỉ dùng để dịch, chẳng hạn như **Hy-MT3 1.8B**, không có trong danh sách này. Chọn các mô hình đó trong **Dịch** > **Dịch vụ dịch**. Xem [](#translation-on-device-model).
 
 Một số mô hình chỉ hỗ trợ một số ngôn ngữ. Ví dụ: các mô hình **SmolVLM2** chỉ hỗ trợ tiếng Anh, còn **LFM2.5-VL 450M** không hỗ trợ tiếng Nga. Khi mô hình không hỗ trợ ngôn ngữ điện thoại và ngôn ngữ đó đã được tải xuống trong **Dịch** > **Ngôn ngữ trên thiết bị**, SandFly dịch câu hỏi sang tiếng Anh trên điện thoại và dịch câu trả lời về ngôn ngữ điện thoại, cho **Mô tả hình ảnh**, **Mô tả nội dung trên màn hình**, câu hỏi và Nhận dạng trực tiếp. Khi chưa tải ngôn ngữ xuống, câu hỏi và câu trả lời được gửi tới mô hình mà không dịch. Xem [](#translation-on-device).
 

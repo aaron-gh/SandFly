@@ -110,7 +110,7 @@ Przy pierwszym użyciu pojawi się systemowa prośba o dostęp do aparatu.
 
 ### Usługi AI {#descriptions-ai-services}
 
-Na głównym ekranie ustawień otwórz **Usługi AI**. Tu wybierasz źródło opisów obrazów i ekranów oraz odpowiedzi na pytania o nie. Ta sama usługa obsługuje rozpoznawanie na żywo, tłumaczenia w trybie **Usługa AI** i inne funkcje korzystające z AI.
+Na głównym ekranie ustawień otwórz **Usługi AI**. Tu wybierasz źródło opisów obrazów i ekranów oraz odpowiedzi na pytania o nie. Ta sama usługa obsługuje rozpoznawanie na żywo, tłumaczenia z opcją **Jak w sekcji „Usługi AI”** i inne funkcje korzystające z AI.
 
 - **Usługa AI** pokazuje używaną usługę. Możesz wybrać jedną ze skonfigurowanych usług albo **Brak**.
 - Każda usługa ma własny ekran. Są to **Ustawienia Gemini**, **Ustawienia Claude**, **Ustawienia OpenAI (ChatGPT)**, **Ustawienia Mistral**, **Ustawienia Groq**, **Ustawienia OpenRouter**, **Ustawienia Ollama Cloud**, **Ustawienia Qwen**, **Ustawienia Zhipu GLM**, **Ustawienia Baichuan**, **Ustawienia DeepSeek**, **Ustawienia Kimi**, **Ustawienia Hunyuan**, **Ustawienia SiliconFlow** i **Ustawienia Inna usługa**. Pozycja aktywnej usługi ma opis **W użyciu**, a pozycja bez konfiguracji **Nie skonfigurowano**. W wydaniach z SandFly Pro pozycja **Ustawienia SandFly Pro** otwiera główny ekran Pro. Zobacz [](#pro).
@@ -152,7 +152,7 @@ Wybrana usługa otrzymuje obrazy, zrzuty oraz pytania, które jej przekazujesz. 
 
 Możesz pobrać model działający na telefonie. Nie potrzebujesz klucza API ani połączenia do tworzenia opisów po pobraniu. Lokalny model zwykle działa wolniej i zużywa więcej baterii. Wymaga procesora ARM 64-bit i odpowiedniej ilości pamięci. Nie działa na zegarkach.
 
-Po włączeniu **Używaj AI na urządzeniu** model obsługuje opisy obrazów i ekranów, pytania, rozpoznawanie na żywo oraz tłumaczenie w trybie **Usługa AI**. Do szczegółowych opisów potrzebny jest także przełącznik **Szczegółowe opisy obrazów**.
+Po włączeniu **Używaj AI na urządzeniu** model obsługuje opisy obrazów i ekranów, pytania, rozpoznawanie na żywo oraz tłumaczenie z opcją **Jak w sekcji „Usługi AI”**. Do szczegółowych opisów potrzebny jest także przełącznik **Szczegółowe opisy obrazów**. Do tłumaczenia możesz wybrać inny pobrany model, także przy wyłączonym **Używaj AI na urządzeniu**. Zobacz [](#translation-on-device-model).
 
 #### Pobierz model {#descriptions-on-device-download}
 
@@ -162,6 +162,8 @@ Po włączeniu **Używaj AI na urządzeniu** model obsługuje opisy obrazów i e
 4. Po zakończeniu pobierania włącz **Używaj AI na urządzeniu**.
 
 Zalecany model to Gemma 4 E2B. Jeśli telefon ma wystarczająco dużo pamięci, jest to wybór domyślny. Na innych telefonach domyślny jest największy model, który się mieści. Modele eksperymentalne mogą działać gorzej.
+
+Modeli przeznaczonych tylko do tłumaczenia, np. **Hy-MT3 1.8B**, nie ma na tej liście. Wybierzesz je w **Tłumaczenie** > **Usługa tłumaczenia**. Zobacz [](#translation-on-device-model).
 
 Podczas pobierania pozycja pokazuje postęp i pozostały czas. SandFly odczytuje postęp po każdej ćwiartce, a na końcu mówi „Model pobrany”. Postęp znajdziesz też w powiadomieniu. Wybierz pozycję pobierania, żeby je zatrzymać. Jeśli rozpoczniesz ponownie, pobieranie ruszy od tego samego miejsca. SandFly sprawdzi plik i usunie go, jeśli nie odpowiada wybranemu modelowi.
 
