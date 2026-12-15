@@ -70,6 +70,13 @@ object Commands {
   /** Prefix of the key combo model key that holds the keyboard shortcut of a command. */
   const val SHORTCUT_KEY_PREFIX = "command_shortcut_"
 
+  /** Prefixes of the [Group.id] of a folder of macros, by its ID, and of an app's macros. */
+  private const val GROUP_FOLDER = "macro_folder:"
+  private const val GROUP_APP = "macro_app:"
+
+  /** The [Group.id] of the folder commands, Stop macro and Record a macro. */
+  private const val GROUP_OTHERS = "macro_commands"
+
   /** A titled group of commands. */
   class Category(@StringRes val titleRes: Int, val commands: List<Command>) {
     /**
@@ -1577,26 +1584,57 @@ object Commands {
         }
       }
 
+    /**
+     * The macros in groups, in the order Macros lists them: each folder for all apps, the other
+     * macros for all apps, then for each app, by name, its folders and its other macros. The folder
+     * commands, Stop macro and Record a macro are in a last group, so every command has a group and
+     * command lists show the groups; without a macro, they have none. Each command keeps the macro's
+     * name as its label.
+     */
     private fun macros() =
       category(R.string.title_pref_macros) {
-        val macros = Macros.read(SharedPreferencesUtils.getSharedPreferences(context))
-        for (macro in macros) {
-          commands.add(Command(Macros.commandOf(macro.id), macro.name, keyboardAction = null))
+        val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+        val macros = Macros.read(prefs)
+        val folders = Macros.foldersWithIds(prefs)
+        val appNames = HashMap<String, String>()
+        fun appName(app: String) = appNames.getOrPut(app) { Macros.appName(context, app) }
+        val byName = HashMap<Pair<String?, String>, Macros.Folder>()
+        for (folder in folders) byName.putIfAbsent(folder.app to folder.name.lowercase(), folder)
+        val inFolder = macros.groupBy { macro -> macro.folder?.let { byName[macro.app to it.lowercase()] } }
+        val labels = HashMap<Macros.Folder, String>()
+        fun label(folder: Macros.Folder) = labels.getOrPut(folder) { Macros.folderLabel(context, folder) }
+        fun add(group: Group, list: List<Macros.Macro>) {
+          for (macro in list) {
+            commands.add(Command(Macros.commandOf(macro.id), macro.name, keyboardAction = null, group = group))
+          }
         }
+        fun addApp(app: String?) {
+          for (folder in folders.filter { it.app == app }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.name })) {
+            add(Group(GROUP_FOLDER + folder.id, label(folder)), inFolder[folder].orEmpty())
+          }
+          val title = if (app == null) context.getString(R.string.macro_all_apps) else appName(app)
+          add(Group(GROUP_APP + app.orEmpty(), title), inFolder[null].orEmpty().filter { it.app == app })
+        }
+        addApp(null)
+        val apps = (macros.mapNotNull { it.app } + folders.mapNotNull { it.app }).distinct()
+        for (app in apps.sortedWith(compareBy<String> { appName(it).lowercase() }.thenBy { it })) addApp(app)
         // Each folder opens a menu of its macros: the folders for all apps first, then those of apps.
-        val folders = Macros.foldersWithIds(SharedPreferencesUtils.getSharedPreferences(context))
-        val order = compareBy<Macros.Folder>({ it.app != null }, { it.app }).thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
+        // Without a macro, this is the only group, and the list shows its commands without it.
+        val others = if (macros.isEmpty()) null else Group(GROUP_OTHERS, context.getString(R.string.title_pref_macros))
+        val order =
+          compareBy<Macros.Folder>({ it.app != null }, { it.app?.let(::appName)?.lowercase() }, { it.app })
+            .thenBy(String.CASE_INSENSITIVE_ORDER) { it.name }
         for (folder in folders.sortedWith(order)) {
-          commands.add(Command(Macros.folderCommandOf(folder.id!!), Macros.folderLabel(context, folder), keyboardAction = null))
+          commands.add(Command(Macros.folderCommandOf(folder.id!!), label(folder), keyboardAction = null, group = others))
         }
         // Without a macro, there is nothing to stop.
         if (macros.isNotEmpty()) {
           commands.add(
-            Command(Macros.STOP_COMMAND, context.getString(R.string.shortcut_stop_macro), keyboardAction = null)
+            Command(Macros.STOP_COMMAND, context.getString(R.string.shortcut_stop_macro), keyboardAction = null, group = others)
           )
         }
         commands.add(
-          Command(Macros.RECORD_COMMAND, context.getString(R.string.macro_record_new), keyboardAction = null)
+          Command(Macros.RECORD_COMMAND, context.getString(R.string.macro_record_new), keyboardAction = null, group = others)
         )
       }
 
