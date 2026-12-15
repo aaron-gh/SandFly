@@ -18,6 +18,9 @@ package io.github.aaron_gh.sandfly.screenreader.commands
 
 import android.content.Context
 import android.graphics.Rect
+import android.media.AudioManager
+import android.telephony.TelephonyManager
+import io.github.aaron_gh.sandfly.screenreader.calls.AnswerCall
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -85,5 +88,58 @@ class ButtonCommandsTest {
     }
     assertNull(ButtonCommands.kindOf(context, "TOUCH_CLICK_ACTION"))
     assertNull(ButtonCommands.kindOf(context, null))
+  }
+
+  @Test
+  fun withoutACall_bothCommandsPassNoCallAtOnce() {
+    for (kind in ButtonCommands.Kind.entries) {
+      val results = mutableListOf<AnswerCall.Result>()
+      ButtonCommands.handleCall(context, kind, TelephonyManager.CALL_STATE_IDLE) { results += it }
+      assertEquals(listOf(AnswerCall.Result.NO_CALL), results)
+    }
+  }
+
+  @Test
+  fun ringingPhoneCall_withoutPermission_requestsIt() {
+    for (kind in ButtonCommands.Kind.entries) {
+      val results = mutableListOf<AnswerCall.Result>()
+      ButtonCommands.handleCall(context, kind, TelephonyManager.CALL_STATE_RINGING) { results += it }
+      assertEquals(listOf(AnswerCall.Result.PERMISSION_REQUESTED), results)
+    }
+  }
+
+  @Test
+  fun phoneCallInProgress_isEndedBySecondaryActionOnly() {
+    val primary = mutableListOf<AnswerCall.Result>()
+    ButtonCommands.handleCall(
+      context,
+      ButtonCommands.Kind.CONFIRM,
+      TelephonyManager.CALL_STATE_OFFHOOK,
+    ) {
+      primary += it
+    }
+    assertEquals(listOf(AnswerCall.Result.NO_CALL), primary)
+    val secondary = mutableListOf<AnswerCall.Result>()
+    ButtonCommands.handleCall(
+      context,
+      ButtonCommands.Kind.CANCEL,
+      TelephonyManager.CALL_STATE_OFFHOOK,
+    ) {
+      secondary += it
+    }
+    assertEquals(listOf(AnswerCall.Result.PERMISSION_REQUESTED), secondary)
+  }
+
+  @Test
+  fun notificationListenerIsConnectedOnlyWhileACallUsesTheAudio() {
+    val confirm = ButtonCommands.Kind.CONFIRM
+    val cancel = ButtonCommands.Kind.CANCEL
+    assertFalse(ButtonCommands.connectsListener(confirm, AudioManager.MODE_NORMAL))
+    assertFalse(ButtonCommands.connectsListener(cancel, AudioManager.MODE_NORMAL))
+    assertTrue(ButtonCommands.connectsListener(confirm, AudioManager.MODE_RINGTONE))
+    assertTrue(ButtonCommands.connectsListener(cancel, AudioManager.MODE_RINGTONE))
+    assertFalse(ButtonCommands.connectsListener(confirm, AudioManager.MODE_IN_COMMUNICATION))
+    assertTrue(ButtonCommands.connectsListener(cancel, AudioManager.MODE_IN_COMMUNICATION))
+    assertTrue(ButtonCommands.connectsListener(cancel, AudioManager.MODE_IN_CALL))
   }
 }

@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">Braillezelle hinzufügen</string>
     <string name="command_remove_braille_cell">Braillezelle entfernen</string>
     <string name="shortcut_read_from_current_by_reading_control">Ab dem Element im Fokus nach Vorleseoption lesen</string>
-    <string name="shortcut_activate_confirm_button">Bestätigungsschaltfläche aktivieren</string>
-    <string name="shortcut_activate_cancel_button">Abbrechen-Schaltfläche aktivieren</string>
     <string name="confirm_button_words_default">OK\nJa\nSenden\nFertig\nWeiter\nNächste\nSpeichern\nZulassen\nAkzeptieren\nBestätigen\nAbsenden\nAntworten</string>
     <string name="cancel_button_words_default">Abbrechen\nNein\nSchließen\nZurück\nVerwerfen\nAblehnen\nNicht zulassen\nNicht jetzt\nÜberspringen\nSpäter</string>
-    <string name="no_confirm_button">Keine Bestätigungsschaltfläche</string>
-    <string name="no_cancel_button">Keine Abbrechen-Schaltfläche</string>
     <string name="title_button_command_words">Schaltflächenbeschriftungen</string>
     <string name="shortcut_select_first_setting">Erste Vorleseoption</string>
     <string name="shortcut_character_count">Zeichenanzahl</string>

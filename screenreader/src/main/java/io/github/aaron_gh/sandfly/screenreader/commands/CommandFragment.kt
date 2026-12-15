@@ -327,7 +327,7 @@ class CommandFragment : SandFlyBaseFragment() {
     }
   }
 
-  /** Adds the labels of the buttons that Activate confirm button or cancel button looks for. */
+  /** Adds the labels of the buttons that Primary action or Secondary action looks for. */
   private fun addButtonWords(kind: ButtonCommands.Kind) {
     val context = requireContext()
     preferenceScreen.addPreference(

@@ -2894,12 +2894,8 @@
     <string name="command_add_braille_cell">添加盲文方块</string>
     <string name="command_remove_braille_cell">移除盲文方块</string>
     <string name="shortcut_read_from_current_by_reading_control">按朗读控件从焦点项开始朗读</string>
-    <string name="shortcut_activate_confirm_button">激活确认按钮</string>
-    <string name="shortcut_activate_cancel_button">激活取消按钮</string>
     <string name="confirm_button_words_default">确定\n是\n发送\n完成\n继续\n下一步\n保存\n允许\n接受\n确认\n提交\n回复\n好\n好的</string>
     <string name="cancel_button_words_default">取消\n否\n关闭\n返回\n忽略\n拒绝\n不允许\n以后再说\n跳过\n稍后\n暂不</string>
-    <string name="no_confirm_button">没有确认按钮</string>
-    <string name="no_cancel_button">没有取消按钮</string>
     <string name="title_button_command_words">按钮标签</string>
     <string name="shortcut_select_first_setting">第一个朗读控件</string>
     <string name="shortcut_character_count">字符数</string>

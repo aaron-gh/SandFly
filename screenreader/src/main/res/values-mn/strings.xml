@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Брайл нүд нэмэх</string>
     <string name="command_remove_braille_cell">Брайл нүдийг хасах</string>
     <string name="shortcut_read_from_current_by_reading_control">Фокустай зүйлээс уншилтын хяналтаар унших</string>
-    <string name="shortcut_activate_confirm_button">Батлах товчийг идэвхжүүлэх</string>
-    <string name="shortcut_activate_cancel_button">Цуцлах товчийг идэвхжүүлэх</string>
     <string name="confirm_button_words_default">OK\nТийм\nИлгээх\nБолсон\nҮргэлжлүүлэх\nДараах\nХадгалах\nЗөвшөөрөх\nХүлээн зөвшөөрөх\nБаталгаажуулах\nИлгээх\nХариулах\nДараагийн\nЗа</string>
     <string name="cancel_button_words_default">Цуцлах\nҮгүй\nХаах\nБуцах\nХаах\nТатгалзах\nЗөвшөөрөхгүй\nОдоо биш\nАлгасах\nДараа\nҮл хэрэгсэх</string>
-    <string name="no_confirm_button">Батлах товч алга</string>
-    <string name="no_cancel_button">Цуцлах товч алга</string>
     <string name="title_button_command_words">Товчны шошго</string>
     <string name="shortcut_select_first_setting">Эхний уншилтын хяналт</string>
     <string name="shortcut_character_count">Тэмдэгтийн тоо</string>

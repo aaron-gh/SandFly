@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Legg til punktskriftcelle</string>
     <string name="command_remove_braille_cell">Fjern punktskriftcelle</string>
     <string name="shortcut_read_from_current_by_reading_control">Les fra det fokuserte elementet etter lesekontroll</string>
-    <string name="shortcut_activate_confirm_button">Aktiver bekreftelsesknapp</string>
-    <string name="shortcut_activate_cancel_button">Aktiver avbrytknapp</string>
     <string name="confirm_button_words_default">OK\nJa\nSend\nFerdig\nFortsett\nNeste\nLagre\nTillat\nGodta\nBekreft\nSend inn\nSvar</string>
     <string name="cancel_button_words_default">Avbryt\nNei\nLukk\nTilbake\nAvvis\nAvslå\nIkke tillat\nIkke nå\nHopp over\nSenere</string>
-    <string name="no_confirm_button">Ingen bekreftelsesknapp</string>
-    <string name="no_cancel_button">Ingen avbrytknapp</string>
     <string name="title_button_command_words">Knappetiketter</string>
     <string name="shortcut_select_first_setting">Første lesekontroll</string>
     <string name="shortcut_character_count">Antall tegn</string>

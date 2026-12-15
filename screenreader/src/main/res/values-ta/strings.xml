@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">பிரெய்லி கலத்தைச் சேர்</string>
     <string name="command_remove_braille_cell">பிரெய்லி கலத்தை அகற்று</string>
     <string name="shortcut_read_from_current_by_reading_control">ஃபோகஸ் செய்த உருப்படியிலிருந்து வாசிப்புக் கட்டுப்பாட்டின்படி வாசி</string>
-    <string name="shortcut_activate_confirm_button">உறுதிப்படுத்தும் பட்டனைச் செயல்படுத்து</string>
-    <string name="shortcut_activate_cancel_button">ரத்துசெய் பட்டனைச் செயல்படுத்து</string>
     <string name="confirm_button_words_default">சரி\nஆம்\nஅனுப்பு\nமுடிந்தது\nதொடர்க\nஅடுத்து\nசேமி\nஅனுமதி\nஏற்கிறேன்\nஉறுதிசெய்\nசமர்ப்பி\nபதிலளி</string>
     <string name="cancel_button_words_default">ரத்துசெய்\nஇல்லை\nமூடு\nபின்செல்\nநிராகரி\nமறு\nஅனுமதிக்க வேண்டாம்\nஇப்போது வேண்டாம்\nதவிர்\nபிறகு</string>
-    <string name="no_confirm_button">உறுதிப்படுத்தும் பட்டன் இல்லை</string>
-    <string name="no_cancel_button">ரத்துசெய் பட்டன் இல்லை</string>
     <string name="title_button_command_words">பட்டன் லேபிள்கள்</string>
     <string name="shortcut_select_first_setting">முதல் வாசிப்புக் கட்டுப்பாடு</string>
     <string name="shortcut_character_count">எழுத்து எண்ணிக்கை</string>

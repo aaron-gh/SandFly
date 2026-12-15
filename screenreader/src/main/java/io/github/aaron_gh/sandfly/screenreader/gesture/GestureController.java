@@ -1332,15 +1332,17 @@ public class GestureController {
       }
     } else if (ButtonCommands.kindOf(service, action) != null) {
       ButtonCommands.Kind kind = ButtonCommands.kindOf(service, action);
-      AccessibilityNodeInfoCompat button =
-          ButtonCommands.find(service, SharedPreferencesUtils.getSharedPreferences(service), kind);
-      if (button == null) {
-        speak(service.getString(kind.getNoneRes()));
-      } else {
-        // Activating stops speech, as double tap does.
-        pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
-        result = pipeline.returnFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(button));
-      }
+      ButtonCommands.handleCall(
+          service,
+          kind,
+          service.getVoiceActionMonitor().getCurrentCallState(),
+          callResult -> {
+            if (callResult == AnswerCall.Result.NO_CALL) {
+              activateButton(kind, eventId);
+            } else {
+              onCallResult(callResult, kind.getNoneRes(), kind.getPermissionRes());
+            }
+          });
     } else if (action.equals(service.getString(R.string.shortcut_value_select_previous_setting))) {
       selectorController.selectPreviousOrNextSetting(
           eventId, AnnounceType.DESCRIPTION_AND_HINT, false);
@@ -2709,7 +2711,7 @@ public class GestureController {
   }
 
   /**
-   * Speaks the result of Answer call or End call: {@code noCall} when there is no call, {@code
+   * Speaks the result of a call command, such as Answer call: {@code noCall} when there is no call, {@code
    * permission} when Android asks for the permission, and the failure sound when it failed.
    */
   private void onCallResult(AnswerCall.Result callResult, int noCall, int permission) {
@@ -2718,6 +2720,24 @@ public class GestureController {
       case PERMISSION_REQUESTED -> speak(service.getString(permission));
       case FAILED -> pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.complete));
       case DONE -> {}
+    }
+  }
+
+  /**
+   * Activates the button of Primary action or Secondary action, or says there is none. Plays the
+   * failure sound when the click fails.
+   */
+  private void activateButton(ButtonCommands.Kind kind, EventId eventId) {
+    AccessibilityNodeInfoCompat button =
+        ButtonCommands.find(service, SharedPreferencesUtils.getSharedPreferences(service), kind);
+    if (button == null) {
+      speak(service.getString(kind.getNoneRes()));
+      return;
+    }
+    // Activating stops speech, as double tap does.
+    pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+    if (!pipeline.returnFeedback(eventId, Feedback.focus(CLICK_NODE).setTarget(button))) {
+      pipeline.returnFeedback(eventId, Feedback.sound(R.raw.complete));
     }
   }
 

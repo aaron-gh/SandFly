@@ -2334,12 +2334,8 @@
     <string name="command_add_braille_cell">新增點字方</string>
     <string name="command_remove_braille_cell">移除點字方</string>
     <string name="shortcut_read_from_current_by_reading_control">依朗讀控制項從焦點項目開始朗讀</string>
-    <string name="shortcut_activate_confirm_button">啟用確認按鈕</string>
-    <string name="shortcut_activate_cancel_button">啟用取消按鈕</string>
     <string name="confirm_button_words_default">確定\n是\n傳送\n完成\n繼續\n下一步\n儲存\n允許\n接受\n確認\n提交\n回覆\n送出\n好</string>
     <string name="cancel_button_words_default">取消\n否\n關閉\n返回\n關閉\n拒絕\n不允許\n暫時不要\n略過\n稍後\n不要\n以後再說</string>
-    <string name="no_confirm_button">沒有確認按鈕</string>
-    <string name="no_cancel_button">沒有取消按鈕</string>
     <string name="title_button_command_words">按鈕標籤</string>
     <string name="shortcut_select_first_setting">第一個朗讀控制項</string>
     <string name="shortcut_character_count">字元數</string>

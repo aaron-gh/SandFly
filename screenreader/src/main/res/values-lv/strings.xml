@@ -2326,12 +2326,8 @@
     <string name="command_add_braille_cell">Pievienot Braila šūnu</string>
     <string name="command_remove_braille_cell">Noņemt Braila šūnu</string>
     <string name="shortcut_read_from_current_by_reading_control">Lasīt, sākot ar izcelto vienumu, pēc lasīšanas vadīklas</string>
-    <string name="shortcut_activate_confirm_button">Aktivizēt apstiprināšanas pogu</string>
-    <string name="shortcut_activate_cancel_button">Aktivizēt atcelšanas pogu</string>
     <string name="confirm_button_words_default">Labi\nOK\nJā\nSūtīt\nGatavs\nTurpināt\nTālāk\nNākamais\nSaglabāt\nAtļaut\nPieņemt\nApstiprināt\nIesniegt\nAtbildēt</string>
     <string name="cancel_button_words_default">Atcelt\nNē\nAizvērt\nAtpakaļ\nNerādīt\nNoraidīt\nNeatļaut\nNe tagad\nIzlaist\nVēlāk</string>
-    <string name="no_confirm_button">Nav apstiprināšanas pogas</string>
-    <string name="no_cancel_button">Nav atcelšanas pogas</string>
     <string name="title_button_command_words">Pogu iezīmes</string>
     <string name="shortcut_select_first_setting">Pirmā lasīšanas vadīkla</string>
     <string name="shortcut_character_count">Rakstzīmju skaits</string>

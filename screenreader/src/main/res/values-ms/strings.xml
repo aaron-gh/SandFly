@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">Tambah sel braille</string>
     <string name="command_remove_braille_cell">Alih keluar sel braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Baca daripada item yang difokuskan mengikut kawalan bacaan</string>
-    <string name="shortcut_activate_confirm_button">Aktifkan butang sahkan</string>
-    <string name="shortcut_activate_cancel_button">Aktifkan butang batal</string>
     <string name="confirm_button_words_default">OK\nYa\nHantar\nSelesai\nTeruskan\nSeterusnya\nSimpan\nBenarkan\nTerima\nSahkan\nHantar\nBalas\nSetuju</string>
     <string name="cancel_button_words_default">Batal\nTidak\nTutup\nKembali\nKetepikan\nTolak\nJangan benarkan\nBukan sekarang\nLangkau\nKemudian\nBatalkan</string>
-    <string name="no_confirm_button">Tiada butang sahkan</string>
-    <string name="no_cancel_button">Tiada butang batal</string>
     <string name="title_button_command_words">Label butang</string>
     <string name="shortcut_select_first_setting">Kawalan bacaan pertama</string>
     <string name="shortcut_character_count">Bilangan aksara</string>

@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">បន្ថែមក្រឡាអក្សរស្ទាប</string>
     <string name="command_remove_braille_cell">ដកក្រឡាអក្សរស្ទាបចេញ</string>
     <string name="shortcut_read_from_current_by_reading_control">អានពីធាតុដែលបានផ្ដោត តាមការគ្រប់គ្រងការអាន</string>
-    <string name="shortcut_activate_confirm_button">បើកដំណើរការប៊ូតុងបញ្ជាក់</string>
-    <string name="shortcut_activate_cancel_button">បើកដំណើរការប៊ូតុងបោះបង់</string>
     <string name="confirm_button_words_default">យល់ព្រម\nបាទ/ចាស\nផ្ញើ\nរួចរាល់\nបន្ត\nបន្ទាប់\nរក្សាទុក\nអនុញ្ញាត\nទទួលយក\nបញ្ជាក់\nដាក់ស្នើ\nឆ្លើយតប\nព្រម\nបាទ\nចាស</string>
     <string name="cancel_button_words_default">បោះបង់\nទេ\nបិទ\nថយក្រោយ\nច្រានចោល\nបដិសេធ\nមិនអនុញ្ញាត\nកុំទាន់\nរំលង\nពេលក្រោយ\nត្រឡប់ក្រោយ\nមិនមែនឥឡូវទេ</string>
-    <string name="no_confirm_button">គ្មានប៊ូតុងបញ្ជាក់</string>
-    <string name="no_cancel_button">គ្មានប៊ូតុងបោះបង់</string>
     <string name="title_button_command_words">ស្លាកប៊ូតុង</string>
     <string name="shortcut_select_first_setting">ការគ្រប់គ្រងការអានដំបូង</string>
     <string name="shortcut_character_count">ចំនួនតួអក្សរ</string>

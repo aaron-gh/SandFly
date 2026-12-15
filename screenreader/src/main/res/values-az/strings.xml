@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">Brayl xanası əlavə edin</string>
     <string name="command_remove_braille_cell">Brayl xanasını silin</string>
     <string name="shortcut_read_from_current_by_reading_control">Fokuslanmış elementdən oxuma kontrolu üzrə oxu</string>
-    <string name="shortcut_activate_confirm_button">Təsdiq düyməsini aktivləşdirin</string>
-    <string name="shortcut_activate_cancel_button">Ləğv düyməsini aktivləşdirin</string>
     <string name="confirm_button_words_default">OK\nBəli\nGöndər\nHazırdır\nDavam et\nNövbəti\nYadda saxla\nİcazə ver\nQəbul et\nTəsdiq et\nTəqdim et\nCavab ver</string>
     <string name="cancel_button_words_default">Ləğv et\nXeyr\nBağla\nGeri\nRədd et\nİmtina et\nİcazə vermə\nİndi yox\nÖtür\nSonra</string>
-    <string name="no_confirm_button">Təsdiq düyməsi yoxdur</string>
-    <string name="no_cancel_button">Ləğv düyməsi yoxdur</string>
     <string name="title_button_command_words">Düymə etiketləri</string>
     <string name="shortcut_select_first_setting">Birinci oxuma kontrolu</string>
     <string name="shortcut_character_count">Simvol sayı</string>

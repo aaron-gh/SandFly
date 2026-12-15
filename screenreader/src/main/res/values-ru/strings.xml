@@ -2361,12 +2361,8 @@
     <string name="command_add_braille_cell">Добавить ячейку Брайля</string>
     <string name="command_remove_braille_cell">Удалить ячейку Брайля</string>
     <string name="shortcut_read_from_current_by_reading_control">Читать с элемента в фокусе по элементу управления чтением</string>
-    <string name="shortcut_activate_confirm_button">Нажать кнопку подтверждения</string>
-    <string name="shortcut_activate_cancel_button">Нажать кнопку отмены</string>
     <string name="confirm_button_words_default">ОК\nДа\nОтправить\nГотово\nПродолжить\nДалее\nСохранить\nРазрешить\nПринять\nПодтвердить\nOK\nОтветить</string>
     <string name="cancel_button_words_default">Отмена\nНет\nЗакрыть\nНазад\nОтклонить\nЗапретить\nНе разрешать\nНе сейчас\nПропустить\nПозже</string>
-    <string name="no_confirm_button">Нет кнопки подтверждения</string>
-    <string name="no_cancel_button">Нет кнопки отмены</string>
     <string name="title_button_command_words">Надписи кнопок</string>
     <string name="shortcut_select_first_setting">Первый элемент управления чтением</string>
     <string name="shortcut_character_count">Количество символов</string>

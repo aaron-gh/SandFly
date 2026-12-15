@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">ເພີ່ມຫ້ອງອັກສອນນູນ</string>
     <string name="command_remove_braille_cell">ເອົາຫ້ອງອັກສອນນູນອອກ</string>
     <string name="shortcut_read_from_current_by_reading_control">ອ່ານຈາກລາຍການທີ່ໂຟກັສຕາມຕົວຄວບຄຸມການອ່ານ</string>
-    <string name="shortcut_activate_confirm_button">ເປີດນຳໃຊ້ປຸ່ມຢືນຢັນ</string>
-    <string name="shortcut_activate_cancel_button">ເປີດນຳໃຊ້ປຸ່ມຍົກເລີກ</string>
     <string name="confirm_button_words_default">ຕົກລົງ\nແມ່ນ\nສົ່ງ\nແລ້ວໆ\nສືບຕໍ່\nຕໍ່ໄປ\nບັນທຶກ\nອະນຸຍາດ\nຍອມຮັບ\nຢືນຢັນ\nສົ່ງ\nຕອບກັບ\nເຮັດແລ້ວ</string>
     <string name="cancel_button_words_default">ຍົກເລີກ\nບໍ່\nປິດ\nກັບຄືນ\nປິດໄວ້\nປະຕິເສດ\nບໍ່ອະນຸຍາດ\nບໍ່ແມ່ນຕອນນີ້\nຂ້າມ\nພາຍຫຼັງ\nໄວ້ທີຫຼັງ</string>
-    <string name="no_confirm_button">ບໍ່ມີປຸ່ມຢືນຢັນ</string>
-    <string name="no_cancel_button">ບໍ່ມີປຸ່ມຍົກເລີກ</string>
     <string name="title_button_command_words">ປ້າຍກຳກັບປຸ່ມ</string>
     <string name="shortcut_select_first_setting">ຕົວຄວບຄຸມການອ່ານທຳອິດ</string>
     <string name="shortcut_character_count">ຈຳນວນຕົວອັກສອນ</string>

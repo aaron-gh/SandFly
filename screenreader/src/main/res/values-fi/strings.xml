@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Lisää pistekirjoitusmerkki</string>
     <string name="command_remove_braille_cell">Poista pistekirjoitusmerkki</string>
     <string name="shortcut_read_from_current_by_reading_control">Lue korostetusta kohteesta lukuasetuksen mukaan</string>
-    <string name="shortcut_activate_confirm_button">Aktivoi vahvistuspainike</string>
-    <string name="shortcut_activate_cancel_button">Aktivoi peruutuspainike</string>
     <string name="confirm_button_words_default">OK\nKyllä\nLähetä\nValmis\nJatka\nSeuraava\nTallenna\nSalli\nHyväksy\nVahvista\nToimita\nVastaa</string>
     <string name="cancel_button_words_default">Peruuta\nEi\nSulje\nTakaisin\nHylkää\nKiellä\nÄlä salli\nEi nyt\nOhita\nMyöhemmin</string>
-    <string name="no_confirm_button">Ei vahvistuspainiketta</string>
-    <string name="no_cancel_button">Ei peruutuspainiketta</string>
     <string name="title_button_command_words">Painikkeiden tekstit</string>
     <string name="shortcut_select_first_setting">Ensimmäinen lukuasetus</string>
     <string name="shortcut_character_count">Merkkimäärä</string>

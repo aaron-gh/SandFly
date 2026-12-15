@@ -47,8 +47,24 @@ object EndCall {
   @JvmStatic
   @MainThread
   fun end(context: Context, callState: Int, result: Consumer<Result>) {
+    end(context, callState, "End call", connect = true, result)
+  }
+
+  /**
+   * Ends the call as the End call command does, logged as [command]. With [connect] false, the
+   * notification listener is connected only to check an app's call that rang.
+   */
+  @JvmStatic
+  @MainThread
+  fun end(
+    context: Context,
+    callState: Int,
+    command: String,
+    connect: Boolean,
+    result: Consumer<Result>,
+  ) {
     val done = Consumer<Result> {
-      AnswerCall.log(context, "End call", callState, it)
+      AnswerCall.log(context, command, callState, it)
       result.accept(it)
     }
     if (
@@ -58,7 +74,7 @@ object EndCall {
       done.accept(endByTelecom(context, ifNone = Result.FAILED))
       return
     }
-    CallNotifications.end(context) { sent ->
+    CallNotifications.end(context, connect) { sent ->
       done.accept(
         when (sent) {
           Sent.SENT -> Result.DONE

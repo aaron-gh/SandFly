@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Tilføj braillecelle</string>
     <string name="command_remove_braille_cell">Fjern braillecelle</string>
     <string name="shortcut_read_from_current_by_reading_control">Læs fra element i fokus efter indstilling for oplæsning</string>
-    <string name="shortcut_activate_confirm_button">Aktivér bekræftelsesknap</string>
-    <string name="shortcut_activate_cancel_button">Aktivér annulleringsknap</string>
     <string name="confirm_button_words_default">OK\nJa\nSend\nUdført\nFortsæt\nNæste\nGem\nTillad\nAccepter\nBekræft\nIndsend\nSvar</string>
     <string name="cancel_button_words_default">Annuller\nNej\nLuk\nTilbage\nIgnorer\nAfvis\nTillad ikke\nIkke nu\nSpring over\nSenere</string>
-    <string name="no_confirm_button">Ingen bekræftelsesknap</string>
-    <string name="no_cancel_button">Ingen annulleringsknap</string>
     <string name="title_button_command_words">Knapetiketter</string>
     <string name="shortcut_select_first_setting">Første indstilling for oplæsning</string>
     <string name="shortcut_character_count">Antal tegn</string>

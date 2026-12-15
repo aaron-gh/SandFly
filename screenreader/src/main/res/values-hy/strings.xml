@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Ավելացնել բրայլյան բջիջ</string>
     <string name="command_remove_braille_cell">Հեռացնել բրայլյան բջիջը</string>
     <string name="shortcut_read_from_current_by_reading_control">Ընթերցել ընտրված տարրից ըստ ընթերցման կառավարման տարրի</string>
-    <string name="shortcut_activate_confirm_button">Ակտիվացնել հաստատման կոճակը</string>
-    <string name="shortcut_activate_cancel_button">Ակտիվացնել չեղարկման կոճակը</string>
     <string name="confirm_button_words_default">Լավ\nԱյո\nՈւղարկել\nՊատրաստ է\nՇարունակել\nՀաջորդը\nՊահել\nԹույլատրել\nԸնդունել\nՀաստատել\nՆերկայացնել\nՊատասխանել</string>
     <string name="cancel_button_words_default">Չեղարկել\nՈչ\nՓակել\nՀետ\nՓակել\nՄերժել\nՉթույլատրել\nՈչ հիմա\nԲաց թողնել\nԱվելի ուշ</string>
-    <string name="no_confirm_button">Հաստատման կոճակ չկա</string>
-    <string name="no_cancel_button">Չեղարկման կոճակ չկա</string>
     <string name="title_button_command_words">Կոճակների պիտակներ</string>
     <string name="shortcut_select_first_setting">Ընթերցման կառավարման առաջին տարրը</string>
     <string name="shortcut_character_count">Նիշերի քանակը</string>

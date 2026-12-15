@@ -2350,12 +2350,8 @@
     <string name="command_add_braille_cell">Pridėti Brailio langelį</string>
     <string name="command_remove_braille_cell">Pašalinti Brailio langelį</string>
     <string name="shortcut_read_from_current_by_reading_control">Skaityti nuo paryškinto elemento pagal skaitymo valdiklį</string>
-    <string name="shortcut_activate_confirm_button">Suaktyvinti patvirtinimo mygtuką</string>
-    <string name="shortcut_activate_cancel_button">Suaktyvinti atšaukimo mygtuką</string>
     <string name="confirm_button_words_default">Gerai\nTaip\nSiųsti\nAtlikta\nTęsti\nToliau\nIšsaugoti\nLeisti\nPriimti\nPatvirtinti\nPateikti\nAtsakyti</string>
     <string name="cancel_button_words_default">Atšaukti\nNe\nUždaryti\nAtgal\nAtsisakyti\nAtmesti\nNeleisti\nNe dabar\nPraleisti\nVėliau</string>
-    <string name="no_confirm_button">Nėra patvirtinimo mygtuko</string>
-    <string name="no_cancel_button">Nėra atšaukimo mygtuko</string>
     <string name="title_button_command_words">Mygtukų etiketės</string>
     <string name="shortcut_select_first_setting">Pirmas skaitymo valdiklis</string>
     <string name="shortcut_character_count">Simbolių skaičius</string>

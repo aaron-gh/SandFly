@@ -2397,12 +2397,8 @@
   <string name="command_add_braille_cell">افزودن خانه بریل</string>
   <string name="command_remove_braille_cell">برداشتن خانه بریل</string>
   <string name="shortcut_read_from_current_by_reading_control">خواندن از مورد کانونی‌شده بر اساس کنترل خواندن</string>
-  <string name="shortcut_activate_confirm_button">فعال کردن دکمه تأیید</string>
-  <string name="shortcut_activate_cancel_button">فعال کردن دکمه لغو</string>
   <string name="confirm_button_words_default">تأیید\nبله\nارسال\nانجام شد\nادامه\nبعدی\nذخیره\nاجازه دادن\nپذیرفتن\nتأیید کردن\nثبت\nپاسخ</string>
   <string name="cancel_button_words_default">لغو\nخیر\nبستن\nبازگشت\nرد کردن\nرد\nاجازه ندادن\nاکنون نه\nرد شدن\nبعداً</string>
-  <string name="no_confirm_button">دکمه تأیید وجود ندارد</string>
-  <string name="no_cancel_button">دکمه لغو وجود ندارد</string>
   <string name="title_button_command_words">برچسب‌های دکمه</string>
   <string name="shortcut_select_first_setting">اولین کنترل خواندن</string>
   <string name="shortcut_character_count">تعداد نویسه‌ها</string>

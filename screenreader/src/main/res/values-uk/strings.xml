@@ -2340,12 +2340,8 @@
     <string name="command_add_braille_cell">Додати клітинку Брайля</string>
     <string name="command_remove_braille_cell">Вилучити клітинку Брайля</string>
     <string name="shortcut_read_from_current_by_reading_control">Читати від виділеного об’єкта за елементом керування</string>
-    <string name="shortcut_activate_confirm_button">Активувати кнопку підтвердження</string>
-    <string name="shortcut_activate_cancel_button">Активувати кнопку скасування</string>
     <string name="confirm_button_words_default">OK\nТак\nНадіслати\nГотово\nПродовжити\nДалі\nЗберегти\nДозволити\nПрийняти\nПідтвердити\nНадіслати\nВідповісти\nОК\nВідправити</string>
     <string name="cancel_button_words_default">Скасувати\nНі\nЗакрити\nНазад\nВідхилити\nЗаборонити\nНе дозволяти\nНе зараз\nПропустити\nПізніше</string>
-    <string name="no_confirm_button">Немає кнопки підтвердження</string>
-    <string name="no_cancel_button">Немає кнопки скасування</string>
     <string name="title_button_command_words">Мітки кнопок</string>
     <string name="shortcut_select_first_setting">Перший елемент керування читанням</string>
     <string name="shortcut_character_count">Кількість символів</string>

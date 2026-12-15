@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">ब्रेल सेल थप्नुहोस्</string>
     <string name="command_remove_braille_cell">ब्रेल सेल हटाउनुहोस्</string>
     <string name="shortcut_read_from_current_by_reading_control">रिडिङ कन्ट्रोलअनुसार फोकस गरिएको वस्तुबाट पढ्नुहोस्</string>
-    <string name="shortcut_activate_confirm_button">पुष्टि बटन सक्रिय गर्नुहोस्</string>
-    <string name="shortcut_activate_cancel_button">रद्द बटन सक्रिय गर्नुहोस्</string>
     <string name="confirm_button_words_default">ठिक छ\nहो\nपठाउनुहोस्\nसम्पन्न भयो\nजारी राख्नुहोस्\nअर्को\nसेभ गर्नुहोस्\nअनुमति दिनुहोस्\nस्वीकार गर्नुहोस्\nपुष्टि गर्नुहोस्\nपेस गर्नुहोस्\nजवाफ दिनुहोस्\nOK\nठीक छ</string>
     <string name="cancel_button_words_default">रद्द गर्नुहोस्\nहोइन\nबन्द गर्नुहोस्\nपछाडि\nखारेज गर्नुहोस्\nअस्वीकार गर्नुहोस्\nअनुमति नदिनुहोस्\nअहिले होइन\nछोड्नुहोस्\nपछि</string>
-    <string name="no_confirm_button">पुष्टि बटन छैन</string>
-    <string name="no_cancel_button">रद्द बटन छैन</string>
     <string name="title_button_command_words">बटन लेबलहरू</string>
     <string name="shortcut_select_first_setting">पहिलो रिडिङ कन्ट्रोल</string>
     <string name="shortcut_character_count">वर्ण सङ्ख्या</string>

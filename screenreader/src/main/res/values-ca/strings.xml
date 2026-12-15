@@ -2341,12 +2341,8 @@
     <string name="command_add_braille_cell">Afegeix una cel·la braille</string>
     <string name="command_remove_braille_cell">Treu la cel·la braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Llegeix a partir de l\'element enfocat per control de lectura</string>
-    <string name="shortcut_activate_confirm_button">Activa el botó de confirmació</string>
-    <string name="shortcut_activate_cancel_button">Activa el botó de cancel·lació</string>
     <string name="confirm_button_words_default">D\'acord\nSí\nEnvia\nFet\nContinua\nSegüent\nDesa\nPermet\nAccepta\nConfirma\nTramet\nRespon</string>
     <string name="cancel_button_words_default">Cancel·la\nNo\nTanca\nEnrere\nIgnora\nDenega\nNo permetis\nAra no\nOmet\nMés tard</string>
-    <string name="no_confirm_button">No hi ha cap botó de confirmació</string>
-    <string name="no_cancel_button">No hi ha cap botó de cancel·lació</string>
     <string name="title_button_command_words">Etiquetes dels botons</string>
     <string name="shortcut_select_first_setting">Primer control de lectura</string>
     <string name="shortcut_character_count">Recompte de caràcters</string>

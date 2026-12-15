@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Брайль уячасын кошуу</string>
     <string name="command_remove_braille_cell">Брайль уячасын алып салуу</string>
     <string name="shortcut_read_from_current_by_reading_control">Фокусталган нерседен окууну башкаруу элементи боюнча окуу</string>
-    <string name="shortcut_activate_confirm_button">Ырастоо баскычын иштетүү</string>
-    <string name="shortcut_activate_cancel_button">Жокко чыгаруу баскычын иштетүү</string>
     <string name="confirm_button_words_default">Макул\nОоба\nЖөнөтүү\nДаяр\nУлантуу\nКийинки\nСактоо\nУруксат берүү\nКабыл алуу\nЫрастоо\nТапшыруу\nЖооп берүү\nOK</string>
     <string name="cancel_button_words_default">Жокко чыгаруу\nЖок\nЖабуу\nАртка\nЧетке кагуу\nТыюу салуу\nУруксат бербөө\nАзыр эмес\nӨткөрүп жиберүү\nКийинчерээк\nБаш тартуу</string>
-    <string name="no_confirm_button">Ырастоо баскычы жок</string>
-    <string name="no_cancel_button">Жокко чыгаруу баскычы жок</string>
     <string name="title_button_command_words">Баскычтардын энбелгилери</string>
     <string name="shortcut_select_first_setting">Окууну башкаруунун биринчи элементи</string>
     <string name="shortcut_character_count">Белгилердин саны</string>

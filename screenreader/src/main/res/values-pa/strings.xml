@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">ਬਰੇਲ ਸੈੱਲ ਸ਼ਾਮਲ ਕਰੋ</string>
     <string name="command_remove_braille_cell">ਬਰੇਲ ਸੈੱਲ ਹਟਾਓ</string>
     <string name="shortcut_read_from_current_by_reading_control">ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ ਅਨੁਸਾਰ ਫੋਕਸ ਕੀਤੀ ਆਈਟਮ ਤੋਂ ਪੜ੍ਹੋ</string>
-    <string name="shortcut_activate_confirm_button">ਪੁਸ਼ਟੀ ਬਟਨ ਕਿਰਿਆਸ਼ੀਲ ਕਰੋ</string>
-    <string name="shortcut_activate_cancel_button">ਰੱਦ ਕਰੋ ਬਟਨ ਕਿਰਿਆਸ਼ੀਲ ਕਰੋ</string>
     <string name="confirm_button_words_default">ਠੀਕ ਹੈ\nਹਾਂ\nਭੇਜੋ\nਹੋ ਗਿਆ\nਜਾਰੀ ਰੱਖੋ\nਅੱਗੇ\nਰੱਖਿਅਤ ਕਰੋ\nਆਗਿਆ ਦਿਓ\nਸਵੀਕਾਰ ਕਰੋ\nਪੁਸ਼ਟੀ ਕਰੋ\nਸਪੁਰਦ ਕਰੋ\nਜਵਾਬ ਦਿਓ\nOK\nਇਜਾਜ਼ਤ ਦਿਓ</string>
     <string name="cancel_button_words_default">ਰੱਦ ਕਰੋ\nਨਹੀਂ\nਬੰਦ ਕਰੋ\nਪਿੱਛੇ\nਖਾਰਜ ਕਰੋ\nਅਸਵੀਕਾਰ ਕਰੋ\nਆਗਿਆ ਨਾ ਦਿਓ\nਹੁਣੇ ਨਹੀਂ\nਛੱਡੋ\nਬਾਅਦ ਵਿੱਚ\nਇਜਾਜ਼ਤ ਨਾ ਦਿਓ</string>
-    <string name="no_confirm_button">ਕੋਈ ਪੁਸ਼ਟੀ ਬਟਨ ਨਹੀਂ</string>
-    <string name="no_cancel_button">ਕੋਈ ਰੱਦ ਕਰੋ ਬਟਨ ਨਹੀਂ</string>
     <string name="title_button_command_words">ਬਟਨ ਲੇਬਲ</string>
     <string name="shortcut_select_first_setting">ਪਹਿਲਾ ਪੜ੍ਹਨ ਸੰਬੰਧੀ ਕੰਟਰੋਲ</string>
     <string name="shortcut_character_count">ਅੱਖਰਾਂ ਦੀ ਗਿਣਤੀ</string>

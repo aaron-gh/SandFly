@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Brayl katagini qoʻshish</string>
     <string name="command_remove_braille_cell">Brayl katagini olib tashlash</string>
     <string name="shortcut_read_from_current_by_reading_control">Fokusdagi elementdan oʻqish boshqaruvi boʻyicha oʻqish</string>
-    <string name="shortcut_activate_confirm_button">Tasdiqlash tugmasini faollashtirish</string>
-    <string name="shortcut_activate_cancel_button">Bekor qilish tugmasini faollashtirish</string>
     <string name="confirm_button_words_default">OK\nHa\nYuborish\nTayyor\nDavom etish\nKeyingi\nSaqlash\nRuxsat berish\nQabul qilish\nTasdiqlash\nYuborish\nJavob berish\nKeyingisi\nDavom ettirish</string>
     <string name="cancel_button_words_default">Bekor qilish\nYoʻq\nYopish\nOrqaga\nYopish\nRad etish\nRuxsat berilmasin\nHozir emas\nOʻtkazib yuborish\nKeyinroq\nBekor\nRuxsat bermaslik</string>
-    <string name="no_confirm_button">Tasdiqlash tugmasi yoʻq</string>
-    <string name="no_cancel_button">Bekor qilish tugmasi yoʻq</string>
     <string name="title_button_command_words">Tugma yorliqlari</string>
     <string name="shortcut_select_first_setting">Birinchi oʻqish boshqaruvi elementi</string>
     <string name="shortcut_character_count">Belgilar soni</string>

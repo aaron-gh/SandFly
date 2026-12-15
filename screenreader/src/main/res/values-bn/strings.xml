@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">ব্রেইল সেল যোগ করুন</string>
     <string name="command_remove_braille_cell">ব্রেইল সেল সরান</string>
     <string name="shortcut_read_from_current_by_reading_control">রিডিং কন্ট্রোল অনুযায়ী ফোকাস করা আইটেম থেকে পড়ুন</string>
-    <string name="shortcut_activate_confirm_button">নিশ্চিত করার বোতাম অ্যাক্টিভেট করুন</string>
-    <string name="shortcut_activate_cancel_button">বাতিল করার বোতাম অ্যাক্টিভেট করুন</string>
     <string name="confirm_button_words_default">ঠিক আছে\nহ্যাঁ\nপাঠান\nহয়ে গেছে\nচালিয়ে যান\nপরবর্তী\nসেভ করুন\nঅনুমতি দিন\nস্বীকার করুন\nনিশ্চিত করুন\nজমা দিন\nউত্তর দিন</string>
     <string name="cancel_button_words_default">বাতিল করুন\nনা\nবন্ধ করুন\nফিরে যান\nখারিজ করুন\nপ্রত্যাখ্যান করুন\nঅনুমতি দেবেন না\nএখন নয়\nএড়িয়ে যান\nপরে</string>
-    <string name="no_confirm_button">নিশ্চিত করার কোনও বোতাম নেই</string>
-    <string name="no_cancel_button">বাতিল করার কোনও বোতাম নেই</string>
     <string name="title_button_command_words">বোতামের লেবেল</string>
     <string name="shortcut_select_first_setting">প্রথম রিডিং কন্ট্রোল</string>
     <string name="shortcut_character_count">অক্ষরের সংখ্যা</string>

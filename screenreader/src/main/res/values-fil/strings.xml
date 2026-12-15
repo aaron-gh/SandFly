@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Magdagdag ng braille cell</string>
     <string name="command_remove_braille_cell">Alisin ang braille cell</string>
     <string name="shortcut_read_from_current_by_reading_control">Basahin mula sa naka-focus na item ayon sa kontrol sa pagbabasa</string>
-    <string name="shortcut_activate_confirm_button">I-activate ang button ng pagkumpirma</string>
-    <string name="shortcut_activate_cancel_button">I-activate ang button ng pagkansela</string>
     <string name="confirm_button_words_default">OK\nOo\nIpadala\nTapos na\nMagpatuloy\nSusunod\nI-save\nPayagan\nTanggapin\nKumpirmahin\nIsumite\nSumagot</string>
     <string name="cancel_button_words_default">Kanselahin\nHindi\nIsara\nBumalik\nI-dismiss\nTanggihan\nHuwag payagan\nHindi ngayon\nLaktawan\nMamaya</string>
-    <string name="no_confirm_button">Walang button ng pagkumpirma</string>
-    <string name="no_cancel_button">Walang button ng pagkansela</string>
     <string name="title_button_command_words">Mga label ng button</string>
     <string name="shortcut_select_first_setting">Unang kontrol sa pagbabasa</string>
     <string name="shortcut_character_count">Bilang ng character</string>

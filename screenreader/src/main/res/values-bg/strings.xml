@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Добавяне на брайлова клетка</string>
     <string name="command_remove_braille_cell">Премахване на брайлова клетка</string>
     <string name="shortcut_read_from_current_by_reading_control">Четене от елемента на фокус по контрола за четене</string>
-    <string name="shortcut_activate_confirm_button">Активиране на бутон за потвърждение</string>
-    <string name="shortcut_activate_cancel_button">Активиране на бутон за отказ</string>
     <string name="confirm_button_words_default">OK\nДа\nИзпращане\nГотово\nПродължаване\nНапред\nЗапазване\nРазрешаване\nПриемам\nПотвърждаване\nПодаване\nОтговор</string>
     <string name="cancel_button_words_default">Отказ\nНе\nЗатваряне\nНазад\nОтхвърляне\nЗабраняване\nДа не се разрешава\nНе сега\nПропускане\nПо-късно</string>
-    <string name="no_confirm_button">Няма бутон за потвърждение</string>
-    <string name="no_cancel_button">Няма бутон за отказ</string>
     <string name="title_button_command_words">Етикети на бутоните</string>
     <string name="shortcut_select_first_setting">Първа контрола за четене</string>
     <string name="shortcut_character_count">Брой знаци</string>

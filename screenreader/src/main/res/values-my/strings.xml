@@ -2333,12 +2333,8 @@
     <string name="command_add_braille_cell">ဘရေးလ် ဆဲလ် ထည့်ရန်</string>
     <string name="command_remove_braille_cell">ဘရေးလ် ဆဲလ် ဖယ်ရှားရန်</string>
     <string name="shortcut_read_from_current_by_reading_control">ဖိုကပ်စ်ရှိ အရာမှ စာဖတ်ခြင်းထိန်းချုပ်မှုအလိုက် ဖတ်ရန်</string>
-    <string name="shortcut_activate_confirm_button">အတည်ပြု ခလုတ်ကို နှိပ်ရန်</string>
-    <string name="shortcut_activate_cancel_button">ပယ်ဖျက် ခလုတ်ကို နှိပ်ရန်</string>
     <string name="confirm_button_words_default">OK\nဟုတ်ကဲ့\nပို့ရန်\nပြီးပါပြီ\nရှေ့ဆက်ရန်\nရှေ့သို့\nသိမ်းရန်\nခွင့်ပြုရန်\nလက်ခံရန်\nအတည်ပြုရန်\nတင်သွင်းရန်\nစာပြန်ရန်</string>
     <string name="cancel_button_words_default">မလုပ်တော့\nမဟုတ်ပါ\nပိတ်ရန်\nနောက်သို့\nပယ်ရန်\nငြင်းပယ်ရန်\nခွင့်မပြုပါ\nယခု မလုပ်ပါ\nကျော်ရန်\nနောက်မှ</string>
-    <string name="no_confirm_button">အတည်ပြု ခလုတ် မရှိပါ</string>
-    <string name="no_cancel_button">ပယ်ဖျက် ခလုတ် မရှိပါ</string>
     <string name="title_button_command_words">ခလုတ် အညွှန်းများ</string>
     <string name="shortcut_select_first_setting">ပထမ စာဖတ်ခြင်းထိန်းချုပ်မှု</string>
     <string name="shortcut_character_count">စာလုံးအရေအတွက်</string>

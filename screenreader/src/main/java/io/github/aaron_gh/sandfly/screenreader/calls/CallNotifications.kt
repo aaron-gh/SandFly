@@ -90,40 +90,60 @@ object CallNotifications {
     while (seen.size > MAX_EVENTS) seen.remove(seen.keys.first())
   }
 
-  /** Answers the newest ringing call of an app, and passes the result to [done]. */
+  /**
+   * Answers the newest ringing call of an app, and passes the result to [done]. With [connect]
+   * false, the notification listener is connected only to check a call from an accessibility
+   * event, as [attempt] does.
+   */
   @JvmStatic
   @MainThread
-  fun answer(context: Context, done: Consumer<Sent>) {
-    attempt(context, done) {
+  fun answer(context: Context, connect: Boolean, done: Consumer<Sent>) {
+    attempt(context, connect, done) {
       CallNotices.answerTarget(it.map { candidate -> candidate.notice }, context.packageName)
     }
   }
 
   /**
    * Declines the newest ringing call of an app, or else hangs up its newest call in progress, and
-   * passes the result to [done].
+   * passes the result to [done]. With [connect] false, the notification listener is connected only
+   * to check a call from an accessibility event, as [attempt] does.
    */
   @JvmStatic
   @MainThread
-  fun end(context: Context, done: Consumer<Sent>) {
-    attempt(context, done) {
+  fun end(context: Context, connect: Boolean, done: Consumer<Sent>) {
+    attempt(context, connect, done) {
       CallNotices.endTarget(it.map { candidate -> candidate.notice }, context.packageName)
     }
   }
 
   /**
-   * Sends the intent [choose] picks, and passes the result to [done]. When there is none, the
-   * listener isn't connected and SandFly has notification access, connects the listener and tries
-   * again once it has connected.
+   * Sends the intent [choose] picks, and passes the result to [done]. When there is none, [connect]
+   * is true, the listener isn't connected and SandFly has notification access, connects the
+   * listener and tries again once it has connected.
+   *
+   * With [connect] false, for commands that do something else when there is no call, the listener
+   * is connected only when [choose] picks a call from an accessibility event and SandFly has
+   * notification access: that call may be over, so it is looked for in the shade instead.
    */
   private fun attempt(
     context: Context,
+    connect: Boolean,
     done: Consumer<Sent>,
     choose: (List<Candidate>) -> CallTarget?,
   ) {
+    if (
+      !connect &&
+        NotificationListService.instance == null &&
+        NotificationListService.isAccessGranted(context) &&
+        choose(candidates()) != null
+    ) {
+      whenConnected(context) { done.accept(sendChosen(context, choose)) }
+      return
+    }
     val sent = sendChosen(context, choose)
     if (
       sent != Sent.NONE ||
+        !connect ||
         NotificationListService.instance != null ||
         !NotificationListService.isAccessGranted(context)
     ) {

@@ -2400,12 +2400,8 @@
     <string name="command_add_braille_cell">Adicionar célula braille</string>
     <string name="command_remove_braille_cell">Remover célula braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Ler a partir do item em foco por controle de leitura</string>
-    <string name="shortcut_activate_confirm_button">Ativar botão de confirmação</string>
-    <string name="shortcut_activate_cancel_button">Ativar botão de cancelamento</string>
     <string name="confirm_button_words_default">OK\nSim\nEnviar\nConcluído\nContinuar\nPróximo\nSalvar\nPermitir\nAceitar\nConfirmar\nAvançar\nResponder</string>
     <string name="cancel_button_words_default">Cancelar\nNão\nFechar\nVoltar\nDispensar\nNegar\nNão permitir\nAgora não\nPular\nMais tarde</string>
-    <string name="no_confirm_button">Nenhum botão de confirmação</string>
-    <string name="no_cancel_button">Nenhum botão de cancelamento</string>
     <string name="title_button_command_words">Textos dos botões</string>
     <string name="shortcut_select_first_setting">Primeiro controle de leitura</string>
     <string name="shortcut_character_count">Contagem de caracteres</string>

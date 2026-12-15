@@ -2337,12 +2337,8 @@
     <string name="command_add_braille_cell">ಬ್ರೈಲ್ ಸೆಲ್ ಸೇರಿಸಿ</string>
     <string name="command_remove_braille_cell">ಬ್ರೈಲ್ ಸೆಲ್ ತೆಗೆದುಹಾಕಿ</string>
     <string name="shortcut_read_from_current_by_reading_control">ಫೋಕಸ್ ಮಾಡಲಾದ ಐಟಂನಿಂದ ಓದುವಿಕೆ ನಿಯಂತ್ರಣದ ಪ್ರಕಾರ ಓದಿ</string>
-    <string name="shortcut_activate_confirm_button">ದೃಢೀಕರಣ ಬಟನ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
-    <string name="shortcut_activate_cancel_button">ರದ್ದುಮಾಡುವ ಬಟನ್ ಸಕ್ರಿಯಗೊಳಿಸಿ</string>
     <string name="confirm_button_words_default">ಸರಿ\nಹೌದು\nಕಳುಹಿಸಿ\nಮುಗಿದಿದೆ\nಮುಂದುವರಿಸಿ\nಮುಂದೆ\nಉಳಿಸಿ\nಅನುಮತಿಸಿ\nಸ್ವೀಕರಿಸಿ\nದೃಢೀಕರಿಸಿ\nಸಲ್ಲಿಸಿ\nಪ್ರತ್ಯುತ್ತರಿಸಿ\nಮುಗಿಯಿತು\nಮುಂದಿನದು</string>
     <string name="cancel_button_words_default">ರದ್ದುಮಾಡಿ\nಇಲ್ಲ\nಮುಚ್ಚಿರಿ\nಹಿಂದಕ್ಕೆ\nವಜಾಗೊಳಿಸಿ\nನಿರಾಕರಿಸಿ\nಅನುಮತಿಸಬೇಡಿ\nಈಗ ಬೇಡ\nಸ್ಕಿಪ್ ಮಾಡಿ\nನಂತರ\nರದ್ದುಗೊಳಿಸಿ\nಮುಚ್ಚಿ\nಹಿಂದೆ</string>
-    <string name="no_confirm_button">ದೃಢೀಕರಣ ಬಟನ್ ಇಲ್ಲ</string>
-    <string name="no_cancel_button">ರದ್ದುಮಾಡುವ ಬಟನ್ ಇಲ್ಲ</string>
     <string name="title_button_command_words">ಬಟನ್ ಲೇಬಲ್‌ಗಳು</string>
     <string name="shortcut_select_first_setting">ಮೊದಲ ಓದುವಿಕೆ ನಿಯಂತ್ರಣ</string>
     <string name="shortcut_character_count">ಅಕ್ಷರಗಳ ಸಂಖ್ಯೆ</string>

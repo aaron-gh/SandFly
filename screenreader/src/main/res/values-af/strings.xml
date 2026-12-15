@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Voeg braillesel by</string>
     <string name="command_remove_braille_cell">Verwyder braillesel</string>
     <string name="shortcut_read_from_current_by_reading_control">Lees vanaf gefokusde item volgens leeskontrole</string>
-    <string name="shortcut_activate_confirm_button">Aktiveer bevestigknoppie</string>
-    <string name="shortcut_activate_cancel_button">Aktiveer kanselleerknoppie</string>
     <string name="confirm_button_words_default">OK\nJa\nStuur\nKlaar\nGaan voort\nVolgende\nStoor\nLaat toe\nAanvaar\nBevestig\nDien in\nAntwoord</string>
     <string name="cancel_button_words_default">Kanselleer\nNee\nMaak toe\nTerug\nIgnoreer\nWeier\nMoenie toelaat nie\nNie nou nie\nSlaan oor\nLater</string>
-    <string name="no_confirm_button">Geen bevestigknoppie nie</string>
-    <string name="no_cancel_button">Geen kanselleerknoppie nie</string>
     <string name="title_button_command_words">Knoppie-etikette</string>
     <string name="shortcut_select_first_setting">Eerste leeskontrole</string>
     <string name="shortcut_character_count">Karaktertelling</string>

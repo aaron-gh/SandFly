@@ -2350,12 +2350,8 @@
     <string name="command_add_braille_cell">Dodaj braillovo celico</string>
     <string name="command_remove_braille_cell">Odstrani braillovo celico</string>
     <string name="shortcut_read_from_current_by_reading_control">Branje od elementa v fokusu po kontrolniku za branje</string>
-    <string name="shortcut_activate_confirm_button">Aktiviranje gumba za potrditev</string>
-    <string name="shortcut_activate_cancel_button">Aktiviranje gumba za preklic</string>
     <string name="confirm_button_words_default">V redu\nOK\nDa\nPošlji\nKončano\nNadaljuj\nNaprej\nShrani\nDovoli\nSprejmi\nPotrdi\nOddaj\nOdgovori</string>
     <string name="cancel_button_words_default">Prekliči\nNe\nZapri\nNazaj\nOpusti\nZavrni\nNe dovoli\nNe zdaj\nPreskoči\nPozneje</string>
-    <string name="no_confirm_button">Ni gumba za potrditev</string>
-    <string name="no_cancel_button">Ni gumba za preklic</string>
     <string name="title_button_command_words">Oznake gumbov</string>
     <string name="shortcut_select_first_setting">Prvi kontrolnik za branje</string>
     <string name="shortcut_character_count">Število znakov</string>

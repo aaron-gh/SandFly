@@ -2334,12 +2334,8 @@
     <string name="command_add_braille_cell">เพิ่มเซลล์อักษรเบรลล์</string>
     <string name="command_remove_braille_cell">นำเซลล์อักษรเบรลล์ออก</string>
     <string name="shortcut_read_from_current_by_reading_control">อ่านจากรายการที่โฟกัสตามการควบคุมการอ่าน</string>
-    <string name="shortcut_activate_confirm_button">เปิดใช้งานปุ่มยืนยัน</string>
-    <string name="shortcut_activate_cancel_button">เปิดใช้งานปุ่มยกเลิก</string>
     <string name="confirm_button_words_default">ตกลง\nใช่\nส่ง\nเสร็จสิ้น\nดำเนินการต่อ\nถัดไป\nบันทึก\nอนุญาต\nยอมรับ\nยืนยัน\nส่ง\nตอบกลับ\nเสร็จ\nต่อไป</string>
     <string name="cancel_button_words_default">ยกเลิก\nไม่\nปิด\nกลับ\nปิด\nปฏิเสธ\nไม่อนุญาต\nไม่ใช่ตอนนี้\nข้าม\nไว้ทีหลัง\nภายหลัง</string>
-    <string name="no_confirm_button">ไม่มีปุ่มยืนยัน</string>
-    <string name="no_cancel_button">ไม่มีปุ่มยกเลิก</string>
     <string name="title_button_command_words">ป้ายกำกับปุ่ม</string>
     <string name="shortcut_select_first_setting">การควบคุมการอ่านแรก</string>
     <string name="shortcut_character_count">จำนวนอักขระ</string>

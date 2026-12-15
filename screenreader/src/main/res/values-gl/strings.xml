@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Engadir cela braille</string>
     <string name="command_remove_braille_cell">Quitar cela braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Ler desde o elemento enfocado por control de lectura</string>
-    <string name="shortcut_activate_confirm_button">Activar botón de confirmación</string>
-    <string name="shortcut_activate_cancel_button">Activar botón de cancelación</string>
     <string name="confirm_button_words_default">Aceptar\nSi\nEnviar\nFeito\nContinuar\nSeguinte\nGardar\nPermitir\nAcepto\nConfirmar\nOK\nResponder</string>
     <string name="cancel_button_words_default">Cancelar\nNon\nPechar\nAtrás\nIgnorar\nDenegar\nNon permitir\nAgora non\nOmitir\nMáis tarde</string>
-    <string name="no_confirm_button">Non hai ningún botón de confirmación</string>
-    <string name="no_cancel_button">Non hai ningún botón de cancelación</string>
     <string name="title_button_command_words">Etiquetas dos botóns</string>
     <string name="shortcut_select_first_setting">Primeiro control de lectura</string>
     <string name="shortcut_character_count">Número de caracteres</string>

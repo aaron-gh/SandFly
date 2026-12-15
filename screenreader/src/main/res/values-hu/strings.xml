@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">Braille-cella hozzáadása</string>
     <string name="command_remove_braille_cell">Braille-cella eltávolítása</string>
     <string name="shortcut_read_from_current_by_reading_control">Felolvasás a fókuszban lévő elemtől felolvasásvezérlő szerint</string>
-    <string name="shortcut_activate_confirm_button">Megerősítő gomb aktiválása</string>
-    <string name="shortcut_activate_cancel_button">Mégse gomb aktiválása</string>
     <string name="confirm_button_words_default">OK\nIgen\nKüldés\nKész\nTovább\nKövetkező\nMentés\nEngedélyezés\nElfogadás\nMegerősítés\nBeküldés\nVálasz</string>
     <string name="cancel_button_words_default">Mégse\nNem\nBezárás\nVissza\nElvetés\nElutasítás\nNe engedélyezze\nMost nem\nKihagyás\nKésőbb</string>
-    <string name="no_confirm_button">Nincs megerősítő gomb</string>
-    <string name="no_cancel_button">Nincs Mégse gomb</string>
     <string name="title_button_command_words">Gombcímkék</string>
     <string name="shortcut_select_first_setting">Első felolvasásvezérlő</string>
     <string name="shortcut_character_count">Karakterszám</string>

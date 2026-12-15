@@ -2343,12 +2343,8 @@
     <string name="command_add_braille_cell">הוספת תא ברייל</string>
     <string name="command_remove_braille_cell">הסרת תא ברייל</string>
     <string name="shortcut_read_from_current_by_reading_control">הקראה מהפריט המודגש לפי כפתור ההקראה</string>
-    <string name="shortcut_activate_confirm_button">הפעלת כפתור האישור</string>
-    <string name="shortcut_activate_cancel_button">הפעלת כפתור הביטול</string>
     <string name="confirm_button_words_default">אישור\nכן\nשליחה\nסיום\nהמשך\nהבא\nשמירה\nלאפשר\nקבלה\nאישור\nשלח\nהשב</string>
     <string name="cancel_button_words_default">ביטול\nלא\nסגירה\nחזרה\nסגור\nדחייה\nלא לאפשר\nלא עכשיו\nדילוג\nמאוחר יותר</string>
-    <string name="no_confirm_button">אין כפתור אישור</string>
-    <string name="no_cancel_button">אין כפתור ביטול</string>
     <string name="title_button_command_words">תוויות כפתורים</string>
     <string name="shortcut_select_first_setting">כפתור ההקראה הראשון</string>
     <string name="shortcut_character_count">ספירת תווים</string>

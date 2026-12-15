@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">બ્રેઇલ સેલ ઉમેરો</string>
     <string name="command_remove_braille_cell">બ્રેઇલ સેલ દૂર કરો</string>
     <string name="shortcut_read_from_current_by_reading_control">વાંચન નિયંત્રણ મુજબ ફોકસ કરેલી આઇટમમાંથી વાંચો</string>
-    <string name="shortcut_activate_confirm_button">પુષ્ટિ બટન સક્રિય કરો</string>
-    <string name="shortcut_activate_cancel_button">રદ કરો બટન સક્રિય કરો</string>
     <string name="confirm_button_words_default">ઓકે\nહા\nમોકલો\nથઈ ગયું\nચાલુ રાખો\nઆગળ\nસાચવો\nમંજૂરી આપો\nસ્વીકારો\nપુષ્ટિ કરો\nસબમિટ કરો\nજવાબ આપો</string>
     <string name="cancel_button_words_default">રદ કરો\nના\nબંધ કરો\nપાછળ\nછોડી દો\nનકારો\nમંજૂરી આપશો નહીં\nહમણાં નહીં\nઅવગણો\nપછીથી</string>
-    <string name="no_confirm_button">કોઈ પુષ્ટિ બટન નથી</string>
-    <string name="no_cancel_button">કોઈ રદ કરો બટન નથી</string>
     <string name="title_button_command_words">બટન લેબલ</string>
     <string name="shortcut_select_first_setting">વાંચનનું પહેલું નિયંત્રણ</string>
     <string name="shortcut_character_count">અક્ષરોની સંખ્યા</string>

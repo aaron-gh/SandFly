@@ -2336,12 +2336,8 @@
     <string name="command_add_braille_cell">ബ്രെയ്‌ലി സെൽ ചേർക്കുക</string>
     <string name="command_remove_braille_cell">ബ്രെയ്‌ലി സെൽ നീക്കം ചെയ്യുക</string>
     <string name="shortcut_read_from_current_by_reading_control">വായനാ നിയന്ത്രണം അനുസരിച്ച് ഫോക്കസ് ചെയ്ത ഇനത്തിൽ നിന്ന് വായിക്കുക</string>
-    <string name="shortcut_activate_confirm_button">സ്ഥിരീകരണ ബട്ടൺ സജീവമാക്കുക</string>
-    <string name="shortcut_activate_cancel_button">റദ്ദാക്കൽ ബട്ടൺ സജീവമാക്കുക</string>
     <string name="confirm_button_words_default">ശരി\nOK\nഅതെ\nഅയയ്ക്കുക\nപൂർത്തിയായി\nതുടരുക\nഅടുത്തത്\nസംരക്ഷിക്കുക\nഅനുവദിക്കുക\nഅംഗീകരിക്കുക\nസ്ഥിരീകരിക്കുക\nസമർപ്പിക്കുക\nമറുപടി നൽകുക\nമറുപടി</string>
     <string name="cancel_button_words_default">റദ്ദാക്കുക\nഇല്ല\nഅടയ്ക്കുക\nമടങ്ങുക\nതിരികെ\nഡിസ്‌മിസ് ചെയ്യുക\nനിരസിക്കുക\nഅനുവദിക്കരുത്\nഇപ്പോൾ വേണ്ട\nഒഴിവാക്കുക\nപിന്നീട്</string>
-    <string name="no_confirm_button">സ്ഥിരീകരണ ബട്ടൺ ഇല്ല</string>
-    <string name="no_cancel_button">റദ്ദാക്കൽ ബട്ടൺ ഇല്ല</string>
     <string name="title_button_command_words">ബട്ടൺ ലേബലുകൾ</string>
     <string name="shortcut_select_first_setting">ആദ്യ വായനാ നിയന്ത്രണം</string>
     <string name="shortcut_character_count">പ്രതീകങ്ങളുടെ എണ്ണം</string>

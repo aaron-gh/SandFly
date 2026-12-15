@@ -2350,12 +2350,8 @@
     <string name="command_add_braille_cell">Pridať braillovskú bunku</string>
     <string name="command_remove_braille_cell">Odstrániť braillovskú bunku</string>
     <string name="shortcut_read_from_current_by_reading_control">Čítať od označenej položky podľa ovládania čítania</string>
-    <string name="shortcut_activate_confirm_button">Aktivovať potvrdzovacie tlačidlo</string>
-    <string name="shortcut_activate_cancel_button">Aktivovať tlačidlo zrušenia</string>
     <string name="confirm_button_words_default">OK\nÁno\nOdoslať\nHotovo\nPokračovať\nĎalej\nUložiť\nPovoliť\nPrijať\nPotvrdiť\nOdoslať\nOdpovedať</string>
     <string name="cancel_button_words_default">Zrušiť\nNie\nZavrieť\nSpäť\nZavrieť\nZamietnuť\nNepovoliť\nTeraz nie\nPreskočiť\nNeskôr</string>
-    <string name="no_confirm_button">Žiadne potvrdzovacie tlačidlo</string>
-    <string name="no_cancel_button">Žiadne tlačidlo zrušenia</string>
     <string name="title_button_command_words">Popisy tlačidiel</string>
     <string name="shortcut_select_first_setting">Prvý ovládací prvok čítania</string>
     <string name="shortcut_character_count">Počet znakov</string>

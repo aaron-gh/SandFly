@@ -2314,12 +2314,8 @@
     <string name="command_add_braille_cell">Tambahkan sel braille</string>
     <string name="command_remove_braille_cell">Hapus sel braille</string>
     <string name="shortcut_read_from_current_by_reading_control">Baca dari item yang difokuskan menurut kontrol pembacaan</string>
-    <string name="shortcut_activate_confirm_button">Aktifkan tombol konfirmasi</string>
-    <string name="shortcut_activate_cancel_button">Aktifkan tombol batal</string>
     <string name="confirm_button_words_default">Oke\nOK\nYa\nKirim\nSelesai\nLanjutkan\nBerikutnya\nSimpan\nIzinkan\nTerima\nKonfirmasi\nKirimkan\nBalas</string>
     <string name="cancel_button_words_default">Batal\nTidak\nTutup\nKembali\nAbaikan\nTolak\nJangan izinkan\nLain kali\nJangan sekarang\nLewati\nNanti</string>
-    <string name="no_confirm_button">Tidak ada tombol konfirmasi</string>
-    <string name="no_cancel_button">Tidak ada tombol batal</string>
     <string name="title_button_command_words">Label tombol</string>
     <string name="shortcut_character_count">Jumlah karakter</string>
     <string name="character_count_template"><xliff:g id="characters" example="12 characters">%1$s</xliff:g>, <xliff:g id="words" example="3 words">%2$s</xliff:g></string>
