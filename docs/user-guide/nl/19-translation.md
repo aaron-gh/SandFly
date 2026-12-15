@@ -20,22 +20,37 @@ De vertaling wordt toegevoegd aan de spraakgeschiedenis, zodat de opdrachten die
 ### Kies de vertaalservice {#translation-service}
 
 1. Ga naar **Vertaling** > **Vertaalservice**.
-2. Kies een service.
+2. Kies wat vertaalt.
 
-De services zijn:
+De lijst bevat, in deze volgorde:
 
-- **Op het apparaat**: vertaalt op de telefoon met gedownloade talen. De standaardwaarde op telefoons. Niet op horloges. Zie [](#translation-on-device).
-- **AI-service**: het model voor AI op het apparaat als **AI op het apparaat gebruiken** aan staat, anders de AI-service in gebruik bij **AI-diensten**, zoals SandFly Pro, Gemini of Claude. De standaardwaarde op horloges. Zie [](#descriptions-ai-services).
+- **On-device (ML Kit)**: vertaalt op de telefoon met gedownloade talen. De standaardwaarde op telefoons. Niet op horloges. Zie [](#translation-on-device).
+- De modellen die alleen vertalen, zoals **Hy-MT3 1.8B**, met hun grootte en het geheugen dat ze nodig hebben. Zie [](#translation-on-device-model).
+- De gedownloade modellen van AI op het apparaat, zoals **Gemma 4 E2B**. Zie [](#translation-on-device-model).
+- **Zelfde als AI-diensten**: wat **AI-diensten** gebruikt: het model voor AI op het apparaat als **AI op het apparaat gebruiken** aan staat, anders de AI-service in gebruik, zoals SandFly Pro, Gemini of Claude. De standaardwaarde op horloges. Zie [](#descriptions-ai-services).
+- De AI-services die zijn ingesteld, zoals **Gemini** of **Claude**. Kies na een service het model ervan: **Model in instellingen van** _service_, een model uit de lijst van de service, of **Voer een modelnaam in**. SandFly Pro heeft geen modelkeuze. De service vertaalt ook als **AI op het apparaat gebruiken** aan staat.
 - **Google Cloud Translation**, **DeepL** en **Microsoft Translator**: vereisen je eigen API-sleutel van de service.
 - **LibreTranslate**: vereist het adres van een LibreTranslate-server, zoals `https://libretranslate.com` of je eigen server, en een API-sleutel als de server die nodig heeft.
 
-Als je een service kiest die een API-sleutel of een adres vereist, vraagt SandFly er direct om. De instellingen van de service staan dan in een eigen categorie op het scherm **Vertaling**, zoals **Instellingen voor DeepL**:
+**Vertaalservice** toont wat vertaalt, met het model van een AI-service als die is gekozen. Als je een service kiest die een API-sleutel of een adres vereist, vraagt SandFly er direct om. De instellingen van de service staan dan in een eigen categorie op het scherm **Vertaling**, zoals **Instellingen voor DeepL**:
 
 - Het item voor de API-sleutel, zoals **DeepL API-sleutel**: plak de sleutel en kies **Opslaan**. Om hem te verwijderen, maak het veld leeg en kies **Opslaan**.
 - **Adres**, voor LibreTranslate: het adres van de server. Dit moet beginnen met `https://`.
 - **Regio**, voor Microsoft Translator: de Azure-regio van je Translator-resource, zoals `westeurope`. Laat dit leeg voor een globale resource (**Globaal**).
 
-Een service die nog niet gereed is, toont "niet ingesteld" na zijn naam. Tekst die je vertaalt, wordt naar de service gestuurd, behalve met **Op het apparaat**, of met **AI-service** terwijl AI op het apparaat aan staat. API-sleutels blijven op de telefoon: geëxporteerde instellingen bevatten ze niet.
+Een service die nog niet gereed is, toont "niet ingesteld" na zijn naam. Een AI-service die niet meer is ingesteld, toont "niet ingesteld", en de service in **AI-diensten** wordt gebruikt. Tekst die je vertaalt, wordt naar de service gestuurd, behalve met **On-device (ML Kit)**, een model op het apparaat, of **Zelfde als AI-diensten** terwijl AI op het apparaat aan staat. API-sleutels blijven op de telefoon: geëxporteerde instellingen bevatten ze niet.
+
+### AI-modellen op het apparaat voor vertaling {#translation-on-device-model}
+
+Een model in **Vertaalservice** vertaalt op de telefoon, met **AI op het apparaat gebruiken** aan of uit, en heeft geen ander model van AI op het apparaat nodig. Het wordt niet gebruikt voor **Afbeelding beschrijven** of andere verzoeken, tenzij het ook het model van AI op het apparaat is.
+
+De gedownloade modellen van AI op het apparaat staan in de lijst. Download ze bij **AI-diensten** > **AI op het apparaat**. Zie [](#descriptions-on-device-download). Als het gekozen model wordt verwijderd, wordt **Vertaalservice** **Zelfde als AI-diensten**.
+
+**Hy-MT3 1.8B** (1,8 GB, experimenteel) is een vertaalmodel van Tencent voor ongeveer 100 talen. Het heeft ongeveer 4 GB geheugen nodig, en staat in de lijst als de telefoon genoeg geheugen heeft of als het is gedownload. Als je het kiest en het niet is gedownload, downloadt SandFly het; op mobiele data vraagt SandFly dit eerst. **Vertaalservice** toont de voortgang van het downloaden, en vertalingen gebruiken **Zelfde als AI-diensten** totdat het downloaden klaar is. Verwijder het bij **AI-diensten** > **AI op het apparaat** > **Modellen beheren**.
+
+**Hy-MT3 1.8B** krijgt alleen de doeltaal door. Als **Vertalen vanuit** **Taal detecteren** is en **Tekst in de doeltaal vertalen naar** een taal instelt, herkent SandFly de taal van de tekst op de telefoon, zoals bij **On-device (ML Kit)**, en vertaalt het tekst die al in de doeltaal is naar die taal. Tekst langer dan 1500 tekens wordt afgekapt tot de eerste 1500 tekens.
+
+Er is maar één model voor AI op het apparaat tegelijk geladen. Als het model voor vertaling een ander model is dan het model van AI op het apparaat, ontlaadt een vertaling het model van AI op het apparaat en laadt het model voor vertaling, en het volgende verzoek voor het model van AI op het apparaat, zoals **Afbeelding beschrijven**, ontlaadt het weer. Het geladen model blijft in het geheugen zoals **Herkenningsmodellen geladen houden** instelt. Zie [](#descriptions-model-settings).
 
 ### Kies de talen {#translation-languages}
 
@@ -44,11 +59,11 @@ Een service die nog niet gereed is, toont "niet ingesteld" na zijn naam. Tekst d
 - **Tekst in de doeltaal vertalen naar**: een tweede taal voor tekst die al in de doeltaal is, of **Niet vertalen** (de standaardwaarde). Bijvoorbeeld, een Engelstalige die Duits en Engels leest, kan hier Duits kiezen. Alleen getoond terwijl **Vertalen vanuit** **Taal detecteren** is.
 - **Talen omwisselen**: wisselt de talen van **Vertalen vanuit** en **Vertalen naar** om, en SandFly zegt het nieuwe paar. Alleen getoond terwijl **Vertalen vanuit** een taal is.
 
-Met **Op het apparaat** tonen de lijsten de talen die vertaling op het apparaat ondersteunt. Taaldetectie werkt op de telefoon. De eerste keer zegt SandFly mogelijk "Taaldetectie wordt gedownload. Probeer het zo opnieuw."
+Met **On-device (ML Kit)** tonen de lijsten de talen die vertaling op het apparaat ondersteunt. Taaldetectie werkt op de telefoon. De eerste keer zegt SandFly mogelijk "Taaldetectie wordt gedownload. Probeer het zo opnieuw."
 
 ### Talen op het apparaat {#translation-on-device}
 
-Met **Op het apparaat** als de vertaalservice of de service voor automatische vertaling heeft de categorie **Instellingen voor Op het apparaat** deze items:
+Met **On-device (ML Kit)** als de vertaalservice of de service voor automatische vertaling heeft de categorie **Instellingen voor On-device (ML Kit)** deze items:
 
 - **Talen op het apparaat**: toont de talen en welke zijn gedownload. Kies een taal die niet is gedownload om hem te downloaden, ongeveer 30 MB, of een gedownloade taal om hem te verwijderen.
 - **Alle talen downloaden**: downloadt elke taal die niet is gedownload, één voor één, na een dialoogvenster met hun aantal en grootte. Terwijl ze downloaden, toont het item hoeveel er klaar zijn, en SandFly kondigt elk kwart aan terwijl het scherm **Vertaling** open is. De downloads gaan door nadat je het scherm verlaat. Kies het item opnieuw om ze te stoppen.
@@ -62,7 +77,7 @@ De categorie **Automatische vertaling** heeft deze instellingen:
 
 - **Automatische vertaling** (standaard uit): spraak in een andere taal dan **Vertalen naar** wordt vertaald voordat SandFly die voorleest, meldingen inbegrepen.
 - **Meldingen vertalen** (standaard uit): vertaalt alleen meldingen, terwijl **Automatische vertaling** uit staat.
-- **Service voor automatische vertaling**: **Op het apparaat**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** of **LibreTranslate**. **AI-service** wordt niet aangeboden. De standaardwaarde is de vertaalservice, of **Op het apparaat** als de vertaalservice **AI-service** is.
+- **Service voor automatische vertaling**: **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** of **LibreTranslate**. AI-modellen en AI-services worden niet aangeboden. De standaardwaarde is de vertaalservice, of **On-device (ML Kit)** als de vertaalservice een AI-model of AI-service is.
 - **Niet-vertaalde talen**: talen die SandFly voorleest zoals ze zijn, zoals talen die je begrijpt. Standaard geen.
 
 De laatste twee instellingen zijn beschikbaar terwijl **Automatische vertaling** of **Meldingen vertalen** aan staat.
@@ -75,7 +90,7 @@ SandFly herkent de taal van elke uitspraak op de telefoon. Tekst die in de doelt
 
 De geluiden en trillingen van een uitspraak spelen meteen, en de woorden volgen als de vertaling klaar is. Een vertaling die langer duurt dan 3 seconden, of mislukt, wordt vervangen door de oorspronkelijke tekst. SandFly bewaart recente vertalingen, zodat teruggaan naar een item het niet opnieuw vertaalt.
 
-Met **Op het apparaat** begint een taal die niet is gedownload, te downloaden zodra SandFly er zeker van is. Terwijl die downloadt, wordt spraak onvertaald voorgelezen, en als hij is gedownload, leest SandFly het item waarop je staat opnieuw voor, vertaald, tenzij je bent doorgegaan. Een melding wacht tot 30 seconden op het downloaden.
+Met **On-device (ML Kit)** begint een taal die niet is gedownload, te downloaden zodra SandFly er zeker van is. Terwijl die downloadt, wordt spraak onvertaald voorgelezen, en als hij is gedownload, leest SandFly het item waarop je staat opnieuw voor, vertaald, tenzij je bent doorgegaan. Een melding wacht tot 30 seconden op het downloaden.
 
 Meldingen worden vertaald voordat ze in de wachtrij komen, zodat ze hun plaats behouden. Een melding die met een spraakprofiel wordt voorgelezen, houdt de stem van dat profiel. Privémeldingen worden niet vertaald, zodat hun tekst nooit naar een service wordt gestuurd. Zie [](#notifications).
 

@@ -123,7 +123,7 @@ Gdy konto jest zalogowane, **SandFly account** pokazuje jego nazwę i adres. Wyb
 
 ### Użyj SandFly Pro jako usługi AI {#pro-ai-service}
 
-Po aktywacji otwórz **Usługi AI** > **Usługa AI** i wybierz **SandFly Pro**. Bez własnego klucza API możesz wtedy opisywać obrazy i ekrany, zadawać o nie pytania, opisywać widok z aparatu w rozpoznawaniu na żywo oraz tłumaczyć w trybie **Usługa AI**. Jeśli w chwili aktywacji nie jest używana inna usługa, SandFly wybierze Pro automatycznie. Zobacz [](#descriptions-ai-services).
+Po aktywacji otwórz **Usługi AI** > **Usługa AI** i wybierz **SandFly Pro**. Bez własnego klucza API możesz wtedy opisywać obrazy i ekrany, zadawać o nie pytania, opisywać widok z aparatu w rozpoznawaniu na żywo oraz tłumaczyć z opcją **Jak w sekcji „Usługi AI”** w **Tłumaczenie** > **Usługa tłumaczenia**. Jeśli w chwili aktywacji nie jest używana inna usługa, SandFly wybierze Pro automatycznie. Zobacz [](#descriptions-ai-services).
 
 Jeśli SandFly Pro jest wybraną usługą AI, ale nie jest aktywny, usłyszysz komunikat „SandFly Pro nie jest aktywny. Wpisz kod w ustawieniach, w sekcji «SandFly Pro»”.
 

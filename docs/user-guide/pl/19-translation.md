@@ -20,22 +20,37 @@ Wynik pojawia się w historii mowy. Możesz go powtórzyć, przeliterować lub s
 ### Wybierz usługę tłumaczenia {#translation-service}
 
 1. Otwórz **Tłumaczenie** > **Usługa tłumaczenia**.
-2. Wybierz usługę.
+2. Wybierz, co ma tłumaczyć.
 
-Masz do wyboru następujące usługi.
+Lista zawiera kolejno:
 
-- **Na urządzeniu** korzysta z języków pobranych na telefon. To domyślna opcja na telefonach. Jest dostępna tylko na telefonach. Zobacz [](#translation-on-device).
-- **Usługa AI** używa lokalnego modelu, jeśli włączono **Używaj AI na urządzeniu**. W przeciwnym razie korzysta z aktywnej usługi wybranej na ekranie **Usługi AI**, np. SandFly Pro, Gemini lub Claude. To domyślna opcja na zegarkach. Zobacz [](#descriptions-ai-services).
+- **On-device (ML Kit)** korzysta z języków pobranych na telefon. To domyślna opcja na telefonach. Jest dostępna tylko na telefonach. Zobacz [](#translation-on-device).
+- Modele przeznaczone tylko do tłumaczenia, np. **Hy-MT3 1.8B**, z rozmiarem i ilością potrzebnej pamięci. Zobacz [](#translation-on-device-model).
+- Pobrane modele AI na urządzeniu, np. **Gemma 4 E2B**. Zobacz [](#translation-on-device-model).
+- **Jak w sekcji „Usługi AI”** korzysta z tego samego co **Usługi AI**: z lokalnego modelu, jeśli włączono **Używaj AI na urządzeniu**, a w przeciwnym razie z aktywnej usługi AI, np. SandFly Pro, Gemini lub Claude. To domyślna opcja na zegarkach. Zobacz [](#descriptions-ai-services).
+- Skonfigurowane usługi AI, np. **Gemini** lub **Claude**. Po wybraniu usługi wybierz model: **Model wybrany w ustawieniach usługi „**_usługa_**”**, model z listy usługi albo **Wprowadź nazwę modelu**. SandFly Pro nie ma wyboru modelu. Wybrana usługa tłumaczy także wtedy, gdy włączono **Używaj AI na urządzeniu**.
 - **Google Cloud Translation**, **DeepL** i **Microsoft Translator** wymagają klucza API z wybranej usługi.
 - **LibreTranslate** wymaga adresu serwera, np. `https://libretranslate.com` albo własnego serwera. Jeśli serwer tego wymaga, potrzebny jest również klucz API.
 
-Po wybraniu usługi wymagającej klucza API lub adresu pole do wpisania danych otwiera się od razu. Na ekranie **Tłumaczenie** pojawia się też osobna grupa ustawień tej usługi, np. **Ustawienia DeepL**.
+Pozycja **Usługa tłumaczenia** pokazuje, co tłumaczy, a przy usłudze AI także wybrany model. Po wybraniu usługi wymagającej klucza API lub adresu pole do wpisania danych otwiera się od razu. Na ekranie **Tłumaczenie** pojawia się też osobna grupa ustawień tej usługi, np. **Ustawienia DeepL**.
 
 - W polu klucza API, np. **Klucz API DeepL**, wklej klucz i wybierz **Zapisz**. Aby go usunąć, wyczyść pole i wybierz **Zapisz**.
 - W polu **Adres** wpisz adres serwera LibreTranslate. Musi zaczynać się od `https://`.
 - W polu **Region** dla Microsoft Translator podaj region zasobu Translator w Azure, np. `westeurope`. Jeśli korzystasz z zasobu globalnego (**Globalny**), pozostaw pole puste.
 
-Przy nazwie usługi, która nie jest gotowa do pracy, pojawia się „nie skonfigurowano”. Tekst do tłumaczenia trafia do wybranej usługi, chyba że ustawiono **Na urządzeniu** albo **Usługa AI** z włączonym AI na urządzeniu. Klucze API pozostają na telefonie i są pomijane przy eksportowaniu ustawień.
+Przy nazwie usługi, która nie jest gotowa do pracy, pojawia się „nie skonfigurowano”. Jeśli wybrana usługa AI nie jest już skonfigurowana, również pojawia się „nie skonfigurowano”, a SandFly używa usługi z ekranu **Usługi AI**. Tekst do tłumaczenia trafia do wybranej usługi, chyba że ustawiono **On-device (ML Kit)**, model na urządzeniu albo **Jak w sekcji „Usługi AI”** z włączonym AI na urządzeniu. Klucze API pozostają na telefonie i są pomijane przy eksportowaniu ustawień.
+
+### Modele AI na urządzeniu do tłumaczenia {#translation-on-device-model}
+
+Model wybrany w opcji **Usługa tłumaczenia** tłumaczy na telefonie niezależnie od ustawienia **Używaj AI na urządzeniu** i nie potrzebuje innego modelu AI na urządzeniu. Nie obsługuje polecenia **Opisz obraz** ani innych żądań, chyba że jest też modelem wybranym w **AI na urządzeniu**.
+
+Lista zawiera pobrane modele AI na urządzeniu. Pobierzesz je w **Usługi AI** > **AI na urządzeniu**. Zobacz [](#descriptions-on-device-download). Jeśli usuniesz wybrany model, **Usługa tłumaczenia** przełączy się na **Jak w sekcji „Usługi AI”**.
+
+**Hy-MT3 1.8B** (1,8 GB, eksperymentalny) to model tłumaczeniowy firmy Tencent dla około 100 języków. Potrzebuje około 4 GB pamięci. Jest na liście, jeśli telefon ma wystarczająco dużo pamięci albo model jest już pobrany. Jeśli wybierzesz go przed pobraniem, SandFly zacznie go pobierać. Przy danych mobilnych najpierw pojawi się okno potwierdzenia. **Usługa tłumaczenia** pokazuje postęp pobierania. Do jego zakończenia tłumaczenia obsługuje **Jak w sekcji „Usługi AI”**. Model usuniesz w **Usługi AI** > **AI na urządzeniu** > **Zarządzaj modelami**.
+
+**Hy-MT3 1.8B** otrzymuje tylko język docelowy. Jeśli w opcji **Tłumacz z** ustawiono **Wykryj język**, a w opcji **Tekst w języku docelowym tłumacz na** wybrano język, SandFly wykrywa język tekstu na telefonie, tak jak przy **On-device (ML Kit)**, i tekst, który jest już w języku docelowym, tłumaczy na ten język. Tekst dłuższy niż 1500 znaków jest obcinany do pierwszych 1500 znaków.
+
+Naraz może być załadowany tylko jeden model AI na urządzeniu. Jeśli do tłumaczenia wybrano inny model niż w **AI na urządzeniu**, tłumaczenie zwalnia z pamięci model AI na urządzeniu i ładuje model do tłumaczenia. Następne żądanie do modelu AI na urządzeniu, np. **Opisz obraz**, znów go zwalnia. Załadowany model pozostaje w pamięci zgodnie z ustawieniem **Utrzymuj modele rozpoznawania w pamięci**. Zobacz [](#descriptions-model-settings).
 
 ### Wybierz języki {#translation-languages}
 
@@ -44,11 +59,11 @@ Przy nazwie usługi, która nie jest gotowa do pracy, pojawia się „nie skonfi
 - Opcja **Tekst w języku docelowym tłumacz na** pozwala wybrać drugi język dla tekstu, który jest już w języku docelowym. Jeśli znasz np. niemiecki i angielski, a zwykle tłumaczysz na angielski, możesz tu wybrać niemiecki. Domyślne ustawienie to **Nie tłumacz**. Opcja jest widoczna, gdy w polu **Tłumacz z** ustawiono **Wykryj język**.
 - **Zamień języki** zamienia wartości w polach **Tłumacz z** i **Tłumacz na**. SandFly odczytuje nową parę. Opcja jest widoczna tylko wtedy, gdy w polu **Tłumacz z** wybrano konkretny język.
 
-Po wybraniu usługi **Na urządzeniu** listy zawierają języki dostępne w tłumaczeniu lokalnym. Język jest wykrywany na telefonie. Przy pierwszym użyciu możesz usłyszeć „Trwa pobieranie wykrywania języka. Spróbuj ponownie za chwilę.”.
+Po wybraniu usługi **On-device (ML Kit)** listy zawierają języki dostępne w tłumaczeniu lokalnym. Język jest wykrywany na telefonie. Przy pierwszym użyciu możesz usłyszeć „Trwa pobieranie wykrywania języka. Spróbuj ponownie za chwilę.”.
 
 ### Języki na urządzeniu {#translation-on-device}
 
-Jeśli w ustawieniach tłumaczenia ręcznego lub automatycznego wybrano **Na urządzeniu**, pojawia się grupa ustawień tłumaczenia na urządzeniu z trzema opcjami.
+Jeśli w ustawieniach tłumaczenia ręcznego lub automatycznego wybrano **On-device (ML Kit)**, pojawia się grupa **Ustawienia On-device (ML Kit)** z trzema opcjami.
 
 - **Języki tłumaczenia na urządzeniu** pokazują listę języków i informują, które są już pobrane. Wybierz niepobrany język, aby pobrać około 30 MB danych. Wybierz pobrany język, aby go usunąć.
 - **Pobierz wszystkie języki** po wyświetleniu ich liczby i rozmiaru pobiera po kolei wszystkie brakujące języki. W trakcie pobierania pozycja pokazuje liczbę gotowych języków. Jeśli ekran **Tłumaczenie** jest otwarty, SandFly oznajmia ukończenie kolejnych 25 procent. Pobieranie trwa także po wyjściu z ekranu. Aby je zatrzymać, wybierz tę opcję ponownie.
@@ -62,7 +77,7 @@ W grupie **Automatyczne tłumaczenie** znajdziesz poniższe opcje.
 
 - **Automatyczne tłumaczenie** tłumaczy mowę przed jej odczytaniem, także w powiadomieniach, jeśli tekst jest w innym języku niż ustawiony w opcji **Tłumacz na**. Domyślnie opcja jest wyłączona.
 - **Tłumacz powiadomienia** tłumaczy tylko powiadomienia i działa, gdy **Automatyczne tłumaczenie** jest wyłączone. Domyślnie ta opcja też jest wyłączona.
-- W opcji **Usługa automatycznego tłumaczenia** możesz wybrać **Na urządzeniu**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** lub **LibreTranslate**. Domyślnie używana jest usługa tłumaczenia ręcznego. Jeśli jest nią **Usługa AI**, tłumaczenie automatyczne korzysta domyślnie z usługi **Na urządzeniu**.
+- W opcji **Usługa automatycznego tłumaczenia** możesz wybrać **On-device (ML Kit)**, **Google Cloud Translation**, **DeepL**, **Microsoft Translator** lub **LibreTranslate**. Modele i usługi AI nie są dostępne. Domyślnie używana jest usługa tłumaczenia ręcznego. Jeśli jest nią model lub usługa AI, tłumaczenie automatyczne korzysta domyślnie z **On-device (ML Kit)**.
 - Na liście **Języki pomijane w automatycznym tłumaczeniu** możesz wskazać języki, które SandFly ma czytać w oryginale, np. języki, które rozumiesz. Domyślnie lista jest pusta.
 
 Dwie ostatnie opcje są dostępne, gdy włączono **Automatyczne tłumaczenie** lub **Tłumacz powiadomienia**.
@@ -75,7 +90,7 @@ SandFly wykrywa język każdej wypowiedzi na telefonie. Tekst zostaje odczytany 
 
 Dźwięki i wibracje są odtwarzane od razu. Mowa zaczyna się, gdy tłumaczenie jest gotowe. Jeśli tłumaczenie trwa dłużej niż trzy sekundy albo się nie powiedzie, SandFly odczytuje oryginał. Ostatnie wyniki są zapamiętywane, więc powrót do tego samego elementu nie uruchamia ponownego tłumaczenia.
 
-Jeśli wybrano **Na urządzeniu**, SandFly zacznie pobierać brakujący język, gdy tylko go rozpozna. W trakcie pobierania czyta oryginał. Gdy język będzie gotowy, ponownie przeczyta aktualny element, tym razem po przetłumaczeniu, o ile nadal na nim jesteś. Powiadomienie może czekać na pobranie języka do 30 sekund.
+Jeśli wybrano **On-device (ML Kit)**, SandFly zacznie pobierać brakujący język, gdy tylko go rozpozna. W trakcie pobierania czyta oryginał. Gdy język będzie gotowy, ponownie przeczyta aktualny element, tym razem po przetłumaczeniu, o ile nadal na nim jesteś. Powiadomienie może czekać na pobranie języka do 30 sekund.
 
 Powiadomienia są tłumaczone przed dodaniem do kolejki, dzięki czemu zachowują kolejność. Powiadomienie czytane z profilem głosu zachowuje głos z tego profilu. Powiadomienia prywatne są czytane w oryginale, a ich tekst pozostaje na telefonie. Zobacz [](#notifications).
 

@@ -133,7 +133,7 @@ Panduan ini memakai teks yang ditemukan pengenalan teks di ponsel, beberapa bing
 
 ### Layanan AI {#descriptions-ai-services}
 
-**Layanan AI**, di setelan utama SandFly, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan opsi **Layanan AI**, dan fitur lain yang menggunakan AI. Deskripsi dan terjemahan masing-masing dapat memakai layanan lain; lihat [](#descriptions-service-per-use).
+**Layanan AI**, di setelan utama SandFly, menentukan layanan yang mendeskripsikan gambar dan layar serta menjawab pertanyaan tentang keduanya. Layanan yang sama digunakan oleh Pengenalan langsung, terjemahan dengan **Sama dengan Layanan AI**, dan fitur lain yang menggunakan AI. Deskripsi dan terjemahan masing-masing dapat memakai layanan lain; lihat [](#descriptions-service-per-use).
 
 Layar ini memiliki item berikut:
 
@@ -169,11 +169,11 @@ Kontrol pembacaan **Layanan AI**, yang nonaktif secara default, mengubah setelan
 
 Deskripsi dan terjemahan masing-masing dapat memakai layanan selain layanan di **Layanan AI** > **Layanan AI**, seperti Gemini untuk deskripsi dan DeepSeek untuk terjemahan:
 
-1. Buka **Deskripsi gambar dan layar** > **Layanan AI untuk deskripsi**, atau **Terjemahan** > **Layanan AI untuk terjemahan**. Setelan terjemahan ditampilkan saat **Layanan terjemahan** disetel ke **Layanan AI**.
+1. Buka **Deskripsi gambar dan layar** > **Layanan AI untuk deskripsi**. Untuk terjemahan, pilih layanan di **Terjemahan** > **Layanan terjemahan**; lihat [](#translation-service).
 2. Pilih **Sama dengan Layanan AI** (default), atau layanan yang sudah disiapkan.
 3. Untuk sebuah layanan, pilih modelnya: **Model di setelan** _layanan_, model dari daftar layanan itu, atau **Masukkan nama model**. SandFly Pro tidak memiliki pilihan model.
 
-Jika layanan yang dipilih tidak lagi disiapkan, setelan ini menampilkan "belum disiapkan", dan layanan di **Layanan AI** yang digunakan. Selama **Gunakan AI di perangkat** aktif, model di perangkat digunakan untuk keduanya. Fitur lain, seperti perintah suara dengan AI, memakai layanan di **Layanan AI**. Kontrol pembacaan **Layanan AI** hanya mengubah layanan di **Layanan AI**.
+Jika layanan yang dipilih tidak lagi disiapkan, setelan ini menampilkan "belum disiapkan", dan layanan di **Layanan AI** yang digunakan. Selama **Gunakan AI di perangkat** aktif, model di perangkat digunakan untuk deskripsi, dan untuk terjemahan dengan **Sama dengan Layanan AI**. Fitur lain, seperti perintah suara dengan AI, memakai layanan di **Layanan AI**. Kontrol pembacaan **Layanan AI** hanya mengubah layanan di **Layanan AI**.
 
 #### Setelan Gemini {#descriptions-gemini}
 
@@ -192,7 +192,7 @@ Gambar, screenshot, dan pertanyaan yang Anda kirim akan diteruskan ke layanan ya
 
 AI di perangkat mendeskripsikan gambar dan layar menggunakan model visi di ponsel. Fitur ini tidak memerlukan kunci API dan tidak mengirim apa pun melalui jaringan setelah model diunduh. Prosesnya lebih lambat daripada layanan AI dan menggunakan lebih banyak baterai. Fitur ini memerlukan ponsel dengan prosesor ARM 64-bit dan memori yang cukup untuk modelnya, serta tidak tersedia di jam tangan.
 
-Saat **Gunakan AI di perangkat** aktif, **Deskripsikan gambar**, **Deskripsikan layar**, pertanyaan, Pengenalan langsung, dan terjemahan dengan opsi **Layanan AI** menggunakan model di ponsel alih-alih layanan AI. **Deskripsi gambar mendetail** juga harus aktif.
+Saat **Gunakan AI di perangkat** aktif, **Deskripsikan gambar**, **Deskripsikan layar**, pertanyaan, Pengenalan langsung, dan terjemahan dengan **Sama dengan Layanan AI** menggunakan model di ponsel alih-alih layanan AI. **Deskripsi gambar mendetail** juga harus aktif. Terjemahan dapat memakai model lain yang sudah diunduh, juga saat **Gunakan AI di perangkat** nonaktif; lihat [](#translation-on-device-model).
 
 #### Mengunduh model {#descriptions-on-device-download}
 
@@ -202,6 +202,8 @@ Saat **Gunakan AI di perangkat** aktif, **Deskripsikan gambar**, **Deskripsikan 
 4. Setelah unduhan selesai, aktifkan **Gunakan AI di perangkat**.
 
 **Gemma 4 E2B** adalah model yang disarankan, dan menjadi default di ponsel yang memorinya mencukupi. Di ponsel lain, default-nya adalah model terbesar yang muat. Model eksperimental mungkin tidak bekerja dengan baik.
+
+Model yang hanya menerjemahkan, seperti **Hy-MT3 1.8B**, tidak ada dalam daftar ini. Pilih model tersebut di **Terjemahan** > **Layanan terjemahan**. Lihat [](#translation-on-device-model).
 
 Selama model diunduh, item tersebut menampilkan progres dan sisa waktu. SandFly mengumumkan setiap kali unduhan mencapai seperempat bagian, lalu mengucapkan "Model diunduh" di akhir. Sebuah notifikasi juga menampilkan progresnya. Ketuk item untuk menghentikan unduhan. Saat Anda memulainya lagi, unduhan dilanjutkan dari titik terakhir. SandFly memeriksa file yang diunduh dan menghapusnya jika tidak cocok dengan modelnya.
 

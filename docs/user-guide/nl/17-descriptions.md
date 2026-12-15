@@ -116,7 +116,7 @@ SandFly vraagt de eerste keer om de cameratoestemming.
 
 ### AI-diensten {#descriptions-ai-services}
 
-**AI-diensten**, in de instellingen van SandFly, kiest wat afbeeldingen en schermen beschrijft en vragen daarover beantwoordt. Dezelfde service wordt gebruikt door Live herkenning, door vertaling met de optie **AI-service** en door andere functies die AI gebruiken.
+**AI-diensten**, in de instellingen van SandFly, kiest wat afbeeldingen en schermen beschrijft en vragen daarover beantwoordt. Dezelfde service wordt gebruikt door Live herkenning, door vertaling met **Zelfde als AI-diensten** en door andere functies die AI gebruiken.
 
 Het scherm heeft deze items:
 
@@ -162,7 +162,7 @@ Afbeeldingen, schermafbeeldingen en vragen die je verstuurt, worden gestuurd naa
 
 AI op het apparaat beschrijft afbeeldingen en schermen met een visueel model op de telefoon, zonder API-sleutel en zonder dat er na het downloaden iets over het netwerk wordt verstuurd. Dit is langzamer dan een AI-service en gebruikt meer batterij. Het vereist een telefoon met een 64-bits ARM-processor en genoeg geheugen voor het model, en is niet beschikbaar op horloges.
 
-Terwijl **AI op het apparaat gebruiken** aan staat, gebruiken **Afbeelding beschrijven**, **Scherm beschrijven**, vragen, Live herkenning en vertaling met de optie **AI-service** het model op de telefoon in plaats van de AI-service. **Gedetailleerde afbeeldingsbeschrijvingen** moet ook aan staan.
+Terwijl **AI op het apparaat gebruiken** aan staat, gebruiken **Afbeelding beschrijven**, **Scherm beschrijven**, vragen, Live herkenning en vertaling met **Zelfde als AI-diensten** het model op de telefoon in plaats van de AI-service. **Gedetailleerde afbeeldingsbeschrijvingen** moet ook aan staan. Vertaling kan een ander gedownload model gebruiken, ook als **AI op het apparaat gebruiken** uit staat; zie [](#translation-on-device-model).
 
 #### Download een model {#descriptions-on-device-download}
 
@@ -172,6 +172,8 @@ Terwijl **AI op het apparaat gebruiken** aan staat, gebruiken **Afbeelding besch
 4. Als het downloaden klaar is, zet **AI op het apparaat gebruiken** aan.
 
 **Gemma 4 E2B** is het aanbevolen model, en de standaardwaarde op telefoons met genoeg geheugen daarvoor. Op andere telefoons is de standaardwaarde het grootste model dat past. Experimentele modellen werken mogelijk niet goed.
+
+Modellen die alleen vertalen, zoals **Hy-MT3 1.8B**, staan niet in deze lijst. Kies ze bij **Vertaling** > **Vertaalservice**. Zie [](#translation-on-device-model).
 
 Terwijl het model wordt gedownload, toont het item hoe ver het is en hoeveel tijd er nog over is, en SandFly kondigt elk kwart van het downloaden aan en "Model gedownload" aan het einde. Een melding toont de voortgang. Tik op het item om te stoppen; het downloaden gaat verder waar het stopte als je het opnieuw start. SandFly controleert het gedownloade bestand en verwijdert het als het niet overeenkomt met het model.
 
