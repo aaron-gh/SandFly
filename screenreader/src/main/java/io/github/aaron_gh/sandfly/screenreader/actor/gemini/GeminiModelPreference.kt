@@ -62,10 +62,15 @@ object GeminiModelPreference {
 
   internal fun primarySummary(context: android.content.Context, prefs: android.content.SharedPreferences): String {
     val chosen = GeminiModel.chosen(prefs)
-    return if (chosen.isEmpty()) {
-      context.getString(R.string.summary_pref_gemini_model_automatic)
-    } else {
-      context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
+    val fallbackAutomatic = GeminiModel.fallback(prefs).isEmpty()
+    return when {
+      chosen.isEmpty() && fallbackAutomatic ->
+        context.getString(R.string.summary_pref_gemini_model_automatic)
+      chosen.isEmpty() ->
+        context.getString(R.string.summary_pref_gemini_model_no_fallback)
+      fallbackAutomatic ->
+        context.getString(R.string.summary_pref_gemini_model_chosen, chosen)
+      else -> chosen
     }
   }
 
@@ -73,7 +78,7 @@ object GeminiModelPreference {
     val fb = GeminiModel.fallback(prefs)
     return when (fb) {
       "" -> context.getString(R.string.summary_pref_gemini_fallback_model_automatic)
-      GeminiModel.FALLBACK_NONE -> context.getString(R.string.summary_pref_gemini_fallback_model_none)
+      GeminiModel.FALLBACK_NONE -> context.getString(R.string.ai_provider_none)
       else -> fb
     }
   }
@@ -134,7 +139,7 @@ object GeminiModelPreference {
       labels =
         listOf(
           context.getString(R.string.gemini_model_automatic),
-          context.getString(R.string.gemini_fallback_model_none),
+          context.getString(R.string.ai_provider_none),
         ) + models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
     } else {
       ids = listOf("") + models.map { it.id }

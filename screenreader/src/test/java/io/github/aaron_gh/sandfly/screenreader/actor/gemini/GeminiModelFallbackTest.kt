@@ -24,8 +24,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
 class GeminiModelFallbackTest {
   @Test
   fun defaultFallbackUsesBuiltInThenFlashLite() {
@@ -112,20 +114,27 @@ class GeminiModelFallbackTest {
 
     GeminiModel.setFallback(prefs, GeminiModel.FALLBACK_NONE)
     assertEquals(
-      context.getString(R.string.summary_pref_gemini_model_automatic),
+      context.getString(R.string.summary_pref_gemini_model_no_fallback),
       GeminiModelPreference.primarySummary(context, prefs),
     )
     assertEquals(
-      context.getString(R.string.summary_pref_gemini_fallback_model_none),
+      context.getString(R.string.ai_provider_none),
       GeminiModelPreference.fallbackSummary(context, prefs),
     )
 
     GeminiModel.setChosen(prefs, "gemini-2.5-pro")
     GeminiModel.setFallback(prefs, "gemini-2.5-flash")
+    assertEquals("gemini-2.5-pro", GeminiModelPreference.primarySummary(context, prefs))
+    assertEquals("gemini-2.5-flash", GeminiModelPreference.fallbackSummary(context, prefs))
+
+    GeminiModel.setFallback(prefs, "")
     assertEquals(
       context.getString(R.string.summary_pref_gemini_model_chosen, "gemini-2.5-pro"),
       GeminiModelPreference.primarySummary(context, prefs),
     )
-    assertEquals("gemini-2.5-flash", GeminiModelPreference.fallbackSummary(context, prefs))
+    assertEquals(
+      context.getString(R.string.summary_pref_gemini_fallback_model_automatic),
+      GeminiModelPreference.fallbackSummary(context, prefs),
+    )
   }
 }
