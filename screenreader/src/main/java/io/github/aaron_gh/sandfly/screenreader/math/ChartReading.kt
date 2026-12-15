@@ -36,26 +36,90 @@ object ChartReading {
   /** Most descendants read to find a chart. */
   private const val MAX_NODES = 300
 
-  /** The chart [node] shows or holds, or null. */
+  /** How many items up from a point or cell a chart or table is looked for. */
+  private const val MAX_ANCESTORS = 6
+
+  /**
+   * The chart [node] shows or holds, or the chart it is a point of, or the table it is a cell
+   * of. Null when there is none.
+   */
   @JvmStatic
   fun chartOf(node: AccessibilityNodeInfoCompat): Chart? =
     try {
-      val label = (node.contentDescription ?: node.text)?.toString()
-      val kind = Chart.kindIn(label)
-      table(node)?.let { Chart.fromTable(it, kind, label) }
-        ?: Chart.fromPointLabels(leafLabels(node), kind, label)
-        ?: node.text?.let { Chart.fromText(it.toString(), kind) }
-        ?: node.contentDescription?.let { Chart.fromText(it.toString(), kind) }
+      ownChart(node) ?: chartAround(node)
     } catch (e: RuntimeException) {
-      // An item from an app that went away.
+      // An item from an app that went away, or a node an app couldn't give.
+      LogUtils.w(TAG, "Chart not read: %s", e)
       null
     }
+
+  private const val TAG = "ChartReading"
+
+  private fun ownChart(node: AccessibilityNodeInfoCompat): Chart? {
+    val label = (node.contentDescription ?: node.text)?.toString()
+    val kind = Chart.kindIn(label)
+    return table(node)?.let { Chart.fromTable(it, kind, label) }
+      ?: Chart.fromPointLabels(leafLabels(node), kind, label)
+      ?: node.text?.let { Chart.fromText(it.toString(), kind) }
+      ?: node.contentDescription?.let { Chart.fromText(it.toString(), kind) }
+  }
+
+  /**
+   * The table of a cell, or the chart of a point: an item above it that names a kind of chart,
+   * such as "Line chart with 2 lines", or is a graphics document.
+   */
+  private fun chartAround(node: AccessibilityNodeInfoCompat): Chart? {
+    val inTable = node.collectionItemInfo != null
+    var best: Chart? = null
+    var named: Pair<Chart.Kind, String?>? = null
+    var current = node.parent
+    var steps = 0
+    while (current != null && steps++ < MAX_ANCESTORS) {
+      val label = (current.contentDescription ?: current.text)?.toString()
+      val kind = Chart.kindIn(label)
+      // A chart's label can describe it at length: its title is the first part.
+      val title = label?.substringBefore(", ")?.take(MAX_TITLE)
+      // The table, not a row, which Chrome also gives collection info.
+      if (inTable && current.collectionInfo != null && current.collectionInfo.rowCount > 1) {
+        return table(current)?.let { Chart.fromTable(it, kind, label) }
+      }
+      val role = chromeRole(current)
+      if (kind != Chart.Kind.UNKNOWN || role in GRAPHICS_ROLES) {
+        // The container with the most points: a chart's, with all its series, rather than one
+        // series' group.
+        Chart.fromPointLabels(leafLabels(current), kind, title)?.let {
+          if (best == null || it.allPoints.size > best!!.allPoints.size) best = it
+        }
+      }
+      if (named == null && kind != Chart.Kind.UNKNOWN) named = kind to title
+      current = current.parent
+    }
+    // The kind and title from the nearest item that names them, as a chart's container does.
+    val found = best ?: return null
+    val (kind, title) = named ?: return found
+    return found.copy(
+      kind = if (found.kind == Chart.Kind.UNKNOWN) kind else found.kind,
+      title = found.title?.takeIf { it.isNotBlank() } ?: title,
+    )
+  }
+
+  private const val MAX_TITLE = 100
+
+  /** Longest label of a single point; longer ones describe a whole series or chart. */
+  private const val MAX_POINT_LABEL = 200
+
+  /** Chrome roles of the containers of charts drawn with SVG and ARIA graphics roles. */
+  private val GRAPHICS_ROLES = setOf("graphicsDocument", "graphicsObject", "figure")
 
   /** Whether [node] is an image that may be a chart, to read with AI. */
   @JvmStatic
   fun isImage(node: AccessibilityNodeInfoCompat): Boolean =
     Role.getRole(node) == Role.ROLE_IMAGE || Role.getRole(node) == Role.ROLE_IMAGE_BUTTON ||
-      AccessibilityNodeInfoUtils.getChromeRole(node).toString() in setOf("image", "img", "graphicsDocument", "canvas")
+      chromeRole(node) in setOf("image", "img", "graphicsDocument", "canvas")
+
+  /** Chrome's role of [node], or "" for a node that isn't a web element, which has none. */
+  private fun chromeRole(node: AccessibilityNodeInfoCompat): String =
+    AccessibilityNodeInfoUtils.getChromeRole(node)?.toString().orEmpty()
 
   /** The cells of the table [node] is or holds, row by row, or null. */
   private fun table(node: AccessibilityNodeInfoCompat): List<List<String>>? {
@@ -78,26 +142,42 @@ object ChartReading {
     return cells.takeIf { it.size > 1 }
   }
 
-  /** The labels of the items without children under [node], in order. */
+  /**
+   * The labels of the points under [node], in order: labels with numbers of items without
+   * children, or of items labelled with a number, kept in groups of siblings where most items are
+   * such points, as a series of a chart is. Labels that only describe the chart, such as "The
+   * chart has 1 X axis", stand alone and are left out.
+   */
   private fun leafLabels(node: AccessibilityNodeInfoCompat): List<String> {
-    val labels = ArrayList<String>()
+    val groups = ArrayList<MutableList<String>>()
     var read = 0
-    fun visit(current: AccessibilityNodeInfoCompat) {
+    fun visit(current: AccessibilityNodeInfoCompat, group: MutableList<String>, siblings: IntArray) {
       if (read++ > MAX_NODES) return
       if (current.childCount == 0) {
-        (current.contentDescription ?: current.text)?.toString()?.takeIf { it.isNotBlank() }?.let { labels.add(it) }
+        siblings[0]++
+        (current.contentDescription ?: current.text)?.toString()?.takeIf { Chart.findNumber(it) != null }
+          ?.let { group.add(it) }
         return
       }
-      // A bar or point with its own label and parts inside, such as a label text.
+      // A bar or point with its own label and a part or two inside, such as a label text. An
+      // item with more inside is a group, such as a series, whose label describes it.
       val own = current.contentDescription?.toString()
-      if (current != node && own != null && Chart.findNumber(own) != null) {
-        labels.add(own)
+      if (current != node && own != null && Chart.findNumber(own) != null &&
+        own.length < MAX_POINT_LABEL && current.childCount < Chart.MIN_POINTS) {
+        siblings[0]++
+        group.add(own)
         return
       }
-      for (i in 0 until current.childCount) current.getChild(i)?.let { visit(it) }
+      siblings[0]++
+      val inner = ArrayList<String>()
+      val count = IntArray(1)
+      for (i in 0 until current.childCount) current.getChild(i)?.let { visit(it, inner, count) }
+      if (inner.size * 2 >= count[0] && Chart.isSeries(inner)) groups.add(inner)
     }
-    visit(node)
-    return labels
+    val top = ArrayList<String>()
+    visit(node, top, IntArray(1))
+    if (Chart.isSeries(top)) groups.add(0, top)
+    return groups.flatten()
   }
 
   private fun textOf(node: AccessibilityNodeInfoCompat): String {

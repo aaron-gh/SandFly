@@ -40,7 +40,7 @@ class ChartSpeech(private val context: Context) {
   fun summary(chart: Chart): String {
     val parts = ArrayList<String>()
     parts.add(kind(chart))
-    chart.title?.let { parts.add(it) }
+    chart.title?.takeIf { it.isNotBlank() }?.let { parts.add(it) }
     if (chart.series.size > 1) {
       parts.add(q(R.plurals.chart_series_count, chart.series.size))
     }
