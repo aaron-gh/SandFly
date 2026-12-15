@@ -356,6 +356,28 @@ A part is read with its place when you move into it: "in numerator", "in denomin
 
 On a braille display, the whole equation is shown in the **Math braille code** while you explore, with dots 7 and 8 under the first and last cells of the current part.
 
+With a physical keyboard, as with MathCAT in NVDA:
+
+- Right Arrow and Left Arrow: the next or previous part.
+- Down Arrow: into the current part. Up Arrow: back out.
+- Home and End: the first or last part on the same level.
+- Enter: where the part is, such as "in numerator, x".
+- Space: reads the current part again.
+- Shift+Space: what double-tap does.
+- Escape: ends the explorer.
+
+Only these keys without Ctrl, Alt or the SandFly key are taken; keyboard shortcuts work as before. With a braille display:
+
+- Next item and previous item: the next or previous part.
+- Next line and previous line: into the current part, or back out.
+- Top and bottom: the first or last part on the same level.
+- Activate (dot 8 by default): what double-tap does.
+- Long press (Space with dot 8 by default): where the part is.
+- A routing key: moves to the part of the equation under it.
+- Back: ends the explorer.
+
+Panning moves along the equation. Any other gesture, key or display command ends the explorer and then does what it does. The same keys and commands move through charts and sequences, whose current point or codon is shown on the display in words.
+
 On an item with a DNA, RNA or protein sequence and no math, **Math and science** has **Explore sequence**: swipe right or left moves codon by codon, such as "codon 1, A T G, methionine", or amino acid by amino acid in a protein; swipe down moves into a codon base by base, and double-tap gives the kind, the length, the number of codons and the GC content.
 
 In an item with text, the explorer reads the LaTeX in it, or else the parts of the text with math symbols, such as x² + 2x + 1 = 0, without the words around them.

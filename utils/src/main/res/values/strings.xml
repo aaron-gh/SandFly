@@ -1171,4 +1171,6 @@
         <item quantity="one">%d point</item>
         <item quantity="other">%d points</item>
     </plurals>
+    <!-- Chart explorer: the position of the current point, %1$d of %2$d points in the series. [CHAR_LIMIT=NONE] -->
+    <string name="chart_point_of">point %1$d of %2$d</string>
 </resources>
