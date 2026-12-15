@@ -1229,7 +1229,7 @@ These commands are in the **Text editing** category:
 - **Add last spoken phrase to clipboard** adds the last phrase that SandFly spoke to the end of the text on the clipboard, on a new line.
 - **Editing menu** opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 - **Paste**, **Cut**, **Clear text**, **Start of text** and **End of text** also work while focus is on a key of the on-screen keyboard, on the text field that the keyboard types into. TalkBack announces "Not editable" unless the text field has focus.
-- With focus on an item that isn't a text field, **Paste**, **Cut**, **Clear text**, **New line**, the copy and delete to start or end of document commands, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. So do **Start of text** and **End of text** when the item has no text. TalkBack announces "Not editable".
+- With focus on an item that isn't a text field, **Paste**, **Cut**, **Clear text**, **New line**, the copy and delete to start or end of document commands, **Character count**, **Read text field** and **Dictate** act on the text field with input focus, or else on the first text field of the current window in reading order, without moving focus. So do **Start of text** and **End of text** when the item has no text. TalkBack announces "Not editable".
 
 The actions of a text field also include **Granular editing**, except in password fields.
 
@@ -1266,7 +1266,7 @@ Text that isn't in a text field, such as a message, can be edited and copied but
 
 ### Dictation
 
-The **Dictate** command, in **Text editing**, types what you say into the focused text field, at the cursor. A chime plays when recording starts; recording goes on through pauses until you run **Dictate** again, which plays a second chime. Speech is silenced while SandFly records, so that it isn't recorded. Recording stops after 15 minutes, or after the silence set in **Typing** > **Dictation** > **Auto stop after silence**, **Off** by default.
+The **Dictate** command, in **Text editing**, types what you say into the focused text field, at the cursor, or with focus outside a text field into the text field with input focus or the first one of the current window. A chime plays when recording starts; recording goes on through pauses until you run **Dictate** again, which plays a second chime. Speech is silenced while SandFly records, so that it isn't recorded. Recording stops after 15 minutes, or after the silence set in **Typing** > **Dictation** > **Auto stop after silence**, **Off** by default.
 
 **Dictate, play or pause media**, in **Media and volume** and the default for a two-finger double tap, starts **Dictate** when a text field has input focus, a keyboard is shown or connected, and no call is active; it stops a dictation that is recording, and otherwise plays or pauses media. It replaces the **Play or pause media, start or end voice input** command of TalkBack, which pressed the voice typing key of Gboard. Gestures and keys assigned to the removed **Start or end voice input** command run **Dictate**.
 

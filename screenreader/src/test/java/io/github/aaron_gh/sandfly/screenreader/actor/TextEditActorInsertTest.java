@@ -107,6 +107,34 @@ public class TextEditActorInsertTest {
   }
 
   @Test
+  public void dictationSpacesTextForTheStartOfAFieldWithoutACursor() {
+    AccessibilityNodeInfo node = AccessibilityNodeInfo.obtain();
+    node.setClassName("android.widget.EditText");
+    node.setEditable(true);
+    node.setText("Hello");
+    node.setTextSelection(-1, -1);
+    node.addAction(AccessibilityNodeInfo.ACTION_SET_SELECTION);
+    AccessibilityNodeInfoCompat field = AccessibilityNodeInfoCompat.wrap(node);
+    assertEquals("", AiDictation.Companion.textBeforeCursor(field));
+    assertEquals("Hello", AiDictation.Companion.textAfterCursor(field));
+    // Where the text goes.
+    checkInsertion("Hello", false, -1, -1, "Did you book that lunch?Hello", 24);
+  }
+
+  @Test
+  public void dictationSpacesTextAroundTheSelection() {
+    AccessibilityNodeInfo node = AccessibilityNodeInfo.obtain();
+    node.setClassName("android.widget.EditText");
+    node.setEditable(true);
+    node.setText("Hello there");
+    node.setTextSelection(5, 5);
+    node.addAction(AccessibilityNodeInfo.ACTION_SET_SELECTION);
+    AccessibilityNodeInfoCompat field = AccessibilityNodeInfoCompat.wrap(node);
+    assertEquals("Hello", AiDictation.Companion.textBeforeCursor(field));
+    assertEquals(" there", AiDictation.Companion.textAfterCursor(field));
+  }
+
+  @Test
   public void telegramPlaceholderWithoutHintFlagIsNotInserted() {
     checkInsertion("Message", false, false, true, 0, 0, "Did you book that lunch?", 24);
   }

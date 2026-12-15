@@ -167,7 +167,7 @@ None of these commands has a gesture by default. To give one a gesture, see [](#
 
 #### Commands with focus outside a text field {#typing-editing-no-field}
 
-When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count** and **Read text field** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
+When focus isn't on a text field, **Paste**, **Cut**, **Clear text**, **New line**, **Copy to start of document**, **Copy to end of document**, **Delete to start of document**, **Delete to end of document**, **Character count**, **Read text field** and **Dictate** act on the text field with input focus, or else on the first text field of the current window in reading order. Focus doesn't move. With no text field on the screen, SandFly says "Not editable".
 
 ### Clipboard history {#typing-clipboard-history}
 
@@ -216,9 +216,9 @@ Text that isn't in a text field, such as a message, can be edited and copied but
 
 #### Dictate into a text field {#typing-dictate}
 
-The **Dictate** command types what you say into the focused text field, at the cursor.
+The **Dictate** command types what you say into the focused text field, at the cursor. When focus isn't on a text field, it types into the text field with input focus, or else into the first text field of the current window in reading order, as **Paste** does; see [](#typing-editing-no-field). In a text field without input focus, the text goes at the cursor of the field, or at the start of its text when it has none.
 
-1. Move focus to a text field.
+1. Move focus to a text field, or to any item of a screen with a text field.
 2. Run **Dictate**. A chime plays, and recording starts. Speech is silenced while SandFly records.
 3. Speak. Recording goes on through pauses.
 4. Run **Dictate** again. A second chime plays, and SandFly types the text.
