@@ -58,6 +58,7 @@ import io.github.aaron_gh.sandfly.braille.common.DisplayKeyOverrides;
 import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleCharacter;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme;
 import io.github.aaron_gh.sandfly.braille.interfaces.BrailleDisplayForBrailleIme.ResultForDisplay;
@@ -411,7 +412,9 @@ public class BdController implements Controller {
     if (!behaviorDisplayer.isBrailleDisplayConnected()) {
       return;
     }
-    CharSequence cells = BrailleUserPreferences.readMathCodeIsNemeth(context) ? nemeth : ueb;
+    boolean useNemeth = BrailleUserPreferences.readMathCodeIsNemeth(context);
+    BrailleExplorerKeys.setNemethShown(useNemeth);
+    CharSequence cells = useNemeth ? nemeth : ueb;
     if (cells == null) {
       cellsContentManager.dismissTimedMessage();
       return;

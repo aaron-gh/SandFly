@@ -55,6 +55,7 @@ import io.github.aaron_gh.sandfly.braille.common.FeedbackManager;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker.AnnounceType;
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderActionPerformer.ScreenReaderAction;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleDisplay.CustomLabelAction;
+import io.github.aaron_gh.sandfly.braille.interfaces.BrailleExplorerKeys;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.ClassLoadingCache;
 import com.google.errorprone.annotations.CanIgnoreReturnValue;
@@ -216,6 +217,11 @@ public class EventManager implements EventConsumer {
       }
       feedbackManager.emitFeedback(FeedbackManager.Type.NAVIGATE_OUT_OF_BOUNDS);
     } else {
+      // An explorer that is on, such as the math explorer, takes its commands first, before the
+      // equation it shows is dismissed.
+      if (BrailleExplorerKeys.isActive() && offerToExplorer(event)) {
+        return true;
+      }
       if (handleHigherPriorityCommands(event)) {
         return true;
       }
@@ -235,6 +241,31 @@ public class EventManager implements EventConsumer {
       feedbackManager.emitFeedback(FeedbackManager.Type.UNKNOWN_COMMAND);
     }
     return false;
+  }
+
+  /** Offers a command to the explorer that is on, as the move it stands for. */
+  private boolean offerToExplorer(BrailleInputEvent event) {
+    BrailleExplorerKeys.Action action;
+    int index = -1;
+    switch (event.getCommand()) {
+      case BrailleInputEvent.CMD_NAV_ITEM_NEXT -> action = BrailleExplorerKeys.Action.NEXT;
+      case BrailleInputEvent.CMD_NAV_ITEM_PREVIOUS -> action = BrailleExplorerKeys.Action.PREVIOUS;
+      case BrailleInputEvent.CMD_NAV_LINE_NEXT -> action = BrailleExplorerKeys.Action.ZOOM_IN;
+      case BrailleInputEvent.CMD_NAV_LINE_PREVIOUS -> action = BrailleExplorerKeys.Action.ZOOM_OUT;
+      case BrailleInputEvent.CMD_NAV_TOP -> action = BrailleExplorerKeys.Action.FIRST;
+      case BrailleInputEvent.CMD_NAV_BOTTOM -> action = BrailleExplorerKeys.Action.LAST;
+      case BrailleInputEvent.CMD_KEY_ENTER, BrailleInputEvent.CMD_ACTIVATE_CURRENT ->
+          action = BrailleExplorerKeys.Action.ACTIVATE;
+      case BrailleInputEvent.CMD_LONG_PRESS_CURRENT ->
+          action = BrailleExplorerKeys.Action.WHERE_AM_I;
+      case BrailleInputEvent.CMD_GLOBAL_BACK -> action = BrailleExplorerKeys.Action.EXIT;
+      case BrailleInputEvent.CMD_ROUTE -> {
+        action = BrailleExplorerKeys.Action.ROUTE;
+        index = cellsContentConsumer.getTextIndexInWhole(event.getArgument());
+      }
+      default -> action = BrailleExplorerKeys.Action.OTHER;
+    }
+    return BrailleExplorerKeys.offer(action, index);
   }
 
   /**

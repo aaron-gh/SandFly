@@ -156,4 +156,19 @@ class MathSpeechTest {
     assertTrue(BioSequences.find("A cat sat on a mat today.").isEmpty())
     assertEquals("ACGUACGUACGUACGU", BioSequences.find("1 acgu acgu 9 acgu acgu").first().residues)
   }
+
+  @Test
+  fun routesAndMovesByKeys() {
+    val math = LatexParser.parse("\\frac{x+1}{2}=y")
+    val nav = MathNavigator(context, math)
+    // ⠹⠭⠬⠂⠌⠆⠼⠀⠨⠅⠀⠽: cell 1 is the x of the numerator.
+    val part = MathBrailleParts.partAt(math, 1) { root, mark -> NemethWriter.write(root, mark) }
+    assertEquals(MathNode.Ident("x"), part)
+    assertEquals("x", nav.moveTo(part!!))
+    assertEquals("in numerator, x", nav.whereAmI())
+    assertEquals("1", nav.last())
+    assertEquals("x", nav.first())
+    val y = MathBrailleParts.partAt(math, 11) { root, mark -> NemethWriter.write(root, mark) }
+    assertEquals("y", nav.moveTo(y!!))
+  }
 }

@@ -151,6 +151,8 @@ class ChartNavigator(private val context: Context, val chart: Chart, private val
 
   override fun speakCurrent(): String = current()
 
+  override fun currentText(): String = speech.point(chart, series, pointIndex)
+
   override fun speakAll(): String = speech.summary(chart)
 
   override fun next(): String {
@@ -163,6 +165,27 @@ class ChartNavigator(private val context: Context, val chart: Chart, private val
     if (pointIndex == 0) return s(R.string.chart_start)
     pointIndex--
     return current()
+  }
+
+  override fun first(): String {
+    pointIndex = 0
+    return current()
+  }
+
+  override fun last(): String {
+    pointIndex = series.points.size - 1
+    return current()
+  }
+
+  /** Which series and point: "series 2 of 3, Osaka, point 4 of 12". */
+  override fun whereAmI(): String {
+    val name = series.name ?: s(R.string.chart_unnamed_series)
+    return listOf(
+        s(R.string.chart_series, seriesIndex + 1, chart.series.size, name),
+        s(R.string.chart_point_of, pointIndex + 1, series.points.size),
+        speech.point(chart, series, pointIndex),
+      )
+      .joinToString(", ")
   }
 
   /** The next series, at the same point. */

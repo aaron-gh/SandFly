@@ -202,6 +202,16 @@ class SequenceNavigator(private val context: Context, val sequence: BioSequences
     return speakCurrent()
   }
 
+  override fun first(): String {
+    if (base >= 0) base = 0 else group = 0
+    return speakCurrent()
+  }
+
+  override fun last(): String {
+    if (base >= 0) base = minOf(2, residues.length - group * 3 - 1) else group = groups - 1
+    return speakCurrent()
+  }
+
   override fun zoomIn(): String {
     if (!nucleic || base >= 0) return s(R.string.math_zoomed_in)
     base = 0
@@ -228,6 +238,17 @@ interface PartExplorer {
   fun zoomIn(): String
 
   fun zoomOut(): String
+
+  /** The words for the current part, for a braille display, without sounds. */
+  fun currentText(): String = speakCurrent()
+
+  /** Home and End: the first or last part on this level. */
+  fun first(): String = speakCurrent()
+
+  fun last(): String = speakCurrent()
+
+  /** Where the current part is. */
+  fun whereAmI(): String = speakCurrent()
 
   /** Double tap: reads the whole by default. */
   fun activate(): String = speakAll()

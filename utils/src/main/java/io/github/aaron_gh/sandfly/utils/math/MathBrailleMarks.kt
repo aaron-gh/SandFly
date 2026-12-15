@@ -41,3 +41,50 @@ internal class MathBrailleMarks {
     }
   }
 }
+
+/** Which part of an equation a braille cell shows, for routing keys. */
+object MathBrailleParts {
+  /** Most parts tried; larger equations route to the whole. */
+  private const val MAX_PARTS = 300
+
+  /**
+   * The smallest part of [root] whose cells include [cell], counted from 0 in the braille of
+   * [root] that [write] gives, or null. Each part is written with its marks, as MathCAT finds a
+   * routed node by brailling again.
+   */
+  fun partAt(root: MathNode, cell: Int, write: (MathNode, MathNode?) -> String): MathNode? {
+    var best: MathNode? = null
+    var bestSize = Int.MAX_VALUE
+    var tried = 0
+    fun visit(node: MathNode) {
+      if (tried++ > MAX_PARTS) return
+      val cells = write(root, node)
+      val marked = cells.indices.filter { cells[it].code and 0xC0 != 0 && cells[it] in '\u2800'..'\u28ff' }
+      if (marked.isNotEmpty()) {
+        val from = marked.first()
+        val to = marked.last()
+        if (cell in from..to && to - from < bestSize) {
+          best = node
+          bestSize = to - from
+        }
+      }
+      children(node).forEach { visit(it) }
+    }
+    children(root).forEach { visit(it) }
+    return best
+  }
+
+  private fun children(node: MathNode): List<MathNode> =
+    when (node) {
+      is MathNode.Row -> node.children
+      is MathNode.Frac -> listOf(node.num, node.den)
+      is MathNode.Root -> listOfNotNull(node.index, node.radicand)
+      is MathNode.Scripts -> listOfNotNull(node.base, node.sub, node.sup)
+      is MathNode.UnderOver -> listOfNotNull(node.base, node.under, node.over)
+      is MathNode.Fenced -> listOf(node.body)
+      is MathNode.Table -> node.rows.flatten()
+      is MathNode.Chem -> listOf(node.body)
+      is MathNode.Styled -> listOf(node.body)
+      else -> emptyList()
+    }
+}

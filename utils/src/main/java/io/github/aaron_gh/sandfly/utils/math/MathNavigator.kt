@@ -27,6 +27,11 @@ class MathNavigator(private val context: Context, val root: MathNode) : PartExpl
 
   private val levels = ArrayList<Level>()
 
+  private companion object {
+    /** Deepest a routing key search goes. */
+    const val MAX_DEPTH = 64
+  }
+
   init {
     // The items of a row, or the whole of anything else, such as a lone fraction or matrix.
     val top = if (root is MathNode.Row) partsOf(root) else emptyList()
@@ -74,6 +79,49 @@ class MathNavigator(private val context: Context, val root: MathNode) : PartExpl
     val level = levels.last()
     level.index += if (forward) 1 else -1
     return (left + speakEntering(level.current)).joinToString(", ")
+  }
+
+  /** Moves to the first part on this level. */
+  override fun first(): String {
+    levels.last().index = 0
+    return speakEntering(current)
+  }
+
+  /** Moves to the last part on this level. */
+  override fun last(): String {
+    val level = levels.last()
+    level.index = level.parts.size - 1
+    return speakEntering(current)
+  }
+
+  /**
+   * Moves to [target], a part of the equation such as the one under a braille routing key, and
+   * says it. Null when it isn't a part the explorer can move to.
+   */
+  fun moveTo(target: MathNode): String? {
+    val path = ArrayList<Level>()
+    fun search(parts: List<Part>): Boolean {
+      parts.forEachIndexed { i, part ->
+        val level = Level(parts, i)
+        path.add(level)
+        if (part.node === target) return true
+        val inner = part.parts ?: partsOf(part.node)
+        if (inner.isNotEmpty() && path.size < MAX_DEPTH && search(inner)) return true
+        path.removeAt(path.size - 1)
+      }
+      return false
+    }
+    if (!search(levels.first().parts)) return null
+    levels.clear()
+    levels.addAll(path)
+    return speakEntering(current)
+  }
+
+  /** Where the current part is, from the whole equation in: its place in each part around it. */
+  override fun whereAmI(): String {
+    val places = levels.mapNotNull { it.current.place }
+    val words = speech.speakPart(current.node, null)
+    return (places.reversed().map { s(R.string.math_in, it) } + words).joinToString(", ")
   }
 
   /** Moves into the current part, to its first part. */
