@@ -285,8 +285,9 @@ When the rule names the item you inspected, the **Inspected item** group has **R
 - **When text changes**, **When the screen changes**, **When a list scrolls**, **When the cursor moves**, **When an item is clicked**, **When an item is long-clicked** and **When an edit field gets input focus**, for any item or one item
 - **Every number of minutes** and **Every day at a time**
 - **When a button setting is pressed**
+- **When an audio device connects** and **When an audio device disconnects**, with **Device name**, a text that the name of the device has, or empty for any device. The steps have the values `{audio.device}`, `{audio.type}` and `{audio.connected}`, as in [](#macros-audio-devices).
 
-Timed triggers run only while the script runs.
+Timed triggers and audio device triggers run only while the script runs. To run them with the screen off, turn on **Keep running with the screen off** in **About**, then on the page of the script.
 
 A trigger doesn't run while a macro runs, such as a command whose first step opened a window or moved focus. A command or a button setting stops the macro that runs.
 

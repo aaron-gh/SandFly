@@ -136,6 +136,7 @@ class ScriptManager(
   @Volatile private var appliedSpeechStateVersion = 0L
   @Volatile private var rules = ScriptRules.EMPTY
   @Volatile private var bindings = ScriptBindings.EMPTY
+  @Volatile private var audioDeviceHooks = false
 
   init {
     store.addListener(this)
@@ -477,6 +478,7 @@ class ScriptManager(
       events.clear()
       actions.clear()
       bindings = ScriptBindings.EMPTY
+      audioDeviceHooks = false
       rules = ScriptRules.EMPTY
       rulesSource = emptyList()
       Looper.myLooper()?.quitSafely()
@@ -497,6 +499,13 @@ class ScriptManager(
 
   override fun onButtonPressed(id: String, key: String) = onScriptThread {
     loaded[id]?.notify("button", jsonObject("key" to key))
+  }
+
+  override fun wantsAudioDevices(): Boolean = audioDeviceHooks
+
+  override fun onAudioDevice(name: String, type: String, connected: Boolean) = onScriptThread {
+    val data = jsonObject("name" to name, "type" to type, "connected" to connected)
+    loaded.values.toList().forEach { it.notify(AUDIO_DEVICE_HOOK, data) }
   }
 
   fun appInfo(): JSONObject = activation.appInfo
@@ -525,6 +534,7 @@ class ScriptManager(
     events.update(runtimes)
     actions.update(runtimes)
     bindings = ScriptBindings.of(runtimes, store)
+    audioDeviceHooks = runtimes.any { AUDIO_DEVICE_HOOK in it.hooks }
   }
 
   fun onScriptError(runtime: ScriptRuntime, message: String, interrupted: Boolean) {
@@ -711,6 +721,7 @@ class ScriptManager(
 
   private companion object {
     const val PRELUDE_ASSET = "scripting/prelude.lua"
+    const val AUDIO_DEVICE_HOOK = "audioDevice"
     const val UNLOAD_LIMIT_MS = 250L
     const val WINDOWS_DEBOUNCE_MS = 100L
     const val TOUCH_HOLD_WAIT_S = 5L

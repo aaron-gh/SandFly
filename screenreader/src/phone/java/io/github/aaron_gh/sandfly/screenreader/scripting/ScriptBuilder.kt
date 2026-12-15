@@ -308,8 +308,8 @@ object ScriptBuilder {
       when (entry.optString("when")) {
         "" -> {}
         WHEN_NOTIFICATION -> needed += ScriptPermission.NOTIFICATIONS
-        // Timers and buttons read nothing on screen; the other triggers' hooks do.
-        WHEN_EVERY, WHEN_DAILY, WHEN_BUTTON -> {}
+        // Timers, buttons and audio devices read nothing on screen; the other triggers' hooks do.
+        WHEN_EVERY, WHEN_DAILY, WHEN_BUTTON, WHEN_AUDIO_CONNECT, WHEN_AUDIO_DISCONNECT -> {}
         else -> needed += ScriptPermission.SCREEN
       }
     }
@@ -361,7 +361,7 @@ object ScriptBuilder {
     when (val kind = trigger.optString("when")) {
       WHEN_FOCUS -> queryProblem(trigger.optJSONObject("match"), required = true)
       in NODE_TRIGGERS -> queryProblem(trigger.optJSONObject("match"), required = false)
-      WHEN_ANNOUNCEMENT, WHEN_NOTIFICATION, WHEN_APP, WHEN_APP_LEAVE, WHEN_WINDOW -> null
+      WHEN_ANNOUNCEMENT, WHEN_NOTIFICATION, WHEN_APP, WHEN_APP_LEAVE, WHEN_WINDOW, WHEN_AUDIO_CONNECT, WHEN_AUDIO_DISCONNECT -> null
       WHEN_EVERY -> if (trigger.optInt("minutes") in 1..1440) null else "Every needs 1 to 1440 minutes"
       WHEN_DAILY -> if (TIME.matches(trigger.optString("time"))) null else "The time is HH:MM"
       WHEN_BUTTON -> if (trigger.optString("setting").isEmpty()) "Choose a button setting" else null
@@ -498,6 +498,12 @@ end
           append("  end, 20000)\nend\n")
         }
         WHEN_BUTTON -> append("sf.onButton(function(key) if key == ${lua(trigger.optString("setting"))} then __sf_brun($file) end end)\n")
+        WHEN_AUDIO_CONNECT, WHEN_AUDIO_DISCONNECT -> {
+          val connected = kind == WHEN_AUDIO_CONNECT
+          val text = lua(trigger.optString("text").lowercase())
+          append("sf.onAudioDevice(function(d) if d.connected == $connected and __sf_bhas(d.name, $text) then ")
+          append("__sf_btrun($file, { ['audio.device'] = d.name, ['audio.type'] = d.type, ['audio.connected'] = d.connected and 'on' or 'off' }) end end)\n")
+        }
       }
     }
     for (change in speech) {
@@ -536,6 +542,18 @@ end
       WHEN_EVERY -> context.resources.getQuantityString(R.plurals.script_builder_when_every_value, trigger.optInt("minutes"), trigger.optInt("minutes"))
       WHEN_DAILY -> context.getString(R.string.script_builder_when_daily_value, trigger.optString("time"))
       WHEN_BUTTON -> context.getString(R.string.script_builder_when_button_value, settingTitle(trigger.optString("setting"), null))
+      WHEN_AUDIO_CONNECT, WHEN_AUDIO_DISCONNECT -> {
+        val connect = kind == WHEN_AUDIO_CONNECT
+        val name = trigger.optString("text")
+        when {
+          name.isEmpty() -> context.getString(if (connect) R.string.script_builder_when_audio_connect else R.string.script_builder_when_audio_disconnect)
+          else ->
+            context.getString(
+              if (connect) R.string.script_builder_when_audio_connect_value else R.string.script_builder_when_audio_disconnect_value,
+              name,
+            )
+        }
+      }
       in NODE_TRIGGERS -> {
         val name = context.getString(NODE_TRIGGER_TITLES.getValue(kind))
         if (item == null) name else context.getString(R.string.script_builder_trigger_item_value, name, item)
@@ -578,6 +596,8 @@ end
   const val WHEN_EVERY = "every"
   const val WHEN_DAILY = "daily"
   const val WHEN_BUTTON = "button"
+  const val WHEN_AUDIO_CONNECT = "audioConnect"
+  const val WHEN_AUDIO_DISCONNECT = "audioDisconnect"
   const val WHEN_SPEECH = "speech"
 
   /** Triggers on an item, which may name the item, by the hooks that run them. */

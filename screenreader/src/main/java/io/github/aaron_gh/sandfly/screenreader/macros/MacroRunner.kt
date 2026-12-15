@@ -32,6 +32,7 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.AiTextRequests
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.SandFlyLabelManager
@@ -165,6 +166,34 @@ object MacroRunner {
     }
     start(service, macro, sayNotMet = false, onDone = null, values = values)
     return true
+  }
+
+  /** Whether one of the user's macros runs when an audio output connects or disconnects. */
+  @JvmStatic
+  fun runsOnAudioDevices(service: SandFlyService): Boolean =
+    Macros.useAudioDevices(Macros.read(SharedPreferencesUtils.getSharedPreferences(service)))
+
+  /**
+   * Runs the user's macros that [changes] start, one after another, each with the values of its
+   * change. Like a script's trigger, it leaves a macro running alone and runs none then: a step of
+   * that macro can turn Bluetooth off and on, which would run the macro again.
+   */
+  @JvmStatic
+  fun runOnAudioDevices(service: SandFlyService, changes: List<AudioDeviceChanges.Change>) {
+    val macros = Macros.read(SharedPreferencesUtils.getSharedPreferences(service))
+    val runs = changes.flatMap { change -> Macros.runBy(macros, change).map { it to change } }
+    if (runs.isEmpty()) return
+    if (isRunning()) {
+      Log.w(TAG, "Macros not run for an audio output change: another macro is running")
+      return
+    }
+    runInTurn(service, runs)
+  }
+
+  private fun runInTurn(service: SandFlyService, runs: List<Pair<Macros.Macro, AudioDeviceChanges.Change>>) {
+    val (macro, change) = runs.firstOrNull() ?: return
+    if (SandFlyService.getInstance() !== service) return
+    start(service, macro, sayNotMet = false, onDone = { runInTurn(service, runs.drop(1)) }, values = Macros.audioValues(change))
   }
 
   private const val UNSAVED_ID = ""
@@ -1177,6 +1206,7 @@ object MacroRunner {
         service.getSystemService(android.content.ClipboardManager::class.java)
           ?.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(service)?.toString().orEmpty()
       Macros.RunValue.BATTERY -> DeviceActions.batteryLevel(service)?.toString()
+      Macros.RunValue.AUDIO -> AudioDeviceChanges.connected(service).keys.joinToString(", ")
       Macros.RunValue.TIME -> values[name] ?: android.text.format.DateFormat.getTimeFormat(service).format(java.util.Date())
       Macros.RunValue.DATE -> values[name] ?: android.text.format.DateFormat.getLongDateFormat(service).format(java.util.Date())
       null -> null

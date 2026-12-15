@@ -482,4 +482,10 @@
     <string name="macro_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
     <!-- Name of the command that opens a menu of the macros in a folder of the macros of an app. name is the folder's name, app the app's name. [CHAR LIMIT=NONE] -->
     <string name="macro_app_folder_command">Macro folder <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <!-- Setting of a macro: runs it when an audio device, such as Bluetooth headphones, connects. Its choices: Off, Any device, Bluetooth device, Wired headphones, and device names. [CHAR LIMIT=NONE] -->
+    <string name="macro_on_connect">Run when an audio device connects</string>
+    <!-- Setting of a macro: runs it when an audio device, such as Bluetooth headphones, disconnects. [CHAR LIMIT=NONE] -->
+    <string name="macro_on_disconnect">Run when an audio device disconnects</string>
+    <!-- The names of the connected audio devices, such as Bluetooth headphones, in the list of values of Insert value. [CHAR LIMIT=40] -->
+    <string name="macro_value_audio">Connected audio devices</string>
 </resources>

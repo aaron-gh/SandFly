@@ -171,7 +171,7 @@ A script can't name SandFly in `apps`. Scripts for all apps stay loaded, so thei
 
 *Version 5.* A script with `keepLoaded = true`, such as a talking clock or reminders, can stay loaded while the screen is off. The user turns this on with **Keep running with the screen off** on the page of the script; it is off when the script is installed, and a script can't turn it on. Only scripts without `apps` and without `onDemand` can have `keepLoaded`.
 
-While the screen is off, timers, requests and `sf.speak` work, and hooks for the screen, such as `onFocus`, don't run. Timers don't wake the phone, so they can run late while the phone sleeps.
+While the screen is off, timers, requests, `sf.speak` and `onAudioDevice` work, and hooks for the screen, such as `onFocus`, don't run. Timers don't wake the phone, so they can run late while the phone sleeps.
 
 ### Scripts loaded on demand
 
@@ -480,6 +480,7 @@ stop() -- removes it
 | `sf.onEvent` | For every accessibility event in every app. | `{ type, package, className, text, contentDescription, beforeText, password, windowId, time }`, with `changeTypes` for content and window changes, and `notification` (as given to `onNotification`) for notifications. `type` is the event type in lower camel case, such as `'viewClicked'` or `'windowStateChanged'`. | `events` |
 | `sf.onSettingChange` | When one of the settings of the script changes, by the user or by `sf.settings.set`. | The key and the new value. | none |
 | `sf.onButton` | When the user presses a button setting of the script. | The key. | none |
+| `sf.onAudioDevice` | *Version 9.* About 1.5 seconds after an audio output, such as Bluetooth or wired headphones, connects or disconnects. Outputs connected when SandFly starts don't count, nor one that disconnects and connects again within that time. | `{ name, type, connected }`. `type` is `'bluetooth'`, which includes hearing aids, or `'wired'`, which includes USB audio. `connected` is `false` when it disconnected. | none |
 | `sf.onActions` | When SandFly builds the Actions menu for an item. | The item. Return a list of `{ title, run }`. | `input` |
 
 `node` is the item the event came from, or `nil`. The text of a password field is `nil` without the `passwords` permission. Hooks with `node` get events only from the apps the script runs in. Events from SandFly itself never reach scripts. SandFly drops `onEvent` events while 100 are waiting for the script.

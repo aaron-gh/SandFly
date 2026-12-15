@@ -398,6 +398,8 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
         ScriptBuilder.WHEN_EVERY to getString(R.string.script_builder_when_every),
         ScriptBuilder.WHEN_DAILY to getString(R.string.script_builder_when_daily),
         ScriptBuilder.WHEN_BUTTON to getString(R.string.script_builder_when_button),
+        ScriptBuilder.WHEN_AUDIO_CONNECT to getString(R.string.script_builder_when_audio_connect),
+        ScriptBuilder.WHEN_AUDIO_DISCONNECT to getString(R.string.script_builder_when_audio_disconnect),
       )
 
   private fun addTrigger() {
@@ -427,6 +429,12 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
         ScriptBuilder.WHEN_EVERY -> askMinutes(null) { trigger.put("minutes", it); add() }
         ScriptBuilder.WHEN_DAILY -> askTime(null) { trigger.put("time", it); add() }
         ScriptBuilder.WHEN_BUTTON -> chooseButton(null) { trigger.put("setting", it); add() }
+        ScriptBuilder.WHEN_AUDIO_CONNECT, ScriptBuilder.WHEN_AUDIO_DISCONNECT ->
+          askText(getString(R.string.script_builder_device_name), hint = getString(R.string.script_builder_has_text_optional), inputType = InputType.TYPE_CLASS_TEXT) { text, _, _ ->
+            trigger.put("text", text)
+            add()
+            null
+          }
         else -> add()
       }
     }
@@ -479,6 +487,7 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
     val minutes = getString(R.string.script_builder_minutes)
     val time = getString(R.string.script_builder_time)
     val button = getString(R.string.script_builder_when_button)
+    val deviceName = getString(R.string.script_builder_device_name)
     val remove = getString(R.string.script_builder_remove)
     val options = mutableListOf(steps)
     when (kind) {
@@ -491,6 +500,7 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
       ScriptBuilder.WHEN_EVERY -> options += minutes
       ScriptBuilder.WHEN_DAILY -> options += time
       ScriptBuilder.WHEN_BUTTON -> options += button
+      ScriptBuilder.WHEN_AUDIO_CONNECT, ScriptBuilder.WHEN_AUDIO_DISCONNECT -> options += deviceName
     }
     options += remove
     fun change(block: (JSONObject) -> Unit) = edit { block(it.getJSONArray(BuiltScriptMacros.TRIGGERS).getJSONObject(index)) }
@@ -507,6 +517,11 @@ class ScriptBuilderFragment : ScriptBuilderBaseFragment() {
         minutes -> askMinutes(trigger.optInt("minutes")) { value -> change { it.put("minutes", value) } }
         time -> askTime(trigger.optString("time")) { value -> change { it.put("time", value) } }
         button -> chooseButton(trigger.optString("setting")) { value -> change { it.put("setting", value) } }
+        deviceName ->
+          askText(deviceName, trigger.optString("text"), hint = getString(R.string.script_builder_has_text_optional), inputType = InputType.TYPE_CLASS_TEXT) { value, _, _ ->
+            change { it.put("text", value) }
+            null
+          }
         else -> edit { it.getJSONArray(BuiltScriptMacros.TRIGGERS).removeAt(index) }
       }
     }

@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.Rect
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
@@ -109,6 +110,52 @@ class MacrosTest {
     assertEquals(listOf(silent, spoken), Macros.fromJson(Macros.toJson(listOf(silent, spoken))))
     assertEquals(silent, Macros.macroFromJson(Macros.macroToJson(silent)))
     assertFalse(Macros.toJson(listOf(spoken)).contains("silentStop"))
+  }
+
+  @Test
+  fun audioDeviceTriggersSurviveJson_andUnknownOrNamelessOnesAreDropped() {
+    val named = Macro("a", "Buds", emptyList(), onConnect = Macros.AudioDevices(Macros.AudioDevices.Kind.NAMED, "Galaxy Buds2"))
+    val both =
+      Macro(
+        "b",
+        "Any",
+        emptyList(),
+        onConnect = Macros.AudioDevices(Macros.AudioDevices.Kind.BLUETOOTH),
+        onDisconnect = Macros.AudioDevices(Macros.AudioDevices.Kind.WIRED),
+      )
+    val none = Macro("c", "None", emptyList())
+    assertEquals(listOf(named, both, none), Macros.fromJson(Macros.toJson(listOf(named, both, none))))
+    assertEquals(named, Macros.macroFromJson(Macros.macroToJson(named)))
+    assertFalse(Macros.toJson(listOf(none)).contains("onConnect"))
+
+    val saved =
+      JSONArray()
+        .put(JSONObject().put("id", "d").put("name", "D").put("onConnect", JSONObject().put("kind", "radio")))
+        .put(JSONObject().put("id", "e").put("name", "E").put("onConnect", JSONObject().put("kind", "named").put("name", "  ")))
+    assertEquals(listOf(null, null), Macros.fromJson(saved.toString()).map { it.onConnect })
+  }
+
+  @Test
+  fun audioDeviceChangesRunTheMacrosTheyMatch() {
+    val any = Macro("any", "Any", emptyList(), onConnect = Macros.AudioDevices(Macros.AudioDevices.Kind.ANY))
+    val bluetooth = Macro("bt", "BT", emptyList(), onConnect = Macros.AudioDevices(Macros.AudioDevices.Kind.BLUETOOTH))
+    val wiredOff = Macro("wired", "Wired", emptyList(), onDisconnect = Macros.AudioDevices(Macros.AudioDevices.Kind.WIRED))
+    val buds = Macro("buds", "Buds", emptyList(), onConnect = Macros.AudioDevices(Macros.AudioDevices.Kind.NAMED, "galaxy buds2"))
+    val plain = Macro("plain", "Plain", emptyList())
+    val macros = listOf(any, bluetooth, wiredOff, buds, plain)
+    val budsOn = AudioDeviceChanges.Change("Galaxy Buds2", AudioDeviceChanges.Kind.BLUETOOTH, connected = true)
+    val jackOn = AudioDeviceChanges.Change("Headphones", AudioDeviceChanges.Kind.WIRED, connected = true)
+    val jackOff = jackOn.copy(connected = false)
+
+    assertEquals(listOf(any, bluetooth, buds), Macros.runBy(macros, budsOn))
+    assertEquals(listOf(any), Macros.runBy(macros, jackOn))
+    assertEquals(listOf(wiredOff), Macros.runBy(macros, jackOff))
+    assertTrue(Macros.useAudioDevices(macros))
+    assertFalse(Macros.useAudioDevices(listOf(plain)))
+    assertEquals(
+      mapOf("audio.device" to "Headphones", "audio.type" to "wired", "audio.connected" to "off"),
+      Macros.audioValues(jackOff),
+    )
   }
 
   @Test

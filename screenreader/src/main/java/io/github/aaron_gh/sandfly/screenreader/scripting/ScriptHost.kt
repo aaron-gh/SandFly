@@ -105,6 +105,12 @@ interface ScriptHost {
   /** A SandFly command [value] about to run, by gesture, key, menu or a script or macro. */
   fun onCommand(value: String) {}
 
+  /** Whether a loaded script has an onAudioDevice hook. Can be called on any thread. */
+  fun wantsAudioDevices(): Boolean = false
+
+  /** The audio output [name] of [type], bluetooth or wired, connected, or disconnected. */
+  fun onAudioDevice(name: String, type: String, connected: Boolean) {}
+
   fun shutdown()
 }
 

@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.macros
 import android.content.Context
 import android.os.Bundle
 import android.text.InputType
+import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import androidx.fragment.app.Fragment
@@ -27,6 +28,8 @@ import androidx.preference.PreferenceGroup
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
+import io.github.aaron_gh.sandfly.screenreader.audio.SpeakerDevices
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
@@ -557,6 +560,16 @@ class MacroFragment : MacroEditorFragment() {
       }
       screen.action(getString(R.string.macro_folder), macro.folder ?: getString(R.string.macro_no_folder)) {
         chooseFolder()
+      }
+      screen.action(getString(R.string.macro_on_connect), audioDevicesText(macro.onConnect)) {
+        chooseAudioDevices(R.string.macro_on_connect, macro.onConnect) { devices ->
+          macro()?.let { Macros.update(prefs, it.copy(onConnect = devices)) }
+        }
+      }
+      screen.action(getString(R.string.macro_on_disconnect), audioDevicesText(macro.onDisconnect)) {
+        chooseAudioDevices(R.string.macro_on_disconnect, macro.onDisconnect) { devices ->
+          macro()?.let { Macros.update(prefs, it.copy(onDisconnect = devices)) }
+        }
       }
       screen.switch(getString(R.string.macro_in_actions), macro.inActions) { checked ->
         macro()?.let { Macros.update(prefs, it.copy(inActions = checked)) }
@@ -1363,6 +1376,41 @@ class MacroFragment : MacroEditorFragment() {
         rebuild()
         null
       }
+    }
+  }
+
+  /** The name of the choice [devices] of Run when an audio device connects or disconnects. */
+  private fun audioDevicesText(devices: Macros.AudioDevices?): String =
+    when (devices?.kind) {
+      null -> getString(R.string.quick_settings_off)
+      Macros.AudioDevices.Kind.ANY -> getString(R.string.notification_bluetooth_any)
+      Macros.AudioDevices.Kind.BLUETOOTH -> getString(R.string.notification_type_bluetooth)
+      Macros.AudioDevices.Kind.WIRED -> getString(R.string.notification_type_wired)
+      Macros.AudioDevices.Kind.NAMED -> devices.name
+    }
+
+  /**
+   * Asks for the audio devices that run the macro, with [current] checked: none, any, Bluetooth,
+   * wired, or one by name among those connected now and seen before.
+   */
+  private fun chooseAudioDevices(@StringRes title: Int, current: Macros.AudioDevices?, then: (Macros.AudioDevices?) -> Unit) {
+    val context = requireContext()
+    val kinds = listOf(null) + listOf(Macros.AudioDevices.Kind.ANY, Macros.AudioDevices.Kind.BLUETOOTH, Macros.AudioDevices.Kind.WIRED).map { Macros.AudioDevices(it) }
+    val named =
+      SpeakerDevices.choices(
+          AudioDeviceChanges.connected(context).keys,
+          SpeakerDevices.seen(prefs, context),
+          setOfNotNull(current?.takeIf { it.kind == Macros.AudioDevices.Kind.NAMED }?.name),
+        )
+        .map { Macros.AudioDevices(Macros.AudioDevices.Kind.NAMED, it) }
+    val choices = kinds + named
+    val checked =
+      choices.indexOfFirst {
+        it?.kind == current?.kind && (current?.kind != Macros.AudioDevices.Kind.NAMED || it?.name.equals(current.name, ignoreCase = true))
+      }
+    choose(getString(title), choices.map { audioDevicesText(it) }, checked) { index ->
+      then(choices[index])
+      rebuild()
     }
   }
 
