@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.braille.common.R;
 import io.github.aaron_gh.sandfly.braille.common.SandFlySpeaker;
 import io.github.aaron_gh.sandfly.braille.translate.BrailleTranslator;
 import io.github.aaron_gh.sandfly.braille.translate.TranslatorFactory;
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.ImportedTables;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -147,7 +148,7 @@ public class BrailleLanguages {
     }
     List<Code> localeLanguageCodes =
         BrailleLanguages.getAvailableCodes(context).stream()
-            .filter(code -> !code.isInputOnly())
+            .filter(code -> !code.isInputOnly() && !code.isImported())
             .filter(code -> code.getLocale().getLanguage().equals(systemLocale.getLanguage()))
             .collect(toImmutableList());
     Optional<Code> firstLocaleCountryCode =
@@ -1069,6 +1070,17 @@ public class BrailleLanguages {
         return new EditBufferUnContracted(context, translator, sandFly);
       }
     },
+    // Tables that the user imported, as ImportedTables lists them.
+    IMPORTED_1(1),
+    IMPORTED_2(2),
+    IMPORTED_3(3),
+    IMPORTED_4(4),
+    IMPORTED_5(5),
+    IMPORTED_6(6),
+    IMPORTED_7(7),
+    IMPORTED_8(8),
+    IMPORTED_9(9),
+    IMPORTED_10(10),
     STUB(
         LOCALE_EN,
         ResourcesCompat.ID_NULL,
@@ -1094,6 +1106,9 @@ public class BrailleLanguages {
     private final boolean eightDot;
     @StringRes private final int stringId;
 
+    /** The slot of the imported table, 1 to 10, or 0 for a bundled table. */
+    private final int importedSlot;
+
     Code(
         Locale correspondingPrintLanguage,
         @StringRes int stringId,
@@ -1103,14 +1118,35 @@ public class BrailleLanguages {
       this.stringId = stringId;
       this.supportsContracted = supportsContracted;
       this.eightDot = eightDot;
+      this.importedSlot = 0;
+    }
+
+    Code(int importedSlot) {
+      this.locale = LOCALE_NONE;
+      this.stringId = ResourcesCompat.ID_NULL;
+      this.supportsContracted = false;
+      this.eightDot = false;
+      this.importedSlot = importedSlot;
     }
 
     /** Returns the user-facing name of the code, or null if the code is not user-facing. */
     public String getUserFacingName(Context context) {
+      if (isImported()) {
+        ImportedTables.Table table = ImportedTables.table(context, importedSlot);
+        return table == null ? "" : table.getTitle();
+      }
       return isAvailable(context) ? context.getResources().getString(stringId) : "";
     }
 
+    /** Whether this is a table that the user imported. */
+    public boolean isImported() {
+      return importedSlot > 0;
+    }
+
     public boolean isAvailable(Context context) {
+      if (isImported()) {
+        return ImportedTables.table(context, importedSlot) != null;
+      }
       if (stringId != ResourcesCompat.ID_NULL) {
         switch (this) {
           default -> {}
@@ -1125,10 +1161,21 @@ public class BrailleLanguages {
         SandFlySpeaker sandFly,
         BrailleTranslator translator,
         boolean contractedMode) {
+      if (isImported()) {
+        // An imported table is typed as contracted braille when its metadata says it is.
+        ImportedTables.Table table = ImportedTables.table(context, importedSlot);
+        if (table != null && table.contracted) {
+          return new EditBufferCommonContracted(context, translator, sandFly);
+        }
+      }
       return new EditBufferUnContracted(context, translator, sandFly);
     }
 
     public Locale getLocale() {
+      if (isImported()) {
+        ImportedTables.Table table = ImportedTables.table(importedSlot);
+        return table == null || table.locale == null ? LOCALE_NONE : table.locale;
+      }
       return locale;
     }
 
@@ -1141,6 +1188,10 @@ public class BrailleLanguages {
     }
 
     public boolean isEightDot() {
+      if (isImported()) {
+        ImportedTables.Table table = ImportedTables.table(importedSlot);
+        return table != null && table.eightDot;
+      }
       return eightDot;
     }
 
@@ -1157,7 +1208,7 @@ public class BrailleLanguages {
 
     /** Whether the table is for no language, such as Unicode braille. */
     public boolean hasNoLanguage() {
-      return locale.getLanguage().isEmpty();
+      return getLocale().getLanguage().isEmpty();
     }
   }
 

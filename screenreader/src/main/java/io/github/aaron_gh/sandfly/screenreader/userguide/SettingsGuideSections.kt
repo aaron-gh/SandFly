@@ -153,6 +153,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.braillecommands.BrailleCommandProfilesFragment" to "braille-commands-profiles",
       "$SANDFLY.speechdictionary.BrailleDictionaryFragment" to "braille-dictionaries",
       "$SANDFLY.braille.CustomBrailleCharactersFragment" to "braille-keyboard-custom-characters",
+      "$SANDFLY.braille.ImportedBrailleTablesFragment" to "braille-keyboard-languages",
       "$BRAILLE_IME.settings.BrailleImePreferencesActivity\$BrailleImePrefFragment" to "braille-keyboard",
       "$BRAILLE_IME.settings.BrailleImeGestureActivity\$BrailleImeGestureFragment" to "braille-keyboard-gestures",
       "$BRAILLE_IME.settings.BrailleImeGestureCommandActivity\$BrailleImeGestureCommandFragment" to "braille-keyboard-gestures",

@@ -31,6 +31,12 @@ public class LibLouis implements TranslatorFactory {
 
   @Override
   public BrailleTranslator create(Context context, String codeName, boolean contractedMode) {
+    int importedSlot = ImportedTables.slotOf(codeName);
+    if (importedSlot > 0) {
+      // A table that was deleted fails to compile, and translates nothing.
+      String path = ImportedTables.path(context, importedSlot);
+      return new LibLouisTranslator(context, codeName, path == null ? codeName + ".ctb" : path);
+    }
     switch (codeName) {
       case "AFRIKAANS" -> {
         return getBrailleTranslator(

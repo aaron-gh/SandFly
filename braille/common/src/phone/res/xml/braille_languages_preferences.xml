@@ -8,4 +8,7 @@
       app:key="@string/pref_braille_add_language_preference_key"
       app:icon="@drawable/quantum_gm_ic_add_gm_grey_24"
       app:title="@string/braille_add_a_language_preference_title"/>
+  <Preference
+      app:key="@string/pref_braille_imported_tables_key"
+      app:title="@string/braille_imported_tables_title"/>
 </PreferenceScreen>

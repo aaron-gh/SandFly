@@ -25,8 +25,11 @@ import io.github.aaron_gh.sandfly.braille.translate.TableLoader;
 import io.github.aaron_gh.sandfly.utils.BuildVersionUtils;
 import java.io.File;
 import java.lang.ref.WeakReference;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 
 /** A singleton class that loads LibLouis tables to device storage. */
 public class LiblouisLoader implements TableLoader {
@@ -41,25 +44,44 @@ public class LiblouisLoader implements TableLoader {
   private LiblouisLoader(Context context) {
     this.context = new WeakReference<>(context);
     this.ioExecutor = Executors.newSingleThreadExecutor();
-    // Extract tables to device storage so we can read tables before device is unlocked after
-    // reboot.
-    if (BuildVersionUtils.isAtLeastN()) {
-      context = ContextCompat.createDeviceProtectedStorageContext(context);
-    }
-    File customTablesDir = context.getExternalFilesDir(/* type= */ null);
-    File customTablesSubDir = new File(customTablesDir, "/liblouis/tables");
-    File[] files = customTablesSubDir.listFiles();
-    if (files != null && files.length != 0) {
-      // For external developer to use custom tables.
-      tablesDir = customTablesDir;
-    } else {
-      tablesDir = context.getDir("translator", Context.MODE_PRIVATE);
+    tablesDir = tablesDir(context);
+    if (!usesExternalTables(context)) {
       ensureDataFiles();
     }
     LouisTranslation.setTablesDir(tablesDir.getPath());
   }
 
-  public static LiblouisLoader getInstance(Context context) {
+  /**
+   * The directory that liblouis reads the bundled tables from, under liblouis/tables. Tables are
+   * extracted to device storage so they can be read before the device is unlocked after a reboot.
+   */
+  static File tablesDir(Context context) {
+    if (usesExternalTables(context)) {
+      return deviceStorage(context).getExternalFilesDir(/* type= */ null);
+    }
+    return deviceStorage(context).getDir("translator", Context.MODE_PRIVATE);
+  }
+
+  /** Whether tables put in the app's external files directory replace the bundled tables. */
+  private static boolean usesExternalTables(Context context) {
+    File customTablesDir = deviceStorage(context).getExternalFilesDir(/* type= */ null);
+    File customTablesSubDir = new File(customTablesDir, "/liblouis/tables");
+    File[] files = customTablesSubDir.listFiles();
+    // For external developer to use custom tables.
+    return files != null && files.length != 0;
+  }
+
+  private static Context deviceStorage(Context context) {
+    if (BuildVersionUtils.isAtLeastN()) {
+      Context storage = ContextCompat.createDeviceProtectedStorageContext(context);
+      if (storage != null) {
+        return storage;
+      }
+    }
+    return context;
+  }
+
+  public static synchronized LiblouisLoader getInstance(Context context) {
     if (instance == null) {
       instance = new LiblouisLoader(context);
     }
@@ -81,6 +103,26 @@ public class LiblouisLoader implements TableLoader {
   @Override
   public boolean isExtracted() {
     return dataFileState == FileState.FILES_EXTRACTED;
+  }
+
+  /**
+   * Waits up to [timeoutMs] for the bundled tables to be extracted, and says whether they can be
+   * read. Not on the main thread.
+   */
+  boolean awaitExtracted(long timeoutMs) {
+    if (dataFileState == FileState.FILES_NOT_EXTRACTED) {
+      try {
+        // The executor runs one task at a time, in order, so this ends after the extraction.
+        ioExecutor.submit(() -> {}).get(timeoutMs, TimeUnit.MILLISECONDS);
+      } catch (ExecutionException | TimeoutException e) {
+        return false;
+      } catch (InterruptedException e) {
+        Thread.currentThread().interrupt();
+        return false;
+      }
+    }
+    // Tables in the external files directory aren't extracted.
+    return dataFileState != FileState.FILES_ERROR;
   }
 
   private void extractFiles() {

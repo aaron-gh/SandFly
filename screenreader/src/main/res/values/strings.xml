@@ -9070,4 +9070,18 @@
   <string name="saved_points_empty">No saved points</string>
   <!-- Spoken after the Saved points command tapped the screen at the point chosen. %1$s is the name of the point. [CHAR LIMIT=NONE] -->
   <string name="saved_point_tapped">Tapped <xliff:g id="name" example="Play">%1$s</xliff:g></string>
+  <!-- Shown after braille table files were imported on Braille keyboard > Languages > Imported tables. %1$s is the list of file names. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_imported">Imported: <xliff:g id="files" example="my-table.ctb">%1$s</xliff:g></string>
+  <!-- Shown when a file chosen for import isn't a liblouis table or include file (.ctb, .utb, .tbl, .cti, .uti or .dis). %1$s is the file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_not_table">Not imported. <xliff:g id="file" example="notes.txt">%1$s</xliff:g> isn\'t a liblouis table file.</string>
+  <!-- Shown when a braille table file chosen for import is too large. %1$d is the largest size in megabytes, %2$s the file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_too_large">Not imported. <xliff:g id="file" example="my-table.ctb">%2$s</xliff:g> is larger than <xliff:g id="megabytes" example="1">%1$d</xliff:g> MB.</string>
+  <!-- Shown when an import would make more imported braille tables or files, or more megabytes in all, than allowed. %1$d is the most tables, %2$d the most files, %3$d the most megabytes. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_too_many">Not imported. At most <xliff:g id="tables" example="10">%1$d</xliff:g> tables, <xliff:g id="files" example="50">%2$d</xliff:g> files and <xliff:g id="megabytes" example="8">%3$d</xliff:g> MB in all.</string>
+  <!-- Shown when a braille table file chosen for import can't be read. %1$s is the file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_not_read">Not imported. <xliff:g id="file" example="my-table.ctb">%1$s</xliff:g> can\'t be read.</string>
+  <!-- Shown when an imported braille table includes a file that is neither imported nor a bundled table. %1$s is the table file name, %2$s the missing file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_missing_include">Not imported. <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> includes <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g>, which is missing.</string>
+  <!-- Shown when liblouis can't compile a braille table chosen for import, or one already imported with the new files. %1$s is the table file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_invalid">Not imported. liblouis can\'t compile <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g>.</string>
 </resources>

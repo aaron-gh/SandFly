@@ -57,6 +57,10 @@ public class BrailleLanguagesActivity extends PreferencesActivity {
 
   /** Picks up preferred languages fragment. */
     public static class BrailleLanguageFragment extends PreferenceFragmentCompat {
+    private static final String SANDFLY_SETTINGS_ACTIVITY =
+        "io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity";
+    private static final String IMPORTED_TABLES_FRAGMENT =
+        "io.github.aaron_gh.sandfly.screenreader.braille.ImportedBrailleTablesFragment";
 
     private PreferenceCategory languagesPreferenceCategory;
     private final Runnable dictionaryChanged = this::refresh;
@@ -72,6 +76,13 @@ public class BrailleLanguagesActivity extends PreferencesActivity {
       addLanguagePreference.setIntent(new Intent(getContext(), AddLanguageActivity.class));
       DrawableCompat.setTint(
           addLanguagePreference.getIcon(), getContext().getColor(R.color.settings_primary_text));
+      // A screen of SandFly's settings.
+      Preference importedTablesPreference =
+          findPreference(getString(R.string.pref_braille_imported_tables_key));
+      importedTablesPreference.setIntent(
+          new Intent()
+              .setClassName(getContext(), SANDFLY_SETTINGS_ACTIVITY)
+              .putExtra(PreferencesActivity.FRAGMENT_NAME, IMPORTED_TABLES_FRAGMENT));
 
       refresh();
     }

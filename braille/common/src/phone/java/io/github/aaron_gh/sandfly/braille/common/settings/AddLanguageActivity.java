@@ -75,7 +75,10 @@ public class AddLanguageActivity extends PreferencesActivity {
     }
 
     private void initPreferences() {
-      List<Code> codes = BrailleLanguages.getAvailableCodes(getContext());
+      List<Code> allCodes = BrailleLanguages.getAvailableCodes(getContext());
+      // Imported tables are a group of their own, at the end.
+      List<Code> codes =
+          allCodes.stream().filter(code -> !code.isImported()).collect(Collectors.toList());
       List<Locale> locales =
           codes.stream()
               .filter(code -> !code.hasNoLanguage())
@@ -104,6 +107,19 @@ public class AddLanguageActivity extends PreferencesActivity {
       }
       for (Locale locale : locales) {
         localeCategoryPreference.addPreference(createAvailableLocalePreference(locale));
+      }
+      if (allCodes.stream().anyMatch(Code::isImported)) {
+        Preference imported = new Preference(getContext());
+        imported.setTitle(R.string.braille_imported_tables_title);
+        imported.setOnPreferenceClickListener(
+            preference1 -> {
+              Intent intent = new Intent(getContext(), LocaleLanguageActivity.class);
+              intent.putExtra(LocaleLanguageActivity.IMPORTED_KEY, true);
+              getContext().startActivity(intent);
+              finishContainerActivity();
+              return true;
+            });
+        localeCategoryPreference.addPreference(imported);
       }
       if (localeCategoryPreference.getPreferenceCount() == 0) {
         localeCategoryPreference.setVisible(false);

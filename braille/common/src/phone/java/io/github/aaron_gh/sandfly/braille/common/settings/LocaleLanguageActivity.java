@@ -40,12 +40,17 @@ public class LocaleLanguageActivity extends PreferencesActivity {
   private static final String TAG = "PreferredLocaleLanguageActivity";
 
   public static final String LOCALE_KEY = "locale";
+
+  /** Whether the activity lists the imported tables rather than the tables of a language. */
+  public static final String IMPORTED_KEY = "imported";
+
   private Locale locale;
+  private boolean imported;
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
-    setTitle(title(this, locale));
+    setTitle(imported ? getString(R.string.braille_imported_tables_title) : title(this, locale));
   }
 
   /**
@@ -61,9 +66,11 @@ public class LocaleLanguageActivity extends PreferencesActivity {
 
   @Override
   protected PreferenceFragmentCompat createPreferenceFragment() {
-    locale = Locale.forLanguageTag(getIntent().getStringExtra(LOCALE_KEY));
+    imported = getIntent().getBooleanExtra(IMPORTED_KEY, false);
+    String tag = getIntent().getStringExtra(LOCALE_KEY);
+    locale = tag == null ? BrailleLanguages.LOCALE_NONE : Locale.forLanguageTag(tag);
     PreferredLocaleLanguageFragment fragment = new PreferredLocaleLanguageFragment();
-    fragment.setLocale(locale);
+    fragment.setLocale(locale, imported);
     return fragment;
   }
 
@@ -77,6 +84,7 @@ public class LocaleLanguageActivity extends PreferencesActivity {
 
     private PreferenceCategory languages;
     private Locale locale;
+    private boolean imported;
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
@@ -89,15 +97,21 @@ public class LocaleLanguageActivity extends PreferencesActivity {
       refresh();
     }
 
-    private void setLocale(Locale locale) {
+    private void setLocale(Locale locale, boolean imported) {
       this.locale = locale;
+      this.imported = imported;
     }
 
     private void refresh() {
       languages.removeAll();
       List<Code> codes =
           BrailleLanguages.getAvailableCodes(getContext()).stream()
-              .filter(code -> code.getLocale().getLanguage().equals(locale.getLanguage()))
+              .filter(
+                  code ->
+                      imported
+                          ? code.isImported()
+                          : !code.isImported()
+                              && code.getLocale().getLanguage().equals(locale.getLanguage()))
               .distinct()
               .collect(Collectors.toList());
       final Collator collator = Collator.getInstance(Locale.getDefault());
