@@ -43,8 +43,8 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
  * Android changes by default from Android 9.
  *
  * Presses that Android gives to a playing media session, which changes its own volume or that of
- * its stream, pass to Android, as do presses during an app call. Sessions are seen only with
- * notification access.
+ * its stream, pass to Android, as do presses during an app call and presses in a camera app, which
+ * takes photos with them. Sessions are seen only with notification access.
  *
  * With [speechVolumeWhileSpeaking], presses while accessibility audio plays are left to One UI on
  * Samsung phones. On other phones, [SpeechVolumeKeys] takes the presses while SandFly speaks before
@@ -54,9 +54,12 @@ class AccessibilityAudioVolumeKeys(
   private val context: Context,
   /** Runs when a kept press changes the volume. */
   private val onVolumeAdjusted: () -> Unit,
+  /** The package of the app in front, or null when not known. */
+  private val appInFront: () -> String? = { null },
 ) {
   private val audioManager = context.getSystemService(AudioManager::class.java)
   private val volume = VolumeKeyVolume(context)
+  private val cameraApps = CameraApps(context)
   private val handler = Handler(Looper.getMainLooper())
   private val keptKeys = mutableSetOf<Int>()
   private var started = false
@@ -78,6 +81,7 @@ class AccessibilityAudioVolumeKeys(
     // TVs have no accessibility stream; their volume keys stay with Android.
     if (started || !FeatureSupport.hasAccessibilityAudioStream(context)) return
     started = true
+    cameraApps.start()
     audio.registerAudioPlaybackCallback(playback, handler)
     onPlaybackChanged(audio.activePlaybackConfigurations)
   }
@@ -85,6 +89,7 @@ class AccessibilityAudioVolumeKeys(
   fun stop() {
     if (!started) return
     started = false
+    cameraApps.stop()
     audioManager?.unregisterAudioPlaybackCallback(playback)
     keptKeys.clear()
   }
@@ -109,6 +114,7 @@ class AccessibilityAudioVolumeKeys(
             suggestedStream() != AudioManager.USE_DEFAULT_STREAM_TYPE &&
               !isAppCall() &&
               !leftToSession() &&
+              !leftToCameraApp() &&
               canUse()
           ) {
             keptKeys.add(event.keyCode)
@@ -167,6 +173,14 @@ class AccessibilityAudioVolumeKeys(
   private fun leftToSession(): Boolean {
     val session = volume.sessionTakingPress() ?: return false
     VolumeKeyLog.note("Volume key press left to the media session of $session")
+    return true
+  }
+
+  /** Whether a press is left to the camera app in front, which takes photos with the keys. */
+  private fun leftToCameraApp(): Boolean {
+    val app = appInFront()
+    if (!cameraApps.contains(app)) return false
+    VolumeKeyLog.note("Volume key press left to the camera app $app")
     return true
   }
 
