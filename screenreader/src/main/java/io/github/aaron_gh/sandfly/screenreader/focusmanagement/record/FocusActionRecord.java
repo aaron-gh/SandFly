@@ -278,7 +278,7 @@ public class FocusActionRecord {
   }
 
   /** Whether the path of this record is still being read, or waits to be read, on a worker thread. */
-  boolean isPathCapturePending() {
+  public boolean isPathCapturePending() {
     return deferredPath != null && !deferredPath.task.isDone();
   }
 

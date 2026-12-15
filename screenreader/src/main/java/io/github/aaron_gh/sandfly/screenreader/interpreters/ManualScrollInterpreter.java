@@ -16,7 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.interpreters;
 
+import android.graphics.Rect;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
@@ -126,18 +128,26 @@ public class ManualScrollInterpreter implements ScrollEventHandler {
       return;
     }
 
-    NodePathDescription lastFocusNodePathDescription =
-        actorState.getFocusHistory().getLastFocusAncestorIdentityPath();
-    if (lastFocusNodePathDescription == null) {
+    FocusActionRecord lastFocus = actorState.getFocusHistory().getLastFocusActionRecord();
+    if (lastFocus == null) {
       return;
     }
 
-    // Match ancestor node. Before android-OMR1, need refresh to get viewIdResourceName.
-    if (!BuildVersionUtils.isAtLeastOMR1()) {
-      scrolledNode.refresh();
+    boolean scrolledHoldsFocus;
+    if (lastFocus.isPathCapturePending()) {
+      // The focus path is still being read from the app, which can take its whole time limit
+      // while the app is busy scrolling, on each scroll event. The focus's bounds stand in for it;
+      // the scroll's handling checks the path again before it moves focus.
+      scrolledHoldsFocus = boundsHoldFocus(scrolledNode, lastFocus.getFocusedNode());
+    } else {
+      NodePathDescription lastFocusNodePathDescription = lastFocus.getAncestorIdentityPath();
+      // Match ancestor node. Before android-OMR1, need refresh to get viewIdResourceName.
+      if (!BuildVersionUtils.isAtLeastOMR1()) {
+        scrolledNode.refresh();
+      }
+      scrolledHoldsFocus =
+          lastFocusNodePathDescription.containsNodeByHashAndIdentity(scrolledNode);
     }
-    boolean scrolledHoldsFocus =
-        lastFocusNodePathDescription.containsNodeByHashAndIdentity(scrolledNode);
     if (!scrolledHoldsFocus && !isScrollAroundWebFocus(scrolledNode)) {
       return;
     }
@@ -145,6 +155,24 @@ public class ManualScrollInterpreter implements ScrollEventHandler {
     listener.onManualScroll(
         ManualScrollInterpretation.create(
             eventId, event, interpretation.scrollDirection, scrolledHoldsFocus));
+  }
+
+  /**
+   * Whether the focused node, as recorded when it was focused, was in the same window as {@code
+   * scrolled} with its center inside the bounds of {@code scrolled}. Asks the app nothing.
+   */
+  @VisibleForTesting
+  static boolean boundsHoldFocus(
+      AccessibilityNodeInfoCompat scrolled, AccessibilityNodeInfoCompat focused) {
+    if (scrolled.getWindowId() != focused.getWindowId()) {
+      return false;
+    }
+    Rect scrolledBounds = new Rect();
+    scrolled.getBoundsInScreen(scrolledBounds);
+    Rect focusedBounds = new Rect();
+    focused.getBoundsInScreen(focusedBounds);
+    return !focusedBounds.isEmpty()
+        && scrolledBounds.contains(focusedBounds.centerX(), focusedBounds.centerY());
   }
 
   /**

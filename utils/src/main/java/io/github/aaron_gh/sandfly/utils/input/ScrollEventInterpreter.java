@@ -439,6 +439,15 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
   /** Undefined scroll position index. */
   private static final int INDEX_UNDEFINED = -1;
 
+  /**
+   * Longest time from the end of a touch to a scroll event that it made, and between the scroll
+   * events of one fling. A view sends scroll events at most every 100 ms while it moves.
+   */
+  private static final long FINGER_SCROLL_GAP_MS = 500;
+
+  /** Longest time after the end of a touch that a fling it started is taken to go on. */
+  private static final long FLING_LIMIT_MS = 5_000;
+
   /** Undefined auto-scroll action scrollInstanceId. */
   private static final int SCROLL_INSTANCE_ID_UNDEFINED = -1;
 
@@ -460,6 +469,10 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   /** Maps from scrollable node id to scroll position information. */
   private final HashMap<NodeIdentifier, PositionInfo> cachedPositionInfo = new HashMap<>();
+
+  /** The view that the user's fingers scrolled last, and the time of its last scroll event. */
+  private @Nullable NodeIdentifier fingerScrolledNode;
+  private long fingerScrollTime = -1;
 
   // Outputs
   private final List<ScrollEventHandler> listeners = new ArrayList<>();
@@ -533,11 +546,9 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
             && finishedScrollRecord.get() == null) {
           // Keep the scroll cache current for a later manual reverse scroll. Delivery stays
           // inline; only navigation position feedback is suppressed, never the cache update.
-          processScrollEvent(event, eventId, readSource(event, true), true,
-              isAutomaticMediaScrollEvent(event));
+          processScrollEvent(event, eventId, readSource(event, true), true);
         } else {
-          processScrollEvent(event, eventId, readSource(event, false), false,
-              isAutomaticMediaScrollEvent(event));
+          processScrollEvent(event, eventId, readSource(event, false), false);
         }
         break;
       default:
@@ -618,7 +629,8 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
   }
 
   private void processScrollEvent(AccessibilityEvent event, EventId eventId,
-      AccessibilityNodeInfo source, boolean fromWebNavigation, boolean mediaScroll) {
+      AccessibilityNodeInfo source, boolean fromWebNavigation) {
+    boolean mediaScroll = isAutomaticMediaScrollEvent(event, source);
     if (Build.VERSION.SDK_INT >= VERSION_CODES.UPSIDE_DOWN_CAKE
         && source != null
         && event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED
@@ -947,16 +959,46 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
    * Earcons should not play for these events because they don't provide useful information and are
    * distracting.
    */
-  private boolean isAutomaticMediaScrollEvent(@NonNull AccessibilityEvent event) {
+  private boolean isAutomaticMediaScrollEvent(
+      @NonNull AccessibilityEvent event, @Nullable AccessibilityNodeInfo source) {
     if (event.getEventType() != TYPE_VIEW_SCROLLED) {
+      return false;
+    }
+    if (isFingerScroll(event, source)) {
       return false;
     }
     // TODO: Investigate a more accurate way to determine whether a scroll event was
     // user initiated or initiated by playing media.
     return audioPlaybackMonitor != null
         && audioPlaybackMonitor.isPlaybackSourceActive(
-            AudioPlaybackMonitor.PlaybackSource.USAGE_MEDIA)
-        && !touchMonitor.isUserTouchingScreen();
+            AudioPlaybackMonitor.PlaybackSource.USAGE_MEDIA);
+  }
+
+  /**
+   * Whether the user's fingers scrolled the view of {@code event}: while they touch the screen,
+   * just after they lift, or as the fling that they started goes on in the same view, with scroll
+   * events no further apart than {@link #FINGER_SCROLL_GAP_MS}.
+   */
+  @VisibleForTesting
+  boolean isFingerScroll(@NonNull AccessibilityEvent event, @Nullable AccessibilityNodeInfo source) {
+    long time = event.getEventTime();
+    long touchEnd = touchMonitor.getTouchEndTime();
+    long sinceTouchEnd = touchEnd < 0 ? -1 : time - touchEnd;
+    @Nullable NodeIdentifier node = source == null ? null : new NodeIdentifier(source);
+    boolean finger =
+        touchMonitor.isUserTouchingScreen()
+            || (sinceTouchEnd >= 0 && sinceTouchEnd <= FINGER_SCROLL_GAP_MS)
+            || (node != null
+                && node.equals(fingerScrolledNode)
+                && sinceTouchEnd >= 0
+                && sinceTouchEnd <= FLING_LIMIT_MS
+                && time >= fingerScrollTime
+                && time - fingerScrollTime <= FINGER_SCROLL_GAP_MS);
+    if (finger && node != null) {
+      fingerScrolledNode = node;
+      fingerScrollTime = time;
+    }
+    return finger;
   }
 
   /** Latest native vertical position, used only while the same view still reports that offset. */
