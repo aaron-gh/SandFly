@@ -2777,6 +2777,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
   }
 
+  /**
+   * Called by {@link TouchInteractionMonitor} as the second finger of a one-finger double tap that
+   * runs the double-tap command goes down.
+   */
+  public void onDoubleTapStarted() {
+    if (!isServiceActive() || PauseController.isPaused() || gestureController == null) {
+      return;
+    }
+    gestureController.stopSpeechForDoubleTap(EVENT_ID_UNTRACKED);
+  }
+
   private boolean handleOnGestureById(int displayId, int gestureId) {
     if (!isServiceActive() || PauseController.isPaused()) {
       return false;

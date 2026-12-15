@@ -136,6 +136,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.SettingsProfiles;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
 import io.github.aaron_gh.sandfly.screenreader.commands.MenuCommands;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
+import io.github.aaron_gh.sandfly.screenreader.contextmenu.radial.RadialMenuController;
 import io.github.aaron_gh.sandfly.screenreader.dialog.WordSelectionDialog;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
@@ -237,6 +238,7 @@ import io.github.aaron_gh.sandfly.utils.TreeDebug;
 import io.github.aaron_gh.sandfly.utils.TreeDebugRenderer;
 import io.github.aaron_gh.sandfly.utils.WindowUtils;
 import io.github.aaron_gh.sandfly.utils.gestures.GestureConfiguration;
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold;
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
@@ -2269,6 +2271,33 @@ public class GestureController {
       return;
     }
     pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+  }
+
+  /**
+   * Stops speech as the second finger of a one-finger double tap goes down, as {@link
+   * #stopSpeechForGesture} does when the double tap ends. Speech plays on where the double tap
+   * would not run its command, and where a triple tap, which the touch may still become, runs a
+   * command that adjusts speech.
+   */
+  public void stopSpeechForDoubleTap(EventId eventId) {
+    int doubleTap = AccessibilityService.GESTURE_DOUBLE_TAP;
+    if (FocusFeedbackMapper.touchStopsSpeech()
+        || disabledGestures.contains(doubleTap)
+        || captureGestureIdToAnnouncements.containsKey(doubleTap)
+        || RadialMenuController.getAnyShowing()) {
+      return;
+    }
+    String tripleTap = gestureAction(GestureManifold.GESTURE_TRIPLE_TAP);
+    if (!TextUtils.isEmpty(tripleTap) && SpeechAdjustingCommands.keepsSpeech(service, tripleTap)) {
+      return;
+    }
+    stopSpeechForGesture(gestureAction(doubleTap), eventId);
+  }
+
+  /** Returns the command that the gesture {@code gestureId} runs now, a Quick Task's first. */
+  private @Nullable String gestureAction(int gestureId) {
+    String quickTask = QuickTasks.action(gestureShortcutMapping.getGestureKey(gestureId));
+    return quickTask != null ? quickTask : gestureShortcutMapping.getActionKeyFromGestureId(gestureId);
   }
 
   /** Performs [action] of the gesture [gestureId], noting the gesture. */

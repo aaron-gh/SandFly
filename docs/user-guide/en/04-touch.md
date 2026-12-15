@@ -67,7 +67,7 @@ The swipe goes half the width or height of the screen, a third after a hold, fas
 
 #### Speech while you touch the screen {#touch-speech}
 
-By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**. With the setting off, a gesture that runs a command still stops speech, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. See [](#speech).
+By default, touching the screen stops speech. To keep speech going until touch focuses an item, turn off **Speech** > **Stopping speech** > **Stop speech when touching the screen**. With the setting off, a gesture that runs a command still stops speech, except commands that adjust speech or audio, such as volume, speech rate, pitch, pause or resume, and selecting or adjusting a reading control that changes speech or audio. A double-tap stops speech as the second tap touches the screen, before the double-tap ends; a double-tap and hold also stops speech then. When a triple-tap runs a command that adjusts speech or audio, a double-tap stops speech only when it ends. With **Touch** > **Single-tap to activate** on, only a double-tap after a swipe stops speech this way. Stopping speech at the second tap needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**. See [](#speech).
 
 ### Lock touch {#touch-lock}
 
