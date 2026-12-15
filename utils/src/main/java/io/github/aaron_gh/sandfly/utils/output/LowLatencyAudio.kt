@@ -117,6 +117,14 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   private var stickyDetour = false
   // When the track was last sent to the media output again after it went to the earpiece.
   private var lastResend = 0L
+  // The output types a track of this player had the fast path on, and the type the track plays on
+  // now. A track that Android restores after its output was reset, such as when a call starts,
+  // can come back without the fast path and keeps it lost. Guarded by [lock].
+  private val fastOutputs = HashSet<Int>()
+  private var routedType: Int? = null
+  // Tracks made to get the fast path back since a track last had it, and when the last was made.
+  private var regainAttempts = 0
+  private var lastRegainAt = 0L
 
   init {
     sampleRate =
@@ -902,7 +910,85 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       output?.release()
       return
     }
-    if (output != null) pauseAndFlush(output)
+    if (output != null) {
+      pauseAndFlush(output)
+      regainFastPathIfDue(output)
+    }
+  }
+
+  /**
+   * Records whether the track has the fast path on the output it plays on now, and makes a new
+   * track if it lost it there while nothing plays. Runs on [ROUTES], which may ask Android for the
+   * output.
+   */
+  private fun checkFastPath() {
+    if (released || broken) return
+    val output = track ?: return
+    val type =
+      try {
+        output.routedDevice?.type
+      } catch (e: RuntimeException) {
+        return
+      }
+    synchronized(lock) {
+      if (output !== track || released || broken) return
+      routedType = type
+      val fast =
+        try {
+          output.performanceMode == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY
+        } catch (e: IllegalStateException) {
+          return
+        }
+      if (fast) {
+        if (type != null) fastOutputs += type
+        regainAttempts = 0
+      } else if (thread == null) {
+        regainFastPathIfDue(output)
+      }
+    }
+  }
+
+  /** Lets a track that lost the fast path be made again at once, after the audio mode changed. */
+  private fun allowFastPathRetry() {
+    synchronized(lock) { regainAttempts = 0 }
+  }
+
+  /**
+   * Replaces [output], which nothing plays on, with a new track if it lost the fast path on an
+   * output a track had it on before, at most as often as [regainDelayMs] allows. Called with [lock]
+   * held.
+   */
+  private fun regainFastPathIfDue(output: AudioTrack) {
+    val fast =
+      try {
+        output.performanceMode == AudioTrack.PERFORMANCE_MODE_LOW_LATENCY
+      } catch (e: IllegalStateException) {
+        return
+      }
+    val now = SystemClock.uptimeMillis()
+    if (
+      !shouldRegainFastPath(
+        fast,
+        normalMode,
+        routedType?.let { it in fastOutputs } ?: false,
+        regainAttempts,
+        now - lastRegainAt,
+      )
+    ) {
+      return
+    }
+    regainAttempts++
+    lastRegainAt = now
+    LogUtils.d(
+      TAG,
+      "Track lost the fast path on output type %d, making a new one (attempt %d)",
+      routedType,
+      regainAttempts,
+    )
+    output.release()
+    primed = false
+    track = createTrack()
+    if (track == null) giveUp()
   }
 
   /** Pauses the track and drops what it has queued. Called with [lock] held. */
@@ -1051,6 +1137,7 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
               ROUTES.execute {
                 LogUtils.d(TAG, "Track on %s", describe(routed.routedDevice))
                 followMedia()
+                checkFastPath()
               }
             },
             mainHandler,
@@ -1260,6 +1347,38 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
         .build()
     }
+
+    /**
+     * Whether a track without the fast path ([fast] false) should be made again to get it back: in
+     * [normal] audio mode, on an output a track had the fast path on before ([hadFastPathThere]),
+     * and once [sinceLastAttempt] milliseconds since the last attempt reach [regainDelayMs] for the
+     * [attempts] made so far. Outputs that never gave a track the fast path, such as Bluetooth,
+     * never qualify.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun shouldRegainFastPath(
+      fast: Boolean,
+      normal: Boolean,
+      hadFastPathThere: Boolean,
+      attempts: Int,
+      sinceLastAttempt: Long,
+    ): Boolean =
+      !fast && normal && hadFastPathThere && sinceLastAttempt >= regainDelayMs(attempts)
+
+    /**
+     * How long after the last attempt to get the fast path back the next may be made, after
+     * [attempts] attempts: at once for the first, then doubling from [REGAIN_FIRST_RETRY_MS] up to
+     * [REGAIN_MAX_RETRY_MS].
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun regainDelayMs(attempts: Int): Long =
+      if (attempts <= 0) 0L
+      else minOf(REGAIN_FIRST_RETRY_MS shl minOf(attempts - 1, 16), REGAIN_MAX_RETRY_MS)
+
+    private const val REGAIN_FIRST_RETRY_MS = 5_000L
+    private const val REGAIN_MAX_RETRY_MS = 300_000L
 
     /** How long after an output or mode change the tracks' routes are checked again. */
     private const val ROUTE_SETTLE_MS = 1_000L
@@ -1483,7 +1602,15 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
      */
     @JvmStatic
     fun followMediaAll() {
-      val check = Runnable { ROUTES.execute { for (player in players()) player.followMedia() } }
+      val check =
+        Runnable {
+          ROUTES.execute {
+            for (player in players()) {
+              player.followMedia()
+              player.checkFastPath()
+            }
+          }
+        }
       routeHandler.removeCallbacksAndMessages(FOLLOW_MEDIA_TOKEN)
       routeHandler.post(check)
       routeHandler.postAtTime(check, FOLLOW_MEDIA_TOKEN, SystemClock.uptimeMillis() + ROUTE_SETTLE_MS)
@@ -1493,6 +1620,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
 
     // Whether the audio mode was a call's when last seen.
     @Volatile private var inCall = false
+
+    // Whether the audio mode was MODE_NORMAL when last seen. Before Android 12, which doesn't report
+    // mode changes, it counts as normal.
+    @Volatile private var normalMode = true
 
     /** The listeners [watchRoutes] registered, to remove them again. */
     private class RouteWatcher(
@@ -1512,10 +1643,15 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
       if (routeWatcher != null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
       val audioManager = context.getSystemService(AudioManager::class.java) ?: return
       inCall = isCallMode(audioManager.mode)
+      normalMode = audioManager.mode == AudioManager.MODE_NORMAL
       val modeListener =
         AudioManager.OnModeChangedListener { mode ->
           val wasInCall = inCall
           inCall = isCallMode(mode)
+          val wasNormal = normalMode
+          normalMode = mode == AudioManager.MODE_NORMAL
+          // A track restored without the fast path during a call or ringtone can get it back now.
+          if (normalMode && !wasNormal) for (player in players()) player.allowFastPathRetry()
           if (wasInCall && mode == AudioManager.MODE_NORMAL) remakeTracks()
           followMediaAll()
         }
