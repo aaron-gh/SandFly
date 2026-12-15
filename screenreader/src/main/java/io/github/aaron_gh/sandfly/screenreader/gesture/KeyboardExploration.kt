@@ -156,6 +156,18 @@ object KeyboardExploration {
     y: Float,
   ): AccessibilityWindowInfo? = topmostWindowIn(service, windows, x, y, withOverlays = false)
 
+  /** Only a touch in the app itself can wait for a move. An overlay needs Android's hover. */
+  @JvmStatic
+  @RequiresApi(Build.VERSION_CODES.R)
+  fun isOnAppWindow(
+    service: AccessibilityService,
+    windows: List<AccessibilityWindowInfo>,
+    x: Float,
+    y: Float,
+  ): Boolean =
+    topmostWindowIn(service, windows, x, y, withOverlays = true)?.type ==
+      AccessibilityWindowInfo.TYPE_APPLICATION
+
   /**
    * Returns the root of input method [window] if it is Gboard's, or null. Android doesn't cache a
    * window's root, so this waits for the keyboard's app to send it.

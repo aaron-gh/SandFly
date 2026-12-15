@@ -422,7 +422,14 @@ public class TouchInteractionMonitor
   // Tracks Android's interaction, which can contain more than one physical touch.
   private boolean receivedDownInInteraction;
   private boolean continuedTouchWithoutMove;
-  private boolean explorationWaitingForMove;
+  // A continued touch may already have read the item, or have tried and found none.
+  private enum StationaryTouch {
+    NONE,
+    READ,
+    MISSED
+  }
+
+  private StationaryTouch stationaryTouch = StationaryTouch.NONE;
   // This is used to monitor whether all 1-finger gesture detectors have failed(cancelled).
   // If the condition met, we can request touch control for touch explore state transition.
   // Before it happens, if
@@ -1320,14 +1327,20 @@ public class TouchInteractionMonitor
     int action = event.getActionMasked();
     if (action == ACTION_MOVE && continuedTouchWithoutMove) {
       continuedTouchWithoutMove = false;
-      if (explorationWaitingForMove && event.getPointerCount() == 1) {
-        explorationWaitingForMove = false;
+      if (stationaryTouch != StationaryTouch.NONE && event.getPointerCount() == 1) {
+        stationaryTouch = StationaryTouch.NONE;
         requestTouchExploration("firstMoveOfContinuedTouch");
         return;
       }
+    } else if (action == MotionEvent.ACTION_UP && stationaryTouch == StationaryTouch.MISSED) {
+      // The finger never moved. Keep the native fallback, without turning a hold into a tap.
+      stationaryTouch = StationaryTouch.NONE;
+      continuedTouchWithoutMove = false;
+      requestAndroidTouchExploration("liftOfContinuedTouch", /* tap= */ false);
+      return;
     } else if (action == ACTION_POINTER_DOWN) {
       continuedTouchWithoutMove = false;
-      explorationWaitingForMove = false;
+      stationaryTouch = StationaryTouch.NONE;
       if (event.getPointerCount() == 2 && oneFingerSwipeStarted && !nonSwipeGestureStarted) {
         // The swipe matchers cancel on a second finger. Let the two-finger movement be classified.
         oneFingerSwipeInterrupted = true;
@@ -1335,7 +1348,7 @@ public class TouchInteractionMonitor
       }
     } else if (action == MotionEvent.ACTION_CANCEL && continuedTouchWithoutMove) {
       continuedTouchWithoutMove = false;
-      explorationWaitingForMove = false;
+      stationaryTouch = StationaryTouch.NONE;
       keepMonitorTouchExplore = false;
       requestTouchExplorationDelayed.cancel();
     }
@@ -1344,7 +1357,7 @@ public class TouchInteractionMonitor
       if (state == STATE_TOUCH_INTERACTING) {
         receivedDownInInteraction = true;
       }
-      explorationWaitingForMove = false;
+      stationaryTouch = StationaryTouch.NONE;
       if (oneFingerSwipeInterrupted && !nonSwipeGestureStarted) {
         // Android can group separate touches. Only the interrupted swipe belongs to the old touch.
         gestureDetector.clearOneFingerSwipes();
@@ -1724,7 +1737,7 @@ public class TouchInteractionMonitor
 
     if (state != STATE_TOUCH_INTERACTING) {
       continuedTouchWithoutMove = false;
-      explorationWaitingForMove = false;
+      stationaryTouch = StationaryTouch.NONE;
     }
     if (state == STATE_CLEAR) {
       receivedDownInInteraction = false;
@@ -1865,7 +1878,7 @@ public class TouchInteractionMonitor
     liftedExplorationRequested = false;
     longPressDelegated = false;
     continuedTouchWithoutMove = false;
-    explorationWaitingForMove = false;
+    stationaryTouch = StationaryTouch.NONE;
     if (keepWaitingTaps) {
       gestureDetector.clearExceptWaitingTaps();
     } else {
@@ -3937,7 +3950,7 @@ public class TouchInteractionMonitor
       startExploringKeyboard(caller);
       return;
     }
-    if (explorationWaitingForMove) {
+    if (stationaryTouch != StationaryTouch.NONE) {
       return;
     }
     // A second down in the same interaction clears Android's hover buffer. Until the finger
@@ -3945,17 +3958,27 @@ public class TouchInteractionMonitor
     if (state == STATE_TOUCH_INTERACTING
         && continuedTouchWithoutMove
         && receivedPointerTracker.getReceivedPointerDownCount() <= 1
-        && !isOnKeyboard(lastFingerX, lastFingerY)
-        && service.onStationaryContinuedTouch(displayId, lastFingerX, lastFingerY, !fingerDown)) {
-      explorationWaitingForMove = true;
-      // The matchers gave up on this touch, and the interaction goes on: a new touch starts them
-      // over.
-      clearGestureDetectorOnNextDown = true;
-      return;
+        && !isOnKeyboard(lastFingerX, lastFingerY)) {
+      if (service.onStationaryContinuedTouch(displayId, lastFingerX, lastFingerY, !fingerDown)) {
+        stationaryTouch = StationaryTouch.READ;
+      } else if (fingerDown
+          && KeyboardExploration.isOnAppWindow(service, windows(), lastFingerX, lastFingerY)) {
+        // A miss does not put an event in Android's buffer. Requesting now can queue every
+        // move until the interaction ends. The first move gives Android an event to explore.
+        stationaryTouch = StationaryTouch.MISSED;
+      }
+      if (stationaryTouch != StationaryTouch.NONE) {
+        clearGestureDetectorOnNextDown = true;
+        return;
+      }
     }
+    requestAndroidTouchExploration(caller, /* tap= */ !fingerDown);
+  }
+
+  private void requestAndroidTouchExploration(String caller, boolean tap) {
     try {
       if (isStateTransitionAllowed()) {
-        if (!fingerDown && state == STATE_TOUCH_INTERACTING) {
+        if (tap && state == STATE_TOUCH_INTERACTING) {
           // The finger lifted before touch exploration: the touch is a tap.
           service.onTapExploration();
           liftedExplorationRequested = true;

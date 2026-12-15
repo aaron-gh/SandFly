@@ -1782,8 +1782,26 @@ public class AccessibilityNodeInfoUtils {
     if (card != null) {
       return card;
     }
-    return AccessibilityNodeInfoUtils.getSelfOrMatchingAncestor(
-        touched, FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW);
+    @Nullable AccessibilityNodeInfoCompat match =
+        getSelfOrMatchingAncestor(touched, FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW);
+    // A WebView can omit a parent on the first read, then return it while we look for a
+    // focusable ancestor. Before reading a silent wrapper, check the actual button once
+    // more with the same filter. A hidden button or a hidden WebView still fails it.
+    if (touched != null
+        && match != null
+        && !touched.equals(match)
+        && touched.isClickable()
+        && touched.isEnabled()
+        && touched.isVisibleToUser()
+        && WebInterfaceUtils.supportsWebActions(touched)
+        && WebInterfaceUtils.supportsWebActions(match)
+        && !takesFocusWhenVisible(match)
+        && !hasText(match)
+        && !hasStateDescription(match)
+        && FILTER_SHOULD_FOCUS_EXCEPT_WEB_VIEW.accept(touched)) {
+      return touched;
+    }
+    return match;
   }
 
   /**
