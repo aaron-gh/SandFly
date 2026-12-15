@@ -16,6 +16,9 @@
 
 package io.github.aaron_gh.sandfly.braille.brailledisplay.controller;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import android.text.Spannable;
 import android.text.Spanned;
 import androidx.annotation.Nullable;
@@ -65,6 +68,7 @@ public class CellsContent {
   private CharSequence text;
   private int panStrategy;
   private boolean splitParagraphs;
+  private List<FollowingItem> followingItems = new ArrayList<>();
 
   /** Shortcut to just set text for a one-off use. */
   public CellsContent(CharSequence textArg) {
@@ -107,6 +111,17 @@ public class CellsContent {
 
   public boolean isSplitParagraphs() {
     return splitParagraphs;
+  }
+
+  /** Sets the items after this one on the screen, for the other rows of a multi-line display. */
+  @CanIgnoreReturnValue
+  public CellsContent setFollowingItems(List<FollowingItem> items) {
+    followingItems = items;
+    return this;
+  }
+
+  public List<FollowingItem> getFollowingItems() {
+    return followingItems;
   }
 
   @Override

@@ -45,6 +45,8 @@ $(call build-braille-drivers,\
 	Seika \
 	HandyTech \
 	HID \
+	Canute \
+	DotPad \
        )
 
 #----------------------------------------------------------------
@@ -256,7 +258,9 @@ LOCAL_SRC_FILES+= \
 	Programs/datafile.c \
 	Programs/dataarea.c \
 	Programs/cmd_queue.c \
-	Programs/hidkeys.c
+	Programs/hidkeys.c \
+	Programs/crc_algorithms.c \
+	Programs/crc_generate.c
 
 LOCAL_MODULE := brltty
 LOCAL_WHOLE_STATIC_LIBRARIES := $(DRIVER_MODULES)

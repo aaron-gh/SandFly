@@ -129,6 +129,12 @@ object MenuCommands {
       R.id.list_reading_menu,
     )
     menuOnly(
+      R.string.pref_show_context_menu_math_setting_key,
+      R.bool.pref_show_context_menu_math_default,
+      R.string.shortcut_value_math_menu,
+      R.id.math_menu,
+    )
+    menuOnly(
       R.string.pref_show_context_menu_name_grid_point_setting_key,
       R.bool.pref_show_context_menu_name_grid_point_default,
       R.string.shortcut_value_name_grid_point,

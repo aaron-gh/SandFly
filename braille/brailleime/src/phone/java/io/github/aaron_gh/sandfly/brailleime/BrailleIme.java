@@ -115,6 +115,7 @@ import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImeGestureCommandAc
 import io.github.aaron_gh.sandfly.brailleime.settings.BrailleImePreferencesActivity;
 import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialCallback;
 import io.github.aaron_gh.sandfly.brailleime.tutorial.TutorialView.TutorialState.State;
+import io.github.aaron_gh.sandfly.utils.math.NemethReader;
 import io.github.aaron_gh.sandfly.utils.OwnKeyboards;
 import io.github.aaron_gh.sandfly.utils.Performance;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
@@ -506,6 +507,11 @@ public class BrailleIme extends InputMethodService {
       if (shown) {
         returnToPreviousKeyboardOnFinishInput = true;
         useSubtypeOfTable();
+        // Into or out of a field that takes braille cells: type cells there, text elsewhere.
+        if (editBuffer != null && takesBrailleCells(info) != editBufferForCells) {
+          editBuffer.commit(getImeConnection());
+          createEditBuffer();
+        }
         if (sandFlyForBrailleIme != null && BrailleUserPreferences.readWordSuggestions(this)) {
           sandFlyForBrailleIme.prepareWordSuggestions(
               info, BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(this).getLocale());
@@ -899,10 +905,27 @@ public class BrailleIme extends InputMethodService {
     }
   }
 
+  /**
+   * Whether the edit buffer types Unicode braille, for a field with {@link
+   * NemethReader#BRAILLE_CELLS_IME_OPTION}.
+   */
+  private boolean editBufferForCells;
+
+  private static boolean takesBrailleCells(@Nullable EditorInfo info) {
+    return info != null
+        && info.privateImeOptions != null
+        && info.privateImeOptions.contains(NemethReader.BRAILLE_CELLS_IME_OPTION);
+  }
+
   private void createEditBuffer() {
     Code code = BrailleUserPreferences.readCurrentActiveInputCodeAndCorrect(this);
     boolean contractedMode =
         BrailleUserPreferences.readContractedMode(this) && code.isSupportsContracted(this);
+    editBufferForCells = takesBrailleCells(getCurrentInputEditorInfo());
+    if (editBufferForCells) {
+      code = Code.UNICODE_BRAILLE;
+      contractedMode = false;
+    }
     BrailleImeLog.d(
         TAG, "Code: " + code.getUserFacingName(BrailleIme.this) + " contracted: " + contractedMode);
 

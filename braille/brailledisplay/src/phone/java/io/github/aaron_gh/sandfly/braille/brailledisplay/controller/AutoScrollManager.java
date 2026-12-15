@@ -182,9 +182,10 @@ public class AutoScrollManager {
           BrailleUserPreferences.MINIMUM_AUTO_SCROLL_DURATION_MS,
           duration
               * behaviorDisplayer.getCurrentShowContentLength()
-              / behaviorDisplayer.getMaxDisplayCells());
+              / behaviorDisplayer.getMaxDisplayCells()
+              * behaviorDisplayer.getPageRows());
     }
-    return duration;
+    return duration * behaviorDisplayer.getPageRows();
   }
 
   private final OnDisplayContentChangeListener onDisplayContentChangeListener =

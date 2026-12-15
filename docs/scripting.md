@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 8. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 8 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 9. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 9 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -1149,6 +1149,32 @@ sf.onNotification(function(n, said)
   if result.silent then return false end
   return result.text
 end)
+```
+
+## Math and science
+
+*Version 9.* These need no permission, except `item:math()`, which needs the screen. Math can be written in any form SandFly reads: LaTeX (with or without `$` signs, including `\ce{…}` for chemistry and `\SI{…}{…}` for units), typed math such as `x^2/2`, words such as "x squared over 2", or Nemeth braille in Unicode braille characters. Texts are cut at 20,000 characters.
+
+*   **`sf.math.parse(text)`** gives `{ latex = ..., speech = ..., nemeth = ..., ueb = ..., text = ... }`: the math as LaTeX, as SandFly speaks it, in Nemeth and UEB braille, and as plain text with math characters, such as `x² + 1`. `nil` for an empty text.
+*   **`sf.math.latex(text)`**, **`sf.math.speak(text)`**, **`sf.math.nemeth(text)`**, **`sf.math.ueb(text)`** and **`sf.math.text(text)`** give one of those. `sf.math.speak` gives the words; it doesn't speak them.
+*   **`sf.math.find(text)`** lists the LaTeX parts of a text, such as `$x^2$` in a chat answer: `{ start = ..., stop = ..., latex = ..., speech = ... }`, with `start` and `stop` the positions of the part with its delimiters, from 1, as `string.sub` takes them.
+*   **`sf.math.has(text)`** gives whether a text has math: LaTeX, math characters such as ² and √, or an equation.
+*   **`item:math()`** gives the math of an item, as `sf.math.parse` does: the MathML equation it is in or holds, or the math in its text. `nil` when it has none.
+*   **`sf.science.sequences(text)`** lists the DNA, RNA and protein sequences of a text: `{ kind = 'dna', residues = ..., summary = ..., gc = ... }`, with `kind` `dna`, `rna` or `protein`, the letters without spaces or numbers, what SandFly says for **Explore sequence**'s double-tap, and the GC content in percent.
+*   **`item:chart()`** gives the chart of an item, as **Explore chart** finds it: `{ kind = 'bar', title = ..., x = ..., y = ..., series = { { name = ..., points = { { label = ..., value = ..., text = ... } } } } }`, with `kind` `bar`, `line`, `pie`, `scatter` or `unknown`, and `text` the value as written, such as `45%`. `nil` when it has none. Charts drawn as images aren't read.
+*   **`sf.chart.parse(text)`** gives the chart of a list of labelled values in a text, such as `'Jan: 32, Feb: 40, Mar: 28'`, or `nil`.
+*   **`sf.chart.summary(chart)`** gives what SandFly says for a chart: its kind, points, lowest and highest values and trend.
+*   **`sf.chart.explore(chart)`** starts the chart explorer with a chart, such as one a script builds from an app's data, on the focused item. It gives `false` when no item has focus. Needs the screen.
+*   **`sf.science.protein(text)`** gives the protein that the first DNA or RNA sequence of a text codes for, in one-letter codes, up to its first stop codon.
+
+```lua
+sf.onFocus(function(item)
+  local math = item:math()
+  if math then sf.log(math.latex) end
+end)
+
+sf.speak(sf.math.speak('\\frac{1}{2}'))   -- one over two
+sf.speak(sf.math.nemeth('x squared'))      -- ⠭⠘⠆
 ```
 
 ## Logs, timers, files and JSON

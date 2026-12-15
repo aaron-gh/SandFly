@@ -7212,6 +7212,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     EDITING_MENU(R.string.shortcut_value_editing_menu, R.string.title_editing_menu),
     CUT(R.string.shortcut_value_cut, android.R.string.cut),
     GRANULAR_EDITING(R.string.shortcut_value_granular_editing, R.string.granular_editing_title),
+    INSERT_MATH(R.string.shortcut_value_insert_math, R.string.math_editor_title),
     DICTATE(R.string.shortcut_value_dictate, R.string.shortcut_dictate),
     VOICE_EDITING(R.string.shortcut_value_voice_editing, R.string.shortcut_voice_editing),
     SWITCH_KEYBOARD(R.string.shortcut_value_switch_keyboard, R.string.shortcut_switch_keyboard),
@@ -7286,6 +7287,9 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
     SCREEN_GRID(R.string.shortcut_value_screen_grid, R.string.screen_grid_title),
     SAVED_POINTS(R.string.shortcut_value_saved_points, R.string.saved_points_title),
     NAME_GRID_POINT(R.string.shortcut_value_name_grid_point, R.string.screen_grid_name_point),
+    MATH_MENU(R.string.shortcut_value_math_menu, R.string.math_menu),
+    EXPLORE_MATH(R.string.shortcut_value_explore_math, R.string.math_explore),
+    EXPLORE_CHART(R.string.shortcut_value_explore_chart, R.string.math_explore_chart),
     TOGGLE_CTRL_TO_APP(
         R.string.shortcut_value_toggle_ctrl_to_app, R.string.shortcut_toggle_ctrl_to_app),
     PRINT_NODE_TREE(R.string.shortcut_value_print_node_tree, R.string.shortcut_print_node_tree),

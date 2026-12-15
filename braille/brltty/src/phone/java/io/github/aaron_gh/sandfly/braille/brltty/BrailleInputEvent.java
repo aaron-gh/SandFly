@@ -509,6 +509,12 @@ public class BrailleInputEvent implements Parcelable {
   /** Keyboard command: Activates the current item, as {@link #CMD_KEY_ENTER} does. */
   public static final int CMD_KEY_ENTER_SEPARATE_KEY = 207;
 
+  /**
+   * Keyboard command: A row selection key on a multi-line display. The argument is the 0-based
+   * row.
+   */
+  public static final int CMD_ROUTE_LINE = 208;
+
   // Meanings of the argument to a command.
 
   /** This command doesn't have an argument. */
@@ -564,7 +570,11 @@ public class BrailleInputEvent implements Parcelable {
   /** Returns the type of argument for the given {@code command}. */
   public static int argumentType(int command) {
     return switch (command) {
-      case CMD_SELECTION_START, CMD_SELECTION_END, CMD_ROUTE, CMD_LONG_PRESS_ROUTE ->
+      case CMD_SELECTION_START,
+              CMD_SELECTION_END,
+              CMD_ROUTE,
+              CMD_LONG_PRESS_ROUTE,
+              CMD_ROUTE_LINE ->
           ARGUMENT_POSITION;
       case CMD_BRAILLE_KEY -> ARGUMENT_DOTS;
       default -> ARGUMENT_NONE;

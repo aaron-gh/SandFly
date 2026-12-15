@@ -30,6 +30,7 @@ import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.IntDef;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeViewClickedFeedbackRule;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
@@ -664,6 +665,8 @@ public class Compositor {
       // TODO: Think about a unified clean up strategy instead of calling clean ups at
       // various places in the code.
       ttsOutput = SpeechCleanupUtils.cleanUp(mContext, ttsOutput);
+      // LaTeX in any text, such as $x^2$ in a chat answer, is read as math.
+      ttsOutput = MathReading.rewriteSpeech(mContext, ttsOutput);
       // Compute queueing mode.
       int queueMode = eventFeedback.queueMode();
       if (queueMode == QUEUE_MODE_INTERRUPTIBLE_IF_LONG) {

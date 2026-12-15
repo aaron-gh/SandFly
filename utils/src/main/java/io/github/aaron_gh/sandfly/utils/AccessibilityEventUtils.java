@@ -28,6 +28,7 @@ import android.view.Display;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.accessibility.AccessibilityWindowInfo;
+import androidx.annotation.RequiresApi;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import com.google.common.base.Function;
 import java.util.List;
@@ -78,6 +79,23 @@ public class AccessibilityEventUtils {
     try {
       return event.getSource();
     } catch (IllegalStateException e) {
+      return null;
+    } catch (NullPointerException e) {
+      // Debuggable Android builds check the app's answer and throw when it sent none.
+      return null;
+    }
+  }
+
+  /** As {@link #getSource(AccessibilityEvent)}, prefetching with [prefetchingStrategy]. */
+  @RequiresApi(33)
+  public static @Nullable AccessibilityNodeInfo getSource(
+      @Nullable AccessibilityEvent event, int prefetchingStrategy) {
+    if (event == null) {
+      return null;
+    }
+    try {
+      return event.getSource(prefetchingStrategy);
+    } catch (IllegalStateException | NullPointerException e) {
       return null;
     }
   }

@@ -58,6 +58,7 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
+import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
 import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.review.ScreenReview;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenStateMonitor;
@@ -714,6 +715,17 @@ public class KeyComboManager
           && currentKeysDown.isEmpty()) {
         setKeyComboPassThroughState(KeyComboPassThroughState.ACTIVE);
       }
+      return true;
+    }
+
+    // While the math, chart or sequence explorer is on, arrow keys and the like move it.
+    if ((event.getAction() == KeyEvent.ACTION_UP
+            || (serviceState == SERVICE_STATE_ACTIVE
+                && matchKeyCombo
+                && keyComboPassThroughState != KeyComboPassThroughState.ACTIVE
+                && !sandFlyKeyHeld))
+        && MathExplorer.onKeyEvent(event)) {
+      arrowKeyNavKeyHandler.onKeyEventConsumedElsewhere(event);
       return true;
     }
 

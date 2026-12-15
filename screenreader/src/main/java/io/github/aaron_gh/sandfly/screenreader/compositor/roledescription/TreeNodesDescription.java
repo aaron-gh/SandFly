@@ -36,6 +36,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.SystemBarCover;
 import io.github.aaron_gh.sandfly.screenreader.imagecaption.ImageContents;
+import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -300,6 +301,11 @@ public class TreeNodesDescription {
     List<AccessibilityNodeInfoCompat> groupItems = Scripts.groupItems(node);
     if (groupItems != null) {
       return groupDescription(node, event, groupItems);
+    }
+    // A MathML equation is read as math, not as the text of its parts.
+    CharSequence math = MathReading.describe(context, node, CompositorUtils.getSeparator());
+    if (math != null) {
+      return math;
     }
     int role = Role.getRole(node);
     List<CharSequence> joinList = new ArrayList<>();

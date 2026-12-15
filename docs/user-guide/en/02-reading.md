@@ -326,6 +326,83 @@ The **Addresses and numbers** reading control lists the web addresses, email add
 
 Phone numbers are found by the text classifier of Android, which also finds dates, times, street addresses and flight numbers. Digits in any of these, and digits joined to a word, a user name, a time or an amount, aren't listed as codes. Other numbers of 4 to 8 digits, such as a year in a headline, are listed as codes. The text is read when you swipe the reading control or open the SandFly menu, which can take up to a second. On Android 8, and when the text classifier doesn't answer within a second, only web and email addresses are listed.
 
+### Math {#reading-math}
+
+SandFly reads math in any app:
+
+- **Equations on web pages**: MathML in Chrome, WebView and apps that show web pages, including MathJax and KaTeX pages. An equation is one item, read as math and followed by "math", such as "x squared plus 1 equals 0, math".
+- **LaTeX in text**: LaTeX between `$` signs, `$$` signs, `\(` and `\)`, or `\[` and `\]`, or in an environment such as `\begin{equation}`, in the text of any item, such as an AI chat answer. **Verbosity** > **Read LaTeX as math** turns this off. Moving by character in a text field reads the characters.
+
+Science notation is read too:
+
+- **Chemistry**, from LaTeX's `\ce{…}`: "2 H 2 plus O 2 yields 2 H 2 O", charges such as "S O 4 2 minus", states such as "aqueous", and the equilibrium arrow.
+- **Units** after numbers, from `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, or typed text such as 9.8 m/s²: "9.8 meters per second squared".
+- **Vectors**: bold letters ("bold v"), arrows ("vector v"), hats ("i hat"), "dot" and "cross" between vectors, and "magnitude of" between bars.
+- **Physics**: derivatives, such as "the derivative of y with respect to x" and "the second partial derivative of f with respect to x", the physics package's `\dv`, `\pdv`, `\abs`, `\norm` and `\braket`, Dirac notation ("bra psi", "ket psi"), and nuclides ("C 14, atomic number 6").
+- **Biology**: DNA, RNA and protein sequences in text, of 12 bases or 20 amino acids or more. See [](#reading-math-explore).
+
+Short parts are read in short forms, such as "x squared", "a over b" and "square root of x". A longer part ends with "end fraction", "end root", "end power", "end sub" or "end absolute value". A matrix is read row by row, such as "the 2 by 2 matrix; row 1; a, b; row 2; c, d"; a larger matrix, or one with longer entries, says the column of each entry. A function defined by cases is read as "2 cases; case 1; x if x is greater than or equal to 0; case 2; …". On a braille display, equations and LaTeX are shown in the **Math braille code**. A braille display has one line, so a matrix is shown row after row, each row between enlarged brackets; in UEB, rows are separated by dots 4-5-6 and a space. See [](#braille-displays-settings).
+
+#### Explore math {#reading-math-explore}
+
+**Explore math** moves through the parts of the equation in the focused item, as MathCAT does in NVDA. Choose **Math and science** > **Explore math** in the SandFly menu, or use the **Explore math** command from the **Reading** group of **Commands**. SandFly says "Math explorer" and the first part.
+
+- Swipe right or left: the next or previous part on the same level, such as the next term of a sum. Past the last part of a fraction, root or other part, the explorer moves out of it and on, such as "out of numerator, in denominator, 2".
+- Swipe down: into the current part, such as "in numerator, x plus 1". A number or name of several characters, such as 365 or sin, is entered character by character.
+- Swipe up: back out to the part around it.
+- Double-tap: reads the whole equation.
+
+A part is read with its place when you move into it: "in numerator", "in denominator", "in base", "in exponent", "in subscript", "in radicand", "in index", "in lower limit", "in upper limit", "in below" or "in above", and "in row" and "in column" in a matrix. At either end of the equation, SandFly says "start of math" or "end of math"; at a part with nothing inside it, "zoomed in all the way"; and at the whole equation, "zoomed out all the way". Any other gesture, or moving focus to another item, ends the explorer.
+
+On a braille display, the whole equation is shown in the **Math braille code** while you explore, with dots 7 and 8 under the first and last cells of the current part.
+
+With a physical keyboard, as with MathCAT in NVDA:
+
+- Right Arrow and Left Arrow: the next or previous part.
+- Down Arrow: into the current part. Up Arrow: back out.
+- Home and End: the first or last part on the same level.
+- Enter: where the part is, such as "in numerator, x".
+- Space: reads the current part again.
+- Shift+Space: what double-tap does.
+- Escape: ends the explorer.
+
+Only these keys without Ctrl, Alt or the SandFly key are taken; keyboard shortcuts work as before. With a braille display:
+
+- Next item and previous item: the next or previous part.
+- Next line and previous line: into the current part, or back out.
+- Top and bottom: the first or last part on the same level.
+- Activate (dot 8 by default): what double-tap does.
+- Long press (Space with dot 8 by default): where the part is.
+- A routing key: moves to the part of the equation under it.
+- Back: ends the explorer.
+
+Panning moves along the equation. Any other gesture, key or display command ends the explorer and then does what it does. The same keys and commands move through charts and sequences, whose current point or codon is shown on the display in words.
+
+On an item with a DNA, RNA or protein sequence and no math, **Math and science** has **Explore sequence**: swipe right or left moves codon by codon, such as "codon 1, A T G, methionine", or amino acid by amino acid in a protein; swipe down moves into a codon base by base, and double-tap gives the kind, the length, the number of codons and the GC content.
+
+In an item with text, the explorer reads the LaTeX in it, or else the parts of the text with math symbols, such as x² + 2x + 1 = 0, without the words around them.
+
+#### Copy math {#reading-math-copy}
+
+**Math and science** in the SandFly menu also has **Copy as LaTeX**, **Copy as Nemeth braille** and **Copy as plain text**, such as x² + √2. The **Math and science** item appears when the focused item has math or a sequence. To write math, see [](#typing-math).
+
+### Charts {#reading-charts}
+
+**Explore chart** moves through the data of a chart. Choose **Math and science** > **Explore chart** in the SandFly menu, or use the **Explore chart** command from the **Reading** group of **Commands**. SandFly finds the data in:
+
+- a table of numbers, with labels in the first column and a series in each column of numbers;
+- a chart whose bars, points or slices are labelled with their values, as accessible chart libraries such as Highcharts label them on web pages;
+- a list of labelled values in text, such as "Jan: 32, Feb: 40, Mar: 28";
+- a chart drawn as an image, read by the AI service for image descriptions, when on-device AI answers or **Describe image** may send images to it. SandFly plays the progress tones while it waits.
+
+SandFly says "Chart explorer" and what the chart shows: its kind, title, the number of bars, points or slices, the lowest and highest values with their labels, and whether the values are rising, falling or show no clear trend; for a pie chart, the largest slice and its share. Then:
+
+- Swipe right or left: the next or previous point, such as "Feb, 40", with a tone whose pitch rises with the value, from 220 Hz for the lowest value of the chart to 1760 Hz for the highest. On a line chart, the change from the point before follows, such as "up 8"; on a pie chart, the slice's share, such as "25 percent".
+- Swipe down or up: the next or previous series, at the same point, such as "series 2 of 3, Osaka".
+- Double-tap: plays the series as tones, one for each point, as an audio graph.
+
+Any other gesture, or moving focus to another item, ends the explorer. The **Math and science** item offers **Explore chart** when the focused item has chart data, or is an image named as a chart, such as "Bar chart of sales"; the command tries any image.
+
 ### Copy text from screen {#reading-copy-text}
 
 **Copy text from screen**, a command in the **Text editing** category with no gesture by default, opens a window with the text on the screen as a list of check boxes.

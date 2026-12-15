@@ -811,6 +811,9 @@ object Commands {
         gesture(R.string.shortcut_value_speak_position, R.string.shortcut_speak_position)
         gesture(R.string.shortcut_value_speak_coordinates, R.string.shortcut_speak_coordinates)
         gesture(R.string.shortcut_value_toggle_list_reading, R.string.list_reading_action_on)
+        gesture(R.string.shortcut_value_explore_math, R.string.math_explore)
+        gesture(R.string.shortcut_value_explore_chart, R.string.math_explore_chart)
+        gesture(R.string.shortcut_value_math_menu, R.string.math_menu)
         gesture(
           R.string.shortcut_value_toggle_item_monitoring,
           R.string.shortcut_toggle_item_monitoring,
@@ -1066,6 +1069,7 @@ object Commands {
         )
         gesture(R.string.shortcut_value_continuous_copy, R.string.title_continuous_copy)
         gesture(R.string.shortcut_value_granular_editing, R.string.granular_editing_title)
+        gesture(R.string.shortcut_value_insert_math, R.string.math_editor_title)
         gesture(R.string.shortcut_value_typo_suggestions, R.string.title_edittext_typo_suggestions)
         // The SandFly keyboard is in the phone build only.
         gesture(

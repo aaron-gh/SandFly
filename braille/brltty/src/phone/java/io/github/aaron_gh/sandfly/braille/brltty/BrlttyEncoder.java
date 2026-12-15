@@ -103,7 +103,11 @@ public class BrlttyEncoder implements Encoder, TableLoader {
               getTextCellsNative(),
               getStatusCellsNative(),
               keyBindings,
-              getFriendlyKeyNames(keyBindings, deviceInfo.friendlyKeyNames())));
+              getFriendlyKeyNames(keyBindings, deviceInfo.friendlyKeyNames()),
+              getTextRowsNative(),
+              getTextColumnsNative(),
+              getGraphicWidthNative(),
+              getGraphicHeightNative()));
     } else {
       return Optional.empty();
     }
@@ -135,6 +139,22 @@ public class BrlttyEncoder implements Encoder, TableLoader {
       return;
     }
     writeWindowNative(brailleDotBytes);
+  }
+
+  @Override
+  public void writeStatusDots(byte[] brailleDotBytes) {
+    if (!isExtracted()) {
+      return;
+    }
+    writeStatusNative(brailleDotBytes);
+  }
+
+  @Override
+  public void writeGraphic(byte[] pins, int width, int height) {
+    if (!isExtracted()) {
+      return;
+    }
+    writeGraphicNative(pins, width, height);
   }
 
   @Override
@@ -265,6 +285,18 @@ public class BrlttyEncoder implements Encoder, TableLoader {
   private native int getTextCellsNative();
 
   private native int getStatusCellsNative();
+
+  private native int getTextRowsNative();
+
+  private native int getTextColumnsNative();
+
+  private native int getGraphicWidthNative();
+
+  private native int getGraphicHeightNative();
+
+  private native boolean writeStatusNative(byte[] pattern);
+
+  private native boolean writeGraphicNative(byte[] pins, int width, int height);
 
   private static native void classInitNative();
 

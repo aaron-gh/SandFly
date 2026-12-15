@@ -499,6 +499,7 @@
     <string name="pref_punctuation_key" translatable="false">pref_punctuation</string>
     <string name="pref_punctuation_verbosity" translatable="false">pref_punctuation_verbosity</string>
     <string name="pref_punctuation_none_keep_meaning_key" translatable="false">pref_punctuation_none_keep_meaning</string>
+    <string name="pref_latex_as_math_key" translatable="false">pref_latex_as_math</string>
     <string name="pref_emoji_speech_key" translatable="false">pref_emoji_speech</string>
     <string name="pref_emoji_repeat_count_key" translatable="false">pref_emoji_repeat_count</string>
     <string name="pref_capital_letters_key">pref_capital_letters</string>
@@ -5293,6 +5294,7 @@
     <bool name="pref_punctuation_default">false</bool>
     <string name="pref_punctuation_verbosity_default">2</string>
     <bool name="pref_punctuation_none_keep_meaning_default">false</bool>
+    <bool name="pref_latex_as_math_default">true</bool>
     <string name="pref_repeated_symbols_count_default" translatable="false">4</string>
     <string name="pref_node_desc_order_default">pref_node_desc_order_value_state_name_role_pos</string>
     <string name="pref_time_feedback_format_default">pref_time_feedback_format_values_undefined</string>
@@ -7224,6 +7226,12 @@
   <string name="shortcut_value_screen_grid" translatable="false">SCREEN_GRID</string>
   <string name="shortcut_value_saved_points" translatable="false">SAVED_POINTS</string>
   <string name="shortcut_value_name_grid_point" translatable="false">NAME_GRID_POINT</string>
+  <string name="shortcut_value_math_menu" translatable="false">MATH_MENU</string>
+  <string name="shortcut_value_explore_math" translatable="false">EXPLORE_MATH</string>
+  <string name="shortcut_value_insert_math" translatable="false">INSERT_MATH</string>
+  <string name="shortcut_value_explore_chart" translatable="false">EXPLORE_CHART</string>
+  <string name="pref_show_context_menu_math_setting_key" translatable="false">pref_math_menu_setting_key</string>
+  <bool name="pref_show_context_menu_math_default">true</bool>
   <string name="pref_show_context_menu_name_grid_point_setting_key" translatable="false">pref_name_grid_point_menu_setting_key</string>
   <bool name="pref_show_context_menu_name_grid_point_default">true</bool>
   <string name="pref_screen_grid_key" translatable="false">pref_screen_grid_screen</string>

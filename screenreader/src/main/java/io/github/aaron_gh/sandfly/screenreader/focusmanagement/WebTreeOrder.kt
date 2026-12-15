@@ -25,6 +25,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
+import io.github.aaron_gh.sandfly.utils.math.AccessibilityMath
 import java.util.concurrent.Future
 import java.util.function.Function
 
@@ -518,7 +519,9 @@ object WebTreeOrder {
       Role.getRole(node) == Role.ROLE_WEB_VIEW
 
     override fun kind(node: AccessibilityNodeInfoCompat, childCount: Int): Kind =
-      kindOf(
+      // An equation is one item, read as math, not a stop at each of its numbers and letters.
+      if (childCount > 0 && AccessibilityMath.isMathRoot(node)) Kind.CONTROL
+      else kindOf(
         actionable =
           node.isFocusable ||
             node.isClickable ||

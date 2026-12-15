@@ -155,6 +155,8 @@ import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
 import io.github.aaron_gh.sandfly.screenreader.menurules.RuleTextFormatting;
+import io.github.aaron_gh.sandfly.screenreader.math.MathEditor;
+import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BluetoothBattery;
 import io.github.aaron_gh.sandfly.screenreader.monitor.VolumeMonitor;
@@ -1486,6 +1488,22 @@ public class GestureController {
       AccessibilityNodeInfoCompat editing =
           accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
       result = GranularEditing.open(service, editing != null ? editing : focus);
+    } else if (action.equals(service.getString(R.string.shortcut_value_insert_math))) {
+      AccessibilityNodeInfoCompat focus =
+          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
+      AccessibilityNodeInfoCompat editing =
+          accessibilityFocusMonitor.getEditingNodeFromFocusedKeyboard(focus);
+      result = MathEditor.open(service, editing != null ? editing : focus);
+    } else if (action.equals(service.getString(R.string.shortcut_value_explore_chart))) {
+      result =
+          MathExplorer.startChart(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
+    } else if (action.equals(service.getString(R.string.shortcut_value_explore_math))) {
+      result =
+          MathExplorer.start(
+              service,
+              accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false));
     } else if (action.equals(service.getString(R.string.shortcut_value_dictate))) {
       result = dictation.start(dictationField());
     } else if (action.equals(service.getString(R.string.shortcut_value_voice_editing))) {
@@ -2037,6 +2055,10 @@ public class GestureController {
     }
 
     if (LiveRecognition.onGesture(gestureId)) {
+      return;
+    }
+    // The math explorer takes swipes and double tap while it is on.
+    if (MathExplorer.onGesture(service, gestureId)) {
       return;
     }
     // Quick Tasks take a few gestures for the three seconds after the Quick Tasks command.

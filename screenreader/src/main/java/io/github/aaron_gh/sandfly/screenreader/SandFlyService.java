@@ -281,6 +281,7 @@ import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleCreator;
 import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleProcessor;
+import io.github.aaron_gh.sandfly.screenreader.math.MathReading;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryMonitor;
 import io.github.aaron_gh.sandfly.screenreader.monitor.CallDurationAnnouncer;
 import io.github.aaron_gh.sandfly.screenreader.monitor.CallStateMonitor;
@@ -1674,9 +1675,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       // Other focus events retain Android's default prefetch. For browser navigation, finish
       // only its ancestor reads before the later collection and hint listeners need them.
       AccessibilityNodeInfo source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
-          ? event.getSource(AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
-              | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
-          : event.getSource();
+          ? AccessibilityEventUtils.getSource(
+              event,
+              AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
+                  | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
+          : AccessibilityEventUtils.getSource(event);
       if (source != null && record != null
           && source.getWindowId() == record.getFocusedNode().getWindowId()
           && WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(source))) {
@@ -3396,6 +3399,16 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /** Returns the active TalkBack instance, or {@code null} if not available. */
+  /**
+   * Shows an equation being explored on the braille display, in Nemeth or UEB as its Math braille
+   * code setting says; null for both removes it.
+   */
+  public void showMathOnBrailleDisplay(@Nullable CharSequence nemeth, @Nullable CharSequence ueb) {
+    if (brailleDisplay != null) {
+      brailleDisplay.showMath(nemeth, ueb);
+    }
+  }
+
   public static @Nullable SandFlyService getInstance() {
     return instance;
   }
@@ -5756,6 +5769,8 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_punctuation_none_keep_meaning_key,
             R.bool.pref_punctuation_none_keep_meaning_default));
+    MathReading.setReadsLatex(
+        getBooleanPref(R.string.pref_latex_as_math_key, R.bool.pref_latex_as_math_default));
     NumberSpeech.setVoice(prefs);
     // Before the mode, which keeps the emoji loaded while emoji have a voice or rate of their own,
     // or a sound after them.
@@ -7481,7 +7496,7 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Whether the window of [event]'s source has input focus. */
   private static boolean isSourceWindowFocused(AccessibilityEvent event) {
-    @Nullable AccessibilityNodeInfo source = event.getSource();
+    @Nullable AccessibilityNodeInfo source = AccessibilityEventUtils.getSource(event);
     @Nullable AccessibilityWindowInfo window = source == null ? null : source.getWindow();
     return window != null && window.isFocused();
   }
