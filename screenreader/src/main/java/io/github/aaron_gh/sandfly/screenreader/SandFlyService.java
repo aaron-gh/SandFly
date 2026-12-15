@@ -235,6 +235,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
+import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextTraversalTracker;
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
@@ -1582,6 +1583,7 @@ public class SandFlyService extends AccessibilityServiceCompat
         displayIdToTouchInteractionMonitors.valueAt(i).onContentMoved();
       }
     }
+    SidewaysSwipe.onAccessibilityEvent(this, event);
     updatePasswordFocus(event);
     // Paused Backtalk drops events, except the end of a touch that started before the pause, so
     // that nothing still thinks a finger is down after resuming. Its feedback is dropped too.
