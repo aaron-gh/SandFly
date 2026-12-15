@@ -74,7 +74,7 @@ When none of these applies, SandFly says "No position". With VoiceOver gestures,
 
 **Primary action** and **Secondary action**, in the **Activation** category and unassigned by default, answer and end calls, or activate a button on the screen by its label.
 
-- While a call rings, **Primary action** answers it and **Secondary action** declines it. During a call, **Secondary action** ends it. Calls are answered and ended as with **Answer call** and **End call**, including the calls of apps such as WhatsApp; see [](#commands-calls).
+- While a call rings, **Primary action** answers it and **Secondary action** declines it. During a phone call, **Secondary action** ends it. During the call of an app, such as WhatsApp, **Secondary action** activates a matching button on the screen if there is one, and otherwise ends the call. Calls are answered and ended as with **Answer call** and **End call**; see [](#commands-calls).
 - Otherwise, they activate a button on the screen by its label, without moving focus. **Primary action** looks for labels such as **OK**, **Yes**, **Send**, **Done**, **Next**, **Save** and **Allow**; **Secondary action** for labels such as **Cancel**, **No**, **Close**, **Back**, **Not now** and **Skip**. A label matches when it is the same word, ignoring case and punctuation at the end.
 
 SandFly looks in the active window first, such as a dialog, then in the other app windows from the top. When several buttons match, the one nearest to the focused item is activated; with no focused item, the lowest one on the screen. When no button matches, SandFly says "No primary action" or "No secondary action".

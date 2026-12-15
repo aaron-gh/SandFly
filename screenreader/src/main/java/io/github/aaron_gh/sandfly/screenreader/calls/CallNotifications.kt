@@ -104,15 +104,17 @@ object CallNotifications {
   }
 
   /**
-   * Declines the newest ringing call of an app, or else hangs up its newest call in progress, and
-   * passes the result to [done]. With [connect] false, the notification listener is connected only
-   * to check a call from an accessibility event, as [attempt] does.
+   * Declines the newest ringing call of an app, or else, with [inProgress], hangs up its newest
+   * call in progress, and passes the result to [done]. With [connect] false, the notification
+   * listener is connected only to check a call from an accessibility event, as [attempt] does.
    */
   @JvmStatic
   @MainThread
-  fun end(context: Context, connect: Boolean, done: Consumer<Sent>) {
+  fun end(context: Context, connect: Boolean, inProgress: Boolean, done: Consumer<Sent>) {
     attempt(context, connect, done) {
-      CallNotices.endTarget(it.map { candidate -> candidate.notice }, context.packageName)
+      val notices = it.map { candidate -> candidate.notice }
+      if (inProgress) CallNotices.endTarget(notices, context.packageName)
+      else CallNotices.declineTarget(notices, context.packageName)
     }
   }
 

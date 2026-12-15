@@ -90,44 +90,58 @@ class ButtonCommandsTest {
     assertNull(ButtonCommands.kindOf(context, null))
   }
 
+  /** Runs [kind] with a button found or not, and returns the results and the button presses. */
+  private fun perform(
+    kind: ButtonCommands.Kind,
+    callState: Int,
+    button: Boolean,
+  ): Pair<List<AnswerCall.Result>, Int> {
+    val results = mutableListOf<AnswerCall.Result>()
+    var presses = 0
+    ButtonCommands.perform(context, kind, callState, { presses++; button }) { results += it }
+    return results to presses
+  }
+
   @Test
-  fun withoutACall_bothCommandsPassNoCallAtOnce() {
+  fun withoutACall_bothCommandsPressAButtonAtOnce() {
     for (kind in ButtonCommands.Kind.entries) {
-      val results = mutableListOf<AnswerCall.Result>()
-      ButtonCommands.handleCall(context, kind, TelephonyManager.CALL_STATE_IDLE) { results += it }
-      assertEquals(listOf(AnswerCall.Result.NO_CALL), results)
+      assertEquals(
+        listOf(AnswerCall.Result.DONE) to 1,
+        perform(kind, TelephonyManager.CALL_STATE_IDLE, button = true),
+      )
     }
   }
 
   @Test
-  fun ringingPhoneCall_withoutPermission_requestsIt() {
+  fun withoutACallOrAButton_bothCommandsPassNoCall() {
     for (kind in ButtonCommands.Kind.entries) {
-      val results = mutableListOf<AnswerCall.Result>()
-      ButtonCommands.handleCall(context, kind, TelephonyManager.CALL_STATE_RINGING) { results += it }
-      assertEquals(listOf(AnswerCall.Result.PERMISSION_REQUESTED), results)
+      assertEquals(
+        listOf(AnswerCall.Result.NO_CALL) to 1,
+        perform(kind, TelephonyManager.CALL_STATE_IDLE, button = false),
+      )
     }
   }
 
   @Test
-  fun phoneCallInProgress_isEndedBySecondaryActionOnly() {
-    val primary = mutableListOf<AnswerCall.Result>()
-    ButtonCommands.handleCall(
-      context,
-      ButtonCommands.Kind.CONFIRM,
-      TelephonyManager.CALL_STATE_OFFHOOK,
-    ) {
-      primary += it
+  fun ringingPhoneCall_withoutPermission_requestsIt_andPressesNoButton() {
+    for (kind in ButtonCommands.Kind.entries) {
+      assertEquals(
+        listOf(AnswerCall.Result.PERMISSION_REQUESTED) to 0,
+        perform(kind, TelephonyManager.CALL_STATE_RINGING, button = true),
+      )
     }
-    assertEquals(listOf(AnswerCall.Result.NO_CALL), primary)
-    val secondary = mutableListOf<AnswerCall.Result>()
-    ButtonCommands.handleCall(
-      context,
-      ButtonCommands.Kind.CANCEL,
-      TelephonyManager.CALL_STATE_OFFHOOK,
-    ) {
-      secondary += it
-    }
-    assertEquals(listOf(AnswerCall.Result.PERMISSION_REQUESTED), secondary)
+  }
+
+  @Test
+  fun phoneCallInProgress_isEndedBySecondaryActionBeforeAButton() {
+    assertEquals(
+      listOf(AnswerCall.Result.DONE) to 1,
+      perform(ButtonCommands.Kind.CONFIRM, TelephonyManager.CALL_STATE_OFFHOOK, button = true),
+    )
+    assertEquals(
+      listOf(AnswerCall.Result.PERMISSION_REQUESTED) to 0,
+      perform(ButtonCommands.Kind.CANCEL, TelephonyManager.CALL_STATE_OFFHOOK, button = true),
+    )
   }
 
   @Test

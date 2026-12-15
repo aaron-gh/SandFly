@@ -30,12 +30,13 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.calls.AnswerCall
 import io.github.aaron_gh.sandfly.screenreader.calls.EndCall
+import java.util.function.BooleanSupplier
 import java.util.function.Consumer
 
 /**
  * Primary action and Secondary action: answer a ringing call, or decline it or end the call in
- * progress, as Answer call and End call do; without a call, find a button on the screen whose label
- * is one of a list of labels, such as OK or Cancel.
+ * progress, as Answer call and End call do, and find a button on the screen whose label is one of
+ * a list of labels, such as OK or Cancel. See [perform].
  */
 object ButtonCommands {
 
@@ -84,18 +85,57 @@ object ButtonCommands {
   private val TRAILING_PUNCTUATION = Regex("[\\p{P}\\p{S}\\s]+$")
 
   /**
-   * For [Kind.CONFIRM], answers a ringing call; for [Kind.CANCEL], declines a ringing call or ends
-   * the call in progress; through Telecom or the app's call notification, as Answer call and End
-   * call do. Passes the result to [result], [AnswerCall.Result.NO_CALL] when there is no call.
-   * [callState] is the TelephonyManager call state SandFly follows.
+   * Runs [kind]. [Kind.CONFIRM] answers a ringing call, or else presses a button with
+   * [pressButton]. [Kind.CANCEL] declines a ringing call or ends a phone call, or else presses a
+   * button with [pressButton], or else hangs up an app's call in progress. Calls are answered and
+   * ended through Telecom or the app's call notification, as Answer call and End call do.
+   * [pressButton] returns whether it found a button. Passes the result to [result]:
+   * [AnswerCall.Result.NO_CALL] when there is neither a call nor a button. [callState] is the
+   * TelephonyManager call state SandFly follows.
    */
   @JvmStatic
   @MainThread
-  fun handleCall(context: Context, kind: Kind, callState: Int, result: Consumer<AnswerCall.Result>) {
+  fun perform(
+    context: Context,
+    kind: Kind,
+    callState: Int,
+    pressButton: BooleanSupplier,
+    result: Consumer<AnswerCall.Result>,
+  ) {
     val connect = connectsListener(kind, AnswerCall.audioMode(context))
+    val orButton = { then: Runnable ->
+      Consumer<AnswerCall.Result> { callResult ->
+        when {
+          callResult != AnswerCall.Result.NO_CALL -> result.accept(callResult)
+          pressButton.asBoolean -> result.accept(AnswerCall.Result.DONE)
+          else -> then.run()
+        }
+      }
+    }
+    val noCall = Runnable { result.accept(AnswerCall.Result.NO_CALL) }
     when (kind) {
-      Kind.CONFIRM -> AnswerCall.answer(context, callState, kind.logName, connect, result)
-      Kind.CANCEL -> EndCall.end(context, callState, kind.logName, connect, result)
+      Kind.CONFIRM ->
+        AnswerCall.answer(context, callState, kind.logName, connect, orButton(noCall))
+      // A button in the app of a call in progress, such as Cancel in a dialog, comes before
+      // hanging up.
+      Kind.CANCEL ->
+        EndCall.end(
+          context,
+          callState,
+          kind.logName,
+          connect,
+          appCallsInProgress = false,
+          orButton {
+            EndCall.end(
+              context,
+              callState,
+              kind.logName,
+              connect,
+              appCallsInProgress = true,
+              result,
+            )
+          },
+        )
     }
   }
 

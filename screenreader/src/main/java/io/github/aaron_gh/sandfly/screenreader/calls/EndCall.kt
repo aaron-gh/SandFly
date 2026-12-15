@@ -47,12 +47,14 @@ object EndCall {
   @JvmStatic
   @MainThread
   fun end(context: Context, callState: Int, result: Consumer<Result>) {
-    end(context, callState, "End call", connect = true, result)
+    end(context, callState, "End call", connect = true, appCallsInProgress = true, result)
   }
 
   /**
    * Ends the call as the End call command does, logged as [command]. With [connect] false, the
-   * notification listener is connected only to check an app's call that rang.
+   * notification listener is connected only to check an app's call that rang. Without
+   * [appCallsInProgress], an app's call in progress is left alone: only ringing calls and phone
+   * calls are ended.
    */
   @JvmStatic
   @MainThread
@@ -61,6 +63,7 @@ object EndCall {
     callState: Int,
     command: String,
     connect: Boolean,
+    appCallsInProgress: Boolean,
     result: Consumer<Result>,
   ) {
     val done = Consumer<Result> {
@@ -74,7 +77,7 @@ object EndCall {
       done.accept(endByTelecom(context, ifNone = Result.FAILED))
       return
     }
-    CallNotifications.end(context, connect) { sent ->
+    CallNotifications.end(context, connect, appCallsInProgress) { sent ->
       done.accept(
         when (sent) {
           Sent.SENT -> Result.DONE
