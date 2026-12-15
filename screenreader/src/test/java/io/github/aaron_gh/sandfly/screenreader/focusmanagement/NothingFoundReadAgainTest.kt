@@ -227,6 +227,75 @@ class NothingFoundReadAgainTest {
     assertFalse(readsAgain(null))
   }
 
+  private fun readsAgainBeforeScroll(
+    strategy: OrderedTraversalStrategy?,
+    pivot: AccessibilityNodeInfoCompat,
+    alreadyReadingAgain: Boolean = false,
+  ): Boolean =
+    FocusProcessorForLogicalNavigation.readsWindowAgainBeforeEdgeScroll(
+      alreadyReadingAgain, move(), /* ignoreDescendantsOfPivot= */ false, strategy, pivot)
+
+  /** The home screen with a folder of two apps added after its order was built (report 1059). */
+  private fun folderOpenedAfterTheOrder(
+    order: (Node) -> OrderedTraversalStrategy
+  ): Pair<OrderedTraversalStrategy, Node> {
+    val root = apps()
+    val built = order(root)
+    val folder = Node("folder", Rect(0, 1400, 1000, 1800))
+    folder.add(
+      Node("NewPipe", Rect(0, 1500, 250, 1750), text = "NewPipe", clickable = true),
+      Node("Spotify", Rect(250, 1500, 500, 1750), text = "Spotify", clickable = true),
+    )
+    root.add(folder)
+    return built to folder.kids[0]
+  }
+
+  @Test
+  fun aPivotMissingFromAKeptOrderReadsTheWindowAgainBeforeTheEdgeScroll() {
+    val (order, newPipe) =
+      folderOpenedAfterTheOrder { root ->
+        OrderedTraversalStrategy(root).also { TraversalTreeCache.put(root, it, false) }
+      }
+    assertFalse(order.containsNode(newPipe))
+    assertTrue(readsAgainBeforeScroll(order, newPipe))
+    assertFalse(readsAgainBeforeScroll(order, newPipe, alreadyReadingAgain = true))
+    assertFalse(readsAgainBeforeScroll(null, newPipe))
+  }
+
+  @Test
+  fun aPivotInTheOrderOrAnOrderReadForTheMoveScrollsAtTheEdge() {
+    val root = apps()
+    val kept = OrderedTraversalStrategy(root)
+    TraversalTreeCache.put(root, kept, /* rootRead= */ false)
+    assertFalse(readsAgainBeforeScroll(kept, root.kids[0].kids[2]))
+
+    val (read, newPipe) =
+      folderOpenedAfterTheOrder { r ->
+        OrderedTraversalStrategy(r).also { TraversalTreeCache.put(r, it) }
+      }
+    assertFalse(readsAgainBeforeScroll(read, newPipe))
+  }
+
+  @Test
+  fun aWalkAroundTheFocusWithoutAWholeOrderIsNotCheckedBeforeTheEdgeScroll() {
+    val root = apps()
+    val calculator = root.kids[0].kids[1]
+    assertSame(root, TraversalTreeCache.localRootFor(calculator, /* readRoot= */ true))
+    var built = false
+    val walk =
+      LocalTraversalOrder.start(
+        calculator,
+        root,
+        Supplier {
+          built = true
+          OrderedTraversalStrategy(root)
+        },
+      )!!
+    assertFalse(readsAgainBeforeScroll(walk, calculator))
+    assertFalse(built)
+    walk.finish()
+  }
+
   @Test
   fun forgettingAWindowDropsItsOrderAndRootOnly() {
     val other = apps(otherWindow)

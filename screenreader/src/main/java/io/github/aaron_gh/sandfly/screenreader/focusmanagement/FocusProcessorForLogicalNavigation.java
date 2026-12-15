@@ -2961,6 +2961,29 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * Whether a move whose edge check found {@code pivot} at the edge of a scrollable container is to
+   * be made again after reading the window again, before it scrolls: {@code strategy} is built and
+   * leaves out {@code pivot}, and {@link #readsWindowAgainAtEdge} holds for it. Such an order
+   * finds nothing after the pivot wherever it is.
+   */
+  @VisibleForTesting
+  static boolean readsWindowAgainBeforeEdgeScroll(
+      boolean alreadyReadingAgain,
+      NavigationAction navigationAction,
+      boolean ignoreDescendantsOfPivot,
+      @Nullable OrderedTraversalStrategy strategy,
+      AccessibilityNodeInfoCompat pivot) {
+    return strategy != null
+        && readsWindowAgainAtEdge(
+            alreadyReadingAgain,
+            navigationAction,
+            ignoreDescendantsOfPivot,
+            /* webPivot= */ false,
+            strategy)
+        && strategy.isBuiltWithout(pivot);
+  }
+
+  /**
    * Makes the move again after clearing the window of {@code pivot} from Android's node cache, on
    * Android 14 and later, and from what {@link TraversalTreeCache} keeps, so that the order is built
    * from the window as the app has it now. Its edge is then the move's.
@@ -5560,6 +5583,20 @@ public class FocusProcessorForLogicalNavigation {
         edgeSearch)) {
       edgeScrollNote = kind + ":notAtEdge";
       return false;
+    }
+
+    // An order not read for this move that leaves out the pivot finds nothing after it, so the
+    // pivot only seems to be at the edge: read the window again before scrolling. In Nova
+    // Launcher, a folder opened after the window's root was kept was missing from the order, and
+    // the scroll of the home screen closed the folder (report 1059).
+    if (readsWindowAgainBeforeEdgeScroll(
+        readingWindowAgain,
+        navigationAction,
+        ignoreDescendantsOfPivot,
+        windowOrderedStrategy,
+        pivot)) {
+      edgeScrollNote = kind + ":pivotNotInOrder";
+      throw new NothingFoundUnread();
     }
 
     // A scroll view lays out all of its content, so when nothing after the pivot is off screen,
