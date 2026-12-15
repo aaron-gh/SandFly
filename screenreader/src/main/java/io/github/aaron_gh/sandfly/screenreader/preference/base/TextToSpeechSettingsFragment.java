@@ -14,6 +14,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpellingRate;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
@@ -109,6 +110,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     setUpSystemTtsSettingsPreference();
     updateSpeechStreamValue();
     setUpEmojiRate();
+    setUpSpellingRate();
     setUpRepeatSlowerBy();
     setUpRateStep();
     setUpReset();
@@ -335,6 +337,26 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     String value = list.getValue();
     if (value == null || list.findIndexOfValue(value) < 0) {
       list.setValue(EmojiSpeech.RATE_DEFAULT);
+    }
+  }
+
+  /** Lists the spelling speech rates, as percentages of the speech rate. */
+  private void setUpSpellingRate() {
+    if (!(findPreference(SpellingRate.KEY) instanceof ListPreference list)) {
+      return;
+    }
+    NumberFormat percent = NumberFormat.getPercentInstance();
+    CharSequence[] entries = new CharSequence[SpellingRate.PERCENTS.length];
+    CharSequence[] values = new CharSequence[SpellingRate.PERCENTS.length];
+    for (int i = 0; i < SpellingRate.PERCENTS.length; i++) {
+      entries[i] = percent.format(SpellingRate.PERCENTS[i] / 100.0);
+      values[i] = Integer.toString(SpellingRate.PERCENTS[i]);
+    }
+    list.setEntries(entries);
+    list.setEntryValues(values);
+    String value = list.getValue();
+    if (value == null || list.findIndexOfValue(value) < 0) {
+      list.setValue(Integer.toString(SpellingRate.PERCENT_DEFAULT));
     }
   }
 

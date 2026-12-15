@@ -71,6 +71,10 @@ The **Repeat last spoken phrase slower** command, in the **Reading** group of co
 
 To use the command, assign it to a gesture or keyboard shortcut, or add it to a menu. See [](#commands).
 
+### Spelling speech rate {#speech-spelling-rate}
+
+**Speech** > **Spelling speech rate**, in the **Voice** group, sets the rate of **Spell last spoken phrase** and **Spell the password field**, as a percentage of the speech rate: 25%, 50%, 60%, 70%, 80%, 90%, 100%, 125%, 150% or 200%. The default is 100%. Reading by character doesn't change.
+
 ### Voice profiles {#speech-voice-profiles}
 
 A voice profile is a set of speech settings that you can switch to at once: a speech engine, language, voice, volume, rate, pitch, voice effects, and **Send long text a sentence at a time**. For example, one profile can use another engine for reading long text while **SandFly default** stays fast.

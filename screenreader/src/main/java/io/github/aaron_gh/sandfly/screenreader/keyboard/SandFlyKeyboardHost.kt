@@ -286,6 +286,7 @@ object SandFlyKeyboardHost {
     pitch: Float = 1f,
     queueMode: Int = SpeechController.QUEUE_MODE_INTERRUPT,
     flags: Int = 0,
+    rateMultiple: Float = 1f,
   ) {
     feedback?.returnFeedback(
       EVENT_ID_UNTRACKED,
@@ -295,6 +296,7 @@ object SandFlyKeyboardHost {
           .setQueueMode(queueMode)
           .setUtteranceGroup(SpeechController.UTTERANCE_GROUP_TEXT_SELECTION)
           .setSpeechParams(Bundle().apply { putFloat(SpeechParam.PITCH, pitch) })
+          .setRateMultiple(rateMultiple)
           .setFlags(
             FeedbackItem.FLAG_FORCE_FEEDBACK_ALL or FeedbackItem.FLAG_NO_HISTORY or flags
           ),
