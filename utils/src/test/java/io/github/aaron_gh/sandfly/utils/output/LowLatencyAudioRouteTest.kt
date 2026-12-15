@@ -24,6 +24,7 @@ import android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
 import android.media.AudioManager.MODE_IN_CALL
 import android.media.AudioManager.MODE_IN_COMMUNICATION
 import android.media.AudioManager.MODE_NORMAL
+import android.media.AudioManager.MODE_RINGTONE
 import io.github.aaron_gh.sandfly.utils.output.LowLatencyAudio.Companion.sendToMedia
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -73,6 +74,16 @@ class LowLatencyAudioRouteTest {
   fun androidRoutesToMedia_leftAlone() {
     assertFalse(sendToMedia(MODE_NORMAL, TYPE_BLUETOOTH_A2DP, TYPE_BLUETOOTH_A2DP, TYPE_BLUETOOTH_A2DP, false))
     assertFalse(sendToMedia(MODE_NORMAL, TYPE_BUILTIN_SPEAKER, null, TYPE_BUILTIN_SPEAKER, false))
+  }
+
+  @Test
+  fun earpieceWhileACallRings_goesToSpeaker() {
+    assertTrue(sendToMedia(MODE_RINGTONE, TYPE_BUILTIN_EARPIECE, null, TYPE_BUILTIN_SPEAKER, false))
+  }
+
+  @Test
+  fun speakerWhileACallRings_leftAlone() {
+    assertFalse(sendToMedia(MODE_RINGTONE, TYPE_BUILTIN_SPEAKER, null, TYPE_BUILTIN_SPEAKER, false))
   }
 
   @Test

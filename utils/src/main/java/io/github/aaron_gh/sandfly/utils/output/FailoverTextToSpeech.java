@@ -3756,6 +3756,11 @@ public class FailoverTextToSpeech {
     return false;
   }
 
+  /** Whether a call rings. */
+  private boolean ringing() {
+    return AudioModes.current(audioManager) == AudioManager.MODE_RINGTONE;
+  }
+
   /** Whether a phone or voice call has the audio mode. */
   private boolean inCall() {
     int mode = AudioModes.current(audioManager);
@@ -3799,8 +3804,10 @@ public class FailoverTextToSpeech {
     if ((!lowLatencyAudio && !useNewerGoogleModel)
         || LowLatencyAudio.isMicrophoneInUse()
         || inCall()
-        // The usual way can't leave the earpiece Android keeps after a call; the player can.
-        || (audioModeSettling() && !LowLatencyAudio.isAvoidingEarpiece())
+        // The usual way can't leave the earpiece, where Android keeps speech after a call and puts
+        // it while a call rings; the player can. The ring starts the settling time, and the
+        // player's route is decided only after the first speech of the ring, the caller, started.
+        || (audioModeSettling() && !LowLatencyAudio.isAvoidingEarpiece() && !ringing())
         || android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.R
         || (ttsEngine != null && enginesWithoutFileAudio.contains(ttsEngine))
         || speaksWithoutLowLatency(ttsEngine)) {
