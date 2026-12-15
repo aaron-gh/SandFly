@@ -253,4 +253,7 @@
     <string name="macro_delete_folder_confirm">Удалить папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Её макросы выйдут из неё.</string>
     <string name="macro_silent_stop">Останавливаться молча, если объект не найден или истекло время</string>
     <string name="macro_folders_full">Не добавлено: уже <xliff:g id="count" example="1000">%1$d</xliff:g> папок</string>
+
+    <string name="macro_app_folder_command">Папка макросов <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_folder_command">Папка макросов <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
 </resources>
