@@ -29,12 +29,20 @@ object ImportedTableFiles {
   /** Files that tables include. */
   val INCLUDE_EXTENSIONS = setOf("cti", "uti", "dis")
 
-  const val MAX_FILE_MEGABYTES = 2
+  const val MAX_FILE_MEGABYTES = 4
   const val MAX_FILE_BYTES = MAX_FILE_MEGABYTES * 1024 * 1024
-  const val MAX_TOTAL_MEGABYTES = 8
+  const val MAX_TOTAL_MEGABYTES = 32
   const val MAX_TOTAL_BYTES = MAX_TOTAL_MEGABYTES * 1024 * 1024
-  const val MAX_TABLES = 10
-  const val MAX_FILES = 50
+  /** As many as there are IMPORTED_n braille language codes. */
+  const val MAX_TABLES = 30
+  const val MAX_FILES = 200
+
+  /**
+   * How long liblouis can take to compile one imported table. The time grows faster than the size
+   * of a table with many rules of several characters: 4 MB of such rules took 12 s on a desktop
+   * computer, and take several times that on a phone.
+   */
+  const val TABLE_TIMEOUT_SECONDS = 120
 
   /** How deep includes of imported files go; deeper is taken as a loop. */
   const val MAX_INCLUDE_DEPTH = 16
@@ -132,6 +140,29 @@ object ImportedTableFiles {
   }
 
   private val WHITESPACE = Regex("\\s+")
+
+  /**
+   * The tables among [files], the includes of each imported file by name, that are among [changed]
+   * or include one of them, directly or through other imported files: the tables whose compiling
+   * the change can alter.
+   */
+  @JvmStatic
+  fun affectedTables(files: Map<String, List<String>>, changed: Set<String>): List<String> {
+    val affected = HashMap<String, Boolean>()
+    fun reaches(name: String, depth: Int): Boolean {
+      affected[name]?.let {
+        return it
+      }
+      // Loops are refused by [problem] before this is asked; the depth keeps it finite anyway.
+      affected[name] = false
+      val result =
+        name in changed ||
+          (depth < MAX_INCLUDE_DEPTH && files[name].orEmpty().any { it in files && reaches(it, depth + 1) })
+      affected[name] = result
+      return result
+    }
+    return files.keys.filter(::isTable).filter { reaches(it, 0) }.sorted()
+  }
 
   /** Why a set of files can't be imported, for the table [table]. */
   sealed class Problem {

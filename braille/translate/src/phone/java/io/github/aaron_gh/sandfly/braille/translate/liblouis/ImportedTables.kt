@@ -36,7 +36,7 @@ import org.json.JSONObject
 
 /**
  * liblouis tables that the user imported, each a braille language with the code IMPORTED_1 to
- * IMPORTED_10, and the files they include. The files are kept in device storage, in one directory,
+ * IMPORTED_30, and the files they include. The files are kept in device storage, in one directory,
  * so that liblouis finds the includes of a table next to it first, then among the bundled tables.
  *
  * A set of files is imported only when every imported table compiles with it, in [TableCheck]'s
@@ -103,6 +103,9 @@ object ImportedTables {
 
     /** liblouis can't compile [table], or its includes go in a loop. */
     class Invalid(val table: String) : Result()
+
+    /** liblouis took longer than [ImportedTableFiles.TABLE_TIMEOUT_SECONDS] to compile [table]. */
+    class TooSlow(val table: String) : Result()
   }
 
   private val lock = Any()
@@ -141,8 +144,8 @@ object ImportedTables {
   @JvmStatic fun path(context: Context, slot: Int): String? = table(context, slot)?.let { File(filesDir(context), it.file).absolutePath }
 
   /**
-   * Imports [sources] when they can all be imported, each table that they add or change compiles,
-   * and so does every imported table with them. Not on the main thread.
+   * Imports [sources] when they can all be imported, and each table that they add, or change through
+   * its includes, compiles with them. Not on the main thread.
    */
   @JvmStatic
   fun importFiles(context: Context, sources: List<Source>): Result {
@@ -192,7 +195,7 @@ object ImportedTables {
             is ImportedTableFiles.Problem.IncludeLoop -> Result.Invalid(it.table)
           }
         }
-      // Every table is compiled with the new files in a copy of the directory.
+      // The tables are compiled with the new files in a copy of the directory.
       val staging = File(root(context), STAGING)
       try {
         deleteAll(staging)
@@ -201,14 +204,18 @@ object ImportedTables {
           val bytes = incoming[name]
           if (bytes != null) write(File(staging, name), bytes) else File(live, name).copyTo(File(staging, name))
         }
-        val tableNames = all.filter(ImportedTableFiles::isTable).sorted()
-        val failing =
-          TableCheck.firstFailing(
+        // Tables that the new files don't reach compiled before and compile the same now.
+        val tableNames = ImportedTableFiles.affectedTables(includes, incoming.keys)
+        val check =
+          TableCheck.check(
             context,
             LiblouisLoader.tablesDir(context).path,
             tableNames.map { File(staging, it).absolutePath },
           )
-        if (failing >= 0) return Result.Invalid(tableNames.getOrElse(failing) { tableNames.first() })
+        if (check.failing >= 0) {
+          val table = tableNames.getOrElse(check.failing) { tableNames.first() }
+          return if (check.tooSlow) Result.TooSlow(table) else Result.Invalid(table)
+        }
         val before = load(context)
         val updated = HashMap(before)
         val added = ArrayList<Table>()

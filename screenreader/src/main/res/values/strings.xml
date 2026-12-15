@@ -9084,4 +9084,8 @@
   <string name="braille_table_missing_include">Not imported. <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> includes <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g>, which is missing.</string>
   <!-- Shown when liblouis can't compile a braille table chosen for import, or one already imported with the new files. %1$s is the table file name. [CHAR LIMIT=NONE] -->
   <string name="braille_table_invalid">Not imported. liblouis can\'t compile <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g>.</string>
+  <!-- Shown when liblouis took too long to compile a braille table chosen for import. %1$d is the number of seconds allowed, %2$s the table file name. [CHAR LIMIT=NONE] -->
+  <string name="braille_table_too_slow">Not imported. liblouis took longer than <xliff:g id="seconds" example="120">%1$d</xliff:g> seconds to compile <xliff:g id="table" example="my-table.ctb">%2$s</xliff:g>.</string>
+  <!-- Shown when braille table files were chosen for import, before liblouis compiles them, which can take minutes for large tables. [CHAR LIMIT=NONE] -->
+  <string name="braille_tables_compiling">Compiling tables</string>
 </resources>
