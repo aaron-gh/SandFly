@@ -185,7 +185,12 @@ public class BrailleUserPreferences {
 
   /** Retrieves a {@link List<Code>} contains all user preferred and available {@link Code}. */
   public static List<Code> readAvailablePreferredCodes(Context context) {
-    return BrailleLanguages.extractAvailableCodes(context, readPreferredCodes(context));
+    List<Code> codes = BrailleLanguages.extractAvailableCodes(context, readPreferredCodes(context));
+    if (codes.isEmpty()) {
+      // Such as when the only preferred code is an imported table whose files are gone.
+      codes.add(BrailleLanguages.getDefaultCode(context));
+    }
+    return codes;
   }
 
   /**

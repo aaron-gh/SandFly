@@ -157,6 +157,15 @@ Widths that together cover the whole width or the whole height of the keyboard a
 
 To change to the next language while you type, hold dots 4, 5 and 6 and swipe down. SandFly turns contracted braille on or off as it was when you last used that language, and announces the language and the grade. Speech changes to your first voice profile in that language, if you have one, and back to **SandFly default** when the new language has none. Unicode braille keeps the voice in use. See [](#speech).
 
+**Braille** > **Braille keyboard** > **Languages** > **Imported tables** lists liblouis braille tables that you imported from files, and the files they include. Each table is a language of the braille keyboard and braille displays.
+
+1. Choose **Import from file**.
+2. Select the table, a `.ctb`, `.utb` or `.tbl` file, together with the `.cti`, `.uti` and `.dis` files that it includes and that aren't bundled liblouis tables.
+
+SandFly compiles each table with liblouis before it imports the files, and imports none of them if a table includes a file that is missing or doesn't compile. A new imported table is added to **Languages**. To add it again after you remove it, choose **Add a language** > **Imported tables**. Importing a file with the name of an imported file replaces it. A file can be at most 2 MB, and there can be at most 10 tables, 50 files and 8 MB in all. To delete a table or file, choose it, then **Delete**.
+
+The table is named by its `#-display-name:` line, or else by its file name. A table with `#+dots: 8` uses the eight-dot keyboard, one with `#+contraction: full` or `#+contraction: partial` is typed as contracted braille, and one with `#+language:` changes the voice and keyboard language as other tables do. Imported tables aren't part of settings backups.
+
 #### Custom braille characters {#braille-keyboard-custom-characters}
 
 **Braille** > **Braille keyboard** > **Custom braille characters** lists characters or texts typed with braille cells that you choose, each for one braille table. An entry takes precedence over the rules of the table, on the braille keyboard and on a braille display, for typing and for the braille shown.

@@ -141,7 +141,22 @@ class BrailleLanguagesTest {
   fun onlyUnicodeBrailleIsInputOnlyOrOfNoLanguage() {
     val unicode = listOf(Code.UNICODE_BRAILLE, Code.UNICODE_BRAILLE_8)
     assertEquals(unicode, Code.values().filter { it.isInputOnly })
-    assertEquals(unicode, Code.values().filter { it.hasNoLanguage() })
+    assertEquals(unicode, Code.values().filter { it.hasNoLanguage() && !it.isImported })
+  }
+
+  @Test
+  fun importedCodesAreUnavailableWithoutImportedTables() {
+    val imported = Code.values().filter { it.isImported }
+    assertEquals((1..10).map { "IMPORTED_$it" }, imported.map { it.name })
+    for (code in imported) {
+      assertFalse(code.isAvailable(context))
+      assertEquals("", code.getUserFacingName(context))
+      assertTrue(code.hasNoLanguage())
+      assertFalse(code.isInputOnly)
+      assertFalse(code.isEightDot)
+      assertFalse(code.isSupportsContracted(context))
+    }
+    assertTrue(BrailleLanguages.getAvailableCodes(context).none { it.isImported })
   }
 
   @Test

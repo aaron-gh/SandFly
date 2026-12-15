@@ -259,6 +259,8 @@
   <string name="braille_languages_title">Languages</string>
   <!-- Preference title: Add a language. [CHAR_LIMIT=50] -->
   <string name="braille_add_a_language_preference_title">Add a language</string>
+  <!-- Title of the setting and screen that list the liblouis braille tables that the user imported from files, and of the group of these tables when adding a braille language. [CHAR_LIMIT=NONE] -->
+  <string name="braille_imported_tables_title">Imported tables</string>
   <!-- Icon content description: delete. [CHAR_LIMIT=20] -->
   <string name="icon_delete">Delete</string>
 

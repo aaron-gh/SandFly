@@ -8,6 +8,7 @@
   <string name="pref_braille_preferred_locale_languages_category_key" translatable="false">pref_braille_preferred_locale_languages_category_key</string>
   <string name="pref_braille_languages_category_key" translatable="false">pref_braille_languages_category_key</string>
   <string name="pref_braille_add_language_preference_key" translatable="false">pref_braille_add_language_preference_key</string>
+  <string name="pref_braille_imported_tables_key" translatable="false">pref_braille_imported_tables_key</string>
 
   <!-- Braille keyboard shared preference keys. -->
   <string name="pref_show_switch_input_code_gesture_tip" translatable="false">pref_show_switch_input_code_gesture_tip</string>
