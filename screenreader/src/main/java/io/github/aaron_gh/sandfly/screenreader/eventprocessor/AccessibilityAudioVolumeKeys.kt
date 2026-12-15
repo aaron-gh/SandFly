@@ -43,8 +43,9 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
  * Android changes by default from Android 9.
  *
  * Presses that Android gives to a playing media session, which changes its own volume or that of
- * its stream, pass to Android, as do presses during an app call and presses in a camera app, which
- * takes photos with them. Sessions are seen only with notification access.
+ * its stream, pass to Android, as do presses during an app call, presses while another app plays
+ * assistant audio, and presses in a camera app, which takes photos with them. Sessions are seen only
+ * with notification access.
  *
  * With [speechVolumeWhileSpeaking], presses while accessibility audio plays are left to One UI on
  * Samsung phones. On other phones, [SpeechVolumeKeys] takes the presses while SandFly speaks before
@@ -114,6 +115,7 @@ class AccessibilityAudioVolumeKeys(
             suggestedStream() != AudioManager.USE_DEFAULT_STREAM_TYPE &&
               !isAppCall() &&
               !leftToSession() &&
+              !leftToAssistant() &&
               !leftToCameraApp() &&
               canUse()
           ) {
@@ -173,6 +175,17 @@ class AccessibilityAudioVolumeKeys(
   private fun leftToSession(): Boolean {
     val session = volume.sessionTakingPress() ?: return false
     VolumeKeyLog.note("Volume key press left to the media session of $session")
+    return true
+  }
+
+  /**
+   * Whether a press is left to Android while another app plays assistant audio, which only Android
+   * can change the volume of for a press. Covers the assistant without notification access, when
+   * its session can't be seen.
+   */
+  private fun leftToAssistant(): Boolean {
+    if (!volume.assistantPlaying()) return false
+    VolumeKeyLog.note("Volume key press left to Android for assistant audio")
     return true
   }
 

@@ -37,6 +37,7 @@ The presses don't run commands, and the keys change the volume as usual, in thes
 
 - While the screen is off, unless the lock screen shows on an always-on display, or **Volume key shortcuts with the screen off** is on. See [](#buttons-screen-off).
 - During a phone call, or while an app plays call audio, unless **Volume key commands during calls** is on.
+- While a voice assistant such as Gemini speaks on the assistant volume, which only Android can change.
 - While a finger is on the screen, except for the long presses while touching the screen, or during continuous reading.
 - While the Shortcut Menu app is shown.
 
@@ -49,7 +50,7 @@ On most phones, while a phone call rings, Android uses each volume key press to 
 - **SandFly handles every volume key press**: while the screen is on, every volume key press goes to SandFly. Presses with a command run it, and other presses, including holding a key, change no volume. While this setting is on, **Volume up press** and **Volume down press** appear, and run a command for a single press. Off by default.
 - **Hide volume panel**: while the screen is on, presses with no command change the volume without showing the volume panel of Android. Off by default. With both settings on, presses with no command change no volume.
 
-Both settings leave the keys to Android while the screen is off, during a phone call or while an app plays call audio, while a call rings, while SandFly is paused, and when both volume keys are held. Slider adjustment, cursor movement and speech volume with a finger on the screen still work.
+Both settings leave the keys to Android while the screen is off, during a phone call or while an app plays call audio, while a voice assistant speaks on the assistant volume, while a call rings, while SandFly is paused, and when both volume keys are held. Slider adjustment, cursor movement and speech volume with a finger on the screen still work.
 
 ### Volume key shortcuts with the screen off {#buttons-screen-off}
 
@@ -70,7 +71,7 @@ Outside continuous reading, and with no finger on the screen, the volume keys ch
 
 To have them change the speech volume while SandFly speaks, turn on **Volume keys change speech volume while speaking**. Presses that follow each other within a second change the same volume. Off by default.
 
-Samsung phones, and some other phones, change the speech volume when you press a volume key while SandFly speaks, and for a second after. SandFly keeps these presses from Android and changes the media volume instead, or the ring volume where One UI uses it. With the setting on, it does this only after speech ends. While an app plays media or a voice assistant answers, and SandFly has notification access, the presses go to Android and change that app's volume. In a camera app, the presses go to the app, which takes a photo or starts recording with them. A volume key press that has a command in **Volume keys** still runs the command in every app.
+Samsung phones, and some other phones, change the speech volume when you press a volume key while SandFly speaks, and for a second after. SandFly keeps these presses from Android and changes the media volume instead, or the ring volume where One UI uses it. With the setting on, it does this only after speech ends. While an app plays media and SandFly has notification access, or while a voice assistant speaks on the assistant volume, the presses go to Android and change that app's volume. In a camera app, the presses go to the app, which takes a photo or starts recording with them. A volume key press that has a command in **Volume keys** still runs the command in every app.
 
 ### Volume change feedback {#buttons-feedback}
 
