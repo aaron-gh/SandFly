@@ -23,6 +23,8 @@
 // ADD_DEVICE_SUPPORT
 extern const BrailleDriver brl_driver_al;
 extern const BrailleDriver brl_driver_bm;
+extern const BrailleDriver brl_driver_cn;
+extern const BrailleDriver brl_driver_dp;
 extern const BrailleDriver brl_driver_eu;
 extern const BrailleDriver brl_driver_fs;
 extern const BrailleDriver brl_driver_hid;
@@ -36,6 +38,8 @@ extern const BrailleDriver brl_driver_vo;
 static const DriverEntry driverTable[] = {
     {&brl_driver_al, &brl_driver_al.definition},
     {&brl_driver_bm, &brl_driver_bm.definition},
+    {&brl_driver_cn, &brl_driver_cn.definition},
+    {&brl_driver_dp, &brl_driver_dp.definition},
     {&brl_driver_eu, &brl_driver_eu.definition},
     {&brl_driver_fs, &brl_driver_fs.definition},
     {&brl_driver_hid, &brl_driver_hid.definition},

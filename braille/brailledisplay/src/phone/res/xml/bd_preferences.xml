@@ -95,6 +95,19 @@
         app:key="@string/pref_key_bd_hide_screen_keyboard"
         app:title="@string/bd_preference_hide_screen_keyboard_title" />
 
+    <SwitchPreference
+        android:defaultValue="true"
+        android:key="@string/pref_bd_following_items_key"
+        android:title="@string/pref_bd_following_items_title" />
+
+    <ListPreference
+        android:defaultValue="@string/pref_bd_graphic_area_text"
+        android:entries="@array/pref_bd_graphic_area_entries"
+        android:entryValues="@array/pref_bd_graphic_area_values"
+        android:key="@string/pref_bd_graphic_area_key"
+        android:summary="%s"
+        android:title="@string/pref_bd_graphic_area_title" />
+
     <Preference
         android:key="@string/pref_key_bd_auto_scroll"
         android:title="@string/bd_preference_key_auto_scroll_title"

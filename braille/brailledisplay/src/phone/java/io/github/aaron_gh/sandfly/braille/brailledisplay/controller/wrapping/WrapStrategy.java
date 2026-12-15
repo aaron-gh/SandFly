@@ -215,6 +215,11 @@ public abstract class WrapStrategy {
     return Math.min(getDisplayStart() + displayWidth, displayEnd);
   }
 
+  /** Returns where the line after the shown one starts, past any spaces that end the shown line. */
+  public int getNextLineStart() {
+    return Math.max(getDisplayStart(), displayEnd);
+  }
+
   /**
    * Checks if there are split points in current shown content. The split points is including
    * newline and paragraph break.

@@ -91,6 +91,14 @@
   <string name="pref_bd_popup_announcement_key" translatable="false">pref_bd_popup_announcement_key</string>
   <string name="pref_bd_popup_announcement_history_key" translatable="false">pref_bd_popup_announcement_history_key</string>
   <string name="pref_bd_caption_key" translatable="false">pref_bd_caption_key</string>
+  <string name="pref_bd_following_items_key" translatable="false">pref_bd_following_items_key</string>
+  <string name="pref_bd_graphic_area_key" translatable="false">pref_bd_graphic_area_key</string>
+  <string name="pref_bd_graphic_area_text" translatable="false">text</string>
+  <string name="pref_bd_graphic_area_focused_image" translatable="false">focused_image</string>
+  <string-array name="pref_bd_graphic_area_values" translatable="false">
+    <item>@string/pref_bd_graphic_area_text</item>
+    <item>@string/pref_bd_graphic_area_focused_image</item>
+  </string-array>
   <string name="pref_bd_show_caption_tutorial_dialog_again" translatable="false">pref_bd_show_caption_tutorial_dialog_again</string>
   <string name="pref_bd_show_caption_tutorial_dialog_timestamp" translatable="false">pref_bd_show_caption_tutorial_dialog_timestamp</string>
   <string name="pref_bd_gesture_action_key" translatable="false">pref_bd_gesture_action_key</string>

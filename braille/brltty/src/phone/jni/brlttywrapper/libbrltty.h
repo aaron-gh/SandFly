@@ -105,6 +105,26 @@ brltty_getTextCells(void);
 int
 brltty_getStatusCells(void);
 
+// Returns the number of rows of text cells.
+int
+brltty_getTextRows(void);
+
+// Returns the number of text cells in each row.
+int
+brltty_getTextColumns(void);
+
+// Writes the status cells. On a Dot Pad these are the braille text line.
+int
+brltty_writeStatus(unsigned char *dotPattern, size_t size);
+
+// Gets the size of a pin graphic area in pins. Returns 0 if there is none.
+int
+brltty_getGraphicSize(int *width, int *height);
+
+// Writes pins, one byte per pin, row by row, to the pin graphic area.
+int
+brltty_writeGraphic(unsigned char *pins, size_t size, int width, int height);
+
 /*
  * Handles a command that resulted from a keypress.
  */

@@ -54,6 +54,12 @@ public interface Encoder {
   /** Delivers an unencoded list of braille dots for encoding and eventual cross-device sending. */
   void writeBrailleDots(byte[] brailleDotBytes);
 
+  /** Writes dots to the status cells, which are the braille text line on a Dot Pad. */
+  default void writeStatusDots(byte[] brailleDotBytes) {}
+
+  /** Writes pins, one byte per pin, row by row, to the pin graphic area. */
+  default void writeGraphic(byte[] pins, int width, int height) {}
+
   /** Reads the current command from the remote device, if any; otherwise returns -1. */
   int readCommand();
 

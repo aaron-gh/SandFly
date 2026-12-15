@@ -140,6 +140,11 @@ public class BtConnectManager extends ConnectManager {
     // Cancel discovery because it otherwise slows down the connection.
     BluetoothAdapter.getDefaultAdapter().cancelDiscovery();
     BluetoothDevice bluetoothDevice = ((ConnectableBluetoothDevice) device).bluetoothDevice();
+    if (BtGattConnector.isGattDisplay(device)) {
+      // Bluetooth LE serial displays such as the Dot Pad connect without pairing.
+      internalConnect(device);
+      return;
+    }
     boolean result = bluetoothDevice.createBond();
     BrailleDisplayLog.d(TAG, "createBond: " + result);
     if (result) {
@@ -214,6 +219,9 @@ public class BtConnectManager extends ConnectManager {
 
   @Override
   public boolean isHidDevice(ConnectableDevice device) {
+    if (BtGattConnector.isGattDisplay(device)) {
+      return false;
+    }
     BluetoothDevice bluetoothDevice = ((ConnectableBluetoothDevice) device).bluetoothDevice();
     // A Bluetooth Low Energy display has no RFCOMM, so HID is the only way to connect.
     if (bluetoothDevice.getType() == BluetoothDevice.DEVICE_TYPE_LE) {
@@ -348,7 +356,10 @@ public class BtConnectManager extends ConnectManager {
   }
 
   private void internalConnect(ConnectableDevice device) {
-    if (BuildVersionUtils.isAtLeastV() && useHid(context, device)) {
+    if (BtGattConnector.isGattDisplay(device)) {
+      connectManagerCallback.onConnectStarted(/* initial= */ true, ConnectStage.RFCOMM);
+      btConnector = new BtGattConnector(context, device, new BtRfCommConnectorCallback());
+    } else if (BuildVersionUtils.isAtLeastV() && useHid(context, device)) {
       BrailleDisplayLog.i(TAG, "Braille HID is supported.");
       connectManagerCallback.onConnectStarted(/* initial= */ true, ConnectStage.HID);
       // Try HID protocol first, if it fails, fallback to RFCOMM.

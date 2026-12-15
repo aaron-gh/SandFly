@@ -336,6 +336,17 @@ On Android 15 and later, SandFly also connects to displays that use the HID brai
 
 EuroBraille displays are supported, including the b.note, b.note 2, b.book and b.book 2, with their keypads and navigation keys.
 
+#### Multi-line braille displays {#braille-displays-multi-line}
+
+SandFly uses every row of a display with several rows of cells.
+
+- **Canute 360** (USB) and displays with several rows that use the HID braille standard, such as the Monarch: the top row is the braille line. The rows under it show the rest of the item, then the items after it on the screen, each starting on a new row. Panning moves by a page. When the rest of the item is shown, panning down moves to the first item that the page doesn't show in full. On a Canute, the key to the left of a row moves to the item on that row; the key of the top row activates the item. Back and Forward pan, Menu activates, and Menu with Back or Forward moves to the previous or next item. Help opens braille display help, and Help with Back, Menu or Forward goes back, goes to the Home screen or opens the SandFly menu. The cursor doesn't blink on a Canute, since its rows refresh slowly.
+- **Dot Pad** (USB or Bluetooth): the braille text line is the braille line. **Dot Pad graphic area** sets what the pin area above it shows: **Text**, the rest of the item and the items after it in 7 rows of braille, or **Picture of focused item**, a tactile picture of the focused item taken from the screen. A Dot Pad connects over Bluetooth without pairing. Its panning keys pan. Of its four function keys, F1 and F4 move to the previous and next item, F2 and F3 pan, F1 with F4 activates, and F2 with F3 goes back.
+
+**Show following items on multi-line displays** turns off the items after the focused one, so that the other rows show only the rest of the item. On by default.
+
+Limitations: the pictures are made from the screen by contrast alone, so photos show as outlines and shapes. A Dot Pad without a braille text line uses its pin area as rows of text. Routing keys on rows other than the top row work only where the display reports them.
+
 #### Braille display settings {#braille-displays-settings}
 
 In **Braille** > **Braille display**, the **Languages and commands** group has:
@@ -352,6 +363,7 @@ The **General** group has:
 
 - **Auto-connect**: see [](#braille-displays-connect).
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
+- **Show following items on multi-line displays** and **Dot Pad graphic area**: see [](#braille-displays-multi-line).
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
 - **Show captions on braille display**: shows captions of videos and other media.
 - **Displays from other apps**: see [](#braille-displays-other-apps).

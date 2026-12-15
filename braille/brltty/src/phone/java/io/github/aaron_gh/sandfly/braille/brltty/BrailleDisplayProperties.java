@@ -29,6 +29,10 @@ public class BrailleDisplayProperties implements Parcelable {
   private final int numStatusCells;
   private final BrailleKeyBinding[] keyBindings;
   private final Map<String, String> friendlyKeyNames;
+  private final int textRows;
+  private final int textColumns;
+  private final int graphicWidth;
+  private final int graphicHeight;
 
   public BrailleDisplayProperties(
       String driverCode,
@@ -36,6 +40,36 @@ public class BrailleDisplayProperties implements Parcelable {
       int numStatusCells,
       BrailleKeyBinding[] keyBindings,
       Map<String, String> friendlyKeyNames) {
+    this(
+        driverCode,
+        numTextCells,
+        numStatusCells,
+        keyBindings,
+        friendlyKeyNames,
+        /* textRows= */ 1,
+        /* textColumns= */ numTextCells,
+        /* graphicWidth= */ 0,
+        /* graphicHeight= */ 0);
+  }
+
+  /**
+   * Properties of a display that may have several rows of text cells, and a pin graphic area where
+   * the text rows are drawn.
+   */
+  public BrailleDisplayProperties(
+      String driverCode,
+      int numTextCells,
+      int numStatusCells,
+      BrailleKeyBinding[] keyBindings,
+      Map<String, String> friendlyKeyNames,
+      int textRows,
+      int textColumns,
+      int graphicWidth,
+      int graphicHeight) {
+    this.textRows = Math.max(1, textRows);
+    this.textColumns = textColumns > 0 ? textColumns : numTextCells;
+    this.graphicWidth = graphicWidth;
+    this.graphicHeight = graphicHeight;
     this.numTextCells = numTextCells;
     this.numStatusCells = numStatusCells;
     this.keyBindings = keyBindings;
@@ -54,6 +88,10 @@ public class BrailleDisplayProperties implements Parcelable {
       names.put(in.readString(), in.readString());
     }
     friendlyKeyNames = Collections.unmodifiableMap(names);
+    textRows = in.readInt();
+    textColumns = in.readInt();
+    graphicWidth = in.readInt();
+    graphicHeight = in.readInt();
   }
 
   /**
@@ -69,6 +107,26 @@ public class BrailleDisplayProperties implements Parcelable {
    */
   public int getNumStatusCells() {
     return numStatusCells;
+  }
+
+  /** Returns the number of rows of text cells. */
+  public int getTextRows() {
+    return textRows;
+  }
+
+  /** Returns the number of text cells in each row. */
+  public int getTextColumns() {
+    return textColumns;
+  }
+
+  /** Returns the width in pins of the pin graphic area, or {@code 0} if there is none. */
+  public int getGraphicWidth() {
+    return graphicWidth;
+  }
+
+  /** Returns the height in pins of the pin graphic area, or {@code 0} if there is none. */
+  public int getGraphicHeight() {
+    return graphicHeight;
   }
 
   /** Returns the list of key bindings for this display. */
@@ -93,8 +151,15 @@ public class BrailleDisplayProperties implements Parcelable {
   public String toString() {
     return String.format(
         "BrailleDisplayProperties [numTextCells: %d, numStatusCells: %d, "
-            + "keyBindings: %d], driverCode: %s",
-        numTextCells, numStatusCells, keyBindings.length, driverCode);
+            + "keyBindings: %d], driverCode: %s, rows: %d, columns: %d, graphic: %dx%d",
+        numTextCells,
+        numStatusCells,
+        keyBindings.length,
+        driverCode,
+        textRows,
+        textColumns,
+        graphicWidth,
+        graphicHeight);
   }
 
   // For Parcelable support.
@@ -128,5 +193,9 @@ public class BrailleDisplayProperties implements Parcelable {
       out.writeString(entry.getKey());
       out.writeString(entry.getValue());
     }
+    out.writeInt(textRows);
+    out.writeInt(textColumns);
+    out.writeInt(graphicWidth);
+    out.writeInt(graphicHeight);
   }
 }

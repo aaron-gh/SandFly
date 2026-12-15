@@ -1404,6 +1404,31 @@ public class BrailleUserPreferences {
         .apply();
   }
 
+  /** What the pin graphic area of a Dot Pad shows. */
+  public enum GraphicArea {
+    TEXT,
+    FOCUSED_IMAGE
+  }
+
+  /** Reads whether the other rows of a multi-line display show the items after the focused one. */
+  public static boolean readFollowingItemsEnabled(Context context) {
+    return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+        .getBoolean(context.getString(R.string.pref_bd_following_items_key), true);
+  }
+
+  /** Reads what the pin graphic area of a Dot Pad shows. */
+  public static GraphicArea readGraphicArea(Context context) {
+    String value =
+        getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)
+            .getString(
+                context.getString(R.string.pref_bd_graphic_area_key),
+                context.getString(R.string.pref_bd_graphic_area_text));
+    if (context.getString(R.string.pref_bd_graphic_area_focused_image).equals(value)) {
+      return GraphicArea.FOCUSED_IMAGE;
+    }
+    return GraphicArea.TEXT;
+  }
+
   /** Reads whether to show captions. */
   public static boolean readCaptionEnabled(Context context) {
     return getSharedPreferences(context, BRAILLE_SHARED_PREFS_FILENAME)

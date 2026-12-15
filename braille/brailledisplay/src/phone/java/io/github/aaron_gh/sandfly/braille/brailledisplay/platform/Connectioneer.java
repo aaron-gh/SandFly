@@ -607,6 +607,14 @@ public class Connectioneer {
       connectioneer.encoder.writeBrailleDots(brailleDotBytes);
     }
 
+    public void writeStatusDots(byte[] brailleDotBytes) {
+      connectioneer.encoder.writeStatusDots(brailleDotBytes);
+    }
+
+    public void writeGraphic(byte[] pins, int width, int height) {
+      connectioneer.encoder.writeGraphic(pins, width, height);
+    }
+
     public int readCommand() {
       return connectioneer.encoder.readCommand();
     }

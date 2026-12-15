@@ -57,4 +57,9 @@ public interface CellsContentConsumer {
 
   /** Returns whether caption is displaying. */
   boolean isCaptionShowing();
+
+  /** Number of rows after the braille line on a multi-line display. */
+  default int getRowsAfterLine() {
+    return 0;
+  }
 }
