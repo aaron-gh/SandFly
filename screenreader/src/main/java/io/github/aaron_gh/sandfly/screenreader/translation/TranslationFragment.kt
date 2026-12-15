@@ -135,7 +135,7 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
       AiUsePreference.refresh(this, AiUse.TRANSLATION)
     }
     find(KEY_ON_DEVICE_MODEL).apply {
-      isVisible = service == TranslationService.AI && models.answersRequests()
+      isVisible = service == TranslationService.AI && (models.answersRequests() || models.translationChoices().isNotEmpty())
       summary = onDeviceModelSummary()
     }
     find("pref_translation_source_choice").summary = source?.let { TranslationLanguages.name(it) } ?: getString(R.string.translation_detect)
@@ -358,10 +358,10 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
    * progress or the size to download.
    */
   private fun onDeviceModelSummary(): String {
-    models.translationModel()?.let { return it.name }
+    (if (models.answersRequests()) models.translationModel() else models.translationOnlyModel())?.let { return it.name }
     val chosen =
       LocalModel.translationOnlyChoices.firstOrNull { OnDeviceAiSettings.isTranslationModel(prefs, it) }
-        ?: return getString(R.string.translation_on_device_model_same)
+        ?: return sameLabel()
     val state = models.state
     val status =
       if (state is LocalModelManager.State.Downloading && state.model == chosen) {
@@ -373,6 +373,16 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
   }
 
   /**
+   * The choice of no model of its own: the model of On-device AI while it answers requests,
+   * otherwise AI service for translation.
+   */
+  private fun sameLabel(): String =
+    getString(
+      if (models.answersRequests()) R.string.translation_on_device_model_same
+      else R.string.title_pref_ai_translation_service
+    )
+
+  /**
    * Chooses the model for translation: Same as On-device AI, a downloaded model, or a model that
    * only translates, which downloads when it isn't on the phone.
    */
@@ -382,14 +392,14 @@ class TranslationFragment : SandFlyBaseFragment(R.xml.translation_preferences) {
     val labels =
       choices.map {
         when {
-          it == null -> getString(R.string.translation_on_device_model_same)
+          it == null -> sameLabel()
           it.translationOnly -> OnDeviceAiFragment.modelLabel(context, models, it)
           else -> it.name
         }
       }
     // A model that only translates is chosen while it downloads.
     val checked =
-      models.translationModel()?.let { choices.indexOf(it) }
+      choices.indexOf(models.translationModel()).takeIf { it > 0 }
         ?: choices.indexOfFirst { it != null && OnDeviceAiSettings.isTranslationModel(prefs, it) }.coerceAtLeast(0)
     AlertDialog.Builder(context)
       .setTitle(R.string.title_pref_translation_on_device_model)

@@ -41,7 +41,7 @@ Text over 5,000 characters isn't translated; select a part of it instead. If the
 The services are:
 
 - **On-device**: translates on the phone with downloaded languages. The default on phones. Not on watches. See [](#translation-on-device).
-- **AI service**: the on-device AI model when **Use on-device AI** is on, otherwise the service in **AI service for translation**, below **Translation service**: **Same as AI services** (the default) uses the AI service in use in **AI services**, such as SandFly Pro, Gemini or Claude; or choose another service that is set up, and its model. The default on watches. See [](#descriptions-service-per-use) and [](#translation-on-device-model).
+- **AI service**: **Hy-MT3 1.8B** when it is chosen in **On-device model for translation** and downloaded; the on-device AI model when **Use on-device AI** is on; otherwise the service in **AI service for translation**, below **Translation service**: **Same as AI services** (the default) uses the AI service in use in **AI services**, such as SandFly Pro, Gemini or Claude; or choose another service that is set up, and its model. The default on watches. See [](#descriptions-service-per-use) and [](#translation-on-device-model).
 - **Google Cloud Translation**, **DeepL** and **Microsoft Translator**: need your API key from the service.
 - **LibreTranslate**: needs the address of a LibreTranslate server, such as `https://libretranslate.com` or your own server, and an API key if the server needs one.
 
@@ -51,18 +51,21 @@ When you choose a service that needs an API key or an address, SandFly asks for 
 - **Address**, for LibreTranslate: the address of the server. It must start with `https://`.
 - **Region**, for Microsoft Translator: the Azure region of your Translator resource, such as `westeurope`. Leave it empty for a global resource (**Global**).
 
-A service that isn't ready shows "not set up" after its name. Text that you translate is sent to the service, except with **On-device**, or with **AI service** while on-device AI is on. API keys stay on the phone: exported settings don't include them.
+A service that isn't ready shows "not set up" after its name. Text that you translate is sent to the service, except with **On-device**, or with **AI service** while on-device AI is on or **Hy-MT3 1.8B** translates. API keys stay on the phone: exported settings don't include them.
 
 ### Choose the on-device AI model for translation {#translation-on-device-model}
 
-While **Translation service** is **AI service** and **Use on-device AI** is on, translations are made by an on-device AI model. **On-device model for translation**, below **AI service for translation**, sets the model:
+While **Translation service** is **AI service**, **On-device model for translation**, below **AI service for translation**, sets the on-device AI model for translations:
 
 1. Go to **Translation** > **On-device model for translation**.
-2. Choose **Same as On-device AI** (the default), which uses the model in **AI services** > **On-device AI** > **Model**, a downloaded model, or **Hy-MT3 1.8B**.
+2. Choose a model:
+  - **Same as On-device AI** (the default): the model in **AI services** > **On-device AI** > **Model**. While **Use on-device AI** is off, this item is **AI service for translation**, and translations go to that service.
+  - A downloaded model of On-device AI. Listed only while **Use on-device AI** is on.
+  - **Hy-MT3 1.8B**: a model that only translates. It works with **Use on-device AI** on or off, and with no model of On-device AI downloaded.
 
-The list shows the downloaded models of On-device AI and the models that only translate. Download other models in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses the model of On-device AI again.
+Download models of On-device AI in **AI services** > **On-device AI**. See [](#descriptions-on-device-download). When the chosen model is deleted, translation uses **Same as On-device AI** again.
 
-**Hy-MT3 1.8B** (1.8 GB, experimental) is a translation model from Tencent for about 100 languages. It needs about 4 GB of memory and isn't offered for **Describe image** or other requests. When you choose it and it isn't downloaded, SandFly downloads it; on mobile data, SandFly asks first. **On-device model for translation** shows the download progress, and translation uses the model of On-device AI until the download finishes. Delete it in **AI services** > **On-device AI** > **Manage models**. **Use on-device AI** must be on, with a model of On-device AI downloaded.
+**Hy-MT3 1.8B** (1.8 GB, experimental) is a translation model from Tencent for about 100 languages. It needs about 4 GB of memory and isn't used for **Describe image** or other requests. When you choose it and it isn't downloaded, SandFly downloads it; on mobile data, SandFly asks first. **On-device model for translation** shows the download progress, and translations use **Same as On-device AI** until the download finishes. Delete it in **AI services** > **On-device AI** > **Manage models**.
 
 **Hy-MT3 1.8B** is told only the target language. When **Translate from** is **Detect language** and **Translate text in the target language into** sets a language, SandFly identifies the language of the text on the phone, as for **On-device**, and translates text that is already in the target language into that language. Text longer than 1,500 characters is cut to its first 1,500 characters.
 

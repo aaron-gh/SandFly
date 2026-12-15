@@ -142,6 +142,8 @@ class ModelDownloadService : Service() {
         state == State.Failed(ModelFiles.Failure.TIME_LIMIT) ->
           getString(R.string.on_device_ai_notification_paused)
         state is State.Failed -> getString(R.string.on_device_ai_notification_failed)
+        // A model that only translates is used without turning on on-device AI.
+        done && model?.translationOnly == true -> getString(R.string.on_device_ai_announce_done)
         done -> getString(R.string.on_device_ai_notification_done)
         else -> return null
       }
