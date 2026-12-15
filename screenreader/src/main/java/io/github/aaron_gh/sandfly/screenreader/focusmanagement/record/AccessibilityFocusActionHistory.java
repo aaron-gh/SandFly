@@ -115,6 +115,15 @@ public final class AccessibilityFocusActionHistory {
       return AccessibilityFocusActionHistory.this.hasFocusedOther(node, time);
     }
 
+    /** The page sent this focus before a later move in the same window had even started. */
+    public boolean hasNewerPendingWebNavigation(int windowId, long eventTime) {
+      return pendingWebPivot != null
+          && windowId >= 0
+          && pendingWebPivot.getWindowId() == windowId
+          && eventTime > 0
+          && eventTime < pendingWebFocusActionTime;
+    }
+
     public @Nullable FocusActionRecord getLastFocusActionRecord() {
       return AccessibilityFocusActionHistory.this.getLastFocusActionRecord();
     }

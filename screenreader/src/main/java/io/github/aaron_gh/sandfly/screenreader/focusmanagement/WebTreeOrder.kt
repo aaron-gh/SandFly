@@ -16,12 +16,18 @@
 
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
+import android.accessibilityservice.AccessibilityService
+import android.os.Build
+import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
+import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.utils.math.AccessibilityMath
+import java.util.concurrent.Future
+import java.util.function.Function
 
 /**
  * Finds the next or previous item of web content in the order of the page's node tree, as
@@ -112,6 +118,115 @@ object WebTreeOrder {
    * found needs no search of its siblings. Checked with one read before use.
    */
   private val positions = HashMap<Any, Int>()
+
+  /**
+   * A hint from one focus record, never an answer to a search. On a page with a clickable
+   * section, finding that the page has to decide can itself cost one frame per parent.
+   * Read those parents alongside the usual refresh of the pivot. Search still follows every
+   * current link and decides from the live tree, including when a node moved or disappeared.
+   */
+  class ParentHint {
+    @Volatile private var path: List<AccessibilityNodeInfoCompat> = emptyList()
+
+    private var reachedAmbiguity = false
+
+    /** The history worker visits the pivot first. Search stops at the first uncertain node. */
+    fun needsPath(node: AccessibilityNodeInfoCompat, depth: Int): Boolean {
+      if (reachedAmbiguity || depth > MAX_PARENTS || node.childCount == 0 ||
+          CompatTree.isText(node) || CompatTree.kind(node, node.childCount) != Kind.UNSURE) {
+        return false
+      }
+      reachedAmbiguity = true
+      // At the pivot there is nothing to fetch. One parent cannot be read in parallel.
+      return depth >= 2
+    }
+
+    fun remember(nodes: List<AccessibilityNodeInfoCompat>) {
+      if (nodes.size !in 3..(MAX_PARENTS + 1)) return
+      val window = nodes.first().windowId
+      if (nodes.all { it.windowId == window && WebInterfaceUtils.supportsWebActions(it) }) {
+        path = nodes
+      }
+    }
+
+    /** A single-use refresh. Never wait for it or substitute another node for Android's focus. */
+    class FocusRead internal constructor() :
+      Function<AccessibilityNodeInfoCompat, AccessibilityNodeInfoCompat?> {
+      @Volatile private var refreshed: AccessibilityNodeInfoCompat? = null
+
+      internal fun refresh(copy: AccessibilityNodeInfoCompat) {
+        if (copy.refresh()) refreshed = copy
+      }
+
+      override fun apply(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+        val checked = refreshed ?: return null
+        return checked.takeIf {
+          it == node && it.windowId == node.windowId && it.packageName == node.packageName &&
+            it.uniqueId == node.uniqueId && it.isAccessibilityFocused && it.isVisibleToUser &&
+            WebInterfaceUtils.supportsWebActions(it) && WebInterfaceUtils.supportsWebActions(node)
+        }
+      }
+    }
+
+    /**
+     * With no cached pivot both findFocus and refresh have to ask the app. Start the ordinary
+     * refresh on a copy alongside findFocus, in the same bounded batch as its missing parents.
+     * Android still decides which node has focus. A miss or late answer takes the normal path.
+     */
+    @MainThread
+    fun startRead(service: AccessibilityService, pivot: AccessibilityNodeInfoCompat): FocusRead? {
+      val nodes = path
+      if (nodes.isEmpty() || nodes.first() != pivot ||
+          Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !ConcurrentNodeQueries.canRead(pivot) ||
+          inFlight.any { !it.isDone } || service.isNodeInCache(pivot.unwrap())) return null
+      val copy = AccessibilityNodeInfoCompat.obtain(pivot)
+      val result = FocusRead()
+      val read = ConcurrentNodeQueries.readAlongsidePath(copy) { result.refresh(copy) } ?: return null
+      warm(service, pivot)
+      inFlight.add(read)
+      return result
+    }
+
+    @MainThread
+    fun warm(service: AccessibilityService, pivot: AccessibilityNodeInfoCompat) {
+      warm(service, pivot) { node ->
+        val child = AccessibilityNodeInfoCompat.obtain(node)
+        ConcurrentNodeQueries.readAlongsidePath(child) {
+          child.getParent(0)
+          Unit // Do not keep the parent in the completed future.
+        }
+      }
+    }
+
+    @MainThread
+    @VisibleForTesting
+    internal fun warm(
+      service: AccessibilityService,
+      pivot: AccessibilityNodeInfoCompat,
+      submit: (AccessibilityNodeInfoCompat) -> Future<*>?,
+    ) {
+      val nodes = path
+      if (nodes.isEmpty() || nodes.first() != pivot ||
+          Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || !ConcurrentNodeQueries.canRead(pivot)) {
+        return
+      }
+      // A slow app can still be answering the last swipe, even from a different pivot.
+      // Skip this hint rather than queueing another batch alongside focus and speech.
+      if (inFlight.any { !it.isDone }) return
+      inFlight.clear()
+      for (i in 0 until nodes.lastIndex) {
+        if (!service.isNodeInCache(nodes[i + 1].unwrap())) {
+          submit(nodes[i])?.let { inFlight.add(it) }
+        }
+      }
+    }
+
+    private companion object {
+      const val MAX_PARENTS = 5
+      // All hints share one batch. Only the main thread touches this list.
+      val inFlight = ArrayList<Future<*>>(MAX_PARENTS + 1)
+    }
+  }
 
   /**
    * The next item after [pivot] in web content, going [forward] or back, or `null` when the page
@@ -385,7 +500,7 @@ object WebTreeOrder {
       refreshed.add(pivot)
     }
 
-    private fun isText(node: AccessibilityNodeInfoCompat): Boolean {
+    fun isText(node: AccessibilityNodeInfoCompat): Boolean {
       val role = AccessibilityNodeInfoUtils.getChromeRole(node)?.toString()
       return if (role != null) {
         role == STATIC_TEXT_ROLE || role == INLINE_TEXT_BOX_ROLE

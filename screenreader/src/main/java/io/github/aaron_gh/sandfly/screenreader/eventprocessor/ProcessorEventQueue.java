@@ -21,6 +21,7 @@ import android.os.SystemClock;
 import android.view.View;
 import android.os.Build;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
@@ -51,7 +52,7 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
 
   private static final String TAG = "ProcessorEventQueue";
   private static final Predicate<AccessibilityEvent> DEFAULT_ASSERTIVE_CLASSIFIER =
-      ProcessorEventQueue::isAssertiveLiveRegionChange;
+      event -> isAssertiveLiveRegionChange(AccessibilityEventUtils.sourceCompat(event));
 
   /** Manages pending speech events. */
   private final ProcessorEventHandler handler = new ProcessorEventHandler(this);
@@ -129,15 +130,28 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
     this.liveRegionPreparer = liveRegionPreparer;
   }
 
-  private void cancelPreparedRegions() {
+  public void cancelPreparedRegions() {
     if (preparedRegions != null) preparedRegions.read.cancel();
     preparedRegions = null;
   }
 
   /** Starts this focus event's alert reads while the earlier listeners handle collection data. */
   public void prepareWebFocus(AccessibilityEvent event) {
+    if (liveRegionPreparer == null || !isWebFocus(event)) {
+      cancelPreparedRegions();
+      return;
+    }
+    startRegionReads(event);
+  }
+
+  /**
+   * Starts reading queued changes without fetching the new focus from the app. For an HTML
+   * move in the same window the service can do this before reading its target. A failed
+   * target check cancels the batch. Only processWebFocus can use the answers.
+   */
+  public void startRegionReads(AccessibilityEvent event) {
     cancelPreparedRegions();
-    if (liveRegionPreparer == null || !isWebFocus(event)) return;
+    if (liveRegionPreparer == null) return;
     List<AccessibilityEvent> changes;
     synchronized (eventQueue) {
       changes = eventQueue.latestOfType(
@@ -255,18 +269,29 @@ public class ProcessorEventQueue implements AccessibilityEventListener {
   }
 
   /**
-   * Whether {@code event} changes an assertive live region, whose speech interrupts other speech.
+   * Whether the changed {@code node} is in an assertive live region, whose speech interrupts other speech.
    * Chrome marks only the root of a live region, and sends the change from the node in it that
    * changed, so the nearest live region among the source and its ancestors decides.
    */
-  private static boolean isAssertiveLiveRegionChange(AccessibilityEvent event) {
-    AccessibilityNodeInfoCompat node = AccessibilityEventUtils.sourceCompat(event);
+  @VisibleForTesting
+  static boolean isAssertiveLiveRegionChange(@Nullable AccessibilityNodeInfoCompat node) {
+    // When the worker has no answer yet, read the same ancestor chain as the worker.
+    // Default parent reads also fetch siblings and descendants and can be interrupted
+    // by the next request, leaving each missing parent another round trip to the app.
+    boolean readAncestors =
+        node != null && ConcurrentNodeQueries.canRead(node) && WebInterfaceUtils.supportsWebActions(node);
     for (int depth = 0; node != null && depth <= MAX_LIVE_REGION_DEPTH; depth++) {
       int liveRegion = node.getLiveRegion();
       if (liveRegion != View.ACCESSIBILITY_LIVE_REGION_NONE) {
         return liveRegion == View.ACCESSIBILITY_LIVE_REGION_ASSERTIVE;
       }
-      if (depth < MAX_LIVE_REGION_DEPTH) node = node.getParent();
+      if (depth == MAX_LIVE_REGION_DEPTH) break;
+      node =
+          readAncestors && depth + 1 < MAX_LIVE_REGION_DEPTH
+              ? node.getParent(
+                  AccessibilityNodeInfoCompat.FLAG_PREFETCH_ANCESTORS
+                      | AccessibilityNodeInfoCompat.FLAG_PREFETCH_UNINTERRUPTIBLE)
+              : node.getParent();
     }
     return false;
   }

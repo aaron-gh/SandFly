@@ -736,12 +736,24 @@ public class FocusProcessorForLogicalNavigation {
       return false;
     }
     wrapping = false;
+    FocusActionRecord webRecord =
+        isMoveToNextOrPreviousItem(navigationAction)
+            && actorState != null && actorState.getFocusHistory() != null
+            ? actorState.getFocusHistory().getLastFocusActionRecord() : null;
+    WebTreeOrder.ParentHint.FocusRead read =
+        webRecord == null ? null : webRecord.startWebRead(service);
     // A focused node held by the current reading order needs no extra round trip to the app.
+    Filter<AccessibilityNodeInfoCompat> isCurrent = Filter.node(node -> {
+      if (TraversalTreeCache.holds(node)) return true;
+      if (read == null && webRecord != null && WebInterfaceUtils.supportsWebActions(node)) {
+        webRecord.warmWebParents(service, node);
+      }
+      return false;
+    });
     AccessibilityNodeInfoCompat currentFocus =
-        accessibilityFocusMonitor.getAccessibilityFocus(
-            /* useInputFocusIfEmpty= */ false,
-            /* requireEditable= */ false,
-            /* isCurrent= */ Filter.node(TraversalTreeCache::holds));
+        read == null
+            ? accessibilityFocusMonitor.getAccessibilityFocus(false, false, isCurrent)
+            : accessibilityFocusMonitor.getAccessibilityFocus(false, false, isCurrent, read);
     if (navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
         && isMoveToNextOrPreviousItem(navigationAction)
         && goesForward(navigationAction)

@@ -28,6 +28,7 @@ import android.text.TextUtils;
 import android.view.accessibility.AccessibilityNodeInfo;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.CollectionItemInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.ParentHint;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WindowNodePrefetcher;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
@@ -292,6 +293,11 @@ public final class NodePathDescription {
    */
   static @NonNull NodePathDescription obtainWithoutSiblingContext(
       AccessibilityNodeInfoCompat node) {
+    return obtainWithoutSiblingContext(node, null);
+  }
+
+  static @NonNull NodePathDescription obtainWithoutSiblingContext(
+      AccessibilityNodeInfoCompat node, @Nullable ParentHint hint) {
     Deadline captureDeadline = Deadline.afterSearchTimeLimit();
     AccessibilityNodeInfoCompat textNode = AccessibilityNodeInfoCompat.obtain(node);
     // Text below the focused item is independent of its parents and neighbours. Read it while
@@ -327,6 +333,9 @@ public final class NodePathDescription {
         }
       }
       nodePath.nodeDescriptions.add(description);
+      if (hint != null && hint.needsPath(current, nodePath.nodeDescriptions.size() - 1)) {
+        hint.remember(nodePath.getSavedAncestorNodes());
+      }
       current = parent;
     }
     if (textRead != null) {

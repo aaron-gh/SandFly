@@ -1661,6 +1661,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED && pipeline != null) {
       boolean htmlNavigation = event.getAction() == AccessibilityNodeInfo.ACTION_NEXT_HTML_ELEMENT
           || event.getAction() == AccessibilityNodeInfo.ACTION_PREVIOUS_HTML_ELEMENT;
+      AccessibilityFocusActionHistory.Reader history = pipeline.getActorState().getFocusHistory();
+      FocusActionRecord record = history.getLastFocusActionRecord();
+      // Only overlap alert reads with getSource when this event was still waiting as the
+      // next move started. Otherwise let the app answer the focus read first.
+      boolean preparing =
+          htmlNavigation && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+              && processorEventQueue != null && record != null
+              && history.hasNewerPendingWebNavigation(event.getWindowId(), event.getEventTime())
+              && event.getWindowId() == record.getFocusedNode().getWindowId()
+              && WebInterfaceUtils.supportsWebActions(record.getFocusedNode());
+      if (preparing) processorEventQueue.startRegionReads(event);
       // Other focus events retain Android's default prefetch. For browser navigation, finish
       // only its ancestor reads before the later collection and hint listeners need them.
       AccessibilityNodeInfo source = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && htmlNavigation
@@ -1669,13 +1680,14 @@ public class SandFlyService extends AccessibilityServiceCompat
               AccessibilityNodeInfo.FLAG_PREFETCH_ANCESTORS
                   | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE)
           : AccessibilityEventUtils.getSource(event);
-      FocusActionRecord record = pipeline.getActorState().getFocusHistory().getLastFocusActionRecord();
       if (source != null && record != null
           && source.getWindowId() == record.getFocusedNode().getWindowId()
           && WebInterfaceUtils.supportsWebActions(AccessibilityNodeInfoCompat.wrap(source))) {
         // Resolve queued alerts alongside focus metadata, before the later speech listener
         // needs their answers. No event or feedback is delivered from these worker reads.
-        if (processorEventQueue != null) processorEventQueue.prepareWebFocus(event);
+        if (processorEventQueue != null && !preparing) processorEventQueue.prepareWebFocus(event);
+      } else if (preparing) {
+        processorEventQueue.cancelPreparedRegions();
       }
     }
     // Some launchers, such as Hyperion, don't report that their home screen is shown again after

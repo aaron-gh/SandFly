@@ -3149,6 +3149,15 @@ public class KeyComboManager
 
   // TODO: b/443789728 - Use `eventId` to track the performance of smart browse mode.
   private void handleViewAccessibilityFocusedEvent(AccessibilityEvent event, EventId eventId) {
+    boolean offForApp =
+        focusedPackage != null
+            && BrowseModeApps.isOn(context)
+            && Boolean.FALSE.equals(BrowseModeApps.remembered(context, focusedPackage));
+    // Inside a WebView this handler can only turn browse mode on. Outside, it restores the
+    // app's manual choice. If neither would change anything, skip the walk to the WebView.
+    if (browseModeEnabled && browseModeTurnedOffByUser == offForApp) {
+      return;
+    }
     AccessibilityNodeInfoCompat sourceNode = AccessibilityNodeInfoUtils.toCompat(event.getSource());
     if (sourceNode == null) {
       // Invalid TYPE_VIEW_ACCESSIBILITY_FOCUSED event.
@@ -3160,10 +3169,7 @@ public class KeyComboManager
     if (!AccessibilityNodeInfoUtils.isSelfOrAncestorRoleWebView(sourceNode)) {
       // Focus left the web content, so the user's choice there no longer applies, unless the user
       // turned browse mode off for this whole app.
-      browseModeTurnedOffByUser =
-          focusedPackage != null
-              && BrowseModeApps.isOn(context)
-              && Boolean.FALSE.equals(BrowseModeApps.remembered(context, focusedPackage));
+      browseModeTurnedOffByUser = offForApp;
       return;
     }
     // This handler only turns browse mode on. When it is already on, the checks below

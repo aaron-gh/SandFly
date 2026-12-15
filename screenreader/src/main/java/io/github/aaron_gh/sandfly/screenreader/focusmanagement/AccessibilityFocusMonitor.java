@@ -33,6 +33,7 @@ import io.github.aaron_gh.sandfly.utils.FocusFinder;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
+import java.util.function.Function;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Monitors the current accessibility-focus location, for both event-interpreters and actors. */
@@ -124,11 +125,21 @@ public class AccessibilityFocusMonitor {
       boolean useInputFocusIfEmpty,
       boolean requireEditable,
       @Nullable Filter<AccessibilityNodeInfoCompat> isCurrent) {
+    return getAccessibilityFocus(useInputFocusIfEmpty, requireEditable, isCurrent, null);
+  }
+
+  @Nullable AccessibilityNodeInfoCompat getAccessibilityFocus(
+      boolean useInputFocusIfEmpty,
+      boolean requireEditable,
+      @Nullable Filter<AccessibilityNodeInfoCompat> isCurrent,
+      @Nullable Function<AccessibilityNodeInfoCompat, AccessibilityNodeInfoCompat> refreshedNode) {
     // First, see if we've already placed accessibility focus.
     AccessibilityNodeInfoCompat a11yFocusedNode =
         (isCurrent == null)
             ? focusFinder.findFocusCompat(FOCUS_ACCESSIBILITY)
-            : focusFinder.findAccessibilityFocus(isCurrent);
+            : refreshedNode == null
+                ? focusFinder.findAccessibilityFocus(isCurrent)
+                : focusFinder.findAccessibilityFocus(isCurrent, refreshedNode);
 
     if ((a11yFocusedNode != null) && AccessibilityNodeInfoUtils.isVisible(a11yFocusedNode)) {
       return a11yFocusedNode;

@@ -18,10 +18,13 @@ package io.github.aaron_gh.sandfly.screenreader.focusmanagement.record;
 
 import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.toStringShort;
 
+import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
 import android.os.Trace;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.ParentHint;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.ParentHint.FocusRead;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.NodePathDescription.Deadline;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.ConcurrentNodeQueries;
@@ -126,12 +129,13 @@ public class FocusActionRecord {
       // long list holds up the main thread on every focus change.
       AccessibilityNodeInfoCompat copy = AccessibilityNodeInfoCompat.obtain(focusedNode);
       Supplier<NodePathDescription> reader = pathReader;
+      ParentHint hint = web && reader == null ? new ParentHint() : null;
       if (reader == null) {
         reader = web
-            ? () -> NodePathDescription.obtainWithoutSiblingContext(copy)
+            ? () -> NodePathDescription.obtainWithoutSiblingContext(copy, hint)
             : () -> NodePathDescription.obtain(copy);
       }
-      deferredPath = new DeferredPath(executor, reader, /* addSiblingContext= */ web);
+      deferredPath = new DeferredPath(executor, reader, /* addSiblingContext= */ web, hint);
       nodePathDescription = null;
       siblingContext = null;
     } else if (web) {
@@ -216,6 +220,21 @@ public class FocusActionRecord {
   public List<AccessibilityNodeInfoCompat> getReadyAncestorNodes() {
     if (deferredPath != null && !deferredPath.task.isDone()) return Collections.emptyList();
     return getAncestorIdentityPath().getSavedAncestorNodes();
+  }
+
+  /** Only a recent web move can make an uncached pivot likely enough to refresh ahead of time. */
+  public @Nullable FocusRead startWebRead(AccessibilityService service) {
+    if (deferredPath == null || deferredPath.hint == null) return null;
+    long age = android.os.SystemClock.uptimeMillis() - actionTime;
+    return age >= 0 && age < AccessibilityFocusActionHistory.WEB_TIMEOUT_TOLERANCE_MS
+        ? deferredPath.hint.startRead(service, focusedNode) : null;
+  }
+
+  /** Does not wait for path capture, or expose a partial path to restoration. */
+  public void warmWebParents(AccessibilityService service, AccessibilityNodeInfoCompat pivot) {
+    if (deferredPath != null && deferredPath.hint != null && focusedNodeEquals(pivot)) {
+      deferredPath.hint.warm(service, pivot);
+    }
   }
 
   /** A still-existing item in this same document can anchor navigation if web focus vanishes. */
@@ -570,7 +589,10 @@ public class FocusActionRecord {
     final FutureTask<RecordedPath> task;
     final Executor executor;
     final boolean addSiblingContext;
-    DeferredPath(Executor executor, Supplier<NodePathDescription> reader, boolean addSiblingContext) {
+    final @Nullable ParentHint hint;
+    DeferredPath(Executor executor, Supplier<NodePathDescription> reader, boolean addSiblingContext,
+        @Nullable ParentHint hint) {
+      this.hint = hint;
       this.executor = executor;
       this.addSiblingContext = addSiblingContext;
       task = new FutureTask<>(() -> {

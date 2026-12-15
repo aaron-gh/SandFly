@@ -64,6 +64,32 @@ class AlreadyEnabledBrowseModeTest {
     assertTrue(enabled(manager))
   }
 
+  @Test fun webContentPreservesAnOverrideThatShouldBeClearedOnExit() {
+    val manager = KeyComboManager.create(context)
+    ReflectionHelpers.setField(manager, "browseModeEnabled", true)
+    ReflectionHelpers.setField(manager, "browseModeTurnedOffByUser", true)
+    send(manager, web = true)
+    assertTrue(ReflectionHelpers.getField(manager, "browseModeTurnedOffByUser"))
+    send(manager, web = false)
+    assertFalse(ReflectionHelpers.getField(manager, "browseModeTurnedOffByUser"))
+  }
+
+  @Test fun nativeFocusStillRestoresTheRememberedOffChoice() {
+    val manager = KeyComboManager.create(context)
+    val app = "example.site"
+    val prefs = io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils.getSharedPreferences(context)
+    val key = context.getString(io.github.aaron_gh.sandfly.screenreader.R.string.pref_browse_mode_per_app_key)
+    prefs.edit().putBoolean(key, true).commit()
+    BrowseModeApps.remember(context, app, false)
+    ReflectionHelpers.setField(manager, "focusedPackage", app)
+    ReflectionHelpers.setField(manager, "browseModeEnabled", true)
+    ReflectionHelpers.setField(manager, "browseModeTurnedOffByUser", false)
+    send(manager, web = true)
+    assertFalse(ReflectionHelpers.getField(manager, "browseModeTurnedOffByUser"))
+    send(manager, web = false)
+    assertTrue(ReflectionHelpers.getField(manager, "browseModeTurnedOffByUser"))
+  }
+
   @Test fun manuallyDisabledBrowseModeStaysOff() {
     val manager = KeyComboManager.create(context)
     ReflectionHelpers.setField(manager, "browseModeTurnedOffByUser", true)
