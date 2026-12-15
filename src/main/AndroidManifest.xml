@@ -20,6 +20,16 @@
       <action
           android:name="android.speech.RecognitionService" />
     </intent>
+    <!-- Camera apps, which take photos with the volume keys. -->
+    <intent>
+      <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+    </intent>
+    <intent>
+      <action android:name="android.media.action.VIDEO_CAMERA" />
+    </intent>
+    <intent>
+      <action android:name="android.media.action.IMAGE_CAPTURE" />
+    </intent>
   </queries>
 
   <!-- No Android backup: settings hold API keys, which mustn't go to cloud backups. Export

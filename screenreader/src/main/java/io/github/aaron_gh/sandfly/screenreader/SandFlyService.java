@@ -3502,7 +3502,8 @@ public class SandFlyService extends AccessibilityServiceCompat
                 volumeMonitor.onVolumeKeyPressed();
               }
               return Unit.INSTANCE;
-            });
+            },
+            AppGestures::appShown);
     accessibilityAudioVolumeKeys.start();
     speechVolumeKeys = new SpeechVolumeKeys(this);
     speechController =
