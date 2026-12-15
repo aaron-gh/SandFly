@@ -195,4 +195,28 @@ class ImportedTableFilesTest {
   fun includeFilesAloneHaveNoProblem() {
     assertNull(ImportedTableFiles.problem(includes(mapOf("a.cti" to "include gone.cti\n"))) { false })
   }
+
+  @Test
+  fun affectedTablesAreChangedOrIncludeAChangedFile() {
+    val files =
+      includes(
+        mapOf(
+          "a.ctb" to "include x.cti\n",
+          "b.ctb" to "include y.cti\ninclude en-ueb-g1.ctb\n",
+          "c.ctb" to "",
+          "x.cti" to "include z.cti\n",
+          "y.cti" to "",
+          "z.cti" to "",
+        )
+      )
+    assertEquals(listOf("a.ctb"), ImportedTableFiles.affectedTables(files, setOf("z.cti")))
+    assertEquals(listOf("b.ctb", "c.ctb"), ImportedTableFiles.affectedTables(files, setOf("c.ctb", "y.cti")))
+    assertEquals(emptyList<String>(), ImportedTableFiles.affectedTables(files, setOf("unused.cti")))
+    assertEquals(listOf("a.ctb", "b.ctb", "c.ctb"), ImportedTableFiles.affectedTables(files, setOf("a.ctb", "b.ctb", "c.ctb")))
+  }
+
+  @Test
+  fun everyImportedTableHasACode() {
+    assertEquals(30, ImportedTableFiles.MAX_TABLES)
+  }
 }

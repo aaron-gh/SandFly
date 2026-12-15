@@ -1081,6 +1081,26 @@ public class BrailleLanguages {
     IMPORTED_8(8),
     IMPORTED_9(9),
     IMPORTED_10(10),
+    IMPORTED_11(11),
+    IMPORTED_12(12),
+    IMPORTED_13(13),
+    IMPORTED_14(14),
+    IMPORTED_15(15),
+    IMPORTED_16(16),
+    IMPORTED_17(17),
+    IMPORTED_18(18),
+    IMPORTED_19(19),
+    IMPORTED_20(20),
+    IMPORTED_21(21),
+    IMPORTED_22(22),
+    IMPORTED_23(23),
+    IMPORTED_24(24),
+    IMPORTED_25(25),
+    IMPORTED_26(26),
+    IMPORTED_27(27),
+    IMPORTED_28(28),
+    IMPORTED_29(29),
+    IMPORTED_30(30),
     STUB(
         LOCALE_EN,
         ResourcesCompat.ID_NULL,
@@ -1106,7 +1126,7 @@ public class BrailleLanguages {
     private final boolean eightDot;
     @StringRes private final int stringId;
 
-    /** The slot of the imported table, 1 to 10, or 0 for a bundled table. */
+    /** The slot of the imported table, 1 to 30, or 0 for a bundled table. */
     private final int importedSlot;
 
     Code(

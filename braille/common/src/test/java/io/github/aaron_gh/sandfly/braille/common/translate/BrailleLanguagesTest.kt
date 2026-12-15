@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.braille.common.translate
 import android.content.Context
 import io.github.aaron_gh.sandfly.braille.common.R
 import io.github.aaron_gh.sandfly.braille.common.translate.BrailleLanguages.Code
+import io.github.aaron_gh.sandfly.braille.translate.liblouis.ImportedTableFiles
 import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -147,7 +148,7 @@ class BrailleLanguagesTest {
   @Test
   fun importedCodesAreUnavailableWithoutImportedTables() {
     val imported = Code.values().filter { it.isImported }
-    assertEquals((1..10).map { "IMPORTED_$it" }, imported.map { it.name })
+    assertEquals((1..ImportedTableFiles.MAX_TABLES).map { "IMPORTED_$it" }, imported.map { it.name })
     for (code in imported) {
       assertFalse(code.isAvailable(context))
       assertEquals("", code.getUserFacingName(context))

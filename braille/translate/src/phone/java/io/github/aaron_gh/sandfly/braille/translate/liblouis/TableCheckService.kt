@@ -30,8 +30,9 @@ import android.os.Message
 import android.os.Messenger
 import android.os.Process
 import android.os.RemoteException
+import android.os.SystemClock
 import android.util.Log
-import java.util.concurrent.CountDownLatch
+import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
 
 /**
@@ -107,40 +108,31 @@ internal object TableCheck {
   private const val TAG = "TableCheck"
   private const val PROCESS_SUFFIX = ":louis"
 
-  /** How long the check of all tables can take; longer is taken as a table that doesn't compile. */
-  private const val TIMEOUT_MS = 30_000L
+
+  /** How long the check of all tables can take. */
+  private const val TOTAL_TIMEOUT_MS = 10 * 60_000L
+
+  /** The outcome of a check: the index of the first table that failed, or -1 when all compile. */
+  class Check(val failing: Int, val tooSlow: Boolean)
+
+  /** What the service answered, or that it stopped. */
+  private class Event(val index: Int, val ok: Boolean)
 
   /**
-   * The index of the first of [tables], paths of table files, that doesn't compile with the bundled
-   * tables in [dataPath], or -1 when all of them compile. A table that stops the check, by crashing
-   * liblouis or taking too long, doesn't compile. Not on the main thread, which the connection
-   * answers on.
+   * Compiles [tables], paths of table files, with the bundled tables in [dataPath], and says which
+   * is the first that doesn't compile. A table that stops the check by crashing liblouis doesn't
+   * compile; one that takes longer than [ImportedTableFiles.TABLE_TIMEOUT_SECONDS], or past the time for all, is too
+   * slow. Not on the main thread, which the connection answers on.
    */
-  fun firstFailing(context: Context, dataPath: String, tables: List<String>): Int {
-    if (tables.isEmpty()) return -1
-    val done = CountDownLatch(1)
-    // Changed on the reply thread and the main thread, read after [done].
-    val lock = Any()
-    var checked = 0
-    var failed = -1
-    fun finish(index: Int) {
-      synchronized(lock) {
-        if (done.count == 0L) return
-        failed = index
-        done.countDown()
-      }
-    }
+  fun check(context: Context, dataPath: String, tables: List<String>): Check {
+    if (tables.isEmpty()) return Check(-1, tooSlow = false)
+    val events = LinkedBlockingQueue<Event>()
+    val stopped = Event(-1, ok = false)
     val thread = HandlerThread("louis-check-reply").apply { start() }
     val replies =
       Messenger(
         Handler(thread.looper) { message ->
-          if (message.what == MSG_RESULT) {
-            synchronized(lock) { checked = message.arg1 + 1 }
-            when {
-              message.arg2 == 0 -> finish(message.arg1)
-              message.arg1 == tables.size - 1 -> finish(-1)
-            }
-          }
+          if (message.what == MSG_RESULT) events.add(Event(message.arg1, message.arg2 != 0))
           true
         }
       )
@@ -161,14 +153,14 @@ internal object TableCheck {
           try {
             Messenger(service).send(message)
           } catch (e: RemoteException) {
-            finish(synchronized(lock) { checked })
+            events.add(stopped)
           }
         }
 
         override fun onServiceDisconnected(name: ComponentName?) {
           // The process stopped while it compiled the next table.
           Log.w(TAG, "Check process stopped")
-          finish(synchronized(lock) { checked })
+          events.add(stopped)
         }
 
         override fun onBindingDied(name: ComponentName?) = onServiceDisconnected(name)
@@ -185,17 +177,26 @@ internal object TableCheck {
     try {
       if (!bound) {
         Log.w(TAG, "Check service not bound")
-        return 0
+        return Check(0, tooSlow = false)
       }
-      if (!done.await(TIMEOUT_MS, TimeUnit.MILLISECONDS)) {
-        Log.w(TAG, "Check timed out")
-        finish(synchronized(lock) { checked })
-        stopProcess(context)
+      val deadline = SystemClock.elapsedRealtime() + TOTAL_TIMEOUT_MS
+      var next = 0
+      while (next < tables.size) {
+        val wait = minOf(ImportedTableFiles.TABLE_TIMEOUT_SECONDS * 1000L, deadline - SystemClock.elapsedRealtime())
+        val event = if (wait > 0) events.poll(wait, TimeUnit.MILLISECONDS) else null
+        if (event == null) {
+          Log.w(TAG, "Check timed out at table $next")
+          stopProcess(context)
+          return Check(next, tooSlow = true)
+        }
+        if (event === stopped) return Check(next, tooSlow = false)
+        if (!event.ok) return Check(event.index, tooSlow = false)
+        next = event.index + 1
       }
-      return synchronized(lock) { failed }
+      return Check(-1, tooSlow = false)
     } catch (e: InterruptedException) {
       Thread.currentThread().interrupt()
-      return 0
+      return Check(0, tooSlow = false)
     } finally {
       if (bound) {
         try {

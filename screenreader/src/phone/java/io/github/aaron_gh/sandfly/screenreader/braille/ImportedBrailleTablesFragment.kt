@@ -85,6 +85,7 @@ class ImportedBrailleTablesFragment : NotificationCodeFragment(R.string.braille_
   }
 
   private fun importFiles(app: Context, uris: List<Uri>) {
+    Toast.makeText(app, R.string.braille_tables_compiling, Toast.LENGTH_SHORT).show()
     executor.execute {
       val result =
         try {
@@ -147,6 +148,8 @@ class ImportedBrailleTablesFragment : NotificationCodeFragment(R.string.braille_
         is Result.NotRead -> context.getString(R.string.braille_table_not_read, result.name)
         is Result.MissingInclude -> context.getString(R.string.braille_table_missing_include, result.table, result.include)
         is Result.Invalid -> context.getString(R.string.braille_table_invalid, result.table)
+        is Result.TooSlow ->
+          context.getString(R.string.braille_table_too_slow, ImportedTableFiles.TABLE_TIMEOUT_SECONDS, result.table)
       }
 
     /** Adds the tables just imported to the braille languages. */
