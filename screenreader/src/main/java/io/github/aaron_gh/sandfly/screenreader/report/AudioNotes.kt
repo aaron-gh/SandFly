@@ -34,7 +34,10 @@ import java.util.concurrent.TimeUnit
  * Notes for problem reports what plays and records each time that changes: the usage and output of
  * every player that plays, SandFly's own speech and sounds among them, the source of every
  * recording, the input it records from, the effects on it and whether Android silences it, and
- * the audio mode. Kept in memory, so the notes are there on phones whose log apps can't read.
+ * the audio mode. While a call rings or is in progress, or while Android routes accessibility audio
+ * to the earpiece, also the output of accessibility audio and the accessibility and ring volumes:
+ * some phones don't give the output of each player. Kept in memory, so the notes are there on
+ * phones whose log apps can't read.
  */
 object AudioNotes {
   private const val TAG = "AudioNotes"
@@ -89,11 +92,50 @@ object AudioNotes {
     try {
       val players = (playing ?: audio.activePlaybackConfigurations).mapNotNull(::player)
       val recordings = (recording ?: audio.activeRecordingConfigurations).map(::recording)
-      ReportNotes.audio.add(describe(players, recordings, audio.mode))
+      val mode = audio.mode
+      val output = accessibilityOutput(audio)
+      val levels =
+        if (mode == AudioManager.MODE_NORMAL && output != AudioDeviceInfo.TYPE_BUILTIN_EARPIECE) {
+          null
+        } else {
+          Levels(
+            output?.let(::deviceName),
+            audio.getStreamVolume(AudioManager.STREAM_ACCESSIBILITY),
+            audio.getStreamMaxVolume(AudioManager.STREAM_ACCESSIBILITY),
+            audio.getStreamVolume(AudioManager.STREAM_RING),
+            audio.getStreamMaxVolume(AudioManager.STREAM_RING),
+          )
+        }
+      ReportNotes.audio.add(describe(players, recordings, mode, levels))
     } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Could not read the audio: %s", e)
     }
   }
+
+  /** The output Android routes accessibility audio to now, or null if unknown. */
+  private fun accessibilityOutput(audio: AudioManager): Int? =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      audio.getAudioDevicesForAttributes(ACCESSIBILITY).firstOrNull()?.type
+    } else {
+      null
+    }
+
+  private val ACCESSIBILITY by lazy {
+    AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY).build()
+  }
+
+  /**
+   * Where accessibility audio goes and the accessibility and ring volumes, noted while a call rings
+   * or is in progress, or while accessibility audio goes to the earpiece. [output] is null if
+   * unknown.
+   */
+  data class Levels(
+    val output: String?,
+    val accessibility: Int,
+    val accessibilityMax: Int,
+    val ring: Int,
+    val ringMax: Int,
+  )
 
   /** The usage and output of [config], or null when it isn't playing. */
   private fun player(config: AudioPlaybackConfiguration): String? {
@@ -143,13 +185,26 @@ object AudioNotes {
       else -> effect.name ?: effect.type.toString()
     }
 
-  /** One note: [players] and [recordings] as [player] and [recording] give them, and [mode]. */
+  /**
+   * One note: [players] and [recordings] as [player] and [recording] give them, [mode], and the
+   * [levels] if noted.
+   */
   @VisibleForTesting
   @JvmStatic
-  fun describe(players: List<String>, recordings: List<String>, mode: Int): String {
+  @JvmOverloads
+  fun describe(
+    players: List<String>,
+    recordings: List<String>,
+    mode: Int,
+    levels: Levels? = null,
+  ): String {
     val playing = if (players.isEmpty()) "nothing" else players.joinToString(", ")
     val recorded = if (recordings.isEmpty()) "nothing" else recordings.joinToString(", ")
-    return "Playing: $playing; recording: $recorded; mode: ${modeName(mode)}"
+    val note = "Playing: $playing; recording: $recorded; mode: ${modeName(mode)}"
+    if (levels == null) return note
+    val output = levels.output ?: "unknown output"
+    return "$note; accessibility audio: $output, volume ${levels.accessibility} of " +
+      "${levels.accessibilityMax}; ring volume: ${levels.ring} of ${levels.ringMax}"
   }
 
   @VisibleForTesting
