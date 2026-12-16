@@ -139,13 +139,7 @@ enum class AiProvider(
   fun addressOf(prefs: SharedPreferences): String =
     if (this == OTHER) prefs.getString(PREF_OTHER_ADDRESS, null)?.trim().orEmpty() else address
 
-  fun setApiKey(prefs: SharedPreferences, key: String) {
-    if (this == GEMINI) {
-      GeminiApiKey.setUserKey(prefs, key)
-    } else {
-      prefs.putOrRemove(keyPref, GeminiApiKey.clean(key))
-    }
-  }
+  fun setApiKey(prefs: SharedPreferences, key: String) = setApiKeys(prefs, listOf(key))
 
   fun setApiKeys(prefs: SharedPreferences, keys: List<String>) {
     if (this == GEMINI) {

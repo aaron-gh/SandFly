@@ -32,21 +32,13 @@ object GeminiApiKey {
   const val GET_KEY_URL = "https://aistudio.google.com/apikey"
 
   /** All user-entered keys in order, or an empty list. */
-  @JvmStatic
   fun userKeys(prefs: SharedPreferences): List<String> = parseKeys(prefs.getString(PREF_KEY, null))
 
   /** The first key the user entered, or an empty string. */
   fun userKey(prefs: SharedPreferences): String = userKeys(prefs).firstOrNull().orEmpty()
 
   /** Saves a single [key] (cleaning line breaks and invisible characters), or removes it when blank. */
-  fun setUserKey(prefs: SharedPreferences, key: String) {
-    val cleaned = clean(key)
-    if (cleaned.isEmpty()) {
-      prefs.edit().remove(PREF_KEY).apply()
-    } else {
-      prefs.edit().putString(PREF_KEY, cleaned).apply()
-    }
-  }
+  fun setUserKey(prefs: SharedPreferences, key: String) = setUserKeys(prefs, listOf(key))
 
   /** Saves [keys] one per line, or removes the preference when none are non-blank. */
   fun setUserKeys(prefs: SharedPreferences, keys: List<String>) {
@@ -63,14 +55,12 @@ object GeminiApiKey {
    * and duplicates are dropped while preserving order. Commas and semicolons are left intact so
    * existing single-key values containing them keep working.
    */
-  @JvmStatic
   fun parseKeys(raw: String?): List<String> {
     if (raw.isNullOrBlank()) return emptyList()
     return raw.split('\n').map { clean(it) }.filter { it.isNotEmpty() }.distinct()
   }
 
   /** Normalizes [keys] into newline-separated storage form. */
-  @JvmStatic
   fun joinKeys(keys: List<String>): String =
     keys.map { clean(it) }.filter { it.isNotEmpty() }.distinct().joinToString("\n")
 
