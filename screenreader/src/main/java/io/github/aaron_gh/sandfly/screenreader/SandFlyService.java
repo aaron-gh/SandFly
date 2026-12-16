@@ -35,7 +35,6 @@ import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_AN
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_ICON_DETECTION_UNAVAILABLE;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE;
 import static io.github.aaron_gh.sandfly.screenreader.logging.EventLatencyLogger.EVENTS_TO_LOG_ATTRIBUTES;
-import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 import static io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController.DEFAULT_CACHE_SUPPORT_TTS_ENGINE;
 import static io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController.DEFAULT_MAX_CACHED_WINDOWS_SIZE;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_FINISHED;
@@ -48,7 +47,6 @@ import static io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent.EV
 import static io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent.EVENT_TAP_TO_TOUCH_EXPLORE;
 import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_FAKED_SPLIT_TYPING;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.CAPITAL_LETTERS_TYPE_SPEAK_CAP;
-import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toCollection;
 
 import android.Manifest.permission;
@@ -628,23 +626,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       setCaptureTrainingCombos(false);
 
       // Request permissions after TalkBack tutorial is finished.
-      if (!NotificationUtils.hasPostNotificationPermission(sandFlyService)) {
-        // Post notification permission.
-        NotificationUtils.requestPostNotificationPermissionIfNeeded(
-            sandFlyService,
-            new BroadcastReceiver() {
-              @Override
-              public void onReceive(Context context, Intent intent) {
-                String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
-                boolean requestPostNotificationPermission =
-                    stream(permissions)
-                        .anyMatch(p -> TextUtils.equals(p, permission.POST_NOTIFICATIONS));
-                if (requestPostNotificationPermission) {
-                  context.unregisterReceiver(this);
-                }
-              }
-            });
-      }
+      NotificationUtils.requestPostNotificationPermissionIfNeeded(sandFlyService);
       // Phone permission.
       @Nullable CallStateMonitor callStateMonitor = sandFlyService.callStateMonitor;
       @Nullable SharedPreferences prefs = sandFlyService.prefs;
@@ -6523,7 +6505,8 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** The SandFly tutorial was closed, so it doesn't open again when SandFly starts. */
   public void onTutorialClosed() {
-    if (ipcClientCallback != null && !hasTrainingFinishedByUser()) {
+    // Before the service is connected there are no preferences to read.
+    if (prefs != null && ipcClientCallback != null && !hasTrainingFinishedByUser()) {
       ipcClientCallback.onTrainingFinish();
     }
   }

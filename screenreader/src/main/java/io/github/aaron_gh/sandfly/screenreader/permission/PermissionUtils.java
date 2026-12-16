@@ -16,8 +16,16 @@
 
 package io.github.aaron_gh.sandfly.screenreader.permission;
 
+import static androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED;
+
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
+import android.text.TextUtils;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 
 /** Utility class for common permission operations. */
 public class PermissionUtils {
@@ -35,5 +43,48 @@ public class PermissionUtils {
             | Intent.FLAG_INCLUDE_STOPPED_PACKAGES
             | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
     context.startActivity(intent);
+  }
+
+  /**
+   * Registers {@code receiver} for the answers that {@link PermissionRequestActivity} sends. Only
+   * this app sends them, so the receiver is not exported.
+   */
+  public static void registerResultReceiver(Context context, BroadcastReceiver receiver) {
+    ContextCompat.registerReceiver(
+        context,
+        receiver,
+        new IntentFilter(PermissionRequestActivity.ACTION_DONE),
+        RECEIVER_NOT_EXPORTED);
+  }
+
+  /** Whether an answer from {@link PermissionRequestActivity} is about {@code permission}. */
+  public static boolean answers(@Nullable String[] permissions, String permission) {
+    if (permissions == null) {
+      return false;
+    }
+    for (String name : permissions) {
+      if (TextUtils.equals(name, permission)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Whether {@code permission} was granted in an answer from {@link PermissionRequestActivity}. An
+   * interrupted request answers with empty arrays, and arrays of different lengths can't be read,
+   * so both count as a refusal.
+   */
+  public static boolean isGranted(
+      @Nullable String[] permissions, @Nullable int[] grantResults, String permission) {
+    if (permissions == null || grantResults == null || permissions.length != grantResults.length) {
+      return false;
+    }
+    for (int i = 0; i < permissions.length; i++) {
+      if (TextUtils.equals(permissions[i], permission)) {
+        return grantResults[i] == PackageManager.PERMISSION_GRANTED;
+      }
+    }
+    return false;
   }
 }

@@ -16,17 +16,12 @@
 
 package io.github.aaron_gh.sandfly.screenreader.utils;
 
-import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
-
 import android.Manifest.permission;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
@@ -115,20 +110,8 @@ public class NotificationUtils {
 
   /** Requests post notification permission for TalkBack. */
   public static void requestPostNotificationPermissionIfNeeded(Context context) {
-    requestPostNotificationPermissionIfNeeded(context, null);
-  }
-
-  /** Requests post notification permission for TalkBack. */
-  public static void requestPostNotificationPermissionIfNeeded(
-      Context context, @Nullable BroadcastReceiver broadcastReceiver) {
     if (hasPostNotificationPermission(context)) {
       return;
-    }
-
-    if (broadcastReceiver != null) {
-      IntentFilter filter = new IntentFilter();
-      filter.addAction(ACTION_DONE);
-      ContextCompat.registerReceiver(context, broadcastReceiver, filter, RECEIVER_EXPORTED);
     }
     PermissionUtils.requestPermissions(context, permission.POST_NOTIFICATIONS);
   }

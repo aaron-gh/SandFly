@@ -41,21 +41,38 @@ public class PermissionRequestActivity extends FragmentActivity {
   /** Action key of permission rejected. */
   public static final String ACTION_REJECTED = "rejected";
 
+  private static final String STATE_ASKED = "asked";
+
+  /** Whether this screen already asked, so that returning to it doesn't ask again. */
+  private boolean asked;
+
   /** Create the activity screen to ask for the requesting permissions */
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+    asked = savedInstanceState != null && savedInstanceState.getBoolean(STATE_ASKED);
   }
 
-  /** Everytime this is activated, ask for the requesting permission. */
+  @Override
+  protected void onSaveInstanceState(Bundle outState) {
+    super.onSaveInstanceState(outState);
+    outState.putBoolean(STATE_ASKED, asked);
+  }
+
+  /** Asks for the requested permissions the first time this screen is shown. */
   @Override
   public void onResume() {
     super.onResume();
 
     String[] permissions = getIntent().getStringArrayExtra(PERMISSIONS);
     if (permissions == null || permissions.length == 0) {
+      finish();
       return;
     }
+    if (asked) {
+      return;
+    }
+    asked = true;
 
     if (TextUtils.equals(permissions[0], permission.READ_PHONE_STATE)
         && permissions.length == 1
@@ -73,11 +90,12 @@ public class PermissionRequestActivity extends FragmentActivity {
               .setNegativeButton(android.R.string.cancel, (dialog, buttonClicked) -> finish())
               .setOnDismissListener(
                   dialog -> {
+                    // After Continue, the system dialog asks and its answer closes this screen.
                     if (!continued) {
                       // Not asked again at each start until SandFly is updated.
                       phonePermissionCancelled(this);
+                      finish();
                     }
-                    finish();
                   })
               .create();
       alertDialog.setCanceledOnTouchOutside(true);
@@ -92,13 +110,13 @@ public class PermissionRequestActivity extends FragmentActivity {
   public void onRequestPermissionsResult(
       int requestCode, String[] permissions, int[] grantResults) {
     super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-    Intent broadcastIntent = new Intent();
-    // finish this activity
     finish();
-    // send the broadcast
-    broadcastIntent.setAction(ACTION_DONE);
-    broadcastIntent.putExtra(PERMISSIONS, permissions);
-    broadcastIntent.putExtra(GRANT_RESULTS, grantResults);
+    // Only this app receives the answer. An interrupted request answers with empty arrays.
+    Intent broadcastIntent =
+        new Intent(ACTION_DONE)
+            .setPackage(getPackageName())
+            .putExtra(PERMISSIONS, permissions)
+            .putExtra(GRANT_RESULTS, grantResults);
     sendBroadcast(broadcastIntent);
   }
 
