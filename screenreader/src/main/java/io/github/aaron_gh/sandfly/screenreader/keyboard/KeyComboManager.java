@@ -1231,12 +1231,43 @@ public class KeyComboManager
 
   /** Whether the key down [event] completes the keys of Turn SandFly keyboard input on or off. */
   public boolean isKeyboardInputToggle(KeyEvent event) {
-    if (keyComboModel == null || KeyEvent.isModifierKey(event.getKeyCode())) {
+    if (keyComboModel == null) {
       return false;
     }
-    KeyCombo target =
+    return matchesShortcut(
+        event,
         keyComboModel.getKeyComboForKey(
-            context.getString(R.string.keycombo_shortcut_toggle_keyboard_input));
+            context.getString(R.string.keycombo_shortcut_toggle_keyboard_input)));
+  }
+
+  /**
+   * Whether the key down [event] completes the keyboard shortcut of the command saved as
+   * [commandValue], a command without a keyboard action of its own.
+   */
+  public boolean isShortcutOf(KeyEvent event, String commandValue) {
+    if (keyComboModel == null) {
+      return false;
+    }
+    return matchesShortcut(event, keyComboModel.getKeyComboForKey(Commands.shortcutKey(commandValue)));
+  }
+
+  /** Whether the command saved as [commandValue] has a keyboard shortcut with the SandFly key. */
+  public boolean hasShortcutWithSandFlyKey(String commandValue) {
+    if (keyComboModel == null) {
+      return false;
+    }
+    @Nullable
+    KeyCombo target = keyComboModel.getKeyComboForKey(Commands.shortcutKey(commandValue));
+    return target != null
+        && target.getKeyComboCode() != KeyComboModel.KEY_COMBO_CODE_UNASSIGNED
+        && target.isTriggerModifierUsed();
+  }
+
+  /** Whether the key down [event] completes the keys of [target]. */
+  private boolean matchesShortcut(KeyEvent event, @Nullable KeyCombo target) {
+    if (KeyEvent.isModifierKey(event.getKeyCode())) {
+      return false;
+    }
     if (target == null || target.getKeyComboCode() == KeyComboModel.KEY_COMBO_CODE_UNASSIGNED) {
       return false;
     }

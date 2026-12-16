@@ -4897,6 +4897,8 @@
   <string name="shortcut_value_copy_screen_tree" translatable="false">COPY_SCREEN_TREE</string>
   <string name="shortcut_value_copy_item_details" translatable="false">COPY_ITEM_DETAILS</string>
   <string name="shortcut_value_toggle_scripts" translatable="false">TOGGLE_SCRIPTS</string>
+  <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
+  <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
   <string name="shortcut_value_announce_current_title" translatable="false">ANNOUNCE_CURRENT_TITLE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase" translatable="false">REPEAT_LAST_SPOKEN_PHRASE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase_slower" translatable="false">REPEAT_LAST_SPOKEN_PHRASE_SLOWER</string>

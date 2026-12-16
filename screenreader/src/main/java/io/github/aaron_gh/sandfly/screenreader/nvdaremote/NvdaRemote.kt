@@ -85,6 +85,20 @@ object NvdaRemote {
     if (session != null) disconnect() else connect()
   }
 
+  /**
+   * The command Switch NVDA Remote input between phone and computer, while this phone controls a
+   * computer.
+   */
+  @JvmStatic
+  fun switchInput() {
+    val side = session?.side() as? ControllingSide
+    if (side != null) {
+      side.switchInput()
+    } else {
+      service?.let { say(it, R.string.nvda_remote_switch_unavailable) }
+    }
+  }
+
   /** Called on the main thread when a session starts, connects, finds a computer or ends. */
   fun addListener(listener: () -> Unit) {
     listeners += listener

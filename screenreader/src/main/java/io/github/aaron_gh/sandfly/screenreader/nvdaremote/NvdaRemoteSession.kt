@@ -189,10 +189,10 @@ internal class NvdaRemoteSession(
       val created =
         when (settings.role) {
           Role.CONTROLLED -> ControlledSide(service, ::send, ::say)
-          Role.CONTROLS -> null
+          Role.CONTROLS -> ControllingSide(service, ::send, ::say)
         }
       side = created
-      created?.attach()
+      created.attach()
       if (announce) say(R.string.nvda_remote_computer_connected)
       NvdaRemote.changed()
     } else if (!wanted && side != null) {

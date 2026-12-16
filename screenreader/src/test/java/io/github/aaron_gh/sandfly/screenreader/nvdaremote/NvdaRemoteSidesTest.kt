@@ -127,11 +127,23 @@ class NvdaRemoteSidesTest {
     assertFalse(policy.allows(value(R.string.shortcut_value_power_off_phone)))
     assertFalse(policy.allows(value(R.string.shortcut_value_speech_rate_increase)))
     assertFalse(policy.allows(value(R.string.shortcut_value_verbosity_settings)))
+    assertFalse(policy.allows(value(R.string.shortcut_value_nvda_remote_connect)))
     assertFalse(policy.allows(value(R.string.shortcut_value_dictate)))
     assertFalse(policy.allows(Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.OPEN_SANDFLY_SETTINGS)))
     assertFalse(policy.allows(Commands.keyboardValue(context, SandFlyPhysicalKeyboardShortcut.TOGGLE_PASS_KEYS_TO_APP)))
     assertFalse(policy.allows("SCRIPT_COMMAND:anything"))
     assertFalse(policy.allows("SFPRO_REMOTE_CONTROL"))
+  }
+
+  @Test
+  fun gesturesSendTheKeysThatDoTheSameOnTheComputer() {
+    val keys = ControllingSide.gestureKeys(context)
+    val next = keys.getValue(context.getString(R.string.shortcut_value_next))
+    assertEquals(listOf(WindowsKeys.WinKey(0x28, 0x50, true)), next)
+    val previousContainer = keys.getValue(context.getString(R.string.shortcut_value_prev_container))
+    assertEquals(listOf(WindowsKeys.VK_LSHIFT, 0x09), previousContainer.map { it.vk })
+    assertNull(keys[context.getString(R.string.shortcut_value_nvda_remote_switch)])
+    assertNull(keys[context.getString(R.string.shortcut_value_toggle_scripts)])
   }
 
   @Test
