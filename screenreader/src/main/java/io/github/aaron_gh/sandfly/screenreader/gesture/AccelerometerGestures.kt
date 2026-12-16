@@ -29,6 +29,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks
 import io.github.aaron_gh.sandfly.utils.AccelerometerShare
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener
@@ -42,7 +43,8 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  *
  * The accelerometer is read only while the screen is on, the screen reader is running and not
  * paused, and a back tap or the shake runs a command on the Gestures screen, in a gesture profile
- * or in an app: fast while a back tap runs one, slower for the shake alone. Readings are taken on a
+ * or in an app, or a loaded script binds it: fast while a back tap is used, slower for the shake
+ * alone. Readings are taken on a
  * thread of their own, in batches, and passed on through [AccelerometerShare].
  */
 class AccelerometerGestures(
@@ -61,9 +63,18 @@ class AccelerometerGestures(
     )
   private val shakeKey = context.getString(R.string.pref_shortcut_shake_key)
 
-  // The most back taps that run a command, or 0 for none.
-  private var mostTaps = 0
-  private var shakeUsed = false
+  // The most back taps that run a command in the settings, or 0 for none.
+  private var settingsMostTaps = 0
+  private var settingsShakeUsed = false
+  // The most back taps that loaded scripts bind, or 0 for none.
+  private var scriptMostTaps = 0
+  private var scriptShakeUsed = false
+  // The most back taps that run a command or a script command, or 0 for none.
+  private val mostTaps: Int
+    get() = maxOf(settingsMostTaps, scriptMostTaps)
+
+  private val shakeUsed: Boolean
+    get() = settingsShakeUsed || scriptShakeUsed
   private var sensitivity = BackTapDetector.Sensitivity.MEDIUM
   private var shakeSensitivity = ShakeDetector.Sensitivity.MEDIUM
   private var screenOn = context.getSystemService(PowerManager::class.java)?.isInteractive ?: true
@@ -83,13 +94,14 @@ class AccelerometerGestures(
   /** Reads which back taps and shakes run commands, and the sensitivities, from [prefs]. */
   fun reload(prefs: SharedPreferences) {
     val gestureSet = gestureSet(prefs)
-    mostTaps = 0
+    settingsMostTaps = 0
     tapKeys.forEachIndexed { index, key ->
       if (isUsed(prefs, key, gestureSet)) {
-        mostTaps = index + 2
+        settingsMostTaps = index + 2
       }
     }
-    shakeUsed = isUsed(prefs, shakeKey, gestureSet)
+    settingsShakeUsed = isUsed(prefs, shakeKey, gestureSet)
+    readScriptBindings()
     val value =
       prefs.getString(
         context.getString(R.string.pref_back_tap_sensitivity_key),
@@ -107,6 +119,24 @@ class AccelerometerGestures(
       ShakeDetector.Sensitivity.entries.firstOrNull { it.name.equals(shakeValue, ignoreCase = true) }
         ?: ShakeDetector.Sensitivity.MEDIUM
     update()
+  }
+
+  /** The gestures that loaded scripts bind changed. Called on any thread. */
+  fun onScriptBindingsChanged() {
+    mainHandler.post {
+      readScriptBindings()
+      update()
+    }
+  }
+
+  private fun readScriptBindings() {
+    scriptMostTaps = 0
+    tapKeys.forEachIndexed { index, key ->
+      if (Scripts.bindsAccelerometerGesture(key)) {
+        scriptMostTaps = index + 2
+      }
+    }
+    scriptShakeUsed = Scripts.bindsAccelerometerGesture(shakeKey)
   }
 
   /** Sets whether the gestures may run commands: while the screen reader runs and isn't paused. */

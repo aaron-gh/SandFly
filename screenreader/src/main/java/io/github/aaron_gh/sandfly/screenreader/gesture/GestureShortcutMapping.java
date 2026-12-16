@@ -7621,9 +7621,17 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
    */
   @Nullable
   public GestureOrder.Source getActionSource(int gestureId) {
-    @Nullable String gestureKey = gestureIdToKey.get(gestureId);
+    return getActionSourceFromPrefKey(gestureIdToKey.get(gestureId));
+  }
+
+  /**
+   * Returns the first source that gives the gesture of preference key {@code key} a command, as
+   * {@link #getActionSource} does, for gestures that have no gesture ID such as back taps.
+   */
+  @Nullable
+  public GestureOrder.Source getActionSourceFromPrefKey(@Nullable String key) {
     for (GestureOrder.Source source : GestureOrder.order()) {
-      if (sourceAction(source, gestureKey) != null) {
+      if (sourceAction(source, key) != null) {
         return source;
       }
     }
