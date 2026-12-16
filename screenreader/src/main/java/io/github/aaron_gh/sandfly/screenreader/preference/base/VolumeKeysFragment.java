@@ -91,10 +91,15 @@ public class VolumeKeysFragment extends AdvancedSettingFragment {
         });
   }
 
-  /** Shows Volume up press and Volume down press only while SandFly handles every press. */
+  /**
+   * Shows Volume up press and Volume down press, also those of When the screen is locked, only while
+   * SandFly handles every press.
+   */
   private void showSinglePresses(boolean takesAll) {
     setVisible(R.string.pref_volume_up_press_key, takesAll);
     setVisible(R.string.pref_volume_down_press_key, takesAll);
+    setVisible(R.string.pref_volume_up_press_locked_key, takesAll);
+    setVisible(R.string.pref_volume_down_press_locked_key, takesAll);
   }
 
   /**

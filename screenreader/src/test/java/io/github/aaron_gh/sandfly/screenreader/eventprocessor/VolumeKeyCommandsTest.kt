@@ -83,6 +83,23 @@ class VolumeKeyCommandsTest {
   }
 
   @Test
+  fun describeCommands_lockedPresses_namedWithLocked() {
+    val none = VolumeKeyPresses.KeyCommands.NONE
+    assertEquals(
+      "down double press NEXT, locked down double press READ_FROM_TOP",
+      describeCommands(
+        none,
+        VolumeKeyPresses.KeyCommands(double = "NEXT", triple = null, long = null),
+        null,
+        null,
+        null,
+        none,
+        VolumeKeyPresses.KeyCommands(double = "READ_FROM_TOP", triple = null, long = null),
+      ),
+    )
+  }
+
+  @Test
   fun longPressDuration_fixedValueUsed() {
     assertEquals(700L, longPressDuration("700", 400L))
     assertEquals(1000L, longPressDuration("1000", 400L))
