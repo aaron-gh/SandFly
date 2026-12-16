@@ -29,6 +29,12 @@ class EarlyFocusRecordsTest {
   private var now = 1_000L
   private val records = EarlyFocusRecords<String>(maxItems = 4, maxAgeMs = 2_000L, clock = { now })
 
+  /** Whether a change of [item] is a reaction to its focus spoken early. */
+  private fun EarlyFocusRecords<String>.consumeReactionToSpokenFocus(
+    item: String?,
+    eventTime: Long,
+  ): Boolean = consumeDescriptionChange(item, eventTime) != DescriptionChange.OTHER
+
   @Test
   fun theEventOfASpokenFocusIsConsumedOnce() {
     records.addSpoken("a", actionTime = 1_000L)
@@ -165,5 +171,67 @@ class EarlyFocusRecordsTest {
     records.addSpoken("c", actionTime = 1_200L)
     records.clear()
     assertFalse(records.hasSpokenFocus())
+  }
+
+  @Test
+  fun aPlaceholderReplacedBeforeTheFocusEventLeavesThatEventToBeSpoken() {
+    records.addSpoken("picture", actionTime = 1_000L, spokenText = "Button")
+    assertEquals(
+      DescriptionChange.REPLACES_SPOKEN_BEFORE_FOCUS_EVENT,
+      records.consumeDescriptionChange("picture", 1_050L, "August 2, 2026 2:53 PM, Image "),
+    )
+    assertEquals(STATE_UPDATED, records.match("picture", eventTime = 1_050L, consume = true))
+    // Only the first change is a reaction to the focus.
+    assertEquals(
+      DescriptionChange.OTHER,
+      records.consumeDescriptionChange("picture", 1_060L, "August 2, 2026 2:53 PM, Image"),
+    )
+  }
+
+  @Test
+  fun aPlaceholderReplacedAfterTheFocusEventIsSpoken() {
+    records.addSpoken("picture", actionTime = 1_000L, spokenText = "Button")
+    assertEquals(SPOKEN, records.match("picture", eventTime = 1_050L, consume = true))
+    assertEquals(
+      DescriptionChange.REPLACES_SPOKEN,
+      records.consumeDescriptionChange("picture", 1_050L, "August 2, 2026 2:53 PM, Image "),
+    )
+    assertEquals(NONE, records.match("picture", eventTime = 1_060L, consume = true))
+  }
+
+  @Test
+  fun aDescriptionThatRepeatsTheSpokenTextIsNotSpoken() {
+    records.addSpoken("folder item", actionTime = 1_000L, spokenText = "Teams, Button")
+    assertEquals(
+      DescriptionChange.REPEATS_SPOKEN,
+      records.consumeDescriptionChange("folder item", 1_040L, "Teams, Column 2"),
+    )
+    assertEquals(SPOKEN, records.match("folder item", eventTime = 1_040L, consume = true))
+  }
+
+  @Test
+  fun whetherADescriptionRepeatsTheSpokenText() {
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("Teams", "Teams, Column 2"))
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("teams, Button", " TEAMS , Column 2"))
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("Play, Button", "Play"))
+    assertFalse(EarlyFocusSpeech.repeatsSpokenText("Button", "August 2, 2026 2:53 PM, Image "))
+    assertFalse(EarlyFocusSpeech.repeatsSpokenText("Recycler view", "Camera, 245 items"))
+    // Unknown, as before descriptions were compared.
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText(null, "Camera"))
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("Button", null))
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("Button", " "))
+    assertTrue(EarlyFocusSpeech.repeatsSpokenText("Button", ", Image"))
+  }
+
+  @Test
+  fun recentKeysForgetTheOldestFirst() {
+    val keys = RecentKeys(maxKeys = 2)
+    keys.add("a")
+    keys.add("b")
+    keys.add("a")
+    keys.add("c")
+    assertTrue(keys.contains("a"))
+    assertFalse(keys.contains("b"))
+    assertTrue(keys.contains("c"))
   }
 }
