@@ -8049,7 +8049,8 @@ public class FocusProcessorForLogicalNavigation {
       return new TwoRowResult(decision, null);
     }
 
-    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)) {
+    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)
+        && !(adjacent.equals(nearest) && sectionPair(list, children, position, to))) {
       if (track.rereadTwoRows || !track.itemCutAtStart || !row.equals(track.callback.pivot)
           || !canRecheckRows(list, children, row, adjacent, track.itemsComeBelow)
           || SystemClock.uptimeMillis() >= readDeadline) {
@@ -8149,11 +8150,84 @@ public class FocusProcessorForLogicalNavigation {
     Rect size = new Rect();
     row.getBoundsInScreen(shown);
     row.getBoundsInParent(size);
-    if (size.isEmpty() || !isShownWhole(size, shown, viewport)
-        || shown.width() * 10 < viewport.width() * 9) {
+    if (size.isEmpty() || !isShownWhole(size, shown, viewport)) {
+      return TwoRowDecision.USE_FULL_ORDER;
+    }
+    if (shown.width() * 10 < viewport.width() * 9
+        && !(row.isHeading()
+            && sectionPair(list, children, children.indexOf(row), children.indexOf(adjacent)))) {
       return TwoRowDecision.USE_FULL_ORDER;
     }
     return TwoRowDecision.SEARCH;
+  }
+
+  /**
+   * An inset section title can occupy the single unnumbered slot between two numbered rows.
+   * Keep the title in the order. The title must be a plain leaf, and all three items present in
+   * the same order on screen and in the full set of direct children. A gap alone is not enough.
+   */
+  @VisibleForTesting
+  static boolean sectionPair(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      int from,
+      int to) {
+    if (from < 0 || to < 0 || from >= children.size() || to >= children.size()
+        || Math.abs(from - to) != 1 || children.size() != list.getChildCount()
+        || !isIndexedRecyclerList(list)) {
+      return false;
+    }
+    int index = children.get(from).getCollectionItemInfo() == null ? from : to;
+    if (index == 0 || index == children.size() - 1) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat title = children.get(index);
+    if (!title.isHeading() || title.getCollectionItemInfo() != null
+        || !TextUtils.equals(title.getClassName(), "android.widget.TextView")
+        || title.getChildCount() != 0 || title.isClickable() || title.isLongClickable()
+        || title.isEditable() || title.isCheckable() || title.isScrollable()
+        || TextUtils.isEmpty(title.getText()) || !title.isVisibleToUser()) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat above = children.get(index - 1);
+    AccessibilityNodeInfoCompat below = children.get(index + 1);
+    CollectionItemInfoCompat a = above.getCollectionItemInfo();
+    CollectionItemInfoCompat b = below.getCollectionItemInfo();
+    if (a == null || b == null || a.getRowIndex() < 0 || b.getRowIndex() != a.getRowIndex() + 2
+        || b.getRowIndex() >= list.getCollectionInfo().getRowCount()
+        || a.getRowSpan() != 1 || b.getRowSpan() != 1
+        || a.getColumnIndex() != 0 || b.getColumnIndex() != 0
+        || !above.isVisibleToUser() || !below.isVisibleToUser()) {
+      return false;
+    }
+    Rect upper = new Rect();
+    Rect label = new Rect();
+    Rect lower = new Rect();
+    Rect viewport = new Rect();
+    above.getBoundsInScreen(upper);
+    title.getBoundsInScreen(label);
+    below.getBoundsInScreen(lower);
+    list.getBoundsInScreen(viewport);
+    if (upper.isEmpty() || lower.isEmpty() || label.isEmpty() || !viewport.contains(label)
+        || upper.left != lower.left || upper.right != lower.right
+        || upper.width() * 10 < viewport.width() * 9 || label.width() * 2 < viewport.width()
+        || label.left < upper.left || label.right > upper.right
+        || upper.bottom > label.top || label.bottom > lower.top
+        || !meetsItem(label, upper, true, viewport.height())
+        || !meetsItem(lower, label, true, viewport.height())) {
+      return false;
+    }
+    Rect bounds = new Rect();
+    for (int i = 0; i < children.size(); i++) {
+      if (Math.abs(i - index) <= 1 || !children.get(i).isVisibleToUser()) {
+        continue;
+      }
+      children.get(i).getBoundsInScreen(bounds);
+      if (!bounds.isEmpty() && (i < index ? bounds.bottom > upper.top : bounds.top < lower.bottom)) {
+        return false;
+      }
+    }
+    return true;
   }
 
   /** Allow one fresh read only if the two plain rows are already direct neighbors. */
