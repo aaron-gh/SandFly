@@ -21,6 +21,7 @@
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
+            android:directBootAware="true"
             android:multiprocess="false"
             android:enabled="true"
             android:exported="true"
