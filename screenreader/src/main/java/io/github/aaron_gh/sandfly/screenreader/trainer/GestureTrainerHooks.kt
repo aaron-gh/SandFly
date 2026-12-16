@@ -46,6 +46,18 @@ object GestureTrainerHooks {
     /** Returns true to take the fingerprint gesture, so that its command isn't performed. */
     fun onFingerprintGesture(gestureId: Int): Boolean = false
 
+    /**
+     * Whether the back tap or shake of preference key [key] on the Gestures screen is felt as if it
+     * had a command, so that the accelerometer is read for it.
+     */
+    fun recognizesAccelerometerGesture(key: String): Boolean = false
+
+    /**
+     * Returns true to take the back tap or shake of preference key [key], so that its command isn't
+     * performed.
+     */
+    fun onAccelerometerGesture(key: String): Boolean = false
+
     /** Names of sample items for practising the menu along [edge] when it has none, or null. */
     fun practiceMenuItems(edge: MenuEdge): List<String>? = null
 
@@ -54,7 +66,16 @@ object GestureTrainerHooks {
   }
 
   /** The trainer while it waits for attempts, Perform gesture while it waits, or null. */
-  @JvmStatic @Volatile var listener: Listener? = null
+  @JvmStatic
+  @Volatile
+  var listener: Listener? = null
+    set(value) {
+      field = value
+      listenerChanged?.run()
+    }
+
+  /** Runs after [listener] changes. */
+  @JvmStatic @Volatile var listenerChanged: Runnable? = null
 
   @JvmStatic fun isWaitingForAttempts(): Boolean = listener != null
 
@@ -75,6 +96,13 @@ object GestureTrainerHooks {
   }
 
   @JvmStatic fun onGesture(gestureId: Int): Boolean = listener?.onGesture(gestureId) ?: false
+
+  @JvmStatic
+  fun recognizesAccelerometerGesture(key: String): Boolean =
+    listener?.recognizesAccelerometerGesture(key) == true
+
+  @JvmStatic
+  fun onAccelerometerGesture(key: String): Boolean = listener?.onAccelerometerGesture(key) ?: false
 
   @JvmStatic
   fun onFingerprintGesture(gestureId: Int): Boolean =
