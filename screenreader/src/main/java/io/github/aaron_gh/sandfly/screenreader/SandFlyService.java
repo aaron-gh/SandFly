@@ -175,6 +175,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.EventFilter;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ItemTypes;
 import io.github.aaron_gh.sandfly.screenreader.compositor.PreparedFocusSpeech;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.InsertionPoint;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.ItemDetailsOrder;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
@@ -6233,6 +6234,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       globalVariables.setSpeakActionsAvailable(ActionsAvailable.isSpoken(prefs));
       globalVariables.setActionsSoundOn(ActionsAvailable.isSoundOn(prefs));
       globalVariables.setActionsSoundAfterSpeech(ActionsAvailable.isSoundAfterSpeech(prefs));
+
+      // Update preference: Speak insertion point.
+      globalVariables.setSpeakInsertionPoint(InsertionPoint.isSpoken(prefs));
 
       // Update preference: speak phonetic letters.
       globalVariables.setPhoneticLetterModes(

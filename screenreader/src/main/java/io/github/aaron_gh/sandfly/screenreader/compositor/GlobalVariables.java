@@ -194,6 +194,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
   // Defaults to true to speak usage hint.
   private boolean usageHintEnabled = true;
   private boolean speakActionsAvailable = false;
+  private boolean speakInsertionPoint = false;
   private boolean actionsSoundAfterSpeech = false;
   private boolean actionsSoundOn = true;
   // It's enabled when [Say capital] is configured.
@@ -543,6 +544,15 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
 
   public void setSpeakActionsAvailable(boolean speak) {
     speakActionsAvailable = speak;
+  }
+
+  /** Returns whether the cursor position is spoken for text fields with input focus. */
+  public boolean getSpeakInsertionPoint() {
+    return speakInsertionPoint;
+  }
+
+  public void setSpeakInsertionPoint(boolean speak) {
+    speakInsertionPoint = speak;
   }
 
   /**
@@ -1360,6 +1370,7 @@ public class GlobalVariables extends TimedFlags implements ParseTree.VariableDel
             .append(String.format("speakNotifications=%s, ", getSpeakNotifications()))
             .append(String.format("usageHintEnabled=%s, ", getUsageHintEnabled()))
             .append(String.format("speakActionsAvailable=%s, ", getSpeakActionsAvailable()))
+            .append(String.format("speakInsertionPoint=%s, ", getSpeakInsertionPoint()))
             .append(String.format("actionsSoundOn=%s, ", isActionsSoundOn()))
             .append(String.format("actionsSoundAfterSpeech=%s, ", isActionsSoundAfterSpeech()))
             .append(

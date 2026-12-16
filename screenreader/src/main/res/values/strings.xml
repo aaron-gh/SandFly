@@ -1191,6 +1191,16 @@
     </string-array>
     <!-- Switch: "Actions available" is spoken after an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_actions_available">Speak Actions available</string>
+    <!-- Switch: the cursor position is spoken when a text field gets input focus or is activated, such as "Insertion point at end". [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_speak_insertion_point">Speak insertion point</string>
+    <!-- Spoken when the cursor of a text field is before the first character, or the field is empty. [CHAR_LIMIT=NONE] -->
+    <string name="value_insertion_point_at_start">Insertion point at start</string>
+    <!-- Spoken when the cursor of a text field is after the last character. [CHAR_LIMIT=NONE] -->
+    <string name="value_insertion_point_at_end">Insertion point at end</string>
+    <!-- Spoken when the cursor of a text field is before a word or character, such as "Insertion point before world". [CHAR_LIMIT=NONE] -->
+    <string name="template_insertion_point_before">Insertion point before <xliff:g id="text" example="world">%1$s</xliff:g></string>
+    <!-- Spoken when the cursor of a password field is inside the password: the number of the character after the cursor and the number of characters. [CHAR_LIMIT=NONE] -->
+    <string name="template_insertion_point_at_character">Insertion point at character <xliff:g id="position" example="3">%1$d</xliff:g> of <xliff:g id="length" example="8">%2$d</xliff:g></string>
     <!--
       Source: Summary subtext for preference to speak roles of elements.
       Description: Explains that TalkBack will speak the element type of a focused item. [CHAR LIMIT=NONE]
