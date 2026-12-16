@@ -241,9 +241,7 @@ public class BrailleImeActor {
       }
       case MOVE_CURSOR_FORWARD -> {
         if (sandFlyForBrailleIme.shouldUseCharacterGranularity()) {
-          if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
-            performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
-          }
+          moveCursorForward(imeConnection);
         } else {
           performTextAction(
               imeConnection,
@@ -258,9 +256,7 @@ public class BrailleImeActor {
       }
       case MOVE_CURSOR_BACKWARD -> {
         if (sandFlyForBrailleIme.shouldUseCharacterGranularity()) {
-          if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
-            performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
-          }
+          moveCursorBackward(imeConnection);
         } else {
           performTextAction(
               imeConnection,
@@ -275,14 +271,10 @@ public class BrailleImeActor {
         }
       }
       case NEXT_CHARACTER -> {
-        if (!callback.getEditBuffer().moveCursorForward(imeConnection)) {
-          performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
-        }
+        moveCursorForward(imeConnection);
       }
       case PREVIOUS_CHARACTER -> {
-        if (!callback.getEditBuffer().moveCursorBackward(imeConnection)) {
-          performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
-        }
+        moveCursorBackward(imeConnection);
       }
       case NEXT_WORD -> performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_WORD);
       case PREVIOUS_WORD ->
@@ -486,6 +478,30 @@ public class BrailleImeActor {
     InputConnection inputConnection = imeConnection.inputConnection;
     return TextUtils.isEmpty(inputConnection.getSelectedText(0))
         && TextUtils.isEmpty(inputConnection.getTextBeforeCursor(1, 0));
+  }
+
+  /**
+   * Moves the cursor one character forward inside text not yet translated, or in the field when
+   * there is none.
+   */
+  private void moveCursorForward(ImeConnection imeConnection) {
+    if (callback.getEditBuffer().moveCursorForward(imeConnection)) {
+      BrailleCommonSandFlySpeaker.getInstance().playInsertionPointMovedSound();
+    } else {
+      performTextAction(imeConnection, ScreenReaderAction.FOCUS_NEXT_CHARACTER);
+    }
+  }
+
+  /**
+   * Moves the cursor one character back inside text not yet translated, or in the field when there
+   * is none.
+   */
+  private void moveCursorBackward(ImeConnection imeConnection) {
+    if (callback.getEditBuffer().moveCursorBackward(imeConnection)) {
+      BrailleCommonSandFlySpeaker.getInstance().playInsertionPointMovedSound();
+    } else {
+      performTextAction(imeConnection, ScreenReaderAction.FOCUS_PREVIOUS_CHARACTER);
+    }
   }
 
   private void performTextAction(

@@ -6,11 +6,14 @@ import android.text.TextUtils;
 import io.github.aaron_gh.sandfly.braille.interfaces.SandFlyForBrailleCommon;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.InputTextFeedbackRules;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.Performance;
+import io.github.aaron_gh.sandfly.utils.input.CursorGranularity;
 import io.github.aaron_gh.sandfly.utils.input.SpokenTyping;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackController;
@@ -73,6 +76,16 @@ public class SandFlyForBrailleCommonImpl implements SandFlyForBrailleCommon {
                     | FeedbackItem.FLAG_CLEAR_QUEUED_UTTERANCES_WITH_SAME_UTTERANCE_GROUP
                     | FeedbackItem.FLAG_INTERRUPT_CURRENT_UTTERANCE_WITH_SAME_UTTERANCE_GROUP);
     feedbackReturner.returnFeedback(Performance.EVENT_ID_UNTRACKED, Feedback.speech(say, options));
+  }
+
+  @Override
+  public void playInsertionPointMovedSound() {
+    // A sound the theme gives to moving by character plays in place of the insertion point sound,
+    // as for a move by character in CursorGranularityManager.
+    int sound = EventSounds.moveSound(CursorGranularity.CHARACTER);
+    feedbackReturner.returnFeedback(
+        Performance.EVENT_ID_UNTRACKED,
+        Feedback.sound(sound != 0 ? sound : R.raw.insertion_point_moved));
   }
 
   @Override

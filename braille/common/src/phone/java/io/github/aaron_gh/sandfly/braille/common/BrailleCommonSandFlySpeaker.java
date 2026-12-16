@@ -58,4 +58,13 @@ public class BrailleCommonSandFlySpeaker implements SandFlySpeaker {
     }
     sandFlyForBrailleCommon.speakTyped(text);
   }
+
+  /** Plays the sound of the insertion point moving in a text field. */
+  public void playInsertionPointMovedSound() {
+    if (sandFlyForBrailleCommon == null) {
+      BrailleCommonLog.e(TAG, "Instance does not init correctly.");
+      return;
+    }
+    sandFlyForBrailleCommon.playInsertionPointMovedSound();
+  }
 }
