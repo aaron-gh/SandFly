@@ -646,6 +646,7 @@ public class GestureController {
     R.string.shortcut_value_control_text_formatting,
     R.string.shortcut_value_describe_text_formatting,
     R.string.shortcut_value_announce_current_time_and_date,
+    R.string.shortcut_value_speak_current_time,
     R.string.shortcut_value_announce_battery_state,
     R.string.shortcut_value_speak_bluetooth_battery,
     R.string.shortcut_value_say_caller,
@@ -1849,6 +1850,10 @@ public class GestureController {
                   service,
                   SharedPreferencesUtils.getSharedPreferences(service),
                   DateTimeUtils.getCurrentTimeAndDate(service)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_speak_current_time))) {
+      result =
+          pipeline.returnFeedback(
+              eventId, Feedback.requestedSpeech(DateTimeUtils.getCurrentTime(service)));
     } else if (FeatureFlagReader.enableAnnounceBatteryState(service)
         && action.equals(service.getString(R.string.shortcut_value_announce_battery_state))) {
       result =

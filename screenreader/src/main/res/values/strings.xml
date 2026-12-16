@@ -3434,6 +3434,8 @@
     <string name="shortcut_toggle_braille_display">Turn braille display on or off</string>
     <!-- Label for the shortcut of announcing current time and date [CHAR LIMIT=60]-->
     <string name="shortcut_announce_current_time_and_date">Speak current date and time</string>
+    <!-- Command that says the current time without the date. [CHAR LIMIT=60] -->
+    <string name="shortcut_speak_current_time">Speak current time</string>
     <!-- Label for the shortcut of announcing battery status [CHAR LIMIT=80]-->
     <string name="shortcut_announce_battery_state">Speak battery percentage</string>
     <!-- Command that says the battery level of each connected Bluetooth device, such as headphones. [CHAR LIMIT=NONE] -->

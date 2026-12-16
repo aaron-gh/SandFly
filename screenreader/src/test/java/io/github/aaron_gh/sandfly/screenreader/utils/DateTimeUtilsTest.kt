@@ -64,6 +64,14 @@ class DateTimeUtilsTest {
       .edit()
       .remove(context.getString(R.string.pref_time_seconds_key))
       .remove(context.getString(R.string.pref_time_seconds_screen_on_key))
+      .remove(context.getString(R.string.pref_time_feedback_format_key))
+      .commit()
+  }
+
+  private fun setTimeFormat(value: Int) {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putString(context.getString(R.string.pref_time_feedback_format_key), context.getString(value))
       .commit()
   }
 
@@ -137,6 +145,31 @@ class DateTimeUtilsTest {
     val screenOn =
       DateTimeUtils.getScreenOnTime(context, DateTimeUtils.TIME_FEEDBACK_FORMAT_24_HOURS)
     assertFalse(screenOn, screenOn.contains("05:09"))
+  }
+
+  @Test
+  fun currentTimeIsTheTimeOfTheDateAndTimeWithoutTheDate() {
+    for (format in
+      listOf(
+        R.string.pref_time_feedback_format_values_12_hour,
+        R.string.pref_time_feedback_format_values_24_hour,
+      )) {
+      setTimeFormat(format)
+      for (seconds in listOf(false, true)) {
+        setSeconds(seconds)
+        val time = DateTimeUtils.getCurrentTime(context)
+        val timeAndDate = DateTimeUtils.getCurrentTimeAndDate(context)
+        assertTrue("$timeAndDate / $time", timeAndDate.contains(time))
+        assertFalse(time, time.contains("2026"))
+        assertFalse(time, time.contains("Tuesday"))
+      }
+    }
+    setTimeFormat(R.string.pref_time_feedback_format_values_24_hour)
+    setSeconds(false)
+    assertEquals("14:05", DateTimeUtils.getCurrentTime(context))
+    setTimeFormat(R.string.pref_time_feedback_format_values_12_hour)
+    val twelve = DateTimeUtils.getCurrentTime(context)
+    assertTrue(twelve, twelve.startsWith("2:05"))
   }
 
   @Test
