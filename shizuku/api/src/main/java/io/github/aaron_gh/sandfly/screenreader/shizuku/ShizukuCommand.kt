@@ -69,7 +69,9 @@ enum class ShizukuCommand {
   /** Restarts the device, as the power menu's Restart does. It takes no argument. */
   REBOOT,
   /** Turns the device off, as the power menu's Power off does. It takes no argument. */
-  POWER_OFF;
+  POWER_OFF,
+  /** Compiles a package with its ART profile, as Android does when idle. Takes a package name. */
+  COMPILE_SPEED_PROFILE;
 
   /**
    * The command, as adb would run it after `adb shell`, or null if [argument] isn't one it takes.
@@ -124,6 +126,10 @@ enum class ShizukuCommand {
           ?.let { listOf("wm", "density", it) }
       REBOOT -> argument.takeIf { it.isEmpty() }?.let { listOf("svc", "power", "reboot") }
       POWER_OFF -> argument.takeIf { it.isEmpty() }?.let { listOf("svc", "power", "shutdown") }
+      COMPILE_SPEED_PROFILE ->
+        argument
+          .takeIf { it.length <= MAX_PACKAGE_NAME && PACKAGE_NAME.matches(it) }
+          ?.let { listOf("cmd", "package", "compile", "-m", "speed-profile", it) }
     }
   }
 
@@ -155,6 +161,11 @@ enum class ShizukuCommand {
 
     /** The suffix of an [ACCESSIBILITY_SHORTCUT] argument for a service the shortcut opens. */
     const val BUTTON = " button"
+
+    /** The longest package name [COMPILE_SPEED_PROFILE] takes. */
+    const val MAX_PACKAGE_NAME = 255
+
+    private val PACKAGE_NAME = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
 
     /** Returns whether [argument] is a flattened component name. */
     fun isComponent(argument: String): Boolean = COMPONENT.matches(argument)

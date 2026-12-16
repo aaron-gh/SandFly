@@ -53,6 +53,8 @@ dependencies {
     implementation libs.camera.camera2
     implementation libs.camera.lifecycle
     implementation libs.camera.view
+    // Writes the ART profile, src/main/baseline-prof.txt, which ArtProfileCompile compiles with.
+    implementation libs.androidx.profileinstaller
     // Dictation with Whisper on the phone.
     phoneImplementation project(':whisper')
     phoneImplementation project(':hunspell')

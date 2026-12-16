@@ -39,13 +39,26 @@ object ShizukuShell {
   private const val CONNECT_TIMEOUT_MS = 15_000L
   private const val IDLE_SECONDS = 10L
 
-  /** A call to the service, which runs on [executor] and reports back on the main thread itself. */
-  private class Pending(val call: (IShizukuGrants) -> Unit, val onFailed: () -> Unit)
+  /**
+   * A call to the service, which runs on [executor], or [slowExecutor] when [slow], and reports
+   * back on the main thread itself.
+   */
+  private class Pending(
+    val call: (IShizukuGrants) -> Unit,
+    val onFailed: () -> Unit,
+    val slow: Boolean,
+  )
 
   private val mainHandler = Handler(Looper.getMainLooper())
   /** Runs one command at a time, and ends its thread when idle. */
   private val executor =
     ThreadPoolExecutor(1, 1, IDLE_SECONDS, TimeUnit.SECONDS, LinkedBlockingQueue()) { Thread(it, TAG) }
+      .apply { allowCoreThreadTimeOut(true) }
+  /** Runs commands that take long, such as compiling, so that the others don't wait for them. */
+  private val slowExecutor =
+    ThreadPoolExecutor(1, 1, IDLE_SECONDS, TimeUnit.SECONDS, LinkedBlockingQueue()) {
+        Thread(it, "$TAG-slow")
+      }
       .apply { allowCoreThreadTimeOut(true) }
   private val pending = ArrayList<Pending>()
   private var service: IShizukuGrants? = null
@@ -132,6 +145,7 @@ object ShizukuShell {
           }
           error == null
         },
+        slow = command == ShizukuCommand.COMPILE_SPEED_PROFILE,
       ) { worked ->
         onDone(worked == true)
       }
@@ -156,7 +170,7 @@ object ShizukuShell {
           else -> null
         }
       },
-      onResult,
+      onResult = onResult,
     )
   }
 
@@ -164,10 +178,15 @@ object ShizukuShell {
    * Calls [work] on the service on [executor], connecting first if needed, and gives its result to
    * [onResult] on the main thread: null if the call failed or the service didn't start.
    */
-  internal fun <T> call(context: Context, work: (IShizukuGrants) -> T?, onResult: (T?) -> Unit) {
+  internal fun <T> call(
+    context: Context,
+    work: (IShizukuGrants) -> T?,
+    slow: Boolean = false,
+    onResult: (T?) -> Unit,
+  ) {
     // The connection's state is the main thread's; scripts and the updater call from their own.
     if (Looper.myLooper() != Looper.getMainLooper()) {
-      mainHandler.post { call(context, work, onResult) }
+      mainHandler.post { call(context, work, slow, onResult) }
       return
     }
     val request =
@@ -187,6 +206,7 @@ object ShizukuShell {
           }
         },
         onFailed = { onResult(null) },
+        slow = slow,
       )
     val connected = service
     if (connected != null) {
@@ -199,7 +219,7 @@ object ShizukuShell {
 
   private fun execute(service: IShizukuGrants, request: Pending) {
     running++
-    executor.execute { request.call(service) }
+    (if (request.slow) slowExecutor else executor).execute { request.call(service) }
   }
 
   private fun bind(anyContext: Context) {

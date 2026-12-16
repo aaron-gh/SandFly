@@ -105,6 +105,20 @@ class ShizukuCommandTest {
     assertNull(ShizukuCommand.DISPLAY_DENSITY.shellCommand(""))
   }
 
+  @Test
+  fun compileSpeedProfileTakesAPackageName() {
+    assertEquals(
+      listOf("cmd", "package", "compile", "-m", "speed-profile", "io.github.aaron_gh.sandfly"),
+      ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.aaron_gh.sandfly"),
+    )
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand(""))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("sandfly"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.aaron_gh.sandfly; reboot"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("io.github.aaron_gh.sandfly -f"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("-f io.github.aaron_gh.sandfly"))
+    assertNull(ShizukuCommand.COMPILE_SPEED_PROFILE.shellCommand("a." + "b".repeat(300)))
+  }
+
   /**
    * The service gets commands and grants by ordinal, and the SandFly add-on's service can be older
    * or newer than SandFly, so the order must not change. Add new ones at the end of this list.
@@ -135,6 +149,7 @@ class ShizukuCommandTest {
         "DISPLAY_DENSITY",
         "REBOOT",
         "POWER_OFF",
+        "COMPILE_SPEED_PROFILE",
       ),
       ShizukuCommand.entries.map { it.name },
     )
