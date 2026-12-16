@@ -23,7 +23,7 @@ Suwaki w grupie **Głos** ustawiają mowę dla pozycji **Domyślny profil głoso
 
 - **Szybkość mowy** od 10% do 600%. Domyślnie 100%.
 - **Wysokość głosu** od 20% do 200%. Domyślnie 100%.
-- **Głośność mowy** od 25 do 100. Domyślnie 100.
+- **Głośność mowy** od 1 do 100. Domyślnie 100.
 
 Jeśli używasz innego profilu, przy opcji **Profile głosowe** widnieje nazwa aktywnego profilu. Te suwaki nie wpływają wtedy na jego brzmienie. Zmiana szybkości lub wysokości poleceniem albo w sterowaniu czytaniem jest zapisywana w używanym profilu. Zobacz [](#speech-voice-profiles).
 

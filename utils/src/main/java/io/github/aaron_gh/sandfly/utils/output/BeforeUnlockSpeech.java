@@ -42,7 +42,7 @@ public final class BeforeUnlockSpeech {
   /** The speech pitch in percent, or empty for the usual pitch. */
   public static final String PREF_PITCH = "pref_before_unlock_pitch";
 
-  /** The speech volume, from 25 to 100, or empty for the usual volume. */
+  /** The speech volume, from 1 to 100, or empty for the usual volume. */
   public static final String PREF_VOLUME = "pref_before_unlock_volume";
 
   /** The rates the setting offers, in percent, within the range of the Speech rate slider. */
@@ -58,7 +58,7 @@ public final class BeforeUnlockSpeech {
 
   /** The volumes the setting offers, within the range of the Speech volume slider. */
   public static final int[] VOLUMES = {
-    25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100
+    1, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100
   };
 
   /**

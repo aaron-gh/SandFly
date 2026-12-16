@@ -5276,7 +5276,7 @@
     <bool name="pref_switch_languages_default">true</bool>
     <bool name="pref_switch_dialects_default">true</bool>
     <string name="pref_speech_volume_default">100</string>
-    <integer name="pref_speech_volume_min">25</integer>
+    <integer name="pref_speech_volume_min">1</integer>
     <bool name="pref_screenoff_default">false</bool>
     <bool name="pref_verbose_scroll_announcement_default">false</bool>
     <bool name="pref_announce_full_charge_default">false</bool>
