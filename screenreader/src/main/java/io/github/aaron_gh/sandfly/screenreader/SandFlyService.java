@@ -4175,6 +4175,7 @@ public class SandFlyService extends AccessibilityServiceCompat
               return Unit.INSTANCE;
             });
     addEventListener(accelerometerGestures);
+    Scripts.setBindingsListener(accelerometerGestures::onScriptBindingsChanged);
     if (recognitionModelKeeper != null) {
       recognitionModelKeeper.stop();
     }
@@ -5283,6 +5284,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     TouchLock.stop();
     if (accelerometerGestures != null) {
+      Scripts.setBindingsListener(null);
       accelerometerGestures.shutdown();
     }
     if (recognitionModelKeeper != null) {

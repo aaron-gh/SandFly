@@ -242,6 +242,8 @@ class ScriptManager(
   override fun bindsGesture(name: String): Boolean =
     !activation.inSandFly && bindings.gestures.containsKey(name)
 
+  override fun loadedScriptsBindGesture(name: String): Boolean = bindings.gestures.containsKey(name)
+
   override fun onGesture(name: String, fallback: Runnable): Boolean =
     !activation.inSandFly &&
       bindings.gestures[name]?.also { runCommand(it, "gesture", fallback = fallback) } != null
@@ -478,6 +480,7 @@ class ScriptManager(
       events.clear()
       actions.clear()
       bindings = ScriptBindings.EMPTY
+      Scripts.onBindingsChanged()
       audioDeviceHooks = false
       rules = ScriptRules.EMPTY
       rulesSource = emptyList()
@@ -534,6 +537,7 @@ class ScriptManager(
     events.update(runtimes)
     actions.update(runtimes)
     bindings = ScriptBindings.of(runtimes, store)
+    Scripts.onBindingsChanged()
     audioDeviceHooks = runtimes.any { AUDIO_DEVICE_HOOK in it.hooks }
   }
 

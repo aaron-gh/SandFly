@@ -21,6 +21,7 @@ import android.accessibilityservice.FingerprintGestureController
 import android.annotation.SuppressLint
 import android.content.Context
 import android.view.KeyEvent
+import androidx.annotation.StringRes
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold
@@ -412,6 +413,35 @@ object ScriptInput {
       "fingerprintSwipeRight" to FingerprintGestureController.FINGERPRINT_GESTURE_SWIPE_RIGHT,
     )
 
+  /**
+   * Back taps and the shake, which have no gesture ID: the preference keys of their rows on the
+   * Gestures screen and their titles.
+   */
+  private class AccelerometerGesture(val key: String, @StringRes val title: Int)
+
+  private val accelerometerGestures: Map<String, AccelerometerGesture> =
+    linkedMapOf(
+      "backDoubleTap" to
+        AccelerometerGesture(
+          "pref_shortcut_back_tap_double",
+          R.string.title_pref_shortcut_back_tap_double,
+        ),
+      "backTripleTap" to
+        AccelerometerGesture(
+          "pref_shortcut_back_tap_triple",
+          R.string.title_pref_shortcut_back_tap_triple,
+        ),
+      "backQuadrupleTap" to
+        AccelerometerGesture(
+          "pref_shortcut_back_tap_quadruple",
+          R.string.title_pref_shortcut_back_tap_quadruple,
+        ),
+      "shake" to AccelerometerGesture("pref_shortcut_shake", R.string.title_pref_shortcut_shake),
+    )
+
+  private val accelerometerGesturesByKey: Map<String, String> =
+    accelerometerGestures.entries.associate { (name, gesture) -> gesture.key to name }
+
   private val gesturesById = gestures.inverted()
   private val fingerprintGesturesById = fingerprintGestures.inverted()
 
@@ -468,9 +498,11 @@ object ScriptInput {
 
   fun keysBinding(keys: Keys): String = KEYS_BINDING + keys.id
 
-  val gestureNames: List<String> = (gestures.keys + fingerprintGestures.keys).toList()
+  val gestureNames: List<String> =
+    (gestures.keys + fingerprintGestures.keys + accelerometerGestures.keys).toList()
 
-  fun isGesture(name: String): Boolean = name in gestures || name in fingerprintGestures
+  fun isGesture(name: String): Boolean =
+    name in gestures || name in fingerprintGestures || name in accelerometerGestures
 
   fun keysFromId(id: String): Keys? {
     val plain = id.startsWith(PLAIN_ID)
@@ -490,11 +522,15 @@ object ScriptInput {
   @JvmStatic
   fun fingerprintGestureName(gestureId: Int): String? = fingerprintGesturesById[gestureId]
 
+  /** The name of the back tap or shake of preference key [key] on the Gestures screen, or null. */
+  @JvmStatic fun accelerometerGestureName(key: String): String? = accelerometerGesturesByKey[key]
+
   fun gestureTitle(context: Context, name: String): String =
     gestures[name]?.let { GestureShortcutMapping.getGestureString(context, it) }
       ?: fingerprintGestures[name]?.let {
         GestureShortcutMapping.getFingerprintGestureString(context, it)
       }
+      ?: accelerometerGestures[name]?.let { context.getString(it.title) }
       ?: name
 
   fun parseKeys(text: String): Keys {

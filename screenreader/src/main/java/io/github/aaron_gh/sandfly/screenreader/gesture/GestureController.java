@@ -2491,11 +2491,22 @@ public class GestureController {
     String unassigned = service.getString(R.string.shortcut_value_unassigned);
     String action = gestureShortcutMapping.getActionKeyFromPrefKey(key, unassigned);
     LogUtils.v(LOG_TAG, "Accelerometer gesture [%s], action: [%s]", key, action);
-    if (TextUtils.isEmpty(action) || action.equals(unassigned)) {
+    Runnable perform =
+        () -> {
+          if (TextUtils.isEmpty(action) || action.equals(unassigned)) {
+            return;
+          }
+          pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+          performAction(action, eventId);
+        };
+    // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
+    // command.
+    GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSourceFromPrefKey(key);
+    boolean beforeScripts = source != null && GestureOrder.beforeScripts(source);
+    if (!beforeScripts && !turnsScriptsOff(action) && Scripts.onAccelerometerGesture(key, perform)) {
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
-    performAction(action, eventId);
+    perform.run();
   }
 
   /**
