@@ -9181,4 +9181,10 @@
     <string name="chart_ai_unavailable">Reading a chart in an image needs AI image descriptions</string>
     <!-- Spoken when the AI service finds no chart in the image. [CHAR_LIMIT=NONE] -->
     <string name="chart_ai_no_data">No chart data in this image</string>
+    <!-- Developer settings action that compiles SandFly with its ART (Android Runtime) profile through Shizuku or root, as Android does when the device is idle. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_compile_art_profile">Compile with ART profile</string>
+    <!-- Shown when Compile with ART profile in Developer settings finished. [CHAR_LIMIT=NONE] -->
+    <string name="art_profile_compiled">Compiled with ART profile</string>
+    <!-- Shown when Compile with ART profile in Developer settings failed, such as without Shizuku. [CHAR_LIMIT=NONE] -->
+    <string name="art_profile_not_compiled">Could not compile with ART profile</string>
 </resources>

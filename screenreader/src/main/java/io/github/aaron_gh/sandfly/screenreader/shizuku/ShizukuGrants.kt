@@ -200,6 +200,7 @@ object ShizukuGrants {
   fun onServiceDestroyed() {
     serviceContext = null
     ShizukuClipboard.stop()
+    ArtProfileCompile.cancel()
     ShellAccess.removeReadyListener(binderReceived)
   }
 
@@ -216,6 +217,7 @@ object ShizukuGrants {
           if (granted.any { it in SystemTiles.GRANTS }) SystemTiles.refresh(context)
         }
         Distribution.onShizukuAllowed(context)
+        ArtProfileCompile.onShizukuAllowed(context)
       }
     }
   }
