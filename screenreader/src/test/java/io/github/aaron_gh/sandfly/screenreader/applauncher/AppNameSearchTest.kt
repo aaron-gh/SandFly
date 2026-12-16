@@ -22,7 +22,19 @@ import org.junit.Test
 
 class AppNameSearchTest {
   private val apps =
-    listOf("Calculator", "Camera", "Google Maps", "Música", "WhatsApp", "WhatsApp Business", "Wallet")
+    listOf(
+        "Calculator",
+        "Camera",
+        "GPay",
+        "Google Maps",
+        "Música",
+        "Pay Bills",
+        "PDFReader",
+        "WhatsApp",
+        "WhatsApp Business",
+        "Wallet",
+        "YouTube",
+      )
       .map { OpenAppActions.App(it, "OPEN_APP:$it") }
 
   private fun matching(letters: String) = AppNameSearch.matching(apps, letters).map { it.label }
@@ -40,6 +52,15 @@ class AppNameSearchTest {
   }
 
   @Test
+  fun capitalisedPartsOfWords_matchAfterLaterWords() {
+    assertEquals(listOf("YouTube"), matching("tube"))
+    assertEquals(listOf("WhatsApp", "WhatsApp Business"), matching("app"))
+    assertEquals(listOf("PDFReader"), matching("reader"))
+    assertEquals(listOf("Pay Bills", "GPay"), matching("pay"))
+    assertEquals(listOf("WhatsApp Business"), matching("bus"))
+  }
+
+  @Test
   fun spacesAndAccentsDontCount() {
     assertEquals(listOf("WhatsApp Business"), matching("whatsappb"))
     assertEquals(listOf("Música"), matching("musi"))
@@ -49,5 +70,7 @@ class AppNameSearchTest {
   fun noLetters_matchNothing() {
     assertEquals(emptyList<String>(), matching(""))
     assertEquals(emptyList<String>(), matching("xyz"))
+    assertEquals(emptyList<String>(), matching("ube"))
+    assertEquals(emptyList<String>(), matching("dfr"))
   }
 }
