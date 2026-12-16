@@ -194,7 +194,7 @@ To practise hold gestures, use the **Hold, then gesture** and **Hold in a half o
 
 Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command or a running script uses it. Taps while you touch the screen don't count.
 
-**Back tap sensitivity** sets how hard a tap must be: **Low** needs the hardest taps, **High** the lightest. The default is **Medium**. Raise it if taps are missed, and lower it if back taps run when you put the phone down or carry it.
+**Back tap sensitivity** sets how hard a tap must be: **Low** needs the hardest taps, **High** the lightest. The default is **Medium**. Raise it if taps are missed, and lower it if back taps run when you put the phone down or carry it. It is one setting for all back taps, also shown in the **Back tap** category of each gesture profile, and on the screen of an app in **Gestures in apps** or of a rule in **Gestures on items** that has a back tap.
 
 Taps wait for a following tap only while a gesture with more taps has a command or a running script uses it: a double tap runs sooner when **Triple tap on back** and **Quadruple tap on back** have no command. Back tap isn't on watches or TVs. Back taps still work while touch is locked; see [](#touch).
 
@@ -202,7 +202,7 @@ Taps wait for a following tap only while a gesture with more taps has a command 
 
 Shake the phone quickly back and forth to run **Shake**, under **Shake** on the **Gestures** screen. It does nothing by default. A shake is at least two swings each way within about two thirds of a second. Shaking that goes on runs **Shake** once; the next shake counts after the phone has been still for a moment. SandFly detects shakes with the accelerometer, only while the screen is on, SandFly isn't paused and **Shake** has a command or a running script uses it.
 
-**Shake sensitivity** sets how hard the phone must be shaken: **Low** needs the hardest shakes, **High** the lightest. The default is **Medium**.
+**Shake sensitivity** sets how hard the phone must be shaken: **Low** needs the hardest shakes, **High** the lightest. The default is **Medium**. It is one setting for all shakes, also shown in the **Shake** category of each gesture profile, and on the screen of an app in **Gestures in apps** or of a rule in **Gestures on items** that has **Shake**.
 
 Shake isn't on watches or TVs, and works while touch is locked.
 
