@@ -33,10 +33,12 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferen
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.SpeechRateAndPitchActor;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechRateBoostNames;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfileSample;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
@@ -65,6 +67,7 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
   private @Nullable Preference moveDown;
   private @Nullable Preference equalizer;
   private @Nullable Preference googleNewerModel;
+  private @Nullable ListPreference rateBoost;
 
   /** Says the sample for Play sample, or null until it is first pressed. */
   private @Nullable VoiceProfileSample sample;
@@ -74,6 +77,7 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
       (sharedPrefs, key) -> {
         if (key != null && key.startsWith(VoiceProfiles.key(id, ""))) {
           updateSeekBars();
+          updateRateBoost();
           updateEqualizerSummary();
         }
       };
@@ -129,6 +133,16 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MINIMUM),
         TextToSpeechSettingsFragment.toPercent(SpeechRateAndPitchActor.RATE_MAXIMUM),
         TextToSpeechSettingsFragment::fromPercent);
+    ListPreference boost = new AccessibilitySuiteListPreference(context);
+    boost.setKey(SpeechRateBoost.key(id));
+    boost.setDefaultValue(SpeechRateBoost.OFF);
+    boost.setTitle(R.string.title_pref_speech_rate_boost);
+    boost.setDialogTitle(R.string.title_pref_speech_rate_boost);
+    boost.setSummaryProvider(ListPreference.SimpleSummaryProvider.getInstance());
+    boost.setIconSpaceReserved(false);
+    screen.addPreference(boost);
+    SpeechRateBoostNames.setUp(context, boost);
+    rateBoost = boost;
     addSeekBar(
         new AccessibilitySeekBarPreference(context),
         screen,
@@ -451,6 +465,13 @@ public class VoiceProfileFragment extends SandFlyBaseFragment {
     setSeekBarValue(VoiceProfiles.VOLUME, profile.volume());
     setSeekBarValue(VoiceProfiles.RATE, TextToSpeechSettingsFragment.toPercent(profile.rate()));
     setSeekBarValue(VoiceProfiles.PITCH, TextToSpeechSettingsFragment.toPercent(profile.pitch()));
+  }
+
+  /** Shows the speech rate boost, which the reading control also changes. */
+  private void updateRateBoost() {
+    if (rateBoost != null) {
+      rateBoost.setValue(SpeechRateBoost.value(prefs, id));
+    }
   }
 
   private void setSeekBarValue(String field, int value) {

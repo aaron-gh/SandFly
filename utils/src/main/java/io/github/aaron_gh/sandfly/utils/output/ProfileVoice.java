@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.utils.output;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.os.Bundle;
 import android.os.Handler;
@@ -272,12 +273,22 @@ final class ProfileVoice {
       fallback.run();
       return;
     }
+    // The engine plays this speech itself, so the boost is in the rate it is sent. A profile that
+    // isn't one of the saved ones, such as SandFly's own voice, has SandFly default's boost.
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(context);
+    String boostId = VoiceProfiles.ids(prefs).contains(voiceProfile.id()) ? voiceProfile.id() : "";
+    float rate =
+        SpeechRateBoost.engineRate(
+                Math.round(voiceProfile.rate() * rateFactor * 100),
+                SpeechRateBoost.boost(prefs, boostId),
+                SpeechRateBoost.maxEngineRate(voiceProfile.engine()))
+            / 100f;
     Request request =
         new Request(
             utteranceId,
             tag + "_" + nextId++,
             text,
-            voiceProfile.rate() * rateFactor,
+            rate,
             voiceProfile.pitch() * pitchFactor,
             usage,
             fallback);

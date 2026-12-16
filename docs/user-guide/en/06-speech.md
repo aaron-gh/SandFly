@@ -34,9 +34,11 @@ The sliders in the **Voice** group set the speech of **SandFly default**. They'r
 
 **Speech rate step**, below **Speech rate**, sets how much the rate changes at a time with the **Speech rate** sliders of this screen and of voice profiles, the **Speech rate** reading control and the speech rate commands. **10% of the rate**, the default, changes the rate in use by a tenth of it. **1%**, **2%**, **5%**, **10%** and **20%** move to the next multiple of that step, such as from 133% to 135% with **5%**.
 
+**Speech rate boost**, below **Speech rate step**, makes speech 1.25 to 6 times as fast as the speech rate, at the same pitch. The default is **Off**. With **Audio output** > **Low-latency audio** on, SandFly speeds up the engine's audio as it plays it, to at most 6 times the engine's speed. Speech that plays the usual way, such as during a call, while the microphone is in use or with **Low-latency audio** off, is sent to the engine at the speech rate times the boost, up to the engine's highest rate: 400% for Google's speech engine and 600% for other engines.
+
 On Android 11 and later, when the engine of **SandFly default** is Google's speech engine, **Keep Google's newer voice model** asks Google to synthesize at up to twice the normal rate and at normal pitch. SandFly applies the selected rate and pitch during playback. The switch is off by default, so Google receives the selected rate and pitch directly. With the switch on, SandFly plays Google's speech even when **Low-latency audio** is off.
 
-**Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100% and the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language, or the speech engine, language and voice.
+**Reset speech settings**, below **Speech volume**, sets the speech rate, pitch and volume to 100%, turns **Speech rate boost** off and sets the voice in use to **SandFly default**, after a confirmation. It doesn't change voice profiles, voices by language, or the speech engine, language and voice.
 
 While a voice profile is in use, the **Voice profiles** item shows "In use:" and the name of the profile, and these sliders don't change how it sounds. Changing the rate or pitch with commands or reading controls then changes the profile in use. See [](#speech-voice-profiles).
 
@@ -98,7 +100,7 @@ To change a profile, go to **Speech** > **Voice profiles** and choose the profil
 - **Name**: renames the profile.
 - **Text-to-speech engine**: the engine of the profile. An engine that is no longer installed is listed with "not installed".
 - **Language** and **Voice**: as on the **Speech** screen, for this profile.
-- **Speech volume**, **Speech rate** and **Speech pitch**: as on the **Speech** screen, for this profile.
+- **Speech volume**, **Speech rate**, **Speech rate boost** and **Speech pitch**: as on the **Speech** screen, for this profile.
 - **Play sample**: speaks a sample sentence with the engine, voice, volume, rate, pitch and voice effects set here, in the language of the profile where SandFly has the sentence in it. "Sample not played" means that the engine didn't start or returned an error.
 - **Voice effects**: the voice effects of this profile. See [](#voice-effects). Not on watches.
 - **Send long text a sentence at a time**: as on the **Speech** screen, for this profile. See [](#speech-pronunciation).
@@ -388,6 +390,6 @@ The **Speech** group of commands has, among others: **Pause or resume speech**, 
 
 The **Reading** group has **Repeat last spoken phrase**, **Repeat last spoken phrase slower**, **Spell last spoken phrase** and **Speech history**.
 
-The speech reading controls are **Speech rate**, **Spoken language**, **Speech engine**, **Voice profile**, **Voice effects** and the equalizer bands. Only **Speech rate** is in the reading controls by default. The **SandFly audio channel** and **Audio output device** reading controls are described in [](#sound-reading-controls). The **Speech** group of **Reading controls** also has **Speak punctuation and symbols**, **Emoji** and **Speak text formatting** (see [](#verbosity-text)), **Automatic translation** (see [](#translation)) and **Speak only focus moved by the user** (see [](#verbosity-own-speech)).
+The speech reading controls are **Speech rate**, **Speech rate boost**, **Spoken language**, **Speech engine**, **Voice profile**, **Voice effects** and the equalizer bands. Only **Speech rate** is in the reading controls by default. The **SandFly audio channel** and **Audio output device** reading controls are described in [](#sound-reading-controls). The **Speech** group of **Reading controls** also has **Speak punctuation and symbols**, **Emoji** and **Speak text formatting** (see [](#verbosity-text)), **Automatic translation** (see [](#translation)) and **Speak only focus moved by the user** (see [](#verbosity-own-speech)).
 
 To assign commands to gestures and keyboard shortcuts, and to add reading controls, see [](#commands).

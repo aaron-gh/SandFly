@@ -53,6 +53,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import java.util.ArrayList;
 import java.util.List;
@@ -386,6 +387,7 @@ public class VoiceProfilesFragment extends SandFlyBaseFragment {
             SpeechEqualizer.format(SpeechEqualizer.readValues(prefs, "")),
             SpeechEqualizer.isOn(prefs, ""));
     SpeechEqualizer.copyOutputs(prefs, "", id);
+    prefs.edit().putString(SpeechRateBoost.key(id), SpeechRateBoost.value(prefs, "")).apply();
     if (engine != null && engine.equals(FailoverTextToSpeech.getDefaultVoiceEngine(context))) {
       // SandFly default's language and voice are its engine's.
       VoiceProfiles.VoiceChoice voice = VoiceProfiles.readDefaultVoice(prefs);

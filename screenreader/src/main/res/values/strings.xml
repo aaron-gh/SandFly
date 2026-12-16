@@ -494,6 +494,10 @@
     <string name="title_pref_repeat_slower_by">Repeat slower by</string>
     <!-- Title of the text-to-speech setting for how much the speech rate commands, the Speech rate reading control and the Speech rate slider change the rate at a time. [CHAR LIMIT=40] -->
     <string name="title_pref_speech_rate_step">Speech rate step</string>
+    <!-- Title of the setting and reading control that speeds up speech beyond the speech rate, with the pitch kept. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_speech_rate_boost">Speech rate boost</string>
+    <!-- A speech rate boost, such as "1.5x" for one and a half times as fast. [CHAR_LIMIT=NONE] -->
+    <string name="template_speech_rate_boost">%1$sx</string>
     <!-- Choice of Speech rate step: each change makes the rate in use faster or slower by this percentage of it, such as "10%". [CHAR LIMIT=40] -->
     <string name="value_speech_rate_step_relative"><xliff:g id="percent" example="10%">%1$s</xliff:g> of the rate</string>
     <!-- Title of the reading control that chooses the audio stream SandFly speech and sounds play on: the accessibility, media, ring or call volume. Same text as Audio output > SandFly audio channel (title_pref_speech_stream_control). "SandFly" is the app name. [CHAR LIMIT=40] -->
