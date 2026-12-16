@@ -16,7 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.update
 
+import java.io.File
 import java.io.IOException
+import java.security.MessageDigest
 
 /** A download failure that another attempt would not fix, such as HTTP 404. */
 internal class PermanentDownloadException(message: String) : IOException(message)
@@ -34,6 +36,28 @@ internal object DownloadRetry {
   fun checkSize(expected: Long, received: Long) {
     if (expected > 0 && received != expected) {
       throw IOException("Downloaded $received of $expected bytes")
+    }
+  }
+
+  /**
+   * Throws a [PermanentDownloadException] if the SHA-256 of [file] isn't [expected], given as hex
+   * digits. Does nothing when [expected] is null.
+   */
+  @Throws(IOException::class)
+  fun checkSha256(file: File, expected: String?) {
+    if (expected == null) return
+    val digest = MessageDigest.getInstance("SHA-256")
+    file.inputStream().use { input ->
+      val buffer = ByteArray(64 * 1024)
+      while (true) {
+        val count = input.read(buffer)
+        if (count < 0) break
+        digest.update(buffer, 0, count)
+      }
+    }
+    val actual = digest.digest().joinToString("") { "%02x".format(it) }
+    if (!actual.equals(expected, ignoreCase = true)) {
+      throw PermanentDownloadException("The download's SHA-256 is $actual, not $expected")
     }
   }
 
