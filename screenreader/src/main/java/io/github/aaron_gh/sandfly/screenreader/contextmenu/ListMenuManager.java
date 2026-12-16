@@ -39,6 +39,7 @@ import static io.github.aaron_gh.sandfly.screenreader.eventprocessor.EventState.
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -143,10 +144,12 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   private List<CommandMenus.Node> commandNodes = ImmutableList.of();
   private @Nullable String commandMenuTitle;
   private boolean openSingleItem;
-  // Whether the COMMANDS menu to show, and its submenus, show as a grid.
+  // Whether the COMMANDS menu to show, and its submenus, show as a grid, and its column count.
   private boolean commandsAsGrid;
-  // Whether the menu shown, and its submenus, show as a grid.
+  private int commandsGridColumns = ListGrid.AUTOMATIC;
+  // Whether the menu shown, and its submenus, show as a grid, and its column count.
   private boolean asGrid;
+  private int gridColumns = ListGrid.AUTOMATIC;
   // What CHOICES menus show.
   private List<String> choices = ImmutableList.of();
   private @Nullable String choicesTitle;
@@ -223,8 +226,9 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandNodes = menu.getItems();
     commandMenuTitle = menu.getName();
     openSingleItem = false;
-    commandsAsGrid =
-        ListGrid.isMenu(SharedPreferencesUtils.getSharedPreferences(service), menu.getId());
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    commandsAsGrid = ListGrid.isMenu(prefs, menu.getId());
+    commandsGridColumns = ListGrid.menuColumns(prefs, menu.getId());
     return showMenu(COMMANDS, eventId);
   }
 
@@ -238,8 +242,9 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandNodes = folder.getChildren();
     commandMenuTitle = folder.getName();
     openSingleItem = false;
-    commandsAsGrid =
-        ListGrid.isFolder(SharedPreferencesUtils.getSharedPreferences(service), folder.getId());
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    commandsAsGrid = ListGrid.isFolder(prefs, folder.getId());
+    commandsGridColumns = ListGrid.folderColumns(prefs, folder.getId());
     return showMenu(COMMANDS, eventId);
   }
 
@@ -252,9 +257,9 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandMenuTitle = Commands.label(service, command);
     openSingleItem = true;
     // The item's submenu shows as it does in the SandFly menu.
-    commandsAsGrid =
-        ListGrid.isMenu(
-            SharedPreferencesUtils.getSharedPreferences(service), CommandMenus.SANDFLY_MENU);
+    SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+    commandsAsGrid = ListGrid.isMenu(prefs, CommandMenus.SANDFLY_MENU);
+    commandsGridColumns = ListGrid.menuColumns(prefs, CommandMenus.SANDFLY_MENU);
     return showMenu(COMMANDS, eventId);
   }
 
@@ -293,13 +298,15 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     pipeline.returnFeedback(eventId, Feedback.focus(CACHE));
     this.menuId = menuId;
     if (menuId == CONTEXT) {
-      asGrid =
-          ListGrid.isMenu(
-              SharedPreferencesUtils.getSharedPreferences(service), CommandMenus.SANDFLY_MENU);
+      SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
+      asGrid = ListGrid.isMenu(prefs, CommandMenus.SANDFLY_MENU);
+      gridColumns = ListGrid.menuColumns(prefs, CommandMenus.SANDFLY_MENU);
     } else {
       asGrid = menuId == COMMANDS && commandsAsGrid;
+      gridColumns = commandsGridColumns;
     }
     commandsAsGrid = false;
+    commandsGridColumns = ListGrid.AUTOMATIC;
 
     contextMenu = new ContextMenu(service);
     contextMenu.setDefaultListener(
@@ -684,7 +691,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
           .setLayoutManager(
               asGrid
                   // GridLayoutManager tells the screen reader the row and column of each item.
-                  ? new GridLayoutManager(menuList.getContext(), ListGrid.columns(service))
+                  ? new GridLayoutManager(
+                      menuList.getContext(), ListGrid.columns(service, gridColumns))
                   : new LinearLayoutManager(menuList.getContext()));
     }
 

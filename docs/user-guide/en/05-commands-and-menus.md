@@ -147,7 +147,9 @@ If you open the menu with a gesture that ends with your fingers on the screen, s
 
 **SandFly menu** > **Show as** shows the SandFly menu and its submenus as a **List** or a **Grid**. List by default. The screen of a custom menu has **Show as** for that menu, and the screen of a macro folder has **Show menu as** for the menu of the folder. See [](#commands-custom-menus) and [](#macros-folders).
 
-A grid has two columns, or three on screens at least 600 dp wide. Swipe right and left to move through the items row by row. The grid is a table: **Rows and columns** moves by row and by column. See [](#reading-tables).
+While **Grid** is chosen, **Columns** follows **Show as** or **Show menu as** and sets the number of columns of that grid: **Automatic**, or 2 to 6. **Automatic**, the default, gives two columns, or three on screens at least 600 dp wide. The number of rows follows from the number of items.
+
+Swipe right and left to move through the items row by row. The grid is a table: **Rows and columns** moves by row and by column. See [](#reading-tables).
 
 While **Circle menu** is on, menus show as a circle. On watches, menus show as a list.
 
@@ -178,7 +180,7 @@ Some items have options, which follow the item in **Current** and are hidden whi
 - **Addresses and numbers to include**, after **Addresses and numbers**: which of **Web addresses**, **Email addresses**, **Phone numbers** and **Codes** the item lists. All by default.
 - **Edit navigation options**, after **Navigation**: which navigation settings the **Navigation** submenu offers.
 
-**Show as** and **Circle menu** follow the list. See [](#commands-menu-grid) and [](#commands-circle-menu).
+**Show as**, **Columns** and **Circle menu** follow the list. See [](#commands-menu-grid) and [](#commands-circle-menu).
 
 **Reset to default** restores the default items and order of the SandFly menu, after you confirm.
 
@@ -199,7 +201,7 @@ To make a custom menu:
 3. Choose the new menu, then **Add command** or **Add submenu**. The menu screen works as the SandFly menu screen does. See [](#commands-edit-menu).
 4. To open the menu with a gesture or keyboard shortcut, choose **Gestures and keyboard shortcut**. See [](#commands-assign).
 
-The menu screen also has **Show as**, **Rename** and **Delete**. **Show as** shows the menu as a list or a grid. See [](#commands-menu-grid). Deleting a menu deletes everything in it.
+The menu screen also has **Show as**, **Rename** and **Delete**. **Show as** shows the menu as a list or a grid, and **Columns** sets the number of columns of the grid. See [](#commands-menu-grid). Deleting a menu deletes everything in it.
 
 A custom menu added to another menu, or to the SandFly menu, appears there as a submenu with its current items. A menu inside itself is left out.
 

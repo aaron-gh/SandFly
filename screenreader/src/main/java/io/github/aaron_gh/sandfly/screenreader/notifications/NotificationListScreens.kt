@@ -53,6 +53,7 @@ import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandPicker
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles
@@ -297,6 +298,20 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
     return action(getString(title), choices[chosen]) {
       choose(getString(title), choices, chosen) { onChoose(it == 1) }
     }
+  }
+
+  /**
+   * Adds a Columns row that chooses the column count of a grid from [ListGrid.choices], with
+   * [columns] chosen, and calls [onChoose] with the count chosen.
+   */
+  protected fun PreferenceGroup.gridColumns(columns: Int, onChoose: (Int) -> Unit): Preference {
+    val choices =
+      ListGrid.choices.map<Int, CharSequence> {
+        if (it == ListGrid.AUTOMATIC) getString(R.string.list_grid_columns_automatic) else it.toString()
+      }
+    val chosen = ListGrid.choices.indexOf(columns).coerceAtLeast(0)
+    val title = getString(R.string.title_pref_overview_columns)
+    return action(title, choices[chosen]) { choose(title, choices, chosen) { onChoose(ListGrid.choices[it]) } }
   }
 
   protected fun dialog(): MaterialAlertDialogBuilder = MaterialAlertDialogBuilder(requireActivity())
