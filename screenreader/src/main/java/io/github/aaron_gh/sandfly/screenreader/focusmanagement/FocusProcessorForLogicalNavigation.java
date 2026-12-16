@@ -3607,6 +3607,14 @@ public class FocusProcessorForLogicalNavigation {
         if (focused && revealAfterFocus) {
           revealAfterFocus(target, navigationAction, traversalStrategy, rootNode, eventId);
         }
+        if (!focused && revealAfterFocus && !usedSavedTree && localOrder != null
+            && traversalStrategy == localOrder && !readingWindowAgain && !htmlActionFailed
+            && !ignoreDescendantsOfPivot && scrollCallback == null
+            && navigationAction.inputMode == INPUT_MODE_TOUCH && navigationAction.autoScrollAttempt == 0
+            && isMoveToNextOrPreviousItem(navigationAction) && !ScreenElements.isShowing()
+            && scrollAfterRowDetached(pivot, target, navigationAction, logicalDirection, eventId)) {
+          return true;
+        }
         if (!focused && usedSavedTree) {
           // The app might have removed the target before its change event reached us, so try
           // again with a new tree.
@@ -8974,6 +8982,53 @@ public class FocusProcessorForLogicalNavigation {
   private static boolean isEmpty(Rect bounds, AccessibilityNodeInfoCompat node) {
     node.getBoundsInScreen(bounds);
     return bounds.isEmpty();
+  }
+
+  /**
+   * A swipe back during a scroll can find the last visible strip of a row just before it leaves
+   * the list. If the focus action failed and the app no longer has that row, check whether the
+   * original pivot now ends the list. Never repeat the move if focus has already moved.
+   */
+  private boolean scrollAfterRowDetached(
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat target,
+      NavigationAction action,
+      @SearchDirection int direction,
+      EventId eventId) {
+    if (!BuildVersionUtils.isAtLeastT() || target.getChildCount() != 0
+        || target.getWindowId() != pivot.getWindowId() || target.equals(pivot)
+        || LocalTraversalOrder.isCompose(target) || WebInterfaceUtils.supportsWebActions(target)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat list = pivot.getParent();
+    if (list == null || !list.isScrollable()
+        || !TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        || !list.equals(target.getParent())) {
+      return false;
+    }
+    Rect viewport = new Rect();
+    Rect edge = new Rect();
+    list.getBoundsInScreen(viewport);
+    target.getBoundsInScreen(edge);
+    if (!endsListOnScreen(edge, viewport, direction == SEARCH_FOCUS_FORWARD)
+        || AccessibilityNodeInfoCompat.obtain(target).refresh()) {
+      return false;
+    }
+    TraversalTreeCache.forgetWindow(pivot.getWindowId());
+    if (!service.clearCachedSubtree(list.unwrap())) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat current = AccessibilityNodeInfoCompat.obtain(pivot);
+    return current.refresh() && samePivotAfterRowDetached(pivot, current)
+        && list.equals(current.getParent())
+        && scrollFromListEndAtOnce(current, action, direction, eventId);
+  }
+
+  @VisibleForTesting
+  static boolean samePivotAfterRowDetached(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat current) {
+    return pivot.equals(current) && current.isAccessibilityFocused() && current.isVisibleToUser()
+        && sameLabel(current, pivot);
   }
 
   /**
