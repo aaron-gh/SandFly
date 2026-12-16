@@ -29,8 +29,8 @@ import io.github.aaron_gh.sandfly.utils.ValueSteps
 /**
  * The commands of the AI actions reading control: Describe screen, Describe image, their spoken and
  * question versions, Read text in image, Read text on screen, Share image of focused item and Share
- * screenshot, and SandFly Pro's AI agent command in builds that include it. The user chooses which
- * of them the reading control offers.
+ * screenshot, and SandFly Pro's Explore screen, Explore image and AI agent commands in builds that
+ * include it. The user chooses which of them the reading control offers.
  */
 object AiActions {
   /** A command value and the label spoken for it. */
@@ -71,10 +71,16 @@ object AiActions {
       add(R.string.shortcut_value_share_screenshot, R.string.title_share_screenshot)
     }
     SandflyAi.features?.let {
+      val commands = it.commands(context)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        for (value in listOf(SandflyAi.COMMAND_EXPLORE_SCREEN, SandflyAi.COMMAND_EXPLORE_IMAGE)) {
+          commands[value]?.let { label -> actions.add(Action(value, label)) }
+        }
+      }
       actions.add(
         Action(context.getString(R.string.shortcut_value_ai_agent), it.agentCommandLabel(context))
       )
-      it.commands(context)[SandflyAi.COMMAND_TYPE_AGENT_TASK]?.let { label ->
+      commands[SandflyAi.COMMAND_TYPE_AGENT_TASK]?.let { label ->
         actions.add(Action(SandflyAi.COMMAND_TYPE_AGENT_TASK, label))
       }
     }
