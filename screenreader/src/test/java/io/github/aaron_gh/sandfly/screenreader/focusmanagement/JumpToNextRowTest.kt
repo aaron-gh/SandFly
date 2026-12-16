@@ -148,6 +148,34 @@ class JumpToNextRowTest {
   }
 
 
+  @Test
+  fun readsLabelsInBreadthFirstOrderAndPrefersDescriptions() {
+    val root = node()
+    val branch = node(root)
+    node(branch).text = "Grandchild"
+    val sibling = node(root).apply {
+      text = "Sibling"
+      contentDescription = "Description"
+    }
+    assertEquals("Description", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = null
+    assertEquals("Sibling", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = ""
+    assertEquals("Grandchild", FocusProcessorForLogicalNavigation.firstText(root))
+    root.text = "Parent"
+    assertEquals("Parent", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
+  @Test
+  fun theRootCountsTowardsTheTwelveLabels() {
+    val root = node()
+    val siblings = List(12) { node(root) }
+    siblings[11].text = "Thirteenth"
+    assertEquals("", FocusProcessorForLogicalNavigation.firstText(root))
+    siblings[10].text = "Twelfth"
+    assertEquals("Twelfth", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,

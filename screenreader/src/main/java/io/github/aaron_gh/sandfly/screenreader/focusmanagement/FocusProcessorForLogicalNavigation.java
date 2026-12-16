@@ -7519,25 +7519,60 @@ public class FocusProcessorForLogicalNavigation {
   /** Most nodes read for {@link #firstText}. */
   private static final int MAX_FIRST_TEXT_NODES = 12;
 
-  /** The first content description or text in {@code node} or the nodes in it, or "". */
-  private static String firstText(AccessibilityNodeInfoCompat node) {
-    ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
-    queue.add(node);
-    for (int read = 0; !queue.isEmpty() && read < MAX_FIRST_TEXT_NODES; read++) {
-      AccessibilityNodeInfoCompat next = queue.poll();
-      CharSequence text =
-          next.getContentDescription() != null ? next.getContentDescription() : next.getText();
-      if (!TextUtils.isEmpty(text)) {
-        return text.toString();
-      }
-      for (int i = 0; i < next.getChildCount(); i++) {
-        AccessibilityNodeInfoCompat child = next.getChild(i);
-        if (child != null) {
-          queue.add(child);
+  /**
+   * The first description or text, in breadth-first order. Check a child as it is read. Reading
+   * all its siblings before checking the first label can cost one app frame per sibling.
+   */
+  @VisibleForTesting
+  static String firstText(AccessibilityNodeInfoCompat node) {
+    CharSequence text = labelOf(node);
+    if (!TextUtils.isEmpty(text)) {
+      return text.toString();
+    }
+    ArrayDeque<AccessibilityNodeInfoCompat> parents = new ArrayDeque<>();
+    parents.add(node);
+    int read = 1;
+    while (!parents.isEmpty()) {
+      AccessibilityNodeInfoCompat parent = parents.remove();
+      int count = parent.getChildCount();
+      for (int i = 0; i < count; i++) {
+        AccessibilityNodeInfoCompat child = textChild(parent, i, count);
+        if (child == null) {
+          continue;
+        }
+        text = labelOf(child);
+        if (!TextUtils.isEmpty(text)) {
+          return text.toString();
+        }
+        if (++read == MAX_FIRST_TEXT_NODES) {
+          return "";
+        }
+        if (child.getChildCount() > 0) {
+          parents.add(child);
         }
       }
     }
     return "";
+  }
+
+  private static @Nullable CharSequence labelOf(AccessibilityNodeInfoCompat node) {
+    CharSequence description = node.getContentDescription();
+    return description != null ? description : node.getText();
+  }
+
+  private static @Nullable AccessibilityNodeInfoCompat textChild(
+      AccessibilityNodeInfoCompat parent, int index, int count) {
+    if (BuildVersionUtils.isAtLeastT() && count >= 2 && count <= 16) {
+      try {
+        return parent.getChild(
+            index,
+            AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS
+                | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE);
+      } catch (RuntimeException e) {
+        // Keep the ordinary single-child read for providers that reject prefetch flags.
+      }
+    }
+    return parent.getChild(index);
   }
 
   /** Children of lists seen pinned while their list scrolled, such as sticky headers. */
