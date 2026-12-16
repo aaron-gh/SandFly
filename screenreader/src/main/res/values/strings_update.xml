@@ -10,6 +10,8 @@
     <string name="summary_pref_auto_update_check">Check once a day and show a notification when a new build is available</string>
     <!-- Title of the switch that offers development builds as well as stable releases. [CHAR LIMIT=40] -->
     <string name="title_pref_dev_builds">Development builds</string>
+    <!-- Title of the setting that installs updates while the device is charging and idle. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_auto_install_updates">Install updates automatically</string>
 
     <!-- Title of the notification that says a new build is available. [CHAR LIMIT=NONE] -->
     <string name="update_notification_title">SandFly update available</string>

@@ -16,6 +16,12 @@
             android:name="io.github.aaron_gh.sandfly.screenreader.update.UpdateReceiver"
             android:exported="false" />
 
+        <!-- Install updates automatically, while the device is charging and idle. -->
+        <service
+            android:name="io.github.aaron_gh.sandfly.screenreader.update.UpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Receives Shizuku's binder, for granting the permissions that settings need. Only the
              system can use it, through INTERACT_ACROSS_USERS_FULL. -->
         <provider

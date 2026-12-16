@@ -49,5 +49,9 @@ class UpdateReceiver : BroadcastReceiver() {
     const val EXTRA_INSTALLED_PACKAGE = "installed_package"
     /** The version code of the APK that the install session installs. */
     const val EXTRA_INSTALLED_VERSION = "installed_version"
+    /** Whether the install session runs while the device is idle, with nobody to ask. */
+    const val EXTRA_UNATTENDED = "unattended"
+    /** The build number of the update the install session installs. */
+    const val EXTRA_BUILD = "build"
   }
 }
