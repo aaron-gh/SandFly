@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord;
 import io.github.aaron_gh.sandfly.screenreader.monitor.InputMethodMonitor;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Filter;
 import io.github.aaron_gh.sandfly.utils.FocusFinder;
@@ -208,7 +209,7 @@ public class FocusActorForScreenStateChange {
     AccessibilityWindowInfo currentActiveWindow = screenState.getActiveWindow();
     AccessibilityFocusActionHistory.Reader history = actorState.getFocusHistory();
     // When locating the last focused node, TalkBack prefers to the one in the latest active window.
-    List<AccessibilityWindowInfo> windows = service.getWindows();
+    List<AccessibilityWindowInfo> windows = AccessibilityServiceCompatUtils.getWindows(service);
     FocusActionRecord lastFocusAction = null;
     long latestTime = 0;
 

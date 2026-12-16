@@ -1634,12 +1634,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (ShizukuClipboard.isReadToast(event)) {
       return;
     }
+    // The type of a window state change's window, read once since it asks the app for the
+    // event's source.
+    boolean windowStateChange =
+        event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
+    int windowStateChangeType =
+        windowStateChange
+            ? AccessibilityEventUtils.getWindowType(event)
+            : AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
     // SandFly's overview takes the place of the system's, which isn't announced.
     if (SystemOverviewRedirect.onAccessibilityEvent(
-        this,
-        event,
-        event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
-            && isAppWindowEvent(event))) {
+        this, event, windowStateChange && isAppWindowType(windowStateChangeType, event))) {
       return;
     }
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
@@ -1713,7 +1718,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       // The app in front decides which app's gestures, keys and dictionary entries apply. The
       // keyboard, the volume panel and the notification shade send this event too, and closing
       // them sends none for the app under them.
-      int windowType = AccessibilityEventUtils.getWindowType(event);
+      int windowType = windowStateChangeType;
       if (showsWindow(event) && isAppWindowType(windowType, event)) {
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
@@ -1903,7 +1908,13 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Override
   public @Nullable AccessibilityNodeInfo getRootInActiveWindow() {
     if (isRootNodeDirty || rootNode == null) {
-      rootNode = super.getRootInActiveWindow();
+      try {
+        rootNode = super.getRootInActiveWindow();
+      } catch (SecurityException | IllegalStateException e) {
+        // The active window is closing or still starting.
+        LogUtils.e(TAG, "Cannot read the root of the active window: %s", e);
+        rootNode = null;
+      }
       isRootNodeDirty = false;
     }
     return rootNode == null ? null : AccessibilityNodeInfo.obtain(rootNode);
@@ -7566,15 +7577,10 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether [event] comes from an app's window, or from an accessibility overlay, rather than from
-   * the keyboard, a system window or a System UI window over the app. When its window can't be
-   * told, only the system UI's events count as not an app's.
+   * Whether [event], from a window of [windowType], counts as from an app's window, or from an
+   * accessibility overlay, rather than from the keyboard, a system window or a System UI window
+   * over the app. When its window can't be told, only the system UI's events count as not an app's.
    */
-  private static boolean isAppWindowEvent(AccessibilityEvent event) {
-    return isAppWindowType(AccessibilityEventUtils.getWindowType(event), event);
-  }
-
-  /** Whether [event], from a window of [windowType], counts as from an app's window. */
   private static boolean isAppWindowType(int windowType, AccessibilityEvent event) {
     return FrontAppWindows.countsAsApp(
         windowType, event.getPackageName(), () -> isSourceWindowFocused(event));
@@ -7583,7 +7589,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Whether the window of [event]'s source has input focus. */
   private static boolean isSourceWindowFocused(AccessibilityEvent event) {
     @Nullable AccessibilityNodeInfo source = AccessibilityEventUtils.getSource(event);
-    @Nullable AccessibilityWindowInfo window = source == null ? null : source.getWindow();
+    @Nullable AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(source);
     return window != null && window.isFocused();
   }
 
@@ -7631,10 +7637,11 @@ public class SandFlyService extends AccessibilityServiceCompat
    */
   private boolean isSystemUiActive() {
     for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(this)) {
-      if (!window.isActive()) {
+      if (window == null || !window.isActive()) {
         continue;
       }
-      @Nullable AccessibilityNodeInfo root = window.getRoot();
+      @Nullable AccessibilityNodeInfo root =
+          AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
       return root != null
           && AppGestures.SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
     }
@@ -7672,17 +7679,21 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Nullable
   private CharSequence frontAppPackage() {
     @Nullable AccessibilityWindowInfo front = null;
-    // The root of the window in front, when already asked for to check its package.
+    // The root of the window in front, when already asked for to check its package. Only the roots'
+    // packages are read, so their descendants aren't fetched.
     @Nullable AccessibilityNodeInfo frontRoot = null;
     List<AccessibilityWindowInfo> windows = AccessibilityServiceCompatUtils.getWindows(this);
     boolean appWindowShown = false;
     for (AccessibilityWindowInfo window : windows) {
-      if (window.getId() == appWindowId) {
+      if (window != null && window.getId() == appWindowId) {
         appWindowShown = true;
         break;
       }
     }
     for (AccessibilityWindowInfo window : windows) {
+      if (window == null) {
+        continue;
+      }
       int type = window.getType();
       if (type != AccessibilityWindowInfo.TYPE_APPLICATION
           && type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
@@ -7697,14 +7708,14 @@ public class SandFlyService extends AccessibilityServiceCompat
         if (ScreenElements.isElementWindow(window.getId())) {
           continue;
         }
-        candidateRoot = window.getRoot();
+        candidateRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
         if (candidateRoot == null
             || !TextUtils.equals(candidateRoot.getPackageName(), getPackageName())) {
           continue;
         }
       } else if (!window.isFocused()) {
         // System UI's windows that take no input, such as for magnification, are over the app.
-        candidateRoot = window.getRoot();
+        candidateRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
         if (candidateRoot != null
             && !FrontAppWindows.countsAsApp(type, candidateRoot.getPackageName(), () -> false)) {
           continue;
@@ -7731,7 +7742,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             && (appWindowShown || !appWindowSeen))) {
       return null;
     }
-    @Nullable AccessibilityNodeInfo root = frontRoot != null ? frontRoot : front.getRoot();
+    @Nullable AccessibilityNodeInfo root =
+        frontRoot != null ? frontRoot : AccessibilityWindowInfoUtils.getRootWithoutPrefetch(front);
     @Nullable CharSequence packageName = root == null ? null : root.getPackageName();
     // A window just added can have no content yet; the next windows change asks again.
     if (packageName == null) {

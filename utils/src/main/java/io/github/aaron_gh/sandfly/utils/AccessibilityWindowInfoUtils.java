@@ -164,7 +164,7 @@ public class AccessibilityWindowInfoUtils {
 
     @WindowType int windowType = windowInfo.getType();
     if (shouldCheckRootForGmsAppWindow(windowType)) {
-      @Nullable AccessibilityNodeInfo root = windowInfo.getRoot();
+      @Nullable AccessibilityNodeInfo root = getRootWithoutPrefetch(windowInfo);
       @Nullable CharSequence rootPackage = (root == null) ? null : root.getPackageName();
       if (isGmsAppWindow(windowType, rootPackage)) {
         return TYPE_APPLICATION;
@@ -181,7 +181,7 @@ public class AccessibilityWindowInfoUtils {
 
     @WindowType int windowType = windowInfo.getType();
     if (shouldCheckRootForGmsAppWindow(windowType)) {
-      @Nullable AccessibilityNodeInfoCompat root = windowInfo.getRoot();
+      @Nullable AccessibilityNodeInfoCompat root = getRoot(windowInfo);
       @Nullable CharSequence rootPackage = (root == null) ? null : root.getPackageName();
       if (isGmsAppWindow(windowType, rootPackage)) {
         return TYPE_APPLICATION;
@@ -243,11 +243,35 @@ public class AccessibilityWindowInfoUtils {
 
     try {
       nodeInfo = windowInfo.getRoot();
-    } catch (SecurityException e) {
-      LogUtils.e(
-          TAG, "SecurityException occurred at AccessibilityWindowInfoUtils#getRoot(): %s", e);
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception occurred at AccessibilityWindowInfoUtils#getRoot(): %s", e);
     }
     return nodeInfo;
+  }
+
+  /**
+   * Returns the root node of {@code windowInfo} without its descendants on Android 13 and later,
+   * for reading the root's own fields, such as its package. The window's app still answers, but
+   * doesn't collect a part of its tree.
+   */
+  public static @Nullable AccessibilityNodeInfo getRootWithoutPrefetch(
+      @Nullable AccessibilityWindowInfo windowInfo) {
+    if (windowInfo == null) {
+      return null;
+    }
+    // Robolectric shadows only getRoot().
+    if (BuildVersionUtils.isAtLeastT() && !BuildVersionUtils.isRobolectric()) {
+      try {
+        return windowInfo.getRoot(/* prefetchingStrategy= */ 0);
+      } catch (SecurityException | IllegalStateException e) {
+        LogUtils.e(
+            TAG,
+            "Exception occurred at AccessibilityWindowInfoUtils#getRootWithoutPrefetch(): %s",
+            e);
+        return null;
+      }
+    }
+    return getRoot(windowInfo);
   }
 
   /** Returns the root node of the tree of {@code windowInfoCompat}. */
@@ -260,9 +284,8 @@ public class AccessibilityWindowInfoUtils {
 
     try {
       nodeInfoCompat = windowInfoCompat.getRoot();
-    } catch (SecurityException e) {
-      LogUtils.e(
-          TAG, "SecurityException occurred at AccessibilityWindowInfoUtils#getRoot(): %s", e);
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception occurred at AccessibilityWindowInfoUtils#getRoot(): %s", e);
     }
 
     return nodeInfoCompat;
@@ -321,9 +344,8 @@ public class AccessibilityWindowInfoUtils {
 
     try {
       nodeInfo = AccessibilityNodeInfoUtils.toCompat(window.getAnchor());
-    } catch (SecurityException e) {
-      LogUtils.e(
-          TAG, "SecurityException occurred at AccessibilityWindowInfoUtils#getAnchor(): %s", e);
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception occurred at AccessibilityWindowInfoUtils#getAnchor(): %s", e);
     }
     return nodeInfo;
   }
@@ -379,7 +401,7 @@ public class AccessibilityWindowInfoUtils {
         optionalTag("active", window.isActive()),
         optionalTag("focused", window.isFocused()),
         optionalTag("hasParent", (window.getParent() != null)),
-        optionalTag("anchored", (window.getAnchor() != null)),
+        optionalTag("anchored", (getAnchor(window) != null)),
         optionalInt("numChildren", window.getChildCount(), 0));
   }
 
@@ -390,6 +412,12 @@ public class AccessibilityWindowInfoUtils {
     }
     Rect windowBounds = new Rect();
     window.getBoundsInScreen(windowBounds);
+    boolean anchored = false;
+    try {
+      anchored = window.getAnchor() != null;
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception occurred at AccessibilityWindowInfoCompat#getAnchor(): %s", e);
+    }
     return StringBuilderUtils.joinFields(
         "AccessibilityWindowInfoCompat",
         optionalField("type", typeToString(window.getType())),
@@ -399,7 +427,7 @@ public class AccessibilityWindowInfoUtils {
         optionalTag("active", window.isActive()),
         optionalTag("focused", window.isFocused()),
         optionalTag("hasParent", (window.getParent() != null)),
-        optionalTag("anchored", (window.getAnchor() != null)),
+        optionalTag("anchored", anchored),
         optionalInt("numChildren", window.getChildCount(), 0));
   }
 

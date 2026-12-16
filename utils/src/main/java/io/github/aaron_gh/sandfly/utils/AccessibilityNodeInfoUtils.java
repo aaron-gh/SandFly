@@ -1018,7 +1018,7 @@ public class AccessibilityNodeInfoUtils {
     return windowInfoCompat.getType();
   }
 
-  /** Wrapper for AccessibilityNodeInfoCompat.getWindow() that handles SecurityException. */
+  /** Wrapper for AccessibilityNodeInfoCompat.getWindow() that returns null when it throws. */
   public static @Nullable AccessibilityWindowInfoCompat getWindow(
       AccessibilityNodeInfoCompat node) {
     // This implementation is redundant with getWindow(AccessibilityNodeInfo) because there are no
@@ -1030,8 +1030,8 @@ public class AccessibilityNodeInfoUtils {
 
     try {
       return node.getWindow();
-    } catch (SecurityException e) {
-      LogUtils.e(TAG, "SecurityException in AccessibilityWindowInfoCompat.getWindow()");
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception in AccessibilityWindowInfoCompat.getWindow(): %s", e);
       return null;
     }
   }
@@ -1043,8 +1043,8 @@ public class AccessibilityNodeInfoUtils {
 
     try {
       return node.getWindow();
-    } catch (SecurityException e) {
-      LogUtils.e(TAG, "SecurityException in AccessibilityWindowInfo.getWindow()");
+    } catch (SecurityException | IllegalStateException e) {
+      LogUtils.e(TAG, "Exception in AccessibilityWindowInfo.getWindow(): %s", e);
       return null;
     }
   }
@@ -4350,7 +4350,7 @@ public class AccessibilityNodeInfoUtils {
     if (node == null || !FeatureSupport.supportAccessibilityAppLocale()) {
       return null;
     }
-    AccessibilityWindowInfoCompat windowInfoCompat = node.getWindow();
+    AccessibilityWindowInfoCompat windowInfoCompat = getWindow(node);
     if (windowInfoCompat == null) {
       return null;
     }
