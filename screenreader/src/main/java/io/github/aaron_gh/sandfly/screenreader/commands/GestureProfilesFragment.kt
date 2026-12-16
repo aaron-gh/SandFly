@@ -197,6 +197,10 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
         group.addPreference(it)
       }
     }
+    // Back tap sensitivity and Shake sensitivity apply to every profile, as on the Gestures screen.
+    AccelerometerSensitivityRows.kindOfCategory(context, category.key)?.let {
+      group.addPreference(AccelerometerSensitivityRows.row(context, it))
+    }
     for (subcategory in category.subcategories) {
       addCategory(group, subcategory)
     }

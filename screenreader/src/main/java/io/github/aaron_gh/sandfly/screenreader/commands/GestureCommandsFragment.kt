@@ -63,6 +63,11 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
         save(gestures - slot.baseKey)
       }
     }
+    // Back tap sensitivity and Shake sensitivity, which apply everywhere, while such a gesture is here.
+    val shown = slots.map { it.baseKey }.filter { it in gestures }
+    for (kind in AccelerometerSensitivityRows.kindsOfGestures(requireContext(), shown)) {
+      group.addPreference(AccelerometerSensitivityRows.row(requireContext(), kind))
+    }
   }
 
   /** Adds a gesture or keyboard shortcut named [name] that runs [value], to change or remove. */
