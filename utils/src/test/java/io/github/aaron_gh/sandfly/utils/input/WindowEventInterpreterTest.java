@@ -478,6 +478,20 @@ public class WindowEventInterpreterTest {
   }
 
   @Test
+  public void windowWithoutARootIsAskedForAgainAfterAWait() {
+    openSettings();
+
+    // A starting window during a long splash screen has no root.
+    setWindows(statusBar(), navigationBar(), app(NOTES, null).active().build());
+    interpret(windowsChanged(NOTES, WINDOWS_CHANGE_ADDED));
+    interpret(windowsChanged(SETTINGS, WINDOWS_CHANGE_REMOVED));
+    waitMs(600);
+
+    // Asked at 0, 250 and 500 ms, not at each of the 55 checks.
+    assertEquals(3, RootsShadow.rootRequests);
+  }
+
+  @Test
   public void rootPackageIsKeptForOthersToo() {
     AccessibilityWindowInfo notes = app(NOTES, null).rootPackage(NOTES_PACKAGE).active().build();
     setWindows(statusBar(), navigationBar(), notes);

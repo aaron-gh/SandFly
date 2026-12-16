@@ -78,7 +78,8 @@ public class AccessibilityEventUtils {
     }
     try {
       return event.getSource();
-    } catch (IllegalStateException e) {
+    } catch (IllegalStateException | SecurityException e) {
+      // A window that is closing or not yet shown, or one that the service can't read.
       return null;
     } catch (NullPointerException e) {
       // Debuggable Android builds check the app's answer and throw when it sent none.
@@ -95,7 +96,7 @@ public class AccessibilityEventUtils {
     }
     try {
       return event.getSource(prefetchingStrategy);
-    } catch (IllegalStateException | NullPointerException e) {
+    } catch (IllegalStateException | SecurityException | NullPointerException e) {
       return null;
     }
   }
@@ -111,7 +112,7 @@ public class AccessibilityEventUtils {
       return windowId;
     }
     // Try to get window id from event source.
-    AccessibilityNodeInfo source = event.getSource();
+    AccessibilityNodeInfo source = getSource(event);
     return (source == null) ? WINDOW_ID_NONE : source.getWindowId();
   }
 
@@ -120,7 +121,7 @@ public class AccessibilityEventUtils {
     if (!FeatureSupport.supportMultiDisplay()) {
       return Display.DEFAULT_DISPLAY;
     }
-    AccessibilityNodeInfo source = event.getSource();
+    AccessibilityNodeInfo source = getSource(event);
     AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(source);
     return (window == null)
         ? Display.DEFAULT_DISPLAY
@@ -207,7 +208,7 @@ public class AccessibilityEventUtils {
       return WINDOW_TYPE_NONE;
     }
     // The event should have its view source or the event source window must be unavailable.
-    AccessibilityNodeInfoCompat nodeInfo = AccessibilityNodeInfoUtils.toCompat(event.getSource());
+    AccessibilityNodeInfoCompat nodeInfo = AccessibilityNodeInfoUtils.toCompat(getSource(event));
     return AccessibilityNodeInfoUtils.getWindowType(nodeInfo);
   }
 
@@ -354,11 +355,7 @@ public class AccessibilityEventUtils {
   }
 
   public static boolean hasSourceNode(AccessibilityEvent event) {
-    if (event == null) {
-      return false;
-    }
-    AccessibilityNodeInfo source = event.getSource();
-    return source != null;
+    return getSource(event) != null;
   }
 
   /**

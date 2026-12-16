@@ -61,6 +61,7 @@ import io.github.aaron_gh.sandfly.utils.R;
 import io.github.aaron_gh.sandfly.utils.ReadOnly;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.Role.RoleName;
+import io.github.aaron_gh.sandfly.utils.RootRetryTimes;
 import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.Statistics;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
@@ -316,6 +317,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   // window's app. A window keeps its id until it closes, and no other window gets it. A root that
   // couldn't be fetched isn't kept.
   private final SparseArray<CharSequence> rootPackageNames = new SparseArray<>();
+  // When the root of each listed window whose root couldn't be fetched is asked for again, so that
+  // the 10 ms checks of a window change don't each wait for the window's app.
+  private final RootRetryTimes rootRetryTimes = new RootRetryTimes();
   private final boolean isSplitScreenModeAvailable;
   private final HashMap<Integer, Window> windowIdToData = new HashMap<>();
   // Caches the window roles from last window transition for comparison.
@@ -377,6 +381,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   public void onSuspendInfrastructure() {
     displayMonitor.removeDisplayStateChangedListener(this);
     rootPackageNames.clear();
+    rootRetryTimes.clear();
   }
 
   private void clearScreenState() {
@@ -516,8 +521,12 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   private static @Nullable AccessibilityWindowInfo findWindow(
       SparseArray<List<AccessibilityWindowInfo>> windowsOnAllDisplays, int windowId) {
     for (int i = 0; i < windowsOnAllDisplays.size(); i++) {
-      for (AccessibilityWindowInfo window : windowsOnAllDisplays.valueAt(i)) {
-        if (window.getId() == windowId) {
+      @Nullable List<AccessibilityWindowInfo> windows = windowsOnAllDisplays.valueAt(i);
+      if (windows == null) {
+        continue;
+      }
+      for (AccessibilityWindowInfo window : windows) {
+        if (window != null && window.getId() == windowId) {
           return window;
         }
       }
@@ -704,7 +713,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     interpretation.setWindowsStable(delayMs == 0);
     interpretation.setMaxDelay(delayMs);
     interpretation.setAllowAnnounce(allowEvent);
-    interpretation.setSourceNode(event.getSource());
+    interpretation.setSourceNode(AccessibilityEventUtils.getSource(event));
     LogDepth.log(TAG, depth, "interpret() delayMs=%s, interpretation=%s", delayMs, interpretation);
     interpretation.setEventStartTime(screenTransitionStartTime);
 
@@ -755,7 +764,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     interpretation.setDisplayId(displayId);
 
     // Sets the bounds of the source node when the source node of the event is available
-    AccessibilityNode sourceNode = AccessibilityNode.takeOwnership(event.getSource());
+    AccessibilityNode sourceNode =
+        AccessibilityNode.takeOwnership(AccessibilityEventUtils.getSource(event));
     if (sourceNode != null) {
       Rect rect = new Rect();
       sourceNode.getBoundsInScreen(rect);
@@ -1074,7 +1084,8 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
   private void updateAnchorNodeRole(AccessibilityEvent event, EventInterpretation interpretation) {
     // incompatible argument for parameter node of getWindow.
     @SuppressWarnings("nullness:argument")
-    AccessibilityWindowInfo sourceWindow = AccessibilityNodeInfoUtils.getWindow(event.getSource());
+    AccessibilityWindowInfo sourceWindow =
+        AccessibilityNodeInfoUtils.getWindow(AccessibilityEventUtils.getSource(event));
     if (sourceWindow == null) {
       return;
     }
@@ -1179,6 +1190,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
             return;
           }
           for (AccessibilityWindowInfo window : windows) {
+            if (window == null) {
+              continue;
+            }
             int windowId = window.getId();
             CharSequence title = getOwnTitle(window);
             if (!TextUtils.isEmpty(title)) {
@@ -1247,7 +1261,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
     }
     CharSequence accessibilityPaneTitle = null;
     AccessibilityNodeInfoCompat accessibilityNodeInfoCompat =
-        AccessibilityNodeInfoUtils.toCompat(event.getSource());
+        AccessibilityEventUtils.sourceCompat(event);
     if (accessibilityNodeInfoCompat != null) {
       accessibilityPaneTitle = accessibilityNodeInfoCompat.getPaneTitle();
     }
@@ -1391,6 +1405,9 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
     for (int i = 0; i < windows.size(); i++) {
       AccessibilityWindowInfo window = windows.get(i);
+      if (window == null) {
+        continue;
+      }
       if (AccessibilityWindowInfoUtils.isPictureInPicture(window)) {
         picInPicWindows.add(window);
         continue;
@@ -1630,13 +1647,18 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
 
   /**
    * Returns the package of the root of a window that is on screen. The window's app is asked the
-   * first time, which waits for its main thread, and the answer is kept until the window closes.
+   * first time, which waits for its main thread, and the answer is kept until the window closes. A
+   * window whose root can't be fetched is asked again after 250 ms to 2 s, and null is returned
+   * until then.
    *
    * <p>For a keyboard window, the package of the input method in use is returned and the keyboard
    * isn't asked: while a field in another window loses its connection, a keyboard such as SwiftKey
    * answers only after Android's 2 s input connection timeouts.
    */
-  public @Nullable CharSequence getRootPackageName(AccessibilityWindowInfo window) {
+  public @Nullable CharSequence getRootPackageName(@Nullable AccessibilityWindowInfo window) {
+    if (window == null) {
+      return null;
+    }
     int windowId = window.getId();
     if (window.getType() == AccessibilityWindowInfo.TYPE_INPUT_METHOD
         && !isAlertDialog(windowId)) {
@@ -1646,13 +1668,21 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
       }
     }
     @Nullable CharSequence packageName = rootPackageNames.get(windowId);
-    if (packageName == null) {
-      AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRoot(window);
-      packageName = (rootNode == null) ? null : rootNode.getPackageName();
-      if (packageName != null) {
-        rootPackageNames.put(windowId, packageName);
-      }
+    if (packageName != null) {
+      return packageName;
     }
+    long askedAt = SystemClock.uptimeMillis();
+    if (rootRetryTimes.isWaiting(windowId, askedAt)) {
+      return null;
+    }
+    AccessibilityNodeInfo rootNode = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
+    packageName = (rootNode == null) ? null : rootNode.getPackageName();
+    if (packageName == null) {
+      rootRetryTimes.onFailed(windowId, askedAt, SystemClock.uptimeMillis());
+      return null;
+    }
+    rootRetryTimes.onFetched(windowId);
+    rootPackageNames.put(windowId, packageName);
     return packageName;
   }
 
@@ -1663,6 +1693,7 @@ public class WindowEventInterpreter implements WindowsDelegate, DisplayStateChan
         rootPackageNames.removeAt(i);
       }
     }
+    rootRetryTimes.retainShown(windowId -> findWindow(windows, windowId) != null);
   }
 
   /**
