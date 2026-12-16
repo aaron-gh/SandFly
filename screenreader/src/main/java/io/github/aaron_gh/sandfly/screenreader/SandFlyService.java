@@ -6300,13 +6300,19 @@ public class SandFlyService extends AccessibilityServiceCompat
     LogUtils.setLogLevel(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs, getResources(), R.string.pref_log_level_key, R.string.pref_log_level_default));
+    diagnosisModeOn = PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources());
     enforceDiagnosisModeLogging();
     MainThreadStallLogger.setEnabled(LogUtils.shouldLog(Log.DEBUG));
   }
 
+  /**
+   * The diagnosis mode setting, read when the settings are reloaded, as it is checked after every
+   * accessibility event.
+   */
+  private boolean diagnosisModeOn;
+
   private void enforceDiagnosisModeLogging() {
-    if ((LogUtils.getLogLevel() != Log.VERBOSE)
-        && PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources())) {
+    if (diagnosisModeOn && (LogUtils.getLogLevel() != Log.VERBOSE)) {
       LogUtils.setLogLevel(Log.VERBOSE);
       MainThreadStallLogger.setEnabled(true);
     }
