@@ -16,6 +16,10 @@
 
 package io.github.aaron_gh.sandfly.screenreader.update
 
+import java.io.ByteArrayInputStream
+import java.io.IOException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -170,5 +174,113 @@ class UpdateCheckerTest {
         e
       }
     assertTrue(thrown != null)
+  }
+
+  private val download = "https://github.com/aaron-gh/SandFly/releases/download"
+
+  private fun fallbackList(stableAssetUrl: String = "$download/v0.8.0/sandfly.apk"): String =
+    JSONObject()
+      .put(
+        "stable",
+        JSONObject()
+          .put("tag", "v0.8.0")
+          .put("build", 4600)
+          .put("prerelease", false)
+          .put("body", "build: 4600\n\n## New\n* A feature")
+          .put(
+            "assets",
+            JSONArray()
+              .put(JSONObject().put("name", "sandfly.apk").put("url", stableAssetUrl).put("size", 1000))
+          ),
+      )
+      .put(
+        "dev",
+        JSONObject()
+          .put("tag", "dev")
+          .put("build", 4700)
+          .put("prerelease", true)
+          .put("body", "build: 4700\n\n- abcdef1 Fix a thing")
+          .put(
+            "assets",
+            JSONArray()
+              .put(
+                JSONObject()
+                  .put("name", "sandfly.apk")
+                  .put("url", "https://objects.githubusercontent.com/x/sandfly.apk")
+                  .put("size", 2000)
+              )
+          ),
+      )
+      .toString()
+
+  @Test
+  fun onlyRateLimitsAndNetworkErrorsUseTheFallback() {
+    assertTrue(UpdateChecker.usesFallback(UpdateChecker.HttpStatusException(403)))
+    assertTrue(UpdateChecker.usesFallback(UpdateChecker.HttpStatusException(429)))
+    assertTrue(UpdateChecker.usesFallback(UnknownHostException("api.github.com")))
+    assertTrue(UpdateChecker.usesFallback(SocketTimeoutException()))
+    assertFalse(UpdateChecker.usesFallback(UpdateChecker.HttpStatusException(500)))
+    assertFalse(UpdateChecker.usesFallback(UpdateChecker.HttpStatusException(401)))
+  }
+
+  @Test
+  fun fallbackListGivesTheSameUpdates() {
+    val stableOnly = UpdateChecker.fallbackReleases(fallbackList(), devBuilds = false)
+    assertEquals(1, stableOnly.size)
+    val stable = UpdateChecker.newest(stableOnly, 4500, "")!!
+    assertEquals(4600, stable.build)
+    assertEquals("$download/v0.8.0/sandfly.apk", stable.downloadUrl)
+    assertEquals(1000L, stable.size)
+    assertEquals(listOf("New", "A feature"), stable.changes)
+    assertNull(stable.apiDownloadUrl)
+
+    val both = UpdateChecker.fallbackReleases(fallbackList(), devBuilds = true)
+    val dev = UpdateChecker.newest(both, 4500, "")!!
+    assertEquals(4700, dev.build)
+    assertEquals(listOf("Fix a thing"), dev.changes)
+  }
+
+  @Test
+  fun fallbackDownloadsOnlyFromGitHub() {
+    assertTrue(UpdateChecker.fallbackReleases(fallbackList("https://example.com/sandfly.apk"), false).isEmpty())
+    assertTrue(UpdateChecker.fallbackReleases(fallbackList("http://github.com/x/sandfly.apk"), false).isEmpty())
+    assertTrue(
+      UpdateChecker.fallbackReleases(fallbackList("https://github.com.example.com/sandfly.apk"), false).isEmpty()
+    )
+    assertTrue(UpdateChecker.fallbackReleases(fallbackList("https://user@github.com/sandfly.apk"), false).isEmpty())
+    assertTrue(UpdateChecker.isGitHubDownload("https://github.com/aaron-gh/SandFly/releases/download/dev/sandfly.apk"))
+    assertFalse(UpdateChecker.isGitHubDownload("not a url"))
+  }
+
+  @Test
+  fun fallbackBuildNumberIsAddedWhenTheNotesLackIt() {
+    val list =
+      JSONObject()
+        .put(
+          "stable",
+          JSONObject()
+            .put("build", 4600)
+            .put("body", "")
+            .put(
+              "assets",
+              JSONArray().put(JSONObject().put("name", "sandfly.apk").put("url", "$download/v1/sandfly.apk")),
+            ),
+        )
+        .toString()
+    assertEquals(4600, UpdateChecker.newest(UpdateChecker.fallbackReleases(list, false), 1, "")!!.build)
+  }
+
+  @Test
+  fun fallbackListIsBounded() {
+    assertEquals(3, UpdateChecker.readAtMost(ByteArrayInputStream(ByteArray(3)), 3).size)
+    val thrown =
+      try {
+        UpdateChecker.readAtMost(ByteArrayInputStream(ByteArray(4)), 3)
+        null
+      } catch (e: IOException) {
+        e
+      }
+    assertTrue(thrown != null)
+    assertTrue(UpdateChecker.fallbackReleases("{}", true).isEmpty())
   }
 }

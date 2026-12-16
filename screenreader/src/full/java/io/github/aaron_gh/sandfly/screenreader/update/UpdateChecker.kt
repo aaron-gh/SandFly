@@ -26,8 +26,11 @@ import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -63,6 +66,11 @@ data class UpdateInfo(
  * with one line per commit as "- <7-character hash> <subject>", newest first, and a stable
  * release's with its written notes: "## " headings and "* " items. A release is newer only when
  * its build number is higher, so a local build of a newer commit is never offered an older build.
+ *
+ * When GitHub's API refuses the check with 403 or 429, as it does past 60 requests an hour from one
+ * address, or can't be reached, the same releases are read from sandfly.dev, which asks GitHub
+ * itself. That list is only trusted for download addresses on GitHub; the APK's signing key is
+ * checked before it is installed, as for any download.
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
@@ -88,6 +96,17 @@ object UpdateChecker {
   private const val MAX_CHANGES = 50
   private const val TIMEOUT_MS = 30_000
 
+  /** SandFly's releases as sandfly.dev lists them, when GitHub's API refuses the check. */
+  private const val FALLBACK_URL = "https://sandfly.dev/releases.json"
+  @VisibleForTesting const val MAX_FALLBACK_BYTES = 256 * 1024
+  private const val MAX_FALLBACK_BODY = 64 * 1024
+  private const val MAX_FALLBACK_ASSETS = 20
+  /** The hosts that GitHub's release downloads are served from. */
+  private val DOWNLOAD_HOSTS = setOf("github.com", "objects.githubusercontent.com")
+
+  /** GitHub answered with HTTP [code]. */
+  class HttpStatusException(val code: Int) : IOException("GitHub returned HTTP $code")
+
   private val BUILD_LINE = Regex("""build:\s*(\d+)""")
 
   /**
@@ -106,7 +125,19 @@ object UpdateChecker {
     val urls = listOfNotNull(STABLE_RELEASE_URL, DEV_RELEASE_URL.takeIf { Updater.isDevBuildsEnabled(context) })
     var attempt = 0
     while (true) {
-      val releases = urls.mapNotNull { fetchRelease(context, it) }
+      val releases =
+        try {
+          urls.mapNotNull { fetchRelease(context, it) }
+        } catch (e: IOException) {
+          if (!usesFallback(e)) throw e
+          LogUtils.w(TAG, "GitHub refused the update check (%s); asking sandfly.dev", e)
+          try {
+            fallbackReleases(fetchFallback(context), Updater.isDevBuildsEnabled(context))
+          } catch (fallbackError: Exception) {
+            LogUtils.w(TAG, "sandfly.dev has no releases either: %s", fallbackError)
+            throw e
+          }
+        }
       if (releases.isEmpty()) {
         throw IOException("GitHub has no SandFly release")
       }
@@ -170,13 +201,113 @@ object UpdateChecker {
         return null
       }
       if (code != HttpURLConnection.HTTP_OK) {
-        throw IOException("GitHub returned HTTP $code")
+        throw HttpStatusException(code)
       }
       return connection.inputStream.bufferedReader().use { it.readText() }
     } finally {
       connection.disconnect()
     }
   }
+
+  /**
+   * Whether the failed request to GitHub's API is answered from sandfly.dev instead: GitHub refused
+   * it with 403 or 429, its rate limits, or couldn't be reached. Other answers are GitHub's.
+   */
+  @VisibleForTesting
+  fun usesFallback(e: IOException): Boolean =
+    e !is HttpStatusException ||
+      e.code == HttpURLConnection.HTTP_FORBIDDEN ||
+      e.code == HTTP_TOO_MANY_REQUESTS
+
+  private const val HTTP_TOO_MANY_REQUESTS = 429
+
+  @WorkerThread
+  private fun fetchFallback(context: Context): String =
+    NetworkForeground.run {
+      val connection = openConnection(context, FALLBACK_URL)
+      try {
+        connection.setRequestProperty("Accept", "application/json")
+        val code = connection.responseCode
+        if (code != HttpURLConnection.HTTP_OK) {
+          throw IOException("sandfly.dev returned HTTP $code")
+        }
+        String(connection.inputStream.use { readAtMost(it, MAX_FALLBACK_BYTES) }, Charsets.UTF_8)
+      } finally {
+        connection.disconnect()
+      }
+    }
+
+  /** Reads [input] to its end, which must come within [limit] bytes. */
+  @VisibleForTesting
+  fun readAtMost(input: InputStream, limit: Int): ByteArray {
+    val bytes = input.readNBytesCompat(limit + 1)
+    if (bytes.size > limit) throw IOException("More than $limit bytes")
+    return bytes
+  }
+
+  private fun InputStream.readNBytesCompat(limit: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(16 * 1024)
+    while (out.size() < limit) {
+      val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
+      if (read < 0) break
+      out.write(buffer, 0, read)
+    }
+    return out.toByteArray()
+  }
+
+  /**
+   * The releases in sandfly.dev's list [json], as GitHub's API gives them: the stable release, and
+   * with [devBuilds] the development builds. Only APKs downloaded from GitHub are kept, and a release
+   * without one is left out. The list comes from outside, so its sizes are bounded.
+   */
+  @VisibleForTesting
+  fun fallbackReleases(json: String, devBuilds: Boolean): List<String> {
+    if (json.length > MAX_FALLBACK_BYTES) throw JSONException("The list is too long")
+    val list = JSONObject(json)
+    return listOfNotNull("stable", "dev".takeIf { devBuilds }).mapNotNull { channel ->
+      list.optJSONObject(channel)?.let { fallbackRelease(it) }
+    }
+  }
+
+  private fun fallbackRelease(channel: JSONObject): String? {
+    var body = channel.optString("body").take(MAX_FALLBACK_BODY)
+    val build = channel.optInt("build", 0)
+    if (BUILD_LINE.find(body) == null && build > 0) {
+      body = "build: $build\n$body"
+    }
+    val assets = JSONArray()
+    val listed = channel.optJSONArray("assets") ?: return null
+    for (i in 0 until minOf(listed.length(), MAX_FALLBACK_ASSETS)) {
+      val asset = listed.optJSONObject(i) ?: continue
+      val name = asset.optString("name")
+      val url = asset.optString("url")
+      if (name.isEmpty() || name.length > 100 || !isGitHubDownload(url)) continue
+      assets.put(
+        JSONObject()
+          .put("name", name)
+          .put("browser_download_url", url)
+          .put("size", asset.optLong("size", -1L))
+      )
+    }
+    if (assets.length() == 0) return null
+    return JSONObject()
+      .put("body", body)
+      .put("prerelease", channel.optBoolean("prerelease"))
+      .put("assets", assets)
+      .toString()
+  }
+
+  /** Whether [url] is an HTTPS address on one of GitHub's download hosts. */
+  @VisibleForTesting
+  fun isGitHubDownload(url: String): Boolean =
+    try {
+      val uri = URI(url)
+      uri.scheme == "https" && uri.host in DOWNLOAD_HOSTS && uri.userInfo == null &&
+        (uri.port == -1 || uri.port == 443)
+    } catch (e: Exception) {
+      false
+    }
 
   /** Parses a SandFly release as a move, which is offered whatever its build. */
   @VisibleForTesting
