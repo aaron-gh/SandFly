@@ -33,10 +33,15 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
   protected var slots: List<CommandBindings.GestureSlot> = emptyList()
     private set
 
+  // The same gestures, in the categories of the Gestures screen.
+  protected var categories: List<CommandBindings.GestureCategory> = emptyList()
+    private set
+
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     preferenceManager.setStorageDeviceProtected()
     // Read from the Gestures screen, which the screen built in code then replaces.
     slots = readGestures(this)
+    categories = CommandBindings.gestureCategories(requireContext(), preferenceScreen)
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 

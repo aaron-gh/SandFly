@@ -178,7 +178,7 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
       if (SwipesBeforeLift.hidesCategory(context, category.key, swipesBeforeLift)) continue
       addCategory(screen, category)
     }
-    collapseCategories()
+    collapseCategories(screen)
   }
 
   private fun addCategory(parent: PreferenceGroup, category: CommandBindings.GestureCategory) {

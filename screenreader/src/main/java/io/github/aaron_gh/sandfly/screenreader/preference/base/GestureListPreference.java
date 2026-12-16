@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteDialogPr
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity.SandFlySubSettings;
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
@@ -172,12 +173,14 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /**
    * Makes the gesture of preference key {@code key} run the command {@code value}, in its gesture
-   * profile for a row of a profile's screen, and in Quick Tasks for a row of the Quick Tasks screen.
+   * profile for a row of a profile's screen, in Quick Tasks for a row of the Quick Tasks screen, and
+   * in its app for a row of an app's screen in Gestures in apps.
    */
   public static void save(Context context, String key, String value) {
     SharedPreferences sharedPreferences = SharedPreferencesUtils.getSharedPreferences(context);
     if (!GestureProfiles.setRowValue(sharedPreferences, key, value)
-        && !QuickTasks.setRowValue(context, sharedPreferences, key, value)) {
+        && !QuickTasks.setRowValue(context, sharedPreferences, key, value)
+        && !AppGestures.setRowValue(context, sharedPreferences, key, value)) {
       sharedPreferences.edit().putString(key, value).apply();
     }
   }
@@ -200,6 +203,10 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     @Nullable String quickTaskValue = QuickTasks.rowValue(getContext(), prefs, getKey());
     if (quickTaskValue != null) {
       return quickTaskValue;
+    }
+    @Nullable String appValue = AppGestures.rowValue(prefs, getKey());
+    if (appValue != null) {
+      return appValue;
     }
     String targetValue = prefs.getString(getKey(), initialValue);
 
@@ -253,7 +260,10 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
     notifyChanged();
   }
 
-  /** In a gesture profile: sets the command that the gesture runs without the profile. */
+  /**
+   * In a gesture profile or on an app's screen in Gestures in apps: sets the command that the
+   * gesture runs without the profile or outside the app.
+   */
   public void setCommandWithoutProfile(String command) {
     commandWithoutProfile = command;
     notifyChanged();
@@ -299,11 +309,13 @@ public final class GestureListPreference extends AccessibilitySuiteDialogPrefere
 
   /**
    * Returns the text of the Default row, or null when the preference isn't a row of a gesture
-   * profile or of the Quick Tasks screen and the list has no Default row.
+   * profile, of the Quick Tasks screen or of an app's screen and the list has no Default row.
    */
   @Nullable
   String getDefaultRowText() {
-    return GestureProfiles.isRowKey(getKey()) || QuickTasks.isRowKey(getKey())
+    return GestureProfiles.isRowKey(getKey())
+            || QuickTasks.isRowKey(getKey())
+            || AppGestures.isRowKey(getKey())
         ? defaultText()
         : null;
   }

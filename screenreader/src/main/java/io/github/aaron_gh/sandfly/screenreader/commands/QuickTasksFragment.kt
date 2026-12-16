@@ -58,7 +58,7 @@ class QuickTasksFragment : NotificationCodeFragment(R.string.shortcut_quick_task
     for (category in categories) {
       addCategory(screen, category)
     }
-    collapseCategories()
+    collapseCategories(screen)
   }
 
   private fun addCategory(parent: PreferenceGroup, category: CommandBindings.GestureCategory) {

@@ -21,7 +21,9 @@ import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -134,6 +136,42 @@ class AppGesturesTest {
     val keys = KeyCombo(KeyEvent.META_CTRL_ON, KeyEvent.KEYCODE_J, /* triggerModifierUsed= */ false)
     assertEquals(keys, AppGestures.keyCombo(AppGestures.keyName(keys)))
     assertNull(AppGestures.keyCombo("not keys"))
+  }
+
+  @Test
+  fun rowsChangeTheGesturesOfTheirApp() {
+    val context = RuntimeEnvironment.getApplication()
+    val up = AppGestures.rowKey("com.example.player", "pref_shortcut_up")
+    val down = AppGestures.rowKey("com.example.player", "pref_shortcut_down")
+    assertTrue(AppGestures.isRowKey(up))
+    assertFalse(AppGestures.isRowKey("pref_shortcut_up"))
+    assertFalse(AppGestures.isRowKey(GestureProfiles.rowKey("id", "pref_shortcut_up")))
+    assertEquals("pref_shortcut_up", AppGestures.rowGestureKey(up))
+    assertNull(AppGestures.rowGestureKey("pref_shortcut_up"))
+
+    // An app without gestures of its own.
+    assertEquals(GestureProfiles.DEFAULT_VALUE, AppGestures.rowValue(prefs, up))
+    assertNull(AppGestures.rowValue(prefs, "pref_shortcut_up"))
+    assertTrue(AppGestures.setRowValue(context, prefs, down, GestureProfiles.DEFAULT_VALUE))
+    assertEquals(emptyMap<String, AppGestures.App>(), AppGestures.read(prefs))
+
+    // Setting a row adds the app.
+    assertTrue(AppGestures.setRowValue(context, prefs, up, "FAST_FORWARD"))
+    assertTrue(AppGestures.setRowValue(context, prefs, down, "HOME"))
+    assertFalse(AppGestures.setRowValue(context, prefs, "pref_shortcut_up", "HOME"))
+    assertEquals("FAST_FORWARD", AppGestures.rowValue(prefs, up))
+    assertEquals(
+      mapOf("pref_shortcut_up" to "FAST_FORWARD", "pref_shortcut_down" to "HOME"),
+      AppGestures.read(prefs)["com.example.player"]?.gestures,
+    )
+
+    // Default takes the gesture out of the app, which keeps its other gestures.
+    assertTrue(AppGestures.setRowValue(context, prefs, up, GestureProfiles.DEFAULT_VALUE))
+    assertEquals(GestureProfiles.DEFAULT_VALUE, AppGestures.rowValue(prefs, up))
+    assertEquals(
+      mapOf("pref_shortcut_down" to "HOME"),
+      AppGestures.read(prefs)["com.example.player"]?.gestures,
+    )
   }
 
   @Test

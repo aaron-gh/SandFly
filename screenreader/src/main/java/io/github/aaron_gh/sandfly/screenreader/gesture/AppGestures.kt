@@ -16,9 +16,11 @@
 
 package io.github.aaron_gh.sandfly.screenreader.gesture
 
+import android.content.Context
 import android.content.SharedPreferences
 import android.os.Looper
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyCombo
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import java.util.function.BooleanSupplier
 import org.json.JSONException
 import org.json.JSONObject
@@ -38,6 +40,9 @@ object AppGestures {
    * don't change the app in front: its gestures apply while one of them is the active window.
    */
   const val SYSTEM_UI = "com.android.systemui"
+
+  /** Starts the key of a gesture's row on an app's screen in Gestures in apps. */
+  private const val ROW_PREFIX = "app_gestures_row:"
 
   /**
    * The gestures and keyboard shortcuts of an app: what each runs there, and the app's name for
@@ -213,6 +218,60 @@ object AppGestures {
   /** Whether any app gives the gesture of preference key [gestureKey] a command of its own. */
   @JvmStatic
   fun usesGesture(gestureKey: String): Boolean = apps.values.any { gestureKey in it.gestures }
+
+  /** Returns the key of the row for the gesture of preference key [gestureKey] of [packageName]. */
+  @JvmStatic
+  fun rowKey(packageName: String, gestureKey: String): String = "$ROW_PREFIX$packageName:$gestureKey"
+
+  /** Returns whether [key] is the key of a gesture's row on an app's screen. */
+  @JvmStatic fun isRowKey(key: String?): Boolean = key != null && key.startsWith(ROW_PREFIX)
+
+  /**
+   * Returns the preference key of the gesture of row [key] of an app's screen, or null when [key]
+   * isn't a row's key.
+   */
+  @JvmStatic fun rowGestureKey(key: String?): String? = parseRowKey(key)?.second
+
+  /**
+   * Returns the command that the gesture of row [key] runs in its app,
+   * [GestureProfiles.DEFAULT_VALUE] when the app leaves it out, or null when [key] isn't a row's key.
+   */
+  @JvmStatic
+  fun rowValue(prefs: SharedPreferences, key: String?): String? {
+    val (packageName, gestureKey) = parseRowKey(key) ?: return null
+    return read(prefs)[packageName]?.gestures?.get(gestureKey) ?: GestureProfiles.DEFAULT_VALUE
+  }
+
+  /**
+   * Makes the gesture of row [key] run [value] in its app, adding the app to Gestures in apps, or
+   * what it runs elsewhere for [GestureProfiles.DEFAULT_VALUE]. Returns false when [key] isn't a
+   * row's key.
+   */
+  @JvmStatic
+  fun setRowValue(context: Context, prefs: SharedPreferences, key: String?, value: String): Boolean {
+    val (packageName, gestureKey) = parseRowKey(key) ?: return false
+    val all = read(prefs)
+    val app = all[packageName]
+    if (value == GestureProfiles.DEFAULT_VALUE) {
+      if (app != null && gestureKey in app.gestures) {
+        write(prefs, all + (packageName to app.copy(gestures = app.gestures - gestureKey)))
+      }
+      return true
+    }
+    val changed =
+      app?.copy(gestures = app.gestures + (gestureKey to value))
+        ?: App(NotificationReader.appName(context, packageName), mapOf(gestureKey to value))
+    write(prefs, all + (packageName to changed))
+    return true
+  }
+
+  private fun parseRowKey(key: String?): Pair<String, String>? {
+    if (!isRowKey(key)) return null
+    val rest = key!!.removePrefix(ROW_PREFIX)
+    val colon = rest.indexOf(':')
+    if (colon <= 0 || colon == rest.length - 1) return null
+    return rest.substring(0, colon) to rest.substring(colon + 1)
+  }
 
   fun read(prefs: SharedPreferences): Map<String, App> = fromJson(prefs.getString(KEY, null))
 
