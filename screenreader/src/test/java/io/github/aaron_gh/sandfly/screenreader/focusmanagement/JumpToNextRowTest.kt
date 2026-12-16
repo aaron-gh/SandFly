@@ -176,6 +176,71 @@ class JumpToNextRowTest {
     assertEquals("Twelfth", FocusProcessorForLogicalNavigation.firstText(root))
   }
 
+  @Test
+  fun readsIntoAndOutOfAnInsetHeadingInEitherDirection() {
+    val list = numberedList()
+    val first = numberedRow(list, 8, 0)
+    val title = node(list).apply {
+      unwrap().className = "android.widget.TextView"
+      unwrap().setBoundsInScreen(Rect(12, 40, 88, 60))
+      unwrap().setBoundsInParent(Rect(0, 0, 76, 20))
+      isHeading = true
+      text = "Accounts"
+    }
+    val last = numberedRow(list, 10, 60)
+    val rows = listOf(first, title, last)
+    fun pair(from: Int, to: Int) =
+      FocusProcessorForLogicalNavigation.sectionPair(list, rows, from, to)
+    assertTrue(pair(0, 1))
+    assertTrue(pair(1, 0))
+    assertTrue(pair(1, 2))
+    assertTrue(pair(2, 1))
+    assertFalse(pair(0, 2))
+    val texts = mapOf(title to "Accounts")
+    fun decision() = FocusProcessorForLogicalNavigation.twoRowDecision(
+      list, rows, title, last, Rect(0, 0, 100, 100), texts, true
+    )
+    assertEquals(FocusProcessorForLogicalNavigation.TwoRowDecision.SEARCH, decision())
+    title.text = "Changed"
+    assertEquals(FocusProcessorForLogicalNavigation.TwoRowDecision.SKIP_FOR_SCROLL, decision())
+    title.text = "Accounts"
+    title.isClickable = true
+    assertFalse(pair(0, 1))
+    assertEquals(FocusProcessorForLogicalNavigation.TwoRowDecision.USE_FULL_ORDER, decision())
+    title.isClickable = false
+    title.isHeading = false
+    assertFalse(pair(2, 1))
+    title.isHeading = true
+    title.unwrap().setBoundsInScreen(Rect(12, 39, 88, 60))
+    assertFalse(pair(1, 0))
+    title.unwrap().setBoundsInScreen(Rect(12, 40, 88, 60))
+    node(list)
+    assertFalse(pair(1, 2))
+  }
+
+  @Test
+  fun aGapDoesNotProveThatTwoRowsAreNeighbors() {
+    val list = numberedList()
+    val first = numberedRow(list, 8, 0)
+    val title = node(list).apply {
+      unwrap().className = "android.widget.TextView"
+      unwrap().setBoundsInScreen(Rect(12, 40, 88, 60))
+      isHeading = true
+      text = "Header"
+    }
+    val last = numberedRow(list, 11, 60)
+    val rows = listOf(first, title, last)
+    assertFalse(FocusProcessorForLogicalNavigation.sectionPair(list, rows, 0, 1))
+    last.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertFalse(FocusProcessorForLogicalNavigation.sectionPair(list, rows, 1, 2))
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    assertTrue(FocusProcessorForLogicalNavigation.sectionPair(list, rows, 1, 2))
+    node(title)
+    assertFalse(FocusProcessorForLogicalNavigation.sectionPair(list, rows, 1, 2))
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,
