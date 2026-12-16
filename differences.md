@@ -687,6 +687,8 @@ Handwriting is recognized on the phone by Google ML Kit, in the language of the 
 
 **Speak Bluetooth battery percentage**, in the **Reading** category, says the battery level of each connected Bluetooth device, such as headphones, or "No Bluetooth device connected". It needs the Nearby devices permission, which SandFly asks for the first time.
 
+**Speak current time**, in the **Reading** category, says the time without the date, in the time format set in **Verbosity** > **Time format**.
+
 ### More commands
 
 SandFly adds these commands, which you can assign to gestures, keyboard shortcuts and menus. None has a gesture by default. Commands for typing are in [Editing commands](#editing-commands).

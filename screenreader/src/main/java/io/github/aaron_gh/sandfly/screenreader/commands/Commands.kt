@@ -831,6 +831,7 @@ object Commands {
           Key.ANNOUNCE_CURRENT_TIME_AND_DATE,
           available = FeatureFlagReader.enableAnnounceCurrentTimeAndDate(context),
         )
+        gesture(R.string.shortcut_value_speak_current_time, R.string.shortcut_speak_current_time)
         gesture(
           R.string.shortcut_value_announce_battery_state,
           R.string.shortcut_announce_battery_state,
