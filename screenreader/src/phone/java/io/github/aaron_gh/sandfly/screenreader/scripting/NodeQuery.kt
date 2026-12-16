@@ -54,6 +54,21 @@ data class NodeQuery(
 ) {
   private val pattern by lazy { regex?.let(Macros::compilePattern) }
 
+  /**
+   * Whether the query looks at a text of an item, or of an item in or around it: its text,
+   * description, hint or state. Only [field] `id` looks at none.
+   */
+  val usesTextOrDescription: Boolean by lazy {
+    text != null ||
+      textContains != null ||
+      contentDescription != null ||
+      hint != null ||
+      stateDescription != null ||
+      ((contains != null || regex != null) && field?.let(FIELDS::get) != Macros.Field.RESOURCE_ID) ||
+      has?.usesTextOrDescription == true ||
+      inside.any { it.usesTextOrDescription }
+  }
+
   fun matches(node: AccessibilityNodeInfoCompat, textOf: TextOf = PLAIN_TEXT): Boolean =
     (id == null || idMatches(id, node.viewIdResourceName)) &&
       (clickable == null || node.isClickable == clickable) &&

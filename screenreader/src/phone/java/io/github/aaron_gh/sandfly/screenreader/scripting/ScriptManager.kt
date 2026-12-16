@@ -229,6 +229,8 @@ class ScriptManager(
 
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean = rules.isHidden(node)
 
+  override fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean = rules.isGrouped(node)
+
   override fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean = rules.isSilenced(node)
 
   override fun currentActivity(): String? = activation.activity
