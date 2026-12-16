@@ -306,7 +306,7 @@ object Updater {
       .setTitle(title)
       .setMessage(message)
       .setPositiveButton(R.string.update_dialog_install) { _, _ ->
-        install(activity, update.downloadUrl, update.apiDownloadUrl, update.size)
+        install(activity, update.downloadUrl, update.apiDownloadUrl, update.size, update.sha256)
       }
       .setNegativeButton(android.R.string.cancel) { dialog, _ -> dialog.dismiss() }
       .setCancelable(true)
@@ -321,6 +321,7 @@ object Updater {
         .putExtra(UpdateReceiver.EXTRA_DOWNLOAD_URL, update.downloadUrl)
         .putExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL, update.apiDownloadUrl)
         .putExtra(UpdateReceiver.EXTRA_SIZE, update.size)
+        .putExtra(UpdateReceiver.EXTRA_SHA256, update.sha256)
     val pendingIntent =
       PendingIntent.getBroadcast(
         context,
@@ -347,7 +348,8 @@ object Updater {
 
   /**
    * Downloads the APK and opens the system install prompt. A build of this app updates it, and
-   * SandFly installs as a new app. Anything else is refused.
+   * SandFly installs as a new app. Anything else is refused, as is a download whose SHA-256 isn't
+   * [sha256], when that is given.
    */
   @JvmStatic
   @JvmOverloads
@@ -356,6 +358,7 @@ object Updater {
     downloadUrl: String,
     apiDownloadUrl: String? = null,
     size: Long = -1L,
+    sha256: String? = null,
   ) {
     val appContext = context.applicationContext
     // With the Play-installer setting on and Shizuku, the shell installs the update, so SandFly
@@ -392,7 +395,7 @@ object Updater {
       try {
         val apk =
           try {
-            download(appContext, downloadUrl, apiDownloadUrl, size)
+            download(appContext, downloadUrl, apiDownloadUrl, size, sha256)
           } finally {
             // Set before downloading ends, so that the update counts as busy throughout.
             installing.set(true)
@@ -429,12 +432,14 @@ object Updater {
    * Downloads the APK, showing its progress in a notification. Each attempt resumes what the
    * previous one downloaded, and a part left by a failed download is resumed by the next install of
    * the same build. A watch downloads over its own Wi-Fi when it comes up, not through the phone.
+   * A download that doesn't match [sha256], when that is given, is deleted.
    */
   private fun download(
     context: Context,
     url: String,
     apiUrl: String?,
     size: Long,
+    sha256: String?,
     showsProgress: Boolean = true,
   ): File {
     // Not the cache directory: with little free storage, Android deletes cache files to make room
@@ -459,6 +464,12 @@ object Updater {
         NetworkForeground.run { download.attempt(attemptUrl, attemptUrl == apiUrl) }
       }
       download.finish(file)
+      try {
+        DownloadRetry.checkSha256(file, sha256)
+      } catch (e: IOException) {
+        file.delete()
+        throw e
+      }
       return file
     } catch (e: PermanentDownloadException) {
       download.discard()
@@ -733,6 +744,7 @@ object Updater {
             .putExtra(UpdateReceiver.EXTRA_DOWNLOAD_URL, unattended.downloadUrl)
             .putExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL, unattended.apiDownloadUrl)
             .putExtra(UpdateReceiver.EXTRA_SIZE, unattended.size)
+            .putExtra(UpdateReceiver.EXTRA_SHA256, unattended.sha256)
         }
         // The installer fills in the status, so the intent must be mutable.
         val flags =
@@ -892,6 +904,7 @@ object Updater {
             update.downloadUrl,
             update.apiDownloadUrl,
             update.size,
+            update.sha256,
             showsProgress = false,
           )
         } finally {
@@ -981,6 +994,7 @@ object Updater {
         changes = emptyList(),
         apiDownloadUrl = intent.getStringExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL),
         size = intent.getLongExtra(UpdateReceiver.EXTRA_SIZE, -1L),
+        sha256 = intent.getStringExtra(UpdateReceiver.EXTRA_SHA256),
       ),
     )
   }

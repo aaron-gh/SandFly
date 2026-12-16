@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.update
 
+import java.io.File
 import java.io.IOException
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -110,5 +111,35 @@ class DownloadRetryTest {
   fun checkSize_rejectsShortAndLongDownloads() {
     assertThrows(IOException::class.java) { DownloadRetry.checkSize(expected = 100, received = 99) }
     assertThrows(IOException::class.java) { DownloadRetry.checkSize(expected = 100, received = 101) }
+  }
+
+  @Test
+  fun checkSha256_acceptsTheListedDigestOrNone() {
+    val file = File.createTempFile("apk", ".apk")
+    try {
+      file.writeText("abc")
+      val digest = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+      DownloadRetry.checkSha256(file, digest)
+      DownloadRetry.checkSha256(file, digest.uppercase())
+      DownloadRetry.checkSha256(file, null)
+    } finally {
+      file.delete()
+    }
+  }
+
+  @Test
+  fun checkSha256_rejectsAnotherDigest() {
+    val file = File.createTempFile("apk", ".apk")
+    try {
+      file.writeText("abd")
+      assertThrows(PermanentDownloadException::class.java) {
+        DownloadRetry.checkSha256(
+          file,
+          "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        )
+      }
+    } finally {
+      file.delete()
+    }
   }
 }
