@@ -43,7 +43,6 @@
     <string name="individual_vibration_braille_character">盲文键盘：输入字符</string>
 
     <!-- Vibration for space, delete, moving the cursor or changing the reading unit on the braille keyboard. [CHAR LIMIT=60] -->
-    <string name="individual_vibration_braille_space">盲文键盘：空格或删除</string>
 
     <!-- Vibration for a new line or deleting a word on the braille keyboard. [CHAR LIMIT=60] -->
     <string name="individual_vibration_braille_new_line">盲文键盘：换行或删除单词</string>

@@ -125,8 +125,7 @@ public class BrailleImeGestureController {
       BrailleCharacter cell = pendingCell;
       pendingCell = BrailleCharacter.EMPTY_CELL;
       if (action == BrailleImeAction.DELETE_CHARACTER_OR_PREVIOUS_ITEM) {
-        BrailleImeVibrator.getInstance(context)
-            .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+        BrailleImeVibrator.getInstance(context).vibrate(VibrationType.DELETE);
         BrailleCommonSandFlySpeaker.getInstance()
             .speak(
                 context.getString(R.string.braille_cell_no_dots),
@@ -170,13 +169,14 @@ public class BrailleImeGestureController {
       case NEXT_GRANULARITY,
           PREVIOUS_GRANULARITY,
           ADD_SPACE_OR_NEXT_ITEM,
-          DELETE_CHARACTER_OR_PREVIOUS_ITEM,
           MOVE_CURSOR_FORWARD,
           MOVE_CURSOR_BACKWARD,
           PREVIOUS_FIELD_SUGGESTION,
           NEXT_FIELD_SUGGESTION ->
           BrailleImeVibrator.getInstance(context)
-              .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+              .vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
+      case DELETE_CHARACTER_OR_PREVIOUS_ITEM ->
+          BrailleImeVibrator.getInstance(context).vibrate(VibrationType.DELETE);
       case ADD_NEWLINE, DELETE_WORD ->
           BrailleImeVibrator.getInstance(context).vibrate(VibrationType.NEWLINE_OR_DELETE_WORD);
       default -> {

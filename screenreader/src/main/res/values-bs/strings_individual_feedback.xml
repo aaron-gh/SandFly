@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">Obavještenje</string>
     <string name="individual_sound_screen_on">Ekran uključen</string>
     <string name="individual_vibration_braille_character">Tastatura s Braillevim pismom: pisanje znaka</string>
-    <string name="individual_vibration_braille_space">Tastatura s Braillevim pismom: razmak ili brisanje</string>
     <string name="individual_vibration_braille_new_line">Tastatura s Braillevim pismom: novi red ili brisanje riječi</string>
     <string name="individual_vibration_braille_hold">Tastatura s Braillevim pismom: zadržavanje prstiju</string>
     <string name="individual_vibration_braille_gesture">Tastatura s Braillevim pismom: ostali pokreti</string>

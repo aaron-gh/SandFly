@@ -1809,11 +1809,11 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
     if (direction == Direction.UP && touchCount == 1) {
       // Move text cursor backward.
       BrailleImeVibrator.getInstance(context)
-          .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+          .vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
     } else if (direction == Direction.DOWN && touchCount == 1) {
       // Move text cursor forward.
       BrailleImeVibrator.getInstance(context)
-          .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+          .vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
     } else if (direction == Direction.DOWN && touchCount == 2) {
       // Close keyboard.
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.OTHER_GESTURES);
@@ -1826,14 +1826,13 @@ public class TutorialView extends FrameLayout implements OrientationSensitive {
     } else if (direction == Direction.RIGHT && touchCount == 1) {
       // Space.
       BrailleImeVibrator.getInstance(context)
-          .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+          .vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
     } else if (direction == Direction.RIGHT && touchCount == 2) {
       // Newline.
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.NEWLINE_OR_DELETE_WORD);
     } else if (direction == Direction.LEFT && touchCount == 1) {
       // Delete.
-      BrailleImeVibrator.getInstance(context)
-          .vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+      BrailleImeVibrator.getInstance(context).vibrate(VibrationType.DELETE);
     } else if (direction == Direction.LEFT && touchCount == 2) {
       // Delete word.
       BrailleImeVibrator.getInstance(context).vibrate(VibrationType.NEWLINE_OR_DELETE_WORD);

@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">ማስታወቂያ</string>
     <string name="individual_sound_screen_on">ማያ ገፅ በርቷል</string>
     <string name="individual_vibration_braille_character">የብሬይል ቁልፍ ሰሌዳ፦ ቁምፊ መተየብ</string>
-    <string name="individual_vibration_braille_space">የብሬይል ቁልፍ ሰሌዳ፦ ክፍተት ወይም መሰረዝ</string>
     <string name="individual_vibration_braille_new_line">የብሬይል ቁልፍ ሰሌዳ፦ አዲስ መስመር ወይም ቃል መሰረዝ</string>
     <string name="individual_vibration_braille_hold">የብሬይል ቁልፍ ሰሌዳ፦ ጣቶችን ይዞ መቆየት</string>
     <string name="individual_vibration_braille_gesture">የብሬይል ቁልፍ ሰሌዳ፦ ሌሎች የእጅ ምልክቶች</string>

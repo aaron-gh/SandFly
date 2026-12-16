@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">स्क्रीन चालू</string>
     <string name="individual_vibration_edge_gesture_back">एज जेश्चर: मागे सरकणे</string>
     <string name="individual_vibration_braille_character">ब्रेल कीबोर्ड: एक वर्ण टाइप करणे</string>
-    <string name="individual_vibration_braille_space">ब्रेल कीबोर्ड: स्पेस किंवा हटवणे</string>
     <string name="individual_vibration_braille_new_line">ब्रेल कीबोर्ड: नवीन ओळ किंवा शब्द हटवणे</string>
     <string name="individual_vibration_braille_hold">ब्रेल कीबोर्ड: बोटे दाबून धरणे</string>
     <string name="individual_vibration_braille_gesture">ब्रेल कीबोर्ड: इतर जेश्चर</string>

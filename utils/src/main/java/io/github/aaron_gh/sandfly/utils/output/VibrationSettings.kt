@@ -52,6 +52,23 @@ object VibrationSettings {
     }
   }
 
+  /**
+   * Plays [pattern], in the format [HapticPatternParser] reads, with the current strength and type.
+   * Starting a vibration waits for the system, so it is done off the caller's thread, in order with
+   * SandFly's other vibrations.
+   */
+  @JvmStatic
+  fun playPattern(vibrator: Vibrator, pattern: IntArray) {
+    FeedbackController.VIBRATION_EXECUTOR.execute {
+      try {
+        if (!vibrator.hasVibrator()) return@execute
+        vibrate(vibrator, parser(vibrator).parse(pattern))
+      } catch (e: Throwable) {
+        // A pattern that the device refuses plays nothing.
+      }
+    }
+  }
+
   private val AUDIO_ATTRIBUTES: AudioAttributes =
     AudioAttributes.Builder()
       .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)

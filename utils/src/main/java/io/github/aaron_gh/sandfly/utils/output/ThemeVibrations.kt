@@ -42,17 +42,7 @@ object ThemeVibrations {
   fun play(vibrator: Vibrator, name: String): Boolean {
     val pattern = patterns[name] ?: return false
     if (pattern.isEmpty()) return true
-    // Starting a vibration waits for the system, so it is done off the caller's thread, in order
-    // with Backtalk's other vibrations.
-    FeedbackController.VIBRATION_EXECUTOR.execute {
-      try {
-        if (!vibrator.hasVibrator()) return@execute
-        val effect = VibrationSettings.parser(vibrator).parse(pattern)
-        VibrationSettings.vibrate(vibrator, effect)
-      } catch (e: RuntimeException) {
-        // A theme's pattern that the device refuses plays nothing.
-      }
-    }
+    VibrationSettings.playPattern(vibrator, pattern)
     return true
   }
 }

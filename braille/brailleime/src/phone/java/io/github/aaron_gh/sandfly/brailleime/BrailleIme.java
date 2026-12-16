@@ -1693,15 +1693,15 @@ public class BrailleIme extends InputMethodService {
     int touchCount = swipe.getTouchCount();
     Swipe.Direction direction = swipe.getDirection();
     if (touchCount == 1 && (direction == Swipe.Direction.UP || direction == Swipe.Direction.DOWN)) {
-      vibrator.vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+      vibrator.vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
       emojiSearch.move(/* forward= */ direction == Swipe.Direction.DOWN);
     } else if (touchCount == 1 && direction == Swipe.Direction.RIGHT) {
-      vibrator.vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+      vibrator.vibrate(VibrationType.SPACE_OR_MOVE_CURSOR_OR_GRANULARITY);
       BrailleImeTypingSounds.play(this, BrailleImeTypingSounds.Key.SPACE);
       emojiSearch.addSpace();
     } else if (touchCount == 1 && direction == Swipe.Direction.LEFT) {
       if (emojiSearch.deleteCell()) {
-        vibrator.vibrate(VibrationType.SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY);
+        vibrator.vibrate(VibrationType.DELETE);
         BrailleImeTypingSounds.play(this, BrailleImeTypingSounds.Key.DELETE);
       } else {
         vibrator.vibrate(VibrationType.NOTHING_TO_DELETE);

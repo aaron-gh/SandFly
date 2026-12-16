@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Skärmen på</string>
     <string name="individual_vibration_edge_gesture_back">Kantgesten glider bakåt</string>
     <string name="individual_vibration_braille_character">Punktskriftstangentbord: skriva ett tecken</string>
-    <string name="individual_vibration_braille_space">Punktskriftstangentbord: blanksteg eller radering</string>
     <string name="individual_vibration_braille_new_line">Punktskriftstangentbord: ny rad eller radering av ett ord</string>
     <string name="individual_vibration_braille_hold">Punktskriftstangentbord: fingrar hålls nedtryckta</string>
     <string name="individual_vibration_braille_gesture">Punktskriftstangentbord: andra rörelser</string>

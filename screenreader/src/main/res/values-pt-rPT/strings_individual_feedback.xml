@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Ecrã ligado</string>
     <string name="individual_vibration_edge_gesture_back">Gesto de borda desliza para trás</string>
     <string name="individual_vibration_braille_character">Teclado de braille: introdução de um carácter</string>
-    <string name="individual_vibration_braille_space">Teclado de braille: espaço ou eliminação</string>
     <string name="individual_vibration_braille_new_line">Teclado de braille: nova linha ou eliminação de uma palavra</string>
     <string name="individual_vibration_braille_hold">Teclado de braille: manter os dedos premidos</string>
     <string name="individual_vibration_braille_gesture">Teclado de braille: outros gestos</string>

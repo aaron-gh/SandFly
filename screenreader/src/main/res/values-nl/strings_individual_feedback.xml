@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Scherm aan</string>
     <string name="individual_vibration_edge_gesture_back">Randgebaar: terugschuiven</string>
     <string name="individual_vibration_braille_character">Brailletoetsenbord: een teken typen</string>
-    <string name="individual_vibration_braille_space">Brailletoetsenbord: spatie of verwijderen</string>
     <string name="individual_vibration_braille_new_line">Brailletoetsenbord: nieuwe regel of een woord verwijderen</string>
     <string name="individual_vibration_braille_hold">Brailletoetsenbord: vingers op het scherm houden</string>
     <string name="individual_vibration_braille_gesture">Brailletoetsenbord: andere gebaren</string>

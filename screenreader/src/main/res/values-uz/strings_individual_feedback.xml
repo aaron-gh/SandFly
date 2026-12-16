@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Ekran yoqilgan</string>
     <string name="individual_vibration_edge_gesture_back">Chekka ishora: orqaga surish</string>
     <string name="individual_vibration_braille_character">Brayl klaviaturasi: belgi yozish</string>
-    <string name="individual_vibration_braille_space">Brayl klaviaturasi: boʻsh joy yoki oʻchirish</string>
     <string name="individual_vibration_braille_new_line">Brayl klaviaturasi: yangi qator yoki soʻzni oʻchirish</string>
     <string name="individual_vibration_braille_hold">Brayl klaviaturasi: barmoqlarni ekranda ushlab turish</string>
     <string name="individual_vibration_braille_gesture">Brayl klaviaturasi: boshqa imo-ishoralar</string>

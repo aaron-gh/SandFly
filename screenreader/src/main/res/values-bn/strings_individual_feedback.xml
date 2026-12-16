@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">ঘোষণা</string>
     <string name="individual_sound_screen_on">স্ক্রিন চালু</string>
     <string name="individual_vibration_braille_character">ব্রেইল কীবোর্ড: অক্ষর টাইপ করা</string>
-    <string name="individual_vibration_braille_space">ব্রেইল কীবোর্ড: স্পেস বা মুছে ফেলা</string>
     <string name="individual_vibration_braille_new_line">ব্রেইল কীবোর্ড: নতুন লাইন বা শব্দ মুছে ফেলা</string>
     <string name="individual_vibration_braille_hold">ব্রেইল কীবোর্ড: আঙুল চেপে ধরে রাখা</string>
     <string name="individual_vibration_braille_gesture">ব্রেইল কীবোর্ড: অন্যান্য জেসচার</string>

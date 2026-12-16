@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">Съобщение</string>
     <string name="individual_sound_screen_on">Екранът е включен</string>
     <string name="individual_vibration_braille_character">Брайлова клавиатура: въвеждане на знак</string>
-    <string name="individual_vibration_braille_space">Брайлова клавиатура: интервал или изтриване</string>
     <string name="individual_vibration_braille_new_line">Брайлова клавиатура: нов ред или изтриване на дума</string>
     <string name="individual_vibration_braille_hold">Брайлова клавиатура: задържане на пръсти</string>
     <string name="individual_vibration_braille_gesture">Брайлова клавиатура: други жестове</string>

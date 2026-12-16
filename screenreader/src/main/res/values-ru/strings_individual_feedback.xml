@@ -38,7 +38,6 @@
   <string name="individual_vibration_typo">Орфографическая ошибка</string>
   <string name="individual_vibration_notification">Оповещение</string>
   <string name="individual_vibration_braille_character">Клавиатура Брайля: ввод символа</string>
-  <string name="individual_vibration_braille_space">Клавиатура Брайля: пробел или удаление</string>
   <string name="individual_vibration_braille_new_line">Клавиатура Брайля: новая строка или удаление слова</string>
   <string name="individual_vibration_braille_hold">Клавиатура Брайля: удержание пальцев на экране</string>
   <string name="individual_vibration_braille_gesture">Клавиатура Брайля: другие жесты</string>
