@@ -250,8 +250,10 @@ jobs:
           echo "BUILD_NUMBER=$count" >> "$GITHUB_ENV"
 
       # BUILD_UPLOAD_TOKEN is the Worker's secret of the same name. Without it, such as in a fork,
-      # only the GitHub release is published.
+      # only the GitHub release is published. A failure here doesn't stop the GitHub release: the
+      # updater then finds the build through GitHub.
       - name: Publish on sandfly.dev
+        continue-on-error: true
         env:
           BUILD_UPLOAD_TOKEN: ${{ secrets.BUILD_UPLOAD_TOKEN }}
         run: |
