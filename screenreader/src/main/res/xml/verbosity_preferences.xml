@@ -221,6 +221,11 @@
         android:key="@string/pref_announce_keyboard_shown_hidden_key"
         android:title="@string/title_pref_announce_keyboard_shown_hidden" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+        android:defaultValue="@bool/pref_keyboard_shown_interrupts_default"
+        android:dependency="@string/pref_announce_keyboard_shown_hidden_key"
+        android:key="@string/pref_keyboard_shown_interrupts_key"
+        android:title="@string/title_pref_keyboard_shown_interrupts" />
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_announce_browse_mode_default"
         android:key="@string/pref_announce_browse_mode_key"
         android:title="@string/title_pref_announce_browse_mode" />

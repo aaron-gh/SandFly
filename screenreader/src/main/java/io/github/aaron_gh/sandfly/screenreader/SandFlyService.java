@@ -5650,6 +5650,10 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_announce_keyboard_shown_hidden_key,
             R.bool.pref_announce_keyboard_shown_hidden_default));
+    ScreenFeedbackManager.setKeyboardShownInterrupts(
+        getBooleanPref(
+            R.string.pref_keyboard_shown_interrupts_key,
+            R.bool.pref_keyboard_shown_interrupts_default));
 
     FocusProcessorForLogicalNavigation.setWrapAround(
         getBooleanPref(R.string.pref_wrap_around_key, R.bool.pref_wrap_around_default));

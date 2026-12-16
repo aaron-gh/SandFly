@@ -739,6 +739,7 @@
     <string name="template_call_ended">Call ended, <xliff:g id="duration" example="3 minutes, 12 seconds">%1$s</xliff:g></string>
     <!-- Switch: speech reports an on-screen keyboard being shown or hidden. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_keyboard_shown_hidden">Announce keyboard shown or hidden</string>
+    <string name="title_pref_keyboard_shown_interrupts">Keyboard shown interrupts speech</string>
     <!-- Switch: speech reports browse mode turning on or off, as "Browse mode on" and "Browse mode off"; the browse mode sounds play either way. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_browse_mode">Announce browse mode on or off</string>
     <!-- Said when the battery becomes fully charged while the charger is connected. -->
