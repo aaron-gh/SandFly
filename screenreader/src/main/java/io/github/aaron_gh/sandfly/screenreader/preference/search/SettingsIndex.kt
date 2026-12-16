@@ -234,7 +234,12 @@ object SettingsIndex {
           LogUtils.w(TAG, "Can't read the screen %s: %s", screen.name, e)
           continue
         }
-      filter.filterPreferences(preferences)
+      // What the settings screens remove is skipped instead: a preference group clears its cache of
+      // removed keys on the main thread after a removal, without the lock that removing takes, so
+      // removing preferences on this thread could break the group and end the build.
+      val removed = filter.hiddenPreferences(preferences).mapTo(HashSet()) { it.preference }
+      fun isRemoved(preference: Preference) =
+        generateSequence(preference) { it.parent }.any { it in removed }
       // AI services adds a row for each service's settings in code.
       AiProviderPreferences.group(preferences)?.let { AiProviderPreferences.addRows(it, context) }
       // An option of items in a list, such as AI actions to include, shows only while one of its
@@ -243,12 +248,16 @@ object SettingsIndex {
         val items = ItemListFragment.optionItems(preference) ?: return false
         if (FormFactorUtils.isAndroidWear()) return false
         return items.none { key ->
-          preferences.findPreference<TwoStatePreference>(key)?.isChecked == true
+          val item = preferences.findPreference<TwoStatePreference>(key)
+          item != null && !isRemoved(item) && item.isChecked
         }
       }
       fun add(group: PreferenceGroup, path: List<String>) {
         for (i in 0 until group.preferenceCount) {
           val preference = group.getPreference(i)
+          if (preference in removed) {
+            continue
+          }
           if (
             !includeHidden &&
               (!preference.isVisible || preference.key in unavailable || hiddenOption(preference))
