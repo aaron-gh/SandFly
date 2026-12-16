@@ -388,13 +388,19 @@ public class FailoverTextToSpeech {
   private final Set<String> enginesWithoutFileAudio = ConcurrentHashMap.newKeySet();
 
   /**
-   * Engines that pass speech on to other engines by language, Auto TTS and Smart TTS. Asked for
-   * audio for Low-latency audio, they have the other engine play the speech itself at the media
-   * volume, which the detection of engines that play their own audio doesn't always catch. Spoken
-   * to the usual way, they play it at the speech volume.
+   * Engines that pass speech on to other engines by language: Auto TTS, Smart TTS and Easy Voice.
+   * Asked for audio for Low-latency audio, Auto TTS and Smart TTS have the other engine play the
+   * speech itself at the media volume, which the detection of engines that play their own audio
+   * doesn't always catch; spoken to the usual way, they play it at the speech volume. Easy Voice
+   * reported nothing about such speech and said it was not speaking, so the hang check left it
+   * seconds after it was chosen. The hang check covers low-latency speech only.
    */
   private static final Set<String> LANGUAGE_SWITCHING_ENGINES =
-      Set.of("com.vnspeak.autotts", "com.vnspeak.ttsengine.autotts", "com.bechir.smarttts");
+      Set.of(
+          "com.vnspeak.autotts",
+          "com.vnspeak.ttsengine.autotts",
+          "com.bechir.smarttts",
+          "com.sachinbaria.easyvoice");
 
   /** Whether {@code engine} always speaks the usual way, without Low-latency audio. */
   @VisibleForTesting

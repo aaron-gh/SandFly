@@ -116,6 +116,7 @@ public class FailoverTextToSpeechStreamTest {
   public void speaksWithoutLowLatency_languageSwitchingEnginesOnly() {
     assertTrue(FailoverTextToSpeech.speaksWithoutLowLatency("com.vnspeak.autotts"));
     assertTrue(FailoverTextToSpeech.speaksWithoutLowLatency("com.bechir.smarttts"));
+    assertTrue(FailoverTextToSpeech.speaksWithoutLowLatency("com.sachinbaria.easyvoice"));
     assertFalse(FailoverTextToSpeech.speaksWithoutLowLatency("com.google.android.tts"));
     assertFalse(FailoverTextToSpeech.speaksWithoutLowLatency(null));
   }
