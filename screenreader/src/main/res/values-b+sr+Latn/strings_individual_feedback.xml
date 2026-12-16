@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Ekran uključen</string>
     <string name="individual_vibration_edge_gesture_back">Pokret ivice: klizanje nazad</string>
     <string name="individual_vibration_braille_character">Tastatura sa Brajevom azbukom: kucanje znaka</string>
-    <string name="individual_vibration_braille_space">Tastatura sa Brajevom azbukom: razmak ili brisanje</string>
     <string name="individual_vibration_braille_new_line">Tastatura sa Brajevom azbukom: novi red ili brisanje reči</string>
     <string name="individual_vibration_braille_hold">Tastatura sa Brajevom azbukom: zadržavanje prstiju na ekranu</string>
     <string name="individual_vibration_braille_gesture">Tastatura sa Brajevom azbukom: drugi pokreti</string>

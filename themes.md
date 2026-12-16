@@ -322,7 +322,8 @@ These vibrations have no sound, and a theme replaces them by these names:
 | --- | --- |
 | `announcement` | An app's announcement |
 | `braille_keyboard_character` | Typing a character on the braille keyboard |
-| `braille_keyboard_space` | Space, delete, moving the cursor or changing the reading unit on the braille keyboard |
+| `braille_keyboard_space` | Space, moving the cursor or changing the reading unit on the braille keyboard |
+| `braille_keyboard_delete` | Deleting a character on the braille keyboard |
 | `braille_keyboard_new_line` | A new line or deleting a word on the braille keyboard |
 | `braille_keyboard_hold` | Holding the fingers down on the braille keyboard |
 | `braille_keyboard_gesture` | Other gestures on the braille keyboard |

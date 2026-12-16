@@ -146,7 +146,11 @@ object IndividualFeedbackSettings {
   val BRAILLE_KEYBOARD_VIBRATIONS =
     listOf(
       FeedbackItem("braille_keyboard_character", R.string.individual_vibration_braille_character),
-      FeedbackItem("braille_keyboard_space", R.string.individual_vibration_braille_space),
+      FeedbackItem(
+        BRAILLE_SPACE_VIBRATION,
+        R.string.individual_vibration_braille_space_or_cursor,
+      ),
+      FeedbackItem(BRAILLE_DELETE_VIBRATION, R.string.individual_vibration_braille_delete),
       FeedbackItem("braille_keyboard_new_line", R.string.individual_vibration_braille_new_line),
       FeedbackItem("braille_keyboard_hold", R.string.individual_vibration_braille_hold),
       FeedbackItem("braille_keyboard_gesture", R.string.individual_vibration_braille_gesture),
@@ -297,11 +301,20 @@ object IndividualFeedbackSettings {
   private const val PREF_EDGE_GESTURE_POSITIONS = "pref_individual_edge_gesture_positions"
 
   /**
+   * The braille keyboard's space vibration also played for delete. Set once delete's own switch has
+   * been given its state.
+   */
+  private const val BRAILLE_SPACE_VIBRATION = "braille_keyboard_space"
+  private const val BRAILLE_DELETE_VIBRATION = "braille_keyboard_delete"
+  private const val PREF_BRAILLE_DELETE_SPLIT = "pref_individual_braille_delete_split"
+
+  /**
    * Carries over switches that no longer exist, once: if Selection was turned off, the vibration
    * selection now plays is turned off instead. If Volume change was turned off, which only
    * silenced screen off, Screen off is turned off instead. If Edge gestures was turned off, the
    * vibrations of the edge gesture sounds are turned off too. And the edge gesture switches of their
-   * first names are renamed.
+   * first names are renamed. If the braille keyboard's space vibration was turned off, its delete
+   * vibration is turned off too.
    */
   fun migrate(prefs: SharedPreferences) {
     val muted = stringSet(prefs, PREF_MUTED_VIBRATIONS)
@@ -362,6 +375,21 @@ object IndividualFeedbackSettings {
           },
         )
         .putBoolean(PREF_EDGE_GESTURE_SPLIT, true)
+        .apply()
+    }
+    if (!prefs.getBoolean(PREF_BRAILLE_DELETE_SPLIT, false)) {
+      val mutedVibrations = stringSet(prefs, PREF_MUTED_VIBRATIONS)
+      prefs
+        .edit()
+        .putStringSet(
+          PREF_MUTED_VIBRATIONS,
+          if (BRAILLE_SPACE_VIBRATION in mutedVibrations) {
+            mutedVibrations + BRAILLE_DELETE_VIBRATION
+          } else {
+            mutedVibrations
+          },
+        )
+        .putBoolean(PREF_BRAILLE_DELETE_SPLIT, true)
         .apply()
     }
   }

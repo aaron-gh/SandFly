@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">ਸਕ੍ਰੀਨ ਚਾਲੂ ਹੈ</string>
     <string name="individual_vibration_edge_gesture_back">ਕਿਨਾਰਾ ਸੰਕੇਤ: ਪਿੱਛੇ ਸਲਾਈਡ</string>
     <string name="individual_vibration_braille_character">ਬਰੇਲ ਕੀਬੋਰਡ: ਇੱਕ ਅੱਖਰ ਟਾਈਪ ਕਰਨਾ</string>
-    <string name="individual_vibration_braille_space">ਬਰੇਲ ਕੀਬੋਰਡ: ਸਪੇਸ ਜਾਂ ਮਿਟਾਉਣਾ</string>
     <string name="individual_vibration_braille_new_line">ਬਰੇਲ ਕੀਬੋਰਡ: ਨਵੀਂ ਲਾਈਨ ਜਾਂ ਸ਼ਬਦ ਨੂੰ ਮਿਟਾਉਣਾ</string>
     <string name="individual_vibration_braille_hold">ਬਰੇਲ ਕੀਬੋਰਡ: ਉਂਗਲਾਂ ਦਬਾ ਕੇ ਰੱਖਣਾ</string>
     <string name="individual_vibration_braille_gesture">ਬਰੇਲ ਕੀਬੋਰਡ: ਹੋਰ ਸੰਕੇਤ</string>

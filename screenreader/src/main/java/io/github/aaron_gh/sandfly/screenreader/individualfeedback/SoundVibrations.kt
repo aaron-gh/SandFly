@@ -45,6 +45,7 @@ object SoundVibrations {
       "announcement" to "notification_pattern",
       "braille_keyboard_character" to "braille_keyboard_character",
       "braille_keyboard_space" to "braille_keyboard_space",
+      "braille_keyboard_delete" to "braille_keyboard_delete",
       "braille_keyboard_new_line" to "braille_keyboard_new_line",
       "braille_keyboard_hold" to "braille_keyboard_hold",
       "braille_keyboard_gesture" to "braille_keyboard_gesture",
@@ -61,6 +62,7 @@ object SoundVibrations {
     setOf(
       "braille_keyboard_character",
       "braille_keyboard_space",
+      "braille_keyboard_delete",
       "braille_keyboard_new_line",
       "braille_keyboard_hold",
       "braille_keyboard_gesture",

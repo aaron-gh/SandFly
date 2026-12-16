@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Skrini imewashwa</string>
     <string name="individual_vibration_edge_gesture_back">Ishara ya makali: kutelezesha nyuma</string>
     <string name="individual_vibration_braille_character">Kibodi ya nukta nundu: kuandika herufi</string>
-    <string name="individual_vibration_braille_space">Kibodi ya nukta nundu: nafasi au kufuta</string>
     <string name="individual_vibration_braille_new_line">Kibodi ya nukta nundu: laini mpya au kufuta neno</string>
     <string name="individual_vibration_braille_hold">Kibodi ya nukta nundu: kushikilia vidole kwenye skrini</string>
     <string name="individual_vibration_braille_gesture">Kibodi ya nukta nundu: ishara zingine</string>

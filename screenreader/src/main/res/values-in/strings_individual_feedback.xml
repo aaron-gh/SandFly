@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Layar menyala</string>
     <string name="individual_vibration_edge_gesture_back">Gerakan tepi bergeser kembali</string>
     <string name="individual_vibration_braille_character">Keyboard braille: mengetik karakter</string>
-    <string name="individual_vibration_braille_space">Keyboard braille: spasi atau hapus</string>
     <string name="individual_vibration_braille_new_line">Keyboard braille: baris baru atau menghapus kata</string>
     <string name="individual_vibration_braille_hold">Keyboard braille: menahan jari</string>
     <string name="individual_vibration_braille_gesture">Keyboard braille: gerakan lain</string>

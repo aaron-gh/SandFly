@@ -39,7 +39,6 @@
     <string name="individual_vibration_typo">Spelling error</string>
     <string name="individual_vibration_notification">Announcement</string>
     <string name="individual_vibration_braille_character">Braille keyboard: typing a character</string>
-    <string name="individual_vibration_braille_space">Braille keyboard: space or delete</string>
     <string name="individual_vibration_braille_new_line">Braille keyboard: new line or deleting a word</string>
     <string name="individual_vibration_braille_hold">Braille keyboard: holding fingers down</string>
     <string name="individual_vibration_braille_gesture">Braille keyboard: other gestures</string>

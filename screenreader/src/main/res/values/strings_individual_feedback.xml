@@ -126,8 +126,10 @@
     <string name="individual_vibration_edge_gesture_back">Edge gesture slide back</string>
     <!-- Vibration when a character is typed on the braille keyboard. [CHAR LIMIT=60] -->
     <string name="individual_vibration_braille_character">Braille keyboard: typing a character</string>
-    <!-- Vibration for space, delete, moving the cursor or changing the reading unit on the braille keyboard. [CHAR LIMIT=60] -->
-    <string name="individual_vibration_braille_space">Braille keyboard: space or delete</string>
+    <!-- Vibration for space, moving the cursor or changing the reading unit on the braille keyboard. [CHAR LIMIT=60] -->
+    <string name="individual_vibration_braille_space_or_cursor">Braille keyboard: space or moving the cursor</string>
+    <!-- Vibration when a character is deleted on the braille keyboard. [CHAR LIMIT=60] -->
+    <string name="individual_vibration_braille_delete">Braille keyboard: deleting a character</string>
     <!-- Vibration for a new line or deleting a word on the braille keyboard. [CHAR LIMIT=60] -->
     <string name="individual_vibration_braille_new_line">Braille keyboard: new line or deleting a word</string>
     <!-- Vibration when fingers are held down on the braille keyboard. [CHAR LIMIT=60] -->

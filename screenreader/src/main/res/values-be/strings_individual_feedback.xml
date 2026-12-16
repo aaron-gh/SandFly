@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">Аб\'ява</string>
     <string name="individual_sound_screen_on">Уключэнне экрана</string>
     <string name="individual_vibration_braille_character">Клавіятура Брайля: увод сімвала</string>
-    <string name="individual_vibration_braille_space">Клавіятура Брайля: прабел або выдаленне</string>
     <string name="individual_vibration_braille_new_line">Клавіятура Брайля: новы радок або выдаленне слова</string>
     <string name="individual_vibration_braille_hold">Клавіятура Брайля: утрыманне пальцаў</string>
     <string name="individual_vibration_braille_gesture">Клавіятура Брайля: іншыя жэсты</string>
