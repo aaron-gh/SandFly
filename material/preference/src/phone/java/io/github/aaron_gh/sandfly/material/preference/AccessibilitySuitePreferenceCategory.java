@@ -42,6 +42,7 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  */
 public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
   private static final String STATE_FILE = "collapsible_categories";
+  private static final CategoryDelegate CATEGORY_DELEGATE = new CategoryDelegate();
 
   private boolean collapsible;
   private boolean collapsed;
@@ -181,59 +182,53 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
   public void onBindViewHolder(PreferenceViewHolder holder) {
     super.onBindViewHolder(holder);
     View view = holder.itemView;
-    if (!collapsible) {
-      return;
-    }
-    if (collapsed) {
-      // Hides preferences shown while the category was collapsed.
-      applyCollapsed();
-    }
+    // The row can be reused for another category, so it names the category it shows now, and its
+    // delegate reads the category from it.
+    view.setTag(R.id.collapsible_category, collapsible ? this : null);
+    // Set before the list wraps the row's delegate in its own after binding. Wrapping the list's
+    // delegate instead makes a loop once the row is bound again, as the list then keeps the
+    // wrapper as the row's own delegate.
+    ViewCompat.setAccessibilityDelegate(view, CATEGORY_DELEGATE);
     // The state is spoken as the state description, not as the summary text.
     View summaryView = holder.findViewById(android.R.id.summary);
     if (summaryView != null) {
-      summaryView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+      summaryView.setImportantForAccessibility(
+          collapsible ? View.IMPORTANT_FOR_ACCESSIBILITY_NO : View.IMPORTANT_FOR_ACCESSIBILITY_AUTO);
     }
-    // The list installs its own delegate after binding, so wrap that one once it is in place.
-    view.post(
-        () -> {
-          AccessibilityDelegateCompat current = ViewCompat.getAccessibilityDelegate(view);
-          if (current instanceof CategoryDelegate) {
-            current = ((CategoryDelegate) current).inner;
-          }
-          ViewCompat.setAccessibilityDelegate(view, new CategoryDelegate(current));
-        });
+    if (collapsible && collapsed) {
+      // Hides preferences shown while the category was collapsed.
+      applyCollapsed();
+    }
   }
 
   /**
-   * Exposes the button role, the expanded state and the expand and collapse actions, when there is
-   * something to expand or collapse.
+   * Exposes the button role, the expanded state and the expand and collapse actions of the
+   * category bound to the row, when there is something to expand or collapse.
    */
-  private class CategoryDelegate extends AccessibilityDelegateCompat {
-    private final @Nullable AccessibilityDelegateCompat inner;
-
-    CategoryDelegate(@Nullable AccessibilityDelegateCompat inner) {
-      this.inner = inner;
+  private static final class CategoryDelegate extends AccessibilityDelegateCompat {
+    private static @Nullable AccessibilitySuitePreferenceCategory categoryOf(View host) {
+      Object tag = host.getTag(R.id.collapsible_category);
+      return tag instanceof AccessibilitySuitePreferenceCategory
+          ? (AccessibilitySuitePreferenceCategory) tag
+          : null;
     }
 
     @Override
     public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfoCompat info) {
-      if (inner != null) {
-        inner.onInitializeAccessibilityNodeInfo(host, info);
-      } else {
-        super.onInitializeAccessibilityNodeInfo(host, info);
-      }
-      if (!isToggleable()) {
+      super.onInitializeAccessibilityNodeInfo(host, info);
+      @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
+      if (category == null || !category.isToggleable()) {
         return;
       }
       info.setClassName(Button.class.getName());
       info.addAction(
-          collapsed
+          category.collapsed
               ? AccessibilityActionCompat.ACTION_EXPAND
               : AccessibilityActionCompat.ACTION_COLLAPSE);
       if (Build.VERSION.SDK_INT >= 36) {
         info.unwrap()
             .setExpandedState(
-                collapsed
+                category.collapsed
                     ? AccessibilityNodeInfo.EXPANDED_STATE_COLLAPSED
                     : AccessibilityNodeInfo.EXPANDED_STATE_FULL);
       }
@@ -241,15 +236,15 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
 
     @Override
     public boolean performAccessibilityAction(View host, int action, @Nullable Bundle args) {
-      if (isToggleable()
+      @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
+      if (category != null
+          && category.isToggleable()
           && (action == AccessibilityNodeInfoCompat.ACTION_EXPAND
               || action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
-        setCollapsed(action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
+        category.setCollapsed(action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
         return true;
       }
-      return inner != null
-          ? inner.performAccessibilityAction(host, action, args)
-          : super.performAccessibilityAction(host, action, args);
+      return super.performAccessibilityAction(host, action, args);
     }
   }
 
