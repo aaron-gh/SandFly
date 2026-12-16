@@ -207,6 +207,8 @@
     <string name="subtitle_reading_on">Subtitle reading on</string>
     <!-- Spoken when Read subtitles turns off. -->
     <string name="subtitle_reading_off">Subtitle reading off</string>
+    <!-- Spoken after Subtitle reading on when the app in front blocks screenshots, so its subtitles appear black in them and can't be recognized. -->
+    <string name="subtitle_reading_secure_app">This app blocks screenshots, so its subtitles can\'t be read</string>
     <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
     <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
