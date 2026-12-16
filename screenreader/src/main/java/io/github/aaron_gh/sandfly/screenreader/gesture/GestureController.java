@@ -187,6 +187,7 @@ import io.github.aaron_gh.sandfly.screenreader.granularediting.TextFieldContents
 import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInputHost;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleUtils;
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
@@ -1662,9 +1663,7 @@ public class GestureController {
         && brailleScreenInput.isShowing()) {
       result = brailleScreenInput.switchToBrailleKeyboard();
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_keyboard))) {
-      String inputMethodInfoId =
-          KeyboardUtils.getImeId(
-              service, AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD, /* enabledOnly= */ true);
+      String inputMethodInfoId = SandFlyForBrailleUtils.enabledBrailleKeyboardId(service);
       if (!TextUtils.isEmpty(inputMethodInfoId)) {
         result = service.getSoftKeyboardController().switchToInputMethod(inputMethodInfoId);
       } else {
@@ -2732,11 +2731,7 @@ public class GestureController {
 
     @Override
     public boolean switchToBrailleKeyboard() {
-      String id =
-          KeyboardUtils.getImeId(
-              service,
-              AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
-              /* enabledOnly= */ true);
+      String id = SandFlyForBrailleUtils.enabledBrailleKeyboardId(service);
       if (TextUtils.isEmpty(id)
           || Build.VERSION.SDK_INT < Build.VERSION_CODES.R
           || !service.getSoftKeyboardController().switchToInputMethod(id)) {
