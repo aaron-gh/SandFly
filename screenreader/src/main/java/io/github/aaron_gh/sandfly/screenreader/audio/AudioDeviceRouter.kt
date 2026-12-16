@@ -34,6 +34,7 @@ import android.media.AudioTrack
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.telephony.TelephonyManager
 import android.util.Log
@@ -46,7 +47,9 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.ValueSteps
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.OwnAudio
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import java.util.function.BooleanSupplier
 
 /**
  * Manages audio output routing for TalkBack.
@@ -60,6 +63,10 @@ import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
  * Employs a zero-volume keep-alive audio track, communication device change listeners,
  * and broadcast monitors to maintain active audio playback state in Android's AudioDeviceBroker,
  * preventing Android's 6-second idle timeout from dropping the communication route back to Bluetooth.
+ *
+ * With the screen off, the track and the routing stop [SCREEN_OFF_IDLE_MS] after the screen turns
+ * off or SandFly's last speech or sound, and are set up again before the next one, which
+ * [OwnAudio] reports.
  */
 class AudioDeviceRouter @JvmOverloads constructor(
   private val context: Context,
@@ -161,6 +168,21 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private val stepsAside: Boolean
     get() = isPhoneCallActive || isVoiceInputActive
   private var keepAliveTrack: AudioTrack? = null
+  @Volatile private var isScreenOn: Boolean =
+    context.getSystemService(PowerManager::class.java)?.isInteractive ?: true
+  // The screen is off and the keep-alive track and routing were stopped while SandFly was idle.
+  // Speech and sounds stay on the accessibility stream meanwhile, as when they are routed.
+  private var parked = false
+  private val isParked: Boolean
+    get() = parked && !isScreenOn
+  private val screenOffPark = Runnable { parkIfIdle() }
+  private val ownAudioListener = Runnable {
+    if (Looper.myLooper() == Looper.getMainLooper()) beforeOwnAudio()
+    else mainHandler.post { beforeOwnAudio() }
+  }
+
+  /** Whether SandFly's speech plays or waits to, which keeps the routing set up. */
+  var speechPlaying: BooleanSupplier? = null
 
   private var speakerphoneSetByUs = false
   // Outputs that move SandFly's audio to another output while connected, the output chosen for
@@ -210,7 +232,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private val reassertionRunnable =
     object : Runnable {
       override fun run() {
-        if (currentTarget == AudioTarget.SystemDefault) return
+        if (currentTarget == AudioTarget.SystemDefault || isParked) return
         ensureRoutingInternal(force = false)
         if (reassertionStep < REASSERTION_DELAYS_MS.size) {
           mainHandler.postDelayed(this, REASSERTION_DELAYS_MS[reassertionStep++])
@@ -312,6 +334,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
     isPhoneCallActive = phoneCallNow(am)
     isVoiceInputActive = isVoiceInput(am.activeRecordingConfigurations)
     am.registerAudioRecordingCallback(recordingCallback, mainHandler)
+    OwnAudio.setListener(ownAudioListener)
     AudioNotes.note(am)
 
     isMonitoring = true
@@ -341,6 +364,11 @@ class AudioDeviceRouter @JvmOverloads constructor(
     if (stepsAside) {
       stopKeepAlive()
       clearDeviceRouting(am)
+      return
+    }
+    if (isParked) {
+      // The next speech or sound sets the routing up again.
+      if (getTargetAudioDevice() == null) stopKeepAlive()
       return
     }
 
@@ -401,12 +429,54 @@ class AudioDeviceRouter @JvmOverloads constructor(
   fun ensureRouting() {
     if (currentTarget == AudioTarget.SystemDefault) return
     if (stepsAside) return
+    // With the screen off, accessibility events alone don't set the stopped routing up again.
+    if (isParked) return
     val now = SystemClock.uptimeMillis()
     // At most twice a second, as this runs for every accessibility event and every feedback. While
     // the chosen output is missing, the device callback applies the routing when it comes back.
     if (now - lastEnsureRoutingTimeMs < 500) return
     lastEnsureRoutingTimeMs = now
     ensureRoutingInternal(force = false)
+  }
+
+  /**
+   * SandFly's speech or a sound is about to play, or speech ended. With the screen off, sets the
+   * stopped routing up again, at once, or starts the time until it stops again.
+   */
+  @VisibleForTesting
+  fun beforeOwnAudio() {
+    if (isScreenOn || currentTarget == AudioTarget.SystemDefault || stepsAside) return
+    if (parked) {
+      Log.i(TAG, "Screen off: setting up routing again for speech or a sound")
+      parked = false
+      lastEnsureRoutingTimeMs = SystemClock.uptimeMillis()
+      applyRouting()
+      // No track could start: speech and sounds go back to the chosen stream.
+      if (keepAliveTrack == null) setRouteForced(false) else scheduleReassertion()
+    } else if (keepAliveTrack != null) {
+      schedulePark()
+    }
+  }
+
+  @VisibleForTesting internal fun isKeepAlivePlaying(): Boolean = keepAliveTrack != null
+
+  private fun schedulePark() {
+    mainHandler.removeCallbacks(screenOffPark)
+    mainHandler.postDelayed(screenOffPark, SCREEN_OFF_IDLE_MS)
+  }
+
+  /**
+   * With the screen off and SandFly idle, stops the keep-alive track and the routing until the
+   * next speech or sound. While speech plays, its end starts the time again.
+   */
+  private fun parkIfIdle() {
+    if (isScreenOn || stepsAside || keepAliveTrack == null) return
+    if (speechPlaying?.asBoolean == true || OwnPlayback.counts().isNotEmpty()) return
+    mainHandler.removeCallbacks(reassertionRunnable)
+    parked = true
+    releaseKeepAlive()
+    audioManager?.let { clearDeviceRouting(it) }
+    Log.i(TAG, "Screen off: keep-alive track and routing stopped until the next speech or sound")
   }
 
   private fun ensureRoutingInternal(force: Boolean) {
@@ -537,7 +607,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
       track.play()
       keepAliveTrack = track
       keepAliveSince = SystemClock.elapsedRealtime()
+      parked = false
       setRouteForced(true)
+      if (!isScreenOn) schedulePark()
       Log.i(
         TAG,
         "Keep-alive audio track started (playState=${track.playState}, maintaining active playback state in AudioDeviceBroker)",
@@ -548,11 +620,17 @@ class AudioDeviceRouter @JvmOverloads constructor(
   }
 
   private fun stopKeepAlive() {
+    mainHandler.removeCallbacks(screenOffPark)
+    parked = false
+    releaseKeepAlive()
+    setRouteForced(false)
+  }
+
+  private fun releaseKeepAlive() {
     val track = keepAliveTrack ?: return
     keepAliveTrack = null
     keepAlivePlayedMs += SystemClock.elapsedRealtime() - keepAliveSince
     keepAliveSince = 0L
-    setRouteForced(false)
     try {
       if (track.playState == AudioTrack.PLAYSTATE_PLAYING) {
         track.stop()
@@ -614,7 +692,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   private fun handleCommunicationDeviceChanged(device: AudioDeviceInfo?) {
     if (currentTarget == AudioTarget.SystemDefault) return
-    if (stepsAside) return
+    if (stepsAside || isParked) return
     val am = audioManager ?: return
     val targetDevice = getTargetAudioDevice()
     if (targetDevice == null) return
@@ -667,6 +745,17 @@ class AudioDeviceRouter @JvmOverloads constructor(
             }
           }
 
+          when (action) {
+            Intent.ACTION_SCREEN_OFF -> {
+              isScreenOn = false
+              if (keepAliveTrack != null) schedulePark()
+            }
+            Intent.ACTION_SCREEN_ON,
+            Intent.ACTION_USER_PRESENT -> {
+              isScreenOn = true
+              mainHandler.removeCallbacks(screenOffPark)
+            }
+          }
           applyRouting()
           scheduleReassertion()
         }
@@ -693,6 +782,7 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   /** Shuts down the router, clearing device overrides and unregistering callbacks. */
   fun shutdown() {
+    OwnAudio.removeListener(ownAudioListener)
     stopKeepAlive()
     val am = audioManager
     if (am != null) {
@@ -938,6 +1028,9 @@ class AudioDeviceRouter @JvmOverloads constructor(
 
   companion object {
     private const val TAG = "AudioDeviceRouter"
+    // With the screen off, how long the routing stays set up after the screen turns off or after
+    // SandFly's last speech or sound.
+    @VisibleForTesting const val SCREEN_OFF_IDLE_MS = 4_000L
     // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
     private val MEDIA_ATTRIBUTES by lazy {

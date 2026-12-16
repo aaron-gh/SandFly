@@ -3575,6 +3575,8 @@ public class SandFlyService extends AccessibilityServiceCompat
           }
         });
     audioDeviceRouter = new AudioDeviceRouter(this);
+    audioDeviceRouter.setSpeechPlaying(
+        () -> speechController != null && speechController.isSpeakingOrSpeechQueued());
     audioDeviceRouter.startMonitoring();
     audioDeviceChanges =
         new AudioDeviceChanges(

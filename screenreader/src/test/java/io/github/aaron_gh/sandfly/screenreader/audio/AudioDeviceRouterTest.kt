@@ -16,14 +16,168 @@
 
 package io.github.aaron_gh.sandfly.screenreader.audio
 
+import android.content.Context
+import android.content.Intent
 import android.media.AudioDeviceInfo
+import android.media.AudioManager
+import android.os.Looper
+import android.os.PowerManager
+import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter.AudioTarget
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.OwnAudio
+import java.time.Duration
+import java.util.function.BooleanSupplier
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
+import org.robolectric.shadows.AudioDeviceInfoBuilder
+import org.robolectric.util.ReflectionHelpers
 
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class AudioDeviceRouterTest {
+  private val context: Context = RuntimeEnvironment.getApplication()
+  private val audioManager = context.getSystemService(AudioManager::class.java)
+  private val audio = shadowOf(audioManager)
+  private val power = shadowOf(context.getSystemService(PowerManager::class.java))
+  private val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+  private var router: AudioDeviceRouter? = null
+  private var speaking = false
+
+  @After
+  fun tearDown() {
+    router?.shutdown()
+  }
+
+  private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
+
+  /** A router with wired headphones connected and chosen as Audio output, the screen on. */
+  private fun wiredRouter(): AudioDeviceRouter {
+    val jack =
+      AudioDeviceInfoBuilder.newBuilder().setType(AudioDeviceInfo.TYPE_WIRED_HEADPHONES).build()
+    // The builder leaves the role out; 2 is AudioPort.ROLE_SINK.
+    ReflectionHelpers.setField(ReflectionHelpers.getField<Any>(jack, "mPort"), "mRole", 2)
+    audio.setOutputDevices(listOf(jack))
+    audio.setAvailableCommunicationDevices(listOf(jack))
+    prefs
+      .edit()
+      .putString(context.getString(R.string.pref_audio_output_device_key), AudioTarget.VALUE_WIRED)
+      .commit()
+    power.setIsInteractive(true)
+    return AudioDeviceRouter(context).also {
+      it.speechPlaying = BooleanSupplier { speaking }
+      it.startMonitoring()
+      router = it
+      idle(0)
+    }
+  }
+
+  private fun screen(on: Boolean) {
+    power.setIsInteractive(on)
+    context.sendBroadcast(Intent(if (on) Intent.ACTION_SCREEN_ON else Intent.ACTION_SCREEN_OFF))
+    idle(0)
+  }
+
+  private fun routeForced() = prefs.getBoolean(FailoverTextToSpeech.PREF_ROUTE_FORCED_KEY, false)
+
+  @Test
+  fun screenOff_stopsKeepAliveAndRoutingAfterIdleTime() {
+    val router = wiredRouter()
+    assertTrue(router.isKeepAlivePlaying())
+    assertTrue(routeForced())
+
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS - 100)
+    assertTrue(router.isKeepAlivePlaying())
+    idle(200)
+    assertFalse(router.isKeepAlivePlaying())
+    assertNull(audioManager.communicationDevice)
+    // Speech stays on the accessibility stream, ready for the next routing.
+    assertTrue(routeForced())
+
+    // Accessibility events alone don't set it up again.
+    router.ensureRouting()
+    idle(1_000)
+    assertFalse(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun screenOff_speechSetsRoutingUpAgainBeforeItPlays_andStopsAfterIdleTime() {
+    val router = wiredRouter()
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS + 100)
+    assertFalse(router.isKeepAlivePlaying())
+
+    OwnAudio.noteAudio()
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS + 100)
+    assertFalse(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun screenOff_routingStaysWhileSpeechPlays_andStopsAfterItEnds() {
+    val router = wiredRouter()
+    screen(on = false)
+    speaking = true
+    OwnAudio.noteAudio()
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS * 3)
+    assertTrue(router.isKeepAlivePlaying())
+
+    speaking = false
+    // The end of the speech.
+    OwnAudio.noteAudio()
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS - 100)
+    assertTrue(router.isKeepAlivePlaying())
+    idle(200)
+    assertFalse(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun screenOnBeforeIdleTime_keepsRouting() {
+    val router = wiredRouter()
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS / 2)
+    screen(on = true)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS * 2)
+    assertTrue(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun screenOn_setsStoppedRoutingUpAgain() {
+    val router = wiredRouter()
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS + 100)
+    assertFalse(router.isKeepAlivePlaying())
+
+    screen(on = true)
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+  }
+
+  @Test
+  fun shutdown_whileStopped_clearsRouteForced() {
+    val router = wiredRouter()
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS + 100)
+    router.shutdown()
+    this.router = null
+    assertFalse(routeForced())
+    // No longer told about speech.
+    OwnAudio.noteAudio()
+    assertFalse(router.isKeepAlivePlaying())
+  }
 
   @Test
   fun isApart_onlyWhenMediaUsesOtherOutputs() {
