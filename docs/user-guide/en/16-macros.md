@@ -15,6 +15,8 @@ You make macros in **Macros** in SandFly settings, by adding steps or by recordi
 
 To make the steps by doing them instead, see [](#macros-record).
 
+To make a macro that runs only in the app in front, open the SandFly menu and choose **Add macro for this app**, or run the command of the same name. SandFly opens the list of the macros of that app in **Macros** and asks for the name of the new macro. The item isn't shown on the lock screen or while SandFly is in front.
+
 ### The Macros screen {#macros-screen}
 
 The **Macros** screen has:

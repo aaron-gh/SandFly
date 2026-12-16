@@ -7258,6 +7258,10 @@
   <string name="pref_show_context_menu_app_gestures_setting_key" translatable="false">pref_app_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_app_gestures_default">true</bool>
   <item type="id" name="app_gestures_menu" />
+  <string name="shortcut_value_add_macro_for_app" translatable="false">ADD_MACRO_FOR_APP</string>
+  <string name="pref_show_context_menu_app_macro_setting_key" translatable="false">pref_app_macro_menu_setting_key</string>
+  <bool name="pref_show_context_menu_app_macro_default">true</bool>
+  <item type="id" name="app_macro_menu" />
   <string name="shortcut_value_item_gestures_for_item" translatable="false">ITEM_GESTURES_FOR_ITEM</string>
   <string name="pref_show_context_menu_item_gestures_setting_key" translatable="false">pref_item_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_item_gestures_default">false</bool>

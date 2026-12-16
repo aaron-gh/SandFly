@@ -154,6 +154,7 @@ import io.github.aaron_gh.sandfly.screenreader.interpreters.AccessibilityFocusIn
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
+import io.github.aaron_gh.sandfly.screenreader.macros.MacrosFragment;
 import io.github.aaron_gh.sandfly.screenreader.menurules.RuleTextFormatting;
 import io.github.aaron_gh.sandfly.screenreader.math.MathEditor;
 import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
@@ -1215,6 +1216,8 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
+    } else if (action.equals(service.getString(R.string.shortcut_value_add_macro_for_app))) {
+      result = MacrosFragment.addForApp(service, AppGestures.appShown());
     } else if (action.equals(service.getString(R.string.shortcut_value_item_gestures_for_item))) {
       @Nullable AccessibilityNodeInfoCompat focus = accessibilityFocusMonitor.getAccessibilityFocus(false);
       if (focus == null) {

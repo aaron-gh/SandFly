@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.Defer
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings;
+import io.github.aaron_gh.sandfly.screenreader.macros.MacrosFragment;
 import io.github.aaron_gh.sandfly.screenreader.menurules.NodeMenuRuleProcessor;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ItemInspector;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptMenuItem;
@@ -268,6 +269,7 @@ public class SandFlyMenuProcessor {
     // Gesture profile and voice profile
     addGestureProfileMenuIfValid(menu);
     addAppGesturesMenuIfValid(menu);
+    addAppMacroMenuIfValid(menu);
     addItemGesturesMenuIfValid(menu);
     addVoiceProfileMenuIfValid(menu);
     addSplitScreenMenuIfValid(menu);
@@ -716,6 +718,33 @@ public class SandFlyMenuProcessor {
             ORDER_GESTURE_PROFILES,
             R.string.shortcut_app_gestures_for_app);
     item.setOnMenuItemClickListener(clicked -> AppGestureFragment.open(service, packageName));
+    // Opens once the menu is closed.
+    item.setDeferredType(DeferredType.WINDOWS_STABLE);
+  }
+
+  /**
+   * Adds Add macro for this app, which opens the Macros list of the app in front and asks for the
+   * name of a new macro in it, unless SandFly or no app is in front.
+   */
+  private void addAppMacroMenuIfValid(ContextMenu menu) {
+    menu.removeItem(R.id.app_macro_menu);
+    if (!showMenuItem(R.string.pref_show_context_menu_app_macro_setting_key)
+        || ScreenMonitor.isDeviceLocked(service)
+        || !SettingsUtils.allowLinksOutOfSettings(service)) {
+      return;
+    }
+    // The app in front before the menu opens, as the open menu is SandFly's own window.
+    String packageName = AppGestures.appShown();
+    if (!MacrosFragment.canAddForApp(service, packageName)) {
+      return;
+    }
+    ContextMenuItem item =
+        menu.add(
+            /* groupId= */ 0,
+            R.id.app_macro_menu,
+            ORDER_GESTURE_PROFILES,
+            R.string.shortcut_add_macro_for_app);
+    item.setOnMenuItemClickListener(clicked -> MacrosFragment.addForApp(service, packageName));
     // Opens once the menu is closed.
     item.setDeferredType(DeferredType.WINDOWS_STABLE);
   }
