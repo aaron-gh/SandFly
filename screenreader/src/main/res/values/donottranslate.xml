@@ -886,6 +886,7 @@
       <item>@string/value_lock_touch_screen_on</item>
       <item>@string/value_lock_touch_lock_screen</item>
       <item>@string/value_lock_touch_proximity</item>
+      <item>@string/value_lock_touch_proximity_in_call</item>
     </string-array>
     <!-- TouchLock.Automatic reads the same values. -->
     <string-array name="pref_lock_touch_automatically_values" translatable="false">
@@ -893,6 +894,7 @@
       <item>screen_on</item>
       <item>lock_screen</item>
       <item>proximity</item>
+      <item>proximity_in_call</item>
     </string-array>
     <string name="pref_locked_touch_feedback_key" translatable="false">pref_locked_touch_feedback</string>
     <string name="locked_touch_feedback_nothing_value" translatable="false">nothing</string>

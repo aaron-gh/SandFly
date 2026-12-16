@@ -1493,6 +1493,9 @@ public class SandFlyService extends AccessibilityServiceCompat
             }
           }
         });
+    callStateMonitor.addCallStateChangedListener(
+        (oldState, newState) -> TouchLock.onCallStateChanged(newState));
+    TouchLock.onCallStateChanged(callStateMonitor.getCurrentCallState());
   }
 
   /**
