@@ -73,6 +73,10 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   private var lua: Lua? = Lua54()
 
+  // Text pushed to Lua as UTF-8, reused up to MAX_REUSED_BYTES. Used only while mainState is
+  // held, which every call into the state, and LuaJava's proxies, hold.
+  private var utf8Buffer: ByteBuffer? = null
+
   /** The allocator's budget for the state, or 0 when there is none. */
   private var memory = 0L
 
@@ -213,11 +217,29 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   private fun utf8(text: String): ByteBuffer {
     val bytes = text.toByteArray()
-    return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    if (bytes.size > MAX_REUSED_BYTES) {
+      return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    }
+    val kept = utf8Buffer
+    val buffer =
+      if (kept != null && kept.capacity() >= bytes.size) {
+        kept
+      } else {
+        val size = maxOf(bytes.size, MIN_REUSED_BYTES, (kept?.capacity() ?: 0) * 2)
+        ByteBuffer.allocateDirect(size.coerceAtMost(MAX_REUSED_BYTES)).also { utf8Buffer = it }
+      }
+    buffer.clear()
+    buffer.put(bytes).flip()
+    return buffer
   }
 
   private fun pushText(state: Lua, text: String) {
-    state.push(utf8(text))
+    // ASCII without NUL is the same in the modified UTF-8 LuaJava pushes Java strings as.
+    if (text.all { it in '\u0001'..'\u007f' }) {
+      state.push(text)
+    } else {
+      state.push(utf8(text))
+    }
   }
 
   private fun readText(state: Lua, index: Int): String? {
@@ -348,6 +370,8 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   companion object {
     private const val TAG = "LuaEngine"
+    private const val MIN_REUSED_BYTES = 4 * 1024
+    private const val MAX_REUSED_BYTES = 64 * 1024
 
     /** Raised by the prelude's hook. The script can't catch either. */
     const val OUT_OF_TIME = "The script ran out of time"

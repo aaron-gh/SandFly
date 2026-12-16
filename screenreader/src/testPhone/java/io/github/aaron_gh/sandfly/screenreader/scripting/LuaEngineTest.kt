@@ -329,6 +329,17 @@ class LuaEngineTest {
   }
 
   @Test
+  fun textOfAnyLengthCrossesIntact() {
+    run("sf.onSpeech(function(text) return text .. '!' end)")
+    for (length in listOf(10, 3_000, 20_000, 70_000, 5, 40_000)) {
+      val text = "plain ascii " + "\u00e9\ud83d\ude00".repeat(length / 3) + "\u0000end"
+      val answer = dispatch("speech", JSONObject().put("text", text))
+      assertEquals(text + "!", JSONObject(answer!!).getString("text"))
+    }
+    assertEquals("ascii!", JSONObject(dispatch("speech", JSONObject().put("text", "ascii"))!!).getString("text"))
+  }
+
+  @Test
   fun aFocusHookChangesSpeech() {
     run("sf.onFocus(function(item, text) return { before = item.text .. ':' } end)")
     val answer =
