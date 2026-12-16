@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles;
 import io.github.aaron_gh.sandfly.screenreader.commands.PerformGesture;
 import io.github.aaron_gh.sandfly.screenreader.gesture.AndroidGestureNavigation;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureOrder;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.VibrationWatchGestureSettings;
@@ -76,6 +77,7 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
   private static final String EXPORT_KEY = "pref_export_gesture_layout";
   private static final String PERFORM_GESTURE_KEY = "pref_perform_gesture";
   private static final String IMPORT_KEY = "pref_import_gesture_layout";
+  private static final String GESTURE_ORDER_SCREEN_KEY = "pref_gesture_order_screen";
   private static final String STATE_OPENED_GESTURE = "opened_gesture";
 
   // The base key of the gesture whose list of commands was opened, shown again on return from it.
@@ -274,6 +276,10 @@ public class SandFlyGestureShortcutPreferenceFragment extends SandFlyBaseFragmen
     // Android's navigation mode can change while the screen is in the background.
     updateAndroidGestureNavigation();
     showOpenedGesture();
+    @Nullable Preference gestureOrder = findPreference(GESTURE_ORDER_SCREEN_KEY);
+    if (gestureOrder != null) {
+      gestureOrder.setSummary(GestureOrder.summary(requireContext(), prefs));
+    }
   }
 
   @Override

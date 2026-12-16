@@ -2071,8 +2071,11 @@ public class GestureController {
       performGestureAction(quickTask, eventId, gestureId);
       return;
     }
-    // A gesture profile's own gestures come before scripts.
-    boolean fromProfile = gestureShortcutMapping.getProfileActionKeyFromGestureId(gestureId) != null;
+    // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
+    // command.
+    GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSource(gestureId);
+    boolean beforeScripts = source != null && GestureOrder.beforeScripts(source);
+    boolean fromProfile = source == GestureOrder.Source.PROFILE;
     String action = gestureShortcutMapping.getActionKeyFromGestureId(gestureId);
     // Rows and columns, the table reading control, always takes Swipe left and Swipe right, whatever
     // a gesture profile, an app or a script gives them.
@@ -2101,7 +2104,7 @@ public class GestureController {
     String fallbackAction = action;
     int fallbackGestureId = gestureId;
     // A script can hand the gesture back later, so the fallback keeps which gesture it was.
-    if (!fromProfile
+    if (!beforeScripts
         && !columnSwipe
         && !turnsScriptsOff(action)
         && Scripts.onGesture(

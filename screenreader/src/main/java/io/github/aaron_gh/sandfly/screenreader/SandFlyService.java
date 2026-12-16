@@ -229,6 +229,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayoutActivity;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHistory;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureOrder;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
@@ -5663,6 +5664,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     AppGestures.load(prefs);
     ItemGestures.load(prefs);
     GestureProfiles.load(prefs);
+    GestureOrder.load(prefs);
     FocusFeedbackMapper.setTouchStopsSpeech(
         getBooleanPref(
             R.string.pref_touch_stops_speech_key, R.bool.pref_touch_stops_speech_default));

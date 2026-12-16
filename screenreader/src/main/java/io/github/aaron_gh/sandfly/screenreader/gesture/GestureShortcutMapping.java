@@ -7596,26 +7596,53 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   }
 
   /**
-   * Gets corresponding action from gesture-action mappings.
+   * Gets corresponding action from gesture-action mappings: from the gesture profile in use,
+   * Gestures on items and Gestures in apps, in the order of {@link GestureOrder}, then the gesture
+   * set in use. Scripts are left out; see {@link #getActionSource}.
    *
    * @param gestureId The gesture id corresponds to the action
    * @return action key string
    */
   public String getActionKeyFromGestureId(int gestureId) {
-    @Nullable String profileAction = getProfileActionKeyFromGestureId(gestureId);
-    if (profileAction != null) {
-      return profileAction;
-    }
     @Nullable String gestureKey = gestureIdToKey.get(gestureId);
-    @Nullable String itemAction = ItemGestures.action(gestureKey);
-    if (itemAction != null) {
-      return itemAction;
-    }
-    @Nullable String appAction = AppGestures.action(gestureKey);
-    if (appAction != null) {
-      return appAction;
+    for (GestureOrder.Source source : GestureOrder.order()) {
+      @Nullable String action = sourceAction(source, gestureKey);
+      if (action != null) {
+        return action;
+      }
     }
     return getActionKeyFromGestureId(currentGestureSet, gestureId);
+  }
+
+  /**
+   * Returns the first of the gesture profile in use, Gestures on items and Gestures in apps, in the
+   * order of {@link GestureOrder}, that gives the gesture a command, or null when none does and the
+   * gesture set decides.
+   */
+  @Nullable
+  public GestureOrder.Source getActionSource(int gestureId) {
+    @Nullable String gestureKey = gestureIdToKey.get(gestureId);
+    for (GestureOrder.Source source : GestureOrder.order()) {
+      if (sourceAction(source, gestureKey) != null) {
+        return source;
+      }
+    }
+    return null;
+  }
+
+  /** The command {@code source} gives the gesture of preference key {@code key}, or null. */
+  @Nullable
+  private static String sourceAction(GestureOrder.Source source, @Nullable String key) {
+    switch (source) {
+      case PROFILE:
+        return GestureProfiles.action(key);
+      case ITEMS:
+        return ItemGestures.action(key);
+      case APP:
+        return AppGestures.action(key);
+      default:
+        return null;
+    }
   }
 
   /**
@@ -7628,35 +7655,20 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
 
   /**
    * Returns the action of the gesture of preference key {@code key}, without a gesture set, for
-   * gestures that have no gesture ID such as back taps: the gesture profile in use first, then a
-   * rule of Gestures on items, then the app shown, then the gesture set in use.
+   * gestures that have no gesture ID such as back taps: the gesture profile in use, Gestures on
+   * items and Gestures in apps in the order of {@link GestureOrder}, then the gesture set in use.
    */
   public String getActionKeyFromPrefKey(String key, String defaultValue) {
-    @Nullable String profileAction = GestureProfiles.action(key);
-    if (profileAction != null) {
-      return profileAction;
-    }
-    @Nullable String itemAction = ItemGestures.action(key);
-    if (itemAction != null) {
-      return itemAction;
-    }
-    @Nullable String appAction = AppGestures.action(key);
-    if (appAction != null) {
-      return appAction;
+    for (GestureOrder.Source source : GestureOrder.order()) {
+      @Nullable String action = sourceAction(source, key);
+      if (action != null) {
+        return action;
+      }
     }
     int gestureSet = gestureSetEnabled ? currentGestureSet : 0;
     return prefs.getString(
         getPrefKeyWithGestureSet(GestureLayout.key(prefs, key), gestureSet),
         GestureLayout.defaultValue(context, prefs, key, defaultValue));
-  }
-
-  /**
-   * Returns the action the gesture profile in use gives the gesture, which comes before every
-   * other, or null when the profile leaves the gesture out or none is in use.
-   */
-  @Nullable
-  public String getProfileActionKeyFromGestureId(int gestureId) {
-    return GestureProfiles.action(gestureIdToKey.get(gestureId));
   }
 
   /** Returns the preference key of the gesture {@code gestureId}, without a gesture set, or null. */

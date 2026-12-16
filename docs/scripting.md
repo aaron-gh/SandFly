@@ -562,7 +562,7 @@ The function gets a record:
 
 Return `false`, before waiting for anything, to have SandFly do what the gesture or keys do without the script.
 
-While a script runs, its gestures and keys come before those of SandFly, except the gesture assigned to **Turn all scripts on or off**. When two scripts take the same gesture or keys, app scripts come first, then the order set with **Run earlier** and **Run later** on the pages of the scripts. The user can turn off each gesture and key on the page of the script, or assign others there.
+While a script runs, its keys come before those of SandFly. Its gestures come before those of SandFly in the order the user sets in **Gestures** > **Gesture order**: by default after the gesture profile in use, and before **Gestures on items**, **Gestures in apps** and the **Gestures** screen. The gesture assigned to **Turn all scripts on or off** never goes to scripts. When two scripts take the same gesture or keys, app scripts come first, then the order set with **Run earlier** and **Run later** on the pages of the scripts. The user can turn off each gesture and key on the page of the script, or assign others there.
 
 *Version 4.* Every command of a script that is on is listed in **Commands** > **Scripts**, as the name of the script and the title of the command, such as **Hello: Say hello**. From there the user assigns it to a gesture, a keyboard shortcut, the SandFly menu, a custom menu, a custom reading control or the gestures of an app, as with the commands of SandFly; `event.via` is then `'command'`. These assignments aren't shown on the page of the script.
 

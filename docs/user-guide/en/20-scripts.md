@@ -195,7 +195,7 @@ To change the gestures and keys of a script command:
    - **Type keys**: enter keys such as `sf+shift+n`, `sf+t`, `s` or `shift+n`.
    - **Restore defaults**: brings back the gestures and keys of the script. Shown after you change them.
 
-While a script runs, its gestures and keys come before those of SandFly. Some scripts load only to run a command; their commands are in **Commands** only. If you run a command of a script that isn't running on the current screen, SandFly says "Script not running on this screen".
+While a script runs, its keys come before those of SandFly, and its gestures come before those of SandFly in the order of **Gestures** > **Gesture order**; see [](#gestures-order). Some scripts load only to run a command; their commands are in **Commands** only. If you run a command of a script that isn't running on the current screen, SandFly says "Script not running on this screen".
 
 #### Script log and errors {#scripts-log}
 
