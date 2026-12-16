@@ -31,6 +31,12 @@
         android:key="pref_speech_rate_step"
         android:summary="%s"
         android:title="@string/title_pref_speech_rate_step" />
+    <!-- Key matches SpeechRateBoost. TextToSpeechSettingsFragment lists the values. -->
+    <ListPreference
+        android:defaultValue="1"
+        android:key="pref_speech_rate_boost"
+        android:summary="%s"
+        android:title="@string/title_pref_speech_rate_boost" />
     <ListPreference
         android:defaultValue="15"
         android:key="@string/pref_repeat_slower_by_key"

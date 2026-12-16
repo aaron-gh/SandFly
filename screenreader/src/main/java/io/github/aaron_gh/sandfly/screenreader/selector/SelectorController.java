@@ -127,6 +127,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptItemAction;
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptReadingControl;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting.DescriptionAndHint;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechRateBoostNames;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings;
 import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences;
@@ -150,6 +151,7 @@ import io.github.aaron_gh.sandfly.utils.output.SessionEqualizer;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost;
 import io.github.aaron_gh.sandfly.utils.output.SpeechOutput;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -217,6 +219,10 @@ public class SelectorController implements UserInputEventListener {
         R.string.pref_selector_speech_rate_key,
         R.string.selector_speech_rate,
         R.bool.pref_selector_speech_rate_default),
+    SPEECH_RATE_BOOST(
+        R.string.pref_selector_speech_rate_boost_key,
+        R.string.selector_speech_rate_boost,
+        R.bool.pref_selector_speech_rate_boost_default),
     LANGUAGE(
         R.string.pref_selector_language_key,
         R.string.selector_language,
@@ -858,6 +864,7 @@ public class SelectorController implements UserInputEventListener {
           Setting.PLACE_MARKERS,
           // TODO Supports special content.
           Setting.SPEECH_RATE,
+          Setting.SPEECH_RATE_BOOST,
           Setting.PUNCTUATION,
           Setting.EMOJI,
           Setting.KEYBOARD_ECHO_ON_SCREEN,
@@ -1333,6 +1340,10 @@ public class SelectorController implements UserInputEventListener {
       }
       case SPEECH_STREAM -> {
         actionDescription = context.getString(R.string.title_pref_speech_stream);
+        hint = getAdjustSelectedSettingGestures();
+      }
+      case SPEECH_RATE_BOOST -> {
+        actionDescription = context.getString(R.string.title_pref_speech_rate_boost);
         hint = getAdjustSelectedSettingGestures();
       }
       case AUDIO_OUTPUT -> {
@@ -3270,6 +3281,14 @@ public class SelectorController implements UserInputEventListener {
       }
       case SPEECH_STREAM -> {
         changeSpeechStream(eventId, isNext);
+        return;
+      }
+      case SPEECH_RATE_BOOST -> {
+        String displayText =
+            SpeechRateBoostNames.of(
+                context, SpeechRateBoost.step(prefs, VoiceProfiles.activeId(prefs), increases(isNext)));
+        announceSetting(eventId, displayText, getSelectSettingGestures());
+        showQuickMenuActionOverlay(eventId, displayText);
         return;
       }
       case AUDIO_OUTPUT -> {

@@ -83,6 +83,9 @@ public final class VoiceProfiles {
   /** Whether the profile keeps Google's newer voice model; see FailoverTextToSpeech. */
   public static final String GOOGLE_NEWER_MODEL = "googlenewermodel";
 
+  /** The profile's speech rate boost; see {@link SpeechRateBoost}. */
+  public static final String RATE_BOOST = "rateboost";
+
   public static final String DEFAULT_RATE = "1.0";
   public static final String DEFAULT_PITCH = "1.0";
   public static final String DEFAULT_VOLUME = "100";
@@ -500,7 +503,7 @@ public final class VoiceProfiles {
     for (String field :
         new String[] {
           NAME, ENGINE, LANGUAGE, VOICE, VOLUME, RATE, PITCH, PHRASES, KEEP_STARTED, GOOGLE_NEWER_MODEL,
-          EQUALIZER, EQUALIZER_ON
+          RATE_BOOST, EQUALIZER, EQUALIZER_ON
         }) {
       editor.remove(key(id, field));
     }

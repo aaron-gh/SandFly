@@ -149,7 +149,7 @@ public class FailoverTextToSpeech {
   private static final String TAG = "FailoverTextToSpeech";
 
   /** The package name for the Google TTS engine. */
-  private static final String PACKAGE_GOOGLE_TTS = "com.google.android.tts";
+  static final String PACKAGE_GOOGLE_TTS = "com.google.android.tts";
 
   /** Number of times a TTS engine can fail before switching. */
   private static final int MAX_TTS_FAILURES = 3;
@@ -367,6 +367,8 @@ public class FailoverTextToSpeech {
   private volatile boolean preferNewerGoogleVoiceModel;
   /** {@link VoiceProfiles#GOOGLE_NEWER_MODEL} of the voice profile in use. */
   private volatile boolean profilePrefersNewerGoogleVoiceModel;
+  /** The {@link SpeechRateBoost} of the voice in use, 1 for none. */
+  private volatile float rateBoost = 1f;
 
   /**
    * The equalizer values of the voice in use, or null if flat with no effects. See {@link
@@ -699,7 +701,7 @@ public class FailoverTextToSpeech {
   private static final int GOOGLE_NEWER_MODEL_MAX_RATE = 200;
 
   /** The rate, as sent to the engine, that Google's engine speaks no faster than. */
-  private static final int GOOGLE_MAX_RATE = 400;
+  static final int GOOGLE_MAX_RATE = 400;
 
   /** How far ahead of playback the engine makes paced speech. */
   private static final long PACED_AHEAD_MS = 2_000;
@@ -834,6 +836,8 @@ public class FailoverTextToSpeech {
           }
         } else if (PREF_GOOGLE_NEWER_VOICE_MODEL_KEY.equals(key)) {
           preferNewerGoogleVoiceModel = sharedPrefs.getBoolean(key, false);
+        } else if (SpeechRateBoost.PREF_KEY.equals(key)) {
+          rateBoost = SpeechRateBoost.activeBoost(sharedPrefs);
         } else if (PREF_SWITCH_LANGUAGES_KEY.equals(key)
             || PREF_SWITCH_DIALECTS_KEY.equals(key)) {
           readLanguageSwitches(sharedPrefs);
@@ -1120,6 +1124,7 @@ public class FailoverTextToSpeech {
     VoiceProfiles.setActive(VoiceProfiles.readActive(prefs));
     VoiceProfiles.setDefaultVoice(VoiceProfiles.readDefaultVoice(prefs));
     readProfileGoogleModel(prefs);
+    rateBoost = SpeechRateBoost.activeBoost(prefs);
     readEqualizer(prefs);
     outputEffectsUsed = SpeechEqualizer.hasSeparateEffects(prefs);
     prefs.registerOnSharedPreferenceChangeListener(preferenceChangeListener);
@@ -2269,7 +2274,8 @@ public class FailoverTextToSpeech {
       effectiveRate = rate * defaultRate;
     }
 
-    requestRate = effectiveRate;
+    // The boost speeds up speech one way or the other.
+    requestRate = effectiveRate * rateBoost;
     synchronized (ttsLock) {
       locale = localeToSpeak(locale);
       String utteranceId = params.get(Engine.KEY_PARAM_UTTERANCE_ID);
@@ -2720,12 +2726,12 @@ public class FailoverTextToSpeech {
 
   /**
    * Returns the speech cache, or null if there is none, a voice profile is in use, SandFly default
-   * has a language or voice chosen, or the equalizer is set. The cache keeps speech by language,
-   * not by voice, so it could play speech made in another voice, and plays it on its own track,
-   * which the equalizer doesn't filter.
+   * has a language or voice chosen, the equalizer is set or the speech rate is boosted. The cache
+   * keeps speech by language, not by voice, so it could play speech made in another voice, and
+   * plays it on its own track, which the equalizer doesn't filter and the boost doesn't speed up.
    */
   private @Nullable SpeechCacheManager usableSpeechCache() {
-    return VoiceProfiles.chosenVoice() != null || equalizerValues != null
+    return VoiceProfiles.chosenVoice() != null || equalizerValues != null || rateBoost > 1f
         ? null
         : speechCacheManager;
   }
@@ -2748,6 +2754,7 @@ public class FailoverTextToSpeech {
     VoiceProfiles.setActive(profile);
     VoiceProfiles.setDefaultVoice(VoiceProfiles.readDefaultVoice(prefs));
     readProfileGoogleModel(prefs);
+    rateBoost = SpeechRateBoost.activeBoost(prefs);
     boolean profileChanged =
         profile == null ? previous != null : !profile.sameVoiceAs(previous);
     // SandFly default's language and voice are used only while no profile is.
@@ -3478,17 +3485,20 @@ public class FailoverTextToSpeech {
     }
     @Nullable LowLatencyAudio player = lowLatencyPlayer(usageOf(bundle), useNewerGoogleModel);
     if (player == null || utteranceId == null || TextUtils.isEmpty(text)) {
-      return engineSpeak(text, queueMode, bundle, utteranceId);
+      return engineSpeak(text, queueMode, withRateBoost(bundle), utteranceId);
     }
+    float boost = rateBoost;
     watchForEngineHang(queueMode, utteranceId);
     if (queueMode != QUEUE_ADD) {
       // The engine flushes its own queue for this queue mode. Every player, since the player for
       // speech changes with the speech volume setting.
       LowLatencyAudio.stopAllStreams();
     }
-    // In the newer Google mode, longer speech is made at the pace it plays. See
+    // In the newer Google mode, and with the rate boosted, longer speech is made at the pace it
+    // plays, since the engine's own playback is slower than SandFly's. See
     // synthesizeAtPlaybackPace.
-    boolean madeWithoutPlaying = text.length() <= MAX_UNPLAYED_CHARS || useNewerGoogleModel;
+    boolean madeWithoutPlaying =
+        text.length() <= MAX_UNPLAYED_CHARS || useNewerGoogleModel || boost > 1f;
     // The rate and pitch the engine makes the speech at, and how SandFly changes it from there.
     int engineRate = (int) floatParam(bundle, SpeechParam.RATE, 100f);
     int enginePitch = (int) floatParam(bundle, SpeechParam.PITCH, 100f);
@@ -3504,6 +3514,7 @@ public class FailoverTextToSpeech {
       streamPitch = enginePitch / 100f;
       enginePitch = 100;
     }
+    streamSpeed = SpeechRateBoost.streamSpeed(streamSpeed, boost);
     LowLatencyAudio.SpeechStream stream =
         player.openStream(
             utteranceId,
@@ -3571,9 +3582,26 @@ public class FailoverTextToSpeech {
       stream.discard();
       lowLatencyStreams.remove(utteranceId);
       lowLatencyRequests.remove(utteranceId);
-      return engineSpeak(text, queueMode, bundle, utteranceId);
+      return engineSpeak(text, queueMode, withRateBoost(bundle), utteranceId);
     }
     return result;
+  }
+
+  /**
+   * {@code bundle} for speech the engine plays itself, with its rate times the speech rate boost,
+   * up to the engine's highest rate, since that speech isn't sped up by SandFly.
+   */
+  private Bundle withRateBoost(Bundle bundle) {
+    float boost = rateBoost;
+    if (!(boost > 1f) || !bundle.containsKey(SpeechParam.RATE)) {
+      return bundle;
+    }
+    int rate = (int) floatParam(bundle, SpeechParam.RATE, 100f);
+    Bundle boosted = new Bundle(bundle);
+    boosted.putInt(
+        SpeechParam.RATE,
+        SpeechRateBoost.engineRate(rate, boost, SpeechRateBoost.maxEngineRate(ttsEngine)));
+    return boosted;
   }
 
   /**
@@ -4557,7 +4585,11 @@ public class FailoverTextToSpeech {
           }
           for (int i = 0; i < ids.size(); i++) {
             LowLatencyRequest said = requests.get(i);
-            engineSpeak(said.text(), QUEUE_ADD, said.bundle(), RESPOKEN_ID_PREFIX + ids.get(i));
+            engineSpeak(
+                said.text(),
+                QUEUE_ADD,
+                withRateBoost(said.bundle()),
+                RESPOKEN_ID_PREFIX + ids.get(i));
           }
         });
   }

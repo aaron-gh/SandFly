@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.input.TextEventFilter.TypingInput
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost
 import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -121,6 +122,16 @@ class ReadingControlValuesTest {
       )
       .commit()
     assertEquals(streams[FailoverTextToSpeech.STREAM_VALUES.size - 1], value(Setting.SPEECH_STREAM))
+  }
+
+  @Test
+  fun speechRateBoost_saysOffOrTheMultiple() {
+    assertEquals(off, value(Setting.SPEECH_RATE_BOOST))
+    prefs.edit().putString(SpeechRateBoost.PREF_KEY, "1.5").commit()
+    assertEquals(
+      context.getString(R.string.template_speech_rate_boost, "1.5"),
+      value(Setting.SPEECH_RATE_BOOST),
+    )
   }
 
   @Test
