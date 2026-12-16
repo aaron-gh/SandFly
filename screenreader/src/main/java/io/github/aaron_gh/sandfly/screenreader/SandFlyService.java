@@ -200,6 +200,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticL
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStream;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStream.TouchInteractingIndicator;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyIgnoredApps;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
@@ -1037,6 +1038,10 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Volume keys > double, triple and long presses of each volume key. */
   @Nullable private VolumeKeyCommands volumeKeyCommands;
+
+  /** Volume keys > Ignore volume keys in apps. */
+  private final VolumeKeyIgnoredApps volumeKeyIgnoredApps = new VolumeKeyIgnoredApps();
+
   /** Adjusts sliders and number pickers; skips slider steps that don't change the value. */
   @Nullable private NumberAdjustor numberAdjustor;
 
@@ -2234,6 +2239,18 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (TouchLock.onKeyEvent(keyEvent)) {
       ProHooks.onKeyTakenBefore(keyEvent);
       return true;
+    }
+    // Volume keys > Ignore volume keys in apps, with the app in front found as for Shortcut Menu.
+    // While SandFly is paused, the resume key works in these apps too.
+    if (volumeKeyIgnoredApps.passes(
+        keyEvent.getKeyCode(),
+        keyEvent.getAction(),
+        keyEvent.getRepeatCount(),
+        PauseController.isPaused() ? null : AppGestures.appShown())) {
+      if (keyEvent.getAction() == KeyEvent.ACTION_DOWN && keyEvent.getRepeatCount() == 0) {
+        VolumeKeyLog.note("Volume keys ignored in " + AppGestures.appShown());
+      }
+      return false;
     }
     // Volume up and down together, while touch isn't locked. Its command goes through
     // performAction, so SandFly Pro's remote control refuses Lock touch as from any gesture.
@@ -6024,6 +6041,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
       volumeKeyCommands.reload(prefs);
     }
+    volumeKeyIgnoredApps.reload(prefs);
     boolean speechVolumeWhileSpeaking =
         getBooleanPref(
             R.string.pref_volume_keys_speech_volume_while_speaking_key,
