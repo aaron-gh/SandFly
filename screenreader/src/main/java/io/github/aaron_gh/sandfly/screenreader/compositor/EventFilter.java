@@ -87,6 +87,7 @@ public class EventFilter {
   private final Compositor compositor;
   private VoiceActionDelegate voiceActionDelegate;
   private @Nullable CallerAnnouncer callerAnnouncer;
+  private @Nullable EarlyFocusHintListener earlyFocusHintListener;
 
   private AccessibilityFocusEventInterpreter accessibilityFocusEventInterpreter;
   private final GlobalVariables globalVariables;
@@ -100,6 +101,16 @@ public class EventFilter {
    * until the app's focus event for it is handled.
    */
   private @Nullable AccessibilityNodeInfoCompat focusEventNode;
+
+  /** Told when focus is spoken before the app's focus event, so that its usage hint waits for it. */
+  public interface EarlyFocusHintListener {
+    /** Called just before the focus of {@code node} is spoken early. */
+    void onEarlyFocusSpoken(
+        AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId);
+
+    /** Called when the focus whose hint {@link #onEarlyFocusSpoken} scheduled was not spoken. */
+    void onEarlyFocusNotSpoken(@Nullable EventId eventId);
+  }
 
   /** Works out which node a swipe from the focused node would most likely reach. */
   public interface TargetPredictor {
@@ -214,6 +225,24 @@ public class EventFilter {
   /** Sets what keeps the caller of incoming calls for Announce caller and Say caller. */
   public void setCallerAnnouncer(@Nullable CallerAnnouncer announcer) {
     callerAnnouncer = announcer;
+  }
+
+  /** Sets what schedules the usage hint of focus spoken before the app's focus event. */
+  public void setEarlyFocusHintListener(@Nullable EarlyFocusHintListener listener) {
+    earlyFocusHintListener = listener;
+  }
+
+  private void notifyEarlyFocusSpoken(
+      AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId) {
+    if (earlyFocusHintListener != null) {
+      earlyFocusHintListener.onEarlyFocusSpoken(node, info, eventId);
+    }
+  }
+
+  private void notifyEarlyFocusNotSpoken(@Nullable EventId eventId) {
+    if (earlyFocusHintListener != null) {
+      earlyFocusHintListener.onEarlyFocusNotSpoken(eventId);
+    }
   }
 
   public void setVoiceActionDelegate(VoiceActionDelegate delegate) {
@@ -556,11 +585,15 @@ public class EventFilter {
     SpeechHistory.onAccessibilityFocusSet(node.isPassword(), SystemClock.uptimeMillis());
     boolean spoken = true;
     try {
+      // The usage hint waits for the next utterance, which this is. The app's focus event for the
+      // node, which would schedule the hint otherwise, is not spoken.
+      notifyEarlyFocusSpoken(node, info, eventId);
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
     } catch (RuntimeException e) {
       // As after the action: the state was updated, so the app's event is spoken without updating
       // it again.
       LogUtils.e(TAG, "Cannot speak focus before setting it: %s", e);
+      notifyEarlyFocusNotSpoken(eventId);
       spoken = false;
     }
     spokenFirst = new SpokenFirst(focusedNode, node, saved, spoken);
@@ -646,6 +679,7 @@ public class EventFilter {
     // app's event must then not update it a second time, whether or not the speech succeeds:
     // moving the collection state twice would lose "list, N items" or "in table".
     lastHoverEnteredNode = null;
+    boolean hintScheduled = false;
     try {
       globalVariables.updateStateFromFocusedNode(node);
       globalVariables.updateCollectionStateFromFocusedNode(node, event);
@@ -667,11 +701,16 @@ public class EventFilter {
         onFocusMoved(node);
         return true;
       }
+      hintScheduled = true;
+      notifyEarlyFocusSpoken(node, info, eventId);
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
     } catch (RuntimeException e) {
       // Something on the way to speech needed more than a Backtalk-made event has. Leave the
       // focus to be spoken from the app's event rather than stop Backtalk.
       LogUtils.e(TAG, "Cannot speak focus early: %s", e);
+      if (hintScheduled) {
+        notifyEarlyFocusNotSpoken(eventId);
+      }
       earlyFocusSpeech.addStateUpdated(node, actionTime);
       onFocusMoved(node);
       return true;

@@ -29,6 +29,9 @@ import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation.ID.Value;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusMatch;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusSpeech;
+import io.github.aaron_gh.sandfly.screenreader.compositor.EventFilter;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.utils.SandFlyFeatureSupport;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener;
@@ -46,7 +49,10 @@ import com.google.common.collect.ImmutableList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Filters events that cause hints. */
-public class HintEventInterpreter implements AccessibilityEventListener, InterpretationConsumer {
+public class HintEventInterpreter
+    implements AccessibilityEventListener,
+        InterpretationConsumer,
+        EventFilter.EarlyFocusHintListener {
 
   ///////////////////////////////////////////////////////////////////////////////////////
   // Constants
@@ -64,6 +70,8 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
   private final Context context;
   private ActorState actorState;
   private Pipeline.InterpretationReceiver pipelineInterpretationReceiver;
+  // What was done early for focus events; null when focus is never spoken early.
+  private @Nullable EarlyFocusSpeech earlyFocusSpeech;
   // The misspelled word the last spelling hint was for, while the cursor stays on it.
   private @Nullable String lastHintedTypo;
   // Whether Proofread is in the reading controls in use; spelling hints are off without it.
@@ -88,12 +96,56 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
     this.typoHintOn = typoHintOn;
   }
 
+  public void setEarlyFocusSpeech(@Nullable EarlyFocusSpeech earlyFocusSpeech) {
+    this.earlyFocusSpeech = earlyFocusSpeech;
+  }
+
   ///////////////////////////////////////////////////////////////////////////////////////
   // Methods
 
   @Override
   public int getEventTypes() {
     return MASK_EVENTS_HANDLED_BY_PROCESSOR_A11Y_HINTS;
+  }
+
+  /**
+   * Schedules the usage hint of {@code node} just before its focus is spoken early, so that the
+   * hint waits for that utterance. The app's focus event for the node then schedules nothing.
+   */
+  @Override
+  public void onEarlyFocusSpoken(
+      AccessibilityNodeInfoCompat node, FocusActionInfo info, @Nullable EventId eventId) {
+    if (skipsNodeHint(info)) {
+      return;
+    }
+    pipelineInterpretationReceiver.input(
+        eventId,
+        /* event= */ null,
+        Interpretation.HintableEvent.earlyFocus(
+            node,
+            info.forceFeedbackEvenIfAudioPlaybackActive(),
+            info.forceFeedbackEvenIfMicrophoneActive()));
+  }
+
+  /** Cancels the hint {@link #onEarlyFocusSpoken} scheduled, as the focus was not spoken. */
+  @Override
+  public void onEarlyFocusNotSpoken(@Nullable EventId eventId) {
+    pipelineInterpretationReceiver.input(
+        eventId, /* event= */ null, Interpretation.HintableEvent.cancelFocusHint());
+  }
+
+  /** Whether focus set with {@code focusActionInfo} has no node hint. */
+  private static boolean skipsNodeHint(@Nullable FocusActionInfo focusActionInfo) {
+    if (focusActionInfo == null) {
+      return false;
+    }
+    if (focusActionInfo.forceMuteFeedback) {
+      return true;
+    }
+    // We don't announce node hints when navigating with micro granularity.
+    return (focusActionInfo.navigationAction != null)
+        && (focusActionInfo.navigationAction.originalNavigationGranularity != null)
+        && focusActionInfo.navigationAction.originalNavigationGranularity.isMicroGranularity();
   }
 
   /** Filters out events that are not hintable, merging actor-state data with event. */
@@ -118,20 +170,19 @@ public class HintEventInterpreter implements AccessibilityEventListener, Interpr
 
     // Schedule delayed hint for accessibility-focus event.
     if (eventType == AccessibilityEventCompat.TYPE_VIEW_ACCESSIBILITY_FOCUSED) {
+      // Focus spoken early had its hint scheduled then, and a focus event older than focus spoken
+      // early is not spoken, so neither schedules a hint. Asked before the speech of the event
+      // forgets the node it matches.
+      EarlyFocusMatch earlyFocus =
+          (earlyFocusSpeech == null) ? EarlyFocusMatch.NONE : earlyFocusSpeech.match(event);
+      if (earlyFocus == EarlyFocusMatch.SPOKEN || earlyFocus == EarlyFocusMatch.STALE) {
+        return;
+      }
+
       FocusActionInfo focusActionInfo =
           actorState.getFocusHistory().getFocusActionInfoFromEvent(event);
-
-      if (focusActionInfo != null) {
-        if (focusActionInfo.forceMuteFeedback) {
-          return;
-        }
-        // We don't announce node hints when navigating with micro granularity.
-        if ((focusActionInfo.navigationAction != null)
-            && (focusActionInfo.navigationAction.originalNavigationGranularity != null)
-            && focusActionInfo.navigationAction.originalNavigationGranularity
-                .isMicroGranularity()) {
-          return;
-        }
+      if (skipsNodeHint(focusActionInfo)) {
+        return;
       }
 
       AccessibilityNodeInfoCompat source = AccessibilityNodeInfoUtils.toCompat(event.getSource());

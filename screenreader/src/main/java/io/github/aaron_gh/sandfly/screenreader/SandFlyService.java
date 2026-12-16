@@ -3799,6 +3799,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     DirectionNavigationInterpreter directionNavigationInterpreter =
         new DirectionNavigationInterpreter(this);
     HintEventInterpreter hintEventInterpreter = new HintEventInterpreter(this);
+    hintEventInterpreter.setEarlyFocusSpeech(earlyFocusSpeech);
 
     passThroughModeActor = new PassThroughModeActor(this);
     speechRateAndPitchActor = new SpeechRateAndPitchActor(this);
@@ -4290,6 +4291,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);
+    eventFilter.setEarlyFocusHintListener(hintEventInterpreter);
     focuser.setFocusSetListener(
         new FocusManagerInternal.FocusSetListener() {
           @Override

@@ -712,6 +712,24 @@ public final class Mappers {
       return result;
     }
 
+    /** The node whose focus is spoken before the app's focus event, or null. */
+    public @Nullable AccessibilityNodeInfoCompat earlyFocusNode(int depth) {
+      @Nullable AccessibilityNodeInfoCompat node =
+          (interpretation instanceof Interpretation.HintableEvent)
+              ? ((Interpretation.HintableEvent) interpretation).earlyFocusNode
+              : null;
+      LogDepth.logVar(LOG_TAG, ++depth, "earlyFocusNode", node);
+      return node;
+    }
+
+    public boolean cancelFocusHint(int depth) {
+      boolean result =
+          (interpretation instanceof Interpretation.HintableEvent)
+              && ((Interpretation.HintableEvent) interpretation).cancelFocusHint;
+      LogDepth.logVar(LOG_TAG, ++depth, "cancelFocusHint", result);
+      return result;
+    }
+
     @Override
     public String toString() {
       return "interpretation=" + interpretation + " event=" + event;

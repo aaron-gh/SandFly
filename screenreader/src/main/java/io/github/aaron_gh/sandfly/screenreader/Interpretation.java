@@ -287,11 +287,55 @@ public abstract class Interpretation {
     public final boolean forceFeedbackEvenIfAudioPlaybackActive;
     public final boolean forceFeedbackEvenIfMicrophoneActive;
 
+    /**
+     * The node whose focus is spoken before the app's focus event arrives, or null when the hint
+     * comes from an event.
+     */
+    public final @Nullable AccessibilityNodeInfoCompat earlyFocusNode;
+
+    /** Whether this only cancels the focus hint that waits, as the focus spoken early failed. */
+    public final boolean cancelFocusHint;
+
     public HintableEvent(
         boolean forceFeedbackEvenIfAudioPlaybackActive,
         boolean forceFeedbackEvenIfMicrophoneActive) {
+      this(
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          /* earlyFocusNode= */ null,
+          /* cancelFocusHint= */ false);
+    }
+
+    private HintableEvent(
+        boolean forceFeedbackEvenIfAudioPlaybackActive,
+        boolean forceFeedbackEvenIfMicrophoneActive,
+        @Nullable AccessibilityNodeInfoCompat earlyFocusNode,
+        boolean cancelFocusHint) {
       this.forceFeedbackEvenIfAudioPlaybackActive = forceFeedbackEvenIfAudioPlaybackActive;
       this.forceFeedbackEvenIfMicrophoneActive = forceFeedbackEvenIfMicrophoneActive;
+      this.earlyFocusNode = earlyFocusNode;
+      this.cancelFocusHint = cancelFocusHint;
+    }
+
+    /** The hint of {@code node}, whose focus is spoken before the app's focus event arrives. */
+    public static HintableEvent earlyFocus(
+        AccessibilityNodeInfoCompat node,
+        boolean forceFeedbackEvenIfAudioPlaybackActive,
+        boolean forceFeedbackEvenIfMicrophoneActive) {
+      return new HintableEvent(
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          node,
+          /* cancelFocusHint= */ false);
+    }
+
+    /** Cancels the focus hint that waits. */
+    public static HintableEvent cancelFocusHint() {
+      return new HintableEvent(
+          /* forceFeedbackEvenIfAudioPlaybackActive= */ false,
+          /* forceFeedbackEvenIfMicrophoneActive= */ false,
+          /* earlyFocusNode= */ null,
+          /* cancelFocusHint= */ true);
     }
 
     @Override
@@ -301,13 +345,18 @@ public abstract class Interpretation {
           && (this.forceFeedbackEvenIfAudioPlaybackActive
               == other.forceFeedbackEvenIfAudioPlaybackActive)
           && (this.forceFeedbackEvenIfMicrophoneActive
-              == other.forceFeedbackEvenIfMicrophoneActive);
+              == other.forceFeedbackEvenIfMicrophoneActive)
+          && Objects.equals(this.earlyFocusNode, other.earlyFocusNode)
+          && (this.cancelFocusHint == other.cancelFocusHint);
     }
 
     @Override
     public int hashCode() {
       return Objects.hash(
-          forceFeedbackEvenIfAudioPlaybackActive, forceFeedbackEvenIfMicrophoneActive);
+          forceFeedbackEvenIfAudioPlaybackActive,
+          forceFeedbackEvenIfMicrophoneActive,
+          earlyFocusNode,
+          cancelFocusHint);
     }
 
     @Override
@@ -318,6 +367,8 @@ public abstract class Interpretation {
               "forceFeedbackEvenIfAudioPlaybackActive", forceFeedbackEvenIfAudioPlaybackActive),
           StringBuilderUtils.optionalTag(
               "forceFeedbackEvenIfMicrophoneActive", forceFeedbackEvenIfMicrophoneActive),
+          ((earlyFocusNode == null) ? null : "earlyFocusNode=" + toStringShort(earlyFocusNode)),
+          StringBuilderUtils.optionalTag("cancelFocusHint", cancelFocusHint),
           "}");
     }
   }

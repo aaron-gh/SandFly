@@ -108,8 +108,10 @@ class EarlyFocusSpeech(clock: () -> Long = SystemClock::uptimeMillis) {
   }
 
   /** Whether the state that follows focus has already been updated for [event], or it is stale. */
-  fun isHandled(event: AccessibilityEvent): Boolean =
-    match(event, consume = false) != EarlyFocusMatch.NONE
+  fun isHandled(event: AccessibilityEvent): Boolean = match(event) != EarlyFocusMatch.NONE
+
+  /** Returns what was already done for [event], without forgetting the node it matched. */
+  fun match(event: AccessibilityEvent): EarlyFocusMatch = match(event, consume = false)
 
   /**
    * Returns what was already done for [event], and forgets the node it matched, so that a later
