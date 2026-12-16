@@ -9183,4 +9183,6 @@
     <string name="chart_ai_unavailable">Reading a chart in an image needs AI image descriptions</string>
     <!-- Spoken when the AI service finds no chart in the image. [CHAR_LIMIT=NONE] -->
     <string name="chart_ai_no_data">No chart data in this image</string>
+    <!-- Hint of the search field at the top of the Direct touch settings screen, which lists the apps whose names match the text typed. [CHAR LIMIT=40] -->
+    <string name="direct_touch_search_hint">Search apps</string>
 </resources>

@@ -253,15 +253,21 @@ class AppNameSearch(
      * Google Maps for "ma", then those with a capitalised part of a word that does, such as YouTube
      * for "tube". Case, spaces and accents don't count.
      */
-    fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> {
+    fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> =
+      matching(apps, letters) { it.label }
+
+    /** The [items] whose name, which [label] gives, matches [letters], as [matching] apps. */
+    fun <T> matching(items: List<T>, letters: String, label: (T) -> String): List<T> {
       val key = normalize(letters)
       if (key.isEmpty()) return emptyList()
-      val (starts, others) = apps.partition { normalize(it.label).startsWith(key) }
+      val (starts, others) = items.partition { normalize(label(it)).startsWith(key) }
       val (laterWords, rest) =
-        others.partition { app -> wordsOf(app.label).drop(1).any { normalize(it).startsWith(key) } }
+        others.partition { item ->
+          wordsOf(label(item)).drop(1).any { normalize(it).startsWith(key) }
+        }
       val camelCase =
-        rest.filter { app ->
-          wordsOf(app.label).any { word ->
+        rest.filter { item ->
+          wordsOf(label(item)).any { word ->
             camelCaseParts(word).drop(1).any { normalize(it).startsWith(key) }
           }
         }
