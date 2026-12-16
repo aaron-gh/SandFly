@@ -18,7 +18,6 @@ package io.github.aaron_gh.sandfly.material.preference;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.os.Bundle;
 import android.util.AttributeSet;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -27,6 +26,7 @@ import androidx.core.view.AccessibilityDelegateCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat;
+import androidx.core.view.accessibility.AccessibilityViewCommand;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceViewHolder;
@@ -43,6 +43,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
   private static final String STATE_FILE = "collapsible_categories";
   private static final CategoryDelegate CATEGORY_DELEGATE = new CategoryDelegate();
+  private static final AccessibilityViewCommand EXPAND = (view, args) -> toggle(view, false);
+  private static final AccessibilityViewCommand COLLAPSE = (view, args) -> toggle(view, true);
 
   private boolean collapsible;
   private boolean collapsed;
@@ -189,6 +191,20 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     // delegate instead makes a loop once the row is bound again, as the list then keeps the
     // wrapper as the row's own delegate.
     ViewCompat.setAccessibilityDelegate(view, CATEGORY_DELEGATE);
+    // The settings list replaces the row's delegate with its own, which doesn't call this one. The
+    // list's delegate asks the category for the node info, and actions kept on the view work with
+    // any delegate.
+    boolean toggleable = collapsible && isToggleable();
+    ViewCompat.replaceAccessibilityAction(
+        view,
+        AccessibilityActionCompat.ACTION_EXPAND,
+        null,
+        toggleable && collapsed ? EXPAND : null);
+    ViewCompat.replaceAccessibilityAction(
+        view,
+        AccessibilityActionCompat.ACTION_COLLAPSE,
+        null,
+        toggleable && !collapsed ? COLLAPSE : null);
     // The state is spoken as the state description, not as the summary text.
     View summaryView = holder.findViewById(android.R.id.summary);
     if (summaryView != null) {
@@ -201,9 +217,52 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     }
   }
 
+  /** Expands or collapses the category bound to {@code view}. Returns whether it could. */
+  private static boolean toggle(View view, boolean collapse) {
+    @Nullable AccessibilitySuitePreferenceCategory category = CategoryDelegate.categoryOf(view);
+    if (category == null || !category.isToggleable()) {
+      return false;
+    }
+    category.setCollapsed(collapse);
+    return true;
+  }
+
+  /**
+   * Adds the button role, the expanded state and the expand or collapse action of {@code category}
+   * to {@code info}, when there is something to expand or collapse.
+   */
+  private static void describe(
+      AccessibilitySuitePreferenceCategory category, AccessibilityNodeInfoCompat info) {
+    if (!category.isToggleable()) {
+      return;
+    }
+    info.setClassName(Button.class.getName());
+    info.addAction(
+        category.collapsed
+            ? AccessibilityActionCompat.ACTION_EXPAND
+            : AccessibilityActionCompat.ACTION_COLLAPSE);
+    if (Build.VERSION.SDK_INT >= 36) {
+      info.unwrap()
+          .setExpandedState(
+              category.collapsed
+                  ? AccessibilityNodeInfo.EXPANDED_STATE_COLLAPSED
+                  : AccessibilityNodeInfo.EXPANDED_STATE_FULL);
+    }
+  }
+
+  /** Called by the settings list's accessibility delegate for the row of this category. */
+  @SuppressWarnings("deprecation")
+  @Override
+  public void onInitializeAccessibilityNodeInfo(AccessibilityNodeInfoCompat info) {
+    super.onInitializeAccessibilityNodeInfo(info);
+    if (collapsible) {
+      describe(this, info);
+    }
+  }
+
   /**
    * Exposes the button role, the expanded state and the expand and collapse actions of the
-   * category bound to the row, when there is something to expand or collapse.
+   * category bound to the row, in lists that keep the row's own delegate.
    */
   private static final class CategoryDelegate extends AccessibilityDelegateCompat {
     private static @Nullable AccessibilitySuitePreferenceCategory categoryOf(View host) {
@@ -217,34 +276,9 @@ public class AccessibilitySuitePreferenceCategory extends PreferenceCategory {
     public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfoCompat info) {
       super.onInitializeAccessibilityNodeInfo(host, info);
       @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
-      if (category == null || !category.isToggleable()) {
-        return;
+      if (category != null) {
+        describe(category, info);
       }
-      info.setClassName(Button.class.getName());
-      info.addAction(
-          category.collapsed
-              ? AccessibilityActionCompat.ACTION_EXPAND
-              : AccessibilityActionCompat.ACTION_COLLAPSE);
-      if (Build.VERSION.SDK_INT >= 36) {
-        info.unwrap()
-            .setExpandedState(
-                category.collapsed
-                    ? AccessibilityNodeInfo.EXPANDED_STATE_COLLAPSED
-                    : AccessibilityNodeInfo.EXPANDED_STATE_FULL);
-      }
-    }
-
-    @Override
-    public boolean performAccessibilityAction(View host, int action, @Nullable Bundle args) {
-      @Nullable AccessibilitySuitePreferenceCategory category = categoryOf(host);
-      if (category != null
-          && category.isToggleable()
-          && (action == AccessibilityNodeInfoCompat.ACTION_EXPAND
-              || action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE)) {
-        category.setCollapsed(action == AccessibilityNodeInfoCompat.ACTION_COLLAPSE);
-        return true;
-      }
-      return super.performAccessibilityAction(host, action, args);
     }
   }
 
