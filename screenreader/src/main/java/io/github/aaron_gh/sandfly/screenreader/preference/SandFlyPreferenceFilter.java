@@ -194,6 +194,10 @@ public class SandFlyPreferenceFilter {
     ONE_FINGER_TAP_TIME(
         R.string.pref_one_finger_tap_time_key,
         HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    // Android's own touch exploration runs double-tap and hold's command already.
+    DOUBLE_TAP_AND_HOLD(
+        R.string.pref_double_tap_and_hold_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPE_START_TIME(
         R.string.pref_swipe_start_time_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPES_BEFORE_LIFT(
