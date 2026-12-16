@@ -101,12 +101,12 @@
     <string name="chart_end">конец ряда</string>
     <string name="chart_first_series">первый ряд</string>
     <string name="chart_highest">наивысшая точка: %1$s, %2$s</string>
-    <string name="chart_largest">самый большой сектор: %1$s, %2$d%</string>
+    <string name="chart_largest">самый большой сектор: %1$s, %2$d%%</string>
     <string name="chart_last_series">последний ряд</string>
     <string name="chart_line">линейная диаграмма</string>
     <string name="chart_lowest">наименьшая точка: %1$s, %2$s</string>
     <string name="chart_one_series">единственный ряд</string>
-    <string name="chart_percent">%1$d%</string>
+    <string name="chart_percent">%1$d%%</string>
     <string name="chart_pie">круговая диаграмма</string>
     <string name="chart_point_of">точка %1$d из %2$d</string>
     <plurals name="chart_points">
@@ -157,7 +157,7 @@
     <string name="seq_dna">Последовательность ДНК</string>
     <string name="seq_end">конец последовательности</string>
     <string name="seq_end_of_codon">конец кодона</string>
-    <string name="seq_gc">GC-состав: %1$d%</string>
+    <string name="seq_gc">GC-состав: %1$d%%</string>
     <string name="seq_glutamic_acid">глутаминовая кислота</string>
     <string name="seq_glutamine">глутамин</string>
     <string name="seq_glycine">глицин</string>
