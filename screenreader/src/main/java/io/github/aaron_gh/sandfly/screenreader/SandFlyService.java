@@ -3421,6 +3421,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     return instance;
   }
 
+  /** Returns whether a braille display is connected and used for typing. */
+  public boolean isBrailleDisplayConnected() {
+    return brailleDisplay != null && brailleDisplay.isBrailleDisplayConnectedAndNotSuspended();
+  }
+
   /**
    * Notes a Back that one of SandFly's own screens runs, such as its settings showing the screen
    * before in the same window, so that focus returns to the item activated there. Called on the

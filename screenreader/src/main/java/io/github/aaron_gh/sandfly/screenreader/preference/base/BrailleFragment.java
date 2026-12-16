@@ -21,6 +21,7 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import androidx.preference.Preference;
 import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
 
@@ -56,14 +57,32 @@ public class BrailleFragment extends SandFlyBaseFragment {
     if (!FeatureSupport.supportBrailleKeyboard(context)) {
       PreferenceSettingsUtils.hidePreference(
           context, getPreferenceScreen(), R.string.pref_brailleime_key);
-    } else if (!context
-        .getPackageManager()
-        .hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_JAZZHAND)) {
-      Preference brailleKeyboard = findPreferenceByResId(R.string.pref_brailleime_key);
-      if (brailleKeyboard != null) {
-        brailleKeyboard.setEnabled(false);
-        brailleKeyboard.setSummary(R.string.summary_pref_brailleime_disabled);
-      }
     }
+  }
+
+  @Override
+  public void onResume() {
+    super.onResume();
+    updateBrailleKeyboardPreference();
+  }
+
+  /**
+   * Disables the braille keyboard settings on a device with too few touch points, unless a braille
+   * display is connected to type with.
+   */
+  private void updateBrailleKeyboardPreference() {
+    Context context = getContext();
+    Preference brailleKeyboard = findPreferenceByResId(R.string.pref_brailleime_key);
+    if (context == null || brailleKeyboard == null) {
+      return;
+    }
+    SandFlyService service = SandFlyService.getInstance();
+    boolean usable =
+        context
+                .getPackageManager()
+                .hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN_MULTITOUCH_JAZZHAND)
+            || (service != null && service.isBrailleDisplayConnected());
+    brailleKeyboard.setEnabled(usable);
+    brailleKeyboard.setSummary(usable ? null : getText(R.string.summary_pref_brailleime_disabled));
   }
 }
