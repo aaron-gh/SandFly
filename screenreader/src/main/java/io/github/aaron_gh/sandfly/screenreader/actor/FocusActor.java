@@ -252,18 +252,20 @@ public class FocusActor implements UserInputEventListener {
 
   /**
    * Activates {@code focus} in an app with Double tap taps the screen on. An item whose click the
-   * app handles itself ({@link DoubleTapTapsApps#clicksFirst}) is clicked, and tapped only when the
-   * app doesn't take the click; other items are tapped. Where the item can't be tapped, it is
-   * clicked as usual.
+   * app handles itself ({@link DoubleTapTapsApps#clicksFirst}), or the caption of a button ({@link
+   * CaptionButtons}), is clicked, and tapped only when the app doesn't take the click; other items
+   * are tapped. Where the item can't be tapped, it is clicked as usual.
    */
   private boolean clickThenTap(AccessibilityNodeInfoCompat focus, EventId eventId) {
     if (pipeline == null) {
       return false;
     }
     AccessibilityNodeInfoCompat target = Scripts.actionTarget(focus, false);
-    if (!DoubleTapTapsApps.clicksFirst(
-        target.isClickable(),
-        AccessibilityNodeInfoUtils.getActionLabelById(target, ACTION_CLICK.getId()))) {
+    // A tap on a caption misses its button, which the caption's click reaches.
+    if (CaptionButtons.buttonOf(target) == null
+        && !DoubleTapTapsApps.clicksFirst(
+            target.isClickable(),
+            AccessibilityNodeInfoUtils.getActionLabelById(target, ACTION_CLICK.getId()))) {
       return touchFocus(focus, eventId) || clickNode(focus, eventId);
     }
     return sendClick(target, eventId) || touchFocus(focus, eventId) || tapForClick(target);
@@ -278,9 +280,9 @@ public class FocusActor implements UserInputEventListener {
   }
 
   /**
-   * Activates {@code node} with a click the app answers: a link inside it, its click action, or the
-   * click action of the item around it when it is text inside an item. Returns whether the app took
-   * the click.
+   * Activates {@code node} with a click the app answers: a link inside it, its click action, the
+   * click action of the item around it when it is text inside an item, or the click action of the
+   * button it is the caption of ({@link CaptionButtons}). Returns whether the app took the click.
    */
   private boolean sendClick(AccessibilityNodeInfoCompat node, EventId eventId) {
     // Drop the focused item's usage hint, which would otherwise be spoken after the item is
@@ -305,6 +307,16 @@ public class FocusActor implements UserInputEventListener {
       boolean clicked =
           pipeline.returnFeedback(eventId, Feedback.nodeAction(item, ACTION_CLICK.getId()));
       noteActivation("Activate with the click action of the item around the text", item, clicked);
+      if (clicked) {
+        return true;
+      }
+    }
+    AccessibilityNodeInfoCompat button = CaptionButtons.buttonOf(node);
+    if (button != null) {
+      boolean clicked =
+          pipeline.returnFeedback(eventId, Feedback.nodeAction(button, ACTION_CLICK.getId()));
+      noteActivation(
+          "Activate with the click action of the button the caption names", button, clicked);
       if (clicked) {
         return true;
       }
