@@ -30,6 +30,9 @@ public interface SandFlyForBrailleCommon {
    */
   void speakTyped(CharSequence text);
 
+  /** Plays the sound of the insertion point moving in a text field. */
+  default void playInsertionPointMovedSound() {}
+
   /** Gets TalkBack's feedback controller. */
   FeedbackController getFeedBackController();
 }
