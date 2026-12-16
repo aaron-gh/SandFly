@@ -284,6 +284,26 @@ class JumpToNextRowTest {
     assertNull(same())
   }
 
+  @Test
+  fun doesNotScrollAgainWhenFocusMovedOrTheRowWasRebound() {
+    val pivot = node().apply { text = "Original" }
+    val current = AccessibilityNodeInfoCompat.obtain(pivot)
+    fun same() = FocusProcessorForLogicalNavigation.samePivotAfterRowDetached(pivot, current)
+    assertFalse(same())
+    current.isAccessibilityFocused = true
+    assertTrue(same())
+    current.isVisibleToUser = false
+    assertFalse(same())
+    current.isVisibleToUser = true
+    current.text = "Replacement"
+    assertFalse(same())
+    val other = node().apply {
+      text = "Original"
+      isAccessibilityFocused = true
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.samePivotAfterRowDetached(pivot, other))
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,
