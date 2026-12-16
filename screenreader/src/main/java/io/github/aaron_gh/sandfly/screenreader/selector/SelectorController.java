@@ -2323,7 +2323,8 @@ public class SelectorController implements UserInputEventListener {
 
   /** The index in {@code entries} of the selected reading control, or -1. */
   private int currentRotorIndex(List<Object> entries) {
-    @Nullable ScriptReadingControl current = currentScriptControl(dynamicControls());
+    @Nullable ScriptReadingControl current =
+        scriptControlKey == null ? null : currentScriptControl(dynamicControls());
     Setting setting = getCurrentSetting(context, prefs);
     for (int i = 0; i < entries.size(); i++) {
       Object entry = entries.get(i);
@@ -2834,10 +2835,9 @@ public class SelectorController implements UserInputEventListener {
 
   /**
    * Filter settings based on device and the focused node. Filter out the settings turned off by
-   * users in selector preferences.
+   * users in selector preferences. Each call reads the focused node.
    */
-  @VisibleForTesting
-  ImmutableList<Setting> getFilteredSettings() {
+  public ImmutableList<Setting> getFilteredSettings() {
     return getFilteredSettings(accessibilityFocusMonitor.getAccessibilityFocus(false));
   }
 
