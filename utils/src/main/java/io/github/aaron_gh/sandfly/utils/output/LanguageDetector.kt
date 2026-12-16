@@ -46,9 +46,6 @@ import java.util.concurrent.ConcurrentHashMap
  */
 object LanguageDetector {
 
-  /** A piece shorter than this many letters isn't given to [LanguageGuesser]. */
-  const val MIN_GUESS_LETTERS = 12
-
   // Script groups for the Chinese, Japanese and Korean scripts.
   private const val HAN = "Hani"
   private const val KANA = "Kana"
@@ -270,7 +267,7 @@ object LanguageDetector {
     }
     if (state.identifyFromWords && guesser != null) {
       val pieceText = text.subSequence(piece.start, piece.end).toString()
-      if (pieceText.count { Character.isLetter(it) } >= MIN_GUESS_LETTERS) {
+      if (pieceText.count { Character.isLetter(it) } >= state.minGuessLetters) {
         val guessed = guesser.guess(pieceText, candidates.map { it.language })
         candidates.firstOrNull { it.language == guessed }?.let {
           return it

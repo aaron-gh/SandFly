@@ -1930,6 +1930,7 @@
     <string name="title_pref_line_breaks_as_spaces">Odczytuj podziały wierszy jak spacje</string>
     <string name="title_pref_language_voices">Głosy dla poszczególnych języków</string>
     <string name="title_pref_identify_languages_from_words">Rozpoznawaj język na podstawie słów</string>
+    <string name="title_pref_identify_languages_min_letters">Liczba liter potrzebna do rozpoznania języka</string>
     <string name="title_pref_add_language">Dodaj język</string>
     <string name="title_pref_remove_language">Usuń język</string>
     <string name="title_pref_script_language">Pismo: %1$s</string>

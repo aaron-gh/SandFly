@@ -4913,6 +4913,21 @@
   <string name="shortcut_value_toggle_equalizer" translatable="false">TOGGLE_EQUALIZER</string>
   <string name="shortcut_value_toggle_focus_indicator" translatable="false">TOGGLE_FOCUS_INDICATOR</string>
   <string name="shortcut_value_toggle_switch_languages" translatable="false">TOGGLE_SWITCH_LANGUAGES</string>
+  <!-- The choices of Letters needed to identify a language. -->
+  <string-array name="pref_identify_languages_min_letters_values" translatable="false">
+    <item>4</item>
+    <item>5</item>
+    <item>6</item>
+    <item>7</item>
+    <item>8</item>
+    <item>9</item>
+    <item>10</item>
+    <item>11</item>
+    <item>12</item>
+    <item>13</item>
+    <item>14</item>
+    <item>15</item>
+  </string-array>
   <string name="shortcut_value_toggle_identify_languages_from_words" translatable="false">TOGGLE_IDENTIFY_LANGUAGES_FROM_WORDS</string>
   <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_speech_earpiece" translatable="false">TOGGLE_SPEECH_EARPIECE</string>
