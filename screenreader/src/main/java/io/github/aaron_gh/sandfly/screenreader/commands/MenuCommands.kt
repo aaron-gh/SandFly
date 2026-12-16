@@ -181,6 +181,20 @@ object MenuCommands {
       R.id.screen_recognition_replace_menu,
     )
     add(
+      R.string.pref_show_context_menu_explore_screen_setting_key,
+      R.bool.pref_show_context_menu_explore_screen_default,
+      SandflyAi.COMMAND_EXPLORE_SCREEN,
+      false,
+      R.id.explore_screen_menu,
+    )
+    add(
+      R.string.pref_show_context_menu_explore_image_setting_key,
+      R.bool.pref_show_context_menu_explore_image_default,
+      SandflyAi.COMMAND_EXPLORE_IMAGE,
+      false,
+      R.id.explore_image_menu,
+    )
+    add(
       R.string.pref_show_context_menu_remote_control_setting_key,
       R.bool.pref_show_context_menu_remote_control_default,
       SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS,

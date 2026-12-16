@@ -585,6 +585,14 @@ object SettingsIndex {
       R.string.pref_show_context_menu_screen_recognition_replace_setting_key,
     )
     hideIf(
+      SandflyAi.COMMAND_EXPLORE_SCREEN !in proCommands,
+      R.string.pref_show_context_menu_explore_screen_setting_key,
+    )
+    hideIf(
+      SandflyAi.COMMAND_EXPLORE_IMAGE !in proCommands,
+      R.string.pref_show_context_menu_explore_image_setting_key,
+    )
+    hideIf(
       SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS !in proCommands,
       R.string.pref_show_context_menu_remote_control_setting_key,
     )
