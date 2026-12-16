@@ -53,9 +53,38 @@ class ImportedTableFilesTest {
     assertEquals("x.ctb", ImportedTableFiles.safeName("../../x.ctb"))
     assertEquals("x.ctb", ImportedTableFiles.safeName("..\\..\\x.ctb"))
     assertEquals("x.ctb", ImportedTableFiles.safeName("primary:Download/x.ctb"))
-    assertEquals("my_table__1_.ctb", ImportedTableFiles.safeName("my table (1).ctb"))
-    assertEquals("a_b.ctb", ImportedTableFiles.safeName("a,b.ctb"))
-    assertEquals("___.utb", ImportedTableFiles.safeName("नेप.utb"))
+    assertTrue(ImportedTableFiles.safeName("my table (1).ctb")!!.matches(Regex("my_table__1_-[0-9a-f]{8}\\.ctb")))
+    assertTrue(ImportedTableFiles.safeName("a,b.ctb")!!.matches(Regex("a_b-[0-9a-f]{8}\\.ctb")))
+    assertTrue(ImportedTableFiles.safeName("नेप.utb")!!.matches(Regex("___-[0-9a-f]{8}\\.utb")))
+  }
+
+  @Test
+  fun safeNamesOfNamesInOtherScriptsDiffer() {
+    val nepali = ImportedTableFiles.safeName("नेपाली.ctb")!!
+    val hindi = ImportedTableFiles.safeName("हिन्दी.ctb")!!
+    assertTrue(nepali != hindi)
+    // The same name is kept under the same file, so importing it again replaces it.
+    assertEquals(nepali, ImportedTableFiles.safeName("Download/नेपाली.ctb"))
+    // A kept name is its own safe name, as the list of tables checks.
+    assertEquals(nepali, ImportedTableFiles.safeName(nepali))
+  }
+
+  @Test
+  fun safeNameShortensLongNamesInOtherScripts() {
+    val name = ImportedTableFiles.safeName("न".repeat(300) + ".ctb")!!
+    assertEquals(100, name.length)
+    assertTrue(name.endsWith(".ctb"))
+    assertTrue(name != ImportedTableFiles.safeName("न".repeat(299) + ".ctb"))
+  }
+
+  @Test
+  fun shownNameKeepsTheNameWithoutTheExtension() {
+    assertEquals("नेपाली", ImportedTableFiles.shownName("नेपाली.ctb"))
+    assertEquals("my table (1)", ImportedTableFiles.shownName("primary:Download/my table (1).ctb"))
+    assertEquals("ne.custom", ImportedTableFiles.shownName("ne.custom.utb"))
+    assertEquals("ab", ImportedTableFiles.shownName("a\u0000b.ctb"))
+    assertNull(ImportedTableFiles.shownName(null))
+    assertNull(ImportedTableFiles.shownName(" .ctb"))
   }
 
   @Test

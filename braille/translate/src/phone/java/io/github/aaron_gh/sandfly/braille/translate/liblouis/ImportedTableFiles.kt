@@ -17,6 +17,8 @@
 package io.github.aaron_gh.sandfly.braille.translate.liblouis
 
 import java.nio.charset.Charset
+import java.util.Locale
+import java.util.zip.CRC32
 
 /**
  * The checks of imported liblouis files that need no liblouis: their names, metadata and include
@@ -55,20 +57,45 @@ object ImportedTableFiles {
   /**
    * The file name to keep [displayName] under: its last path segment, with characters other than
    * letters, digits, '.', '_', '+' and '-' replaced by '_', or null if it isn't a table or include
-   * file, or is no name.
+   * file, or is no name. When characters are replaced, a hash of the name before the extension is
+   * added, so that names that differ only in those characters, such as two names in Devanagari,
+   * don't replace each other's file.
    */
   @JvmStatic
   fun safeName(displayName: String?): String? {
-    val last = displayName?.substringAfterLast('/')?.substringAfterLast('\\')?.trim() ?: return null
-    var name = UNSAFE.replace(last, "_")
-    val extension = extension(name) ?: return null
+    val last = fileName(displayName) ?: return null
+    val extension = extension(last) ?: return null
     if (extension !in TABLE_EXTENSIONS && extension !in INCLUDE_EXTENSIONS) return null
-    if (name.length > MAX_NAME_LENGTH) {
-      name = name.substring(0, MAX_NAME_LENGTH - extension.length - 1) + "." + extension
-    }
+    val dot = last.length - extension.length - 1
+    val base = last.substring(0, dot)
     // No hidden files, no "." or "..".
-    if (name.startsWith(".") || name.length <= extension.length + 1) return null
-    return name
+    if (base.isEmpty() || base.startsWith(".")) return null
+    val safeBase = UNSAFE.replace(base, "_")
+    val suffix = if (safeBase == base) "" else "-" + hash(base)
+    val kept = MAX_NAME_LENGTH - extension.length - 1 - suffix.length
+    return safeBase.take(kept) + suffix + last.substring(dot)
+  }
+
+  /**
+   * The name to show for the file [displayName]: its last path segment without the extension and
+   * control characters, or null if that leaves nothing.
+   */
+  @JvmStatic
+  fun shownName(displayName: String?): String? {
+    val last = fileName(displayName) ?: return null
+    val base = if (extension(last) != null) last.substringBeforeLast('.') else last
+    return base.filterNot(Char::isISOControl).trim().take(MAX_NAME_LENGTH).ifEmpty { null }
+  }
+
+  /** The last path segment of [displayName], or null if there is none. */
+  @JvmStatic
+  fun fileName(displayName: String?): String? =
+    displayName?.substringAfterLast('/')?.substringAfterLast('\\')?.trim()?.ifEmpty { null }
+
+  private fun hash(text: String): String {
+    val crc = CRC32()
+    crc.update(text.toByteArray(Charsets.UTF_8))
+    return String.format(Locale.ROOT, "%08x", crc.value)
   }
 
   /** Whether [name] is a braille table rather than a file that tables include. */
