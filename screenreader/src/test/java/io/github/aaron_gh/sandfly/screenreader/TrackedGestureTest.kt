@@ -42,6 +42,7 @@ import android.view.MotionEvent.ACTION_UP
 import android.view.ViewConfiguration
 import android.view.accessibility.AccessibilityWindowInfo
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics
+import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeSwipeTracker.MenuEdge
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
@@ -78,6 +79,7 @@ import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_CORNER_
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_CORNER_TOP_RIGHT_DOUBLE_TAP_AND_HOLD
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_EDGE_LONG_SWIPE_DOWN_FROM_TOP_RIGHT
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_EDGE_LONG_SWIPE_UP_FROM_BOTTOM
+import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_SWIPE_UP_AND_HOLD
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_EDGE_LONG_SWIPE_RIGHT_FROM_LEFT_BOTTOM
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_EDGE_SWIPE_DOWN_FROM_TOP_LEFT
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_EDGE_SWIPE_DOWN_FROM_TOP_RIGHT
@@ -441,6 +443,98 @@ class TrackedGestureTest {
       listOf(GESTURE_SWIPE_RIGHT, GESTURE_EDGE_LONG_SWIPE_RIGHT_FROM_LEFT_BOTTOM),
       service.gestures,
     )
+  }
+
+  @Test
+  fun longSwipeFromAnEdgeRunsInAnAppThatGivesItACommand() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    AppGestures.write(
+      prefs,
+      mapOf(
+        "com.example.videos" to
+          AppGestures.App(
+            "Videos",
+            mapOf(
+              service.getString(R.string.pref_shortcut_edge_left_bottom_long_right_key) to
+                service.getString(R.string.shortcut_value_swipe_up_on_screen),
+              service.getString(R.string.pref_shortcut_edge_bottom_long_up_key) to
+                service.getString(R.string.shortcut_value_swipe_down_on_screen),
+            ),
+          )
+      ),
+    )
+    AppGestures.load(prefs)
+    AppGestures.onWindowShown("com.example.videos")
+    GestureConfiguration.setSwipesBeforeLift(true)
+    try {
+      slideSideways(400f, 5f, 90f, 330f)
+      slide(160f, 465f, 130f)
+      assertEquals(
+        listOf(GESTURE_EDGE_LONG_SWIPE_RIGHT_FROM_LEFT_BOTTOM, GESTURE_EDGE_LONG_SWIPE_UP_FROM_BOTTOM),
+        service.gestures,
+      )
+    } finally {
+      prefs.edit().remove(AppGestures.KEY).commit()
+      AppGestures.load(prefs)
+      AppGestures.onWindowShown(null)
+    }
+  }
+
+  /** One finger swipes up 120 pixels in 80 ms, stays there for [restMs], and lifts. */
+  private fun swipeUpAndRest(restMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 0, 160f, 400f)
+    var time = 0L
+    var y = 400f
+    repeat(8) {
+      time += 10
+      y -= 15f
+      touchAt(ACTION_MOVE, time, 160f, y)
+    }
+    while (time < 80 + restMs) {
+      time += 20
+      touchAt(ACTION_MOVE, time, 160f, y)
+    }
+    time += 10
+    touchAt(ACTION_UP, time, 160f, y)
+    stateChangeAt(STATE_CLEAR, time + 5)
+    runUntil(time + 500)
+  }
+
+  @Test
+  fun swipeAndHoldIsItsGestureWhenAssigned() {
+    assign(R.string.shortcut_value_home, R.string.pref_shortcut_up_and_hold_key)
+    swipeUpAndRest(400)
+    assertEquals(listOf(GESTURE_SWIPE_UP_AND_HOLD), service.gestures)
+  }
+
+  @Test
+  fun swipeAndHoldRunsInAnAppThatGivesItACommand() {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(service)
+    AppGestures.write(
+      prefs,
+      mapOf(
+        "com.example.videos" to
+          AppGestures.App(
+            "Videos",
+            mapOf(
+              service.getString(R.string.pref_shortcut_up_and_hold_key) to
+                service.getString(R.string.shortcut_value_swipe_up_on_screen)
+            ),
+          )
+      ),
+    )
+    AppGestures.load(prefs)
+    AppGestures.onWindowShown("com.example.videos")
+    GestureConfiguration.setSwipesBeforeLift(true)
+    try {
+      swipeUpAndRest(400)
+      assertEquals(listOf(GESTURE_SWIPE_UP_AND_HOLD), service.gestures)
+    } finally {
+      prefs.edit().remove(AppGestures.KEY).commit()
+      AppGestures.load(prefs)
+      AppGestures.onWindowShown(null)
+    }
   }
 
   @Test
