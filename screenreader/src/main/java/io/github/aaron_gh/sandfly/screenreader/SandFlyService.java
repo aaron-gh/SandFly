@@ -1836,6 +1836,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       isTouchInteracting = false;
       NotificationReader.onTouchEnded();
+      if (accessibilityFocusInterpreter != null) {
+        accessibilityFocusInterpreter.onTouchInteractionEnd();
+      }
     } else if (eventType == AccessibilityEvent.TYPE_GESTURE_DETECTION_START
         && FeatureSupport.supportGestureDetection()
         && shouldUseSandFlyGestureDetection()
