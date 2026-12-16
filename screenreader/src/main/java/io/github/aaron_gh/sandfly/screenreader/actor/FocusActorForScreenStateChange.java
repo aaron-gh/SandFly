@@ -486,26 +486,29 @@ public class FocusActorForScreenStateChange {
 
     if (!TextUtils.isEmpty(windowTitle)) {
       String windowTitleString = windowTitle.toString();
-      // Do not set initial focus on window title node.
+      // Do not set initial focus on window title node. The node filter comes first, so that the
+      // title check, which describes the node's whole subtree, runs only for nodes it accepts.
       nodeFilter =
-          new Filter<AccessibilityNodeInfoCompat>() {
-            @Override
-            public boolean accept(AccessibilityNodeInfoCompat node) {
-              // We wants to set focus on first non-title node. However, we might also accept a
-              // node even if its description is identical to window title.
-              // This is in case that WINDOW_STATE_CHANGED event is not reliable, and we might
-              // cache some fake titles.
-              //
-              // We do some post-hand validation here: if we know that the node must not be a
-              // title node(matches FILTER_ILLEGAL_TITLE_NODE_ANCESTOR), even if the text is
-              // identical to window title, we'll accept it.
-              CharSequence nodeDescription = getSimpleNodeTreeDescription(node);
-              return (nodeDescription == null)
-                  || !nodeDescription.toString().equalsIgnoreCase(windowTitleString)
-                  || AccessibilityNodeInfoUtils.isOrHasMatchingAncestor(
-                      node, AccessibilityNodeInfoUtils.getFilterIllegalTitleNodeAncestor(service));
-            }
-          }.and(nodeFilter);
+          nodeFilter.and(
+              new Filter<AccessibilityNodeInfoCompat>() {
+                @Override
+                public boolean accept(AccessibilityNodeInfoCompat node) {
+                  // We wants to set focus on first non-title node. However, we might also accept a
+                  // node even if its description is identical to window title.
+                  // This is in case that WINDOW_STATE_CHANGED event is not reliable, and we might
+                  // cache some fake titles.
+                  //
+                  // We do some post-hand validation here: if we know that the node must not be a
+                  // title node(matches FILTER_ILLEGAL_TITLE_NODE_ANCESTOR), even if the text is
+                  // identical to window title, we'll accept it.
+                  CharSequence nodeDescription = getSimpleNodeTreeDescription(node);
+                  return (nodeDescription == null)
+                      || !nodeDescription.toString().equalsIgnoreCase(windowTitleString)
+                      || AccessibilityNodeInfoUtils.isOrHasMatchingAncestor(
+                          node,
+                          AccessibilityNodeInfoUtils.getFilterIllegalTitleNodeAncestor(service));
+                }
+              });
     }
 
     // Finds focus from the requested node, then the first non-title node.
