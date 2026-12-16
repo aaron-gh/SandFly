@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement
 
 import android.graphics.Rect
+import android.os.SystemClock
 import android.view.View
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -47,6 +48,18 @@ class JumpToNextRowTest {
     assertFalse(canCheck(other, 14, 80))
     assertFalse(canCheck(null, 14, 80))
     assertFalse(canCheck(row, 14, 5000))
+  }
+
+  @Test
+  fun readsTheItemsOfAScrollFrameUntilTheDeadline() {
+    val list = node()
+    val rows = List(3) { node(list) }
+    val now = SystemClock.uptimeMillis()
+    assertEquals(rows, FocusProcessorForLogicalNavigation.childrenOf(list, now + 300))
+    // Past the deadline, no item is read: each could wait for the app's next frame.
+    assertNull(FocusProcessorForLogicalNavigation.childrenOf(list, now))
+    assertEquals(emptyList<AccessibilityNodeInfoCompat>(),
+      FocusProcessorForLogicalNavigation.childrenOf(node(), now))
   }
 
   @Test

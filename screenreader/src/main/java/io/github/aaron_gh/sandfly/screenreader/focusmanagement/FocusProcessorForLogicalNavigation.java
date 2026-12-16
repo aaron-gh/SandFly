@@ -6918,6 +6918,28 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * Reads the children of {@code node} as {@link #childrenOf(AccessibilityNodeInfoCompat)} does,
+   * or returns null once {@code deadline} has passed. Each child missing from the node cache is a
+   * request that waits for the app's next frame.
+   */
+  @VisibleForTesting
+  static @Nullable List<AccessibilityNodeInfoCompat> childrenOf(
+      AccessibilityNodeInfoCompat node, long deadline) {
+    int count = Math.min(node.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
+    List<AccessibilityNodeInfoCompat> children = new ArrayList<>(count);
+    for (int i = 0; i < count; i++) {
+      if (SystemClock.uptimeMillis() >= deadline) {
+        return null;
+      }
+      AccessibilityNodeInfoCompat child = node.getChild(i);
+      if (child != null) {
+        children.add(child);
+      }
+    }
+    return children;
+  }
+
+  /**
    * Focuses the next item as soon as the scroll of {@code track} shows it, while the list still
    * moves. Reads only the list each frame, and its items when they change. Returns whether it
    * focused the next item.
@@ -6937,8 +6959,19 @@ public class FocusProcessorForLogicalNavigation {
     }
     if (itemsRead && track.itemParent.getChildCount() > 0) {
       itemsRead = readScrollChildren(track.itemParent, list, readDeadline);
+      if (!itemsRead) {
+        // The item asked for was gone, as when the scroll detached it. Reading the items one
+        // request at a time instead waits for the app's next frame per request and per refresh
+        // below: about half a second in Lawnchair's app drawer. The next frame reads them again.
+        LogUtils.d(TAG, "While scrolling: the items could not be read at once; reading them again.");
+        return false;
+      }
     }
-    List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent);
+    List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
+    if (children == null) {
+      LogUtils.d(TAG, "While scrolling: reading the items took too long; reading them again.");
+      return false;
+    }
     boolean childrenChanged = !children.equals(track.children);
     track.children = children;
     // An item already attached off screen comes on screen without changing the children; the
