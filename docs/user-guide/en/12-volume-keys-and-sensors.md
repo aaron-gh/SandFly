@@ -41,7 +41,7 @@ The presses don't run commands, and the keys change the volume as usual, in thes
 - During a phone call, or while an app plays call audio, unless **Volume key commands during calls** is on.
 - While a voice assistant such as Gemini speaks on the assistant volume, which only Android can change.
 - While a finger is on the screen, except for the long presses while touching the screen, or during continuous reading.
-- While the Shortcut Menu app is shown.
+- While the Shortcut Menu app is shown, or an app checked in **Ignore volume keys in apps**. See [](#buttons-ignored-apps).
 
 **Volume key commands during calls**: during a phone call, or while an app such as WhatsApp or Telegram plays call audio, double, triple and long presses run their commands. Single presses, and a press that makes up no command, change the call volume, 0.3 seconds after you release the key when it has a double or triple press command. **Volume up press** and **Volume down press** don't run during calls. A key with no double, triple or long press command changes the call volume at once. Off by default. While the screen is off during a call, such as with the phone at your ear, the keys change the volume as usual.
 
@@ -57,6 +57,10 @@ The category **When the screen is locked** on the **Volume keys** screen has a s
 - **Hide volume panel**: while the screen is on, presses with no command change the volume without showing the volume panel of Android. Off by default. With both settings on, presses with no command change no volume.
 
 Both settings leave the keys to Android while the screen is off, during a phone call or while an app plays call audio, while a voice assistant speaks on the assistant volume, while a call rings, while SandFly is paused, and when both volume keys are held. Slider adjustment, cursor movement and speech volume with a finger on the screen still work.
+
+### Ignore volume keys in apps {#buttons-ignored-apps}
+
+**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
 
 ### Volume key shortcuts with the screen off {#buttons-screen-off}
 

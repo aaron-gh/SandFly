@@ -6752,6 +6752,8 @@
     <string name="title_pref_volume_keys_during_calls">Volume key commands during calls</string>
     <!-- Title of the switch, shown only with Shizuku, that runs the volume key press commands while the display is off. Presses without a command change the volume. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_keys_screen_off">Volume key shortcuts with the screen off</string>
+    <!-- Title of the Volume keys setting that opens the list of apps, each with a check box, in which SandFly leaves every press and release of the hardware volume keys to Android, for apps such as another screen reader that use the volume keys themselves. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_keys_ignored_apps">Ignore volume keys in apps</string>
     <!-- Title of the setting, shown while SandFly handles every volume key press is on, that chooses the command run by pressing volume up once. Volume up is the hardware key. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_up_press">Volume up press</string>
     <!-- Title of the setting, shown while SandFly handles every volume key press is on, that chooses the command run by pressing volume down once. Volume down is the hardware key. [CHAR LIMIT=NONE] -->
