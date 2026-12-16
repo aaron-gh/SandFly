@@ -22,8 +22,6 @@ import static android.speech.SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS;
 import static android.speech.SpeechRecognizer.ERROR_NO_MATCH;
 import static android.speech.SpeechRecognizer.ERROR_RECOGNIZER_BUSY;
 import static android.speech.SpeechRecognizer.ERROR_SPEECH_TIMEOUT;
-import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
 import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.GRANT_RESULTS;
 import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 
@@ -33,7 +31,6 @@ import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Handler;
@@ -620,43 +617,48 @@ public class SpeechRecognizerPerformer {
   @VisibleForTesting
   protected void getMicPermission() {
     // Creates an intent filter for broadcast receiver.
-    IntentFilter filter = new IntentFilter();
-    filter.addAction(ACTION_DONE);
-    ContextCompat.registerReceiver(context, receiver, filter, RECEIVER_EXPORTED);
+    if (!receiverRegistered) {
+      PermissionUtils.registerResultReceiver(context, receiver);
+      receiverRegistered = true;
+    }
     PermissionUtils.requestPermissions(context, permission.RECORD_AUDIO);
     speechRecognizerRequester.onFeedbackEvent(
         SpeechRecognizerRequester.EVENT_MIC_PERMISSION_REQUESTED);
   }
+
+  /** Whether {@link #receiver} is registered. */
+  private boolean receiverRegistered;
 
   private final BroadcastReceiver receiver =
       new BroadcastReceiver() {
         /** Broadcast to start speech recognition if the user accepts. */
         @Override
         public void onReceive(Context context, Intent intent) {
-          context.unregisterReceiver(receiver);
+          String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
+          // Answers to other permission requests are not for this receiver.
+          if (!PermissionUtils.answers(permissions, permission.RECORD_AUDIO)) {
+            return;
+          }
+          if (receiverRegistered) {
+            receiverRegistered = false;
+            context.unregisterReceiver(receiver);
+          }
           if (speechRecognizerRequester == null) {
             LogUtils.e(TAG, "onReceive:Speech listener's not set.");
             return;
           }
-          String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
-          int[] grantResults = intent.getIntArrayExtra(GRANT_RESULTS);
-          if (permissions == null || grantResults == null) {
-            return;
-          }
           // If the mic permission request is accepted by the user.
-          for (int i = 0; i < permissions.length; i++) {
-            if (TextUtils.equals(permissions[i], permission.RECORD_AUDIO)
-                && grantResults[i] == PackageManager.PERMISSION_GRANTED) {
-              hasMicPermission = true;
-              if (sessionActive) {
-                // If user hadn't abort the session, notify user & resume the speech recognition
-                // after Mic permission's granted.
-                speechRecognizerRequester.onFeedbackEvent(
-                    SpeechRecognizerRequester.EVENT_DIALOG_CONFIRM);
-                startListening();
-              }
-              return;
+          if (PermissionUtils.isGranted(
+              permissions, intent.getIntArrayExtra(GRANT_RESULTS), permission.RECORD_AUDIO)) {
+            hasMicPermission = true;
+            if (sessionActive) {
+              // If user hadn't abort the session, notify user & resume the speech recognition
+              // after Mic permission's granted.
+              speechRecognizerRequester.onFeedbackEvent(
+                  SpeechRecognizerRequester.EVENT_DIALOG_CONFIRM);
+              startListening();
             }
+            return;
           }
           // If not accepted, show a toast for the user.
           speechRecognizerRequester.onFeedbackEvent(

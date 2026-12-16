@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.DialogInterface.OnClickListener;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Bundle;
 import androidx.fragment.app.FragmentActivity;
@@ -122,11 +123,9 @@ public class NotificationActivity extends FragmentActivity {
     final int buttonRes = extras.getInt(EXTRA_INT_DIALOG_BUTTON, -1);
     final String url = extras.getString(EXTRA_STRING_WEB_URL_ID, null);
 
-    final CharSequence dialogTitle =
-        (titleRes != -1) ? getString(titleRes) : getString(R.string.sandfly_title);
-    final CharSequence dialogMessage = (messageRes != -1) ? getString(messageRes) : null;
-    final CharSequence acceptButtonText =
-        (buttonRes != -1) ? getString(buttonRes) : getString(android.R.string.ok);
+    final CharSequence dialogTitle = stringOr(titleRes, getString(R.string.sandfly_title));
+    final CharSequence dialogMessage = stringOr(messageRes, null);
+    final CharSequence acceptButtonText = stringOr(buttonRes, getString(android.R.string.ok));
 
     if (TextUtils.isEmpty(dialogMessage)) {
       // No point in showing an empty message.
@@ -181,6 +180,23 @@ public class NotificationActivity extends FragmentActivity {
       dialog.dismiss();
     }
     finish();
+  }
+
+  /**
+   * The string {@code resId}, or {@code fallback} when there is none or it isn't a string resource.
+   * This activity is exported, so the IDs can come from another app.
+   */
+  @Nullable
+  private CharSequence stringOr(int resId, @Nullable CharSequence fallback) {
+    if (resId == -1) {
+      return fallback;
+    }
+    try {
+      return getString(resId);
+    } catch (Resources.NotFoundException e) {
+      LogUtils.w(TAG, "No string resource %d", resId);
+      return fallback;
+    }
   }
 
   private void dismissNotification() {
