@@ -3,7 +3,9 @@ package io.github.aaron_gh.sandfly.screenreader.report
 import java.io.File
 import java.nio.file.Files
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -48,6 +50,31 @@ class StallLogTest {
     detector.tick(0, true)
     assertEquals(5_000L, detector.tick(5_000, false))
     assertEquals(10_000L, detector.tick(10_000, false))
+  }
+
+  @Test
+  fun checksStopWithTheScreenOff_onceThePostHasRun() {
+    assertTrue(detector.keepsChecking(true))
+    assertFalse(detector.keepsChecking(false))
+    detector.tick(0, true)
+    // Posted just before the screen turned off: checked until the main thread runs it.
+    assertTrue(detector.keepsChecking(false))
+    assertNull(detector.answered(1_000))
+    assertFalse(detector.keepsChecking(false))
+  }
+
+  @Test
+  fun aStallThatStartsJustBeforeTheScreenTurnsOff_isRecordedFromItsStart() {
+    detector.tick(0, true)
+    assertTrue(detector.keepsChecking(false))
+    assertEquals(StallDetector.NOTHING, detector.tick(2_500, false))
+    assertEquals(5_000L, detector.tick(5_000, false))
+    assertTrue(detector.keepsChecking(false))
+    assertEquals(7_000L, detector.answered(7_000))
+    assertFalse(detector.keepsChecking(false))
+    // The screen on again: a new post, timed from then.
+    assertEquals(StallDetector.PING, detector.tick(60_000, true))
+    assertEquals(StallDetector.NOTHING, detector.tick(62_500, true))
   }
 
   @Test
