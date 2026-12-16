@@ -25,15 +25,19 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.InsertionPoint;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -97,6 +101,29 @@ public final class EventTypeViewClickedFeedbackRule {
   }
 
   private static Optional<CharSequence> computeTtsOutput(
+      AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalVariables) {
+    Optional<CharSequence> state = computeStateOutput(node, context, globalVariables);
+    // Activating a text field gives it input focus or places its cursor.
+    if (node == null
+        || !globalVariables.getSpeakInsertionPoint()
+        || !node.isFocused()
+        || !AccessibilityNodeInfoUtils.isEditField(node)) {
+      return state;
+    }
+    CharSequence insertionPoint = InsertionPoint.describe(context, node);
+    if (TextUtils.isEmpty(insertionPoint)) {
+      return state;
+    }
+    List<CharSequence> parts = new ArrayList<>();
+    if (state.isPresent() && !TextUtils.isEmpty(state.get())) {
+      parts.add(state.get());
+    }
+    parts.add(insertionPoint);
+    return Optional.of(
+        CompositorUtils.joinCharSequences(parts, CompositorUtils.getSeparator(), true));
+  }
+
+  private static Optional<CharSequence> computeStateOutput(
       AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalvariables) {
     if (node == null) {
       LogUtils.v(TAG, "source node is null");
