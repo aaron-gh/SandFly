@@ -1401,6 +1401,14 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   @Override
+  public void onTrimMemory(int level) {
+    super.onTrimMemory(level);
+    if (feedbackController != null) {
+      feedbackController.onTrimMemory(level);
+    }
+  }
+
+  @Override
   public void onConfigurationChanged(Configuration newConfig) {
     this.getTheme().applyStyle(R.style.SandFlyBaseTheme, /* force= */ true);
 
