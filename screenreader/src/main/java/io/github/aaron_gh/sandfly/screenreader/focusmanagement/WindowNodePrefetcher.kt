@@ -180,23 +180,39 @@ object WindowNodePrefetcher {
   @JvmStatic
   fun readDeadline(): Long = SystemClock.uptimeMillis() + MAX_WAIT_MS
 
+  /**
+   * Returns false when the nodes were not all read before [deadline], or not read at all because
+   * the threads are busy or the deadline has passed: a search then reads the missing nodes itself,
+   * one request at a time. Returns true when there was nothing to read here.
+   */
   @JvmStatic
   @JvmOverloads
-  fun prefetch(root: AccessibilityNodeInfoCompat, ownPackage: String, deadline: Long = readDeadline()) {
+  fun prefetch(
+    root: AccessibilityNodeInfoCompat,
+    ownPackage: String,
+    deadline: Long = readDeadline(),
+  ): Boolean {
     val start = SystemClock.uptimeMillis()
     if (
       Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-        TextUtils.equals(root.packageName, ownPackage) ||
-        running.get() >= THREADS || start >= deadline
+        TextUtils.equals(root.packageName, ownPackage)
     ) {
-      return
+      return true
+    }
+    if (running.get() >= THREADS || start >= deadline) {
+      return false
     }
     val walk = Walk(deadline)
     walk.submit(root.unwrap(), inLongItem = LongItem.isInLongItem(root) || LongItem.isLongItem(root))
-    walk.await()
+    val finished = walk.await()
     if (LogUtils.shouldLog(Log.DEBUG)) {
-      Log.d(TAG, "Read ${walk.nodes.get()} nodes in ${SystemClock.uptimeMillis() - start} ms")
+      Log.d(
+        TAG,
+        "Read ${walk.nodes.get()} nodes in ${SystemClock.uptimeMillis() - start} ms" +
+          if (finished) "" else ", not all of them",
+      )
     }
+    return finished
   }
 
   /** The most parents whose children [prefetchChildren] reads. */
@@ -256,16 +272,21 @@ object WindowNodePrefetcher {
    * together because each request can wait for the app's next frame.
    */
   @JvmStatic
-  fun prefetchListRows(root: AccessibilityNodeInfoCompat, ownPackage: String): Boolean {
+  fun prefetchListRows(
+    root: AccessibilityNodeInfoCompat,
+    ownPackage: String,
+    deadline: Long,
+  ): Boolean {
     if (
       Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
         TextUtils.equals(root.packageName, ownPackage) ||
         running.get() >= THREADS ||
-        root.childCount !in 2..16
+        root.childCount !in 2..16 ||
+        SystemClock.uptimeMillis() >= deadline
     ) {
       return false
     }
-    val walk = Walk(SystemClock.uptimeMillis() + MAX_WAIT_MS, stopOnFailure = true)
+    val walk = Walk(deadline, stopOnFailure = true)
     val raw = root.unwrap()
     for (index in 0 until raw.childCount) {
       walk.submit(raw, inLongItem = false, rowIndex = index)
@@ -377,17 +398,21 @@ object WindowNodePrefetcher {
       }
     }
 
-    fun await() {
-      lock.withLock {
-        while (pending > 0) {
-          val left = deadline - SystemClock.uptimeMillis()
-          if (left <= 0) {
-            break
+    /** Returns whether every node was read before the deadline. */
+    fun await(): Boolean {
+      val done =
+        lock.withLock {
+          while (pending > 0) {
+            val left = deadline - SystemClock.uptimeMillis()
+            if (left <= 0) {
+              break
+            }
+            finished.await(left, TimeUnit.MILLISECONDS)
           }
-          finished.await(left, TimeUnit.MILLISECONDS)
+          pending == 0
         }
-      }
       stopped = true
+      return done
     }
   }
 }
