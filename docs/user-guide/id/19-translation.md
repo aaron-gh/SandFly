@@ -68,17 +68,6 @@ Model AI di perangkat yang sudah diunduh ditampilkan dalam daftar. Unduh model t
 
 Hanya satu model AI di perangkat yang dimuat dalam satu waktu. Jika model untuk terjemahan berbeda dari model AI di perangkat, terjemahan akan mengeluarkan model AI di perangkat dari memori dan memuat model untuk terjemahan, dan permintaan berikutnya untuk model AI di perangkat, seperti **Deskripsikan gambar**, akan mengeluarkannya lagi. Model yang dimuat tetap berada di memori sesuai setelan **Biarkan model pengenalan tetap dimuat**. Lihat [](#descriptions-model-settings).
 
-### Memilih model AI di perangkat untuk terjemahan {#translation-on-device-model}
-
-Saat **Layanan terjemahan** adalah **Layanan AI** dan **Gunakan AI di perangkat** aktif, terjemahan dibuat oleh model AI di perangkat. **Model di perangkat untuk terjemahan**, di bawah **Layanan AI untuk terjemahan**, menentukan modelnya:
-
-1. Buka **Terjemahan** > **Model di perangkat untuk terjemahan**.
-2. Pilih **Sama dengan AI di perangkat** (default), yang menggunakan model di **Layanan AI** > **AI di perangkat** > **Model**, atau model yang sudah diunduh.
-
-Daftar ini hanya menampilkan model yang sudah diunduh. Unduh model di **Layanan AI** > **AI di perangkat**. Lihat [](#descriptions-on-device-download). Jika model yang dipilih dihapus, terjemahan kembali menggunakan model AI di perangkat.
-
-Hanya satu model AI di perangkat yang dimuat pada satu waktu. Jika model untuk terjemahan berbeda dengan model AI di perangkat, terjemahan akan melepas model AI di perangkat dari memori dan memuat model untuk terjemahan, dan permintaan berikutnya untuk model AI di perangkat, seperti **Deskripsikan gambar**, akan melepasnya lagi. Model yang sedang dimuat tetap berada di memori sesuai setelan **Biarkan model pengenalan tetap dimuat**. Lihat [](#descriptions-model-settings).
-
 ### Memilih bahasa {#translation-languages}
 
 - **Terjemahkan dari**: **Deteksi bahasa** (default) atau bahasa tertentu.

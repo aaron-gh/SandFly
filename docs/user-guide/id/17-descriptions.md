@@ -29,13 +29,14 @@ Saat pertama kali Anda menjalankan **Deskripsikan layar**, SandFly menampilkan d
 - **Simpan deskripsi** (aktif secara default): SandFly menyimpan deskripsi yang didapat **Deskripsikan gambar** dan **Deskripsikan layar** di ponsel, dan memberikan lagi deskripsi tersimpan untuk gambar atau layar yang sama tanpa mengirim permintaan. Lihat [](#descriptions-describe-image).
 - **Hapus deskripsi tersimpan**: menghapus semua deskripsi tersimpan.
 - **Deskripsi otomatis untuk teks dalam gambar**: SandFly membacakan teks dalam gambar saat fokus berpindah ke gambar tersebut. Pilih **Semua gambar**, **Hanya gambar tidak berlabel** (default), atau **Jangan deskripsikan gambar**. Teks dikenali di ponsel.
+- **Aksara pengenalan teks**: aksara yang dibaca oleh pengenalan teks di ponsel untuk bahasa yang tidak memiliki model pengenalan teks: **Otomatis** (default), **Latin**, **Dewanagari**, **Tionghoa**, **Jepang**, atau **Korea**. Lihat [](#descriptions-text-models).
 - **Model pengenalan teks**: mengunduh dan menghapus model pengenalan teks untuk bahasa yang ditulis dalam aksara Sirilik, Arab, Ibrani, Yunani, Thai, dan aksara lainnya. Lihat [](#descriptions-text-models). Tidak tersedia di jam tangan.
 - **Pengenalan langsung**: membuka layar Pengenalan langsung. Lihat [](#descriptions-live-recognition). Hanya tersedia di perangkat dengan kamera.
 - **Ambil foto dan deskripsikan** > **Panduan posisi kamera** (nonaktif secara default) dan **Nyalakan senter saat gelap** (nonaktif secara default): lihat [](#descriptions-take-picture-framing). Hanya tersedia di perangkat dengan kamera.
 
 ### Model pengenalan teks {#descriptions-text-models}
 
-Pengenalan teks di ponsel membaca huruf Latin, Tionghoa, Jepang, Korea, dan Dewanagari. Untuk aksara lain, pengenalan teks menggunakan model untuk bahasa tersebut, yang perlu Anda unduh terlebih dahulu. Model tersedia untuk:
+Pengenalan teks di ponsel membaca huruf Latin, Tionghoa, Jepang, Korea, dan Dewanagari. Aksara Tionghoa, Jepang, Korea, atau Dewanagari dibaca jika bahasa ucapan atau salah satu bahasa ponsel ditulis dalam aksara tersebut. Jika semuanya ditulis dalam huruf Latin, aksaranya ditentukan oleh bahasa pertama di **Ucapan** > **Suara menurut bahasa** atau bahasa pertama dari keyboard yang diaktifkan yang ditulis dalam salah satu dari empat aksara ini, seperti bahasa Nepali untuk Dewanagari. Huruf Latin selalu dibaca bersama aksara mana pun dari keempatnya. Untuk membaca salah satu aksara ini apa pun bahasanya, pilih aksara tersebut di **Deskripsi gambar dan layar** > **Aksara pengenalan teks**. **Otomatis** (default) memilihnya berdasarkan bahasa. Untuk aksara lain, pengenalan teks menggunakan model untuk bahasa tersebut, yang perlu Anda unduh terlebih dahulu. Model tersedia untuk:
 
 - Sirilik: Rusia, Ukraina, Belarus, Bulgaria, Serbia, Makedonia, Kazakh, Kirgiz, Tajik, Mongolia, Tatar, serta Uzbek dan Azerbaijan dalam aksara Sirilik. Bahasa lain yang ditulis dalam aksara Sirilik menggunakan model Rusia.
 - Aksara Arab: Arab, Persia, Urdu, Pashto, Sindhi, dan Uighur.
@@ -43,7 +44,7 @@ Pengenalan teks di ponsel membaca huruf Latin, Tionghoa, Jepang, Korea, dan Dewa
 - Aksara Asia Selatan dan Asia Tenggara: Bangla, Assam, Punjabi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam, Sinhala, Thai, Lao, Khmer, Burma, Tibet, Dzongkha, dan Dhivehi.
 - Aksara lainnya: Yunani, Armenia, Georgia, Amhara, Tigrinya, Suryani, Cherokee, dan Inuktitut.
 
-SandFly menggunakan model bahasa ucapan, atau model bahasa ponsel pertama, yang ditulis dalam salah satu aksara ini. Tanpa model, hanya huruf Latin yang dibaca, dan SandFly mengucapkan satu kali bahwa model belum diunduh.
+SandFly menggunakan model bahasa ucapan, atau model bahasa ponsel pertama, yang ditulis dalam salah satu aksara ini, juga saat **Aksara pengenalan teks** diatur ke sebuah aksara. Tanpa model, hanya huruf Latin, atau aksara yang dipilih di **Aksara pengenalan teks**, yang dibaca, dan SandFly mengucapkan satu kali bahwa model belum diunduh.
 
 1. Buka **Deskripsi gambar dan layar** > **Model pengenalan teks**.
 2. Pilih bahasanya. Ukuran modelnya ditampilkan di bawah nama bahasa. Model tersebut diunduh bersama model huruf Latin pada kali pertama, sehingga teks dalam kedua aksara dapat dibaca. Jika menggunakan data seluler, dialog konfirmasi yang menampilkan ukurannya terbuka terlebih dahulu.
@@ -217,10 +218,11 @@ Jika layanan yang dipilih tidak lagi disiapkan, setelan ini menampilkan "belum d
 
 #### Setelan Gemini {#descriptions-gemini}
 
-**Setelan Gemini** memiliki dua item:
+**Setelan Gemini** memiliki tiga item:
 
 - **Kunci API Gemini**: kunci dari Google AI Studio. **Dapatkan kunci** membuka halaman untuk membuatnya.
-- **Model Gemini**: **Otomatis** (default) menggunakan Gemini Flash, lalu Gemini Flash-Lite saat Flash sibuk. Anda dapat memilih model lain dari daftar yang diberikan Google untuk kunci Anda. SandFly akan beralih ke Flash-Lite saat model tersebut sibuk atau terlalu lama menjawab. Daftar ini hanya menampilkan model Gemini yang dapat mendeskripsikan gambar, serta model yang sedang digunakan.
+- **Model Gemini**: **Otomatis** (default) menggunakan Gemini Flash, lalu **Model cadangan Gemini** saat Flash sibuk. Anda dapat memilih model lain dari daftar yang diberikan Google untuk kunci Anda. SandFly akan beralih ke **Model cadangan Gemini** saat model tersebut sibuk atau terlalu lama menjawab. Daftar ini hanya menampilkan model Gemini yang dapat mendeskripsikan gambar, serta model yang sedang digunakan.
+- **Model cadangan Gemini**: **Otomatis** (default) menggunakan Gemini Flash-Lite saat **Model Gemini** sibuk, mencapai batas penggunaan, atau terlalu lama menjawab. Pilih **Tidak ada** untuk berhenti setelah **Model Gemini**, atau pilih model lain dari daftar yang diberikan Google untuk kunci Anda.
 
 Pada paket gratis Gemini API, Google dapat menyimpan data yang diterima dan menggunakannya untuk meningkatkan produknya.
 

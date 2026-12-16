@@ -16,6 +16,7 @@ Beberapa fitur memerlukan akses notifikasi untuk SandFly. Akses ini diberikan me
 - Daftar notifikasi SandFly.
 - Mengakhiri panggilan yang sedang berlangsung di aplikasi seperti WhatsApp dengan perintah **Akhiri panggilan**. Lihat [](#commands-calls).
 - Mengulang penelepon dari panggilan sebuah aplikasi dengan **Panjang respons** > **Umumkan penelepon**. Lihat [](#verbosity-announcements).
+- **Mundur** dan **Maju cepat** di sebagian besar aplikasi. Tanpa akses notifikasi, perintah ini mengirimkan tombol media mundur atau maju cepat, yang hanya diterima oleh sedikit aplikasi.
 
 Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar **Kapan dibaca**, **Berhenti membaca**, atau **Ringkasan dan waktu**, lalu aktifkan SandFly di daftar tersebut. Item ini hanya ditampilkan saat SandFly tidak memiliki akses notifikasi. SandFly hanya terhubung ke notifikasi saat SandFly aktif.
 

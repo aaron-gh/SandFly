@@ -71,6 +71,10 @@ Perintah **Ulangi frasa yang terakhir diucapkan lebih lambat**, di grup perintah
 
 Untuk menggunakan perintah ini, tetapkan ke gerakan atau pintasan keyboard, atau tambahkan ke menu. Lihat [](#commands).
 
+### Kecepatan bicara saat mengeja {#speech-spelling-rate}
+
+**Ucapan** > **Kecepatan bicara saat mengeja**, di grup **Suara**, menyetel kecepatan **Eja frasa yang terakhir diucapkan** dan **Eja kolom sandi**, sebagai persentase dari kecepatan bicara: 25%, 50%, 60%, 70%, 80%, 90%, 100%, 125%, 150%, atau 200%. Defaultnya adalah 100%. Membaca per karakter tidak berubah.
+
 ### Profil suara {#speech-voice-profiles}
 
 Profil suara adalah sekumpulan setelan ucapan yang dapat langsung Anda aktifkan sekaligus: mesin ucapan, bahasa, suara, volume, kecepatan, tinggi nada, efek ucapan, dan **Kirim teks panjang per kalimat**. Misalnya, satu profil dapat menggunakan mesin lain untuk membaca teks panjang sementara **Default SandFly** tetap cepat.
@@ -337,7 +341,7 @@ Pada keyboard fisik, menekan Ctrl saja akan menjeda ucapan. Aplikasi tidak mener
 
 Grup **Menghentikan ucapan** mengatur hal yang menghentikan ucapan:
 
-- **Hentikan ucapan saat menyentuh layar**: aktif secara default. Jika nonaktif, gerakan yang menjalankan perintah akan menghentikan ucapan, kecuali perintah yang menyesuaikan ucapan atau audio.
+- **Hentikan ucapan saat menyentuh layar**: aktif secara default. Jika nonaktif, gerakan yang menjalankan perintah akan menghentikan ucapan, kecuali perintah yang menyesuaikan ucapan atau audio. Ketuk dua kali menghentikan ucapan saat ketukan kedua menyentuh layar. Lihat [](#touch-speech).
 - **Hentikan ucapan saat mengetik**: kapan karakter yang diketik pada keyboard fisik menghentikan ucapan. **Selalu** (default), **Di kolom teks**, atau **Pada gema keyboard**, yaitu hanya saat gema keyboard mengucapkan karakter tersebut atau kata yang diakhirinya. Tidak tersedia di jam tangan.
 - **Hentikan ucapan saat menekan Enter**: menekan Enter pada keyboard fisik menghentikan ucapan. Aktif secara default. Tidak tersedia di jam tangan.
 - **Tutupi sensor kedekatan untuk menghentikan ucapan**: menutupi sensor kedekatan akan menghentikan ucapan. Nonaktif secara default. Tidak ditampilkan di TV atau perangkat tanpa sensor kedekatan.

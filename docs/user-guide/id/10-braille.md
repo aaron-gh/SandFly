@@ -153,9 +153,20 @@ Lebar yang jika digabungkan menutupi seluruh lebar atau seluruh tinggi keyboard 
 
 - **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh SandFly saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Afrikaans** mengikuti Unified Braille Code Afrika Selatan: braille tidak singkat adalah UEB tingkat 1, dan braille singkat memiliki singkatan bahasa Afrikaans. **Georgia** adalah braille 6 titik tidak singkat dengan titik 3456 sebagai tanda angka. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan SandFly sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
-- **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**. Defaultnya adalah tidak singkat.
+- **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
+- **Kode braille matematika**: **Nemeth** atau **UEB teknis**, untuk persamaan dan LaTeX di penampil braille. **Nemeth** secara default jika bahasa perangkat adalah Inggris (Amerika Serikat), selain itu **UEB teknis**. Lihat [](#reading-math).
+- **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default. Jika nonaktif, karakter LaTeX-nya yang ditampilkan. Defaultnya adalah tidak singkat.
 
 Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly mengaktifkan atau menonaktifkan braille singkat seperti saat terakhir Anda menggunakan bahasa itu, lalu mengumumkan bahasa dan tingkatnya. Jika Anda memiliki profil suara dalam bahasa tersebut, ucapan beralih ke profil pertama untuk bahasa itu. Jika tidak ada, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
+
+**Braille** > **Keyboard braille** > **Bahasa** > **Tabel yang diimpor** mencantumkan tabel braille liblouis yang Anda impor dari file, beserta file yang disertakannya. Setiap tabel menjadi bahasa keyboard braille dan penampil braille.
+
+1. Pilih **Impor dari file**.
+2. Pilih tabelnya, yaitu file `.ctb`, `.utb`, atau `.tbl`, bersama file `.cti`, `.uti`, dan `.dis` yang disertakannya dan yang bukan tabel bawaan liblouis.
+
+SandFly mengompilasi setiap tabel dengan liblouis sebelum mengimpor filenya, dan tidak mengimpor satu pun jika sebuah tabel menyertakan file yang tidak ada atau tidak dapat dikompilasi. Tabel baru yang diimpor ditambahkan ke **Bahasa**. Untuk menambahkannya lagi setelah Anda menghapusnya, pilih **Tambahkan bahasa** > **Tabel yang diimpor**. Mengimpor file dengan nama yang sama dengan file yang sudah diimpor akan menggantinya. Ukuran satu file paling besar 4 MB, dan totalnya paling banyak 30 tabel, 200 file, dan 32 MB. Tabel yang memerlukan lebih dari 2 menit untuk dikompilasi oleh liblouis tidak diimpor. Tabel yang besar dapat memerlukan satu menit atau lebih untuk dikompilasi saat pertama kali digunakan oleh keyboard braille atau penampil braille setelah SandFly dimulai. Untuk menghapus tabel atau file, pilih tabel atau file tersebut, lalu pilih **Hapus**.
+
+Tabel diberi nama sesuai baris `#-display-name:`-nya, atau jika tidak ada, sesuai nama filenya. Tabel dengan `#+dots: 8` menggunakan keyboard delapan titik, tabel dengan `#+contraction: full` atau `#+contraction: partial` diketik sebagai braille singkat, dan tabel dengan `#+language:` mengubah bahasa suara dan keyboard seperti tabel lainnya. Tabel yang diimpor tidak termasuk dalam cadangan setelan.
 
 #### Karakter braille kustom {#braille-keyboard-custom-characters}
 
@@ -325,6 +336,17 @@ Di Android 15 dan yang lebih baru, SandFly juga terhubung ke penampil braille ya
 
 Penampil braille EuroBraille didukung, termasuk b.note, b.note 2, b.book, dan b.book 2, beserta keypad dan tombol navigasinya.
 
+#### Penampil braille multibaris {#braille-displays-multi-line}
+
+SandFly menggunakan setiap baris pada penampil braille yang memiliki beberapa baris sel.
+
+- **Canute 360** (USB) dan penampil braille dengan beberapa baris yang menggunakan standar braille HID, seperti Monarch: baris teratas adalah baris braille. Baris-baris di bawahnya menampilkan sisa item, lalu item-item setelahnya di layar, masing-masing dimulai di baris baru. Menggeser tampilan berpindah per halaman. Saat sisa item sudah ditampilkan, menggeser ke bawah berpindah ke item pertama yang tidak ditampilkan sepenuhnya di halaman. Pada Canute, tombol di sebelah kiri sebuah baris berpindah ke item di baris itu, dan tombol baris teratas mengaktifkan item. Back dan Forward menggeser tampilan, Menu mengaktifkan item, dan Menu dengan Back atau Forward berpindah ke item sebelumnya atau berikutnya. Help membuka bantuan penampil braille, dan Help dengan Back, Menu, atau Forward kembali, membuka Layar utama, atau membuka Menu SandFly. Kursor tidak berkedip pada Canute, karena barisnya diperbarui dengan lambat.
+- **Dot Pad** (USB atau Bluetooth): baris teks braille adalah baris braille. **Area grafis Dot Pad** mengatur apa yang ditampilkan area pin di atasnya: **Teks**, yaitu sisa item dan item-item setelahnya dalam 7 baris braille, atau **Gambar item yang difokuskan**, yaitu gambar taktil dari item yang difokuskan yang diambil dari layar. Dot Pad terhubung melalui Bluetooth tanpa perlu disandingkan. Tombol gesernya menggeser tampilan. Dari empat tombol fungsinya, F1 dan F4 berpindah ke item sebelumnya dan berikutnya, F2 dan F3 menggeser tampilan, F1 dengan F4 mengaktifkan item, dan F2 dengan F3 kembali.
+
+**Tampilkan item berikutnya di penampil multibaris** mengatur apakah item-item setelah item yang difokuskan ditampilkan. Jika setelan ini nonaktif, baris lainnya hanya menampilkan sisa item. Aktif secara default.
+
+Batasan: gambar dibuat dari layar hanya berdasarkan kontras, sehingga foto ditampilkan sebagai garis tepi dan bentuk. Dot Pad tanpa baris teks braille menggunakan area pinnya sebagai baris-baris teks. Tombol routing di baris selain baris teratas hanya berfungsi jika penampil braille melaporkannya.
+
 #### Setelan penampil braille {#braille-displays-settings}
 
 Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
@@ -341,6 +363,7 @@ Grup **Umum** berisi:
 
 - **Hubungkan otomatis**: lihat [](#braille-displays-connect).
 - **Sembunyikan keyboard virtual**: menyembunyikan keyboard di layar lainnya saat penampil braille terhubung. Keyboard braille tetap menampilkan bilahnya, karena ketikan dari penampil braille masuk ke kolom teks melalui keyboard ini. Nonaktif secara default.
+- **Tampilkan item berikutnya di penampil multibaris** dan **Area grafis Dot Pad**: lihat [](#braille-displays-multi-line).
 - **Gulir otomatis**: memajukan tampilan dengan kecepatan tertentu. Tekan Spasi dengan titik 1, 2, 4, 5, dan 6 untuk mengaktifkan atau menonaktifkannya. Tekan Spasi dengan titik 4 untuk memperpanjang durasi, atau dengan titik 1 untuk memperpendeknya. **Sesuaikan durasi tampilan secara otomatis** mengubah durasi sesuai panjang teks, dan **Durasi tampilan default** mengatur durasinya.
 - **Tampilkan teks pada penampil braille**: menampilkan teks (subtitle) video dan media lainnya.
 - **Penampil dari aplikasi lain**: lihat [](#braille-displays-other-apps).

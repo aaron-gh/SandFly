@@ -326,6 +326,84 @@ Kontrol pembacaan **Alamat dan nomor** mencantumkan alamat web, alamat email, no
 
 Nomor telepon ditemukan oleh pengklasifikasi teks Android, yang juga mendeteksi tanggal, waktu, alamat jalan, dan nomor penerbangan. Digit dalam semua itu, serta digit yang menempel pada kata, nama pengguna, waktu, atau jumlah, tidak dicantumkan sebagai kode. Angka lain sepanjang 4 hingga 8 digit, seperti tahun dalam judul berita, dicantumkan sebagai kode. Teks dipindai saat Anda menggeser kontrol pembacaan atau membuka menu SandFly, yang dapat memakan waktu hingga satu detik. Di Android 8, dan saat pengklasifikasi teks tidak merespons dalam satu detik, hanya alamat web dan email yang dicantumkan.
 
+### Matematika {#reading-math}
+
+SandFly membacakan matematika di aplikasi apa pun:
+
+- **Persamaan di halaman web**: MathML di Chrome, WebView, dan aplikasi yang menampilkan halaman web, termasuk halaman MathJax dan KaTeX. Sebuah persamaan adalah satu item, dibacakan sebagai matematika dan diikuti "matematika", seperti "x kuadrat ditambah 1 sama dengan 0, matematika".
+- **LaTeX dalam teks**: LaTeX di antara tanda `$`, tanda `$$`, `\(` dan `\)`, atau `\[` dan `\]`, atau dalam lingkungan seperti `\begin{equation}`, dalam teks item apa pun, seperti jawaban obrolan AI. **Panjang respons** > **Baca LaTeX sebagai matematika** menonaktifkan fitur ini. Berpindah per karakter di kolom teks membacakan karakternya.
+
+Notasi sains juga dibacakan:
+
+- **Kimia**, dari `\ce{…}` LaTeX: "2 H 2 ditambah O 2 menghasilkan 2 H 2 O", muatan seperti "S O 4 2 minus", wujud zat seperti "larutan", dan panah kesetimbangan.
+- **Satuan** setelah angka, dari `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, atau teks yang diketik seperti 9.8 m/s²: "9,8 meter per detik kuadrat".
+- **Vektor**: huruf tebal ("v tebal"), panah ("vektor v"), topi ("i topi"), "dot" dan "cross" di antara vektor, serta "besar dari" di antara garis tegak.
+- **Fisika**: turunan, seperti "turunan y terhadap x" dan "turunan parsial kedua f terhadap x", `\dv`, `\pdv`, `\abs`, `\norm`, dan `\braket` dari paket physics, notasi Dirac ("bra psi", "ket psi"), serta nuklida ("C 14, nomor atom 6").
+- **Biologi**: sekuens DNA, RNA, dan protein dalam teks, sepanjang 12 basa atau 20 asam amino atau lebih. Lihat [](#reading-math-explore).
+
+Bagian pendek dibacakan dalam bentuk singkat, seperti "x kuadrat", "a per b", dan "akar kuadrat x". Bagian yang lebih panjang diakhiri dengan "akhir pecahan", "akhir akar", "akhir pangkat", "akhir subskrip", atau "akhir nilai mutlak". Matriks dibacakan baris demi baris, seperti "matriks 2 kali 2; baris 1; a, b; baris 2; c, d"; matriks yang lebih besar, atau yang entrinya lebih panjang, menyebutkan kolom setiap entri. Fungsi yang didefinisikan per kasus dibacakan sebagai "2 kasus; kasus 1; x jika x lebih besar dari atau sama dengan 0; kasus 2; …". Di penampil braille, persamaan dan LaTeX ditampilkan dalam **Kode braille matematika**. Penampil braille hanya memiliki satu baris, sehingga matriks ditampilkan baris demi baris, setiap baris di antara kurung besar. Dalam UEB, baris dipisahkan oleh titik 4-5-6 dan spasi. Lihat [](#braille-displays-settings).
+
+#### Menjelajahi matematika {#reading-math-explore}
+
+**Jelajahi matematika** berpindah di antara bagian-bagian persamaan dalam item yang difokuskan, seperti MathCAT di NVDA. Pilih **Matematika dan sains** > **Jelajahi matematika** di menu SandFly, atau gunakan perintah **Jelajahi matematika** dari grup **Membaca** di **Perintah**. SandFly mengucapkan "Penjelajah matematika" dan bagian pertama.
+
+- Geser ke kanan atau ke kiri: bagian berikutnya atau sebelumnya pada tingkat yang sama, seperti suku berikutnya dari sebuah penjumlahan. Setelah bagian terakhir dari pecahan, akar, atau bagian lain, penjelajah keluar dari bagian itu dan berlanjut, seperti "keluar dari pembilang, di penyebut, 2".
+- Geser ke bawah: masuk ke bagian saat ini, seperti "di pembilang, x ditambah 1". Angka atau nama yang terdiri dari beberapa karakter, seperti 365 atau sin, dimasuki karakter demi karakter.
+- Geser ke atas: kembali keluar ke bagian yang melingkupinya.
+- Ketuk dua kali: membacakan seluruh persamaan.
+
+Sebuah bagian dibacakan beserta tempatnya saat Anda masuk ke dalamnya: "di pembilang", "di penyebut", "di basis", "di pangkat", "di subskrip", "di radikan", "di indeks", "di batas bawah", "di batas atas", "di bawah" atau "di atas", serta "di baris" dan "di kolom" dalam matriks. Di kedua ujung persamaan, SandFly mengucapkan "awal matematika" atau "akhir matematika"; pada bagian yang tidak berisi apa pun di dalamnya, "sudah diperbesar sepenuhnya"; dan pada seluruh persamaan, "sudah diperkecil sepenuhnya". Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah.
+
+Di penampil braille, seluruh persamaan ditampilkan dalam **Kode braille matematika** selama Anda menjelajah, dengan titik 7 dan 8 di bawah sel pertama dan terakhir dari bagian saat ini.
+
+Dengan keyboard fisik, seperti MathCAT di NVDA:
+
+- Panah Kanan dan Panah Kiri: bagian berikutnya atau sebelumnya.
+- Panah Bawah: masuk ke bagian saat ini. Panah Atas: kembali keluar.
+- Home dan End: bagian pertama atau terakhir pada tingkat yang sama.
+- Enter: lokasi bagian tersebut, seperti "di pembilang, x".
+- Spasi: membacakan bagian saat ini lagi.
+- Shift+Spasi: sama seperti ketuk dua kali.
+- Escape: mengakhiri penjelajah.
+
+Hanya tombol-tombol ini tanpa Ctrl, Alt, atau tombol SandFly yang diambil alih; pintasan keyboard tetap berfungsi seperti biasa. Dengan penampil braille:
+
+- Item berikutnya dan item sebelumnya: bagian berikutnya atau sebelumnya.
+- Baris berikutnya dan baris sebelumnya: masuk ke bagian saat ini, atau kembali keluar.
+- Atas dan bawah: bagian pertama atau terakhir pada tingkat yang sama.
+- Aktifkan (titik 8 secara default): sama seperti ketuk dua kali.
+- Tekan lama (Spasi dengan titik 8 secara default): lokasi bagian tersebut.
+- Tombol routing: berpindah ke bagian persamaan di bawahnya.
+- Kembali: mengakhiri penjelajah.
+
+Menggeser tampilan berpindah di sepanjang persamaan. Gerakan, tombol, atau perintah penampil lainnya mengakhiri penjelajah, lalu menjalankan fungsinya. Tombol dan perintah yang sama juga berpindah di dalam grafik dan sekuens, yang titik atau kodon saat ini ditampilkan di penampil dalam bentuk kata.
+
+Pada item yang berisi sekuens DNA, RNA, atau protein dan tidak berisi matematika, **Matematika dan sains** memiliki **Jelajahi sekuens**: geser ke kanan atau ke kiri berpindah kodon demi kodon, seperti "kodon 1, A T G, metionin", atau asam amino demi asam amino dalam protein; geser ke bawah masuk ke dalam kodon basa demi basa, dan ketuk dua kali memberikan jenis, panjang, jumlah kodon, dan kandungan GC.
+
+Pada item yang berisi teks, penjelajah membacakan LaTeX di dalamnya, atau jika tidak ada, bagian teks yang berisi simbol matematika, seperti x² + 2x + 1 = 0, tanpa kata-kata di sekitarnya.
+
+#### Menyalin matematika {#reading-math-copy}
+
+**Matematika dan sains** di menu SandFly juga memiliki **Salin sebagai LaTeX**, **Salin sebagai braille Nemeth**, dan **Salin sebagai teks biasa**, seperti x² + √2. Item **Matematika dan sains** muncul jika item yang difokuskan berisi matematika atau sekuens. Untuk menulis matematika, lihat [](#typing-math).
+
+### Grafik {#reading-charts}
+
+**Jelajahi grafik** berpindah di antara data sebuah grafik. Pilih **Matematika dan sains** > **Jelajahi grafik** di menu SandFly, atau gunakan perintah **Jelajahi grafik** dari grup **Membaca** di **Perintah**. SandFly menemukan data di:
+
+- tabel angka, dengan label di kolom pertama dan satu seri di setiap kolom angka;
+- grafik yang batang, titik, atau irisannya diberi label nilainya, seperti yang dilakukan pustaka grafik aksesibel seperti Highcharts di halaman web;
+- daftar nilai berlabel dalam teks, seperti "Jan: 32, Feb: 40, Mar: 28";
+- deskripsi item yang dinamai sebagai grafik, dengan nilai dalam daftar seperti "Terjaga 19%, REM 6%, Ringan 50%, Nyenyak 23%", seperti di Samsung Health;
+- grafik yang digambar sebagai gambar, atau item aplikasi yang deskripsinya diawali "Chart" atau yang ID sumber dayanya menyebut grafik, tanpa data dalam deskripsinya: dibaca oleh layanan AI untuk deskripsi gambar, jika AI di perangkat merespons atau **Deskripsikan gambar** boleh mengirim gambar ke layanan tersebut. SandFly memutar nada progres selama menunggu.
+
+SandFly mengucapkan "Penjelajah grafik" dan isi grafik: jenisnya, judulnya, jumlah batang, titik, atau irisan, nilai terendah dan tertinggi beserta labelnya, dan apakah nilainya naik, turun, atau tidak menunjukkan tren yang jelas; untuk diagram lingkaran, irisan terbesar dan porsinya. Lalu:
+
+- Geser ke kanan atau ke kiri: titik berikutnya atau sebelumnya, seperti "Feb, 40", dengan nada yang tingginya naik sesuai nilainya, dari 220 Hz untuk nilai terendah grafik hingga 1760 Hz untuk nilai tertinggi. Pada grafik garis, perubahan dari titik sebelumnya menyusul, seperti "naik 8"; pada diagram lingkaran, porsi irisan, seperti "25 persen".
+- Geser ke bawah atau ke atas: seri berikutnya atau sebelumnya, pada titik yang sama, seperti "seri 2 dari 3, Osaka".
+- Ketuk dua kali: memutar seri sebagai nada, satu untuk setiap titik, sebagai grafik audio.
+
+Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah. Item **Matematika dan sains** menawarkan **Jelajahi grafik** jika item yang difokuskan berisi data grafik, merupakan gambar yang dinamai sebagai grafik, seperti "Grafik batang penjualan", atau merupakan grafik suatu aplikasi, seperti "Chart, Blood oxygen"; perintahnya mencoba gambar apa pun.
+
 ### Menyalin teks dari layar {#reading-copy-text}
 
 **Salin teks dari layar**, perintah di kategori **Pengeditan teks** tanpa gerakan secara default, membuka jendela yang menampilkan teks di layar sebagai daftar kotak centang.

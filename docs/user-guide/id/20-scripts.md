@@ -67,6 +67,8 @@ Pilih sebuah skrip, lalu:
 
 Untuk mengunggah skrip, buka halamannya di **Skrip** lalu pilih **Unggah ke direktori SandFly**. Unggahan memerlukan akun SandFly; jika belum ada akun yang masuk, SandFly meminta Anda masuk lebih dulu. Lihat [](#sandfly-account).
 
+Sebelum setiap unggahan, SandFly menampilkan pesan tentang hak untuk menyebarkan. Unggah hanya konten yang Anda buat sendiri, atau yang boleh Anda bagikan. Untuk mengunggah, pilih **Setuju dan unggah**.
+
 Skrip dikenali dari `id` di manifesnya. Akun pertama yang mengunggah sebuah `id` menjadi pemiliknya; hanya akun itu yang dapat mengunggah versi yang lebih baru. Setiap unggahan memerlukan `version` yang lebih tinggi dari versi-versi sebelumnya. Unggahan yang sama dengan skrip yang sudah ada di direktori ditolak, walaupun dengan `id` atau nama yang berbeda.
 
 Setelah mengunggah item tanpa kategori, pilih **Pilih kategori** untuk mencantumkannya di bawah salah satu kategori. Developer SandFly mengelola daftar kategori, dan dapat memindahkan unggahan ke kategori lain. Versi baru mempertahankan kategori versi sebelumnya.
@@ -74,6 +76,8 @@ Setelah mengunggah item tanpa kategori, pilih **Pilih kategori** untuk mencantum
 Di bawah **Unggahan**, **Akun SandFly** digunakan untuk masuk, mengubah nama yang ditampilkan pada unggahan, atau keluar. **Unggahan Anda** mencantumkan apa yang Anda unggah, beserta kategori, jumlah unduhan, dan penilaiannya; pilih salah satunya, lalu **Ulasan** untuk membaca ulasannya, **Kategori** untuk mengubah kategorinya, atau **Hapus** untuk menghapusnya dari direktori. Salinan yang terinstal tetap terinstal. **Notifikasi ulasan** mencantumkan notifikasi untuk akun yang sedang masuk; lihat [](#scripts-directory-reviews).
 
 Developer SandFly dapat menandatangani skrip di direktori, menghapus unggahan, dan memblokir akun agar tidak dapat mengunggah. Akun yang diblokir tetap dapat dipakai untuk Settings sync. Versi baru sebuah skrip belum ditandatangani sampai developer SandFly menandatanganinya. Lihat [](#scripts-updates).
+
+Saat developer SandFly menghapus, memulihkan, menandatangani, atau membatalkan tanda tangan unggahan Anda, Anda menerima email di alamat akun SandFly Anda. **Unggahan Anda** menampilkan alasan penghapusan.
 
 #### Ulasan di direktori SandFly {#scripts-directory-reviews}
 
@@ -111,7 +115,9 @@ Mengimpor skrip yang sudah terinstal akan memperbaruinya, sambil mempertahankan 
 
 Sekali sehari, SandFly memeriksa apakah sumber setiap skrip yang terinstal memiliki versi yang lebih baru. Untuk memeriksa sekarang, buka **Skrip** > **Periksa pembaruan**.
 
-Saat **Perbarui skrip secara otomatis** aktif, SandFly menginstal versi lebih baru tanpa bertanya jika penulisnya sama, tidak memerlukan izin baru, dibuat untuk versi SandFly ini, dan berasal dari sumber skrip tersebut. Versi lebih baru dari repositori SandFly hanya diinstal otomatis jika ditandatangani oleh SandFly. **Perbarui skrip secara otomatis** aktif secara default.
+Saat **Perbarui skrip secara otomatis** aktif, SandFly menginstal versi lebih baru tanpa bertanya jika penulisnya sama, tidak memerlukan izin baru, dibuat untuk versi SandFly ini, dan berasal dari sumber skrip tersebut. Versi lebih baru dari repositori SandFly atau direktori SandFly hanya diinstal tanpa bertanya jika ditandatangani oleh SandFly, dan dalam hal itu penulisnya boleh berbeda.
+
+Skrip yang diinstal dari repositori SandFly diperbarui dari direktori SandFly setelah direktori memiliki skrip dengan ID yang sama yang ditandatangani SandFly. Skrip yang diterbitkan SandFly kini dikelola di sana oleh orang lain. **Perbarui skrip secara otomatis** aktif secara default.
 
 Versi lebih baru lainnya dicantumkan di bawah **Pembaruan** pada layar **Skrip**. Pilih salah satunya untuk membuka dialog instalasi.
 
@@ -126,9 +132,10 @@ Buka **Skrip** lalu pilih skripnya. Halamannya berisi:
 - **Edit kode**: mengubah kode skrip. Tidak ditampilkan untuk skrip yang dibuat di pembuat skrip. Lihat [](#scripts-code).
 - **Edit di pembuat skrip**, untuk skrip yang dibuat di pembuat skrip, atau **Salin ke pembuat skrip** untuk skrip lain. Lihat [](#scripts-builder-manage).
 - **Ubah dengan SandFly Pro**: ditampilkan untuk skrip yang dibuat di pembuat skrip, dengan SandFly Pro. Lihat [](#scripts-builder-pro).
+- **Bagikan**: mengirim file skrip ke aplikasi lain melalui menu berbagi Android: file `.lua`, atau file `.zip` untuk skrip yang terdiri dari beberapa file. File itu diinstal dengan **Impor skrip**.
 - **Kompatibilitas**: ditampilkan jika skrip dibuat untuk versi SandFly yang berbeda.
 - **Buka halaman beranda**: membuka halaman web skrip setelah Anda mengonfirmasi alamatnya.
-- **Setelan**: setelan milik skrip, jika ada.
+- **Setelan**: setelan milik skrip, jika ada. Setelan perintah membuka daftar perintah yang dipakai untuk gerakan, dengan kolom penelusurannya, dan dengan pilihan milik skrip itu sendiri di urutan pertama.
 - **Izin**: tombol beralih untuk setiap izin yang dibutuhkan skrip. Lihat [](#scripts-permissions).
 - **Perintah**: perintah milik skrip beserta gerakan dan tombolnya. Lihat [](#scripts-commands).
 - **Jalankan lebih awal** dan **Jalankan lebih akhir**: urutan skrip yang mengubah ucapan yang sama. Skrip aplikasi selalu dijalankan lebih dulu.
@@ -278,8 +285,9 @@ Jika aturan merujuk pada item yang baru Anda periksa, kelompok **Item yang diper
 - **Saat teks berubah**, **Saat layar berubah**, **Saat daftar digulir**, **Saat kursor berpindah**, **Saat item diklik**, **Saat item diklik lama**, dan **Saat kolom teks mendapat fokus input**, untuk item apa pun atau satu item tertentu
 - **Setiap sejumlah menit** dan **Setiap hari pada waktu tertentu**
 - **Saat setelan tombol ditekan**
+- **Saat perangkat audio terhubung** dan **Saat perangkat audio terputus**, dengan **Nama perangkat**, yaitu teks yang terdapat dalam nama perangkat, atau kosong untuk perangkat apa pun. Langkah-langkahnya memiliki nilai `{audio.device}`, `{audio.type}`, dan `{audio.connected}`, seperti di [](#macros-audio-devices).
 
-Pemicu berwaktu hanya berjalan saat skrip sedang berjalan.
+Pemicu berwaktu dan pemicu perangkat audio hanya berjalan saat skrip sedang berjalan. Untuk menjalankannya saat layar mati, aktifkan **Tetap berjalan saat layar mati** di **Tentang**, lalu di halaman skrip.
 
 Pemicu tidak berjalan selama makro berjalan, seperti perintah yang langkah pertamanya membuka jendela atau memindahkan fokus. Perintah atau setelan tombol akan menghentikan makro yang sedang berjalan.
 

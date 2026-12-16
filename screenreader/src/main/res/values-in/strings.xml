@@ -4075,8 +4075,6 @@
   <string name="dictation_recognition_parakeet">Parakeet (25 bahasa)</string>
   <string name="dictation_parakeet_needs_model">Parakeet, perlu model yang diunduh</string>
   <string name="title_pref_parakeet_models">Model Parakeet (25 bahasa)</string>
-  <string name="title_pref_translation_on_device_model">Model di perangkat untuk terjemahan</string>
-  <string name="translation_on_device_model_same">Sama dengan AI di perangkat</string>
   <string name="settings_profile_selection_mode">Mode pemilihan teks</string>
   <string name="title_pref_text_recognition_models">Model pengenalan teks</string>
   <string name="text_recognition_model_missing">Tidak ada model pengenalan teks untuk <xliff:g id="language" example="Arabic">%1$s</xliff:g>. Unduh di Deskripsi gambar dan layar, Model pengenalan teks.</string>

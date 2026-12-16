@@ -136,6 +136,7 @@ Setiap layar berikut memiliki **Ekspor ke file** dan **Impor dari file**:
 | Item | Layar |
 | --- | --- |
 | Makro | **Makro** |
+| Gerakan | **Gerakan** (mengekspor tata letak gerakan yang sedang digunakan sebagai profil gerakan) |
 | Profil gerakan | **Gerakan** > **Profil gerakan** |
 | Gerakan di aplikasi | **Gerakan** > **Gerakan di aplikasi** |
 | Pintasan keyboard di aplikasi | **Pintasan keyboard** > **Pintasan keyboard di aplikasi** |
@@ -176,6 +177,7 @@ Untuk mengunggah item:
 1. Buka layarnya: sebuah makro, profil gerakan, aplikasi di **Gerakan di aplikasi** atau **Pintasan keyboard di aplikasi**, atau **Pintasan keyboard** dengan peta tombol yang sedang digunakan.
 2. Pilih **Unggah ke direktori SandFly**.
 3. Ketik **Deskripsi**, atau biarkan kosong, lalu pilih **Oke**.
+4. Baca pesan tentang hak untuk menyebarkan, lalu pilih **Setuju dan unggah**.
 
 Unggahan menyertakan makro yang dijalankan item itu, dan makro yang dijalankan makro tersebut. Unggahan setiap akun dikenali dari jenis dan namanya, dan unggahan aplikasi dari nama paketnya. Mengunggah nama atau aplikasi yang sama lagi menjadi versi berikutnya dari unggahan Anda, dengan nomor 1, 2, dan seterusnya. Unggahan yang sama dengan versi terakhirnya ditolak. Pengguna lain dapat mengunggah item dengan nama yang sama; masing-masing menjadi item tersendiri.
 

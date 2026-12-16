@@ -140,7 +140,7 @@ Secara default, ketuk dua kali lalu tahan dengan tiga jari menjalankan **Potong*
 
 #### Tindakan pengeditan dan menu pengeditan {#typing-editing-actions}
 
-Saat fokus berada di kolom teks, kontrol pembacaan **Tindakan** dan item **Tindakan** di Menu SandFly menyertakan tindakan pengeditan: **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Mulai atau akhiri mode pemilihan**, **Potong**, **Salin**, **Tempel**, **Pilih semua**, dan **Pengeditan terperinci**. **Pengeditan terperinci** tidak ditawarkan di kolom sandi.
+Saat fokus berada di kolom teks, kontrol pembacaan **Tindakan** dan item **Tindakan** di Menu SandFly menyertakan tindakan pengeditan: **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Mulai atau akhiri mode pemilihan**, **Potong**, **Salin**, **Tempel**, **Pilih semua**, **Pengeditan terperinci**, dan **Sisipkan matematika**. **Pengeditan terperinci** dan **Sisipkan matematika** tidak ditawarkan di kolom sandi.
 
 Perintah **Menu pengeditan** membuka menu berisi **Histori papan klip**, **Salin**, **Tambahkan ke papan klip**, **Potong**, **Tempel**, **Hapus teks**, **Pilih semua**, dan **Mulai atau akhiri mode pemilihan**.
 
@@ -167,7 +167,7 @@ Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan ge
 
 #### Perintah saat fokus di luar kolom teks {#typing-editing-no-field}
 
-Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Salin ke awal dokumen**, **Salin ke akhir dokumen**, **Hapus ke awal dokumen**, **Hapus ke akhir dokumen**, **Jumlah karakter**, dan **Baca kolom teks** bekerja pada kolom teks yang memiliki fokus input, atau jika tidak ada, pada kolom teks pertama di jendela saat ini menurut urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, SandFly mengucapkan "Tidak dapat diedit".
+Saat fokus tidak berada di kolom teks, **Tempel**, **Potong**, **Hapus teks**, **Baris baru**, **Salin ke awal dokumen**, **Salin ke akhir dokumen**, **Hapus ke awal dokumen**, **Hapus ke akhir dokumen**, **Jumlah karakter**, **Baca kolom teks**, dan **Dikte** bekerja pada kolom teks yang memiliki fokus input, atau jika tidak ada, pada kolom teks pertama di jendela saat ini menurut urutan baca. Fokus tidak berpindah. Jika tidak ada kolom teks di layar, SandFly mengucapkan "Tidak dapat diedit".
 
 ### Histori papan klip {#typing-clipboard-history}
 
@@ -212,13 +212,31 @@ Pengeditan terperinci membuka teks dari kolom teks yang difokuskan, atau dari it
 
 Teks yang tidak berada di dalam kolom teks, seperti pesan, dapat diedit dan disalin, tetapi tidak dapat disimpan.
 
+### Sisipkan matematika {#typing-math}
+
+**Sisipkan matematika** menuliskan matematika ke kolom teks yang difokuskan, sebagai LaTeX atau bentuk lain, tanpa perlu menguasai LaTeX. Pilih **Sisipkan matematika** di tindakan kolom teks, atau gunakan perintah **Sisipkan matematika** dari grup **Pengeditan teks** di **Perintah**. Teks yang dipilih di kolom tersebut dibuka untuk diedit, lalu diganti.
+
+Tulis matematikanya di kolom **Matematika**, dengan diketik, didiktekan, atau dengan braille, dalam salah satu bentuk berikut:
+
+- **Kata-kata**: "x squared plus 2 x plus 1 equals 0", "a over b", "x to the power of n", "x sub 1", "square root of x", "cube root of 8", "absolute value of x", "f of x", "sine of x", "natural log of x", "sum from i equals 1 to n of i squared", "integral from 0 to 1 of x d x", "limit as x approaches 0 of …", "plus or minus", "is less than or equal to", "pi", "infinity", nama huruf Yunani seperti "theta", dan "capital delta".
+- **Kata-kata sains**: satuan setelah angka, seperti "9.8 meters per second squared" atau "9.8 m/s^2"; "vector v", "bold v", "unit vector i" atau "i hat", "cross" dan "dot" di antara vektor, serta "magnitude of v". Simbol satuan satu huruf, seperti m, memerlukan spasi setelah angka: "2 m" berarti 2 meter, sedangkan "2m" berarti 2 kali m.
+- **Simbol**: `x^2 + 1`, `(x+1)/2`, `sqrt(x)`, `x_1`, `<=`, `>=`, `!=`, `+-`, `->`, dan karakter matematika seperti ² dan √.
+- **LaTeX**, termasuk `\ce{…}` untuk kimia dan `\SI{…}{…}` untuk satuan.
+- **Braille Nemeth**: aktifkan **Ketik braille Nemeth** lalu ketik di keyboard braille SandFly, yang mengetikkan sel braille di kolom ini apa pun tabel braillenya. Tanda perbandingan seperti sama dengan memerlukan spasi di setiap sisinya.
+
+**over** dan `/` mengambil satu item di setiap sisinya: "1 over 2 x" berarti setengah dari x. Untuk bagian yang lebih panjang, gunakan tanda kurung, yang tidak ikut ditulis jika berisi seluruh pembilang, penyebut, pangkat, atau akar, atau gunakan "fraction … over … end fraction". **to the power of**, **sub**, **square root of**, dan **absolute value of** mengambil satu item, atau semuanya hingga **end power**, **end sub**, **end root**, atau **end absolute value**.
+
+**Diucapkan** menampilkan cara SandFly membacakan matematikanya, dan **Teks yang akan disisipkan** menampilkan teks yang ditulis oleh **Sisipkan**. **Tulis sebagai** memilih bentuknya: **LaTeX di antara tanda $**, yang merupakan default, **LaTeX di antara tanda $$**, **LaTeX di antara \( dan \)**, **LaTeX tanpa pembatas**, **Teks biasa**, seperti x² + √2, **Braille Nemeth**, atau **Braille UEB**. SandFly mengingat pilihan terakhir Anda.
+
+**Sisipkan** menuliskan teks di posisi kursor kolom teks dan menutup layar. Jika kolom teks sudah tidak ada, teks akan disalin sebagai gantinya. **Salin** menyalinnya. Jika dibuka saat fokus tidak berada di kolom teks, layar ini tidak memiliki **Sisipkan**.
+
 ### Dikte {#typing-dictation}
 
 #### Mendikte ke kolom teks {#typing-dictate}
 
-Perintah **Dikte** mengetikkan apa yang Anda ucapkan ke kolom teks yang difokuskan, di posisi kursor.
+Perintah **Dikte** mengetikkan apa yang Anda ucapkan ke kolom teks yang difokuskan, di posisi kursor. Saat fokus tidak berada di kolom teks, perintah ini mengetik ke kolom teks yang memiliki fokus input, atau jika tidak ada, ke kolom teks pertama di jendela saat ini menurut urutan baca, sama seperti **Tempel**. Lihat [](#typing-editing-no-field). Di kolom teks tanpa fokus input, teks ditempatkan di posisi kursor kolom tersebut, atau di awal teksnya jika kolom tidak memiliki kursor.
 
-1. Pindahkan fokus ke kolom teks.
+1. Pindahkan fokus ke kolom teks, atau ke item mana pun di layar yang memiliki kolom teks.
 2. Jalankan **Dikte**. Bunyi lonceng diputar, dan perekaman dimulai. Ucapan dibisukan saat SandFly merekam.
 3. Berbicaralah. Perekaman tetap berlangsung saat Anda berhenti sejenak.
 4. Jalankan **Dikte** lagi. Bunyi lonceng kedua diputar, dan SandFly mengetikkan teksnya.

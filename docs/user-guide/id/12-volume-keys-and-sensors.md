@@ -37,6 +37,7 @@ Dalam kondisi berikut, penekanan tidak menjalankan perintah, dan tombol mengubah
 
 - Saat layar mati, kecuali jika layar kunci tampil di layar selalu aktif (always-on display), atau jika **Pintasan tombol volume saat layar mati** aktif. Lihat [](#buttons-screen-off).
 - Selama panggilan telepon, atau saat aplikasi memutar audio panggilan, kecuali **Perintah tombol volume saat panggilan** aktif.
+- Saat asisten suara seperti Gemini berbicara dengan volume asisten, yang hanya dapat diubah oleh Android.
 - Saat ada jari di layar, kecuali untuk tekan lama sambil menyentuh layar, atau selama pembacaan berkelanjutan.
 - Saat aplikasi Shortcut Menu ditampilkan.
 
@@ -49,7 +50,7 @@ Di sebagian besar ponsel, saat panggilan telepon berdering, Android menggunakan 
 - **SandFly menangani setiap penekanan tombol volume**: saat layar menyala, setiap penekanan tombol volume masuk ke SandFly. Penekanan yang memiliki perintah menjalankan perintah itu, sedangkan penekanan lain, termasuk menahan tombol, tidak mengubah volume. Saat setelan ini aktif, setelan **Tekan volume naik** dan **Tekan volume turun** muncul. Keduanya menetapkan perintah untuk sekali tekan. Nonaktif secara default.
 - **Sembunyikan panel volume**: saat layar menyala, penekanan tanpa perintah akan mengubah volume tanpa menampilkan panel volume Android. Nonaktif secara default. Jika kedua setelan aktif, penekanan tanpa perintah tidak mengubah volume.
 
-Kedua setelan tersebut tetap membiarkan tombol ditangani Android saat layar mati, selama panggilan telepon atau saat aplikasi memutar audio panggilan, saat panggilan berdering, saat SandFly dijeda, dan saat kedua tombol volume ditahan. Penyesuaian penggeser, pergerakan kursor, dan volume ucapan dengan satu jari di layar tetap berfungsi.
+Kedua setelan tersebut tetap membiarkan tombol ditangani Android saat layar mati, selama panggilan telepon atau saat aplikasi memutar audio panggilan, saat asisten suara berbicara dengan volume asisten, saat panggilan berdering, saat SandFly dijeda, dan saat kedua tombol volume ditahan. Penyesuaian penggeser, pergerakan kursor, dan volume ucapan dengan satu jari di layar tetap berfungsi.
 
 ### Pintasan tombol volume saat layar mati {#buttons-screen-off}
 
@@ -70,7 +71,7 @@ Di luar pembacaan berkelanjutan, dan tanpa jari di layar, tombol volume mengubah
 
 Agar tombol volume mengubah volume ucapan saat SandFly berbicara, aktifkan **Tombol volume mengubah volume ucapan saat SandFly berbicara**. Penekanan yang berturut-turut dalam satu detik mengubah volume yang sama. Nonaktif secara default.
 
-Ponsel Samsung, dan beberapa ponsel lain, mengubah volume ucapan jika Anda menekan tombol volume saat SandFly berbicara atau dalam satu detik setelahnya. SandFly menahan penekanan ini agar tidak sampai ke Android, lalu mengubah volume media sebagai gantinya, atau volume dering jika One UI memakainya. Jika setelan ini aktif, SandFly melakukannya hanya setelah ucapan selesai.
+Ponsel Samsung, dan beberapa ponsel lain, mengubah volume ucapan jika Anda menekan tombol volume saat SandFly berbicara atau dalam satu detik setelahnya. SandFly menahan penekanan ini agar tidak sampai ke Android, lalu mengubah volume media sebagai gantinya, atau volume dering jika One UI memakainya. Jika setelan ini aktif, SandFly melakukannya hanya setelah ucapan selesai. Saat aplikasi memutar media dan SandFly memiliki akses notifikasi, atau saat asisten suara berbicara dengan volume asisten, penekanan tersebut diteruskan ke Android dan mengubah volume aplikasi itu. Di aplikasi kamera, penekanan tersebut diteruskan ke aplikasi, yang menggunakannya untuk mengambil foto atau mulai merekam. Penekanan tombol volume yang memiliki perintah di **Tombol volume** tetap menjalankan perintahnya di semua aplikasi.
 
 ### Umpan balik perubahan volume {#buttons-feedback}
 

@@ -73,6 +73,7 @@ Layar sebuah makro memiliki:
 - **Jalankan hanya jika**: kondisi yang harus terpenuhi agar makro berjalan. **Selalu** secara default. Jika kondisi tidak terpenuhi, makro tidak melakukan apa pun, dan **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Jalankan hanya jika: tidak terpenuhi". Lihat [](#macros-conditions).
 - **Aplikasi**: aplikasi tempat makro berjalan, atau **Semua aplikasi** (default). Makro dengan aplikasi tertentu hanya berjalan saat aplikasi tersebut sedang tampil. Di tempat lain, **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Hanya berjalan di" diikuti nama aplikasi tersebut.
 - **Folder**: folder tempat makro dicantumkan, atau **Tanpa folder**. Lihat [](#macros-folders).
+- **Jalankan saat perangkat audio terhubung** dan **Jalankan saat perangkat audio terputus**: menjalankan makro saat perangkat audio terhubung atau terputus: **Perangkat apa pun**, **Perangkat Bluetooth**, **Headphone berkabel**, yang mencakup perangkat audio USB, atau satu perangkat tertentu berdasarkan namanya. Daftar ini menyebutkan perangkat yang sedang terhubung dan yang pernah terhubung sebelumnya. **Nonaktif** secara default. Lihat [](#macros-audio-devices).
 - **Tampilkan di Tindakan**: mencantumkan makro di menu **Tindakan** dan di kontrol pembacaan **Tindakan** untuk setiap item di aplikasinya, setelah tindakan milik aplikasi. Untuk makro **Semua aplikasi**, makro dicantumkan di setiap aplikasi. Memilih makro di sana akan menjalankannya. Nonaktif secara default.
 - **Tampilkan di Tindakan hanya jika**: ditampilkan saat **Tampilkan di Tindakan** aktif. Ini adalah kondisi yang harus terpenuhi pada item yang difokuskan agar makro dicantumkan. Jika ada kondisi, makro dihitung sebagai tindakan item untuk **Ubah kontrol pembacaan secara otomatis**, sehingga kontrol pembacaan **Tindakan** dipilih pada item tersebut. Jika tidak ada kondisi, hal ini tidak terjadi.
 - **Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis**: makro berhenti tanpa ucapan saat item suatu langkah tidak ditemukan atau **Tunggu sampai** kehabisan waktu. Nonaktif secara default.
@@ -145,7 +146,7 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 
 Nama nilai menggunakan huruf, angka, titik, tanda hubung, dan garis bawah. Nilai tetap tersimpan dari satu kali jalan ke kali berikutnya, dan dipakai bersama oleh semua makro Anda.
 
-Teks pada **Ucapkan teks**, **Ketik teks**, dan langkah-langkah di atas dapat memuat nilai sebagai `{name}`. Teks tersebut juga dapat memuat nilai berikut, yang tersedia setiap kali makro berjalan: `{item}` (teks item yang difokuskan), `{clipboard}`, `{time}`, `{date}`, `{battery}` (level baterai), serta `{device.wifi}` dan sejenisnya (status setelan perangkat).
+Teks pada **Ucapkan teks**, **Ketik teks**, dan langkah-langkah di atas dapat memuat nilai sebagai `{name}`. Teks tersebut juga dapat memuat nilai berikut, yang tersedia setiap kali makro berjalan: `{item}` (teks item yang difokuskan), `{clipboard}`, `{time}`, `{date}`, `{battery}` (level baterai), `{audio}` (nama perangkat audio yang terhubung, seperti headphone Bluetooth, dipisahkan koma), serta `{device.wifi}` dan sejenisnya (status setelan perangkat).
 
 Untuk menambahkan nilai ke sebuah teks, pilih **Sisipkan nilai** di bawah kolom teks, lalu nilainya. Nilai yang disimpan langkah-langkah Anda dicantumkan lebih dulu. SandFly mengetik nama nilai itu di posisi kursor, di dalam kurung kurawal. Sebuah teks dapat berisi hingga 10.000 karakter, begitu juga sebuah nilai.
 
@@ -163,7 +164,7 @@ Jenis pengujian yang tersedia:
 - **Aplikasi di depan**: suatu aplikasi sedang tampil di depan.
 - **Keyboard ditampilkan**: keyboard di layar sedang ditampilkan.
 - **Layar terkunci**: layar kunci sedang ditampilkan.
-- **Nilai**: suatu nilai memuat teks tertentu. Jika **Berisi** kosong, pengujian ini memeriksa apakah nilai tersebut sudah disetel. Dengan **Ekspresi reguler**, teks tersebut adalah ekspresi reguler, yang dicari di bagian mana pun dari nilai tanpa membedakan huruf besar/kecil. Lihat [](#speech-regular-expressions).
+- **Nilai**: suatu nilai memuat teks tertentu. Jika **Berisi** kosong, pengujian ini memeriksa apakah nilai tersebut sudah disetel. Namanya juga dapat berupa salah satu nilai yang tersedia setiap kali makro berjalan, tanpa kurung kurawal, seperti `battery`, `audio`, atau `device.bluetooth`. Setelan perangkat yang berupa tombol beralih bernilai `on` atau `off`, sehingga `device.bluetooth` menunjukkan apakah Bluetooth aktif, bukan apakah ada perangkat yang terhubung. `audio` disetel selama ada perangkat audio yang terhubung. Dengan **Ekspresi reguler**, teks tersebut adalah ekspresi reguler, yang dicari di bagian mana pun dari nilai tanpa membedakan huruf besar/kecil. Lihat [](#speech-regular-expressions).
 
 Saat kondisi sudah memiliki pengujian, **Tambahkan pengujian** terlebih dahulu menanyakan **Gabungkan dengan "dan"** atau **Gabungkan dengan "atau"**. Pilih pengujian untuk tindakan berikut:
 
@@ -226,9 +227,29 @@ Langkah yang direkam mencari item berdasarkan seluruh teksnya, dalam bentuk eksp
 - Menu atau kontrol pembacaan **Tindakan**, jika **Tampilkan di Tindakan** aktif.
 - Pintasan layar utama, dengan **Tambahkan ke layar utama**.
 - Perintah suara: ucapkan nama makro, atau "jalankan makro" diikuti namanya. Perintah suara kustom juga dapat menjalankannya. Lihat [](#voice-commands).
+- Perangkat audio yang terhubung atau terputus, dengan **Jalankan saat perangkat audio terhubung** atau **Jalankan saat perangkat audio terputus**. Lihat [](#macros-audio-devices).
 - **Jalankan sekarang** di layar makro.
 
+Di kategori **Makro** pada daftar perintah, seperti saat Anda menambahkan gerakan atau pintasan keyboard, makro dicantumkan menurut folder dan aplikasi, dengan urutan berikut:
+
+- Setiap folder makro untuk semua aplikasi, dengan nama **Folder makro** diikuti nama foldernya.
+- **Semua aplikasi**: makro untuk semua aplikasi yang tidak berada di dalam folder.
+- Untuk setiap aplikasi: setiap foldernya, dengan nama **Folder makro** diikuti nama folder dan nama aplikasinya, lalu aplikasi itu sendiri, berisi makronya yang tidak berada di dalam folder.
+- **Makro**: perintah folder, **Hentikan makro**, dan **Rekam makro**.
+
 Memulai makro akan menghentikan makro lain yang sedang berjalan. Perintah **Hentikan makro** menghentikan makro yang sedang berjalan. Saat makro dihapus, makro itu juga dihapus dari gerakan, tombol, dan menu yang menjalankannya.
+
+### Menjalankan makro saat perangkat audio terhubung {#macros-audio-devices}
+
+Untuk menjalankan makro saat headphone terhubung, misalnya makro dengan langkah **Ucapkan teks** yang mengucapkan `{battery}` dan langkah yang menjalankan perintah **Baca notifikasi**:
+
+1. Buka makro.
+2. Pilih **Jalankan saat perangkat audio terhubung**.
+3. Pilih **Perangkat apa pun**, **Perangkat Bluetooth**, **Headphone berkabel**, atau nama perangkatnya.
+
+Makro berjalan sekitar 1,5 detik setelah perangkat terhubung, baik saat layar menyala maupun mati, dan juga saat ponsel terkunci. Perangkat yang terputus lalu terhubung lagi dalam rentang waktu itu tidak menjalankannya. Makro tidak berjalan untuk perangkat yang sudah terhubung saat SandFly dimulai, saat SandFly dijeda, atau saat makro lain sedang berjalan. **Jalankan hanya jika** dan **Aplikasi** tetap berlaku. Jika satu perangkat menjalankan beberapa makro, makro-makro itu berjalan satu per satu.
+
+Makro yang dijalankan dengan cara ini memiliki nilai berikut: `{audio.device}` (nama perangkat), `{audio.type}` (`bluetooth` atau `wired`), dan `{audio.connected}` (`on` saat perangkat terhubung, dan `off` saat terputus).
 
 ### Memeriksa item untuk makro {#macros-inspect}
 

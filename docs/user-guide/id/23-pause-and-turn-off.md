@@ -41,7 +41,7 @@ Fitur menjeda SandFly tidak tersedia di jam tangan dan TV.
 Untuk melanjutkan SandFly, lakukan salah satu langkah berikut:
 
 - Ketuk notifikasi **SandFly dijeda**. Notifikasi ini berada di bagian senyap pada panel notifikasi.
-- Tekan tombol volume turun tiga kali dengan cepat.
+- Tekan tombol volume turun tiga kali dengan cepat. **Tekanan tombol volume untuk melanjutkan** dapat memilih tekanan lain.
 - Tekan pintasan keyboard **Jeda atau lanjutkan SandFly**, jika sudah ditetapkan.
 - Kunci lalu bangunkan ponsel, atau matikan lalu nyalakan layar, bergantung pada setelan **Lanjutkan SandFly**.
 
@@ -51,7 +51,9 @@ SandFly akan mengucapkan "SandFly dilanjutkan".
 
 - **Saat layar kunci ditampilkan**: SandFly dilanjutkan saat layar menyala dan layar kunci ditampilkan. Ini adalah setelan default.
 - **Saat layar menyala**: SandFly dilanjutkan setiap kali layar menyala, meskipun tanpa layar kunci.
-- **Hanya dari notifikasi atau pintasan**: SandFly hanya dilanjutkan dari notifikasi, menekan tombol volume turun tiga kali, atau pintasan keyboard.
+- **Hanya dari notifikasi atau pintasan**: SandFly hanya dilanjutkan dari notifikasi, tekanan tombol volume, atau pintasan keyboard.
+
+**Jeda dan nonaktifkan** > **Tekanan tombol volume untuk melanjutkan** memilih tekanan tombol volume yang melanjutkan SandFly: tekan dua kali, tekan tiga kali, atau tekan lama tombol naikkan volume atau turunkan volume, atau **Tidak ada**. Default-nya adalah **Tekan tiga kali tombol turunkan volume**. Tekan lama berlangsung selama yang ditetapkan **Tombol volume** > **Durasi tekan lama tombol volume**. Selama SandFly dijeda, tekan dua kali dan tekan tiga kali juga mengubah volume, dan SandFly baru dilanjutkan jika tidak ada tekanan berikutnya. Menahan tombol untuk tekan lama tidak mengubah volume, dan SandFly langsung dilanjutkan begitu tombol ditahan cukup lama; tekanan yang lebih singkat mengubah volume satu kali.
 
 Dialog **Jeda SandFly?** menyebutkan cara melanjutkan yang diizinkan oleh setelan ini. **Lanjutkan SandFly** tidak ditampilkan di jam tangan dan TV.
 
