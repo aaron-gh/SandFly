@@ -38,7 +38,8 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
  * Volume keys > Volume up/down press, double press, triple press and long press: runs their
  * commands, and changes the volume itself for presses that are kept from Android but run no
  * command. The single press commands apply only with SandFly handles every volume key press. Also
- * runs the commands of Volume up/down long press while touching the screen.
+ * runs the commands of Volume up/down long press while touching the screen, and of Volume up and
+ * down together.
  */
 class VolumeKeyCommands(
   private val context: Context,
@@ -112,6 +113,17 @@ class VolumeKeyCommands(
 
         override fun shortPress(keyCode: Int) = shortPressWhileTouching(keyCode)
       },
+    )
+
+  /** Volume keys > Volume up and down together. */
+  private val together =
+    VolumeKeysTogether(
+      object : VolumeKeysTogether.Callbacks {
+        override fun perform(command: String) {
+          VolumeKeyLog.note("Volume up and down together command: $command")
+          perform(command)
+        }
+      }
     )
 
   /** Volume keys > SandFly handles every volume key press. */
@@ -220,7 +232,9 @@ class VolumeKeyCommands(
     val upTouching = command(R.string.pref_volume_up_long_press_touching_key)
     val downTouching = command(R.string.pref_volume_down_long_press_touching_key)
     touchLongPresses.setCommands(upTouching, downTouching, timeouts.longPress)
-    VolumeKeyLog.setCommands(describeCommands(up, down, upTouching, downTouching))
+    val bothKeys = command(R.string.pref_volume_up_down_together_key)
+    together.setCommand(bothKeys)
+    VolumeKeyLog.setCommands(describeCommands(up, down, upTouching, downTouching, bothKeys))
     screenOffKeys.configure(
       prefs.getBoolean(context.getString(R.string.pref_volume_keys_screen_off_key), false),
       up,
@@ -246,11 +260,50 @@ class VolumeKeyCommands(
       KeyEvent.ACTION_DOWN -> {
         presses.onKeyState(event.keyCode, /* down= */ true)
         touchLongPresses.onKeyState(event.keyCode, /* down= */ true)
+        if (event.repeatCount == 0) {
+          together.onKeyState(event.keyCode, /* down= */ true, event.eventTime)
+        }
       }
       KeyEvent.ACTION_UP -> {
         presses.onKeyState(event.keyCode, /* down= */ false)
         touchLongPresses.onKeyState(event.keyCode, /* down= */ false)
+        together.onKeyState(event.keyCode, /* down= */ false, event.eventTime)
       }
+    }
+  }
+
+  /**
+   * Handles a volume key event for Volume up and down together, and returns whether it is kept from
+   * Android and from everything after. Called before everything but touch lock, which takes both
+   * keys first while touch is locked. When both keys are taken, the presses counted so far are
+   * forgotten and [onTaken] runs. [offReason] says why the keys may not be taken now, or gives null
+   * when they may; it is asked only when the second key goes down in time.
+   */
+  fun onKeysTogether(event: KeyEvent, offReason: () -> String?, onTaken: () -> Unit): Boolean {
+    if (!VolumeKeyPresses.isVolumeKey(event.keyCode)) {
+      return false
+    }
+    val keyCode = event.keyCode
+    return when (event.action) {
+      KeyEvent.ACTION_DOWN -> {
+        val repeated = event.repeatCount > 0
+        val kept =
+          together.onKeyEvent(keyCode, true, repeated, event.eventTime) {
+            val reason = offReason()
+            if (reason != null) {
+              logOff(keyCode, "both keys: $reason")
+            }
+            reason == null
+          }
+        if (kept && !repeated) {
+          VolumeKeyLog.note("Volume up and down together taken")
+          cancel()
+          onTaken()
+        }
+        kept
+      }
+      KeyEvent.ACTION_UP -> together.onKeyEvent(keyCode, false, false, event.eventTime) { false }
+      else -> false
     }
   }
 
@@ -351,7 +404,8 @@ class VolumeKeyCommands(
   fun describeState(): String =
     (if (presses.isUsed) "" else "no press commands; ") +
       presses.describe() +
-      (if (touchLongPresses.isUsed) "; " + touchLongPresses.describe() else "")
+      (if (touchLongPresses.isUsed) "; " + touchLongPresses.describe() else "") +
+      (if (together.isUsed) "; " + together.describe() else "")
 
   /** Whether any press of [keyCode] has a command. */
   fun hasAnyCommand(keyCode: Int): Boolean = presses.hasAnyCommand(keyCode)
@@ -369,6 +423,7 @@ class VolumeKeyCommands(
   fun onScreenOff() {
     presses.onScreenOff()
     touchLongPresses.onScreenOff()
+    together.forget()
   }
 
   /**
@@ -410,9 +465,10 @@ class VolumeKeyCommands(
       stored?.toLongOrNull()?.takeIf { it in MIN_LONG_PRESS_MS..MAX_LONG_PRESS_MS } ?: systemDefault
 
     /**
-     * The presses of [up] and [down] that have commands, and the long presses while touching the
-     * screen, [upTouching] and [downTouching], with their command values, for problem reports, such
-     * as "up long press READ_FROM_TOP", or null when none has one.
+     * The presses of [up] and [down] that have commands, the long presses while touching the
+     * screen, [upTouching] and [downTouching], and both keys together, [together], with their
+     * command values, for problem reports, such as "up long press READ_FROM_TOP", or null when none
+     * has one.
      */
     @JvmStatic
     internal fun describeCommands(
@@ -420,6 +476,7 @@ class VolumeKeyCommands(
       down: VolumeKeyPresses.KeyCommands,
       upTouching: String?,
       downTouching: String?,
+      together: String? = null,
     ): String? {
       fun pressesOf(key: String, commands: VolumeKeyPresses.KeyCommands, touching: String?) =
         listOf(
@@ -429,7 +486,9 @@ class VolumeKeyCommands(
           "long press" to commands.long,
           "long press while touching" to touching,
         ).mapNotNull { (press, command) -> command?.let { "$key $press $it" } }
-      return (pressesOf("up", up, upTouching) + pressesOf("down", down, downTouching))
+      return (pressesOf("up", up, upTouching) +
+          pressesOf("down", down, downTouching) +
+          listOfNotNull(together?.let { "up and down together $it" }))
         .joinToString(", ")
         .ifEmpty { null }
     }

@@ -6,7 +6,7 @@
 
 To change the speech volume from any screen, hold one finger on the screen and press volume up or volume down. Holding the key instead can run a command; see [](#buttons-commands). The volume keys also change the speech volume during continuous reading. Speech volume and the other volume settings are described in [](#sound).
 
-Pressing both volume keys together runs no SandFly command, so the accessibility shortcut of Android still works. It also unlocks touch; see [](#touch-lock).
+Pressing both volume keys together unlocks touch while touch is locked; see [](#touch-lock). Otherwise it runs the command of **Volume up and down together**, if it has one; see [](#buttons-commands). Holding both keys for the accessibility shortcut of Android runs no SandFly command.
 
 ### Adjust sliders and move the cursor {#buttons-sliders-cursor}
 
@@ -32,6 +32,8 @@ A key with no command for any press changes the volume at once, as usual. When a
 **Volume key long press duration** sets how long you hold a key for its long press: **System default**, or from 0.3 to 1 second.
 
 **Volume up long press while touching the screen** and **Volume down long press while touching the screen** run their commands when you hold one finger on the screen and hold the volume key, such as **Increase speech rate** and **Decrease speech rate**. The command runs once for each long press. A shorter press changes the speech volume, as with a finger on the screen. After the command, lifting the finger activates nothing and types nothing. During a call, they run only with **Volume key commands during calls** on.
+
+**Volume up and down together** runs its command, such as **Lock or unlock touch**, when you press both volume keys within a quarter of a second of each other and release them within a second. Unassigned by default. While touch is locked, both keys unlock touch instead. Holding both keys longer, such as for the accessibility shortcut of Android, runs nothing. The first key's press goes where it would go alone: with no command for that key, it changes the volume one step. It runs only while the screen is on or the lock screen shows on an always-on display, and not while SandFly is paused, during a call, or with a finger on the screen.
 
 The presses don't run commands, and the keys change the volume as usual, in these cases:
 

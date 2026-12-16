@@ -73,7 +73,7 @@ By default, touching the screen stops speech. To keep speech going until touch f
 
 While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. Commands that touch the screen, such as **Activate with a tap**, **Hold a touch on the focused item**, the swipe on item and swipe on screen commands and touches in macros, still reach the app. Touch lock needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
 
-To lock or unlock touch, use the **Lock or unlock touch** command. SandFly says "Touch locked" or "Touch unlocked". Assign the command to a volume key press, a keyboard shortcut or a back tap, so that you can unlock touch without the screen; see [](#buttons) and [](#gestures-back-tap). Pressing both volume keys together always unlocks touch.
+To lock or unlock touch, use the **Lock or unlock touch** command. SandFly says "Touch locked" or "Touch unlocked". Assign the command to a volume key press, a keyboard shortcut or a back tap, so that you can unlock touch without the screen; see [](#buttons) and [](#gestures-back-tap). Pressing both volume keys together always unlocks touch. To lock touch with both volume keys too, assign **Lock or unlock touch** to **Volume up and down together** in **Volume keys**; see [](#buttons-commands).
 
 **Touch** > **Lock touch automatically** locks touch without the command:
 
