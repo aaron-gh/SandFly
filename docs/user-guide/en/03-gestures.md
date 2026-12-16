@@ -192,17 +192,17 @@ To practise hold gestures, use the **Hold, then gesture** and **Hold in a half o
 
 ### Back tap {#gestures-back-tap}
 
-Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command. Taps while you touch the screen don't count.
+Tap the back of the phone two, three or four times with a finger to run **Double tap on back**, **Triple tap on back** or **Quadruple tap on back**, under **Back tap** on the **Gestures** screen. They do nothing by default. SandFly detects the taps with the accelerometer, only while the screen is on, SandFly isn't paused and a back tap has a command or a running script uses it. Taps while you touch the screen don't count.
 
-**Back tap sensitivity** sets how hard a tap must be: **Low** needs the hardest taps, **High** the lightest. The default is **Medium**. Raise it if taps are missed, and lower it if back taps run when you put the phone down or carry it.
+**Back tap sensitivity** sets how hard a tap must be: **Low** needs the hardest taps, **High** the lightest. The default is **Medium**. Raise it if taps are missed, and lower it if back taps run when you put the phone down or carry it. It is one setting for all back taps, also shown in the **Back tap** category of each gesture profile, and on the screen of an app in **Gestures in apps** or of a rule in **Gestures on items** that has a back tap.
 
-Taps wait for a following tap only while a gesture with more taps has a command: a double tap runs sooner when **Triple tap on back** and **Quadruple tap on back** have no command. Back tap isn't on watches or TVs. Back taps still work while touch is locked; see [](#touch).
+Taps wait for a following tap only while a gesture with more taps has a command or a running script uses it: a double tap runs sooner when **Triple tap on back** and **Quadruple tap on back** have no command. Back tap isn't on watches or TVs. Back taps still work while touch is locked; see [](#touch).
 
 ### Shake {#gestures-shake}
 
-Shake the phone quickly back and forth to run **Shake**, under **Shake** on the **Gestures** screen. It does nothing by default. A shake is at least two swings each way within about two thirds of a second. Shaking that goes on runs **Shake** once; the next shake counts after the phone has been still for a moment. SandFly detects shakes with the accelerometer, only while the screen is on, SandFly isn't paused and **Shake** has a command.
+Shake the phone quickly back and forth to run **Shake**, under **Shake** on the **Gestures** screen. It does nothing by default. A shake is at least two swings each way within about two thirds of a second. Shaking that goes on runs **Shake** once; the next shake counts after the phone has been still for a moment. SandFly detects shakes with the accelerometer, only while the screen is on, SandFly isn't paused and **Shake** has a command or a running script uses it.
 
-**Shake sensitivity** sets how hard the phone must be shaken: **Low** needs the hardest shakes, **High** the lightest. The default is **Medium**.
+**Shake sensitivity** sets how hard the phone must be shaken: **Low** needs the hardest shakes, **High** the lightest. The default is **Medium**. It is one setting for all shakes, also shown in the **Shake** category of each gesture profile, and on the screen of an app in **Gestures in apps** or of a rule in **Gestures on items** that has **Shake**.
 
 Shake isn't on watches or TVs, and works while touch is locked.
 
@@ -224,7 +224,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
-- **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
+- **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Gesture order**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Hold, then gesture** and a **Hold in …, then gesture** category for each half and quarter of the screen (each with **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
 The categories are collapsed each time the screen opens. Activate a category to expand it. Each gesture in a category shows the command it runs. On return from a gesture's list of commands, also one opened with **Perform gesture**, the gesture's category is expanded and focus is on the gesture. On return to the gestures that **Search** found, focus is on the gesture you chose.
@@ -236,15 +236,15 @@ On a watch, the screen also has **Reserve gestures for Vibration Watch**; see []
 **Perform gesture** chooses a gesture by making it, instead of finding it in a list. It is at the top of:
 
 - **Choose gesture** and **Choose Quick Tasks gesture** on the screen of a command in **Commands**. SandFly then asks to assign the gesture, or to replace the command it runs. See [](#commands-assign).
-- **Choose gesture** on the screen of an app in **Gestures in apps** and of a rule in **Gestures on items**. The list of command categories then opens, with the name of the gesture as its title. See [](#gestures-in-apps) and [](#gestures-on-items).
-- The **Gestures** screen, the screen of a gesture profile and **Gestures** > **Quick Tasks**. The list of commands of the gesture then opens.
+- **Choose gesture** on the screen of a rule in **Gestures on items**. The list of command categories then opens, with the name of the gesture as its title. See [](#gestures-on-items).
+- The **Gestures** screen, the screen of a gesture profile, the screen of an app in **Gestures in apps** and **Gestures** > **Quick Tasks**. The list of commands of the gesture then opens.
 - **Gesture** under **Defaults when shared** on the screen of a command of a built script. SandFly then asks to make it the default gesture. See [](#scripts-builder-commands).
 
 After you choose **Perform gesture**, the **Perform gesture** dialog opens. Make the gesture. Its command doesn't run.
 
 A gesture that isn't in the list doesn't run its command either. SandFly says "Can't assign" and the name of the gesture, and waits for the next gesture. A double-tap activates as usual, so that you can activate **Cancel**. The dialog closes after 10 seconds without a gesture, and SandFly says "No gesture in 10 seconds". It also closes with **Cancel**, the Back button, another window in front of it or the screen turning off.
 
-While the dialog is open, SandFly recognizes every gesture of the list, also those without a command, such as edge gestures, pinches and swipe and hold. **Tap with 4 fingers on top half**, **Tap with 4 fingers on bottom half** and **Double-tap with 2 fingers, top and bottom** are recognized only while they have a command; otherwise they are a four-finger tap and a two-finger double-tap. Back taps, shake, and two-finger swipes while they scroll in the app can't be made here; choose them in the list. Fingerprint gestures are recognized only while one of them has a command. On an edge that is an edge menu, the menu opens and nothing is chosen.
+While the dialog is open, SandFly recognizes every gesture of the list, also those without a command, such as edge gestures, pinches, swipe and hold, back taps and the shake. **Tap with 4 fingers on top half**, **Tap with 4 fingers on bottom half** and **Double-tap with 2 fingers, top and bottom** are recognized only while they have a command; otherwise they are a four-finger tap and a two-finger double-tap. Two-finger swipes while they scroll in the app can't be made here; choose them in the list. Fingerprint gestures are recognized only while one of them has a command. On an edge that is an edge menu, the menu opens and nothing is chosen.
 
 **Perform gesture** is available only while SandFly is on.
 
@@ -286,10 +286,11 @@ On the lock screen and the home screen, the scroll commands send swipes, whateve
 - **Longest one-finger tap**: how long the finger can stay down on each tap of a one-finger double-tap, triple-tap or double-tap and hold: **System default**, 0.15, 0.2 or 0.25 seconds. The default, **System default**, is Android's tap timeout, 0.1 seconds on most phones. A tap that stays down longer is no tap, so a double-tap with it does nothing. Choose a longer time if the gesture trainer says the finger stays down too long on a tap. With a longer time, a finger held still starts touch exploration only after that time, except on the keyboard.
 - **Hold time after a swipe**: how long the finger rests after a swipe for a swipe and hold gesture, from 0.1 to 0.5 seconds. The default is 0.25 seconds. See [](#gestures-swipe-and-hold).
 - **Tap and hold time**: how long the last tap of a tap and hold gesture, such as the one-finger double-tap and hold that touches and holds the focused item, **Double-tap and hold with 2 fingers** or a double-tap and hold in a corner, stays down before the gesture runs, from 0.2 to 2 seconds. The default, **System default**, is Android's touch and hold delay. Holds with 2, 3 or 4 fingers last at least 0.25, 0.35 or 0.45 seconds. Holding 2 fingers for 5 seconds to turn SandFly off isn't changed.
+- **Double-tap and hold**: what a one-finger double-tap and hold does. **Long press and drag**, the default, holds a touch on the focused item for as long as the finger stays down, so moving the finger drags the item. **Assigned command** runs the gesture's command, **Touch and hold**, which long-presses the item without a drag. While remote control passes input to the other phone in commands or screen mode, a double-tap and hold always runs the command.
 - **Gesture start time**: how long a one-finger swipe can take to move its first centimeter, or 8.5 mm on watches, before the touch becomes touch exploration, from 0.15 to 2 seconds. The default is 0.15 seconds. Choose a longer time if slow swipes start touch exploration.
 - **Time between two-stroke swipes**: how long after a swipe the second swipe of a two-stroke swipe can start: **Off**, 0.25, 0.5, 1, 1.5 or 2 seconds. The default is **Off**, which turns two-stroke swipes off and hides their categories. See [](#gestures-two-stroke).
 
-These settings need gesture recognition by SandFly; see [](#gestures-recognition). **Hold time after a swipe**, **Tap and hold time** and **Time between two-stroke swipes** aren't on watches.
+These settings need gesture recognition by SandFly; see [](#gestures-recognition). **Hold time after a swipe**, **Tap and hold time**, **Double-tap and hold** and **Time between two-stroke swipes** aren't on watches.
 
 #### Recognize swipes before lifting {#gestures-swipes-before-lift}
 
@@ -334,26 +335,24 @@ To add gestures for an app:
 
 1. Go to **Gestures** > **Gestures in apps**.
 2. Choose **Add app**, and choose the app.
-3. Under **Gestures**, choose **Add gesture**. The list shows each gesture with its command.
-4. Choose a gesture, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
-5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing in the app.
+3. Change the gestures you want, as on the **Gestures** screen. The gestures are in the categories of the **Gestures** screen, collapsed each time the screen opens. **Perform gesture**, at the top of the screen of the app, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
+Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
-**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). A gesture profile comes before gestures in apps; see [](#gestures-profiles).
+**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). By default, gesture profiles, scripts and gestures on items come before gestures in apps; see [](#gestures-order).
 
 ### Gestures on items {#gestures-on-items}
 
-A gesture can run a different command while the focused item meets a condition, such as a button with a resource ID, the items of a list in one app or the items of the notification shade. Each rule of **Gestures** > **Gestures on items** has a condition, **Applies when**, and gestures that run other commands while it is met. A gesture that no rule for the focused item has runs what it runs in the app or on the **Gestures** screen. A gesture profile comes before rules; see [](#gestures-profiles).
+A gesture can run a different command while the focused item meets a condition, such as a button with a resource ID, the items of a list in one app or the items of the notification shade. Each rule of **Gestures** > **Gestures on items** has a condition, **Applies when**, and gestures that run other commands while it is met. A gesture that no rule for the focused item has runs what it runs in the app or on the **Gestures** screen. By default, gesture profiles and scripts come before rules; see [](#gestures-order).
 
 To add a rule for an item:
 
 1. Move focus to the item.
 2. Run the **Gestures for this item** command, or open the SandFly menu and choose **Gestures for this item**. It is off in the SandFly menu by default; see [](#commands-edit-menu).
 3. The screen of the rule opens, named after the description, text or resource ID of the item. If a rule has the same condition, its screen opens instead of a new one.
-4. Under **Gestures**, choose **Add gesture**, then choose a gesture, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
+4. Under **Gestures**, choose **Add gesture**, then choose a category of the **Gestures** screen and a gesture in it, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
 5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item.
 
 The condition of the new rule has these tests:
@@ -397,7 +396,7 @@ To add a gesture profile:
 2. Choose **Add gesture profile**, and type a name, or leave the suggested name.
 3. Open the profile, and change the gestures you want, as on the **Gestures** screen. **Perform gesture**, at the top of the screen of the profile, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, before gestures on items, gestures in apps and scripts. The list of commands has **Default** first.
+Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, by default before scripts, gestures on items and gestures in apps; see [](#gestures-order). The list of commands has **Default** first.
 
 The **Gesture profiles** screen also has **SandFly directory**, with gesture profiles that SandFly users uploaded. The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting** switch, which follows the **Gestures** screen until you change it.
 
@@ -408,6 +407,12 @@ To change the profile in use:
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, and **Use gesture profile** for each profile and **Default**. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
 SandFly speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).
+
+### Gesture order {#gestures-order}
+
+When more than one of the gesture profile in use, a running script, **Gestures on items** and **Gestures in apps** gives a gesture a command, the first of them in **Gestures** > **Gesture order** runs it. The **Gestures** screen comes after all of them. The default order is **Gesture profiles**, **Scripts**, **Gestures on items**, **Gestures in apps**.
+
+Each item has **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…**, and can be dragged. The gesture assigned to **Turn all scripts on or off** isn't given to scripts.
 
 ### List gestures {#gestures-list}
 

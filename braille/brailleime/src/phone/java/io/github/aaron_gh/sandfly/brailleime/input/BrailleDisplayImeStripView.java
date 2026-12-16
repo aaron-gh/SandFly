@@ -34,7 +34,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import io.github.aaron_gh.sandfly.brailleime.BrailleIme.OrientationSensitive;
-import io.github.aaron_gh.sandfly.brailleime.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.brailleime.R;
 import io.github.aaron_gh.sandfly.brailleime.Utils;
 import com.google.common.collect.ImmutableMap;
@@ -117,9 +116,6 @@ public class BrailleDisplayImeStripView extends RelativeLayout implements Orient
 
   /** Updates the view content based on device support for multi-touch. */
   private void updateMultiTouchSupportedContent() {
-    if (!FeatureFlagReader.enableBrailleImeOnDeviceWithoutFivePointers(getContext())) {
-      return;
-    }
     int stripSummaryText =
         multiTouchSupported
             ? R.string.braille_keyboard_strip_summary

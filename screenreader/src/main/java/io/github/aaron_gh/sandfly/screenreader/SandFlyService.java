@@ -229,6 +229,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureController;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayoutActivity;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureHistory;
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureOrder;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
@@ -238,6 +239,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
+import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextTraversalTracker;
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker;
@@ -346,6 +348,7 @@ import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TutorialShortcuts;
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.screenreader.report.LateInputNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.PreferenceChangeLog;
@@ -2214,6 +2217,21 @@ public class SandFlyService extends AccessibilityServiceCompat
       ProHooks.onKeyTakenBefore(keyEvent);
       return true;
     }
+    // Volume up and down together, while touch isn't locked. Its command goes through
+    // performAction, so SandFly Pro's remote control refuses Lock touch as from any gesture.
+    if (volumeKeyCommands != null
+        && volumeKeyCommands.onKeysTogether(
+            keyEvent,
+            () -> volumeKeysTogetherOffReason(keyEvent.getKeyCode()),
+            () -> {
+              if (pauseController != null) {
+                pauseController.onVolumeKeysTaken();
+              }
+              return Unit.INSTANCE;
+            })) {
+      ProHooks.onKeyTakenBefore(keyEvent);
+      return true;
+    }
     if (ProHooks.interceptKey(keyEvent)) {
       return true;
     }
@@ -2489,6 +2507,22 @@ public class SandFlyService extends AccessibilityServiceCompat
       return "screen not interactive";
     }
     return null;
+  }
+
+  /**
+   * Returns null when Volume up and down together may take both volume keys now, with the second,
+   * {@code keyCode}, just pressed, and otherwise why it may not: as for the other volume key
+   * commands, and also while SandFly is paused or SandFly keyboard input leaves the key to an app.
+   */
+  private @Nullable String volumeKeysTogetherOffReason(int keyCode) {
+    if (PauseController.isPaused()) {
+      return "paused";
+    }
+    if (keyboardInputController != null && keyboardInputController.takesKey(keyCode)) {
+      return "app takes the key";
+    }
+    return volumeKeyCommandsOffReason(
+        /* triggerModifierPressed= */ false, keyCode, /* duringCall= */ false);
   }
 
   /**
@@ -3421,6 +3455,11 @@ public class SandFlyService extends AccessibilityServiceCompat
     return instance;
   }
 
+  /** Returns whether a braille display is connected and used for typing. */
+  public boolean isBrailleDisplayConnected() {
+    return brailleDisplay != null && brailleDisplay.isBrailleDisplayConnectedAndNotSuspended();
+  }
+
   /**
    * Notes a Back that one of SandFly's own screens runs, such as its settings showing the screen
    * before in the same window, so that focus returns to the item activated there. Called on the
@@ -4169,6 +4208,8 @@ public class SandFlyService extends AccessibilityServiceCompat
               return Unit.INSTANCE;
             });
     addEventListener(accelerometerGestures);
+    Scripts.setBindingsListener(accelerometerGestures::onScriptBindingsChanged);
+    GestureTrainerHooks.setListenerChanged(accelerometerGestures::onGestureCaptureChanged);
     if (recognitionModelKeeper != null) {
       recognitionModelKeeper.stop();
     }
@@ -5276,7 +5317,10 @@ public class SandFlyService extends AccessibilityServiceCompat
       proximitySensorMonitor.shutdown();
     }
     TouchLock.stop();
+    TapToMoveFocus.stop();
     if (accelerometerGestures != null) {
+      Scripts.setBindingsListener(null);
+      GestureTrainerHooks.setListenerChanged(null);
       accelerometerGestures.shutdown();
     }
     if (recognitionModelKeeper != null) {
@@ -5639,6 +5683,10 @@ public class SandFlyService extends AccessibilityServiceCompat
         getBooleanPref(
             R.string.pref_announce_keyboard_shown_hidden_key,
             R.bool.pref_announce_keyboard_shown_hidden_default));
+    ScreenFeedbackManager.setKeyboardShownInterrupts(
+        getBooleanPref(
+            R.string.pref_keyboard_shown_interrupts_key,
+            R.bool.pref_keyboard_shown_interrupts_default));
 
     FocusProcessorForLogicalNavigation.setWrapAround(
         getBooleanPref(R.string.pref_wrap_around_key, R.bool.pref_wrap_around_default));
@@ -5658,6 +5706,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     AppGestures.load(prefs);
     ItemGestures.load(prefs);
     GestureProfiles.load(prefs);
+    GestureOrder.load(prefs);
     FocusFeedbackMapper.setTouchStopsSpeech(
         getBooleanPref(
             R.string.pref_touch_stops_speech_key, R.bool.pref_touch_stops_speech_default));

@@ -371,7 +371,7 @@ Under **Gestures** > **Shake**, **Shake** runs a command when you shake the phon
 
 ### Gestures in apps
 
-**Gestures** > **Gestures in apps** gives a gesture or keyboard shortcut a different command while one app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. **Unassigned** makes the gesture do nothing in the app. The **Gestures for this app** command, in the SandFly menu by default, opens the screen of the app in front.
+**Gestures** > **Gestures in apps** gives a gesture or keyboard shortcut a different command while one app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. The screen of an app lists the gestures in the collapsed categories of the **Gestures** screen, each **Default** until set. **Unassigned** makes the gesture do nothing in the app. The **Gestures for this app** command, in the SandFly menu by default, opens the screen of the app in front.
 
 The **List gestures** command, in the **SandFly** category, lists the gestures that run a command in the gesture profile in use, by the categories of the **Gestures** screen, each with its command. **List gestures in this app** lists the gestures that **Gestures in apps** gives the app in front. Activating a gesture in either list runs its command in the app.
 
@@ -427,6 +427,10 @@ TalkBack has no way to tap places of a screen that shows nothing to accessibilit
 While touch is locked, touches and gestures on the screen do nothing, and nothing reaches the app. Keys, volume key commands, fingerprint gestures, back tap and shake still work. The **Lock or unlock touch** command, in the **SandFly** category, locks and unlocks touch and announces "Touch locked" or "Touch unlocked". Pressing both volume keys together always unlocks touch.
 
 **Touch** > **Lock touch automatically** is **Never**, the default, **When the screen turns on**, **On the lock screen** or **While the proximity sensor is covered**. **Touch** > **Touches while touch is locked** sets what a touch on the locked screen plays: **Nothing**, the default, **Sound** or **Vibration**. Touch lock needs Android 13 or later and gesture recognition by SandFly.
+
+### Tap to move focus
+
+While tap to move focus is on, a one-finger tap runs the command of a one-finger swipe right, or of a swipe left after a swipe left, until the next swipe right, once the time for a second tap has passed. A double-tap still runs the double-tap command, and a finger held or moved on the screen still explores it. The **Turn tap to move focus on or off** command, in the **SandFly** category, turns it on or off and announces "Tap to move focus on" or "Tap to move focus off". It is off each time SandFly starts, and needs Android 13 or later and gesture recognition by SandFly.
 
 ### Explore by touch command
 

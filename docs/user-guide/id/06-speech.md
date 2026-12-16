@@ -23,7 +23,7 @@ Penggeser di grup **Suara** mengatur ucapan **Default SandFly**. Penggeser ini h
 
 - **Kecepatan bicara**: dari 10% hingga 600%. Defaultnya adalah 100%.
 - **Tinggi nada ucapan**: dari 20% hingga 200%. Defaultnya adalah 100%.
-- **Volume ucapan**: dari 25 hingga 100. Defaultnya adalah 100.
+- **Volume ucapan**: dari 1 hingga 100. Defaultnya adalah 100.
 
 **Besar perubahan kecepatan bicara**, di bawah **Kecepatan bicara**, mengatur seberapa besar kecepatan berubah setiap kali Anda mengubahnya dengan penggeser **Kecepatan bicara** di layar ini dan di profil suara, kontrol pembacaan **Kecepatan bicara**, serta perintah kecepatan bicara. **10% dari kecepatan**, yang merupakan default, mengubah kecepatan yang sedang digunakan sebesar sepersepuluhnya. **1%**, **2%**, **5%**, **10%**, dan **20%** berpindah ke kelipatan berikutnya dari langkah tersebut, misalnya dari 133% ke 135% dengan **5%**.
 

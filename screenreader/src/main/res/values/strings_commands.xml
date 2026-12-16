@@ -44,6 +44,8 @@
     <string name="app_gestures_remove_app">Remove app</string>
     <!-- Title of the settings screen of rules that give gestures other commands while the focused item meets a condition. [CHAR LIMIT=40] -->
     <string name="title_pref_item_gestures">Gestures on items</string>
+    <!-- Title of the settings screen that orders gesture profiles, scripts, Gestures on items and Gestures in apps: the first that gives a gesture a command decides what it runs. [CHAR LIMIT=40] -->
+    <string name="title_pref_gesture_order">Gesture order</string>
     <!-- SandFly menu item and command that opens a rule of Gestures on items for the focused item, to give it gestures of its own. [CHAR LIMIT=40] -->
     <string name="shortcut_item_gestures_for_item">Gestures for this item</string>
     <!-- Action on the Gestures on items screen that adds a rule. [CHAR LIMIT=40] -->
@@ -191,6 +193,8 @@
     <string name="menu_add_submenu">Add submenu</string>
     <!-- Button that makes a new custom menu. [CHAR LIMIT=40] -->
     <string name="menu_add_menu">Add menu</string>
+    <!-- Setting on the SandFly menu screen, a custom menu screen and the Macros screen: whether the menu or the lists of macros show as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
+    <string name="list_show_as">Show as</string>
     <!-- Hint of the text field for the name of a menu or submenu. [CHAR LIMIT=40] -->
     <string name="menu_name">Name</string>
     <!-- Action on a submenu in a menu: shows what is in it. [CHAR LIMIT=40] -->

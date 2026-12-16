@@ -20,6 +20,7 @@ import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
 import android.accessibilityservice.TouchInteractionController
 import android.accessibilityservice.TouchInteractionController.STATE_CLEAR
@@ -34,9 +35,11 @@ import android.os.Looper
 import android.os.SystemClock
 import android.view.Display
 import android.view.MotionEvent
+import android.view.View
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
 import android.view.MotionEvent.ACTION_DOWN
@@ -409,6 +412,86 @@ class TouchInteractionMonitorTest {
       assertEquals(listOf(true, false), lockChanges)
     } finally {
       TouchLock.stop()
+    }
+  }
+
+  /** A one-finger swipe from ([fromX], 200) to ([toX], 200), starting [timeMs] after the start. */
+  private fun swipeAt(fromX: Float, toX: Float, timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, fromX, 200f, timeMs)
+    for (step in 1..6) {
+      touchAt(ACTION_MOVE, fromX + (toX - fromX) * step / 6, 200f, timeMs + 15 * step)
+    }
+    touchAt(ACTION_UP, toX, 200f, timeMs + 100)
+  }
+
+  /** A one-finger tap at (160, 200), [timeMs] after the start, in a touch Android then ends. */
+  private fun tapAt(timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, 160f, 200f, timeMs)
+    touchAt(ACTION_UP, 160f, 200f, timeMs + 50)
+    stateChangeAt(STATE_CLEAR, timeMs + 350)
+  }
+
+  @Test
+  fun tapsRunTheLastSwipeRightOrLeftWithTapToMoveFocusOn() {
+    TapToMoveFocus.toggle()
+    try {
+      // Before any swipe, a tap runs swipe right's command, without touch exploration, once no
+      // second tap came.
+      tapAt(0)
+      runUntil(299)
+      assertEquals(listOf<Int>(), service.gestures)
+      runUntil(400)
+      assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+      assertEquals(listOf<Thread>(), reporter.requests)
+      assertEquals(0, service.tapExplorations)
+
+      // After a swipe left, taps run swipe left's command, until a swipe right.
+      swipeAt(280f, 40f, 1000)
+      tapAt(2000)
+      tapAt(3000)
+      swipeAt(40f, 280f, 4000)
+      tapAt(5000)
+      runUntil(5500)
+      assertEquals(
+        listOf(
+          GESTURE_SWIPE_RIGHT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_RIGHT,
+          GESTURE_SWIPE_RIGHT,
+        ),
+        service.gestures,
+      )
+      assertEquals(listOf<Thread>(), reporter.requests)
+
+      // A double tap still runs the double-tap command.
+      doubleTapAt(160f, 200f, 6000)
+      runUntil(6600)
+      assertEquals(GESTURE_DOUBLE_TAP, service.gestures.last())
+      assertEquals(7, service.gestures.size)
+      assertEquals(listOf<Thread>(), reporter.requests)
+
+      // A finger held still is explored, and moves no focus as it lifts.
+      stateChangeAt(STATE_TOUCH_INTERACTING, 7000)
+      touchAt(ACTION_DOWN, 160f, 200f, 7000)
+      runUntil(7400)
+      assertEquals(listOf(mainThread), reporter.requests)
+      touchAt(ACTION_UP, 160f, 200f, 7500)
+      stateChangeAt(STATE_CLEAR, 7510)
+      runUntil(8000)
+      assertEquals(7, service.gestures.size)
+
+      // Turned off, a tap is explored again.
+      TapToMoveFocus.toggle()
+      tapAt(9000)
+      runUntil(9500)
+      assertEquals(7, service.gestures.size)
+      assertEquals(2, reporter.requests.size)
+    } finally {
+      TapToMoveFocus.stop()
     }
   }
 
@@ -1120,6 +1203,112 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Int>(), service.gestures)
     assertEquals(2, reporter.requests.size)
     assertEquals(2, service.tapExplorations)
+  }
+
+  /**
+   * Two lists at the same place, as the item lookup reads some apps' screens, such as Nekogram's
+   * chat list: at a row of the first list, the lookup finds a row of the second. Turns Single-tap to
+   * activate on, focuses the row of the first list by touch and returns the two rows.
+   */
+  private fun focusRowWithAnotherListAtIt(): Pair<AccessibilityNodeInfo, AccessibilityNodeInfo> {
+    fun node(bounds: Rect, order: Int, text: String? = null) =
+      AccessibilityNodeInfo.obtain(View(service)).apply {
+        setBoundsInScreen(bounds)
+        setVisibleToUser(true)
+        setDrawingOrder(order)
+        if (text != null) {
+          isFocusable = true
+          contentDescription = text
+        }
+      }
+    val root = node(Rect(0, 0, 1080, 2000), 0)
+    val firstList = node(Rect(0, 0, 1080, 2000), 1)
+    val secondList = node(Rect(0, 0, 1080, 2000), 2)
+    val focusedRow = node(Rect(0, 400, 1080, 600), 1, "Focused chat")
+    val otherRow = node(Rect(0, 400, 1080, 600), 1, "Other chat")
+    shadowOf(firstList).addChild(focusedRow)
+    shadowOf(secondList).addChild(otherRow)
+    shadowOf(root).addChild(firstList)
+    shadowOf(root).addChild(secondList)
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putBoolean(service.getString(R.string.pref_single_tap_key), true)
+      .commit()
+    mainLooper.idle()
+    focusNode(focusedRow)
+    return focusedRow to otherRow
+  }
+
+  private fun focusNode(node: AccessibilityNodeInfo) {
+    monitor.newItemFocused(
+      node,
+      Interpretation.AccessibilityFocused.create(
+        FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build(),
+        /* needsCaption= */ false,
+      ),
+    )
+  }
+
+  /**
+   * Two taps on the focused row at 0 and [secondDownMs]. The first is explored as it lifts, if
+   * [explored], and touch exploration focuses [focusedByExploration] at 100 ms, if not null.
+   */
+  private fun doubleTapOnFocusedRow(
+    secondDownMs: Long,
+    explored: Boolean = true,
+    focusedByExploration: AccessibilityNodeInfo? = null,
+  ) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    touchAt(ACTION_DOWN, 540f, 500f, 0)
+    touchAt(ACTION_UP, 540f, 500f, 50)
+    if (explored) {
+      stateChangeAt(STATE_TOUCH_EXPLORING, 55)
+      stateChangeAt(STATE_TOUCH_INTERACTING, 56)
+    }
+    stateChangeAt(STATE_CLEAR, 57)
+    if (focusedByExploration != null) {
+      main.postAtTime({ focusNode(focusedByExploration) }, start + 100)
+    }
+    stateChangeAt(STATE_TOUCH_INTERACTING, secondDownMs)
+    touchAt(ACTION_DOWN, 540f, 500f, secondDownMs)
+    touchAt(ACTION_UP, 540f, 500f, secondDownMs + 60)
+    runUntil(secondDownMs + 400)
+  }
+
+  @Test
+  fun doubleTapRunsTheCommandWhenTouchExplorationOfTheFirstTapKeepsTheFocusedItem() {
+    focusRowWithAnotherListAtIt()
+    doubleTapOnFocusedRow(secondDownMs = 150)
+
+    assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    // Only the first tap is explored.
+    assertEquals(1, reporter.requests.size)
+  }
+
+  @Test
+  fun doubleTapIsTwoTapsWhenTouchExplorationOfTheFirstTapFocusesTheOtherItem() {
+    val (_, otherRow) = focusRowWithAnotherListAtIt()
+    doubleTapOnFocusedRow(secondDownMs = 150, focusedByExploration = otherRow)
+
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(2, service.tapExplorations)
+  }
+
+  @Test
+  fun doubleTapIsTwoTapsWhenItEndsBeforeAFocusEventOfTheFirstTapWouldHaveCome() {
+    focusRowWithAnotherListAtIt()
+    doubleTapOnFocusedRow(secondDownMs = 80)
+
+    assertEquals(listOf<Int>(), service.gestures)
+    assertEquals(2, service.tapExplorations)
+  }
+
+  @Test
+  fun doubleTapIsTwoTapsWhenTheFirstTapWasNotExplored() {
+    focusRowWithAnotherListAtIt()
+    doubleTapOnFocusedRow(secondDownMs = 150, explored = false)
+
+    assertEquals(listOf<Int>(), service.gestures)
   }
 
   private fun doubleTapAt(x: Float, y: Float, timeMs: Long) {

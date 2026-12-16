@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.DefaultGestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.EdgeMenus
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeymapBehaviors
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptHostFactory
@@ -175,7 +176,12 @@ object SyncParts {
       },
       // Gestures in apps, Keyboard shortcuts in apps and Gestures on items.
       Part.APP_GESTURES to { key -> key == AppGestures.KEY || key == ItemGestures.KEY },
-      Part.MACROS to { key -> key == Macros.KEY || key == Macros.FOLDERS_KEY },
+      Part.MACROS to { key ->
+        key == Macros.KEY ||
+          key == Macros.FOLDERS_KEY ||
+          key == ListGrid.MACROS_KEY ||
+          key == ListGrid.MACRO_FOLDERS_KEY
+      },
       // Which reading controls are on and their settings, their order, letters and custom ones.
       Part.READING_CONTROLS to { key ->
         key.startsWith("pref_selector_") ||
@@ -188,6 +194,7 @@ object SyncParts {
       Part.SANDFLY_MENU to { key ->
         key == CommandMenus.TREE_KEY ||
           key == CommandMenus.CUSTOM_KEY ||
+          key == ListGrid.MENUS_KEY ||
           key == ItemOrder.SANDFLY_MENU_KEY ||
           key.startsWith("pref_show_context_menu_") ||
           key.endsWith("_menu_setting_key")

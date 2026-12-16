@@ -158,6 +158,13 @@ public class ScreenFeedbackManager
     keyboardShownOrHiddenSpoken = spoken;
   }
 
+  private static volatile boolean keyboardShownInterrupts;
+
+  /** Sets whether "Showing <keyboard>" interrupts speech in progress rather than waiting for it. */
+  public static void setKeyboardShownInterrupts(boolean interrupts) {
+    keyboardShownInterrupts = interrupts;
+  }
+
   /** Returns whether the input method window appeared or disappeared, not just changed title. */
   static boolean isKeyboardShownOrHidden(WindowEventInterpreter.EventInterpretation interpretation) {
     return (interpretation.getInputMethod().getId() == WINDOW_ID_NONE)
@@ -346,6 +353,35 @@ public class ScreenFeedbackManager
     return options;
   }
 
+  /**
+   * Returns the queue mode of a part of window speech. With {@code interruptFirstPart}, set when
+   * the speech says a keyboard is shown and Keyboard shown interrupts speech is on, the first part
+   * spoken interrupts earlier speech and the rest of the window speech follows it.
+   */
+  @VisibleForTesting
+  static int queueMode(
+      boolean firstItemInterruptsWindowName,
+      boolean windowName,
+      boolean firstPart,
+      boolean interruptFirstPart) {
+    if (interruptFirstPart && firstPart) {
+      return SpeechController.QUEUE_MODE_INTERRUPT;
+    }
+    if (!(firstItemInterruptsWindowName && windowName)) {
+      return SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH;
+    }
+    return firstPart ? SpeechController.QUEUE_MODE_INTERRUPT : SpeechController.QUEUE_MODE_QUEUE;
+  }
+
+  private static boolean hasKeyboardShown(Feedback feedback) {
+    for (FeedbackPart part : feedback.getParts()) {
+      if (part.isKeyboardShown()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   @Override
   public void handle(
       WindowEventInterpreter.EventInterpretation interpretation, @Nullable EventId eventId) {
@@ -383,6 +419,7 @@ public class ScreenFeedbackManager
         (announcement != null) && announcement.isFromVolumeControlPanel();
     boolean firstPart = true;
     boolean droppedWindowName = false;
+    boolean interruptFirstPart = keyboardShownInterrupts && hasKeyboardShown(feedback);
     // Worked out at the first part it applies to, as finding the windows' apps can ask the apps.
     @Nullable Boolean appSpeechLeftUnsaid = null;
     for (FeedbackPart feedbackPart : feedback.getParts()) {
@@ -416,11 +453,11 @@ public class ScreenFeedbackManager
         }
       }
       int queueMode =
-          !(firstItemInterruptsWindowName && feedbackPart.isWindowName())
-              ? SpeechController.QUEUE_MODE_UNINTERRUPTIBLE_BY_NEW_SPEECH
-              : firstPart
-                  ? SpeechController.QUEUE_MODE_INTERRUPT
-                  : SpeechController.QUEUE_MODE_QUEUE;
+          queueMode(
+              firstItemInterruptsWindowName,
+              feedbackPart.isWindowName(),
+              firstPart,
+              interruptFirstPart);
       speak(
           feedbackPart.getSpeech(),
           feedbackPart.getHint(),
@@ -669,7 +706,8 @@ public class ScreenFeedbackManager
       if (interpretation.getShouldAnnounceInputMethodChange() && !keyboardChangeSilent) {
         logCompose(logDepth, "composeFeedback", "input method");
         CharSequence inputMethodFeedback;
-        if (interpretation.getInputMethod().getId() == WINDOW_ID_NONE) {
+        boolean keyboardShown = interpretation.getInputMethod().getId() != WINDOW_ID_NONE;
+        if (!keyboardShown) {
           inputMethodFeedback = service.getString(R.string.hide_keyboard_window);
         } else {
           // Keyboard title may contain LocaleSpan. Try to get the whole string in the same language
@@ -691,6 +729,7 @@ public class ScreenFeedbackManager
         }
         feedback.addPart(
             new FeedbackPart(inputMethodFeedback)
+                .keyboardShown(keyboardShown)
                 .forceFeedbackEvenIfAudioPlaybackActive(true)
                 .forceFeedbackEvenIfMicrophoneActive(true));
       }
@@ -1000,6 +1039,7 @@ public class ScreenFeedbackManager
     private boolean forceFeedbackEvenIfSsbActive = false;
     private boolean windowName = false;
     private boolean appAnnouncement = false;
+    private boolean keyboardShown = false;
 
     public FeedbackPart(CharSequence speech) {
       this.speech = speech;
@@ -1028,6 +1068,17 @@ public class ScreenFeedbackManager
 
     public boolean isWindowName() {
       return windowName;
+    }
+
+    /** Marks the "Showing <keyboard>" part. */
+    @CanIgnoreReturnValue
+    public FeedbackPart keyboardShown(boolean keyboardShown) {
+      this.keyboardShown = keyboardShown;
+      return this;
+    }
+
+    public boolean isKeyboardShown() {
+      return keyboardShown;
     }
 
     @CanIgnoreReturnValue

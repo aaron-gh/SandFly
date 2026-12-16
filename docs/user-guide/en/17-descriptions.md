@@ -97,7 +97,7 @@ Both commands need Android 11 or later. Screenshots of secure windows, such as s
 
 SandFly says "Subtitle reading on" and "Subtitle reading off". Subtitle reading stops when you run either command again, when another app comes to the front or when the screen turns off. With **Automatic translation** on, the subtitles are translated. See [](#translation-automatic).
 
-The text is recognized as for **Read text on screen**, without the AI service. Both commands need Android 11 or later. Apps that block screenshots, such as some video streaming apps, show no text.
+The text is recognized as for **Read text on screen**, without the AI service. Both commands need Android 11 or later. Apps that block screenshots, such as some video streaming apps, show no text. On Android 14 and later, SandFly says "This app blocks screenshots, so its subtitles can't be read" when subtitle reading starts in such an app or one of its screens comes to the front.
 
 ### Ask questions about an image or the screen {#descriptions-questions}
 
@@ -138,7 +138,7 @@ For default gestures and keyboard shortcuts, see [](#appendix-gestures) and [](#
 
 #### AI actions reading control {#descriptions-ai-actions}
 
-The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Read text in image**, **Read text on screen**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
+The **AI actions** reading control runs **Describe screen**, **Speak screen description**, **Ask about screen**, **Describe image**, **Speak image description**, **Ask about image**, **Read text in image**, **Read text on screen**, **Share image of focused item** and **Share screenshot**, and with SandFly Pro, **Explore screen**, **Explore image**, **Start or stop AI agent task** and **Type AI agent task**. It needs Android 11 or later.
 
 1. Choose the **AI actions** reading control.
 2. Swipe up or down to choose an action.

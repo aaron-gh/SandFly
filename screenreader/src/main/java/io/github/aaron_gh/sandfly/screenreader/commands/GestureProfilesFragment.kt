@@ -178,7 +178,7 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
       if (SwipesBeforeLift.hidesCategory(context, category.key, swipesBeforeLift)) continue
       addCategory(screen, category)
     }
-    collapseCategories()
+    collapseCategories(screen)
   }
 
   private fun addCategory(parent: PreferenceGroup, category: CommandBindings.GestureCategory) {
@@ -196,6 +196,10 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
         it.setCommandWithoutProfile(slot.value(context, prefs))
         group.addPreference(it)
       }
+    }
+    // Back tap sensitivity and Shake sensitivity apply to every profile, as on the Gestures screen.
+    AccelerometerSensitivityRows.kindOfCategory(context, category.key)?.let {
+      group.addPreference(AccelerometerSensitivityRows.row(context, it))
     }
     for (subcategory in category.subcategories) {
       addCategory(group, subcategory)

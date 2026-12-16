@@ -2,6 +2,7 @@ package io.github.aaron_gh.sandfly.screenreader.sandflyai
 
 import android.content.Context
 import android.net.Uri
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
@@ -43,6 +44,16 @@ interface SandflyAiFeatures {
     fun menuItem(service: SandFlyService, value: String): Pair<CharSequence, Runnable>?
 
     /**
+     * As [menuItem], for a command that acts on [node], the item that had focus when the menu
+     * opened.
+     */
+    fun menuItem(
+        service: SandFlyService,
+        value: String,
+        node: AccessibilityNodeInfoCompat?,
+    ): Pair<CharSequence, Runnable>? = menuItem(service, value)
+
+    /**
      * Why SandFly Pro can't be used as the AI service, to say instead of sending the request, or
      * null when it has a licence to send.
      */
@@ -82,6 +93,8 @@ object SandflyAi {
     const val COMMAND_RECOGNIZE_SCREEN = "SFPRO_RECOGNIZE_SCREEN"
     const val COMMAND_SCREEN_RECOGNITION_IN_APP = "SFPRO_SCREEN_RECOGNITION_IN_APP"
     const val COMMAND_SCREEN_RECOGNITION_REPLACE = "SFPRO_SCREEN_RECOGNITION_REPLACE"
+    const val COMMAND_EXPLORE_SCREEN = "SFPRO_EXPLORE_SCREEN"
+    const val COMMAND_EXPLORE_IMAGE = "SFPRO_EXPLORE_IMAGE"
 
     /** Opens the Remote control screen. */
     const val COMMAND_REMOTE_CONTROL_SETTINGS = "SFPRO_REMOTE_SETTINGS"

@@ -37,12 +37,16 @@ class SpeakerphonePolicy {
   /** Whether the speaker is on because this policy turned it on. */
   private var switchedToSpeaker = false
 
+  /** The route Android last reported a change to, or null before the first report. */
+  private var reportedRoute: Route? = null
+
   /**
    * Takes a proximity reading during a call. Returns the route to switch the call to, or null to
    * leave it. The first reading counts as a move, so a call that starts with the phone away from
-   * the ear goes to the speaker.
+   * the ear goes to the speaker. [fallbackRoute] is used until Android reports a route change.
    */
-  fun onProximity(nearEar: Boolean, route: Route): Route? {
+  fun onProximity(nearEar: Boolean, fallbackRoute: Route): Route? {
+    val route = reportedRoute ?: fallbackRoute
     val moved = nearEar != lastNearEar
     lastNearEar = nearEar
     if (!moved) return null
@@ -59,14 +63,21 @@ class SpeakerphonePolicy {
     }
   }
 
-  /** The call moved to [route], by this policy, the user or another app. */
-  fun onRouteChanged(route: Route) {
+  /**
+   * The call moved to [route], by this policy, the user or another app. Returns false when [route]
+   * is the route last reported.
+   */
+  fun onRouteChanged(route: Route): Boolean {
+    val changed = route != reportedRoute
+    reportedRoute = route
     if (route != Route.SPEAKER) switchedToSpeaker = false
+    return changed
   }
 
   /** Forgets everything, when there is no call to manage. */
   fun reset() {
     lastNearEar = null
     switchedToSpeaker = false
+    reportedRoute = null
   }
 }

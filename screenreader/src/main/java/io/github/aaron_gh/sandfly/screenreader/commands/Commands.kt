@@ -1487,6 +1487,11 @@ object Commands {
           available = FeatureSupport.supportGestureDetection(),
         )
         gesture(
+          R.string.shortcut_value_toggle_tap_to_move_focus,
+          R.string.shortcut_toggle_tap_to_move_focus,
+          available = FeatureSupport.supportGestureDetection(),
+        )
+        gesture(
           R.string.shortcut_value_toggle_explore_by_touch,
           R.string.shortcut_toggle_explore_by_touch,
           available = !wear && !FormFactorUtils.isAndroidTv(),

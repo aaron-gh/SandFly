@@ -23,7 +23,7 @@ De schuifregelaars in de groep **Stem** bepalen de spraak van **SandFly-standaar
 
 - **Spreeksnelheid**: van 10% tot 600%. De standaardwaarde is 100%.
 - **Toonhoogte van spraak**: van 20% tot 200%. De standaardwaarde is 100%.
-- **Spraakvolume**: van 25 tot 100. De standaardwaarde is 100.
+- **Spraakvolume**: van 1 tot 100. De standaardwaarde is 100.
 
 **Stapgrootte spreeksnelheid**, onder **Spreeksnelheid**, stelt in hoeveel de snelheid per keer verandert met de schuifregelaars **Spreeksnelheid** van dit scherm en van stemprofielen, de leesinstelling **Spreeksnelheid** en de opdrachten voor de spreeksnelheid. **10% van de snelheid**, de standaardwaarde, verandert de gebruikte snelheid met een tiende ervan. **1%**, **2%**, **5%**, **10%** en **20%** gaan naar het volgende veelvoud van die stap, zoals van 133% naar 135% met **5%**.
 

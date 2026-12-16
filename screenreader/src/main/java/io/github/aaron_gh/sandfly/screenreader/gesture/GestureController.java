@@ -653,6 +653,7 @@ public class GestureController {
     R.string.shortcut_value_speak_coordinates,
     R.string.shortcut_value_toggle_list_reading,
     R.string.shortcut_value_toggle_item_monitoring,
+    R.string.shortcut_value_toggle_tap_to_move_focus,
     R.string.shortcut_value_copy_item_details,
     R.string.shortcut_value_copy_screen_tree,
     R.string.shortcut_value_repeat_last_spoken_phrase,
@@ -960,6 +961,17 @@ public class GestureController {
       result = keyComboManager != null;
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_touch_lock))) {
       result = TouchLock.toggle();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_toggle_tap_to_move_focus))) {
+      // Only SandFly's own gesture detection sees the taps; the mode can always be turned off.
+      if (!TapToMoveFocus.isOn() && !SyntheticTouches.isAvailable()) {
+        speak(service.getString(R.string.tap_to_move_focus_unavailable));
+        result = false;
+      } else {
+        boolean on = TapToMoveFocus.toggle();
+        speak(service.getString(on ? R.string.tap_to_move_focus_on : R.string.tap_to_move_focus_off));
+        result = true;
+      }
     } else if (action.equals(
         service.getString(R.string.shortcut_value_toggle_explore_by_touch))) {
       Boolean on = service.toggleTouchExplorationByCommand();
@@ -2071,8 +2083,11 @@ public class GestureController {
       performGestureAction(quickTask, eventId, gestureId);
       return;
     }
-    // A gesture profile's own gestures come before scripts.
-    boolean fromProfile = gestureShortcutMapping.getProfileActionKeyFromGestureId(gestureId) != null;
+    // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
+    // command.
+    GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSource(gestureId);
+    boolean beforeScripts = source != null && GestureOrder.beforeScripts(source);
+    boolean fromProfile = source == GestureOrder.Source.PROFILE;
     String action = gestureShortcutMapping.getActionKeyFromGestureId(gestureId);
     // Rows and columns, the table reading control, always takes Swipe left and Swipe right, whatever
     // a gesture profile, an app or a script gives them.
@@ -2101,7 +2116,7 @@ public class GestureController {
     String fallbackAction = action;
     int fallbackGestureId = gestureId;
     // A script can hand the gesture back later, so the fallback keeps which gesture it was.
-    if (!fromProfile
+    if (!beforeScripts
         && !columnSwipe
         && !turnsScriptsOff(action)
         && Scripts.onGesture(
@@ -2488,11 +2503,22 @@ public class GestureController {
     String unassigned = service.getString(R.string.shortcut_value_unassigned);
     String action = gestureShortcutMapping.getActionKeyFromPrefKey(key, unassigned);
     LogUtils.v(LOG_TAG, "Accelerometer gesture [%s], action: [%s]", key, action);
-    if (TextUtils.isEmpty(action) || action.equals(unassigned)) {
+    Runnable perform =
+        () -> {
+          if (TextUtils.isEmpty(action) || action.equals(unassigned)) {
+            return;
+          }
+          pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
+          performAction(action, eventId);
+        };
+    // Scripts take the gesture unless a source before them in Gestures > Gesture order gives it a
+    // command.
+    GestureOrder.@Nullable Source source = gestureShortcutMapping.getActionSourceFromPrefKey(key);
+    boolean beforeScripts = source != null && GestureOrder.beforeScripts(source);
+    if (!beforeScripts && !turnsScriptsOff(action) && Scripts.onAccelerometerGesture(key, perform)) {
       return;
     }
-    pipeline.returnFeedback(eventId, Feedback.part().setInterruptGentle(true));
-    performAction(action, eventId);
+    perform.run();
   }
 
   /**

@@ -33,6 +33,9 @@ import android.view.KeyEvent
  * Only one timer runs at a time, and only between the first press of a key and the end of its
  * presses.
  *
+ * There are two sets of commands: one while the device is unlocked, and one while it is locked.
+ * Which one applies is decided by the first press of a key and stays until its presses end.
+ *
  * [onKeyState] is told of every volume key press and release, including ones that do not reach
  * [onKeyDown] and [onKeyUp], so that a key pressed while the other volume key is held passes to
  * Android.
@@ -87,6 +90,15 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
     val isEmpty: Boolean
       get() = single == null && double == null && triple == null && long == null
 
+    /** These commands, with the presses that have none taken from [other]. */
+    fun orElse(other: KeyCommands): KeyCommands =
+      KeyCommands(
+        double = double ?: other.double,
+        triple = triple ?: other.triple,
+        long = long ?: other.long,
+        single = single ?: other.single,
+      )
+
     /** The number of presses after which no further press can change the command. */
     val maxPresses: Int
       get() =
@@ -131,6 +143,8 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
 
   private var upCommands = KeyCommands.NONE
   private var downCommands = KeyCommands.NONE
+  private var lockedUpCommands = KeyCommands.NONE
+  private var lockedDownCommands = KeyCommands.NONE
   private var timeouts = Timeouts(multiPress = 300, longPress = 400, repeat = 50)
 
   /** The key of the presses being counted, or 0 when there are none. */
@@ -141,6 +155,8 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
   /** Whether [key] is pressed now. */
   private var held = false
   private var repeats = 0
+  /** Whether the presses of [key] use the commands for a locked device, as given with its first press. */
+  private var locked = false
   /** Whether presses may be counted now, as given with the press of [key]. */
   private var canUse: () -> Boolean = { false }
   /** What happens to the presses of [key] that run no command, as given with its first press. */
@@ -150,26 +166,46 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
   private var volumeUpDown = false
   private var volumeDownDown = false
 
-  /** Sets the commands of the volume keys' presses, and the times that tell presses apart. */
-  fun setCommands(up: KeyCommands, down: KeyCommands, timeouts: Timeouts) {
+  /**
+   * Sets the commands of the volume keys' presses, and the times that tell presses apart.
+   * [lockedUp] and [lockedDown] are the commands while the device is locked, complete: presses
+   * without a command of their own there have the command of [up] or [down] already.
+   */
+  fun setCommands(
+    up: KeyCommands,
+    down: KeyCommands,
+    timeouts: Timeouts,
+    lockedUp: KeyCommands = up,
+    lockedDown: KeyCommands = down,
+  ) {
     upCommands = up
     downCommands = down
+    lockedUpCommands = lockedUp
+    lockedDownCommands = lockedDown
     this.timeouts = timeouts
-    if (up.isEmpty && down.isEmpty) {
+    if (!isUsed) {
       cancel()
     }
   }
 
-  /** Whether any press of a volume key has a command. */
+  /** Whether any press of a volume key has a command, locked or not. */
   val isUsed: Boolean
-    get() = !upCommands.isEmpty || !downCommands.isEmpty
+    get() =
+      !upCommands.isEmpty ||
+        !downCommands.isEmpty ||
+        !lockedUpCommands.isEmpty ||
+        !lockedDownCommands.isEmpty
 
-  /** Whether any press of [keyCode] has a command. */
-  fun hasAnyCommand(keyCode: Int): Boolean = !commandsFor(keyCode).isEmpty
+  /** Whether any press of [keyCode] has a command, while the device is [locked] or not. */
+  fun hasAnyCommand(keyCode: Int, locked: Boolean = false): Boolean =
+    !commandsFor(keyCode, locked).isEmpty
 
-  /** Whether a single, double, triple or long press of [keyCode] has [command]. */
-  fun hasCommand(keyCode: Int, command: String): Boolean {
-    val commands = commandsFor(keyCode)
+  /**
+   * Whether a single, double, triple or long press of [keyCode] has [command], while the device is
+   * [locked] or not.
+   */
+  fun hasCommand(keyCode: Int, command: String, locked: Boolean = false): Boolean {
+    val commands = commandsFor(keyCode, locked)
     return commands.single == command ||
       commands.double == command ||
       commands.triple == command ||
@@ -189,14 +225,16 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
 
   /**
    * Handles a key press, or a [repeated] press while the key is held, and returns whether it is
-   * kept from Android. [others] says what happens to presses that run no command. [canUse] says
-   * whether presses may be counted now; it is asked only when a key with a command is pressed, or
-   * any key when [others] is not [OtherPresses.ANDROID].
+   * kept from Android. [others] says what happens to presses that run no command. [locked] says
+   * whether the device is locked, which chooses the commands of presses that start with this one.
+   * [canUse] says whether presses may be counted now; it is asked only when a key with a command is
+   * pressed, or any key when [others] is not [OtherPresses.ANDROID].
    */
   fun onKeyDown(
     keyCode: Int,
     repeated: Boolean,
     others: OtherPresses = OtherPresses.ANDROID,
+    locked: Boolean = false,
     canUse: () -> Boolean,
   ): Boolean {
     if (!isVolumeKey(keyCode)) {
@@ -235,6 +273,8 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
         finishPresses()
       }
     }
+    // The presses that start now use the commands for the device as it is now.
+    this.locked = locked
     val noCommand = commandsFor(keyCode, others).isEmpty
     val passesWithoutCommand = others == OtherPresses.ANDROID || others == OtherPresses.CALL
     if (isDown(otherKey(keyCode))) {
@@ -380,6 +420,7 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
 
   private fun reset() {
     key = 0
+    locked = false
     state = State.PRESSES
     others = OtherPresses.ANDROID
     presses = 0
@@ -395,7 +436,10 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
   fun describe(): String {
     val counting =
       if (key == 0) "none"
-      else "${keyName(key)} $state, $presses ended" + (if (held) ", held" else "")
+      else
+        "${keyName(key)} $state, $presses ended" +
+          (if (held) ", held" else "") +
+          (if (locked) ", locked" else "")
     val down = listOfNotNull("up".takeIf { volumeUpDown }, "down".takeIf { volumeDownDown })
     return "presses: $counting; keys down: ${down.joinToString(" ").ifEmpty { "none" }}"
   }
@@ -431,10 +475,13 @@ class VolumeKeyPresses(private val timer: Timer, private val callbacks: Callback
     }
   }
 
-  private fun commandsFor(keyCode: Int): KeyCommands =
+  /** The commands of [keyCode] for the presses being counted. */
+  private fun commandsFor(keyCode: Int): KeyCommands = commandsFor(keyCode, locked)
+
+  private fun commandsFor(keyCode: Int, locked: Boolean): KeyCommands =
     when (keyCode) {
-      KeyEvent.KEYCODE_VOLUME_UP -> upCommands
-      KeyEvent.KEYCODE_VOLUME_DOWN -> downCommands
+      KeyEvent.KEYCODE_VOLUME_UP -> if (locked) lockedUpCommands else upCommands
+      KeyEvent.KEYCODE_VOLUME_DOWN -> if (locked) lockedDownCommands else downCommands
       else -> KeyCommands.NONE
     }
 

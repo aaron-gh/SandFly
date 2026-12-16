@@ -58,6 +58,9 @@ interface ScriptHost {
   /** Returns whether a running script binds the gesture [name]. */
   fun bindsGesture(name: String): Boolean = false
 
+  /** Returns whether a loaded script binds the gesture [name], also while a SandFly screen is shown. */
+  fun loadedScriptsBindGesture(name: String): Boolean = false
+
   /**
    * Offers a key press to scripts, and returns whether a script took it. [fallback] runs SandFly's
    * own command for keys pressed with the SandFly modifier when the script's command hands them
@@ -236,6 +239,7 @@ class ScriptReadingControl(
 object Scripts {
   @Volatile private var host: ScriptHost? = null
   @Volatile private var capture: ((String) -> Unit)? = null
+  @Volatile private var bindingsListener: Runnable? = null
 
   @JvmStatic
   fun setHost(newHost: ScriptHost?) {
@@ -338,6 +342,33 @@ object Scripts {
   @JvmStatic
   fun onFingerprintGesture(gestureId: Int, fallback: Runnable): Boolean =
     offerGesture(ScriptInput.fingerprintGestureName(gestureId), fallback)
+
+  /** Offers the back tap or shake of preference key [key] on the Gestures screen to scripts. */
+  @JvmStatic
+  fun onAccelerometerGesture(key: String, fallback: Runnable): Boolean =
+    offerGesture(ScriptInput.accelerometerGestureName(key), fallback)
+
+  /**
+   * Returns whether a loaded script binds the back tap or shake of preference key [key], so that
+   * the accelerometer is read for it.
+   */
+  @JvmStatic
+  fun bindsAccelerometerGesture(key: String): Boolean {
+    val name = ScriptInput.accelerometerGestureName(key) ?: return false
+    return host?.loadedScriptsBindGesture(name) == true
+  }
+
+  /** Sets what runs, on any thread, after the gestures and keys that loaded scripts bind change. */
+  @JvmStatic
+  fun setBindingsListener(listener: Runnable?) {
+    bindingsListener = listener
+  }
+
+  /** The gestures and keys that loaded scripts bind changed. Called on any thread. */
+  @JvmStatic
+  fun onBindingsChanged() {
+    bindingsListener?.run()
+  }
 
   @JvmStatic
   fun onKeys(

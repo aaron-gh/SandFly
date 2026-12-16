@@ -1078,6 +1078,8 @@ Poniższe dodatkowe gesty SandFly rozpoznaje tylko wtedy, gdy używa ich polecen
 
 Przesunięcia trzyczęściowe mają nazwy takie jak `swipeRightThenUpThenRight`, `swipeUpThenDownThenUp`. Gesty oddzielone uniesieniem mają nazwy takie jak `swipeRightLiftSwipeUp`, `swipeDownLiftSwipeDown`, `swipeUpThenLeftLiftSwipeRight`, `swipeUpLiftSwipeRightThenDown`. Te ostatnie wymagają ustawienia **Odstęp między częściami gestu dwuetapowego**. Gdy krawędź służy do otwierania menu, ruchy wzdłuż niej trafiają do menu.
 
+Stuknięcia w tył urządzenia i potrząśnięcie SandFly odczytuje z akcelerometru tylko wtedy, gdy używa ich polecenie lub wczytany skrypt: `backDoubleTap`, `backTripleTap`, `backQuadrupleTap`, `shake`.
+
 ## Testowanie i diagnozowanie {#testing-and-debugging}
 
 ### Dziennik {#the-log}

@@ -4,11 +4,12 @@ SandFly Pro is a paid add-on that adds AI features to SandFly:
 
 - The AI agent: carries out a task that you say or type in the app in front, such as "start a new game". See [](#pro-agent).
 - Screen recognition: finds the buttons and other elements that an app draws without making them accessible, and adds them as items that you can read, touch and activate. See [](#pro-screen-recognition).
+- Explore screen and Explore image: show a screenshot, or the image of the focused item, with each thing in it where it is, to explore by touch or with swipes, and describe any of them in detail. See [](#pro-explore).
 - The script agent: writes a SandFly script from a description of what it should do, for you to review in the script builder. See [](#pro-scripts).
 - SandFly Pro as an AI service: image and screen descriptions, questions, Live recognition and translation without an API key of your own. See [](#pro-ai-service).
 - Remote control: controls another phone that runs SandFly, which doesn't need SandFly Pro. See [](#pro-remote).
 
-SandFly Pro needs an internet connection. The AI agent, screen recognition and the script agent need Android 11 or later. Each code has a monthly usage limit. See [](#pro-usage).
+SandFly Pro needs an internet connection. The AI agent, screen recognition, Explore and the script agent need Android 11 or later. Each code has a monthly usage limit. See [](#pro-usage).
 
 SandFly Pro settings are in **SandFly Pro**, after **AI services** in the main SandFly settings. **AI services** > **SandFly Pro settings** opens the same screen.
 
@@ -76,7 +77,7 @@ SandFly posts a notification 7 days before a renewal, 7 days and 1 day before a 
 
 ### Usage limit {#pro-usage}
 
-Each code has a monthly usage limit, which the agent, the script agent, screen recognition and SandFly Pro as an AI service share. The status in **SandFly Pro** says how much of the limit for this month is used. Once a month, when 80% or more is used, SandFly says the share after an agent task.
+Each code has a monthly usage limit, which the agent, the script agent, screen recognition, Explore and SandFly Pro as an AI service share. The status in **SandFly Pro** says how much of the limit for this month is used. Once a month, when 80% or more is used, SandFly says the share after an agent task.
 
 When the limit is reached, SandFly says "This month's SandFly Pro usage limit is reached." The features stop until the next month.
 
@@ -212,6 +213,23 @@ The three SandFly menu items are on by default and can be turned off in **SandFl
 
 Screen recognition needs Android 11 or later. Before Android 14, SandFly can't take a screenshot while the screen is hidden. Text fields that screen recognition finds can be tapped to focus them, but SandFly text editing doesn't work in them.
 
+### Explore screen and Explore image {#pro-explore}
+
+Explore screen takes a screenshot, and Explore image takes the image of the focused item, such as a photo. SandFly Pro finds the people, objects, text and controls in it, each with a brief description that tells it apart from similar ones, such as "Woman in a red coat, smiling". The image opens on a screen of its own, fitted to the screen, with each item where it is in the image.
+
+To explore:
+
+1. Choose **Explore screen** or **Explore image** in the SandFly menu, or run the command **Explore screen** or **Explore image**. **Explore image** is in the menu only when an item has focus.
+2. SandFly says "Finding items", then the number of items, such as "12 items", or "No items found".
+3. Move a finger over the image, or swipe through the items. Items inside another item, such as the people in a photo, follow it. Touch finds the smallest item under the finger.
+4. Double-tap an item for a detailed description of that item alone. The description opens in a dialog; **Close** closes it. An item described once isn't sent again while the screen is open.
+
+**Close** and **Share** are at the bottom of the screen. **Share** opens the Android share sheet with the image.
+
+Explore counts toward the monthly usage limit: once for the items, and once for each item described. Explore needs Android 11 or later. Before Android 14, SandFly can't take a screenshot while the screen is hidden. Secure windows, such as some banking apps, are black in the screenshot.
+
+The two SandFly menu items are on by default and can be turned off in **SandFly menu**. See [](#commands).
+
 ### Build scripts with SandFly Pro {#pro-scripts}
 
 The script agent writes a SandFly script from a description, and tests it on the phone. It doesn't operate apps: it uses the screen in front, and requests each other screen it needs, which you open.
@@ -246,7 +264,7 @@ On the controlling phone:
 While the remote control screen is in front, input goes to the other phone. The session starts in the mode chosen in **Mode when connecting**. To open the remote control menu, hold volume down, or run the command **Remote control**. The menu switches between the modes, stops and starts passing commands, opens **Type on the other phone**, turns the microphone on and off and disconnects. While the menu is open, everything stays on this phone. **Stop passing commands** keeps commands, keys and touches on this phone without leaving the mode, so that you can use this phone, such as with **Home**; **Pass commands**, or the command **Pass commands to the other phone**, sends them again. In screen mode, the same item is **Stop mirroring the screen** and **Mirror the screen**. **Type on the other phone** starts with the text of the field that has input focus on the other phone, and changes it as you type. The commands **Remote control screen mode**, **Remote control commands mode** and **Remote control touch mode** switch modes directly; without a session, they choose the mode the next session starts in. When you leave the remote control screen, the connection stays: the notification, the command **Remote control**, and **Open remote control screen** in **Remote control** open it again.
 
 - **Screen mode:** the remote control screen shows the windows of the other phone. Read and navigate them with your own gestures, keys and commands. Activating, scrolling, expanding and other actions happen on the other phone, and the screen updates as the other phone changes. **Back**, **Home**, **Overview**, **Notifications** and the other system commands run on the other phone. Activating a text field also opens **Type on the other phone**: what you type there appears in the field as you type. Links in text work as on this phone. Keys that aren't SandFly commands, such as letters, Delete and Enter, type into the other phone's field with input focus. With **Move focus on the other phone** on, the other phone's SandFly focus follows yours.
-- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Keys that aren't SandFly commands type into the other phone's field with input focus. Pausing and turning off SandFly stay on this phone.
+- **Commands mode:** every SandFly command, from a gesture, key or braille display, runs on the other phone as its SandFly runs it. A double-tap and hold runs its command, **Touch and hold**, on the other phone. What the other phone speaks, its sounds and vibrations, and what its braille display shows play on this phone, in this phone's voice and on this phone's braille display. Keys that aren't SandFly commands type into the other phone's field with input focus. Pausing and turning off SandFly stay on this phone.
 - **Touch mode:** every touch and key goes to the other phone as it is made, and its SandFly reads it as its own gestures, with its own gesture settings. All audio of the other phone and its vibrations play on this phone. With **Turn on microphone** in the menu, apps on the other phone record this phone's microphone.
   - With Shizuku or root on the other phone, with SandFly allowed, touches reach the other phone as touches of its screen, so the keyboard and other apps' gestures work too, and all of its audio, vibrations and the microphone come through.
   - Without them, the other phone recognises SandFly's gestures in your touches, and a finger held still explores the screen. Its SandFly's speech, sounds and vibrations come through, and the audio of media and games once the person with the phone allows it in the dialog that opens there. The microphone isn't available.

@@ -944,8 +944,7 @@ public class BrailleIme extends InputMethodService {
    * display. Otherwise, returns false.
    */
   private boolean shouldShowTooFewTouchPointsDialog() {
-    if (FeatureFlagReader.enableBrailleImeOnDeviceWithoutFivePointers(getApplicationContext())
-        && brailleDisplayForBrailleIme != null
+    if (brailleDisplayForBrailleIme != null
         && brailleDisplayForBrailleIme.isBrailleDisplayConnectedAndNotSuspended()) {
       return false;
     }
@@ -2671,6 +2670,8 @@ public class BrailleIme extends InputMethodService {
         public void onBrailleDisplayConnected() {
           BrailleImeLog.d(TAG, "onBrailleDisplayConnected");
           brailleDisplayConnectedAndNotSuspended = true;
+          // Typing on the display needs no touch points.
+          tooFewTouchPointsDialog.dismiss();
           // A display that is also a physical keyboard, over HID, shows this keyboard again.
           updateInputViewShown();
           updateInputView();
@@ -2680,13 +2681,12 @@ public class BrailleIme extends InputMethodService {
         public void onBrailleDisplayDisconnected() {
           BrailleImeLog.d(TAG, "onBrailleDisplayDisconnected");
           brailleDisplayConnectedAndNotSuspended = false;
-          if (FeatureFlagReader.enableBrailleImeOnDeviceWithoutFivePointers(getApplicationContext())
-              && !Utils.isMultiTouchSupported(getApplicationContext())) {
-            switchToNextInputMethod();
-            return;
-          }
           // With a physical keyboard still connected, this keyboard hides again.
           updateInputViewShown();
+          if (isInputViewShown() && shouldShowTooFewTouchPointsDialog()) {
+            // The display's strip goes; showKeyboardView() shows the touch points dialog.
+            keyboardView.tearDown();
+          }
           if (showKeyboardView()) {
             updateInputView();
           }

@@ -967,6 +967,16 @@ public class SandFlyMenuProcessor {
         SandflyAi.COMMAND_SCREEN_RECOGNITION_REPLACE);
     addSandflyProItem(
         menu,
+        R.id.explore_screen_menu,
+        R.string.pref_show_context_menu_explore_screen_setting_key,
+        SandflyAi.COMMAND_EXPLORE_SCREEN);
+    addSandflyProItem(
+        menu,
+        R.id.explore_image_menu,
+        R.string.pref_show_context_menu_explore_image_setting_key,
+        SandflyAi.COMMAND_EXPLORE_IMAGE);
+    addSandflyProItem(
+        menu,
         R.id.remote_control_menu,
         R.string.pref_show_context_menu_remote_control_setting_key,
         SandflyAi.COMMAND_REMOTE_CONTROL_SETTINGS);
@@ -978,7 +988,7 @@ public class SandFlyMenuProcessor {
     if (features == null || !showMenuItem(showKey)) {
       return;
     }
-    @Nullable Pair<CharSequence, Runnable> item = features.menuItem(service, command);
+    @Nullable Pair<CharSequence, Runnable> item = features.menuItem(service, command, currentNode);
     if (item != null) {
       addAfterMenuCloses(
           menu, itemId, ORDER_IMAGE_CAPTION, item.getFirst(), node -> item.getSecond().run());

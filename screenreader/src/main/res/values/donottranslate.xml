@@ -497,6 +497,7 @@
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
     <string name="pref_tap_hold_time_key" translatable="false">pref_tap_hold_time</string>
+    <string name="pref_double_tap_and_hold_key" translatable="false">pref_double_tap_and_hold</string>
     <string name="pref_one_finger_tap_time_key" translatable="false">pref_one_finger_tap_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
@@ -538,6 +539,7 @@
     <string name="pref_announce_caller_default" translatable="false">once</string>
     <string name="pref_announce_call_length_key">pref_announce_call_length</string>
     <string name="pref_announce_keyboard_shown_hidden_key">pref_announce_keyboard_shown_hidden</string>
+    <string name="pref_keyboard_shown_interrupts_key" translatable="false">pref_keyboard_shown_interrupts</string>
     <string name="pref_announce_browse_mode_key">pref_announce_browse_mode</string>
     <string name="pref_explore_by_touch_key">pref_explore_by_touch</string>
     <string name="pref_explore_by_touch_reflect_key">pref_explore_by_touch_reflect</string>
@@ -705,6 +707,16 @@
     <string name="pref_volume_down_long_press_key" translatable="false">pref_volume_down_long_press</string>
     <string name="pref_volume_up_long_press_touching_key" translatable="false">pref_volume_up_long_press_touching</string>
     <string name="pref_volume_down_long_press_touching_key" translatable="false">pref_volume_down_long_press_touching</string>
+    <string name="pref_volume_up_down_together_key" translatable="false">pref_volume_up_down_together</string>
+    <string name="pref_volume_up_press_locked_key" translatable="false">pref_volume_up_press_locked</string>
+    <string name="pref_volume_up_double_press_locked_key" translatable="false">pref_volume_up_double_press_locked</string>
+    <string name="pref_volume_up_triple_press_locked_key" translatable="false">pref_volume_up_triple_press_locked</string>
+    <string name="pref_volume_up_long_press_locked_key" translatable="false">pref_volume_up_long_press_locked</string>
+    <string name="pref_volume_down_press_locked_key" translatable="false">pref_volume_down_press_locked</string>
+    <string name="pref_volume_down_double_press_locked_key" translatable="false">pref_volume_down_double_press_locked</string>
+    <string name="pref_volume_down_triple_press_locked_key" translatable="false">pref_volume_down_triple_press_locked</string>
+    <string name="pref_volume_down_long_press_locked_key" translatable="false">pref_volume_down_long_press_locked</string>
+    <string name="pref_category_volume_keys_locked_key" translatable="false">pref_category_volume_keys_locked</string>
     <string name="pref_mute_key_dictates_key" translatable="false">pref_mute_key_dictates</string>
     <string name="pref_mute_key_press_key" translatable="false">pref_mute_key_press</string>
     <string name="pref_volume_key_long_press_duration_key" translatable="false">pref_volume_key_long_press_duration</string>
@@ -4175,6 +4187,17 @@
       <item>2000</item>
     </string-array>
 
+  <!-- Double-tap and hold: Android's long press and drag at the focus, or the gesture's command. -->
+    <string name="pref_double_tap_and_hold_default" translatable="false">long_press_and_drag</string>
+    <string-array name="pref_double_tap_and_hold_entries">
+      <item>@string/value_double_tap_and_hold_long_press_and_drag</item>
+      <item>@string/value_double_tap_and_hold_command</item>
+    </string-array>
+    <string-array name="pref_double_tap_and_hold_values" translatable="false">
+      <item>long_press_and_drag</item>
+      <item>command</item>
+    </string-array>
+
   <!-- Gesture start time entries: how long a one-finger swipe may take to move 1 cm. -->
     <string-array name="pref_swipe_start_time_entries">
       <item>@string/value_focus_delay_150ms_default</item>
@@ -4917,6 +4940,7 @@
   <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_speech_earpiece" translatable="false">TOGGLE_SPEECH_EARPIECE</string>
   <string name="shortcut_value_toggle_item_monitoring" translatable="false">TOGGLE_ITEM_MONITORING</string>
+  <string name="shortcut_value_toggle_tap_to_move_focus" translatable="false">TOGGLE_TAP_TO_MOVE_FOCUS</string>
   <string name="shortcut_value_toggle_focus_text_inside_items" translatable="false">TOGGLE_FOCUS_TEXT_INSIDE_ITEMS</string>
   <string name="shortcut_value_speech_pitch_decrease" translatable="false">SPEECH_PITCH_DECREASE</string>
   <string name="shortcut_value_speech_pitch_increase" translatable="false">SPEECH_PITCH_INCREASE</string>
@@ -5276,12 +5300,13 @@
     <bool name="pref_switch_languages_default">true</bool>
     <bool name="pref_switch_dialects_default">true</bool>
     <string name="pref_speech_volume_default">100</string>
-    <integer name="pref_speech_volume_min">25</integer>
+    <integer name="pref_speech_volume_min">1</integer>
     <bool name="pref_screenoff_default">false</bool>
     <bool name="pref_verbose_scroll_announcement_default">false</bool>
     <bool name="pref_announce_full_charge_default">false</bool>
     <bool name="pref_announce_call_length_default">false</bool>
     <bool name="pref_announce_keyboard_shown_hidden_default">true</bool>
+    <bool name="pref_keyboard_shown_interrupts_default">false</bool>
     <bool name="pref_announce_browse_mode_default">true</bool>
     <bool name="pref_proximity_default">false</bool>
     <bool name="pref_auto_update_check_default">true</bool>
@@ -5541,6 +5566,8 @@
     <bool name="pref_show_context_menu_recognize_screen_default">true</bool>
     <bool name="pref_show_context_menu_screen_recognition_app_default">true</bool>
     <bool name="pref_show_context_menu_screen_recognition_replace_default">true</bool>
+    <bool name="pref_show_context_menu_explore_screen_default">true</bool>
+    <bool name="pref_show_context_menu_explore_image_default">true</bool>
     <bool name="pref_show_context_menu_remote_control_default">true</bool>
     <bool name="pref_show_context_menu_summarize_view_default">true</bool>
     <bool name="pref_show_context_menu_typo_suggestions_default">true</bool>
@@ -6915,6 +6942,8 @@
     <string name="pref_show_context_menu_recognize_screen_setting_key" translatable="false">pref_recognize_screen_menu_setting_key</string>
     <string name="pref_show_context_menu_screen_recognition_app_setting_key" translatable="false">pref_screen_recognition_app_menu_setting_key</string>
     <string name="pref_show_context_menu_screen_recognition_replace_setting_key" translatable="false">pref_screen_recognition_replace_menu_setting_key</string>
+    <string name="pref_show_context_menu_explore_screen_setting_key" translatable="false">pref_explore_screen_menu_setting_key</string>
+    <string name="pref_show_context_menu_explore_image_setting_key" translatable="false">pref_explore_image_menu_setting_key</string>
     <string name="pref_show_context_menu_remote_control_setting_key" translatable="false">pref_remote_control_menu_setting_key</string>
     <string name="pref_show_context_menu_summarize_view_setting_key" translatable="false">pref_summarize_view_menu_setting_key</string>
     <string name="pref_show_context_menu_typo_suggestions_setting_key" translatable="false">pref_show_context_menu_typo_suggestions_setting_key</string>
@@ -7181,6 +7210,8 @@
   <item type="id" name="recognize_screen_menu" />
   <item type="id" name="screen_recognition_app_menu" />
   <item type="id" name="screen_recognition_replace_menu" />
+  <item type="id" name="explore_screen_menu" />
+  <item type="id" name="explore_image_menu" />
   <item type="id" name="remote_control_menu" />
 
   <!-- Voice profile menu and shortcuts. -->

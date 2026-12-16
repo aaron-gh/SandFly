@@ -35,6 +35,7 @@ class ProHooksTest {
   fun tearDown() {
     ProHooks.keyInterceptor = null
     ProHooks.commandInterceptor = null
+    ProHooks.gesturesActElsewhere = null
     OutputMirror.listener = null
     // Ends any press a test left taken.
     ProHooks.interceptKey(up(KeyEvent.KEYCODE_VOLUME_DOWN))
@@ -126,5 +127,15 @@ class ProHooksTest {
     OutputMirror.speech(text, 0, 0)
     text.append(" two")
     assertEquals("one", received.toString())
+  }
+
+  @Test
+  fun gesturesActElsewhere_onlyWhileTheHookSaysSo() {
+    assertFalse(ProHooks.doGesturesActElsewhere())
+    var elsewhere = true
+    ProHooks.gesturesActElsewhere = { elsewhere }
+    assertTrue(ProHooks.doGesturesActElsewhere())
+    elsewhere = false
+    assertFalse(ProHooks.doGesturesActElsewhere())
   }
 }

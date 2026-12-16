@@ -155,6 +155,14 @@
     <string name="item_monitoring_off">Item monitoring off</string>
     <!-- Spoken when the monitored item, or its window, is no longer on the screen, which stops monitoring. [CHAR LIMIT=NONE] -->
     <string name="item_monitoring_item_gone">Monitored item removed. Item monitoring off</string>
+    <!-- Command: from now on, a one-finger tap moves focus to the next item, or to the previous item after a swipe left, as a swipe right or left does; run again, taps explore the screen again. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_tap_to_move_focus">Turn tap to move focus on or off</string>
+    <!-- Spoken after the command Turn tap to move focus on or off turns it on. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_on">Tap to move focus on</string>
+    <!-- Spoken after the command Turn tap to move focus on or off turns it off. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_off">Tap to move focus off</string>
+    <!-- Spoken when the command Turn tap to move focus on or off can't turn it on, as SandFly doesn't recognize gestures itself on this phone. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_unavailable">Tap to move focus needs Android 13 or later</string>
     <!-- Shown in Read new items in lists when no list has its new items read. [CHAR LIMIT=NONE] -->
     <string name="list_reading_empty">No lists</string>
     <!-- Action on a list in Read new items in lists: SandFly no longer reads its new items. [CHAR LIMIT=NONE] -->
@@ -207,6 +215,8 @@
     <string name="subtitle_reading_on">Subtitle reading on</string>
     <!-- Spoken when Read subtitles turns off. -->
     <string name="subtitle_reading_off">Subtitle reading off</string>
+    <!-- Spoken after Subtitle reading on when the app in front blocks screenshots, so its subtitles appear black in them and can't be recognized. -->
+    <string name="subtitle_reading_secure_app">This app blocks screenshots, so its subtitles can\'t be read</string>
     <!-- Spoken when Share image of focused item or Share screenshot can't take or save the screenshot. -->
     <string name="share_image_failed">Screenshot failed</string>
     <!-- Spoken when Read text in image, Read text on screen, Share image of focused item, Share screenshot or Recognize screen text is used while Hide screen is on, on Android versions before 14, where the screenshot would show only the black curtain. -->
@@ -737,6 +747,7 @@
     <string name="template_call_ended">Call ended, <xliff:g id="duration" example="3 minutes, 12 seconds">%1$s</xliff:g></string>
     <!-- Switch: speech reports an on-screen keyboard being shown or hidden. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_keyboard_shown_hidden">Announce keyboard shown or hidden</string>
+    <string name="title_pref_keyboard_shown_interrupts">Keyboard shown interrupts speech</string>
     <!-- Switch: speech reports browse mode turning on or off, as "Browse mode on" and "Browse mode off"; the browse mode sounds play either way. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_browse_mode">Announce browse mode on or off</string>
     <!-- Said when the battery becomes fully charged while the charger is connected. -->
@@ -6379,6 +6390,10 @@
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
+    <!-- Choice of the Double-tap and hold setting: Android presses and holds at the focused item, and the finger then drags it. [CHAR_LIMIT=40] -->
+    <string name="value_double_tap_and_hold_long_press_and_drag">Long press and drag</string>
+    <!-- Choice of the Double-tap and hold setting: the command assigned to the gesture runs, Long press by default. [CHAR_LIMIT=40] -->
+    <string name="value_double_tap_and_hold_command">Assigned command</string>
     <!-- Title of the setting for how long the finger may stay down on each tap of a one-finger double tap or triple tap. [CHAR_LIMIT=60] -->
     <string name="title_pref_one_finger_tap_time">Longest one-finger tap</string>
     <!-- Title of the setting for how long a one-finger swipe may take to move its first centimeter before the touch is treated as exploring the screen instead of a gesture. [CHAR_LIMIT=60] -->
@@ -6742,6 +6757,10 @@
     <string name="title_pref_volume_up_long_press_touching">Volume up long press while touching the screen</string>
     <!-- Title of the setting that chooses the command run by holding volume down while a finger is on the screen. Volume down is the hardware key. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_down_long_press_touching">Volume down long press while touching the screen</string>
+    <!-- Title of the setting that chooses the command run by pressing volume up and volume down together. Volume up and volume down are the hardware keys. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_volume_up_down_together">Volume up and down together</string>
+    <!-- Title of the category of settings that choose the commands of volume key presses while the device is locked. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_category_volume_keys_locked">When the screen is locked</string>
     <!-- Title of the setting that chooses how long a volume key is held to run its long press command. [CHAR LIMIT=NONE] -->
     <string name="title_pref_volume_key_long_press_duration">Volume key long press duration</string>
     <!-- Title of the switch that makes holding the mute key in a text field record speech and type it, until the key is released. The mute key is a hardware key on some phones, such as the Zinwa Q25. [CHAR LIMIT=NONE] -->

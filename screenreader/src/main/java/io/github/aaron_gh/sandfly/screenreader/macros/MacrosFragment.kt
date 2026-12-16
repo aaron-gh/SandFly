@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.macros
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.os.Bundle
 import android.text.InputType
@@ -25,7 +26,10 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.Accessibilit
 import androidx.fragment.app.Fragment
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
+import androidx.preference.PreferenceGroupAdapter
 import androidx.preference.PreferenceViewHolder
+import androidx.recyclerview.widget.GridLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
@@ -36,6 +40,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandFragment
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment.DialogChoice
@@ -69,6 +74,38 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   override fun getTitle(): CharSequence =
     folder ?: app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
 
+  override fun onCreateLayoutManager(): RecyclerView.LayoutManager =
+    if (ListGrid.isMacros(prefs)) gridLayoutManager() else super.onCreateLayoutManager()
+
+  /**
+   * Lays the folders, apps and macros out in rows of [ListGrid.columns] cells, and the other rows,
+   * headings and actions across the screen.
+   */
+  private fun gridLayoutManager(): GridLayoutManager {
+    val columns = ListGrid.columns(requireContext())
+    return GridLayoutManager(requireContext(), columns).apply {
+      spanSizeLookup =
+        object : GridLayoutManager.SpanSizeLookup() {
+          @SuppressLint("RestrictedApi") // The adapter of a preference screen; getItem is public.
+          override fun getSpanSize(position: Int): Int {
+            val preference = (listView?.adapter as? PreferenceGroupAdapter)?.getItem(position)
+            return if (preference?.fragment in CELL_SCREENS) 1 else columns
+          }
+        }
+    }
+  }
+
+  /** Shows the lists of the Macros screens as a grid when [grid], or as a list. */
+  private fun setGrid(grid: Boolean) {
+    ListGrid.setMacros(prefs, grid)
+    rebuild()
+    val list = listView ?: return
+    // A new layout manager lays every row out again, which takes accessibility focus off the row.
+    // It is set after focusAfterLayout waits for the next layout, so that layout is its own.
+    focusAfterLayout(list, findPreference(SHOW_AS_KEY), null)
+    list.post { if (isAdded && listView === list) list.layoutManager = onCreateLayoutManager() }
+  }
+
   override fun build(screen: PreferenceGroup) {
     val app = app
     folder?.let {
@@ -94,6 +131,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
           files.export(getTitle().toString()) { ItemFiles.exportMacros(it, ids) }
         }
       }
+    }
+    if (app == null && ListGrid.isAvailable()) {
+      screen.showAs(R.string.list_show_as, ListGrid.isMacros(prefs)) { setGrid(it) }.key = SHOW_AS_KEY
     }
     val folders = Macros.folders(prefs, app)
     if (folders.isNotEmpty()) {
@@ -148,6 +188,12 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     if (id != null) {
       screen.link(getString(R.string.menu_assign), null, CommandFragment::class.java) {
         putString(CommandFragment.ARG_COMMAND, Macros.folderCommandOf(id))
+      }
+      if (ListGrid.isAvailable()) {
+        screen.showAs(R.string.macro_folder_menu_show_as, ListGrid.isFolder(prefs, id)) { grid ->
+          ListGrid.setFolder(prefs, id, grid)
+          rebuild()
+        }
       }
     }
     screen.action(getString(R.string.menu_rename)) { renameFolder(app, folder) }
@@ -240,6 +286,11 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
 
     /** The argument with the name of the folder whose macros the screen lists. */
     const val ARG_FOLDER = "folder"
+
+    private const val SHOW_AS_KEY = "macros_show_as"
+
+    /** The screens that the rows shown as cells of the grid open: folders, apps and macros. */
+    private val CELL_SCREENS = setOf(MacrosFragment::class.java.name, MacroFragment::class.java.name)
   }
 }
 

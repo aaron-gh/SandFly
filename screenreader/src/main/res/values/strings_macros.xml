@@ -443,6 +443,8 @@
     <string name="macro_no_folder">No folder</string>
     <!-- Action on the screen of a folder of macros that deletes the folder, keeping its macros. [CHAR LIMIT=40] -->
     <string name="macro_delete_folder">Delete folder</string>
+    <!-- Setting on the screen of a folder of macros: whether the menu that the command of the folder opens shows as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
+    <string name="macro_folder_menu_show_as">Show menu as</string>
     <!-- Question before deleting a folder of macros. name is its name. Its macros aren't deleted. [CHAR LIMIT=NONE] -->
     <string name="macro_delete_folder_confirm">Delete the folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Its macros move out of it.</string>
     <!-- Setting of a macro that lists it in the Actions menu and the Actions reading control, of its app's items or of every item. [CHAR LIMIT=40] -->

@@ -206,6 +206,11 @@ class LazyScriptHost(
   override fun onGesture(name: String, fallback: Runnable): Boolean =
     manager?.onGesture(name, fallback) == true
 
+  override fun bindsGesture(name: String): Boolean = manager?.bindsGesture(name) == true
+
+  override fun loadedScriptsBindGesture(name: String): Boolean =
+    manager?.loadedScriptsBindGesture(name) == true
+
   override fun onKeys(
     modifiers: Int,
     keyCode: Int,

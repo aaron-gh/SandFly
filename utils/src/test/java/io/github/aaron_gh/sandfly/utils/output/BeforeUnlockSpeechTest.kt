@@ -74,6 +74,15 @@ class BeforeUnlockSpeechTest {
     assertEquals(100, BeforeUnlockSpeech.volume(prefs, true, 100))
   }
 
+  @Test
+  fun volumeGoesDownTo1() {
+    set("", "", "", "1")
+    assertEquals(1, BeforeUnlockSpeech.volume(prefs, true, 100))
+    set("", "", "", "0")
+    assertEquals(1, BeforeUnlockSpeech.volume(prefs, true, 100))
+    assertEquals(1, BeforeUnlockSpeech.VOLUMES[0])
+  }
+
   private fun set(engine: String, rate: String, pitch: String, volume: String) {
     prefs
       .edit()

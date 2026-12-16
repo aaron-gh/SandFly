@@ -2181,6 +2181,7 @@ class ScriptBuiltCommandFragment : ScriptBuilderBaseFragment() {
         if (fingerprint) ScriptInput.fingerprintGestureName(gestureId)
         else ScriptInput.gestureName(gestureId)
       },
+      ScriptInput::accelerometerGestureName,
     ) { name ->
       val gestureTitle = ScriptInput.gestureTitle(requireContext(), name)
       confirm(
