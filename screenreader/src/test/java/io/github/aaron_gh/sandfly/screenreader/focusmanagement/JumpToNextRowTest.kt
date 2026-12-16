@@ -64,6 +64,19 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun neighboringRowSearchHasItsOwnBudget() {
+    val start = 1_000L
+    val rows = FocusProcessorForLogicalNavigation.itemReadDeadline(start, true)
+    // Messenger's chat list reached the two-row check up to 119 ms into the frame (#453).
+    assertTrue(rows > start + 119)
+    // Well under the 288-350 ms stalls of #446.
+    assertTrue(rows <= start + 150)
+    // A frame without that search, and the whole-list read, keep the 50 ms limit (#446).
+    assertEquals(start + 50, FocusProcessorForLogicalNavigation.itemReadDeadline(start, false))
+    assertEquals(start + 50, FocusProcessorForLogicalNavigation.listReadDeadline(start))
+  }
+
+  @Test
   fun letsTheParentExposeTheBottomOfAClippedList() {
     val list = node()
     list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
