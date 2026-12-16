@@ -1403,6 +1403,18 @@ object Macros {
 
   private fun isRepeat(step: Step): Boolean = step is RepeatTimes || step is RepeatWhile
 
+  /**
+   * The index of the innermost repeat of [steps] that the step at [index] is in, by [flow], which
+   * [analyze] gave for [steps], or null when it is in none.
+   */
+  @JvmStatic
+  fun enclosingRepeat(steps: List<Step>, flow: Flow, index: Int): Int? {
+    for (i in index - 1 downTo 0) {
+      if (isRepeat(steps[i]) && flow.end[i] > index) return i
+    }
+    return null
+  }
+
   /** Works out where the block steps of [steps] lead, and the first one that doesn't match. */
   @JvmStatic
   fun analyze(steps: List<Step>): Flow {
