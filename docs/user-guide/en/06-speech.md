@@ -30,7 +30,7 @@ The sliders in the **Voice** group set the speech of **SandFly default**. They'r
 
 - **Speech rate**: from 10% to 600%. The default is 100%.
 - **Speech pitch**: from 20% to 200%. The default is 100%.
-- **Speech volume**: from 25 to 100. The default is 100.
+- **Speech volume**: from 1 to 100. The default is 100.
 
 **Speech rate step**, below **Speech rate**, sets how much the rate changes at a time with the **Speech rate** sliders of this screen and of voice profiles, the **Speech rate** reading control and the speech rate commands. **10% of the rate**, the default, changes the rate in use by a tenth of it. **1%**, **2%**, **5%**, **10%** and **20%** move to the next multiple of that step, such as from 133% to 135% with **5%**.
 
@@ -57,7 +57,7 @@ After the device starts, until you unlock it for the first time, Android runs on
 - **Text-to-speech engine**: one of the engines that can run before the first unlock.
 - **Speech rate**: from 10% to 600%.
 - **Speech pitch**: from 20% to 200%.
-- **Speech volume**: from 25% to 100%.
+- **Speech volume**: from 1% to 100%.
 
 Each setting starts with **Same as** and the name of the setting on the **Speech** screen, such as **Same as Speech rate**. That is the default, and uses the setting on the **Speech** screen or of the voice profile in use. The other choices apply over the voice profile in use. Voice effects are the same as after the first unlock.
 

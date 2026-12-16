@@ -82,7 +82,7 @@ final class ProfileVoice {
   private static final long VOICE_RETRY_MS = 1000;
 
   /** The lowest volume, as for the speech volume setting. */
-  private static final float MIN_VOLUME = 0.25f;
+  private static final float MIN_VOLUME = 0.01f;
 
   private final Context context;
   private final Handler handler;

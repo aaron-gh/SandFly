@@ -23,7 +23,7 @@ Các thanh trượt trong nhóm **Giọng nói** đặt lời nói của **Mặc
 
 - **Tốc độ lời nói**: từ 10% đến 600%. Giá trị mặc định là 100%.
 - **Cao độ giọng nói**: từ 20% đến 200%. Giá trị mặc định là 100%.
-- **Âm lượng giọng nói**: từ 25 đến 100. Giá trị mặc định là 100.
+- **Âm lượng giọng nói**: từ 1 đến 100. Giá trị mặc định là 100.
 
 **Bước tốc độ lời nói**, bên dưới **Tốc độ lời nói**, đặt mức thay đổi tốc độ mỗi lần với các thanh trượt **Tốc độ lời nói** của màn hình này và của hồ sơ giọng nói, chế độ điều khiển chức năng đọc **Tốc độ lời nói** và các lệnh tốc độ lời nói. **10% tốc độ**, giá trị mặc định, thay đổi tốc độ đang dùng một phần mười. **1%**, **2%**, **5%**, **10%** và **20%** chuyển đến bội số tiếp theo của bước đó, chẳng hạn như từ 133% đến 135% với **5%**.
 

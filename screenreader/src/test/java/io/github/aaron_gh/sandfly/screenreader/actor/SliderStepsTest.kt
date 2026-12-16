@@ -210,7 +210,8 @@ class SliderStepsTest {
     assertNull(percent(RANGE_TYPE_FLOAT, 0f, 1f, 0.3f, "Medium"))
     // A number without a percent sign on a range other than a fraction.
     assertNull(percent(RANGE_TYPE_INT, 0f, 10f, 3f, "30 minutes"))
-    // A percentage that is the value: Speech volume from 25 to 100, Vibration strength from 1.
+    // A percentage that is the value: a slider from 25 to 100, Speech volume and Vibration
+    // strength from 1.
     assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 100f, "100%"))
     assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 50f, "50%"))
     assertNull(percent(RANGE_TYPE_INT, 25f, 100f, 25f, "25%"))
