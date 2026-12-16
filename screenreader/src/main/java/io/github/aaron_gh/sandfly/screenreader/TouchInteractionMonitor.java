@@ -2309,12 +2309,16 @@ public class TouchInteractionMonitor
    * Whether a gesture completed now is dropped. As the state is controlled in controller, it could
    * be switched to CLEAR by its internal handling. We have to honor the gesture detection in CLEAR
    * state unless the previous state is dragging or delegating.
+   *
+   * <p>After delegating, gestures are dropped in any state, not only in CLEAR: Android can leave
+   * the delegation of a double-tap-and-hold long press for touch interacting while the finger still
+   * holds it (see {@link #delegateLongPressAgain}). A new touch starts from CLEAR, which ends this.
    */
   private boolean dropsGestures() {
     return state == STATE_DRAGGING
         || state == STATE_DELEGATING
-        || (state == STATE_CLEAR && (previousState == STATE_DRAGGING)
-            || (previousState == STATE_DELEGATING));
+        || previousState == STATE_DELEGATING
+        || (state == STATE_CLEAR && previousState == STATE_DRAGGING);
   }
 
   /**
@@ -3150,7 +3154,7 @@ public class TouchInteractionMonitor
     if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
       stopHoldingTouchExplorationForEdgeSwipe();
     } else {
-      releaseTouchExplorationIfEdgeSwipeRejected();
+      releaseTouchExplorationIfEdgeSwipeRejected(event);
     }
     return owned;
   }
@@ -3179,15 +3183,23 @@ public class TouchInteractionMonitor
     if (edgeSwipeTracker.isPossible()) {
       scheduleEdgeSwipeStallCheck();
     } else {
-      releaseTouchExplorationIfEdgeSwipeRejected();
+      releaseTouchExplorationIfEdgeSwipeRejected(/* event= */ null);
     }
   }
 
-  private void releaseTouchExplorationIfEdgeSwipeRejected() {
+  /**
+   * Requests the touch exploration held for an edge swipe once the edge swipe is rejected, unless
+   * {@code event}, the one that rejected it, has more than one finger: a second finger makes the
+   * touch a multi-finger gesture, not touch exploration.
+   */
+  private void releaseTouchExplorationIfEdgeSwipeRejected(@Nullable MotionEvent event) {
     if (!touchExplorationHeldForEdgeSwipe || edgeSwipeTracker.isPossible()) {
       return;
     }
     stopHoldingTouchExplorationForEdgeSwipe();
+    if (event != null && event.getPointerCount() > 1) {
+      return;
+    }
     if (!edgeSwipeTracker.isActive() && state == STATE_TOUCH_INTERACTING && !gestureStarted) {
       requestTouchExploration("edgeSwipeRejected");
     }
