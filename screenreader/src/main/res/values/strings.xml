@@ -3632,6 +3632,8 @@
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> result</item>
         <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> results</item>
     </plurals>
+    <!-- Hint of the search field above the list of AI models of a model setting, which lists only the models whose names contain what is typed in it. [CHAR_LIMIT=NONE] -->
+    <string name="ai_models_search_hint">Search models</string>
     <!-- Title of the screen and command listing the texts SandFly spoke lately, newest first. [CHAR_LIMIT=40] -->
     <string name="title_speech_history">Speech history</string>
     <!-- Shown in the speech history when it has no texts. [CHAR_LIMIT=NONE] -->

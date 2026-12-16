@@ -226,24 +226,25 @@ class AiProviderFragment : SandFlyBaseFragment() {
   private fun showModels(listed: List<GeminiModel.Choice>) {
     val chosen = provider.model(prefs)
     val models = AiModels.withChosen(listed, chosen)
-    val labels =
-      listOf(getString(R.string.ai_provider_enter_model)) +
-        models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
-    AlertDialog.Builder(requireContext())
-      .setTitle(getString(R.string.title_pref_gemini_model_of, getString(provider.label)))
-      .setSingleChoiceItems(labels.toTypedArray(), models.indexOfFirst { it.id == chosen } + 1) { dialog, which ->
-        dialog.dismiss()
-        if (which == 0) {
-          askModel()
-        } else {
-          provider.setModel(prefs, models[which - 1].id)
-          // As when the model is typed: a service set up now is used if none in use is.
-          AiProvider.afterSetUpChanged(prefs, provider)
-          build()
-        }
+    val options =
+      listOf(AiModelPickerDialog.Option(ENTER_MODEL, getString(R.string.ai_provider_enter_model), fixed = true)) +
+        models.map(AiModelPickerDialog::option)
+    AiModelPickerDialog.show(
+      requireContext(),
+      getString(R.string.title_pref_gemini_model_of, getString(provider.label)),
+      options,
+      chosen,
+    ) { option ->
+      if (!isAdded) return@show
+      if (option.id == ENTER_MODEL) {
+        askModel()
+      } else {
+        provider.setModel(prefs, option.id)
+        // As when the model is typed: a service set up now is used if none in use is.
+        AiProvider.afterSetUpChanged(prefs, provider)
+        build()
       }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
+    }
   }
 
   private fun askModel() {
@@ -267,6 +268,8 @@ class AiProviderFragment : SandFlyBaseFragment() {
 
   companion object {
     const val ARG_PROVIDER = "provider"
+    /** The option that asks for a model name; no model has this ID, which has a space. */
+    private const val ENTER_MODEL = " enter model"
     private val executor = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
   }

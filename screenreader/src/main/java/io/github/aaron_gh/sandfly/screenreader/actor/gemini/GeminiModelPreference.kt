@@ -19,7 +19,6 @@ package io.github.aaron_gh.sandfly.screenreader.actor.gemini
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
-import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
@@ -132,30 +131,29 @@ object GeminiModelPreference {
     val current = if (isFallback) GeminiModel.fallback(prefs) else GeminiModel.chosen(prefs)
     val chosenForList = if (current == GeminiModel.FALLBACK_NONE) "" else current
     val models = AiModels.withChosen(listed, chosenForList)
-    val ids: List<String>
-    val labels: List<String>
-    if (isFallback) {
-      ids = listOf("", GeminiModel.FALLBACK_NONE) + models.map { it.id }
-      labels =
-        listOf(
-          context.getString(R.string.gemini_model_automatic),
-          context.getString(R.string.ai_provider_none),
-        ) + models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
-    } else {
-      ids = listOf("") + models.map { it.id }
-      labels =
-        listOf(context.getString(R.string.gemini_model_automatic)) +
-          models.map { if (it.name == it.id) it.id else "${it.name}, ${it.id}" }
+    val fixed =
+      listOf(AiModelPickerDialog.Option("", context.getString(R.string.gemini_model_automatic), fixed = true)) +
+        if (isFallback) {
+          listOf(
+            AiModelPickerDialog.Option(
+              GeminiModel.FALLBACK_NONE,
+              context.getString(R.string.ai_provider_none),
+              fixed = true,
+            )
+          )
+        } else {
+          emptyList()
+        }
+    AiModelPickerDialog.show(
+      context,
+      context.getString(
+        if (isFallback) R.string.title_pref_gemini_fallback_model else R.string.title_pref_gemini_model
+      ),
+      fixed + models.map(AiModelPickerDialog::option),
+      current,
+    ) { option ->
+      if (isFallback) GeminiModel.setFallback(prefs, option.id) else GeminiModel.setChosen(prefs, option.id)
+      updateSummaries(primary, fallback)
     }
-    AlertDialog.Builder(context)
-      .setTitle(if (isFallback) R.string.title_pref_gemini_fallback_model else R.string.title_pref_gemini_model)
-      .setSingleChoiceItems(labels.toTypedArray(), ids.indexOf(current).coerceAtLeast(0)) { dialog, which ->
-        if (isFallback) GeminiModel.setFallback(prefs, ids[which])
-        else GeminiModel.setChosen(prefs, ids[which])
-        updateSummaries(primary, fallback)
-        dialog.dismiss()
-      }
-      .setNegativeButton(android.R.string.cancel, null)
-      .show()
   }
 }
