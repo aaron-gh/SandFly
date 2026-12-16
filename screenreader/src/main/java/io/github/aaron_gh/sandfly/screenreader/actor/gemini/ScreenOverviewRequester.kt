@@ -261,9 +261,19 @@ internal class ScreenOverviewRequester(
       postData.getJSONObject("generationConfig").put("responseMimeType", "application/json")
     }
     val request = generation
+    // The summary is said and shown as the JSON answer streams in.
+    val summary = StreamedJsonField("summary")
     performRequest(
       postData,
       object : GeminiRestResponseCallback {
+        override fun streams(): Boolean = style == PromptStyle.CLOUD && listener.streams()
+
+        override fun onChunk(text: String) {
+          if (request != generation) return
+          val part = summary.append(text)
+          if (part.isNotEmpty()) listener.onChunk(part)
+        }
+
         override fun onResponse(response: GeminiResponse) {
           val text = response.text()
           if (response.finishReason() != DataFieldUtils.FINISH_REASON_STOP || text == null) {

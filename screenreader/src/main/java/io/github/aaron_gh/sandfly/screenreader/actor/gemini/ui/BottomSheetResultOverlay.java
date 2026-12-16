@@ -104,6 +104,48 @@ public class BottomSheetResultOverlay {
     dialog.show();
   }
 
+  /**
+   * Shows the result window for a description that streams in, with {@code text}, its text so far.
+   * Returns the window, which {@link #updateStreamingResult} and {@link #finishStreamingResult} take.
+   */
+  public Object showStreamingResultBottomSheet(
+      byte[] imageBytes, String text, boolean screenDescription) {
+    showImageCaptionResultBottomSheet(
+        imageBytes,
+        Result.create(IMAGE_DESCRIPTION, text),
+        /* iconLabelResult= */ null,
+        /* ocrTextResult= */ null,
+        screenDescription);
+    return dialog;
+  }
+
+  /** Shows {@code text}, the description so far, in {@code window} while it is open. */
+  public void updateStreamingResult(@Nullable Object window, String text) {
+    if (isShowing(window)) {
+      imageCaptionResultBottomSheet.updateResults(
+          Result.create(IMAGE_DESCRIPTION, text),
+          /* iconLabelResult= */ null,
+          /* ocrTextResult= */ null,
+          /* complete= */ false);
+    }
+  }
+
+  /** Shows the whole result in {@code window} while it is open. */
+  public void finishStreamingResult(
+      @Nullable Object window,
+      Result imageDescriptionResult,
+      @Nullable Result iconLabelResult,
+      @Nullable Result ocrTextResult) {
+    if (isShowing(window)) {
+      imageCaptionResultBottomSheet.updateResults(
+          imageDescriptionResult, iconLabelResult, ocrTextResult, /* complete= */ true);
+    }
+  }
+
+  private boolean isShowing(@Nullable Object window) {
+    return window != null && window == dialog && dialog.isShowing();
+  }
+
   public void requestDismissDialog() {
     if (dialog != null && dialog.isShowing()) {
       dialog.dismiss();

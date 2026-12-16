@@ -98,6 +98,11 @@ object AiResultOutput {
     }
   }
 
+  /** Whether the result of [requestId] is spoken, without forgetting the request. */
+  @JvmStatic
+  @Synchronized
+  fun isSpoken(requestId: Int): Boolean = spoken.contains(requestId)
+
   /** Returns whether the result of [requestId] is spoken, and forgets the request. */
   @JvmStatic
   @Synchronized
