@@ -267,6 +267,7 @@ import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService;
 import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.IpcClientCallback;
 import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.ServerOnDestroyListener;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.BackspaceAtStart;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.FastSearch;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyFocusSync;
@@ -951,6 +952,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** "Physical keyboard echo" setting. */
   @TextEventFilter.KeyboardEchoType
   private int physicalKeyboardEcho = TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS;
+
+  private final BackspaceAtStart backspaceAtStart = new BackspaceAtStart();
 
   private @Nullable ProcessorMagnification processorMagnification;
   /** The app of the last window that came up, for the turn-off log. */
@@ -2467,10 +2470,29 @@ public class SandFlyService extends AccessibilityServiceCompat
       textEventInterpreter.setLastKeyDown(keyCode, keyEvent.getModifiers());
       if (isServiceActive() && isFromPhysicalKeyboard(keyEvent)) {
         KeyFocusSync.beforeKeyToApp(keyEvent, accessibilityFocusMonitor, focuser, eventId);
+        playBackspaceAtStart(keyEvent, eventId);
       }
     }
 
     return keepCtrlFromApps(keyEvent);
+  }
+
+  /**
+   * Plays the edge sound for Backspace on a physical keyboard with nothing to delete.
+   */
+  private void playBackspaceAtStart(KeyEvent keyEvent, EventId eventId) {
+    if (keyEvent.getKeyCode() != KeyEvent.KEYCODE_DEL || pipeline == null) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat inputFocus =
+        AccessibilityNodeInfoUtils.toCompat(findFocus(AccessibilityNodeInfo.FOCUS_INPUT));
+    // The cursor of a held key's last repeat may not be in the cached node yet.
+    if (inputFocus != null && !inputFocus.refresh()) {
+      inputFocus = null;
+    }
+    if (backspaceAtStart.onKeyDown(keyEvent, inputFocus)) {
+      pipeline.getFeedbackReturner().returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
   }
 
   /**
