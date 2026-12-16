@@ -27,7 +27,9 @@ import androidx.annotation.MainThread
  * it.
  *
  * An error from the server, or a protocol version it doesn't speak, stops the connection. An
- * error that another client sent through the server doesn't. Runs on [handler]'s thread.
+ * error that another client sent through the server doesn't. Only the first channel_joined of a
+ * connection counts: the server's reply to the join comes before anything from the channel.
+ * Runs on [handler]'s thread.
  */
 @MainThread
 class RelayConnection(
@@ -136,6 +138,7 @@ class RelayConnection(
   private fun handle(message: NvdaProtocol.Message) {
     when {
       message is NvdaProtocol.Message.ChannelJoined -> {
+        if (state == State.JOINED) return
         backoff.reset()
         setState(State.JOINED)
         events.onMessage(message)

@@ -78,6 +78,19 @@ class NvdaProtocolTest {
   }
 
   @Test
+  fun decodesChannelJoinedWithOwnIdAsNvdaremoteComSendsIt() {
+    val message =
+      NvdaProtocol.decode(
+        """{"type":"channel_joined","clients":[{"id":147008,"connection_type":"slave"}],"origin":147009}"""
+      )
+    assertEquals(Message.ChannelJoined(listOf(Peer(147008, Role.CONTROLLED))), message)
+    assertEquals(
+      Message.ChannelJoined(emptyList()),
+      NvdaProtocol.decode("""{"type":"channel_joined","clients":[{"id":5,"connection_type":"master"}],"origin":5}"""),
+    )
+  }
+
+  @Test
   fun decodesClientsJoiningAndLeaving() {
     assertEquals(
       Message.ClientJoined(Peer(7, Role.CONTROLLED)),
@@ -98,7 +111,6 @@ class NvdaProtocolTest {
   @Test
   fun serverMessagesFromAnotherClientAreIgnored() {
     assertEquals(Message.Other("client_left"), NvdaProtocol.decode("""{"type":"client_left","user_id":7,"origin":3}"""))
-    assertEquals(Message.Other("channel_joined"), NvdaProtocol.decode("""{"type":"channel_joined","clients":[],"origin":3}"""))
     assertEquals(Message.Other("motd"), NvdaProtocol.decode("""{"type":"motd","motd":"x","origin":3}"""))
     assertEquals(Message.Other("version_mismatch"), NvdaProtocol.decode("""{"type":"version_mismatch","origin":3}"""))
   }

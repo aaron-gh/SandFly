@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
 import android.os.Handler
 import android.os.Looper
+import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaProtocol.Message
 import io.github.aaron_gh.sandfly.screenreader.nvdaremote.RelayConnection.State
 import java.time.Duration
@@ -28,6 +29,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
@@ -192,6 +194,68 @@ class RelayConnectionTest {
     assertEquals(listOf("ab"), untrusted)
     assertEquals(State.STOPPED, connection.state)
     assertEquals(1, transports.size)
+  }
+
+  /** Sends the keys of Next item as ControllingSide does: downs, then ups in reverse. */
+  private fun sendNextItem(): Boolean {
+    val context = RuntimeEnvironment.getApplication()
+    val keys = ControllingSide.gestureKeys(context).getValue(context.getString(R.string.shortcut_value_next))
+    var queued = true
+    for (key in keys) queued = connection.send(NvdaProtocol.key(key.vk, key.scan, key.extended, true), false) && queued
+    for (key in keys.asReversed()) queued = connection.send(NvdaProtocol.key(key.vk, key.scan, key.extended, false), false) && queued
+    return queued
+  }
+
+  private fun sentKeys(transport: FakeTransport): List<Pair<Int, Boolean>> =
+    transport.sent.map { JSONObject(it) }
+      .filter { it.getString("type") == "key" }
+      .map { it.getInt("vk_code") to it.getBoolean("pressed") }
+
+  @Test
+  fun joinsNvdaremoteComWithComputerAlreadyInChannel() {
+    connection.start()
+    transports[0].open()
+    // nvdaremote.com puts this client's own ID in origin.
+    transports[0].receive(
+      """{"type":"channel_joined","clients":[{"id":147008,"connection_type":"slave"}],"origin":147009}"""
+    )
+    idle()
+    assertEquals(State.JOINED, connection.state)
+    assertEquals(listOf<Message>(Message.ChannelJoined(listOf(NvdaProtocol.Peer(147008, NvdaProtocol.Role.CONTROLLED)))), messages)
+    assertTrue(sendNextItem())
+    assertEquals(listOf(0x28 to true, 0x28 to false), sentKeys(transports[0]))
+  }
+
+  @Test
+  fun joinsNvdaremoteComWithComputerJoiningLater() {
+    connection.start()
+    transports[0].open()
+    transports[0].receive("""{"type":"channel_joined","clients":[],"origin":147009}""")
+    transports[0].receive("""{"type":"client_left","client":{"id":147008,"connection_type":"slave"}}""")
+    transports[0].receive("""{"type":"client_joined","client":{"id":147010,"connection_type":"slave"}}""")
+    idle()
+    assertEquals(State.JOINED, connection.state)
+    assertEquals(
+      listOf(
+        Message.ChannelJoined(emptyList()),
+        Message.ClientLeft(147008),
+        Message.ClientJoined(NvdaProtocol.Peer(147010, NvdaProtocol.Role.CONTROLLED)),
+      ),
+      messages,
+    )
+    assertTrue(sendNextItem())
+    assertEquals(listOf(0x28 to true, 0x28 to false), sentKeys(transports[0]))
+  }
+
+  @Test
+  fun channelJoinedFromAnotherClientIsIgnored() {
+    connection.start()
+    join(transports[0])
+    messages.clear()
+    transports[0].receive("""{"type":"channel_joined","clients":[{"id":9,"connection_type":"master"}],"origin":3}""")
+    idle()
+    assertTrue(messages.isEmpty())
+    assertEquals(listOf(State.CONNECTING, State.JOINED), states)
   }
 
   @Test

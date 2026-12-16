@@ -24,7 +24,8 @@ import org.json.JSONObject
  * NVDA Remote protocol version 2, as NVDA's Remote Access, the NVDA Remote add-on and their relay
  * servers use it: one JSON object per line, with its kind in "type". The relay server passes each
  * message of a client to the other clients in the channel, with the sender's ID in "origin";
- * messages of the server itself have no origin.
+ * messages of the server itself have no origin, except channel_joined from nvdaremote.com, which
+ * carries the joining client's own ID.
  */
 object NvdaProtocol {
   const val VERSION = 2
@@ -155,10 +156,11 @@ object NvdaProtocol {
     if (type.isEmpty() || type.length > 64) return null
     val origin = if (json.has("origin")) json.optInt("origin", -1).takeIf { it >= 0 } else null
     // Another client can send any type, which the server passes on with its origin: the server's
-    // own messages count only without one.
+    // own messages count only without one. channel_joined is the exception, and RelayConnection
+    // takes it only as the reply to its join.
     if (origin != null && type in SERVER_TYPES) return Message.Other(type)
     return when (type) {
-      "channel_joined" -> Message.ChannelJoined(peersOf(json))
+      "channel_joined" -> Message.ChannelJoined(peersOf(json).filter { it.id != origin })
       "client_joined" -> peerOf(json.optJSONObject("client"), json.optInt("user_id", -1))?.let {
         Message.ClientJoined(it)
       }
@@ -207,7 +209,7 @@ object NvdaProtocol {
   }
 
   private val SERVER_TYPES =
-    setOf("channel_joined", "client_joined", "client_left", "ping", "motd", "version_mismatch")
+    setOf("client_joined", "client_left", "ping", "motd", "version_mismatch")
 
   /**
    * The other clients in a channel_joined message: from "clients", with their roles, or from
