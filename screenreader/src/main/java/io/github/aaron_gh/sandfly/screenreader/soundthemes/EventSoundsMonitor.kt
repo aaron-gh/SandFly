@@ -20,7 +20,6 @@ import android.app.Dialog
 import android.content.Context
 import android.os.Build
 import android.os.SystemClock
-import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -64,7 +63,7 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
     if (!EventSounds.anySet(*EventSounds.TYPING_IDS)) return
     // SandFly's own edit, such as Cut, played its own sound.
     if (EventSounds.takeEdit(SystemClock.uptimeMillis())) return
-    if (brailleKeyboardCurrent()) return
+    if (EventSounds.brailleKeyboardCurrent(context)) return
     val sound =
       EventSounds.typingSound(
         event.beforeText,
@@ -123,14 +122,6 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
   private fun isRepeat(window: Int, last: Int, at: Long, now: Long): Boolean =
     window != NO_WINDOW && window == last && now - at < SAME_WINDOW_MS
 
-  /** Whether the braille keyboard, which plays typing sounds of its own, is the keyboard in use. */
-  private fun brailleKeyboardCurrent(): Boolean {
-    val ime =
-      Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
-        ?: return false
-    return ime.startsWith("${context.packageName}/") && ime.endsWith(BRAILLE_IME_CLASS)
-  }
-
   @VisibleForTesting
   internal enum class Kind {
     DIALOG,
@@ -142,7 +133,6 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
     private const val NO_WINDOW = -1
     // A window state event of a window that played its sound this recently is the same window.
     private const val SAME_WINDOW_MS = 1_000L
-    private const val BRAILLE_IME_CLASS = ".brailleime.BrailleIme"
     // The window of every on-screen keyboard, a subclass of Dialog.
     private const val IME_WINDOW_CLASS = "android.inputmethodservice.SoftInputWindow"
 
