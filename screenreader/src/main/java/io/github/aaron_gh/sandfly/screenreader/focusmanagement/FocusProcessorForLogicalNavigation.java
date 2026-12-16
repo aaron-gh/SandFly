@@ -939,8 +939,10 @@ public class FocusProcessorForLogicalNavigation {
             || pendingScrollSearchSerial == navigationSerial);
   }
 
-  // Only moves waiting behind a recovered page need to visit each focus target in turn.
+  // Only the swipe whose page was recovered can use its special follow-up page.
   private int recoveredPageAt = -1;
+  // Moves waiting behind it visit each target in turn, even if they scroll again.
+  private int drainRecoveryQueueAt = -1;
 
   private void runDeferredNavigations() {
     if (deferredNavigations.isEmpty()) {
@@ -959,12 +961,14 @@ public class FocusProcessorForLogicalNavigation {
     }
     Pair<NavigationAction, EventId> next = deferredNavigations.poll();
     LogUtils.d(TAG, "Running a swipe that waited for the list.");
-    boolean afterRecovery = navigationSerial == recoveredPageAt;
+    boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
     navigationSerial++;
-    if (afterRecovery && !deferredNavigations.isEmpty()) {
-      recoveredPageAt = navigationSerial;
-    }
     runNavigationAction(next.first, next.second, /* batchWaiting= */ !afterRecovery);
+    // The last waiting swipe can itself start a scroll. Swipes arriving before it
+    // finds its target are still waiting for this sequence to finish.
+    if (afterRecovery && (!deferredNavigations.isEmpty() || isSwipeScrollPending())) {
+      drainRecoveryQueueAt = navigationSerial;
+    }
     if (!deferredNavigations.isEmpty()) {
       earlyScrollCheckHandler.postDelayed(this::runDeferredNavigations, FRAME_MS);
     }
@@ -9401,7 +9405,9 @@ public class FocusProcessorForLogicalNavigation {
     // an unnumbered heading between that row and the next numbered one.
     trackedCallback = null;
     if (jumpToRow(list, pivot, 1, action, EVENT_ID_UNTRACKED)) {
+      scrollCallback.isRecoveryJump = true;
       recoveredPageAt = navigationSerial;
+      drainRecoveryQueueAt = navigationSerial;
       LogUtils.d(TAG, "Unmoved forward page: revealing the second row to continue from focus.");
     } else {
       // The rejected position request already cleared scrollCallback.
@@ -10051,11 +10057,16 @@ public class FocusProcessorForLogicalNavigation {
               EARLY_SCROLL_RETRY_MS);
           return;
         }
-        // A jump that changed nothing may send no scroll event at all, and waiting for the failure
-        // timeout would move focus out of the list. Continue, so that a page scroll follows.
         if (!callback.isJump) {
           return;
         }
+        // A recovery jump already followed a page that did not move. Finish that failed
+        // scroll instead of requesting the same page again.
+        if (callback.isRecoveryJump) {
+          onAutoScrollFailed(scrollable);
+          return;
+        }
+        // An ordinary jump can still fall back to a page scroll.
         LogUtils.d(TAG, "checkScrollEarly: the jump left the focused item where it was.");
       }
     }
@@ -11670,8 +11681,10 @@ public class FocusProcessorForLogicalNavigation {
 
     private boolean assumeScrollSuccess;
 
-    /** Whether the scroll was a jump to a row, which keeps searching with a page scroll. */
+    /** Whether the scroll was a jump to a row. */
     private boolean isJump;
+    /** Whether this jump follows a forward page that already failed to move the list. */
+    private boolean isRecoveryJump;
     private boolean verifyingTextRow;
     private @Nullable PreviousRowJump previousRowJump;
     private boolean requestedPreviousRowReveal;

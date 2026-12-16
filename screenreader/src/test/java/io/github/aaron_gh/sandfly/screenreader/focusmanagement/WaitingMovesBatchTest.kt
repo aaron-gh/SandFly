@@ -210,8 +210,13 @@ class WaitingMovesBatchTest {
     startScrollWait()
     val serial = ReflectionHelpers.getField<Int>(processor, "navigationSerial")
     ReflectionHelpers.setField(processor, "recoveredPageAt", serial)
+    ReflectionHelpers.setField(processor, "drainRecoveryQueueAt", serial)
     repeat(3) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
     endScrollWait()
+    // The first waiting move can have its own jump and follow-up page on this same list.
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(16))
+    assertEquals(2, waiting())
+    assertEquals(serial, ReflectionHelpers.getField<Int>(processor, "recoveredPageAt"))
     runWaitingMoves()
     assertEquals(rows.slice(1..3), focusTargets())
     assertEquals(0, waiting())
@@ -222,6 +227,109 @@ class WaitingMovesBatchTest {
     runWaitingMoves()
     assertEquals(listOf(rows[1], rows[2], rows[3], rows[5]), focusTargets())
     assertEquals(0, waiting())
+  }
+
+  @Suppress("DEPRECATION")
+  private fun swipeAtBottomOfFirstPage(clipped: Boolean): Node {
+    val rows = rows(3)
+    val root = window(rows)
+    val list = root.children.single()
+    val afterList = rows(1).single().apply { setBoundsInScreen(Rect(0, 900, 200, 980)) }
+    root.add(afterList)
+    list.unwrap().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      setBoundsInScreen(Rect(0, 100, 200, 600))
+      setBoundsInParent(Rect(0, 0, 200, if (clipped) 600 else 500))
+      collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(10, 1, false)
+      removeAction(AccessibilityAction.ACTION_SCROLL_BACKWARD)
+      addAction(AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    }
+    rows.forEachIndexed { index, item ->
+      item.unwrap().collectionItemInfo =
+        AccessibilityNodeInfo.CollectionItemInfo.obtain(index, 1, 0, 1, false, false)
+    }
+    val pivot = rows.last()
+    focusedNode = pivot
+    pivot.unwrap().isAccessibilityFocused = true
+    shadowOf(pivot.unwrap()).setRefreshReturnValue(true)
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    // Let the test clock pass the interval in which the list counts as still moving.
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    return root
+  }
+
+  @Test
+  fun positioningThatLeavesTheFocusedRowInPlaceDoesNotPageAgain() {
+    val root = swipeAtBottomOfFirstPage(clipped = true)
+    val (list, afterList) = root.children
+    val pivot = list.children.last()
+    assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, scrolls().single().nodeAction())
+
+    // The app accepts both the forward page and the position request, but never moves the row.
+    val page = ReflectionHelpers.getField<Any>(processor, "scrollCallback")
+    assertTrue(
+      ReflectionHelpers.callInstanceMethod<Boolean>(
+        processor,
+        "recoverUnmovedForwardPage",
+        ReflectionHelpers.ClassParameter.from(page.javaClass, page),
+        ReflectionHelpers.ClassParameter.from(AccessibilityNodeInfoCompat::class.java, list),
+        ReflectionHelpers.ClassParameter.from(AccessibilityNodeInfoCompat::class.java, pivot),
+        ReflectionHelpers.ClassParameter.from(Long::class.javaPrimitiveType, 200L),
+        ReflectionHelpers.ClassParameter.from(Long::class.javaPrimitiveType, 180L),
+      )
+    )
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    assertEquals(
+      listOf(
+        AccessibilityNodeInfo.ACTION_SCROLL_FORWARD,
+        AccessibilityAction.ACTION_SCROLL_TO_POSITION.id,
+      ),
+      scrolls().map { it.nodeAction() },
+    )
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(afterList), focusTargets())
+  }
+
+  @Test
+  fun anOrdinaryJumpThatLeavesTheRowInPlaceStillFallsBackToAPage() {
+    swipeAtBottomOfFirstPage(clipped = false)
+    assertEquals(AccessibilityAction.ACTION_SCROLL_TO_POSITION.id, scrolls().single().nodeAction())
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(320))
+    assertEquals(
+      listOf(
+        AccessibilityAction.ACTION_SCROLL_TO_POSITION.id,
+        AccessibilityNodeInfo.ACTION_SCROLL_FORWARD,
+      ),
+      scrolls().map { it.nodeAction() },
+    )
+  }
+
+  @Test
+  fun movesArrivingWhileTheLastWaitingMoveScrollsStillVisitEachItem() {
+    val firstPage = rows(4)
+    window(firstPage)
+    focusedNode = firstPage.last()
+    startScrollWait()
+    val serial = ReflectionHelpers.getField<Int>(processor, "navigationSerial")
+    ReflectionHelpers.setField(processor, "recoveredPageAt", serial)
+    ReflectionHelpers.setField(processor, "drainRecoveryQueueAt", serial)
+    assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED))
+    endScrollWait()
+    runWaitingMoves()
+    assertEquals(0, waiting())
+    assertEquals(1, scrolls().size)
+
+    // Two more swipes arrive before the first waiting swipe has focused its item.
+    repeat(2) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
+    assertEquals(2, waiting())
+    val nextPage = rows(5)
+    window(nextPage)
+    focusedNode = nextPage[0]
+    ReflectionHelpers.setField(processor, "scrollCallback", null)
+    runWaitingMoves()
+    assertEquals(nextPage.slice(1..2), focusTargets())
+    assertEquals(serial, ReflectionHelpers.getField<Int>(processor, "recoveredPageAt"))
   }
 
   @Test
