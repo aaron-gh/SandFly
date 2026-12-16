@@ -94,15 +94,17 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
     else Commands.label(requireContext(), value) ?: value
 
   /**
-   * Lists the gestures to choose, with Perform gesture first while the screen reader is on, then
-   * asks for the command and gives both to [assign].
+   * Lists the categories of the Gestures screen, with Perform gesture first while the screen reader
+   * is on, then the gestures of the category chosen, then asks for the command and gives both to
+   * [assign]. A category inside another is listed after it, named by the path to it.
    */
   protected fun chooseGesture(assign: (CommandBindings.GestureSlot, String) -> Unit) {
     val context = requireContext()
     val perform = PerformGesture.isAvailable()
+    val groups = CommandBindings.groupsOf(categories)
     val names =
-      listOfNotNull(if (perform) getString(R.string.command_perform_gesture) else null) +
-        slots.map { "${it.name}: ${label(it.value(context, prefs))}" }
+      listOfNotNull<CharSequence>(if (perform) getString(R.string.command_perform_gesture) else null) +
+        groups.map { it.first }
     choose(getString(R.string.command_choose_gesture), names) { index ->
       if (perform && index == 0) {
         PerformGesture.start(this, slots.map { it.baseKey }) { baseKey ->
@@ -113,8 +115,11 @@ abstract class GestureCommandsFragment(@StringRes title: Int) : NotificationCode
         }
         return@choose
       }
-      val slot = slots[if (perform) index - 1 else index]
-      chooseCommand { assign(slot, it) }
+      val (title, gestures) = groups[if (perform) index - 1 else index]
+      choose(title, gestures.map { "${it.name}: ${label(it.value(context, prefs))}" }) { gesture ->
+        val slot = gestures[gesture]
+        chooseCommand { assign(slot, it) }
+      }
     }
   }
 

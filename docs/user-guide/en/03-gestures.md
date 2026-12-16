@@ -351,7 +351,7 @@ To add a rule for an item:
 1. Move focus to the item.
 2. Run the **Gestures for this item** command, or open the SandFly menu and choose **Gestures for this item**. It is off in the SandFly menu by default; see [](#commands-edit-menu).
 3. The screen of the rule opens, named after the description, text or resource ID of the item. If a rule has the same condition, its screen opens instead of a new one.
-4. Under **Gestures**, choose **Add gesture**, then choose a gesture, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
+4. Under **Gestures**, choose **Add gesture**, then choose a category of the **Gestures** screen and a gesture in it, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
 5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item.
 
 The condition of the new rule has these tests:
