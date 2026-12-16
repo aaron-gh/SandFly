@@ -7085,6 +7085,23 @@ public class FocusProcessorForLogicalNavigation {
     return children;
   }
 
+  /** Allow one row to leave the screen without taking it as a failed sibling prefetch. */
+  @VisibleForTesting
+  static boolean missingSiblings(
+      List<AccessibilityNodeInfoCompat> rows,
+      java.util.function.Predicate<AccessibilityNodeInfoCompat> cached) {
+    boolean missing = false;
+    for (AccessibilityNodeInfoCompat row : rows) {
+      if (!cached.test(row)) {
+        if (missing) {
+          return true;
+        }
+        missing = true;
+      }
+    }
+    return false;
+  }
+
   /**
    * When a frame of a followed scroll that started at {@code frameStart} stops reading the list's
    * items, and the two rows when {@code rowSearch}.
@@ -7135,6 +7152,14 @@ public class FocusProcessorForLogicalNavigation {
         LogUtils.d(TAG, "While scrolling: the items could not be read at once; reading them again.");
         return false;
       }
+    }
+    if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)
+        && BuildVersionUtils.isAtLeastT() && list.getChildCount() >= 4
+        && list.getChildCount() <= 24 && SystemClock.uptimeMillis() < readDeadline
+        && missingSiblings(track.children, n -> service.isNodeInCache(n.unwrap()))) {
+      // A successful batch can return the requested row without its siblings. Warm those
+      // direct children in parallel before doing the same checked read in the same order.
+      WindowNodePrefetcher.warmListSiblings(list, service.getPackageName(), readDeadline);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
     if (children == null) {

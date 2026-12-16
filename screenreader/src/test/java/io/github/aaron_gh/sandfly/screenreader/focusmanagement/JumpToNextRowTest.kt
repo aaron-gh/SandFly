@@ -241,6 +241,20 @@ class JumpToNextRowTest {
     assertFalse(FocusProcessorForLogicalNavigation.sectionPair(list, rows, 1, 2))
   }
 
+  @Test
+  fun onlyTwoMissingRowsSuggestAnIncompleteBatch() {
+    val rows = List(5) { node() }
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(emptyList()) { false })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { true })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { it != rows[0] })
+    var reads = 0
+    assertTrue(FocusProcessorForLogicalNavigation.missingSiblings(rows) {
+      reads++
+      it == rows[1]
+    })
+    assertEquals(3, reads)
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,
