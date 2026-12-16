@@ -252,13 +252,17 @@ class AppNameSearch(
      * The apps whose name starts with [letters], and then those with a later word that does, such as
      * Google Maps for "ma". Case, spaces and accents don't count.
      */
-    fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> {
+    fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> =
+      matching(apps, letters) { it.label }
+
+    /** The [items] whose name, which [label] gives, matches [letters], as [matching] apps. */
+    fun <T> matching(items: List<T>, letters: String, label: (T) -> String): List<T> {
       val key = normalize(letters)
       if (key.isEmpty()) return emptyList()
-      val (starts, others) = apps.partition { normalize(it.label).startsWith(key) }
+      val (starts, others) = items.partition { normalize(label(it)).startsWith(key) }
       val words =
-        others.filter { app ->
-          app.label.split(' ', '-', '_', '.').drop(1).any { normalize(it).startsWith(key) }
+        others.filter { item ->
+          label(item).split(' ', '-', '_', '.').drop(1).any { normalize(it).startsWith(key) }
         }
       return starts + words
     }

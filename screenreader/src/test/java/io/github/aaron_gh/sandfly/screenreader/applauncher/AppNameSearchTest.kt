@@ -46,6 +46,15 @@ class AppNameSearchTest {
   }
 
   @Test
+  fun otherItems_matchByTheirLabels() {
+    val entries = listOf("com.whatsapp" to "WhatsApp", "com.google.android.apps.maps" to "Google Maps")
+    assertEquals(
+      listOf("com.google.android.apps.maps"),
+      AppNameSearch.matching(entries, "maps") { it.second }.map { it.first },
+    )
+  }
+
+  @Test
   fun noLetters_matchNothing() {
     assertEquals(emptyList<String>(), matching(""))
     assertEquals(emptyList<String>(), matching("xyz"))

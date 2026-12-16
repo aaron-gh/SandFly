@@ -34,7 +34,9 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceViewHolder
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.applauncher.AppNameSearch
 import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragment
+import io.github.aaron_gh.sandfly.screenreader.preference.search.LiveSearch
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import java.io.InputStream
 import java.util.concurrent.Executors
@@ -42,11 +44,14 @@ import java.util.concurrent.Executors
 /**
  * Settings for direct touch: the master switch, what Backtalk reports when it changes, the apps
  * that get raw touch, and backup and restore. Each app has an action that turns direct typing on
- * or off for it, which screen reader users reach from the actions menu.
+ * or off for it, which screen reader users reach from the actions menu. The search field lists the
+ * apps whose names match the text typed in it.
  */
 class DirectTouchFragment : SandFlyBaseFragment() {
   private lateinit var prefs: SharedPreferences
   private var appsCategory: PreferenceCategory? = null
+  /** The apps listed, or null until they are loaded. */
+  private var apps: List<AppEntry>? = null
 
   private val createBackup =
     registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -63,6 +68,18 @@ class DirectTouchFragment : SandFlyBaseFragment() {
     }
 
   public override fun getTitle(): CharSequence = getText(R.string.title_pref_direct_touch)
+
+  override fun createLiveSearch(): LiveSearch =
+    LiveSearch(this, getString(R.string.direct_touch_search_hint), R.plurals.settings_search_results) {
+      words ->
+      apps?.let { loaded ->
+        AppNameSearch.matching(loaded, words.joinToString(" ")) { it.label }.map { entry ->
+          LiveSearch.Result(entry.packageName, entry.label, null, null) {
+            AppPreference(requireContext(), entry)
+          }
+        }
+      }
+    }
 
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     prefs = SharedPreferencesUtils.getSharedPreferences(requireContext())
@@ -175,6 +192,14 @@ class DirectTouchFragment : SandFlyBaseFragment() {
         sorted.forEachIndexed { index, entry ->
           category.addPreference(AppPreference(requireContext(), entry).apply { order = index })
         }
+        apps = sorted
+        // After a restore, the rows of apps still found show the restored settings.
+        liveSearch?.resultsScreen?.let { results ->
+          for (index in 0 until results.preferenceCount) {
+            (results.getPreference(index) as? AppPreference)?.update()
+          }
+        }
+        liveSearch?.refresh()
       }
     }
   }
@@ -232,6 +257,16 @@ class DirectTouchFragment : SandFlyBaseFragment() {
     return if (length > MAX_BACKUP_BYTES) null else buffer.copyOf(length)
   }
 
+  /** Updates the other row of [packageName], in the screen's list or the search results. */
+  private fun updateOtherRow(packageName: String, changed: AppPreference) {
+    listOfNotNull(
+        appsCategory?.findPreference<AppPreference>(packageName),
+        liveSearch?.resultsScreen?.findPreference<AppPreference>(packageName),
+      )
+      .filter { it !== changed }
+      .forEach { it.update() }
+  }
+
   private fun toast(message: Int) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
   }
@@ -243,12 +278,20 @@ class DirectTouchFragment : SandFlyBaseFragment() {
       isPersistent = false
       layoutResource = R.layout.listitem_2texts
       title = entry.label
-      isChecked = entry.enabled
+      isChecked = DirectTouchSettings.isAppEnabled(prefs, entry.packageName)
       updateSummary()
       setOnPreferenceChangeListener { _, newValue ->
         DirectTouchSettings.setAppEnabled(prefs, entry.packageName, newValue as Boolean)
+        updateOtherRow(entry.packageName, this)
         true
       }
+    }
+
+    /** Shows the app's settings, after they changed in its other row or a restore. */
+    fun update() {
+      isChecked = DirectTouchSettings.isAppEnabled(prefs, entry.packageName)
+      updateSummary()
+      notifyChanged()
     }
 
     private fun updateSummary() {
@@ -282,6 +325,7 @@ class DirectTouchFragment : SandFlyBaseFragment() {
       DirectTouchSettings.setDirectTyping(prefs, entry.packageName, !typing)
       updateSummary()
       notifyChanged()
+      updateOtherRow(entry.packageName, this)
       return true
     }
   }
