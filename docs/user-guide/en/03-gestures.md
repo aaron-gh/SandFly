@@ -224,7 +224,7 @@ On phones whose fingerprint sensor reports swipes, the **Fingerprint gestures** 
 - The timing settings: see [](#gestures-timing).
 - **Recognize swipes before lifting**: see [](#gestures-swipes-before-lift).
 - **Use Android navigation gestures**: see [](#gestures-android-navigation).
-- **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
+- **Gestures in apps**, **Gestures on items**, **Gesture profiles**, **Gesture order**, **Quick Tasks** and **App shortcuts**: see [](#gestures-in-apps), [](#gestures-on-items), [](#gestures-profiles), [](#gestures-order), [](#gestures-quick-tasks) and [](#gestures-app-shortcuts).
 - The gesture categories: **1 finger**, **1 finger back-and-forth**, **1 finger angle**, **Edges**, **Corners**, **2 fingers**, **2 finger angle**, **3 fingers**, **4 fingers**, **Tap, then swipe** (with **2 fingers**, **3 fingers**, **4 fingers** and **2-finger tap, 1-finger swipe** inside it), **Hold, then gesture** and a **Hold in …, then gesture** category for each half and quarter of the screen (each with **1 finger**, **2 fingers**, **3 fingers**, **Edges** and **Corners** inside it), **Fingerprint gestures**, **Back tap**, **Shake**, **Three-part swipes**, **Two-stroke swipes**, **Two-stroke swipes ending with back-and-forth or angle** and a **Two-stroke swipes starting with** category for each back-and-forth and angle swipe.
 
 The categories are collapsed each time the screen opens. Activate a category to expand it. Each gesture in a category shows the command it runs. On return from a gesture's list of commands, also one opened with **Perform gesture**, the gesture's category is expanded and focus is on the gesture. On return to the gestures that **Search** found, focus is on the gesture you chose.
@@ -342,11 +342,11 @@ Each gesture on the screen of the app shows its command in the app. Activate it 
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
-**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). A gesture profile comes before gestures in apps; see [](#gestures-profiles).
+**Export to file** and **Import from file** save the gestures of apps to a file and read them back; see [](#api-item-files). **SandFly directory** lists the gestures and keyboard shortcuts of apps that SandFly users uploaded; on the screen of an app, those for that app. **Upload to the SandFly directory** on the screen of an app uploads its gestures and keyboard shortcuts, with the macros they run. See [](#profiles-item-directory). By default, gesture profiles, scripts and gestures on items come before gestures in apps; see [](#gestures-order).
 
 ### Gestures on items {#gestures-on-items}
 
-A gesture can run a different command while the focused item meets a condition, such as a button with a resource ID, the items of a list in one app or the items of the notification shade. Each rule of **Gestures** > **Gestures on items** has a condition, **Applies when**, and gestures that run other commands while it is met. A gesture that no rule for the focused item has runs what it runs in the app or on the **Gestures** screen. A gesture profile comes before rules; see [](#gestures-profiles).
+A gesture can run a different command while the focused item meets a condition, such as a button with a resource ID, the items of a list in one app or the items of the notification shade. Each rule of **Gestures** > **Gestures on items** has a condition, **Applies when**, and gestures that run other commands while it is met. A gesture that no rule for the focused item has runs what it runs in the app or on the **Gestures** screen. By default, gesture profiles and scripts come before rules; see [](#gestures-order).
 
 To add a rule for an item:
 
@@ -397,7 +397,7 @@ To add a gesture profile:
 2. Choose **Add gesture profile**, and type a name, or leave the suggested name.
 3. Open the profile, and change the gestures you want, as on the **Gestures** screen. **Perform gesture**, at the top of the screen of the profile, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, before gestures on items, gestures in apps and scripts. The list of commands has **Default** first.
+Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, by default before scripts, gestures on items and gestures in apps; see [](#gestures-order). The list of commands has **Default** first.
 
 The **Gesture profiles** screen also has **SandFly directory**, with gesture profiles that SandFly users uploaded. The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting** switch, which follows the **Gestures** screen until you change it.
 
@@ -408,6 +408,12 @@ To change the profile in use:
 - The **Choose gesture profile**, **Next gesture profile** and **Previous gesture profile** commands, and **Use gesture profile** for each profile and **Default**. You can assign them to gestures, including gestures in a profile, and to keyboard shortcuts.
 
 SandFly speaks the name of the profile when it changes. Next and previous go through **Default** and then the profiles in the order of the **Gesture profiles** screen. Profiles don't change fingerprint gestures or keyboard shortcuts. Settings profiles, which change other settings, are described in [](#profiles).
+
+### Gesture order {#gestures-order}
+
+When more than one of the gesture profile in use, a running script, **Gestures on items** and **Gestures in apps** gives a gesture a command, the first of them in **Gestures** > **Gesture order** runs it. The **Gestures** screen comes after all of them. The default order is **Gesture profiles**, **Scripts**, **Gestures on items**, **Gestures in apps**.
+
+Each item has **Move up**, **Move down**, **Move to top**, **Move to bottom** and **Move before…**, and can be dragged. The gesture assigned to **Turn all scripts on or off** isn't given to scripts.
 
 ### List gestures {#gestures-list}
 

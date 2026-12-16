@@ -117,6 +117,11 @@
       android:persistent="false"
       android:title="@string/title_pref_gesture_profiles" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.GestureOrderFragment"
+      android:key="pref_gesture_order_screen"
+      android:persistent="false"
+      android:title="@string/title_pref_gesture_order" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:fragment="io.github.aaron_gh.sandfly.screenreader.commands.QuickTasksFragment"
       android:key="pref_quick_tasks_screen"
       android:persistent="false"

@@ -44,6 +44,8 @@
     <string name="app_gestures_remove_app">Remove app</string>
     <!-- Title of the settings screen of rules that give gestures other commands while the focused item meets a condition. [CHAR LIMIT=40] -->
     <string name="title_pref_item_gestures">Gestures on items</string>
+    <!-- Title of the settings screen that orders gesture profiles, scripts, Gestures on items and Gestures in apps: the first that gives a gesture a command decides what it runs. [CHAR LIMIT=40] -->
+    <string name="title_pref_gesture_order">Gesture order</string>
     <!-- SandFly menu item and command that opens a rule of Gestures on items for the focused item, to give it gestures of its own. [CHAR LIMIT=40] -->
     <string name="shortcut_item_gestures_for_item">Gestures for this item</string>
     <!-- Action on the Gestures on items screen that adds a rule. [CHAR LIMIT=40] -->

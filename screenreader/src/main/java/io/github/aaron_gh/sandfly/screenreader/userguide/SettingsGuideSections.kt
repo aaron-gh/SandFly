@@ -98,6 +98,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.commands.ItemGestureConditionFragment" to "gestures-on-items",
       "$SANDFLY.commands.GestureProfilesFragment" to "gestures-profiles",
       "$SANDFLY.commands.GestureProfileFragment" to "gestures-profiles",
+      "$SANDFLY.commands.GestureOrderFragment" to "gestures-order",
       "$SANDFLY.commands.QuickTasksFragment" to "gestures-quick-tasks",
       "$SANDFLY.commands.AppShortcutsFragment" to "gestures-app-shortcuts",
       "$SANDFLY.commands.EdgeMenuFragment" to "gestures-edge-menus",
