@@ -49,6 +49,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.DownloadProgre
 import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
 import io.github.aaron_gh.sandfly.screenreader.monitor.CallDurationAnnouncer
 import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.screenreader.utils.NotificationUtils
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils
@@ -226,8 +227,10 @@ object Updater {
           UpdateChecker.check(context)
         } catch (e: Exception) {
           LogUtils.w(TAG, "Automatic update check failed: %s", e)
+          note("Automatic check failed: $e")
           return@execute
         }
+      note(checkNote("Automatic check", update))
       prefs.edit().putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis()).apply()
       if (update != null) {
         notifyIfNew(context, update)
@@ -262,9 +265,11 @@ object Updater {
           UpdateChecker.check(context)
         } catch (e: Exception) {
           LogUtils.w(TAG, "Update check failed: %s", e)
+          note("Check failed: $e")
           mainHandler.post { toast(context, R.string.update_check_failed) }
           return@execute
         }
+      note(checkNote("Check", update))
       SharedPreferencesUtils.getSharedPreferences(context)
         .edit()
         .putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis())
@@ -391,11 +396,14 @@ object Updater {
       NotificationUtils.requestPostNotificationPermissionIfNeeded(context)
     }
     toast(appContext, R.string.update_downloading)
+    note("Downloading $downloadUrl, $size bytes")
     downloadExecutor.execute {
       try {
         val apk =
           try {
-            download(appContext, downloadUrl, apiDownloadUrl, size, sha256)
+            download(appContext, downloadUrl, apiDownloadUrl, size, sha256).also {
+              note("Downloaded ${it.length()} bytes")
+            }
           } finally {
             // Set before downloading ends, so that the update counts as busy throughout.
             installing.set(true)
@@ -415,12 +423,15 @@ object Updater {
         }
       } catch (e: WrongPackageException) {
         LogUtils.e(TAG, "Refused the update: %s", e.message)
+        note("Refused the APK: ${e.message}")
         mainHandler.post { toast(appContext, R.string.update_wrong_package, Toast.LENGTH_LONG) }
       } catch (e: DownloadFailedException) {
         LogUtils.e(TAG, "Cannot download the update: %s", e)
+        note("Download failed: $e")
         mainHandler.post { toast(appContext, R.string.update_download_failed) }
       } catch (e: Exception) {
         LogUtils.e(TAG, "Cannot install the update: %s", e)
+        note("Install failed: $e")
         mainHandler.post { toast(appContext, R.string.update_install_failed) }
       } finally {
         installing.set(false)
@@ -633,8 +644,11 @@ object Updater {
 
   /**
    * Whether a session that ended with [status] and [statusMessage] was refused by the system rather
-   * than by the user, so the APK goes to the system installer instead: it aborted before any
-   * prompt, or the system denied the session, as stock MIUI and HyperOS do.
+   * than by the user, so the APK goes to the system installer instead: it aborted or failed before
+   * any prompt, or the system denied the session, as stock MIUI and HyperOS do. MIUI on Android 10
+   * fails the session with STATUS_FAILURE before the prompt, and its message differs between
+   * versions. Failures that name a problem with the APK, its storage or the installed app aren't
+   * handed over, as the system installer fails the same way.
    */
   @VisibleForTesting
   internal fun shouldHandOffToSystemInstaller(
@@ -643,11 +657,51 @@ object Updater {
     userWasPrompted: Boolean,
   ): Boolean =
     when (status) {
-      PackageInstaller.STATUS_FAILURE_ABORTED ->
-        !userWasPrompted || statusMessage?.contains("permission denied", ignoreCase = true) == true
+      PackageInstaller.STATUS_FAILURE_ABORTED,
       PackageInstaller.STATUS_FAILURE ->
-        statusMessage?.contains("permission denied", ignoreCase = true) == true
+        !userWasPrompted || statusMessage?.contains("permission denied", ignoreCase = true) == true
       else -> false
+    }
+
+  private fun note(text: String) {
+    ReportNotes.updates.add(text)
+  }
+
+  /** An update log note for the result of a check named [kind]. */
+  private fun checkNote(kind: String, update: UpdateInfo?): String =
+    if (update == null) {
+      "$kind: no newer build"
+    } else {
+      "$kind: build ${update.build}, ${update.downloadUrl}, ${update.size} bytes"
+    }
+
+  /** An update log note for a status Android sent for an install session. */
+  @VisibleForTesting
+  internal fun statusNote(
+    sessionId: Int,
+    status: Int,
+    statusMessage: String?,
+    prompted: Boolean,
+    unattended: Boolean,
+  ): String =
+    "Session $sessionId: ${statusName(status)}, message: ${statusMessage ?: "none"}" +
+      (if (prompted) ", after the prompt" else ", before any prompt") +
+      (if (unattended) ", while idle" else "")
+
+  /** The name of PackageInstaller [status]. */
+  @VisibleForTesting
+  internal fun statusName(status: Int): String =
+    when (status) {
+      PackageInstaller.STATUS_PENDING_USER_ACTION -> "STATUS_PENDING_USER_ACTION"
+      PackageInstaller.STATUS_SUCCESS -> "STATUS_SUCCESS"
+      PackageInstaller.STATUS_FAILURE -> "STATUS_FAILURE"
+      PackageInstaller.STATUS_FAILURE_BLOCKED -> "STATUS_FAILURE_BLOCKED"
+      PackageInstaller.STATUS_FAILURE_ABORTED -> "STATUS_FAILURE_ABORTED"
+      PackageInstaller.STATUS_FAILURE_INVALID -> "STATUS_FAILURE_INVALID"
+      PackageInstaller.STATUS_FAILURE_CONFLICT -> "STATUS_FAILURE_CONFLICT"
+      PackageInstaller.STATUS_FAILURE_STORAGE -> "STATUS_FAILURE_STORAGE"
+      PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> "STATUS_FAILURE_INCOMPATIBLE"
+      else -> "status $status"
     }
 
   /** Whether the APK given to an installer at [handOffTime] is still kept at [now]. */
@@ -711,6 +765,7 @@ object Updater {
         return false
       }
       LogUtils.w(TAG, "Installing the update through Shizuku failed; installing normally")
+      note("Install through Shizuku failed")
     }
     val installer = context.packageManager.packageInstaller
     // An abandoned session's prompt no longer installs anything.
@@ -755,9 +810,12 @@ object Updater {
         session.commit(statusIntent.intentSender)
       }
     } catch (e: Exception) {
+      note("Session $sessionId failed before Android took it: $e")
       installer.abandonSession(sessionId)
       throw e
     }
+    val version = PackageInfoCompat.getLongVersionCode(info)
+    note("Session $sessionId committed: $apkPackage, version $version, ${apk.length()} bytes")
     return true
   }
 
@@ -820,6 +878,7 @@ object Updater {
         val intent = systemInstallerIntent(context, uri) ?: throw ActivityNotFoundException()
         notePendingHandOff(context)
         LogUtils.w(TAG, "Handing the update to the system installer, %s", intent.component)
+        note("Session $sessionId handed to ${intent.component?.flattenToShortString()}")
         mainHandler.post {
           showConfirmNotification(context, intent, sessionId)
           try {
@@ -827,10 +886,12 @@ object Updater {
           } catch (e: RuntimeException) {
             // The notification still opens it.
             LogUtils.e(TAG, "Cannot open the system installer: %s", e)
+            note("Cannot open the system installer: $e")
           }
         }
       } catch (e: Throwable) {
         LogUtils.e(TAG, "Cannot hand the update to the system installer: %s", e)
+        note("Session $sessionId: cannot hand the APK to the system installer: $e")
         apk.delete()
         mainHandler.post { toast(context, R.string.update_install_failed) }
       }
@@ -1005,6 +1066,15 @@ object Updater {
     val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
     val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
     val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+    note(
+      statusNote(
+        sessionId,
+        status,
+        statusMessage,
+        promptedSessions.contains(sessionId),
+        intent.getBooleanExtra(UpdateReceiver.EXTRA_UNATTENDED, false),
+      )
+    )
     if (intent.getBooleanExtra(UpdateReceiver.EXTRA_UNATTENDED, false)) {
       onUnattendedStatus(appContext, intent, status, sessionId)
       return
@@ -1015,6 +1085,7 @@ object Updater {
         val confirmIntent =
           IntentCompat.getParcelableExtra(intent, Intent.EXTRA_INTENT, Intent::class.java)
         if (confirmIntent == null) {
+          note("Session $sessionId: no install prompt")
           if (!handOffToSystemInstaller(appContext, sessionId)) {
             deleteStagedApk(appContext)
             toast(appContext, R.string.update_install_failed)
@@ -1027,6 +1098,7 @@ object Updater {
         } catch (e: ActivityNotFoundException) {
           // Some MIUI versions have no install prompt for sessions.
           LogUtils.e(TAG, "Cannot open the install prompt: %s", e)
+          note("Session $sessionId: cannot open the install prompt: $e")
           cancelConfirm(appContext, sessionId)
           if (!handOffToSystemInstaller(appContext, sessionId)) {
             deleteStagedApk(appContext)

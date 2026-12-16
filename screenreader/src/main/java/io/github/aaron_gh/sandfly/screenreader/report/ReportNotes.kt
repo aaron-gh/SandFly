@@ -279,6 +279,13 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val lateInput = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each step of an update: the build a check found, the address downloaded, the end of the
+     * download, each install session with the status and message Android gave it, and hand-offs to
+     * the system installer. Logcat may drop these lines before a report reads it.
+     */
+    @JvmField val updates = ReportNotes(MAX_ENTRIES)
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.
