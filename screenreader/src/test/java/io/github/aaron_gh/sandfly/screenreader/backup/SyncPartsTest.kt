@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.backup
 
 import android.content.Context
 import io.github.aaron_gh.sandfly.screenreader.backup.SyncParts.Part
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
@@ -81,6 +82,8 @@ class SyncPartsTest {
       .putString("a_string", "x")
       .putString(Macros.KEY, "[]")
       .putString(Macros.FOLDERS_KEY, "[]")
+      .putBoolean(ListGrid.MACROS_KEY, true)
+      .putStringSet(ListGrid.MACRO_FOLDERS_KEY, setOf("f"))
       .putString(AppGestures.KEY, "{}")
       .commit()
     val settings = keys(Part.SETTINGS)
@@ -88,7 +91,11 @@ class SyncPartsTest {
     assertFalse(Macros.KEY in settings)
     assertFalse(Macros.FOLDERS_KEY in settings)
     assertFalse(AppGestures.KEY in settings)
-    assertEquals(setOf(Macros.KEY, Macros.FOLDERS_KEY), keys(Part.MACROS))
+    assertFalse(ListGrid.MACROS_KEY in settings)
+    assertEquals(
+      setOf(Macros.KEY, Macros.FOLDERS_KEY, ListGrid.MACROS_KEY, ListGrid.MACRO_FOLDERS_KEY),
+      keys(Part.MACROS),
+    )
     assertEquals(setOf(AppGestures.KEY), keys(Part.APP_GESTURES))
   }
 
@@ -98,7 +105,7 @@ class SyncPartsTest {
       mapOf(
         Part.READING_CONTROLS to listOf("pref_selector_granularity_key", "pref_reading_controls_order", "pref_custom_reading_controls", "pref_reading_control_letter_GRANULARITY"),
         Part.READING_CONTROL_LISTS to listOf("pref_reading_control_lists"),
-        Part.SANDFLY_MENU to listOf("pref_sandfly_menu_tree", "pref_custom_menus", "pref_sandfly_menu_order", "pref_show_context_menu_navigation_category"),
+        Part.SANDFLY_MENU to listOf("pref_sandfly_menu_tree", "pref_custom_menus", "pref_sandfly_menu_order", "pref_show_context_menu_navigation_category", "pref_menus_grid"),
         Part.EDGE_MENUS to listOf("pref_edge_menu_left"),
         Part.KEYMAPS to listOf("nvda_key_combo_model|x|key_combo_code", "pref_custom_keymap_ids", "pref_nvda_keymap_trigger_modifier", "pref_keymap_behavior_text_fields_nvda_keymap"),
       )

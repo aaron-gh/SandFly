@@ -120,7 +120,7 @@ The menus, macros and voice commands that this chapter describes have a **Gestur
 
 The SandFly menu lists commands and settings for the focused item and for SandFly. To open it, use the **Open SandFly menu** command. In the SandFly gesture layout, swipe up then right, swipe down then right, or tap with three fingers. See [](#appendix-gestures).
 
-The menu opens as a list. Swipe right or left to move through the items, and double-tap to choose one. An item that opens more items opens a submenu. To close the menu without choosing an item, use **Back**.
+The menu opens as a list, or as a grid with **Show as**; see [](#commands-menu-grid). Swipe right or left to move through the items, and double-tap to choose one. An item that opens more items opens a submenu. To close the menu without choosing an item, use **Back**.
 
 Some items appear only when they apply to the focused item or the screen:
 
@@ -142,6 +142,14 @@ Some items appear only when they apply to the focused item or the screen:
 The middle of the circle is where the gesture that opened the menu ended; for a gesture with more than one finger, the point between the fingers. Near an edge of the screen, the circle moves only as far as needed to stay clear of the status bar, the navigation bar and the camera cutout. A menu opened with a keyboard, a braille display or a voice command, or on Android 12 and earlier, opens in the middle of the screen.
 
 If you open the menu with a gesture that ends with your fingers on the screen, such as a double-tap and hold, slide those fingers to an item and lift them. The place where your fingers were is the middle of the circle.
+
+#### Show a menu as a grid {#commands-menu-grid}
+
+**SandFly menu** > **Show as** shows the SandFly menu and its submenus as a **List** or a **Grid**. List by default. The screen of a custom menu has **Show as** for that menu, and the screen of a macro folder has **Show menu as** for the menu of the folder. See [](#commands-custom-menus) and [](#macros-folders).
+
+A grid has two columns, or three on screens at least 600 dp wide. Swipe right and left to move through the items row by row. The grid is a table: **Rows and columns** moves by row and by column. See [](#reading-tables).
+
+While **Circle menu** is on, menus show as a circle. On watches, menus show as a list.
 
 ### Change the SandFly menu {#commands-edit-menu}
 
@@ -170,7 +178,7 @@ Some items have options, which follow the item in **Current** and are hidden whi
 - **Addresses and numbers to include**, after **Addresses and numbers**: which of **Web addresses**, **Email addresses**, **Phone numbers** and **Codes** the item lists. All by default.
 - **Edit navigation options**, after **Navigation**: which navigation settings the **Navigation** submenu offers.
 
-**Circle menu** follows the list. See [](#commands-circle-menu).
+**Show as** and **Circle menu** follow the list. See [](#commands-menu-grid) and [](#commands-circle-menu).
 
 **Reset to default** restores the default items and order of the SandFly menu, after you confirm.
 
@@ -191,7 +199,7 @@ To make a custom menu:
 3. Choose the new menu, then **Add command** or **Add submenu**. The menu screen works as the SandFly menu screen does. See [](#commands-edit-menu).
 4. To open the menu with a gesture or keyboard shortcut, choose **Gestures and keyboard shortcut**. See [](#commands-assign).
 
-The menu screen also has **Rename** and **Delete**. Deleting a menu deletes everything in it.
+The menu screen also has **Show as**, **Rename** and **Delete**. **Show as** shows the menu as a list or a grid. See [](#commands-menu-grid). Deleting a menu deletes everything in it.
 
 A custom menu added to another menu, or to the SandFly menu, appears there as a submenu with its current items. A menu inside itself is left out.
 

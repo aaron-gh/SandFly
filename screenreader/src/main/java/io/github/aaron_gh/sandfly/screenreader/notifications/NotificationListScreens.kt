@@ -287,6 +287,18 @@ abstract class NotificationCodeFragment(@StringRes private val title: Int) : San
       addPreference(it)
     }
 
+  /**
+   * Adds a row titled [title] that chooses List or Grid, with Grid chosen when [grid], and calls
+   * [onChoose] with whether Grid was chosen.
+   */
+  protected fun PreferenceGroup.showAs(@StringRes title: Int, grid: Boolean, onChoose: (Boolean) -> Unit): Preference {
+    val choices = listOf<CharSequence>(getString(R.string.value_listview), getString(R.string.value_gridview))
+    val chosen = if (grid) 1 else 0
+    return action(getString(title), choices[chosen]) {
+      choose(getString(title), choices, chosen) { onChoose(it == 1) }
+    }
+  }
+
   protected fun dialog(): MaterialAlertDialogBuilder = MaterialAlertDialogBuilder(requireActivity())
 
   /** Asks for a choice of [items], with [checked] chosen, and calls [onChoose] with its index. */
