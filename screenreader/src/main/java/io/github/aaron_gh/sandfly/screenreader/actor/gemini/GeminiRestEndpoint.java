@@ -267,6 +267,19 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
           postData,
           new GeminiRestResponseCallback() {
             @Override
+            public boolean streams() {
+              // A translated answer is said only once it is translated.
+              return bridge == null && geminiResponseListener.streams();
+            }
+
+            @Override
+            public void onChunk(String chunk) {
+              if (generation == commonRequestGeneration) {
+                geminiResponseListener.onChunk(chunk);
+              }
+            }
+
+            @Override
             public void onResponse(GeminiResponse response) {
               if (response.finishReason() != null
                   && response.finishReason().equals(FINISH_REASON_STOP)) { // Positive acknowledge

@@ -28,6 +28,15 @@ interface GeminiResponseCallback<T> {
   fun onResponse(finishReason: FinishReason, response: T)
 
   fun onError(errorReason: ErrorReason)
+
+  /**
+   * Whether the text of a description is passed on as it arrives, through [onChunk], which only
+   * online AI services do.
+   */
+  fun streams(): Boolean = false
+
+  /** A piece of the text of the description, on the main thread, before [onResponse]. */
+  fun onChunk(text: String) {}
 }
 
 /** Different commands you can send Gemini */

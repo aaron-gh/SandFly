@@ -119,7 +119,7 @@ object AiService {
   fun parseChatResponse(response: JSONObject, wantsJson: Boolean): DataFieldUtils.GeminiResponse {
     val choice = response.getJSONArray("choices").getJSONObject(0)
     val message = choice.optJSONObject("message")
-    val raw = message?.let { textOf(it.opt("content")) }.orEmpty()
+    val raw = message?.let { contentText(it.opt("content")) }.orEmpty()
     val text = if (wantsJson) LocalGemmaRunner.extractJson(raw) else raw.trim()
     val finish = choice.optString("finish_reason", FINISH_STOP)
     val builder = DataFieldUtils.GeminiResponse.builder()
@@ -136,8 +136,8 @@ object AiService {
     return builder.build()
   }
 
-  // Content is a string, or with some services a list of parts.
-  private fun textOf(content: Any?): String =
+  /** The text of a message's content, which is a string, or with some services a list of parts. */
+  internal fun contentText(content: Any?): String =
     when (content) {
       is String -> content
       is JSONArray ->
