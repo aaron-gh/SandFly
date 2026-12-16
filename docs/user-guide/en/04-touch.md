@@ -88,6 +88,12 @@ SandFly speaks nothing when touch locks automatically.
 
 Scripts can also lock touch for up to 10 seconds; see [](#scripts).
 
+### Tap to move focus {#touch-tap-to-move-focus}
+
+While tap to move focus is on, a one-finger tap anywhere on the screen runs the command of a one-finger swipe right, such as **Next item**. After a swipe left, taps run the command of a swipe left, such as **Previous item**, until the next swipe right. A tap moves focus once the time for a second tap has passed, so a double-tap still runs the double-tap command. A finger held on the screen or moved over it still focuses the items under it. Taps on the keyboard type or focus keys as usual.
+
+To turn tap to move focus on or off, use the **Turn tap to move focus on or off** command, in the **SandFly** category. It has no gesture by default. SandFly says "Tap to move focus on" or "Tap to move focus off". **Single-tap to activate** and **Tap to activate** don't apply while it is on. It is off each time SandFly starts. It needs Android 13 or later and **Developer settings** > **Handle gestures in SandFly**.
+
 ### Turn explore by touch off {#touch-explore-by-touch-off}
 
 The **Turn explore by touch on or off** command, in the **SandFly** category, turns explore by touch off without a confirmation dialog, and on again. While it is off, SandFly keeps speaking, touches go to the apps as with no screen reader on, and touch gestures do nothing. Keys, volume key commands, fingerprint gestures, back tap and shake still work, so assign the command to a volume key press or a keyboard shortcut to turn explore by touch on again; see [](#buttons). Explore by touch is on again when SandFly turns off and on. The **Explore by touch** setting in **Developer settings** doesn't change. The command isn't on watches or TVs.

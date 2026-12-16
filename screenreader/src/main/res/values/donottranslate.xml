@@ -4917,6 +4917,7 @@
   <string name="shortcut_value_toggle_speech_dictionary" translatable="false">TOGGLE_SPEECH_DICTIONARY</string>
   <string name="shortcut_value_toggle_speech_earpiece" translatable="false">TOGGLE_SPEECH_EARPIECE</string>
   <string name="shortcut_value_toggle_item_monitoring" translatable="false">TOGGLE_ITEM_MONITORING</string>
+  <string name="shortcut_value_toggle_tap_to_move_focus" translatable="false">TOGGLE_TAP_TO_MOVE_FOCUS</string>
   <string name="shortcut_value_toggle_focus_text_inside_items" translatable="false">TOGGLE_FOCUS_TEXT_INSIDE_ITEMS</string>
   <string name="shortcut_value_speech_pitch_decrease" translatable="false">SPEECH_PITCH_DECREASE</string>
   <string name="shortcut_value_speech_pitch_increase" translatable="false">SPEECH_PITCH_INCREASE</string>

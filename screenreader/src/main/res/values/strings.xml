@@ -155,6 +155,14 @@
     <string name="item_monitoring_off">Item monitoring off</string>
     <!-- Spoken when the monitored item, or its window, is no longer on the screen, which stops monitoring. [CHAR LIMIT=NONE] -->
     <string name="item_monitoring_item_gone">Monitored item removed. Item monitoring off</string>
+    <!-- Command: from now on, a one-finger tap moves focus to the next item, or to the previous item after a swipe left, as a swipe right or left does; run again, taps explore the screen again. [CHAR LIMIT=NONE] -->
+    <string name="shortcut_toggle_tap_to_move_focus">Turn tap to move focus on or off</string>
+    <!-- Spoken after the command Turn tap to move focus on or off turns it on. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_on">Tap to move focus on</string>
+    <!-- Spoken after the command Turn tap to move focus on or off turns it off. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_off">Tap to move focus off</string>
+    <!-- Spoken when the command Turn tap to move focus on or off can't turn it on, as SandFly doesn't recognize gestures itself on this phone. [CHAR LIMIT=NONE] -->
+    <string name="tap_to_move_focus_unavailable">Tap to move focus needs Android 13 or later</string>
     <!-- Shown in Read new items in lists when no list has its new items read. [CHAR LIMIT=NONE] -->
     <string name="list_reading_empty">No lists</string>
     <!-- Action on a list in Read new items in lists: SandFly no longer reads its new items. [CHAR LIMIT=NONE] -->

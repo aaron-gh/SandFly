@@ -653,6 +653,7 @@ public class GestureController {
     R.string.shortcut_value_speak_coordinates,
     R.string.shortcut_value_toggle_list_reading,
     R.string.shortcut_value_toggle_item_monitoring,
+    R.string.shortcut_value_toggle_tap_to_move_focus,
     R.string.shortcut_value_copy_item_details,
     R.string.shortcut_value_copy_screen_tree,
     R.string.shortcut_value_repeat_last_spoken_phrase,
@@ -960,6 +961,17 @@ public class GestureController {
       result = keyComboManager != null;
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_touch_lock))) {
       result = TouchLock.toggle();
+    } else if (action.equals(
+        service.getString(R.string.shortcut_value_toggle_tap_to_move_focus))) {
+      // Only SandFly's own gesture detection sees the taps; the mode can always be turned off.
+      if (!TapToMoveFocus.isOn() && !SyntheticTouches.isAvailable()) {
+        speak(service.getString(R.string.tap_to_move_focus_unavailable));
+        result = false;
+      } else {
+        boolean on = TapToMoveFocus.toggle();
+        speak(service.getString(on ? R.string.tap_to_move_focus_on : R.string.tap_to_move_focus_off));
+        result = true;
+      }
     } else if (action.equals(
         service.getString(R.string.shortcut_value_toggle_explore_by_touch))) {
       Boolean on = service.toggleTouchExplorationByCommand();
