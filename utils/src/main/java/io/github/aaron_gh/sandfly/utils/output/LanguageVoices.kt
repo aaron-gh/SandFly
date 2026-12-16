@@ -42,6 +42,14 @@ object LanguageVoices {
   /** Whether languages that share a script are told apart by their words, with [guesser]. */
   const val PREF_IDENTIFY_FROM_WORDS = "pref_identify_languages_from_words"
 
+  /** How many letters a piece of text needs to be given to [guesser], as a string. */
+  const val PREF_MIN_GUESS_LETTERS = "pref_identify_languages_min_letters"
+
+  const val DEFAULT_MIN_GUESS_LETTERS = 12
+
+  /** The choices of [PREF_MIN_GUESS_LETTERS]. */
+  private val MIN_GUESS_LETTERS_RANGE = 4..15
+
   /** Speech parameter: the ID of the voice profile to say a fragment with. */
   const val SPEECH_PARAM_PROFILE = "sandfly_language_profile"
 
@@ -58,6 +66,8 @@ object LanguageVoices {
     /** The language of each script that has one set, by ISO 15924 code. */
     @JvmField val scriptLanguages: Map<String, Locale>,
     @JvmField val identifyFromWords: Boolean,
+    /** A piece of text with fewer letters than this isn't given to [guesser]. */
+    @JvmField val minGuessLetters: Int = DEFAULT_MIN_GUESS_LETTERS,
   )
 
   @Volatile private var state = State(emptyList(), emptyMap(), emptyMap(), false)
@@ -73,6 +83,7 @@ object LanguageVoices {
     key != null &&
       (key == PREF_LANGUAGES ||
         key == PREF_IDENTIFY_FROM_WORDS ||
+        key == PREF_MIN_GUESS_LETTERS ||
         key.startsWith(PREF_VOICE_PREFIX) ||
         key.startsWith(PREF_SCRIPT_PREFIX) ||
         key == VoiceProfiles.PREF_IDS ||
@@ -140,8 +151,13 @@ object LanguageVoices {
         profiles,
         scriptLanguages,
         prefs.getBoolean(PREF_IDENTIFY_FROM_WORDS, false),
+        minGuessLetters(prefs),
       )
   }
+
+  private fun minGuessLetters(prefs: SharedPreferences): Int =
+    prefs.getString(PREF_MIN_GUESS_LETTERS, null)?.toIntOrNull()?.coerceIn(MIN_GUESS_LETTERS_RANGE)
+      ?: DEFAULT_MIN_GUESS_LETTERS
 
   /**
    * The voice profile to say text in [locale] with, or null for SandFly's speech voice. A language's

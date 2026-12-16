@@ -582,6 +582,8 @@
     <string name="title_pref_language_voices">Voices by language</string>
     <!-- Switch that tells languages written with the same letters apart by their words, such as English and French. [CHAR LIMIT=60] -->
     <string name="title_pref_identify_languages_from_words">Identify languages from words</string>
+    <!-- Setting below Identify languages from words: how many letters a text needs for its language to be identified. The choices are numbers. [CHAR LIMIT=60] -->
+    <string name="title_pref_identify_languages_min_letters">Letters needed to identify a language</string>
     <!-- Spoken when the Switch language automatically command turns the setting on. [CHAR LIMIT=NONE] -->
     <string name="switch_languages_now_on">Switch language automatically on</string>
     <!-- Spoken when the Switch language automatically command turns the setting off. [CHAR LIMIT=NONE] -->

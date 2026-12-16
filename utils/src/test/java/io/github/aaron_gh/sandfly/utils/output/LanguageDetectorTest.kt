@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.utils.output
 
+import android.content.Context
 import android.text.SpannableString
 import android.text.SpannableStringBuilder
 import android.text.Spanned
@@ -23,9 +24,11 @@ import android.text.style.LocaleSpan
 import io.github.aaron_gh.sandfly.utils.SpannableUtils
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
@@ -38,12 +41,14 @@ class LanguageDetectorTest {
     vararg languages: String,
     scripts: Map<String, String> = emptyMap(),
     identify: Boolean = false,
+    minLetters: Int = LanguageVoices.DEFAULT_MIN_GUESS_LETTERS,
   ) =
     LanguageVoices.State(
       languages.map { Locale.forLanguageTag(it) },
       emptyMap(),
       scripts.mapValues { Locale.forLanguageTag(it.value) },
       identify,
+      minLetters,
     )
 
   /** Each run as "text=language". */
@@ -204,6 +209,37 @@ class LanguageDetectorTest {
     assertEquals(listOf("$text=fr"), detect(text, state = state("fr", identify = true), guesser = french))
     // Too short to guess.
     assertEquals(listOf<String>(), detect("Bonjour", state = state("fr", identify = true), guesser = french))
+  }
+
+  @Test
+  fun textWithAtLeastTheSetNumberOfLettersIsGuessed() {
+    val french = LanguageGuesser { _, candidates -> "fr".takeIf { it in candidates } }
+    val nineLetters = "Bon voyage"
+    assertEquals(
+      listOf("$nineLetters=fr"),
+      detect(nineLetters, state = state("fr", identify = true, minLetters = 9), guesser = french),
+    )
+    assertEquals(
+      listOf<String>(),
+      detect(nineLetters, state = state("fr", identify = true, minLetters = 10), guesser = french),
+    )
+  }
+
+  @Test
+  fun numberOfLettersToGuessIsReadFromTheSettings() {
+    val prefs =
+      RuntimeEnvironment.getApplication().getSharedPreferences("letters", Context.MODE_PRIVATE)
+    fun readWith(value: String?): Int {
+      prefs.edit().putString(LanguageVoices.PREF_MIN_GUESS_LETTERS, value).commit()
+      LanguageVoices.read(prefs)
+      return LanguageVoices.state().minGuessLetters
+    }
+    assertTrue(LanguageVoices.isKey(LanguageVoices.PREF_MIN_GUESS_LETTERS))
+    assertEquals(9, readWith("9"))
+    assertEquals(4, readWith("1"))
+    assertEquals(15, readWith("99"))
+    assertEquals(12, readWith("many"))
+    assertEquals(12, readWith(null))
   }
 
   @Test
