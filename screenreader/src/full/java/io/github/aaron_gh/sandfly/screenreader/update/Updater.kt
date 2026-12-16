@@ -35,6 +35,7 @@ import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
+import androidx.annotation.WorkerThread
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.FileProvider
@@ -151,6 +152,7 @@ object Updater {
     mainHandler.removeCallbacks(periodicCheck)
     mainHandler.postDelayed(startupCheck, STARTUP_DELAY_MS)
     mainHandler.postDelayed(periodicCheck, POLL_INTERVAL_MS)
+    UnattendedInstall.schedule(context)
   }
 
   /** Stops automatic checks. Called when the service stops. */
@@ -158,6 +160,7 @@ object Updater {
   fun stopAutomaticChecks() {
     mainHandler.removeCallbacks(startupCheck)
     mainHandler.removeCallbacks(periodicCheck)
+    serviceContext?.let { UnattendedInstall.cancel(it) }
     serviceContext = null
   }
 
@@ -177,6 +180,14 @@ object Updater {
       fragment.activity?.let { checkManually(it) }
       true
     }
+    // The idle install is scheduled while the service runs.
+    fragment
+      .findPreference<Preference>(fragment.getString(R.string.pref_auto_install_updates_key))
+      ?.setOnPreferenceChangeListener { _, _ ->
+        // After the new value is saved.
+        mainHandler.post { serviceContext?.let { UnattendedInstall.schedule(it) } }
+        true
+      }
   }
 
   private fun isAutomaticCheckEnabled(context: Context): Boolean =
@@ -218,17 +229,26 @@ object Updater {
           return@execute
         }
       prefs.edit().putLong(PREF_LAST_CHECK_TIME, System.currentTimeMillis()).apply()
-      if (update != null && update.build > prefs.getInt(PREF_LAST_NOTIFIED_BUILD, 0)) {
-        // A notification that Android won't show doesn't count, so the build is still announced
-        // once notifications are allowed.
-        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
-          LogUtils.w(TAG, "Build %d is available, but notifications are off", update.build)
-          return@execute
-        }
-        prefs.edit().putInt(PREF_LAST_NOTIFIED_BUILD, update.build).apply()
-        showNotification(context, update)
+      if (update != null) {
+        notifyIfNew(context, update)
       }
     }
+  }
+
+  /** Shows the notification for [update] unless it was shown for that build already. */
+  internal fun notifyIfNew(context: Context, update: UpdateInfo) {
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    if (update.build <= prefs.getInt(PREF_LAST_NOTIFIED_BUILD, 0)) {
+      return
+    }
+    // A notification that Android won't show doesn't count, so the build is still announced
+    // once notifications are allowed.
+    if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+      LogUtils.w(TAG, "Build %d is available, but notifications are off", update.build)
+      return
+    }
+    prefs.edit().putInt(PREF_LAST_NOTIFIED_BUILD, update.build).apply()
+    showNotification(context, update)
   }
 
   /** Checks now, and offers to install a newer build. */
@@ -410,7 +430,13 @@ object Updater {
    * previous one downloaded, and a part left by a failed download is resumed by the next install of
    * the same build. A watch downloads over its own Wi-Fi when it comes up, not through the phone.
    */
-  private fun download(context: Context, url: String, apiUrl: String?, size: Long): File {
+  private fun download(
+    context: Context,
+    url: String,
+    apiUrl: String?,
+    size: Long,
+    showsProgress: Boolean = true,
+  ): File {
     // Not the cache directory: with little free storage, Android deletes cache files to make room
     // for the install session, which would delete this APK before it is copied there.
     val directory = File(context.filesDir, DOWNLOAD_DIRECTORY)
@@ -418,7 +444,7 @@ object Updater {
     val file = File(directory, APK_FILE_NAME)
     file.delete()
     val fast = if (FormFactorUtils.isAndroidWear()) FastNetwork.request(context) else null
-    val progress = ProgressNotifier(context)
+    val progress = ProgressNotifier(context, showsProgress)
     val download =
       ResumableDownload(
         File(directory, APK_FILE_NAME + PART_SUFFIX),
@@ -446,7 +472,7 @@ object Updater {
   }
 
   /** Shows the download's percentage and time left, at most once a second. */
-  private class ProgressNotifier(private val context: Context) {
+  private class ProgressNotifier(private val context: Context, private val shows: Boolean) {
     private val throughput = DownloadThroughput()
     private var shownAt = 0L
     private var shownText: String? = null
@@ -471,7 +497,9 @@ object Updater {
       shownAt = now
       if (text == shownText) return
       shownText = text
-      showProgress(context, percent, text)
+      if (shows) {
+        showProgress(context, percent, text)
+      }
     }
   }
 
@@ -639,7 +667,7 @@ object Updater {
    * Installs [apk]. Returns true when an install session was committed, whose APK is kept for the
    * system installer in case the session fails.
    */
-  private fun installApk(context: Context, apk: File): Boolean {
+  private fun installApk(context: Context, apk: File, unattended: UpdateInfo? = null): Boolean {
     val (info, kind) = verify(context, apk)
     val apkPackage = info.packageName
     when (kind) {
@@ -697,6 +725,15 @@ object Updater {
               UpdateReceiver.EXTRA_INSTALLED_VERSION,
               PackageInfoCompat.getLongVersionCode(info),
             )
+        // An install while the device is idle: what to notify about if it can't finish alone.
+        if (unattended != null) {
+          intent
+            .putExtra(UpdateReceiver.EXTRA_UNATTENDED, true)
+            .putExtra(UpdateReceiver.EXTRA_BUILD, unattended.build)
+            .putExtra(UpdateReceiver.EXTRA_DOWNLOAD_URL, unattended.downloadUrl)
+            .putExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL, unattended.apiDownloadUrl)
+            .putExtra(UpdateReceiver.EXTRA_SIZE, unattended.size)
+        }
         // The installer fills in the status, so the intent must be mutable.
         val flags =
           PendingIntent.FLAG_UPDATE_CURRENT or
@@ -837,12 +874,127 @@ object Updater {
     return signers.all { AppIdMove.sha256Of(it) == AppIdMove.NEW_CERT_SHA256 }
   }
 
+  /**
+   * Downloads [update], checks that it is the next build of this app signed with SandFly's key, and
+   * installs it without the system prompt, while the device is idle. Returns without installing
+   * once [stopped] or the screen turns on. Called on a worker thread.
+   */
+  @WorkerThread
+  internal fun installUnattended(context: Context, update: UpdateInfo, stopped: () -> Boolean) {
+    if (installing.get() || !downloading.compareAndSet(false, true)) {
+      return
+    }
+    try {
+      val apk =
+        try {
+          download(
+            context,
+            update.downloadUrl,
+            update.apiDownloadUrl,
+            update.size,
+            showsProgress = false,
+          )
+        } finally {
+          installing.set(true)
+          downloading.set(false)
+        }
+      installVerified(context, apk, update, stopped)
+    } finally {
+      installing.set(false)
+    }
+  }
+
+  private fun installVerified(
+    context: Context,
+    apk: File,
+    update: UpdateInfo,
+    stopped: () -> Boolean,
+  ) {
+    try {
+      val (info, kind) = verify(context, apk)
+      if (
+        !UnattendedInstall.isExpectedApk(
+          kind == AppIdMove.InstallKind.UPDATE,
+          signerHashes(info),
+          PackageInfoCompat.getLongVersionCode(info),
+          update.build,
+          BuildConfig.COMMIT_COUNT,
+        )
+      ) {
+        throw WrongPackageException("The APK isn't build ${update.build} signed by SandFly")
+      }
+      if (stopped() || UnattendedInstall.isScreenOn(context)) {
+        apk.delete()
+        return
+      }
+      LogUtils.i(TAG, "Installing build %d while the device is idle", update.build)
+      if (!installApk(context, apk, update)) {
+        apk.delete()
+      }
+    } catch (e: Exception) {
+      apk.delete()
+      throw e
+    }
+  }
+
+  /** The SHA-256 of each certificate [info] is signed with, or null where Android can't tell. */
+  private fun signerHashes(info: PackageInfo): List<String>? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) {
+      return null
+    }
+    return info.signingInfo?.apkContentsSigners?.map { AppIdMove.sha256Of(it) }.orEmpty()
+  }
+
+  /**
+   * After an install while the device was idle ended with [status] instead of installing: abandons
+   * a session that needs the user, which Android can't ask while the screen is off, and leaves the
+   * update's notification as an automatic check does.
+   */
+  private fun onUnattendedStatus(context: Context, intent: Intent, status: Int, sessionId: Int) {
+    if (status == PackageInstaller.STATUS_SUCCESS) {
+      deleteStagedApk(context)
+      return
+    }
+    if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
+      abandonedSessions.add(sessionId)
+      try {
+        context.packageManager.packageInstaller.abandonSession(sessionId)
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot abandon install session %d: %s", sessionId, e)
+      }
+    } else if (abandonedSessions.remove(sessionId)) {
+      return
+    }
+    LogUtils.w(
+      TAG,
+      "The install while idle ended with status %d: %s",
+      status,
+      intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE),
+    )
+    deleteStagedApk(context)
+    val url = intent.getStringExtra(UpdateReceiver.EXTRA_DOWNLOAD_URL) ?: return
+    notifyIfNew(
+      context,
+      UpdateInfo(
+        build = intent.getIntExtra(UpdateReceiver.EXTRA_BUILD, 0),
+        downloadUrl = url,
+        changes = emptyList(),
+        apiDownloadUrl = intent.getStringExtra(UpdateReceiver.EXTRA_API_DOWNLOAD_URL),
+        size = intent.getLongExtra(UpdateReceiver.EXTRA_SIZE, -1L),
+      ),
+    )
+  }
+
   /** Handles a status update from the install session. */
   fun onInstallStatus(context: Context, intent: Intent) {
     val appContext = context.applicationContext
     val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
     val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
     val statusMessage = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+    if (intent.getBooleanExtra(UpdateReceiver.EXTRA_UNATTENDED, false)) {
+      onUnattendedStatus(appContext, intent, status, sessionId)
+      return
+    }
     when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
         promptedSessions.add(sessionId)
