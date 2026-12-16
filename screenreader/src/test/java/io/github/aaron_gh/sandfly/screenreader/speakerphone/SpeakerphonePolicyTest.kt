@@ -18,7 +18,9 @@ package io.github.aaron_gh.sandfly.screenreader.speakerphone
 
 import io.github.aaron_gh.sandfly.screenreader.speakerphone.SpeakerphonePolicy.Route
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SpeakerphonePolicyTest {
@@ -83,5 +85,22 @@ class SpeakerphonePolicyTest {
     policy.onProximity(nearEar = false, Route.EARPIECE)
     policy.reset()
     assertEquals(Route.SPEAKER, policy.onProximity(nearEar = false, Route.EARPIECE))
+  }
+
+  @Test
+  fun aReportedRouteIsUsedOverAStaleAudioState() {
+    // The older audio state still says earpiece after the switch.
+    assertEquals(Route.SPEAKER, policy.onProximity(nearEar = false, Route.EARPIECE))
+    policy.onRouteChanged(Route.SPEAKER)
+    assertEquals(Route.EARPIECE, policy.onProximity(nearEar = true, Route.EARPIECE))
+  }
+
+  @Test
+  fun theSameRouteReportedTwiceIsNotAChange() {
+    assertTrue(policy.onRouteChanged(Route.EARPIECE))
+    assertFalse(policy.onRouteChanged(Route.EARPIECE))
+    assertTrue(policy.onRouteChanged(Route.SPEAKER))
+    policy.reset()
+    assertTrue(policy.onRouteChanged(Route.SPEAKER))
   }
 }

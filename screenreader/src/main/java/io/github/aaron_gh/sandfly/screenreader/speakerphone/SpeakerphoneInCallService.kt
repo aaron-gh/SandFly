@@ -26,6 +26,7 @@ import android.os.Handler
 import android.os.Looper
 import android.telecom.Call
 import android.telecom.CallAudioState
+import android.telecom.CallEndpoint
 import android.telecom.InCallService
 import android.util.Log
 import androidx.annotation.RequiresApi
@@ -54,6 +55,9 @@ class SpeakerphoneInCallService : InCallService() {
   private var farValue = 0f
   private var listening = false
   private var pendingNearEar: Boolean? = null
+
+  /** Whether Android reports the route as an endpoint, which then replaces the audio state. */
+  private var endpointReported = false
 
   private val prefsListener =
     SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -88,8 +92,9 @@ class SpeakerphoneInCallService : InCallService() {
       pendingNearEar = null
       return@Runnable
     }
-    val target = policy.onProximity(nearEar, currentRoute()) ?: return@Runnable
-    Log.i(TAG, "Phone ${if (nearEar) "at" else "away from"} the ear, switching to $target")
+    val target = policy.onProximity(nearEar, currentRoute())
+    Log.i(TAG, "Proximity: ${if (nearEar) "near" else "far"}, switching to ${target ?: "nothing"}")
+    if (target == null) return@Runnable
     setAudioRoute(
       if (target == Route.SPEAKER) CallAudioState.ROUTE_SPEAKER else CallAudioState.ROUTE_EARPIECE
     )
@@ -130,7 +135,27 @@ class SpeakerphoneInCallService : InCallService() {
 
   @Suppress("OVERRIDE_DEPRECATION")
   override fun onCallAudioStateChanged(audioState: CallAudioState) {
-    policy.onRouteChanged(currentRoute())
+    if (!endpointReported) onRouteChanged(routeOf(audioState.route), "audio state")
+  }
+
+  /**
+   * Android 14 and later report the route as an endpoint too. Once one comes, it is used instead of
+   * the audio state, in case Android stops updating the audio state's route.
+   */
+  @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+  override fun onCallEndpointChanged(callEndpoint: CallEndpoint) {
+    val route =
+      when (callEndpoint.endpointType) {
+        CallEndpoint.TYPE_EARPIECE -> Route.EARPIECE
+        CallEndpoint.TYPE_SPEAKER -> Route.SPEAKER
+        else -> Route.OTHER
+      }
+    endpointReported = true
+    onRouteChanged(route, "endpoint")
+  }
+
+  private fun onRouteChanged(route: Route, source: String) {
+    if (policy.onRouteChanged(route)) Log.i(TAG, "Call audio route: $route ($source)")
   }
 
   /** Starts or stops watching the sensor, as calls and the setting change. */
@@ -148,6 +173,11 @@ class SpeakerphoneInCallService : InCallService() {
     val sensor = sensor ?: return
     if (listening) return
     listening = true
+    Log.i(
+      TAG,
+      "Proximity sensor: ${sensor.name} (${sensor.vendor}), wake-up ${sensor.isWakeUpSensor}, " +
+        "range ${sensor.maximumRange}",
+    )
     // The sensor reports its current state as soon as it is registered.
     sensorManager.registerListener(sensorListener, sensor, SensorManager.SENSOR_DELAY_NORMAL, main)
   }
@@ -160,8 +190,11 @@ class SpeakerphoneInCallService : InCallService() {
     pendingNearEar = null
   }
 
-  private fun currentRoute(): Route =
-    when (callAudioState?.route) {
+  @Suppress("DEPRECATION")
+  private fun currentRoute(): Route = routeOf(callAudioState?.route)
+
+  private fun routeOf(audioStateRoute: Int?): Route =
+    when (audioStateRoute) {
       CallAudioState.ROUTE_EARPIECE -> Route.EARPIECE
       CallAudioState.ROUTE_SPEAKER -> Route.SPEAKER
       else -> Route.OTHER
