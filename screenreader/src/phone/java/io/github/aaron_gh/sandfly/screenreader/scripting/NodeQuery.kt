@@ -16,7 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.scripting
 
+import android.os.Build
 import android.os.SystemClock
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
@@ -106,7 +108,7 @@ data class NodeQuery(
       if (SystemClock.uptimeMillis() > deadline) break
       val node = stack.removeLast()
       if (matches(node, textOf)) add(node)
-      stack += node.children().asReversed()
+      stack += node.childrenPrefetched(breadthFirst = false).asReversed()
     }
   }
 
@@ -130,14 +132,14 @@ data class NodeQuery(
    * no more than [MAX_HAS_VISITED] items, nearest first, since each is a call to the app.
    */
   private fun hasInside(node: AccessibilityNodeInfoCompat, query: NodeQuery, textOf: TextOf): Boolean {
-    var level = node.children()
+    var level = node.childrenPrefetched(breadthFirst = true)
     var visited = 0
     repeat(hasDepth.coerceIn(1, MAX_HAS_DEPTH)) {
       val next = mutableListOf<AccessibilityNodeInfoCompat>()
       for (child in level) {
         if (++visited > MAX_HAS_VISITED) return false
         if (query.matches(child, textOf)) return true
-        next += child.children()
+        next += child.childrenPrefetched(breadthFirst = true)
       }
       if (next.isEmpty()) return false
       level = next
@@ -180,6 +182,36 @@ data class NodeQuery(
     }
 
   companion object {
+    /**
+     * The children of this item. On Android 13 and later, the call for the first child also asks
+     * the app for its siblings and up to 50 items under this one, [breadthFirst] or depth first,
+     * so that the other children and the items under them come from Android's cache.
+     */
+    private fun AccessibilityNodeInfoCompat.childrenPrefetched(
+      breadthFirst: Boolean
+    ): List<AccessibilityNodeInfoCompat> =
+      (0..<childCount).mapNotNull { if (it == 0) firstChildPrefetched(breadthFirst) else childOrNull(it) }
+
+    private fun AccessibilityNodeInfoCompat.firstChildPrefetched(
+      breadthFirst: Boolean
+    ): AccessibilityNodeInfoCompat? {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        val descendants =
+          if (breadthFirst) AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_BREADTH_FIRST
+          else AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID
+        try {
+          unwrap().getChild(0, descendants or AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS)?.let {
+            return AccessibilityNodeInfoCompat.wrap(it)
+          }
+        } catch (e: IllegalStateException) {
+          // An item not from an app, such as one made in a test, can't prefetch.
+        } catch (e: IndexOutOfBoundsException) {
+          return null
+        }
+      }
+      return childOrNull(0)
+    }
+
     private const val MAX_VISITED = 3000
     const val MAX_HAS_DEPTH = 6
     private const val MAX_HAS_VISITED = 60
