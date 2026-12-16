@@ -282,7 +282,6 @@
   <string name="pref_time_feedback_format_title">সময়ৰ ফৰ্মেট</string>
   <string name="title_pref_latency_reduction">বিলম্বতা হ্ৰাস কৰক</string>
   <string name="sandfly_latency_reduction_summary">আপুনি স্ক্ৰীন স্পৰ্শ কৰাৰ পাছত SandFlyক দ্ৰুত সঁহাৰি দিয়াওক</string>
-  <string name="summary_pref_intonation">মচা বৰ্ণসমূহ অধিক উচ্চ ভইচত কওক</string>
   <string name="title_pref_brailledisplay">ব্ৰেইল ডিছপ্লে’</string>
   <string name="title_pref_brailleime">ব্ৰেইল কীব’ৰ্ড</string>
   <string name="summary_pref_brailleime_disabled">আপোনাৰ ডিভাইচটোৱে ব্ৰেইল কীব’ৰ্ড সমৰ্থন নকৰে</string>

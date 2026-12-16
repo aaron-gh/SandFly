@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">የጊዜ ቅርጸት</string>
   <string name="title_pref_latency_reduction">መዘግየትን ቀንስ</string>
   <string name="sandfly_latency_reduction_summary">ማያ ገፁን ከነኩ በኋላ SandFly በፍጥነት ምላሽ እንዲሰጥ ያድርጉ</string>
-  <string name="summary_pref_intonation">ቀጠን ባለ ድምፅ የተሰረዙ ፊደላትን ተናገር</string>
   <string name="title_pref_brailledisplay">የብሬይል ማሳያ</string>
   <string name="title_pref_brailleime">የብሬይል ቁልፍ ሰሌዳ</string>
   <string name="summary_pref_brailleime_disabled">መሣሪያዎ የብሬይል ቁልፍ ሰሌዳን አይደግፍም</string>

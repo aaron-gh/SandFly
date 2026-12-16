@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Format waktu</string>
   <string name="title_pref_latency_reduction">Kurangi penundaan</string>
   <string name="sandfly_latency_reduction_summary">Jadikan SandFly merespons lebih cepat setelah Anda menyentuh layar</string>
-  <string name="summary_pref_intonation">Ucapkan huruf yang dihapus dengan suara bernada lebih tinggi</string>
   <string name="title_pref_brailledisplay">Penampil braille</string>
   <string name="title_pref_brailleime">Keyboard braille</string>
   <string name="summary_pref_brailleime_disabled">Perangkat Anda tidak mendukung keyboard braille</string>

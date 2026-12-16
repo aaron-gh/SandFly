@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Időformátum</string>
   <string name="title_pref_latency_reduction">Késleltetés csökkentése</string>
   <string name="sandfly_latency_reduction_summary">A SandFly gyorsabban reagál a képernyő megérintése után</string>
-  <string name="summary_pref_intonation">A törölt betűk magasabb hangszínben történő kimondása</string>
   <string name="title_pref_brailledisplay">Braille-kijelző</string>
   <string name="title_pref_brailleime">Braille-billentyűzet</string>
   <string name="summary_pref_brailleime_disabled">Eszköze nem támogatja a Braille-billentyűzetet</string>

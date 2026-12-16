@@ -43,6 +43,7 @@ import io.github.aaron_gh.sandfly.screenreader.Pipeline.FeedbackReturner;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.actor.DirectionNavigationActor.StateReader;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.DeletedText;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory;
@@ -55,6 +56,7 @@ import io.github.aaron_gh.sandfly.utils.SpannableUtils;
 import io.github.aaron_gh.sandfly.utils.input.TextCursorTracker;
 import io.github.aaron_gh.sandfly.utils.output.CopySelection;
 import io.github.aaron_gh.sandfly.utils.output.EditTextActionHistory;
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech.SpeechParam;
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -758,12 +760,24 @@ public class TextEditActor {
     }
     EventSounds.playEdit(R.id.text_deleted);
 
-    CharSequence deletedText = CompositorUtils.refineInputText(service, selectedText);
-    CharSequence textToSpeak =
-        SpannableUtils.getSpannedFormattedString(
-            service.getString(R.string.template_text_removed), deletedText);
-    pipeline.returnFeedback(eventId, Feedback.speech(textToSpeak, SPEAK_OPTIONS));
+    speakDeleted(CompositorUtils.refineInputText(service, selectedText), eventId);
     return moved;
+  }
+
+  /**
+   * Says {@code deleted}, the text just deleted: at a lower pitch with Use pitch changes on,
+   * otherwise as "deleted text".
+   */
+  private void speakDeleted(CharSequence deleted, EventId eventId) {
+    boolean pitchChanges = DeletedText.usesPitchChanges(service);
+    SpeakOptions options = SPEAK_OPTIONS;
+    if (pitchChanges) {
+      Bundle params = new Bundle();
+      params.putFloat(SpeechParam.PITCH, DeletedText.PITCH);
+      options = SPEAK_OPTIONS.copy().setSpeechParams(params);
+    }
+    pipeline.returnFeedback(
+        eventId, Feedback.speech(DeletedText.text(service, deleted, pitchChanges), options));
   }
 
   /**
@@ -881,14 +895,10 @@ public class TextEditActor {
       return false;
     }
     EventSounds.playEdit(R.id.text_deleted);
-    pipeline.returnFeedback(
-        eventId,
-        Feedback.speech(
-            SpannableUtils.getSpannedFormattedString(
-                service.getString(R.string.template_text_removed),
-                SpeechCleanupUtils.shortenLongTextFeedback(
-                    service, CompositorUtils.refineInputText(service, range))),
-            SPEAK_OPTIONS));
+    speakDeleted(
+        SpeechCleanupUtils.shortenLongTextFeedback(
+            service, CompositorUtils.refineInputText(service, range)),
+        eventId);
     return true;
   }
 

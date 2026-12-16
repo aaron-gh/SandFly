@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">സമയ ഫോർമാറ്റ്</string>
   <string name="title_pref_latency_reduction">ഡിലേ കുറയ്ക്കുക</string>
   <string name="sandfly_latency_reduction_summary">സ്‌ക്രീനിൽ സ്പർശിച്ച ശേഷം SandFly വേഗത്തിൽ പ്രതികരിക്കുന്നു</string>
-  <string name="summary_pref_intonation">കീബോർഡ് ഉപയോഗിച്ച് ഇല്ലാതാക്കിയ അക്ഷരങ്ങൾ ഉയർന്ന പിച്ചിൽ പറയുക</string>
   <string name="title_pref_brailledisplay">ബ്രെയ്‌ലി ഡിസ്‌പ്ലേ</string>
   <string name="title_pref_brailleime">ബ്രെയ്‌ലി കീബോർഡ്</string>
   <string name="summary_pref_brailleime_disabled">ഉപകരണം ബ്രെയ്‍ലി കീബോർഡിനെ പിന്തുണയ്ക്കുന്നില്ല</string>

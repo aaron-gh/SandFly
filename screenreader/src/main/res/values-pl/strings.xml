@@ -286,7 +286,6 @@
   <string name="pref_time_feedback_format_title">Format godziny</string>
   <string name="title_pref_latency_reduction">Zmniejsz opóźnienie</string>
   <string name="sandfly_latency_reduction_summary">Ustawienia pozwalające zmniejszyć opóźnienie przed odtwarzaniem komunikatów SandFly</string>
-  <string name="summary_pref_intonation">Wypowiadaj wyższym głosem litery usuwane za pomocą klawiatury</string>
   <string name="title_pref_brailledisplay">Monitor brajlowski</string>
   <string name="title_pref_brailleime">Klawiatura brajlowska</string>
   <string name="summary_pref_brailleime_disabled">Klawiatura brajlowska nieobsługiwana</string>

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">قالب زمان</string>
   <string name="title_pref_latency_reduction">کاهش دادن تأخیر</string>
   <string name="sandfly_latency_reduction_summary">‏SandFly پس‌از لمس صفحه سریع‌تر پاسخ می‌دهد</string>
-  <string name="summary_pref_intonation">حروف حذف‌شده با صدای زیرتری خوانده می‌شود</string>
   <string name="title_pref_brailledisplay">نمایشگر بریل</string>
   <string name="title_pref_brailleime">صفحه‌کلید بریل</string>
   <string name="summary_pref_brailleime_disabled">دستگاه تان از صفحه‌کلید بریل پشتیبانی نمی‌کند</string>

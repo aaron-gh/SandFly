@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Saat biçimi</string>
   <string name="title_pref_latency_reduction">Gecikmeyi azalt</string>
   <string name="sandfly_latency_reduction_summary">Ekrana dokunduktan sonra SandFly\'nin daha hızlı yanıt vermesini sağlayın</string>
-  <string name="summary_pref_intonation">Silinen harfleri daha ince bir sesle oku</string>
   <string name="title_pref_brailledisplay">Braille ekran</string>
   <string name="title_pref_brailleime">Braille klavye</string>
   <string name="summary_pref_brailleime_disabled">Cihazınız braille klavyeyi desteklemiyor</string>

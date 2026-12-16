@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Mfumo wa saa</string>
   <string name="title_pref_latency_reduction">Punguza muda wa kusubiri</string>
   <string name="sandfly_latency_reduction_summary">Hufanya SandFly ijibu haraka baada ya kugusa skrini</string>
-  <string name="summary_pref_intonation">Tamka herufi zilizofutwa kwa sauti kali zaidi</string>
   <string name="title_pref_brailledisplay">Skrini ya nukta nundu</string>
   <string name="title_pref_brailleime">Kibodi ya nukta nundu</string>
   <string name="summary_pref_brailleime_disabled">Kifaa chako hakitumii kibodi ya nukta nundu</string>

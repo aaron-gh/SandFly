@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Ifomethi yesikhathi</string>
   <string name="title_pref_latency_reduction">Nciphisa ukubambezeleka</string>
   <string name="sandfly_latency_reduction_summary">I-SandFly iphendula ngokushesha ngemva kokuthinta isikrini</string>
-  <string name="summary_pref_intonation">Khuluma izinhlamvu ezisuliwe ngezwi lokuphakama okuphezulu</string>
   <string name="title_pref_brailledisplay">Isibonisi se-braille</string>
   <string name="title_pref_brailleime">Ikhibhodi ye-Braille</string>
   <string name="summary_pref_brailleime_disabled">Idivayisi yakho ayisekeli ikhibhodi ye-braille</string>

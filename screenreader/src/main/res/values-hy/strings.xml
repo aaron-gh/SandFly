@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Ժամանակի ձևաչափ</string>
   <string name="title_pref_latency_reduction">Նվազեցնել հապաղումը</string>
   <string name="sandfly_latency_reduction_summary">SandFly-ն ավելի արագ է արձագանքում էկրանին հպվելուց հետո</string>
-  <string name="summary_pref_intonation">Բարձր ձայնով հնչեցնել տառերի ջնջումը</string>
   <string name="title_pref_brailledisplay">Բրայլյան էկրան</string>
   <string name="title_pref_brailleime">Բրայլյան ստեղնաշար</string>
   <string name="summary_pref_brailleime_disabled">Բրայլյան ստեղնաշարը չի աջակցվում</string>

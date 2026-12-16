@@ -284,7 +284,6 @@
   <string name="pref_time_feedback_format_title">時刻の表示形式</string>
   <string name="title_pref_latency_reduction">遅延を短縮する</string>
   <string name="sandfly_latency_reduction_summary">画面に触れた後のSandFlyの反応を速くします</string>
-  <string name="summary_pref_intonation">削除した文字を高い声で読み上げます</string>
   <string name="title_pref_brailledisplay">点字ディスプレイ</string>
   <string name="title_pref_brailleime">点字キーボード</string>
   <string name="summary_pref_brailleime_disabled">お使いのデバイスは点字キーボードに対応していません</string>

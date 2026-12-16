@@ -378,7 +378,6 @@
   <string name="pref_time_feedback_format_title">تنسيق الوقت</string>
   <string name="title_pref_latency_reduction">تقليل وقت الاستجابة</string>
   <string name="sandfly_latency_reduction_summary">جعل SandFly يستجيب بشكل أسرع بعد لمس الشاشة</string>
-  <string name="summary_pref_intonation">قول الأحرف التي يتم حذفها بطبقة صوت أعلى</string>
   <string name="title_pref_brailledisplay">جهاز عرض بلغة برايل</string>
   <string name="title_pref_brailleime">لوحة مفاتيح برايل</string>
   <string name="summary_pref_brailleime_disabled">الجهاز غير متوافق مع لوحة مفاتيح برايل</string>

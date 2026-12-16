@@ -2337,7 +2337,6 @@
       Source: Summary subtext for the "Use pitch changes" setting.
       Description: Explains that feedback from the keyboard, e.g. when a user deletes an "A" and the phone speaks "A deleted", will be spoken in a higer pitched voice. [CHAR LIMIT=NONE]
     -->
-    <string name="summary_pref_intonation">Speak deleted letters in a higher-pitched voice</string>
     <!--
       Source: Preference category for braille display feature.
       Description: Contains preferences of braille display related settings. [CHAR LIMIT=35]

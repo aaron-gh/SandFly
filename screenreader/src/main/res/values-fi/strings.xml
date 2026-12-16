@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Ajan esitystapa</string>
   <string name="title_pref_latency_reduction">Lyhennä viivettä</string>
   <string name="sandfly_latency_reduction_summary">Nopeuta SandFlyn reagointia, kun kosketat näyttöä</string>
-  <string name="summary_pref_intonation">Sano poistetut kirjaimet korkeammalla äänellä</string>
   <string name="title_pref_brailledisplay">Pistekirjoitusnäyttö</string>
   <string name="title_pref_brailleime">Pistekirjoitusnäppäimistö</string>
   <string name="summary_pref_brailleime_disabled">Laite ei tue pistekirjoitusnäppäimistöä.</string>

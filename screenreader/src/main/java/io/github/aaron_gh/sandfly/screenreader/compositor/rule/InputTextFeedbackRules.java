@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedb
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils.ErrorInfo;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.DeletedText;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
@@ -190,15 +191,15 @@ public final class InputTextFeedbackRules {
                 event != null && PackageManagerUtils.isSandFlyPackage(event.getPackageName()),
                 textEventInterpretation.getRemovedText(),
                 /* typing= */ true);
+    boolean pitchChanges = DeletedText.usesPitchChanges(context);
     CharSequence changedText =
         isCutAction
             ? FeatureFlagReader.reduceDuplicateTextCutFeedback(context)
                 ? ""
                 : SpannableUtils.getSpannedFormattedString(
                     context.getString(R.string.template_text_cut), removedText)
-            : SpannableUtils.getSpannedFormattedString(
-                context.getString(R.string.template_text_removed),
-                phoneticInPlaceOfLetter.orElse(removedText));
+            : DeletedText.text(
+                context, phoneticInPlaceOfLetter.orElse(removedText), pitchChanges);
     CharSequence notifyErrorState =
         updateAndGetErrorStateText(eventOptions, context, lastAnnouncedErrorInfo);
     CharSequence ttsOutput = joinCharSequences(changedText, notifyErrorState);
@@ -229,7 +230,7 @@ public final class InputTextFeedbackRules {
         .setForceFeedbackEvenIfAudioPlaybackActive(true)
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
-        .setTtsPitch(1.2d)
+        .setTtsPitch(isCutAction ? 1.2d : DeletedText.PITCH)
         .setCommandFeedback(isCutAction)
         .setKeyboardEcho(!isCutAction)
         .build();

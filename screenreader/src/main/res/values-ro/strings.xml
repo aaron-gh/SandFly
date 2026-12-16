@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Formatul orei</string>
   <string name="title_pref_latency_reduction">Redu decalajul</string>
   <string name="sandfly_latency_reduction_summary">Faceți SandFly să răspundă mai rapid după ce atingeți ecranul</string>
-  <string name="summary_pref_intonation">Rostește literele șterse pe un ton mai înalt</string>
   <string name="title_pref_brailledisplay">Afișaj Braille</string>
   <string name="title_pref_brailleime">Tastatura Braille</string>
   <string name="summary_pref_brailleime_disabled">Dispozitivul tău nu acceptă tastatura Braille</string>

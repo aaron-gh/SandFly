@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Định dạng thời gian</string>
   <string name="title_pref_latency_reduction">Giảm độ trễ</string>
   <string name="sandfly_latency_reduction_summary">Giúp SandFly phản hồi nhanh hơn sau khi bạn chạm vào màn hình</string>
-  <string name="summary_pref_intonation">Đọc các chữ cái đã xoá bằng giọng có âm vực cao hơn</string>
   <string name="title_pref_brailledisplay">Màn hình chữ nổi</string>
   <string name="title_pref_brailleime">Bàn phím chữ nổi</string>
   <string name="summary_pref_brailleime_disabled">Thiết bị của bạn không hỗ trợ bàn phím chữ nổi</string>

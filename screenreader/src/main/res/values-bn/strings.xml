@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">টাইম ফর্ম্যাট</string>
   <string name="title_pref_latency_reduction">ডিলে কমানো</string>
   <string name="sandfly_latency_reduction_summary">স্ক্রিন টাচ করার পরে SandFly-কে দ্রুত সাড়া দেয়</string>
-  <string name="summary_pref_intonation">অক্ষর মোছার সময় উঁচু-স্বরে বলে শোনানো হবে</string>
   <string name="title_pref_brailledisplay">ব্রেইল ডিসপ্লে</string>
   <string name="title_pref_brailleime">ব্রেইল কীবোর্ড</string>
   <string name="summary_pref_brailleime_disabled">আপনার ডিভাইসে ব্রেইল কীবোর্ড কাজ করে না</string>

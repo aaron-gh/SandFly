@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Laika formāts</string>
   <string name="title_pref_latency_reduction">Samazināt aizkavi</string>
   <string name="sandfly_latency_reduction_summary">Ļaujiet SandFly reaģēt ātrāk pēc pieskaršanās ekrānam</string>
-  <string name="summary_pref_intonation">Izrunāt dzēstos burtus paaugstinātā balss tonī</string>
   <string name="title_pref_brailledisplay">Braila displejs</string>
   <string name="title_pref_brailleime">Braila tastatūra</string>
   <string name="summary_pref_brailleime_disabled">Jūsu ierīcē netiek atbalstīta Braila tastatūra.</string>
