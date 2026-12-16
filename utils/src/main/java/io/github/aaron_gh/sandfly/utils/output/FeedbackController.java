@@ -500,6 +500,7 @@ public class FeedbackController {
         mSpatialSoundPlayer = new SpatialSoundPlayer(mContext);
       }
       OutputMirror.sound(resourceName(resId));
+      OwnAudio.noteAudio();
       BluetoothKeepAwake.noteAudio();
       mSpatialSoundPlayer.play(resId, customSoundPath(resId), x, y, adjustedVolume);
     } else if (mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
@@ -516,6 +517,7 @@ public class FeedbackController {
   }
 
   private void playFromPool(int resId, float rate, float leftVolume, float rightVolume) {
+    OwnAudio.noteAudio();
     BluetoothKeepAwake.noteAudio();
     if (OutputMirror.getListener() != null) {
       OutputMirror.sound(resourceName(resId));

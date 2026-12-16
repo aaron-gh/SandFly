@@ -1516,7 +1516,9 @@ public class FailoverTextToSpeech {
       mHandler.onUtteranceCompleted(params.get(Engine.KEY_PARAM_UTTERANCE_ID), /* success= */ true);
       return;
     }
-    // For every voice, the emoji and language voices too.
+    // For every voice, the emoji and language voices too. Audio output's routing first, which the
+    // output check reads.
+    OwnAudio.noteAudio();
     speechOutput.speechStarted();
     BluetoothKeepAwake.noteAudio();
 
@@ -5144,7 +5146,9 @@ public class FailoverTextToSpeech {
     }
     allowDeviceSleep(utteranceId);
     flattenedTexts.remove(utteranceId);
-    // The time Bluetooth devices are kept awake counts from the end of speech.
+    // The time Bluetooth devices are kept awake, and Audio output's routing with the screen off,
+    // counts from the end of speech.
+    OwnAudio.noteAudio();
     BluetoothKeepAwake.noteAudio();
     for (FailoverTtsListener mListener : listeners) {
       mListener.onUtteranceCompleted(utteranceId, success);
