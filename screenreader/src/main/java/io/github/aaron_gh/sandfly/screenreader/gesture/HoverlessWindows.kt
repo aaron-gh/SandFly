@@ -70,6 +70,7 @@ object HoverlessWindows {
     hasStart = true
     coverStartPending = true
     coverItem = null
+    coverNode = null
     emptyCheckPending = true
     emptyCover = null
   }
@@ -80,6 +81,7 @@ object HoverlessWindows {
     hasStart = false
     coverStartPending = false
     coverItem = null
+    coverNode = null
     emptyCheckPending = false
     emptyCover = null
   }
@@ -156,12 +158,18 @@ object HoverlessWindows {
   fun itemOverSilentCover(focusable: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
     val now = SystemClock.uptimeMillis()
     // TikTok reports one touch as hovers entering the pager and then the frame within a few
-    // milliseconds. Both get the item found for the first.
+    // milliseconds. Both get the item found for the first. A further hover of the cover found for
+    // the first isn't checked again.
     val found = coverItem
-    if (found != null && now - coverItemTimeMs <= HOVER_BURST_MS && isSilentCover(focusable) != null) {
+    if (
+      found != null &&
+        now - coverItemTimeMs <= HOVER_BURST_MS &&
+        (focusable == coverNode || isSilentCover(focusable) != null)
+    ) {
       return found
     }
     coverItem = null
+    coverNode = null
     // Only the touch's first hover is at the finger's start position. A finger that starts on a
     // labelled button and slides onto a video surface must not take the button with it.
     if (!coverStartPending) {
@@ -185,6 +193,7 @@ object HoverlessWindows {
     }
     LogUtils.d(TAG, "Hover entered a silent cover; the item at %d, %d is focused", x, y)
     coverItem = item
+    coverNode = focusable
     coverItemTimeMs = now
     return item
   }
@@ -301,15 +310,16 @@ object HoverlessWindows {
   private var coverItem: AccessibilityNodeInfoCompat? = null
   private var coverItemTimeMs = 0L
 
+  /** The silent cover the touch's first hover entered, which [coverItem] was found for. */
+  private var coverNode: AccessibilityNodeInfoCompat? = null
+
   /**
    * Returns the root of [focusable]'s window if [focusable] is a silent cover: a view with nothing
-   * to speak, or a pager or list read only as its role, such as "Page", covering most of an app
-   * window that holds the finger's start position. Otherwise null.
+   * to speak, a pager or list read only as its role, such as "Page", or a view that reads only text
+   * that other items show, covering most of an app window that holds the finger's start position.
+   * Otherwise null.
    */
   private fun isSilentCover(focusable: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
-    if (!focusable.isScrollable && AccessibilityNodeInfoUtils.isSpeakingNode(focusable, null)) {
-      return null
-    }
     val window = AccessibilityNodeInfoUtils.getWindow(focusable) ?: return null
     if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
       return null
@@ -322,13 +332,85 @@ object HoverlessWindows {
     ) {
       return null
     }
-    return window.root
+    if (
+      !focusable.isScrollable &&
+        AccessibilityNodeInfoUtils.isSpeakingNode(focusable, null) &&
+        !speaksOnlyTextOfOtherItems(focusable, windowBounds)
+    ) {
+      return null
+    }
+    // The root is reached through the cover's ancestors, which Android has already sent with the
+    // hover. Asking the window for its root fetches many of its nodes with it: on TikTok's video
+    // opened from a profile, with the profile still in the window, that took about 15 ms.
+    val path = pathToRoot(focusable)
+    return if (path.size > MAX_DEPTH) window.root else path.last()
   }
 
   /**
-   * Whether [node] is a silent cover of its window: a view with nothing to speak, or a pager or
-   * list read only as its role, covering most of an app window. TikTok's first item in its window
-   * is such a frame, read as "Unlabelled" whenever the app opens.
+   * Whether [cover] reads only text that other items show: it has no label or state of its own,
+   * and each text it reads, from descendants with no action of their own, lies inside an item of
+   * its own with an action that is smaller than most of [windowBounds]. Touching that item reads
+   * the text, so the cover itself has nothing to say. Text not found within [MAX_READ_NODES] nodes
+   * counts as the cover's own.
+   *
+   * TikTok's video page opened from a profile or a search has a clickable frame as large as the
+   * window around the feed's page, whose only text is the "Add comment..." field at its bottom. The
+   * field can't be focused; the comment bar drawn over it can. The frame was read as "Add
+   * comment..., Edit box" when the video opened and for every touch on the video.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun speaksOnlyTextOfOtherItems(cover: AccessibilityNodeInfoCompat, windowBounds: Rect): Boolean {
+    if (
+      !TextUtils.isEmpty(cover.text) ||
+        !TextUtils.isEmpty(cover.contentDescription) ||
+        !TextUtils.isEmpty(cover.stateDescription)
+    ) {
+      return false
+    }
+    val queue = ArrayDeque<AccessibilityNodeInfoCompat>()
+    for (i in 0 until cover.childCount) {
+      cover.getChild(i)?.let(queue::add)
+    }
+    val items = ArrayList<Rect>()
+    val texts = ArrayList<Rect>()
+    var read = 0
+    while (queue.isNotEmpty()) {
+      if (++read > MAX_READ_NODES) {
+        return false
+      }
+      val node = queue.removeFirst()
+      // An item of its own reads its own text; the cover doesn't read it.
+      if (node.isFocusable || node.isClickable || node.isLongClickable || node.isScreenReaderFocusable) {
+        val bounds = Rect().also(node::getBoundsInScreen)
+        // A view as large as the window, such as TikTok's "Video", isn't where any text is shown.
+        if (!coversMostOf(bounds, windowBounds)) {
+          items.add(bounds)
+        }
+        continue
+      }
+      if (!TextUtils.isEmpty(node.text) || !TextUtils.isEmpty(node.contentDescription)) {
+        texts.add(Rect().also(node::getBoundsInScreen))
+      }
+      for (i in 0 until node.childCount) {
+        node.getChild(i)?.let(queue::add)
+      }
+    }
+    if (texts.isEmpty()) {
+      return false
+    }
+    val shownByItems = texts.all { text -> items.any { it.contains(text) } }
+    if (shownByItems) {
+      LogUtils.v(TAG, "The cover reads only text that other items show: %s", cover)
+    }
+    return shownByItems
+  }
+
+  /**
+   * Whether [node] is a silent cover of its window: a view with nothing to speak, a pager or list
+   * read only as its role, or a view that reads only text that other items show, covering most of
+   * an app window. TikTok's first item in its window is such a frame, read as "Unlabelled" whenever
+   * the app opens.
    */
   @JvmStatic
   fun coversWindowSilently(node: AccessibilityNodeInfoCompat): Boolean {
@@ -336,16 +418,18 @@ object HoverlessWindows {
     // silent.
     val readOnlyAsRole =
       node.isScrollable && TextUtils.isEmpty(node.text) && TextUtils.isEmpty(node.contentDescription)
-    if (!readOnlyAsRole && AccessibilityNodeInfoUtils.isSpeakingNode(node, null)) {
-      return false
-    }
     val window = AccessibilityNodeInfoUtils.getWindow(node) ?: return false
     if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
       return false
     }
     val windowBounds = Rect().also(window::getBoundsInScreen)
     val nodeBounds = Rect().also(node::getBoundsInScreen)
-    return coversMostOf(nodeBounds, windowBounds)
+    if (!coversMostOf(nodeBounds, windowBounds)) {
+      return false
+    }
+    return readOnlyAsRole ||
+      !AccessibilityNodeInfoUtils.isSpeakingNode(node, null) ||
+      speaksOnlyTextOfOtherItems(node, windowBounds)
   }
 
   /**

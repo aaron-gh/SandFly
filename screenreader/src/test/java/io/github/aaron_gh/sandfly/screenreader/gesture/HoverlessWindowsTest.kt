@@ -329,6 +329,27 @@ class HoverlessWindowsTest {
   }
 
   @Test
+  fun silentCover_theAppsFurtherHoversOfTheSameCover_areNotCheckedAgain() {
+    val (outer, like, _, _) = profileVideoPage()
+    HoverlessWindows.onTouchExplorationRequested(980f, 1390f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(like), coverItemFor(outer))
+    // Checking the cover again would now find a label of its own; the hover of the same touch
+    // keeps the item found for its first.
+    outer.contentDescription = "Profile video"
+    assertEquals(AccessibilityNodeInfoCompat.wrap(like), coverItemFor(outer))
+  }
+
+  @Test
+  fun silentCover_aFurtherHoverOfAnotherViewThatIsNoCover_keepsItsHover() {
+    val (frame, like, _) = tikTokPage()
+    HoverlessWindows.onTouchExplorationRequested(980f, 1390f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(like), coverItemFor(frame))
+    val labelled = clickable(node(SCREEN)).apply { contentDescription = "Dialog" }
+    shadowOf(root).addChild(labelled)
+    assertNull(coverItemFor(labelled))
+  }
+
+  @Test
   fun silentCover_aFingerThatStartsOnAButtonAndSlidesOntoTheCover_doesNotTakeTheButton() {
     val (frame, like, _) = tikTokPage()
     HoverlessWindows.onTouchExplorationRequested(980f, 1390f)
@@ -472,6 +493,97 @@ class HoverlessWindowsTest {
         strategy,
         io.github.aaron_gh.sandfly.utils.Filter.node { true },
       ),
+    )
+  }
+
+  /**
+   * TikTok's video page opened from a profile: a clickable frame as large as the window holds the
+   * feed's page and a comment bar at the bottom, whose "Add comment..." field can't be focused and
+   * lies inside the bar's clickable item. Returns the outer frame, the page's Like button and its
+   * "Video" view, and the comment bar's item.
+   */
+  private fun profileVideoPage(withBarItem: Boolean = true): List<AccessibilityNodeInfo> {
+    val outer = clickable(node(SCREEN))
+    shadowOf(root).addChild(outer)
+    val page = node(Rect(0, 0, 1080, 2280))
+    outer.addChild(page)
+    val (_, like, video) = tikTokPage(page)
+    val bar = node(Rect(0, 2290, 1080, 2400))
+    outer.addChild(bar)
+    val barItem = clickable(node(Rect(40, 2290, 1040, 2400)))
+    if (withBarItem) {
+      bar.addChild(barItem)
+    }
+    bar.addChild(
+      node(Rect(80, 2300, 700, 2390)).apply {
+        className = "android.widget.EditText"
+        text = "Add comment..."
+      }
+    )
+    return listOf(outer, like, video, barItem)
+  }
+
+  @Test
+  fun coverThatReadsOnlyTheCommentFieldUnderTheCommentBar_isASilentCover() {
+    val (outer, _, _, _) = profileVideoPage()
+    val outerCompat = AccessibilityNodeInfoCompat.wrap(outer)
+    assertTrue(HoverlessWindows.speaksOnlyTextOfOtherItems(outerCompat, SCREEN))
+    assertTrue(HoverlessWindows.coversWindowSilently(outerCompat))
+  }
+
+  @Test
+  fun coverThatReadsOnlyTheCommentField_focusesTheVideoOrButtonUnderTheFinger() {
+    val (outer, like, video, _) = profileVideoPage()
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(video), coverItemFor(outer))
+    HoverlessWindows.onTouchExplorationRequested(980f, 1390f)
+    assertEquals(AccessibilityNodeInfoCompat.wrap(like), coverItemFor(outer))
+  }
+
+  @Test
+  fun coverThatReadsOnlyTheCommentField_firstFocusGoesToAnItemRead() {
+    val (outer, _, _, _) = profileVideoPage()
+    val strategy =
+      io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy(
+        AccessibilityNodeInfoCompat.wrap(root)
+      )
+    val filter =
+      io.github.aaron_gh.sandfly.utils.Filter.node {
+        io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.shouldFocusNode(it)
+      }
+    val outerCompat = AccessibilityNodeInfoCompat.wrap(outer)
+    val focused = HoverlessWindows.firstSpokenItemAfterSilentCover(outerCompat, strategy, filter)
+    assertFalse(focused == outerCompat)
+  }
+
+  @Test
+  fun coverWithTextNotShownByAnotherItem_isNoSilentCover() {
+    val (outer, _, _, _) = profileVideoPage(withBarItem = false)
+    val outerCompat = AccessibilityNodeInfoCompat.wrap(outer)
+    assertFalse(HoverlessWindows.speaksOnlyTextOfOtherItems(outerCompat, SCREEN))
+    assertFalse(HoverlessWindows.coversWindowSilently(outerCompat))
+    HoverlessWindows.onTouchExplorationRequested(400f, 600f)
+    assertNull(coverItemFor(outer))
+  }
+
+  @Test
+  fun textUnderAnItemAsLargeAsTheWindow_isTheCoversOwn() {
+    val outer = clickable(node(SCREEN))
+    shadowOf(root).addChild(outer)
+    val video = clickable(node(SCREEN)).apply { contentDescription = "Video" }
+    outer.addChild(video)
+    outer.addChild(node(Rect(80, 1000, 700, 1100)).apply { text = "Caption" })
+    assertFalse(
+      HoverlessWindows.speaksOnlyTextOfOtherItems(AccessibilityNodeInfoCompat.wrap(outer), SCREEN)
+    )
+  }
+
+  @Test
+  fun coverWithALabel_isNoCoverThatReadsOthersText() {
+    val (outer, _, _, _) = profileVideoPage()
+    outer.contentDescription = "Post"
+    assertFalse(
+      HoverlessWindows.speaksOnlyTextOfOtherItems(AccessibilityNodeInfoCompat.wrap(outer), SCREEN)
     )
   }
 
