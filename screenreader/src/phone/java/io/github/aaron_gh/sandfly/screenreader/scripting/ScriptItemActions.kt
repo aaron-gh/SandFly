@@ -156,7 +156,8 @@ class ScriptItemActions(
       }
 
   private fun fromScripts(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> {
-    val chain = scripts.ifEmpty { return emptyList() }
+    val viewId = node.viewIdResourceName
+    val chain = scripts.filter { it.matchesHookFilter(HOOK, viewId) }.ifEmpty { return emptyList() }
     if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     return handler

@@ -189,8 +189,13 @@ class ScriptManager(
     if (!speechHooks.hasListeners("focus")) {
       return said
     }
+    val viewId = node.viewIdResourceName
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
-    return speechHooks.rewrite("focus", (said ?: speech).toString()) {
+    return speechHooks.rewrite(
+      "focus",
+      (said ?: speech).toString(),
+      { it.matchesHookFilter("focus", viewId) },
+    ) {
       it.snapshotIfAllowed(copy)
     } ?: said
   }

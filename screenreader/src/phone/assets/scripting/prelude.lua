@@ -835,6 +835,108 @@ local function handler_name(name)
   return 'on' .. upper(sub(name, 1, 1)) .. sub(name, 2)
 end
 
+-- Hooks whose functions can take a filter on the id of the item. SandFly gives the filters of all
+-- of a hook's functions with the hook names, and calls the script only for items one of them takes.
+local FILTERED_HOOKS = { focus = true, actions = true }
+local MAX_FILTER_IDS = 100
+
+-- The texts of a filter's key, as a list, or nil and what is wrong.
+local function filter_texts(value, key)
+  if value == nil then
+    return nil
+  end
+  if type(value) == 'string' then
+    value = { value }
+  end
+  local wrong = key .. ' is a text or a list of texts'
+  if type(value) ~= 'table' then
+    return nil, wrong
+  end
+  local list = {}
+  for _, text in ipairs(value) do
+    if type(text) ~= 'string' or text == '' then
+      return nil, wrong
+    end
+    list[#list + 1] = text
+  end
+  if #list > MAX_FILTER_IDS then
+    return nil, key .. ' takes up to ' .. MAX_FILTER_IDS .. ' texts'
+  end
+  return #list > 0 and list or nil
+end
+
+-- { id, idContains } from a script, or nil and what is wrong.
+local function filter_of(spec)
+  for key in pairs(spec) do
+    if key ~= 'id' and key ~= 'idContains' then
+      return nil, 'A filter has id and idContains, not ' .. tostring(key)
+    end
+  end
+  local ids, wrong = filter_texts(rawget(spec, 'id'), 'id')
+  if wrong then
+    return nil, wrong
+  end
+  local parts
+  parts, wrong = filter_texts(rawget(spec, 'idContains'), 'idContains')
+  if wrong then
+    return nil, wrong
+  end
+  if not ids and not parts then
+    return nil, 'A filter needs id or idContains'
+  end
+  return { id = ids, idContains = parts }
+end
+
+-- Whether the item with the id view_id passes filter. An id without a colon is compared with the
+-- part after :id/, as in rules.
+local function filter_takes(filter, view_id)
+  if not filter then
+    return true
+  end
+  if type(view_id) ~= 'string' then
+    return false
+  end
+  local _, e = find(view_id, ':id/', 1, true)
+  local short = e and sub(view_id, e + 1) or view_id
+  for _, id in ipairs(filter.id or {}) do
+    if id == (find(id, ':', 1, true) and view_id or short) then
+      return true
+    end
+  end
+  for _, part in ipairs(filter.idContains or {}) do
+    if find(view_id, part, 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+-- The filter of each hook whose functions all have one, joined.
+local function hook_filters()
+  local filters = {}
+  for name in pairs(FILTERED_HOOKS) do
+    local list = handlers[name]
+    local ids, parts = {}, {}
+    local all = #list > 0
+    for _, handler in ipairs(list) do
+      if not handler.filter then
+        all = false
+        break
+      end
+      for _, id in ipairs(handler.filter.id or {}) do
+        ids[#ids + 1] = id
+      end
+      for _, part in ipairs(handler.filter.idContains or {}) do
+        parts[#parts + 1] = part
+      end
+    end
+    if all then
+      filters[name] = { id = ids, idContains = parts }
+    end
+  end
+  return filters
+end
+
 local function sync_hooks()
   local names, ids = {}, {}
   for _, name in ipairs(HOOKS) do
@@ -851,20 +953,30 @@ local function sync_hooks()
     controls[#controls + 1] = id
   end
   sort(controls)
-  send('hooks', { names = names, commands = ids, controls = controls })
+  send('hooks', { names = names, commands = ids, controls = controls, filters = hook_filters() })
 end
 
 local function listen(name)
-  return function(fn)
+  return function(first, second)
+    local fn, filter = first, nil
+    if FILTERED_HOOKS[name] and type(first) == 'table' then
+      local wrong
+      filter, wrong = filter_of(first)
+      if not filter then
+        error(handler_name(name) .. ': ' .. wrong, 2)
+      end
+      fn = second
+    end
     if type(fn) ~= 'function' then
       error(handler_name(name) .. ' needs a function', 2)
     end
     local list = handlers[name]
-    list[#list + 1] = fn
+    local handler = { fn = fn, filter = filter }
+    list[#list + 1] = handler
     sync_hooks()
     return function()
-      for i, f in ipairs(list) do
-        if f == fn then
+      for i, h in ipairs(list) do
+        if h == handler then
           remove(list, i)
           sync_hooks()
           return
@@ -937,8 +1049,8 @@ local function call_now(where, fn, ...)
 end
 
 local function notify(name, ...)
-  for _, fn in ipairs(handlers[name]) do
-    spawn(handler_name(name), fn, ...)
+  for _, handler in ipairs(handlers[name]) do
+    spawn(handler_name(name), handler.fn, ...)
   end
 end
 
@@ -966,10 +1078,13 @@ local function speech_of(result, text)
   return concat(parts, ' ')
 end
 
-local function rewrite(name, args_of, input)
+-- view_id is the id of the item the speech is for, which the filters of the functions look at.
+local function rewrite(name, args_of, input, view_id)
   local text = input
-  for _, fn in ipairs(handlers[name]) do
-    text = speech_of(call_now(handler_name(name), fn, args_of(text)), text)
+  for _, handler in ipairs(handlers[name]) do
+    if filter_takes(handler.filter, view_id) then
+      text = speech_of(call_now(handler_name(name), handler.fn, args_of(text)), text)
+    end
   end
   if text == input then
     return nil
@@ -1050,8 +1165,11 @@ end
 local function offer_actions(data)
   local item = node(data.node)
   local offered, titles, first = {}, {}, {}
-  for _, fn in ipairs(handlers.actions) do
-    collect(call_now('onActions', fn, item), item, offered, titles, first)
+  local view_id = item and rawget(item, 'id')
+  for _, handler in ipairs(handlers.actions) do
+    if filter_takes(handler.filter, view_id) then
+      collect(call_now('onActions', handler.fn, item), item, offered, titles, first)
+    end
   end
   return { offer = keep_offer(offered), titles = titles, first = first }
 end
@@ -1965,7 +2083,8 @@ end
 
 local dispatchers = {
   focus = function(data)
-    return rewrite('focus', function(text) return node(data.arg), text end, data.text)
+    local item = node(data.arg)
+    return rewrite('focus', function(text) return item, text end, data.text, item and rawget(item, 'id'))
   end,
   speech = function(data)
     return rewrite('speech', function(text) return text end, data.text)

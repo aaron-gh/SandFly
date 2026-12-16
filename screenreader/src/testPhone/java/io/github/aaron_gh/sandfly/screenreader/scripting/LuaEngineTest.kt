@@ -319,6 +319,72 @@ class LuaEngineTest {
   }
 
   @Test
+  fun aFilteredFocusHookRunsOnlyForTheIdsItTakes() {
+    run(
+      """
+      sf.onFocus({ id = 'timestamp' }, function(item, text) return { before = 'Sent' } end)
+      sf.onFocus({ idContains = { 'badge', 'count' } }, function(item, text) return { after = 'new' } end)
+      """
+    )
+    fun focus(id: String?): String? =
+      dispatch(
+          "focus",
+          JSONObject().put("text", "x").put("arg", JSONObject().put("handle", 1).put("id", id ?: JSONObject.NULL)),
+        )
+        ?.let { JSONObject(it).getString("text") }
+    assertEquals("Sent x", focus("com.app:id/timestamp"))
+    assertEquals("x new", focus("com.app:id/unread_count"))
+    assertNull(focus("com.app:id/timestamp_old"))
+    assertNull(focus(null))
+    val filters = host.calls.last { it.first == "hooks" }.second!!.getJSONObject("filters")
+    val filter = filters.getJSONObject("focus")
+    assertEquals("""["timestamp"]""", filter.getJSONArray("id").toString())
+    assertEquals("""["badge","count"]""", filter.getJSONArray("idContains").toString())
+    val parsed = HookNodeFilter.parseAll(filters).getValue("focus")
+    assertTrue(parsed.matches("com.app:id/timestamp"))
+    assertTrue(parsed.matches("com.app:id/unread_count"))
+    assertFalse(parsed.matches("com.app:id/title"))
+  }
+
+  @Test
+  fun aHookWithAFunctionWithoutAFilterIsCalledForEveryItem() {
+    run(
+      """
+      sf.onActions({ id = 'row' }, function(item) return { { title = 'Reply', run = function() end } } end)
+      sf.onActions(function(item) return { { title = 'Copy', run = function() end } } end)
+      local stop = sf.onFocus({ id = 'com.app:id/row' }, function() end)
+      stop()
+      """
+    )
+    val hooks = host.calls.last { it.first == "hooks" }.second!!
+    // An empty Lua table is encoded as [].
+    assertEquals(0, hooks.optJSONObject("filters")?.length() ?: 0)
+    val node = JSONObject().put("handle", 1).put("id", "com.app:id/other")
+    val answer = JSONObject(dispatch("actions", JSONObject().put("node", node))!!)
+    val titles = answer.getJSONArray("titles")
+    assertEquals(listOf("Copy"), List(titles.length()) { titles.getString(it) })
+  }
+
+  @Test
+  fun aFilterNeedsIdOrIdContainsWithTexts() {
+    run(
+      """
+      local results = {}
+      for _, filter in ipairs({ {}, { ids = 'x' }, { id = 5 }, { idContains = '' } }) do
+        results[#results + 1] = tostring(pcall(sf.onFocus, filter, function() end))
+      end
+      local many = {}
+      for i = 1, 101 do many[i] = 'id' .. i end
+      results[#results + 1] = tostring(pcall(sf.onActions, { id = many }, function() end))
+      results[#results + 1] = tostring(pcall(sf.onSpeech, { id = 'x' }, function() end))
+      results[#results + 1] = tostring(pcall(sf.onFocus, { id = { 'a', 'b' }, idContains = 'c' }, function() end))
+      sf.speak(table.concat(results, ','))
+      """
+    )
+    assertEquals(listOf("false,false,false,false,false,false,true"), host.spoken())
+  }
+
+  @Test
   fun actionsMarkedFirstAreListedAsFirst() {
     run(
       """

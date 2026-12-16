@@ -83,6 +83,9 @@ class ScriptRuntime(
   var readingControls: Set<String> = emptySet()
     private set
 
+  // The ids the functions of onFocus and onActions take, set on the script thread, read on main.
+  @Volatile private var hookFilters: Map<String, HookNodeFilter> = emptyMap()
+
   private val addedRules = LinkedHashMap<Int, ScriptRule>()
   private var nextRule = 1
 
@@ -141,6 +144,10 @@ class ScriptRuntime(
       if (script.manifest.onDemand) manager.scheduleOnDemandRelease()
     }
   }
+
+  /** Whether a function of [hook] can take the item with [viewId], by the filters it was added with. */
+  fun matchesHookFilter(hook: String, viewId: String?): Boolean =
+    hookFilters[hook]?.matches(viewId) ?: true
 
   fun notify(hook: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
     if (hook in hooks) dispatch(hook, data, timeLimitMs) else null
@@ -245,6 +252,7 @@ class ScriptRuntime(
       hooks = it.optJSONArray("names").strings().toSet()
       commands = it.optJSONArray("commands").strings().toSet()
       readingControls = it.optJSONArray("controls").strings().toSet()
+      hookFilters = HookNodeFilter.parseAll(it.optJSONObject("filters"))
       manager.onHooksChanged()
     }
     on("manifest") { JSONObject(script.manifest.json) }
