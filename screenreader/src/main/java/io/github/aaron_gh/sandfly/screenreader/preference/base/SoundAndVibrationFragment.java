@@ -51,6 +51,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import kotlin.Unit;
+import kotlin.jvm.functions.Function0;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment to display sound and vibration settings. */
@@ -103,6 +104,16 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
         } else if (TextUtils.equals(key, BluetoothKeepAwake.PREF_DURATION)) {
           updateKeepAwakeNoisePreference();
         }
+      };
+
+  /** Updates the settings that use Shizuku when Shizuku starts, stops or allows SandFly. */
+  private final Function0<Unit> shizukuStateListener =
+      () -> {
+        if (isAdded()) {
+          updateSpeakerphonePreference();
+          updateResetAccessibilityAudioPreference();
+        }
+        return Unit.INSTANCE;
       };
 
   private final AudioDeviceCallback audioDeviceCallback =
@@ -400,6 +411,7 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
     updateSpeakerDevicesOutputPreference();
     updateSpeakerphonePreference();
     updateResetAccessibilityAudioPreference();
+    ShizukuGrants.addStateListener(shizukuStateListener);
     Preference audioPref =
         PreferenceSettingsUtils.findPreference(activity, getString(R.string.pref_audio_output_device_key));
     if (audioPref instanceof ListPreference) {
@@ -430,6 +442,7 @@ public class SoundAndVibrationFragment extends SandFlyBaseFragment {
   @Override
   public void onPause() {
     super.onPause();
+    ShizukuGrants.removeStateListener(shizukuStateListener);
     prefs.unregisterOnSharedPreferenceChangeListener(sharedPreferenceChangeListener);
 
     FragmentActivity activity = getActivity();
