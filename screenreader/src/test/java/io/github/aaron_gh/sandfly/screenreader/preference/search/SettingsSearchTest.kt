@@ -132,4 +132,75 @@ class SettingsSearchTest {
   fun emptyQueryFindsNothing() {
     assertEquals(emptyList<Int>(), SettingsSearch.find(listOf(Candidate("Speech")), SettingsSearch.words("  ")))
   }
+
+  private fun find(names: List<String>, query: String): List<Int> =
+    SettingsSearch.find(names.map { Candidate(it) }, SettingsSearch.words(query))
+
+  @Test
+  fun exactNameThenNamePrefixThenWholeWord() {
+    val names = listOf("Keyboard echo", "Echo when typing", "Echo", "Typing echo")
+    assertEquals(listOf(2, 1, 0, 3), find(names, "echo"))
+  }
+
+  @Test
+  fun wholeWordThenWordStartThenInsideWord() {
+    val names = listOf("Autoread", "Fast reading", "Fast read")
+    assertEquals(listOf(2, 1, 0), find(names, "read"))
+  }
+
+  @Test
+  fun manyWordsRankByTheWeakestWord() {
+    val names = listOf("Autoread fast mode", "Read fast", "Fast reading mode")
+    // "Read fast" is the words; "Fast reading mode" has both at word starts; "Autoread" has "read"
+    // only inside a word.
+    assertEquals(listOf(1, 2, 0), find(names, "read fast"))
+  }
+
+  @Test
+  fun typosAreFoundLast() {
+    val names = listOf("Speach rate", "Speech rate", "Speech volume")
+    assertEquals(listOf(1, 2, 0), find(names, "speech"))
+    assertEquals(listOf(0, 1), find(names, "rate speach"))
+  }
+
+  @Test
+  fun typosAreFoundInDetailsToo() {
+    val candidates = listOf(Candidate("Swipe up then right", listOf("Read from top")))
+    assertEquals(listOf(0), SettingsSearch.find(candidates, SettingsSearch.words("raed")))
+  }
+
+  @Test
+  fun swappedLettersAreOneTypo() {
+    assertEquals(1, SettingsSearch.editDistance("vibrtaion", "vibration", 2))
+    assertEquals(listOf(0), find(listOf("Vibration"), "vibrtaion"))
+  }
+
+  @Test
+  fun wordsOfFewerThanFourLettersAreOnlyFoundAsTyped() {
+    assertEquals(emptyList<Int>(), find(listOf("Fan"), "fen"))
+    assertEquals(listOf(0), find(listOf("Rate"), "rqte"))
+  }
+
+  @Test
+  fun typoLimitsByWordLength() {
+    assertEquals(0, SettingsSearch.typoDistance("tex"))
+    assertEquals(1, SettingsSearch.typoDistance("text"))
+    assertEquals(1, SettingsSearch.typoDistance("braille"))
+    assertEquals(2, SettingsSearch.typoDistance("keyboard"))
+    assertEquals(0, SettingsSearch.typoDistance("x".repeat(41)))
+    // Two typos are too many for a word of six letters.
+    assertEquals(emptyList<Int>(), find(listOf("Speech"), "spaach"))
+    // A word of eight letters is found with two, where its first letter is right.
+    assertEquals(listOf(0), find(listOf("Keyboard"), "kayboerd"))
+    assertEquals(listOf(0), find(listOf("Keyboard"), "neyboard"))
+    assertEquals(emptyList<Int>(), find(listOf("Keyboard"), "neybaard"))
+  }
+
+  @Test
+  fun editDistanceStopsAboveTheLimit() {
+    assertEquals(0, SettingsSearch.editDistance("speech", "speech", 1))
+    assertEquals(1, SettingsSearch.editDistance("speech", "speach", 1))
+    assertEquals(2, SettingsSearch.editDistance("speech", "volume", 1))
+    assertEquals(3, SettingsSearch.editDistance("ab", "abcde", 2))
+  }
 }
