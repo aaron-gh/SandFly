@@ -19,7 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.commands
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
+import io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectory
@@ -27,11 +29,13 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemDirectoryFragment
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
 import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
 import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
+import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.base.KeyboardShortcutDialogPreference
 import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
@@ -113,7 +117,14 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
 
   override fun build(screen: PreferenceGroup) {
     val gestures = app?.gestures.orEmpty()
-    addGestures(screen.category(R.string.command_gestures), gestures) { save(gestures = it) }
+    // Opens the row of the gesture performed.
+    screen.action(getString(R.string.command_perform_gesture)) {
+      PerformGesture.chooseRow(this) { AppGestures.rowGestureKey(it.key) }
+    }.isEnabled = PerformGesture.isAvailable()
+    // The categories and rows of the Gestures screen, with the list of commands it opens.
+    for (category in categories) {
+      addCategory(screen, category)
+    }
 
     val keys = app?.keys.orEmpty()
     val keyCategory = screen.category(R.string.title_pref_manage_keyboard_shortcuts)
@@ -155,6 +166,36 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
         }
         confirmDeleteAll(gestures.size + keys.size, remove)
       }
+    }
+    collapseCategories(screen)
+  }
+
+  private fun addCategory(parent: PreferenceGroup, category: CommandBindings.GestureCategory) {
+    val context = requireContext()
+    val group = AccessibilitySuitePreferenceCategory(context)
+    // The Gestures screen's key, which keeps whether it is expanded.
+    group.key = category.key
+    group.title = category.title
+    parent.addPreference(group)
+    for (slot in category.gestures) {
+      val key = AppGestures.rowKey(packageName, slot.baseKey)
+      GestureListPreference(context, key, slot.name, GestureProfiles.DEFAULT_VALUE).also {
+        it.isPersistent = false
+        it.isIconSpaceReserved = false
+        it.setCommandWithoutProfile(slot.value(context, prefs))
+        group.addPreference(it)
+      }
+    }
+    for (subcategory in category.subcategories) {
+      addCategory(group, subcategory)
+    }
+  }
+
+  override fun onDisplayPreferenceDialog(preference: Preference) {
+    if (preference is GestureListPreference) {
+      GestureListPreference.showCommandList(this, preference)
+    } else {
+      super.onDisplayPreferenceDialog(preference)
     }
   }
 

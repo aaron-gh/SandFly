@@ -371,7 +371,7 @@ Under **Gestures** > **Shake**, **Shake** runs a command when you shake the phon
 
 ### Gestures in apps
 
-**Gestures** > **Gestures in apps** gives a gesture or keyboard shortcut a different command while one app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. **Unassigned** makes the gesture do nothing in the app. The **Gestures for this app** command, in the SandFly menu by default, opens the screen of the app in front.
+**Gestures** > **Gestures in apps** gives a gesture or keyboard shortcut a different command while one app is in front. In the notification shade, quick settings and the lock screen, the gestures of the System UI app apply. The screen of an app lists the gestures in the collapsed categories of the **Gestures** screen, each **Default** until set. **Unassigned** makes the gesture do nothing in the app. The **Gestures for this app** command, in the SandFly menu by default, opens the screen of the app in front.
 
 The **List gestures** command, in the **SandFly** category, lists the gestures that run a command in the gesture profile in use, by the categories of the **Gestures** screen, each with its command. **List gestures in this app** lists the gestures that **Gestures in apps** gives the app in front. Activating a gesture in either list runs its command in the app.
 

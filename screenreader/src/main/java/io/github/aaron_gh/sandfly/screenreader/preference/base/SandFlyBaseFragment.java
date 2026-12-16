@@ -151,12 +151,23 @@ public abstract class SandFlyBaseFragment extends BasePreferencesFragment {
    */
   protected void collapseCategories() {
     PreferenceScreen screen = getPreferenceScreen();
+    if (screen != null) {
+      collapseCategories(screen);
+    }
+  }
+
+  /**
+   * Collapses every category of {@code group}, and the categories inside them: for a screen built
+   * into a group that then replaces the rows of the screen shown. Call after the preferences have
+   * their final visibility.
+   */
+  protected void collapseCategories(PreferenceGroup group) {
     Context context = getContext();
-    if (screen == null || context == null) {
+    if (context == null) {
       return;
     }
     collapseCategories(
-        screen,
+        group,
         context.getString(R.string.category_collapsed),
         context.getString(R.string.category_expanded));
   }

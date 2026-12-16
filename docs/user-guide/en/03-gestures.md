@@ -236,8 +236,8 @@ On a watch, the screen also has **Reserve gestures for Vibration Watch**; see []
 **Perform gesture** chooses a gesture by making it, instead of finding it in a list. It is at the top of:
 
 - **Choose gesture** and **Choose Quick Tasks gesture** on the screen of a command in **Commands**. SandFly then asks to assign the gesture, or to replace the command it runs. See [](#commands-assign).
-- **Choose gesture** on the screen of an app in **Gestures in apps** and of a rule in **Gestures on items**. The list of command categories then opens, with the name of the gesture as its title. See [](#gestures-in-apps) and [](#gestures-on-items).
-- The **Gestures** screen, the screen of a gesture profile and **Gestures** > **Quick Tasks**. The list of commands of the gesture then opens.
+- **Choose gesture** on the screen of a rule in **Gestures on items**. The list of command categories then opens, with the name of the gesture as its title. See [](#gestures-on-items).
+- The **Gestures** screen, the screen of a gesture profile, the screen of an app in **Gestures in apps** and **Gestures** > **Quick Tasks**. The list of commands of the gesture then opens.
 - **Gesture** under **Defaults when shared** on the screen of a command of a built script. SandFly then asks to make it the default gesture. See [](#scripts-builder-commands).
 
 After you choose **Perform gesture**, the **Perform gesture** dialog opens. Make the gesture. Its command doesn't run.
@@ -335,11 +335,9 @@ To add gestures for an app:
 
 1. Go to **Gestures** > **Gestures in apps**.
 2. Choose **Add app**, and choose the app.
-3. Under **Gestures**, choose **Add gesture**. The list shows each gesture with its command.
-4. Choose a gesture, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
-5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing in the app.
+3. Change the gestures you want, as on the **Gestures** screen. The gestures are in the categories of the **Gestures** screen, collapsed each time the screen opens. **Perform gesture**, at the top of the screen of the app, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture on the screen of the app shows its command in the app. Activate it for **Choose command** and **Remove**. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
+Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
@@ -354,7 +352,7 @@ To add a rule for an item:
 1. Move focus to the item.
 2. Run the **Gestures for this item** command, or open the SandFly menu and choose **Gestures for this item**. It is off in the SandFly menu by default; see [](#commands-edit-menu).
 3. The screen of the rule opens, named after the description, text or resource ID of the item. If a rule has the same condition, its screen opens instead of a new one.
-4. Under **Gestures**, choose **Add gesture**, then choose a gesture, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
+4. Under **Gestures**, choose **Add gesture**, then choose a category of the **Gestures** screen and a gesture in it, or choose **Perform gesture** and make the gesture. See [](#gestures-perform).
 5. Choose a category of commands, then a command. **Unassigned** makes the gesture do nothing on the item.
 
 The condition of the new rule has these tests:
