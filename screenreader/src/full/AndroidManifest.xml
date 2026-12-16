@@ -7,6 +7,9 @@
 
     <!-- Used by the updater to install new development builds. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12 and later install an update without the prompt when SandFly is the installer
+         of record. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application>
         <receiver

@@ -41,7 +41,9 @@ import org.json.JSONObject
  * Updates the add-on from SandFly's stable GitHub releases, which carry sandfly-addon.apk. A check
  * runs at most once a day when SandFly connects to the add-on, and posts a notification when a
  * newer build is out; the update is installed from the add-on's screen, since Android shows the
- * install confirmation only for an app in the foreground.
+ * install confirmation only for an app in the foreground. On Android 12 and later, the update installs
+ * without the confirmation when the add-on is its own installer of record, which it is after it
+ * installed one update.
  */
 object AddonUpdater {
   private const val TAG = "SandFlyAddonUpdate"
@@ -107,7 +109,8 @@ object AddonUpdater {
 
   /**
    * Downloads [update], checks that it is a newer add-on signed with the same key, and hands it to
-   * Android's installer, which asks the user to confirm. [done] gets whether it got that far.
+   * Android's installer, which asks the user to confirm unless the add-on installed itself before.
+   * [done] gets whether it got that far.
    */
   fun install(context: Context, update: Update, done: (Boolean) -> Unit) {
     val app = context.applicationContext
@@ -231,9 +234,26 @@ object AddonUpdater {
 
   private fun startSession(context: Context, apk: File) {
     val installer = context.packageManager.packageInstaller
+    // A session from an earlier install that wasn't confirmed. Installs run one at a time.
+    val sessions =
+      try {
+        installer.mySessions
+      } catch (e: RuntimeException) {
+        emptyList()
+      }
+    for (stale in sessions) {
+      try {
+        installer.abandonSession(stale.sessionId)
+      } catch (e: RuntimeException) {
+        Log.w(TAG, "Cannot abandon session ${stale.sessionId}: $e")
+      }
+    }
     val params =
       PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
         setAppPackageName(context.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+          setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
       }
     val sessionId = installer.createSession(params)
     try {
@@ -242,7 +262,8 @@ object AddonUpdater {
           apk.inputStream().use { it.copyTo(output) }
           session.fsync(output)
         }
-        val intent = Intent(context, InstallReceiver::class.java)
+        val intent =
+          Intent(context, InstallReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
         // The installer fills in the status, so the intent must be mutable.
         val flags =
           PendingIntent.FLAG_UPDATE_CURRENT or
