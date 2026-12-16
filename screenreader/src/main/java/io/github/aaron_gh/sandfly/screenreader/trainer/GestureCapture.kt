@@ -28,7 +28,9 @@ import java.util.concurrent.ConcurrentHashMap
 /**
  * Perform gesture: takes the gestures that SandFly recognizes, through [GestureTrainerHooks],
  * instead of running their commands, until one of [keys] is performed. [keyOf] returns the key of a
- * gesture, such as [baseKey], or null for none.
+ * gesture, such as [baseKey], or null for none. [accelerometerKeyOf] returns the key of a back tap
+ * or the shake from its preference key on the Gestures screen, by default that preference key; the
+ * accelerometer is read while one of them is in [keys].
  *
  * - A gesture of [keys] ends the capture and goes to [Callback.onCaptured].
  * - A double-tap or a double-tap and hold that isn't one of them runs its command as usual, so that
@@ -47,6 +49,7 @@ class GestureCapture(
   private val callback: Callback,
   private val handler: Handler = Handler(Looper.getMainLooper()),
   private val timeoutMs: Long = TIMEOUT_MS,
+  private val accelerometerKeyOf: (String) -> String? = { it },
 ) {
   interface Callback {
     /** The gesture of [key] was performed. The capture has ended. */
@@ -54,6 +57,12 @@ class GestureCapture(
 
     /** A gesture without one of the keys was performed. The capture continues. */
     fun onNotAvailable(gestureId: Int, fingerprint: Boolean)
+
+    /**
+     * A back tap or shake, of preference key [key] on the Gestures screen, without one of the keys
+     * was performed. The capture continues.
+     */
+    fun onAccelerometerGestureNotAvailable(key: String)
 
     /** No gesture came within the time. The capture has ended. */
     fun onTimedOut()
@@ -90,6 +99,24 @@ class GestureCapture(
 
       override fun onFingerprintGesture(gestureId: Int): Boolean =
         take(gestureId, fingerprint = true)
+
+      override fun recognizesAccelerometerGesture(key: String): Boolean =
+        isActive && accelerometerKeyOf(key) in this@GestureCapture.keys
+
+      override fun onAccelerometerGesture(key: String): Boolean {
+        if (!isActive) {
+          return false
+        }
+        val captured = accelerometerKeyOf(key)
+        if (captured != null && captured in this@GestureCapture.keys) {
+          stop()
+          callback.onCaptured(captured)
+        } else {
+          restartTimeout()
+          callback.onAccelerometerGestureNotAvailable(key)
+        }
+        return true
+      }
     }
 
   /** Starts taking gestures, in place of the gesture trainer if it was waiting for gestures. */

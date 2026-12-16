@@ -69,12 +69,15 @@ class AccelerometerGestures(
   // The most back taps that loaded scripts bind, or 0 for none.
   private var scriptMostTaps = 0
   private var scriptShakeUsed = false
-  // The most back taps that run a command or a script command, or 0 for none.
+  // The most back taps that Perform gesture takes, or 0 for none.
+  private var captureMostTaps = 0
+  private var captureShakeUsed = false
+  // The most back taps that run a command, a script command or are taken, or 0 for none.
   private val mostTaps: Int
-    get() = maxOf(settingsMostTaps, scriptMostTaps)
+    get() = maxOf(settingsMostTaps, scriptMostTaps, captureMostTaps)
 
   private val shakeUsed: Boolean
-    get() = settingsShakeUsed || scriptShakeUsed
+    get() = settingsShakeUsed || scriptShakeUsed || captureShakeUsed
   private var sensitivity = BackTapDetector.Sensitivity.MEDIUM
   private var shakeSensitivity = ShakeDetector.Sensitivity.MEDIUM
   private var screenOn = context.getSystemService(PowerManager::class.java)?.isInteractive ?: true
@@ -125,6 +128,20 @@ class AccelerometerGestures(
   fun onScriptBindingsChanged() {
     mainHandler.post {
       readScriptBindings()
+      update()
+    }
+  }
+
+  /** Perform gesture started or stopped taking gestures. Called on any thread. */
+  fun onGestureCaptureChanged() {
+    mainHandler.post {
+      captureMostTaps = 0
+      tapKeys.forEachIndexed { index, key ->
+        if (GestureTrainerHooks.recognizesAccelerometerGesture(key)) {
+          captureMostTaps = index + 2
+        }
+      }
+      captureShakeUsed = GestureTrainerHooks.recognizesAccelerometerGesture(shakeKey)
       update()
     }
   }
@@ -195,9 +212,11 @@ class AccelerometerGestures(
           override fun onTaps(count: Int) {
             val key = tapKeys.getOrNull(count - 2) ?: return
             mainHandler.post {
-              // Taps reported just before the readings stopped run nothing, and the gesture
-              // trainer takes back taps while it waits for tries.
-              if (sensorListener != null && !GestureTrainerHooks.isWaitingForAttempts()) {
+              // Taps reported just before the readings stopped run nothing. Perform gesture takes
+              // back taps, and the gesture trainer takes them while it waits for tries.
+              if (sensorListener != null
+                && !GestureTrainerHooks.onAccelerometerGesture(key)
+                && !GestureTrainerHooks.isWaitingForAttempts()) {
                 perform(key)
               }
             }
@@ -214,8 +233,12 @@ class AccelerometerGestures(
         detector.dropTaps(timeNs)
         LogUtils.d(TAG, "Shake")
         mainHandler.post {
-          // The gesture trainer takes shakes while it waits for tries.
-          if (sensorListener != null && shakeUsed && !GestureTrainerHooks.isWaitingForAttempts()) {
+          // Perform gesture takes shakes, and the gesture trainer takes them while it waits for
+          // tries.
+          if (sensorListener != null
+            && shakeUsed
+            && !GestureTrainerHooks.onAccelerometerGesture(shakeKey)
+            && !GestureTrainerHooks.isWaitingForAttempts()) {
             perform(shakeKey)
           }
         }
@@ -315,22 +338,39 @@ class AccelerometerGestures(
       0
     }
 
-  private companion object {
-    const val TAG = "AccelerometerGestures"
+  companion object {
+    private const val TAG = "AccelerometerGestures"
+
+    /** The title on the Gestures screen of the back tap or shake of preference key [key], or null. */
+    @JvmStatic
+    fun title(context: Context, key: String): String? {
+      val title =
+        when (key) {
+          context.getString(R.string.pref_shortcut_back_tap_double_key) ->
+            R.string.title_pref_shortcut_back_tap_double
+          context.getString(R.string.pref_shortcut_back_tap_triple_key) ->
+            R.string.title_pref_shortcut_back_tap_triple
+          context.getString(R.string.pref_shortcut_back_tap_quadruple_key) ->
+            R.string.title_pref_shortcut_back_tap_quadruple
+          context.getString(R.string.pref_shortcut_shake_key) -> R.string.title_pref_shortcut_shake
+          else -> return null
+        }
+      return context.getString(title)
+    }
 
     /**
      * Readings every 2.5 ms (400 Hz): a tap's jolt lasts about 10 ms. Android gives at most 200 Hz
      * without the HIGH_SAMPLING_RATE_SENSORS permission.
      */
-    const val SAMPLING_PERIOD_US = 2_500
+    private const val SAMPLING_PERIOD_US = 2_500
 
     /** Readings every 20 ms (50 Hz) for the shake alone: a shake swings about 3 to 8 times a second. */
-    const val SHAKE_SAMPLING_PERIOD_US = 20_000
+    private const val SHAKE_SAMPLING_PERIOD_US = 20_000
 
     /**
      * Readings come in batches up to 100 ms apart where the sensor can hold them, so the device
      * wakes 10 times a second instead of 400. Taps are judged by the readings' timestamps.
      */
-    const val MAX_REPORT_LATENCY_US = 100_000
+    private const val MAX_REPORT_LATENCY_US = 100_000
   }
 }

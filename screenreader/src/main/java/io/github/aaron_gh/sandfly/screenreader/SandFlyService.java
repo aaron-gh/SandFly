@@ -347,6 +347,7 @@ import io.github.aaron_gh.sandfly.screenreader.training.TutorialInitiator;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId;
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TutorialShortcuts;
+import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.screenreader.report.LateInputNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.PreferenceChangeLog;
@@ -4176,6 +4177,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             });
     addEventListener(accelerometerGestures);
     Scripts.setBindingsListener(accelerometerGestures::onScriptBindingsChanged);
+    GestureTrainerHooks.setListenerChanged(accelerometerGestures::onGestureCaptureChanged);
     if (recognitionModelKeeper != null) {
       recognitionModelKeeper.stop();
     }
@@ -5285,6 +5287,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     TouchLock.stop();
     if (accelerometerGestures != null) {
       Scripts.setBindingsListener(null);
+      GestureTrainerHooks.setListenerChanged(null);
       accelerometerGestures.shutdown();
     }
     if (recognitionModelKeeper != null) {

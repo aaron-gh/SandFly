@@ -64,6 +64,10 @@ class GestureCaptureTest {
         events += "not available $gestureId"
       }
 
+      override fun onAccelerometerGestureNotAvailable(key: String) {
+        events += "not available $key"
+      }
+
       override fun onTimedOut() {
         events += "timed out"
       }
@@ -96,6 +100,50 @@ class GestureCaptureTest {
       callback,
       Handler(Looper.getMainLooper()),
     )
+
+  @Test
+  fun backTapOfTheList_isCapturedAndTheAccelerometerIsReadForIt() {
+    val double = s(R.string.pref_shortcut_back_tap_double_key)
+    val triple = s(R.string.pref_shortcut_back_tap_triple_key)
+    val shake = s(R.string.pref_shortcut_shake_key)
+    val changes = ArrayList<Boolean>()
+    GestureTrainerHooks.listenerChanged = Runnable {
+      changes += GestureTrainerHooks.recognizesAccelerometerGesture(triple)
+    }
+    try {
+      val capture = capture(listOf(triple))
+      capture.start()
+      assertTrue(GestureTrainerHooks.recognizesAccelerometerGesture(triple))
+      assertFalse(GestureTrainerHooks.recognizesAccelerometerGesture(shake))
+
+      assertTrue(GestureTrainerHooks.onAccelerometerGesture(double))
+      assertTrue(capture.isActive)
+      assertTrue(GestureTrainerHooks.onAccelerometerGesture(triple))
+      assertFalse(capture.isActive)
+      assertEquals(listOf("not available $double", "captured $triple"), events)
+      assertFalse(GestureTrainerHooks.onAccelerometerGesture(triple))
+      assertEquals(listOf(true, false), changes)
+    } finally {
+      GestureTrainerHooks.listenerChanged = null
+    }
+  }
+
+  @Test
+  fun backTapKeys_areMappedByTheAccelerometerKeyFunction() {
+    val shake = s(R.string.pref_shortcut_shake_key)
+    val capture =
+      GestureCapture(
+        listOf("shake"),
+        { _, _ -> null },
+        callback,
+        Handler(Looper.getMainLooper()),
+        accelerometerKeyOf = { if (it == shake) "shake" else null },
+      )
+    capture.start()
+    assertTrue(GestureTrainerHooks.recognizesAccelerometerGesture(shake))
+    assertTrue(GestureTrainerHooks.onAccelerometerGesture(shake))
+    assertEquals(listOf("captured shake"), events)
+  }
 
   private fun idleFor(ms: Long) {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))

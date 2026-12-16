@@ -26,6 +26,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.gesture.AccelerometerGestures
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils
 import io.github.aaron_gh.sandfly.screenreader.preference.base.GestureListPreference
 import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch
@@ -43,7 +44,9 @@ object PerformGesture {
   /**
    * Shows the dialog over [fragment] and takes gestures until one of [keys] is performed, then passes
    * its key to [onPerformed]. [keyOf] returns the key of a gesture: by default its key without
-   * gesture layout or set. Other gestures are announced as not available. The capture ends with that gesture, Cancel, Back, the dialog losing
+   * gesture layout or set. [accelerometerKeyOf] returns the key of a back tap or the shake from its
+   * preference key on the Gestures screen: by default that preference key. Other gestures are
+   * announced as not available. The capture ends with that gesture, Cancel, Back, the dialog losing
    * window focus, [fragment] pausing (also when the screen turns off) or [GestureCapture.TIMEOUT_MS]
    * without a gesture, which is announced.
    */
@@ -52,6 +55,7 @@ object PerformGesture {
     fragment: Fragment,
     keys: Collection<String>,
     keyOf: ((gestureId: Int, fingerprint: Boolean) -> String?)? = null,
+    accelerometerKeyOf: ((String) -> String?)? = null,
     onPerformed: (String) -> Unit,
   ) {
     val context = fragment.requireContext()
@@ -90,6 +94,16 @@ object PerformGesture {
             )
           }
 
+          override fun onAccelerometerGestureNotAvailable(key: String) {
+            PreferencesActivityUtils.announceText(
+              appContext.getString(
+                R.string.command_gesture_not_assignable,
+                AccelerometerGestures.title(appContext, key) ?: key,
+              ),
+              appContext,
+            )
+          }
+
           override fun onTimedOut() {
             dialog.dismiss()
             PreferencesActivityUtils.announceText(
@@ -102,6 +116,7 @@ object PerformGesture {
           }
         },
         handler,
+        accelerometerKeyOf = accelerometerKeyOf ?: { it },
       )
     val pause = LifecycleEventObserver { _, event ->
       if (event == Lifecycle.Event.ON_PAUSE) dialog.dismiss()
