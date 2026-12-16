@@ -132,11 +132,36 @@ class ScriptRuntime(
     }
   }
 
-  fun dispatch(type: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? {
+  fun dispatch(type: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
+    calling(type, timeLimitMs) { runtime ->
+      runtime.dispatch(jsonObject("type" to type, "data" to data).toString())
+    }
+
+  /**
+   * Calls the hook [type] with [item], which the script gets without the screen permission as
+   * `nil`, and otherwise as a handle whose fields it reads when it uses them, and the rest of the
+   * event in [data].
+   */
+  fun dispatchWithItem(
+    type: String,
+    item: AccessibilityNodeInfoCompat?,
+    data: JSONObject,
+    timeLimitMs: Long = CALL_LIMIT_MS,
+  ): String? =
+    calling(type, timeLimitMs) { runtime ->
+      val given = item?.takeIf { script.has(SCREEN) }
+      val handle = given?.let(nodes::handleOf)
+      runtime.dispatchWithItem(type, handle, given?.viewIdResourceName, data.toString())
+    }
+
+  private fun calling(
+    type: String,
+    timeLimitMs: Long,
+    call: (LuaEngine) -> String?,
+  ): String? {
     val runtime = lua?.takeUnless { it.isClosed || manager.isClosed } ?: return null
     return try {
-      val event = jsonObject("type" to type, "data" to data).toString()
-      ScriptThread.busy(id) { timed(timeLimitMs) { runtime.dispatch(event) } }
+      ScriptThread.busy(id) { timed(timeLimitMs) { call(runtime) } }
     } catch (e: LuaEngine.ScriptError) {
       manager.onScriptError(this, "$type: ${e.message}", e.interrupted)
       null
@@ -225,6 +250,16 @@ class ScriptRuntime(
   override fun loadModule(name: String): ByteArray? = store.readFile(id, name)
 
   override fun isOvertime(): Boolean = SystemClock.uptimeMillis() > deadline
+
+  override fun nodeField(handle: Int, key: String): Any? {
+    requirePermission(SCREEN)
+    return nodes.fieldOf(handle, key)
+  }
+
+  override fun nodeFields(handle: Int): JSONObject? {
+    requirePermission(SCREEN)
+    return nodes.snapshotOf(handle)
+  }
 
   override fun call(method: String, json: String?): String? {
     val call = calls[method] ?: apiError("SandFly has no $method")

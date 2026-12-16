@@ -17,7 +17,7 @@ the License.
 -- Runs once in each script's Lua state, before the script. It builds the table the script runs
 -- in, with the sf API, and keeps everything else, including the host functions, out of reach.
 
-local host_call, read_module, overtime, with_java, memory_kb = ...
+local host_call, read_module, overtime, with_java, memory_kb, host_node_field, host_node_fields = ...
 
 local G = _G
 local assert, error, getmetatable, ipairs, next, pairs, pcall, rawequal, rawget, rawlen, rawset,
@@ -667,8 +667,81 @@ env._G = env
 -- Items.
 
 local Node = {}
-Node.__index = Node
 Node.__metatable = false
+
+-- Items given to onFocus, onActions and reading controls with actions read each field from SandFly
+-- when it is first used, instead of all of them at each focus. lazy has the handle of each such item
+-- until all its fields are read.
+local lazy_node
+do
+  local lazy = setmetatable({}, { __mode = 'k' })
+  local NODE_FIELDS = {}
+  for _, key in ipairs({
+    'text', 'contentDescription', 'hint', 'stateDescription', 'className', 'role', 'packageName',
+    'windowId', 'bounds', 'childCount', 'selectionStart', 'selectionEnd', 'checkable', 'checked',
+    'clickable', 'longClickable', 'focusable', 'focused', 'accessibilityFocused', 'selected', 'enabled',
+    'editable', 'password', 'scrollable', 'visible', 'heading', 'actions', 'roleDescription', 'error',
+    'tooltip', 'paneTitle', 'containerTitle', 'uniqueId', 'multiLine', 'maxTextLength', 'inputType',
+    'dismissable', 'contentInvalid', 'textSelectable', 'importantForAccessibility',
+    'screenReaderFocusable', 'liveRegion', 'drawingOrder', 'range', 'collection', 'collectionItem',
+  }) do
+    NODE_FIELDS[key] = true
+  end
+
+  -- Reads every field of a lazy item into it, keeping the ones the script set.
+  local function materialize(item)
+    local state = lazy[item]
+    if not state then
+      return
+    end
+    lazy[item] = nil
+    local ok, fields = host_node_fields(state.handle)
+    if not ok then
+      error(fields, 3)
+    end
+    for k, v in next, fields or {} do
+      if rawget(item, k) == nil then
+        rawset(item, k, v)
+      end
+    end
+  end
+
+  Node.__index = function(self, key)
+    local method = Node[key]
+    if method ~= nil then
+      return method
+    end
+    local state = lazy[self]
+    if not state or not NODE_FIELDS[key] or state.missing[key] then
+      return nil
+    end
+    local ok, value = host_node_field(state.handle, key)
+    if not ok then
+      error(value, 2)
+    end
+    if value == nil then
+      state.missing[key] = true
+    else
+      rawset(self, key, value)
+    end
+    return value
+  end
+
+  Node.__pairs = function(self)
+    materialize(self)
+    return next, self, nil
+  end
+
+  -- An item whose fields are read when used, with its handle and id, or nil without a handle.
+  lazy_node = function(handle, view_id)
+    if handle == nil then
+      return nil
+    end
+    local item = setmetatable({ handle = handle, id = view_id }, Node)
+    lazy[item] = { handle = handle, missing = {} }
+    return item
+  end
+end
 
 local function node(snapshot)
   if type(snapshot) ~= 'table' then
@@ -1162,8 +1235,7 @@ local function keep_offer(offered, control)
   return offer
 end
 
-local function offer_actions(data)
-  local item = node(data.node)
+local function offer_actions(item)
   local offered, titles, first = {}, {}, {}
   local view_id = item and rawget(item, 'id')
   for _, handler in ipairs(handlers.actions) do
@@ -1174,16 +1246,15 @@ local function offer_actions(data)
   return { offer = keep_offer(offered), titles = titles, first = first }
 end
 
-local function offer_control_actions(data)
-  local fn = reading_controls[data.id]
+local function offer_control_actions(id, item)
+  local fn = reading_controls[id]
   if not fn then
-    drop_control_offer(data.id)
+    drop_control_offer(id)
     return { titles = {} }
   end
-  local item = node(data.node)
   local offered, titles = {}, {}
   collect(call_now('onReadingControl', fn, item), item, offered, titles, {})
-  return { offer = keep_offer(offered, data.id), titles = titles }
+  return { offer = keep_offer(offered, id), titles = titles }
 end
 
 local function run_action(data)
@@ -2082,10 +2153,6 @@ local function plain(name)
 end
 
 local dispatchers = {
-  focus = function(data)
-    local item = node(data.arg)
-    return rewrite('focus', function(text) return item, text end, data.text, item and rawget(item, 'id'))
-  end,
   speech = function(data)
     return rewrite('speech', function(text) return text end, data.text)
   end,
@@ -2106,8 +2173,6 @@ local dispatchers = {
   settingChange = function(data) notify('settingChange', data.key, data.value) end,
   button = function(data) notify('button', data.key) end,
   command = run_command,
-  actions = offer_actions,
-  controlActions = offer_control_actions,
   dialogEvent = form_event,
   runAction = run_action,
   timer = run_timer,
@@ -2125,6 +2190,34 @@ function G.__sf_dispatch(text)
     return nil
   end
   return json.encode(result)
+end
+
+-- Hooks given an item, which SandFly passes as its handle and id, read lazily, with the other data.
+do
+  local item_dispatchers = {
+    focus = function(item, view_id, data)
+      return rewrite('focus', function(text) return item, text end, data.text, view_id)
+    end,
+    actions = function(item)
+      return offer_actions(item)
+    end,
+    controlActions = function(item, _, data)
+      return offer_control_actions(data.id, item)
+    end,
+  }
+
+  function G.__sf_dispatch_item(kind, handle, view_id, text)
+    local dispatcher = item_dispatchers[kind]
+    if not dispatcher then
+      return nil
+    end
+    local item = lazy_node(handle, view_id)
+    local result = dispatcher(item, item and view_id, json.decode(text))
+    if result == nil then
+      return nil
+    end
+    return json.encode(result)
+  end
 end
 
 function G.__sf_main(source, name)

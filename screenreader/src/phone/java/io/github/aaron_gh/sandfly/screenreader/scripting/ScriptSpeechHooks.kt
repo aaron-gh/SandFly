@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import android.os.Handler
 import android.os.SystemClock
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import org.json.JSONObject
 
 class ScriptSpeechHooks(
@@ -47,6 +48,28 @@ class ScriptSpeechHooks(
     input: String,
     accepts: (ScriptRuntime) -> Boolean = { true },
     arg: (ScriptRuntime) -> Any?,
+  ): String? =
+    rewriteWith(hook, input, accepts) { runtime, text, remaining ->
+      runtime.dispatch(hook, jsonObject("arg" to arg(runtime), "text" to text), remaining)
+    }
+
+  /**
+   * Rewrites the speech for the focused [node] with the scripts whose `onFocus` filters take it,
+   * giving each the item as a handle whose fields it reads when it uses them.
+   */
+  fun rewriteFocus(node: AccessibilityNodeInfoCompat, input: String): String? {
+    val viewId = node.viewIdResourceName
+    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
+    return rewriteWith(FOCUS, input, { it.matchesHookFilter(FOCUS, viewId) }) { runtime, text, remaining ->
+      runtime.dispatchWithItem(FOCUS, copy, jsonObject("text" to text), remaining)
+    }
+  }
+
+  private fun rewriteWith(
+    hook: String,
+    input: String,
+    accepts: (ScriptRuntime) -> Boolean,
+    dispatch: (ScriptRuntime, String, Long) -> String?,
   ): String? {
     if (!ready()) return null
     val chain = chains[hook].orEmpty().filter(accepts).ifEmpty { return null }
@@ -55,7 +78,7 @@ class ScriptSpeechHooks(
     // Speech cannot wait behind a backlog of content events and timers. It still cannot
     // preempt Lua already running, and the main-thread wait remains bounded.
     return handler.await(WAIT_MS, hook, atFrontOfQueue = true) {
-      if (ready()) runChain(chain, hook, input, deadline, arg) else null
+      if (ready()) runChain(chain, hook, input, deadline, dispatch) else null
     }
   }
 
@@ -64,15 +87,14 @@ class ScriptSpeechHooks(
     hook: String,
     input: String,
     deadline: Long,
-    arg: (ScriptRuntime) -> Any?,
+    dispatch: (ScriptRuntime, String, Long) -> String?,
   ): String? {
     val handlerName = ScriptRuntime.handlerName(hook)
     return rewriteSpeechChain(input, chain.filter { it.isLoaded }, deadline) { runtime, text, budget ->
-      val data = jsonObject("arg" to arg(runtime), "text" to text)
-      // Building a node snapshot also spends the budget; do not start JS after it expires.
+      // Building the event also spends the budget; do not start Lua after it expires.
       val remaining = minOf(budget, deadline - SystemClock.uptimeMillis())
       if (remaining <= 0) return@rewriteSpeechChain null
-      val result = runtime.dispatch(hook, data, remaining)
+      val result = dispatch(runtime, text, remaining)
       if (SystemClock.uptimeMillis() >= deadline) {
         runtime.warnOnce("slow $hook", "$handlerName exceeded the speech-hook deadline")
       }
@@ -86,6 +108,7 @@ class ScriptSpeechHooks(
 
   private companion object {
     const val WAIT_MS = 30L
+    const val FOCUS = "focus"
     val PERMISSIONS: Map<String, ScriptPermission?> =
       mapOf(
         // The focus hook is given the item and what Backtalk will say for it, in every app.

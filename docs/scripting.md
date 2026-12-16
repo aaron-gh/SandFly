@@ -370,6 +370,8 @@ Text fields match the text of the item without trimming, except `contains` and `
 
 Hooks, commands, actions and `sf.screen` give items. An item is a snapshot: its fields don't change when the screen does. Call `item:refresh()` for a new one. A field the item doesn't have is `nil`.
 
+*Version 10.* The items given to `onFocus`, `onActions` and reading controls with actions get each field from SandFly when the script first uses it, so a field first used after `item:refresh()`, or after another call gave the same item, has the newer value. `rawget` and `next` on such an item give only the fields used so far; `pairs` and `json.encode` give all of them. SandFly keeps the last 500 items given to a script; a field first used after the item was dropped is `nil`.
+
 | Field | Value |
 |---|---|
 | `text`, `contentDescription`, `hint`, `stateDescription` | Text. The text of a password field is `nil` without the `passwords` permission. |
