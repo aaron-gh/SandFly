@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.preference.search
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Looper
 import android.provider.Settings
@@ -214,6 +215,27 @@ class SettingsIndexTest {
   fun hiddenPreferencesAreNotFound() {
     val keys = entries.mapNotNull { it.key }.toSet()
     assertFalse(context.getString(R.string.pref_survey_setting_entry_point_key) in keys)
+  }
+
+  @Test
+  fun settingsThatTheScreensRemoveOnThisDeviceAreNotFound() {
+    val scripts = context.getString(R.string.pref_scripts_key)
+    val macros = context.getString(R.string.pref_macros_key)
+    assertTrue(scripts in keys())
+    assertTrue(macros in keys())
+    // Settings screens remove these on watches.
+    val app = RuntimeEnvironment.getApplication()
+    shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_WATCH, true)
+    FormFactorUtils.initialize(app)
+    try {
+      val all = SettingsIndex.build(context, includeHidden = true).mapNotNull { it.key }.toSet()
+      assertFalse(scripts in all)
+      assertFalse(macros in all)
+      assertTrue(all.size > 100)
+    } finally {
+      shadowOf(app.packageManager).setSystemFeature(PackageManager.FEATURE_WATCH, false)
+      FormFactorUtils.initialize(app)
+    }
   }
 
   @Test
