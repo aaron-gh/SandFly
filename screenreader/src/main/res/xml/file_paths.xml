@@ -7,4 +7,6 @@
     <cache-path name="shared_scripts" path="shared_scripts/" />
     <!-- Log files for Share log in Help and feedback. -->
     <cache-path name="shared_logs" path="shared_logs/" />
+    <!-- A downloaded update, for the system package installer when an install session fails. -->
+    <files-path name="update" path="update/" />
 </paths>

@@ -4,6 +4,15 @@
     <!-- Shows whether SandFly is installed and signed with the same key. -->
     <queries>
         <package android:name="io.github.aaron_gh.sandfly" />
+        <!-- The system package installer, for an update the system refuses as a session. -->
+        <intent>
+            <action android:name="android.intent.action.INSTALL_PACKAGE" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
     </queries>
 
     <!-- Binding to AddonService. SandFly defines it too, so that it exists whichever app is
@@ -49,6 +58,13 @@
         <receiver
             android:name=".InstallReceiver"
             android:exported="false" />
+
+        <!-- Serves the downloaded update's APK, read only, to the system package installer. -->
+        <provider
+            android:name=".UpdateApkProvider"
+            android:authorities="${applicationId}.update_apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
 
         <!-- Receives Shizuku's binder. Only the system can use it, through
              INTERACT_ACROSS_USERS_FULL. -->

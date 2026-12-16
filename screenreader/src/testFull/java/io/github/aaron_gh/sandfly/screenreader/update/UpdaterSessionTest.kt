@@ -22,6 +22,7 @@ import android.content.pm.PackageManager
 import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove
 import io.github.aaron_gh.sandfly.screenreader.migration.AppIdMove.InstallKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -74,5 +75,49 @@ class UpdaterSessionTest {
   @Test
   fun noSessionsAbandonsNothing() {
     assertTrue(Updater.abandonStaleSessions(context.packageManager.packageInstaller).isEmpty())
+  }
+
+  @Test
+  fun onlySessionsTheSystemRefusedGoToTheSystemInstaller() {
+    val aborted = PackageInstaller.STATUS_FAILURE_ABORTED
+    assertTrue(Updater.shouldHandOffToSystemInstaller(aborted, null, userWasPrompted = false))
+    // Canceled by the user.
+    assertFalse(Updater.shouldHandOffToSystemInstaller(aborted, null, userWasPrompted = true))
+    assertTrue(
+      Updater.shouldHandOffToSystemInstaller(
+        PackageInstaller.STATUS_FAILURE,
+        "INSTALL_FAILED_ABORTED: Permission Denied",
+        userWasPrompted = true,
+      )
+    )
+    assertFalse(Updater.shouldHandOffToSystemInstaller(PackageInstaller.STATUS_FAILURE, null, false))
+    assertFalse(
+      Updater.shouldHandOffToSystemInstaller(
+        PackageInstaller.STATUS_FAILURE_CONFLICT,
+        "INSTALL_FAILED_UPDATE_INCOMPATIBLE",
+        userWasPrompted = false,
+      )
+    )
+  }
+
+  @Test
+  fun anApkHandedToTheSystemInstallerIsKeptForHalfAnHour() {
+    val handOff = 1_000_000L
+    assertTrue(Updater.keepsHandedOffApk(handOff + 29 * 60_000L, handOff))
+    assertFalse(Updater.keepsHandedOffApk(handOff + 30 * 60_000L, handOff))
+    assertFalse(Updater.keepsHandedOffApk(handOff, 0))
+    assertFalse(Updater.keepsHandedOffApk(handOff - 1, handOff))
+  }
+
+  @Test
+  fun sessionIdsKeepTheNewest() {
+    val ids = SessionIds(limit = 2)
+    assertTrue(ids.add(1))
+    assertFalse(ids.add(1))
+    ids.add(2)
+    ids.add(3)
+    assertFalse(ids.contains(1))
+    assertTrue(ids.remove(3))
+    assertFalse(ids.remove(3))
   }
 }
