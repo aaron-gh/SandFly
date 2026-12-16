@@ -23,6 +23,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.search.SettingsSearch.
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -202,5 +203,37 @@ class SettingsSearchTest {
     assertEquals(1, SettingsSearch.editDistance("speech", "speach", 1))
     assertEquals(2, SettingsSearch.editDistance("speech", "volume", 1))
     assertEquals(3, SettingsSearch.editDistance("ab", "abcde", 2))
+  }
+
+  @Test
+  fun candidateKeepsItsNormalizedTexts() {
+    val candidate = Candidate("Vibračná  ODOZVA", listOf(null, "Zvuk a vibrácie"))
+    assertEquals("vibracna odozva", candidate.normalizedName)
+    assertEquals(" zvuk a vibracie", candidate.normalizedDetails)
+    assertEquals(listOf("vibracna", "odozva"), candidate.nameWords)
+    assertEquals(listOf("zvuk", "a", "vibracie"), candidate.detailWords)
+    assertSame(candidate.normalizedName, candidate.normalizedName)
+    assertSame(candidate.normalizedDetails, candidate.normalizedDetails)
+    assertSame(candidate.nameWords, candidate.nameWords)
+    assertSame(candidate.detailWords, candidate.detailWords)
+  }
+
+  @Test
+  fun repeatedSearchesOfTheSameCandidatesFindEachQuery() {
+    val candidates =
+      listOf(
+        Candidate("Ticho pri nahrávaní", listOf("Reč > Zastavenie reči")),
+        Candidate("Vibračná odozva", listOf("Zvuk a vibrácie")),
+      )
+    for (round in 1..2) {
+      assertEquals(listOf(0), SettingsSearch.find(candidates, SettingsSearch.words("nahravani")))
+      assertEquals(listOf(1), SettingsSearch.find(candidates, SettingsSearch.words("VIBRA")))
+      assertEquals(listOf(0), SettingsSearch.find(candidates, SettingsSearch.words("zastavenie")))
+      assertEquals(listOf(1), SettingsSearch.find(candidates, SettingsSearch.words("odozba")))
+      assertEquals(
+        emptyList<Int>(),
+        SettingsSearch.find(candidates, SettingsSearch.words("hlasitost")),
+      )
+    }
   }
 }
