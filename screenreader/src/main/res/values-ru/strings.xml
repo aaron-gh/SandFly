@@ -4371,4 +4371,113 @@
     <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">Удержание в правой нижней четверти, затем тройное нажатие в правом нижнем углу</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">Удержание в правой нижней четверти, затем вращение двумя пальцами по часовой стрелке</string>
     <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">Удержание в правой нижней четверти, затем вращение двумя пальцами против часовой стрелки</string>
+    <string name="ai_models_search_hint">Поиск моделей</string>
+    <string name="art_profile_compiled">Скомпилировано с профилем ART</string>
+    <string name="art_profile_not_compiled">Не удалось скомпилировать с профилем ART</string>
+    <string name="braille_table_imported">Импортировано: <xliff:g id="files" example="my-table.ctb">%1$s</xliff:g></string>
+    <string name="braille_table_invalid">Не импортировано. liblouis не может скомпилировать <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g>.</string>
+    <string name="braille_table_missing_include">Не импортировано. В <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> есть включение <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g>, которого нет.</string>
+    <string name="braille_table_not_read">Не импортировано. <xliff:g id="file" example="my-table.ctb">%1$s</xliff:g> не читается.</string>
+    <string name="braille_table_not_table">Не импортировано. <xliff:g id="file" example="notes.txt">%1$s</xliff:g> не является файлом таблицы liblouis.</string>
+    <string name="braille_table_too_large">Не импортировано. <xliff:g id="file" example="my-table.ctb">%2$s</xliff:g> больше <xliff:g id="megabytes" example="1">%1$d</xliff:g> МБ.</string>
+    <string name="braille_table_too_many">Не импортировано. Допускается не более <xliff:g id="tables" example="10">%1$d</xliff:g> таблиц, <xliff:g id="files" example="50">%2$d</xliff:g> файлов и <xliff:g id="megabytes" example="8">%3$d</xliff:g> МБ суммарно.</string>
+    <string name="braille_table_too_slow">Не импортировано. liblouis компилировал <xliff:g id="table" example="my-table.ctb">%2$s</xliff:g> дольше <xliff:g id="seconds" example="120">%1$d</xliff:g> секунд.</string>
+    <string name="braille_tables_compiling">Компиляция таблиц</string>
+    <string name="chart_ai_no_data">На этом изображении нет данных диаграммы</string>
+    <string name="chart_ai_unavailable">Для чтения диаграммы на изображении нужны описания изображений от ИИ</string>
+    <string name="chart_explorer_started">Изучение диаграммы. %1$s</string>
+    <string name="chart_none">Нет диаграммы</string>
+    <string name="direct_touch_search_hint">Поиск приложений</string>
+    <string name="math_copy_latex">Копировать как LaTeX</string>
+    <string name="math_copy_nemeth">Копировать брайлем Немета</string>
+    <string name="math_copy_text">Копировать обычным текстом</string>
+    <string name="math_editor_close">Закрыть</string>
+    <string name="math_editor_input">Математика</string>
+    <string name="math_editor_input_hint">x в квадрате над 2, x^2/2 или LaTeX</string>
+    <string name="math_editor_insert">Вставить</string>
+    <string name="math_editor_nemeth_input">Ввод брайлем Немета</string>
+    <string name="math_editor_spoken">Как произносится</string>
+    <string name="math_editor_title">Вставка математики</string>
+    <string name="math_editor_write_as">Записать как: %1$s</string>
+    <string name="math_editor_written">Текст для вставки</string>
+    <string name="math_explore">Изучение математики</string>
+    <string name="math_explore_chart">Изучение диаграммы</string>
+    <string name="math_explore_sequence">Изучение последовательности</string>
+    <string name="math_explorer_started">Изучение математики. %1$s</string>
+    <string name="math_explorer_stopped">Изучение математики выключено</string>
+    <string name="math_format_latex_display">LaTeX между $$</string>
+    <string name="math_format_latex_dollars">LaTeX между $</string>
+    <string name="math_format_latex_parens">LaTeX между \\( и \\)</string>
+    <string name="math_format_latex_plain">LaTeX без ограничителей</string>
+    <string name="math_format_nemeth">Брайль Немета</string>
+    <string name="math_format_plain_text">Обычный текст</string>
+    <string name="math_format_ueb">Брайль UEB</string>
+    <string name="math_menu">Математика и наука</string>
+    <string name="math_none">Нет математики</string>
+    <string name="math_not_inserted">Математика не вставлена. Скопировано в буфер обмена.</string>
+    <string name="no_cancel_button">Нет второстепенного действия</string>
+    <string name="no_confirm_button">Нет основного действия</string>
+    <string name="nvda_remote_clipboard_set">Буфер обмена получен с компьютера</string>
+    <string name="nvda_remote_command_refused">Недоступно из NVDA Remote</string>
+    <string name="nvda_remote_computer_connected">Компьютер подключён</string>
+    <string name="nvda_remote_computer_disconnected">Компьютер отключён</string>
+    <string name="nvda_remote_connect">Подключиться</string>
+    <string name="nvda_remote_connected">Соединение с NVDA Remote установлено</string>
+    <string name="nvda_remote_connecting">Подключение к NVDA Remote</string>
+    <string name="nvda_remote_disconnect">Отключиться</string>
+    <string name="nvda_remote_disconnected">NVDA Remote отключён</string>
+    <string name="nvda_remote_ended_other_remote">NVDA Remote отключён. Запущено удалённое управление</string>
+    <string name="nvda_remote_input_computer">Ввод на компьютере</string>
+    <string name="nvda_remote_input_phone">Ввод на телефоне</string>
+    <string name="nvda_remote_mode_controlled">Компьютер управляет этим телефоном</string>
+    <string name="nvda_remote_mode_controls">Этот телефон управляет компьютером</string>
+    <string name="nvda_remote_motd">Сообщение сервера: %1$s</string>
+    <string name="nvda_remote_no_key">Ключ канала не задан. Укажите его в настройках NVDA Remote</string>
+    <string name="nvda_remote_other_remote">Недоступно, пока работает удалённое управление</string>
+    <string name="nvda_remote_privacy">Сервер ретрансляции может читать передаваемые через него речь, нажатия клавиш и текст из буфера обмена.</string>
+    <string name="nvda_remote_reconnecting">Соединение с NVDA Remote потеряно. Повторное подключение</string>
+    <string name="nvda_remote_server_error">NVDA Remote отключён. Ошибка сервера: %1$s</string>
+    <string name="nvda_remote_switch_unavailable">Доступно, только когда этот телефон управляет компьютером</string>
+    <string name="nvda_remote_title">NVDA Remote</string>
+    <string name="nvda_remote_trust">Доввериться и подключиться</string>
+    <string name="nvda_remote_untrusted_message">Android не доверяет сертификату %1$s.\n\nОтпечаток SHA-256:\n%2$s\n\nПодключайтесь, только если это отпечаток вашего сервера.</string>
+    <string name="nvda_remote_untrusted_title">Недоверенный сертификат</string>
+    <string name="nvda_remote_version_mismatch">NVDA Remote отключён. Сервер использует другую версию протокола</string>
+    <string name="shortcut_activate_cancel_button">Второстепенное действие</string>
+    <string name="shortcut_activate_confirm_button">Основное действие</string>
+    <string name="shortcut_nvda_remote_connect">Подключить или отключить NVDA Remote</string>
+    <string name="shortcut_nvda_remote_switch">Переключить ввод NVDA Remote между телефоном и компьютером</string>
+    <string name="shortcut_toggle_tap_to_move_focus">Включить или отключить перемещение фокуса касанием</string>
+    <string name="subtitle_reading_secure_app">Это приложение запрещает снимки экрана, поэтому его субтитры нельзя прочитать</string>
+    <string name="tap_to_move_focus_off">Перемещение фокуса касанием выключено</string>
+    <string name="tap_to_move_focus_on">Перемещение фокуса касанием включено</string>
+    <string name="tap_to_move_focus_unavailable">Перемещение фокуса касанием требует Android 13 или новее</string>
+    <string name="template_insertion_point_at_character">Курсор: символ <xliff:g id="position" example="3">%1$d</xliff:g> из <xliff:g id="length" example="8">%2$d</xliff:g></string>
+    <string name="template_insertion_point_before">Курсор перед <xliff:g id="text" example="world">%1$s</xliff:g></string>
+    <string name="template_speech_rate_boost">%1$sx</string>
+    <string name="title_pref_category_volume_keys_locked">При заблокированном экране</string>
+    <string name="title_pref_compile_art_profile">Компилировать с профилем ART</string>
+    <string name="title_pref_keyboard_shown_interrupts">Появление клавиатуры прерывает речь</string>
+    <string name="title_pref_latex_as_math">Читать LaTeX как математику</string>
+    <string name="title_pref_nvda_remote_connect_on_start">Подключаться при запуске SandFly</string>
+    <string name="title_pref_nvda_remote_host">Сервер ретрансляции</string>
+    <string name="title_pref_nvda_remote_key">Ключ канала</string>
+    <string name="title_pref_nvda_remote_mode">Режим</string>
+    <string name="title_pref_nvda_remote_port">Порт</string>
+    <string name="title_pref_speak_insertion_point">Озвучивать положение курсора</string>
+    <string name="title_pref_speech_rate_boost">Дополнительное ускорение речи</string>
+    <string name="title_pref_spelling_rate">Темп речи при посимвольном чтении</string>
+    <string name="title_pref_text_recognition_script">Письменность для распознавания текста</string>
+    <string name="title_pref_volume_keys_ignored_apps">Игнорировать клавиши громкости в приложениях</string>
+    <string name="title_pref_volume_up_down_together">Клавиши громкости вверх и вниз вместе</string>
+    <string name="value_double_tap_and_hold_command">Назначенная команда</string>
+    <string name="value_double_tap_and_hold_long_press_and_drag">Долгое нажатие и перетаскивание</string>
+    <string name="value_insertion_point_at_end">Курсор в конце</string>
+    <string name="value_insertion_point_at_start">Курсор в начале</string>
+    <string name="value_text_recognition_script_automatic">Автоматически</string>
+    <string name="value_text_recognition_script_chinese">Китайское письмо</string>
+    <string name="value_text_recognition_script_devanagari">Деванагари</string>
+    <string name="value_text_recognition_script_japanese">Японское письмо</string>
+    <string name="value_text_recognition_script_korean">Корейское письмо</string>
+    <string name="value_text_recognition_script_latin">Латиница</string>
 </resources>
