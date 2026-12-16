@@ -27,6 +27,7 @@ import android.widget.FrameLayout
 import androidx.preference.Preference
 import androidx.preference.PreferenceGroupAdapter
 import androidx.preference.PreferenceManager
+import androidx.preference.PreferenceRecyclerViewAccessibilityDelegate
 import androidx.preference.PreferenceViewHolder
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -97,6 +98,42 @@ class CollapsibleCategoryDelegateTest {
 
     assertTrue(row.performAccessibilityAction(AccessibilityNodeInfo.ACTION_EXPAND, null))
     assertFalse(category.isCollapsed)
+  }
+
+  /** A list as PreferenceFragmentCompat makes it, whose delegate replaces the row's own. */
+  @Suppress("DEPRECATION")
+  private fun settingsList(category: AccessibilitySuitePreferenceCategory): RecyclerView =
+    RecyclerView(activity).apply {
+      layoutManager = LinearLayoutManager(activity)
+      itemAnimator = null
+      setAccessibilityDelegateCompat(PreferenceRecyclerViewAccessibilityDelegate(this))
+      adapter = PreferenceGroupAdapter(category.parent!!)
+    }
+
+  @Test
+  fun rowInASettingsListHasItsStateAndActions() {
+    shadowOf(activity.getSystemService(AccessibilityManager::class.java)).setEnabled(true)
+    val category = category("settings", collapsible = true)
+    val list = settingsList(category)
+    activity.setContentView(list)
+    list.layOut()
+
+    val collapsed = list.getChildAt(0).createAccessibilityNodeInfo()
+    assertEquals(Button::class.java.name, collapsed.className)
+    assertTrue(collapsed.actionList.contains(AccessibilityAction.ACTION_EXPAND))
+    assertFalse(collapsed.actionList.contains(AccessibilityAction.ACTION_COLLAPSE))
+
+    assertTrue(list.getChildAt(0).performAccessibilityAction(AccessibilityNodeInfo.ACTION_EXPAND, null))
+    assertFalse(category.isCollapsed)
+    list.layOut()
+
+    val expanded = list.getChildAt(0).createAccessibilityNodeInfo()
+    assertEquals(Button::class.java.name, expanded.className)
+    assertTrue(expanded.actionList.contains(AccessibilityAction.ACTION_COLLAPSE))
+    assertFalse(expanded.actionList.contains(AccessibilityAction.ACTION_EXPAND))
+
+    assertTrue(list.getChildAt(0).performAccessibilityAction(AccessibilityNodeInfo.ACTION_COLLAPSE, null))
+    assertTrue(category.isCollapsed)
   }
 
   @Test
