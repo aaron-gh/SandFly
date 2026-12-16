@@ -47,6 +47,34 @@ class AudioNotesTest {
   }
 
   @Test
+  fun describe_withLevels_addsAccessibilityOutputAndVolumes() {
+    assertEquals(
+      "Playing: ringtone, accessibility; recording: nothing; mode: ringtone; " +
+        "accessibility audio: earpiece, volume 5 of 15; ring volume: 14 of 15",
+      AudioNotes.describe(
+        listOf("ringtone", "accessibility"),
+        emptyList(),
+        AudioManager.MODE_RINGTONE,
+        AudioNotes.Levels("earpiece", 5, 15, 14, 15),
+      ),
+    )
+  }
+
+  @Test
+  fun describe_withLevels_unknownOutput() {
+    assertEquals(
+      "Playing: nothing; recording: nothing; mode: in call; " +
+        "accessibility audio: unknown output, volume 3 of 15; ring volume: 0 of 15",
+      AudioNotes.describe(
+        emptyList(),
+        emptyList(),
+        AudioManager.MODE_IN_CALL,
+        AudioNotes.Levels(null, 3, 15, 0, 15),
+      ),
+    )
+  }
+
+  @Test
   fun usageName_unknownUsage_givesItsNumber() {
     assertEquals("assistant", AudioNotes.usageName(AudioAttributes.USAGE_ASSISTANT))
     assertEquals("usage 1000", AudioNotes.usageName(1000))
