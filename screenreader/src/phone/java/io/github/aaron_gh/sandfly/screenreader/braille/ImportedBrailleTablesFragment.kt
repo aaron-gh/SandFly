@@ -58,7 +58,7 @@ class ImportedBrailleTablesFragment : NotificationCodeFragment(R.string.braille_
       screen.action(getString(R.string.item_file_import)) { open.launch(arrayOf("*/*")) }
     }
     for (table in ImportedTables.tables(context)) {
-      screen.action(table.title, table.file.takeIf { it != table.title }) { askDelete(table.title, table.file) }
+      screen.action(table.title, table.name.takeIf { it != table.title }) { askDelete(table.title, table.file) }
     }
     for (file in ImportedTables.otherFiles(context)) {
       screen.action(file) { askDelete(file, file) }

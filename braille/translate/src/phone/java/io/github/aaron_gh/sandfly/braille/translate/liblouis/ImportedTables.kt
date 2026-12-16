@@ -52,10 +52,14 @@ object ImportedTables {
   private const val INDEX = "index.json"
   private const val EXTRACT_TIMEOUT_MS = 20_000L
 
-  /** An imported table: the braille language [slot], its file and what its metadata says. */
+  /**
+   * An imported table: the braille language [slot], its file, the name of the file it was imported
+   * from without the extension ([sourceName]), and what its metadata says.
+   */
   class Table(
     @JvmField val slot: Int,
     @JvmField val file: String,
+    @JvmField val sourceName: String?,
     @JvmField val displayName: String?,
     language: String?,
     @JvmField val eightDot: Boolean,
@@ -64,9 +68,13 @@ object ImportedTables {
     /** The language of the table, or null if its metadata names none. */
     @JvmField val locale: Locale? = language?.let { Locale.forLanguageTag(it) }?.takeIf { it.language.isNotEmpty() }
 
-    /** The name to show: the display name from its metadata, or the file name. */
+    /** The name of the file it was imported from, without the extension. */
+    val name: String
+      get() = sourceName ?: file.substringBeforeLast('.')
+
+    /** The name to show: the display name from its metadata, or [name]. */
     val title: String
-      get() = displayName ?: file
+      get() = displayName ?: name
 
     val code: String
       get() = CODE_PREFIX + slot
@@ -75,6 +83,7 @@ object ImportedTables {
       JSONObject()
         .put("slot", slot)
         .put("file", file)
+        .putOpt("source", sourceName)
         .putOpt("name", displayName)
         .putOpt("language", locale?.toLanguageTag())
         .put("eightDot", eightDot)
@@ -85,7 +94,10 @@ object ImportedTables {
   class Source(val name: String?, val size: Long, val open: () -> InputStream?)
 
   sealed class Result {
-    /** [files] were imported; [added] are the tables that weren't imported before. */
+    /**
+     * [files] were imported, by the names the file picker gave; [added] are the tables that weren't
+     * imported before.
+     */
     class Imported(val files: List<String>, val added: List<Table>) : Result()
 
     /** [name] isn't a table or include file. */
@@ -151,6 +163,8 @@ object ImportedTables {
   fun importFiles(context: Context, sources: List<Source>): Result {
     if (sources.size > MAX_FILES) return Result.TooMany
     val incoming = LinkedHashMap<String, ByteArray>()
+    // The names of the files as the file picker gives them, by the names they are kept under.
+    val sourceNames = HashMap<String, String>()
     var incomingBytes = 0L
     for (source in sources) {
       val name = ImportedTableFiles.safeName(source.name) ?: return Result.NotTable(source.name.orEmpty())
@@ -165,6 +179,7 @@ object ImportedTables {
         } ?: return Result.NotRead(name)
       if (bytes.size > MAX_FILE_BYTES) return Result.TooLarge(name)
       incomingBytes += bytes.size - (incoming.put(name, bytes)?.size ?: 0)
+      ImportedTableFiles.fileName(source.name)?.let { sourceNames[name] = it }
       if (incomingBytes > MAX_TOTAL_BYTES) return Result.TooMany
     }
     if (incoming.isEmpty()) return Result.Imported(emptyList(), emptyList())
@@ -232,7 +247,16 @@ object ImportedTables {
             val old = before.values.firstOrNull { it.file == name }
             val slot = old?.slot ?: (1..MAX_TABLES).firstOrNull { it !in updated } ?: return Result.TooMany
             val about = metadata.getValue(name)
-            val table = Table(slot, name, about.displayName, about.language, about.eightDot, about.contracted)
+            val table =
+              Table(
+                slot,
+                name,
+                ImportedTableFiles.shownName(sourceNames[name]),
+                about.displayName,
+                about.language,
+                about.eightDot,
+                about.contracted,
+              )
             updated[slot] = table
             if (old == null) added += table
           }
@@ -240,7 +264,7 @@ object ImportedTables {
           tables = updated
           LouisTranslation.freeTables()
         }
-        return Result.Imported(incoming.keys.toList(), added)
+        return Result.Imported(incoming.keys.map { sourceNames[it] ?: it }, added)
       } catch (e: IOException) {
         Log.w(TAG, "Import failed", e)
         return Result.NotRead(incoming.keys.first())
@@ -309,6 +333,7 @@ object ImportedTables {
           Table(
             slot,
             name,
+            item.optString("source").ifEmpty { null },
             item.optString("name").ifEmpty { null },
             item.optString("language").ifEmpty { null },
             item.optBoolean("eightDot"),
