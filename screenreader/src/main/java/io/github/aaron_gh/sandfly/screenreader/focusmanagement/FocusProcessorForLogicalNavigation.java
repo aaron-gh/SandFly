@@ -6686,6 +6686,12 @@ public class FocusProcessorForLogicalNavigation {
   private static final long FRAME_MS = 16;
   /** The most a frame of a followed scroll waits for the app's nodes. */
   private static final long TRACK_READ_MS = 50;
+  /**
+   * The most a frame of a followed scroll waits for the list's items and the two rows of the
+   * neighboring-row search. In Messenger's chat list that search reached its last step 64-119 ms
+   * into the frame (#453); the whole-list read keeps {@link #TRACK_READ_MS}.
+   */
+  private static final long TRACK_ROWS_READ_MS = 150;
   private static final long TRACK_CHECK_MS = 30;
   private static final long TRACK_MAX_MS = 300;
   // A followed node gone at its first read within this time after the scroll shows a list that
@@ -7080,6 +7086,24 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * When a frame of a followed scroll that started at {@code frameStart} stops reading the list's
+   * items, and the two rows when {@code rowSearch}.
+   */
+  @VisibleForTesting
+  static long itemReadDeadline(long frameStart, boolean rowSearch) {
+    return frameStart + (rowSearch ? TRACK_ROWS_READ_MS : TRACK_READ_MS);
+  }
+
+  /**
+   * When a frame of a followed scroll that started at {@code frameStart} stops reading the whole
+   * list: that read and the search after it took 288-350 ms in Lawnchair's app drawer (#446).
+   */
+  @VisibleForTesting
+  static long listReadDeadline(long frameStart) {
+    return frameStart + TRACK_READ_MS;
+  }
+
+  /**
    * Focuses the next item as soon as the scroll of {@code track} shows it, while the list still
    * moves. Reads only the list each frame, and its items when they change. Returns whether it
    * focused the next item.
@@ -7088,8 +7112,10 @@ public class FocusProcessorForLogicalNavigation {
     AccessibilityNodeInfoCompat list = track.scrollable;
     // This runs every frame while the list moves, when each request waits for the app's next frame.
     // A frame that can't read what it needs in this time looks again later, or the list's stop does.
+    long frameStart = SystemClock.uptimeMillis();
     long readDeadline =
-        Math.min(WindowNodePrefetcher.readDeadline(), SystemClock.uptimeMillis() + TRACK_READ_MS);
+        itemReadDeadline(frameStart, canLookInTwoRows(track, track.callback.sourceAction));
+    long listReadDeadline = listReadDeadline(frameStart);
     // The items and their parts in one request, rather than a request per item below: while the
     // app lays out the scrolled page, each request waits for it.
     boolean itemsRead = BuildVersionUtils.isAtLeastT();
@@ -7240,13 +7266,13 @@ public class FocusProcessorForLogicalNavigation {
       if (twoRows != null && twoRows.prefetched()) {
         // These rows were read after clearing the list's cache. Keep them and wait for any
         // missing nodes only within the original scroll check's remaining budget.
-        listRead = WindowNodePrefetcher.prefetch(list, service.getPackageName(), readDeadline);
+        listRead = WindowNodePrefetcher.prefetch(list, service.getPackageName(), listReadDeadline);
       } else if (twoRows != null) {
-        listRead = readListAgain(list, readDeadline);
+        listRead = readListAgain(list, listReadDeadline);
       } else if (!cleared
           || itemBounds == null
-          || !readPositionableRowsAgain(track, sourceAction, readDeadline)) {
-        listRead = readListAgain(list, readDeadline);
+          || !readPositionableRowsAgain(track, sourceAction, listReadDeadline)) {
+        listRead = readListAgain(list, listReadDeadline);
       }
       if (!listRead) {
         // The search would read the rest one request and one app frame at a time, hundreds of
