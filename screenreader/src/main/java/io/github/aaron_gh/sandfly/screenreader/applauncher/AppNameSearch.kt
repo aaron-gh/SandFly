@@ -249,18 +249,47 @@ class AppNameSearch(
         .setFlags(FeedbackItem.FLAG_NO_HISTORY or FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
 
     /**
-     * The apps whose name starts with [letters], and then those with a later word that does, such as
-     * Google Maps for "ma". Case, spaces and accents don't count.
+     * The apps whose name starts with [letters], then those with a later word that does, such as
+     * Google Maps for "ma", then those with a capitalised part of a word that does, such as YouTube
+     * for "tube". Case, spaces and accents don't count.
      */
     fun matching(apps: List<OpenAppActions.App>, letters: String): List<OpenAppActions.App> {
       val key = normalize(letters)
       if (key.isEmpty()) return emptyList()
       val (starts, others) = apps.partition { normalize(it.label).startsWith(key) }
-      val words =
-        others.filter { app ->
-          app.label.split(' ', '-', '_', '.').drop(1).any { normalize(it).startsWith(key) }
+      val (laterWords, rest) =
+        others.partition { app -> wordsOf(app.label).drop(1).any { normalize(it).startsWith(key) } }
+      val camelCase =
+        rest.filter { app ->
+          wordsOf(app.label).any { word ->
+            camelCaseParts(word).drop(1).any { normalize(it).startsWith(key) }
+          }
         }
-      return starts + words
+      return starts + laterWords + camelCase
+    }
+
+    private fun wordsOf(label: String): List<String> =
+      label.split(' ', '-', '_', '.').filter { it.isNotEmpty() }
+
+    /**
+     * [word] split where a capital letter follows a small letter or a digit, or starts a capitalised
+     * part after other capitals: "YouTube" gives You and Tube, "GPay" gives G and Pay.
+     */
+    private fun camelCaseParts(word: String): List<String> {
+      val parts = mutableListOf<String>()
+      var start = 0
+      for (i in 1 until word.length) {
+        val ch = word[i]
+        if (!ch.isUpperCase()) continue
+        val prev = word[i - 1]
+        val nextIsLower = i + 1 < word.length && word[i + 1].isLowerCase()
+        if (prev.isLowerCase() || prev.isDigit() || (prev.isUpperCase() && nextIsLower)) {
+          parts.add(word.substring(start, i))
+          start = i
+        }
+      }
+      parts.add(word.substring(start))
+      return parts
     }
 
     /** [text] without case, accents, spaces or punctuation, as names are compared. */
