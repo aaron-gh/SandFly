@@ -174,15 +174,9 @@ public class SandFlyForBrailleDisplayImpl implements SandFlyForBrailleDisplay {
   @CanIgnoreReturnValue
   @Override
   public boolean switchInputMethodToBrailleKeyboard() {
-    SandFlyForBrailleUtils.setBrailleKeyboardEnabled(service);
     if (FeatureSupport.supportSwitchToInputMethod()) {
-      return service
-          .getSoftKeyboardController()
-          .switchToInputMethod(
-              KeyboardUtils.getImeId(
-                  service.getApplicationContext(),
-                  AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
-                  /* enabledOnly= */ true));
+      String id = SandFlyForBrailleUtils.enabledBrailleKeyboardId(service);
+      return !TextUtils.isEmpty(id) && service.getSoftKeyboardController().switchToInputMethod(id);
     }
     return false;
   }
