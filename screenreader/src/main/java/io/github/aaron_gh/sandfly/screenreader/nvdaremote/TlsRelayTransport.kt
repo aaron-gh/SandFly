@@ -16,9 +16,11 @@
 
 package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
+import android.os.Looper
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.BufferedInputStream
 import java.io.ByteArrayOutputStream
+import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
 import java.net.InetSocketAddress
@@ -82,11 +84,7 @@ class TlsRelayTransport(
     if (!closed.compareAndSet(false, true)) return
     closeReason = reason
     queue.clear()
-    try {
-      socket?.close()
-    } catch (e: IOException) {
-      // Closing anyway.
-    }
+    socket?.let { closeSocket(it, Looper.myLooper() == Looper.getMainLooper()) }
     writer?.interrupt()
   }
 
@@ -235,6 +233,27 @@ class TlsRelayTransport(
     private const val HANDSHAKE_TIMEOUT_MS = 20_000
     private const val READ_TIMEOUT_MS = 12 * 60_000
     private const val WRITER_WAKE_SECONDS = 30L
+
+    /**
+     * Closes [socket], on a thread of its own when [onMainThread]: closing a TLS socket sends the
+     * close alert, which Android doesn't allow on the main thread.
+     */
+    internal fun closeSocket(
+      socket: Closeable,
+      onMainThread: Boolean,
+      run: (Runnable) -> Unit = { Thread(it, "NvdaRemoteClose").apply { isDaemon = true }.start() },
+    ) {
+      val close = Runnable {
+        try {
+          socket.close()
+        } catch (e: IOException) {
+          // Closing anyway.
+        } catch (e: RuntimeException) {
+          LogUtils.w(TAG, "Close failed: %s", e)
+        }
+      }
+      if (onMainThread) run(close) else close.run()
+    }
 
     /** The SHA-256 fingerprint of [certificate], as lowercase hex. */
     fun fingerprintOf(certificate: X509Certificate): String =
