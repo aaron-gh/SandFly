@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">Annonce</string>
     <string name="individual_sound_screen_on">Écran activé</string>
     <string name="individual_vibration_braille_character">Clavier braille : saisie d\'un caractère</string>
-    <string name="individual_vibration_braille_space">Clavier braille : espace ou suppression</string>
     <string name="individual_vibration_braille_new_line">Clavier braille : nouvelle ligne ou suppression d\'un mot</string>
     <string name="individual_vibration_braille_hold">Clavier braille : doigts maintenus</string>
     <string name="individual_vibration_braille_gesture">Clavier braille : autres gestes</string>

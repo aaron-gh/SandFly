@@ -72,20 +72,21 @@ class SincResampler(
 
   /** Renders every output frame whose filter fits in the buffer, then drops used input. */
   private fun render(): FloatArray {
-    val out = AudioDecoder.FloatList()
-    while (center(outIndex) + HALF_TAPS < bufferFrames) {
-      val center = center(outIndex)
-      val phase = ((outIndex * inRate % outRate) * PHASES / outRate).toInt()
-      val taps = table[phase]
-      val first = center - HALF_TAPS + 1
+    var endIndex = outIndex
+    while (center(endIndex) + HALF_TAPS < bufferFrames) endIndex++
+    val out = FloatArray((endIndex - outIndex).toInt() * channels)
+    var o = 0
+    while (outIndex < endIndex) {
+      val first = center(outIndex) - HALF_TAPS + 1
+      val tapBase = ((outIndex * inRate % outRate) * PHASES / outRate).toInt() * TAPS
       for (c in 0 until channels) {
         var sum = 0f
         var index = first * channels + c
-        for (tap in taps) {
-          sum += tap * buffer[index]
+        for (t in tapBase until tapBase + TAPS) {
+          sum += table[t] * buffer[index]
           index += channels
         }
-        out.add(sum)
+        out[o++] = sum
       }
       outIndex++
     }
@@ -96,37 +97,38 @@ class SincResampler(
       bufferFrames -= keepFrom
       dropped += keepFrom
     }
-    return out.toArray()
+    return out
   }
 
   companion object {
     private const val HALF_TAPS = 16
+    private const val TAPS = HALF_TAPS * 2
     private const val PHASES = 256
     private const val CUTOFF = 0.95
     private const val KAISER_BETA = 8.0
 
     // Filters already worked out, by cutoff: every utterance at the same rates uses the same one.
-    private val kernels = ConcurrentHashMap<Double, Array<FloatArray>>()
+    private val kernels = ConcurrentHashMap<Double, FloatArray>()
 
-    private fun kernelFor(cutoff: Double): Array<FloatArray> =
-      kernels.getOrPut(cutoff) { kernel(cutoff) }
+    private fun kernelFor(cutoff: Double): FloatArray = kernels.getOrPut(cutoff) { kernel(cutoff) }
 
-    /** Filter taps for each fractional position between input frames. */
-    private fun kernel(cutoff: Double): Array<FloatArray> =
-      Array(PHASES) { phase ->
+    /** Filter taps for each fractional position between input frames, one phase after another. */
+    private fun kernel(cutoff: Double): FloatArray {
+      val table = FloatArray(PHASES * TAPS)
+      val values = DoubleArray(TAPS)
+      for (phase in 0 until PHASES) {
         val fraction = phase.toDouble() / PHASES
-        val taps = FloatArray(HALF_TAPS * 2)
         var sum = 0.0
-        val values = DoubleArray(HALF_TAPS * 2) { i ->
+        for (i in 0 until TAPS) {
           val x = (i - HALF_TAPS + 1) - fraction
-          val value = cutoff * sinc(cutoff * x) * kaiser(x / HALF_TAPS)
-          sum += value
-          value
+          values[i] = cutoff * sinc(cutoff * x) * kaiser(x / HALF_TAPS)
+          sum += values[i]
         }
         // Each phase passes steady signals unchanged.
-        for (i in taps.indices) taps[i] = (values[i] / sum).toFloat()
-        taps
+        for (i in 0 until TAPS) table[phase * TAPS + i] = (values[i] / sum).toFloat()
       }
+      return table
+    }
 
     private fun sinc(x: Double): Double = if (abs(x) < 1e-9) 1.0 else sin(PI * x) / (PI * x)
 

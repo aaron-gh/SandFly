@@ -14,6 +14,7 @@ import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.SeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.speech.SlowerRepeat;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechRateBoostNames;
 import io.github.aaron_gh.sandfly.screenreader.speech.SpellingRate;
 import io.github.aaron_gh.sandfly.material.preference.AccessibilitySeekBarPreference;
 import io.github.aaron_gh.sandfly.screenreader.R;
@@ -33,6 +34,7 @@ import io.github.aaron_gh.sandfly.utils.output.EmojiSpeech;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.NumberSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile;
 import java.text.NumberFormat;
@@ -62,6 +64,9 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
         if (TextUtils.equals(key, getString(R.string.pref_speech_rate_key))
             || TextUtils.equals(key, getString(R.string.pref_speech_pitch_key))) {
           updateSeekBarValues();
+        } else if (TextUtils.equals(key, SpeechRateBoost.PREF_KEY)) {
+          // Changed by the reading control.
+          updateRateBoostValue();
         } else if (TextUtils.equals(key, VoiceProfiles.PREF_ACTIVE)) {
           // Switched by a gesture, keyboard shortcut or the Backtalk menu.
           updateVoiceProfileSummary();
@@ -113,6 +118,9 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     setUpSpellingRate();
     setUpRepeatSlowerBy();
     setUpRateStep();
+    if (findPreference(SpeechRateBoost.PREF_KEY) instanceof ListPreference rateBoost) {
+      SpeechRateBoostNames.setUp(requireContext(), rateBoost);
+    }
     setUpReset();
 
     setUpSeekBar(
@@ -405,6 +413,13 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
     }
   }
 
+  /** Shows SandFly default's speech rate boost. */
+  private void updateRateBoostValue() {
+    if (findPreference(SpeechRateBoost.PREF_KEY) instanceof ListPreference list) {
+      list.setValue(SpeechRateBoost.value(prefs, ""));
+    }
+  }
+
   /**
    * Names the voice profile in use, if any, since the settings on this screen are Backtalk
    * default's and don't change how a profile sounds.
@@ -541,6 +556,7 @@ public class TextToSpeechSettingsFragment extends SandFlyBaseFragment {
         .remove(context.getString(R.string.pref_speech_rate_seekbar_key_int))
         .remove(context.getString(R.string.pref_speech_pitch_key))
         .remove(context.getString(R.string.pref_speech_volume_key))
+        .remove(SpeechRateBoost.PREF_KEY)
         .putString(VoiceProfiles.PREF_ACTIVE, "")
         .apply();
   }

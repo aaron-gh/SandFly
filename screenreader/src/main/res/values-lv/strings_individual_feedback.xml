@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Ekrāns ieslēgts</string>
     <string name="individual_vibration_edge_gesture_back">Malas žests: slīdēšana atpakaļ</string>
     <string name="individual_vibration_braille_character">Braila tastatūra: rakstzīmes rakstīšana</string>
-    <string name="individual_vibration_braille_space">Braila tastatūra: atstarpe vai dzēšana</string>
     <string name="individual_vibration_braille_new_line">Braila tastatūra: jauna rinda vai vārda dzēšana</string>
     <string name="individual_vibration_braille_hold">Braila tastatūra: pirkstu turēšana uz ekrāna</string>
     <string name="individual_vibration_braille_gesture">Braila tastatūra: citi žesti</string>

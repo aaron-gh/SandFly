@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Tidsformat</string>
   <string name="title_pref_latency_reduction">Reduser forsinkelsen</string>
   <string name="sandfly_latency_reduction_summary">Få SandFly til å svare raskere etter at du har berørt skjermen</string>
-  <string name="summary_pref_intonation">Les opp bokstaver som er slettet, med lysere stemme</string>
   <string name="title_pref_brailledisplay">Leselist</string>
   <string name="title_pref_brailleime">Punktskrifttastatur</string>
   <string name="summary_pref_brailleime_disabled">Enheten støtter ikke punktskrifttastatur</string>

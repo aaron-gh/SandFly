@@ -19,6 +19,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.text.SpannableStringBuilder
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.compositor.DeletedText
 import io.github.aaron_gh.sandfly.screenreader.utils.VerbosityPreferences
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils
 import io.github.aaron_gh.sandfly.utils.output.SpeechCleanupUtils
@@ -106,8 +107,8 @@ object PasswordSpeech {
     }
 
   /**
-   * What SandFly says for [change], with the texts of typing: the character, "a deleted" at a
-   * higher pitch, or "b replaced a".
+   * What SandFly says for [change], with the texts of typing: the character, deleted text as
+   * [DeletedText] says it, or "b replaced a" at a higher pitch.
    */
   @JvmStatic
   fun describe(context: Context, change: Change, sayCapital: Boolean): Said =
@@ -116,11 +117,12 @@ object PasswordSpeech {
       is Change.Passed -> Said(name(context, change.character, sayCapital), 1f)
       is Change.Deleted ->
         Said(
-          context.getString(
-            R.string.template_text_removed,
+          DeletedText.text(
+            context,
             name(context, change.character, sayCapital),
+            DeletedText.usesPitchChanges(context),
           ),
-          CHANGED_PITCH,
+          DeletedText.PITCH,
         )
       is Change.Replaced ->
         Said(
@@ -215,6 +217,6 @@ object PasswordSpeech {
     }
   }
 
-  /** The pitch of deleted and replaced characters, as for text deleted in other fields. */
+  /** The pitch of replaced characters, as for text replaced in other fields. */
   private const val CHANGED_PITCH = 1.2f
 }

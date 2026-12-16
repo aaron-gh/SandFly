@@ -100,6 +100,15 @@ class VolumeKeyCommandsTest {
   }
 
   @Test
+  fun describeCommands_lockedBothKeysTogether_namedLast() {
+    val none = VolumeKeyPresses.KeyCommands.NONE
+    assertEquals(
+      "up and down together TOGGLE_TOUCH_LOCK, locked up and down together READ_FROM_TOP",
+      describeCommands(none, none, null, null, "TOGGLE_TOUCH_LOCK", none, none, "READ_FROM_TOP"),
+    )
+  }
+
+  @Test
   fun longPressDuration_fixedValueUsed() {
     assertEquals(700L, longPressDuration("700", 400L))
     assertEquals(1000L, longPressDuration("1000", 400L))

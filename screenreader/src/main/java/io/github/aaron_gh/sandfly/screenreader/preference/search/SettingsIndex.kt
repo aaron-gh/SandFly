@@ -67,6 +67,7 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyBaseFragme
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
 import io.github.aaron_gh.sandfly.screenreader.selector.AiActions
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ArtProfileCompile
 import io.github.aaron_gh.sandfly.screenreader.shizuku.ShizukuShell
 import io.github.aaron_gh.sandfly.screenreader.trainingcommon.TrainingUtils
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationFragment
@@ -600,6 +601,7 @@ object SettingsIndex {
     // DeveloperPrefFragment. The version is shown there, or as the screen's subtitle.
     hideIf(true, R.string.pref_developer_version_code_key)
     hideIf(!FeatureSupport.supportGestureDetection(), R.string.pref_talkback_gesture_detection_key)
+    hideIf(!ArtProfileCompile.isAvailable(context), R.string.pref_compile_art_profile_key)
     hideIf(
       !(FeatureSupport.supportMultipleGestureSet() && FeatureFlagReader.useMultipleGestureSet(context)),
       R.string.pref_multiple_gesture_set_key,

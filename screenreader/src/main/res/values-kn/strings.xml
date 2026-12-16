@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">ಸಮಯದ ಫಾರ್ಮ್ಯಾಟ್</string>
   <string name="title_pref_latency_reduction">ವಿಳಂಬವನ್ನು ಕಡಿಮೆ ಮಾಡಿ</string>
   <string name="sandfly_latency_reduction_summary">ಸ್ಕ್ರೀನ್ ಸ್ಪರ್ಶಿಸಿದ ನಂತರ SandFly ವೇಗವಾಗಿ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತದೆ</string>
-  <string name="summary_pref_intonation">ಅಳಿಸಿದ ಪದಗಳನ್ನು ಗಟ್ಟಿಯಾದ ಧ್ವನಿಯಲ್ಲಿ ಹೇಳಿ</string>
   <string name="title_pref_brailledisplay">ಬ್ರೈಲ್ ಡಿಸ್‌ಪ್ಲೇ</string>
   <string name="title_pref_brailleime">ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್</string>
   <string name="summary_pref_brailleime_disabled">ಸಾಧನ ಬ್ರೈಲ್ ಕೀಬೋರ್ಡ್ ಬೆಂಬಲಿಸಲ್ಲ</string>

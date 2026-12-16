@@ -27,6 +27,7 @@ import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.AudioPlaybackConfiguration
 import android.media.AudioRecordingConfiguration
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.MainThread
 import androidx.annotation.VisibleForTesting
@@ -39,6 +40,7 @@ import io.github.aaron_gh.sandfly.utils.AudioModes
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
 import io.github.aaron_gh.sandfly.utils.KeyboardUtils
+import io.github.aaron_gh.sandfly.utils.RootRetryTimes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.ValueSteps
 import io.github.aaron_gh.sandfly.utils.monitor.MediaRecorderMonitor
@@ -136,6 +138,9 @@ object AppSpeechFilter {
   // for a voice interaction window, not System UI's or SandFly's own; for an app window, the
   // default assistant app's. Main thread only.
   private val assistantWindows = HashMap<Int, Boolean>()
+  // When the root of each window whose root couldn't be fetched is asked for again, so that the
+  // windows changes of a slow app launch don't each wait for the app. Main thread only.
+  private val rootRetryTimes = RootRetryTimes()
 
   /** Whether any speech can be left unsaid now; false while the settings are at their defaults. */
   @JvmStatic fun isActive(): Boolean = active
@@ -301,7 +306,7 @@ object AppSpeechFilter {
         if (voiceInteraction) {
           assistantWindows[id]
             ?: run {
-              val pkg = window.root?.packageName
+              val pkg = rootPackage(window)
               val result = isAssistantWindowPackage(pkg, service.packageName)
               LogUtils.i(TAG, "Voice interaction window %d of %s: assistant %b", id, pkg, result)
               // A window without content yet is asked again at the next change.
@@ -317,7 +322,7 @@ object AppSpeechFilter {
           if (!assistantAppWindowCounts(isLocked, active, recording)) continue
           assistantWindows[id]
             ?: run {
-              val pkg = window.root?.packageName
+              val pkg = rootPackage(window)
               val result =
                 isAssistantAppWindow(pkg, assistantPackages(service), service.packageName)
               LogUtils.i(TAG, "App window %d of %s: assistant app %b", id, pkg, result)
@@ -329,6 +334,7 @@ object AppSpeechFilter {
       if (counts && shownId == -1) shownId = id
     }
     assistantWindows.keys.retainAll(seen)
+    rootRetryTimes.retainShown { it in seen }
     val shown = shownId != -1
     if (shown == state.assistantShown) return false
     if (shown) {
@@ -338,6 +344,24 @@ object AppSpeechFilter {
     }
     update { it.copy(assistantShown = shown) }
     return shown
+  }
+
+  /**
+   * The package of [window]'s root, or null when it can't be fetched or failed to be fetched too
+   * recently. Null is taken as a window without content either way, so the wait between tries
+   * doesn't change whether a window counts.
+   */
+  private fun rootPackage(window: AccessibilityWindowInfo): CharSequence? {
+    val id = window.id
+    val askedAt = SystemClock.uptimeMillis()
+    if (rootRetryTimes.isWaiting(id, askedAt)) return null
+    val pkg = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window)?.packageName
+    if (pkg == null) {
+      rootRetryTimes.onFailed(id, askedAt, SystemClock.uptimeMillis())
+    } else {
+      rootRetryTimes.onFetched(id)
+    }
+    return pkg
   }
 
   /** The windows on screen by ID and type, for the log. */
@@ -494,6 +518,7 @@ object AppSpeechFilter {
     watchesAssistant = watchAudio
     if (!watchAudio) {
       assistantWindows.clear()
+      rootRetryTimes.clear()
     }
     update {
       it.copy(
@@ -525,6 +550,7 @@ object AppSpeechFilter {
     keyboards = emptySet()
     watchesAssistant = false
     assistantWindows.clear()
+    rootRetryTimes.clear()
     update { State() }
   }
 

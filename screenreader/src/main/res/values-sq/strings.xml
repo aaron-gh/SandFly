@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Formati i orës</string>
   <string name="title_pref_latency_reduction">Redukto vonesën</string>
   <string name="sandfly_latency_reduction_summary">Bëje që SandFly të përgjigjet më shpejt pasi të prekësh ekranin</string>
-  <string name="summary_pref_intonation">Lexo shkronjat e fshira me zë me ton më të lartë</string>
   <string name="title_pref_brailledisplay">Ekrani breil</string>
   <string name="title_pref_brailleime">Tastiera breil</string>
   <string name="summary_pref_brailleime_disabled">Pajisja jote nuk e mbështet tastierën breil</string>

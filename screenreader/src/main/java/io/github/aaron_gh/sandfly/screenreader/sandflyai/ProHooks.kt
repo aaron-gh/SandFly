@@ -29,7 +29,13 @@ object ProHooks {
    * Gets every command before it runs, by its saved value; true when it was handled instead.
    * [isAutomatedCommand] tells the commands that scripts and macros run apart.
    */
-  @JvmStatic @Volatile var commandInterceptor: ((String) -> Boolean)? = null
+  @JvmStatic
+  @Volatile
+  var commandInterceptor: ((String) -> Boolean)? = null
+    set(value) {
+      field = value
+      hookWatcher?.invoke()
+    }
 
   /**
    * Gets key events before SandFly; true when it was handled and goes no further. A key press
@@ -37,17 +43,41 @@ object ProHooks {
    * and the up too, and their result is ignored; when it doesn't, it never sees the rest of that
    * press. Called on the main thread.
    */
-  @JvmStatic @Volatile var keyInterceptor: ((KeyEvent) -> Boolean)? = null
+  @JvmStatic
+  @Volatile
+  var keyInterceptor: ((KeyEvent) -> Boolean)? = null
+    set(value) {
+      field = value
+      hookWatcher?.invoke()
+    }
 
   /** Told about every accessibility event SandFly receives, on the main thread. */
-  @JvmStatic @Volatile var eventListener: ((AccessibilityEvent) -> Unit)? = null
+  @JvmStatic
+  @Volatile
+  var eventListener: ((AccessibilityEvent) -> Unit)? = null
+    set(value) {
+      field = value
+      hookWatcher?.invoke()
+    }
 
   /**
    * True while gestures act on another screen than this phone's own, such as a remote-controlled
    * phone: double-tap and hold then runs its gesture's command, rather than Android's long press
    * and drag at the focus on this screen. Called on the touch thread.
    */
-  @JvmStatic @Volatile var gesturesActElsewhere: (() -> Boolean)? = null
+  @JvmStatic
+  @Volatile
+  var gesturesActElsewhere: (() -> Boolean)? = null
+    set(value) {
+      field = value
+      hookWatcher?.invoke()
+    }
+
+  /**
+   * Told when any hook above is set or cleared, on the thread that changed it, so that a remote
+   * control feature using them can tell when another one took them over.
+   */
+  @JvmStatic @Volatile var hookWatcher: (() -> Unit)? = null
 
   @JvmStatic fun doGesturesActElsewhere(): Boolean = gesturesActElsewhere?.invoke() == true
 

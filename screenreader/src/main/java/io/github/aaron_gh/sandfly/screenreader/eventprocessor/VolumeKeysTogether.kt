@@ -21,7 +21,8 @@ import android.view.KeyEvent
 /**
  * Volume keys > Volume up and down together: runs its command when both volume keys are pressed
  * together and released quickly, while touch isn't locked (touch lock takes both keys first to
- * unlock).
+ * unlock). While the device is locked, the command of When the screen is locked runs instead, when
+ * it has one.
  *
  * The second key counts only when it goes down within [TOGETHER_MS] of the first, and the command
  * runs when the first of the two is released within [MAX_HOLD_MS] of the second going down, so that
@@ -40,6 +41,8 @@ class VolumeKeysTogether(private val callbacks: Callbacks) {
 
   /** The command, or null when Volume up and down together is unassigned. */
   private var command: String? = null
+  /** The command while the device is locked, or null when there is none then. */
+  private var lockedCommand: String? = null
 
   /** When each key went down, or [NOT_DOWN] while it is up. */
   private var upDownAt = NOT_DOWN
@@ -52,14 +55,19 @@ class VolumeKeysTogether(private val callbacks: Callbacks) {
   /** The keys whose repeats and release are kept from Android. */
   private val keptKeys = mutableSetOf<Int>()
 
-  /** Sets the command, null for none. Keys already taken stay taken until released. */
-  fun setCommand(command: String?) {
+  /**
+   * Sets the command, null for none, and the command while the device is locked, [lockedCommand],
+   * which is [command] unless When the screen is locked has its own. Keys already taken stay taken
+   * until released.
+   */
+  fun setCommand(command: String?, lockedCommand: String? = command) {
     this.command = command
+    this.lockedCommand = lockedCommand
   }
 
-  /** Whether Volume up and down together has a command. */
+  /** Whether Volume up and down together has a command, locked or not. */
   val isUsed: Boolean
-    get() = command != null
+    get() = command != null || lockedCommand != null
 
   /**
    * Notes that [keyCode] went down ([down], a first press, not a repeat) or up at [time]. Called for
@@ -76,14 +84,17 @@ class VolumeKeysTogether(private val callbacks: Callbacks) {
   /**
    * Handles a volume key event: a first press, a [repeated] press or a release ([down] false) of
    * [keyCode] at [time]. Returns whether it is kept from Android: for a first press, that both keys
-   * were taken now, so whatever counted the first key's press should forget it. [canUse] says
-   * whether the keys may be taken now; it is asked only when the second key goes down in time.
+   * were taken now, so whatever counted the first key's press should forget it. [locked] says
+   * whether the device is locked, which chooses the command, and [canUse] whether the keys may be
+   * taken now; both are asked only when the second key goes down in time, [canUse] only when there
+   * is a command for the device as it is.
    */
   fun onKeyEvent(
     keyCode: Int,
     down: Boolean,
     repeated: Boolean,
     time: Long,
+    locked: () -> Boolean = { false },
     canUse: () -> Boolean,
   ): Boolean {
     if (!VolumeKeyPresses.isVolumeKey(keyCode)) {
@@ -110,11 +121,14 @@ class VolumeKeysTogether(private val callbacks: Callbacks) {
       // A new press of a kept key: its release was lost, such as with the screen turning off.
       forgetTaken()
     }
-    val command = command ?: return false
+    if (!isUsed) {
+      return false
+    }
     val otherAt = downAt(otherKey(keyCode))
     if (takenAt != NOT_DOWN || otherAt == NOT_DOWN || time - otherAt !in 0..TOGETHER_MS) {
       return false
     }
+    val command = (if (locked()) lockedCommand else command) ?: return false
     if (!canUse()) {
       return false
     }

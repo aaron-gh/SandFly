@@ -45,25 +45,42 @@ class ImageQnAChatController(
       // TODO: replace this with a custom message type that shows a separate layout
       //  holding all the fields
       ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE).apply {
-        text =
-          descriptionResults
-            .filterNotNull()
-            .mapNotNull { result ->
-              val resultText = result.text()
-              if (resultText.isNullOrBlank()) return@mapNotNull null
-
-              return@mapNotNull when (result.type()) {
-                // this always comes first, so it doesn't need a header
-                ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION -> resultText
-                ImageCaptionUtils.CaptionType.OCR ->
-                  context.getString(R.string.detailed_image_description_ocr_result, resultText)
-                ImageCaptionUtils.CaptionType.ICON_LABEL ->
-                  context.getString(R.string.detailed_image_description_icon_result, resultText)
-                ImageCaptionUtils.CaptionType.SCREEN_OVERVIEW -> resultText
-              }
-            }
-            .joinToString("\n\n")
+        text = descriptionText(descriptionResults)
       },
     )
   }
+
+  /**
+   * Replaces the description, the first message, as when a description that streamed in is
+   * complete, so that questions about it have all of it.
+   */
+  fun replaceDescription(descriptionResults: List<Result?>) {
+    val state = uiState.value as? UiState.Chatting ?: return
+    val first = state.messages.firstOrNull() ?: return
+    val replaced =
+      ImageQnaMessage(ImageQnaChatAdapter.TYPE_MODEL_MESSAGE)
+        .apply { text = descriptionText(descriptionResults) }
+        .setThumbUp(first.isThumbUp)
+        .setThumbDown(first.isThumbDown)
+    _uiState.value = UiState.Chatting(listOf(replaced) + state.messages.drop(1), state.isLoading)
+  }
+
+  private fun descriptionText(descriptionResults: List<Result?>): String =
+    descriptionResults
+      .filterNotNull()
+      .mapNotNull { result ->
+        val resultText = result.text()
+        if (resultText.isNullOrBlank()) return@mapNotNull null
+
+        return@mapNotNull when (result.type()) {
+          // this always comes first, so it doesn't need a header
+          ImageCaptionUtils.CaptionType.IMAGE_DESCRIPTION -> resultText
+          ImageCaptionUtils.CaptionType.OCR ->
+            context.getString(R.string.detailed_image_description_ocr_result, resultText)
+          ImageCaptionUtils.CaptionType.ICON_LABEL ->
+            context.getString(R.string.detailed_image_description_icon_result, resultText)
+          ImageCaptionUtils.CaptionType.SCREEN_OVERVIEW -> resultText
+        }
+      }
+      .joinToString("\n\n")
 }

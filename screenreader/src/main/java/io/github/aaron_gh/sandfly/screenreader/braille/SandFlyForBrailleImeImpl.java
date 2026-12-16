@@ -517,16 +517,23 @@ public class SandFlyForBrailleImeImpl implements SandFlyForBrailleIme {
   }
 
   private boolean isSwitchGranularityValid() {
+    // One lookup of the available reading controls: each lookup reads the focused node.
+    return isSwitchGranularityValid(selectorController.getFilteredSettings());
+  }
+
+  /** Whether the braille keyboard can switch granularity with {@code available} controls. */
+  @VisibleForTesting
+  static boolean isSwitchGranularityValid(List<Setting> available) {
     int validCursorGranularity = 0;
     int validNonCursorGranularity = 0;
     for (Setting setting : VALID_CURSOR_GRANULARITIES) {
-      if (selectorController.isSettingAvailable(setting)) {
+      if (available.contains(setting)) {
         validCursorGranularity++;
       }
     }
     for (Setting setting :
         ArrayUtils.concat(VALID_NON_CURSOR_GRANULARITIES, VALID_KEYBOARD_SETTINGS)) {
-      if (selectorController.isSettingAvailable(setting)) {
+      if (available.contains(setting)) {
         validNonCursorGranularity++;
       }
     }

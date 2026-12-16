@@ -35,7 +35,6 @@ import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_AN
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_ICON_DETECTION_UNAVAILABLE;
 import static io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.EXTRA_IS_IMAGE_DESCRIPTION_UNAVAILABLE;
 import static io.github.aaron_gh.sandfly.screenreader.logging.EventLatencyLogger.EVENTS_TO_LOG_ATTRIBUTES;
-import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 import static io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController.DEFAULT_CACHE_SUPPORT_TTS_ENGINE;
 import static io.github.aaron_gh.sandfly.screenreader.speech.SpeechCacheController.DEFAULT_MAX_CACHED_WINDOWS_SIZE;
 import static io.github.aaron_gh.sandfly.screenreader.trainingcommon.PageConfig.PageId.PAGE_ID_FINISHED;
@@ -48,7 +47,6 @@ import static io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent.EV
 import static io.github.aaron_gh.sandfly.utils.gestures.GestureAnalyticsEvent.EVENT_TAP_TO_TOUCH_EXPLORE;
 import static io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_FAKED_SPLIT_TYPING;
 import static io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.CAPITAL_LETTERS_TYPE_SPEAK_CAP;
-import static java.util.Arrays.stream;
 import static java.util.stream.Collectors.toCollection;
 
 import android.Manifest.permission;
@@ -177,6 +175,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.EventFilter;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ItemTypes;
 import io.github.aaron_gh.sandfly.screenreader.compositor.PreparedFocusSpeech;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.InsertionPoint;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.ItemDetailsOrder;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
@@ -201,6 +200,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticL
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStream;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorVolumeStream.TouchInteractingIndicator;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyCommands;
+import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyIgnoredApps;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
@@ -267,6 +267,7 @@ import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService;
 import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.IpcClientCallback;
 import io.github.aaron_gh.sandfly.screenreader.ipc.IpcService.ServerOnDestroyListener;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.ArrowKeyNav;
+import io.github.aaron_gh.sandfly.screenreader.keyboard.BackspaceAtStart;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.FastSearch;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboManager;
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyFocusSync;
@@ -324,6 +325,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptServices;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.SelectorEventNotifier;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
@@ -628,23 +630,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       setCaptureTrainingCombos(false);
 
       // Request permissions after TalkBack tutorial is finished.
-      if (!NotificationUtils.hasPostNotificationPermission(sandFlyService)) {
-        // Post notification permission.
-        NotificationUtils.requestPostNotificationPermissionIfNeeded(
-            sandFlyService,
-            new BroadcastReceiver() {
-              @Override
-              public void onReceive(Context context, Intent intent) {
-                String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
-                boolean requestPostNotificationPermission =
-                    stream(permissions)
-                        .anyMatch(p -> TextUtils.equals(p, permission.POST_NOTIFICATIONS));
-                if (requestPostNotificationPermission) {
-                  context.unregisterReceiver(this);
-                }
-              }
-            });
-      }
+      NotificationUtils.requestPostNotificationPermissionIfNeeded(sandFlyService);
       // Phone permission.
       @Nullable CallStateMonitor callStateMonitor = sandFlyService.callStateMonitor;
       @Nullable SharedPreferences prefs = sandFlyService.prefs;
@@ -952,6 +938,8 @@ public class SandFlyService extends AccessibilityServiceCompat
   @TextEventFilter.KeyboardEchoType
   private int physicalKeyboardEcho = TextEventFilter.PREF_ECHO_CHARACTERS_AND_WORDS;
 
+  private final BackspaceAtStart backspaceAtStart = new BackspaceAtStart();
+
   private @Nullable ProcessorMagnification processorMagnification;
   /** The app of the last window that came up, for the turn-off log. */
   private @Nullable CharSequence lastWindowPackage;
@@ -1050,6 +1038,10 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** Volume keys > double, triple and long presses of each volume key. */
   @Nullable private VolumeKeyCommands volumeKeyCommands;
+
+  /** Volume keys > Ignore volume keys in apps. */
+  private final VolumeKeyIgnoredApps volumeKeyIgnoredApps = new VolumeKeyIgnoredApps();
+
   /** Adjusts sliders and number pickers; skips slider steps that don't change the value. */
   @Nullable private NumberAdjustor numberAdjustor;
 
@@ -1376,6 +1368,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SandflyAi.getFeatures() != null) {
       SandflyAi.getFeatures().onServiceDestroyed(this);
     }
+    NvdaRemote.onServiceDestroyed();
     HandwritingKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setSuggestionStopper(null);
@@ -1397,6 +1390,14 @@ public class SandFlyService extends AccessibilityServiceCompat
           .edit()
           .putBoolean(getString(R.string.pref_talkback_gesture_detection_key), false)
           .apply();
+    }
+  }
+
+  @Override
+  public void onTrimMemory(int level) {
+    super.onTrimMemory(level);
+    if (feedbackController != null) {
+      feedbackController.onTrimMemory(level);
     }
   }
 
@@ -1497,6 +1498,9 @@ public class SandFlyService extends AccessibilityServiceCompat
             }
           }
         });
+    callStateMonitor.addCallStateChangedListener(
+        (oldState, newState) -> TouchLock.onCallStateChanged(newState));
+    TouchLock.onCallStateChanged(callStateMonitor.getCurrentCallState());
   }
 
   /**
@@ -1634,12 +1638,17 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (ShizukuClipboard.isReadToast(event)) {
       return;
     }
+    // The type of a window state change's window, read once since it asks the app for the
+    // event's source.
+    boolean windowStateChange =
+        event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
+    int windowStateChangeType =
+        windowStateChange
+            ? AccessibilityEventUtils.getWindowType(event)
+            : AccessibilityWindowInfoUtils.WINDOW_TYPE_NONE;
     // SandFly's overview takes the place of the system's, which isn't announced.
     if (SystemOverviewRedirect.onAccessibilityEvent(
-        this,
-        event,
-        event.getEventType() == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
-            && isAppWindowEvent(event))) {
+        this, event, windowStateChange && isAppWindowType(windowStateChangeType, event))) {
       return;
     }
     if (event.getEventType() == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
@@ -1713,7 +1722,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       // The app in front decides which app's gestures, keys and dictionary entries apply. The
       // keyboard, the volume panel and the notification shade send this event too, and closing
       // them sends none for the app under them.
-      int windowType = AccessibilityEventUtils.getWindowType(event);
+      int windowType = windowStateChangeType;
       if (showsWindow(event) && isAppWindowType(windowType, event)) {
         SpeechDictionary.onWindowShown(lastWindowPackage);
         AppGestures.onWindowShown(lastWindowPackage);
@@ -1836,6 +1845,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     } else if (eventType == AccessibilityEvent.TYPE_TOUCH_INTERACTION_END) {
       isTouchInteracting = false;
       NotificationReader.onTouchEnded();
+      if (accessibilityFocusInterpreter != null) {
+        accessibilityFocusInterpreter.onTouchInteractionEnd();
+      }
     } else if (eventType == AccessibilityEvent.TYPE_GESTURE_DETECTION_START
         && FeatureSupport.supportGestureDetection()
         && shouldUseSandFlyGestureDetection()
@@ -1903,7 +1915,13 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Override
   public @Nullable AccessibilityNodeInfo getRootInActiveWindow() {
     if (isRootNodeDirty || rootNode == null) {
-      rootNode = super.getRootInActiveWindow();
+      try {
+        rootNode = super.getRootInActiveWindow();
+      } catch (SecurityException | IllegalStateException e) {
+        // The active window is closing or still starting.
+        LogUtils.e(TAG, "Cannot read the root of the active window: %s", e);
+        rootNode = null;
+      }
       isRootNodeDirty = false;
     }
     return rootNode == null ? null : AccessibilityNodeInfo.obtain(rootNode);
@@ -2204,6 +2222,14 @@ public class SandFlyService extends AccessibilityServiceCompat
     return result;
   }
 
+  /**
+   * Handles a key from NVDA on a computer that controls this phone through NVDA Remote, as a key of
+   * a keyboard on this phone. Returns whether SandFly took it.
+   */
+  public boolean onRemoteKeyEvent(KeyEvent keyEvent) {
+    return onKeyEventInternal(keyEvent);
+  }
+
   /** Handles a key event and returns whether it should be considered consumed. */
   protected boolean onKeyEventInternal(KeyEvent keyEvent) {
     if (keyEvent.getAction() == KeyEvent.ACTION_DOWN) {
@@ -2216,6 +2242,18 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (TouchLock.onKeyEvent(keyEvent)) {
       ProHooks.onKeyTakenBefore(keyEvent);
       return true;
+    }
+    // Volume keys > Ignore volume keys in apps, with the app in front found as for Shortcut Menu.
+    // While SandFly is paused, the resume key works in these apps too.
+    if (volumeKeyIgnoredApps.passes(
+        keyEvent.getKeyCode(),
+        keyEvent.getAction(),
+        keyEvent.getRepeatCount(),
+        PauseController.isPaused() ? null : AppGestures.appShown())) {
+      if (keyEvent.getAction() == KeyEvent.ACTION_DOWN && keyEvent.getRepeatCount() == 0) {
+        VolumeKeyLog.note("Volume keys ignored in " + AppGestures.appShown());
+      }
+      return false;
     }
     // Volume up and down together, while touch isn't locked. Its command goes through
     // performAction, so SandFly Pro's remote control refuses Lock touch as from any gesture.
@@ -2467,10 +2505,29 @@ public class SandFlyService extends AccessibilityServiceCompat
       textEventInterpreter.setLastKeyDown(keyCode, keyEvent.getModifiers());
       if (isServiceActive() && isFromPhysicalKeyboard(keyEvent)) {
         KeyFocusSync.beforeKeyToApp(keyEvent, accessibilityFocusMonitor, focuser, eventId);
+        playBackspaceAtStart(keyEvent, eventId);
       }
     }
 
     return keepCtrlFromApps(keyEvent);
+  }
+
+  /**
+   * Plays the edge sound for Backspace on a physical keyboard with nothing to delete.
+   */
+  private void playBackspaceAtStart(KeyEvent keyEvent, EventId eventId) {
+    if (keyEvent.getKeyCode() != KeyEvent.KEYCODE_DEL || pipeline == null) {
+      return;
+    }
+    @Nullable AccessibilityNodeInfoCompat inputFocus =
+        AccessibilityNodeInfoUtils.toCompat(findFocus(AccessibilityNodeInfo.FOCUS_INPUT));
+    // The cursor of a held key's last repeat may not be in the cached node yet.
+    if (inputFocus != null && !inputFocus.refresh()) {
+      inputFocus = null;
+    }
+    if (backspaceAtStart.onKeyDown(keyEvent, inputFocus)) {
+      pipeline.getFeedbackReturner().returnFeedback(eventId, Feedback.sound(R.raw.complete));
+    }
   }
 
   /**
@@ -3326,6 +3383,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SandflyAi.getFeatures() != null) {
       SandflyAi.getFeatures().onServiceConnected(this);
     }
+    NvdaRemote.onServiceConnected(this);
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
 
@@ -3560,6 +3618,8 @@ public class SandFlyService extends AccessibilityServiceCompat
           }
         });
     audioDeviceRouter = new AudioDeviceRouter(this);
+    audioDeviceRouter.setSpeechPlaying(
+        () -> speechController != null && speechController.isSpeakingOrSpeechQueued());
     audioDeviceRouter.startMonitoring();
     audioDeviceChanges =
         new AudioDeviceChanges(
@@ -3799,6 +3859,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     DirectionNavigationInterpreter directionNavigationInterpreter =
         new DirectionNavigationInterpreter(this);
     HintEventInterpreter hintEventInterpreter = new HintEventInterpreter(this);
+    hintEventInterpreter.setEarlyFocusSpeech(earlyFocusSpeech);
 
     passThroughModeActor = new PassThroughModeActor(this);
     speechRateAndPitchActor = new SpeechRateAndPitchActor(this);
@@ -4290,6 +4351,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     eventFilter =
         new EventFilter(this, compositor, touchMonitor, globalVariables, earlyFocusSpeech);
     eventFilter.setCallerAnnouncer(callerAnnouncer);
+    eventFilter.setEarlyFocusHintListener(hintEventInterpreter);
     focuser.setFocusSetListener(
         new FocusManagerInternal.FocusSetListener() {
           @Override
@@ -5982,6 +6044,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       volumeKeyCommands.setScreenOffAllowed(isServiceActive() && !PauseController.isPaused());
       volumeKeyCommands.reload(prefs);
     }
+    volumeKeyIgnoredApps.reload(prefs);
     boolean speechVolumeWhileSpeaking =
         getBooleanPref(
             R.string.pref_volume_keys_speech_volume_while_speaking_key,
@@ -6209,6 +6272,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       globalVariables.setActionsSoundOn(ActionsAvailable.isSoundOn(prefs));
       globalVariables.setActionsSoundAfterSpeech(ActionsAvailable.isSoundAfterSpeech(prefs));
 
+      // Update preference: Speak insertion point.
+      globalVariables.setSpeakInsertionPoint(InsertionPoint.isSpoken(prefs));
+
       // Update preference: speak phonetic letters.
       globalVariables.setPhoneticLetterModes(
           PhoneticLetterMode.readReview(prefs, res), PhoneticLetterMode.readTyping(prefs, res));
@@ -6300,13 +6366,19 @@ public class SandFlyService extends AccessibilityServiceCompat
     LogUtils.setLogLevel(
         SharedPreferencesUtils.getIntFromStringPref(
             prefs, getResources(), R.string.pref_log_level_key, R.string.pref_log_level_default));
+    diagnosisModeOn = PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources());
     enforceDiagnosisModeLogging();
     MainThreadStallLogger.setEnabled(LogUtils.shouldLog(Log.DEBUG));
   }
 
+  /**
+   * The diagnosis mode setting, read when the settings are reloaded, as it is checked after every
+   * accessibility event.
+   */
+  private boolean diagnosisModeOn;
+
   private void enforceDiagnosisModeLogging() {
-    if ((LogUtils.getLogLevel() != Log.VERBOSE)
-        && PreferencesActivityUtils.isDiagnosisModeOn(prefs, getResources())) {
+    if (diagnosisModeOn && (LogUtils.getLogLevel() != Log.VERBOSE)) {
       LogUtils.setLogLevel(Log.VERBOSE);
       MainThreadStallLogger.setEnabled(true);
     }
@@ -6523,7 +6595,8 @@ public class SandFlyService extends AccessibilityServiceCompat
 
   /** The SandFly tutorial was closed, so it doesn't open again when SandFly starts. */
   public void onTutorialClosed() {
-    if (ipcClientCallback != null && !hasTrainingFinishedByUser()) {
+    // Before the service is connected there are no preferences to read.
+    if (prefs != null && ipcClientCallback != null && !hasTrainingFinishedByUser()) {
       ipcClientCallback.onTrainingFinish();
     }
   }
@@ -7566,15 +7639,10 @@ public class SandFlyService extends AccessibilityServiceCompat
   }
 
   /**
-   * Whether [event] comes from an app's window, or from an accessibility overlay, rather than from
-   * the keyboard, a system window or a System UI window over the app. When its window can't be
-   * told, only the system UI's events count as not an app's.
+   * Whether [event], from a window of [windowType], counts as from an app's window, or from an
+   * accessibility overlay, rather than from the keyboard, a system window or a System UI window
+   * over the app. When its window can't be told, only the system UI's events count as not an app's.
    */
-  private static boolean isAppWindowEvent(AccessibilityEvent event) {
-    return isAppWindowType(AccessibilityEventUtils.getWindowType(event), event);
-  }
-
-  /** Whether [event], from a window of [windowType], counts as from an app's window. */
   private static boolean isAppWindowType(int windowType, AccessibilityEvent event) {
     return FrontAppWindows.countsAsApp(
         windowType, event.getPackageName(), () -> isSourceWindowFocused(event));
@@ -7583,7 +7651,7 @@ public class SandFlyService extends AccessibilityServiceCompat
   /** Whether the window of [event]'s source has input focus. */
   private static boolean isSourceWindowFocused(AccessibilityEvent event) {
     @Nullable AccessibilityNodeInfo source = AccessibilityEventUtils.getSource(event);
-    @Nullable AccessibilityWindowInfo window = source == null ? null : source.getWindow();
+    @Nullable AccessibilityWindowInfo window = AccessibilityNodeInfoUtils.getWindow(source);
     return window != null && window.isFocused();
   }
 
@@ -7631,10 +7699,11 @@ public class SandFlyService extends AccessibilityServiceCompat
    */
   private boolean isSystemUiActive() {
     for (AccessibilityWindowInfo window : AccessibilityServiceCompatUtils.getWindows(this)) {
-      if (!window.isActive()) {
+      if (window == null || !window.isActive()) {
         continue;
       }
-      @Nullable AccessibilityNodeInfo root = window.getRoot();
+      @Nullable AccessibilityNodeInfo root =
+          AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
       return root != null
           && AppGestures.SYSTEM_UI.contentEquals(String.valueOf(root.getPackageName()));
     }
@@ -7672,17 +7741,21 @@ public class SandFlyService extends AccessibilityServiceCompat
   @Nullable
   private CharSequence frontAppPackage() {
     @Nullable AccessibilityWindowInfo front = null;
-    // The root of the window in front, when already asked for to check its package.
+    // The root of the window in front, when already asked for to check its package. Only the roots'
+    // packages are read, so their descendants aren't fetched.
     @Nullable AccessibilityNodeInfo frontRoot = null;
     List<AccessibilityWindowInfo> windows = AccessibilityServiceCompatUtils.getWindows(this);
     boolean appWindowShown = false;
     for (AccessibilityWindowInfo window : windows) {
-      if (window.getId() == appWindowId) {
+      if (window != null && window.getId() == appWindowId) {
         appWindowShown = true;
         break;
       }
     }
     for (AccessibilityWindowInfo window : windows) {
+      if (window == null) {
+        continue;
+      }
       int type = window.getType();
       if (type != AccessibilityWindowInfo.TYPE_APPLICATION
           && type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) {
@@ -7697,14 +7770,14 @@ public class SandFlyService extends AccessibilityServiceCompat
         if (ScreenElements.isElementWindow(window.getId())) {
           continue;
         }
-        candidateRoot = window.getRoot();
+        candidateRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
         if (candidateRoot == null
             || !TextUtils.equals(candidateRoot.getPackageName(), getPackageName())) {
           continue;
         }
       } else if (!window.isFocused()) {
         // System UI's windows that take no input, such as for magnification, are over the app.
-        candidateRoot = window.getRoot();
+        candidateRoot = AccessibilityWindowInfoUtils.getRootWithoutPrefetch(window);
         if (candidateRoot != null
             && !FrontAppWindows.countsAsApp(type, candidateRoot.getPackageName(), () -> false)) {
           continue;
@@ -7731,7 +7804,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             && (appWindowShown || !appWindowSeen))) {
       return null;
     }
-    @Nullable AccessibilityNodeInfo root = frontRoot != null ? frontRoot : front.getRoot();
+    @Nullable AccessibilityNodeInfo root =
+        frontRoot != null ? frontRoot : AccessibilityWindowInfoUtils.getRootWithoutPrefetch(front);
     @Nullable CharSequence packageName = root == null ? null : root.getPackageName();
     // A window just added can have no content yet; the next windows change asks again.
     if (packageName == null) {

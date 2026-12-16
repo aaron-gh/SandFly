@@ -60,7 +60,8 @@ import java.util.Locale
  * The field takes input focus only once it is clicked, so that a screen opened out of touch mode
  * doesn't give it input focus.
  *
- * Choosing a result runs [Result.open], or opens [Result.fragment]. When the screen resumes, or its
+ * Choosing a result runs [Result.open], or opens [Result.fragment]; a result with a row of its own,
+ * such as a switch, is handled by its row. When the screen resumes, or its
  * window gets focus back after a dialog, the results are found again: rows still found are updated
  * in place. On return to the screen, the chosen result's row is focused, or, where it is no longer
  * found, the row in its place.
@@ -85,6 +86,11 @@ class LiveSearch(
     /** The settings screen that the result opens, with [args], where [open] is null. */
     val fragment: String? = null,
     val args: Bundle? = null,
+    /**
+     * Makes the result's own row, such as a switch, which shows the result by itself and handles
+     * its clicks, in place of a row with [title] and [summary]. Called when the rows are made again.
+     */
+    val row: (() -> Preference)? = null,
   )
 
   /** Finds results. */
@@ -407,11 +413,12 @@ class LiveSearch(
         note("Rows made again: %d, were %d", found.size, screen.preferenceCount)
       }
       screen.removeAll()
-      for (index in found.indices) {
-        screen.addPreference(row(index))
+      for ((index, result) in found.withIndex()) {
+        screen.addPreference(result.row?.invoke()?.apply { order = index } ?: row(index))
       }
     }
     for ((index, result) in found.withIndex()) {
+      if (result.row != null) continue
       val row = screen.getPreference(index)
       row.title = result.title
       row.summary = result.summary

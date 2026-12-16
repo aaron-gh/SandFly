@@ -133,6 +133,7 @@ class QuickControls(private val context: Context) {
   private val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
   private val camera = context.getSystemService(CameraManager::class.java)
   private val handler = Handler(Looper.getMainLooper())
+  private val mobileData = MobileDataState(context)
   private val brightnessCurve by lazy { BrightnessCurve.forDevice() }
 
   /** The camera with the flashlight, found once. */
@@ -266,6 +267,7 @@ class QuickControls(private val context: Context) {
         addAction(Intent.ACTION_BATTERY_CHANGED)
         addAction(NFC_STATE_CHANGED)
         addAction(ConnectivityManager.ACTION_RESTRICT_BACKGROUND_CHANGED)
+        addAction(ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED)
         addAction(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)
         addAction(WIFI_AP_STATE_CHANGED)
       }
@@ -355,13 +357,7 @@ class QuickControls(private val context: Context) {
       when (control) {
         QuickControl.WIFI -> wifi?.isWifiEnabled
         QuickControl.BLUETOOTH -> bluetooth()?.isEnabled
-        QuickControl.MOBILE_DATA ->
-          try {
-            context.getSystemService(TelephonyManager::class.java)?.isDataEnabled
-          } catch (e: SecurityException) {
-            // Before Android 9, isDataEnabled needs the phone permission.
-            global(MOBILE_DATA) == 1
-          }
+        QuickControl.MOBILE_DATA -> mobileData.isEnabled()
         QuickControl.AIRPLANE_MODE -> global(Settings.Global.AIRPLANE_MODE_ON) == 1
         QuickControl.DO_NOT_DISTURB ->
           notifications.currentInterruptionFilter.let {
@@ -491,8 +487,8 @@ class QuickControls(private val context: Context) {
           }
         }
         QuickControl.MOBILE_DATA ->
-          context
-            .getSystemService(TelephonyManager::class.java)
+          mobileData
+            .dataTelephonyManager()
             ?.takeIf { isOn(control) == true && it.simState == TelephonyManager.SIM_STATE_READY }
             ?.networkOperatorName
             ?.trim()
@@ -1076,7 +1072,9 @@ class QuickControls(private val context: Context) {
     private val VOLUME_ACTIONS =
       listOf("android.media.VOLUME_CHANGED_ACTION", "android.media.STREAM_MUTE_CHANGED_ACTION")
     private const val NFC_STATE_CHANGED = "android.nfc.action.ADAPTER_STATE_CHANGED"
-    private const val MOBILE_DATA = "mobile_data"
+    /** TelephonyManager's broadcast when the SIM for mobile data changes. */
+    private const val ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED =
+      "android.intent.action.ACTION_DEFAULT_DATA_SUBSCRIPTION_CHANGED"
     private const val ACTION_ZEN_MODE_SETTINGS = "android.settings.ZEN_MODE_SETTINGS"
     private const val ACTION_TETHER_SETTINGS = "android.settings.TETHER_SETTINGS"
     /** WifiManager's hotspot broadcast and states, which aren't public. */

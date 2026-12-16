@@ -39,7 +39,6 @@
   <string name="individual_vibration_notification">सूचना</string>
     <string name="individual_sound_screen_on">स्क्रीन चालू</string>
     <string name="individual_vibration_braille_character">ब्रेल कीबोर्ड: वर्ण टाइप करना</string>
-    <string name="individual_vibration_braille_space">ब्रेल कीबोर्ड: स्पेस या मिटाना</string>
     <string name="individual_vibration_braille_new_line">ब्रेल कीबोर्ड: नई लाइन या शब्द मिटाना</string>
     <string name="individual_vibration_braille_hold">ब्रेल कीबोर्ड: उंगलियां दबाकर रखना</string>
     <string name="individual_vibration_braille_gesture">ब्रेल कीबोर्ड: अन्य जेस्चर</string>

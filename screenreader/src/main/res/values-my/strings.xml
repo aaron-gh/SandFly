@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">အချိန်ဖော်မက်</string>
   <string name="title_pref_latency_reduction">စောင့်ရချိန် လျှော့ရန်</string>
   <string name="sandfly_latency_reduction_summary">မျက်နှာပြင်ကို ထိပြီးနောက် SandFly ပိုမြန်မြန် တုံ့ပြန်စေသည်</string>
-  <string name="summary_pref_intonation">ဖျက်လိုက်သည့်စာကို အသံစူးစူးဖြင့် ပြောပေးသည်</string>
   <string name="title_pref_brailledisplay">မျက်မမြင်စာဖတ်ကိရိယာ</string>
   <string name="title_pref_brailleime">မျက်မမြင်စာရေးစနစ် လက်ကွက်</string>
   <string name="summary_pref_brailleime_disabled">စက်က မျက်မမြင်စာရေးစနစ် လက်ကွက်ကို မပံ့ပိုးပါ</string>

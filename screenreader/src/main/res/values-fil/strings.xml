@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Format ng oras</string>
   <string name="title_pref_latency_reduction">Bawasan ang pagkaantala</string>
   <string name="sandfly_latency_reduction_summary">Pabilisin ang pagtugon ng SandFly pagkatapos mong pindutin ang screen</string>
-  <string name="summary_pref_intonation">Bigkasin ang mga na-delete na titik sa boses na may mas mataas na pitch</string>
   <string name="title_pref_brailledisplay">Braille display</string>
   <string name="title_pref_brailleime">Braille keyboard</string>
   <string name="summary_pref_brailleime_disabled">Walang braille keyboard sa device</string>

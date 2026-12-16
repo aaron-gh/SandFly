@@ -321,6 +321,11 @@
             android:summary="@string/summary_speech_rate"/>
         <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
             android:layout="@layout/listitem_2texts"
+            android:defaultValue="@bool/pref_selector_speech_rate_boost_default"
+            android:key="@string/pref_selector_speech_rate_boost_key"
+            android:title="@string/title_pref_speech_rate_boost"/>
+        <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteCheckBoxPreference
+            android:layout="@layout/listitem_2texts"
             android:defaultValue="@bool/pref_selector_punctuation_default"
             android:key="@string/pref_selector_punctuation_key"
             android:title="@string/pref_punctuation_title"

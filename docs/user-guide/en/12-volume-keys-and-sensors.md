@@ -41,7 +41,7 @@ The presses don't run commands, and the keys change the volume as usual, in thes
 - During a phone call, or while an app plays call audio, unless **Volume key commands during calls** is on.
 - While a voice assistant such as Gemini speaks on the assistant volume, which only Android can change.
 - While a finger is on the screen, except for the long presses while touching the screen, or during continuous reading.
-- While the Shortcut Menu app is shown.
+- While the Shortcut Menu app is shown, or an app checked in **Ignore volume keys in apps**. See [](#buttons-ignored-apps).
 
 **Volume key commands during calls**: during a phone call, or while an app such as WhatsApp or Telegram plays call audio, double, triple and long presses run their commands. Single presses, and a press that makes up no command, change the call volume, 0.3 seconds after you release the key when it has a double or triple press command. **Volume up press** and **Volume down press** don't run during calls. A key with no double, triple or long press command changes the call volume at once. Off by default. While the screen is off during a call, such as with the phone at your ear, the keys change the volume as usual.
 
@@ -49,7 +49,7 @@ On most phones, while a phone call rings, Android uses each volume key press to 
 
 #### Commands while the screen is locked {#buttons-commands-locked}
 
-The category **When the screen is locked** on the **Volume keys** screen has a second set of presses: **Volume up press**, **Volume up double press**, **Volume up triple press**, **Volume up long press**, and the same for volume down. While the lock screen shows, a press with a command there runs that command; a press that is unassigned there runs its command from the presses above. The first press of a key decides which set applies, until its presses end. All are unassigned by default, so the volume keys work the same locked and unlocked until you assign one. **Volume up press** and **Volume down press** appear only with **SandFly handles every volume key press** on. With **Volume key shortcuts with the screen off** on, presses with the display off use this set too. The cases above, in which presses run no commands, apply to this set as well.
+The category **When the screen is locked** on the **Volume keys** screen has a second set of presses: **Volume up press**, **Volume up double press**, **Volume up triple press**, **Volume up long press**, the same for volume down, and **Volume up and down together**. While the lock screen shows, a press with a command there runs that command; a press that is unassigned there runs its command from the presses above. The first press of a key decides which set applies, until its presses end. All are unassigned by default, so the volume keys work the same locked and unlocked until you assign one. **Volume up press** and **Volume down press** appear only with **SandFly handles every volume key press** on. With **Volume key shortcuts with the screen off** on, presses with the display off use this set too, except **Volume up and down together**, which doesn't run with the display off. While touch is locked, both volume keys unlock touch instead of running **Volume up and down together**. The cases above, in which presses run no commands, apply to this set as well.
 
 ### Keep volume key presses from Android {#buttons-take-all}
 
@@ -57,6 +57,10 @@ The category **When the screen is locked** on the **Volume keys** screen has a s
 - **Hide volume panel**: while the screen is on, presses with no command change the volume without showing the volume panel of Android. Off by default. With both settings on, presses with no command change no volume.
 
 Both settings leave the keys to Android while the screen is off, during a phone call or while an app plays call audio, while a voice assistant speaks on the assistant volume, while a call rings, while SandFly is paused, and when both volume keys are held. Slider adjustment, cursor movement and speech volume with a finger on the screen still work.
+
+### Ignore volume keys in apps {#buttons-ignored-apps}
+
+**Ignore volume keys in apps** lists the apps, each with a check box. While a checked app is in front, SandFly leaves every volume key press and release to Android. The presses run no commands, don't change the speech volume, even with a finger on the screen, and don't adjust sliders or move the cursor. **SandFly handles every volume key press** and **Hide volume panel** don't apply. Use it for apps that use the volume keys themselves, such as another screen reader. Pressing both volume keys still unlocks touch while touch is locked (see [](#touch-lock)), and **Volume key press to resume** still resumes SandFly while it is paused (see [](#pause-resume)). No apps are checked by default.
 
 ### Volume key shortcuts with the screen off {#buttons-screen-off}
 
@@ -101,6 +105,6 @@ These features use the sensors of the phone. Each is set on the screen named her
 - **Back tap**: two, three or four taps on the back of the phone run commands. **Gestures** > **Back tap**; see [](#gestures-back-tap).
 - **Shake**: shaking the phone runs a command. **Gestures** > **Shake**; see [](#gestures-shake).
 - **Cover proximity sensor to stop speech**: covering the proximity sensor stops speech. Off by default. **Speech** > **Cover proximity sensor to stop speech**; see [](#speech-stop).
-- **Lock touch automatically** > **While the proximity sensor is covered**: touch is locked while something covers the proximity sensor. See [](#touch-lock).
+- **Lock touch automatically** > **While the proximity sensor is covered**: touch is locked while something covers the proximity sensor. **While the proximity sensor is covered during a call** does the same only during calls. See [](#touch-lock).
 - **Shake to stop** and **Wave to stop**: shaking the phone, or moving a hand over the proximity sensor, stops the reading of a notification. **Notifications** > **Stop reading**; see [](#notifications-stop).
 - **Speaker when away from your ear**: a call moves to the speaker when you take the phone away from your ear, and back to the earpiece when you hold it up. **Audio output** > **Speaker when away from your ear**. It needs Android 12 or later. See [](#sound-calls).

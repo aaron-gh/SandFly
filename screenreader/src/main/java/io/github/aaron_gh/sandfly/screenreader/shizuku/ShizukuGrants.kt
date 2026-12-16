@@ -114,10 +114,12 @@ object ShizukuGrants {
   private val waiting = HashMap<Grant, MutableList<(Boolean) -> Unit>>()
   private var permissionCallbacks = mutableListOf<(Boolean) -> Unit>()
   private var serviceContext: Context? = null
+  private val stateListeners = ArrayList<() -> Unit>()
 
   private val binderReceived: () -> Unit = {
     failPendingRequests()
     onShizukuReady()
+    notifyStateListeners()
   }
 
   init {
@@ -128,11 +130,32 @@ object ShizukuGrants {
       if (granted) {
         serviceContext?.let(ShizukuClipboard::start)
       }
+      notifyStateListeners()
     }
     ShellAccess.deadListener = {
       failPendingRequests()
       ShizukuClipboard.stop()
+      notifyStateListeners()
     }
+  }
+
+  /**
+   * Calls [listener] on the main thread when Shizuku starts or stops, or the user answers whether
+   * Shizuku allows SandFly, while the service runs, until [removeStateListener]. Settings screens
+   * use it to show whether Shizuku is ready.
+   */
+  @JvmStatic
+  fun addStateListener(listener: () -> Unit) {
+    if (listener !in stateListeners) stateListeners += listener
+  }
+
+  @JvmStatic
+  fun removeStateListener(listener: () -> Unit) {
+    stateListeners -= listener
+  }
+
+  private fun notifyStateListeners() {
+    ArrayList(stateListeners).forEach { it() }
   }
 
   /**
@@ -200,6 +223,7 @@ object ShizukuGrants {
   fun onServiceDestroyed() {
     serviceContext = null
     ShizukuClipboard.stop()
+    ArtProfileCompile.cancel()
     ShellAccess.removeReadyListener(binderReceived)
   }
 
@@ -216,6 +240,7 @@ object ShizukuGrants {
           if (granted.any { it in SystemTiles.GRANTS }) SystemTiles.refresh(context)
         }
         Distribution.onShizukuAllowed(context)
+        ArtProfileCompile.onShizukuAllowed(context)
       }
     }
   }

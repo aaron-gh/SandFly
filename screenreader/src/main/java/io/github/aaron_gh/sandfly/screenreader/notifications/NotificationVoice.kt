@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.monitor.OwnPlayback
 import io.github.aaron_gh.sandfly.utils.output.CapturePolicy
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.OwnAudio
 import io.github.aaron_gh.sandfly.utils.output.SpeechChunker
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles.VoiceProfile
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -87,6 +88,8 @@ class NotificationVoice(private val context: Context) {
   private val listeners = HashMap<String, Listener>()
   /** The piece of a request each utterance the engine speaks is. */
   private val pieces = HashMap<String, Piece>()
+  /** Whether [pieces] had any when last reported. */
+  private var reportedPlaying = false
   /** Requests the engine took and hasn't started saying, in the order they were sent. */
   private val unstarted = LinkedHashMap<String, Request>()
   /** Requests the engine is saying. */
@@ -497,6 +500,7 @@ class NotificationVoice(private val context: Context) {
     val volume = maxOf(profile.volume, minVolume) / 100f
     val params =
       Bundle().apply { putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, volume.coerceIn(0f, 1f)) }
+    OwnAudio.noteAudio()
     // Each text is sent with the audio attributes set when it is sent. OwnPlayback leaves out
     // players of this usage with the speech content type while the text is taken.
     val usage = request.usage ?: FailoverTextToSpeech.speechUsage(context)
@@ -620,6 +624,10 @@ class NotificationVoice(private val context: Context) {
    */
   private fun reportPlayback() {
     OwnPlayback.update(this, pieces.values.mapTo(HashSet()) { it.usage })
+    // The time Audio output's routing stays set up with the screen off counts from the end.
+    val playing = pieces.isNotEmpty()
+    if (reportedPlaying && !playing) OwnAudio.noteAudio()
+    reportedPlaying = playing
   }
 
   @MainThread

@@ -16,7 +16,10 @@
 
 package io.github.aaron_gh.sandfly.screenreader.report
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Handler
 import android.os.HandlerThread
 import android.os.Looper
@@ -24,6 +27,7 @@ import android.os.PowerManager
 import android.os.Process
 import android.os.SystemClock
 import androidx.annotation.VisibleForTesting
+import androidx.core.content.ContextCompat
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.File
@@ -40,6 +44,10 @@ import java.util.Locale
  * the threads running SandFly's code, and the end of the log. The first stage is at 5 s, when
  * Android shows Not responding for a touch or key that the main thread hasn't taken, so the stack
  * is saved even when the user closes SandFly from that message at once.
+ *
+ * With the screen off, the checks stop once the last post has run, and start again when the
+ * screen turns on. The screen's broadcasts are received on the checking thread, so that a main
+ * thread that doesn't respond doesn't keep the checks stopped.
  */
 object StallLog {
   private const val TAG = "StallLog"
@@ -56,6 +64,8 @@ object StallLog {
 
   private var thread: HandlerThread? = null
   private var watcher: Handler? = null
+  private var screenReceiver: BroadcastReceiver? = null
+  private var appContext: Context? = null
   private val main = Handler(Looper.getMainLooper())
 
   // Used only on the watcher thread.
@@ -80,18 +90,48 @@ object StallLog {
     thread = started
     watcher = handler
     val power = app.getSystemService(PowerManager::class.java)
-    handler.post(
+    // Set before the first check is posted, which makes it visible to the checking thread.
+    var receivesScreenOn = false
+    val checker =
       object : Runnable {
         override fun run() {
+          val interactive = power?.isInteractive != false
           try {
-            check(app, power)
+            check(app, interactive)
           } catch (t: Throwable) {
             LogUtils.w(TAG, "Cannot check the main thread: %s", t)
           }
-          handler.postDelayed(this, StallDetector.checkInterval(power?.isInteractive != false))
+          // Off: no checks until the screen turns on, unless a post is still waiting.
+          if (detector.keepsChecking(interactive) || !receivesScreenOn) {
+            handler.postDelayed(this, StallDetector.checkInterval(interactive))
+          }
         }
       }
-    )
+    val receiver =
+      object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+          if (intent.action != Intent.ACTION_SCREEN_ON) return
+          // Runs on the checking thread: at once, and on the regular interval from now on.
+          handler.removeCallbacks(checker)
+          handler.post(checker)
+        }
+      }
+    try {
+      ContextCompat.registerReceiver(
+        app,
+        receiver,
+        IntentFilter(Intent.ACTION_SCREEN_ON),
+        null,
+        handler,
+        ContextCompat.RECEIVER_NOT_EXPORTED,
+      )
+      screenReceiver = receiver
+      appContext = app
+      receivesScreenOn = true
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Cannot receive screen on: %s", e)
+    }
+    handler.post(checker)
   }
 
   /** Stops watching, when the screen reader is turned off. */
@@ -99,14 +139,23 @@ object StallLog {
   @Synchronized
   fun stop() {
     main.removeCallbacks(ping)
+    screenReceiver?.let { receiver ->
+      try {
+        appContext?.unregisterReceiver(receiver)
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot stop receiving screen on: %s", e)
+      }
+    }
+    screenReceiver = null
+    appContext = null
     thread?.quit()
     thread = null
     watcher = null
   }
 
-  private fun check(app: Context, power: PowerManager?) {
+  private fun check(app: Context, interactive: Boolean) {
     val now = SystemClock.uptimeMillis()
-    when (val decision = detector.tick(now, power?.isInteractive != false)) {
+    when (val decision = detector.tick(now, interactive)) {
       StallDetector.PING -> main.post(ping)
       StallDetector.NOTHING -> {}
       else -> record(app, decision)
@@ -230,6 +279,12 @@ internal class StallDetector {
     return NOTHING
   }
 
+  /**
+   * Whether to check again with the screen [interactive] or off: off, only while a post to the
+   * main thread hasn't run, so that a stall that started before the screen turned off is recorded.
+   */
+  fun keepsChecking(interactive: Boolean): Boolean = interactive || pingedAt != null
+
   /** The main thread ran the post. Returns how long it took if that was recorded, or null. */
   fun answered(now: Long): Long? {
     val pinged = pingedAt ?: return null
@@ -250,8 +305,8 @@ internal class StallDetector {
 
     /**
      * How often to check while the screen is on: half the first stage, so a stall of 5 s is seen
-     * within 7.5 s of its start. With the screen off, the main thread isn't pinged, and a stall
-     * already seen goes on being checked at the slower rate.
+     * within 7.5 s of its start. With the screen off, the main thread isn't pinged, and a post
+     * that hasn't run goes on being checked at the slower rate until it runs.
      */
     private const val CHECK_SCREEN_ON_MS = 2_500L
     private const val CHECK_SCREEN_OFF_MS = 5_000L

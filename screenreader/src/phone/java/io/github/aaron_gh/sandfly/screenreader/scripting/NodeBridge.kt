@@ -35,64 +35,80 @@ class NodeBridge(private val showPasswords: Boolean) {
 
   fun snapshot(node: AccessibilityNodeInfoCompat?): Any {
     node ?: return JSONObject.NULL
-    val bounds = Rect().also(node::getBoundsInScreen)
-    return jsonObject(
-      "handle" to handleFor(node),
-      "text" to textOf(node),
-      "contentDescription" to node.contentDescription?.toString(),
-      "hint" to node.hintText?.toString(),
-      "stateDescription" to node.stateDescription?.toString(),
-      "id" to node.viewIdResourceName,
-      "className" to node.className?.toString(),
-      "role" to ScriptRoles.appRole(node),
-      "packageName" to node.packageName?.toString(),
-      "windowId" to node.windowId,
-      "bounds" to
+    val handle = handleOf(node)
+    return jsonObject(*FIELDS.map { it to field(node, handle, it) }.toTypedArray())
+  }
+
+  /**
+   * The field [key] of the item with [handle], as [snapshot] gives it, or null when it has none or
+   * the item is no longer kept. A script reads the fields of the items given to some hooks this way.
+   */
+  fun fieldOf(handle: Int, key: String): Any? =
+    if (key in FIELD_SET) nodes[handle]?.let { field(it, handle, key) } else null
+
+  /** [snapshot] of the item with [handle], or null when it is no longer kept. */
+  fun snapshotOf(handle: Int): JSONObject? = nodes[handle]?.let { snapshot(it) as JSONObject }
+
+  private fun field(node: AccessibilityNodeInfoCompat, handle: Int, key: String): Any? =
+    when (key) {
+      "handle" -> handle
+      "text" -> textOf(node)
+      "contentDescription" -> node.contentDescription?.toString()
+      "hint" -> node.hintText?.toString()
+      "stateDescription" -> node.stateDescription?.toString()
+      "id" -> node.viewIdResourceName
+      "className" -> node.className?.toString()
+      "role" -> ScriptRoles.appRole(node)
+      "packageName" -> node.packageName?.toString()
+      "windowId" -> node.windowId
+      "bounds" -> {
+        val bounds = Rect().also(node::getBoundsInScreen)
         jsonObject(
           "left" to bounds.left,
           "top" to bounds.top,
           "right" to bounds.right,
           "bottom" to bounds.bottom,
-        ),
-      "childCount" to node.childCount,
-      "selectionStart" to node.textSelectionStart,
-      "selectionEnd" to node.textSelectionEnd,
-      "checkable" to node.isCheckable,
-      "checked" to node.isChecked,
-      "clickable" to node.isClickable,
-      "longClickable" to node.isLongClickable,
-      "focusable" to node.isFocusable,
-      "focused" to node.isFocused,
-      "accessibilityFocused" to node.isAccessibilityFocused,
-      "selected" to node.isSelected,
-      "enabled" to node.isEnabled,
-      "editable" to node.isEditable,
-      "password" to node.isPassword,
-      "scrollable" to node.isScrollable,
-      "visible" to node.isVisibleToUser,
-      "heading" to node.isHeading,
-      "actions" to actionsOf(node),
-      "roleDescription" to node.roleDescription?.toString(),
-      "error" to node.error?.toString(),
-      "tooltip" to node.tooltipText?.toString(),
-      "paneTitle" to node.paneTitle?.toString(),
-      "containerTitle" to node.containerTitle?.toString(),
-      "uniqueId" to node.uniqueId,
-      "multiLine" to node.isMultiLine,
-      "maxTextLength" to node.maxTextLength.takeIf { it >= 0 },
-      "inputType" to node.inputType,
-      "dismissable" to node.isDismissable,
-      "contentInvalid" to node.isContentInvalid,
-      "textSelectable" to node.isTextSelectable,
-      "importantForAccessibility" to node.isImportantForAccessibility,
-      "screenReaderFocusable" to node.isScreenReaderFocusable,
-      "liveRegion" to LIVE_REGIONS[node.liveRegion],
-      "drawingOrder" to node.drawingOrder,
-      "range" to rangeOf(node),
-      "collection" to collectionOf(node),
-      "collectionItem" to collectionItemOf(node),
-    )
-  }
+        )
+      }
+      "childCount" -> node.childCount
+      "selectionStart" -> node.textSelectionStart
+      "selectionEnd" -> node.textSelectionEnd
+      "checkable" -> node.isCheckable
+      "checked" -> node.isChecked
+      "clickable" -> node.isClickable
+      "longClickable" -> node.isLongClickable
+      "focusable" -> node.isFocusable
+      "focused" -> node.isFocused
+      "accessibilityFocused" -> node.isAccessibilityFocused
+      "selected" -> node.isSelected
+      "enabled" -> node.isEnabled
+      "editable" -> node.isEditable
+      "password" -> node.isPassword
+      "scrollable" -> node.isScrollable
+      "visible" -> node.isVisibleToUser
+      "heading" -> node.isHeading
+      "actions" -> actionsOf(node)
+      "roleDescription" -> node.roleDescription?.toString()
+      "error" -> node.error?.toString()
+      "tooltip" -> node.tooltipText?.toString()
+      "paneTitle" -> node.paneTitle?.toString()
+      "containerTitle" -> node.containerTitle?.toString()
+      "uniqueId" -> node.uniqueId
+      "multiLine" -> node.isMultiLine
+      "maxTextLength" -> node.maxTextLength.takeIf { it >= 0 }
+      "inputType" -> node.inputType
+      "dismissable" -> node.isDismissable
+      "contentInvalid" -> node.isContentInvalid
+      "textSelectable" -> node.isTextSelectable
+      "importantForAccessibility" -> node.isImportantForAccessibility
+      "screenReaderFocusable" -> node.isScreenReaderFocusable
+      "liveRegion" -> LIVE_REGIONS[node.liveRegion]
+      "drawingOrder" -> node.drawingOrder
+      "range" -> rangeOf(node)
+      "collection" -> collectionOf(node)
+      "collectionItem" -> collectionItemOf(node)
+      else -> null
+    }
 
   private fun rangeOf(node: AccessibilityNodeInfoCompat): Any? =
     node.rangeInfo?.let {
@@ -151,7 +167,8 @@ class NodeBridge(private val showPasswords: Boolean) {
       }
     )
 
-  private fun handleFor(node: AccessibilityNodeInfoCompat): Int {
+  /** The handle of [node], which the script gives back to act on it, kept for the last [MAX_HANDLES]. */
+  fun handleOf(node: AccessibilityNodeInfoCompat): Int {
     handles[node]?.takeIf { it in nodes }?.let { existing ->
       nodes[existing] = node
       return existing
@@ -170,6 +187,60 @@ class NodeBridge(private val showPasswords: Boolean) {
   @SuppressLint("InlinedApi")
   companion object {
     private const val MAX_HANDLES = 500
+
+    /** The fields of an item as scripts get it. */
+    val FIELDS =
+      listOf(
+        "handle",
+        "text",
+        "contentDescription",
+        "hint",
+        "stateDescription",
+        "id",
+        "className",
+        "role",
+        "packageName",
+        "windowId",
+        "bounds",
+        "childCount",
+        "selectionStart",
+        "selectionEnd",
+        "checkable",
+        "checked",
+        "clickable",
+        "longClickable",
+        "focusable",
+        "focused",
+        "accessibilityFocused",
+        "selected",
+        "enabled",
+        "editable",
+        "password",
+        "scrollable",
+        "visible",
+        "heading",
+        "actions",
+        "roleDescription",
+        "error",
+        "tooltip",
+        "paneTitle",
+        "containerTitle",
+        "uniqueId",
+        "multiLine",
+        "maxTextLength",
+        "inputType",
+        "dismissable",
+        "contentInvalid",
+        "textSelectable",
+        "importantForAccessibility",
+        "screenReaderFocusable",
+        "liveRegion",
+        "drawingOrder",
+        "range",
+        "collection",
+        "collectionItem",
+      )
+    private val FIELD_SET = FIELDS.toSet()
 
     val ACTIONS: Map<String, Int> =
       mapOf(

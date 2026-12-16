@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.touchlock
 import android.content.Context
 import android.os.Looper
 import android.os.SystemClock
+import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -179,6 +180,89 @@ class TouchLockTest {
     assertTrue(TouchLock.isLocked())
     // No speech for an automatic lock.
     assertTrue(spoken.isEmpty())
+  }
+
+  private fun setAutomatic(value: String) {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putString(context.getString(R.string.pref_lock_touch_automatically_key), value)
+      .commit()
+  }
+
+  @Test
+  fun proximityInCallRunsTheSensorOnlyDuringACall() {
+    setAutomatic("proximity_in_call")
+    assertFalse(TouchLock.isProximitySensorOn())
+    // A ringing call alone isn't a call.
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_RINGING)
+    assertFalse(TouchLock.isProximitySensorOn())
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_OFFHOOK)
+    assertTrue(TouchLock.isProximitySensorOn())
+    // A second call ringing during the call doesn't end it.
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_RINGING)
+    assertTrue(TouchLock.isProximitySensorOn())
+    TouchLock.onScreenChanged(false)
+    assertFalse(TouchLock.isProximitySensorOn())
+    TouchLock.onScreenChanged(true)
+    assertTrue(TouchLock.isProximitySensorOn())
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_IDLE)
+    assertFalse(TouchLock.isProximitySensorOn())
+    // Turning the option off during a call stops the sensor.
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_OFFHOOK)
+    assertTrue(TouchLock.isProximitySensorOn())
+    setAutomatic("off")
+    assertFalse(TouchLock.isProximitySensorOn())
+  }
+
+  @Test
+  fun proximityInCallLocksWhileCoveredAndUnlocksWhenUncovered() {
+    setAutomatic("proximity_in_call")
+    TouchLock.onProximityChanged(true)
+    assertFalse(TouchLock.isLocked())
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_OFFHOOK)
+    TouchLock.onProximityChanged(true)
+    assertTrue(TouchLock.isLocked())
+    TouchLock.onProximityChanged(false)
+    assertFalse(TouchLock.isLocked())
+    TouchLock.onProximityChanged(true)
+    assertTrue(TouchLock.isLocked())
+    // The call ends with the sensor still covered.
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_IDLE)
+    assertFalse(TouchLock.isLocked())
+    assertEquals(listOf(true, false, true, false), changes)
+    // No speech for an automatic lock.
+    assertTrue(spoken.isEmpty())
+  }
+
+  @Test
+  fun proximityInCallKeepsALockSetByTheCommand() {
+    setAutomatic("proximity_in_call")
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_OFFHOOK)
+    TouchLock.toggle()
+    TouchLock.onProximityChanged(true)
+    TouchLock.onProximityChanged(false)
+    assertTrue(TouchLock.isLocked())
+    TouchLock.onProximityChanged(true)
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_IDLE)
+    assertTrue(TouchLock.isLocked())
+    assertEquals(listOf(true), changes)
+  }
+
+  @Test
+  fun proximityAlwaysRunsTheSensorWithoutACall() {
+    setAutomatic("proximity")
+    assertTrue(TouchLock.isProximitySensorOn())
+    TouchLock.onProximityChanged(true)
+    assertTrue(TouchLock.isLocked())
+  }
+
+  @Test
+  fun proximityInCallNeedsSandFlysGestureDetection() {
+    available = false
+    setAutomatic("proximity_in_call")
+    TouchLock.onCallStateChanged(TelephonyManager.CALL_STATE_OFFHOOK)
+    TouchLock.onProximityChanged(true)
+    assertFalse(TouchLock.isLocked())
   }
 
   @Test

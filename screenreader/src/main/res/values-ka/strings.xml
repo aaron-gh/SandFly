@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">დროის ფორმატი</string>
   <string name="title_pref_latency_reduction">დაყოვნების შემცირება</string>
   <string name="sandfly_latency_reduction_summary">SandFly უფრო სწრაფად რეაგირებს ეკრანზე შეხების შემდეგ</string>
-  <string name="summary_pref_intonation">ამოშლილი ასობგერები უფრო მაღალი რეგისტრის ხმით</string>
   <string name="title_pref_brailledisplay">ბრაილის ეკრანი</string>
   <string name="title_pref_brailleime">ბრაილის კლავიატურა</string>
   <string name="summary_pref_brailleime_disabled">თქვენს მოწყობილობას არ აქვს ბრაილის კლავიატურის მხარდაჭერა</string>

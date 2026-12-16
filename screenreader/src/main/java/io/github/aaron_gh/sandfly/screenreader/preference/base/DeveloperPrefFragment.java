@@ -40,6 +40,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.shizuku.ArtProfileCompile;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityMessageFormat;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
@@ -107,6 +108,7 @@ public class DeveloperPrefFragment extends SandFlyBaseFragment {
     // Remove preferences for features that are not supported by device.
     checkTelevision();
     initTouchExplorationPreference();
+    initArtProfilePreference();
 
     final @Nullable Preference prefVersion =
         findPreference(getString(R.string.pref_developer_version_code_key));
@@ -333,6 +335,38 @@ public class DeveloperPrefFragment extends SandFlyBaseFragment {
   }
 
   /** Checks if the device is Android TV and changes preferences where necessary. */
+  /** Compile with ART profile, with Shizuku or root only. */
+  private void initArtProfilePreference() {
+    final @Nullable Preference preference =
+        findPreference(getString(R.string.pref_compile_art_profile_key));
+    if (preference == null) {
+      return;
+    }
+    if (!ArtProfileCompile.isAvailable(context)) {
+      getPreferenceScreen().removePreference(preference);
+      return;
+    }
+    preference.setOnPreferenceClickListener(
+        clicked -> {
+          clicked.setEnabled(false);
+          Context appContext = context.getApplicationContext();
+          ArtProfileCompile.compile(
+              appContext,
+              worked -> {
+                if (isAdded()) {
+                  clicked.setEnabled(true);
+                }
+                Toast.makeText(
+                        appContext,
+                        worked ? R.string.art_profile_compiled : R.string.art_profile_not_compiled,
+                        Toast.LENGTH_SHORT)
+                    .show();
+                return kotlin.Unit.INSTANCE;
+              });
+          return true;
+        });
+  }
+
   private void checkTelevision() {
     if (FormFactorUtils.isAndroidTv()) {
       // Add TV-specific explanation for node tree debugging.

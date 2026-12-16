@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Vaxt formatı</string>
   <string name="title_pref_latency_reduction">Gecikməni azaldın</string>
   <string name="sandfly_latency_reduction_summary">Ekrana toxunduqdan sonra SandFly-ın daha tez reaksiya verməsini təmin edin</string>
-  <string name="summary_pref_intonation">Silinmiş hərfləri daha yüksək səslə deyin</string>
   <string name="title_pref_brailledisplay">Brayl displeyi</string>
   <string name="title_pref_brailleime">Brayl klaviaturası</string>
   <string name="summary_pref_brailleime_disabled">Cihazınız brayl klaviaturasını dəstəkləmir</string>

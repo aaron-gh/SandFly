@@ -216,7 +216,6 @@
   <string name="gemini_api_key_get">Uzyskaj klucz</string>
   <string name="gemini_api_terms_link">Dodatkowe warunki korzystania z interfejsu API Gemini</string>
   <string name="individual_vibration_braille_character">Klawiatura brajlowska: wpisywanie znaku</string>
-  <string name="individual_vibration_braille_space">Klawiatura brajlowska: spacja lub usuwanie</string>
   <string name="individual_vibration_braille_new_line">Klawiatura brajlowska: nowy wiersz lub usuwanie słowa</string>
   <string name="individual_vibration_braille_hold">Klawiatura brajlowska: przytrzymywanie palców na ekranie</string>
   <string name="individual_vibration_braille_gesture">Klawiatura brajlowska: inne gesty</string>

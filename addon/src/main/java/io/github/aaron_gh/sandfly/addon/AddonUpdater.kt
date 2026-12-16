@@ -20,11 +20,13 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageInfo
 import android.content.pm.PackageInstaller
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -41,7 +43,9 @@ import org.json.JSONObject
  * Updates the add-on from SandFly's stable GitHub releases, which carry sandfly-addon.apk. A check
  * runs at most once a day when SandFly connects to the add-on, and posts a notification when a
  * newer build is out; the update is installed from the add-on's screen, since Android shows the
- * install confirmation only for an app in the foreground.
+ * install confirmation only for an app in the foreground. On Android 12 and later, the update installs
+ * without the confirmation when the add-on is its own installer of record, which it is after it
+ * installed one update.
  */
 object AddonUpdater {
   private const val TAG = "SandFlyAddonUpdate"
@@ -50,6 +54,11 @@ object AddonUpdater {
   private const val PREFS = "updates"
   private const val KEY_LAST_CHECK = "last_check"
   private const val KEY_NOTIFIED_BUILD = "notified_build"
+  /** When the downloaded APK was last given to an install session or the system installer. */
+  private const val KEY_STAGED_AT = "staged_at"
+  /** How long a downloaded APK is kept for a session that fails or the system installer. */
+  private const val STAGED_KEEP_MS = 30 * 60 * 1000L
+  private const val MAX_SESSIONS = 8
   private const val CHECK_INTERVAL_MS = 24 * 60 * 60 * 1000L
   private const val TIMEOUT_MS = 30_000
   /** The add-on is under 1 MB; anything far larger isn't it. */
@@ -74,6 +83,11 @@ object AddonUpdater {
   }
 
   private val executor by lazy { Executors.newSingleThreadExecutor { Thread(it, TAG) } }
+  // Install session IDs, the newest MAX_SESSIONS of each. Guarded by sessions.
+  private val sessions = Any()
+  private val promptedSessions = LinkedHashSet<Int>()
+  private val abandonedSessions = LinkedHashSet<Int>()
+  private val handedOffSessions = LinkedHashSet<Int>()
   private val main by lazy { Handler(Looper.getMainLooper()) }
 
   /** This build's number. */
@@ -86,6 +100,11 @@ object AddonUpdater {
     val now = System.currentTimeMillis()
     val last = prefs.getLong(KEY_LAST_CHECK, 0)
     // A clock that moved back also makes a check due.
+    // A downloaded APK left by an install that ended without telling, once the system installer
+    // has had time to read it.
+    if (!keepsStagedApk(now, prefs.getLong(KEY_STAGED_AT, 0))) {
+      UpdateApkProvider.apkFile(app).delete()
+    }
     if (now >= last && now - last < CHECK_INTERVAL_MS) return
     prefs.edit().putLong(KEY_LAST_CHECK, now).apply()
     executor.execute {
@@ -107,7 +126,9 @@ object AddonUpdater {
 
   /**
    * Downloads [update], checks that it is a newer add-on signed with the same key, and hands it to
-   * Android's installer, which asks the user to confirm. [done] gets whether it got that far.
+   * Android's installer, which asks the user to confirm unless the add-on installed itself before.
+   * [done] gets whether it got that far. The APK is kept for the system installer in case the
+   * system refuses the session, until the install ends or for 30 minutes.
    */
   fun install(context: Context, update: Update, done: (Boolean) -> Unit) {
     val app = context.applicationContext
@@ -117,10 +138,12 @@ object AddonUpdater {
           val apk = download(app, update)
           try {
             verify(app, apk)
+            stagedNow(app)
             startSession(app, apk)
             true
-          } finally {
+          } catch (e: Throwable) {
             apk.delete()
+            throw e
           }
         } catch (e: Throwable) {
           Log.w(TAG, "Update failed: $e")
@@ -128,6 +151,107 @@ object AddonUpdater {
         }
       main.post { done(worked) }
     }
+  }
+
+  /** Whether the APK given to the installer at [stagedAt] is still kept at [now]. */
+  internal fun keepsStagedApk(now: Long, stagedAt: Long): Boolean =
+    stagedAt in 1..now && now - stagedAt < STAGED_KEEP_MS
+
+  private fun stagedNow(context: Context) {
+    context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+      .edit()
+      .putLong(KEY_STAGED_AT, System.currentTimeMillis())
+      .apply()
+  }
+
+  /** Deletes the downloaded APK, once its install has ended. */
+  fun deleteStagedApk(context: Context) {
+    UpdateApkProvider.apkFile(context.applicationContext).delete()
+  }
+
+  /**
+   * Whether a session that ended with [status] and [statusMessage] was refused by the system rather
+   * than by the user, so the APK goes to the system installer instead: it aborted before any
+   * prompt, or the system denied the session, as stock MIUI and HyperOS do.
+   */
+  internal fun shouldHandOffToSystemInstaller(
+    status: Int,
+    statusMessage: String?,
+    userWasPrompted: Boolean,
+  ): Boolean =
+    when (status) {
+      PackageInstaller.STATUS_FAILURE_ABORTED ->
+        !userWasPrompted || statusMessage?.contains("permission denied", ignoreCase = true) == true
+      PackageInstaller.STATUS_FAILURE ->
+        statusMessage?.contains("permission denied", ignoreCase = true) == true
+      else -> false
+    }
+
+  private fun note(ids: LinkedHashSet<Int>, id: Int): Boolean =
+    synchronized(sessions) {
+      if (!ids.add(id)) return false
+      while (ids.size > MAX_SESSIONS) ids.remove(ids.first())
+      true
+    }
+
+  /** Notes that Android asked to show the install prompt of [sessionId]. */
+  fun onPrompted(sessionId: Int) {
+    note(promptedSessions, sessionId)
+  }
+
+  fun wasPrompted(sessionId: Int): Boolean = synchronized(sessions) { sessionId in promptedSessions }
+
+  /** Whether [sessionId] was abandoned for a newer install, which this forgets. */
+  fun wasAbandoned(sessionId: Int): Boolean =
+    synchronized(sessions) { abandonedSessions.remove(sessionId) }
+
+  /**
+   * Hands the APK of [sessionId], which the system refused, to the system package installer,
+   * checking it again first. Once for each session; returns false if the APK is gone or this
+   * session's was handed over already. [failed] runs on the main thread if it can't be.
+   */
+  fun handOffToSystemInstaller(context: Context, sessionId: Int, failed: () -> Unit): Boolean {
+    val app = context.applicationContext
+    val apk = UpdateApkProvider.apkFile(app)
+    if (!apk.isFile || !note(handedOffSessions, sessionId)) return false
+    executor.execute {
+      try {
+        verify(app, apk)
+        val intent =
+          systemInstallerIntent(app, UpdateApkProvider.contentUri(app))
+            ?: throw IOException("No system installer")
+        stagedNow(app)
+        Log.w(TAG, "Handing the update to the system installer, ${intent.component}")
+        app.startActivity(intent)
+      } catch (e: Throwable) {
+        Log.w(TAG, "Cannot hand the update to the system installer: $e")
+        apk.delete()
+        main.post(failed)
+      }
+    }
+    return true
+  }
+
+  /**
+   * The system package installer's screen for [apkUri]: the system app that handles
+   * ACTION_INSTALL_PACKAGE, else the one that views APKs. Null when there is none.
+   */
+  @Suppress("DEPRECATION") // ACTION_INSTALL_PACKAGE still opens the system installer.
+  private fun systemInstallerIntent(context: Context, apkUri: Uri): Intent? {
+    val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK
+    for (action in listOf(Intent.ACTION_INSTALL_PACKAGE, Intent.ACTION_VIEW)) {
+      val intent = Intent(action).setDataAndType(apkUri, UpdateApkProvider.APK_MIME_TYPE).addFlags(flags)
+      val activity =
+        try {
+          context.packageManager
+            .queryIntentActivities(intent, PackageManager.MATCH_SYSTEM_ONLY or PackageManager.MATCH_DEFAULT_ONLY)
+            .firstNotNullOfOrNull { it.activityInfo?.takeIf { info -> info.exported } }
+        } catch (e: RuntimeException) {
+          null
+        } ?: continue
+      return intent.setComponent(ComponentName(activity.packageName, activity.name))
+    }
+    return null
   }
 
   private fun safely(block: () -> Result): Result =
@@ -182,7 +306,7 @@ object AddonUpdater {
 
   private fun download(context: Context, update: Update): File {
     if (update.size > MAX_APK_BYTES) throw IOException("The APK is too large: ${update.size}")
-    val file = File(context.cacheDir, "addon-update.apk")
+    val file = UpdateApkProvider.apkFile(context)
     val connection = open(update.url)
     try {
       if (connection.responseCode != HttpURLConnection.HTTP_OK) {
@@ -231,9 +355,28 @@ object AddonUpdater {
 
   private fun startSession(context: Context, apk: File) {
     val installer = context.packageManager.packageInstaller
+    // A session from an earlier install that wasn't confirmed. Installs run one at a time.
+    val staleSessions =
+      try {
+        installer.mySessions
+      } catch (e: RuntimeException) {
+        emptyList()
+      }
+    for (stale in staleSessions) {
+      try {
+        // Noted first, as its abort can arrive before this returns.
+        note(abandonedSessions, stale.sessionId)
+        installer.abandonSession(stale.sessionId)
+      } catch (e: RuntimeException) {
+        Log.w(TAG, "Cannot abandon session ${stale.sessionId}: $e")
+      }
+    }
     val params =
       PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
         setAppPackageName(context.packageName)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+          setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
       }
     val sessionId = installer.createSession(params)
     try {
@@ -242,7 +385,8 @@ object AddonUpdater {
           apk.inputStream().use { it.copyTo(output) }
           session.fsync(output)
         }
-        val intent = Intent(context, InstallReceiver::class.java)
+        val intent =
+          Intent(context, InstallReceiver::class.java).addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
         // The installer fills in the status, so the intent must be mutable.
         val flags =
           PendingIntent.FLAG_UPDATE_CURRENT or

@@ -130,7 +130,7 @@ object CommandMenus {
   /** Deletes the custom menu or custom reading control [id]. */
   fun delete(prefs: SharedPreferences, id: String) {
     writeStored(prefs, id, stored(prefs, id).filter { it.id != id })
-    if (isControl(id)) prefs.edit { remove(id) } else ListGrid.setMenu(prefs, id, false)
+    if (isControl(id)) prefs.edit { remove(id) } else ListGrid.removeMenu(prefs, id)
   }
 
   /** Returns the top of the menu [menuId], or an empty list when there is no such menu. */

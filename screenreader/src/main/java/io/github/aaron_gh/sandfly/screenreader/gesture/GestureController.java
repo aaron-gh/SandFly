@@ -154,6 +154,7 @@ import io.github.aaron_gh.sandfly.screenreader.interpreters.AccessibilityFocusIn
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRecorder;
 import io.github.aaron_gh.sandfly.screenreader.macros.MacroRunner;
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros;
+import io.github.aaron_gh.sandfly.screenreader.macros.MacrosFragment;
 import io.github.aaron_gh.sandfly.screenreader.menurules.RuleTextFormatting;
 import io.github.aaron_gh.sandfly.screenreader.math.MathEditor;
 import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
@@ -187,10 +188,12 @@ import io.github.aaron_gh.sandfly.screenreader.granularediting.TextFieldContents
 import io.github.aaron_gh.sandfly.screenreader.granularediting.GranularEditing;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInput;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.BrailleScreenInputHost;
+import io.github.aaron_gh.sandfly.screenreader.braille.SandFlyForBrailleUtils;
 import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.speech.LanguageSwitchCommands;
@@ -1213,6 +1216,8 @@ public class GestureController {
       selectorController.changeReadingControlList(eventId, /* isNext= */ true);
     } else if (action.equals(service.getString(R.string.shortcut_value_app_gestures_for_app))) {
       result = AppGestureFragment.open(service, AppGestures.appShown());
+    } else if (action.equals(service.getString(R.string.shortcut_value_add_macro_for_app))) {
+      result = MacrosFragment.addForApp(service, AppGestures.appShown());
     } else if (action.equals(service.getString(R.string.shortcut_value_item_gestures_for_item))) {
       @Nullable AccessibilityNodeInfoCompat focus = accessibilityFocusMonitor.getAccessibilityFocus(false);
       if (focus == null) {
@@ -1662,9 +1667,7 @@ public class GestureController {
         && brailleScreenInput.isShowing()) {
       result = brailleScreenInput.switchToBrailleKeyboard();
     } else if (action.equals(service.getString(R.string.shortcut_value_braille_keyboard))) {
-      String inputMethodInfoId =
-          KeyboardUtils.getImeId(
-              service, AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD, /* enabledOnly= */ true);
+      String inputMethodInfoId = SandFlyForBrailleUtils.enabledBrailleKeyboardId(service);
       if (!TextUtils.isEmpty(inputMethodInfoId)) {
         result = service.getSoftKeyboardController().switchToInputMethod(inputMethodInfoId);
       } else {
@@ -1913,6 +1916,10 @@ public class GestureController {
           focused,
           message ->
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(message)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_connect))) {
+      NvdaRemote.toggleConnection();
+    } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_switch))) {
+      NvdaRemote.switchInput();
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_scripts))) {
       @Nullable Boolean scriptsOn = Scripts.toggleAll();
       int message =
@@ -2732,11 +2739,7 @@ public class GestureController {
 
     @Override
     public boolean switchToBrailleKeyboard() {
-      String id =
-          KeyboardUtils.getImeId(
-              service,
-              AccessibilityServiceCompatUtils.Constants.BRAILLE_KEYBOARD,
-              /* enabledOnly= */ true);
+      String id = SandFlyForBrailleUtils.enabledBrailleKeyboardId(service);
       if (TextUtils.isEmpty(id)
           || Build.VERSION.SDK_INT < Build.VERSION_CODES.R
           || !service.getSoftKeyboardController().switchToInputMethod(id)) {

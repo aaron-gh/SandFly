@@ -43,11 +43,18 @@ class BrailleImeVibrator private constructor(context: Context) {
     internal vararg val steps: Step,
   ) {
     BRAILLE_COMMISSION("braille_keyboard_character", 25, 120, Step(PRIMITIVE_TICK)),
-    SPACE_DELETE_OR_MOVE_CURSOR_OR_GRANULARITY(
+    SPACE_OR_MOVE_CURSOR_OR_GRANULARITY(
       "braille_keyboard_space",
       70,
       150,
       Step(PRIMITIVE_CLICK),
+    ),
+    DELETE(
+      "braille_keyboard_delete",
+      50,
+      140,
+      Step(PRIMITIVE_CLICK, scale = 0.8f),
+      Step(PRIMITIVE_TICK, scale = 0.5f, delayMs = 40),
     ),
     NEWLINE_OR_DELETE_WORD(
       "braille_keyboard_new_line",
@@ -111,7 +118,7 @@ class BrailleImeVibrator private constructor(context: Context) {
 
   // Through the pattern parser, so that Vibration strength and Vibration type apply.
   private fun playOwn(vibrationType: VibrationType) {
-    VibrationSettings.vibrate(vibrator, VibrationSettings.parser(vibrator).parse(vibrationType.pattern()))
+    VibrationSettings.playPattern(vibrator ?: return, vibrationType.pattern())
   }
 
   companion object {

@@ -17,7 +17,6 @@
 package io.github.aaron_gh.sandfly.screenreader.monitor;
 
 import static androidx.core.content.ContextCompat.RECEIVER_EXPORTED;
-import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.ACTION_DONE;
 import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.GRANT_RESULTS;
 import static io.github.aaron_gh.sandfly.screenreader.permission.PermissionRequestActivity.PERMISSIONS;
 
@@ -30,7 +29,6 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.telephony.TelephonyManager;
-import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.content.ContextCompat;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
@@ -65,22 +63,20 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
         @Override
         public void onReceive(Context context, Intent intent) {
           String[] permissions = intent.getStringArrayExtra(PERMISSIONS);
-          int[] grantResults = intent.getIntArrayExtra(GRANT_RESULTS);
-          if (permissions == null || grantResults == null) {
+          if (!PermissionUtils.answers(permissions, permission.READ_PHONE_STATE)) {
             return;
           }
+          unregisterPermissionRequestReceiver();
           // If the phone permission request is accepted by the user, start monitoring call state.
-          for (int i = 0; i < permissions.length; i++) {
-            if (TextUtils.equals(permissions[i], permission.READ_PHONE_STATE)) {
-              context.unregisterReceiver(permissionRequestReceiver);
-
-              if (grantResults[i] == PackageManager.PERMISSION_GRANTED) {
-                startMonitoring();
-              }
-            }
+          if (PermissionUtils.isGranted(
+              permissions, intent.getIntArrayExtra(GRANT_RESULTS), permission.READ_PHONE_STATE)) {
+            startMonitoring();
           }
         }
       };
+
+  /** Whether {@link #permissionRequestReceiver} is registered. */
+  private boolean permissionRequestReceiverRegistered;
 
   private final SandFlyService service;
   private final TelephonyManager telephonyManager;
@@ -168,6 +164,7 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
       service.unregisterReceiver(this);
       isStarted = false;
     }
+    unregisterPermissionRequestReceiver();
   }
 
   /**
@@ -193,10 +190,18 @@ public class CallStateMonitor extends SameThreadBroadcastReceiver {
    * permission request is granted by the user.
    */
   private void startPhonePermissionRequestActivity() {
-    IntentFilter filter = new IntentFilter();
-    filter.addAction(ACTION_DONE);
-    ContextCompat.registerReceiver(service, permissionRequestReceiver, filter, RECEIVER_EXPORTED);
+    if (!permissionRequestReceiverRegistered) {
+      PermissionUtils.registerResultReceiver(service, permissionRequestReceiver);
+      permissionRequestReceiverRegistered = true;
+    }
     PermissionUtils.requestPermissions(service, permission.READ_PHONE_STATE);
+  }
+
+  private void unregisterPermissionRequestReceiver() {
+    if (permissionRequestReceiverRegistered) {
+      permissionRequestReceiverRegistered = false;
+      service.unregisterReceiver(permissionRequestReceiver);
+    }
   }
 
   /**

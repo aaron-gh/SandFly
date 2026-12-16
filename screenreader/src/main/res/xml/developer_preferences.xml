@@ -58,4 +58,7 @@
       android:key="@string/pref_dump_a11y_event_key"
       android:title="@string/title_pref_dump_a11y_event"
       android:fragment="io.github.aaron_gh.sandfly.screenreader.preference.base.SandFlyDumpAccessibilityEventFragment" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="@string/pref_compile_art_profile_key"
+      android:title="@string/title_pref_compile_art_profile" />
 </PreferenceScreen>

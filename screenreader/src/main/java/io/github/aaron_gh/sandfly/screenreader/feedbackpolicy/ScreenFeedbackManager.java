@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy;
 
 import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_APPEARED;
+import static android.view.accessibility.AccessibilityEvent.CONTENT_CHANGE_TYPE_PANE_DISAPPEARED;
 import static android.view.accessibility.AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED;
 import static io.github.aaron_gh.sandfly.screenreader.Feedback.HINT;
 import static io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils.WINDOW_ID_NONE;
@@ -151,6 +152,9 @@ public class ScreenFeedbackManager
 
   private final RepeatedWindowNames repeatedWindowNames = new RepeatedWindowNames();
 
+  private final RepeatedWebDialogs repeatedWebDialogs = new RepeatedWebDialogs();
+  private final @Nullable FocusFinder focusFinder;
+
   private static volatile boolean keyboardShownOrHiddenSpoken = true;
 
   /** Sets whether speech reports an on-screen keyboard being shown or hidden. */
@@ -198,6 +202,7 @@ public class ScreenFeedbackManager
       GestureShortcutMapping gestureShortcutMapping,
       Pipeline.FeedbackReturner pipeline) {
     this.interpreter = windowEventInterpreter;
+    this.focusFinder = focusFinder;
     feedbackComposer = new FeedbackComposer(service, focusFinder, gestureShortcutMapping);
 
     this.service = service;
@@ -243,6 +248,34 @@ public class ScreenFeedbackManager
   }
 
   /** Whether the pane that appeared in {@code interpretation} was shown for a notification. */
+  /**
+   * Returns whether the interpretation is a web dialog's pane-appeared event that repeats the last
+   * one spoken, as {@link RepeatedWebDialogs} finds.
+   */
+  private boolean isRepeatedWebDialog(WindowEventInterpreter.EventInterpretation interpretation) {
+    if (!FeatureFlagReader.enableSpeakDialogContent(service)
+        || !interpretation.isWebDialogOpenedEvent()) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat dialog =
+        AccessibilityNodeInfoUtils.toCompat(interpretation.getSourceNode());
+    if (dialog == null) {
+      return false;
+    }
+    return repeatedWebDialogs.isRepeated(
+        dialog, SystemClock.uptimeMillis(), () -> isFocusInside(dialog));
+  }
+
+  private boolean isFocusInside(AccessibilityNodeInfoCompat dialog) {
+    if (focusFinder == null) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat focus =
+        focusFinder.findFocusCompat(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY);
+    return focus != null
+        && (focus.equals(dialog) || AccessibilityNodeInfoUtils.hasAncestor(focus, dialog));
+  }
+
   private boolean isNotificationPane(WindowEventInterpreter.EventInterpretation interpretation) {
     if (interpretation.getEventType() != TYPE_WINDOW_STATE_CHANGED
         || interpretation.getContentChangeTypes() != CONTENT_CHANGE_TYPE_PANE_APPEARED
@@ -389,8 +422,18 @@ public class ScreenFeedbackManager
       return;
     }
 
+    if ((interpretation.getContentChangeTypes() & CONTENT_CHANGE_TYPE_PANE_DISAPPEARED) != 0
+        || interpretation.getMainWindowsChanged()) {
+      repeatedWebDialogs.clear();
+    }
+
     boolean doFeedback = customHandle(interpretation, eventId);
     if (!doFeedback) {
+      return;
+    }
+
+    if (isRepeatedWebDialog(interpretation)) {
+      LogUtils.d(TAG, "Web dialog not spoken: it repeats the one just spoken");
       return;
     }
 

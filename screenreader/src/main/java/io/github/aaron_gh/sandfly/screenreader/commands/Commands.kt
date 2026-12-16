@@ -1463,6 +1463,7 @@ object Commands {
           R.string.shortcut_previous_gesture_profile,
         )
         gesture(R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app)
+        gesture(R.string.shortcut_value_add_macro_for_app, R.string.shortcut_add_macro_for_app)
         gesture(R.string.shortcut_value_item_gestures_for_item, R.string.shortcut_item_gestures_for_item)
         gesture(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures)
         gesture(R.string.shortcut_value_list_app_gestures, R.string.shortcut_list_app_gestures)
@@ -1497,6 +1498,16 @@ object Commands {
           available = !wear && !FormFactorUtils.isAndroidTv(),
         )
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
+        gesture(
+          R.string.shortcut_value_nvda_remote_connect,
+          R.string.shortcut_nvda_remote_connect,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_nvda_remote_switch,
+          R.string.shortcut_nvda_remote_switch,
+          available = !wear,
+        )
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)
         gesture(R.string.shortcut_value_verbosity_settings, R.string.title_pref_selector_verbosity)
         gesture(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_sandfly)

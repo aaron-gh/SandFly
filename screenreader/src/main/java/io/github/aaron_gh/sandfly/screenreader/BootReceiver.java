@@ -22,6 +22,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import androidx.annotation.Nullable;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 
 public class BootReceiver extends BroadcastReceiver {
@@ -33,11 +34,16 @@ public class BootReceiver extends BroadcastReceiver {
       return;
     }
 
+    @Nullable String action = intent.getAction();
+    if (action == null) {
+      return;
+    }
+
     EventId eventId = EVENT_ID_UNTRACKED; // Not a user-initiated event.
 
     // We need to ensure that onLockedBootCompleted() and onUnlockedBootCompleted() are called
     // *in that order* to properly set up TalkBack.
-    switch (intent.getAction()) {
+    switch (action) {
       case Intent.ACTION_LOCKED_BOOT_COMPLETED ->
           // Only N+ devices will get this intent (even if they don't have FBE enabled).
           service.onLockedBootCompleted(eventId);

@@ -20,8 +20,10 @@ import android.content.SharedPreferences
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import android.telephony.TelephonyManager
 import android.view.KeyEvent
 import androidx.annotation.MainThread
+import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.ProximitySensor
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
@@ -33,7 +35,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * Touch lock: while it is on, touches and gestures on the screen do nothing and nothing reaches the
  * app. Keys, volume key actions, fingerprint gestures and back tap still work. It is turned on by
  * the Lock or unlock touch command, by Lock touch automatically (when the screen turns on, on the
- * lock screen, or while the proximity sensor is covered), and for up to [MAX_SCRIPT_MS] by a script.
+ * lock screen, or while the proximity sensor is covered, always or during a call), and for up to
+ * [MAX_SCRIPT_MS] by a script.
  * Pressing both volume keys together always unlocks it.
  *
  * Only SandFly's own gesture detection, from Android 13, sees touches before apps, so the lock
@@ -57,7 +60,8 @@ object TouchLock {
     OFF("off"),
     SCREEN_ON("screen_on"),
     LOCK_SCREEN("lock_screen"),
-    PROXIMITY("proximity");
+    PROXIMITY("proximity"),
+    PROXIMITY_IN_CALL("proximity_in_call");
 
     companion object {
       fun of(value: String?): Automatic = entries.firstOrNull { it.value == value } ?: OFF
@@ -92,6 +96,9 @@ object TouchLock {
   private var proximitySensor: ProximitySensor? = null
   private var automatic = Automatic.OFF
   private var screenOn = true
+
+  /** A call is answered, dialing or on hold, from the call state of [onCallStateChanged]. */
+  private var inCall = false
 
   /** Locked by the command, or by Automatic.SCREEN_ON. */
   @Volatile private var byUser = false
@@ -134,6 +141,7 @@ object TouchLock {
     byUser = false
     byLockScreen = false
     byProximity = false
+    inCall = false
     script = null
     swallowUps.clear()
     volumeUpHeld = false
@@ -241,6 +249,25 @@ object TouchLock {
     update(if (on) "screen on" else "screen off")
   }
 
+  /**
+   * The call state changed to [state], a [TelephonyManager] CALL_STATE value. A ringing call alone
+   * isn't a call; a second call ringing during a call doesn't end it.
+   */
+  @JvmStatic
+  @MainThread
+  fun onCallStateChanged(state: Int) {
+    val now =
+      when (state) {
+        TelephonyManager.CALL_STATE_OFFHOOK -> true
+        TelephonyManager.CALL_STATE_IDLE -> false
+        else -> inCall
+      }
+    if (now == inCall) return
+    inCall = now
+    updateProximitySensor()
+    update(if (now) "call started" else "call ended")
+  }
+
   /** The device was unlocked, so the lock screen's lock ends. */
   @JvmStatic
   @MainThread
@@ -311,25 +338,37 @@ object TouchLock {
 
   private fun updateProximitySensor() {
     val context = context
-    if (context == null || automatic != Automatic.PROXIMITY || !screenOn) {
+    val wanted =
+      when (automatic) {
+        Automatic.PROXIMITY -> true
+        Automatic.PROXIMITY_IN_CALL -> inCall
+        else -> false
+      }
+    if (context == null || !wanted || !screenOn) {
       stopProximitySensor()
       return
     }
     if (proximitySensor == null) {
       proximitySensor =
         ProximitySensor(context).apply {
-          setProximityChangeListener { close ->
-            handler.post {
-              if (proximitySensor != null && byProximity != close && (!close || canLock())) {
-                byProximity = close
-                update(if (close) "proximity covered" else "proximity uncovered")
-              }
-            }
-          }
+          setProximityChangeListener { close -> handler.post { onProximityChanged(close) } }
           start()
         }
     }
   }
+
+  /** The proximity sensor reported something [close] to it, or nothing. */
+  @VisibleForTesting
+  @MainThread
+  internal fun onProximityChanged(close: Boolean) {
+    if (proximitySensor != null && byProximity != close && (!close || canLock())) {
+      byProximity = close
+      update(if (close) "proximity covered" else "proximity uncovered")
+    }
+  }
+
+  /** Whether the proximity sensor is registered for touch lock. */
+  @VisibleForTesting internal fun isProximitySensorOn(): Boolean = proximitySensor != null
 
   private fun stopProximitySensor() {
     proximitySensor?.stop()

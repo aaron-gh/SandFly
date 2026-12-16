@@ -95,6 +95,10 @@
       android:key="@string/pref_ai_services_screen_key"
       android:title="@string/title_pref_category_ai_services" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:fragment="io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemoteFragment"
+      android:key="pref_nvda_remote_screen"
+      android:title="@string/nvda_remote_title" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
       android:key="@string/pref_scripts_key"
       android:title="@string/title_pref_scripts"
       android:summary="@string/summary_pref_scripts"

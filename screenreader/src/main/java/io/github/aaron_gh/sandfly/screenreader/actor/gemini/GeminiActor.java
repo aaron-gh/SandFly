@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.actor.gemini;
 
+import static io.github.aaron_gh.sandfly.screenreader.Feedback.Focus.Action.MUTE_NEXT_FOCUS;
 import static io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction.GEMINI_ON_DEVICE_RESPONSE_LATENCY;
 import static io.github.aaron_gh.sandfly.screenreader.PrimesController.TimerAction.GEMINI_RESPONSE_LATENCY;
 import static io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiActor.ErrorReason.BITMAP_COMPRESSION_FAIL;
@@ -52,6 +53,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.ModelStage;
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.OnDeviceAiSettings;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
+import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.GeminiRequest;
@@ -87,6 +89,7 @@ import com.google.common.collect.ImmutableList;
 import io.github.aaron_gh.sandfly.gemineye.screenoverview.json.ChatHistoryItem;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -184,6 +187,7 @@ public class GeminiActor {
   private static final long KEEP_WAITING_TIME_MS = SECONDS.toMillis(35);
 
   private final Context context;
+  private final SandFlyService service;
   private final GeminiEndpoint geminiEndpoint;
   private final AiCoreEndpoint aiCoreEndpoint;
   private Pipeline.FeedbackReturner pipeline;
@@ -215,6 +219,44 @@ public class GeminiActor {
   // TODO: Consider to remove this protection scheme in the future.
   private final Map<Integer, Boolean> requestIdMap = new HashMap<>();
   private static final int REQUEST_ID_MAP_CAPACITY = 100;
+
+  /** Descriptions kept at most while they wait to be shown; a request without a result drops out. */
+  private static final int MAX_STREAMED_DESCRIPTIONS = 8;
+
+  /** The descriptions that streamed in, by request, until their result is said or shown. */
+  private final Map<Integer, StreamedDescription> streamedDescriptions =
+      new LinkedHashMap<>() {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<Integer, StreamedDescription> eldest) {
+          return size() > MAX_STREAMED_DESCRIPTIONS;
+        }
+      };
+
+  /** Says the sentences of streamed descriptions. */
+  private final StreamedDescription.Speaker streamSpeaker =
+      new StreamedDescription.Speaker() {
+        @Override
+        public void say(CharSequence text, SpeechController.UtteranceCompleteRunnable done) {
+          pipeline.returnFeedback(
+              EVENT_ID_UNTRACKED,
+              Feedback.speech(
+                  text,
+                  SpeakOptions.create()
+                      .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL)
+                      .setCompletedAction(done)));
+        }
+
+        @Override
+        public boolean isSpeaking() {
+          SpeechController speechController = service.getSpeechController();
+          return speechController != null && speechController.isSpeaking();
+        }
+
+        @Override
+        public void postDelayed(Runnable action, long delayMs) {
+          mainHandler.postDelayed(action, delayMs);
+        }
+      };
 
   private AiFeatureDownloadCallback aiFeatureDownloadCallback =
       new AiFeatureDownloadCallback() {
@@ -276,6 +318,7 @@ public class GeminiActor {
       GeminiEndpoint geminiEndpoint,
       AiCoreEndpoint aiCoreEndpoint) {
     context = service;
+    this.service = service;
     this.analytics = analytics;
     this.primesController = primesController;
     this.geminiEndpoint = geminiEndpoint;
@@ -343,16 +386,33 @@ public class GeminiActor {
                 /* manualTrigger= */ true);
             return;
           }
+          @Nullable
+          StreamedDescription stream =
+              imageBytes == null
+                  ? null
+                  : newStreamedDescription(requestId, imageBytes, /* screenDescription= */ false);
           // Only the first answer counts: a request that the timeout ended is not ended again
           // when its cancelled request reports.
           OneAnswer responseListener =
               new OneAnswer(
                   new GeminiResponseListener() {
                     @Override
+                    public boolean streams() {
+                      return stream != null;
+                    }
+
+                    @Override
+                    public void onChunk(String chunk) {
+                      onStreamedChunk(stream, chunk);
+                    }
+
+                    @Override
                     public void onResponse(FinishReason finishReason, String text) {
+                      // The whole description is saved, also when it streamed in.
                       if (saved != null && key != null && finishReason == STOP && text != null) {
                         saved.put(key, text);
                       }
+                      endStream(requestId, stream, finishReason == STOP);
                       // Instead of providing direct feedback, #handleImageCaptionResponse will send
                       // the result to the pipeline and rearrange it in ImageCaptioner. For use
                       // cases other than image captioning, we need another method to handle the
@@ -363,6 +423,7 @@ public class GeminiActor {
 
                     @Override
                     public void onError(ErrorReason errorReason) {
+                      endStream(requestId, stream, /* complete= */ false);
                       handleImageCaptionErrorResponse(
                           requestId, errorReason, /* manualTrigger= */ true);
                     }
@@ -449,10 +510,30 @@ public class GeminiActor {
     analytics.onGeminiEvent(
         SandFlyAnalytics.GEMINI_REQUEST, /* serverSide= */ true, /* manualRequest= */ true);
     startTime = SystemClock.uptimeMillis();
+    // A description of the screen streams in; an answer to a question about it doesn't.
+    @Nullable
+    StreamedDescription stream =
+        TextUtils.isEmpty(query)
+            ? newStreamedDescription(requestId, imageBytes, /* screenDescription= */ true)
+            : null;
     var responseListener =
         new GeminiResponseCallback<OverviewResponse>() {
           @Override
+          public boolean streams() {
+            return stream != null;
+          }
+
+          @Override
+          public void onChunk(String chunk) {
+            onStreamedChunk(stream, chunk);
+          }
+
+          @Override
           public void onResponse(FinishReason finishReason, OverviewResponse response) {
+            endStream(
+                requestId,
+                stream,
+                finishReason == STOP && response instanceof OverviewResponse.Success);
             if (saved != null
                 && finishReason == STOP
                 && response instanceof OverviewResponse.Success success) {
@@ -466,6 +547,7 @@ public class GeminiActor {
 
           @Override
           public void onError(ErrorReason errorReason) {
+            endStream(requestId, stream, /* complete= */ false);
             handleScreenOverviewErrorResponse(requestId, errorReason);
           }
         };
@@ -721,6 +803,7 @@ public class GeminiActor {
     byte[] image = cachedImageMap.get(requestId);
     // Clear all caches once there is an image used by the image caption result dialog.
     cachedImageMap.clear();
+    @Nullable StreamedDescription stream = streamedDescriptions.remove(requestId);
 
     if (isScreenDescription && !GeminiConfiguration.screenOverviewEnabled(context)) {
       LogUtils.d(TAG, "Screen description is disabled");
@@ -731,10 +814,25 @@ public class GeminiActor {
       CharSequence caption =
           ImageCaptionUtils.constructCaptionTextForManually(
               context, imageDescriptionResult, iconLabelResult, ocrTextResult);
-      speak(caption);
+      if (stream == null || !stream.getPresented()) {
+        speak(caption);
+      } else if (!stream.getSpeechStopped()
+          && (!Result.isEmpty(iconLabelResult) || !Result.isEmpty(ocrTextResult))) {
+        // The description was said as it arrived; what the phone recognized follows it.
+        speak(
+            ImageCaptionUtils.constructCaptionTextForManually(
+                context, /* imageDescriptionResult= */ null, iconLabelResult, ocrTextResult));
+      }
       requestIdMap.remove(requestId);
       AiResultOutput.deliver(
           requestId, TextUtils.isEmpty(caption) ? null : caption.toString().trim());
+      return;
+    }
+
+    if (stream != null && stream.getWindow() instanceof StreamWindow window && stream.getPresented()) {
+      // Shown as it arrived: the window gets the whole result, unless it was closed.
+      window.finish(imageDescriptionResult, iconLabelResult, ocrTextResult);
+      requestIdMap.remove(requestId);
       return;
     }
 
@@ -768,6 +866,8 @@ public class GeminiActor {
             GeminiConfiguration.screenOverviewEnabled(context),
             isSupportImageQna(result.requestId())));
     boolean spoken = AiResultOutput.takeSpoken(result.requestId());
+    @Nullable StreamedDescription stream = streamedDescriptions.remove(result.requestId());
+    boolean streamed = stream != null && stream.getPresented();
     if (GeminiConfiguration.screenOverviewEnabled(context)) {
       if (result.response() instanceof OverviewResponse.Error error) {
         // Spoken, not a toast: Android hides toasts from an app whose notifications are off.
@@ -775,11 +875,21 @@ public class GeminiActor {
         AiResultOutput.deliver(result.requestId(), null);
       } else if (spoken) {
         if (result.response() instanceof OverviewResponse.Success overview) {
-          speak(overview.getOverview().getSummary());
+          if (!streamed) {
+            speak(overview.getOverview().getSummary());
+          }
           AiResultOutput.deliver(result.requestId(), overview.getOverview().getSummary());
         } else {
           AiResultOutput.deliver(result.requestId(), null);
         }
+      } else if (streamed
+          && stream.getWindow() instanceof StreamWindow window
+          && result.response() instanceof OverviewResponse.Success overview) {
+        // Shown as it arrived: the window gets the whole summary, unless it was closed.
+        window.finish(
+            Result.create(CaptionType.IMAGE_DESCRIPTION, overview.getOverview().getSummary()),
+            /* iconLabelResult= */ null,
+            /* ocrTextResult= */ null);
       } else if (isSupportImageQna(result.requestId())) {
         mainHandler.post(
             () -> bottomSheetResultOverlay.showScreenOverviewResultBottomSheet(result));
@@ -818,6 +928,7 @@ public class GeminiActor {
       aiCoreEndpoint.onUnbind();
     }
     cachedImageMap.clear();
+    streamedDescriptions.clear();
     AiResultOutput.clear();
     // Writes what changed and frees the memory, since the store outlives the service.
     SavedDescriptions.get(context).release();
@@ -1059,6 +1170,84 @@ public class GeminiActor {
   }
 
   /**
+   * A stream for the description of request {@code requestId}, which is said, or shown in the
+   * result window, as it arrives; null when its result is neither, as for the dialog without
+   * questions.
+   */
+  private @Nullable StreamedDescription newStreamedDescription(
+      int requestId, byte[] imageBytes, boolean screenDescription) {
+    if (AiResultOutput.isSpoken(requestId)) {
+      return new StreamedDescription(streamSpeaker, /* window= */ null);
+    }
+    if (isSupportImageQna(requestId)) {
+      return new StreamedDescription(streamSpeaker, new StreamWindow(imageBytes, screenDescription));
+    }
+    return null;
+  }
+
+  /** Passes a piece of a streamed description on; the progress tones stop at the first. */
+  private void onStreamedChunk(@Nullable StreamedDescription stream, String chunk) {
+    if (stream == null) {
+      return;
+    }
+    if (!stream.getHasText()) {
+      progressTonePlayer.stop();
+    }
+    stream.onChunk(chunk);
+  }
+
+  /**
+   * Ends the stream of request {@code requestId}. A complete one is kept until the result is said
+   * or shown, which then leaves out what the stream already did.
+   */
+  private void endStream(int requestId, @Nullable StreamedDescription stream, boolean complete) {
+    if (stream == null) {
+      return;
+    }
+    if (complete) {
+      stream.finish();
+      streamedDescriptions.put(requestId, stream);
+    } else {
+      stream.abandon();
+    }
+  }
+
+  /** The result window of a description that streams in. */
+  private final class StreamWindow implements StreamedDescription.Window {
+    private final byte[] imageBytes;
+    private final boolean screenDescription;
+    private @Nullable Object window;
+
+    StreamWindow(byte[] imageBytes, boolean screenDescription) {
+      this.imageBytes = imageBytes;
+      this.screenDescription = screenDescription;
+    }
+
+    @Override
+    public void open(String text) {
+      // The sentences are said; the focus moving into the window would interrupt them.
+      pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.focus(MUTE_NEXT_FOCUS));
+      window =
+          bottomSheetResultOverlay.showStreamingResultBottomSheet(
+              imageBytes, text, screenDescription);
+    }
+
+    @Override
+    public void update(String text) {
+      bottomSheetResultOverlay.updateStreamingResult(window, text);
+    }
+
+    /** Shows the whole result in the window, unless the window was closed meanwhile. */
+    void finish(
+        Result imageDescriptionResult,
+        @Nullable Result iconLabelResult,
+        @Nullable Result ocrTextResult) {
+      bottomSheetResultOverlay.finishStreamingResult(
+          window, imageDescriptionResult, iconLabelResult, ocrTextResult);
+    }
+  }
+
+  /**
    * Says a result or error of something the user asked for. It is forced, so that it isn't
    * silenced while other audio plays, as SandFly's own speech can be.
    */
@@ -1227,6 +1416,18 @@ public class GeminiActor {
 
     OneAnswer(GeminiResponseListener listener) {
       this.listener = listener;
+    }
+
+    @Override
+    public boolean streams() {
+      return listener.streams();
+    }
+
+    @Override
+    public void onChunk(String text) {
+      if (!answered) {
+        listener.onChunk(text);
+      }
     }
 
     @Override

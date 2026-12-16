@@ -85,9 +85,33 @@ public class GeminiRestRequestPerformer {
     void onFailure(GeminiFailure failure);
 
     void onCancelled();
+
+    /**
+     * Whether the answer's text is passed on as it arrives, through {@link #onChunk}. The request is
+     * then streamed; other requests are sent as one.
+     */
+    default boolean streams() {
+      return false;
+    }
+
+    /** A piece of the answer's text, on the main thread, before {@link #onResponse}. */
+    default void onChunk(String text) {}
+  }
+
+  /** Sends a streamed Gemini request; a fake one in tests. */
+  interface StreamTransport {
+    OnlineAiStream.Cancellable stream(
+        String url,
+        String apiKey,
+        JSONObject body,
+        int readTimeoutMs,
+        OnlineAiStream.Listener listener);
   }
 
   private final RequestQueue requestQueue;
+  private final StreamTransport streamTransport;
+  /** The streamed requests that are running, so that cancelling stops them. */
+  private final Set<OnlineAiStream.Cancellable> activeStreams = ConcurrentHashMap.newKeySet();
   private final Handler handler = new Handler(Looper.getMainLooper());
   /** Marks the retries waiting to be sent, so that cancelling drops them. */
   private final Object retryToken = new Object();
@@ -108,8 +132,14 @@ public class GeminiRestRequestPerformer {
   }
 
   GeminiRestRequestPerformer(RequestQueue requestQueue, boolean retryWhenBusy) {
+    this(requestQueue, retryWhenBusy, OnlineAiStream::streamGemini);
+  }
+
+  GeminiRestRequestPerformer(
+      RequestQueue requestQueue, boolean retryWhenBusy, StreamTransport streamTransport) {
     this.requestQueue = requestQueue;
     this.retryWhenBusy = retryWhenBusy;
+    this.streamTransport = streamTransport;
   }
 
   private static @Nullable RequestQueue sharedQueue;
@@ -209,6 +239,23 @@ public class GeminiRestRequestPerformer {
       }
     }
     boolean sentThinkingSetting = thinkingSetting && body != postData;
+    if (callback.streams()) {
+      sendStreaming(
+          urls,
+          url,
+          modelName,
+          apiKey,
+          postData,
+          body,
+          sentThinkingSetting,
+          callback,
+          model,
+          round,
+          firstAt,
+          gen,
+          sawBusy);
+      return;
+    }
     JsonObjectRequest stringRequest =
         new JsonObjectRequest(
             Request.Method.POST,
@@ -229,62 +276,20 @@ public class GeminiRestRequestPerformer {
               if (gen != cancelGeneration.get()) {
                 return;
               }
-              GeminiFailure failure = GeminiFailure.fromVolleyError(error);
-              long now = SystemClock.uptimeMillis();
-              GeminiFailure.Kind kind = failure.getKind();
-              if (sentThinkingSetting && rejectedThinkingSetting(failure)) {
-                LogUtils.w(
-                    TAG,
-                    "%s, asking again without the thinking setting: %s",
-                    modelName,
-                    failure.getLogMessage());
-                modelsWithoutThinkingSetting.add(modelName);
-                send(urls, apiKey, postData, callback, model, round, firstAt, gen, sawBusy);
-                return;
-              }
-              boolean busy = kind == GeminiFailure.Kind.BUSY;
-              boolean nextSawBusy = sawBusy || busy;
-              boolean another =
-                  busy
-                      || kind == GeminiFailure.Kind.QUOTA
-                      || kind == GeminiFailure.Kind.TIMEOUT;
-              if (another && model + 1 < urls.size() && now - firstAt < RETRY_WINDOW_MS) {
-                LogUtils.w(
-                    TAG, "%s, asking the next model: %s", modelName, failure.getLogMessage());
-                send(urls, apiKey, postData, callback, model + 1, round, firstAt, gen, nextSawBusy);
-                return;
-              }
-              boolean hasRetryAfter =
-                  error.networkResponse != null
-                      && GeminiFailure.hasRetryAfter(error.networkResponse.headers);
-              boolean retryable =
-                  busy || (kind == GeminiFailure.Kind.QUOTA && (nextSawBusy || hasRetryAfter));
-              long retryAfterMs =
-                  error.networkResponse == null
-                      ? 0L
-                      : GeminiFailure.parseRetryAfterMs(error.networkResponse.headers);
-              long delayMs = busyRetryDelayMs(round, retryAfterMs);
-              long elapsedMs = Math.max(0L, now - firstAt);
-              if (retryWhenBusy
-                  && retryable
-                  && round < BUSY_RETRY_DELAYS_MS.length
-                  && elapsedMs + delayMs <= RETRY_WINDOW_MS) {
-                LogUtils.w(
-                    TAG,
-                    "Gemini is busy, asking again in %d ms: %s",
-                    delayMs,
-                    failure.getLogMessage());
-                handler.postAtTime(
-                    () -> {
-                      if (gen == cancelGeneration.get()) {
-                        send(urls, apiKey, postData, callback, 0, round + 1, firstAt, gen, false);
-                      }
-                    },
-                    retryToken,
-                    now + delayMs);
-                return;
-              }
-              callback.onFailure(failure);
+              handleFailure(
+                  urls,
+                  modelName,
+                  apiKey,
+                  postData,
+                  sentThinkingSetting,
+                  GeminiFailure.fromVolleyError(error),
+                  error.networkResponse == null ? null : error.networkResponse.headers,
+                  callback,
+                  model,
+                  round,
+                  firstAt,
+                  gen,
+                  sawBusy);
             }) {
           @Override
           public Map<String, String> getHeaders() throws AuthFailureError {
@@ -304,6 +309,150 @@ public class GeminiRestRequestPerformer {
             MAX_RETRIES,
             DefaultRetryPolicy.DEFAULT_BACKOFF_MULT));
     requestQueue.add(stringRequest);
+  }
+
+  /**
+   * Streams the request to the model at {@code url}. A failure before any text arrived is handled as
+   * one of a request sent as one; after text arrived, the request isn't sent again.
+   */
+  private void sendStreaming(
+      List<String> urls,
+      String url,
+      String modelName,
+      String apiKey,
+      JSONObject postData,
+      JSONObject body,
+      boolean sentThinkingSetting,
+      GeminiRestResponseCallback callback,
+      int model,
+      int round,
+      long firstAt,
+      long gen,
+      boolean sawBusy) {
+    int readTimeoutMs =
+        timeoutMs(model + 1 < urls.size(), Math.max(0L, SystemClock.uptimeMillis() - firstAt));
+    OnlineAiStream.Cancellable[] call = new OnlineAiStream.Cancellable[1];
+    OnlineAiStream.Listener listener =
+        new OnlineAiStream.Listener() {
+          @Override
+          public void onChunk(String delta) {
+            handler.post(
+                () -> {
+                  if (gen == cancelGeneration.get()) {
+                    callback.onChunk(delta);
+                  }
+                });
+          }
+
+          @Override
+          public void onComplete(GeminiResponse response) {
+            handler.post(
+                () -> {
+                  activeStreams.remove(call[0]);
+                  if (gen == cancelGeneration.get()) {
+                    callback.onResponse(response);
+                  }
+                });
+          }
+
+          @Override
+          public void onFailure(
+              GeminiFailure failure,
+              @Nullable Map<String, String> headers,
+              boolean emittedAnyChunk) {
+            handler.post(
+                () -> {
+                  activeStreams.remove(call[0]);
+                  if (gen != cancelGeneration.get()) {
+                    return;
+                  }
+                  if (emittedAnyChunk) {
+                    callback.onFailure(failure);
+                    return;
+                  }
+                  handleFailure(
+                      urls,
+                      modelName,
+                      apiKey,
+                      postData,
+                      sentThinkingSetting,
+                      failure,
+                      headers,
+                      callback,
+                      model,
+                      round,
+                      firstAt,
+                      gen,
+                      sawBusy);
+                });
+          }
+        };
+    call[0] = streamTransport.stream(url, apiKey, body, readTimeoutMs, listener);
+    activeStreams.add(call[0]);
+  }
+
+  /**
+   * Asks the next model, asks again after a pause, or reports {@code failure}, as for a request
+   * that got no answer from the model at {@code urls[model]}.
+   */
+  private void handleFailure(
+      List<String> urls,
+      String modelName,
+      String apiKey,
+      JSONObject postData,
+      boolean sentThinkingSetting,
+      GeminiFailure failure,
+      @Nullable Map<String, String> headers,
+      GeminiRestResponseCallback callback,
+      int model,
+      int round,
+      long firstAt,
+      long gen,
+      boolean sawBusy) {
+    long now = SystemClock.uptimeMillis();
+    GeminiFailure.Kind kind = failure.getKind();
+    if (sentThinkingSetting && rejectedThinkingSetting(failure)) {
+      LogUtils.w(
+          TAG,
+          "%s, asking again without the thinking setting: %s",
+          modelName,
+          failure.getLogMessage());
+      modelsWithoutThinkingSetting.add(modelName);
+      send(urls, apiKey, postData, callback, model, round, firstAt, gen, sawBusy);
+      return;
+    }
+    boolean busy = kind == GeminiFailure.Kind.BUSY;
+    boolean nextSawBusy = sawBusy || busy;
+    boolean another =
+        busy || kind == GeminiFailure.Kind.QUOTA || kind == GeminiFailure.Kind.TIMEOUT;
+    if (another && model + 1 < urls.size() && now - firstAt < RETRY_WINDOW_MS) {
+      LogUtils.w(TAG, "%s, asking the next model: %s", modelName, failure.getLogMessage());
+      send(urls, apiKey, postData, callback, model + 1, round, firstAt, gen, nextSawBusy);
+      return;
+    }
+    boolean hasRetryAfter = headers != null && GeminiFailure.hasRetryAfter(headers);
+    boolean retryable =
+        busy || (kind == GeminiFailure.Kind.QUOTA && (nextSawBusy || hasRetryAfter));
+    long retryAfterMs = headers == null ? 0L : GeminiFailure.parseRetryAfterMs(headers);
+    long delayMs = busyRetryDelayMs(round, retryAfterMs);
+    long elapsedMs = Math.max(0L, now - firstAt);
+    if (retryWhenBusy
+        && retryable
+        && round < BUSY_RETRY_DELAYS_MS.length
+        && elapsedMs + delayMs <= RETRY_WINDOW_MS) {
+      LogUtils.w(
+          TAG, "Gemini is busy, asking again in %d ms: %s", delayMs, failure.getLogMessage());
+      handler.postAtTime(
+          () -> {
+            if (gen == cancelGeneration.get()) {
+              send(urls, apiKey, postData, callback, 0, round + 1, firstAt, gen, false);
+            }
+          },
+          retryToken,
+          now + delayMs);
+      return;
+    }
+    callback.onFailure(failure);
   }
 
   /** Delay before retrying after a busy response in [round], respecting any `Retry-After`. */
@@ -365,6 +514,16 @@ public class GeminiRestRequestPerformer {
   static GeminiRestResponseCallback loggingFailures(GeminiRestResponseCallback callback) {
     return new GeminiRestResponseCallback() {
       @Override
+      public boolean streams() {
+        return callback.streams();
+      }
+
+      @Override
+      public void onChunk(String text) {
+        callback.onChunk(text);
+      }
+
+      @Override
       public void onResponse(GeminiResponse response) {
         AiResponseReport.record(response.text());
         callback.onResponse(response);
@@ -404,6 +563,10 @@ public class GeminiRestRequestPerformer {
     cancelGeneration.incrementAndGet();
     handler.removeCallbacksAndMessages(retryToken);
     requestQueue.cancelAll(requestTag);
+    for (OnlineAiStream.Cancellable call : activeStreams) {
+      call.cancel();
+    }
+    activeStreams.clear();
   }
 
   public boolean hasPendingTransaction() {

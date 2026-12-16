@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NVDA Remote: connects this phone to NVDA on a computer through an NVDA Remote relay server. -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_nvda_remote_connect_action"
+      android:persistent="false"
+      android:title="@string/nvda_remote_connect" />
+  <EditTextPreference
+      android:defaultValue="nvdaremote.com"
+      android:key="pref_nvda_remote_host"
+      android:title="@string/title_pref_nvda_remote_host" />
+  <EditTextPreference
+      android:defaultValue="6837"
+      android:key="pref_nvda_remote_port"
+      android:title="@string/title_pref_nvda_remote_port" />
+  <EditTextPreference
+      android:key="pref_nvda_remote_channel_key_entry"
+      android:persistent="false"
+      android:title="@string/title_pref_nvda_remote_key" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="controlled"
+      android:entries="@array/pref_nvda_remote_mode_entries"
+      android:entryValues="@array/pref_nvda_remote_mode_values"
+      android:key="pref_nvda_remote_mode"
+      android:summary="%s"
+      android:title="@string/title_pref_nvda_remote_mode" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="false"
+      android:key="pref_nvda_remote_connect_on_start"
+      android:title="@string/title_pref_nvda_remote_connect_on_start" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
+      android:key="pref_nvda_remote_privacy"
+      android:persistent="false"
+      android:selectable="false"
+      android:summary="@string/nvda_remote_privacy" />
+</PreferenceScreen>

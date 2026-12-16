@@ -31,11 +31,13 @@ import io.github.aaron_gh.sandfly.screenreader.keyboardecho.KeyboardEchoSettings
 import io.github.aaron_gh.sandfly.screenreader.preference.base.FocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.preference.base.TypingFocusDelayPrefFragment;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.Setting;
+import io.github.aaron_gh.sandfly.screenreader.speech.SpeechRateBoostNames;
 import io.github.aaron_gh.sandfly.screenreader.speech.VoiceProfileNames;
 import io.github.aaron_gh.sandfly.screenreader.translation.TranslationSettings;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech;
 import io.github.aaron_gh.sandfly.utils.output.SpeechEqualizer;
+import io.github.aaron_gh.sandfly.utils.output.SpeechRateBoost;
 import io.github.aaron_gh.sandfly.utils.output.VoiceProfiles;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -166,6 +168,10 @@ final class ReadingControlValues {
         return TextUtils.isEmpty(engine)
             ? null
             : FailoverTextToSpeech.getEngineDisplayName(context, engine);
+      }
+      case SPEECH_RATE_BOOST -> {
+        return SpeechRateBoostNames.of(
+            context, SpeechRateBoost.value(prefs, VoiceProfiles.activeId(prefs)));
       }
       case SPEECH_STREAM -> {
         int index =

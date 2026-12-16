@@ -311,6 +311,12 @@ object MenuCommands {
       R.id.app_gestures_menu,
     )
     command(
+      R.string.pref_show_context_menu_app_macro_setting_key,
+      R.bool.pref_show_context_menu_app_macro_default,
+      R.string.shortcut_value_add_macro_for_app,
+      R.id.app_macro_menu,
+    )
+    command(
       R.string.pref_show_context_menu_item_gestures_setting_key,
       R.bool.pref_show_context_menu_item_gestures_default,
       R.string.shortcut_value_item_gestures_for_item,

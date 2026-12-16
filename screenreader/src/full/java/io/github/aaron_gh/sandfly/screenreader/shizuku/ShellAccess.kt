@@ -21,10 +21,15 @@ import android.content.Context
 import android.content.ServiceConnection
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import java.util.concurrent.atomic.AtomicLong
 import rikka.shizuku.Shizuku
+import rikka.sui.Sui
 
 /**
  * Shizuku or root, which the full build uses itself: Shizuku allows SandFly, and runs SandFly's own
@@ -38,6 +43,9 @@ import rikka.shizuku.Shizuku
  */
 internal object ShellAccess {
   private const val REQUEST_CODE = 0x5F17
+  private const val SUI_RETRY_MS = 3_000L
+  /** How many times SandFly asks Sui for its binder after a ready listener is added: 1 minute. */
+  private const val SUI_RETRIES = 20
 
   /** Whether SandFly has asked Shizuku for access by itself at start, which it does only once. */
   const val PREF_ASKED_AT_START = "shizuku_asked_at_start"
@@ -50,8 +58,38 @@ internal object ShellAccess {
 
   private val readyListeners = LinkedHashMap<() -> Unit, Shizuku.OnBinderReceivedListener>()
 
+  private val mainHandler = Handler(Looper.getMainLooper())
   private var prefs: SharedPreferences? = null
   private var rootKey: String? = null
+  @Volatile private var packageName: String? = null
+  /** When SandFly last asked Sui for its binder, in [SystemClock.uptimeMillis]. */
+  private val lastSuiInit = AtomicLong(Long.MIN_VALUE / 2)
+  private var suiRetriesLeft = 0
+
+  /**
+   * Asks Sui for its binder. ShizukuProvider asks once, when SandFly's process starts, which can be
+   * before Sui is ready, such as at boot; Sui doesn't send its binder by itself afterwards.
+   * Shizuku's listeners get the binder if Sui gives it.
+   */
+  private val initSui = Runnable {
+    val name = packageName ?: return@Runnable
+    if (usesRoot() || Shizuku.pingBinder()) return@Runnable
+    try {
+      Sui.init(name)
+    } catch (e: RuntimeException) {
+      // Sui isn't installed.
+    }
+  }
+
+  /** Asks Sui again while the service waits for Shizuku, for [SUI_RETRIES] times. */
+  private val suiRetry =
+    object : Runnable {
+      override fun run() {
+        if (readyListeners.isEmpty() || usesRoot() || Shizuku.pingBinder()) return
+        askSui()
+        if (--suiRetriesLeft > 0) mainHandler.postDelayed(this, SUI_RETRY_MS)
+      }
+    }
   /** Whether su gave SandFly root when last asked, in root mode. */
   private var rootGranted = false
 
@@ -85,20 +123,44 @@ internal object ShellAccess {
   private fun remember(context: Context) {
     if (prefs != null) return
     val appContext = context.applicationContext
+    packageName = appContext.packageName
     rootKey = appContext.getString(R.string.pref_use_root_key)
     prefs = SharedPreferencesUtils.getSharedPreferences(appContext).also {
       it.registerOnSharedPreferenceChangeListener(prefListener)
     }
   }
 
-  /** Whether Shizuku is running and new enough, or root mode is on. */
-  fun isReady(): Boolean =
-    usesRoot() ||
-      try {
-        Shizuku.pingBinder() && !Shizuku.isPreV11()
-      } catch (e: RuntimeException) {
-        false
-      }
+  /**
+   * Whether Shizuku is running and new enough, or root mode is on. Without Shizuku's binder, asks
+   * Sui for it, at most every [SUI_RETRY_MS], and the ready listeners hear if it comes.
+   */
+  fun isReady(): Boolean {
+    if (usesRoot()) return true
+    if (!Shizuku.pingBinder()) {
+      askSui()
+      return false
+    }
+    return try {
+      !Shizuku.isPreV11()
+    } catch (e: RuntimeException) {
+      false
+    }
+  }
+
+  /** Asks Sui for its binder on the main thread, unless it was asked in the last [SUI_RETRY_MS]. */
+  private fun askSui() {
+    val now = SystemClock.uptimeMillis()
+    val last = lastSuiInit.get()
+    if (now - last < SUI_RETRY_MS || !lastSuiInit.compareAndSet(last, now)) return
+    mainHandler.post(initSui)
+  }
+
+  /** Asks Sui for its binder now and then every [SUI_RETRY_MS], [SUI_RETRIES] times. */
+  private fun retrySui() {
+    mainHandler.removeCallbacks(suiRetry)
+    suiRetriesLeft = SUI_RETRIES
+    suiRetry.run()
+  }
 
   /** Whether Shizuku allows SandFly, or su gave it root. */
   fun hasPermission(): Boolean =
@@ -140,11 +202,12 @@ internal object ShellAccess {
     val received = Shizuku.OnBinderReceivedListener { if (!usesRoot()) listener() }
     readyListeners[listener] = received
     Shizuku.addBinderReceivedListenerSticky(received)
-    if (usesRoot()) checkRoot()
+    if (usesRoot()) checkRoot() else retrySui()
   }
 
   fun removeReadyListener(listener: () -> Unit) {
     readyListeners.remove(listener)?.let { Shizuku.removeBinderReceivedListener(it) }
+    if (readyListeners.isEmpty()) mainHandler.removeCallbacks(suiRetry)
   }
 
   /** Asks su for root, and tells the ready listeners if it gives it. */
@@ -167,6 +230,8 @@ internal object ShellAccess {
       checkRoot()
     } else if (isReady()) {
       tellReady()
+    } else {
+      retrySui()
     }
   }
 

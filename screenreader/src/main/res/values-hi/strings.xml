@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">टाइम फ़ॉर्मैट</string>
   <string name="title_pref_latency_reduction">इंतज़ार का समय कम करें</string>
   <string name="sandfly_latency_reduction_summary">स्क्रीन छूने के बाद SandFly को ज़्यादा तेज़ी से जवाब देने दें</string>
-  <string name="summary_pref_intonation">मिटाए गए टेक्स्ट को हाई पिच वाली आवाज़ में सुनें</string>
   <string name="title_pref_brailledisplay">ब्रेल डिसप्ले</string>
   <string name="title_pref_brailleime">ब्रेल कीबोर्ड</string>
   <string name="summary_pref_brailleime_disabled">आपके डिवाइस पर ब्रेल कीबोर्ड काम नहीं करता</string>

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">ٹائم فارمیٹ</string>
   <string name="title_pref_latency_reduction">تاخیر کم کریں</string>
   <string name="sandfly_latency_reduction_summary">اسکرین چھونے کے بعد SandFly تیزی سے جواب دیتا ہے</string>
-  <string name="summary_pref_intonation">حذف شدہ حروف کو بلند آواز سے پڑھیں</string>
   <string name="title_pref_brailledisplay">بریل ڈسپلے</string>
   <string name="title_pref_brailleime">بریل کی بورڈ</string>
   <string name="summary_pref_brailleime_disabled">آپ کا آلہ بریل کی بورڈ کو سپورٹ نہیں کرتا ہے</string>

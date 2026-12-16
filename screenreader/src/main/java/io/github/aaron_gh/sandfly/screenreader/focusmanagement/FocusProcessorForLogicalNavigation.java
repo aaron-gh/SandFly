@@ -6704,6 +6704,14 @@ public class FocusProcessorForLogicalNavigation {
   // is gone, the list's scroll events decide instead.
   private static final long FIRST_TRACK_CHECK_MS = 16;
   private static final long FRAME_MS = 16;
+  /** The most a frame of a followed scroll waits for the app's nodes. */
+  private static final long TRACK_READ_MS = 50;
+  /**
+   * The most a frame of a followed scroll waits for the list's items and the two rows of the
+   * neighboring-row search. In Messenger's chat list that search reached its last step 64-119 ms
+   * into the frame (#453); the whole-list read keeps {@link #TRACK_READ_MS}.
+   */
+  private static final long TRACK_ROWS_READ_MS = 150;
   private static final long TRACK_CHECK_MS = 30;
   private static final long TRACK_MAX_MS = 300;
   // A followed node gone at its first read within this time after the scroll shows a list that
@@ -6919,6 +6927,9 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the row structure or identity ruled out the neighboring-row search. */
     boolean rejectedTwoRows;
 
+    /** A read of the whole list took longer than {@link #TRACK_READ_MS} while it moved. */
+    boolean listReadTooSlow;
+
     /** Whether the two rows have already been reread after inconsistent bounds. */
     boolean rereadTwoRows;
 
@@ -7098,13 +7109,36 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * When a frame of a followed scroll that started at {@code frameStart} stops reading the list's
+   * items, and the two rows when {@code rowSearch}.
+   */
+  @VisibleForTesting
+  static long itemReadDeadline(long frameStart, boolean rowSearch) {
+    return frameStart + (rowSearch ? TRACK_ROWS_READ_MS : TRACK_READ_MS);
+  }
+
+  /**
+   * When a frame of a followed scroll that started at {@code frameStart} stops reading the whole
+   * list: that read and the search after it took 288-350 ms in Lawnchair's app drawer (#446).
+   */
+  @VisibleForTesting
+  static long listReadDeadline(long frameStart) {
+    return frameStart + TRACK_READ_MS;
+  }
+
+  /**
    * Focuses the next item as soon as the scroll of {@code track} shows it, while the list still
    * moves. Reads only the list each frame, and its items when they change. Returns whether it
    * focused the next item.
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
     AccessibilityNodeInfoCompat list = track.scrollable;
-    long readDeadline = WindowNodePrefetcher.readDeadline();
+    // This runs every frame while the list moves, when each request waits for the app's next frame.
+    // A frame that can't read what it needs in this time looks again later, or the list's stop does.
+    long frameStart = SystemClock.uptimeMillis();
+    long readDeadline =
+        itemReadDeadline(frameStart, canLookInTwoRows(track, track.callback.sourceAction));
+    long listReadDeadline = listReadDeadline(frameStart);
     // The items and their parts in one request, rather than a request per item below: while the
     // app lays out the scrolled page, each request waits for it.
     boolean itemsRead = BuildVersionUtils.isAtLeastT();
@@ -7248,14 +7282,28 @@ public class FocusProcessorForLogicalNavigation {
       next = twoRows.target();
     }
     if (next == null) {
+      if (track.listReadTooSlow) {
+        return false;
+      }
+      boolean listRead = true;
       if (twoRows != null && twoRows.prefetched()) {
         // These rows were read after clearing the list's cache. Keep them and wait for any
         // missing nodes only within the original scroll check's remaining budget.
-        WindowNodePrefetcher.prefetch(list, service.getPackageName(), readDeadline);
+        listRead = WindowNodePrefetcher.prefetch(list, service.getPackageName(), listReadDeadline);
       } else if (twoRows != null) {
-        readListAgain(list, readDeadline);
-      } else if (!cleared || itemBounds == null || !readPositionableRowsAgain(track, sourceAction)) {
-        readListAgain(list);
+        listRead = readListAgain(list, listReadDeadline);
+      } else if (!cleared
+          || itemBounds == null
+          || !readPositionableRowsAgain(track, sourceAction, listReadDeadline)) {
+        listRead = readListAgain(list, listReadDeadline);
+      }
+      if (!listRead) {
+        // The search would read the rest one request and one app frame at a time, hundreds of
+        // milliseconds in Lawnchair's app drawer. Leave the whole list to the list's stop.
+        track.listReadTooSlow = true;
+        LogUtils.d(
+            TAG, "While scrolling: the list could not be read in time; waiting for it to stop.");
+        return false;
       }
       // Prefetch can span frames; use the list's current child IDs for the reading order.
       if (!list.refresh()) {
@@ -10130,7 +10178,8 @@ public class FocusProcessorForLogicalNavigation {
    * Warms the rows of a newly supported axisless list without changing how focus is selected.
    * The original traversal reads anything still missing from Android's cache.
    */
-  private boolean readPositionableRowsAgain(ScrollTrack track, NavigationAction action) {
+  private boolean readPositionableRowsAgain(
+      ScrollTrack track, NavigationAction action, long deadline) {
     AccessibilityNodeInfoCompat list = track.scrollable;
     return BuildVersionUtils.isAtLeastT()
         && action.inputMode == INPUT_MODE_TOUCH
@@ -10143,7 +10192,7 @@ public class FocusProcessorForLogicalNavigation {
         && list.getChildCount() >= 2 && list.getChildCount() <= 16
         && service.clearCachedSubtree(list.unwrap())
         && list.refresh()
-        && WindowNodePrefetcher.prefetchListRows(list, service.getPackageName());
+        && WindowNodePrefetcher.prefetchListRows(list, service.getPackageName(), deadline);
   }
 
   /**
@@ -10157,12 +10206,13 @@ public class FocusProcessorForLogicalNavigation {
     readListAgain(scrollable, WindowNodePrefetcher.readDeadline());
   }
 
-  private void readListAgain(AccessibilityNodeInfoCompat scrollable, long deadline) {
+  /** Returns false when the items were not all read before {@code deadline}. */
+  private boolean readListAgain(AccessibilityNodeInfoCompat scrollable, long deadline) {
     if (!BuildVersionUtils.isAtLeastT()) {
-      return;
+      return true;
     }
     service.clearCachedSubtree(scrollable.unwrap());
-    WindowNodePrefetcher.prefetch(scrollable, service.getPackageName(), deadline);
+    return WindowNodePrefetcher.prefetch(scrollable, service.getPackageName(), deadline);
   }
 
   /**

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Формат часу</string>
   <string name="title_pref_latency_reduction">Зменшити затримку</string>
   <string name="sandfly_latency_reduction_summary">Зробіть так, щоб SandFly реагував швидше після дотику до екрана</string>
-  <string name="summary_pref_intonation">Відтворювати видалені літери голосом із вищим тоном</string>
   <string name="title_pref_brailledisplay">Брайлівський дисплей</string>
   <string name="title_pref_brailleime">Брайлівська клавіатура</string>
   <string name="summary_pref_brailleime_disabled">Ваш пристрій не підтримує брайлівську клавіатуру</string>

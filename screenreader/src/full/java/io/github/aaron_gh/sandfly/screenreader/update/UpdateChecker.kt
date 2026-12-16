@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.update
 
 import android.content.Context
 import android.net.Network
+import android.os.Build
 import androidx.annotation.VisibleForTesting
 import androidx.annotation.WorkerThread
 import io.github.aaron_gh.sandfly.screenreader.BuildConfig
@@ -26,8 +27,11 @@ import io.github.aaron_gh.sandfly.screenreader.network.NetworkForeground
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.io.IOException
+import java.io.InputStream
 import java.net.HttpURLConnection
+import java.net.URI
 import java.net.URL
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -48,10 +52,12 @@ data class UpdateInfo(
   val apiDownloadUrl: String? = null,
   /** The APK's size in bytes, or -1 when the release doesn't give it. */
   val size: Long = -1L,
+  /** The APK's SHA-256 as 64 lowercase hex digits, which the download must match, or null. */
+  val sha256: String? = null,
 )
 
 /**
- * Checks GitHub for a newer stable release, and with [Updater.isDevBuildsEnabled] also for a newer
+ * Checks for a newer stable release, and with [Updater.isDevBuildsEnabled] also for a newer
  * development build.
  *
  * Stable releases are the latest release, and development builds the rolling "dev" pre-release.
@@ -63,6 +69,13 @@ data class UpdateInfo(
  * with one line per commit as "- <7-character hash> <subject>", newest first, and a stable
  * release's with its written notes: "## " headings and "* " items. A release is newer only when
  * its build number is higher, so a local build of a newer commit is never offered an older build.
+ *
+ * The releases are read from sandfly.dev's list first, and from GitHub's API when sandfly.dev fails.
+ * sandfly.dev lists an APK for each ABI, phone and watch, with its SHA-256, on dl.sandfly.dev, and
+ * the universal APKs of the GitHub releases. The first ABI in [Build.SUPPORTED_ABIS] that has an
+ * APK for this kind of device is downloaded, and otherwise the universal APK. Download addresses in
+ * the list are only trusted on GitHub and on sandfly.dev's build paths; the APK's SHA-256, when
+ * listed, and its signing key are checked before it is installed.
  */
 object UpdateChecker {
   private const val TAG = "UpdateChecker"
@@ -81,12 +94,28 @@ object UpdateChecker {
   @VisibleForTesting const val PHONE_APK_NAME = "sandfly.apk"
   /** The watch build, so that a watch never installs the phone app. */
   @VisibleForTesting const val WATCH_APK_NAME = "sandfly-wear.apk"
-  /** SandFly's phone and watch builds, for the move from Backtalk Aaron. */
-  @VisibleForTesting const val MOVE_PHONE_APK_NAME = PHONE_APK_NAME
-  @VisibleForTesting const val MOVE_WATCH_APK_NAME = WATCH_APK_NAME
   private const val SHORT_HASH_LENGTH = 7
   private const val MAX_CHANGES = 50
   private const val TIMEOUT_MS = 30_000
+
+  /** SandFly's releases as sandfly.dev lists them, which are read before GitHub's. */
+  private const val LIST_URL = "https://sandfly.dev/releases.json"
+  @VisibleForTesting const val MAX_LIST_BYTES = 256 * 1024
+  private const val MAX_LIST_BODY = 64 * 1024
+  private const val MAX_LIST_ASSETS = 20
+  /** The hosts that GitHub's release downloads are served from. */
+  private val DOWNLOAD_HOSTS = setOf("github.com", "objects.githubusercontent.com")
+  /** The hosts of the APKs for each ABI: R2's own domain, and the Worker that also serves them. */
+  private val BUILD_HOSTS = setOf("dl.sandfly.dev", "sandfly.dev")
+  private const val BUILD_PATH = "/builds/"
+  /** The ABIs that have an APK of their own. */
+  private val BUILD_ABIS = setOf("arm64-v8a", "armeabi-v7a", "x86_64")
+  private const val DEVICE_PHONE = "phone"
+  private const val DEVICE_WEAR = "wear"
+  private val SHA256 = Regex("[0-9a-f]{64}")
+
+  /** GitHub answered with HTTP [code]. */
+  class HttpStatusException(val code: Int) : IOException("GitHub returned HTTP $code")
 
   private val BUILD_LINE = Regex("""build:\s*(\d+)""")
 
@@ -103,21 +132,39 @@ object UpdateChecker {
         return it
       }
     }
-    val urls = listOfNotNull(STABLE_RELEASE_URL, DEV_RELEASE_URL.takeIf { Updater.isDevBuildsEnabled(context) })
+    val devBuilds = Updater.isDevBuildsEnabled(context)
+    val wear = FormFactorUtils.isAndroidWear()
+    val abis = Build.SUPPORTED_ABIS.toList()
     var attempt = 0
     while (true) {
-      val releases = urls.mapNotNull { fetchRelease(context, it) }
-      if (releases.isEmpty()) {
-        throw IOException("GitHub has no SandFly release")
-      }
+      val releases = fetchReleases(context, devBuilds)
       try {
-        return newest(releases, BuildConfig.COMMIT_COUNT, BuildConfig.COMMIT_HASH, apkName())
+        return newest(releases, BuildConfig.COMMIT_COUNT, BuildConfig.COMMIT_HASH, wear, abis)
       } catch (e: ApkMissingException) {
         // CI replaces a development build's APK by deleting it and uploading the new one, which
         // takes a while; a check in between finds the release without it.
         if (attempt++ >= PUBLISHING_RETRIES) throw e
         Thread.sleep(PUBLISHING_WAIT_MS)
       }
+    }
+  }
+
+  /**
+   * Returns the releases from sandfly.dev's list, or from GitHub's API when sandfly.dev can't be
+   * reached, answers with an error, or lists no release.
+   */
+  @WorkerThread
+  private fun fetchReleases(context: Context, devBuilds: Boolean): List<String> {
+    try {
+      val listed = listedReleases(fetchList(context), devBuilds)
+      if (listed.isNotEmpty()) return listed
+      LogUtils.w(TAG, "sandfly.dev lists no release; asking GitHub")
+    } catch (e: Exception) {
+      LogUtils.w(TAG, "sandfly.dev failed (%s); asking GitHub", e)
+    }
+    val urls = listOfNotNull(STABLE_RELEASE_URL, DEV_RELEASE_URL.takeIf { devBuilds })
+    return urls.mapNotNull { fetchRelease(context, it) }.ifEmpty {
+      throw IOException("GitHub has no SandFly release")
     }
   }
 
@@ -133,9 +180,10 @@ object UpdateChecker {
     releases: List<String>,
     currentBuild: Int,
     currentHash: String,
-    apkName: String = PHONE_APK_NAME,
+    wear: Boolean = false,
+    abis: List<String> = emptyList(),
   ): UpdateInfo? =
-    releases.mapNotNull { parseRelease(it, currentBuild, currentHash, apkName) }.maxByOrNull {
+    releases.mapNotNull { parseRelease(it, currentBuild, currentHash, wear, abis) }.maxByOrNull {
       it.build
     }
 
@@ -148,7 +196,7 @@ object UpdateChecker {
   private fun checkMove(context: Context): UpdateInfo? =
     try {
       fetchRelease(context, MOVE_RELEASE_URL)?.let {
-        parseMove(it, BuildConfig.COMMIT_HASH, moveApkName())
+        parseMove(it, BuildConfig.COMMIT_HASH, FormFactorUtils.isAndroidWear())
       }
     } catch (e: Exception) {
       LogUtils.w(TAG, "Cannot check for SandFly: %s", e)
@@ -170,7 +218,7 @@ object UpdateChecker {
         return null
       }
       if (code != HttpURLConnection.HTTP_OK) {
-        throw IOException("GitHub returned HTTP $code")
+        throw HttpStatusException(code)
       }
       return connection.inputStream.bufferedReader().use { it.readText() }
     } finally {
@@ -178,13 +226,162 @@ object UpdateChecker {
     }
   }
 
+  @WorkerThread
+  private fun fetchList(context: Context): String =
+    NetworkForeground.run {
+      val connection = openConnection(context, LIST_URL)
+      try {
+        connection.setRequestProperty("Accept", "application/json")
+        val code = connection.responseCode
+        if (code != HttpURLConnection.HTTP_OK) {
+          throw IOException("sandfly.dev returned HTTP $code")
+        }
+        String(connection.inputStream.use { readAtMost(it, MAX_LIST_BYTES) }, Charsets.UTF_8)
+      } finally {
+        connection.disconnect()
+      }
+    }
+
+  /** Reads [input] to its end, which must come within [limit] bytes. */
+  @VisibleForTesting
+  fun readAtMost(input: InputStream, limit: Int): ByteArray {
+    val bytes = input.readNBytesCompat(limit + 1)
+    if (bytes.size > limit) throw IOException("More than $limit bytes")
+    return bytes
+  }
+
+  private fun InputStream.readNBytesCompat(limit: Int): ByteArray {
+    val out = java.io.ByteArrayOutputStream()
+    val buffer = ByteArray(16 * 1024)
+    while (out.size() < limit) {
+      val read = read(buffer, 0, minOf(buffer.size, limit - out.size()))
+      if (read < 0) break
+      out.write(buffer, 0, read)
+    }
+    return out.toByteArray()
+  }
+
+  /**
+   * The releases in sandfly.dev's list [json], as GitHub's API gives them: the stable release, and
+   * with [devBuilds] the development builds. Only APKs downloaded from GitHub, and APKs for an ABI
+   * with their SHA-256 from sandfly.dev's build paths, are kept, and a release without any is left
+   * out. The list comes from outside, so its sizes are bounded.
+   */
+  @VisibleForTesting
+  fun listedReleases(json: String, devBuilds: Boolean): List<String> {
+    if (json.length > MAX_LIST_BYTES) throw JSONException("The list is too long")
+    val list = JSONObject(json)
+    return listOfNotNull("stable", "dev".takeIf { devBuilds }).mapNotNull { channel ->
+      list.optJSONObject(channel)?.let { listedRelease(it) }
+    }
+  }
+
+  private fun listedRelease(channel: JSONObject): String? {
+    var body = channel.optString("body").take(MAX_LIST_BODY)
+    val build = channel.optInt("build", 0)
+    if (BUILD_LINE.find(body) == null && build > 0) {
+      body = "build: $build\n$body"
+    }
+    val assets = JSONArray()
+    val listed = channel.optJSONArray("assets") ?: return null
+    for (i in 0 until minOf(listed.length(), MAX_LIST_ASSETS)) {
+      val asset = listed.optJSONObject(i) ?: continue
+      val name = asset.optString("name")
+      val url = asset.optString("url")
+      if (name.isEmpty() || name.length > 100) continue
+      val kept =
+        JSONObject()
+          .put("name", name)
+          .put("browser_download_url", url)
+          .put("size", asset.optLong("size", -1L))
+      if (isBuildDownload(url)) {
+        val abi = asset.optString("abi")
+        val device = asset.optString("device")
+        val sha256 = asset.optString("sha256").lowercase()
+        if (name != buildApkName(device == DEVICE_WEAR, abi) ||
+          device !in setOf(DEVICE_PHONE, DEVICE_WEAR) ||
+          !SHA256.matches(sha256)) {
+          continue
+        }
+        kept.put("abi", abi).put("device", device).put("sha256", sha256)
+      } else if (!isGitHubDownload(url)) {
+        continue
+      }
+      assets.put(kept)
+    }
+    if (assets.length() == 0) return null
+    return JSONObject()
+      .put("body", body)
+      .put("prerelease", channel.optBoolean("prerelease"))
+      .put("assets", assets)
+      .toString()
+  }
+
+  /** Whether [url] is an HTTPS address on one of GitHub's download hosts. */
+  @VisibleForTesting
+  fun isGitHubDownload(url: String): Boolean =
+    try {
+      val uri = URI(url)
+      uri.scheme == "https" && uri.host in DOWNLOAD_HOSTS && uri.userInfo == null &&
+        (uri.port == -1 || uri.port == 443)
+    } catch (e: Exception) {
+      false
+    }
+
+  /**
+   * Whether [url] is an HTTPS address of an APK for one ABI on sandfly.dev: on the default port,
+   * under /builds/, without a query, fragment or "..".
+   */
+  @VisibleForTesting
+  fun isBuildDownload(url: String): Boolean =
+    try {
+      val uri = URI(url)
+      val path = uri.rawPath.orEmpty()
+      uri.scheme == "https" && uri.host in BUILD_HOSTS && uri.userInfo == null &&
+        (uri.port == -1 || uri.port == 443) &&
+        path.startsWith(BUILD_PATH) && !path.contains("..") && !path.contains('%') &&
+        uri.rawQuery == null && uri.rawFragment == null
+    } catch (e: Exception) {
+      false
+    }
+
+  /** The name of the APK for [abi], as sandfly.dev lists it. */
+  private fun buildApkName(wear: Boolean, abi: String): String? =
+    abi.takeIf { it in BUILD_ABIS }?.let { if (wear) "sandfly-wear-$it.apk" else "sandfly-$it.apk" }
+
+  /**
+   * The APK this device downloads from the release's [assets]: the one for the first of [abis] that
+   * has an APK of this kind of device, with its SHA-256, on sandfly.dev, or else the universal APK.
+   * Null if there is neither.
+   */
+  @VisibleForTesting
+  fun chooseAsset(assets: JSONArray, wear: Boolean, abis: List<String>): JSONObject? {
+    val all = (0 until minOf(assets.length(), MAX_ASSETS)).mapNotNull { assets.optJSONObject(it) }
+    val device = if (wear) DEVICE_WEAR else DEVICE_PHONE
+    for (abi in abis) {
+      val name = buildApkName(wear, abi) ?: continue
+      all
+        .firstOrNull {
+          it.optString("name") == name &&
+            it.optString("device") == device &&
+            it.optString("abi") == abi &&
+            SHA256.matches(it.optString("sha256")) &&
+            isBuildDownload(it.optString("browser_download_url"))
+        }
+        ?.let {
+          return it
+        }
+    }
+    val universal = if (wear) WATCH_APK_NAME else PHONE_APK_NAME
+    return all.firstOrNull { it.optString("name") == universal }
+  }
+
+  private const val MAX_ASSETS = 100
+
   /** Parses a SandFly release as a move, which is offered whatever its build. */
   @VisibleForTesting
-  fun parseMove(
-    json: String,
-    currentHash: String,
-    apkName: String = MOVE_PHONE_APK_NAME,
-  ): UpdateInfo? = parseRelease(json, currentBuild = 0, currentHash, apkName)?.copy(move = true)
+  fun parseMove(json: String, currentHash: String, wear: Boolean = false): UpdateInfo? =
+    parseRelease(json, currentBuild = 0, currentHash, wear)?.copy(move = true)
 
   /**
    * Opens a connection with the timeouts and user agent that GitHub requests should use, over
@@ -199,18 +396,13 @@ object UpdateChecker {
     return connection
   }
 
-  private fun apkName(): String =
-    if (FormFactorUtils.isAndroidWear()) WATCH_APK_NAME else PHONE_APK_NAME
-
-  private fun moveApkName(): String =
-    if (FormFactorUtils.isAndroidWear()) MOVE_WATCH_APK_NAME else MOVE_PHONE_APK_NAME
-
   @VisibleForTesting
   fun parseRelease(
     json: String,
     currentBuild: Int,
     currentHash: String,
-    apkName: String = PHONE_APK_NAME,
+    wear: Boolean = false,
+    abis: List<String> = emptyList(),
   ): UpdateInfo? {
     val release = JSONObject(json)
     val lines = release.optString("body").lines().map { it.trim() }
@@ -221,15 +413,13 @@ object UpdateChecker {
       return null
     }
 
-    val assets = release.getJSONArray("assets")
     val asset =
-      (0 until assets.length())
-        .map { assets.getJSONObject(it) }
-        .firstOrNull { it.optString("name") == apkName }
-        ?: throw ApkMissingException("The release has no $apkName")
+      chooseAsset(release.getJSONArray("assets"), wear, abis)
+        ?: throw ApkMissingException("The release has no APK for this device")
     val downloadUrl = asset.getString("browser_download_url")
     val apiDownloadUrl = asset.optString("url").takeIf { it.isNotEmpty() }
     val size = asset.optLong("size", -1L).takeIf { it > 0 } ?: -1L
+    val sha256 = asset.optString("sha256").takeIf { SHA256.matches(it) }
 
     val commits = lines.filter { it.startsWith("- ") }.map { it.removePrefix("- ") }
     val shortHash = currentHash.take(SHORT_HASH_LENGTH)
@@ -252,6 +442,7 @@ object UpdateChecker {
       notes.ifEmpty { newCommits.map { it.substringAfter(' ') } },
       apiDownloadUrl = apiDownloadUrl,
       size = size,
+      sha256 = sha256,
     )
   }
 

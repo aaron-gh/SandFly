@@ -103,6 +103,8 @@ public class AccessibilityFocusInterpreter
   // Scroll events arrive many times per second, and finding a new focus target queries the app's
   // node tree over IPC on the main thread. Waiting for scrolling to settle keeps touch responsive.
   private static final long MANUAL_SCROLL_SETTLE_MS = 150;
+  // After the fingers lift, a scroll that they made waits one frame for inertia, not the full delay.
+  private static final long LIFT_SCROLL_SETTLE_MS = 16;
   private static final long RECENT_NATIVE_SCROLL_MS = 2_500;
 
   ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -330,6 +332,22 @@ public class AccessibilityFocusInterpreter
     cancelWebFocusRecovery();
     handler.removeCallbacks(handlePendingManualScroll);
     handler.postDelayed(handlePendingManualScroll, MANUAL_SCROLL_SETTLE_MS);
+  }
+
+  /**
+   * Handles a pending scroll that the fingers made one frame after they lift, in place of the full
+   * settle delay. A pager that is turning still waits for its page turn to settle. Scrolls that
+   * arrive after this one schedule the full delay again.
+   */
+  public void onTouchInteractionEnd() {
+    ManualScrollInterpretation pending = pendingManualScroll;
+    if (pending == null
+        || isPageTurnSettling()
+        || pending.event().getEventTime() < touchMonitor.getTouchStartTime()) {
+      return;
+    }
+    handler.removeCallbacks(handlePendingManualScroll);
+    handler.postDelayed(handlePendingManualScroll, LIFT_SCROLL_SETTLE_MS);
   }
 
   /**

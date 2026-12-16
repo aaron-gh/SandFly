@@ -152,6 +152,40 @@ class IndividualFeedbackSettingsTest {
   }
 
   @Test
+  fun brailleSpaceVibrationTurnedOffCarriesOverToDelete() {
+    prefs
+      .edit()
+      .putStringSet(IndividualFeedbackSettings.PREF_MUTED_VIBRATIONS, setOf("braille_keyboard_space"))
+      .apply()
+    IndividualFeedbackSettings.migrate(prefs)
+    assertEquals(
+      setOf("braille_keyboard_space", "braille_keyboard_delete"),
+      IndividualFeedbackSettings.mutedVibrationResources(prefs),
+    )
+  }
+
+  @Test
+  fun brailleDeleteVibrationTurnedOnAfterTheSplitStaysOn() {
+    prefs
+      .edit()
+      .putStringSet(IndividualFeedbackSettings.PREF_MUTED_VIBRATIONS, setOf("braille_keyboard_space"))
+      .apply()
+    IndividualFeedbackSettings.migrate(prefs)
+    IndividualFeedbackSettings.setVibrationOn(
+      prefs,
+      IndividualFeedbackSettings.BRAILLE_KEYBOARD_VIBRATIONS.first {
+        it.key == "braille_keyboard_delete"
+      },
+      true,
+    )
+    IndividualFeedbackSettings.migrate(prefs)
+    assertEquals(
+      setOf("braille_keyboard_space"),
+      IndividualFeedbackSettings.mutedVibrationResources(prefs),
+    )
+  }
+
+  @Test
   fun groupedItemMutesEveryResource() {
     IndividualFeedbackSettings.setSoundOn(prefs, radialMenu, false)
     assertEquals(

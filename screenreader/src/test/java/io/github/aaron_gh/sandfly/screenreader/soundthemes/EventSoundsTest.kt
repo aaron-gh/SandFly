@@ -18,12 +18,15 @@ package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
 import android.content.Context
 import android.graphics.Typeface
+import android.provider.Settings
 import android.text.SpannableString
 import android.text.Spanned
 import android.text.style.StyleSpan
+import android.view.accessibility.AccessibilityEvent
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.IndividualFeedbackSettings
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
+import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -148,6 +151,73 @@ class EventSoundsTest {
   }
 
   @Test
+  fun aTypedPasswordCharacterIsASoundInPlaceOfBulletOnlyWhenTheSoundPlays() {
+    val typed = passwordEvent(addedCount = 1)
+    // No sound in the theme.
+    EventSounds.setPlayer { played += it }
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+    // Sound feedback off.
+    EventSounds.update(mapOf("typed_password" to "/sounds/pw.wav"), soundFeedbackOn = false)
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+    // Removed in the theme.
+    EventSounds.update(mapOf("typed_password" to SoundThemeManifest.NONE), soundFeedbackOn = true)
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+
+    EventSounds.update(mapOf("typed_password" to "/sounds/pw.wav"), soundFeedbackOn = true)
+    assertTrue(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+    assertTrue(EventSounds.typedPasswordSoundPlays(context, typed, "●"))
+    // A character the field shows, more than one character, a deletion, or not a password field.
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "a"))
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, ""))
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, passwordEvent(addedCount = 2), "••"))
+    assertFalse(
+      EventSounds.typedPasswordSoundPlays(context, passwordEvent(addedCount = 0, removedCount = 1), "•")
+    )
+    assertFalse(
+      EventSounds.typedPasswordSoundPlays(context, passwordEvent(addedCount = 1, password = false), "•")
+    )
+
+    // Sounds muted by a script.
+    val token = OutputMute.start("test", null, false, true, false, 5_000L)
+    try {
+      assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+    } finally {
+      OutputMute.release(token)
+    }
+    assertTrue(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+
+    // The screen reader stopped.
+    EventSounds.setPlayer(null)
+    assertFalse(EventSounds.typedPasswordSoundPlays(context, typed, "•"))
+  }
+
+  @Test
+  fun theBrailleKeyboardKeepsBullet() {
+    EventSounds.setPlayer { played += it }
+    EventSounds.update(mapOf("typed_password" to "/sounds/pw.wav"), soundFeedbackOn = true)
+    val resolver = context.contentResolver
+    Settings.Secure.putString(
+      resolver,
+      Settings.Secure.DEFAULT_INPUT_METHOD,
+      "${context.packageName}/io.github.aaron_gh.sandfly.brailleime.BrailleIme",
+    )
+    try {
+      assertFalse(EventSounds.typedPasswordSoundPlays(context, passwordEvent(addedCount = 1), "•"))
+    } finally {
+      Settings.Secure.putString(resolver, Settings.Secure.DEFAULT_INPUT_METHOD, null)
+    }
+  }
+
+  @Test
+  fun passwordDots() {
+    assertTrue(EventSounds.isPasswordMask("•"))
+    assertTrue(EventSounds.isPasswordMask("\u25CF"))
+    assertFalse(EventSounds.isPasswordMask(null))
+    assertFalse(EventSounds.isPasswordMask(""))
+    assertFalse(EventSounds.isPasswordMask("•a"))
+  }
+
+  @Test
   fun withoutTheTextBeforeOneCharacterAddedStillCounts() {
     assertEquals(R.id.typed_capital, EventSounds.typingSound(null, "aB", 1, 0, 1, password = false))
   }
@@ -219,6 +289,20 @@ class EventSoundsTest {
       EventSoundsMonitor.kindOf("android.inputmethodservice.SoftInputWindow"),
     )
   }
+
+  private fun passwordEvent(
+    addedCount: Int,
+    removedCount: Int = 0,
+    password: Boolean = true,
+  ): AccessibilityEvent =
+    AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED).apply {
+      isPassword = password
+      fromIndex = 1
+      this.addedCount = addedCount
+      this.removedCount = removedCount
+      beforeText = "•"
+      text.add("••")
+    }
 
   private fun typed(before: String, after: String, from: Int, removed: Int, added: Int): Int =
     EventSounds.typingSound(before, after, from, removed, added, password = false)

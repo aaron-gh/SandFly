@@ -28,8 +28,12 @@ import android.widget.Toast
 /** Receives the status of an update's install session. */
 class InstallReceiver : BroadcastReceiver() {
   override fun onReceive(context: Context, intent: Intent) {
-    when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
+    val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+    val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+    val message = intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)
+    when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
+        AddonUpdater.onPrompted(sessionId)
         val confirm =
           if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             intent.getParcelableExtra(Intent.EXTRA_INTENT, Intent::class.java)
@@ -38,22 +42,43 @@ class InstallReceiver : BroadcastReceiver() {
           }
         try {
           // The add-on's screen is in front, which lets it open Android's confirmation.
-          context.startActivity(confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return failed(context, status))
+          context.startActivity(
+            confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) ?: return handOffOrFail(context, sessionId)
+          )
         } catch (e: ActivityNotFoundException) {
-          failed(context, status)
+          // Some MIUI versions have no install prompt for sessions.
+          handOffOrFail(context, sessionId)
         }
       }
       // Android stops the add-on to replace it.
-      PackageInstaller.STATUS_SUCCESS -> {}
-      PackageInstaller.STATUS_FAILURE_ABORTED -> {}
+      PackageInstaller.STATUS_SUCCESS -> AddonUpdater.deleteStagedApk(context)
       else -> {
-        Log.w("SandFlyAddonUpdate", "Install status $status: ${intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)}")
-        failed(context, status)
+        // The APK of an abandoned session's install is that of the newer install.
+        if (AddonUpdater.wasAbandoned(sessionId)) return
+        Log.w("SandFlyAddonUpdate", "Install status $status: $message")
+        if (
+          AddonUpdater.shouldHandOffToSystemInstaller(status, message, AddonUpdater.wasPrompted(sessionId))
+        ) {
+          handOffOrFail(context, sessionId)
+          return
+        }
+        AddonUpdater.deleteStagedApk(context)
+        // Canceled by the user.
+        if (status != PackageInstaller.STATUS_FAILURE_ABORTED) failed(context)
       }
     }
   }
 
-  private fun failed(context: Context, @Suppress("UNUSED_PARAMETER") status: Int) {
+  /** Gives the APK to the system installer, as the system refused the session. */
+  private fun handOffOrFail(context: Context, sessionId: Int) {
+    val app = context.applicationContext
+    if (!AddonUpdater.handOffToSystemInstaller(app, sessionId) { failed(app) }) {
+      AddonUpdater.deleteStagedApk(app)
+      failed(app)
+    }
+  }
+
+  private fun failed(context: Context) {
     Toast.makeText(context, R.string.addon_update_failed, Toast.LENGTH_LONG).show()
   }
 }

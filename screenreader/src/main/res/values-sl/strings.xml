@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Oblika zapisa ure</string>
   <string name="title_pref_latency_reduction">Skrajšanje zakasnitve</string>
   <string name="sandfly_latency_reduction_summary">Naj se SandFly hitreje odzove, ko se dotaknete zaslona</string>
-  <string name="summary_pref_intonation">Izgovarjanje izbrisanih črk z višjim glasom</string>
   <string name="title_pref_brailledisplay">Zaslon braille</string>
   <string name="title_pref_brailleime">Braillova tipkovnica</string>
   <string name="summary_pref_brailleime_disabled">Naprava ne podpira braillove tipkovnice</string>

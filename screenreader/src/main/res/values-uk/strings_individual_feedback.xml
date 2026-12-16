@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Екран увімкнено</string>
     <string name="individual_vibration_edge_gesture_back">Жест від краю: ковзання назад</string>
     <string name="individual_vibration_braille_character">Брайлівська клавіатура: введення символу</string>
-    <string name="individual_vibration_braille_space">Брайлівська клавіатура: пробіл або видалення</string>
     <string name="individual_vibration_braille_new_line">Брайлівська клавіатура: новий рядок або видалення слова</string>
     <string name="individual_vibration_braille_hold">Брайлівська клавіатура: утримання пальців на екрані</string>
     <string name="individual_vibration_braille_gesture">Брайлівська клавіатура: інші жести</string>

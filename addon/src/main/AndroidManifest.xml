@@ -4,6 +4,15 @@
     <!-- Shows whether SandFly is installed and signed with the same key. -->
     <queries>
         <package android:name="io.github.aaron_gh.sandfly" />
+        <!-- The system package installer, for an update the system refuses as a session. -->
+        <intent>
+            <action android:name="android.intent.action.INSTALL_PACKAGE" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="application/vnd.android.package-archive" />
+        </intent>
     </queries>
 
     <!-- Binding to AddonService. SandFly defines it too, so that it exists whichever app is
@@ -15,6 +24,9 @@
     <!-- Update checks, and installing the add-on's updates from SandFly's GitHub releases. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12 and later install an update without the prompt when the add-on is the
+         installer of record. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -47,11 +59,19 @@
             android:name=".InstallReceiver"
             android:exported="false" />
 
+        <!-- Serves the downloaded update's APK, read only, to the system package installer. -->
+        <provider
+            android:name=".UpdateApkProvider"
+            android:authorities="${applicationId}.update_apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <!-- Receives Shizuku's binder. Only the system can use it, through
              INTERACT_ACROSS_USERS_FULL. -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
+            android:directBootAware="true"
             android:enabled="true"
             android:exported="true"
             android:multiprocess="false"

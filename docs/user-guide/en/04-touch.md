@@ -81,6 +81,7 @@ To lock or unlock touch, use the **Lock or unlock touch** command. SandFly says 
 - **When the screen turns on**: each time the screen turns on. Unlock with the command or both volume keys.
 - **On the lock screen**: until you unlock the phone.
 - **While the proximity sensor is covered**: while the screen is on and something covers the proximity sensor, such as an ear or a pocket.
+- **While the proximity sensor is covered during a call**: while the screen is on and something covers the proximity sensor during a call that is answered, dialing or on hold. A ringing call doesn't lock touch. SandFly uses the proximity sensor only during calls. It needs the Phone permission.
 
 SandFly speaks nothing when touch locks automatically.
 

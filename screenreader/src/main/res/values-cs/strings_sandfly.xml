@@ -92,7 +92,6 @@
 
     <!-- Individual braille keyboard vibrations. -->
     <string name="individual_vibration_braille_character">Braillská klávesnice: napsání znaku</string>
-    <string name="individual_vibration_braille_space">Braillská klávesnice: mezera nebo mazání</string>
     <string name="individual_vibration_braille_new_line">Braillská klávesnice: nový řádek nebo smazání slova</string>
     <string name="individual_vibration_braille_hold">Braillská klávesnice: podržení prstů</string>
     <string name="individual_vibration_braille_gesture">Braillská klávesnice: ostatní gesta</string>

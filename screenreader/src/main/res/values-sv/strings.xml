@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Tidsformat</string>
   <string name="title_pref_latency_reduction">Minska fördröjningen</string>
   <string name="sandfly_latency_reduction_summary">Få SandFly att svara snabbare efter att du tryckt på skärmen</string>
-  <string name="summary_pref_intonation">Läs upp texten som raderats med en röst med högre tonhöjd</string>
   <string name="title_pref_brailledisplay">Punktskriftsskärm</string>
   <string name="title_pref_brailleime">Punktskriftstangentbord</string>
   <string name="summary_pref_brailleime_disabled">Ej stöd för punktskriftstangentbord</string>

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Убакыт форматы</string>
   <string name="title_pref_latency_reduction">Кечигүүнү азайтуу</string>
   <string name="sandfly_latency_reduction_summary">SandFly экранга тийгенден кийин тезирээк жооп берет</string>
-  <string name="summary_pref_intonation">Өчүрүлгөн тамгаларды бийик үн менен айтуу</string>
   <string name="title_pref_brailledisplay">Брайль дисплейи</string>
   <string name="title_pref_brailleime">Брайль баскычтобу</string>
   <string name="summary_pref_brailleime_disabled">Түзмөгүңүздө Брайль баскычтобу жок</string>

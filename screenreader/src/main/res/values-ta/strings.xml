@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">நேர வடிவம்</string>
   <string name="title_pref_latency_reduction">தாமத நேரத்தைக் குறைத்தல்</string>
   <string name="sandfly_latency_reduction_summary">திரையைத் தொட்ட பிறகு SandFly விரைவாகப் பதிலளிக்கும்</string>
-  <string name="summary_pref_intonation">நீக்கிய எழுத்துகளை உரத்த குரலில் சொல்லும்</string>
   <string name="title_pref_brailledisplay">பிரெய்ல் காட்சி</string>
   <string name="title_pref_brailleime">பிரெய்ல் கீபோர்டு</string>
   <string name="summary_pref_brailleime_disabled">சாதனம் பிரெய்ல் கீபோர்டை ஆதரிக்கவில்லை</string>

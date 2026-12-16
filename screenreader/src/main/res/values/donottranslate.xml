@@ -20,12 +20,14 @@
     <string name="pref_direct_touch_key" translatable="false">pref_direct_touch</string>
     <string name="pref_double_tap_taps_key" translatable="false">pref_double_tap_taps</string>
     <string name="pref_ctrl_to_apps_key" translatable="false">pref_ctrl_to_apps_screen</string>
+    <string name="pref_volume_keys_ignored_apps_key" translatable="false">pref_volume_keys_ignored_apps_screen</string>
     <string name="pref_keyboard_input_apps_key" translatable="false">pref_keyboard_input_apps_screen</string>
     <!-- Must match SpeechControl.PREF_ENABLED. -->
     <string name="pref_speech_control_key" translatable="false">pref_speech_control</string>
     <string name="pref_check_for_updates_key" translatable="false">pref_check_for_updates</string>
     <string name="pref_auto_update_check_key" translatable="false">pref_auto_update_check</string>
     <string name="pref_dev_builds_key" translatable="false">pref_dev_builds</string>
+    <string name="pref_auto_install_updates_key" translatable="false">pref_auto_install_updates</string>
     <string name="pref_problem_report_key" translatable="false">pref_problem_report</string>
     <string name="pref_privacy_policy_key" translatable="false">pref_privacy_policy</string>
     <string name="privacy_policy_url" translatable="false">https://sandfly.dev/privacy</string>
@@ -279,6 +281,7 @@
     <string name="pref_dump_event_key_prefix">pref_dump_event_<xliff:g example="1" id="eventType">%1$d</xliff:g></string>
     <string name="pref_dump_event_mask_key">pref_dump_event_mask</string>
     <string name="pref_dump_a11y_event_key">pref_dump_a11y_event</string>
+    <string name="pref_compile_art_profile_key">pref_compile_art_profile</string>
     <!-- Using for showing version information. [CHAR_LIMIT=NONE] -->
     <string name="pref_developer_version_code_key">pref_developer_version_code</string>
     <string name="pref_typing_confirmation_key" translatable="false">pref_typing_confirmation</string>
@@ -716,6 +719,7 @@
     <string name="pref_volume_down_double_press_locked_key" translatable="false">pref_volume_down_double_press_locked</string>
     <string name="pref_volume_down_triple_press_locked_key" translatable="false">pref_volume_down_triple_press_locked</string>
     <string name="pref_volume_down_long_press_locked_key" translatable="false">pref_volume_down_long_press_locked</string>
+    <string name="pref_volume_up_down_together_locked_key" translatable="false">pref_volume_up_down_together_locked</string>
     <string name="pref_category_volume_keys_locked_key" translatable="false">pref_category_volume_keys_locked</string>
     <string name="pref_mute_key_dictates_key" translatable="false">pref_mute_key_dictates</string>
     <string name="pref_mute_key_press_key" translatable="false">pref_mute_key_press</string>
@@ -884,6 +888,7 @@
       <item>@string/value_lock_touch_screen_on</item>
       <item>@string/value_lock_touch_lock_screen</item>
       <item>@string/value_lock_touch_proximity</item>
+      <item>@string/value_lock_touch_proximity_in_call</item>
     </string-array>
     <!-- TouchLock.Automatic reads the same values. -->
     <string-array name="pref_lock_touch_automatically_values" translatable="false">
@@ -891,6 +896,7 @@
       <item>screen_on</item>
       <item>lock_screen</item>
       <item>proximity</item>
+      <item>proximity_in_call</item>
     </string-array>
     <string name="pref_locked_touch_feedback_key" translatable="false">pref_locked_touch_feedback</string>
     <string name="locked_touch_feedback_nothing_value" translatable="false">nothing</string>
@@ -909,6 +915,7 @@
     <string name="pref_selector_switch_tts_engine_key" translatable="false">pref_selector_switch_tts_engine_key</string>
     <string name="pref_selector_speech_stream_key" translatable="false">pref_selector_speech_stream_key</string>
     <string name="pref_selector_audio_output_key" translatable="false">pref_selector_audio_output_key</string>
+    <string name="pref_selector_speech_rate_boost_key" translatable="false">pref_selector_speech_rate_boost_key</string>
     <string name="pref_selector_ai_service_key" translatable="false">pref_selector_ai_service_key</string>
     <string name="pref_selector_sound_mode_key" translatable="false">pref_selector_sound_mode_key</string>
     <string name="pref_selector_media_volume_key" translatable="false">pref_selector_media_volume_key</string>
@@ -4897,6 +4904,16 @@
   <string name="shortcut_value_copy_screen_tree" translatable="false">COPY_SCREEN_TREE</string>
   <string name="shortcut_value_copy_item_details" translatable="false">COPY_ITEM_DETAILS</string>
   <string name="shortcut_value_toggle_scripts" translatable="false">TOGGLE_SCRIPTS</string>
+  <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
+  <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
+  <string-array name="pref_nvda_remote_mode_entries" translatable="false">
+    <item>@string/nvda_remote_mode_controlled</item>
+    <item>@string/nvda_remote_mode_controls</item>
+  </string-array>
+  <string-array name="pref_nvda_remote_mode_values" translatable="false">
+    <item>controlled</item>
+    <item>controls</item>
+  </string-array>
   <string name="shortcut_value_announce_current_title" translatable="false">ANNOUNCE_CURRENT_TITLE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase" translatable="false">REPEAT_LAST_SPOKEN_PHRASE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase_slower" translatable="false">REPEAT_LAST_SPOKEN_PHRASE_SLOWER</string>
@@ -5311,6 +5328,7 @@
     <bool name="pref_proximity_default">false</bool>
     <bool name="pref_auto_update_check_default">true</bool>
     <bool name="pref_dev_builds_default">false</bool>
+    <bool name="pref_auto_install_updates_default">false</bool>
     <bool name="pref_show_exit_watermark_default">true</bool>
     <bool name="pref_notification_list_default">false</bool>
     <bool name="pref_notification_list_by_time_default">false</bool>
@@ -5483,6 +5501,7 @@
     <bool name="pref_selector_switch_tts_engine_default">false</bool>
     <bool name="pref_selector_speech_stream_default">false</bool>
     <bool name="pref_selector_audio_output_default">false</bool>
+    <bool name="pref_selector_speech_rate_boost_default">false</bool>
     <bool name="pref_selector_ai_service_default">false</bool>
     <bool name="pref_selector_sound_mode_default">false</bool>
     <bool name="pref_selector_stream_volume_default">false</bool>
@@ -7008,6 +7027,7 @@
     <string name="selector_switch_tts_engine" translatable="false">SELECTOR_SWITCH_TTS_ENGINE</string>
     <string name="selector_speech_stream" translatable="false">SELECTOR_SPEECH_STREAM</string>
     <string name="selector_audio_output" translatable="false">SELECTOR_AUDIO_OUTPUT</string>
+    <string name="selector_speech_rate_boost" translatable="false">SELECTOR_SPEECH_RATE_BOOST</string>
     <string name="selector_ai_service" translatable="false">SELECTOR_AI_SERVICE</string>
     <string name="selector_sound_mode" translatable="false">SELECTOR_SOUND_MODE</string>
     <string name="selector_media_volume" translatable="false">SELECTOR_MEDIA_VOLUME</string>
@@ -7242,6 +7262,10 @@
   <string name="pref_show_context_menu_app_gestures_setting_key" translatable="false">pref_app_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_app_gestures_default">true</bool>
   <item type="id" name="app_gestures_menu" />
+  <string name="shortcut_value_add_macro_for_app" translatable="false">ADD_MACRO_FOR_APP</string>
+  <string name="pref_show_context_menu_app_macro_setting_key" translatable="false">pref_app_macro_menu_setting_key</string>
+  <bool name="pref_show_context_menu_app_macro_default">true</bool>
+  <item type="id" name="app_macro_menu" />
   <string name="shortcut_value_item_gestures_for_item" translatable="false">ITEM_GESTURES_FOR_ITEM</string>
   <string name="pref_show_context_menu_item_gestures_setting_key" translatable="false">pref_item_gestures_menu_setting_key</string>
   <bool name="pref_show_context_menu_item_gestures_default">false</bool>

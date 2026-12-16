@@ -51,9 +51,27 @@ object OutputMirror {
     fun onAudio(source: Any, buffer: FloatArray, sampleRate: Int)
   }
 
-  @JvmStatic @Volatile var listener: Listener? = null
+  @JvmStatic
+  @Volatile
+  var listener: Listener? = null
+    set(value) {
+      field = value
+      watcher?.invoke()
+    }
 
-  @JvmStatic @Volatile var audioListener: AudioListener? = null
+  @JvmStatic
+  @Volatile
+  var audioListener: AudioListener? = null
+    set(value) {
+      field = value
+      watcher?.invoke()
+    }
+
+  /**
+   * Told when [listener] or [audioListener] is set or cleared, on the thread that changed it, so
+   * that a remote control feature can tell when another one took them over.
+   */
+  @JvmStatic @Volatile var watcher: (() -> Unit)? = null
 
   /**
    * Shows text on this phone's braille display. Set while a braille display is connected and

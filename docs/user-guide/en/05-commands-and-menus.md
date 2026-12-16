@@ -36,7 +36,7 @@ Commands and SandFly menu items that open a settings screen, such as **Speech hi
 - **Image and screen descriptions**: **Take picture and describe**, **Describe image**, **Describe screen**, their **Speak** and **Ask about** versions, **Read text in image**, **Read text on screen**, **Read subtitles**, **Read subtitles in focused item**, **Share image of focused item**, **Share screenshot** and **Report AI response**. With SandFly Pro, also the screen recognition commands. See [](#descriptions).
 - **Live recognition**: a command for each Live recognition mode, and **Stop Live recognition**.
 - **Braille**: **Switch to braille keyboard**, **Braille commands**, **Find text**, braille command profiles, and braille display commands. See [](#braille).
-- **SandFly**: **Pause SandFly**, **Hide or show screen**, **Keep screen on or allow screen timeout**, **Show the focus indicator**, **Screen search**, gesture and settings profiles, **Gestures for this app**, **Gestures for this item**, **List gestures**, **List gestures in this app**, **Quick Tasks**, **Turn BlackBerry mode on or off**, **Turn arrow key navigation on or off**, **Lock or unlock touch**, **Turn tap to move focus on or off**, **Turn explore by touch on or off**, **Turn all scripts on or off**, **Script commands**, **Verbosity**, **Turn off SandFly**, **Open tutorial**, **Practice gestures** and **Turn keyboard practice on or off**. With SandFly Pro, also **Start or stop AI agent task**.
+- **SandFly**: **Pause SandFly**, **Hide or show screen**, **Keep screen on or allow screen timeout**, **Show the focus indicator**, **Screen search**, gesture and settings profiles, **Gestures for this app**, **Add macro for this app**, **Gestures for this item**, **List gestures**, **List gestures in this app**, **Quick Tasks**, **Turn BlackBerry mode on or off**, **Turn arrow key navigation on or off**, **Lock or unlock touch**, **Turn tap to move focus on or off**, **Turn explore by touch on or off**, **Turn all scripts on or off**, **Script commands**, **Verbosity**, **Turn off SandFly**, **Open tutorial**, **Practice gestures** and **Turn keyboard practice on or off**. With SandFly Pro, also **Start or stop AI agent task**.
 - **Developer settings**: **Inspect focused item**, **Copy item details** and **Copy screen tree**. See [](#macros-inspect).
 - **Setting values**: a next value and a previous value command for each reading control that changes a setting, such as **Punctuation: next value**, and commands that turn settings such as **Wrap around** on or off.
 
@@ -147,7 +147,9 @@ If you open the menu with a gesture that ends with your fingers on the screen, s
 
 **SandFly menu** > **Show as** shows the SandFly menu and its submenus as a **List** or a **Grid**. List by default. The screen of a custom menu has **Show as** for that menu, and the screen of a macro folder has **Show menu as** for the menu of the folder. See [](#commands-custom-menus) and [](#macros-folders).
 
-A grid has two columns, or three on screens at least 600 dp wide. Swipe right and left to move through the items row by row. The grid is a table: **Rows and columns** moves by row and by column. See [](#reading-tables).
+While **Grid** is chosen, **Columns** follows **Show as** or **Show menu as** and sets the number of columns of that grid: **Automatic**, or 2 to 6. **Automatic**, the default, gives two columns, or three on screens at least 600 dp wide. The number of rows follows from the number of items.
+
+Swipe right and left to move through the items row by row. The grid is a table: **Rows and columns** moves by row and by column. See [](#reading-tables).
 
 While **Circle menu** is on, menus show as a circle. On watches, menus show as a list.
 
@@ -178,13 +180,13 @@ Some items have options, which follow the item in **Current** and are hidden whi
 - **Addresses and numbers to include**, after **Addresses and numbers**: which of **Web addresses**, **Email addresses**, **Phone numbers** and **Codes** the item lists. All by default.
 - **Edit navigation options**, after **Navigation**: which navigation settings the **Navigation** submenu offers.
 
-**Show as** and **Circle menu** follow the list. See [](#commands-menu-grid) and [](#commands-circle-menu).
+**Show as**, **Columns** and **Circle menu** follow the list. See [](#commands-menu-grid) and [](#commands-circle-menu).
 
 **Reset to default** restores the default items and order of the SandFly menu, after you confirm.
 
 #### Default items {#commands-menu-defaults}
 
-By default, the SandFly menu has **Spelling / grammar suggestions**, script items, **Describe image**, **Describe screen**, **Read from focused item**, **Gesture profile**, **Gestures for this app**, **Hide or show screen**, **Pause SandFly**, **Turn off SandFly**, **SandFly settings**, **Send feedback**, **Text-to-speech** and **Split screen**. With SandFly Pro, it also has the screen recognition items. Items such as **Actions**, **Screen search**, **Navigation**, **Read from top**, **Copy last spoken phrase**, **Voice commands**, **Verbosity**, **Spoken language**, **Inspect focused item**, **Copy item details** and **Gestures for this item** are off by default; add them with **Add command**.
+By default, the SandFly menu has **Spelling / grammar suggestions**, script items, **Describe image**, **Describe screen**, **Read from focused item**, **Gesture profile**, **Gestures for this app**, **Add macro for this app**, **Hide or show screen**, **Pause SandFly**, **Turn off SandFly**, **SandFly settings**, **Send feedback**, **Text-to-speech** and **Split screen**. With SandFly Pro, it also has the screen recognition items. Items such as **Actions**, **Screen search**, **Navigation**, **Read from top**, **Copy last spoken phrase**, **Voice commands**, **Verbosity**, **Spoken language**, **Inspect focused item**, **Copy item details** and **Gestures for this item** are off by default; add them with **Add command**.
 
 On watches, the SandFly menu settings are a list of switches in a fixed order. See [](#devices).
 
@@ -199,7 +201,7 @@ To make a custom menu:
 3. Choose the new menu, then **Add command** or **Add submenu**. The menu screen works as the SandFly menu screen does. See [](#commands-edit-menu).
 4. To open the menu with a gesture or keyboard shortcut, choose **Gestures and keyboard shortcut**. See [](#commands-assign).
 
-The menu screen also has **Show as**, **Rename** and **Delete**. **Show as** shows the menu as a list or a grid. See [](#commands-menu-grid). Deleting a menu deletes everything in it.
+The menu screen also has **Show as**, **Rename** and **Delete**. **Show as** shows the menu as a list or a grid, and **Columns** sets the number of columns of the grid. See [](#commands-menu-grid). Deleting a menu deletes everything in it.
 
 A custom menu added to another menu, or to the SandFly menu, appears there as a submenu with its current items. A menu inside itself is left out.
 

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">టైమ్ ఫార్మాట్</string>
   <string name="title_pref_latency_reduction">డిలేను తగ్గించండి</string>
   <string name="sandfly_latency_reduction_summary">మీరు స్క్రీన్‌ను తాకిన తర్వాత SandFly వేగంగా స్పందించేలా చేయండి</string>
-  <string name="summary_pref_intonation">తొలగించబడిన అక్షరాలను పిచ్ ఎక్కువగా ఉన్న వాయిస్‌తో చదివి వినిపిస్తుంది</string>
   <string name="title_pref_brailledisplay">బ్రెయిలీ డిస్‌ప్లే</string>
   <string name="title_pref_brailleime">బ్రెయిలీ కీబోర్డ్</string>
   <string name="summary_pref_brailleime_disabled">మీ డివైజ్ బ్రెయిలీ కీబోర్డ్‌కు సపోర్ట్ చేయదు</string>

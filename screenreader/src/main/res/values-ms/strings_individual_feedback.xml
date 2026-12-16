@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">Skrin dihidupkan</string>
     <string name="individual_vibration_edge_gesture_back">Isyarat tepi: luncur ke belakang</string>
     <string name="individual_vibration_braille_character">Papan kekunci Braille: menaip aksara</string>
-    <string name="individual_vibration_braille_space">Papan kekunci Braille: jarak atau padam</string>
     <string name="individual_vibration_braille_new_line">Papan kekunci Braille: baris baharu atau memadam perkataan</string>
     <string name="individual_vibration_braille_hold">Papan kekunci Braille: menahan jari pada skrin</string>
     <string name="individual_vibration_braille_gesture">Papan kekunci Braille: gerak isyarat lain</string>

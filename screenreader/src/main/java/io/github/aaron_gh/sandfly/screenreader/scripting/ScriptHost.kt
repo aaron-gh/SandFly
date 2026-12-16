@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.scripting
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.RemoteInput
 import io.github.aaron_gh.sandfly.utils.NodeOverrides
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl
 import io.github.aaron_gh.sandfly.utils.output.SpeechControllerImpl.SpeechFilter
@@ -38,6 +39,9 @@ interface ScriptHost {
   fun ordersNodes(): Boolean = true
 
   fun isHidden(node: AccessibilityNodeInfoCompat): Boolean
+
+  fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean =
+    rule(node, RuleAspect.GROUP)?.group == true
 
   fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean
 
@@ -378,10 +382,12 @@ object Scripts {
     repeated: Boolean,
     fallback: Runnable,
   ): Boolean =
-    (withSandFlyModifier &&
+    // Keys from NVDA Remote run no script code.
+    !RemoteInput.isDispatching &&
+      ((withSandFlyModifier &&
       !KeyEvent.isModifierKey(keyCode) &&
       captured(ScriptInput.keysBinding(ScriptInput.Keys(modifiers, keyCode)))) ||
-      host?.onKeys(modifiers, keyCode, withSandFlyModifier, repeated, fallback) == true
+      host?.onKeys(modifiers, keyCode, withSandFlyModifier, repeated, fallback) == true)
 
   fun captureNext(listener: ((String) -> Unit)?) {
     capture = listener
@@ -442,8 +448,7 @@ private class RuleOverrides(private val host: ScriptHost) : NodeOverrides.Source
   override fun heading(node: AccessibilityNodeInfoCompat): Boolean? =
     host.rule(node, RuleAspect.HEADING)?.heading
 
-  override fun grouped(node: AccessibilityNodeInfoCompat): Boolean =
-    host.rule(node, RuleAspect.GROUP)?.group == true
+  override fun grouped(node: AccessibilityNodeInfoCompat): Boolean = host.isGrouped(node)
 
   override fun order(node: AccessibilityNodeInfoCompat): NodeOverrides.Order? =
     host.rule(node, RuleAspect.ORDER)?.order

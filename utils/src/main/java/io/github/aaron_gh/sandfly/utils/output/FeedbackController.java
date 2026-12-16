@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.utils.output;
 
 import static io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED;
 
+import android.content.ComponentCallbacks2;
 import android.content.Context;
 import android.content.res.Resources;
 import android.content.res.Resources.NotFoundException;
@@ -34,6 +35,7 @@ import android.os.Vibrator;
 import android.util.SparseArray;
 import android.util.SparseBooleanArray;
 import android.util.SparseIntArray;
+import androidx.annotation.VisibleForTesting;
 import io.github.aaron_gh.sandfly.utils.Performance.EventId;
 import io.github.aaron_gh.sandfly.utils.R;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
@@ -500,6 +502,7 @@ public class FeedbackController {
         mSpatialSoundPlayer = new SpatialSoundPlayer(mContext);
       }
       OutputMirror.sound(resourceName(resId));
+      OwnAudio.noteAudio();
       BluetoothKeepAwake.noteAudio();
       mSpatialSoundPlayer.play(resId, customSoundPath(resId), x, y, adjustedVolume);
     } else if (mSpatialMode == SPATIAL_3D_WITH_HEADPHONES_CENTRED) {
@@ -516,6 +519,7 @@ public class FeedbackController {
   }
 
   private void playFromPool(int resId, float rate, float leftVolume, float rightVolume) {
+    OwnAudio.noteAudio();
     BluetoothKeepAwake.noteAudio();
     if (OutputMirror.getListener() != null) {
       OutputMirror.sound(resourceName(resId));
@@ -1034,6 +1038,28 @@ public class FeedbackController {
       LogUtils.d(TAG, "Dropped decoded %s to stay within the limit", entry.getKey());
       oldest.remove();
     }
+  }
+
+  /**
+   * Drops the sounds decoded for {@link LowLatencyAudio} when Android is short of memory. Each
+   * plays the usual way the next time, while it is decoded again. Sounds playing now play on.
+   */
+  public void onTrimMemory(int level) {
+    if (dropsDecodedSounds(level)) {
+      LogUtils.i(TAG, "Dropping decoded sounds, memory trim level %d", level);
+      clearClips();
+    }
+  }
+
+  /**
+   * Whether the decoded sounds are dropped at trim {@code level}: when Android is about to stop
+   * processes, not when SandFly's screens were left.
+   */
+  @VisibleForTesting
+  @SuppressWarnings("deprecation") // Android 14 stopped sending the running levels.
+  public static boolean dropsDecodedSounds(int level) {
+    return level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND
+        || level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL;
   }
 
   private void clearClips() {

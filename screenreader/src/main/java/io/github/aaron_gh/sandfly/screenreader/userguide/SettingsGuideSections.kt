@@ -108,6 +108,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.preference.base.SandFlyKeyboardShortcutPreferenceFragment" to "keyboards-settings",
       // Volume keys.
       "$SANDFLY.preference.base.VolumeKeysFragment" to "buttons",
+      "$SANDFLY.eventprocessor.VolumeKeyIgnoredAppsFragment" to "buttons-ignored-apps",
       // Commands and menus.
       "$SANDFLY.commands.CommandsFragment" to "commands-list",
       "$SANDFLY.commands.CommandCategoryFragment" to "commands-categories",

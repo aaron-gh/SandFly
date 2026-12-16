@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Μορφή ώρας</string>
   <string name="title_pref_latency_reduction">Μείωση καθυστέρησης</string>
   <string name="sandfly_latency_reduction_summary">Πιο γρήγορη απόκριση του SandFly μετά το άγγιγμα της οθόνης</string>
-  <string name="summary_pref_intonation">Εκφώνηση γραμμάτων που έχουν διαγραφεί σε υψηλότερο τόνο φωνής</string>
   <string name="title_pref_brailledisplay">Συσκευή μπράιγ</string>
   <string name="title_pref_brailleime">Πληκτρολόγιο μπράιγ</string>
   <string name="summary_pref_brailleime_disabled">Δεν υποστηρίζει πληκτρολόγιο μπράιγ</string>

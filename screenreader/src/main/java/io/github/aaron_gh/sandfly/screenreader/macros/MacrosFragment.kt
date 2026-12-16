@@ -18,8 +18,10 @@ package io.github.aaron_gh.sandfly.screenreader.macros
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.Intent
 import android.os.Bundle
 import android.text.InputType
+import android.view.View
 import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
@@ -49,8 +51,14 @@ import io.github.aaron_gh.sandfly.screenreader.preference.base.focusAfterLayout
 import io.github.aaron_gh.sandfly.screenreader.preference.base.positionText
 import io.github.aaron_gh.sandfly.screenreader.preference.base.moveOptions
 import io.github.aaron_gh.sandfly.screenreader.preference.base.setMoveActions
+import io.github.aaron_gh.sandfly.screenreader.preference.SandFlyPreferencesActivity
+import io.github.aaron_gh.sandfly.screenreader.preference.SettingsScreenLauncher
 import io.github.aaron_gh.sandfly.screenreader.scripting.DirectoryKind
+import io.github.aaron_gh.sandfly.utils.FeatureSupport
+import io.github.aaron_gh.sandfly.utils.SettingsUtils
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.monitor.ScreenMonitor
+import io.github.aaron_gh.sandfly.utils.preference.BasePreferencesActivity
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
@@ -58,7 +66,8 @@ import java.util.concurrent.TimeUnit
 /**
  * Macros: the macros the user made, the folders and macros for all apps first, then the apps that
  * have macros, each opening the same screen with [ARG_APP], which lists that app's folders and
- * macros. A folder opens the same screen with [ARG_FOLDER], which lists the macros in it.
+ * macros. A folder opens the same screen with [ARG_FOLDER], which lists the macros in it. With
+ * [ARG_ADD], the screen asks for the name of a new macro when it opens, as Add macro does.
  */
 class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
 
@@ -74,6 +83,16 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   override fun getTitle(): CharSequence =
     folder ?: app?.let { Macros.appName(requireContext(), it) } ?: getText(R.string.title_pref_macros)
 
+  override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    super.onViewCreated(view, savedInstanceState)
+    val arguments = arguments
+    if (savedInstanceState == null && arguments?.getBoolean(ARG_ADD) == true) {
+      // Asked once; going back to the list doesn't ask again.
+      arguments.remove(ARG_ADD)
+      view.post { if (isAdded) add() }
+    }
+  }
+
   override fun onCreateLayoutManager(): RecyclerView.LayoutManager =
     if (ListGrid.isMacros(prefs)) gridLayoutManager() else super.onCreateLayoutManager()
 
@@ -82,7 +101,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
    * headings and actions across the screen.
    */
   private fun gridLayoutManager(): GridLayoutManager {
-    val columns = ListGrid.columns(requireContext())
+    val columns = ListGrid.columns(requireContext(), ListGrid.macrosColumns(prefs))
     return GridLayoutManager(requireContext(), columns).apply {
       spanSizeLookup =
         object : GridLayoutManager.SpanSizeLookup() {
@@ -98,11 +117,22 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   /** Shows the lists of the Macros screens as a grid when [grid], or as a list. */
   private fun setGrid(grid: Boolean) {
     ListGrid.setMacros(prefs, grid)
+    relayout(SHOW_AS_KEY)
+  }
+
+  /** Gives the grid of the Macros screens [columns] columns, or [ListGrid.AUTOMATIC]. */
+  private fun setColumns(columns: Int) {
+    ListGrid.setMacrosColumns(prefs, columns)
+    relayout(COLUMNS_KEY)
+  }
+
+  /** Builds the screen again with a new layout manager, and keeps focus on the row [key]. */
+  private fun relayout(key: String) {
     rebuild()
     val list = listView ?: return
     // A new layout manager lays every row out again, which takes accessibility focus off the row.
     // It is set after focusAfterLayout waits for the next layout, so that layout is its own.
-    focusAfterLayout(list, findPreference(SHOW_AS_KEY), null)
+    focusAfterLayout(list, findPreference(key), null)
     list.post { if (isAdded && listView === list) list.layoutManager = onCreateLayoutManager() }
   }
 
@@ -134,6 +164,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     }
     if (app == null && ListGrid.isAvailable()) {
       screen.showAs(R.string.list_show_as, ListGrid.isMacros(prefs)) { setGrid(it) }.key = SHOW_AS_KEY
+      if (ListGrid.isMacros(prefs)) {
+        screen.gridColumns(ListGrid.macrosColumns(prefs)) { setColumns(it) }.key = COLUMNS_KEY
+      }
     }
     val folders = Macros.folders(prefs, app)
     if (folders.isNotEmpty()) {
@@ -193,6 +226,12 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
         screen.showAs(R.string.macro_folder_menu_show_as, ListGrid.isFolder(prefs, id)) { grid ->
           ListGrid.setFolder(prefs, id, grid)
           rebuild()
+        }
+        if (ListGrid.isFolder(prefs, id)) {
+          screen.gridColumns(ListGrid.folderColumns(prefs, id)) { columns ->
+            ListGrid.setFolderColumns(prefs, id, columns)
+            rebuild()
+          }
         }
       }
     }
@@ -287,7 +326,46 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     /** The argument with the name of the folder whose macros the screen lists. */
     const val ARG_FOLDER = "folder"
 
+    /** The argument that asks for the name of a new macro when the screen opens. */
+    const val ARG_ADD = "add"
+
+    /** Whether Add macro for this app can open the macros of [packageName], the app in front. */
+    @JvmStatic
+    fun canAddForApp(context: Context, packageName: String): Boolean =
+      packageName.isNotEmpty() && packageName != context.packageName && !FeatureSupport.isWatch(context)
+
+    /**
+     * Opens the list of the macros of [packageName], the app in front, and asks for the name of a
+     * new macro in it, for Add macro for this app. Returns false when there is no app in front,
+     * SandFly is, the device is locked or setup isn't complete.
+     */
+    @JvmStatic
+    fun addForApp(context: Context, packageName: String): Boolean {
+      if (
+        !canAddForApp(context, packageName) ||
+          ScreenMonitor.isDeviceLocked(context) ||
+          !SettingsUtils.allowLinksOutOfSettings(context)
+      ) {
+        return false
+      }
+      SettingsScreenLauncher.start(
+        context,
+        Intent(context, SandFlyPreferencesActivity::class.java)
+          .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+          .putExtra(BasePreferencesActivity.FRAGMENT_NAME, MacrosFragment::class.java.name)
+          .putExtra(
+            BasePreferencesActivity.FRAGMENT_ARGS,
+            Bundle().apply {
+              putString(ARG_APP, packageName)
+              putBoolean(ARG_ADD, true)
+            },
+          )
+      )
+      return true
+    }
+
     private const val SHOW_AS_KEY = "macros_show_as"
+    private const val COLUMNS_KEY = "macros_grid_columns"
 
     /** The screens that the rows shown as cells of the grid open: folders, apps and macros. */
     private val CELL_SCREENS = setOf(MacrosFragment::class.java.name, MacroFragment::class.java.name)

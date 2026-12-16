@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">מסך דולק</string>
     <string name="individual_vibration_edge_gesture_back">תנועת קצה: החלקה לאחור</string>
     <string name="individual_vibration_braille_character">מקלדת ברייל: הקלדת תו</string>
-    <string name="individual_vibration_braille_space">מקלדת ברייל: רווח או מחיקה</string>
     <string name="individual_vibration_braille_new_line">מקלדת ברייל: שורה חדשה או מחיקת מילה</string>
     <string name="individual_vibration_braille_hold">מקלדת ברייל: החזקת אצבעות על המסך</string>
     <string name="individual_vibration_braille_gesture">מקלדת ברייל: תנועות אחרות</string>

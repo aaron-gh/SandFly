@@ -21,9 +21,11 @@ import android.graphics.Typeface
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.SystemClock
+import android.provider.Settings
 import android.text.Spanned
 import android.text.style.StyleSpan
 import androidx.annotation.StringRes
+import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -32,6 +34,7 @@ import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.utils.input.CursorGranularity
 import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
+import io.github.aaron_gh.sandfly.utils.output.OutputMute
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 
 /**
@@ -316,6 +319,48 @@ object EventSounds {
     }
   }
 
+  /**
+   * Whether the text change [event] of a password field is one character typed whose sound plays,
+   * so that the sound is heard in place of "bullet". [addedText] is the text the change added,
+   * which must be password dots only, not a character the field shows. Not with the braille
+   * keyboard, which plays typing sounds of its own, or while sounds are muted.
+   */
+  @JvmStatic
+  fun typedPasswordSoundPlays(
+    context: Context,
+    event: AccessibilityEvent,
+    addedText: CharSequence?,
+  ): Boolean =
+    event.isPassword &&
+      isSet(R.id.typed_password) &&
+      player != null &&
+      !OutputMute.areSoundsMuted() &&
+      isPasswordMask(addedText) &&
+      typingSound(
+        event.beforeText,
+        event.text.firstOrNull(),
+        event.fromIndex,
+        event.removedCount,
+        event.addedCount,
+        password = true,
+      ) == R.id.typed_password &&
+      !brailleKeyboardCurrent(context)
+
+  /** Whether [text] is only the dots that password fields show in place of characters. */
+  @VisibleForTesting
+  @JvmStatic
+  fun isPasswordMask(text: CharSequence?): Boolean =
+    !text.isNullOrEmpty() && text.all { it in PASSWORD_DOTS }
+
+  /** Whether the braille keyboard, which plays typing sounds of its own, is the keyboard in use. */
+  @JvmStatic
+  fun brailleKeyboardCurrent(context: Context): Boolean {
+    val ime =
+      Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+        ?: return false
+    return ime.startsWith("${context.packageName}/") && ime.endsWith(BRAILLE_IME_CLASS)
+  }
+
   private fun characterSound(c: Char): Int =
     when {
       c == '\n' || c == '\r' -> R.id.typed_new_line
@@ -487,4 +532,7 @@ object EventSounds {
   }
 
   private const val TAG = "EventSounds"
+  private const val BRAILLE_IME_CLASS = ".brailleime.BrailleIme"
+  // Bullet, black circle, white bullet and triangular bullet.
+  private const val PASSWORD_DOTS = "\u2022\u25CF\u25E6\u2023"
 }

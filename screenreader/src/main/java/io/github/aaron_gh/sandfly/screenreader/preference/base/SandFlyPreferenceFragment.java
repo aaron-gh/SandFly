@@ -147,6 +147,11 @@ public class SandFlyPreferenceFragment extends SandFlyBaseFragment {
       if (sandflyMenu != null) {
         sandflyMenu.setFragment(ContextMenuFragment.class.getName());
       }
+      // NVDA Remote takes keyboards and is for phones and tablets.
+      Preference nvdaRemote = findPreference("pref_nvda_remote_screen");
+      if (nvdaRemote != null) {
+        nvdaRemote.setVisible(false);
+      }
     }
     addSandflyAi();
   }

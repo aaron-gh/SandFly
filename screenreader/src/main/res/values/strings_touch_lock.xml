@@ -18,6 +18,8 @@
     <string name="value_lock_touch_lock_screen">On the lock screen</string>
     <!-- Option of Lock touch automatically: while something covers the proximity sensor, such as an ear or a pocket. [CHAR LIMIT=NONE] -->
     <string name="value_lock_touch_proximity">While the proximity sensor is covered</string>
+    <!-- Option of Lock touch automatically: while something covers the proximity sensor, such as an ear, during a phone call that is answered or dialing. Not while a call only rings. [CHAR LIMIT=NONE] -->
+    <string name="value_lock_touch_proximity_in_call">While the proximity sensor is covered during a call</string>
     <!-- Title of the setting for what a touch gives while touch is locked. [CHAR LIMIT=NONE] -->
     <string name="title_pref_locked_touch_feedback">Touches while touch is locked</string>
     <!-- Option of Touches while touch is locked: no feedback. [CHAR LIMIT=NONE] -->

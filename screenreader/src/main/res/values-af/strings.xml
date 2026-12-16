@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Tydformaat</string>
   <string name="title_pref_latency_reduction">Verminder vertraging</string>
   <string name="sandfly_latency_reduction_summary">Laat SandFly vinniger reageer nadat jy aan die skerm raak</string>
-  <string name="summary_pref_intonation">Sê letters wat uitgevee word in ’n hoër stemtoon</string>
   <string name="title_pref_brailledisplay">Brailleskerm</string>
   <string name="title_pref_brailleime">Braille-sleutelbord</string>
   <string name="summary_pref_brailleime_disabled">Jou toestel steun nie braille-sleutelbord nie</string>

@@ -48,7 +48,6 @@
     <string name="individual_sound_screen_on">画面オン</string>
     <string name="individual_vibration_edge_gesture_back">エッジジェスチャー: スライドで戻る</string>
     <string name="individual_vibration_braille_character">点字キーボード: 文字の入力</string>
-    <string name="individual_vibration_braille_space">点字キーボード: スペースまたは削除</string>
     <string name="individual_vibration_braille_new_line">点字キーボード: 新しい行または単語の削除</string>
     <string name="individual_vibration_braille_hold">点字キーボード: 指を押したままにする</string>
     <string name="individual_vibration_braille_gesture">点字キーボード: その他のジェスチャー</string>

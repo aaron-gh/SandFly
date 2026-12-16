@@ -21,19 +21,26 @@ import static io.github.aaron_gh.sandfly.utils.output.SpeechController.QUEUE_MOD
 import android.content.Context;
 import android.os.SystemClock;
 import android.text.TextUtils;
+import androidx.annotation.Nullable;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
+import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.compositor.SandFlyFeedbackProvider;
+import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.InsertionPoint;
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration;
 import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
+import io.github.aaron_gh.sandfly.utils.Role.RoleName;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import com.google.common.collect.ImmutableList;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Function;
@@ -63,20 +70,40 @@ public final class EventTypeViewClickedFeedbackRule {
     eventFeedbackRules.put(
         EVENT_TYPE_VIEW_CLICKED,
         (eventOptions) -> {
+          AccessibilityNodeInfoCompat source = eventOptions.sourceNode;
+          boolean onKeyboard = AccessibilityNodeInfoUtils.isKeyboard(source);
           // A key typed with a tap is only echoed, as typing works without a screen reader.
           boolean tappedKey =
-              AccessibilityNodeInfoUtils.isKeyboard(eventOptions.sourceNode)
-                  && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
-          int stateSound =
-              tappedKey ? -1 : stateSound(eventOptions.sourceNode, context, globalVariables);
+              onKeyboard && globalVariables.takeTapToTypeClick(SystemClock.uptimeMillis());
+          // A keyboard key typed with a double tap or on lift has no click sound or vibration.
+          boolean silentKey =
+              tappedKey
+                  || (onKeyboard
+                      && isKey(
+                          Role.getRole(source),
+                          source.getClassName(),
+                          globalVariables.liftsToType(source)));
+          int stateSound = tappedKey ? -1 : stateSound(source, context, globalVariables);
           return clickFeedback()
-              .setTtsOutput(computeTtsOutput(eventOptions.sourceNode, context, globalVariables))
-              .setEarcon(tappedKey ? -1 : CLICK_EARCON)
+              .setTtsOutput(computeTtsOutput(source, context, globalVariables))
+              .setEarcon(silentKey ? -1 : CLICK_EARCON)
               .setExtraEarcons(
                   stateSound == -1 ? ImmutableList.of() : ImmutableList.of(stateSound))
-              .setHaptic(tappedKey ? -1 : CLICK_HAPTIC)
+              .setHaptic(silentKey ? -1 : CLICK_HAPTIC)
               .build();
         });
+  }
+
+  /**
+   * Returns whether a node in a keyboard window with {@code role} and {@code className} is a key:
+   * a text entry key, a key of Android's keyboard class or of a keyboard built on Android's
+   * open-source keyboard, or a node that the typing method types on lift.
+   */
+  static boolean isKey(@RoleName int role, @Nullable CharSequence className, boolean liftsToType) {
+    return role == Role.ROLE_TEXT_ENTRY_KEY
+        || role == Role.ROLE_KEYBOARD_KEY
+        || FocusProcessorForTapAndTouchExploration.typesOnHoverExit(className)
+        || liftsToType;
   }
 
   /** The sound of a click. */
@@ -97,6 +124,29 @@ public final class EventTypeViewClickedFeedbackRule {
   }
 
   private static Optional<CharSequence> computeTtsOutput(
+      AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalVariables) {
+    Optional<CharSequence> state = computeStateOutput(node, context, globalVariables);
+    // Activating a text field gives it input focus or places its cursor.
+    if (node == null
+        || !globalVariables.getSpeakInsertionPoint()
+        || !node.isFocused()
+        || !AccessibilityNodeInfoUtils.isEditField(node)) {
+      return state;
+    }
+    CharSequence insertionPoint = InsertionPoint.describe(context, node);
+    if (TextUtils.isEmpty(insertionPoint)) {
+      return state;
+    }
+    List<CharSequence> parts = new ArrayList<>();
+    if (state.isPresent() && !TextUtils.isEmpty(state.get())) {
+      parts.add(state.get());
+    }
+    parts.add(insertionPoint);
+    return Optional.of(
+        CompositorUtils.joinCharSequences(parts, CompositorUtils.getSeparator(), true));
+  }
+
+  private static Optional<CharSequence> computeStateOutput(
       AccessibilityNodeInfoCompat node, Context context, GlobalVariables globalvariables) {
     if (node == null) {
       LogUtils.v(TAG, "source node is null");

@@ -166,6 +166,12 @@ class CommandMenuFragment :
         ListGrid.setMenu(prefs, place.menuId, grid)
         rebuild()
       }
+      if (ListGrid.isMenu(prefs, place.menuId)) {
+        screen.gridColumns(ListGrid.menuColumns(prefs, place.menuId)) { columns ->
+          ListGrid.setMenuColumns(prefs, place.menuId, columns)
+          rebuild()
+        }
+      }
     }
     if (isSandflyTop) {
       generalOptions.forEach { option ->

@@ -1,0 +1,142 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.nvdaremote
+
+import android.accessibilityservice.AccessibilityService
+import android.os.Build
+import android.os.Bundle
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.annotation.MainThread
+import androidx.annotation.RequiresApi
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+
+/**
+ * Gives keys from NVDA that SandFly didn't take to the focused input: on Android 13 and later
+ * through the input connection of the field with input focus, otherwise by setting its text. With
+ * no text field, Enter activates the item with SandFly focus and Escape goes back.
+ */
+@MainThread
+internal class RemoteKeyInput(private val service: SandFlyService) {
+  /** Keys whose down went to the input connection, so that their up goes there too. */
+  private val connectionKeys = HashSet<Int>()
+
+  fun deliver(event: KeyEvent, typed: Char?) {
+    try {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && toConnection(event, typed)) return
+      if (event.action == KeyEvent.ACTION_UP) return
+      val field = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable }
+      if (field != null) {
+        edit(field, event, typed)
+      } else if (event.repeatCount == 0) {
+        act(event)
+      }
+    } catch (e: RuntimeException) {
+      // The field or window went away while the key was given to it.
+      LogUtils.w(TAG, "Key not delivered: %s", e)
+    }
+  }
+
+  /** Forgets keys given to the input connection, when their ups won't come. */
+  fun reset() {
+    connectionKeys.clear()
+  }
+
+  /**
+   * Gives [event] to the input connection of the field with input focus. Returns false when there
+   * is none, or for the up of a key whose down didn't go there.
+   */
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private fun toConnection(event: KeyEvent, typed: Char?): Boolean {
+    if (event.action == KeyEvent.ACTION_UP) {
+      if (!connectionKeys.remove(event.keyCode)) return false
+      service.inputMethod?.currentInputConnection?.sendKeyEvent(event)
+      return true
+    }
+    val connection = service.inputMethod?.currentInputConnection ?: return false
+    if (typed != null) {
+      connection.commitText(typed.toString(), 1, null)
+    } else {
+      connection.sendKeyEvent(event)
+      if (connectionKeys.size < RemoteKeyState.MAX_HELD) connectionKeys += event.keyCode
+    }
+    return true
+  }
+
+  /** Types into [field] without an input connection: characters, Backspace, Delete and Enter. */
+  private fun edit(field: AccessibilityNodeInfo, event: KeyEvent, typed: Char?) {
+    val text = if (field.isShowingHintText) "" else field.text?.toString().orEmpty()
+    var start = field.textSelectionStart
+    var end = field.textSelectionEnd
+    if (start < 0 || end < 0 || start > text.length || end > text.length) {
+      start = text.length
+      end = text.length
+    }
+    val from = minOf(start, end)
+    val to = maxOf(start, end)
+    val (changed, cursor) =
+      when {
+        typed != null -> text.replaceRange(from, to, typed.toString()) to from + 1
+        event.keyCode == KeyEvent.KEYCODE_DEL ->
+          when {
+            from < to -> text.removeRange(from, to) to from
+            from > 0 -> text.offsetByCodePoints(from, -1).let { text.removeRange(it, from) to it }
+            else -> return
+          }
+        event.keyCode == KeyEvent.KEYCODE_FORWARD_DEL ->
+          when {
+            from < to -> text.removeRange(from, to) to from
+            to < text.length -> text.removeRange(from, text.offsetByCodePoints(to, 1)) to from
+            else -> return
+          }
+        event.keyCode == KeyEvent.KEYCODE_ENTER || event.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER -> {
+          if (!field.isMultiLine) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+              field.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)
+            }
+            return
+          }
+          text.replaceRange(from, to, "\n") to from + 1
+        }
+        else -> return
+      }
+    val args = Bundle()
+    args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, changed)
+    if (field.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)) {
+      val selection = Bundle()
+      selection.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, cursor)
+      selection.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, cursor)
+      field.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, selection)
+    }
+  }
+
+  /** Enter activates the item with SandFly focus; Escape goes back. */
+  private fun act(event: KeyEvent) {
+    when (event.keyCode) {
+      KeyEvent.KEYCODE_ENTER,
+      KeyEvent.KEYCODE_NUMPAD_ENTER ->
+        service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
+      KeyEvent.KEYCODE_ESCAPE,
+      KeyEvent.KEYCODE_BACK -> service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+    }
+  }
+
+  private companion object {
+    const val TAG = "NvdaRemoteKeyInput"
+  }
+}

@@ -58,6 +58,7 @@ object SpeechAdjustingCommands {
   private val SPEECH_SETTINGS =
     setOf(
       Setting.SPEECH_RATE,
+      Setting.SPEECH_RATE_BOOST,
       Setting.LANGUAGE,
       Setting.CHANGE_ACCESSIBILITY_VOLUME,
       Setting.MEDIA_VOLUME,

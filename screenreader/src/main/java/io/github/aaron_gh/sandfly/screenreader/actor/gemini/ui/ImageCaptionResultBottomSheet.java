@@ -80,6 +80,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /** A class that owns the implementation of the image captioning result in a bottom sheet dialog. */
@@ -258,6 +259,21 @@ public class ImageCaptionResultBottomSheet {
   }
 
   /**
+   * Shows new results in the open window, as for a description that streams in. The questions use
+   * them once they are {@code complete}.
+   */
+  public void updateResults(
+      @Nullable Result imageDescriptionResult,
+      @Nullable Result iconLabelResult,
+      @Nullable Result ocrTextResult,
+      boolean complete) {
+    if (currentAdapter != null) {
+      currentAdapter.updateResults(
+          imageDescriptionResult, iconLabelResult, ocrTextResult, complete);
+    }
+  }
+
+  /**
    * Adapter for the image captioning result bottom sheet.
    *
    * <p>This adapter manages four different page types within the bottom sheet:
@@ -281,9 +297,11 @@ public class ImageCaptionResultBottomSheet {
     @NonNull final ViewPager2 viewPager;
     @NonNull final Pipeline.FeedbackReturner pipeline;
     @NonNull final SpeechRecognizerPerformer speechRecognizerPerformer;
-    @Nullable final Result imageDescriptionResult;
-    @Nullable final Result iconLabelResult;
-    @Nullable final Result ocrTextResult;
+    @Nullable Result imageDescriptionResult;
+    @Nullable Result iconLabelResult;
+    @Nullable Result ocrTextResult;
+    // The page of the results while it is bound, which a streamed description updates.
+    @Nullable ImageCaptionResultViewHolder captionResultViewHolder;
 
     final ImageQnaChatAdapter imageQnaChatAdapter;
 
@@ -384,6 +402,7 @@ public class ImageCaptionResultBottomSheet {
     public void onBindViewHolder(@NonNull ViewHolder viewHolder, int position) {
       if (viewHolder instanceof ImageCaptionResultViewHolder imageCaptionResultViewHolder) {
         // Page of the image captioning result.
+        captionResultViewHolder = imageCaptionResultViewHolder;
         imageCaptionResultViewHolder.setIsScreenDescription(isScreenDescription);
         imageCaptionResultViewHolder.setImageDescriptionResult(imageDescriptionResult);
         imageCaptionResultViewHolder.setIconDetectionResult(iconLabelResult);
@@ -575,6 +594,25 @@ public class ImageCaptionResultBottomSheet {
 
     void onImageQnaResponse(String message) {
       controller.onImageQnaResponse(message);
+    }
+
+    void updateResults(
+        @Nullable Result imageDescriptionResult,
+        @Nullable Result iconLabelResult,
+        @Nullable Result ocrTextResult,
+        boolean complete) {
+      this.imageDescriptionResult = imageDescriptionResult;
+      this.iconLabelResult = iconLabelResult;
+      this.ocrTextResult = ocrTextResult;
+      if (captionResultViewHolder != null) {
+        captionResultViewHolder.setImageDescriptionResult(imageDescriptionResult);
+        captionResultViewHolder.setIconDetectionResult(iconLabelResult);
+        captionResultViewHolder.setOcrResult(ocrTextResult);
+      }
+      if (complete && controller instanceof ImageQnAChatController imageController) {
+        imageController.replaceDescription(
+            Arrays.asList(imageDescriptionResult, iconLabelResult, ocrTextResult));
+      }
     }
 
     void notifyMessageRangeChanged(ViewHolder viewHolder) {

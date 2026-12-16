@@ -7,17 +7,27 @@
 
     <!-- Used by the updater to install new development builds. -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Android 12 and later install an update without the prompt when SandFly is the installer
+         of record. -->
+    <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <application>
         <receiver
             android:name="io.github.aaron_gh.sandfly.screenreader.update.UpdateReceiver"
             android:exported="false" />
 
+        <!-- Install updates automatically, while the device is charging and idle. -->
+        <service
+            android:name="io.github.aaron_gh.sandfly.screenreader.update.UpdateJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Receives Shizuku's binder, for granting the permissions that settings need. Only the
              system can use it, through INTERACT_ACROSS_USERS_FULL. -->
         <provider
             android:name="rikka.shizuku.ShizukuProvider"
             android:authorities="${applicationId}.shizuku"
+            android:directBootAware="true"
             android:multiprocess="false"
             android:enabled="true"
             android:exported="true"
