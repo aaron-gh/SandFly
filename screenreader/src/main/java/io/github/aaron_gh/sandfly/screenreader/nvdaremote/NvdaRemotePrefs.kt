@@ -1,0 +1,140 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.nvdaremote
+
+import android.content.Context
+import android.content.SharedPreferences
+import androidx.core.os.UserManagerCompat
+import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import org.json.JSONException
+import org.json.JSONObject
+
+/**
+ * NVDA Remote's settings. The relay server, port, mode and Connect when SandFly starts are in
+ * SandFly's settings. The channel key, the certificate fingerprints the user trusted and the last
+ * message of the day are in a file of their own, [SECRETS], in credential-protected storage, which
+ * settings export, sync and profiles leave out.
+ */
+class NvdaRemotePrefs(private val context: Context) {
+  private val prefs: SharedPreferences = SharedPreferencesUtils.getSharedPreferences(context)
+
+  /** The secrets file, or null before the phone is first unlocked, when it can't be read. */
+  private val secrets: SharedPreferences?
+    get() =
+      if (UserManagerCompat.isUserUnlocked(context)) {
+        context.getSharedPreferences(SECRETS, Context.MODE_PRIVATE)
+      } else {
+        null
+      }
+
+  /** What a session connects to and as what. */
+  data class Connection(val host: String, val port: Int, val key: String, val role: NvdaProtocol.Role)
+
+  val host: String
+    get() = cleanHost(prefs.getString(KEY_HOST, null)) ?: NvdaProtocol.DEFAULT_HOST
+
+  val port: Int
+    get() = parsePort(prefs.getString(KEY_PORT, null)) ?: NvdaProtocol.DEFAULT_PORT
+
+  val role: NvdaProtocol.Role
+    get() =
+      if (prefs.getString(KEY_MODE, MODE_CONTROLLED) == MODE_CONTROLS) {
+        NvdaProtocol.Role.CONTROLS
+      } else {
+        NvdaProtocol.Role.CONTROLLED
+      }
+
+  val connectOnStart: Boolean
+    get() = prefs.getBoolean(KEY_CONNECT_ON_START, false)
+
+  var channelKey: String?
+    get() = cleanKey(secrets?.getString(KEY_CHANNEL, null))
+    set(value) {
+      secrets?.edit()?.putString(KEY_CHANNEL, cleanKey(value))?.apply()
+    }
+
+  /** The connection to make, or null without a channel key. */
+  fun connection(): Connection? {
+    val key = channelKey ?: return null
+    return Connection(host, port, key, role)
+  }
+
+  /** The fingerprint of the certificate the user trusted for [host] and [port], or null. */
+  fun trustedFingerprint(host: String, port: Int): String? =
+    fingerprints().optString(serverOf(host, port)).takeIf { it.isNotEmpty() }
+
+  /** Trusts the certificate with [fingerprint] for [host] and [port], keeping the last few servers. */
+  fun trust(host: String, port: Int, fingerprint: String) {
+    val secrets = secrets ?: return
+    val old = fingerprints()
+    val kept = JSONObject()
+    val server = serverOf(host, port)
+    // Insertion order: the oldest servers go first.
+    val others = old.keys().asSequence().filter { it != server }.toList()
+    for (other in others.takeLast(MAX_TRUSTED - 1)) kept.put(other, old.optString(other))
+    kept.put(server, fingerprint.lowercase())
+    secrets.edit().putString(KEY_FINGERPRINTS, kept.toString()).apply()
+  }
+
+  /** Whether [text] differs from the last message of the day of [host], and keeps it. */
+  fun isNewMotd(host: String, text: String): Boolean {
+    val secrets = secrets ?: return true
+    val value = host + "\n" + text.hashCode()
+    if (secrets.getString(KEY_MOTD, null) == value) return false
+    secrets.edit().putString(KEY_MOTD, value).apply()
+    return true
+  }
+
+  private fun fingerprints(): JSONObject =
+    try {
+      JSONObject(secrets?.getString(KEY_FINGERPRINTS, null) ?: "{}")
+    } catch (e: JSONException) {
+      JSONObject()
+    }
+
+  companion object {
+    /** The file of the channel key and trusted certificates, which backups leave out. */
+    const val SECRETS = "nvda_remote"
+
+    const val KEY_HOST = "pref_nvda_remote_host"
+    const val KEY_PORT = "pref_nvda_remote_port"
+    const val KEY_MODE = "pref_nvda_remote_mode"
+    const val KEY_CONNECT_ON_START = "pref_nvda_remote_connect_on_start"
+    const val MODE_CONTROLLED = "controlled"
+    const val MODE_CONTROLS = "controls"
+    private const val KEY_CHANNEL = "channel_key"
+    private const val KEY_FINGERPRINTS = "trusted_fingerprints"
+    private const val KEY_MOTD = "last_motd"
+    private const val MAX_TRUSTED = 16
+    private const val MAX_HOST = 253
+    private const val MAX_KEY = 256
+
+    /** [value] as a host name or address, or null if it isn't one. */
+    fun cleanHost(value: String?): String? {
+      val host = value?.trim()?.removePrefix("[")?.removeSuffix("]") ?: return null
+      if (host.isEmpty() || host.length > MAX_HOST) return null
+      return host.takeIf { it.all { c -> c.isLetterOrDigit() || c == '.' || c == '-' || c == ':' } }
+    }
+
+    fun parsePort(value: String?): Int? = value?.trim()?.toIntOrNull()?.takeIf { it in 1..65535 }
+
+    fun cleanKey(value: String?): String? =
+      value?.trim()?.takeIf { it.isNotEmpty() && it.length <= MAX_KEY && it.none { c -> c.isISOControl() } }
+
+    private fun serverOf(host: String, port: Int) = host.lowercase() + ":" + port
+  }
+}

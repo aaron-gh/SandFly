@@ -1,0 +1,110 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.nvdaremote
+
+import android.os.Handler
+import android.os.Looper
+import androidx.annotation.MainThread
+import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
+import io.github.aaron_gh.sandfly.utils.output.SpeechController
+
+/**
+ * NVDA Remote in SandFly's process: at most one session, which connects this phone through an NVDA
+ * Remote relay server to NVDA on a computer. Nothing runs, and no key or command is taken, while no
+ * session runs. Main thread.
+ */
+@MainThread
+object NvdaRemote {
+  private val main = Handler(Looper.getMainLooper())
+  private var service: SandFlyService? = null
+  private var session: NvdaRemoteSession? = null
+  private val listeners = ArrayList<() -> Unit>()
+
+  @JvmStatic
+  fun onServiceConnected(service: SandFlyService) {
+    this.service = service
+    val prefs = NvdaRemotePrefs(service)
+    if (prefs.connectOnStart && prefs.connection() != null) connect()
+  }
+
+  @JvmStatic
+  fun onServiceDestroyed() {
+    session?.disconnect(announce = false)
+    session = null
+    service = null
+  }
+
+  /** Whether a session runs, connected or not. */
+  @JvmStatic fun isActive(): Boolean = session != null
+
+  /** Connects with the settings of the NVDA Remote screen, unless a session runs. */
+  @JvmStatic
+  fun connect() {
+    val s = service ?: return
+    if (session != null) return
+    val connection = NvdaRemotePrefs(s).connection()
+    if (connection == null) {
+      say(s, R.string.nvda_remote_no_key)
+      return
+    }
+    val created =
+      NvdaRemoteSession(s, connection) { ended ->
+        if (session === ended) session = null
+        changed()
+      }
+    session = created
+    created.start()
+    changed()
+  }
+
+  @JvmStatic
+  fun disconnect() {
+    session?.disconnect()
+  }
+
+  /** The command Connect or disconnect NVDA Remote. */
+  @JvmStatic
+  fun toggleConnection() {
+    if (session != null) disconnect() else connect()
+  }
+
+  /** Called on the main thread when a session starts, connects, finds a computer or ends. */
+  fun addListener(listener: () -> Unit) {
+    listeners += listener
+  }
+
+  fun removeListener(listener: () -> Unit) {
+    listeners -= listener
+  }
+
+  internal fun changed() {
+    main.post { listeners.toList().forEach { it() } }
+  }
+
+  private fun say(service: SandFlyService, text: Int) {
+    service.speechController.speak(
+      service.getString(text),
+      EVENT_ID_UNTRACKED,
+      SpeechController.SpeakOptions.create()
+        .setQueueMode(SpeechController.QUEUE_MODE_INTERRUPT)
+        .setFlags(FeedbackItem.FLAG_FORCE_FEEDBACK_ALL),
+    )
+  }
+}
