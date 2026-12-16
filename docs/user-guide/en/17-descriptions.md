@@ -97,7 +97,7 @@ Both commands need Android 11 or later. Screenshots of secure windows, such as s
 
 SandFly says "Subtitle reading on" and "Subtitle reading off". Subtitle reading stops when you run either command again, when another app comes to the front or when the screen turns off. With **Automatic translation** on, the subtitles are translated. See [](#translation-automatic).
 
-The text is recognized as for **Read text on screen**, without the AI service. Both commands need Android 11 or later. Apps that block screenshots, such as some video streaming apps, show no text.
+The text is recognized as for **Read text on screen**, without the AI service. Both commands need Android 11 or later. Apps that block screenshots, such as some video streaming apps, show no text. On Android 14 and later, SandFly says "This app blocks screenshots, so its subtitles can't be read" when subtitle reading starts in such an app or one of its screens comes to the front.
 
 ### Ask questions about an image or the screen {#descriptions-questions}
 

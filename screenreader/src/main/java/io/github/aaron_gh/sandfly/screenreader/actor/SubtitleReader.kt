@@ -52,7 +52,8 @@ import java.util.concurrent.TimeUnit
  * bottom third of the screen, or in the item that had focus when it started, and speaks the lines
  * that are new (see [SubtitleText]). The text is recognized on the device, as for Read text on
  * screen. Stops when the command runs again, the screen turns off, another app comes to the front
- * or screenshots keep failing. Main thread only.
+ * or screenshots keep failing. On Android 14 and later, says once a run when the app in front
+ * blocks screenshots, as its windows are black in them. Main thread only.
  */
 class SubtitleReader(
   private val service: AccessibilityService,
@@ -79,6 +80,9 @@ class SubtitleReader(
   private var previous: List<String> = emptyList()
   private var failures = 0
   private var closed = false
+  // The app window last checked for blocking screenshots, and whether one did.
+  private var checkedWindow = NO_WINDOW
+  private var secureSaid = false
 
   /**
    * Starts reading, in [node] when [inFocusedItem] is true, or stops when reading is on. Returns
@@ -119,6 +123,8 @@ class SubtitleReader(
     app = frontApp()
     previous = emptyList()
     failures = 0
+    checkedWindow = NO_WINDOW
+    secureSaid = false
     speak(service.getString(R.string.subtitle_reading_on), interrupt = true)
     handler.post(tick)
     return true
@@ -153,11 +159,14 @@ class SubtitleReader(
       stop(announce = false)
       return
     }
-    val front = frontApp()
+    val (window, front) = frontAppWindow() ?: (null to null)
     if (app == null) app = front
     if (front != null && front != app) {
       stop(announce = true)
       return
+    }
+    if (window != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      checkSecure(window.id)
     }
     // Android allows only a few screenshots a second; a command that takes one goes first.
     if (ImageSharer.isCapturing()) {
@@ -226,6 +235,41 @@ class SubtitleReader(
       null
     }
 
+  /**
+   * Says once a run that subtitles can't be read when the app window [windowId] blocks screenshots.
+   * Each window is checked once, unless Android asks to wait.
+   */
+  @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+  private fun checkSecure(windowId: Int) {
+    if (secureSaid || windowId == checkedWindow) return
+    checkedWindow = windowId
+    val id = generation
+    val callback =
+      object : AccessibilityService.TakeScreenshotCallback {
+        override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+          result.hardwareBuffer.close()
+        }
+
+        override fun onFailure(errorCode: Int) {
+          if (id != generation) return
+          when (errorCode) {
+            AccessibilityService.ERROR_TAKE_SCREENSHOT_SECURE_WINDOW ->
+              if (!secureSaid) {
+                secureSaid = true
+                speak(service.getString(R.string.subtitle_reading_secure_app), interrupt = false)
+              }
+            AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT ->
+              if (checkedWindow == windowId) checkedWindow = NO_WINDOW
+          }
+        }
+      }
+    try {
+      service.takeScreenshotOfWindow(windowId, service.mainExecutor, callback)
+    } catch (e: RuntimeException) {
+      LogUtils.w(TAG, "Window not checked: %s", e)
+    }
+  }
+
   private fun onScreenshot(id: Int, image: Bitmap?) {
     if (id != generation) {
       image?.recycle()
@@ -285,10 +329,17 @@ class SubtitleReader(
     (service.getSystemService(Context.POWER_SERVICE) as PowerManager?)?.isInteractive ?: true
 
   /** The package of the topmost app window, or null when none is known. */
-  private fun frontApp(): String? =
+  private fun frontApp(): String? = frontAppWindow()?.second
+
+  /** The topmost app window that isn't System UI's and its package, or null when none is known. */
+  private fun frontAppWindow(): Pair<AccessibilityWindowInfo, String>? =
     AccessibilityServiceCompatUtils.getWindows(service).firstNotNullOfOrNull { window ->
       if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) return@firstNotNullOfOrNull null
-      window.root?.packageName?.toString()?.takeIf { it != FrontAppWindows.SYSTEM_UI }
+      window.root
+        ?.packageName
+        ?.toString()
+        ?.takeIf { it != FrontAppWindows.SYSTEM_UI }
+        ?.let { window to it }
     }
 
   private fun speak(text: String, interrupt: Boolean) {
@@ -316,5 +367,7 @@ class SubtitleReader(
     private const val MAX_FAILURES = 3
 
     private const val WORKER_IDLE_SECONDS = 10L
+
+    private const val NO_WINDOW = -1
   }
 }
