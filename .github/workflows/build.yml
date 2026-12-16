@@ -24,12 +24,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # An APK for each ABI and a universal APK. The Google Play build and the SandFly add-on
+          # are not built for now.
           - name: phone-full
             tasks: ":assemblePhoneFullDebug"
-            apks: true
-          # The Google Play build uses the SandFly add-on.
-          - name: phone-play
-            tasks: ":assemblePhonePlayDebug :addon:assembleDebug"
             apks: true
           - name: wear-full
             tasks: ":assembleWearFullDebug"
@@ -141,7 +139,7 @@ jobs:
         if: matrix.apks && github.event_name == 'push'
         run: |
           shopt -s nullglob
-          apks=(build/outputs/apk/*/debug/*.apk addon/build/outputs/apk/debug/*.apk)
+          apks=(build/outputs/apk/*/debug/*.apk)
           if [ ${#apks[@]} -eq 0 ]; then
             echo "No APKs were built." >&2
             exit 1
@@ -172,17 +170,19 @@ jobs:
         if: matrix.apks
         with:
           name: apks-${{ matrix.name }}
-          path: |
-            build/outputs/apk/**/*.apk
-            addon/build/outputs/apk/**/*.apk
+          path: build/outputs/apk/**/*.apk
           if-no-files-found: error
 
   # Publishes the build. A push to master replaces the rolling "dev" pre-release, and a tag
-  # v<version> creates the stable release, which becomes the latest release. The in-app updater
-  # reads both. The first line of the notes is "build: <build number>". A development build then
-  # lists its commits, each as a "- <short hash> <subject>" line, newest first. A stable release
-  # has only the notes in release-notes/<version>.md, whose list items must start with "* ", not
-  # "- ", which the updater shows instead of commits.
+  # v<version> creates the stable release, which becomes the latest release. The first line of the
+  # notes is "build: <build number>". A development build then lists its commits, each as a
+  # "- <short hash> <subject>" line, newest first. A stable release has only the notes in
+  # release-notes/<version>.md, whose list items must start with "* ", not "- ", which the updater
+  # shows instead of commits.
+  #
+  # The APK of each ABI goes to the sandfly-builds R2 bucket through the sandfly.dev Worker, whose
+  # update manifest (sandfly.dev/releases.json) the in-app updater reads first. The universal APKs go
+  # to the GitHub release, for manual installs and the updater of older builds.
   publish:
     needs: build
     if: github.event_name == 'push'
@@ -200,28 +200,30 @@ jobs:
           merge-multiple: true
           path: apks
 
-      - name: Publish
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Prepare the release
         run: |
           set -euo pipefail
           base=$(sed -n 's/^def buildNumberBase = "\([0-9a-f]*\)"/\1/p' version.gradle)
           count=$(git rev-list --count "$base..HEAD")
-          hash=$(git rev-parse HEAD)
-          short=${hash:0:7}
-          # The full phone build is sandfly.apk, which the updater on phones looks for, and the
-          # watch build is sandfly-wear.apk, which the updater on watches looks for. The Google
-          # Play build and the SandFly add-on are published beside them.
-          for build in sandfly-phone-full-debug:sandfly.apk sandfly-wear-full-debug:sandfly-wear.apk \
-              sandfly-phone-play-debug:sandfly-play.apk addon-debug:sandfly-addon.apk; do
-            apk=$(find apks -name "${build%%:*}.apk" | head -n 1)
+          # find_apk <Gradle output name> <published name> [directory]
+          find_apk() {
+            local apk
+            apk=$(find apks -name "$1.apk" | head -n 1)
             if [ -z "$apk" ]; then
-              echo "${build%%:*}.apk was not found." >&2
+              echo "$1.apk was not found." >&2
               exit 1
             fi
-            cp "$apk" "${build#*:}"
+            mkdir -p "${3:-.}"
+            cp "$apk" "${3:-.}/$2"
+          }
+          # The universal phone build is sandfly.apk, which the updater on phones looks for, and the
+          # universal watch build is sandfly-wear.apk, which the updater on watches looks for.
+          find_apk sandfly-phone-full-universal-debug sandfly.apk
+          find_apk sandfly-wear-full-universal-debug sandfly-wear.apk
+          for abi in arm64-v8a armeabi-v7a x86_64; do
+            find_apk "sandfly-phone-full-$abi-debug" "sandfly-$abi.apk" r2
+            find_apk "sandfly-wear-full-$abi-debug" "sandfly-wear-$abi.apk" r2
           done
-          assets="sandfly.apk sandfly-wear.apk sandfly-play.apk sandfly-addon.apk"
 
           # %H cut to 7 characters, since %h can be longer when a short hash is ambiguous.
           changes() {
@@ -230,30 +232,56 @@ jobs:
             done
           }
 
-          if [ "$GITHUB_REF_TYPE" = tag ]; then
-            tag=$GITHUB_REF_NAME
-            notes="release-notes/${tag#v}.md"
-            {
-              echo "build: $count"
-              echo
+          {
+            echo "build: $count"
+            echo
+            if [ "$GITHUB_REF_TYPE" = tag ]; then
+              notes="release-notes/${GITHUB_REF_NAME#v}.md"
               if [ -f "$notes" ]; then
                 cat "$notes"
               else
                 echo "The written notes, $notes, are missing." >&2
                 exit 1
               fi
-            } > release-notes.md
+            else
+              changes -n 50 HEAD
+            fi
+          } > release-notes.md
+          echo "BUILD_NUMBER=$count" >> "$GITHUB_ENV"
+
+      # BUILD_UPLOAD_TOKEN is the Worker's secret of the same name. Without it, such as in a fork,
+      # only the GitHub release is published.
+      - name: Publish on sandfly.dev
+        env:
+          BUILD_UPLOAD_TOKEN: ${{ secrets.BUILD_UPLOAD_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BUILD_UPLOAD_TOKEN" ]; then
+            echo "::notice::The BUILD_UPLOAD_TOKEN secret is missing, so the build is not published on sandfly.dev."
+            exit 0
+          fi
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            channel=stable tag=$GITHUB_REF_NAME
+          else
+            channel=dev tag=dev
+          fi
+          tools/publish-r2.sh --channel "$channel" --tag "$tag" --build "$BUILD_NUMBER" \
+            --commit "$GITHUB_SHA" --notes release-notes.md r2/*.apk
+
+      - name: Publish on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          assets="sandfly.apk sandfly-wear.apk"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            tag=$GITHUB_REF_NAME
             gh release create "$tag" $assets --verify-tag --latest \
               --title "SandFly ${tag#v}" --notes-file release-notes.md
             exit 0
           fi
 
-          {
-            echo "build: $count"
-            echo
-            changes -n 50 HEAD
-          } > release-notes.md
-          title="Development build $count ($short)"
+          title="Development build $BUILD_NUMBER (${GITHUB_SHA:0:7})"
           tag=dev
           if gh release view "$tag" > /dev/null 2>&1; then
             # Update the release in place. Deleting and creating it again counts as a new release,
