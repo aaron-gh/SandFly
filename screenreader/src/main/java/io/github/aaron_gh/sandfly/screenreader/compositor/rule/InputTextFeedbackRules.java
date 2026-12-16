@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.PackageManagerUtils;
 import io.github.aaron_gh.sandfly.utils.SpannableUtils;
@@ -310,6 +311,11 @@ public final class InputTextFeedbackRules {
       changedText = pastedTextAndHint;
     } else if (!isInitialWordEmpty) {
       changedText = initialWord;
+    } else if (eventOptions.eventObject != null
+        && EventSounds.typedPasswordSoundPlays(
+            context, eventOptions.eventObject, textEventInterpretation.getAddedText())) {
+      // The theme's sound of a typed password character plays in place of "bullet".
+      changedText = "";
     } else {
       AccessibilityEvent event = eventOptions.eventObject;
       changedText =
