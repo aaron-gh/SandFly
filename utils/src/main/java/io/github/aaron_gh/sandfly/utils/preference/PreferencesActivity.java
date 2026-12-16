@@ -16,10 +16,13 @@
 package io.github.aaron_gh.sandfly.utils.preference;
 
 import android.os.Bundle;
+import android.os.Parcel;
+import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils;
 import io.github.aaron_gh.sandfly.utils.R;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
@@ -28,6 +31,11 @@ import org.checkerframework.checker.nullness.qual.Nullable;
  * {@link BasePreferencesActivity} and provide common functions for a11y preference activity.
  */
 public abstract class PreferencesActivity extends BasePreferencesActivity {
+  private static final String TAG = "PreferencesActivity";
+
+  // Android ends the process, and with it the screen reader, when the saved state of a stopped
+  // activity is larger than its binder buffer takes, about 500 KB.
+  private static final int MAX_SAVED_STATE_BYTES = 256 * 1024;
 
   /**
    * Creates a {@link PreferenceFragmentCompat} when {@link PreferencesActivity} is called, except
@@ -48,12 +56,45 @@ public abstract class PreferencesActivity extends BasePreferencesActivity {
     // Creates UI for the preferenceFragment created by the child class of BasePreferencesActivity.
     if (!isDefaultFragmentTransactionHandled()) {
       PreferenceFragmentCompat preferenceFragment = createPreferenceFragment();
-      if (preferenceFragment != null && savedInstanceState == null) {
+      // Also after a saved state that dropSavedStateIfTooLarge emptied.
+      if (preferenceFragment != null
+          && getSupportFragmentManager().findFragmentById(getContainerId()) == null) {
         FragmentTransaction transaction = getSupportFragmentManager().beginTransaction();
         transaction.replace(getContainerId(), preferenceFragment, getFragmentTag());
         transaction.commit();
       }
     }
+  }
+
+  @Override
+  protected void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+    dropSavedStateIfTooLarge(outState);
+  }
+
+  /**
+   * Empties {@code outState} when it is larger than {@link #MAX_SAVED_STATE_BYTES}, so that the
+   * activity opens at its first screen after the process restarts, instead of the process ending
+   * as the activity stops. Returns whether it did.
+   */
+  public static boolean dropSavedStateIfTooLarge(Bundle outState) {
+    int size;
+    Parcel parcel = Parcel.obtain();
+    try {
+      parcel.writeBundle(outState);
+      size = parcel.dataSize();
+    } catch (RuntimeException e) {
+      // Android's own write would fail in the same way.
+      size = Integer.MAX_VALUE;
+    } finally {
+      parcel.recycle();
+    }
+    if (size <= MAX_SAVED_STATE_BYTES) {
+      return false;
+    }
+    LogUtils.w(TAG, "Saved state of %d bytes dropped", size);
+    outState.clear();
+    return true;
   }
 
   /**
