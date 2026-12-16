@@ -38,6 +38,7 @@ import java.text.Normalizer
 import java.util.Locale
 import java.util.function.Consumer
 import java.util.function.Predicate
+import kotlin.math.abs
 
 /**
  * Search in settings: the search field of the main settings screen finds settings and commands on
@@ -110,20 +111,179 @@ object SettingsSearch {
   }
 
   /**
-   * Returns the indexes of the [candidates] that have every one of [words], those with all of them
-   * in their names first, each group in the order of [candidates].
+   * Returns the indexes of the [candidates] that have every one of [words], best matches first:
+   * names that are the words, names that start with them, names that have each as a whole word,
+   * names that have each at the start of a word, names that have each inside a word, then
+   * candidates with some of the words only in their details. Last come those where a word is only
+   * there with a typo, as [typoDistance] allows. Equal matches keep the order of [candidates].
    */
   @JvmStatic
   fun find(candidates: List<Candidate>, words: List<String>): List<Int> {
-    val inName = mutableListOf<Int>()
-    val elsewhere = mutableListOf<Int>()
+    if (words.isEmpty()) {
+      return emptyList()
+    }
+    val phrase = words.joinToString(" ")
+    val ranks = IntArray(candidates.size)
+    val found = mutableListOf<Int>()
     candidates.forEachIndexed { index, candidate ->
-      when {
-        matches(words, listOf(candidate.name)) -> inName += index
-        matches(words, listOf(candidate.name) + candidate.details) -> elsewhere += index
+      val rank = rank(candidate, words, phrase)
+      if (rank != NO_MATCH) {
+        ranks[index] = rank
+        found += index
       }
     }
-    return inName + elsewhere
+    // A stable sort, so that equal ranks stay in the order of the candidates.
+    return found.sortedByDescending { ranks[it] }
+  }
+
+  private const val NO_MATCH = 0
+  private const val RANK_TYPO = 1
+  private const val RANK_DETAILS = 2
+  private const val RANK_IN_NAME = 3
+  private const val RANK_WORD_STARTS = 4
+  private const val RANK_WHOLE_WORDS = 5
+  private const val RANK_NAME_PREFIX = 6
+  private const val RANK_NAME = 7
+
+  private const val IN_TEXT = 1
+  private const val WORD_START = 2
+  private const val WHOLE_WORD = 3
+
+  /** Query words shorter than this are only found as typed. */
+  private const val MIN_TYPO_LENGTH = 4
+  /** Query words this long or longer are found with up to two typos, shorter ones with one. */
+  private const val TWO_TYPOS_LENGTH = 8
+  /** Words longer than this aren't compared for typos, to bound the work. */
+  private const val MAX_TYPO_LENGTH = 40
+
+  private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
+
+  private fun rank(candidate: Candidate, words: List<String>, phrase: String): Int {
+    val name = normalize(candidate.name)
+    var nameMatch = WHOLE_WORD
+    var inDetails = false
+    var typo = false
+    var details: String? = null
+    var nameWords: List<String>? = null
+    var detailWords: List<String>? = null
+    for (word in words) {
+      val match = wordMatch(name, word)
+      if (match != NO_MATCH) {
+        nameMatch = minOf(nameMatch, match)
+        continue
+      }
+      val detailText =
+        details ?: candidate.details.joinToString(" ") { normalize(it) }.also { details = it }
+      if (detailText.contains(word)) {
+        inDetails = true
+        continue
+      }
+      val maxTypos = typoDistance(word)
+      if (maxTypos == 0) {
+        return NO_MATCH
+      }
+      val inName = nameWords ?: splitWords(name).also { nameWords = it }
+      val inOther = detailWords ?: splitWords(detailText).also { detailWords = it }
+      if (inName.none { isTypo(word, it, maxTypos) } &&
+          inOther.none { isTypo(word, it, maxTypos) }) {
+        return NO_MATCH
+      }
+      typo = true
+    }
+    return when {
+      typo -> RANK_TYPO
+      inDetails -> RANK_DETAILS
+      name == phrase -> RANK_NAME
+      name.startsWith(phrase) -> RANK_NAME_PREFIX
+      nameMatch == WHOLE_WORD -> RANK_WHOLE_WORDS
+      nameMatch == WORD_START -> RANK_WORD_STARTS
+      else -> RANK_IN_NAME
+    }
+  }
+
+  /**
+   * Returns how [word] is in [text]: [WHOLE_WORD], at a [WORD_START], [IN_TEXT] inside a word, or
+   * [NO_MATCH].
+   */
+  private fun wordMatch(text: String, word: String): Int {
+    var best = NO_MATCH
+    var from = text.indexOf(word)
+    while (from >= 0) {
+      val end = from + word.length
+      val starts = from == 0 || !text[from - 1].isLetterOrDigit()
+      val ends = end == text.length || !text[end].isLetterOrDigit()
+      if (starts && ends) {
+        return WHOLE_WORD
+      }
+      best = maxOf(best, if (starts) WORD_START else IN_TEXT)
+      from = text.indexOf(word, from + 1)
+    }
+    return best
+  }
+
+  private fun splitWords(text: String): List<String> =
+    text.split(NOT_WORD).filter { it.isNotEmpty() }
+
+  /**
+   * Returns how many typos [word] of a query may have and still be found: none for a word shorter
+   * than [MIN_TYPO_LENGTH] or longer than [MAX_TYPO_LENGTH], two for a word of [TWO_TYPOS_LENGTH]
+   * or more, one otherwise.
+   */
+  @VisibleForTesting
+  internal fun typoDistance(word: String): Int =
+    when {
+      word.length < MIN_TYPO_LENGTH || word.length > MAX_TYPO_LENGTH -> 0
+      word.length >= TWO_TYPOS_LENGTH -> 2
+      else -> 1
+    }
+
+  /**
+   * Returns whether [word] is [other] with up to [maxTypos] typos. With two, the first letters
+   * must be the same, so that long unrelated words aren't found.
+   */
+  private fun isTypo(word: String, other: String, maxTypos: Int): Boolean {
+    if (other.length > MAX_TYPO_LENGTH || abs(other.length - word.length) > maxTypos) {
+      return false
+    }
+    val distance = editDistance(word, other, maxTypos)
+    return distance <= 1 || (distance <= maxTypos && word[0] == other[0])
+  }
+
+  /**
+   * Returns the number of letters to add, remove, change or swap with the next one that turns [a]
+   * into [b] (the restricted Damerau-Levenshtein distance), or [limit] + 1 as soon as it is more
+   * than [limit].
+   */
+  @VisibleForTesting
+  internal fun editDistance(a: String, b: String, limit: Int): Int {
+    if (abs(a.length - b.length) > limit) {
+      return limit + 1
+    }
+    // Three rows of the table: the one before the previous, the previous and the current.
+    var older = IntArray(b.length + 1)
+    var previous = IntArray(b.length + 1) { it }
+    var current = IntArray(b.length + 1)
+    for (i in 1..a.length) {
+      current[0] = i
+      var rowMin = i
+      for (j in 1..b.length) {
+        val cost = if (a[i - 1] == b[j - 1]) 0 else 1
+        var value = minOf(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + cost)
+        if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+          value = minOf(value, older[j - 2] + 1)
+        }
+        current[j] = value
+        rowMin = minOf(rowMin, value)
+      }
+      if (rowMin > limit) {
+        return limit + 1
+      }
+      val recycled = older
+      older = previous
+      previous = current
+      current = recycled
+    }
+    return minOf(previous[b.length], limit + 1)
   }
 
   /**
