@@ -2216,6 +2216,21 @@ public class SandFlyService extends AccessibilityServiceCompat
       ProHooks.onKeyTakenBefore(keyEvent);
       return true;
     }
+    // Volume up and down together, while touch isn't locked. Its command goes through
+    // performAction, so SandFly Pro's remote control refuses Lock touch as from any gesture.
+    if (volumeKeyCommands != null
+        && volumeKeyCommands.onKeysTogether(
+            keyEvent,
+            () -> volumeKeysTogetherOffReason(keyEvent.getKeyCode()),
+            () -> {
+              if (pauseController != null) {
+                pauseController.onVolumeKeysTaken();
+              }
+              return Unit.INSTANCE;
+            })) {
+      ProHooks.onKeyTakenBefore(keyEvent);
+      return true;
+    }
     if (ProHooks.interceptKey(keyEvent)) {
       return true;
     }
@@ -2491,6 +2506,22 @@ public class SandFlyService extends AccessibilityServiceCompat
       return "screen not interactive";
     }
     return null;
+  }
+
+  /**
+   * Returns null when Volume up and down together may take both volume keys now, with the second,
+   * {@code keyCode}, just pressed, and otherwise why it may not: as for the other volume key
+   * commands, and also while SandFly is paused or SandFly keyboard input leaves the key to an app.
+   */
+  private @Nullable String volumeKeysTogetherOffReason(int keyCode) {
+    if (PauseController.isPaused()) {
+      return "paused";
+    }
+    if (keyboardInputController != null && keyboardInputController.takesKey(keyCode)) {
+      return "app takes the key";
+    }
+    return volumeKeyCommandsOffReason(
+        /* triggerModifierPressed= */ false, keyCode, /* duringCall= */ false);
   }
 
   /**

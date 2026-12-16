@@ -38,7 +38,9 @@ import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
  * Volume keys > Volume up/down press, double press, triple press and long press: runs their
  * commands, and changes the volume itself for presses that are kept from Android but run no
  * command. The single press commands apply only with SandFly handles every volume key press. Also
- * runs the commands of Volume up/down long press while touching the screen.
+ * runs the commands of Volume up/down long press while touching the screen, and of Volume up and
+ * down together. While the device is locked, the presses with a command in When the screen is
+ * locked run that one instead.
  */
 class VolumeKeyCommands(
   private val context: Context,
@@ -112,6 +114,17 @@ class VolumeKeyCommands(
 
         override fun shortPress(keyCode: Int) = shortPressWhileTouching(keyCode)
       },
+    )
+
+  /** Volume keys > Volume up and down together. */
+  private val together =
+    VolumeKeysTogether(
+      object : VolumeKeysTogether.Callbacks {
+        override fun perform(command: String) {
+          VolumeKeyLog.note("Volume up and down together command: $command")
+          perform(command)
+        }
+      }
     )
 
   /** Volume keys > SandFly handles every volume key press. */
@@ -206,6 +219,21 @@ class VolumeKeyCommands(
       long = command(R.string.pref_volume_down_long_press_key),
       single = if (takesAllPresses) command(R.string.pref_volume_down_press_key) else null,
     )
+    // Volume keys > When the screen is locked: presses without a command there use the ones above.
+    val lockedUpOwn = VolumeKeyPresses.KeyCommands(
+      double = command(R.string.pref_volume_up_double_press_locked_key),
+      triple = command(R.string.pref_volume_up_triple_press_locked_key),
+      long = command(R.string.pref_volume_up_long_press_locked_key),
+      single = if (takesAllPresses) command(R.string.pref_volume_up_press_locked_key) else null,
+    )
+    val lockedDownOwn = VolumeKeyPresses.KeyCommands(
+      double = command(R.string.pref_volume_down_double_press_locked_key),
+      triple = command(R.string.pref_volume_down_triple_press_locked_key),
+      long = command(R.string.pref_volume_down_long_press_locked_key),
+      single = if (takesAllPresses) command(R.string.pref_volume_down_press_locked_key) else null,
+    )
+    val lockedUp = lockedUpOwn.orElse(up)
+    val lockedDown = lockedDownOwn.orElse(down)
     val timeouts = VolumeKeyPresses.Timeouts(
       multiPress = ViewConfiguration.getDoubleTapTimeout().toLong(),
       longPress =
@@ -216,15 +244,20 @@ class VolumeKeyCommands(
       repeat = ViewConfiguration.getKeyRepeatDelay().toLong(),
       repeatStart = systemLongPress,
     )
-    presses.setCommands(up, down, timeouts)
+    presses.setCommands(up, down, timeouts, lockedUp, lockedDown)
     val upTouching = command(R.string.pref_volume_up_long_press_touching_key)
     val downTouching = command(R.string.pref_volume_down_long_press_touching_key)
     touchLongPresses.setCommands(upTouching, downTouching, timeouts.longPress)
-    VolumeKeyLog.setCommands(describeCommands(up, down, upTouching, downTouching))
+    val bothKeys = command(R.string.pref_volume_up_down_together_key)
+    together.setCommand(bothKeys)
+    VolumeKeyLog.setCommands(
+      describeCommands(up, down, upTouching, downTouching, bothKeys, lockedUpOwn, lockedDownOwn)
+    )
+    // The device is locked whenever the display is off.
     screenOffKeys.configure(
       prefs.getBoolean(context.getString(R.string.pref_volume_keys_screen_off_key), false),
-      up,
-      down,
+      lockedUp,
+      lockedDown,
       timeouts,
       FailoverTextToSpeech.speechUsage(context),
     )
@@ -246,11 +279,50 @@ class VolumeKeyCommands(
       KeyEvent.ACTION_DOWN -> {
         presses.onKeyState(event.keyCode, /* down= */ true)
         touchLongPresses.onKeyState(event.keyCode, /* down= */ true)
+        if (event.repeatCount == 0) {
+          together.onKeyState(event.keyCode, /* down= */ true, event.eventTime)
+        }
       }
       KeyEvent.ACTION_UP -> {
         presses.onKeyState(event.keyCode, /* down= */ false)
         touchLongPresses.onKeyState(event.keyCode, /* down= */ false)
+        together.onKeyState(event.keyCode, /* down= */ false, event.eventTime)
       }
+    }
+  }
+
+  /**
+   * Handles a volume key event for Volume up and down together, and returns whether it is kept from
+   * Android and from everything after. Called before everything but touch lock, which takes both
+   * keys first while touch is locked. When both keys are taken, the presses counted so far are
+   * forgotten and [onTaken] runs. [offReason] says why the keys may not be taken now, or gives null
+   * when they may; it is asked only when the second key goes down in time.
+   */
+  fun onKeysTogether(event: KeyEvent, offReason: () -> String?, onTaken: () -> Unit): Boolean {
+    if (!VolumeKeyPresses.isVolumeKey(event.keyCode)) {
+      return false
+    }
+    val keyCode = event.keyCode
+    return when (event.action) {
+      KeyEvent.ACTION_DOWN -> {
+        val repeated = event.repeatCount > 0
+        val kept =
+          together.onKeyEvent(keyCode, true, repeated, event.eventTime) {
+            val reason = offReason()
+            if (reason != null) {
+              logOff(keyCode, "both keys: $reason")
+            }
+            reason == null
+          }
+        if (kept && !repeated) {
+          VolumeKeyLog.note("Volume up and down together taken")
+          cancel()
+          onTaken()
+        }
+        kept
+      }
+      KeyEvent.ACTION_UP -> together.onKeyEvent(keyCode, false, false, event.eventTime) { false }
+      else -> false
     }
   }
 
@@ -319,7 +391,9 @@ class VolumeKeyCommands(
           // Set before the press, which may change the volume at once or end earlier presses.
           callPresses = call
         }
-        presses.onKeyDown(keyCode, repeated, others) {
+        // The first press of a series chooses the commands of When the screen is locked or not.
+        val locked = !repeated && ScreenMonitor.isDeviceLocked(context)
+        presses.onKeyDown(keyCode, repeated, others, locked) {
           val reason =
             offReason(call)
               ?: if (call) null else if (isInCall()) "app call audio playing" else assistantReason()
@@ -351,13 +425,19 @@ class VolumeKeyCommands(
   fun describeState(): String =
     (if (presses.isUsed) "" else "no press commands; ") +
       presses.describe() +
-      (if (touchLongPresses.isUsed) "; " + touchLongPresses.describe() else "")
+      (if (touchLongPresses.isUsed) "; " + touchLongPresses.describe() else "") +
+      (if (together.isUsed) "; " + together.describe() else "")
 
-  /** Whether any press of [keyCode] has a command. */
-  fun hasAnyCommand(keyCode: Int): Boolean = presses.hasAnyCommand(keyCode)
+  /** Whether any press of [keyCode] has a command, for the device locked or not as it is now. */
+  fun hasAnyCommand(keyCode: Int): Boolean =
+    presses.hasAnyCommand(keyCode, ScreenMonitor.isDeviceLocked(context))
 
-  /** Whether a single, double, triple or long press of [keyCode] has [command]. */
-  fun hasCommand(keyCode: Int, command: String): Boolean = presses.hasCommand(keyCode, command)
+  /**
+   * Whether a single, double, triple or long press of [keyCode] has [command], for the device locked
+   * or not as it is now.
+   */
+  fun hasCommand(keyCode: Int, command: String): Boolean =
+    presses.hasCommand(keyCode, command, ScreenMonitor.isDeviceLocked(context))
 
   /** Forgets the presses so far, such as when another feature took the volume keys. */
   fun cancel() {
@@ -369,6 +449,7 @@ class VolumeKeyCommands(
   fun onScreenOff() {
     presses.onScreenOff()
     touchLongPresses.onScreenOff()
+    together.forget()
   }
 
   /**
@@ -410,9 +491,11 @@ class VolumeKeyCommands(
       stored?.toLongOrNull()?.takeIf { it in MIN_LONG_PRESS_MS..MAX_LONG_PRESS_MS } ?: systemDefault
 
     /**
-     * The presses of [up] and [down] that have commands, and the long presses while touching the
-     * screen, [upTouching] and [downTouching], with their command values, for problem reports, such
-     * as "up long press READ_FROM_TOP", or null when none has one.
+     * The presses of [up] and [down] that have commands, the long presses while touching the
+     * screen, [upTouching] and [downTouching], both keys together, [together], and the presses with
+     * commands of their own while the screen is locked, [lockedUp] and [lockedDown], with their
+     * command values, for problem reports, such as "up long press READ_FROM_TOP", or null when none
+     * has one.
      */
     @JvmStatic
     internal fun describeCommands(
@@ -420,6 +503,9 @@ class VolumeKeyCommands(
       down: VolumeKeyPresses.KeyCommands,
       upTouching: String?,
       downTouching: String?,
+      together: String? = null,
+      lockedUp: VolumeKeyPresses.KeyCommands = VolumeKeyPresses.KeyCommands.NONE,
+      lockedDown: VolumeKeyPresses.KeyCommands = VolumeKeyPresses.KeyCommands.NONE,
     ): String? {
       fun pressesOf(key: String, commands: VolumeKeyPresses.KeyCommands, touching: String?) =
         listOf(
@@ -429,7 +515,11 @@ class VolumeKeyCommands(
           "long press" to commands.long,
           "long press while touching" to touching,
         ).mapNotNull { (press, command) -> command?.let { "$key $press $it" } }
-      return (pressesOf("up", up, upTouching) + pressesOf("down", down, downTouching))
+      return (pressesOf("up", up, upTouching) +
+          pressesOf("down", down, downTouching) +
+          listOfNotNull(together?.let { "up and down together $it" }) +
+          pressesOf("locked up", lockedUp, null) +
+          pressesOf("locked down", lockedDown, null))
         .joinToString(", ")
         .ifEmpty { null }
     }

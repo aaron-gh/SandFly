@@ -39,6 +39,7 @@ class VolumeKeyPressesTest {
   private var task: Runnable? = null
   private var canUse = true
   private var others = OtherPresses.ANDROID
+  private var locked = false
 
   /** Presses with a command that passed to Android: "up: reason". */
   private val passes = mutableListOf<String>()
@@ -101,7 +102,7 @@ class VolumeKeyPressesTest {
 
   private fun down(key: Int, repeated: Boolean = false): Boolean {
     presses.onKeyState(key, down = true)
-    return presses.onKeyDown(key, repeated, others) { canUse }
+    return presses.onKeyDown(key, repeated, others, locked) { canUse }
   }
 
   private fun up(key: Int): Boolean {
@@ -116,6 +117,74 @@ class VolumeKeyPressesTest {
     val keptUp = up(key)
     assertEquals(keptDown, keptUp)
     return keptDown
+  }
+
+  @Test
+  fun keyCommands_orElse_fillsOnlyPressesWithoutCommand() {
+    val own = KeyCommands(double = "D2", triple = null, long = null)
+    val normal = KeyCommands(double = "D", triple = "T", long = "L", single = "S")
+    assertEquals(KeyCommands(double = "D2", triple = "T", long = "L", single = "S"), own.orElse(normal))
+    assertEquals(normal, KeyCommands.NONE.orElse(normal))
+  }
+
+  @Test
+  fun locked_usesLockedCommands() {
+    val normal = KeyCommands(double = "D", triple = null, long = "L")
+    presses.setCommands(
+      normal,
+      KeyCommands.NONE,
+      timeouts,
+      KeyCommands(double = "LOCKED D", triple = null, long = null).orElse(normal),
+      KeyCommands.NONE,
+    )
+    locked = true
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    // A long press has no locked command of its own and uses the one for unlocked.
+    down(KEYCODE_VOLUME_UP)
+    advance(400)
+    up(KEYCODE_VOLUME_UP)
+    locked = false
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    assertEquals(listOf("run LOCKED D", "run L", "run D"), log)
+  }
+
+  @Test
+  fun locked_chosenByFirstPress() {
+    presses.setCommands(
+      KeyCommands(double = "D", triple = null, long = null),
+      KeyCommands.NONE,
+      timeouts,
+      KeyCommands(double = "LOCKED D", triple = null, long = null),
+      KeyCommands.NONE,
+    )
+    locked = true
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    // Unlocked between the presses: the series stays with the locked commands.
+    locked = false
+    assertTrue(press(KEYCODE_VOLUME_UP))
+    assertEquals(listOf("run LOCKED D"), log)
+  }
+
+  @Test
+  fun locked_onlyLockedCommand_unlockedKeyPassesThrough() {
+    presses.setCommands(
+      KeyCommands.NONE,
+      KeyCommands.NONE,
+      timeouts,
+      KeyCommands(double = null, triple = null, long = "LOCKED L"),
+      KeyCommands.NONE,
+    )
+    assertTrue(presses.isUsed)
+    assertFalse(presses.hasAnyCommand(KEYCODE_VOLUME_UP, locked = false))
+    assertTrue(presses.hasAnyCommand(KEYCODE_VOLUME_UP, locked = true))
+    assertTrue(presses.hasCommand(KEYCODE_VOLUME_UP, "LOCKED L", locked = true))
+    assertFalse(press(KEYCODE_VOLUME_UP, heldMs = 500))
+    assertTrue(log.isEmpty())
+    locked = true
+    assertTrue(press(KEYCODE_VOLUME_UP, heldMs = 500))
+    assertEquals(listOf("run LOCKED L"), log)
   }
 
   @Test
