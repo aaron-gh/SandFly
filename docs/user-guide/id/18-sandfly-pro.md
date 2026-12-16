@@ -40,11 +40,11 @@ Jika kode tidak dapat diaktifkan, SandFly menjelaskan alasannya, misalnya:
 - Kode sudah digunakan pada jumlah maksimum perangkat yang diizinkan. Lihat [](#pro-devices).
 - Terlalu banyak kode yang dicoba dari jaringan ini: tunggu satu menit, lalu coba lagi.
 
-#### Mengirim kode lewat email {#pro-send-codes}
+#### Mengirim kode melalui email {#pro-send-codes}
 
 Jika Anda tidak lagi memiliki kode Anda, SandFly Pro dapat mengirim kode yang dibeli dengan suatu alamat email ke alamat tersebut:
 
-1. Buka **SandFly Pro** > **Kirim kode lewat email**. Item ini ditampilkan selama SandFly Pro tidak aktif di perangkat ini.
+1. Buka **SandFly Pro** > **Kirim kode melalui email**. Item ini ditampilkan selama SandFly Pro tidak aktif di perangkat ini.
 2. Ketik alamat email yang digunakan untuk pembayaran.
 3. Pilih **Kirim**.
 
@@ -56,7 +56,7 @@ Email tersebut mencantumkan setiap kode yang dibeli dengan alamat itu, beserta t
 
 - Status: **Aktif hingga** diikuti tanggal, **Aktif. Diperpanjang pada** diikuti tanggal, **Pembayaran gagal. Aktif hingga** diikuti tanggal, **Berakhir pada** diikuti tanggal, atau **Tidak aktif**. Saat SandFly Pro aktif, status juga menyebutkan berapa banyak batas penggunaan bulanan yang telah terpakai.
 - **Masukkan kode**: mengaktifkan kode di perangkat ini.
-- **Kirim kode lewat email**: mengirim kode yang dibeli dengan suatu alamat email ke alamat tersebut. Ditampilkan selama SandFly Pro tidak aktif. Lihat [](#pro-send-codes).
+- **Kirim kode melalui email**: mengirim kode yang dibeli dengan suatu alamat email ke alamat tersebut. Ditampilkan selama SandFly Pro tidak aktif. Lihat [](#pro-send-codes).
 - **Hapus perangkat ini**: menonaktifkan SandFly Pro di perangkat ini, sehingga kode dapat diaktifkan di perangkat lain. Ditampilkan saat ada kode di perangkat.
 - **Beli**: membuka halaman pembelian. Saat ada kode di perangkat, item ini berubah menjadi **Perpanjang**, yang menambah waktu ke kode tersebut. Saat kode diperpanjang otomatis, item ini menjadi **Kelola langganan**.
 - **Aktifkan perpanjangan otomatis**: ditampilkan untuk kode yang tidak diperpanjang secara otomatis. Lihat [](#pro-auto-renewal).
