@@ -1279,6 +1279,12 @@ public class AccessibilityNodeInfoUtils {
         logShouldFocusNode(
             checkChildren, NONE, "Focus, is an unlabeled button inside an item: ", node);
         return true;
+      } else if (isSliderThatAdjusts(node)) {
+        // Telegram's Energy saving slider has children and no text, state or range, and sets its
+        // description only when it fills in an event, as when it is touched (report 1087).
+        logShouldFocusNode(
+            checkChildren, NONE, "Focus, is a slider that can be adjusted: ", node);
+        return true;
       } else {
         logShouldFocusNode(
             checkChildren,
@@ -2888,6 +2894,19 @@ public class AccessibilityNodeInfoUtils {
     }
     return nodeMatchesClassByType(node, android.widget.AbsSeekBar.class)
         && supportsAction(node, android.R.id.accessibilityActionSetProgress);
+  }
+
+  /**
+   * Returns whether {@code node} is a slider, as {@link #isAdjustableSlider} finds, that has an
+   * action that changes its value: set progress, or scroll forward or backward.
+   */
+  private static boolean isSliderThatAdjusts(AccessibilityNodeInfoCompat node) {
+    return isAdjustableSlider(node)
+        && supportsAnyAction(
+            node,
+            AccessibilityActionCompat.ACTION_SET_PROGRESS,
+            AccessibilityActionCompat.ACTION_SCROLL_FORWARD,
+            AccessibilityActionCompat.ACTION_SCROLL_BACKWARD);
   }
 
   /**
