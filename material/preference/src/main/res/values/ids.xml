@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <!-- Tag of a category row: the collapsible category bound to it, or null. -->
+  <item name="collapsible_category" type="id" />
+</resources>
