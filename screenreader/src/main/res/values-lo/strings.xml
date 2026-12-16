@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">ຮູບແບບເວລາ</string>
   <string name="title_pref_latency_reduction">ຫຼຸດຄວາມຫຼ້າຊ້າ</string>
   <string name="sandfly_latency_reduction_summary">ເຮັດໃຫ້ SandFly ຕອບສະໜອງໄວຂຶ້ນຫຼັງຈາກທີ່ທ່ານແຕະໜ້າຈໍ</string>
-  <string name="summary_pref_intonation">ອ່ານຕົວອັກສອນທີ່ລຶບອອກແລ້ວດ້ວຍສຽງສູງຂຶ້ນ</string>
   <string name="title_pref_brailledisplay">ຈໍສະແດງຜົນຕົວອັກສອນນູນ</string>
   <string name="title_pref_brailleime">ແປ້ນພິມອັກສອນນູນ</string>
   <string name="summary_pref_brailleime_disabled">ອຸປະກອນຂອງທ່ານບໍ່ຮອງຮັບແປ້ນພິມອັກສອນນູນ</string>

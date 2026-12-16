@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Ajavorming</string>
   <string name="title_pref_latency_reduction">Viivituse vähendamine</string>
   <string name="sandfly_latency_reduction_summary">SandFlyi reageerimise kiirendamine pärast ekraani puudutamist</string>
-  <string name="summary_pref_intonation">Kustutatud tähed loetakse ette kõrgema tooniga</string>
   <string name="title_pref_brailledisplay">Braille ekraan</string>
   <string name="title_pref_brailleime">Braille klaviatuur</string>
   <string name="summary_pref_brailleime_disabled">Teie seade ei toeta Braille klaviatuuri</string>

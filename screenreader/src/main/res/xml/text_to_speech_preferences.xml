@@ -150,7 +150,6 @@
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_intonation_default"
         android:key="@string/pref_intonation_key"
-        android:summary="@string/summary_pref_intonation"
         android:title="@string/title_pref_intonation" />
     <ListPreference
         android:defaultValue="@string/pref_phonetic_letters_review_mode_default"

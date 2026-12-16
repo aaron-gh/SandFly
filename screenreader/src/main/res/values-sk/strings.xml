@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Formát času</string>
   <string name="title_pref_latency_reduction">Zníženie oneskorenia</string>
   <string name="sandfly_latency_reduction_summary">SandFly reaguje rýchlejšie po dotyku obrazovky</string>
-  <string name="summary_pref_intonation">Vyslovovať odstránené písmená vyšším hlasom</string>
   <string name="title_pref_brailledisplay">Braillovský displej</string>
   <string name="title_pref_brailleime">Braillovská klávesnica</string>
   <string name="summary_pref_brailleime_disabled">Vaše zariadenie nepodporuje braillovskú klávesnicu</string>

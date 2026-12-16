@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Formato de hora</string>
   <string name="title_pref_latency_reduction">Reducir latencia</string>
   <string name="sandfly_latency_reduction_summary">Hace que SandFly responda más rápido después de tocar la pantalla</string>
-  <string name="summary_pref_intonation">Anuncia las letras eliminadas con una voz más aguda</string>
   <string name="title_pref_brailledisplay">Pantalla braille</string>
   <string name="title_pref_brailleime">Teclado braille</string>
   <string name="summary_pref_brailleime_disabled">Tu dispositivo no admite teclado braille</string>

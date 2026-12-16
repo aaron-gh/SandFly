@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">वेळेचा फॉरमॅट</string>
   <string name="title_pref_latency_reduction">विलंब कमी करा</string>
   <string name="sandfly_latency_reduction_summary">स्क्रीनला स्पर्श केल्यानंतर SandFly जलद प्रतिसाद देते</string>
-  <string name="summary_pref_intonation">हटवलेली अक्षरे मोठ्या आवाजात बोलून सांगा</string>
   <string name="title_pref_brailledisplay">ब्रेल डिस्प्ले</string>
   <string name="title_pref_brailleime">ब्रेल कीबोर्ड</string>
   <string name="summary_pref_brailleime_disabled">तुमचे डिव्हाइस ब्रेल कीबोर्डला सपोर्ट करत नाही</string>

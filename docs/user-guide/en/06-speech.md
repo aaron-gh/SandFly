@@ -231,7 +231,7 @@ The **Spoken language** reading control and the **Change spoken language** comma
 
 The **Pronunciation** group has:
 
-- **Use pitch changes**: speaks deleted letters in a higher-pitched voice. On by default.
+- **Use pitch changes**: speaks deleted text at a lower pitch instead of saying "deleted" after it. On by default.
 - **Speak letters phonetically when reviewing**: for letters you move over or select by character, and spelled text.
 - **Speak letters phonetically when typing**: for keyboard keys and letters you type or delete.
 - **Send long text a sentence at a time**: for speech engines that are slow to stop, such as Gryphon, so that a swipe stops long text at once. Many engines pause longer between sentences sent separately, so leave it off if your engine stops quickly. Off by default.

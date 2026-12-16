@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">වේලා ආකෘතිය</string>
   <string name="title_pref_latency_reduction">ප්‍රමාදය අඩු කරන්න</string>
   <string name="sandfly_latency_reduction_summary">ඔබ තිරය ස්පර්ශ කළ පසු SandFly ප්‍රතිචාර දැක්වීම වේගවත් කරන්න</string>
-  <string name="summary_pref_intonation">මකන ලද අකුරු ඉහළ තාරතාවක කටහඬකින් කියන්න</string>
   <string name="title_pref_brailledisplay">බ්‍රේල් සංදර්ශකය</string>
   <string name="title_pref_brailleime">බ්‍රේල් යතුරු පුවරුව</string>
   <string name="summary_pref_brailleime_disabled">ඔබේ උපාංගය බ්‍රේල් යතුරු පුවරුවට සහාය නොදක්වයි</string>

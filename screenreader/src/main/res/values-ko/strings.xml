@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">시간 형식</string>
   <string name="title_pref_latency_reduction">지연 시간 줄이기</string>
   <string name="sandfly_latency_reduction_summary">화면을 터치한 후 SandFly가 더 빠르게 반응하도록 설정</string>
-  <string name="summary_pref_intonation">삭제한 글자를 더 높은 음으로 소리 내어 읽습니다.</string>
   <string name="title_pref_brailledisplay">점자 디스플레이</string>
   <string name="title_pref_brailleime">점자 키보드</string>
   <string name="summary_pref_brailleime_disabled">기기에서 점자 키보드 지원되지 않음</string>

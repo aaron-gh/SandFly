@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">時間格式</string>
   <string name="title_pref_latency_reduction">縮短延遲時間</string>
   <string name="sandfly_latency_reduction_summary">讓 SandFly 在你輕觸螢幕後更快回應</string>
-  <string name="summary_pref_intonation">以較高音調朗讀刪除的字母</string>
   <string name="title_pref_brailledisplay">點字顯示器</string>
   <string name="title_pref_brailleime">點字鍵盤</string>
   <string name="summary_pref_brailleime_disabled">你的裝置不支援點字鍵盤</string>

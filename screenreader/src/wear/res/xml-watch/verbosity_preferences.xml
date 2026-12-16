@@ -48,9 +48,7 @@
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_intonation_default"
         android:key="@string/pref_intonation_key"
-        android:summary="@string/summary_pref_intonation"
-        android:title="@string/title_pref_intonation"
-        app:splitSummary="true" />
+        android:title="@string/title_pref_intonation" />
 
     <!-- Phonetic spelling -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference

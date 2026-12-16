@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Формат за време</string>
   <string name="title_pref_latency_reduction">Намали го доцнењето</string>
   <string name="sandfly_latency_reduction_summary">SandFly реагира побрзо откако ќе го допрете екранот</string>
-  <string name="summary_pref_intonation">Ги изговара избришаните букви со повисок тон</string>
   <string name="title_pref_brailledisplay">Уред за приказ на брајово писмо</string>
   <string name="title_pref_brailleime">Тастатура со брајово писмо</string>
   <string name="summary_pref_brailleime_disabled">Уредот не поддржува тастатура со брајово писмо</string>

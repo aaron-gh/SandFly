@@ -71,21 +71,31 @@ class PasswordSpeechTest {
   }
 
   @Test
-  fun deletedCharacterIsNamedAsDeletedText() {
+  fun deletedCharacterIsSaidAtALowerPitchWithPitchChanges() {
     val change = PasswordSpeech.change(at("Pa@"), at("Pa"))
     assertTrue(change is Change.Deleted)
     val said = PasswordSpeech.describe(context, change!!, sayCapital = true)
+    assertEquals(string(R.string.symbol_at_sign), said.text.toString())
+    assertEquals(0.75f, said.pitch)
+    // Backspace before the end, and Delete, which leaves the cursor where it is.
+    assertEquals("capital P", said(at("Pab", 1), at("ab", 0)))
+    assertEquals("b", said(at("Pab", 2), at("Pa", 2)))
+  }
+
+  @Test
+  fun deletedCharacterIsNamedAsDeletedTextWithoutPitchChanges() {
+    SharedPreferencesUtils.getSharedPreferences(context).edit {
+      putBoolean(string(R.string.pref_intonation_key), false)
+    }
+    val change = PasswordSpeech.change(at("Pa@"), at("Pa"))
     assertEquals(
       string(R.string.template_text_removed, string(R.string.symbol_at_sign)),
-      said.text.toString(),
+      PasswordSpeech.describe(context, change!!, sayCapital = true).text.toString(),
     )
-    assertEquals(1.2f, said.pitch)
-    // Backspace before the end, and Delete, which leaves the cursor where it is.
     assertEquals(
       string(R.string.template_text_removed, "capital P"),
       said(at("Pab", 1), at("ab", 0)),
     )
-    assertEquals(string(R.string.template_text_removed, "b"), said(at("Pab", 2), at("Pa", 2)))
   }
 
   @Test
@@ -164,10 +174,8 @@ class PasswordSpeechTest {
     assertEquals("b", echo.follow(at("Pab"), true, true, true)?.text.toString())
     // The same reading again, as the selection and text change reports both bring, says nothing.
     assertNull(echo.follow(at("Pab"), true, true, true))
-    assertEquals(
-      string(R.string.template_text_removed, "b"),
-      echo.follow(at("Pa"), true, true, true)?.text.toString(),
-    )
+    // Deleted, at a lower pitch.
+    assertEquals("b", echo.follow(at("Pa"), true, true, true)?.text.toString())
     // A field whose text can't be read stops it.
     assertNull(echo.follow(null, true, true, true))
     assertFalse(echo.isFollowing)

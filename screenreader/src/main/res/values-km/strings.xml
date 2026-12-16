@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">ទម្រង់​ម៉ោង</string>
   <string name="title_pref_latency_reduction">កាត់បន្ថយការពន្យារពេល</string>
   <string name="sandfly_latency_reduction_summary">ធ្វើឱ្យ SandFly ឆ្លើយតបលឿនជាងមុន បន្ទាប់ពីអ្នកប៉ះអេក្រង់</string>
-  <string name="summary_pref_intonation">អានអក្សរដែលបានលុបនៅក្នុងកម្រិតសំឡេងខ្ពស់</string>
   <string name="title_pref_brailledisplay">ឧបករណ៍បង្ហាញអក្សរស្ទាប</string>
   <string name="title_pref_brailleime">ក្ដារចុច​អក្សរស្ទាប</string>
   <string name="summary_pref_brailleime_disabled">ឧបករណ៍​របស់អ្នក​មិនស្គាល់​ក្ដារចុច​អក្សរស្ទាបទេ</string>

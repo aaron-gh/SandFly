@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Tidsformat</string>
   <string name="title_pref_latency_reduction">Reducer forsinkelse</string>
   <string name="sandfly_latency_reduction_summary">Få SandFly til at reagere hurtigere, når du rører ved skærmen</string>
-  <string name="summary_pref_intonation">Læs bogstaver, der slettes, op i et højere toneleje</string>
   <string name="title_pref_brailledisplay">Brailleskærm</string>
   <string name="title_pref_brailleime">Brailletastatur</string>
   <string name="summary_pref_brailleime_disabled">Din enhed understøtter ikke brailletastatur</string>

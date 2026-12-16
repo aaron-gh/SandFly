@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Format vremena</string>
   <string name="title_pref_latency_reduction">Smanji kašnjenje</string>
   <string name="sandfly_latency_reduction_summary">Brža reakcija SandFlya nakon dodira ekrana</string>
-  <string name="summary_pref_intonation">Izgovaranje izbrisanih slova u višem tonalitetu</string>
   <string name="title_pref_brailledisplay">Brailleov ekran</string>
   <string name="title_pref_brailleime">Tastatura s Braillevim pismom</string>
   <string name="summary_pref_brailleime_disabled">Vaš uređaj ne podržava tastaturu s Braillevim pismom</string>

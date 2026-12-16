@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Tímasnið</string>
   <string name="title_pref_latency_reduction">Stytta töf</string>
   <string name="sandfly_latency_reduction_summary">Láttu SandFly svara hraðar eftir að þú snertir skjáinn</string>
-  <string name="summary_pref_intonation">Lesa upp stafi sem er eytt með rödd í hærri tón</string>
   <string name="title_pref_brailledisplay">Blindraletursskjár</string>
   <string name="title_pref_brailleime">Blindraleturslyklaborð</string>
   <string name="summary_pref_brailleime_disabled">Tækið þitt styður ekki blindraleturslyklaborð</string>

@@ -27,6 +27,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedb
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils.ErrorInfo;
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor.HandleEventOptions;
 import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils;
+import io.github.aaron_gh.sandfly.screenreader.compositor.DeletedText;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventFeedback;
 import io.github.aaron_gh.sandfly.utils.StringBuilderUtils;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
@@ -114,9 +115,11 @@ public final class InputTextPasswordFeedbackRules {
 
   private static EventFeedback inputTextPasswordRemove(
       HandleEventOptions eventOptions, Context context) {
-    String textRemovedState =
-        context.getString(
-            R.string.template_text_removed, context.getString(R.string.symbol_bullet));
+    CharSequence textRemovedState =
+        DeletedText.text(
+            context,
+            context.getString(R.string.symbol_bullet),
+            DeletedText.usesPitchChanges(context));
     CharSequence notifyErrorState =
         updateAndGetErrorStateText(eventOptions, context, lastAnnouncedErrorInfo);
     CharSequence ttsOutput = CompositorUtils.joinCharSequences(textRemovedState, notifyErrorState);
@@ -138,7 +141,7 @@ public final class InputTextPasswordFeedbackRules {
         .setForceFeedbackEvenIfMicrophoneActive(true)
         .setForceFeedbackEvenIfSsbActive(true)
         .setKeyboardEcho(true)
-        .setTtsPitch(1.2d)
+        .setTtsPitch(DeletedText.PITCH)
         .build();
   }
 

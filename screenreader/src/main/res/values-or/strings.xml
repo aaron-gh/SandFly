@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">ସମୟ ଫର୍ମାଟ</string>
   <string name="title_pref_latency_reduction">ବିଳମ୍ଵ ହ୍ରାସ କରନ୍ତୁ</string>
   <string name="sandfly_latency_reduction_summary">ସ୍କ୍ରିନ୍ ଛୁଇଁବା ପରେ SandFly ଶୀଘ୍ର ପ୍ରତିକ୍ରିୟା କରେ</string>
-  <string name="summary_pref_intonation">ଡିଲିଟ କରାଯାଇଥିବା ଲେଟରଗୁଡ଼ିକୁ ଏକ ହାଇ-ପିଚ ଭଏସରେ କୁହନ୍ତୁ</string>
   <string name="title_pref_brailledisplay">ବ୍ରେଲି ଡିସପ୍ଲେ</string>
   <string name="title_pref_brailleime">ବ୍ରେଲି କୀବୋର୍ଡ</string>
   <string name="summary_pref_brailleime_disabled">ଆପଣଙ୍କ ଡିଭାଇସ ବ୍ରେଲି କୀବୋର୍ଡକୁ ସପୋର୍ଟ କରେ ନାହିଁ</string>

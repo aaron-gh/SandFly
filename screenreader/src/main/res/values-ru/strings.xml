@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Формат времени</string>
   <string name="title_pref_latency_reduction">Уменьшить задержку</string>
   <string name="sandfly_latency_reduction_summary">Ускорить отклик SandFly после касания экрана</string>
-  <string name="summary_pref_intonation">Повышать тон, когда озвучивается удаление букв</string>
   <string name="title_pref_brailledisplay">Дисплей Брайля</string>
   <string name="title_pref_brailleime">Клавиатура Брайля</string>
   <string name="summary_pref_brailleime_disabled">Устройство не поддерживает клавиатуру Брайля</string>

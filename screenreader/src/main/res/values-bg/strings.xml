@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Формат за часа</string>
   <string name="title_pref_latency_reduction">Намаляване на забавянето</string>
   <string name="sandfly_latency_reduction_summary">SandFly реагира по-бързо, след като докоснете екрана</string>
-  <string name="summary_pref_intonation">Произнасяне на изтритите букви с по-голяма височина на гласа</string>
   <string name="title_pref_brailledisplay">Екран за брайлово писмо</string>
   <string name="title_pref_brailleime">Брайлова клавиатура</string>
   <string name="summary_pref_brailleime_disabled">Устройството ви не поддържа брайлова клавиатура</string>

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Orduaren formatua</string>
   <string name="title_pref_latency_reduction">Murriztu atzerapena</string>
   <string name="sandfly_latency_reduction_summary">Egin SandFly-ek bizkorrago erantzutea pantaila ukitu ondoren</string>
-  <string name="summary_pref_intonation">Irakurri ozen ezabatutako hizkiak ahots-tonu altuago bat erabilita</string>
   <string name="title_pref_brailledisplay">Braille-pantaila</string>
   <string name="title_pref_brailleime">Braille-teklatua</string>
   <string name="summary_pref_brailleime_disabled">Ez da onartzen braille-teklatua</string>

@@ -285,7 +285,6 @@
   <string name="pref_time_feedback_format_title">Time format</string>
   <string name="title_pref_latency_reduction">Reduce delay</string>
   <string name="sandfly_latency_reduction_summary">Settings to reduce the delay before SandFly announcements</string>
-  <string name="summary_pref_intonation">Speak deleted letters in a higher-pitched voice</string>
   <string name="title_pref_brailledisplay">Braille display</string>
   <string name="title_pref_brailleime">Braille keyboard</string>
   <string name="summary_pref_brailleime_disabled">Your device doesn\'t support braille keyboard</string>
