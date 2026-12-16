@@ -96,6 +96,17 @@ android {
             excludes += ['lib/armeabi-v7a/libsherpa-onnx-jni.so', 'lib/x86_64/libsherpa-onnx-jni.so']
         }
     }
+    // An APK for each ABI, which the in-app updater downloads, and a universal APK, which GitHub
+    // releases keep for manual installs and older builds' updaters. All have the same version code.
+    // The ABIs are the ones in ndk.abiFilters in shared.gradle.
+    splits {
+        abi {
+            enable = true
+            reset()
+            include "arm64-v8a", "armeabi-v7a", "x86_64"
+            universalApk = true
+        }
+    }
     lint {
         checkReleaseBuilds = false
         // Lint the library modules too, where most of the code is, in one report.
