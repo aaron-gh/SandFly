@@ -6379,6 +6379,10 @@
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
+    <!-- Choice of the Double-tap and hold setting: Android presses and holds at the focused item, and the finger then drags it. [CHAR_LIMIT=40] -->
+    <string name="value_double_tap_and_hold_long_press_and_drag">Long press and drag</string>
+    <!-- Choice of the Double-tap and hold setting: the command assigned to the gesture runs, Long press by default. [CHAR_LIMIT=40] -->
+    <string name="value_double_tap_and_hold_command">Assigned command</string>
     <!-- Title of the setting for how long the finger may stay down on each tap of a one-finger double tap or triple tap. [CHAR_LIMIT=60] -->
     <string name="title_pref_one_finger_tap_time">Longest one-finger tap</string>
     <!-- Title of the setting for how long a one-finger swipe may take to move its first centimeter before the touch is treated as exploring the screen instead of a gesture. [CHAR_LIMIT=60] -->

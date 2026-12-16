@@ -76,6 +76,14 @@
       android:summary="%s"
       android:title="@string/title_pref_tap_hold_time" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+      android:defaultValue="@string/pref_double_tap_and_hold_default"
+      android:dialogTitle="@string/gesture_name_double_tap_and_hold"
+      android:entries="@array/pref_double_tap_and_hold_entries"
+      android:entryValues="@array/pref_double_tap_and_hold_values"
+      android:key="@string/pref_double_tap_and_hold_key"
+      android:summary="%s"
+      android:title="@string/gesture_name_double_tap_and_hold" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_swipe_start_time_default"
       android:dialogTitle="@string/title_pref_swipe_start_time"
       android:entries="@array/pref_swipe_start_time_entries"

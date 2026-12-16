@@ -497,6 +497,7 @@
     <string name="pref_multi_tap_timeout_key" translatable="false">pref_multi_tap_timeout</string>
     <string name="pref_swipe_hold_time_key" translatable="false">pref_swipe_hold_time</string>
     <string name="pref_tap_hold_time_key" translatable="false">pref_tap_hold_time</string>
+    <string name="pref_double_tap_and_hold_key" translatable="false">pref_double_tap_and_hold</string>
     <string name="pref_one_finger_tap_time_key" translatable="false">pref_one_finger_tap_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
@@ -4173,6 +4174,17 @@
       <item>1000</item>
       <item>1500</item>
       <item>2000</item>
+    </string-array>
+
+  <!-- Double-tap and hold: Android's long press and drag at the focus, or the gesture's command. -->
+    <string name="pref_double_tap_and_hold_default" translatable="false">long_press_and_drag</string>
+    <string-array name="pref_double_tap_and_hold_entries">
+      <item>@string/value_double_tap_and_hold_long_press_and_drag</item>
+      <item>@string/value_double_tap_and_hold_command</item>
+    </string-array>
+    <string-array name="pref_double_tap_and_hold_values" translatable="false">
+      <item>long_press_and_drag</item>
+      <item>command</item>
     </string-array>
 
   <!-- Gesture start time entries: how long a one-finger swipe may take to move 1 cm. -->

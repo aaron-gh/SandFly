@@ -143,11 +143,13 @@ import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToTypeTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerScrubTracker;
+import io.github.aaron_gh.sandfly.screenreader.gesture.DoubleTapAndHold;
 import io.github.aaron_gh.sandfly.screenreader.gesture.FourFingerTapHalf;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TopAndBottomTap;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoStrokeSwipes;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
@@ -418,6 +420,9 @@ public class TouchInteractionMonitor
   // Whether this touch asked Android for the long press of double-tap and hold, and Android may
   // still leave the delegation it started for it.
   private boolean longPressDelegated = false;
+
+  /** Gestures > Double-tap and hold is Assigned command rather than Long press and drag. */
+  private volatile boolean doubleTapAndHoldRunsCommand = false;
   // Tracks Android's interaction, which can contain more than one physical touch.
   private boolean receivedDownInInteraction;
   private boolean continuedTouchWithoutMove;
@@ -854,6 +859,7 @@ public class TouchInteractionMonitor
 
     LogUtils.v(LOG_TAG, "Non IME Touch focus time out value:%d", touchFocusUserIntentTimeout);
     updateMultiTapTimeout(prefs);
+    doubleTapAndHoldRunsCommand = DoubleTapAndHold.runsCommand(prefs, context.getResources());
     requestTouchExplorationDelayed = new RequestTouchExplorationDelayed(determineUserIntentTimeout);
     swipeStartWindowMs =
         (int)
@@ -1199,6 +1205,8 @@ public class TouchInteractionMonitor
             || GestureProfiles.ACTIVE_KEY.equals(key)
             || GestureProfiles.KEY.equals(key)) {
           updateMultiTapTimeout(prefs);
+        } else if (context.getString(R.string.pref_double_tap_and_hold_key).equals(key)) {
+          doubleTapAndHoldRunsCommand = DoubleTapAndHold.runsCommand(prefs, context.getResources());
         } else if (context.getString(R.string.pref_typing_confirmation_key).equals(key)) {
           typingMethod =
               SharedPreferencesUtils.getIntFromStringPref(
@@ -2219,6 +2227,14 @@ public class TouchInteractionMonitor
         && (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
             || gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD)) {
       // The gesture trainer takes them, instead of a click or a long click on the focus.
+      dispatchGestureToMainThreadAndClear(gestureEvent);
+    } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+        && DoubleTapAndHold.runsCommand(
+            doubleTapAndHoldRunsCommand, ProHooks.doGesturesActElsewhere())) {
+      // Gestures > Double-tap and hold is Assigned command, or remote control, where the command
+      // runs on the other phone or on the mirrored screen's node, which a long press on this
+      // screen would reach neither.
+      ReportNotes.activation.add("Double-tap and hold: the gesture's command");
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && singleTapActivation
