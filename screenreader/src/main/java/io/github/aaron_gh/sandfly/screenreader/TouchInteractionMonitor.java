@@ -138,6 +138,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.PinchTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
+import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
 import io.github.aaron_gh.sandfly.screenreader.trainer.GestureTrainerHooks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToTypeTracker;
@@ -546,6 +547,11 @@ public class TouchInteractionMonitor
   private long otherItemTouchDownTime = Long.MIN_VALUE / 2;
   private long otherItemTouchExploredAt = Long.MIN_VALUE / 2;
   private int otherItemTouchFocusChanges;
+
+  // With Tap to move focus on: whether this touch may still lift as a tap that moves focus, and
+  // whether it lifted as one, which then moves focus where it would be explored.
+  private boolean tapMoveCandidate;
+  private boolean tapMoveLifted;
 
   // When a single tap last ran the double-tap command, in SystemClock.uptimeMillis() time. A tap
   // within the time between taps after it is the second tap of a habitual double tap, and does
@@ -1428,6 +1434,7 @@ public class TouchInteractionMonitor
 
   /** Handles an event that neither an edge swipe nor corner taps keep. */
   private void handleAfterCornerTaps(MotionEvent event) {
+    trackTapToMove(event);
     if (handleScrub(event)) {
       return;
     }
@@ -1492,6 +1499,7 @@ public class TouchInteractionMonitor
             isInSingleTapZone(event.getEventTime(), event.getX(0), event.getY(0));
         singleTapCandidate = inSingleTapZone && !isOtherItemAt(event.getX(0), event.getY(0));
         touchOnOtherItem = inSingleTapZone && !singleTapCandidate;
+        tapMoveCandidate = !singleTapCandidate && isTapMoveCandidate(event);
         if (singleTapCandidate) {
           // A tap here runs the double-tap command, and a finger held still the double-tap-and-hold
           // command: it is explored only once it moves or lifts as neither.
@@ -1500,6 +1508,10 @@ public class TouchInteractionMonitor
           mainHandler.removeCallbacks(singleTapHold);
           mainHandler.postAtTime(
               singleTapHold, lateTouchTimers.runTime(event.getDownTime() + longPressMs));
+        } else if (tapMoveCandidate) {
+          // A tap moves focus instead of being explored: a finger held still is explored only once
+          // it can no longer lift as a tap.
+          requestTouchExplorationDelayed.extendTo((int) maxTapMs() + LONG_TAP_EXPLORE_MARGIN_MS);
         } else if (doubleTapAfterSwipe.waits(event.getEventTime())
             && !isLiftToType
             && !downOnKeyboard) {
@@ -1518,7 +1530,8 @@ public class TouchInteractionMonitor
                 && touchFocusUserIntentTimeout <= SHORTEST_SLOP_SAFE_FOCUS_DELAY_MS
                 && !isLiftToType
                 && !downOnKeyboard
-                && !singleTapCandidate) {
+                && !singleTapCandidate
+                && !tapMoveCandidate) {
               if (Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY)
                   >= pixelsPerCm * EARLY_SWIPE_MOVE_CM) {
                 requestTouchExplorationDelayed.extendTo(
@@ -2187,6 +2200,8 @@ public class TouchInteractionMonitor
         "TalkBack gesture id:%s detected",
         AccessibilityServiceCompatUtils.gestureIdToString(gestureEvent.getGestureId()));
     keepMonitorTouchExplore = false;
+    // A gesture, such as a double tap, ends the tap that would move focus.
+    tapMoveLifted = false;
     if (dropsGestures()) {
       // Gestures are expected when controller's state is either interacting or touch exploring.
       LogUtils.w(
@@ -2237,7 +2252,7 @@ public class TouchInteractionMonitor
       ReportNotes.activation.add("Double-tap and hold: the gesture's command");
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
-        && singleTapActivation
+        && singleTapActivation()
         && !completingSingleTap
         && !isDoubleTapAfterSwipe()
         && !isSecondTapOnFocusedItem()) {
@@ -2247,6 +2262,7 @@ public class TouchInteractionMonitor
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && touchFocusUserIntentTimeout < SINGLE_TAP_FOCUS_DELAY_MS
         && !singleTapActivation
+        && !TapToMoveFocus.isOn()
         && service.shouldUseSandFlyGestureDetection()
         && !isOnKeyboard(touchDownX, touchDownY)
         && !isDoubleTapAfterSwipe()) {
@@ -2309,6 +2325,10 @@ public class TouchInteractionMonitor
   private boolean doubleTapRunsCommand() {
     if (dropsGestures() || GestureTrainerHooks.isWaitingForAttempts()) {
       return false;
+    }
+    if (TapToMoveFocus.isOn()) {
+      // Taps move focus, and a double tap always runs the double-tap command.
+      return true;
     }
     boolean afterSwipe = doubleTapAfterSwipe.firstTapWaits();
     if (singleTapActivation) {
@@ -2599,6 +2619,85 @@ public class TouchInteractionMonitor
     mainHandler.removeCallbacks(singleTapHold);
   }
 
+  /** Whether Single-tap to activate applies: it is on, and Tap to move focus is off. */
+  private boolean singleTapActivation() {
+    return singleTapActivation && !TapToMoveFocus.isOn();
+  }
+
+  /**
+   * Whether the finger down of {@code event} may be a tap that moves focus, with Tap to move focus
+   * on: a one-finger touch outside the keyboard.
+   */
+  private boolean isTapMoveCandidate(MotionEvent event) {
+    return TapToMoveFocus.isOn()
+        && event.getPointerCount() == 1
+        && !isLiftToType
+        && !downOnKeyboard
+        && gboardRoot == null
+        && !isOnKeyboard(event.getX(0), event.getY(0));
+  }
+
+  /**
+   * Follows a touch that may lift as a tap that moves focus: a second finger or a move past the tap
+   * slop makes it a gesture or touch exploration as usual, and a lift within the time of a tap
+   * makes it a tap, which moves focus where it would be explored unless a second tap follows.
+   */
+  private void trackTapToMove(MotionEvent event) {
+    int action = event.getActionMasked();
+    if (action == ACTION_DOWN) {
+      // Set again for this touch as it goes down in touch interaction.
+      tapMoveCandidate = false;
+      tapMoveLifted = false;
+      return;
+    }
+    if (!tapMoveCandidate) {
+      return;
+    }
+    if (action == ACTION_POINTER_DOWN || action == MotionEvent.ACTION_CANCEL) {
+      tapMoveCandidate = false;
+    } else if (action == ACTION_MOVE) {
+      if (Math.hypot(event.getX(0) - touchDownX, event.getY(0) - touchDownY) > tapSlopPx) {
+        tapMoveCandidate = false;
+      }
+    } else if (action == MotionEvent.ACTION_UP) {
+      tapMoveCandidate = false;
+      tapMoveLifted =
+          state == STATE_TOUCH_INTERACTING
+              && !gestureStarted
+              && event.getEventTime() - event.getDownTime() <= maxTapMs();
+    }
+  }
+
+  /**
+   * Runs the command of the swipe that sets the direction of Tap to move focus, instead of the
+   * touch exploration that {@code caller} requests, for a tap that lifted and had no second tap.
+   * Returns whether it did.
+   */
+  private boolean moveFocusForTap(String caller) {
+    if (!tapMoveLifted) {
+      return false;
+    }
+    tapMoveLifted = false;
+    // Android may have ended the interaction before a busy main thread got here.
+    if (fingerDown
+        || (state != STATE_TOUCH_INTERACTING && state != STATE_CLEAR)
+        || !TapToMoveFocus.isOn()) {
+      return false;
+    }
+    if (GestureLog.getEnabled()) {
+      Log.d(DEBUG_GESTURE_TAG, "Tap to move focus, instead of " + caller);
+    }
+    keepMonitorTouchExplore = false;
+    requestTouchExplorationDelayed.cancel();
+    gestureDetector.clear();
+    service.onGestureDetectionStarted();
+    dispatchGestureToMainThread(
+        new AccessibilityGestureEvent(
+            TapToMoveFocus.tapGesture(), displayId, new ArrayList<MotionEvent>()));
+    clearGestureDetectorOnNextDown = true;
+    return true;
+  }
+
   /**
    * Runs the double-tap-and-hold command for a finger held still in the single-tap zone for
    * Android's long-press time: a long click of the focused item that can go on as a drag.
@@ -2639,7 +2738,7 @@ public class TouchInteractionMonitor
    */
   private boolean isInSingleTapZone(long downTime, float x, float y) {
     Rect focused = focusedBounds;
-    if (!singleTapActivation || focused == null || isLiftToType || downOnKeyboard) {
+    if (!singleTapActivation() || focused == null || isLiftToType || downOnKeyboard) {
       return false;
     }
     if (singleTapWithinTapTime
@@ -2897,7 +2996,8 @@ public class TouchInteractionMonitor
     if (!tapToActivateTracker.onMotionEvent(event, (x, y) -> true)
         || state != STATE_TOUCH_INTERACTING
         || gestureStarted
-        || !service.quickTapActivatesAtOnce()) {
+        || !service.quickTapActivatesAtOnce()
+        || TapToMoveFocus.isOn()) {
       return false;
     }
     if (GestureLog.getEnabled()) {
@@ -3822,6 +3922,7 @@ public class TouchInteractionMonitor
         () -> {
           Runnable run =
               () -> {
+                TapToMoveFocus.onGesture(gestureEvent.getGestureId());
                 if (isOneFingerSwipe(gestureEvent.getGestureId())) {
                   doubleTapAfterSwipe.onSwipe(
                       focusedNode == null ? null : focusedNode.unwrap(),
@@ -3899,7 +4000,7 @@ public class TouchInteractionMonitor
     if (gestureId != GESTURE_DOUBLE_TAP) {
       return;
     }
-    if (singleTapActivation
+    if (singleTapActivation()
         && !doubleTapAfterSwipe.onFirstTap(touchDownTimeMs)
         && !isLiftToType
         && !downOnKeyboard) {
@@ -4000,6 +4101,9 @@ public class TouchInteractionMonitor
   }
 
   void requestTouchExploration(String caller) {
+    if (moveFocusForTap(caller)) {
+      return;
+    }
     // Touch exploration is no second swipe.
     twoStrokeSwipes.flush();
     if (cornerTapTracker.isActive()) {

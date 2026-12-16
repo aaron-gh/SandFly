@@ -428,6 +428,10 @@ While touch is locked, touches and gestures on the screen do nothing, and nothin
 
 **Touch** > **Lock touch automatically** is **Never**, the default, **When the screen turns on**, **On the lock screen** or **While the proximity sensor is covered**. **Touch** > **Touches while touch is locked** sets what a touch on the locked screen plays: **Nothing**, the default, **Sound** or **Vibration**. Touch lock needs Android 13 or later and gesture recognition by SandFly.
 
+### Tap to move focus
+
+While tap to move focus is on, a one-finger tap runs the command of a one-finger swipe right, or of a swipe left after a swipe left, until the next swipe right, once the time for a second tap has passed. A double-tap still runs the double-tap command, and a finger held or moved on the screen still explores it. The **Turn tap to move focus on or off** command, in the **SandFly** category, turns it on or off and announces "Tap to move focus on" or "Tap to move focus off". It is off each time SandFly starts, and needs Android 13 or later and gesture recognition by SandFly.
+
 ### Explore by touch command
 
 TalkBack turns explore by touch off only with the **Explore by touch** developer setting, after a confirmation dialog. The **Turn explore by touch on or off** command, in the **SandFly** category, turns it off without the dialog and on again, and announces "Explore by touch on" or "Explore by touch off" with how to turn it on. Speech stays on; touches go to the apps, and touch gestures do nothing. Keys, volume key commands, fingerprint gestures, back tap and shake still run commands. Explore by touch is on again when SandFly turns off and on, and the developer setting doesn't change. Not on watches or TVs.

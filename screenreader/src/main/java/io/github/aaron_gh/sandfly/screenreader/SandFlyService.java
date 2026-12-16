@@ -239,6 +239,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.PowerCommands;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
+import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TextTraversalTracker;
 import io.github.aaron_gh.sandfly.screenreader.touchlock.TouchLock;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoFingerRotationTracker;
@@ -5316,6 +5317,7 @@ public class SandFlyService extends AccessibilityServiceCompat
       proximitySensorMonitor.shutdown();
     }
     TouchLock.stop();
+    TapToMoveFocus.stop();
     if (accelerometerGestures != null) {
       Scripts.setBindingsListener(null);
       GestureTrainerHooks.setListenerChanged(null);

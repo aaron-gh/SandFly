@@ -20,6 +20,7 @@ import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
 import android.accessibilityservice.TouchInteractionController
 import android.accessibilityservice.TouchInteractionController.STATE_CLEAR
@@ -38,6 +39,7 @@ import android.view.View
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks
+import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.gestures.GestureManifold.GESTURE_2_FINGER_ROTATE_CLOCKWISE
 import android.view.MotionEvent.ACTION_DOWN
@@ -410,6 +412,86 @@ class TouchInteractionMonitorTest {
       assertEquals(listOf(true, false), lockChanges)
     } finally {
       TouchLock.stop()
+    }
+  }
+
+  /** A one-finger swipe from ([fromX], 200) to ([toX], 200), starting [timeMs] after the start. */
+  private fun swipeAt(fromX: Float, toX: Float, timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, fromX, 200f, timeMs)
+    for (step in 1..6) {
+      touchAt(ACTION_MOVE, fromX + (toX - fromX) * step / 6, 200f, timeMs + 15 * step)
+    }
+    touchAt(ACTION_UP, toX, 200f, timeMs + 100)
+  }
+
+  /** A one-finger tap at (160, 200), [timeMs] after the start, in a touch Android then ends. */
+  private fun tapAt(timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, 160f, 200f, timeMs)
+    touchAt(ACTION_UP, 160f, 200f, timeMs + 50)
+    stateChangeAt(STATE_CLEAR, timeMs + 350)
+  }
+
+  @Test
+  fun tapsRunTheLastSwipeRightOrLeftWithTapToMoveFocusOn() {
+    TapToMoveFocus.toggle()
+    try {
+      // Before any swipe, a tap runs swipe right's command, without touch exploration, once no
+      // second tap came.
+      tapAt(0)
+      runUntil(299)
+      assertEquals(listOf<Int>(), service.gestures)
+      runUntil(400)
+      assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+      assertEquals(listOf<Thread>(), reporter.requests)
+      assertEquals(0, service.tapExplorations)
+
+      // After a swipe left, taps run swipe left's command, until a swipe right.
+      swipeAt(280f, 40f, 1000)
+      tapAt(2000)
+      tapAt(3000)
+      swipeAt(40f, 280f, 4000)
+      tapAt(5000)
+      runUntil(5500)
+      assertEquals(
+        listOf(
+          GESTURE_SWIPE_RIGHT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_LEFT,
+          GESTURE_SWIPE_RIGHT,
+          GESTURE_SWIPE_RIGHT,
+        ),
+        service.gestures,
+      )
+      assertEquals(listOf<Thread>(), reporter.requests)
+
+      // A double tap still runs the double-tap command.
+      doubleTapAt(160f, 200f, 6000)
+      runUntil(6600)
+      assertEquals(GESTURE_DOUBLE_TAP, service.gestures.last())
+      assertEquals(7, service.gestures.size)
+      assertEquals(listOf<Thread>(), reporter.requests)
+
+      // A finger held still is explored, and moves no focus as it lifts.
+      stateChangeAt(STATE_TOUCH_INTERACTING, 7000)
+      touchAt(ACTION_DOWN, 160f, 200f, 7000)
+      runUntil(7400)
+      assertEquals(listOf(mainThread), reporter.requests)
+      touchAt(ACTION_UP, 160f, 200f, 7500)
+      stateChangeAt(STATE_CLEAR, 7510)
+      runUntil(8000)
+      assertEquals(7, service.gestures.size)
+
+      // Turned off, a tap is explored again.
+      TapToMoveFocus.toggle()
+      tapAt(9000)
+      runUntil(9500)
+      assertEquals(7, service.gestures.size)
+      assertEquals(2, reporter.requests.size)
+    } finally {
+      TapToMoveFocus.stop()
     }
   }
 
