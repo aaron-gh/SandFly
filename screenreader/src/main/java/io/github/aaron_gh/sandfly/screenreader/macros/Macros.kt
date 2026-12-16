@@ -890,7 +890,7 @@ object Macros {
   fun unassignFolderIfGone(context: Context, prefs: SharedPreferences, id: String?) {
     if (id != null && findFolder(prefs, id) == null) {
       CommandAssignments.unassign(context, prefs, folderCommandOf(id))
-      ListGrid.setFolder(prefs, id, false)
+      ListGrid.removeFolder(prefs, id)
     }
   }
 

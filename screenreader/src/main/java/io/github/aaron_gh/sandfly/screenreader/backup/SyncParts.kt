@@ -181,7 +181,9 @@ object SyncParts {
         key == Macros.KEY ||
           key == Macros.FOLDERS_KEY ||
           key == ListGrid.MACROS_KEY ||
-          key == ListGrid.MACRO_FOLDERS_KEY
+          key == ListGrid.MACRO_FOLDERS_KEY ||
+          key == ListGrid.MACROS_COLUMNS_KEY ||
+          key == ListGrid.MACRO_FOLDER_COLUMNS_KEY
       },
       // Which reading controls are on and their settings, their order, letters and custom ones.
       Part.READING_CONTROLS to { key ->
@@ -196,6 +198,7 @@ object SyncParts {
         key == CommandMenus.TREE_KEY ||
           key == CommandMenus.CUSTOM_KEY ||
           key == ListGrid.MENUS_KEY ||
+          key == ListGrid.MENU_COLUMNS_KEY ||
           key == ItemOrder.SANDFLY_MENU_KEY ||
           key.startsWith("pref_show_context_menu_") ||
           key.endsWith("_menu_setting_key")

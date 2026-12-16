@@ -197,6 +197,8 @@
     <string name="menu_add_menu">Add menu</string>
     <!-- Setting on the SandFly menu screen, a custom menu screen and the Macros screen: whether the menu or the lists of macros show as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
     <string name="list_show_as">Show as</string>
+    <!-- Choice of the Columns setting that follows Show as Grid on the SandFly menu screen, a custom menu screen, the Macros screen and a macro folder screen: the grid has 2 columns, or 3 on screens at least 600 dp wide. The other choices are numbers. [CHAR LIMIT=40] -->
+    <string name="list_grid_columns_automatic">Automatic</string>
     <!-- Hint of the text field for the name of a menu or submenu. [CHAR LIMIT=40] -->
     <string name="menu_name">Name</string>
     <!-- Action on a submenu in a menu: shows what is in it. [CHAR LIMIT=40] -->

@@ -26,7 +26,8 @@ The **Macros** screen has:
 - **Add app**: chooses an app and opens the list of its macros, where **Add macro** makes a macro that runs only in that app.
 - **Import from file** and **Export to file**: read macros from a file, or save all macros to one. On the list of an app, **Export to file** saves the macros of that app. See [](#api-item-files).
 - **SandFly directory**: macros that SandFly users uploaded. See [](#profiles-item-directory).
-- **Show as**: shows the folders, apps and macros of the Macros screens as a **List** or a **Grid**. List by default. In a grid, they are cells, two in a row, or three on screens at least 600 dp wide; headings and actions stay across the screen.
+- **Show as**: shows the folders, apps and macros of the Macros screens as a **List** or a **Grid**. List by default. In a grid, they are cells; headings and actions stay across the screen.
+- **Columns**: while **Show as** is **Grid**, the number of cells in a row: **Automatic**, or 2 to 6. **Automatic**, the default, gives two, or three on screens at least 600 dp wide.
 - **Folders**: the folders of the macros for all apps, with the number of macros in each.
 - **All apps**: the macros for all apps that aren't in a folder.
 - **Apps**: each app that has macros, with the number of its macros. Choose an app to open its list.
@@ -46,7 +47,7 @@ The screen of a folder has:
 - **Add macro**: makes a macro in the folder.
 - **Export to file**: saves the macros in the folder. See [](#api-item-files).
 - **Gestures and keyboard shortcut**: the gestures, keyboard shortcut and menus that open the menu of the folder. See [](#macros-folder-command).
-- **Show menu as**: shows the menu of the folder as a **List** or a **Grid**. See [](#commands-menu-grid).
+- **Show menu as**: shows the menu of the folder as a **List** or a **Grid**. While it's **Grid**, **Columns** follows it and sets the number of columns. See [](#commands-menu-grid).
 - **Rename**: renames the folder. Renaming it to the name of another folder of the list moves its macros into that folder; the gestures, keys and menus of the renamed folder are removed.
 - **Delete folder**: deletes the folder, after you confirm. Its macros aren't deleted; they move out of the folder. The gestures, keys and menus that open the folder are removed.
 - The macros in the folder.

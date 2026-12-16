@@ -101,7 +101,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
    * headings and actions across the screen.
    */
   private fun gridLayoutManager(): GridLayoutManager {
-    val columns = ListGrid.columns(requireContext())
+    val columns = ListGrid.columns(requireContext(), ListGrid.macrosColumns(prefs))
     return GridLayoutManager(requireContext(), columns).apply {
       spanSizeLookup =
         object : GridLayoutManager.SpanSizeLookup() {
@@ -117,11 +117,22 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
   /** Shows the lists of the Macros screens as a grid when [grid], or as a list. */
   private fun setGrid(grid: Boolean) {
     ListGrid.setMacros(prefs, grid)
+    relayout(SHOW_AS_KEY)
+  }
+
+  /** Gives the grid of the Macros screens [columns] columns, or [ListGrid.AUTOMATIC]. */
+  private fun setColumns(columns: Int) {
+    ListGrid.setMacrosColumns(prefs, columns)
+    relayout(COLUMNS_KEY)
+  }
+
+  /** Builds the screen again with a new layout manager, and keeps focus on the row [key]. */
+  private fun relayout(key: String) {
     rebuild()
     val list = listView ?: return
     // A new layout manager lays every row out again, which takes accessibility focus off the row.
     // It is set after focusAfterLayout waits for the next layout, so that layout is its own.
-    focusAfterLayout(list, findPreference(SHOW_AS_KEY), null)
+    focusAfterLayout(list, findPreference(key), null)
     list.post { if (isAdded && listView === list) list.layoutManager = onCreateLayoutManager() }
   }
 
@@ -153,6 +164,9 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     }
     if (app == null && ListGrid.isAvailable()) {
       screen.showAs(R.string.list_show_as, ListGrid.isMacros(prefs)) { setGrid(it) }.key = SHOW_AS_KEY
+      if (ListGrid.isMacros(prefs)) {
+        screen.gridColumns(ListGrid.macrosColumns(prefs)) { setColumns(it) }.key = COLUMNS_KEY
+      }
     }
     val folders = Macros.folders(prefs, app)
     if (folders.isNotEmpty()) {
@@ -212,6 +226,12 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
         screen.showAs(R.string.macro_folder_menu_show_as, ListGrid.isFolder(prefs, id)) { grid ->
           ListGrid.setFolder(prefs, id, grid)
           rebuild()
+        }
+        if (ListGrid.isFolder(prefs, id)) {
+          screen.gridColumns(ListGrid.folderColumns(prefs, id)) { columns ->
+            ListGrid.setFolderColumns(prefs, id, columns)
+            rebuild()
+          }
         }
       }
     }
@@ -345,6 +365,7 @@ class MacrosFragment : NotificationCodeFragment(R.string.title_pref_macros) {
     }
 
     private const val SHOW_AS_KEY = "macros_show_as"
+    private const val COLUMNS_KEY = "macros_grid_columns"
 
     /** The screens that the rows shown as cells of the grid open: folders, apps and macros. */
     private val CELL_SCREENS = setOf(MacrosFragment::class.java.name, MacroFragment::class.java.name)
