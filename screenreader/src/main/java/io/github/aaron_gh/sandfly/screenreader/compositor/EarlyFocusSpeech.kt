@@ -21,6 +21,7 @@ import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils
+import java.util.Locale
 
 /** What Backtalk already did for an app's focus event before it arrived. */
 enum class EarlyFocusMatch {
@@ -43,6 +44,28 @@ enum class EarlyFocusMatch {
   STALE,
 }
 
+/** What a change of the content description of a node is to the focus spoken early. */
+enum class DescriptionChange {
+  /** Not a reaction to focus spoken early: handled as usual. */
+  OTHER,
+
+  /**
+   * The app's reaction to the focus, which repeats what was spoken, such as the One UI launcher
+   * adding "Column 2" to a folder item's name: not spoken.
+   */
+  REPEATS_SPOKEN,
+
+  /**
+   * The app's reaction to the focus, which replaces what was spoken, such as Samsung Gallery
+   * replacing "Button" with the date of a picture, before the app's focus event was handled. The
+   * focus event is then spoken, from the node with its new description, and the change is not.
+   */
+  REPLACES_SPOKEN_BEFORE_FOCUS_EVENT,
+
+  /** As [REPLACES_SPOKEN_BEFORE_FOCUS_EVENT], after the focus event: the change is spoken. */
+  REPLACES_SPOKEN,
+}
+
 /**
  * Remembers the nodes whose accessibility focus was spoken as soon as Backtalk focused them, so
  * that the app's focus events for them, which come later, are not spoken again, nor the content
@@ -55,11 +78,20 @@ class EarlyFocusSpeech(clock: () -> Long = SystemClock::uptimeMillis) {
     EarlyFocusRecords<AccessibilityNodeInfoCompat>(MAX_NODES, MAX_WAIT_MS, clock)
 
   /**
-   * Remembers that [node]'s focus has been spoken, after the focus action that started at
-   * [actionTime], in [SystemClock.uptimeMillis] time.
+   * The items whose content description the app replaced in reaction to focus spoken early, by
+   * package and view ID. Their focus is spoken from the app's focus event.
    */
-  fun addSpoken(node: AccessibilityNodeInfoCompat, actionTime: Long) =
-    records.addSpoken(node, actionTime)
+  private val describedOnFocus = RecentKeys(MAX_DESCRIBED_ON_FOCUS)
+
+  /**
+   * Remembers that [node]'s focus has been spoken as [spokenText], after the focus action that
+   * started at [actionTime], in [SystemClock.uptimeMillis] time.
+   */
+  fun addSpoken(
+    node: AccessibilityNodeInfoCompat,
+    actionTime: Long,
+    spokenText: CharSequence? = null,
+  ) = records.addSpoken(node, actionTime, spokenText)
 
   /**
    * Remembers that the state that follows focus was updated for [node], after the focus action that
@@ -78,34 +110,58 @@ class EarlyFocusSpeech(clock: () -> Long = SystemClock::uptimeMillis) {
   fun clear() = records.clear()
 
   /**
-   * Whether [event] is the first change of the content description that the app made to a node in
-   * reaction to the focus that was spoken early, such as the One UI launcher adding "Column 2" to a
-   * folder item it is told to focus. Speaking it would read the item a second time. Later changes,
-   * and changes after the node or another one was clicked or acted on, such as Play becoming Pause,
-   * are spoken.
+   * What [event] is to the focus spoken early: whether it is the first change of the content
+   * description that the app made to a node in reaction to that focus, and whether the new
+   * description repeats or replaces what was spoken. Later changes, and changes after the node or
+   * another one was clicked or acted on, such as Play becoming Pause, are
+   * [DescriptionChange.OTHER].
+   *
+   * An item whose description was replaced is remembered, so that its next focus is spoken from
+   * the app's focus event, see [isDescribedOnFocus].
    */
-  fun isDescriptionChangeFromFocus(event: AccessibilityEvent): Boolean {
+  fun descriptionChangeFromFocus(event: AccessibilityEvent): DescriptionChange {
     when (event.eventType) {
       AccessibilityEvent.TYPE_VIEW_CLICKED,
       AccessibilityEvent.TYPE_VIEW_LONG_CLICKED -> {
         // Clicked some other way than by an action, such as by a gesture passed to the app.
         records.forgetSpokenFocus()
-        return false
+        return DescriptionChange.OTHER
       }
       AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED -> {}
-      else -> return false
+      else -> return DescriptionChange.OTHER
     }
     records.forgetSpokenFocusBefore(lastNodeActionTime)
     if (
       (event.contentChangeTypes and AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION) ==
         0 || !records.hasSpokenFocus()
     ) {
-      return false
+      return DescriptionChange.OTHER
     }
     // Asked for only now, as it is a round trip to the app.
     val source = AccessibilityEventUtils.sourceCompat(event)
-    return records.consumeReactionToSpokenFocus(source, event.eventTime)
+    val change =
+      records.consumeDescriptionChange(
+        source,
+        event.eventTime,
+        event.contentDescription ?: source?.contentDescription,
+      )
+    if (
+      source != null &&
+        (change == DescriptionChange.REPLACES_SPOKEN_BEFORE_FOCUS_EVENT ||
+          change == DescriptionChange.REPLACES_SPOKEN)
+    ) {
+      describedOnFocusKey(source)?.let(describedOnFocus::add)
+    }
+    return change
   }
+
+  /**
+   * Whether the app replaced the content description of an item like [node], with the same package
+   * and view ID, in reaction to focus spoken early. Until it is focused, such an item may describe
+   * something else, such as "Button" for a picture in Samsung Gallery.
+   */
+  fun isDescribedOnFocus(node: AccessibilityNodeInfoCompat): Boolean =
+    describedOnFocusKey(node)?.let(describedOnFocus::contains) ?: false
 
   /** Whether the state that follows focus has already been updated for [event], or it is stale. */
   fun isHandled(event: AccessibilityEvent): Boolean = match(event) != EarlyFocusMatch.NONE
@@ -135,6 +191,30 @@ class EarlyFocusSpeech(clock: () -> Long = SystemClock::uptimeMillis) {
     /** How many nodes are remembered at once, for swipes faster than the app's events. */
     private const val MAX_NODES = 4
 
+    /** How many kinds of item described only on focus are remembered. */
+    private const val MAX_DESCRIBED_ON_FOCUS = 32
+
+    /** The package and view ID of [node], or null if it has no view ID. */
+    private fun describedOnFocusKey(node: AccessibilityNodeInfoCompat): String? {
+      val viewId = node.viewIdResourceName
+      if (viewId.isNullOrEmpty()) return null
+      return "${node.packageName}/$viewId"
+    }
+
+    /**
+     * Whether [description], which the app gave a node in reaction to its focus, repeats what was
+     * spoken for the focus, [spokenText]: whether the first part of the description, up to the
+     * first comma, was spoken, such as "Teams" of "Teams, Column 2". When either is unknown, it is
+     * taken to repeat it.
+     */
+    @JvmStatic
+    fun repeatsSpokenText(spokenText: CharSequence?, description: CharSequence?): Boolean {
+      if (spokenText.isNullOrBlank() || description.isNullOrBlank()) return true
+      val firstPart = description.toString().substringBefore(',').trim()
+      if (firstPart.isEmpty()) return true
+      return spokenText.toString().lowercase(Locale.ROOT).contains(firstPart.lowercase(Locale.ROOT))
+    }
+
     /**
      * When Backtalk last performed an action other than focus on a node, such as a click, in
      * [SystemClock.uptimeMillis] time, or 0 if it has not.
@@ -161,7 +241,12 @@ class EarlyFocusRecords<T>(
   clock: () -> Long,
   private val reactionMs: Long = REACTION_MS,
 ) {
-  private class Entry<T>(val item: T, val spoken: Boolean, val actionTime: Long)
+  private class Entry<T>(
+    val item: T,
+    val spoken: Boolean,
+    val actionTime: Long,
+    val spokenText: CharSequence? = null,
+  )
 
   private val entries = RecentItems<Entry<T>>(maxItems, maxAgeMs, clock)
 
@@ -175,8 +260,8 @@ class EarlyFocusRecords<T>(
   /** When the latest focus action handled early started, or 0 if none has. */
   private var lastActionTime = 0L
 
-  fun addSpoken(item: T, actionTime: Long) {
-    val entry = Entry(item, spoken = true, actionTime)
+  fun addSpoken(item: T, actionTime: Long, spokenText: CharSequence? = null) {
+    val entry = Entry(item, spoken = true, actionTime, spokenText)
     add(entry)
     spokenFocus.add(entry)
   }
@@ -219,16 +304,35 @@ class EarlyFocusRecords<T>(
   }
 
   /**
-   * Whether a change of [item] (null when not looked up) sent at [eventTime] came within
-   * [reactionMs] after the latest focus action that focused it and spoke it early, and is the first
-   * change since. The item's spoken focus is then forgotten, so that later changes are spoken. An
-   * [eventTime] of 0 is unknown, and not matched.
+   * What a change of the description of [item] (null when not looked up) to [description], sent at
+   * [eventTime], is to the focus spoken early.
+   *
+   * It is a reaction to the focus if it came within [reactionMs] after the latest focus action that
+   * focused the item and spoke it early, and is the first change since. The item's spoken focus is
+   * then forgotten, so that later changes are spoken. An [eventTime] of 0 is unknown, and not
+   * matched.
+   *
+   * When the description replaces what was spoken, and the item's focus event has not been handled
+   * yet, that event is left to be spoken, without updating the state that follows focus again.
    */
-  fun consumeReactionToSpokenFocus(item: T?, eventTime: Long): Boolean {
-    if (item == null || eventTime <= 0) return false
-    return spokenFocus.removeFirst {
-      it.item == item && eventTime >= it.actionTime && eventTime - it.actionTime <= reactionMs
-    } != null
+  fun consumeDescriptionChange(
+    item: T?,
+    eventTime: Long,
+    description: CharSequence? = null,
+  ): DescriptionChange {
+    if (item == null || eventTime <= 0) return DescriptionChange.OTHER
+    val entry =
+      spokenFocus.removeFirst {
+        it.item == item && eventTime >= it.actionTime && eventTime - it.actionTime <= reactionMs
+      } ?: return DescriptionChange.OTHER
+    if (EarlyFocusSpeech.repeatsSpokenText(entry.spokenText, description)) {
+      return DescriptionChange.REPEATS_SPOKEN
+    }
+    if (entries.removeFirst { it === entry } != null) {
+      entries.add(Entry(item, spoken = false, entry.actionTime))
+      return DescriptionChange.REPLACES_SPOKEN_BEFORE_FOCUS_EVENT
+    }
+    return DescriptionChange.REPLACES_SPOKEN
   }
 
   /**
@@ -263,6 +367,19 @@ class EarlyFocusRecords<T>(
      */
     const val REACTION_MS = 1_000L
   }
+}
+
+/** Keys remembered at most [maxKeys] at once, the one added longest ago forgotten first. */
+class RecentKeys(private val maxKeys: Int) {
+  private val keys = LinkedHashSet<String>()
+
+  fun add(key: String) {
+    keys.remove(key)
+    keys.add(key)
+    while (keys.size > maxKeys) keys.remove(keys.first())
+  }
+
+  fun contains(key: String): Boolean = key in keys
 }
 
 /**
