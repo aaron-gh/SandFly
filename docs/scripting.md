@@ -1,6 +1,6 @@
 # Writing SandFly scripts
 
-This document is the reference for the SandFly script API, version 8. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide.
+This document is the reference for the SandFly script API, version 10. A script is a Lua program that changes how SandFly works in one app or in every app, or adds commands to SandFly. To install and manage scripts, or to make one without code in the script builder, see the [Scripts and custom labels](user-guide/en/20-scripts.md) chapter of the SandFly User Guide.
 
 ## Overview
 
