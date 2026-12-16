@@ -21,6 +21,7 @@ import android.content.pm.PackageManager
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.keyboard.SandFlyPhysicalKeyboardShortcut
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
+import io.github.aaron_gh.sandfly.screenreader.macros.MacrosFragment
 import io.github.aaron_gh.sandfly.screenreader.recognition.LiveRecognition
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
 import io.github.aaron_gh.sandfly.screenreader.recognition.RecognitionMode
@@ -103,6 +104,7 @@ class CommandsTest {
         R.string.shortcut_value_delete_to_start_of_document,
         R.string.shortcut_value_delete_to_end_of_document,
         R.string.shortcut_value_app_gestures_for_app,
+        R.string.shortcut_value_add_macro_for_app,
         R.string.shortcut_value_item_gestures_for_item,
         R.string.shortcut_value_continuous_copy,
         R.string.shortcut_value_next_reading_control_list,
@@ -306,6 +308,21 @@ class CommandsTest {
     assertFalse(AppGestureFragment.canOpen(context, ""))
     assertFalse(AppGestureFragment.canOpen(context, context.packageName))
     assertTrue(AppGestureFragment.canOpen(context, "com.example.player"))
+  }
+
+  @Test
+  fun addMacroForThisAppIsADefaultMenuItemAfterGesturesForThisAppAndOpensOnlyForAnotherApp() {
+    val value = context.getString(R.string.shortcut_value_add_macro_for_app)
+    assertEquals(context.getString(R.string.shortcut_add_macro_for_app), Commands.label(context, value))
+    val rows = MenuCommands.rows(context)
+    val index = rows.indexOfFirst { it.value == value }
+    val row = rows[index]
+    assertFalse(row.menuOnly)
+    assertTrue(context.resources.getBoolean(row.showDefault))
+    assertEquals(context.getString(R.string.shortcut_value_app_gestures_for_app), rows[index - 1].value)
+    assertFalse(MacrosFragment.canAddForApp(context, ""))
+    assertFalse(MacrosFragment.canAddForApp(context, context.packageName))
+    assertTrue(MacrosFragment.canAddForApp(context, "com.example.player"))
   }
 
   @Test

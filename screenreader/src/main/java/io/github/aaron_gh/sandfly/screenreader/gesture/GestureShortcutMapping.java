@@ -7166,6 +7166,8 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
         R.string.shortcut_value_next_gesture_profile, R.string.shortcut_next_gesture_profile),
     APP_GESTURES_FOR_APP(
         R.string.shortcut_value_app_gestures_for_app, R.string.shortcut_app_gestures_for_app),
+    ADD_MACRO_FOR_APP(
+        R.string.shortcut_value_add_macro_for_app, R.string.shortcut_add_macro_for_app),
     ITEM_GESTURES_FOR_ITEM(
         R.string.shortcut_value_item_gestures_for_item, R.string.shortcut_item_gestures_for_item),
     LIST_GESTURES(R.string.shortcut_value_list_gestures, R.string.shortcut_list_gestures),
