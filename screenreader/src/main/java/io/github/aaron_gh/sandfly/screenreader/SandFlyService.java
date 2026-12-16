@@ -324,6 +324,7 @@ import io.github.aaron_gh.sandfly.screenreader.scripting.ScriptServices;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController.SelectorEventNotifier;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
@@ -1362,6 +1363,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SandflyAi.getFeatures() != null) {
       SandflyAi.getFeatures().onServiceDestroyed(this);
     }
+    NvdaRemote.onServiceDestroyed();
     HandwritingKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setFeedback(null);
     SandFlyKeyboardHost.setSuggestionStopper(null);
@@ -2210,6 +2212,14 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
 
     return result;
+  }
+
+  /**
+   * Handles a key from NVDA on a computer that controls this phone through NVDA Remote, as a key of
+   * a keyboard on this phone. Returns whether SandFly took it.
+   */
+  public boolean onRemoteKeyEvent(KeyEvent keyEvent) {
+    return onKeyEventInternal(keyEvent);
   }
 
   /** Handles a key event and returns whether it should be considered consumed. */
@@ -3353,6 +3363,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     if (SandflyAi.getFeatures() != null) {
       SandflyAi.getFeatures().onServiceConnected(this);
     }
+    NvdaRemote.onServiceConnected(this);
     // Turns Backtalk under its old app ID off, before this one says it is on.
     AppIdHandOver.onServiceConnected(this, this::refreshGestureDetection);
 

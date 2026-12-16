@@ -74,6 +74,8 @@
     <!-- Required for calling Service.startForeground after API 28. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <!-- NVDA Remote: keeps the connection to the relay server while a session runs. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_REMOTE_MESSAGING" />
 
     <!-- Required for Primes. -->
     <uses-permission android:name="android.permission.GET_PACKAGE_SIZE" />
@@ -221,6 +223,13 @@
             android:name="io.github.aaron_gh.sandfly.screenreader.network.NetworkForegroundService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+
+        <!-- Keeps SandFly in the foreground with a notification while an NVDA Remote session
+             runs. -->
+        <service
+            android:name="io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemoteService"
+            android:exported="false"
+            android:foregroundServiceType="remoteMessaging" />
 
         <!-- Moves calls to the speaker when the phone is away from the ear. Android binds it
              during calls only while the user has granted MANAGE_ONGOING_CALLS with adb. -->

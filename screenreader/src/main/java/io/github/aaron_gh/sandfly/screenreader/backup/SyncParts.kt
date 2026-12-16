@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemotePrefs
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLists
 import io.github.aaron_gh.sandfly.screenreader.selector.ReadingControlLetters
 import io.github.aaron_gh.sandfly.screenreader.preference.ItemOrder
@@ -102,10 +103,10 @@ object SyncParts {
   /**
    * Preference files that hold content or state rather than settings: clipboard history, hidden
    * screen brightness, which settings categories are collapsed, scripts (their own part), script
-   * updates and sound theme drafts.
+   * updates and sound theme drafts; and the NVDA Remote channel key and trusted certificates.
    */
   private val SKIPPED_FILES =
-    setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories")
+    setOf("clipboard_history", "hidden_screen_brightness", "collapsible_categories", NvdaRemotePrefs.SECRETS)
   private val SKIPPED_FILE_PREFIXES = listOf("backtalk_script", "theme_editor_")
 
   /**

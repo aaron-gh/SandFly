@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.screenreader.migration.MigrationFiles
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemotePrefs
 import io.github.aaron_gh.sandfly.screenreader.placemarkers.PlaceMarkerStore
 import io.github.aaron_gh.sandfly.screenreader.quicksettings.SystemTiles
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi
@@ -117,6 +118,8 @@ object SettingsBackup {
       SandflyAccount.PREFS,
       SoundThemeOrigins.PREFS,
       PlaceMarkerStore.FILE,
+      // The NVDA Remote channel key and the certificates trusted on this phone.
+      NvdaRemotePrefs.SECRETS,
     )
 
   /** Files of libraries, such as Google Play services and WebView, which hold their own state. */
