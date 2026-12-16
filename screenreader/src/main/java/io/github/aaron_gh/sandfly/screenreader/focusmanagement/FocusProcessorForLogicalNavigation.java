@@ -884,6 +884,13 @@ public class FocusProcessorForLogicalNavigation {
     if (lastQueued != null && goesForward(lastQueued.first) != goesForward(navigationAction)) {
       // A swipe back after a waiting swipe takes that swipe back.
       deferredNavigations.pollLast();
+      if (navigationSerial == drainRecoveryQueueAt && recoveryMovesLeft > deferredNavigations.size()) {
+        // A cancelled move must not give a new arrival its place in the snapshot.
+        recoveryMovesLeft--;
+        if (recoveryMovesLeft == 0) {
+          drainRecoveryQueueAt = -1;
+        }
+      }
       LogUtils.d(TAG, "A swipe the other way takes back the last waiting swipe.");
       return true;
     }
@@ -941,8 +948,11 @@ public class FocusProcessorForLogicalNavigation {
 
   // Only the swipe whose page was recovered can use its special follow-up page.
   private int recoveredPageAt = -1;
-  // Moves waiting behind it visit each target in turn, even if they scroll again.
+  // Snapshot the queue only when the scroll finishes. The last of those moves may scroll
+  // once more. Snapshot its waiters too, but don't extend this to later pages of the list.
   private int drainRecoveryQueueAt = -1;
+  private int recoveryMovesLeft;
+  private boolean drainingLastScroll;
 
   private void runDeferredNavigations() {
     if (deferredNavigations.isEmpty()) {
@@ -959,15 +969,20 @@ public class FocusProcessorForLogicalNavigation {
       deferredNavigations.clear();
       return;
     }
+    boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
+    if (afterRecovery && recoveryMovesLeft == 0) {
+      recoveryMovesLeft = deferredNavigations.size();
+      drainingLastScroll = navigationSerial != recoveredPageAt;
+    }
     Pair<NavigationAction, EventId> next = deferredNavigations.poll();
     LogUtils.d(TAG, "Running a swipe that waited for the list.");
-    boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
     navigationSerial++;
     runNavigationAction(next.first, next.second, /* batchWaiting= */ !afterRecovery);
-    // The last waiting swipe can itself start a scroll. Swipes arriving before it
-    // finds its target are still waiting for this sequence to finish.
-    if (afterRecovery && (!deferredNavigations.isEmpty() || isSwipeScrollPending())) {
-      drainRecoveryQueueAt = navigationSerial;
+    if (afterRecovery) {
+      recoveryMovesLeft--;
+      if (recoveryMovesLeft > 0 || (!drainingLastScroll && isSwipeScrollPending())) {
+        drainRecoveryQueueAt = navigationSerial;
+      }
     }
     if (!deferredNavigations.isEmpty()) {
       earlyScrollCheckHandler.postDelayed(this::runDeferredNavigations, FRAME_MS);
@@ -9456,6 +9471,7 @@ public class FocusProcessorForLogicalNavigation {
       scrollCallback.isRecoveryJump = true;
       recoveredPageAt = navigationSerial;
       drainRecoveryQueueAt = navigationSerial;
+      recoveryMovesLeft = 0;
       LogUtils.d(TAG, "Unmoved forward page: revealing the second row to continue from focus.");
     } else {
       // The rejected position request already cleared scrollCallback.
