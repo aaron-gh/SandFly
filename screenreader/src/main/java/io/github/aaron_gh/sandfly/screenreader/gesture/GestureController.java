@@ -191,6 +191,7 @@ import io.github.aaron_gh.sandfly.screenreader.braillecommands.BrailleCommands;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingAppLauncher;
 import io.github.aaron_gh.sandfly.screenreader.applauncher.KeyboardAppSearch;
 import io.github.aaron_gh.sandfly.screenreader.handwriting.HandwritingCommand;
+import io.github.aaron_gh.sandfly.screenreader.nvdaremote.NvdaRemote;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.sandflyai.SandflyAi;
 import io.github.aaron_gh.sandfly.screenreader.speech.LanguageSwitchCommands;
@@ -1913,6 +1914,10 @@ public class GestureController {
           focused,
           message ->
               pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.requestedSpeech(message)));
+    } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_connect))) {
+      NvdaRemote.toggleConnection();
+    } else if (action.equals(service.getString(R.string.shortcut_value_nvda_remote_switch))) {
+      NvdaRemote.switchInput();
     } else if (action.equals(service.getString(R.string.shortcut_value_toggle_scripts))) {
       @Nullable Boolean scriptsOn = Scripts.toggleAll();
       int message =

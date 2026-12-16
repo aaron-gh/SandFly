@@ -4899,6 +4899,14 @@
   <string name="shortcut_value_toggle_scripts" translatable="false">TOGGLE_SCRIPTS</string>
   <string name="shortcut_value_nvda_remote_connect" translatable="false">NVDA_REMOTE_CONNECT</string>
   <string name="shortcut_value_nvda_remote_switch" translatable="false">NVDA_REMOTE_SWITCH</string>
+  <string-array name="pref_nvda_remote_mode_entries" translatable="false">
+    <item>@string/nvda_remote_mode_controlled</item>
+    <item>@string/nvda_remote_mode_controls</item>
+  </string-array>
+  <string-array name="pref_nvda_remote_mode_values" translatable="false">
+    <item>controlled</item>
+    <item>controls</item>
+  </string-array>
   <string name="shortcut_value_announce_current_title" translatable="false">ANNOUNCE_CURRENT_TITLE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase" translatable="false">REPEAT_LAST_SPOKEN_PHRASE</string>
   <string name="shortcut_value_repeat_last_spoken_phrase_slower" translatable="false">REPEAT_LAST_SPOKEN_PHRASE_SLOWER</string>

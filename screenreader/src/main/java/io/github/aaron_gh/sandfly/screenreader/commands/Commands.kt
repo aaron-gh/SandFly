@@ -1497,6 +1497,16 @@ object Commands {
           available = !wear && !FormFactorUtils.isAndroidTv(),
         )
         gesture(R.string.shortcut_value_toggle_scripts, R.string.shortcut_toggle_scripts)
+        gesture(
+          R.string.shortcut_value_nvda_remote_connect,
+          R.string.shortcut_nvda_remote_connect,
+          available = !wear,
+        )
+        gesture(
+          R.string.shortcut_value_nvda_remote_switch,
+          R.string.shortcut_nvda_remote_switch,
+          available = !wear,
+        )
         gesture(R.string.shortcut_value_script_commands, R.string.shortcut_script_commands)
         gesture(R.string.shortcut_value_verbosity_settings, R.string.title_pref_selector_verbosity)
         gesture(R.string.shortcut_value_turn_off_sandfly, R.string.turn_off_sandfly)
