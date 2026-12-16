@@ -193,6 +193,8 @@
     <string name="menu_add_submenu">Add submenu</string>
     <!-- Button that makes a new custom menu. [CHAR LIMIT=40] -->
     <string name="menu_add_menu">Add menu</string>
+    <!-- Setting on the SandFly menu screen, a custom menu screen and the Macros screen: whether the menu or the lists of macros show as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
+    <string name="list_show_as">Show as</string>
     <!-- Hint of the text field for the name of a menu or submenu. [CHAR LIMIT=40] -->
     <string name="menu_name">Name</string>
     <!-- Action on a submenu in a menu: shows what is in it. [CHAR LIMIT=40] -->

@@ -161,6 +161,12 @@ class CommandMenuFragment :
       }
     }
 
+    if (place.parent == null && !CommandMenus.isControl(place.menuId) && ListGrid.isAvailable()) {
+      screen.showAs(R.string.list_show_as, ListGrid.isMenu(prefs, place.menuId)) { grid ->
+        ListGrid.setMenu(prefs, place.menuId, grid)
+        rebuild()
+      }
+    }
     if (isSandflyTop) {
       generalOptions.forEach { option ->
         option.parent?.removePreference(option)

@@ -42,6 +42,7 @@ import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import android.view.ContextThemeWrapper;
@@ -68,6 +69,7 @@ import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.actor.DimScreenActor;
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus;
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid;
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
@@ -141,6 +143,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
   private List<CommandMenus.Node> commandNodes = ImmutableList.of();
   private @Nullable String commandMenuTitle;
   private boolean openSingleItem;
+  // Whether the COMMANDS menu to show, and its submenus, show as a grid.
+  private boolean commandsAsGrid;
+  // Whether the menu shown, and its submenus, show as a grid.
+  private boolean asGrid;
   // What CHOICES menus show.
   private List<String> choices = ImmutableList.of();
   private @Nullable String choicesTitle;
@@ -217,6 +223,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandNodes = menu.getItems();
     commandMenuTitle = menu.getName();
     openSingleItem = false;
+    commandsAsGrid =
+        ListGrid.isMenu(SharedPreferencesUtils.getSharedPreferences(service), menu.getId());
     return showMenu(COMMANDS, eventId);
   }
 
@@ -230,6 +238,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandNodes = folder.getChildren();
     commandMenuTitle = folder.getName();
     openSingleItem = false;
+    commandsAsGrid =
+        ListGrid.isFolder(SharedPreferencesUtils.getSharedPreferences(service), folder.getId());
     return showMenu(COMMANDS, eventId);
   }
 
@@ -241,6 +251,10 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     commandNodes = ImmutableList.of(new CommandMenus.Command(command));
     commandMenuTitle = Commands.label(service, command);
     openSingleItem = true;
+    // The item's submenu shows as it does in the SandFly menu.
+    commandsAsGrid =
+        ListGrid.isMenu(
+            SharedPreferencesUtils.getSharedPreferences(service), CommandMenus.SANDFLY_MENU);
     return showMenu(COMMANDS, eventId);
   }
 
@@ -278,6 +292,14 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
     dismissAll();
     pipeline.returnFeedback(eventId, Feedback.focus(CACHE));
     this.menuId = menuId;
+    if (menuId == CONTEXT) {
+      asGrid =
+          ListGrid.isMenu(
+              SharedPreferencesUtils.getSharedPreferences(service), CommandMenus.SANDFLY_MENU);
+    } else {
+      asGrid = menuId == COMMANDS && commandsAsGrid;
+    }
+    commandsAsGrid = false;
 
     contextMenu = new ContextMenu(service);
     contextMenu.setDefaultListener(
@@ -625,8 +647,11 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
 
   private View prepareCustomView(
       CharSequence[] items, boolean isDimming, ListMenuClickListener listener) {
-    View menuList =
-        createListView(); // On TV this will be a RecyclerView (not a subclass of ListView).
+    Context contextTheme =
+        new ContextThemeWrapper(
+            service, isDimming ? R.style.BlackAlertDialog : R.style.A11yAlertDialogCustomViewTheme);
+    // On TV, and for a grid, this is a RecyclerView (not a subclass of ListView).
+    View menuList = asGrid ? createGridView(contextTheme) : createListView();
     menuList.setId(R.id.sandfly_menu_listview);
     menuList.setBackground(null);
     if (menuList instanceof ListView) {
@@ -643,9 +668,6 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
         service.getResources().getDimensionPixelSize(R.dimen.alertdialog_padding_end),
         service.getResources().getDimensionPixelSize(R.dimen.alertdialog_padding_bottom));
 
-    Context contextTheme =
-        new ContextThemeWrapper(
-            service, isDimming ? R.style.BlackAlertDialog : R.style.A11yAlertDialogCustomViewTheme);
     if (menuList instanceof ListView) {
       ArrayAdapter<CharSequence> listAdapter =
           new ArrayAdapter<>(
@@ -658,10 +680,18 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       RecyclerViewAdapter recyclerAdapter =
           new RecyclerViewAdapter(ImmutableList.copyOf(items), listener);
       ((RecyclerView) menuList).setAdapter(recyclerAdapter);
-      ((RecyclerView) menuList).setLayoutManager(new LinearLayoutManager(menuList.getContext()));
+      ((RecyclerView) menuList)
+          .setLayoutManager(
+              asGrid
+                  // GridLayoutManager tells the screen reader the row and column of each item.
+                  ? new GridLayoutManager(menuList.getContext(), ListGrid.columns(service))
+                  : new LinearLayoutManager(menuList.getContext()));
     }
 
-    menuList.getContext().setTheme(R.style.A11yAlertDialogCustomViewTheme);
+    if (!asGrid) {
+      // The grid has the theme of the dialog already.
+      menuList.getContext().setTheme(R.style.A11yAlertDialogCustomViewTheme);
+    }
     if (FormFactorUtils.isAndroidWear()) {
       // Support Wear rotary input
       menuList.requestFocus();
@@ -697,6 +727,16 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       list.setOverScrollMode(View.OVER_SCROLL_NEVER);
     }
     return list;
+  }
+
+  /** A list of the items in rows of {@link ListGrid#columns} items, its cells themed by {@code theme}. */
+  private View createGridView(Context theme) {
+    RecyclerView grid = new RecyclerView(theme);
+    if (!FormFactorUtils.isAndroidTv()) {
+      // A page scroll past the edge can rebound and scroll the newly focused row away.
+      grid.setOverScrollMode(View.OVER_SCROLL_NEVER);
+    }
+    return grid;
   }
 
   private View createMoreMenuOptionsText(Context contextTheme, boolean isDimming) {
@@ -938,6 +978,8 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
               LayoutInflater.from(viewGroup.getContext())
                   .inflate(
                       R.layout.list_item_simple_framelayout, viewGroup, /* attachToRoot= */ false);
+      // An item as tall as the list would fill it once the dialog gives the list an exact height.
+      view.getLayoutParams().height = WRAP_CONTENT;
       return new ListItemViewHolder(view);
     }
 

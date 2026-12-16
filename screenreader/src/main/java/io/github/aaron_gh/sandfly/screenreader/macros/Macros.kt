@@ -26,6 +26,7 @@ import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceChanges
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandAssignments
 import io.github.aaron_gh.sandfly.screenreader.commands.CommandMenus
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
+import io.github.aaron_gh.sandfly.screenreader.commands.ListGrid
 import io.github.aaron_gh.sandfly.screenreader.gesture.OpenAppActions
 import java.util.UUID
 import java.util.regex.Pattern
@@ -887,7 +888,10 @@ object Macros {
    * another.
    */
   fun unassignFolderIfGone(context: Context, prefs: SharedPreferences, id: String?) {
-    if (id != null && findFolder(prefs, id) == null) CommandAssignments.unassign(context, prefs, folderCommandOf(id))
+    if (id != null && findFolder(prefs, id) == null) {
+      CommandAssignments.unassign(context, prefs, folderCommandOf(id))
+      ListGrid.setFolder(prefs, id, false)
+    }
   }
 
   /**
