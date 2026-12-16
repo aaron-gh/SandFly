@@ -148,6 +148,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.TopAndBottomTap;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TwoStrokeSwipes;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
+import io.github.aaron_gh.sandfly.screenreader.sandflyai.ProHooks;
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts;
 import io.github.aaron_gh.sandfly.screenreader.tutorial.TutorialHooks;
 import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter;
@@ -2193,6 +2194,12 @@ public class TouchInteractionMonitor
         && (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
             || gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD)) {
       // The gesture trainer takes them, instead of a click or a long click on the focus.
+      dispatchGestureToMainThreadAndClear(gestureEvent);
+    } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+        && ProHooks.doGesturesActElsewhere()) {
+      // Remote control: the gesture's command runs on the other phone, or on the mirrored screen's
+      // node; a long press on this screen would reach neither.
+      ReportNotes.activation.add("Double-tap and hold: the gesture's command, for remote control");
       dispatchGestureToMainThreadAndClear(gestureEvent);
     } else if (gestureId == AccessibilityService.GESTURE_DOUBLE_TAP
         && singleTapActivation

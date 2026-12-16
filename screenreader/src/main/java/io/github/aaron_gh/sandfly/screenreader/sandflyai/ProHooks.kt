@@ -42,6 +42,15 @@ object ProHooks {
   /** Told about every accessibility event SandFly receives, on the main thread. */
   @JvmStatic @Volatile var eventListener: ((AccessibilityEvent) -> Unit)? = null
 
+  /**
+   * True while gestures act on another screen than this phone's own, such as a remote-controlled
+   * phone: double-tap and hold then runs its gesture's command, rather than Android's long press
+   * and drag at the focus on this screen. Called on the touch thread.
+   */
+  @JvmStatic @Volatile var gesturesActElsewhere: (() -> Boolean)? = null
+
+  @JvmStatic fun doGesturesActElsewhere(): Boolean = gesturesActElsewhere?.invoke() == true
+
   private val automated = ThreadLocal<Boolean>()
 
   /** Keys, by device and key code, whose press [keyInterceptor] took. */
