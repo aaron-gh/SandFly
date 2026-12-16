@@ -34,6 +34,7 @@ import android.os.SystemClock
 import android.provider.Settings
 import android.widget.Toast
 import androidx.annotation.StringRes
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.IntentCompat
@@ -76,6 +77,7 @@ object Updater {
   private const val NOTIFICATION_ID = 0x0BAC7A1C
   private const val PROGRESS_NOTIFICATION_ID = 0x0BAC7A1D
   private const val CONFIRM_NOTIFICATION_ID = 0x0BAC7A1E
+  private const val MAX_ABANDONED_SESSIONS = 8
   /** The install prompt's notification goes away after this, in case the update was installed. */
   private val CONFIRM_NOTIFICATION_TIMEOUT_MS = TimeUnit.MINUTES.toMillis(10)
   internal const val PREF_LAST_CHECK_TIME = "update_last_check_time"
@@ -347,6 +349,10 @@ object Updater {
       toast(appContext, R.string.update_already_downloading)
       return
     }
+    // The download's progress and the install prompt are notifications.
+    if (context is Activity && !NotificationUtils.hasPostNotificationPermission(appContext)) {
+      NotificationUtils.requestPostNotificationPermissionIfNeeded(context)
+    }
     toast(appContext, R.string.update_downloading)
     downloadExecutor.execute {
       try {
@@ -468,16 +474,23 @@ object Updater {
     context.getSystemService(NotificationManager::class.java)?.cancel(PROGRESS_NOTIFICATION_ID)
   }
 
+  /** Removes the install prompt's notification for [sessionId]. */
+  private fun cancelConfirm(context: Context, sessionId: Int) {
+    context.getSystemService(NotificationManager::class.java)
+      ?.cancel(sessionId.toString(), CONFIRM_NOTIFICATION_ID)
+  }
+
   /**
    * Shows the install prompt in a notification too, since Android doesn't open it from the
    * background on some devices, such as a watch whose screen went off during the download.
    */
-  private fun showConfirmNotification(context: Context, confirmIntent: Intent) {
+  private fun showConfirmNotification(context: Context, confirmIntent: Intent, sessionId: Int) {
     if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+    // One request code per session, so a newer session's prompt doesn't reuse an older one's.
     val pendingIntent =
       PendingIntent.getActivity(
         context,
-        0,
+        sessionId,
         Intent(confirmIntent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
@@ -492,7 +505,7 @@ object Updater {
         .setTimeoutAfter(CONFIRM_NOTIFICATION_TIMEOUT_MS)
         .build()
     context.getSystemService(NotificationManager::class.java)
-      ?.notify(CONFIRM_NOTIFICATION_ID, notification)
+      ?.notify(sessionId.toString(), CONFIRM_NOTIFICATION_ID, notification)
   }
 
   private class WrongPackageException(message: String) : Exception(message)
@@ -503,6 +516,67 @@ object Updater {
 
     constructor(message: String) : super(message)
   }
+
+  /**
+   * The session for [apkPackage]. On Android 12 and later, an update installs without the system
+   * prompt when SandFly is the installer of record, which it is after it installed itself once;
+   * otherwise Android still asks. A move installs a new app, which always needs the prompt.
+   */
+  @VisibleForTesting
+  internal fun createInstallSessionParams(
+    apkPackage: String,
+    kind: AppIdMove.InstallKind,
+  ): PackageInstaller.SessionParams =
+    PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+      setAppPackageName(apkPackage)
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && kind == AppIdMove.InstallKind.UPDATE) {
+        setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+      }
+    }
+
+  /**
+   * Abandons this app's install sessions left by an earlier install that the user didn't confirm,
+   * or that the process ended during. Only one install runs at a time, so none of them is in use.
+   * Returns the IDs of the sessions abandoned.
+   */
+  @VisibleForTesting
+  internal fun abandonStaleSessions(installer: PackageInstaller): List<Int> {
+    val sessions =
+      try {
+        installer.mySessions
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot list install sessions: %s", e)
+        return emptyList()
+      }
+    val abandoned = ArrayList<Int>()
+    for (session in sessions) {
+      try {
+        installer.abandonSession(session.sessionId)
+        abandoned.add(session.sessionId)
+      } catch (e: RuntimeException) {
+        LogUtils.w(TAG, "Cannot abandon install session %d: %s", session.sessionId, e)
+      }
+    }
+    return abandoned
+  }
+
+  /**
+   * Sessions abandoned for a newer install. Android reports each as aborted, which isn't the user
+   * canceling, so no toast is shown for them.
+   */
+  private val abandonedSessions = LinkedHashSet<Int>()
+
+  private fun rememberAbandoned(sessionId: Int) {
+    synchronized(abandonedSessions) {
+      abandonedSessions.add(sessionId)
+      while (abandonedSessions.size > MAX_ABANDONED_SESSIONS) {
+        abandonedSessions.remove(abandonedSessions.first())
+      }
+    }
+  }
+
+  private fun forgetAbandoned(sessionId: Int): Boolean =
+    synchronized(abandonedSessions) { abandonedSessions.remove(sessionId) }
 
   private fun installApk(context: Context, apk: File) {
     val info =
@@ -548,12 +622,14 @@ object Updater {
       LogUtils.w(TAG, "Installing the update through Shizuku failed; installing normally")
     }
     val installer = context.packageManager.packageInstaller
+    // An abandoned session's prompt no longer installs anything.
+    for (stale in abandonStaleSessions(installer)) {
+      rememberAbandoned(stale)
+      cancelConfirm(context, stale)
+    }
     // The session names the APK's app ID: this app's for an update, and the new one for a move,
     // which installs as a new app next to this one.
-    val params =
-      PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
-        setAppPackageName(apkPackage)
-      }
+    val params = createInstallSessionParams(apkPackage, kind)
     val sessionId = installer.createSession(params)
     try {
       installer.openSession(sessionId).use { session ->
@@ -564,6 +640,7 @@ object Updater {
         val intent =
           Intent(context, UpdateReceiver::class.java)
             .setAction(UpdateReceiver.ACTION_INSTALL_STATUS)
+            .addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
             .putExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE, apkPackage)
             .putExtra(
               UpdateReceiver.EXTRA_INSTALLED_VERSION,
@@ -634,6 +711,7 @@ object Updater {
   fun onInstallStatus(context: Context, intent: Intent) {
     val appContext = context.applicationContext
     val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)
+    val sessionId = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
     when (status) {
       PackageInstaller.STATUS_PENDING_USER_ACTION -> {
         val confirmIntent =
@@ -642,7 +720,7 @@ object Updater {
           toast(appContext, R.string.update_install_failed)
           return
         }
-        showConfirmNotification(appContext, confirmIntent)
+        showConfirmNotification(appContext, confirmIntent, sessionId)
         try {
           appContext.startActivity(confirmIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
@@ -653,19 +731,22 @@ object Updater {
       // For an update, the system stops Backtalk to replace it, and restarts the service if it
       // was on. A move installs a new app, and this one keeps running until that one is on.
       PackageInstaller.STATUS_SUCCESS -> {
+        cancelConfirm(appContext, sessionId)
         val installed = intent.getStringExtra(UpdateReceiver.EXTRA_INSTALLED_PACKAGE)
         if (installed != null && installed != appContext.packageName) {
           onMoved(appContext, installed)
         }
       }
       PackageInstaller.STATUS_FAILURE_ABORTED -> {
+        cancelConfirm(appContext, sessionId)
         // Some installers report an abort after the install finished. Stay quiet if the
         // installed version is already the one this session was installing.
-        if (!isInstalled(appContext, intent)) {
+        if (!forgetAbandoned(sessionId) && !isInstalled(appContext, intent)) {
           toast(appContext, R.string.update_install_canceled)
         }
       }
       else -> {
+        cancelConfirm(appContext, sessionId)
         LogUtils.e(
           TAG,
           "Install failed with status %d: %s",
