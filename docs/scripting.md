@@ -27,7 +27,7 @@ Scripts run on phones and tablets. Watches and TVs don't run scripts.
 
 ### API versions
 
-This document describes script API version 9. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 9 only add to version 1; nothing a version 1 script uses has changed.
+This document describes script API version 10. `sf.apiVersion` gives the version of the SandFly a script runs in. Items added after version 1 are marked with the version that added them, such as *Version 2*. Set `minApiVersion` in the manifest to the highest version marked on anything the script uses. Versions 2 to 10 only add to version 1; nothing a version 1 script uses has changed.
 
 ## Write your first script
 
@@ -370,6 +370,8 @@ Text fields match the text of the item without trimming, except `contains` and `
 
 Hooks, commands, actions and `sf.screen` give items. An item is a snapshot: its fields don't change when the screen does. Call `item:refresh()` for a new one. A field the item doesn't have is `nil`.
 
+*Version 10.* The items given to `onFocus`, `onActions` and reading controls with actions get each field from SandFly when the script first uses it, so a field first used after `item:refresh()`, or after another call gave the same item, has the newer value. `rawget` and `next` on such an item give only the fields used so far; `pairs` and `json.encode` give all of them. SandFly keeps the last 500 items given to a script; a field first used after the item was dropped is `nil`.
+
 | Field | Value |
 |---|---|
 | `text`, `contentDescription`, `hint`, `stateDescription` | Text. The text of a password field is `nil` without the `passwords` permission. |
@@ -465,7 +467,7 @@ stop() -- removes it
 
 | Hook | Called | Arguments | Permission |
 |---|---|---|---|
-| `sf.onFocus` | Before SandFly speaks a focused item. | The item, and the text SandFly will say. | `screen` |
+| `sf.onFocus` | Before SandFly speaks a focused item. *Version 10:* only for the items a [filter](#filters-on-items) takes, when given one. | The item, and the text SandFly will say. | `screen` |
 | `sf.onSpeech` | Before SandFly says anything. | The text. | `speech` |
 | `sf.onNotification` | Before SandFly speaks a notification or toast of any app. | `{ package, toast, title, text, category }`, and the text. `toast` is `true` for a toast. | `notifications` |
 | `sf.onAnnouncement` | Before SandFly speaks an announcement of an app the script runs in. | `{ package, text }`, and the text. | `screen` |
@@ -481,7 +483,7 @@ stop() -- removes it
 | `sf.onSettingChange` | When one of the settings of the script changes, by the user or by `sf.settings.set`. | The key and the new value. | none |
 | `sf.onButton` | When the user presses a button setting of the script. | The key. | none |
 | `sf.onAudioDevice` | *Version 9.* About 1.5 seconds after an audio output, such as Bluetooth or wired headphones, connects or disconnects. Outputs connected when SandFly starts don't count, nor one that disconnects and connects again within that time. | `{ name, type, connected }`. `type` is `'bluetooth'`, which includes hearing aids, or `'wired'`, which includes USB audio. `connected` is `false` when it disconnected. | none |
-| `sf.onActions` | When SandFly builds the Actions menu for an item. | The item. Return a list of `{ title, run }`. | `input` |
+| `sf.onActions` | When SandFly builds the Actions menu for an item. *Version 10:* only for the items a [filter](#filters-on-items) takes, when given one. | The item. Return a list of `{ title, run }`. | `input` |
 
 `node` is the item the event came from, or `nil`. The text of a password field is `nil` without the `passwords` permission. Hooks with `node` get events only from the apps the script runs in. Events from SandFly itself never reach scripts. SandFly drops `onEvent` events while 100 are waiting for the script.
 
@@ -496,6 +498,23 @@ sf.onActions(function(row)
   if reply then
     return { { title = 'Reply', first = true, run = function() reply:click() end } }
   end
+end)
+```
+
+### Filters on items
+
+*Version 10.* `sf.onFocus` and `sf.onActions` take a filter before the function: `sf.onFocus(filter, fn)`. The function is called only for items whose id the filter takes, and SandFly doesn't call the script at all for an item that none of the hook's functions take. Without a filter, the function is called for every item, and SandFly calls the script for every item.
+
+| Key | Value | Takes an item |
+|---|---|---|
+| `id` | text, or a list of texts | whose id is one of them. An id without a colon is compared with the part after `:id/`, as in rules. |
+| `idContains` | text, or a list of texts | whose id contains one of them, with case. |
+
+A filter needs `id`, `idContains` or both, each with up to 100 texts. An item without an id, or every item without the `screen` permission, isn't taken.
+
+```lua
+sf.onFocus({ id = 'timestamp' }, function(item, text)
+  return { before = 'Sent' }
 end)
 ```
 

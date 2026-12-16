@@ -17,7 +17,7 @@ the License.
 -- Runs once in each script's Lua state, before the script. It builds the table the script runs
 -- in, with the sf API, and keeps everything else, including the host functions, out of reach.
 
-local host_call, read_module, overtime, with_java, memory_kb = ...
+local host_call, read_module, overtime, with_java, memory_kb, host_node_field, host_node_fields = ...
 
 local G = _G
 local assert, error, getmetatable, ipairs, next, pairs, pcall, rawequal, rawget, rawlen, rawset,
@@ -667,8 +667,81 @@ env._G = env
 -- Items.
 
 local Node = {}
-Node.__index = Node
 Node.__metatable = false
+
+-- Items given to onFocus, onActions and reading controls with actions read each field from SandFly
+-- when it is first used, instead of all of them at each focus. lazy has the handle of each such item
+-- until all its fields are read.
+local lazy_node
+do
+  local lazy = setmetatable({}, { __mode = 'k' })
+  local NODE_FIELDS = {}
+  for _, key in ipairs({
+    'text', 'contentDescription', 'hint', 'stateDescription', 'className', 'role', 'packageName',
+    'windowId', 'bounds', 'childCount', 'selectionStart', 'selectionEnd', 'checkable', 'checked',
+    'clickable', 'longClickable', 'focusable', 'focused', 'accessibilityFocused', 'selected', 'enabled',
+    'editable', 'password', 'scrollable', 'visible', 'heading', 'actions', 'roleDescription', 'error',
+    'tooltip', 'paneTitle', 'containerTitle', 'uniqueId', 'multiLine', 'maxTextLength', 'inputType',
+    'dismissable', 'contentInvalid', 'textSelectable', 'importantForAccessibility',
+    'screenReaderFocusable', 'liveRegion', 'drawingOrder', 'range', 'collection', 'collectionItem',
+  }) do
+    NODE_FIELDS[key] = true
+  end
+
+  -- Reads every field of a lazy item into it, keeping the ones the script set.
+  local function materialize(item)
+    local state = lazy[item]
+    if not state then
+      return
+    end
+    lazy[item] = nil
+    local ok, fields = host_node_fields(state.handle)
+    if not ok then
+      error(fields, 3)
+    end
+    for k, v in next, fields or {} do
+      if rawget(item, k) == nil then
+        rawset(item, k, v)
+      end
+    end
+  end
+
+  Node.__index = function(self, key)
+    local method = Node[key]
+    if method ~= nil then
+      return method
+    end
+    local state = lazy[self]
+    if not state or not NODE_FIELDS[key] or state.missing[key] then
+      return nil
+    end
+    local ok, value = host_node_field(state.handle, key)
+    if not ok then
+      error(value, 2)
+    end
+    if value == nil then
+      state.missing[key] = true
+    else
+      rawset(self, key, value)
+    end
+    return value
+  end
+
+  Node.__pairs = function(self)
+    materialize(self)
+    return next, self, nil
+  end
+
+  -- An item whose fields are read when used, with its handle and id, or nil without a handle.
+  lazy_node = function(handle, view_id)
+    if handle == nil then
+      return nil
+    end
+    local item = setmetatable({ handle = handle, id = view_id }, Node)
+    lazy[item] = { handle = handle, missing = {} }
+    return item
+  end
+end
 
 local function node(snapshot)
   if type(snapshot) ~= 'table' then
@@ -835,6 +908,108 @@ local function handler_name(name)
   return 'on' .. upper(sub(name, 1, 1)) .. sub(name, 2)
 end
 
+-- Hooks whose functions can take a filter on the id of the item. SandFly gives the filters of all
+-- of a hook's functions with the hook names, and calls the script only for items one of them takes.
+local FILTERED_HOOKS = { focus = true, actions = true }
+local MAX_FILTER_IDS = 100
+
+-- The texts of a filter's key, as a list, or nil and what is wrong.
+local function filter_texts(value, key)
+  if value == nil then
+    return nil
+  end
+  if type(value) == 'string' then
+    value = { value }
+  end
+  local wrong = key .. ' is a text or a list of texts'
+  if type(value) ~= 'table' then
+    return nil, wrong
+  end
+  local list = {}
+  for _, text in ipairs(value) do
+    if type(text) ~= 'string' or text == '' then
+      return nil, wrong
+    end
+    list[#list + 1] = text
+  end
+  if #list > MAX_FILTER_IDS then
+    return nil, key .. ' takes up to ' .. MAX_FILTER_IDS .. ' texts'
+  end
+  return #list > 0 and list or nil
+end
+
+-- { id, idContains } from a script, or nil and what is wrong.
+local function filter_of(spec)
+  for key in pairs(spec) do
+    if key ~= 'id' and key ~= 'idContains' then
+      return nil, 'A filter has id and idContains, not ' .. tostring(key)
+    end
+  end
+  local ids, wrong = filter_texts(rawget(spec, 'id'), 'id')
+  if wrong then
+    return nil, wrong
+  end
+  local parts
+  parts, wrong = filter_texts(rawget(spec, 'idContains'), 'idContains')
+  if wrong then
+    return nil, wrong
+  end
+  if not ids and not parts then
+    return nil, 'A filter needs id or idContains'
+  end
+  return { id = ids, idContains = parts }
+end
+
+-- Whether the item with the id view_id passes filter. An id without a colon is compared with the
+-- part after :id/, as in rules.
+local function filter_takes(filter, view_id)
+  if not filter then
+    return true
+  end
+  if type(view_id) ~= 'string' then
+    return false
+  end
+  local _, e = find(view_id, ':id/', 1, true)
+  local short = e and sub(view_id, e + 1) or view_id
+  for _, id in ipairs(filter.id or {}) do
+    if id == (find(id, ':', 1, true) and view_id or short) then
+      return true
+    end
+  end
+  for _, part in ipairs(filter.idContains or {}) do
+    if find(view_id, part, 1, true) then
+      return true
+    end
+  end
+  return false
+end
+
+-- The filter of each hook whose functions all have one, joined.
+local function hook_filters()
+  local filters = {}
+  for name in pairs(FILTERED_HOOKS) do
+    local list = handlers[name]
+    local ids, parts = {}, {}
+    local all = #list > 0
+    for _, handler in ipairs(list) do
+      if not handler.filter then
+        all = false
+        break
+      end
+      for _, id in ipairs(handler.filter.id or {}) do
+        ids[#ids + 1] = id
+      end
+      for _, part in ipairs(handler.filter.idContains or {}) do
+        parts[#parts + 1] = part
+      end
+    end
+    if all then
+      filters[name] = { id = ids, idContains = parts }
+    end
+  end
+  return filters
+end
+
 local function sync_hooks()
   local names, ids = {}, {}
   for _, name in ipairs(HOOKS) do
@@ -851,20 +1026,30 @@ local function sync_hooks()
     controls[#controls + 1] = id
   end
   sort(controls)
-  send('hooks', { names = names, commands = ids, controls = controls })
+  send('hooks', { names = names, commands = ids, controls = controls, filters = hook_filters() })
 end
 
 local function listen(name)
-  return function(fn)
+  return function(first, second)
+    local fn, filter = first, nil
+    if FILTERED_HOOKS[name] and type(first) == 'table' then
+      local wrong
+      filter, wrong = filter_of(first)
+      if not filter then
+        error(handler_name(name) .. ': ' .. wrong, 2)
+      end
+      fn = second
+    end
     if type(fn) ~= 'function' then
       error(handler_name(name) .. ' needs a function', 2)
     end
     local list = handlers[name]
-    list[#list + 1] = fn
+    local handler = { fn = fn, filter = filter }
+    list[#list + 1] = handler
     sync_hooks()
     return function()
-      for i, f in ipairs(list) do
-        if f == fn then
+      for i, h in ipairs(list) do
+        if h == handler then
           remove(list, i)
           sync_hooks()
           return
@@ -937,8 +1122,8 @@ local function call_now(where, fn, ...)
 end
 
 local function notify(name, ...)
-  for _, fn in ipairs(handlers[name]) do
-    spawn(handler_name(name), fn, ...)
+  for _, handler in ipairs(handlers[name]) do
+    spawn(handler_name(name), handler.fn, ...)
   end
 end
 
@@ -966,10 +1151,13 @@ local function speech_of(result, text)
   return concat(parts, ' ')
 end
 
-local function rewrite(name, args_of, input)
+-- view_id is the id of the item the speech is for, which the filters of the functions look at.
+local function rewrite(name, args_of, input, view_id)
   local text = input
-  for _, fn in ipairs(handlers[name]) do
-    text = speech_of(call_now(handler_name(name), fn, args_of(text)), text)
+  for _, handler in ipairs(handlers[name]) do
+    if filter_takes(handler.filter, view_id) then
+      text = speech_of(call_now(handler_name(name), handler.fn, args_of(text)), text)
+    end
   end
   if text == input then
     return nil
@@ -1047,25 +1235,26 @@ local function keep_offer(offered, control)
   return offer
 end
 
-local function offer_actions(data)
-  local item = node(data.node)
+local function offer_actions(item)
   local offered, titles, first = {}, {}, {}
-  for _, fn in ipairs(handlers.actions) do
-    collect(call_now('onActions', fn, item), item, offered, titles, first)
+  local view_id = item and rawget(item, 'id')
+  for _, handler in ipairs(handlers.actions) do
+    if filter_takes(handler.filter, view_id) then
+      collect(call_now('onActions', handler.fn, item), item, offered, titles, first)
+    end
   end
   return { offer = keep_offer(offered), titles = titles, first = first }
 end
 
-local function offer_control_actions(data)
-  local fn = reading_controls[data.id]
+local function offer_control_actions(id, item)
+  local fn = reading_controls[id]
   if not fn then
-    drop_control_offer(data.id)
+    drop_control_offer(id)
     return { titles = {} }
   end
-  local item = node(data.node)
   local offered, titles = {}, {}
   collect(call_now('onReadingControl', fn, item), item, offered, titles, {})
-  return { offer = keep_offer(offered, data.id), titles = titles }
+  return { offer = keep_offer(offered, id), titles = titles }
 end
 
 local function run_action(data)
@@ -1964,9 +2153,6 @@ local function plain(name)
 end
 
 local dispatchers = {
-  focus = function(data)
-    return rewrite('focus', function(text) return node(data.arg), text end, data.text)
-  end,
   speech = function(data)
     return rewrite('speech', function(text) return text end, data.text)
   end,
@@ -1987,8 +2173,6 @@ local dispatchers = {
   settingChange = function(data) notify('settingChange', data.key, data.value) end,
   button = function(data) notify('button', data.key) end,
   command = run_command,
-  actions = offer_actions,
-  controlActions = offer_control_actions,
   dialogEvent = form_event,
   runAction = run_action,
   timer = run_timer,
@@ -2006,6 +2190,34 @@ function G.__sf_dispatch(text)
     return nil
   end
   return json.encode(result)
+end
+
+-- Hooks given an item, which SandFly passes as its handle and id, read lazily, with the other data.
+do
+  local item_dispatchers = {
+    focus = function(item, view_id, data)
+      return rewrite('focus', function(text) return item, text end, data.text, view_id)
+    end,
+    actions = function(item)
+      return offer_actions(item)
+    end,
+    controlActions = function(item, _, data)
+      return offer_control_actions(data.id, item)
+    end,
+  }
+
+  function G.__sf_dispatch_item(kind, handle, view_id, text)
+    local dispatcher = item_dispatchers[kind]
+    if not dispatcher then
+      return nil
+    end
+    local item = lazy_node(handle, view_id)
+    local result = dispatcher(item, item and view_id, json.decode(text))
+    if result == nil then
+      return nil
+    end
+    return json.encode(result)
+  end
 end
 
 function G.__sf_main(source, name)

@@ -24,6 +24,8 @@ import party.iroiro.luajava.JFunction
 import party.iroiro.luajava.Lua
 import party.iroiro.luajava.LuaException
 import party.iroiro.luajava.lua54.Lua54
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * One script's Lua 5.4 state, through LuaJava.
@@ -55,12 +57,25 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
     /** Whether the script's current call has run out of time. */
     fun isOvertime(): Boolean
+
+    /**
+     * The field [key] of the item with [handle], as [NodeBridge.snapshot] gives it, or null when it
+     * has none or the item is no longer kept. Throws [ScriptError].
+     */
+    fun nodeField(handle: Int, key: String): Any? = null
+
+    /** Every field of the item with [handle], or null when it is no longer kept. */
+    fun nodeFields(handle: Int): JSONObject? = null
   }
 
   /** An error the script raised, or that stopped it. */
   class ScriptError(message: String, val interrupted: Boolean = false) : Exception(message)
 
   private var lua: Lua? = Lua54()
+
+  // Text pushed to Lua as UTF-8, reused up to MAX_REUSED_BYTES. Used only while mainState is
+  // held, which every call into the state, and LuaJava's proxies, hold.
+  private var utf8Buffer: ByteBuffer? = null
 
   /** The allocator's budget for the state, or 0 when there is none. */
   private var memory = 0L
@@ -94,7 +109,9 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
         state.push(overtimeFunction)
         state.push(withJava)
         state.push(memoryLimitBytes / 1024)
-        enforcingMemory { state.pCall(5, 0) }
+        state.push(nodeFieldFunction)
+        state.push(nodeFieldsFunction)
+        enforcingMemory { state.pCall(7, 0) }
       }
     }
   }
@@ -108,6 +125,30 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
   /** Calls the prelude's dispatcher with an event as JSON, and returns its answer, if any. */
   @Throws(ScriptError::class)
   fun dispatch(json: String): String? = callGlobal("__sf_dispatch", "dispatch", json)
+
+  /**
+   * Calls the prelude's dispatcher for a hook given an item, such as `focus`, with the item as its
+   * [handle] and [viewId], whose other fields the script reads when it uses them, and the rest of
+   * the event as JSON. Without a handle, the hook is given `nil`.
+   */
+  @Throws(ScriptError::class)
+  fun dispatchWithItem(type: String, handle: Int?, viewId: String?, json: String): String? {
+    val state = open()
+    synchronized(state.mainState) {
+      return run(state, type) {
+        val top = state.top
+        state.getGlobal("__sf_dispatch_item")
+        pushText(state, type)
+        if (handle == null) state.pushNil() else state.push(handle.toLong())
+        if (viewId == null) state.pushNil() else pushText(state, viewId)
+        pushText(state, json)
+        enforcingMemory { state.pCall(4, 1) }
+        val result = if (state.isString(-1)) readText(state, -1) else null
+        state.top = top
+        result
+      }
+    }
+  }
 
   override fun close() {
     val state = lua ?: return
@@ -176,11 +217,29 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   private fun utf8(text: String): ByteBuffer {
     val bytes = text.toByteArray()
-    return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    if (bytes.size > MAX_REUSED_BYTES) {
+      return ByteBuffer.allocateDirect(bytes.size).put(bytes).also { it.flip() }
+    }
+    val kept = utf8Buffer
+    val buffer =
+      if (kept != null && kept.capacity() >= bytes.size) {
+        kept
+      } else {
+        val size = maxOf(bytes.size, MIN_REUSED_BYTES, (kept?.capacity() ?: 0) * 2)
+        ByteBuffer.allocateDirect(size.coerceAtMost(MAX_REUSED_BYTES)).also { utf8Buffer = it }
+      }
+    buffer.clear()
+    buffer.put(bytes).flip()
+    return buffer
   }
 
   private fun pushText(state: Lua, text: String) {
-    state.push(utf8(text))
+    // ASCII without NUL is the same in the modified UTF-8 LuaJava pushes Java strings as.
+    if (text.all { it in '\u0001'..'\u007f' }) {
+      state.push(text)
+    } else {
+      state.push(utf8(text))
+    }
   }
 
   private fun readText(state: Lua, index: Int): String? {
@@ -212,6 +271,82 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
     return 2
   }
 
+  // Gives true and a field of an item, or false and an error message.
+  private val nodeFieldFunction = JFunction { state ->
+    inJava {
+      val handle = state.toInteger(1).toInt()
+      val key = readText(state, 2).orEmpty()
+      answer(state) { host.nodeField(handle, key) }
+    }
+  }
+
+  // Gives true and a table of every field of an item, or nil when it is gone, or false and an error.
+  private val nodeFieldsFunction = JFunction { state ->
+    inJava {
+      val handle = state.toInteger(1).toInt()
+      answer(state) { host.nodeFields(handle) }
+    }
+  }
+
+  /** Pushes true and what [get] gives, or false and the message of its error. */
+  private inline fun answer(state: Lua, get: () -> Any?): Int {
+    val value =
+      try {
+        get()
+      } catch (e: ScriptError) {
+        state.push(false)
+        pushText(state, e.message.orEmpty())
+        return 2
+      } catch (e: RuntimeException) {
+        state.push(false)
+        pushText(state, e.message ?: e.toString())
+        return 2
+      }
+    state.push(true)
+    pushValue(state, value)
+    return 2
+  }
+
+  /**
+   * Pushes a JSON value as the prelude's json.decode gives it for its JSON text: null as nil, and a
+   * whole number as an integer, as org.json writes it without a fraction.
+   */
+  private fun pushValue(state: Lua, value: Any?) {
+    when (value) {
+      null,
+      JSONObject.NULL -> state.pushNil()
+      is Boolean -> state.push(value)
+      is String -> pushText(state, value)
+      is Int,
+      is Long,
+      is Short,
+      is Byte -> state.push((value as Number).toLong())
+      is Number -> {
+        val number = value.toDouble()
+        when {
+          !number.isFinite() -> state.pushNil()
+          number == number.toLong().toDouble() -> state.push(number.toLong())
+          else -> state.push(number as Number)
+        }
+      }
+      is JSONObject -> {
+        state.createTable(0, value.length())
+        for (key in value.keys()) {
+          pushValue(state, value.opt(key))
+          state.setField(-2, key)
+        }
+      }
+      is JSONArray -> {
+        state.createTable(value.length(), 0)
+        for (i in 0 until value.length()) {
+          pushValue(state, value.opt(i))
+          state.rawSetI(-2, i + 1)
+        }
+      }
+      else -> pushText(state, value.toString())
+    }
+  }
+
   // Gives a Lua file's text from the script's package, or nothing.
   private val moduleFunction = JFunction { state ->
     inJava {
@@ -235,6 +370,8 @@ class LuaEngine(private val host: Host, private val withJava: Boolean) : Closeab
 
   companion object {
     private const val TAG = "LuaEngine"
+    private const val MIN_REUSED_BYTES = 4 * 1024
+    private const val MAX_REUSED_BYTES = 64 * 1024
 
     /** Raised by the prelude's hook. The script can't catch either. */
     const val OUT_OF_TIME = "The script ran out of time"

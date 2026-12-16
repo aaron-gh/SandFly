@@ -189,10 +189,7 @@ class ScriptManager(
     if (!speechHooks.hasListeners("focus")) {
       return said
     }
-    @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
-    return speechHooks.rewrite("focus", (said ?: speech).toString()) {
-      it.snapshotIfAllowed(copy)
-    } ?: said
+    return speechHooks.rewriteFocus(node, (said ?: speech).toString()) ?: said
   }
 
   override fun rewriteEventSpeech(event: AccessibilityEvent, speech: CharSequence): CharSequence? {
@@ -228,6 +225,8 @@ class ScriptManager(
   override fun ordersNodes(): Boolean = rules.ordersNodes
 
   override fun isHidden(node: AccessibilityNodeInfoCompat): Boolean = rules.isHidden(node)
+
+  override fun isGrouped(node: AccessibilityNodeInfoCompat): Boolean = rules.isGrouped(node)
 
   override fun isSilenced(node: AccessibilityNodeInfoCompat): Boolean = rules.isSilenced(node)
 

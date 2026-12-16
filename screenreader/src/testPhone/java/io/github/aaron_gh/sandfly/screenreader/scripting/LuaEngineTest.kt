@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.scripting
 
 import java.io.File
+import org.json.JSONArray
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -36,6 +37,10 @@ class LuaEngineTest {
     val modules = mutableMapOf<String, String>()
     val errors = mutableListOf<String>()
     var deadline = Long.MAX_VALUE
+    /** The fields of the items given to hooks, by handle, and the fields the script read. */
+    val items = mutableMapOf<Int, JSONObject>()
+    val reads = mutableListOf<String>()
+    var fieldError: String? = null
 
     override fun call(method: String, json: String?): String? {
       val args = json?.let { JSONObject(it) }
@@ -55,6 +60,17 @@ class LuaEngineTest {
     override fun loadModule(name: String): ByteArray? = modules[name]?.toByteArray()
 
     override fun isOvertime(): Boolean = System.nanoTime() / 1_000_000 > deadline
+
+    override fun nodeField(handle: Int, key: String): Any? {
+      reads += key
+      fieldError?.let { throw LuaEngine.ScriptError(it) }
+      return items[handle]?.opt(key)
+    }
+
+    override fun nodeFields(handle: Int): JSONObject? {
+      reads += "*"
+      return items[handle]
+    }
 
     fun spoken(): List<String> =
       calls.filter { it.first == "speak" }.map { it.second!!.getString("text") }
@@ -84,6 +100,13 @@ class LuaEngineTest {
 
   private fun dispatch(type: String, data: Any?): String? =
     engine!!.dispatch(JSONObject().put("type", type).put("data", data ?: JSONObject.NULL).toString())
+
+  /** Calls a hook given an item, which the script reads from [Host.items], as SandFly gives it. */
+  private fun dispatchItem(type: String, node: JSONObject?, data: JSONObject = JSONObject()): String? {
+    val handle = node?.takeIf { it.has("handle") }?.getInt("handle")
+    handle?.let { host.items[it] = node }
+    return engine!!.dispatchWithItem(type, handle, node?.opt("id") as? String, data.toString())
+  }
 
   @After
   fun close() {
@@ -306,16 +329,219 @@ class LuaEngineTest {
   }
 
   @Test
+  fun textOfAnyLengthCrossesIntact() {
+    run("sf.onSpeech(function(text) return text .. '!' end)")
+    for (length in listOf(10, 3_000, 20_000, 70_000, 5, 40_000)) {
+      val text = "plain ascii " + "\u00e9\ud83d\ude00".repeat(length / 3) + "\u0000end"
+      val answer = dispatch("speech", JSONObject().put("text", text))
+      assertEquals(text + "!", JSONObject(answer!!).getString("text"))
+    }
+    assertEquals("ascii!", JSONObject(dispatch("speech", JSONObject().put("text", "ascii"))!!).getString("text"))
+  }
+
+  @Test
   fun aFocusHookChangesSpeech() {
     run("sf.onFocus(function(item, text) return { before = item.text .. ':' } end)")
     val answer =
-      dispatch(
-        "focus",
-        JSONObject().put("text", "hello").put("arg", JSONObject().put("handle", 1).put("text", "Row")),
-      )
+      dispatchItem("focus", JSONObject().put("handle", 1).put("text", "Row"), JSONObject().put("text", "hello"))
     assertEquals("Row: hello", JSONObject(answer!!).getString("text"))
     val hooks = host.calls.last { it.first == "hooks" }.second!!
     assertEquals("focus", hooks.getJSONArray("names").getString(0))
+  }
+
+  @Test
+  fun anItemReadsAFieldWhenItIsUsed() {
+    run(
+      """
+      sf.onFocus(function(item, text)
+        local before = rawget(item, 'text')
+        return tostring(before) .. ' ' .. item.text .. ' ' .. item.text .. ' ' .. tostring(item.hint)
+          .. ' ' .. tostring(item.hint) .. ' ' .. item.id .. ' ' .. type(item.click)
+      end)
+      """
+    )
+    val node = JSONObject().put("handle", 3).put("id", "app:id/row").put("text", "Row")
+    val answer = dispatchItem("focus", node, JSONObject().put("text", "x"))
+    assertEquals("nil Row Row nil nil app:id/row function", JSONObject(answer!!).getString("text"))
+    assertEquals(listOf("text", "hint"), host.reads)
+  }
+
+  @Test
+  fun pairsAndJsonGiveEveryFieldOfAnItem() {
+    run(
+      """
+      sf.onFocus(function(item)
+        item.note = 'kept'
+        local text = item.text
+        local current = math.type(item.range.current) .. ' ' .. math.type(item.range.max)
+        local keys = {}
+        for k in pairs(item) do keys[#keys + 1] = k end
+        table.sort(keys)
+        local decoded = json.decode(json.encode(item))
+        return table.concat(keys, ',') .. ' ' .. decoded.bounds.right .. ' ' .. current
+      end)
+      """
+    )
+    val node =
+      JSONObject()
+        .put("handle", 4)
+        .put("id", "app:id/seek")
+        .put("text", "Seek")
+        .put("bounds", JSONObject().put("left", 0).put("top", 0).put("right", 100).put("bottom", 20))
+        .put("range", JSONObject().put("current", 50.0).put("max", 99.5))
+    val answer = dispatchItem("focus", node, JSONObject().put("text", "x"))
+    // A whole number is an integer, as it was through JSON.
+    assertEquals("bounds,handle,id,note,range,text 100 integer float", JSONObject(answer!!).getString("text"))
+    assertEquals(listOf("text", "range", "*"), host.reads)
+  }
+
+  @Test
+  fun anItemNoLongerKeptHasNoFieldsAndAnErrorEndsOnlyTheHook() {
+    run(
+      """
+      sf.onActions(function(item)
+        return { { title = 'Read', run = function(row) sf.speak(tostring(row.text)) end } }
+      end)
+      sf.onFocus(function(item) return item.text end)
+      """
+    )
+    val node = JSONObject().put("handle", 5).put("text", "Row")
+    val offer = JSONObject(dispatchItem("actions", node)!!).getInt("offer")
+    host.items.clear()
+    dispatch("runAction", JSONObject().put("offer", offer).put("title", "Read"))
+    assertEquals(listOf("nil"), host.spoken())
+    host.fieldError = "This script needs the screen permission"
+    assertNull(dispatchItem("focus", node, JSONObject().put("text", "x")))
+    assertTrue(host.errors.single(), "screen permission" in host.errors.single())
+  }
+
+  @Test
+  fun anItemReadLazilyIsTheItemThroughJson() {
+    val snapshot = JSONObject()
+    NodeBridge.FIELDS.forEach { snapshot.put(it, "v-$it") }
+    snapshot
+      .put("handle", 7)
+      .put("id", "app:id/x")
+      .put("text", "Caf\u00e9 \ud83d\ude00 \"q\"\n")
+      .put("hint", JSONObject.NULL)
+      .put("windowId", 12)
+      .put("checked", true)
+      .put("enabled", false)
+      .put("maxTextLength", Int.MAX_VALUE)
+      .put("bounds", JSONObject().put("left", -5).put("top", 0).put("right", 1080).put("bottom", 2400))
+      .put(
+        "actions",
+        JSONArray()
+          .put(JSONObject().put("id", 16).put("label", "click"))
+          .put(JSONObject().put("id", 99).put("label", "Reply")),
+      )
+      .put("range", JSONObject().put("min", 0.0).put("max", 1.5).put("current", -0.0).put("type", "float"))
+      .put("collection", JSONObject().put("rows", JSONObject.NULL).put("columns", 3).put("hierarchical", false))
+    // The item as scripts got it before: the snapshot through JSON.
+    host.answers["screen.focused"] = { snapshot.toString() }
+    val fields = NodeBridge.FIELDS.joinToString(",") { "'$it'" }
+    run(
+      """
+      local fields = { $fields }
+      local function same(a, b)
+        if type(a) ~= type(b) then return false end
+        if type(a) == 'number' then return math.type(a) == math.type(b) and a == b end
+        if type(a) ~= 'table' then return a == b end
+        for k, v in pairs(a) do if not same(v, b[k]) then return false end end
+        for k in pairs(b) do if a[k] == nil then return false end end
+        return true
+      end
+      local calls = 0
+      sf.onFocus(function(item)
+        calls = calls + 1
+        local old = sf.screen.focused()
+        local wrong, methods = {}, {}
+        if calls == 1 then
+          for _, k in ipairs(fields) do
+            local v = item[k]
+            if type(v) == 'function' then
+              methods[#methods + 1] = k
+            elseif not same(v, rawget(old, k)) then
+              wrong[#wrong + 1] = k
+            end
+          end
+        else
+          local all, before = {}, {}
+          for k, v in pairs(item) do all[k] = v end
+          for k, v in pairs(old) do before[k] = v end
+          if not same(all, before) then wrong[1] = 'pairs' end
+        end
+        return 'wrong:' .. table.concat(wrong, ',') .. ' methods:' .. table.concat(methods, ',')
+      end)
+      """
+    )
+    repeat(2) {
+      val answer = dispatchItem("focus", snapshot, JSONObject().put("text", "x"))
+      assertEquals("wrong: methods:", JSONObject(answer!!).getString("text"))
+    }
+  }
+
+  @Test
+  fun aFilteredFocusHookRunsOnlyForTheIdsItTakes() {
+    run(
+      """
+      sf.onFocus({ id = 'timestamp' }, function(item, text) return { before = 'Sent' } end)
+      sf.onFocus({ idContains = { 'badge', 'count' } }, function(item, text) return { after = 'new' } end)
+      """
+    )
+    fun focus(id: String?): String? =
+      dispatchItem("focus", JSONObject().put("handle", 1).put("id", id ?: JSONObject.NULL), JSONObject().put("text", "x"))
+        ?.let { JSONObject(it).getString("text") }
+    assertEquals("Sent x", focus("com.app:id/timestamp"))
+    assertEquals("x new", focus("com.app:id/unread_count"))
+    assertNull(focus("com.app:id/timestamp_old"))
+    assertNull(focus(null))
+    val filters = host.calls.last { it.first == "hooks" }.second!!.getJSONObject("filters")
+    val filter = filters.getJSONObject("focus")
+    assertEquals("""["timestamp"]""", filter.getJSONArray("id").toString())
+    assertEquals("""["badge","count"]""", filter.getJSONArray("idContains").toString())
+    val parsed = HookNodeFilter.parseAll(filters).getValue("focus")
+    assertTrue(parsed.matches("com.app:id/timestamp"))
+    assertTrue(parsed.matches("com.app:id/unread_count"))
+    assertFalse(parsed.matches("com.app:id/title"))
+  }
+
+  @Test
+  fun aHookWithAFunctionWithoutAFilterIsCalledForEveryItem() {
+    run(
+      """
+      sf.onActions({ id = 'row' }, function(item) return { { title = 'Reply', run = function() end } } end)
+      sf.onActions(function(item) return { { title = 'Copy', run = function() end } } end)
+      local stop = sf.onFocus({ id = 'com.app:id/row' }, function() end)
+      stop()
+      """
+    )
+    val hooks = host.calls.last { it.first == "hooks" }.second!!
+    // An empty Lua table is encoded as [].
+    assertEquals(0, hooks.optJSONObject("filters")?.length() ?: 0)
+    val node = JSONObject().put("handle", 1).put("id", "com.app:id/other")
+    val answer = JSONObject(dispatchItem("actions", node)!!)
+    val titles = answer.getJSONArray("titles")
+    assertEquals(listOf("Copy"), List(titles.length()) { titles.getString(it) })
+  }
+
+  @Test
+  fun aFilterNeedsIdOrIdContainsWithTexts() {
+    run(
+      """
+      local results = {}
+      for _, filter in ipairs({ {}, { ids = 'x' }, { id = 5 }, { idContains = '' } }) do
+        results[#results + 1] = tostring(pcall(sf.onFocus, filter, function() end))
+      end
+      local many = {}
+      for i = 1, 101 do many[i] = 'id' .. i end
+      results[#results + 1] = tostring(pcall(sf.onActions, { id = many }, function() end))
+      results[#results + 1] = tostring(pcall(sf.onSpeech, { id = 'x' }, function() end))
+      results[#results + 1] = tostring(pcall(sf.onFocus, { id = { 'a', 'b' }, idContains = 'c' }, function() end))
+      sf.speak(table.concat(results, ','))
+      """
+    )
+    assertEquals(listOf("false,false,false,false,false,false,true"), host.spoken())
   }
 
   @Test
@@ -331,7 +557,7 @@ class LuaEngineTest {
       """
     )
     val answer =
-      JSONObject(dispatch("actions", JSONObject().put("node", JSONObject().put("handle", 1)))!!)
+      JSONObject(dispatchItem("actions", JSONObject().put("handle", 1))!!)
     val titles = answer.getJSONArray("titles")
     assertEquals(listOf("Copy", "Reply"), List(titles.length()) { titles.getString(it) })
     val first = answer.getJSONArray("first")
@@ -356,7 +582,7 @@ class LuaEngineTest {
     val hooks = host.calls.last { it.first == "hooks" }.second!!
     assertEquals("audio", hooks.getJSONArray("controls").getString(0))
     val node = JSONObject().put("handle", 1).put("text", "Voice message")
-    val answer = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", node))!!)
+    val answer = JSONObject(dispatchItem("controlActions", node, JSONObject().put("id", "audio"))!!)
     val titles = answer.getJSONArray("titles")
     assertEquals(listOf("Seek forward", "Speed 2x"), List(titles.length()) { titles.getString(it) })
     dispatch("runAction", JSONObject().put("offer", answer.getInt("offer")).put("title", "Seek forward"))
@@ -378,12 +604,12 @@ class LuaEngineTest {
       """
     )
     val first = JSONObject().put("handle", 1).put("text", "first")
-    val older = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", first))!!)
+    val older = JSONObject(dispatchItem("controlActions", first, JSONObject().put("id", "audio"))!!)
     val node = JSONObject().put("handle", 2).put("text", "Voice message")
-    val audio = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", node))!!)
+    val audio = JSONObject(dispatchItem("controlActions", node, JSONObject().put("id", "audio"))!!)
     repeat(30) {
-      dispatch("controlActions", JSONObject().put("id", "other").put("node", node))
-      dispatch("actions", JSONObject().put("node", node))
+      dispatchItem("controlActions", node, JSONObject().put("id", "other"))
+      dispatchItem("actions", node)
     }
     dispatch("runAction", JSONObject().put("offer", audio.getInt("offer")).put("title", "Play"))
     // The control's earlier list is replaced, so it runs nothing rather than the wrong item.
@@ -402,7 +628,7 @@ class LuaEngineTest {
     )
     val hooks = host.calls.last { it.first == "hooks" }.second!!
     assertEquals(0, hooks.optJSONArray("controls")?.length() ?: 0)
-    val answer = JSONObject(dispatch("controlActions", JSONObject().put("id", "audio").put("node", JSONObject()))!!)
+    val answer = JSONObject(dispatchItem("controlActions", null, JSONObject().put("id", "audio"))!!)
     assertEquals(0, answer.optJSONArray("titles")?.length() ?: 0)
   }
 

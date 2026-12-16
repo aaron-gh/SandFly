@@ -83,6 +83,9 @@ class ScriptRuntime(
   var readingControls: Set<String> = emptySet()
     private set
 
+  // The ids the functions of onFocus and onActions take, set on the script thread, read on main.
+  @Volatile private var hookFilters: Map<String, HookNodeFilter> = emptyMap()
+
   private val addedRules = LinkedHashMap<Int, ScriptRule>()
   private var nextRule = 1
 
@@ -129,11 +132,36 @@ class ScriptRuntime(
     }
   }
 
-  fun dispatch(type: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? {
+  fun dispatch(type: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
+    calling(type, timeLimitMs) { runtime ->
+      runtime.dispatch(jsonObject("type" to type, "data" to data).toString())
+    }
+
+  /**
+   * Calls the hook [type] with [item], which the script gets without the screen permission as
+   * `nil`, and otherwise as a handle whose fields it reads when it uses them, and the rest of the
+   * event in [data].
+   */
+  fun dispatchWithItem(
+    type: String,
+    item: AccessibilityNodeInfoCompat?,
+    data: JSONObject,
+    timeLimitMs: Long = CALL_LIMIT_MS,
+  ): String? =
+    calling(type, timeLimitMs) { runtime ->
+      val given = item?.takeIf { script.has(SCREEN) }
+      val handle = given?.let(nodes::handleOf)
+      runtime.dispatchWithItem(type, handle, given?.viewIdResourceName, data.toString())
+    }
+
+  private fun calling(
+    type: String,
+    timeLimitMs: Long,
+    call: (LuaEngine) -> String?,
+  ): String? {
     val runtime = lua?.takeUnless { it.isClosed || manager.isClosed } ?: return null
     return try {
-      val event = jsonObject("type" to type, "data" to data).toString()
-      ScriptThread.busy(id) { timed(timeLimitMs) { runtime.dispatch(event) } }
+      ScriptThread.busy(id) { timed(timeLimitMs) { call(runtime) } }
     } catch (e: LuaEngine.ScriptError) {
       manager.onScriptError(this, "$type: ${e.message}", e.interrupted)
       null
@@ -141,6 +169,10 @@ class ScriptRuntime(
       if (script.manifest.onDemand) manager.scheduleOnDemandRelease()
     }
   }
+
+  /** Whether a function of [hook] can take the item with [viewId], by the filters it was added with. */
+  fun matchesHookFilter(hook: String, viewId: String?): Boolean =
+    hookFilters[hook]?.matches(viewId) ?: true
 
   fun notify(hook: String, data: Any?, timeLimitMs: Long = CALL_LIMIT_MS): String? =
     if (hook in hooks) dispatch(hook, data, timeLimitMs) else null
@@ -219,6 +251,16 @@ class ScriptRuntime(
 
   override fun isOvertime(): Boolean = SystemClock.uptimeMillis() > deadline
 
+  override fun nodeField(handle: Int, key: String): Any? {
+    requirePermission(SCREEN)
+    return nodes.fieldOf(handle, key)
+  }
+
+  override fun nodeFields(handle: Int): JSONObject? {
+    requirePermission(SCREEN)
+    return nodes.snapshotOf(handle)
+  }
+
   override fun call(method: String, json: String?): String? {
     val call = calls[method] ?: apiError("SandFly has no $method")
     call.permission?.let(::requirePermission)
@@ -245,6 +287,7 @@ class ScriptRuntime(
       hooks = it.optJSONArray("names").strings().toSet()
       commands = it.optJSONArray("commands").strings().toSet()
       readingControls = it.optJSONArray("controls").strings().toSet()
+      hookFilters = HookNodeFilter.parseAll(it.optJSONObject("filters"))
       manager.onHooksChanged()
     }
     on("manifest") { JSONObject(script.manifest.json) }

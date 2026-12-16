@@ -87,11 +87,11 @@ class ScriptItemActions(
     // The script's offer of a kept list stays until the control offers again.
     if (wait <= 0 || ScriptThread.heldUpFor(WAIT_MS)) return kept?.actions.orEmpty()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
-    val data = { jsonObject("id" to controlId, "node" to runtime.snapshotIfAllowed(copy)) }
+    val data = jsonObject("id" to controlId)
     return try {
       handler
         .await(wait, CONTROL_HOOK) {
-          if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, data()) else emptyList()
+          if (runtime.isLoaded) offer(runtime, CONTROL_HOOK, copy, data) else emptyList()
         }
         .orEmpty()
         .also { controlOffers[key] = Offered(node, now, it) }
@@ -156,19 +156,26 @@ class ScriptItemActions(
       }
 
   private fun fromScripts(node: AccessibilityNodeInfoCompat): List<ScriptItemAction> {
-    val chain = scripts.ifEmpty { return emptyList() }
+    val viewId = node.viewIdResourceName
+    val chain = scripts.filter { it.matchesHookFilter(HOOK, viewId) }.ifEmpty { return emptyList() }
     if (ScriptThread.heldUpFor(WAIT_MS)) return emptyList()
     @Suppress("DEPRECATION") val copy = AccessibilityNodeInfoCompat.obtain(node)
     return handler
       .await(WAIT_MS, HOOK) {
-        chain.filter { it.isLoaded }.flatMap { offer(it, HOOK, jsonObject("node" to it.snapshotIfAllowed(copy))) }
+        chain.filter { it.isLoaded }.flatMap { offer(it, HOOK, copy, JSONObject()) }
       }
       .orEmpty()
   }
 
-  /** The actions the script's [hook] gives for [data], each run by the script when chosen. */
-  private fun offer(runtime: ScriptRuntime, hook: String, data: JSONObject): List<ScriptItemAction> {
-    val result = runtime.dispatch(hook, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
+  /** The actions the script's [hook] gives for [node] and [data], each run by the script when chosen. */
+  private fun offer(
+    runtime: ScriptRuntime,
+    hook: String,
+    node: AccessibilityNodeInfoCompat,
+    data: JSONObject,
+  ): List<ScriptItemAction> {
+    val result =
+      runtime.dispatchWithItem(hook, node, data, LIMIT_MS)?.let(::JSONObject) ?: return emptyList()
     val offer = result.optInt("offer")
     val first = result.optJSONArray("first").strings().toSet()
     return result.optJSONArray("titles").strings().map { title ->
