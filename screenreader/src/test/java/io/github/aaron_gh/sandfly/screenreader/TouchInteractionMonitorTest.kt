@@ -1825,4 +1825,102 @@ class TouchInteractionMonitorTest {
 
     assertEquals(false, ReportNotes.activation.read()?.contains("Android left the delegation"))
   }
+
+  @Test
+  fun gestureWhileAndroidHasLeftTheLongPressDelegationIsDropped() {
+    doubleTapAndHoldFromTouchExploration(downAtMs = 0, holdAtMs = 500, leftAtMs = 516)
+    // The finger still holds the long press; SandFly has asked to delegate again.
+    main.postAtTime(
+      {
+        monitor.onGestureCompleted(
+          AccessibilityGestureEvent(GESTURE_SWIPE_RIGHT, Display.DEFAULT_DISPLAY, listOf())
+        )
+      },
+      start + 520,
+    )
+    runUntil(600)
+
+    assertEquals(listOf<Int>(), service.gestures)
+  }
+
+  @Test
+  fun gestureOfTheTouchAfterADelegatedTouchRuns() {
+    stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+    stateChangeAt(STATE_DELEGATING, 50)
+    stateChangeAt(STATE_CLEAR, 300)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 500)
+    main.postAtTime(
+      {
+        monitor.onGestureCompleted(
+          AccessibilityGestureEvent(GESTURE_SWIPE_RIGHT, Display.DEFAULT_DISPLAY, listOf())
+        )
+      },
+      start + 600,
+    )
+    runUntil(700)
+
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT), service.gestures)
+  }
+
+  /** Fingers at [points] [timeMs] after the start, with [action] for the last of them. */
+  private fun fingersAt(action: Int, points: List<Pair<Float, Float>>, timeMs: Long) {
+    val props =
+      Array(points.size) { index ->
+        MotionEvent.PointerProperties().apply {
+          id = index
+          toolType = MotionEvent.TOOL_TYPE_FINGER
+        }
+      }
+    val coords =
+      Array(points.size) { index ->
+        MotionEvent.PointerCoords().apply {
+          x = points[index].first
+          y = points[index].second
+          pressure = 1f
+          size = 1f
+        }
+      }
+    val eventTime = start + timeMs
+    val event =
+      MotionEvent.obtain(downTime, eventTime, action, points.size, props, coords, 0, 0, 1f, 1f, 0,
+        0, android.view.InputDevice.SOURCE_TOUCHSCREEN, 0)
+    main.postAtTime({ callController("onMotionEvent", MotionEvent::class.java, event) }, eventTime)
+  }
+
+  @Test
+  fun secondFingerOnAFingerHeldAtAnEdgeIsNotExplored() {
+    Scripts.captureNext {}
+    try {
+      val size =
+        android.graphics.Point().also {
+          service
+            .getSystemService(DisplayManager::class.java)
+            .getDisplay(Display.DEFAULT_DISPLAY)
+            .getRealSize(it)
+        }
+      val first = size.x / 2f to size.y - 2f
+      val second = size.x / 2f to size.y / 2f
+      stateChangeAt(STATE_TOUCH_INTERACTING, 0)
+      touchAt(ACTION_DOWN, first.first, first.second, 0)
+      // Touch exploration of the held finger waits for the edge swipe, which the second finger
+      // rejects before the finger has stopped long enough to reject it.
+      runUntil(160)
+      assertEquals(listOf<Thread>(), reporter.requests)
+      val held =
+        TouchInteractionMonitor::class.java.getDeclaredField("touchExplorationHeldForEdgeSwipe").apply {
+          isAccessible = true
+        }
+      assertEquals(true, held.getBoolean(monitor))
+      fingersAt(
+        MotionEvent.ACTION_POINTER_DOWN or (1 shl MotionEvent.ACTION_POINTER_INDEX_SHIFT),
+        listOf(first, second),
+        170,
+      )
+      runUntil(260)
+
+      assertEquals(listOf<Thread>(), reporter.requests)
+    } finally {
+      Scripts.captureNext(null)
+    }
+  }
 }
