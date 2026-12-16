@@ -265,19 +265,11 @@ public class ProcessorAccessibilityHints {
         return feedback;
       }
 
-      int hintFlags = FLAG_NO_HISTORY;
-      if (hintInterp.getForceFeedbackEvenIfAudioPlaybackActive()) {
-        hintFlags |= FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
-      }
-
-      if (hintInterp.getForceFeedbackEvenIfMicrophoneActive()) {
-        hintFlags |= FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
-      }
-
       feedback.setSpeech(
           Speech.builder()
               .setAction(Speech.Action.SPEAK)
-              .setHintSpeakOptions(SpeechController.SpeakOptions.create().setFlags(hintFlags))
+              .setHintSpeakOptions(
+                  SpeechController.SpeakOptions.create().setFlags(hintFlags(hintInterp)))
               .setHint(hintTTSOutput == null ? "" : hintTTSOutput)
               .setLateHint(lateHint)
               .setHintInterruptLevel((isFocusHint ? 2 : 1))
@@ -287,6 +279,68 @@ public class ProcessorAccessibilityHints {
       }
     }
     return feedback;
+  }
+
+  private static int hintFlags(@NonNull HintEventInterpretation hintInterp) {
+    int hintFlags = FLAG_NO_HISTORY;
+    if (hintInterp.getForceFeedbackEvenIfAudioPlaybackActive()) {
+      hintFlags |= FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE;
+    }
+    if (hintInterp.getForceFeedbackEvenIfMicrophoneActive()) {
+      hintFlags |= FLAG_FORCE_FEEDBACK_EVEN_IF_MICROPHONE_ACTIVE;
+    }
+    return hintFlags;
+  }
+
+  /**
+   * Returns the usage hint of {@code node}, whose focus is about to be spoken before the app's
+   * focus event arrives. Like other focus hints, it waits for the next utterance, which is the
+   * focus speech, to complete.
+   *
+   * <p>The hint is composed only when it is spoken, so that working it out, which asks the app
+   * about the node, doesn't hold up the focus speech. It is composed from the node read again then,
+   * and is not spoken if the node no longer has accessibility focus.
+   */
+  @VisibleForTesting
+  public static Feedback.Part.@NonNull Builder earlyFocusToHint(
+      @NonNull AccessibilityNodeInfoCompat node,
+      boolean forceFeedbackEvenIfAudioPlaybackActive,
+      boolean forceFeedbackEvenIfMicrophoneActive,
+      @NonNull TextComposer compositor) {
+    @NonNull HintInfo hintInfo = new HintInfo();
+    hintInfo.setPendingHintSource(node);
+    hintInfo.setPendingHintEventType(TYPE_VIEW_ACCESSIBILITY_FOCUSED);
+    hintInfo.setNodeHintForceFeedbackEvenIfAudioPlaybackActive(
+        forceFeedbackEvenIfAudioPlaybackActive);
+    hintInfo.setNodeHintForceFeedbackEvenIfMicrophoneActive(forceFeedbackEvenIfMicrophoneActive);
+    // Not null: the hint has a source node.
+    EventInterpretation eventInterp = getEventInterpretation(hintInfo);
+    return Feedback.interrupt(HINT, /* level= */ 2)
+        .setSpeech(
+            Speech.builder()
+                .setAction(Speech.Action.SPEAK)
+                .setHintSpeakOptions(
+                    SpeechController.SpeakOptions.create()
+                        .setFlags(hintFlags(eventInterp.getHint())))
+                .setHint("")
+                .setLateHint(() -> focusedNodeHint(node, eventInterp, compositor))
+                .setHintInterruptLevel(2)
+                .build());
+  }
+
+  /** The focus hint of {@code node} read again, or nothing if it no longer has focus. */
+  private static CharSequence focusedNodeHint(
+      @NonNull AccessibilityNodeInfoCompat node,
+      @NonNull EventInterpretation eventInterp,
+      @NonNull TextComposer compositor) {
+    @SuppressWarnings("deprecation") // obtain(): copy, so that the node is left as it was.
+    AccessibilityNodeInfoCompat current = AccessibilityNodeInfoCompat.obtain(node);
+    if (!current.refresh() || !current.isAccessibilityFocused()) {
+      return "";
+    }
+    @Nullable CharSequence hint =
+        compositor.parseTTSText(current, eventInterp.getEvent(), eventInterp);
+    return hint == null ? "" : hint;
   }
 
   /**
@@ -318,6 +372,18 @@ public class ProcessorAccessibilityHints {
       @NonNull TextComposer compositor) {
 
     LogDepth.logFunc(LOG_TAG, ++depth, "toFeedback()");
+
+    if (variables.cancelFocusHint(depth)) {
+      return Feedback.interrupt(HINT, /* level= */ 2);
+    }
+    @Nullable AccessibilityNodeInfoCompat earlyFocusNode = variables.earlyFocusNode(depth);
+    if (earlyFocusNode != null) {
+      return earlyFocusToHint(
+          earlyFocusNode,
+          variables.forceFeedbackEvenIfAudioPlaybackActive(depth),
+          variables.forceFeedbackEvenIfMicrophoneActive(depth),
+          compositor);
+    }
 
     @Nullable AccessibilityNodeInfoCompat source = null;
 
