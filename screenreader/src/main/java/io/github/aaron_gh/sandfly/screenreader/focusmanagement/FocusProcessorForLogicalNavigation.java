@@ -7354,14 +7354,13 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + TRACK_READ_MS;
   }
 
-  /** Allow one retry only for small native or positionable lists with most of the budget left. */
+  /** Allow one retry only for a small ListView with most of the budget left. */
   @VisibleForTesting
   static boolean canRetryListRead(AccessibilityNodeInfoCompat list, long elapsed) {
-    return elapsed <= FRAME_MS && list.getChildCount() >= 2 && list.getChildCount() <= 12
-        && (TextUtils.equals("android.widget.ListView", list.getClassName())
-            || (AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
-                && AccessibilityNodeInfoUtils.supportsAction(
-                    list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())));
+    return elapsed <= FRAME_MS
+        && TextUtils.equals("android.widget.ListView", list.getClassName())
+        && list.getChildCount() >= 2
+        && list.getChildCount() <= 12;
   }
 
   /**

@@ -77,18 +77,13 @@ class JumpToNextRowTest {
   }
 
   @Test
-  fun aPlainViewNeedsPositionScrollingAndNoAxisForTheRetry() {
+  fun evenAnAxislessPlainViewWithPositionScrollingDoesNotRetry() {
     val list = node()
     node(list)
     node(list)
     fun eligible() = FocusProcessorForLogicalNavigation.canRetryListRead(list, 5)
     assertFalse(eligible())
     list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
-    assertTrue(eligible())
-    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN)
-    assertFalse(eligible())
-    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN)
-    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(2, 1, false)
     assertFalse(eligible())
   }
 
