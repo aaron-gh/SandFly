@@ -43,19 +43,23 @@ object AppGestures {
 
   private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
 
+  private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
+
   /** Starts the key of a gesture's row on an app's screen in Gestures in apps. */
   private const val ROW_PREFIX = "app_gestures_row:"
 
   /**
    * The gestures and keyboard shortcuts of an app: what each runs there, and the app's name for
    * the settings. [swipeHoldOnLift] is whether its swipe and hold gestures run after the finger
-   * lifts, or null to follow Default.
+   * lifts, and [heldTouchExplores] whether the rest of the touch explores after its gestures that
+   * run before lifting; null follows Default.
    */
   data class App(
     val name: String,
     val gestures: Map<String, String>,
     val keys: Map<String, String> = emptyMap(),
     val swipeHoldOnLift: Boolean? = null,
+    val heldTouchExplores: Boolean? = null,
   )
 
   @Volatile private var apps: Map<String, App> = emptyMap()
@@ -196,14 +200,22 @@ object AppGestures {
    * Whether swipe and hold gestures run after the finger lifts in the app shown, as [action] finds
    * the app, or null when the app doesn't say.
    */
-  @JvmStatic
-  fun swipeHoldOnLift(): Boolean? {
+  @JvmStatic fun swipeHoldOnLift(): Boolean? = appInFrontGestures()?.swipeHoldOnLift
+
+  /**
+   * Whether the rest of the touch explores after gestures that run before lifting in the app shown,
+   * as [action] finds the app, or null when the app doesn't say.
+   */
+  @JvmStatic fun heldTouchExplores(): Boolean? = appInFrontGestures()?.heldTouchExplores
+
+  /** The app shown, as [action] finds it, or null when it has no gestures of its own. */
+  private fun appInFrontGestures(): App? {
     val apps = apps
     if (apps.isEmpty()) return null
     val held = if (Looper.myLooper() == Looper.getMainLooper()) heldApp else null
-    if (held != null) return apps[held]?.swipeHoldOnLift
+    if (held != null) return apps[held]
     refreshFrontApp()
-    return apps[appInUse(apps)]?.swipeHoldOnLift
+    return apps[appInUse(apps)]
   }
 
   /**
@@ -310,6 +322,7 @@ object AppGestures {
           gestures.keys().asSequence().associateWith { gestures.getString(it) },
           keys.keys().asSequence().associateWith { keys.getString(it) },
           if (app.has(SWIPE_HOLD_ON_LIFT)) app.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
+          if (app.has(HELD_TOUCH_EXPLORES)) app.optBoolean(HELD_TOUCH_EXPLORES) else null,
         )
       }
     } catch (e: JSONException) {
@@ -326,6 +339,7 @@ object AppGestures {
       app.keys.forEach { (key, value) -> keys.put(key, value) }
       val json = JSONObject().put("name", app.name).put("gestures", gestures).put("keys", keys)
       app.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
+      app.heldTouchExplores?.let { json.put(HELD_TOUCH_EXPLORES, it) }
       root.put(packageName, json)
     }
     return root.toString()

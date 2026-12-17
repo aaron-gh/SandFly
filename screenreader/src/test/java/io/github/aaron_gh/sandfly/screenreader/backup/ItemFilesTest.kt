@@ -139,6 +139,23 @@ class ItemFilesTest {
   }
 
   @Test
+  fun profilesAndAppsKeepExploreAfterGesturesThatRunBeforeLifting() {
+    imported(
+      """{"gestureProfiles":[{"name":"Reading","heldTouchExplores":false,"gestures":{}}],
+         "apps":[{"package":"org.telegram.messenger","name":"Telegram","heldTouchExplores":true,"gestures":{}}]}"""
+    )
+    val profileFile = ItemFiles.exportGestureProfiles(context)
+    val appFile = ItemFiles.exportApps(context)
+    prefs.edit().clear().commit()
+    imported(profileFile)
+    imported(appFile)
+    assertEquals(false, GestureProfiles.read(prefs).single().heldTouchExplores)
+    val app = AppGestures.read(prefs).getValue("org.telegram.messenger")
+    assertEquals(true, app.heldTouchExplores)
+    assertEquals(null, app.swipeHoldOnLift)
+  }
+
+  @Test
   fun importsAppsWithKeys() {
     val result =
       imported(

@@ -185,6 +185,9 @@ object ItemFiles {
   /** The field of a gesture profile or an app for Run swipe and hold after lifting. */
   private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
 
+  /** The field of a gesture profile or an app for Explore after gestures that run before lifting. */
+  private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
+
   /** The boolean [field] of [item], or null when it is missing or null. */
   private fun optionalBoolean(item: JSONObject, field: String): Boolean? =
     if (item.has(field) && !item.isNull(field)) item.optBoolean(field) else null
@@ -197,6 +200,7 @@ object ItemFiles {
       val item = JSONObject().put("id", profile.id).put("name", profile.name)
       profile.swipesBeforeLift?.let { item.put("swipesBeforeLift", it) }
       profile.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
+      profile.heldTouchExplores?.let { item.put(HELD_TOUCH_EXPLORES, it) }
       item.put("gestures", JSONObject(profile.gestures.toSortedMap()))
       array.put(item)
     }
@@ -264,6 +268,7 @@ object ItemFiles {
           .put("gestures", JSONObject(app.gestures.toSortedMap()))
           .put("keys", keys)
       app.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
+      app.heldTouchExplores?.let { item.put(HELD_TOUCH_EXPLORES, it) }
       array.put(item)
     }
     val values = apps.values.flatMap { it.gestures.values + it.keys.values }
@@ -806,6 +811,7 @@ object ItemFiles {
             gestureMap(name, item.optJSONObject("gestures")),
             swipes,
             optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
+            optionalBoolean(item, HELD_TOUCH_EXPLORES),
           )
         val index = all.indexOfFirst { it.id == id }
         if (index >= 0) all[index] = profile else all += profile
@@ -920,6 +926,7 @@ object ItemFiles {
             gestureMap(appName, item.optJSONObject("gestures")),
             keys,
             optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
+            optionalBoolean(item, HELD_TOUCH_EXPLORES),
           )
         count++
       }

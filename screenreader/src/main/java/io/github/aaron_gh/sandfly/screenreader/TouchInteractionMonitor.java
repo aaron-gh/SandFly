@@ -127,6 +127,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.NearbyItemLookup;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SingleTapZone;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeReportDelay;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLog;
+import io.github.aaron_gh.sandfly.screenreader.gesture.HeldTouchExplores;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoldGestureTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
@@ -305,6 +306,9 @@ public class TouchInteractionMonitor
   // so that the rest of the touch follows the circle menu instead of being a gesture. The offset
   // keeps the followed point from jumping when one of the fingers lifts.
   private boolean followingHeldTouch = false;
+  // Whether moving the rest of the touch followed by followingHeldTouch starts touch exploration;
+  // see HeldTouchExplores.
+  private boolean heldTouchExplores = true;
   private float heldTouchOffsetX;
   private float heldTouchOffsetY;
 
@@ -2445,16 +2449,20 @@ public class TouchInteractionMonitor
 
   /** Dispatch a gesture event to the main thread of the service. */
   private void dispatchGestureToMainThreadAndClear(AccessibilityGestureEvent gestureEvent) {
+    // A gesture recognized from events that corner taps hand back ended in the past, with the
+    // finger as those events left it.
+    boolean followHeld = fingerDown && !replayingCornerTaps;
+    // Before the command runs and clear() forgets the app of this interaction.
+    boolean explores = followHeld && isHeldTouchExplores(gestureEvent.getGestureId());
     // A one-finger swipe may wait for the second swipe of a two-stroke swipe, which this may be.
     if (!twoStrokeSwipes.offer(gestureEvent)) {
       postGesture(gestureEvent);
     }
     clear();
     clearGestureDetectorOnNextDown = true;
-    // A gesture recognized from events that corner taps hand back ended in the past, with the
-    // finger as those events left it.
-    if (fingerDown && !replayingCornerTaps) {
+    if (followHeld) {
       followingHeldTouch = true;
+      heldTouchExplores = explores;
       heldTouchOffsetX = 0;
       heldTouchOffsetY = 0;
     }
@@ -2463,7 +2471,8 @@ public class TouchInteractionMonitor
   /**
    * Passes the rest of a touch that performed a gesture before lifting to the circle menu, which
    * the gesture may have opened, so that the user can slide straight to an item. The menu follows
-   * the middle of the fingers that are down.
+   * the middle of the fingers that are down. Without a circle menu, the touch explores on its first
+   * move when {@link HeldTouchExplores} is on, and otherwise does nothing.
    */
   private void followHeldTouch(MotionEvent event) {
     int action = event.getActionMasked();
@@ -2489,7 +2498,7 @@ public class TouchInteractionMonitor
           ListMenuManager menuManager = service.getMenuManager();
           if (menuManager != null && menuManager.isCircleMenuShowing()) {
             menuManager.followHeldTouch(x, y, lifted);
-          } else if (!lifted) {
+          } else if (!lifted && heldTouchExplores) {
             exploreHeldTouch();
           }
         });
@@ -3609,6 +3618,26 @@ public class TouchInteractionMonitor
             });
     holdOnLiftThisInteraction.put(gestureId, onLift);
     return onLift;
+  }
+
+  /**
+   * Returns whether moving the finger after the gesture {@code gestureId} ran before lifting
+   * explores, in the app of this interaction, as the source of its command has it; see {@link
+   * HeldTouchExplores}.
+   */
+  private boolean isHeldTouchExplores(int gestureId) {
+    if (gestureAppThisInteraction == null) {
+      gestureAppThisInteraction = AppGestures.appForGestures();
+    }
+    return AppGestures.withApp(
+        gestureAppThisInteraction,
+        () -> {
+          GestureShortcutMapping mapping = service.getGestureShortcutMapping();
+          return mapping == null
+              ? HeldTouchExplores.isOn(context, null, null)
+              : HeldTouchExplores.isOn(
+                  context, mapping.getActionSource(gestureId), mapping.getGestureKey(gestureId));
+        });
   }
 
   /**

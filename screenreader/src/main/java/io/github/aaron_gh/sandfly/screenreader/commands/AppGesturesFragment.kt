@@ -132,6 +132,15 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
           AppGestures.write(prefs, all + (packageName to changed))
         }
       )
+      screen.addPreference(
+        HeldTouchExploresSwitch.create(requireContext(), app?.heldTouchExplores) { value ->
+          val all = AppGestures.read(prefs)
+          val changed =
+            all[packageName]?.copy(heldTouchExplores = value)
+              ?: AppGestures.App(getTitle().toString(), emptyMap(), heldTouchExplores = value)
+          AppGestures.write(prefs, all + (packageName to changed))
+        }
+      )
     }
     // The categories and rows of the Gestures screen, with the list of commands it opens.
     for (category in categories) {
@@ -235,8 +244,10 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
   ) {
     val all = AppGestures.read(prefs)
     val name = all[packageName]?.name ?: NotificationReader.appName(requireContext(), packageName)
-    val swipeHoldOnLift = all[packageName]?.swipeHoldOnLift
-    AppGestures.write(prefs, all + (packageName to AppGestures.App(name, gestures, keys, swipeHoldOnLift)))
+    val changed =
+      all[packageName]?.copy(name = name, gestures = gestures, keys = keys)
+        ?: AppGestures.App(name, gestures, keys)
+    AppGestures.write(prefs, all + (packageName to changed))
     rebuild()
   }
 
