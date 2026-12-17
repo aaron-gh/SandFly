@@ -4441,7 +4441,7 @@
     <string name="nvda_remote_server_error">NVDA Remote отключён. Ошибка сервера: %1$s</string>
     <string name="nvda_remote_switch_unavailable">Доступно, только когда этот телефон управляет компьютером</string>
     <string name="nvda_remote_title">NVDA Remote</string>
-    <string name="nvda_remote_trust">Доввериться и подключиться</string>
+    <string name="nvda_remote_trust">Довериться и подключиться</string>
     <string name="nvda_remote_untrusted_message">Android не доверяет сертификату %1$s.\n\nОтпечаток SHA-256:\n%2$s\n\nПодключайтесь, только если это отпечаток вашего сервера.</string>
     <string name="nvda_remote_untrusted_title">Недоверенный сертификат</string>
     <string name="nvda_remote_version_mismatch">NVDA Remote отключён. Сервер использует другую версию протокола</string>
