@@ -1,0 +1,129 @@
+/*
+ * Copyright 2026 SandFly contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not
+ * use this file except in compliance with the License. You may obtain a copy of
+ * the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS, WITHOUT
+ * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the
+ * License for the specific language governing permissions and limitations under
+ * the License.
+ */
+
+package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
+
+import android.content.SharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
+
+/**
+ * An announcement that plays a sound ([SOUND]), is spoken ([SPEECH]) or is [OFF]. Each replaced
+ * an on/off switch for the speech, [oldSwitch], whose on is [SPEECH]. With the switch on, the sound
+ * also played; with it off, the sound played alone if [offWasSound] and otherwise nothing did.
+ */
+class SoundOrSpeech
+private constructor(
+  /** The list. */
+  @JvmField val key: String,
+  @JvmField val oldSwitch: String,
+  private val oldSwitchDefault: Boolean,
+  private val offWasSound: Boolean,
+) {
+  /** The list's value, or the old switch's matching value while [migrate] hasn't run. */
+  fun read(prefs: SharedPreferences): String =
+    prefs.getString(key, null)?.takeIf { it in VALUES }
+      ?: oldValue(prefs.getBoolean(oldSwitch, oldSwitchDefault))
+
+  fun playsSound(prefs: SharedPreferences): Boolean = read(prefs) == SOUND
+
+  fun speaks(prefs: SharedPreferences): Boolean = read(prefs) == SPEECH
+
+  /** The list's value for the old switch [on]. */
+  fun oldValue(on: Boolean): String =
+    when {
+      on -> SPEECH
+      offWasSound -> SOUND
+      else -> OFF
+    }
+
+  /**
+   * Gives the list the old switch's matching value, unless the list has a value or [force], as
+   * after importing a file that holds the old switch.
+   */
+  @JvmOverloads
+  fun migrate(prefs: SharedPreferences, force: Boolean = false) {
+    if (!prefs.contains(oldSwitch) || (!force && prefs.contains(key))) return
+    prefs.edit().putString(key, oldValue(prefs.getBoolean(oldSwitch, oldSwitchDefault))).apply()
+  }
+
+  companion object {
+    const val SOUND = "sound"
+    const val SPEECH = "speech"
+    const val OFF = "off"
+    private val VALUES = setOf(SOUND, SPEECH, OFF)
+
+    /** "Battery fully charged" and the Full charge sound. */
+    @JvmField
+    val FULL_CHARGE =
+      SoundOrSpeech(
+        "pref_full_charge_announcement",
+        "pref_announce_full_charge",
+        oldSwitchDefault = false,
+        offWasSound = false,
+      )
+
+    /** "Showing" or "Keyboard hidden" and the Keyboard opened and Keyboard closed sounds. */
+    @JvmField
+    val KEYBOARD_SHOWN_HIDDEN =
+      SoundOrSpeech(
+        "pref_keyboard_shown_hidden_announcement",
+        "pref_announce_keyboard_shown_hidden",
+        oldSwitchDefault = true,
+        offWasSound = true,
+      )
+
+    /** "Browse mode on" or "Browse mode off" and the browse mode sounds. */
+    @JvmField
+    val BROWSE_MODE =
+      SoundOrSpeech(
+        "pref_browse_mode_announcement",
+        "pref_announce_browse_mode",
+        oldSwitchDefault = true,
+        offWasSound = true,
+      )
+
+    /** "Screen off" and the Screen off sound, before the screen-off readout. */
+    @JvmField
+    val SCREEN_OFF =
+      SoundOrSpeech(
+        "pref_screen_off_announcement",
+        "pref_screen_off_say_screen_off",
+        oldSwitchDefault = true,
+        offWasSound = true,
+      )
+
+    /** "Device unlocked" and the Unlock sound, before the unlock readout. */
+    @JvmField
+    val UNLOCKED =
+      SoundOrSpeech(
+        "pref_unlock_announcement",
+        "pref_unlock_say_unlocked",
+        oldSwitchDefault = true,
+        offWasSound = true,
+      )
+
+    @JvmField
+    val ALL: List<SoundOrSpeech> =
+      listOf(FULL_CHARGE, KEYBOARD_SHOWN_HIDDEN, BROWSE_MODE, SCREEN_OFF, UNLOCKED)
+
+    /** Migrates every list, and the Actions available switch. */
+    @JvmStatic
+    fun migrateAll(prefs: SharedPreferences) {
+      ALL.forEach { it.migrate(prefs) }
+      ActionsAvailable.migrate(prefs)
+    }
+  }
+}

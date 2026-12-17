@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Wanneer die skerm afskakel</string>
     <string name="title_screen_announcements_screen_on">Wanneer die skerm aanskakel</string>
     <string name="title_screen_announcements_unlock">Wanneer die foon ontsluit word</string>
-    <string name="title_pref_say_screen_off">Sê “Skerm af”</string>
-    <string name="title_pref_say_device_unlocked">Sê “Toestel is ontsluit”</string>
     <string name="title_pref_announce_time">Tyd</string>
     <string name="title_pref_announce_ringer_mode">Luimodus</string>
     <string name="summary_pref_announce_ringer_mode">Sê wanneer die luitoestel op vibreer of stil gestel is</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Praat lysinligting</string>
     <string name="pref_speak_grid_positions_title">Praat rooster- en tabelinligting</string>
     <string name="pref_speak_role_without_pause_title">Praat itemtipe sonder pouse</string>
-    <string name="title_pref_speak_actions_available">Sê Handelinge beskikbaar</string>
     <string name="title_pref_overview">Gebruik SandFly se oorsig</string>
     <string name="title_pref_overview_newest_last">Mees onlangse program onderaan</string>
     <string name="title_pref_overview_columns">Kolomme</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptiese effekte</string>
     <string name="vibration_type_pulses">Pulse</string>
     <string name="vibration_type_on_off">Aan en af</string>
-    <string name="title_pref_actions_available_sound">Klank vir Handelinge beskikbaar</string>
-    <string name="value_actions_available_sound_off">Af</string>
-    <string name="value_actions_available_sound_focus">Wanneer die item fokus kry</string>
-    <string name="value_actions_available_sound_after_speech">Nadat die item gesê is</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

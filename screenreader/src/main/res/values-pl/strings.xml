@@ -1856,7 +1856,7 @@
     <string name="pref_speak_list_positions_title">Odczytywanie informacji o listach</string>
     <string name="pref_speak_grid_positions_title">Odczytywanie informacji o siatkach i tabelach</string>
     <string name="pref_speak_role_without_pause_title">Odczytywanie typu elementu bez pauzy</string>
-    <string name="title_pref_speak_actions_available">Odczytuj „Dostępne czynności”</string>
+    <string name="title_pref_actions_available">Dostępne czynności</string>
     <string name="title_pref_overview">Używaj przeglądu SandFly</string>
     <string name="title_pref_overview_newest_last">Ostatnio używana aplikacja na dole</string>
     <string name="title_pref_overview_columns">Kolumny</string>
@@ -2120,10 +2120,11 @@
     <string name="vibration_type_effects">Efekty haptyczne</string>
     <string name="vibration_type_pulses">Impulsy</string>
     <string name="vibration_type_on_off">Włączanie i wyłączanie wibracji</string>
-    <string name="title_pref_actions_available_sound">Dźwięk „Dostępne czynności”</string>
-    <string name="value_actions_available_sound_off">Wyłączony</string>
-    <string name="value_actions_available_sound_focus">Po ustawieniu fokusu na elemencie</string>
-    <string name="value_actions_available_sound_after_speech">Po odczytaniu elementu</string>
+    <string name="value_actions_available_sound_on_focus">Odtwórz dźwięk przy fokusie</string>
+    <string name="value_actions_available_sound_after_item">Odtwórz dźwięk po odczytaniu</string>
+    <string name="value_sound_or_speech_sound">Odtwórz dźwięk</string>
+    <string name="value_sound_or_speech_speech">Odczytuj</string>
+    <string name="value_sound_or_speech_off">Wyłączone</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

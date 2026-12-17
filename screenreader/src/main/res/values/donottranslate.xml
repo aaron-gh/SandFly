@@ -538,13 +538,10 @@
     <string name="pref_speak_system_window_titles_key">pref_speak_system_window_titles_key</string>
     <string name="pref_allow_frequent_content_change_announcement_key">pref_allow_frequent_content_change_announcement_key</string>
     <string name="pref_verbose_scroll_announcement_key">pref_verbose_scroll_announcement_key</string>
-    <string name="pref_announce_full_charge_key">pref_announce_full_charge</string>
     <string name="pref_announce_caller_key">pref_announce_caller</string>
     <string name="pref_announce_caller_default" translatable="false">once</string>
     <string name="pref_announce_call_length_key">pref_announce_call_length</string>
-    <string name="pref_announce_keyboard_shown_hidden_key">pref_announce_keyboard_shown_hidden</string>
     <string name="pref_keyboard_shown_interrupts_key" translatable="false">pref_keyboard_shown_interrupts</string>
-    <string name="pref_announce_browse_mode_key">pref_announce_browse_mode</string>
     <string name="pref_explore_by_touch_key">pref_explore_by_touch</string>
     <string name="pref_explore_by_touch_reflect_key">pref_explore_by_touch_reflect</string>
     <string name="pref_single_tap_key">pref_single_tap</string>
@@ -5322,11 +5319,8 @@
     <integer name="pref_speech_volume_min">1</integer>
     <bool name="pref_screenoff_default">false</bool>
     <bool name="pref_verbose_scroll_announcement_default">false</bool>
-    <bool name="pref_announce_full_charge_default">false</bool>
     <bool name="pref_announce_call_length_default">false</bool>
-    <bool name="pref_announce_keyboard_shown_hidden_default">true</bool>
     <bool name="pref_keyboard_shown_interrupts_default">false</bool>
-    <bool name="pref_announce_browse_mode_default">true</bool>
     <bool name="pref_proximity_default">false</bool>
     <bool name="pref_auto_update_check_default">true</bool>
     <bool name="pref_dev_builds_default">false</bool>
@@ -6918,15 +6912,29 @@
     <item name="web_landmark" type="id"/>
 
     <!-- Actions available sound: values match ActionsAvailable. -->
-    <string-array name="pref_actions_available_sound_entries" translatable="false">
-        <item>@string/value_actions_available_sound_off</item>
-        <item>@string/value_actions_available_sound_focus</item>
-        <item>@string/value_actions_available_sound_after_speech</item>
+    <!-- The values of ActionsAvailable's constants. -->
+    <string-array name="pref_actions_available_entries" translatable="false">
+        <item>@string/value_actions_available_sound_on_focus</item>
+        <item>@string/value_actions_available_sound_after_item</item>
+        <item>@string/value_sound_or_speech_speech</item>
+        <item>@string/value_sound_or_speech_off</item>
     </string-array>
-    <string-array name="pref_actions_available_sound_values" translatable="false">
-        <item>off</item>
+    <string-array name="pref_actions_available_values" translatable="false">
         <item>focus</item>
         <item>after_speech</item>
+        <item>speech</item>
+        <item>off</item>
+    </string-array>
+    <!-- The values of SoundOrSpeech's constants. -->
+    <string-array name="pref_sound_or_speech_entries" translatable="false">
+        <item>@string/value_sound_or_speech_sound</item>
+        <item>@string/value_sound_or_speech_speech</item>
+        <item>@string/value_sound_or_speech_off</item>
+    </string-array>
+    <string-array name="pref_sound_or_speech_values" translatable="false">
+        <item>sound</item>
+        <item>speech</item>
+        <item>off</item>
     </string-array>
 
     <!-- Talkback Context Menu preferences -->

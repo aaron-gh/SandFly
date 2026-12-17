@@ -19,7 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.monitor
 import android.content.Intent
 import android.os.BatteryManager
 import io.github.aaron_gh.sandfly.screenreader.Interpretation
-import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -40,7 +40,7 @@ class BatteryMonitorTest {
   fun setUp() {
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putBoolean(context.getString(R.string.pref_announce_full_charge_key), true)
+      .putString(SoundOrSpeech.FULL_CHARGE.key, SoundOrSpeech.SPEECH)
       .commit()
     monitor = BatteryMonitor(context)
     monitor.setPipeline { _, _, interpretation, _ ->
@@ -98,7 +98,7 @@ class BatteryMonitorTest {
   fun nothingIsSaidWithTheSettingOff() {
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putBoolean(context.getString(R.string.pref_announce_full_charge_key), false)
+      .putString(SoundOrSpeech.FULL_CHARGE.key, SoundOrSpeech.OFF)
       .commit()
     battery(99, plugged = true)
     battery(100, plugged = true, full = true)

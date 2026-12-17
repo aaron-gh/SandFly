@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">როცა ეკრანი გამოირთვება</string>
     <string name="title_screen_announcements_screen_on">როცა ეკრანი ჩაირთვება</string>
     <string name="title_screen_announcements_unlock">როცა ტელეფონი განიბლოკება</string>
-    <string name="title_pref_say_screen_off">„ეკრანი გამორთულია“ წარმოთქმა</string>
-    <string name="title_pref_say_device_unlocked">„მოწყობილობა განბლოკილია“ წარმოთქმა</string>
     <string name="title_pref_announce_time">დრო</string>
     <string name="title_pref_announce_ringer_mode">ზარის რეჟიმი</string>
     <string name="summary_pref_announce_ringer_mode">იმის თქმა, როცა ზარი ვიბრაციაზე ან უხმო რეჟიმზეა დაყენებული</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">სიის შესახებ ინფორმაციის გახმოვანება</string>
     <string name="pref_speak_grid_positions_title">ბადისა და ცხრილის შესახებ ინფორმაციის გახმოვანება</string>
     <string name="pref_speak_role_without_pause_title">ელემენტის ტიპის პაუზის გარეშე გახმოვანება</string>
-    <string name="title_pref_speak_actions_available">„მოქმედებები ხელმისაწვდომია“ გახმოვანება</string>
     <string name="title_pref_overview">SandFly-ის გადახედვის გამოყენება</string>
     <string name="title_pref_overview_newest_last">ბოლო აპი ქვემოთ</string>
     <string name="title_pref_overview_columns">სვეტები</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">ჰაპტიკური ეფექტები</string>
     <string name="vibration_type_pulses">იმპულსები</string>
     <string name="vibration_type_on_off">ჩართვა-გამორთვა</string>
-    <string name="title_pref_actions_available_sound">„მოქმედებები ხელმისაწვდომია“ ხმა</string>
-    <string name="value_actions_available_sound_off">გამორთული</string>
-    <string name="value_actions_available_sound_focus">როცა ელემენტი ფოკუსში მოექცევა</string>
-    <string name="value_actions_available_sound_after_speech">ელემენტის გახმოვანების შემდეგ</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

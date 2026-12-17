@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Кога екранот ќе се исклучи</string>
     <string name="title_screen_announcements_screen_on">Кога ќе се вклучи екранот</string>
     <string name="title_screen_announcements_unlock">Кога телефонот ќе се отклучи</string>
-    <string name="title_pref_say_screen_off">Изговори „Екранот е исклучен“</string>
-    <string name="title_pref_say_device_unlocked">Изговори „Уредот е отклучен“</string>
     <string name="title_pref_announce_time">Време</string>
     <string name="title_pref_announce_ringer_mode">Режим на ѕвонење</string>
     <string name="summary_pref_announce_ringer_mode">Известување кога ѕвонењето е поставено на вибрирање или тивко</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Читај информации за списокот</string>
     <string name="pref_speak_grid_positions_title">Читај информации за мрежата и табелата</string>
     <string name="pref_speak_role_without_pause_title">Читај го типот на ставката без пауза</string>
-    <string name="title_pref_speak_actions_available">Изговарај „Достапни се дејства“</string>
     <string name="title_pref_overview">Користи го прегледот на SandFly</string>
     <string name="title_pref_overview_newest_last">Најновата апликација долу</string>
     <string name="title_pref_overview_columns">Колони</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Хаптички ефекти</string>
     <string name="vibration_type_pulses">Импулси</string>
     <string name="vibration_type_on_off">Вклучено и исклучено</string>
-    <string name="title_pref_actions_available_sound">Звук „Достапни се дејства“</string>
-    <string name="value_actions_available_sound_off">Исклучено</string>
-    <string name="value_actions_available_sound_focus">Кога ставката ќе добие фокус</string>
-    <string name="value_actions_available_sound_after_speech">Откако ќе се прочита ставката</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

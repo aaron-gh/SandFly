@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Amikor kikapcsol a képernyő</string>
     <string name="title_screen_announcements_screen_on">Amikor bekapcsol a képernyő</string>
     <string name="title_screen_announcements_unlock">Amikor feloldja a telefont</string>
-    <string name="title_pref_say_screen_off">„Képernyő kikapcsolva” kimondása</string>
-    <string name="title_pref_say_device_unlocked">„Eszköz feloldva” kimondása</string>
     <string name="title_pref_announce_time">Pontos idő</string>
     <string name="title_pref_announce_ringer_mode">Csengési mód</string>
     <string name="summary_pref_announce_ringer_mode">Kimondja, ha a csengő rezgésre vagy némára van állítva</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Listainformációk felolvasása</string>
     <string name="pref_speak_grid_positions_title">Rács- és táblázatinformációk felolvasása</string>
     <string name="pref_speak_role_without_pause_title">Elemtípus felolvasása szünet nélkül</string>
-    <string name="title_pref_speak_actions_available">A „Műveletek érhetők el” kimondása</string>
     <string name="title_pref_overview">SandFly-áttekintés használata</string>
     <string name="title_pref_overview_newest_last">A legutóbbi alkalmazás alul</string>
     <string name="title_pref_overview_columns">Oszlopok</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptikus effektusok</string>
     <string name="vibration_type_pulses">Impulzusok</string>
     <string name="vibration_type_on_off">Be és ki</string>
-    <string name="title_pref_actions_available_sound">„Műveletek érhetők el” hang</string>
-    <string name="value_actions_available_sound_off">Ki</string>
-    <string name="value_actions_available_sound_focus">Amikor az elem fókuszba kerül</string>
-    <string name="value_actions_available_sound_after_speech">Az elem felolvasása után</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

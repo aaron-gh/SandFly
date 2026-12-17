@@ -1362,8 +1362,8 @@
     <string name="title_screen_announcements_screen_off">Khi màn hình tắt</string>
     <string name="title_screen_announcements_screen_on">Khi màn hình bật</string>
     <string name="title_screen_announcements_unlock">Khi mở khoá điện thoại</string>
-    <string name="title_pref_say_screen_off">Đọc “Đã tắt màn hình”</string>
-    <string name="title_pref_say_device_unlocked">Đọc “Đã mở khoá thiết bị”</string>
+    <string name="title_pref_screen_off_announcement">Màn hình tắt</string>
+    <string name="title_pref_unlock_announcement">Đã mở khoá thiết bị</string>
     <string name="title_pref_announce_time">Giờ</string>
     <string name="title_pref_announce_ringer_mode">Chế độ chuông</string>
     <string name="summary_pref_announce_ringer_mode">Đọc khi chuông được đặt ở chế độ rung hoặc im lặng</string>
@@ -2015,7 +2015,7 @@
     <string name="pref_speak_list_positions_title">Đọc thông tin danh sách</string>
     <string name="pref_speak_grid_positions_title">Đọc thông tin lưới và bảng</string>
     <string name="pref_speak_role_without_pause_title">Đọc loại mục không ngắt quãng</string>
-    <string name="title_pref_speak_actions_available">Đọc thông báo Có thao tác</string>
+    <string name="title_pref_actions_available">Có thao tác</string>
     <string name="title_pref_overview">Dùng chế độ tổng quan của SandFly</string>
     <string name="title_pref_overview_newest_last">Ứng dụng gần đây nhất ở dưới cùng</string>
     <string name="title_pref_overview_columns">Cột</string>
@@ -2271,10 +2271,11 @@
     <string name="vibration_type_effects">Hiệu ứng xúc giác</string>
     <string name="vibration_type_pulses">Xung rung</string>
     <string name="vibration_type_on_off">Chỉ bật và tắt</string>
-    <string name="title_pref_actions_available_sound">Âm thanh Có thao tác</string>
-    <string name="value_actions_available_sound_off">Tắt</string>
-    <string name="value_actions_available_sound_focus">Khi mục được tập trung</string>
-    <string name="value_actions_available_sound_after_speech">Sau khi đọc mục</string>
+    <string name="value_actions_available_sound_on_focus">Phát âm thanh khi mục được tập trung</string>
+    <string name="value_actions_available_sound_after_item">Phát âm thanh sau khi đọc mục</string>
+    <string name="value_sound_or_speech_sound">Phát âm thanh</string>
+    <string name="value_sound_or_speech_speech">Đọc</string>
+    <string name="value_sound_or_speech_off">Tắt</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

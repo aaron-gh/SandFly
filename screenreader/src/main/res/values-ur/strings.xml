@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">جب سکرین بند ہو جاتی ہے</string>
     <string name="title_screen_announcements_screen_on">اسکرین آن ہونے پر</string>
     <string name="title_screen_announcements_unlock">جب فون ان لاک ہوتا ہے</string>
-    <string name="title_pref_say_screen_off">بولیں \"اسکرین آف\"</string>
-    <string name="title_pref_say_device_unlocked">بولیں \"ڈیوائس غیر مقفل ہے\"</string>
     <string name="title_pref_announce_time">وقت</string>
     <string name="title_pref_announce_ringer_mode">رنگر موڈ</string>
     <string name="summary_pref_announce_ringer_mode">رنگر وائبریٹ یا خاموش پر سیٹ ہونے پر بتاتا ہے</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">فہرست کی معلومات بولیں</string>
     <string name="pref_speak_grid_positions_title">گرڈ اور جدول کی معلومات بولیں</string>
     <string name="pref_speak_role_without_pause_title">آئٹم کی قسم بغیر وقفے کے بولیں</string>
-    <string name="title_pref_speak_actions_available">کارروائیاں دستیاب ہیں بولیں</string>
     <string name="title_pref_overview">SandFly کا مجموعی جائزہ استعمال کریں</string>
     <string name="title_pref_overview_newest_last">سب سے حالیہ ایپ نیچے</string>
     <string name="title_pref_overview_columns">کالم</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">ہیپٹک اثرات</string>
     <string name="vibration_type_pulses">پلسز</string>
     <string name="vibration_type_on_off">آن اور آف</string>
-    <string name="title_pref_actions_available_sound">کارروائیاں دستیاب ہیں کی آواز</string>
-    <string name="value_actions_available_sound_off">آف ہے</string>
-    <string name="value_actions_available_sound_focus">جب آئٹم پر فوکس ہو</string>
-    <string name="value_actions_available_sound_after_speech">آئٹم بولے جانے کے بعد</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

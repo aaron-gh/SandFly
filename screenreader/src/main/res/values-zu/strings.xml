@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Uma isikrini sivaliwe</string>
     <string name="title_screen_announcements_screen_on">Uma isikrini sivulwa</string>
     <string name="title_screen_announcements_unlock">Uma ifoni ivulwa</string>
-    <string name="title_pref_say_screen_off">Ithi \"Isikrini sivaliwe\"</string>
-    <string name="title_pref_say_device_unlocked">Ithi \"Idivayisi ivuliwe\"</string>
     <string name="title_pref_announce_time">Isikhathi</string>
     <string name="title_pref_announce_ringer_mode">Imodi yokukhala</string>
     <string name="summary_pref_announce_ringer_mode">Ukusho lapho ukukhala kusethwe ekudlidlizeni noma ekuthuleni</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Khuluma ulwazi lohlu</string>
     <string name="pref_speak_grid_positions_title">Khuluma ulwazi lwegridi netafula</string>
     <string name="pref_speak_role_without_pause_title">Khuluma uhlobo lwento ngaphandle kokuma</string>
-    <string name="title_pref_speak_actions_available">Khuluma ukuthi Izenzo ziyatholakala</string>
     <string name="title_pref_overview">Sebenzisa ukubuka konke kwe-SandFly</string>
     <string name="title_pref_overview_newest_last">I-app yakamuva ngezansi</string>
     <string name="title_pref_overview_columns">Amakholomu</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Imiphumela ye-haptic</string>
     <string name="vibration_type_pulses">Ama-pulse</string>
     <string name="vibration_type_on_off">Ukuvula nokuvala</string>
-    <string name="title_pref_actions_available_sound">Umsindo wokuthi Izenzo ziyatholakala</string>
-    <string name="value_actions_available_sound_off">Kuvaliwe</string>
-    <string name="value_actions_available_sound_focus">Uma into igxilwa</string>
-    <string name="value_actions_available_sound_after_speech">Ngemuva kokuthi into ikhulunyiwe</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

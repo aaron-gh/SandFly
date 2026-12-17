@@ -77,8 +77,6 @@
   <string name="title_screen_announcements_screen_off">عند إيقاف الشاشة</string>
   <string name="title_screen_announcements_screen_on">عند تشغيل الشاشة</string>
   <string name="title_screen_announcements_unlock">عند فتح قفل الهاتف</string>
-  <string name="title_pref_say_screen_off">قول \"الشاشة مطفأة\"</string>
-  <string name="title_pref_say_device_unlocked">قول \"تم فتح قفل الجهاز\"</string>
   <string name="title_pref_announce_time">الوقت</string>
   <string name="title_pref_announce_ringer_mode">وضع الرنين</string>
   <string name="summary_pref_announce_ringer_mode">الإشارة عند ضبط الرنين على الاهتزاز أو الصامت</string>
@@ -2035,7 +2033,6 @@
     <string name="pref_speak_list_positions_title">نطق معلومات القائمة</string>
     <string name="pref_speak_grid_positions_title">نطق معلومات الشبكة والجدول</string>
     <string name="pref_speak_role_without_pause_title">نطق نوع العنصر دون توقف</string>
-    <string name="title_pref_speak_actions_available">نطق الإجراءات المتاحة</string>
     <string name="title_pref_overview">استخدام نظرة عامة من SandFly</string>
     <string name="title_pref_overview_newest_last">أحدث تطبيق في الأسفل</string>
     <string name="title_pref_overview_columns">الأعمدة</string>
@@ -2302,10 +2299,6 @@
     <string name="vibration_type_effects">التأثيرات اللمسية</string>
     <string name="vibration_type_pulses">نبضات</string>
     <string name="vibration_type_on_off">تشغيل وإيقاف</string>
-    <string name="title_pref_actions_available_sound">صوت الإجراءات المتاحة</string>
-    <string name="value_actions_available_sound_off">غير مفعَّل</string>
-    <string name="value_actions_available_sound_focus">عند التركيز على العنصر</string>
-    <string name="value_actions_available_sound_after_speech">بعد نطق العنصر</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Når skjermen slås av</string>
     <string name="title_screen_announcements_screen_on">Når skjermen slås på</string>
     <string name="title_screen_announcements_unlock">Når telefonen låses opp</string>
-    <string name="title_pref_say_screen_off">Si «Skjerm av»</string>
-    <string name="title_pref_say_device_unlocked">Si «Enhet ulåst»</string>
     <string name="title_pref_announce_time">Klokkeslett</string>
     <string name="title_pref_announce_ringer_mode">Ringemodus</string>
     <string name="summary_pref_announce_ringer_mode">Si fra når ringelyden er satt til vibrering eller lydløs</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Les opp listeinformasjon</string>
     <string name="pref_speak_grid_positions_title">Les opp rutenett- og tabellinformasjon</string>
     <string name="pref_speak_role_without_pause_title">Les opp elementtype uten pause</string>
-    <string name="title_pref_speak_actions_available">Les opp Handlinger er tilgjengelige</string>
     <string name="title_pref_overview">Bruk SandFlys oversikt</string>
     <string name="title_pref_overview_newest_last">Nyeste app nederst</string>
     <string name="title_pref_overview_columns">Kolonner</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptiske effekter</string>
     <string name="vibration_type_pulses">Pulser</string>
     <string name="vibration_type_on_off">Bare på og av</string>
-    <string name="title_pref_actions_available_sound">Lyd for Handlinger er tilgjengelige</string>
-    <string name="value_actions_available_sound_off">Av</string>
-    <string name="value_actions_available_sound_focus">Når elementet får fokus</string>
-    <string name="value_actions_available_sound_after_speech">Etter at elementet er lest opp</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

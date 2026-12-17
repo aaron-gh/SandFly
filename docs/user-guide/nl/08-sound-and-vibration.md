@@ -11,7 +11,6 @@ De groep **Geluiden** van **Geluid en trillen** heeft deze instellingen:
 - **Geluidsfeedback**: speelt de SandFly-geluiden af. Standaard aan. Met dit uit, spelen trillingen nog steeds.
 - **Volume geluidsfeedback**: het volume van de geluiden, van 5 tot 100 procent in stappen van 5. De standaardwaarde is 50 procent.
 - **Geluidsthema's**: opent de geïnstalleerde geluidsthema's, bedieningsgeluiden en 3D-audio. Zie [](#sound-themes).
-- **Geluid voor Acties beschikbaar**: wanneer het geluid **Acties beschikbaar** speelt: **Uit**, **Als het item focus krijgt**, de standaardwaarde, of **Nadat het item is uitgesproken**. Zie [](#sound-actions-available).
 
 De sneltoets **Geluidsfeedback (earcons) aan- of uitzetten** zet **Geluidsfeedback** aan of uit. Zie [](#appendix-keyboard-shortcuts).
 
@@ -59,14 +58,14 @@ De geluiden, bij de namen die worden getoond in **Afzonderlijke geluiden en tril
 | **Link** | Een link in tekst. |
 | **Opgemaakte tekst** | Opgemaakte tekst, zoals vet. |
 | **Emoji** | Na een emoji, met **Uitgebreidheidsniveau** > **Na emojinamen** ingesteld op **Een geluid afspelen**. Geen ingebouwde trilling; een geluidsthema kan het er een geven. Zie [](#verbosity-emoji). |
-| **Scherm uit** en **Scherm aan** | Het scherm gaat uit of aan. |
+| **Scherm uit** en **Scherm aan** | Het scherm gaat uit of aan. **Scherm uit** speelt met **Uitgebreidheidsniveau** > **Scherm aan en uit** > **Scherm uit** ingesteld op **Geluid afspelen**. Zie [](#verbosity-screen-on-off). |
 | **Scherm verborgen** en **Scherm weergegeven** | Het scherm is verborgen, of weer getoond. Zie [](#display). |
 | **Laden** | Een beschrijving of ander resultaat wordt geladen. |
 | **AI-model op het apparaat wordt geladen** | Het AI-model op het apparaat wordt geladen. |
-| **Browsemodus aan** en **Browsemodus uit** | Browsemodus gaat aan of uit. Zie [](#web). |
-| **Toetsenbord geopend** en **Toetsenbord gesloten** | Een schermtoetsenbord opent of sluit. |
+| **Browsemodus aan** en **Browsemodus uit** | Browsemodus gaat aan of uit, met **Uitgebreidheidsniveau** > **Announce browse mode on or off** ingesteld op **Geluid afspelen**. Zie [](#web). |
+| **Toetsenbord geopend** en **Toetsenbord gesloten** | Een schermtoetsenbord opent of sluit, met **Uitgebreidheidsniveau** > **Melden wanneer het toetsenbord wordt getoond of verborgen** ingesteld op **Geluid afspelen**. |
 | **SandFly-melding** | SandFly plaatst een melding op een meldingskanaal zonder geluid. |
-| **Volledig opgeladen** | De batterij is volledig opgeladen, met **Volledig opgeladen batterij melden** aan. Zie [](#verbosity-announcements). |
+| **Volledig opgeladen** | De batterij is volledig opgeladen, met **Uitgebreidheidsniveau** > **Volledig opgeladen batterij melden** ingesteld op **Geluid afspelen**. Zie [](#verbosity-announcements). |
 | **Cirkelmenu** | De items van het cirkelmenu, acht noten. |
 | **Brailleleesregel verbonden**, **Brailleleesregel losgekoppeld**, **Braille-opdracht mislukt**, **Automatisch braille scrollen aan**, **Automatisch braille scrollen uit** en **Brailletoetsenbord gekalibreerd** | Brailleleesregels en het brailletoetsenbord. Zie [](#braille). |
 | **Bedieningselementgeluid: knop** tot **Bedieningselementgeluid: boomitem** | Bedieningsgeluiden, één voor elk type bedieningselement. Zie [](#sound-control-sounds). |
@@ -85,13 +84,12 @@ Het geluid **Acties beschikbaar** speelt voor een item met acties van de app naa
 
 Het geluid heeft geen ingebouwde trilling; een geluidsthema kan het er een geven.
 
-**Geluid en trillen** > **Geluid voor Acties beschikbaar** stelt in wanneer het geluid speelt:
+**Uitgebreidheidsniveau** > **Acties beschikbaar** stelt in wanneer het geluid speelt:
 
-- **Uit**: het geluid speelt niet.
-- **Als het item focus krijgt**: na het focusgeluid. De standaardwaarde. Een trilling die het thema het geluid geeft, speelt in plaats van de focustrilling.
-- **Nadat het item is uitgesproken**: zodra de beschrijving van het item tot het einde is uitgesproken. Als je eerder verder gaat, speelt het niet.
-
-Om SandFly "Acties beschikbaar" te laten zeggen na zulke items, zie [](#verbosity-items).
+- **Geluid afspelen bij focus**: na het focusgeluid. De standaardwaarde. Een trilling die het thema het geluid geeft, speelt in plaats van de focustrilling.
+- **Geluid afspelen na spraak**: zodra de beschrijving van het item tot het einde is uitgesproken. Als je eerder verder gaat, speelt het niet. Terwijl spraak uit is of door een script is gedempt, speelt het na het focusgeluid.
+- **Uitspreken**: SandFly zegt "Acties beschikbaar" na het item, en het geluid speelt niet. Zie [](#verbosity-items).
+- **Uit**: geen van beide.
 
 #### Tikjes tijdens scrollen {#sound-scroll-ticks}
 

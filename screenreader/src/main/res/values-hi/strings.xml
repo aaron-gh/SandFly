@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">स्क्रीन बंद होने पर</string>
     <string name="title_screen_announcements_screen_on">स्क्रीन चालू होने पर</string>
     <string name="title_screen_announcements_unlock">फ़ोन अनलॉक होने पर</string>
-    <string name="title_pref_say_screen_off">\"स्क्रीन बंद\" बोलें</string>
-    <string name="title_pref_say_device_unlocked">\"डिवाइस अनलॉक कर दिया गया\" बोलें</string>
     <string name="title_pref_announce_time">समय</string>
     <string name="title_pref_announce_ringer_mode">रिंगर मोड</string>
     <string name="summary_pref_announce_ringer_mode">रिंगर के वाइब्रेट या साइलेंट पर सेट होने पर बोलें</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">सूची की जानकारी बोलें</string>
     <string name="pref_speak_grid_positions_title">ग्रिड और टेबल की जानकारी बोलें</string>
     <string name="pref_speak_role_without_pause_title">बिना रुके आइटम का प्रकार बोलें</string>
-    <string name="title_pref_speak_actions_available">कार्रवाइयां उपलब्ध हैं बोलें</string>
     <string name="title_pref_overview">SandFly की खास जानकारी इस्तेमाल करें</string>
     <string name="title_pref_overview_newest_last">सबसे हाल का ऐप सबसे नीचे</string>
     <string name="title_pref_overview_columns">कॉलम</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">हैप्टिक इफ़ेक्ट</string>
     <string name="vibration_type_pulses">पल्स</string>
     <string name="vibration_type_on_off">चालू और बंद</string>
-    <string name="title_pref_actions_available_sound">कार्रवाइयां उपलब्ध होने की आवाज़</string>
-    <string name="value_actions_available_sound_off">बंद</string>
-    <string name="value_actions_available_sound_focus">आइटम पर फ़ोकस होने पर</string>
-    <string name="value_actions_available_sound_after_speech">आइटम बोले जाने के बाद</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
