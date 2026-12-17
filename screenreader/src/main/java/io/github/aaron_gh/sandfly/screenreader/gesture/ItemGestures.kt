@@ -41,15 +41,19 @@ object ItemGestures {
   /** The longest name of a rule. */
   const val MAX_NAME = 100
 
+  private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
+
   /**
    * A rule: its [gestures] run their commands while [condition] is met. A rule without tests
-   * applies nowhere.
+   * applies nowhere. [swipeHoldOnLift] is whether its swipe and hold gestures run after the finger
+   * lifts, or null to follow Default.
    */
   data class Rule(
     val id: String,
     val name: String,
     val condition: Macros.Condition,
     val gestures: Map<String, String> = emptyMap(),
+    val swipeHoldOnLift: Boolean? = null,
   )
 
   /** What the prefilled condition of a rule for an item is made from. */
@@ -89,10 +93,21 @@ object ItemGestures {
    * or null when no rule for the item assigns it.
    */
   @JvmStatic
-  fun action(gestureKey: String?): String? {
+  fun action(gestureKey: String?): String? = ruleFor(gestureKey)?.gestures?.get(gestureKey)
+
+  /**
+   * Whether the swipe and hold gestures of the rule that gives the gesture of preference key
+   * [gestureKey] its command run after the finger lifts, or null when no rule gives it one or the
+   * rule doesn't say.
+   */
+  @JvmStatic
+  fun swipeHoldOnLift(gestureKey: String?): Boolean? = ruleFor(gestureKey)?.swipeHoldOnLift
+
+  /** The rule that gives the gesture of [gestureKey] its command on the focused item, or null. */
+  private fun ruleFor(gestureKey: String?): Rule? {
     if (gestureKey == null || gestureKey !in used) return null
     val check = check ?: return null
-    return actionFor(rules, gestureKey) { test ->
+    return ruleFor(rules, gestureKey) { test ->
       try {
         check(test)
       } catch (e: RuntimeException) {
@@ -106,12 +121,16 @@ object ItemGestures {
    * The command of [gestureKey] in the first of [rules] that assigns it and whose condition is met,
    * checking each distinct test with [check] at most once, and only for rules that assign it.
    */
-  internal fun actionFor(rules: List<Rule>, gestureKey: String, check: (Macros.Test) -> Boolean): String? {
+  internal fun actionFor(rules: List<Rule>, gestureKey: String, check: (Macros.Test) -> Boolean): String? =
+    ruleFor(rules, gestureKey, check)?.gestures?.get(gestureKey)
+
+  /** The first of [rules] that assigns [gestureKey] and whose condition is met, as [actionFor]. */
+  internal fun ruleFor(rules: List<Rule>, gestureKey: String, check: (Macros.Test) -> Boolean): Rule? {
     val results = HashMap<Macros.Test, Boolean>()
     for (rule in rules) {
-      val value = rule.gestures[gestureKey] ?: continue
+      if (gestureKey !in rule.gestures) continue
       if (rule.condition.clauses.isEmpty()) continue
-      if (rule.condition.isMet { test -> results.getOrPut(test) { check(test) } }) return value
+      if (rule.condition.isMet { test -> results.getOrPut(test) { check(test) } }) return rule
     }
     return null
   }
@@ -193,6 +212,7 @@ object ItemGestures {
             item.optString("name").take(MAX_NAME),
             Macros.Condition(condition.clauses.filter { isAllowed(it.test) }),
             gestures.keys().asSequence().associateWith { gestures.getString(it) },
+            if (item.has(SWIPE_HOLD_ON_LIFT)) item.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
           )
         }
         .distinctBy { it.id }
@@ -207,13 +227,14 @@ object ItemGestures {
     for (rule in rules) {
       val gestures = JSONObject()
       rule.gestures.forEach { (key, value) -> gestures.put(key, value) }
-      array.put(
+      val json =
         JSONObject()
           .put("id", rule.id)
           .put("name", rule.name)
           .put("condition", Macros.conditionToJson(rule.condition))
           .put("gestures", gestures)
-      )
+      rule.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
+      array.put(json)
     }
     return array.toString()
   }

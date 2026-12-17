@@ -205,6 +205,9 @@ public class SandFlyPreferenceFilter {
     SWIPES_BEFORE_LIFT(
         R.string.pref_swipes_before_lift_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    SWIPE_HOLD_ON_LIFT(
+        R.string.pref_swipe_hold_on_lift_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     // One-finger taps beyond the double tap, which only SandFly's own gesture detection recognizes.
     CUSTOMIZE_GESTURE_1FINGER_3TAP(
         R.string.pref_shortcut_1finger_3tap_key,

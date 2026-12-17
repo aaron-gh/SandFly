@@ -137,6 +137,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PinchTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.QuickTasks;
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipeHoldOnLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SyntheticTouches;
 import io.github.aaron_gh.sandfly.screenreader.gesture.TapToMoveFocus;
@@ -297,6 +298,8 @@ public class TouchInteractionMonitor
   // Whether each gesture runs a command, as gesture matching found during the current interaction,
   // and the app whose gestures applied then. Cleared as each interaction starts.
   private final SparseBooleanArray assignedThisInteraction = new SparseBooleanArray();
+  // Whether each swipe and hold looked up in this interaction runs after the finger lifts.
+  private final SparseBooleanArray holdOnLiftThisInteraction = new SparseBooleanArray();
   private @Nullable String gestureAppThisInteraction;
   // Whether a gesture was performed while fingers were still down, such as a double tap and hold,
   // so that the rest of the touch follows the circle menu instead of being a gesture. The offset
@@ -733,6 +736,11 @@ public class TouchInteractionMonitor
               @Override
               public boolean isGestureAssigned(int gestureId) {
                 return isGestureAssignedForMatching(gestureId);
+              }
+
+              @Override
+              public boolean swipeHoldRunsOnLift(int holdGestureId) {
+                return isSwipeHoldOnLift(holdGestureId);
               }
 
               @Override
@@ -1892,6 +1900,7 @@ public class TouchInteractionMonitor
    */
   private void clear(boolean keepWaitingTaps) {
     assignedThisInteraction.clear();
+    holdOnLiftThisInteraction.clear();
     gestureAppThisInteraction = null;
     passingSyntheticTouch = false;
     gestureStarted = false;
@@ -3575,6 +3584,31 @@ public class TouchInteractionMonitor
             || twoStrokeSwipes.makesAssignedTwoStrokeSwipe(gestureId);
     assignedThisInteraction.put(gestureId, assigned);
     return assigned;
+  }
+
+  /**
+   * Returns whether the swipe and hold {@code gestureId} runs after the finger lifts in the app of
+   * this interaction, as the source of its command has it; see {@link SwipeHoldOnLift}.
+   */
+  private boolean isSwipeHoldOnLift(int gestureId) {
+    int index = holdOnLiftThisInteraction.indexOfKey(gestureId);
+    if (index >= 0) {
+      return holdOnLiftThisInteraction.valueAt(index);
+    }
+    if (gestureAppThisInteraction == null) {
+      gestureAppThisInteraction = AppGestures.appForGestures();
+    }
+    boolean onLift =
+        AppGestures.withApp(
+            gestureAppThisInteraction,
+            () -> {
+              GestureShortcutMapping mapping = service.getGestureShortcutMapping();
+              return mapping != null
+                  && SwipeHoldOnLift.isOn(
+                      context, mapping.getActionSource(gestureId), mapping.getGestureKey(gestureId));
+            });
+    holdOnLiftThisInteraction.put(gestureId, onLift);
+    return onLift;
   }
 
   /**

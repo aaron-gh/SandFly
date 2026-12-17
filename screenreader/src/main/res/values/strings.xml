@@ -6405,6 +6405,8 @@
     <string name="title_pref_multi_tap_timeout">Time between one-finger taps</string>
     <!-- Title of the setting for how long the finger rests at the end of a swipe before lifting, for a swipe and hold gesture. [CHAR_LIMIT=60] -->
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
+    <!-- Switch title: when on, a swipe and hold gesture (a swipe that ends with the finger resting) runs its command when the finger lifts, instead of when the hold time ends with the finger still down. Shown on the Gestures screen, on each gesture profile, on each app in Gestures in apps and on each rule of Gestures on items. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_swipe_hold_on_lift">Run swipe and hold after lifting</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
     <!-- Choice of the Double-tap and hold setting: Android presses and holds at the focused item, and the finger then drags it. [CHAR_LIMIT=40] -->

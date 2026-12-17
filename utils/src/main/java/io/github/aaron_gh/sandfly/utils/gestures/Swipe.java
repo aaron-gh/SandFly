@@ -270,7 +270,10 @@ class Swipe extends GestureMatcher {
   @Override
   protected void onMove(EventId eventId, MotionEvent event) {
     trackMove(eventId, event);
-    if (holdAssigned && getState() == STATE_GESTURE_STARTED) {
+    // With swipe and hold after lifting, the lift reports it; see onUp.
+    if (holdAssigned
+        && getState() == STATE_GESTURE_STARTED
+        && !configProvider.swipeHoldRunsOnLift(holdGestureId)) {
       noteHoldMove(eventId, event);
     } else {
       cancelHoldTimeout();
