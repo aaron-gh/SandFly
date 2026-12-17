@@ -26,6 +26,7 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityWindowInfo
 import androidx.annotation.StringRes
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
@@ -34,6 +35,7 @@ import io.github.aaron_gh.sandfly.screenreader.macros.TouchSegment
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.AccessibilityWindowInfoUtils
+import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.gestures.GestureUtils
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -224,10 +226,12 @@ object ItemSwipe {
 
   /**
    * Runs [command] on [focus], the item with SandFly focus, or for a Swipe on screen command on the
-   * middle of the app's part of the screen. Returns null when the touch is sent, or else what to
-   * say: no item has focus, or the touch is not available (before Android 11, while another feature
-   * passes touch through, for an item on another display or at the edge of the screen in the
-   * direction of the swipe).
+   * middle of the app's part of the screen. Run by a gesture recognized before the finger lifts,
+   * such as Swipe up and hold, the touch is sent once the finger lifts, as [PassThroughTouch.afterLift]
+   * waits. Returns null when the touch is sent or waits for the lift, or else what to say: no item
+   * has focus, or the touch is not available (before Android 11, while another feature passes touch
+   * through, for an item on another display or at the edge of the screen in the direction of the
+   * swipe).
    */
   @JvmStatic
   fun perform(service: SandFlyService, focus: AccessibilityNodeInfoCompat?, command: Command): String? {
@@ -250,10 +254,25 @@ object ItemSwipe {
     val line = plan(item, size.x, size.y, pxPerMm, command.direction, share) ?: return unavailable
     val holdMs = if (command.hold) ViewConfiguration.getLongPressTimeout() + HOLD_MARGIN_MS else null
     LogUtils.d(TAG, "%s: %s, hold %s ms", command, line, holdMs)
-    val started =
-      PassThroughTouch.perform(service, segments(line, holdMs), stopped = { false }) { performed ->
-        if (!performed) LogUtils.w(TAG, "%s not performed", command)
+    if (PassThroughTouch.isFingerDown()) LogUtils.d(TAG, "%s waits for the finger to lift", command)
+    PassThroughTouch.afterLift(stopped = { serviceGone(service) }) { lifted ->
+      if (!lifted) return@afterLift
+      val started =
+        PassThroughTouch.perform(service, segments(line, holdMs), stopped = { false }) { performed ->
+          if (!performed) LogUtils.w(TAG, "%s not performed", command)
+        }
+      if (!started) {
+        LogUtils.w(TAG, "%s not started after the finger lifted", command)
+        service.feedbackReturner?.returnFeedback(
+          EVENT_ID_UNTRACKED,
+          Feedback.requestedSpeech(unavailable),
+        )
       }
-    return if (started) null else unavailable
+    }
+    return null
   }
+
+  /** Whether SandFly is off or being turned off, so that a swipe waiting for the lift is given up. */
+  private fun serviceGone(service: SandFlyService): Boolean =
+    !SandFlyService.isServiceActive() || service.feedbackReturner == null
 }
