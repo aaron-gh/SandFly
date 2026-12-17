@@ -188,12 +188,12 @@ The screen has these items:
 
 1. Go to **AI services** and open the settings of a service, such as **Claude settings**.
 2. For **Other service**, choose **Address** and enter the address of a service with an OpenAI-compatible chat API and image input. The address must start with `https://`.
-3. Choose the API key item, such as **Claude API key**. Choose **Get a key** to open the website of the service and create a key, where the service offers one. Paste the key and choose **Save**.
+3. Choose the API key item, such as **Claude API key**. Choose **Get a key** to open the website of the service and create a key, where the service offers one. Each API key item takes several keys, one per box. When a key reaches its usage limit, SandFly uses the next key; a key whose daily limit is reached is used again after midnight Pacific time. Choose **Save**.
 4. Choose the model item, such as **Claude model**. SandFly gets the list of models for your key. Choose a model, or choose **Enter a model name** and type it. When the list can't be fetched, SandFly shows why and opens a field for the model name.
 
 The list shows only models that answer chat requests and, where the service says which models take images, those that take images. Models for speech, transcription, image generation, embeddings and moderation aren't listed. The model in use is always listed. To use a model that isn't listed, choose **Enter a model name**.
 
-A service is set up once it has an address, an API key and a model. If no other service is in use, SandFly uses a service as soon as it is set up. To remove a key, clear the field and choose **Save**. When the service in use loses its key or model, SandFly uses the next service that is set up, or **None**.
+A service is set up once it has an address, an API key and a model. If no other service is in use, SandFly uses a service as soon as it is set up. To remove a key, clear its box and choose **Save**. When the service in use loses its key or model, SandFly uses the next service that is set up, or **None**.
 
 API keys stay on the phone: exported settings don't include them. See [](#profiles).
 

@@ -102,7 +102,8 @@ object AiModels {
       }
       val code = connection.responseCode
       if (code != HttpURLConnection.HTTP_OK) {
-        throw IOException(GeminiFailure.httpReason(code, GeminiModel.errorBody(connection)))
+        val error = GeminiModel.errorBody(connection).orEmpty()
+        throw GeminiFailure.HttpStatusException(code, error, GeminiFailure.httpReason(code, error))
       }
       val body =
         connection.inputStream.use { input ->

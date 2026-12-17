@@ -199,15 +199,22 @@ class AiProviderFragment : SandFlyBaseFragment() {
       Toast.makeText(context, R.string.ai_provider_needs_address, Toast.LENGTH_LONG).show()
       return
     }
-    val key = provider.apiKey(prefs)
-    if (key.isEmpty() && provider != AiProvider.OTHER) {
+    val keys = provider.apiKeys(prefs)
+    if (keys.isEmpty() && provider != AiProvider.OTHER) {
       Toast.makeText(context, getString(R.string.ai_provider_needs_key, getString(provider.label)), Toast.LENGTH_LONG)
         .show()
       return
     }
     Toast.makeText(context, R.string.gemini_model_loading, Toast.LENGTH_SHORT).show()
     executor.execute {
-      val result = runCatching { AiModels.list(provider, address, key) }
+      val result = runCatching {
+        ApiKeyPool.runWithKeys(
+          provider.id,
+          keys,
+          "",
+          GeminiFailure::rateLimitBody,
+        ) { k -> AiModels.list(provider, address, k) }
+      }
       main.post {
         if (!isAdded) return@post
         result.fold(

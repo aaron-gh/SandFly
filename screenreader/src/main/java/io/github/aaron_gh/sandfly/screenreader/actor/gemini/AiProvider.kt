@@ -146,6 +146,7 @@ enum class AiProvider(
       GeminiApiKey.setUserKeys(prefs, keys)
     } else {
       prefs.putOrRemove(keyPref, GeminiApiKey.joinKeys(keys))
+      ApiKeyPool.clearScope(id)
     }
   }
 
