@@ -3607,14 +3607,6 @@ public class FocusProcessorForLogicalNavigation {
         if (focused && revealAfterFocus) {
           revealAfterFocus(target, navigationAction, traversalStrategy, rootNode, eventId);
         }
-        if (!focused && revealAfterFocus && !usedSavedTree && localOrder != null
-            && traversalStrategy == localOrder && !readingWindowAgain && !htmlActionFailed
-            && !ignoreDescendantsOfPivot && scrollCallback == null
-            && navigationAction.inputMode == INPUT_MODE_TOUCH && navigationAction.autoScrollAttempt == 0
-            && isMoveToNextOrPreviousItem(navigationAction) && !ScreenElements.isShowing()
-            && scrollAfterRowDetached(pivot, target, navigationAction, logicalDirection, eventId)) {
-          return true;
-        }
         if (!focused && usedSavedTree) {
           // The app might have removed the target before its change event reached us, so try
           // again with a new tree.
@@ -7866,7 +7858,7 @@ public class FocusProcessorForLogicalNavigation {
       AccessibilityNodeInfoCompat parent = parents.remove();
       int count = parent.getChildCount();
       for (int i = 0; i < count; i++) {
-        AccessibilityNodeInfoCompat child = textChild(parent, i, count);
+        AccessibilityNodeInfoCompat child = parent.getChild(i);
         if (child == null) {
           continue;
         }
@@ -7888,21 +7880,6 @@ public class FocusProcessorForLogicalNavigation {
   private static @Nullable CharSequence labelOf(AccessibilityNodeInfoCompat node) {
     CharSequence description = node.getContentDescription();
     return description != null ? description : node.getText();
-  }
-
-  private static @Nullable AccessibilityNodeInfoCompat textChild(
-      AccessibilityNodeInfoCompat parent, int index, int count) {
-    if (BuildVersionUtils.isAtLeastT() && count >= 2 && count <= 16) {
-      try {
-        return parent.getChild(
-            index,
-            AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS
-                | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE);
-      } catch (RuntimeException e) {
-        // Keep the ordinary single-child read for providers that reject prefetch flags.
-      }
-    }
-    return parent.getChild(index);
   }
 
   /** Children of lists seen pinned while their list scrolled, such as sticky headers. */
@@ -8166,8 +8143,7 @@ public class FocusProcessorForLogicalNavigation {
       return new TwoRowResult(decision, null);
     }
 
-    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)
-        && !(adjacent.equals(nearest) && sectionPair(list, children, position, to))) {
+    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)) {
       if (track.rereadTwoRows || !track.itemCutAtStart || !row.equals(track.callback.pivot)
           || !canRecheckRows(list, children, row, adjacent, track.itemsComeBelow)
           || SystemClock.uptimeMillis() >= readDeadline) {
@@ -8272,84 +8248,11 @@ public class FocusProcessorForLogicalNavigation {
     Rect size = new Rect();
     row.getBoundsInScreen(shown);
     row.getBoundsInParent(size);
-    if (size.isEmpty() || !isShownWhole(size, shown, viewport)) {
-      return TwoRowDecision.USE_FULL_ORDER;
-    }
-    if (shown.width() * 10 < viewport.width() * 9
-        && !(row.isHeading()
-            && sectionPair(list, children, children.indexOf(row), children.indexOf(adjacent)))) {
+    if (size.isEmpty() || !isShownWhole(size, shown, viewport)
+        || shown.width() * 10 < viewport.width() * 9) {
       return TwoRowDecision.USE_FULL_ORDER;
     }
     return TwoRowDecision.SEARCH;
-  }
-
-  /**
-   * An inset section title can occupy the single unnumbered slot between two numbered rows.
-   * Keep the title in the order. The title must be a plain leaf, and all three items present in
-   * the same order on screen and in the full set of direct children. A gap alone is not enough.
-   */
-  @VisibleForTesting
-  static boolean sectionPair(
-      AccessibilityNodeInfoCompat list,
-      List<AccessibilityNodeInfoCompat> children,
-      int from,
-      int to) {
-    if (from < 0 || to < 0 || from >= children.size() || to >= children.size()
-        || Math.abs(from - to) != 1 || children.size() != list.getChildCount()
-        || !isIndexedRecyclerList(list)) {
-      return false;
-    }
-    int index = children.get(from).getCollectionItemInfo() == null ? from : to;
-    if (index == 0 || index == children.size() - 1) {
-      return false;
-    }
-    AccessibilityNodeInfoCompat title = children.get(index);
-    if (!title.isHeading() || title.getCollectionItemInfo() != null
-        || !TextUtils.equals(title.getClassName(), "android.widget.TextView")
-        || title.getChildCount() != 0 || title.isClickable() || title.isLongClickable()
-        || title.isEditable() || title.isCheckable() || title.isScrollable()
-        || TextUtils.isEmpty(title.getText()) || !title.isVisibleToUser()) {
-      return false;
-    }
-    AccessibilityNodeInfoCompat above = children.get(index - 1);
-    AccessibilityNodeInfoCompat below = children.get(index + 1);
-    CollectionItemInfoCompat a = above.getCollectionItemInfo();
-    CollectionItemInfoCompat b = below.getCollectionItemInfo();
-    if (a == null || b == null || a.getRowIndex() < 0 || b.getRowIndex() != a.getRowIndex() + 2
-        || b.getRowIndex() >= list.getCollectionInfo().getRowCount()
-        || a.getRowSpan() != 1 || b.getRowSpan() != 1
-        || a.getColumnIndex() != 0 || b.getColumnIndex() != 0
-        || !above.isVisibleToUser() || !below.isVisibleToUser()) {
-      return false;
-    }
-    Rect upper = new Rect();
-    Rect label = new Rect();
-    Rect lower = new Rect();
-    Rect viewport = new Rect();
-    above.getBoundsInScreen(upper);
-    title.getBoundsInScreen(label);
-    below.getBoundsInScreen(lower);
-    list.getBoundsInScreen(viewport);
-    if (upper.isEmpty() || lower.isEmpty() || label.isEmpty() || !viewport.contains(label)
-        || upper.left != lower.left || upper.right != lower.right
-        || upper.width() * 10 < viewport.width() * 9 || label.width() * 2 < viewport.width()
-        || label.left < upper.left || label.right > upper.right
-        || upper.bottom > label.top || label.bottom > lower.top
-        || !meetsItem(label, upper, true, viewport.height())
-        || !meetsItem(lower, label, true, viewport.height())) {
-      return false;
-    }
-    Rect bounds = new Rect();
-    for (int i = 0; i < children.size(); i++) {
-      if (Math.abs(i - index) <= 1 || !children.get(i).isVisibleToUser()) {
-        continue;
-      }
-      children.get(i).getBoundsInScreen(bounds);
-      if (!bounds.isEmpty() && (i < index ? bounds.bottom > upper.top : bounds.top < lower.bottom)) {
-        return false;
-      }
-    }
-    return true;
   }
 
   /** Allow one fresh read only if the two plain rows are already direct neighbors. */
@@ -9170,53 +9073,6 @@ public class FocusProcessorForLogicalNavigation {
   private static boolean isEmpty(Rect bounds, AccessibilityNodeInfoCompat node) {
     node.getBoundsInScreen(bounds);
     return bounds.isEmpty();
-  }
-
-  /**
-   * A swipe back during a scroll can find the last visible strip of a row just before it leaves
-   * the list. If the focus action failed and the app no longer has that row, check whether the
-   * original pivot now ends the list. Never repeat the move if focus has already moved.
-   */
-  private boolean scrollAfterRowDetached(
-      AccessibilityNodeInfoCompat pivot,
-      AccessibilityNodeInfoCompat target,
-      NavigationAction action,
-      @SearchDirection int direction,
-      EventId eventId) {
-    if (!BuildVersionUtils.isAtLeastT() || target.getChildCount() != 0
-        || target.getWindowId() != pivot.getWindowId() || target.equals(pivot)
-        || LocalTraversalOrder.isCompose(target) || WebInterfaceUtils.supportsWebActions(target)) {
-      return false;
-    }
-    AccessibilityNodeInfoCompat list = pivot.getParent();
-    if (list == null || !list.isScrollable()
-        || !TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
-        || !list.equals(target.getParent())) {
-      return false;
-    }
-    Rect viewport = new Rect();
-    Rect edge = new Rect();
-    list.getBoundsInScreen(viewport);
-    target.getBoundsInScreen(edge);
-    if (!endsListOnScreen(edge, viewport, direction == SEARCH_FOCUS_FORWARD)
-        || AccessibilityNodeInfoCompat.obtain(target).refresh()) {
-      return false;
-    }
-    TraversalTreeCache.forgetWindow(pivot.getWindowId());
-    if (!service.clearCachedSubtree(list.unwrap())) {
-      return false;
-    }
-    AccessibilityNodeInfoCompat current = AccessibilityNodeInfoCompat.obtain(pivot);
-    return current.refresh() && samePivotAfterRowDetached(pivot, current)
-        && list.equals(current.getParent())
-        && scrollFromListEndAtOnce(current, action, direction, eventId);
-  }
-
-  @VisibleForTesting
-  static boolean samePivotAfterRowDetached(
-      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat current) {
-    return pivot.equals(current) && current.isAccessibilityFocused() && current.isVisibleToUser()
-        && sameLabel(current, pivot);
   }
 
   /**
