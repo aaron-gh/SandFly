@@ -106,6 +106,32 @@ class EditBufferContractedContextTest {
   }
 
   @Test
+  fun readsACellTypedAfterAWordInTheEditorAsInsideTheWord() {
+    val field = Field("back ")
+    buffer.deleteCharacterBackward(field.connection)
+    val afterWord = buffer.appendBraille(field.connection, cells.getValue('.'))
+
+    assertEquals(announcementInsideWord("back."), afterWord)
+  }
+
+  @Test
+  fun readsPunctuationAfterAWordInTheEditorAsInsideTheWord() {
+    val field = Field("no")
+    val afterWord = buffer.appendBraille(field.connection, cells.getValue('?'))
+
+    assertEquals(announcementInsideWord("no?"), afterWord)
+    assertEquals("?", afterWord)
+  }
+
+  @Test
+  fun readsTheFirstCellAfterASpaceAsTheStartOfAWord() {
+    val field = Field("back ")
+    val afterSpace = buffer.appendBraille(field.connection, cells.getValue('.'))
+
+    assertEquals(announcementInsideWord("."), afterSpace)
+  }
+
+  @Test
   fun correctsTheLastCellOfAWordStillInTheBuffer() {
     val field = Field("")
     type("bacl", field)
@@ -256,6 +282,18 @@ class EditBufferContractedContextTest {
 
     assertEquals("a back knowledge", field.contents.toString())
     assertEquals(7, Selection.getSelectionStart(field.contents))
+  }
+
+  /** What typing the last of [letters] says, with the others typed before it in the same word. */
+  private fun announcementInsideWord(letters: String): String {
+    val field = Field("")
+    val fresh =
+      EditBufferUeb2(context, GoogleBrailleTranslator(translator, null), SandFlySpeaker { _, _, _ -> })
+    var result = ""
+    for (letter in letters) {
+      result = fresh.appendBraille(field.connection, cells.getValue(letter))
+    }
+    return result
   }
 
   private fun type(letters: String, field: Field) {
