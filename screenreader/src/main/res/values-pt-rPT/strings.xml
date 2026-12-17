@@ -1424,8 +1424,6 @@
     <string name="title_screen_announcements_screen_off">Quando a tela desliga</string>
     <string name="title_screen_announcements_screen_on">Quando a tela liga</string>
     <string name="title_screen_announcements_unlock">Quando o telefone é desbloqueado</string>
-    <string name="title_pref_say_screen_off">Falar \"Ecrã desligado\"</string>
-    <string name="title_pref_say_device_unlocked">Falar \"Dispositivo desbloqueado\"</string>
     <string name="title_pref_announce_time">Hora</string>
     <string name="title_pref_announce_ringer_mode">Modo de campainha</string>
     <string name="summary_pref_announce_ringer_mode">Avisar quando o toque estiver definido para vibrar ou silencioso</string>
@@ -2071,7 +2069,6 @@
     <string name="pref_speak_list_positions_title">Falar informações da lista</string>
     <string name="pref_speak_grid_positions_title">Falar informações de grelhas e tabelas</string>
     <string name="pref_speak_role_without_pause_title">Falar o tipo do item sem pausa</string>
-    <string name="title_pref_speak_actions_available">Ler Ações disponíveis</string>
     <string name="title_pref_overview">Utilizar a vista geral do SandFly</string>
     <string name="title_pref_overview_newest_last">Aplicação mais recente na parte inferior</string>
     <string name="title_pref_overview_columns">Colunas</string>
@@ -2336,10 +2333,6 @@
     <string name="vibration_type_effects">Efeitos hápticos</string>
     <string name="vibration_type_pulses">Impulsos</string>
     <string name="vibration_type_on_off">Ligado e desligado</string>
-    <string name="title_pref_actions_available_sound">Som de Ações disponíveis</string>
-    <string name="value_actions_available_sound_off">Desativado</string>
-    <string name="value_actions_available_sound_focus">Quando o item recebe o foco</string>
-    <string name="value_actions_available_sound_after_speech">Depois de o item ser lido</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

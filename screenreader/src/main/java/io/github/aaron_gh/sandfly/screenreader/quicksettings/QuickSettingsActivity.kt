@@ -601,7 +601,7 @@ class QuickSettingsActivity : AppCompatActivity() {
     executor.execute {
       val states =
         try {
-          if (readStates) SystemTiles.read() else null
+          if (readStates) SystemTiles.read(applicationContext) else null
         } catch (e: Throwable) {
           LogUtils.w(TAG, "Cannot read the system's tiles: %s", e)
           null

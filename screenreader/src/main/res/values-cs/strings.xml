@@ -1843,7 +1843,6 @@
     <string name="pref_speak_list_positions_title">Hlásit informace o seznamech</string>
     <string name="pref_speak_grid_positions_title">Hlásit informace o mřížkách a tabulkách</string>
     <string name="pref_speak_role_without_pause_title">Hlásit typ položky bez pauzy</string>
-    <string name="title_pref_speak_actions_available">Hlásit „Akce k dispozici“</string>
     <string name="title_pref_overview">Používat přehled SandFly</string>
     <string name="title_pref_overview_newest_last">Nejnovější aplikace dole</string>
     <string name="title_pref_overview_columns">Sloupce</string>
@@ -2105,10 +2104,6 @@
     <string name="vibration_type_effects">Haptické efekty</string>
     <string name="vibration_type_pulses">Pulzy</string>
     <string name="vibration_type_on_off">Zapnuto a vypnuto</string>
-    <string name="title_pref_actions_available_sound">Zvuk „Akce k dispozici“</string>
-    <string name="value_actions_available_sound_off">Vypnuto</string>
-    <string name="value_actions_available_sound_focus">Když je položka zaměřena</string>
-    <string name="value_actions_available_sound_after_speech">Po přečtení položky</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

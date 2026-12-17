@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Kur ekrani fiket</string>
     <string name="title_screen_announcements_screen_on">Kur ekrani ndizet</string>
     <string name="title_screen_announcements_unlock">Kur shkyçet telefoni</string>
-    <string name="title_pref_say_screen_off">Thuaj \"Ekrani fikur\"</string>
-    <string name="title_pref_say_device_unlocked">Thuaj \"Pajisja u shkyç\"</string>
     <string name="title_pref_announce_time">Ora</string>
     <string name="title_pref_announce_ringer_mode">Modaliteti i ziles</string>
     <string name="summary_pref_announce_ringer_mode">Njoftimi kur zilja vendoset në dridhje ose në heshtje</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Thuaj informacionin e listave</string>
     <string name="pref_speak_grid_positions_title">Thuaj informacionin e rrjetave dhe tabelave</string>
     <string name="pref_speak_role_without_pause_title">Thuaj llojin e artikullit pa pauzë</string>
-    <string name="title_pref_speak_actions_available">Lexo me zë “Ofrohen veprime”</string>
     <string name="title_pref_overview">Përdor përmbledhjen e SandFly</string>
     <string name="title_pref_overview_newest_last">Aplikacioni më i fundit në fund</string>
     <string name="title_pref_overview_columns">Kolonat</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Efektet haptike</string>
     <string name="vibration_type_pulses">Pulset</string>
     <string name="vibration_type_on_off">Ndezur dhe fikur</string>
-    <string name="title_pref_actions_available_sound">Tingulli “Ofrohen veprime”</string>
-    <string name="value_actions_available_sound_off">Joaktive</string>
-    <string name="value_actions_available_sound_focus">Kur artikulli merr fokusin</string>
-    <string name="value_actions_available_sound_after_speech">Pasi artikulli lexohet me zë</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

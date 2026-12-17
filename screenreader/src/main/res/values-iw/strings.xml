@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">כשהמסך נכבה</string>
     <string name="title_screen_announcements_screen_on">כשהמסך נדלק</string>
     <string name="title_screen_announcements_unlock">כשנעילת הטלפון מבוטלת</string>
-    <string name="title_pref_say_screen_off">הקראת \"מסך כבוי\"</string>
-    <string name="title_pref_say_device_unlocked">הקראת \"המכשיר נפתח\"</string>
     <string name="title_pref_announce_time">זמן</string>
     <string name="title_pref_announce_ringer_mode">מצב צלצול</string>
     <string name="summary_pref_announce_ringer_mode">הקראה כשהצלצול מוגדר לרטט או למצב שקט</string>
@@ -2023,7 +2021,6 @@
     <string name="pref_speak_list_positions_title">הקראת מידע על רשימות</string>
     <string name="pref_speak_grid_positions_title">הקראת מידע על רשתות וטבלאות</string>
     <string name="pref_speak_role_without_pause_title">הקראת סוג הפריט ללא הפסקה</string>
-    <string name="title_pref_speak_actions_available">הקראת \'פעולות זמינות\'</string>
     <string name="title_pref_overview">שימוש בתצוגת המסכים האחרונים של SandFly</string>
     <string name="title_pref_overview_newest_last">האפליקציה האחרונה בתחתית</string>
     <string name="title_pref_overview_columns">עמודות</string>
@@ -2283,10 +2280,6 @@
     <string name="vibration_type_effects">אפקטים הפטיים</string>
     <string name="vibration_type_pulses">פעימות</string>
     <string name="vibration_type_on_off">הפעלה וכיבוי</string>
-    <string name="title_pref_actions_available_sound">צליל \'פעולות זמינות\'</string>
-    <string name="value_actions_available_sound_off">מצב מושבת</string>
-    <string name="value_actions_available_sound_focus">כשהפריט מקבל מיקוד</string>
-    <string name="value_actions_available_sound_after_speech">אחרי הקראת הפריט</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

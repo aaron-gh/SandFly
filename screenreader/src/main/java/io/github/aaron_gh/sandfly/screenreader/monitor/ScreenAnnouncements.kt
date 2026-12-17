@@ -48,14 +48,11 @@ enum class ScreenReadoutItem(val status: StatusItem?) {
  * res/xml/screen_announcement_preferences.xml.
  */
 object ScreenAnnouncementSettings {
-  const val SAY_SCREEN_OFF = "pref_screen_off_say_screen_off"
-
   /**
    * Says "Ringer vibrate" or "Ringer silent" after "Screen off". The screen-off [RINGER] item, which
    * also says Do Not Disturb, replaces it while that is on.
    */
   const val SCREEN_OFF_RINGER = "pref_screen_off_ringer_mode"
-  const val SAY_UNLOCKED = "pref_unlock_say_unlocked"
 
   /**
    * Speaks the screen-off and unlock announcements during media playback, which otherwise silences
@@ -146,9 +143,7 @@ object ScreenAnnouncementSettings {
    */
   val DEFAULTS: Map<String, Boolean> =
     mapOf(
-      SAY_SCREEN_OFF to true,
       SCREEN_OFF_RINGER to true,
-      SAY_UNLOCKED to true,
       OVER_MEDIA to false,
     ) +
       ScreenEvent.entries.flatMap { event ->

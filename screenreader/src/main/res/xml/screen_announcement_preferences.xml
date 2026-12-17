@@ -12,10 +12,15 @@
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_screen_announcements_screen_off_category"
       android:title="@string/title_screen_announcements_screen_off">
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="true"
-        android:key="pref_screen_off_say_screen_off"
-        android:title="@string/title_pref_say_screen_off" />
+    <!-- Key and values match SoundOrSpeech.SCREEN_OFF. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_screen_off_announcement"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_screen_off_announcement"
+        android:summary="%s"
+        android:title="@string/title_pref_screen_off_announcement" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="true"
         android:key="pref_screen_off_ringer_mode"
@@ -129,10 +134,15 @@
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreferenceCategory
       android:key="pref_screen_announcements_unlock_category"
       android:title="@string/title_screen_announcements_unlock">
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="true"
-        android:key="pref_unlock_say_unlocked"
-        android:title="@string/title_pref_say_device_unlocked" />
+    <!-- Key and values match SoundOrSpeech.UNLOCKED. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_unlock_announcement"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_unlock_announcement"
+        android:summary="%s"
+        android:title="@string/title_pref_unlock_announcement" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
         android:key="pref_unlock_time"

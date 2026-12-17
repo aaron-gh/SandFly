@@ -96,7 +96,7 @@ With **Reading controls** > **Change reading control automatically** on, SandFly
 
 ### Browse mode {#web-browse-mode}
 
-Browse mode changes what the keys of a physical keyboard and the commands of a braille display do. With browse mode on, single keys move by element, such as H for the next heading, instead of going to the page. With browse mode off, keys go to the page, for typing in text fields and for controls that use the arrow keys. SandFly reads "Browse mode on" or "Browse mode off" and plays a sound when it changes. **Verbosity** > **Announce browse mode on or off** turns off the announcements; the sounds still play.
+Browse mode changes what the keys of a physical keyboard and the commands of a braille display do. With browse mode on, single keys move by element, such as H for the next heading, instead of going to the page. With browse mode off, keys go to the page, for typing in text fields and for controls that use the arrow keys. SandFly says "Browse mode on" or "Browse mode off" when it changes. **Verbosity** > **Announce browse mode on or off** sets **Play sound** to play a sound instead, or **Off**.
 
 To turn browse mode on or off, use the command **Turn browse mode on or off**, in the **Web** category, which you can assign to a gesture. Each keymap also has a keyboard shortcut for it. See [](#keyboards).
 

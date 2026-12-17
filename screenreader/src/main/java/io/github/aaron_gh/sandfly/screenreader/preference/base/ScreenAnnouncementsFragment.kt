@@ -18,6 +18,7 @@ package io.github.aaron_gh.sandfly.screenreader.preference.base
 
 import android.os.Bundle
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 
@@ -28,9 +29,10 @@ class ScreenAnnouncementsFragment : SandFlyBaseFragment(R.xml.screen_announcemen
   override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
     // Before the battery list is created, which would save its default over the old switch's
     // value while the service hasn't migrated it, as after importing old settings.
-    ScreenAnnouncementSettings.migrateBattery(
-      SharedPreferencesUtils.getSharedPreferences(requireContext())
-    )
+    val prefs = SharedPreferencesUtils.getSharedPreferences(requireContext())
+    ScreenAnnouncementSettings.migrateBattery(prefs)
+    SoundOrSpeech.SCREEN_OFF.migrate(prefs)
+    SoundOrSpeech.UNLOCKED.migrate(prefs)
     super.onCreatePreferences(savedInstanceState, rootKey)
   }
 }

@@ -16,6 +16,7 @@
 
 package io.github.aaron_gh.sandfly.screenreader.nvdaremote
 
+import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.view.KeyEvent
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -100,6 +101,62 @@ class NvdaRemoteSidesTest {
     assertEquals(listOf(KeyEvent.KEYCODE_C, KeyEvent.KEYCODE_CTRL_LEFT), ups.map { it.keyCode })
     assertTrue(ups.all { it.action == KeyEvent.ACTION_UP })
     assertEquals(0, keys.heldCount)
+  }
+
+  @Test
+  fun metaBackspaceAndMetaEnterBecomeBackAndHome() {
+    val keys = RemoteKeyState { now }
+    keys.translate(key(WindowsKeys.VK_LWIN, true))
+    val back = keys.translate(key(0x08, true)).single()
+    assertEquals(KeyEvent.KEYCODE_BACK, back.event.keyCode)
+    assertFalse(back.event.isMetaPressed)
+    assertNull(back.typed)
+    assertEquals(KeyEvent.KEYCODE_BACK, keys.translate(key(0x08, true)).single().event.keyCode)
+    // The up stays Back after Meta goes up first.
+    keys.translate(key(WindowsKeys.VK_LWIN, false))
+    val backUp = keys.translate(key(0x08, false)).single()
+    assertEquals(KeyEvent.ACTION_UP, backUp.event.action)
+    assertEquals(KeyEvent.KEYCODE_BACK, backUp.event.keyCode)
+
+    keys.translate(key(0x5C, true, extended = true))
+    assertEquals(KeyEvent.KEYCODE_HOME, keys.translate(key(0x0D, true)).single().event.keyCode)
+    assertEquals(KeyEvent.KEYCODE_NUMPAD_ENTER, keys.translate(key(0x0D, true, extended = true)).single().event.keyCode)
+    val ups = keys.releaseAll()
+    assertEquals(
+      listOf(KeyEvent.KEYCODE_HOME, KeyEvent.KEYCODE_NUMPAD_ENTER, KeyEvent.KEYCODE_META_RIGHT),
+      ups.map { it.keyCode },
+    )
+    assertFalse(ups[0].isMetaPressed)
+    assertTrue(ups[1].isMetaPressed)
+  }
+
+  @Test
+  fun backspaceAndEnterWithoutMetaStayKeys() {
+    val keys = RemoteKeyState { now }
+    assertEquals(KeyEvent.KEYCODE_DEL, keys.translate(key(0x08, true)).single().event.keyCode)
+    // Meta pressed while Backspace is held doesn't change the held key.
+    keys.translate(key(WindowsKeys.VK_LWIN, true))
+    assertEquals(KeyEvent.KEYCODE_DEL, keys.translate(key(0x08, true)).single().event.keyCode)
+    assertEquals(KeyEvent.KEYCODE_DEL, keys.translate(key(0x08, false)).single().event.keyCode)
+    keys.translate(key(WindowsKeys.VK_LWIN, false))
+    keys.translate(key(WindowsKeys.VK_LCONTROL, true))
+    assertEquals(KeyEvent.KEYCODE_ENTER, keys.translate(key(0x0D, true)).single().event.keyCode)
+  }
+
+  @Test
+  fun remoteFallbackKeysGoBackAndHome() {
+    val back = AccessibilityService.GLOBAL_ACTION_BACK
+    val home = AccessibilityService.GLOBAL_ACTION_HOME
+    assertEquals(back, RemoteKeyInput.globalAction(KeyEvent.KEYCODE_BACK, 0, escapeToConnection = false))
+    assertEquals(home, RemoteKeyInput.globalAction(KeyEvent.KEYCODE_HOME, KeyEvent.META_SHIFT_ON, escapeToConnection = false))
+    assertEquals(back, RemoteKeyInput.globalAction(KeyEvent.KEYCODE_ESCAPE, 0, escapeToConnection = false))
+    assertEquals(
+      home,
+      RemoteKeyInput.globalAction(KeyEvent.KEYCODE_ESCAPE, KeyEvent.META_ALT_ON or KeyEvent.META_ALT_LEFT_ON, escapeToConnection = false),
+    )
+    assertNull(RemoteKeyInput.globalAction(KeyEvent.KEYCODE_ESCAPE, 0, escapeToConnection = true))
+    assertNull(RemoteKeyInput.globalAction(KeyEvent.KEYCODE_DEL, KeyEvent.META_META_ON, escapeToConnection = false))
+    assertNull(RemoteKeyInput.globalAction(KeyEvent.KEYCODE_ENTER, 0, escapeToConnection = false))
   }
 
   @Test

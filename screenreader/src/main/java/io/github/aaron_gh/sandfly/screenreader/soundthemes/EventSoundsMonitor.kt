@@ -16,14 +16,18 @@
 
 package io.github.aaron_gh.sandfly.screenreader.soundthemes
 
+import android.accessibilityservice.AccessibilityService
 import android.app.Dialog
 import android.content.Context
+import android.content.res.Resources
 import android.os.Build
 import android.os.SystemClock
+import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 import androidx.annotation.VisibleForTesting
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventListener
+import io.github.aaron_gh.sandfly.utils.AccessibilityServiceCompatUtils
 import io.github.aaron_gh.sandfly.utils.ClassLoadingCache
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 
@@ -32,12 +36,31 @@ import io.github.aaron_gh.sandfly.utils.Performance.EventId
  * the events of apps. Each event returns at once while its sounds have no file.
  *
  * Typing sounds play for every keyboard, on-screen or not, but the braille keyboard, which has
- * typing sounds of its own. A dialog or pop-up is told by the class the app names in its window
- * state event, such as android.app.AlertDialog or android.widget.PopupWindow\$PopupDecorView; a
- * pop-up has closed when its window goes. The window of an on-screen keyboard is a Dialog
- * subclass, but plays Keyboard opened, not Dialog opened.
+ * typing sounds of its own. A dialog is told by the class the app names in its window state event,
+ * such as android.app.AlertDialog. The window of an on-screen keyboard is a Dialog subclass, but
+ * plays Keyboard opened, not Dialog opened. A pop-up is a new window with Android's title for a
+ * pop-up window, which every android.widget.PopupWindow has, such as a pop-up menu or a drop-down
+ * list, or a window state event whose class names a pop-up, such as the options of an app on the
+ * home screen. Its window state event names only android.widget.FrameLayout. A pop-up has closed
+ * when its window goes.
  */
-class EventSoundsMonitor(private val context: Context) : AccessibilityEventListener {
+class EventSoundsMonitor
+@VisibleForTesting
+internal constructor(
+  private val context: Context,
+  /** The title of the window with an ID, or null. */
+  private val windowTitle: (Int) -> CharSequence?,
+  /** The package of the content of the window with an ID, or null. */
+  private val windowPackage: (Int) -> CharSequence?,
+) : AccessibilityEventListener {
+  constructor(
+    service: AccessibilityService
+  ) : this(
+    service,
+    { id -> windowOf(service, id)?.title },
+    { id -> windowOf(service, id)?.root?.packageName },
+  )
+
   /** The window of the last dialog that played its sound, and when, so that it plays once. */
   private var dialogWindow = NO_WINDOW
   private var dialogAt = 0L
@@ -104,15 +127,37 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
 
   private fun onWindowsChanged(event: AccessibilityEvent) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
-    if (event.windowChanges and AccessibilityEvent.WINDOWS_CHANGE_REMOVED == 0) return
     val window = event.windowId
     if (window == NO_WINDOW) return
+    if (event.windowChanges and AccessibilityEvent.WINDOWS_CHANGE_ADDED != 0) {
+      onWindowAdded(window)
+    }
+    if (event.windowChanges and AccessibilityEvent.WINDOWS_CHANGE_REMOVED == 0) return
     if (window == dialogWindow) dialogWindow = NO_WINDOW
     if (window == popupWindow) {
       popupWindow = NO_WINDOW
       EventSounds.play(R.id.popup_closed)
     }
   }
+
+  /** Plays Pop-up opened for a new [window] that is a pop-up window of an app. */
+  private fun onWindowAdded(window: Int) {
+    if (!EventSounds.isSet(R.id.popup_opened) && !EventSounds.isSet(R.id.popup_closed)) return
+    if (!isPopupTitle(windowTitle(window), popupWindowTitle())) return
+    // Pop-ups of the on-screen keyboard, such as the characters of a held key, are part of typing.
+    val packageName = windowPackage(window)?.toString()
+    if (packageName != null && packageName == keyboardPackage()) return
+    val now = SystemClock.uptimeMillis()
+    if (isRepeat(window, popupWindow, popupAt, now)) return
+    popupWindow = window
+    popupAt = now
+    EventSounds.play(R.id.popup_opened)
+  }
+
+  /** The package of the on-screen keyboard in use, or null. */
+  private fun keyboardPackage(): String? =
+    Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+      ?.substringBefore('/')
 
   /**
    * Whether a window state event of [window] is the window that already played its sound: the
@@ -135,6 +180,35 @@ class EventSoundsMonitor(private val context: Context) : AccessibilityEventListe
     private const val SAME_WINDOW_MS = 1_000L
     // The window of every on-screen keyboard, a subclass of Dialog.
     private const val IME_WINDOW_CLASS = "android.inputmethodservice.SoftInputWindow"
+    // Android's title for a pop-up window, in English.
+    private const val POPUP_WINDOW_TITLE_ENGLISH = "Popup Window"
+
+    /** The ID of Android's title for a pop-up window, or 0. */
+    private val popupWindowTitleId: Int by lazy {
+      @Suppress("DiscouragedApi") // Android's own string, which has no public ID.
+      Resources.getSystem().getIdentifier("popup_window_default_title", "string", "android")
+    }
+
+    /** Android's title for a pop-up window, in the device's language, or null. */
+    private fun popupWindowTitle(): String? =
+      runCatching {
+          popupWindowTitleId.takeIf { it != 0 }?.let { Resources.getSystem().getString(it) }
+        }
+        .getOrNull()
+
+    /**
+     * Whether a window [title] is the one Android gives every pop-up window, [popupTitle] in the
+     * device's language, or in English for an app in another language.
+     */
+    @VisibleForTesting
+    internal fun isPopupTitle(title: CharSequence?, popupTitle: String?): Boolean {
+      if (title.isNullOrEmpty()) return false
+      val text = title.toString()
+      return text == POPUP_WINDOW_TITLE_ENGLISH || (!popupTitle.isNullOrEmpty() && text == popupTitle)
+    }
+
+    private fun windowOf(service: AccessibilityService, id: Int) =
+      AccessibilityServiceCompatUtils.getWindows(service).firstOrNull { it.id == id }
 
     /**
      * Whether the window of a window state event, by the class the app names, is a pop-up, such as

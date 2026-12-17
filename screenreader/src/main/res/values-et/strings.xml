@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Kui ekraan lülitub välja</string>
     <string name="title_screen_announcements_screen_on">Kui ekraan lülitub sisse</string>
     <string name="title_screen_announcements_unlock">Kui telefon avatakse</string>
-    <string name="title_pref_say_screen_off">Ütle „Ekraan on väljas“</string>
-    <string name="title_pref_say_device_unlocked">Ütle „Seade on avatud“</string>
     <string name="title_pref_announce_time">Kellaaeg</string>
     <string name="title_pref_announce_ringer_mode">Helinarežiim</string>
     <string name="summary_pref_announce_ringer_mode">Öeldakse, kui helin on seatud vibreerima või hääletuks</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Öelda loendi teave</string>
     <string name="pref_speak_grid_positions_title">Öelda ruudustiku ja tabeli teave</string>
     <string name="pref_speak_role_without_pause_title">Öelda üksuse tüüp pausita</string>
-    <string name="title_pref_speak_actions_available">Loe ette „Toimingud on saadaval”</string>
     <string name="title_pref_overview">Kasuta SandFlyi ülevaadet</string>
     <string name="title_pref_overview_newest_last">Viimati kasutatud rakendus all</string>
     <string name="title_pref_overview_columns">Veerud</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptilised efektid</string>
     <string name="vibration_type_pulses">Impulsid</string>
     <string name="vibration_type_on_off">Sees ja väljas</string>
-    <string name="title_pref_actions_available_sound">Heli „Toimingud on saadaval”</string>
-    <string name="value_actions_available_sound_off">Väljas</string>
-    <string name="value_actions_available_sound_focus">Kui üksus saab fookuse</string>
-    <string name="value_actions_available_sound_after_speech">Pärast üksuse ettelugemist</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
