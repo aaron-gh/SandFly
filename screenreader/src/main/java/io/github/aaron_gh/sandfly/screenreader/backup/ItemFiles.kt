@@ -182,6 +182,13 @@ object ItemFiles {
   // ---------------------------------------------------------------------------------------------
   // Export.
 
+  /** The field of a gesture profile or an app for Run swipe and hold after lifting. */
+  private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
+
+  /** The boolean [field] of [item], or null when it is missing or null. */
+  private fun optionalBoolean(item: JSONObject, field: String): Boolean? =
+    if (item.has(field) && !item.isNull(field)) item.optBoolean(field) else null
+
   /** Returns a file of the gesture profiles with [ids], or all for null, and the macros they run. */
   fun exportGestureProfiles(context: Context, ids: Set<String>? = null): String {
     val profiles = GestureProfiles.read(prefs(context)).filter { ids == null || it.id in ids }
@@ -189,6 +196,7 @@ object ItemFiles {
     for (profile in profiles) {
       val item = JSONObject().put("id", profile.id).put("name", profile.name)
       profile.swipesBeforeLift?.let { item.put("swipesBeforeLift", it) }
+      profile.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
       item.put("gestures", JSONObject(profile.gestures.toSortedMap()))
       array.put(item)
     }
@@ -249,13 +257,14 @@ object ItemFiles {
         val text = AppGestures.keyCombo(name)?.let { KeyText.of(it) } ?: continue
         keys.put(text, value)
       }
-      array.put(
+      val item =
         JSONObject()
           .put("package", packageName)
           .put("name", app.name)
           .put("gestures", JSONObject(app.gestures.toSortedMap()))
           .put("keys", keys)
-      )
+      app.swipeHoldOnLift?.let { item.put(SWIPE_HOLD_ON_LIFT, it) }
+      array.put(item)
     }
     val values = apps.values.flatMap { it.gestures.values + it.keys.values }
     return withMacros(context, newFile().put(Kind.APPS.key, array), values)
@@ -790,7 +799,14 @@ object ItemFiles {
         }
         val id = profileIds[name.lowercase()] ?: continue
         val swipes = if (item.has("swipesBeforeLift") && !item.isNull("swipesBeforeLift")) item.optBoolean("swipesBeforeLift") else null
-        val profile = GestureProfiles.Profile(id, name, gestureMap(name, item.optJSONObject("gestures")), swipes)
+        val profile =
+          GestureProfiles.Profile(
+            id,
+            name,
+            gestureMap(name, item.optJSONObject("gestures")),
+            swipes,
+            optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
+          )
         val index = all.indexOfFirst { it.id == id }
         if (index >= 0) all[index] = profile else all += profile
         count++
@@ -898,7 +914,13 @@ object ItemFiles {
           }
           command(appName, json.optString(keysText))?.let { keys[AppGestures.keyName(keyCombo)] = it }
         }
-        all[packageName] = AppGestures.App(appName, gestureMap(appName, item.optJSONObject("gestures")), keys)
+        all[packageName] =
+          AppGestures.App(
+            appName,
+            gestureMap(appName, item.optJSONObject("gestures")),
+            keys,
+            optionalBoolean(item, SWIPE_HOLD_ON_LIFT),
+          )
         count++
       }
       AppGestures.write(prefs, all)

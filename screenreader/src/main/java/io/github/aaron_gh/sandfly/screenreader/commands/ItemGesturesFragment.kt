@@ -25,6 +25,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceGroup
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.macros.ConditionEditorFragment
 import io.github.aaron_gh.sandfly.screenreader.macros.Macros
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
@@ -120,6 +121,13 @@ class ItemGestureRuleFragment : GestureCommandsFragment(R.string.title_pref_item
         ItemGestures.write(prefs, ItemGestures.read(prefs).filterNot { it.id == id })
         activity?.onBackPressedDispatcher?.onBackPressed()
       }
+    }
+    if (SwipesBeforeLift.isSupported()) {
+      screen.addPreference(
+        SwipeHoldOnLiftSwitch.create(requireContext(), rule.swipeHoldOnLift) { value ->
+          update { it.copy(swipeHoldOnLift = value) }
+        }
+      )
     }
     addGestures(screen.category(R.string.command_gestures), rule.gestures) { gestures ->
       update { it.copy(gestures = gestures) }

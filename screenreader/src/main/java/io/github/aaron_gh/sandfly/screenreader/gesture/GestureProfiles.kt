@@ -54,16 +54,20 @@ object GestureProfiles {
 
   private const val SWIPES_BEFORE_LIFT = "swipesBeforeLift"
 
+  private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
+
   /** A gesture profile: its name and what each of its gestures runs. */
   /**
-   * A gesture profile. [swipesBeforeLift] is whether swipes run before the finger lifts, or null to
-   * follow Default.
+   * A gesture profile. [swipesBeforeLift] is whether swipes run before the finger lifts, and
+   * [swipeHoldOnLift] whether its swipe and hold gestures run after the finger lifts; null follows
+   * Default.
    */
   data class Profile(
     val id: String,
     val name: String,
     val gestures: Map<String, String>,
     val swipesBeforeLift: Boolean? = null,
+    val swipeHoldOnLift: Boolean? = null,
   )
 
   @Volatile private var profiles: List<Profile> = emptyList()
@@ -71,13 +75,25 @@ object GestureProfiles {
   // The gestures of the profile in use, or null for Default.
   @Volatile private var active: Map<String, String>? = null
 
+  // Whether swipe and hold gestures run after the finger lifts in the profile in use, or null when
+  // Default decides.
+  @Volatile private var activeSwipeHoldOnLift: Boolean? = null
+
   @JvmStatic
   fun load(prefs: SharedPreferences) {
     val read = read(prefs)
     profiles = read
     val id = prefs.getString(ACTIVE_KEY, "").orEmpty()
-    active = read.firstOrNull { it.id == id }?.gestures
+    val profile = read.firstOrNull { it.id == id }
+    active = profile?.gestures
+    activeSwipeHoldOnLift = profile?.swipeHoldOnLift
   }
+
+  /**
+   * Whether swipe and hold gestures run after the finger lifts in the profile in use, or null when
+   * Default's switch decides, also for Default itself.
+   */
+  @JvmStatic fun activeSwipeHoldOnLift(): Boolean? = activeSwipeHoldOnLift
 
   /**
    * Returns the command that the gesture of preference key [gestureKey] runs in the profile in
@@ -253,6 +269,7 @@ object GestureProfiles {
           profile.optString("name", id),
           gestures.keys().asSequence().associateWith { gestures.getString(it) },
           if (profile.has(SWIPES_BEFORE_LIFT)) profile.optBoolean(SWIPES_BEFORE_LIFT) else null,
+          if (profile.has(SWIPE_HOLD_ON_LIFT)) profile.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
         )
       }
     } catch (e: JSONException) {
@@ -268,6 +285,7 @@ object GestureProfiles {
       val json =
         JSONObject().put("id", profile.id).put("name", profile.name).put("gestures", gestures)
       profile.swipesBeforeLift?.let { json.put(SWIPES_BEFORE_LIFT, it) }
+      profile.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
       array.put(json)
     }
     return array.toString()

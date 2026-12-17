@@ -171,6 +171,13 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
         }
       )
     }
+    if (SwipesBeforeLift.isSupported()) {
+      screen.addPreference(
+        SwipeHoldOnLiftSwitch.create(context, profile.swipeHoldOnLift) { value ->
+          update { it.copy(swipeHoldOnLift = value) }
+        }
+      )
+    }
 
     // The categories and rows of the Gestures screen, with the list of commands it opens.
     for (category in categories) {
