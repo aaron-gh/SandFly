@@ -45,7 +45,7 @@ A three-part swipe moves one finger in three directions without lifting it, each
 
 #### Swipe and hold {#gestures-swipe-and-hold}
 
-Each one-finger swipe, back-and-forth swipe and angle swipe has a version that ends with the finger resting on the screen, such as **Swipe right and hold** or **Swipe left then up and hold**. Swipe, then keep the finger still: the command runs when the hold time ends, before you lift the finger. Lifting sooner makes the ordinary swipe.
+Each one-finger swipe, back-and-forth swipe and angle swipe has a version that ends with the finger resting on the screen, such as **Swipe right and hold** or **Swipe left then up and hold**. Swipe, then keep the finger still: the command runs when the hold time ends, before you lift the finger. Lifting sooner makes the ordinary swipe. After the command runs, moving the same finger explores the screen, such as the app the command opened, and with **Lift to activate** lifting activates the item under it; when the command opened the circle menu, the finger moves in the menu instead.
 
 A pause shorter than the hold time where an angle or back-and-forth swipe turns stays part of that swipe. A longer pause is the swipe and hold of the first direction, when that has a command.
 
