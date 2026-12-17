@@ -131,6 +131,7 @@ import io.github.aaron_gh.sandfly.screenreader.gesture.HoldGestureTracker;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles;
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureShortcutMapping;
 import io.github.aaron_gh.sandfly.screenreader.gesture.HoverlessWindows;
+import io.github.aaron_gh.sandfly.screenreader.macros.PassThroughTouch;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardExploration;
 import io.github.aaron_gh.sandfly.screenreader.gesture.KeyboardHover;
 import io.github.aaron_gh.sandfly.screenreader.gesture.LateTouchTimers;
@@ -2477,10 +2478,27 @@ public class TouchInteractionMonitor
     mainHandler.post(
         () -> {
           ListMenuManager menuManager = service.getMenuManager();
-          if (menuManager != null) {
+          if (menuManager != null && menuManager.isCircleMenuShowing()) {
             menuManager.followHeldTouch(x, y, lifted);
+          } else if (!lifted) {
+            exploreHeldTouch();
           }
         });
+  }
+
+  /**
+   * Explores the screen with the rest of a touch that performed a gesture before lifting, when the
+   * gesture opened no circle menu, so that the finger can find an item on the screen the gesture
+   * opened and, with Lift to activate, lift to activate it. Not while one of SandFly's own touches
+   * is passed to the app, which a touch exploration would take.
+   */
+  private void exploreHeldTouch() {
+    if (!followingHeldTouch || !fingerDown || PassThroughTouch.isRunning()) {
+      return;
+    }
+    followingHeldTouch = false;
+    LogUtils.v(LOG_TAG, "Exploring with the rest of a touch that performed a gesture");
+    requestTouchExploration("heldTouchAfterGesture");
   }
 
   /** Returns the middle of the pointers of {@code event} on one axis, without {@code skipIndex}. */
