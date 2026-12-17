@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">မျက်နှာပြင်ပိတ်သွားသောအခါ</string>
     <string name="title_screen_announcements_screen_on">မျက်နှာပြင်ဖွင့်သောအခါ</string>
     <string name="title_screen_announcements_unlock">ဖုန်းကို လော့ခ်ဖွင့်သောအခါ</string>
-    <string name="title_pref_say_screen_off">\"မျက်နှာပြင် ပိတ်ထားသည်\" ဟု ပြောပါ</string>
-    <string name="title_pref_say_device_unlocked">\"စက်ပစ္စည်း လော့ခ်ဖွင့်ထားသည်\" ဟုပြောပါ</string>
     <string name="title_pref_announce_time">အချိန်</string>
     <string name="title_pref_announce_ringer_mode">ဖုန်းမြည်သံမုဒ်</string>
     <string name="summary_pref_announce_ringer_mode">ဖုန်းမြည်သံကို တုန်ခါမှု သို့မဟုတ် အသံတိတ် အဖြစ် သတ်မှတ်သည့်အခါ ပြောသည်</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">စာရင်းအချက်အလက်များကို ဖတ်ပြရန်</string>
     <string name="pref_speak_grid_positions_title">ဇယားကွက်နှင့် ဇယားအချက်အလက်များကို ဖတ်ပြရန်</string>
     <string name="pref_speak_role_without_pause_title">အရာဝတ္ထုအမျိုးအစားကို ရပ်နားခြင်းမရှိဘဲ ဖတ်ပြရန်</string>
-    <string name="title_pref_speak_actions_available">လုပ်ဆောင်ချက်များ ရနိုင်သည်ဟု ပြောရန်</string>
     <string name="title_pref_overview">SandFly ၏ အနှစ်ချုပ်ကို အသုံးပြုရန်</string>
     <string name="title_pref_overview_newest_last">လတ်တလောအက်ပ်ကို အောက်ဆုံးတွင်ထားရန်</string>
     <string name="title_pref_overview_columns">ကော်လံများ</string>
@@ -2275,10 +2272,6 @@
     <string name="vibration_type_effects">ဟက်ပတစ် အကျိုးသက်ရောက်မှုများ</string>
     <string name="vibration_type_pulses">ပဲလ်စ်များ</string>
     <string name="vibration_type_on_off">ဖွင့်-ပိတ်သာ</string>
-    <string name="title_pref_actions_available_sound">လုပ်ဆောင်ချက်များ ရနိုင်သည့် အသံ</string>
-    <string name="value_actions_available_sound_off">ပိတ်</string>
-    <string name="value_actions_available_sound_focus">အကြောင်းအရာကို ချိန်ထားသောအခါ</string>
-    <string name="value_actions_available_sound_after_speech">အကြောင်းအရာကို ပြောပြီးနောက်</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

@@ -67,6 +67,14 @@
       android:key="@string/pref_swipe_hold_time_key"
       android:summary="%s"
       android:title="@string/title_pref_swipe_hold_time" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_swipe_hold_on_lift_default"
+      android:key="@string/pref_swipe_hold_on_lift_key"
+      android:title="@string/title_pref_swipe_hold_on_lift" />
+  <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
+      android:defaultValue="@bool/pref_held_touch_explores_default"
+      android:key="@string/pref_held_touch_explores_key"
+      android:title="@string/title_pref_held_touch_explores" />
   <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
       android:defaultValue="@string/pref_tap_hold_time_default"
       android:dialogTitle="@string/title_pref_tap_hold_time"

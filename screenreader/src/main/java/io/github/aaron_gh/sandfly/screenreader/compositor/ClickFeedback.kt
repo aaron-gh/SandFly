@@ -104,7 +104,8 @@ class ClickFeedback(
       builder.setEarcon(-1).setSecondEarcon(-1).setExtraEarcons(ImmutableList.of()).setHaptic(-1)
     }
     if (said) {
-      builder.setTtsOutput(java.util.Optional.of(""))
+      // The state's sound played with it.
+      builder.setTtsOutput(java.util.Optional.of("")).setExtraEarcons(ImmutableList.of())
     }
     return builder.build()
   }

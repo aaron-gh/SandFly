@@ -13,7 +13,7 @@ Grup **Item** menentukan apa yang diucapkan SandFly tentang setiap item:
 - **Ucapkan petunjuk penggunaan**: setelah item dideskripsikan, mengucapkan cara menggunakannya, seperti "Ketuk dua kali untuk mengaktifkan". Aktif secara default.
 - **Ucapkan jenis elemen**: mengucapkan jenis item, seperti "Tombol" atau "Kotak centang". Aktif secara default.
 - **Ucapkan jenis item tanpa jeda**: menggabungkan nama dan jenis item dengan spasi alih-alih jeda. Nonaktif secara default.
-- **Ucapkan Tindakan tersedia**: mengucapkan "Tindakan tersedia" setelah item yang memiliki tindakan dari aplikasinya, seperti Balas pada pesan chat. Berfungsi baik saat **Ucapkan petunjuk penggunaan** aktif maupun nonaktif. Saat petunjuk penggunaan aktif, petunjuk tersebut hanya menyebutkan gerakan yang menampilkan tindakan, seperti "Gunakan ketuk dengan 2 jari untuk melihat tindakan". Nonaktif secara default. Untuk item yang dicakupnya dan suara **Tindakan tersedia**, lihat [](#sound-actions-available).
+- **Tindakan tersedia**: untuk item yang memiliki tindakan dari aplikasinya, seperti Balas pada pesan chat: **Putar suara saat difokuskan** (default), **Putar suara setelah ucapan**, **Ucapkan**, atau **Nonaktif**. **Ucapkan** mengucapkan "Tindakan tersedia" setelah item, tanpa suara. Berfungsi baik saat **Ucapkan petunjuk penggunaan** aktif maupun nonaktif. Saat petunjuk penggunaan aktif, petunjuk tersebut hanya menyebutkan gerakan yang menampilkan tindakan, seperti "Gunakan ketuk dengan 2 jari untuk melihat tindakan". Lihat [](#sound-actions-available).
 - **Ucapkan informasi daftar**: mengucapkan posisi daftar dan detail daftar. Aktif secara default.
 - **Ucapkan informasi kisi dan tabel**: mengucapkan baris dan kolom pada kisi, tabel, dan penampil halaman yang ditata dalam baris dan kolom, seperti folder di layar utama. Aktif secara default. Setelan **Tabel** hanya berlaku saat opsi ini aktif. Lihat [](#verbosity-tables).
 - **Urutan detail item**: urutan pengucapan nama, jenis, dan status suatu item. Lihat [](#verbosity-item-order).
@@ -91,11 +91,11 @@ Grup **Pengumuman** menentukan apa yang diucapkan SandFly saat terjadi perubahan
 - **Nama jendela hanya saat aplikasi berganti**: nama jendela tidak diucapkan jika jendela berasal dari aplikasi yang sama dengan nama jendela terakhir, seperti saat berpindah di antara layar milik sebuah aplikasi.
 - **Selalu ucapkan jumlah item daftar**: mengucapkan item mana saja yang sedang tampil setelah setiap pengguliran. Nonaktif secara default. Jika nonaktif, SandFly tidak mengucapkan posisi daftar saat daftar digulir.
 - **Baca item baru dalam daftar**: daftar yang item barunya dibacakan SandFly saat ditambahkan. Lihat [](#reading-new-list-items).
-- **Umumkan saat baterai penuh**: mengucapkan "Baterai terisi penuh" dan memutar suara **Baterai penuh** satu kali saat baterai penuh sementara pengisi daya tersambung. Nonaktif secara default.
+- **Umumkan saat baterai penuh**: satu kali saat baterai penuh sementara pengisi daya tersambung, **Putar suara** memutar suara **Baterai penuh** dan **Ucapkan** mengucapkan "Baterai terisi penuh". **Nonaktif** secara default.
 - **Tingkat baterai**: mengucapkan tingkat baterai, baik saat mengisi daya maupun tidak, setiap kali mencapai kelipatan 5% atau 10%, atau setiap 15 menit, 30 menit, atau satu jam. Tidak ada yang diucapkan saat layar mati: tingkat yang tercapai atau interval yang berakhir selama layar mati diucapkan saat layar menyala. Nonaktif secara default.
 - **Suara tingkat baterai**: suara untuk **Tingkat baterai**: **Suara notifikasi**, **Suara SandFly** (default), atau profil suara. Lihat [](#notifications-voice).
 - **Umumkan durasi panggilan**: saat panggilan telepon berakhir, mengucapkan berapa lama panggilan berlangsung sejak dijawab atau dihubungi. Panggilan yang tidak dijawab tidak diumumkan. Nonaktif secara default.
-- **Umumkan saat keyboard muncul atau disembunyikan**: aktif secara default.
+- **Umumkan saat keyboard muncul atau disembunyikan**: **Putar suara** memutar suara **Keyboard dibuka** dan **Keyboard ditutup**; **Ucapkan** (default) mengucapkan "Menampilkan" dan nama keyboard, atau "keyboard disembunyikan".
 - **Layar aktif dan mati**: apa yang diucapkan SandFly saat layar mati atau menyala dan saat kunci ponsel dibuka. Lihat [](#verbosity-screen-on-off).
 - **Format waktu**: **Gunakan format waktu perangkat** (default), **12 jam**, atau **24 jam**, untuk waktu yang diucapkan SandFly.
 - **Sertakan detik dalam waktu**: nonaktif secara default.
@@ -106,9 +106,9 @@ Grup **Pengumuman** menentukan apa yang diucapkan SandFly saat terjadi perubahan
 
 **Panjang respons** > **Layar aktif dan mati** memiliki tiga grup: **Saat layar mati**, **Saat layar menyala**, dan **Saat kunci ponsel dibuka**. Di ponsel lipat, menyalakan layar luar dihitung sebagai layar menyala, dan membuka ponsel segera setelahnya tidak mengucapkannya lagi. Setiap grup memiliki item yang sama, kecuali beberapa item pertama:
 
-- **Ucapkan "Layar mati"**: hanya di **Saat layar mati**. Aktif secara default.
+- **Layar mati**: hanya di **Saat layar mati**. **Putar suara** memutar suara **Layar mati**; **Ucapkan** (default) mengucapkan "Layar mati".
 - **Mode pendering**: hanya di **Saat layar mati**. Mengucapkan jika pendering disetel ke getar atau senyap. Aktif secara default.
-- **Ucapkan "Perangkat dibuka kuncinya"**: hanya di **Saat kunci ponsel dibuka**. Aktif secara default.
+- **Kunci perangkat dibuka**: hanya di **Saat kunci ponsel dibuka**. **Putar suara** memutar suara **Unlock**, yang hanya tersedia dari tema suara; **Ucapkan** (default) mengucapkan "Kunci perangkat dibuka".
 - **Waktu**: aktif secara default saat layar menyala, nonaktif untuk dua grup lainnya.
 - **Jumlah notifikasi**: aktif secara default saat layar menyala, nonaktif untuk dua grup lainnya.
 - **Baterai**: **Nonaktif** (default), **Selalu**, atau **Hanya saat mengisi daya**.

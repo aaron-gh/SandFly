@@ -286,6 +286,14 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
     @JvmField val updates = ReportNotes(MAX_ENTRIES)
 
     /**
+     * Each call notification, without its text: whether it is an incoming call, whether the caller
+     * was announced and why not, the volume the caller was said at and how the speech ended, and
+     * each call state change. SandFly's debug lines are left out of the log unless debug logging is
+     * on, and the log of a report sent after a call often no longer reaches back to the call.
+     */
+    @JvmField val calls = ReportNotes(MAX_ENTRIES)
+
+    /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's
      * accessibility service or the dialog's window, whether the dialog [taken] it, and the shortcut
      * [shown] and the [error] shown after it.

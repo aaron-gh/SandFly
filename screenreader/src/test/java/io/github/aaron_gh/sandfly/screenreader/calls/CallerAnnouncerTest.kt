@@ -25,7 +25,9 @@ import android.telephony.TelephonyManager.CALL_STATE_OFFHOOK
 import android.telephony.TelephonyManager.CALL_STATE_RINGING
 import android.util.Log
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
 import java.time.Duration
 import java.util.function.BooleanSupplier
@@ -575,5 +577,46 @@ class CallerAnnouncerTest {
         allowedDuringDnd = true,
       )
     )
+  }
+
+  @Test
+  fun listenerCall_isNotedInTheCallLog_withTheVolumeUsed_andNoCaller() {
+    ReportNotes.calls.clear()
+    val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+    prefs.edit().putString(FailoverTextToSpeech.PREF_CALLER_STREAM_KEY, "ring").commit()
+    try {
+      callState = CALL_STATE_RINGING
+      assertTrue(
+        announcer.onCallNotificationFromListener(
+          "com.android.incallui",
+          Notification.Builder(context, "calls")
+            .setCategory(Notification.CATEGORY_CALL)
+            .setContentTitle("Sam")
+            .setContentText("Incoming call")
+            .build(),
+          dnd = false,
+          allowedDuringDnd = true,
+        )
+      )
+      setMode("off")
+      announcer.onCallNotificationFromListener(
+        "com.android.incallui",
+        Notification.Builder(context, "calls")
+          .setCategory(Notification.CATEGORY_CALL)
+          .setContentTitle("Alex")
+          .setContentText("Incoming call")
+          .build(),
+        dnd = false,
+        allowedDuringDnd = true,
+      )
+      val log = ReportNotes.calls.read().orEmpty()
+      assertTrue(log, log.contains("Call notification of com.android.incallui: incoming call true"))
+      assertTrue(log, log.contains("Caller announced: Caller audio channel ring, volume used ring"))
+      assertTrue(log, log.contains("Caller not announced: Announce caller is off"))
+      assertFalse(log, log.contains("Sam") || log.contains("Alex"))
+    } finally {
+      prefs.edit().remove(FailoverTextToSpeech.PREF_CALLER_STREAM_KEY).commit()
+      ReportNotes.calls.clear()
+    }
   }
 }

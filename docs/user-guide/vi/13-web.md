@@ -96,7 +96,7 @@ Khi **Chế độ điều khiển chức năng đọc** > **Tự động đổi 
 
 ### Chế độ duyệt web {#web-browse-mode}
 
-Chế độ duyệt web thay đổi chức năng của các phím trên bàn phím vật lý và các lệnh của màn hình chữ nổi. Khi chế độ duyệt web bật, các phím đơn di chuyển theo phần tử, chẳng hạn như H để đến tiêu đề tiếp theo, thay vì được chuyển đến trang. Khi chế độ duyệt web tắt, các phím được chuyển đến trang, để nhập vào trường văn bản và để dùng các thành phần điều khiển dùng phím mũi tên. SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt" và phát âm thanh khi chế độ này thay đổi.
+Chế độ duyệt web thay đổi chức năng của các phím trên bàn phím vật lý và các lệnh của màn hình chữ nổi. Khi chế độ duyệt web bật, các phím đơn di chuyển theo phần tử, chẳng hạn như H để đến tiêu đề tiếp theo, thay vì được chuyển đến trang. Khi chế độ duyệt web tắt, các phím được chuyển đến trang, để nhập vào trường văn bản và để dùng các thành phần điều khiển dùng phím mũi tên. SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt" khi chế độ này thay đổi. **Độ chi tiết** > **Announce browse mode on or off** có **Phát âm thanh** để phát âm thanh thay vào đó, hoặc **Tắt**.
 
 Để bật hoặc tắt chế độ duyệt web, dùng lệnh **Bật hoặc tắt chế độ duyệt web**, trong danh mục **Web**. Bạn có thể gán lệnh này cho một cử chỉ. Mỗi sơ đồ phím cũng có một phím tắt cho lệnh này. Xem [](#keyboards).
 

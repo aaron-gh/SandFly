@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Når skærmen slukkes</string>
     <string name="title_screen_announcements_screen_on">Når skærmen tændes</string>
     <string name="title_screen_announcements_unlock">Når telefonen låses op</string>
-    <string name="title_pref_say_screen_off">Sig \"Skærmen er slået fra\"</string>
-    <string name="title_pref_say_device_unlocked">Sig \"Enheden er låst op\"</string>
     <string name="title_pref_announce_time">Klokkeslæt</string>
     <string name="title_pref_announce_ringer_mode">Ringetilstand</string>
     <string name="summary_pref_announce_ringer_mode">Sig, når ringetilstanden er indstillet til vibration eller lydløs</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Oplæs listeoplysninger</string>
     <string name="pref_speak_grid_positions_title">Oplæs gitter- og tabeloplysninger</string>
     <string name="pref_speak_role_without_pause_title">Oplæs elementtype uden pause</string>
-    <string name="title_pref_speak_actions_available">Oplæs Handlinger tilgængelige</string>
     <string name="title_pref_overview">Brug SandFlys oversigt</string>
     <string name="title_pref_overview_newest_last">Seneste app nederst</string>
     <string name="title_pref_overview_columns">Kolonner</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptiske effekter</string>
     <string name="vibration_type_pulses">Impulser</string>
     <string name="vibration_type_on_off">Til og fra</string>
-    <string name="title_pref_actions_available_sound">Lyd for Handlinger tilgængelige</string>
-    <string name="value_actions_available_sound_off">Fra</string>
-    <string name="value_actions_available_sound_focus">Når elementet får fokus</string>
-    <string name="value_actions_available_sound_after_speech">Når elementet er læst op</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

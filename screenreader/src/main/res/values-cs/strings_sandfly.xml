@@ -31,8 +31,6 @@
     <string name="title_screen_announcements_screen_off">Při vypnutí obrazovky</string>
     <string name="title_screen_announcements_screen_on">Při zapnutí obrazovky</string>
     <string name="title_screen_announcements_unlock">Při odemknutí telefonu</string>
-    <string name="title_pref_say_screen_off">Říkat „Obrazovka vypnuta“</string>
-    <string name="title_pref_say_device_unlocked">Říkat „Zařízení odemknuto“</string>
     <string name="title_pref_announce_time">Čas</string>
     <string name="title_pref_announce_ringer_mode">Režim vyzvánění</string>
     <string name="summary_pref_announce_ringer_mode">Oznamovat, když je vyzvánění nastaveno na vibrace nebo tichý režim</string>

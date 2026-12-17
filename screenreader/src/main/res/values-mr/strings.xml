@@ -1379,8 +1379,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="title_screen_announcements_screen_off">जेव्हा स्क्रीन बंद होते</string>
     <string name="title_screen_announcements_screen_on">स्क्रीन चालू झाल्यावर</string>
     <string name="title_screen_announcements_unlock">फोन अनलॉक केल्यावर</string>
-    <string name="title_pref_say_screen_off">\"स्क्रीन बंद\" म्हणा</string>
-    <string name="title_pref_say_device_unlocked">\"डिव्हाइस अनलॉक केलेले\" म्हणा</string>
     <string name="title_pref_announce_time">वेळ</string>
     <string name="title_pref_announce_ringer_mode">रिंगर मोड</string>
     <string name="summary_pref_announce_ringer_mode">रिंगर व्हायब्रेट किंवा सायलंटवर सेट केल्यावर सांगते</string>
@@ -2022,7 +2020,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="pref_speak_list_positions_title">यादीची माहिती बोला</string>
     <string name="pref_speak_grid_positions_title">ग्रिड आणि तक्त्याची माहिती बोला</string>
     <string name="pref_speak_role_without_pause_title">आयटमचा प्रकार विराम न घेता बोला</string>
-    <string name="title_pref_speak_actions_available">कृती उपलब्ध आहेत बोला</string>
     <string name="title_pref_overview">SandFly अवलोकन वापरा</string>
     <string name="title_pref_overview_newest_last">सर्वात अलीकडील अॅप तळाशी</string>
     <string name="title_pref_overview_columns">स्तंभ</string>
@@ -2280,10 +2277,6 @@ SandFly सेटिंग्जमध्ये SandFly मेनू आणि �
     <string name="vibration_type_effects">हॅप्टिक इफेक्ट</string>
     <string name="vibration_type_pulses">पल्स</string>
     <string name="vibration_type_on_off">फक्त सुरू आणि बंद</string>
-    <string name="title_pref_actions_available_sound">कृती उपलब्ध आहेत याचा आवाज</string>
-    <string name="value_actions_available_sound_off">बंद आहे</string>
-    <string name="value_actions_available_sound_focus">आयटमवर फोकस आल्यावर</string>
-    <string name="value_actions_available_sound_after_speech">आयटम बोलून झाल्यावर</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

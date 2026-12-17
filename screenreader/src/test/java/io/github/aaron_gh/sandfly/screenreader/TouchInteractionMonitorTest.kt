@@ -20,8 +20,10 @@ import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_DOWN
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP
 import android.accessibilityservice.TouchInteractionController
 import android.accessibilityservice.TouchInteractionController.STATE_CLEAR
 import android.accessibilityservice.TouchInteractionController.STATE_DELEGATING
@@ -1415,6 +1417,41 @@ class TouchInteractionMonitorTest {
     assertEquals(listOf<Thread>(), reporter.requests)
   }
 
+  /** A one-finger swipe from (160, [fromY]) to (160, [toY]), starting at [timeMs]. */
+  private fun verticalSwipeAt(fromY: Float, toY: Float, timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, 160f, fromY, timeMs)
+    for (step in 1..6) {
+      touchAt(ACTION_MOVE, 160f, fromY + (toY - fromY) * step / 6, timeMs + 15 * step)
+    }
+    touchAt(ACTION_UP, 160f, toY, timeMs + 100)
+    stateChangeAt(STATE_CLEAR, timeMs + 120)
+  }
+
+  @Test
+  fun eachSwipeWithinTheFocusedItemStartsTheDoubleTapTimeAgainAfterContentScrolled() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_double_tap_after_swipe_time_key), "2000")
+      .commit()
+    singleTapToActivateAfterASwipe()
+    // Content scrolled, such as to show the focused item, so single taps forget where it is.
+    monitor.onContentMoved()
+    verticalSwipeAt(600f, 900f, 1000)
+    runUntil(2000)
+    verticalSwipeAt(900f, 600f, 2000)
+    runUntil(3000)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 3000)
+    touchAt(ACTION_DOWN, 160f, 200f, 3000)
+    touchAt(ACTION_UP, 160f, 200f, 3050)
+    touchAt(ACTION_DOWN, 160f, 200f, 3150)
+    touchAt(ACTION_UP, 160f, 200f, 3200)
+    runUntil(3700)
+
+    assertEquals(listOf(GESTURE_SWIPE_DOWN, GESTURE_SWIPE_UP, GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
   /** Two taps at ([x], [y]), the second going down at 150 ms; returns the speech stops by then. */
   private fun doubleTapStartsAtSecondDown(x: Float = 160f, y: Float = 200f): Int {
     stateChangeAt(STATE_TOUCH_INTERACTING, 0)
@@ -1921,6 +1958,27 @@ class TouchInteractionMonitorTest {
       assertEquals(listOf<Thread>(), reporter.requests)
     } finally {
       Scripts.captureNext(null)
+    }
+  }
+
+  @Test
+  fun swipesOfAnyLengthAreSwipes_swipeAndHoldAndOtherGesturesAreNot() {
+    for (id in listOf(
+      GESTURE_SWIPE_UP,
+      AccessibilityService.GESTURE_SWIPE_DOWN_AND_RIGHT,
+      GestureManifold.GESTURE_SWIPE_UP_AND_DOWN_AND_UP,
+      GestureManifold.GESTURE_SWIPE_RIGHT_AND_LEFT_AND_RIGHT,
+    )) {
+      assertEquals("$id", true, TouchInteractionMonitor.isOneFingerSwipeOfAnyLength(id))
+    }
+    for (id in listOf(
+      GestureManifold.GESTURE_SWIPE_UP_AND_HOLD,
+      GestureManifold.GESTURE_SWIPE_RIGHT_AND_DOWN_AND_HOLD,
+      GESTURE_DOUBLE_TAP_AND_HOLD,
+      GestureManifold.GESTURE_2_FINGER_TRIPLE_TAP_1_FINGER_SWIPE_RIGHT,
+      GestureManifold.GESTURE_SWIPE_UP_LIFT_SWIPE_UP,
+    )) {
+      assertEquals("$id", false, TouchInteractionMonitor.isOneFingerSwipeOfAnyLength(id))
     }
   }
 }

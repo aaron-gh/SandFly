@@ -96,7 +96,7 @@ Jika **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis** aktif, S
 
 ### Mode penjelajahan {#web-browse-mode}
 
-Mode penjelajahan mengubah fungsi tombol keyboard fisik dan perintah penampil braille. Saat mode penjelajahan aktif, tombol tunggal berpindah menurut elemen, seperti H untuk judul berikutnya, dan tidak dikirim ke halaman. Saat mode penjelajahan nonaktif, tombol dikirim ke halaman untuk mengetik di kolom teks dan untuk kontrol yang menggunakan tombol panah. Saat statusnya berubah, SandFly membacakan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif" dan memutar suara.
+Mode penjelajahan mengubah fungsi tombol keyboard fisik dan perintah penampil braille. Saat mode penjelajahan aktif, tombol tunggal berpindah menurut elemen, seperti H untuk judul berikutnya, dan tidak dikirim ke halaman. Saat mode penjelajahan nonaktif, tombol dikirim ke halaman untuk mengetik di kolom teks dan untuk kontrol yang menggunakan tombol panah. Saat statusnya berubah, SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". **Panjang respons** > **Announce browse mode on or off** dapat disetel ke **Putar suara** untuk memutar suara sebagai gantinya, atau ke **Nonaktif**.
 
 Untuk mengaktifkan atau menonaktifkan mode penjelajahan, gunakan perintah **Aktifkan atau nonaktifkan mode penjelajahan** di kategori **Web**, yang dapat Anda tetapkan ke gerakan. Setiap peta tombol juga memiliki pintasan keyboard untuk perintah ini. Lihat [](#keyboards).
 

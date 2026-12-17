@@ -2,6 +2,7 @@
 package io.github.aaron_gh.sandfly.screenreader.keyboard
 
 import io.github.aaron_gh.sandfly.screenreader.R
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import org.junit.Assert.assertEquals
@@ -27,33 +28,44 @@ class BrowseModeAnnouncementTest {
       )
       .build()
 
-  private fun setAnnounce(on: Boolean) {
+  private fun setAnnouncement(value: String) {
     SharedPreferencesUtils.getSharedPreferences(context)
       .edit()
-      .putBoolean(context.getString(R.string.pref_announce_browse_mode_key), on)
+      .putString(SoundOrSpeech.BROWSE_MODE.key, value)
       .commit()
   }
 
   @Test
-  fun announcedByDefault() {
+  fun spokenWithoutTheSoundByDefault() {
     val part = feedback()
     assertEquals("Browse mode off", part.speech()?.text().toString())
+    assertNull(part.sound())
+  }
+
+  @Test
+  fun soundPlaysWithoutSpeech() {
+    setAnnouncement(SoundOrSpeech.SOUND)
+    val part = feedback()
+    assertNull(part.speech())
     assertEquals(R.raw.browse_mode_off_v4_2, part.sound()?.resourceId())
   }
 
   @Test
-  fun offKeepsOnlyTheSound() {
-    setAnnounce(false)
+  fun offPlaysNothing() {
+    setAnnouncement(SoundOrSpeech.OFF)
+    val part = feedback()
+    assertNull(part.speech())
+    assertNull(part.sound())
+  }
+
+  @Test
+  fun theOldSwitchOffKeepsTheSound() {
+    SharedPreferencesUtils.getSharedPreferences(context)
+      .edit()
+      .putBoolean(SoundOrSpeech.BROWSE_MODE.oldSwitch, false)
+      .commit()
     val part = feedback()
     assertNull(part.speech())
     assertNotNull(part.sound())
-    assertEquals(R.raw.browse_mode_off_v4_2, part.sound()?.resourceId())
-  }
-
-  @Test
-  fun onAgainAnnounces() {
-    setAnnounce(false)
-    setAnnounce(true)
-    assertNotNull(feedback().speech())
   }
 }

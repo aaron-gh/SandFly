@@ -675,6 +675,14 @@ public class GestureManifold implements GestureMatcher.StateChangeListener {
     }
 
     /**
+     * Returns whether the swipe and hold {@code holdGestureId} runs when the finger lifts after
+     * resting for the hold time, instead of when the hold time ends.
+     */
+    default boolean swipeHoldRunsOnLift(int holdGestureId) {
+      return false;
+    }
+
+    /**
      * Returns whether the touch may still become another kind of gesture, such as an edge swipe,
      * so that a swipe must not run before the finger lifts.
      */

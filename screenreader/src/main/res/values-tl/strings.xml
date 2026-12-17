@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Kapag na-off ang screen</string>
     <string name="title_screen_announcements_screen_on">Kapag na-on ang screen</string>
     <string name="title_screen_announcements_unlock">Kapag na-unlock ang telepono</string>
-    <string name="title_pref_say_screen_off">Sabihin ang \"Naka-off ang screen\"</string>
-    <string name="title_pref_say_device_unlocked">Sabihin ang \"Na-unlock ang device\"</string>
     <string name="title_pref_announce_time">Oras</string>
     <string name="title_pref_announce_ringer_mode">Mode ng ringer</string>
     <string name="summary_pref_announce_ringer_mode">Sabihin kapag nakatakda ang ringer sa vibrate o silent</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Bigkasin ang impormasyon ng listahan</string>
     <string name="pref_speak_grid_positions_title">Bigkasin ang impormasyon ng grid at talahanayan</string>
     <string name="pref_speak_role_without_pause_title">Bigkasin ang uri ng item nang walang paghinto</string>
-    <string name="title_pref_speak_actions_available">Bigkasin ang “Available ang mga pagkilos”</string>
     <string name="title_pref_overview">Gamitin ang overview ng SandFly</string>
     <string name="title_pref_overview_newest_last">Pinakabagong app sa ibaba</string>
     <string name="title_pref_overview_columns">Mga column</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Mga haptic effect</string>
     <string name="vibration_type_pulses">Mga pulse</string>
     <string name="vibration_type_on_off">Simpleng on at off</string>
-    <string name="title_pref_actions_available_sound">Tunog ng “Available ang mga pagkilos”</string>
-    <string name="value_actions_available_sound_off">Naka-off</string>
-    <string name="value_actions_available_sound_focus">Kapag na-focus ang item</string>
-    <string name="value_actions_available_sound_after_speech">Pagkatapos bigkasin ang item</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
