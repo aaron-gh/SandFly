@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- The SandFly directory, where SandFly users upload scripts, sound themes, macros, gesture profiles, keymaps and the gestures of apps. Title of its screens and entries on those screens. [CHAR LIMIT=NONE] -->
+    <string name="sandfly_directory">دليل SandFly</string>
+    <!-- Where a script to install comes from, in the question before installing. [CHAR LIMIT=NONE] -->
+    <string name="script_from_directory">من دليل SandFly.</string>
+    <!-- Action on a script, sound theme, macro, gesture profile, keymap or app that uploads it to the SandFly directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_upload">رفع إلى دليل SandFly</string>
+    <!-- Question before every upload to the SandFly directory, with the buttons "Agree and upload" and "Cancel". [CHAR LIMIT=NONE] -->
+    <string name="directory_rights_message">ارفع فقط المحتوى الذي تملك حق توزيعه: محتوى صنعتَه بنفسك، أو لديك إذن بمشاركته. ينطبق هذا على كل ما يتضمنه الرفع، مثل الرمز البرمجي والأصوات.</string>
+    <!-- Button that agrees to the rights message and uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_rights_agree">الموافقة والرفع</string>
+    <!-- Shown while an upload runs. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploading">جارٍ الرفع</string>
+    <!-- Shown after an upload, with its name and version. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded">تم رفع <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> الإصدار <xliff:g id="version" example="1.2">%2$s</xliff:g>.</string>
+    <!-- Added after uploading a script. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_script">لا تتحدّث النسخ المثبّتة إلى هذا الإصدار تلقائياً إلا بعد أن يوقّعه SandFly.</string>
+    <!-- Message before uploading a sound theme whose theme.json has no version. [CHAR LIMIT=NONE] -->
+    <string name="directory_theme_needs_version">تتطلب العناصر المرفوعة إلى دليل SandFly رقم إصدار.</string>
+    <!-- Label of the field for a sound theme's version, such as 1.2. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_version">الإصدار</string>
+    <!-- Action on an installed sound theme that sets its version. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_set_version">تعيين الإصدار</string>
+    <!-- Line in a sound theme's description. [CHAR LIMIT=NONE] -->
+    <string name="sound_theme_version_value">الإصدار <xliff:g id="version" example="1.2">%1$s</xliff:g></string>
+    <!-- The account was banned from uploading to the SandFly directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_banned">لا يمكن لهذا الحساب الرفع إلى دليل SandFly.</string>
+    <!-- Another account owns the script ID or theme name. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_taken">رفع حساب آخر برنامجاً نصياً بهذا المعرّف أو سمة صوتية بهذا الاسم.</string>
+    <!-- SandFly's developer removed the item from the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_removed">أزال SandFly هذا العنصر من الدليل.</string>
+    <!-- The uploaded version is not newer than the one in the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_version">يجب أن يكون الإصدار أحدث من <xliff:g id="version" example="1.2">%1$s</xliff:g>.</string>
+    <!-- The upload is the same as an item already in the directory, with its name. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_duplicate">مطابق للعنصر <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> الموجود في الدليل.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_large">الملف كبير جداً.</string>
+    <!-- The upload isn't a valid script or theme, with why. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_invalid">تعذّر الرفع: <xliff:g id="reason" example="The theme has no theme.json">%1$s</xliff:g></string>
+    <!-- Action that searches the directory, and the search field's label. [CHAR LIMIT=NONE] -->
+    <string name="directory_search">بحث</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_empty">لم يُرفع أي عنصر بعد</string>
+    <!-- No item matches the search. [CHAR LIMIT=NONE] -->
+    <string name="directory_none_found">لم يُعثر على أي نتيجة</string>
+    <!-- Loads the next page of the list. [CHAR LIMIT=NONE] -->
+    <string name="directory_more">عرض المزيد</string>
+    <!-- Category with the SandFly account and its uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploads_category">العناصر المرفوعة</string>
+    <!-- Screen with the account's uploads. [CHAR LIMIT=NONE] -->
+    <string name="directory_your_uploads">عناصرك المرفوعة</string>
+    <!-- An item in the directory: its name and version. [CHAR LIMIT=NONE] -->
+    <string name="directory_item_title"><xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g> <xliff:g id="version" example="1.2">%2$s</xliff:g></string>
+    <!-- Who uploaded an item. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_by">رُفع بواسطة <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_install">تثبيت</string>
+    <!-- Reports an item to SandFly's developer. [CHAR LIMIT=NONE] -->
+    <string name="directory_report">إبلاغ</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_title">الإبلاغ عن <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_message">يُرسَل البلاغ إلى مطوّر SandFly.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_report_reason">السبب</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_reported">تم إرسال البلاغ</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_no_uploads">لا توجد عناصر مرفوعة</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_script">برنامج نصي</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_theme">سمة صوتية</string>
+    <!-- An upload SandFly's developer removed from the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_removed_by_sandfly">أزاله SandFly</string>
+    <!-- Line in the uploader's own list: SandFly's developer removed one version of the item, and why. [CHAR LIMIT=NONE] -->
+    <string name="directory_version_removed">أزال SandFly الإصدار <xliff:g id="version" example="1.2">%1$s</xliff:g>: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
+    <!-- How many times an upload was downloaded. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_downloads">
+        <item quantity="zero">لا توجد تنزيلات</item>
+        <item quantity="one">تنزيل واحد</item>
+        <item quantity="two">تنزيلان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> تنزيلات</item>
+        <item quantity="many"><xliff:g id="count" example="11">%1$d</xliff:g> تنزيلاً</item>
+        <item quantity="other"><xliff:g id="count" example="100">%1$d</xliff:g> تنزيل</item>
+    </plurals>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete_title">هل تريد حذف <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g>؟</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete_message">سيُزال من دليل SandFly، بينما تبقى النسخ المثبّتة كما هي.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_delete">حذف</string>
+    <!-- Category in Sound themes with the update settings and the updates that wait. [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_updates_category">التحديثات</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_auto_update">تحديث السمات الصوتية تلقائياً</string>
+    <!-- Shown after checking for updates when themes were updated, with their names. [CHAR LIMIT=NONE] -->
+    <plurals name="sound_themes_updated">
+        <item quantity="zero">لم تُحدَّث أي سمة صوتية: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="one">تم تحديث سمة صوتية واحدة: <xliff:g id="names" example="Rain">%2$s</xliff:g></item>
+        <item quantity="two">تم تحديث سمتين صوتيتين: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="few">تم تحديث <xliff:g id="count" example="3">%1$d</xliff:g> سمات صوتية: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="many">تم تحديث <xliff:g id="count" example="11">%1$d</xliff:g> سمة صوتية: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+        <item quantity="other">تم تحديث <xliff:g id="count" example="100">%1$d</xliff:g> سمة صوتية: <xliff:g id="names" example="Rain, Wind">%2$s</xliff:g></item>
+    </plurals>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="sound_themes_up_to_date">جميع السمات الصوتية محدَّثة</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_macro">ماكرو</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_gesture_profile">ملف تعريف الإيماءات</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_keymap">تخطيط المفاتيح</string>
+    <!-- An upload with the gestures and keyboard shortcuts that run other commands in one app. [CHAR LIMIT=NONE] -->
+    <string name="directory_kind_app">الإيماءات واختصارات لوحة المفاتيح في تطبيق</string>
+    <!-- Title of the dialog before uploading a macro, gesture profile, keymap or app's gestures, with its name. [CHAR LIMIT=NONE] -->
+    <string name="directory_upload_title">رفع <xliff:g id="name" example="WhatsApp">%1$s</xliff:g></string>
+    <!-- Label of the field for an upload's description. [CHAR LIMIT=NONE] -->
+    <string name="directory_description">الوصف</string>
+    <!-- Shown after uploading a macro, gesture profile, keymap or app's gestures, with its name and version number. [CHAR LIMIT=NONE] -->
+    <string name="directory_uploaded_item">تم رفع <xliff:g id="name" example="WhatsApp">%1$s</xliff:g>، الإصدار <xliff:g id="version" example="2">%2$s</xliff:g>.</string>
+    <!-- The upload is the same as the account's last upload of it. [CHAR LIMIT=NONE] -->
+    <string name="directory_error_unchanged">مطابق للإصدار الموجود في الدليل.</string>
+    <!-- Before installing from the directory: the macros, gesture profiles, keymaps or apps on the phone with the same names that it replaces. [CHAR LIMIT=NONE] -->
+    <string name="directory_replaces">سيستبدل على هذا الهاتف: <xliff:g id="names" example="Open chat, WhatsApp">%1$s</xliff:g></string>
+    <!-- Button that installs from the directory and replaces items with the same names. [CHAR LIMIT=NONE] -->
+    <string name="directory_replace">استبدال</string>
+    <!-- Category with newer versions of items installed or uploaded on this phone. [CHAR LIMIT=NONE] -->
+    <string name="directory_updates_category">التحديثات</string>
+    <!-- A directory item's version. [CHAR LIMIT=NONE] -->
+    <string name="directory_version">الإصدار <xliff:g id="version" example="2">%1$s</xliff:g></string>
+    <!-- A directory item installed or uploaded on this phone, at the version in the directory. [CHAR LIMIT=NONE] -->
+    <string name="directory_installed_version">الإصدار <xliff:g id="version" example="2">%1$s</xliff:g>، مثبّت</string>
+    <!-- A newer version of a directory item installed or uploaded on this phone. [CHAR LIMIT=NONE] -->
+    <string name="directory_update_available">الإصدار <xliff:g id="version" example="3">%1$s</xliff:g> متاح، والإصدار <xliff:g id="installed" example="2">%2$s</xliff:g> مثبّت</string>
+    <!-- Action on a directory item, and title of the screen listing its reviews. [CHAR LIMIT=NONE] -->
+    <string name="directory_reviews">المراجعات</string>
+    <!-- Title of the screen listing the reviews of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_reviews_of">مراجعات <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Title of the screen showing one review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review">مراجعة</string>
+    <!-- Heading of a review's screen, naming the reviewed directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_of">مراجعة <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- A directory item without reviews. [CHAR LIMIT=NONE] -->
+    <string name="directory_no_reviews">لا توجد مراجعات</string>
+    <!-- A review's rating and author. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_title"><xliff:g id="stars" example="4 stars">%1$s</xliff:g>، <xliff:g id="name" example="Alex">%2$s</xliff:g></string>
+    <!-- When a review or response was last edited. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edited">عُدّلت في <xliff:g id="date" example="2 Dec 2026, 14:05">%1$s</xliff:g></string>
+    <!-- A review or response SandFly deleted, with the reason. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_removed_reason">أزاله SandFly: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <!-- SandFly's reason for a change to a review or response, in a notification. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_reason">السبب: <xliff:g id="reason" example="Personal details">%1$s</xliff:g></string>
+    <!-- The account's own review of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_yours">مراجعتك</string>
+    <!-- Action that writes a review of a directory item. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_write">كتابة مراجعة</string>
+    <!-- Title of the dialog that writes a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_write_title">مراجعة <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Title of the dialog that edits a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edit_title">تعديل مراجعة <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Label of the list of 1 to 5 stars in the review dialog. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_rating">التقييم</string>
+    <!-- Label of the text field in the review dialog. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_text">نص المراجعة</string>
+    <!-- Title of the dialog that reports a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_report_title">الإبلاغ عن مراجعة <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Title of the dialog that reports a response to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_report_title">الإبلاغ عن ردّ <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Question before deleting the account's own review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_delete_message">هل تريد حذف مراجعتك وإصداراتها السابقة؟</string>
+    <!-- Question before deleting the account's own response to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_delete_message">هل تريد حذف ردّك وإصداراته السابقة؟</string>
+    <!-- The uploader's response, below a review in the list. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_from">ردّ من <xliff:g id="name" example="Alex">%1$s</xliff:g>: <xliff:g id="text" example="Fixed in 1.2.">%2$s</xliff:g></string>
+    <!-- Heading of the uploader's response on a review's screen. [CHAR LIMIT=NONE] -->
+    <string name="directory_response">الردّ</string>
+    <!-- The uploader's response on a review's screen. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_by">ردّ من <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Action of the item's uploader that responds to a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_respond">ردّ</string>
+    <!-- Heading of the earlier and current versions of a review. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_revisions">تعديلات المراجعة</string>
+    <!-- Heading of the earlier and current versions of a response. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_revisions">تعديلات الردّ</string>
+    <!-- A revision of a review or response that SandFly wrote. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edited_by_sandfly">عدّله SandFly</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_edit">تعديل المراجعة</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_delete">حذف المراجعة</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_response_edit">تعديل الردّ</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_response_delete">حذف الردّ</string>
+    <!-- Title of the dialog that writes the uploader's response to a review by the named person. [CHAR LIMIT=NONE] -->
+    <string name="directory_response_title">الردّ على <xliff:g id="name" example="Alex">%1$s</xliff:g></string>
+    <!-- Screen listing the account's notifications about reviews and responses. [CHAR LIMIT=NONE] -->
+    <string name="directory_notifications">إشعارات المراجعات</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_no_notifications">لا توجد إشعارات</string>
+    <!-- A notification not yet seen. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_unread">غير مقروء</string>
+    <!-- Notification: a review of the account's upload. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_new">مراجعة جديدة على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Notification: a review of the account's upload was edited. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_edited">تم تعديل مراجعة على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_deleted">حذف SandFly مراجعتك على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_restored">استعاد SandFly مراجعتك على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_support_edited">عدّل SandFly مراجعتك على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_review_revision_deleted">حذف SandFly إصداراً سابقاً من مراجعتك على <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Notification: the uploader responded to the account's review. [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_new">ردّ جديد على مراجعتك لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_edited">تم تعديل الردّ على مراجعتك لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_deleted">حذف SandFly ردّك على مراجعة لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_restored">استعاد SandFly ردّك على مراجعة لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_support_edited">عدّل SandFly ردّك على مراجعة لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_notification_response_revision_deleted">حذف SandFly إصداراً سابقاً من ردّك على مراجعة لـ <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_own">لا يمكنك مراجعة عناصرك المرفوعة.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_owner">لا يمكن إلا لصاحب العنصر المرفوع الردّ.</string>
+    <!-- A review or response SandFly deleted can't be edited or written again. [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_removed">أزال SandFly هذا المحتوى، ولا يمكن تغييره.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_text">الحد الأقصى هو 2000 حرف.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_revisions">تم التعديل مرات كثيرة جداً.</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_review_error_not_found">غير موجود. ربما تم حذفه.</string>
+    <!-- A rating out of 5. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_stars">
+        <item quantity="zero">بدون نجوم</item>
+        <item quantity="one">نجمة واحدة</item>
+        <item quantity="two">نجمتان</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> نجوم</item>
+        <item quantity="many"><xliff:g id="count" example="11">%1$d</xliff:g> نجمة</item>
+        <item quantity="other"><xliff:g id="count" example="100">%1$d</xliff:g> نجمة</item>
+    </plurals>
+    <!-- The average rating of a directory item out of 5, and how many reviews it has. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_rating">
+        <item quantity="zero">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، لا توجد مراجعات</item>
+        <item quantity="one">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، مراجعة واحدة</item>
+        <item quantity="two">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، مراجعتان</item>
+        <item quantity="few">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، <xliff:g id="count" example="3">%2$d</xliff:g> مراجعات</item>
+        <item quantity="many">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، <xliff:g id="count" example="12">%2$d</xliff:g> مراجعة</item>
+        <item quantity="other">التقييم <xliff:g id="rating" example="4.5">%1$s</xliff:g> من 5، <xliff:g id="count" example="100">%2$d</xliff:g> مراجعة</item>
+    </plurals>
+    <!-- Notification standing for several review notifications. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_notifications_new">
+        <item quantity="zero">لا توجد إشعارات مراجعات جديدة</item>
+        <item quantity="one">إشعار مراجعة جديد واحد</item>
+        <item quantity="two">إشعاران جديدان للمراجعات</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> إشعارات مراجعات جديدة</item>
+        <item quantity="many"><xliff:g id="count" example="11">%1$d</xliff:g> إشعار مراجعة جديداً</item>
+        <item quantity="other"><xliff:g id="count" example="100">%1$d</xliff:g> إشعار مراجعة جديد</item>
+    </plurals>
+    <!-- Action that chooses the order of the directory's list, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort">الفرز حسب</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name">الاسم، من أ إلى ي</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name_descending">الاسم، من ي إلى أ</string>
+    <!-- Order of the directory's list: items first uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_added">الأحدث إضافةً</string>
+    <!-- Order of the directory's list: items whose latest version was uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_updated">المحدّث مؤخراً</string>
+    <!-- Order of the directory's list: highest average rating first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_rating">الأعلى تقييماً</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_downloads">الأكثر تنزيلاً</string>
+    <!-- Action that chooses the category listed, or an upload's category, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_category">الفئة</string>
+    <!-- Title of the dialog that chooses the category of the named upload. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_of">فئة <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Lists the items of every category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_all">جميع الفئات</string>
+    <!-- Items without a category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_none">بدون فئة</string>
+    <!-- A category and how many items of this kind it holds. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_category_items">
+        <item quantity="zero"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، لا توجد عناصر</item>
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، عنصر واحد</item>
+        <item quantity="two"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، عنصران</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="4">%2$d</xliff:g> عناصر</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="11">%2$d</xliff:g> عنصراً</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="100">%2$d</xliff:g> عنصر</item>
+    </plurals>
+    <!-- Line in a directory item's description: its category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_value">الفئة: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <!-- Button after an upload without a category that chooses one. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_choose">اختيار فئة</string>
+    <!-- No categories exist for this kind of item. [CHAR LIMIT=NONE] -->
+    <string name="directory_no_categories">لا توجد فئات</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_category">هذه الفئة غير متاحة لهذا النوع من العناصر.</string>
+</resources>
