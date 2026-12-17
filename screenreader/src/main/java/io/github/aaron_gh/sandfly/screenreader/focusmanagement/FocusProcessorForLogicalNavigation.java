@@ -734,6 +734,7 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.d(TAG, "Dropping %d waiting swipes for another navigation.", deferredNavigations.size());
       deferredNavigations.clear();
     }
+    endOneEventCheck();
     navigationSerial++;
     return runNavigationAction(navigationAction, eventId);
   }
@@ -965,6 +966,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     Pair<NavigationAction, EventId> next = deferredNavigations.poll();
     LogUtils.d(TAG, "Running a swipe that waited for the list.");
+    endOneEventCheck();
     navigationSerial++;
     runNavigationAction(next.first, next.second, /* batchWaiting= */ true);
     if (!deferredNavigations.isEmpty()) {
@@ -5186,6 +5188,7 @@ public class FocusProcessorForLogicalNavigation {
       AccessibilityNodeInfoCompat scrollableNode,
       AccessibilityNodeInfoCompat nodeToFocus,
       EventId eventId) {
+    endOneEventCheck();
     return pipeline.returnFeedback(
         eventId, Feedback.scrollEnsureOnScreen(scrollableNode, nodeToFocus));
   }
@@ -5593,6 +5596,7 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private boolean showOnScreen(AccessibilityNodeInfoCompat node, EventId eventId) {
+    endOneEventCheck();
     return pipeline.returnFeedback(
         eventId,
         Feedback.nodeAction(node, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId()));
@@ -8800,6 +8804,27 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static int nextOneEventScrolls(int scrolls, boolean oneEvent) {
     return oneEvent ? Math.min(scrolls + 1, ONE_EVENT_SCROLLS) : 0;
+  }
+
+  /**
+   * Checks the last page scroll of a list known to scroll in one event for the last time as a
+   * navigation starts or the list is scrolled to show an item, once {@link #oneEventScroll} can
+   * tell whether the page sent one event: the page then counts as stopped, as when the list is
+   * learned, and later scroll events aren't counted for it. Showing whole the item that a swipe
+   * focuses scrolls the list a little, and its event took George's payment list off these lists
+   * before its next page. Until it can tell, the next scroll's start checks the page.
+   */
+  private void endOneEventCheck() {
+    if (!scrollOfOneEventList
+        || oneEventScrollList == null
+        || oneEventScroll(
+                scrollEventCount - scrollStartEventCount,
+                SystemClock.uptimeMillis() - lastScrollEventUptime)
+            == null) {
+      return;
+    }
+    checkOneEventScroll();
+    oneEventScrollList = null;
   }
 
   /**
