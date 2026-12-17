@@ -43,7 +43,7 @@ class JumpToNextRowTest {
     val row = node()
     val other = node()
     fun canCheck(pivot: AccessibilityNodeInfoCompat?, serial: Int, elapsed: Long) =
-      FocusProcessorForLogicalNavigation.canCheckRowAfterChildMove(row, pivot, 12, serial, elapsed)
+      FocusProcessorForLogicalNavigation.canCheckRevealedRow(row, pivot, 12, serial, elapsed, false)
     assertTrue(canCheck(row, 14, 80))
     assertFalse(canCheck(row, 13, 80))
     assertFalse(canCheck(row, 15, 80))
@@ -53,20 +53,36 @@ class JumpToNextRowTest {
   }
 
   @Test
-  fun aNewerMoveCanReachTheRevealedRowsChildOrItsSiblingInTheScrolledList() {
+  fun onlyAConfirmedSiblingAllowsOneMoreCheckOfTheSameStaleRow() {
+    val row = node()
+    fun check(pivot: AccessibilityNodeInfoCompat?, serial: Int, elapsed: Long, usedSibling: Boolean) =
+      FocusProcessorForLogicalNavigation.canCheckRevealedRow(
+        row, pivot, 558, serial, elapsed, usedSibling
+      )
+    assertTrue(check(row, 560, 535, false))
+    assertFalse(check(row, 561, 584, false))
+    assertTrue(check(row, 561, 584, true))
+    assertFalse(check(row, 562, 585, true))
+    assertFalse(check(node(), 561, 584, true))
+    assertFalse(check(null, 561, 584, true))
+    assertFalse(check(row, 561, 5000, true))
+  }
+
+  @Test
+  fun acceptsOnlyASiblingInTheListThatRevealedTheRow() {
     val list = node()
     val row = node(list)
     val otherList = node()
     val reveal = ScrollActionRecord(1, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL, 10,
       ScrollActionRecord.FOCUS)
     fun accepts(parent: AccessibilityNodeInfoCompat?) =
-      FocusProcessorForLogicalNavigation.continuesFromReveal(row, parent, reveal)
-    assertTrue(accepts(row))
+      FocusProcessorForLogicalNavigation.isSiblingInRevealedList(row, parent, reveal)
+    assertFalse(accepts(row))
     assertTrue(accepts(list))
     assertFalse(accepts(null))
     assertFalse(accepts(otherList))
-    assertFalse(FocusProcessorForLogicalNavigation.continuesFromReveal(node(otherList), list, reveal))
-    assertFalse(FocusProcessorForLogicalNavigation.continuesFromReveal(row, list, null))
+    assertFalse(FocusProcessorForLogicalNavigation.isSiblingInRevealedList(node(otherList), list, reveal))
+    assertFalse(FocusProcessorForLogicalNavigation.isSiblingInRevealedList(row, list, null))
   }
 
   @Test

@@ -1325,11 +1325,7 @@ public class FocusProcessorForLogicalNavigation {
             && latest.refresh()
             && latest.isAccessibilityFocused()
             && AccessibilityNodeInfoUtils.isVisible(latest)
-            && (recentScroll
-                || (pivot != null
-                    && continuesFromReveal(
-                        pivot, latest.getParent(),
-                        focusedRowReveal == null ? null : focusedRowReveal.record)))) {
+            && (recentScroll || (pivot != null && useFocusAfterReveal(pivot, latest.getParent())))) {
           LogUtils.d(TAG, "Continuing from the native focus set after the scroll.");
           pivot = latest;
         }
@@ -6223,6 +6219,7 @@ public class FocusProcessorForLogicalNavigation {
     private @Nullable ScrollActionRecord record;
     private int total;
     private int completedByEvent = -1;
+    private boolean usedSibling;
     private boolean valid = true;
 
     FocusedRowReveal(
@@ -6271,39 +6268,54 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * A move from a newly revealed row to one of its controls or to a sibling can finish before
-   * the focus event arrives. Only the next move can still start from the revealed row here.
-   * Check the new focus with the app before using it, just as after a normal list scroll.
+   * After revealing a row and moving to a control or sibling, Android may still report that row.
+   * Check the next move. If we had to use a sibling, the same stale row can survive one more
+   * swipe before either focus event arrives. Only a sibling can extend the check, and only once.
    */
   private boolean mayStillReportRevealedRow(
       NavigationAction action, @Nullable AccessibilityNodeInfoCompat pivot) {
     FocusedRowReveal reveal = focusedRowReveal;
     return action.inputMode == INPUT_MODE_TOUCH
         && reveal != null && reveal.record != null
-        && canCheckRowAfterChildMove(
+        && canCheckRevealedRow(
             reveal.focus, pivot, reveal.navigationAtStart, navigationSerial,
-            SystemClock.uptimeMillis() - reveal.record.autoScrolledTime);
+            SystemClock.uptimeMillis() - reveal.record.autoScrolledTime, reveal.usedSibling);
   }
 
   @VisibleForTesting
-  static boolean canCheckRowAfterChildMove(
+  static boolean canCheckRevealedRow(
       AccessibilityNodeInfoCompat row,
       @Nullable AccessibilityNodeInfoCompat pivot,
       int revealSerial,
       int currentSerial,
-      long elapsed) {
-    return currentSerial == revealSerial + 2 && row.equals(pivot) && elapsed < MAX_DEFER_MS;
+      long elapsed,
+      boolean usedSibling) {
+    return (currentSerial == revealSerial + 2
+            || (usedSibling && currentSerial == revealSerial + 3))
+        && row.equals(pivot) && elapsed < MAX_DEFER_MS;
   }
 
-  /** The move after exposing a row can land inside that row or on its sibling. */
+  private boolean useFocusAfterReveal(
+      AccessibilityNodeInfoCompat row, @Nullable AccessibilityNodeInfoCompat parent) {
+    FocusedRowReveal reveal = focusedRowReveal;
+    if (reveal == null) {
+      return false;
+    }
+    if (row.equals(parent)) {
+      return navigationSerial == reveal.navigationAtStart + 2;
+    }
+    if (!isSiblingInRevealedList(row, parent, reveal.record)) {
+      return false;
+    }
+    reveal.usedSibling = true;
+    return true;
+  }
+
   @VisibleForTesting
-  static boolean continuesFromReveal(
+  static boolean isSiblingInRevealedList(
       AccessibilityNodeInfoCompat row,
       @Nullable AccessibilityNodeInfoCompat parent,
       @Nullable ScrollActionRecord reveal) {
-    if (row.equals(parent)) {
-      return true;
-    }
     return reveal != null && parent != null
         && reveal.scrolledNodeMatches(parent)
         && parent.equals(row.getParent());
