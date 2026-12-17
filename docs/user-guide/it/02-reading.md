@@ -1,6 +1,6 @@
 ## Esplorare e leggere lo schermo {#reading}
 
-SandFly legge l'elemento che ha il focus. Puoi spostare il focus toccando lo schermo, scorrendo con un dito oppure utilizzando una tastiera o un display braille. SandFly legge ogni elemento man mano che lo raggiungi. Questo capitolo spiega come esplorare il contenuto, leggere il testo per parti o in modo continuo e scorrere le liste. Descrive inoltre le impostazioni della sezione **Navigazione**.
+SandFly legge l'elemento su cui è posizionato il focus. Puoi spostare il focus toccando lo schermo, scorrendo con un dito oppure utilizzando una tastiera o un display braille. SandFly legge ogni elemento man mano che lo raggiungi. Questo capitolo spiega come esplorare il contenuto, leggere il testo per parti o in modo continuo e scorrere le liste. Descrive inoltre le impostazioni della sezione **Navigazione**.
 
 I gesti descritti in questo capitolo appartengono all'insieme predefinito, **Gesti di SandFly**. Se in **Gesti** > **Insieme di gesti** hai selezionato **Gesti di VoiceOver**, alcuni gesti sono diversi. Per conoscere tutti quelli predefiniti, consulta [](#appendix-gestures). Per modificarli, consulta [](#gestures).
 
