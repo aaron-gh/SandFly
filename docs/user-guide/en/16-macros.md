@@ -187,7 +187,7 @@ When a condition has tests, **Add test** first asks for **Join with and** or **J
 #### Repeat {#macros-repeat}
 
 - **Repeat**: runs the steps up to **End repeat** a number of times, from 1 to 1,000.
-- **Repeat while**: runs the steps up to **End repeat** while a condition is met, up to 1,000 times in one run of the macro. After 1,000 times, SandFly says "Macro stopped. Repeated 1000 times:" and the step, and the macro stops.
+- **Repeat while**: runs the steps up to **End repeat** while a condition is met, up to 1,000 times in one run of the macro. After 1,000 times, SandFly says "Macro stopped. Repeated 1000 times:" and the step, and the macro stops. When a step with an item fails inside **Repeat while** and the condition is no longer met, the repeat ends and the macro goes on after **End repeat**.
 - **Exit loop**: goes on after the **End repeat** of the repeat that it is in.
 
 **Add step** adds a repeat with its **End repeat**, and the steps that you add next go inside it.

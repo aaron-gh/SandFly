@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Þegar slokknar á skjánum</string>
     <string name="title_screen_announcements_screen_on">Þegar kveikt er á skjánum</string>
     <string name="title_screen_announcements_unlock">Þegar síminn er tekinn úr lás</string>
-    <string name="title_pref_say_screen_off">Lesa upp „Slökkt á skjánum“</string>
-    <string name="title_pref_say_device_unlocked">Lesa upp „Tæki tekið úr lás“</string>
     <string name="title_pref_announce_time">Klukkan</string>
     <string name="title_pref_announce_ringer_mode">Hringistilling</string>
     <string name="summary_pref_announce_ringer_mode">Lesa upp þegar hringing er stillt á titring eða hljóðlaust</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Segja upplýsingar um lista</string>
     <string name="pref_speak_grid_positions_title">Segja upplýsingar um reiti og töflur</string>
     <string name="pref_speak_role_without_pause_title">Segja gerð atriðis án hlés</string>
-    <string name="title_pref_speak_actions_available">Lesa upp Aðgerðir í boði</string>
     <string name="title_pref_overview">Nota yfirlit SandFly</string>
     <string name="title_pref_overview_newest_last">Nýjasta forritið neðst</string>
     <string name="title_pref_overview_columns">Dálkar</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Snertiáhrif</string>
     <string name="vibration_type_pulses">Púlsar</string>
     <string name="vibration_type_on_off">Kveikt og slökkt</string>
-    <string name="title_pref_actions_available_sound">Hljóð fyrir Aðgerðir í boði</string>
-    <string name="value_actions_available_sound_off">Slökkt</string>
-    <string name="value_actions_available_sound_focus">Þegar atriðið fær fókus</string>
-    <string name="value_actions_available_sound_after_speech">Eftir að atriðið er lesið upp</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

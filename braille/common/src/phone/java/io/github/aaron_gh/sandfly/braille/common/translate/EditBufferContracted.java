@@ -67,6 +67,13 @@ public abstract class EditBufferContracted implements EditBuffer {
 
   private int holdingPosition = NO_CURSOR;
 
+  /**
+   * The letters and digits right before the cursor when the first cell of the holdings was typed.
+   * When not empty, the holdings continue that word, so their first cell isn't read as the start
+   * of a word.
+   */
+  private String wordBeforeHoldings = "";
+
   public EditBufferContracted(
       Context context, BrailleTranslator translator, SandFlySpeaker sandFly) {
     this.context = context;
@@ -80,6 +87,11 @@ public abstract class EditBufferContracted implements EditBuffer {
     if (brailleCharacter.equals(BrailleCharacter.EMPTY_CELL)) {
       appendSpace(imeConnection);
       return " ";
+    }
+    if (holdings.isEmpty()) {
+      wordBeforeHoldings =
+          adjoiningWordContext(
+              imeConnection.inputConnection.getTextBeforeCursor(WORD_CONTEXT_MAX, 0), true);
     }
     updateHoldingsPosition(brailleCharacter);
     int previousTranslationIndex = holdingPosition - 1;
@@ -393,17 +405,36 @@ public abstract class EditBufferContracted implements EditBuffer {
   protected String getAnnouncement(
       Resources resources, BrailleTranslator translator, BrailleWord brailleWord, int index) {
     BrailleCharacter brailleCharacter = brailleWord.get(index);
+    boolean continuesWord = !wordBeforeHoldings.isEmpty();
     String result = getNonInitialCharacterTranslation(resources, brailleCharacter);
-    if (index == 0) {
+    if (index == 0 && !continuesWord) {
       result = getInitialCharacterTranslation(resources, brailleCharacter);
     }
     if (result.isEmpty()) {
-      result = getTranslateDifference(translator, brailleWord, index, index + 1);
+      result =
+          continuesWord
+              ? getTranslateDifferenceAfter(translator, wordBeforeHoldings, brailleWord, index)
+              : getTranslateDifference(translator, brailleWord, index, index + 1);
       if (result.isEmpty() || isLetter(result.charAt(0))) {
-        result = getCharacterTranslation(resources, brailleCharacter, brailleWord.size() > 1);
+        result =
+            getCharacterTranslation(
+                resources, brailleCharacter, brailleWord.size() > 1 || continuesWord);
       }
     }
     return result;
+  }
+
+  /** The print of the cell at {@code index}, with {@code wordBefore} in the editor before it. */
+  private static String getTranslateDifferenceAfter(
+      BrailleTranslator translator, String wordBefore, BrailleWord brailleWord, int index) {
+    String longerString =
+        translator.translateToPrint(brailleWord.subword(0, index + 1), wordBefore, "");
+    String shorterString =
+        index == 0 ? "" : translator.translateToPrint(brailleWord.subword(0, index), wordBefore, "");
+    if (longerString.startsWith(shorterString)) {
+      return longerString.substring(shorterString.length());
+    }
+    return "";
   }
 
   private String getInitialCharacterTranslation(

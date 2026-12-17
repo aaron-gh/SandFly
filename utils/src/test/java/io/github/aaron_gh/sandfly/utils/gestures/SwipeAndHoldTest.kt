@@ -42,9 +42,12 @@ class SwipeAndHoldTest {
   private val pixelsPerCm = context.resources.displayMetrics.xdpi / 2.54f
   private val completed = mutableListOf<Int>()
   private var assigned = true
+  private var onLift = false
   private val config =
     object : GestureConfigProvider {
       override fun isGestureAssigned(gestureId: Int) = assigned
+
+      override fun swipeHoldRunsOnLift(holdGestureId: Int) = onLift
     }
   private val manifold by lazy {
     GestureManifold(
@@ -122,6 +125,27 @@ class SwipeAndHoldTest {
     rest(1_000L)
     send(MotionEvent.ACTION_UP)
     assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_aRestWaitsForTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold + 200)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_aShortRestIsTheSwipe() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold / 4)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(false, completed.contains(HOLD_RIGHT))
   }
 
   @Test

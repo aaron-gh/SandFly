@@ -33,11 +33,15 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.CompositorUtils
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeNotificationStateChangedFeedbackRule
 import io.github.aaron_gh.sandfly.screenreader.monitor.CallStateMonitor
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService
+import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils
+import io.github.aaron_gh.sandfly.utils.output.FailoverTextToSpeech
 import io.github.aaron_gh.sandfly.utils.output.FeedbackItem
 import io.github.aaron_gh.sandfly.utils.output.SpeechController
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
+import java.util.Locale
 import java.util.function.BooleanSupplier
 import java.util.function.IntSupplier
 
@@ -123,6 +127,7 @@ constructor(
           stopRepeats()
           return
         }
+        ReportNotes.calls.add("Caller said again: ${volumeNote(context)}")
         speak(caller)
         announced++
         if (announced >= announcements) {
@@ -144,13 +149,12 @@ constructor(
   }
 
   /**
-   * Logs, at debug level and without its text, a call notification of [packageName] from an
-   * accessibility event: whether it is [incoming], has a title, text and a full-screen intent, and
-   * the call state and audio mode.
+   * Notes in the Call log, and logs at debug level, without its text, a call notification of
+   * [packageName] from an accessibility event or the notification listener: whether it is
+   * [incoming], has a title, text and a full-screen intent, and the call state and audio mode.
    */
   @MainThread
   fun logCallNotification(packageName: CharSequence?, notification: Notification, incoming: Boolean) {
-    if (LogUtils.getLogLevel() > Log.DEBUG) return
     val (title, text) =
       try {
         val extras = notification.extras
@@ -160,18 +164,34 @@ constructor(
         // BadParcelableException from an app's extras.
         null to null
       }
-    LogUtils.d(
-      TAG,
-      "Call notification of %s: incoming call %b, title %s, text %s, full screen %b," +
-        " call state %d, audio mode %d",
-      packageName,
-      incoming,
-      title,
-      text,
-      notification.fullScreenIntent != null,
-      callState.asInt,
-      audioMode.asInt,
-    )
+    val line =
+      String.format(
+        Locale.ROOT,
+        "Call notification of %s: incoming call %b, title %s, text %s, full screen %b," +
+          " call state %d, audio mode %d",
+        packageName,
+        incoming,
+        title,
+        text,
+        notification.fullScreenIntent != null,
+        callState.asInt,
+        audioMode.asInt,
+      )
+    ReportNotes.calls.add(line)
+    LogUtils.d(TAG, "%s", line)
+  }
+
+  /** Notes in the Call log and logs why the caller of an incoming call isn't announced. */
+  @MainThread
+  fun noteNotAnnounced(reason: String) {
+    ReportNotes.calls.add("Caller not announced: $reason")
+    LogUtils.d(TAG, "Do not announce call: %s", reason)
+  }
+
+  /** Notes in the Call log that the caller of an incoming call is announced, and at what volume. */
+  @MainThread
+  fun noteAnnounced() {
+    ReportNotes.calls.add("Caller announced: ${volumeNote(context)}")
   }
 
   /** Whether the notification of an incoming call is announced as it arrives. */
@@ -248,19 +268,24 @@ constructor(
     if (!incoming) return false
     onIncomingCall(notification)
     if (dnd && !allowedDuringDnd) {
-      LogUtils.d(TAG, "Do not announce call: DND is enabled")
+      noteNotAnnounced(NOT_ANNOUNCED_DND)
       return false
     }
     if (!announcesIncomingCalls()) {
-      LogUtils.d(TAG, "Do not announce call: Announce caller is off")
+      noteNotAnnounced(NOT_ANNOUNCED_OFF)
       return false
     }
     if (!onIncomingCallAnnounced()) {
-      LogUtils.d(TAG, "Do not announce call: announced the number of times chosen")
+      noteNotAnnounced(NOT_ANNOUNCED_COUNT)
       return false
     }
     val caller = lastCaller?.takeIf { it.isNotBlank() } ?: callerText(context, notification)
-    if (caller.isNotBlank()) speakFirst(caller)
+    if (caller.isNotBlank()) {
+      noteAnnounced()
+      speakFirst(caller)
+    } else {
+      noteNotAnnounced("the notification has no text")
+    }
     return true
   }
 
@@ -298,6 +323,7 @@ constructor(
   }
 
   override fun onCallStateChanged(oldState: Int, newState: Int) {
+    ReportNotes.calls.add("Call state $oldState to $newState, audio mode ${audioMode.asInt}")
     if (newState == TelephonyManager.CALL_STATE_RINGING) return
     // Answered, declined or ended.
     stopRepeats()
@@ -331,6 +357,11 @@ constructor(
     const val MAX_REPEAT_MS = 180_000L
     /** How long the caller of a call notification is kept for Say caller without the shade. */
     const val RECENT_MS = 60_000L
+
+    /** Why the caller isn't announced, for [noteNotAnnounced]. */
+    const val NOT_ANNOUNCED_DND = "Do Not Disturb"
+    const val NOT_ANNOUNCED_OFF = "Announce caller is off"
+    const val NOT_ANNOUNCED_COUNT = "announced the number of times chosen"
 
     private const val MODE_TWICE = "twice"
     private const val MODE_THREE_TIMES = "three_times"
@@ -409,6 +440,33 @@ constructor(
         ""
       }
 
+    /**
+     * For the Call log: the Caller audio channel setting, the volume the caller is said at now, the
+     * ringer mode, which silences the ring volume, and whether a Caller voice is set.
+     */
+    @JvmStatic
+    fun volumeNote(context: Context): String {
+      val prefs = SharedPreferencesUtils.getSharedPreferences(context)
+      val chosen = prefs.getString(FailoverTextToSpeech.PREF_CALLER_STREAM_KEY, null)
+      val used =
+        FailoverTextToSpeech.callerStream(context)
+          ?: "${FailoverTextToSpeech.speechStream(context)} (SandFly audio channel)"
+      val ringerMode = context.getSystemService(AudioManager::class.java)?.ringerMode
+      val voice = !prefs.getString(NotificationReader.KEY_CALLER_VOICE, null).isNullOrEmpty()
+      return "Caller audio channel ${chosen ?: "not set"}, volume used $used, ringer mode " +
+        "$ringerMode, Caller voice ${if (voice) "set" else "not set"}"
+    }
+
+    private fun statusName(status: Int): String =
+      when (status) {
+        SpeechController.STATUS_SPOKEN -> "spoken"
+        SpeechController.STATUS_INTERRUPTED -> "interrupted"
+        SpeechController.STATUS_NOT_SPOKEN -> "not spoken"
+        SpeechController.STATUS_ERROR,
+        SpeechController.STATUS_ERROR_DONT_NOTIFY_OBSERVER -> "error"
+        else -> "status $status"
+      }
+
     /** Creates one that speaks through [pipeline], also during a call and over media. */
     @JvmStatic
     fun create(
@@ -443,7 +501,12 @@ constructor(
         EVENT_ID_UNTRACKED,
         Feedback.speech(
           text,
-          SpeechController.SpeakOptions.create().setQueueMode(queueMode).setFlags(flags),
+          SpeechController.SpeakOptions.create()
+          .setQueueMode(queueMode)
+          .setFlags(flags)
+          .setCompletedAction { status ->
+            ReportNotes.calls.add("Caller speech ended: ${statusName(status)}")
+          },
         ),
       )
     }

@@ -63,7 +63,7 @@ object SettingsSearch {
   private val MARKS = Regex("[\\p{Mn}\\p{Cf}]+")
   private val SPACES = Regex("\\s+")
 
-  /** Something search can find. */
+  /** Something search can find. Its texts don't change once it is made. */
   class Candidate
   @JvmOverloads
   constructor(
@@ -74,7 +74,22 @@ object SettingsSearch {
     /** Where it is, listed on its own line. */
     val path: CharSequence? = null,
     val alwaysShowDetails: Boolean = false,
-  )
+  ) {
+    // Made the first time a search needs them and kept: with every setting and command as
+    // candidates, making them again for each change of the search field took most of its time.
+
+    /** [name], normalized. */
+    internal val normalizedName: String by lazy { normalize(name) }
+
+    /** [details], normalized and joined. */
+    internal val normalizedDetails: String by lazy { details.joinToString(" ") { normalize(it) } }
+
+    /** The words of [normalizedName], compared for typos. */
+    internal val nameWords: List<String> by lazy { splitWords(normalizedName) }
+
+    /** The words of [normalizedDetails], compared for typos. */
+    internal val detailWords: List<String> by lazy { splitWords(normalizedDetails) }
+  }
 
   /** A settings screen that shows the preferences of its XML as rows with other keys. */
   fun interface FoundKey {
@@ -102,13 +117,12 @@ object SettingsSearch {
 
   /** Returns whether each of [words] is somewhere in [texts], also inside a word. */
   @JvmStatic
-  fun matches(words: List<String>, texts: List<CharSequence?>): Boolean {
-    if (words.isEmpty()) {
-      return false
-    }
-    val haystack = texts.joinToString(" ") { normalize(it) }
-    return words.all { haystack.contains(it) }
-  }
+  fun matches(words: List<String>, texts: List<CharSequence?>): Boolean =
+    containsAll(texts.joinToString(" ") { normalize(it) }, words)
+
+  /** Returns whether each of [words] is somewhere in [normalized], which is already normalized. */
+  private fun containsAll(normalized: String, words: List<String>): Boolean =
+    words.isNotEmpty() && words.all { normalized.contains(it) }
 
   /**
    * Returns the indexes of the [candidates] that have every one of [words], best matches first:
@@ -159,22 +173,17 @@ object SettingsSearch {
   private val NOT_WORD = Regex("[^\\p{L}\\p{N}]+")
 
   private fun rank(candidate: Candidate, words: List<String>, phrase: String): Int {
-    val name = normalize(candidate.name)
+    val name = candidate.normalizedName
     var nameMatch = WHOLE_WORD
     var inDetails = false
     var typo = false
-    var details: String? = null
-    var nameWords: List<String>? = null
-    var detailWords: List<String>? = null
     for (word in words) {
       val match = wordMatch(name, word)
       if (match != NO_MATCH) {
         nameMatch = minOf(nameMatch, match)
         continue
       }
-      val detailText =
-        details ?: candidate.details.joinToString(" ") { normalize(it) }.also { details = it }
-      if (detailText.contains(word)) {
+      if (candidate.normalizedDetails.contains(word)) {
         inDetails = true
         continue
       }
@@ -182,10 +191,8 @@ object SettingsSearch {
       if (maxTypos == 0) {
         return NO_MATCH
       }
-      val inName = nameWords ?: splitWords(name).also { nameWords = it }
-      val inOther = detailWords ?: splitWords(detailText).also { detailWords = it }
-      if (inName.none { isTypo(word, it, maxTypos) } &&
-          inOther.none { isTypo(word, it, maxTypos) }) {
+      if (candidate.nameWords.none { isTypo(word, it, maxTypos) } &&
+          candidate.detailWords.none { isTypo(word, it, maxTypos) }) {
         return NO_MATCH
       }
       typo = true
@@ -294,7 +301,7 @@ object SettingsSearch {
   @JvmStatic
   fun summary(candidate: Candidate, words: List<String>): CharSequence? {
     val lines = mutableListOf<String>()
-    if (candidate.alwaysShowDetails || !matches(words, listOf(candidate.name))) {
+    if (candidate.alwaysShowDetails || !containsAll(candidate.normalizedName, words)) {
       val details = candidate.details.filterNot { it.isNullOrBlank() }.joinToString(", ")
       if (details.isNotEmpty()) {
         lines +=

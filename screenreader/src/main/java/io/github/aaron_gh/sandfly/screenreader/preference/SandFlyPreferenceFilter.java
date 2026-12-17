@@ -36,6 +36,8 @@ import io.github.aaron_gh.sandfly.utils.SettingsUtils;
 import io.github.aaron_gh.sandfly.utils.monitor.InputDeviceMonitor;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
@@ -202,6 +204,12 @@ public class SandFlyPreferenceFilter {
         R.string.pref_swipe_start_time_key, HIDDEN_ON_TV | SHOW_IF_SERVICE_GESTURE_DETECTION),
     SWIPES_BEFORE_LIFT(
         R.string.pref_swipes_before_lift_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    SWIPE_HOLD_ON_LIFT(
+        R.string.pref_swipe_hold_on_lift_key,
+        HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
+    HELD_TOUCH_EXPLORES(
+        R.string.pref_held_touch_explores_key,
         HIDDEN_ON_TV | HIDDEN_ON_WATCH | SHOW_IF_SERVICE_GESTURE_DETECTION),
     // One-finger taps beyond the double tap, which only SandFly's own gesture detection recognizes.
     CUSTOMIZE_GESTURE_1FINGER_3TAP(
@@ -710,6 +718,45 @@ public class SandFlyPreferenceFilter {
    * the device met flags defines in {@link SandFlyPreference#hideFlags}.
    */
   public void filterPreferences(PreferenceGroup preferenceGroup) {
+    removePreferences(hiddenPreferences(preferenceGroup));
+  }
+
+  /** A preference that {@link #filterPreferences} removes, with the group that it is in. */
+  public static final class Removal {
+    public final PreferenceGroup group;
+    public final Preference preference;
+
+    Removal(PreferenceGroup group, Preference preference) {
+      this.group = group;
+      this.preference = preference;
+    }
+  }
+
+  /**
+   * Returns what {@link #filterPreferences} removes from {@code preferenceGroup}, in the order it
+   * removes them, each group after the preferences in it, and hides the categories that it hides
+   * rather than removes. It removes nothing: after a removal, a group clears its cache of removed
+   * keys on the main thread, so preferences read on another thread can be skipped instead.
+   */
+  public List<Removal> hiddenPreferences(PreferenceGroup preferenceGroup) {
+    List<Removal> hidden = new ArrayList<>();
+    addHidden(preferenceGroup, hidden);
+    return hidden;
+  }
+
+  /** Removes {@code hidden}, which {@link #hiddenPreferences} returned. */
+  private static void removePreferences(List<Removal> hidden) {
+    for (Removal removal : hidden) {
+      removal.group.removePreference(removal.preference);
+    }
+  }
+
+  /**
+   * Adds what {@link #filterPreferences} removes from {@code preferenceGroup} to {@code hidden},
+   * and returns how many of the group's own preferences that is.
+   */
+  private int addHidden(PreferenceGroup preferenceGroup, List<Removal> hidden) {
+    int removed = 0;
     for (int i = 0; i < preferenceGroup.getPreferenceCount(); ++i) {
       Preference preference = preferenceGroup.getPreference(i);
       // Hidden rather than removed, so that the Gestures screen can show them again.
@@ -718,25 +765,25 @@ public class SandFlyPreferenceFilter {
         preference.setVisible(false);
       }
       if (hide(preference)) {
-        preferenceGroup.removePreference(preference);
-        --i; // Preference i removed.
+        hidden.add(new Removal(preferenceGroup, preference));
+        ++removed;
       } else {
         if (preference instanceof PreferenceGroup) {
+          PreferenceGroup group = (PreferenceGroup) preference;
           // Skip PreferenceScreen since PreferenceScreen is subclass of PreferenceGroup and may be
           // used as the element of xml file.
-          if ((preference instanceof PreferenceScreen)
-              && (((PreferenceGroup) preference).getPreferenceCount() == 0)) {
+          if ((preference instanceof PreferenceScreen) && (group.getPreferenceCount() == 0)) {
             continue;
           }
-          filterPreferences((PreferenceGroup) preference);
-          if (((PreferenceGroup) preference).getPreferenceCount() == 0) {
+          if (addHidden(group, hidden) == group.getPreferenceCount()) {
             // When all of the preferences under the group removed, the group should be removed too.
-            preferenceGroup.removePreference(preference);
-            --i;
+            hidden.add(new Removal(preferenceGroup, preference));
+            ++removed;
           }
         }
       }
     }
+    return removed;
   }
 
   private boolean hide(Preference preference) {

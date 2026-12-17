@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">När skärmen stängs av</string>
     <string name="title_screen_announcements_screen_on">När skärmen slås på</string>
     <string name="title_screen_announcements_unlock">När telefonen låses upp</string>
-    <string name="title_pref_say_screen_off">Säg \"Skärm av\"</string>
-    <string name="title_pref_say_device_unlocked">Säg \"Enhet olåst\"</string>
     <string name="title_pref_announce_time">Klockslag</string>
     <string name="title_pref_announce_ringer_mode">Ringsignalläge</string>
     <string name="summary_pref_announce_ringer_mode">Säga till när ringsignalen är inställd på vibration eller ljudlös</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Läs upp listinformation</string>
     <string name="pref_speak_grid_positions_title">Läs upp rut- och tabellinformation</string>
     <string name="pref_speak_role_without_pause_title">Läs upp objekttyp utan paus</string>
-    <string name="title_pref_speak_actions_available">Läs upp Åtgärder tillgängliga</string>
     <string name="title_pref_overview">Använd SandFlys översikt</string>
     <string name="title_pref_overview_newest_last">Senaste appen längst ned</string>
     <string name="title_pref_overview_columns">Kolumner</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptiska effekter</string>
     <string name="vibration_type_pulses">Pulser</string>
     <string name="vibration_type_on_off">På och av</string>
-    <string name="title_pref_actions_available_sound">Ljud för Åtgärder tillgängliga</string>
-    <string name="value_actions_available_sound_off">Av</string>
-    <string name="value_actions_available_sound_focus">När objektet får fokus</string>
-    <string name="value_actions_available_sound_after_speech">När objektet har lästs upp</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

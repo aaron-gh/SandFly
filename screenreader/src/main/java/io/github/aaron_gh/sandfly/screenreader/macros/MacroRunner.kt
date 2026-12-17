@@ -943,9 +943,13 @@ object MacroRunner {
      * Says that [step], at [index], failed, or for a step that finds an item not [found], that its
      * item isn't there, unless the macro stops silently then, and stops. Logs [reason] at warning
      * level, which problem reports include by default.
+     *
+     * A step with an item in a Repeat while whose condition is no longer met ends the repeat instead,
+     * as its End repeat would: the item of "Repeat while Item on screen: Clear chat, Tap Clear chat"
+     * can still be on screen in a dialog that is closing when the condition is checked, and gone
+     * when the step looks for it.
      */
     private fun fail(index: Int, step: Macros.Step, reason: String, found: Boolean = false) {
-      Log.w(TAG, "Macro stopped at step ${index + 1} of ${macro.steps.size}: ${step::class.simpleName}, $reason")
       val itemLabel =
         when (step) {
           is Macros.Tap -> step.label
@@ -955,6 +959,24 @@ object MacroRunner {
           is Macros.ActOnItem -> step.label
           else -> null
         }
+      val loop = if (itemLabel != null) Macros.enclosingRepeat(macro.steps, flow, index) else null
+      val repeat = loop?.let { macro.steps[it] as? Macros.RepeatWhile }
+      if (loop != null && repeat != null) {
+        evaluate(repeat.condition) { met ->
+          if (met) {
+            stopFailed(index, step, reason, itemLabel, found)
+          } else {
+            Log.w(TAG, "Repeat at step ${loop + 1} ended at step ${index + 1}: ${step::class.simpleName}, $reason; its condition is no longer met")
+            runStep(flow.end[loop] + 1)
+          }
+        }
+        return
+      }
+      stopFailed(index, step, reason, itemLabel, found)
+    }
+
+    private fun stopFailed(index: Int, step: Macros.Step, reason: String, itemLabel: String?, found: Boolean) {
+      Log.w(TAG, "Macro stopped at step ${index + 1} of ${macro.steps.size}: ${step::class.simpleName}, $reason")
       if (itemLabel != null && !found) {
         if (!macro.silentStop) say(service.getString(R.string.macro_item_not_found, itemLabel))
       } else {

@@ -11,7 +11,6 @@ The **Sounds** group of **Sound and vibration** has these settings:
 - **Sound feedback**: plays the SandFly sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent. Activate the slider to enter an exact percentage.
 - **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
-- **Actions available sound**: when the **Actions available** sound plays: **Off**, **When the item gets focus**, the default, or **After the item is spoken**. See [](#sound-actions-available).
 
 The **Turn sound feedback (earcons) on or off** keyboard shortcut turns **Sound feedback** on or off. See [](#appendix-keyboard-shortcuts).
 
@@ -61,15 +60,15 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Link** | A link in text. |
 | **Formatted text** | Formatted text, such as bold. |
 | **Emoji** | After an emoji, with **Verbosity** > **After emoji names** set to **Play a sound**. No built-in vibration; a sound theme can give it one. See [](#verbosity-emoji). |
-| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. |
-| **Unlock** | The phone is unlocked. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
+| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen off** plays with **Verbosity** > **Screen on and off** > **Screen off** set to **Play sound**. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. See [](#verbosity-screen-on-off). |
+| **Unlock** | The phone is unlocked, with **Verbosity** > **Screen on and off** > **Device unlocked** set to **Play sound**. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
 | **Screen hidden** and **Screen shown** | The screen is hidden, or shown again. See [](#display). |
 | **Loading** | A description or other result is loading. |
 | **On-device AI model loading** | The on-device AI model is loading. |
-| **Browse mode on** and **Browse mode off** | Browse mode turns on or off. See [](#web). |
-| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes. |
+| **Browse mode on** and **Browse mode off** | Browse mode turns on or off, with **Verbosity** > **Announce browse mode on or off** set to **Play sound**. See [](#web). |
+| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes, with **Verbosity** > **Announce keyboard shown or hidden** set to **Play sound**. |
 | **SandFly notification** | SandFly posts a notification on a notification channel without a sound. |
-| **Full charge** | The battery is fully charged, with **Announce full charge** on. See [](#verbosity-announcements). |
+| **Full charge** | The battery is fully charged, with **Verbosity** > **Announce full charge** set to **Play sound**. See [](#verbosity-announcements). |
 | **Circle menu** | The items of the circle menu, eight notes. |
 | **Braille display connected**, **Braille display disconnected**, **Braille command failed**, **Braille auto scroll on**, **Braille auto scroll off** and **Braille keyboard calibrated** | Braille displays and the braille keyboard. See [](#braille). |
 | **Control sound: button** to **Control sound: tree item** | Control sounds, one for each kind of control. See [](#sound-control-sounds). |
@@ -89,13 +88,12 @@ The **Actions available** sound plays for an item with actions of its app beyond
 
 The sound has no built-in vibration; a sound theme can give it one.
 
-**Sound and vibration** > **Actions available sound** sets when it plays:
+**Verbosity** > **Actions available** sets when it plays:
 
-- **Off**: the sound doesn't play.
-- **When the item gets focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
-- **After the item is spoken**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play. While speech is off or muted by a script, it plays after the focus sound.
-
-To have SandFly say "Actions available" after such items, see [](#verbosity-items).
+- **Play sound on focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
+- **Play sound after speech**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play. While speech is off or muted by a script, it plays after the focus sound.
+- **Speak**: SandFly says "Actions available" after the item, and the sound doesn't play. See [](#verbosity-items).
+- **Off**: neither.
 
 #### Ticks while scrolling {#sound-scroll-ticks}
 

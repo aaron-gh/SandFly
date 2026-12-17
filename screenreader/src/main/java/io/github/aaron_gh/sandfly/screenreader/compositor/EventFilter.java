@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCach
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.Outcome;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -179,15 +180,20 @@ public class EventFilter {
     /** Whether it was spoken, or only the state that follows focus updated. */
     final boolean spoken;
 
+    /** What was spoken. */
+    final @Nullable CharSequence spokenText;
+
     SpokenFirst(
         AccessibilityNodeInfoCompat focusedNode,
         AccessibilityNodeInfoCompat node,
         GlobalVariables.SavedFocusState saved,
-        boolean spoken) {
+        boolean spoken,
+        @Nullable CharSequence spokenText) {
       this.focusedNode = focusedNode;
       this.node = node;
       this.saved = saved;
       this.spoken = spoken;
+      this.spokenText = spokenText;
     }
   }
 
@@ -296,10 +302,17 @@ public class EventFilter {
       LogUtils.d(TAG, "Drop focus event older than the focus spoken early: %s", event);
       return;
     }
-    if (earlyFocusSpeech.isDescriptionChangeFromFocus(event)) {
+    DescriptionChange descriptionChange = earlyFocusSpeech.descriptionChangeFromFocus(event);
+    if (descriptionChange == DescriptionChange.REPEATS_SPOKEN) {
       // The app changed the description of the node because it was focused, such as the One UI
       // launcher adding the column to a folder item. The focus was spoken already.
       LogUtils.d(TAG, "Drop description change made for the focus spoken early: %s", event);
+      return;
+    }
+    if (descriptionChange == DescriptionChange.REPLACES_SPOKEN_BEFORE_FOCUS_EVENT) {
+      // Such as Samsung Gallery replacing "Button" with the date of a picture. The app's focus
+      // event, which follows, says the node with its new description.
+      LogUtils.d(TAG, "Leave description change for focus spoken early to its event: %s", event);
       return;
     }
     if (isTelegramRowDescriptionForFocus(event)) {
@@ -388,6 +401,10 @@ public class EventFilter {
                       .getPackageName()
                       .contentEquals(String.valueOf(event.getPackageName()))))) {
         LogUtils.d(TAG, "Leaving a notification of %s to the listener", event.getPackageName());
+        if (notification != null && Notification.CATEGORY_CALL.equals(notification.category)) {
+          ReportNotes.calls.add(
+              "Call notification of " + event.getPackageName() + " left to the listener");
+        }
         return;
       }
       boolean isCall =
@@ -413,18 +430,23 @@ public class EventFilter {
       // Do Not Disturb silences calls it doesn't let through. Toasts still answer what the user
       // just did.
       if (isCall && dnd && !NotificationReader.callAllowedDuringDnd(event, notification)) {
-        LogUtils.d(TAG, "Do not announce call: DND is enabled");
+        if (isIncomingCall) {
+          callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_DND);
+        } else {
+          LogUtils.d(TAG, "Do not announce call: DND is enabled");
+        }
         return;
       }
       if (isIncomingCall && !callerAnnouncer.announcesIncomingCalls()) {
-        LogUtils.d(TAG, "Do not announce call: Announce caller is off");
+        callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_OFF);
         return;
       }
       if (isIncomingCall && !callerAnnouncer.onIncomingCallAnnounced()) {
-        LogUtils.d(TAG, "Do not announce call: announced the number of times chosen");
+        callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_COUNT);
         return;
       }
       if (isIncomingCall) {
+        callerAnnouncer.noteAnnounced();
         NotificationReader.noteCall(event, notification);
       } else if (!isCall && (notification != null)) {
         NotificationReader.playOwnNotificationSound(event, notification, dnd);
@@ -492,7 +514,7 @@ public class EventFilter {
     spokenFirst = null;
     if (first != null && first.focusedNode.equals(node)) {
       if (first.spoken) {
-        earlyFocusSpeech.addSpoken(first.node, actionTime);
+        earlyFocusSpeech.addSpoken(first.node, actionTime, first.spokenText);
       } else {
         earlyFocusSpeech.addStateUpdated(first.node, actionTime);
       }
@@ -596,7 +618,8 @@ public class EventFilter {
       notifyEarlyFocusNotSpoken(eventId);
       spoken = false;
     }
-    spokenFirst = new SpokenFirst(focusedNode, node, saved, spoken);
+    spokenFirst =
+        new SpokenFirst(focusedNode, node, saved, spoken, feedback.ttsOutput().orElse(null));
     return true;
   }
 
@@ -680,6 +703,7 @@ public class EventFilter {
     // moving the collection state twice would lose "list, N items" or "in table".
     lastHoverEnteredNode = null;
     boolean hintScheduled = false;
+    @Nullable CharSequence spokenText;
     try {
       globalVariables.updateStateFromFocusedNode(node);
       globalVariables.updateCollectionStateFromFocusedNode(node, event);
@@ -701,6 +725,7 @@ public class EventFilter {
         onFocusMoved(node);
         return true;
       }
+      spokenText = feedback.ttsOutput().orElse(null);
       hintScheduled = true;
       notifyEarlyFocusSpoken(node, info, eventId);
       compositor.handleEvent(event, node, eventId, eventInterpreted, feedback);
@@ -715,7 +740,7 @@ public class EventFilter {
       onFocusMoved(node);
       return true;
     }
-    earlyFocusSpeech.addSpoken(node, actionTime);
+    earlyFocusSpeech.addSpoken(node, actionTime, spokenText);
     onFocusMoved(node);
     return true;
   }
@@ -886,6 +911,11 @@ public class EventFilter {
     // A Telegram chat list row may still describe the conversation it showed before it was reused,
     // until the app fills in its focus event.
     if (TelegramChatCell.isDescribedOnFocus(node)) {
+      return false;
+    }
+    // Items like one whose description the app replaced when it was focused, such as a picture in
+    // Samsung Gallery that says "Button" until then, are said from the app's focus event.
+    if (earlyFocusSpeech.isDescribedOnFocus(node)) {
       return false;
     }
     // Jetpack Compose builds its focus events from the node alone, so they name nothing more.

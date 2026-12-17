@@ -11,7 +11,6 @@ Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 - **Respons suara**: memutar suara SandFly. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
 - **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat.
 - **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
-- **Suara Tindakan tersedia**: kapan suara **Tindakan tersedia** diputar: **Nonaktif**, **Saat item difokuskan** (default), atau **Setelah item diucapkan**. Lihat [](#sound-actions-available).
 
 Pintasan keyboard **Aktifkan atau nonaktifkan respons suara (earcon)** mengaktifkan atau menonaktifkan **Respons suara**. Lihat [](#appendix-keyboard-shortcuts).
 
@@ -59,14 +58,14 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Tautan** | Tautan di dalam teks. |
 | **Teks berformat** | Teks berformat, seperti tebal. |
 | **Emoji** | Setelah emoji, saat **Panjang respons** > **Setelah nama emoji** disetel ke **Putar suara**. Tidak ada getaran bawaan; tema suara dapat memberinya getaran. Lihat [](#verbosity-emoji). |
-| **Layar mati** dan **Layar menyala** | Layar mati atau menyala. |
+| **Layar mati** dan **Layar menyala** | Layar mati atau menyala. **Layar mati** diputar saat **Panjang respons** > **Layar aktif dan mati** > **Layar mati** disetel ke **Putar suara**. Lihat [](#verbosity-screen-on-off). |
 | **Layar disembunyikan** dan **Layar ditampilkan** | Layar disembunyikan, atau ditampilkan kembali. Lihat [](#display). |
 | **Memuat** | Deskripsi atau hasil lain sedang dimuat. |
 | **Model AI di perangkat sedang dimuat** | Model AI di perangkat sedang dimuat. |
-| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif. Lihat [](#web). |
-| **Keyboard dibuka** dan **Keyboard ditutup** | Keyboard di layar terbuka atau tertutup. |
+| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif, saat **Panjang respons** > **Announce browse mode on or off** disetel ke **Putar suara**. Lihat [](#web). |
+| **Keyboard dibuka** dan **Keyboard ditutup** | Keyboard di layar terbuka atau tertutup, saat **Panjang respons** > **Umumkan saat keyboard muncul atau disembunyikan** disetel ke **Putar suara**. |
 | **Notifikasi SandFly** | SandFly mengirim notifikasi pada saluran notifikasi tanpa suara. |
-| **Baterai penuh** | Baterai terisi penuh, saat **Umumkan saat baterai penuh** aktif. Lihat [](#verbosity-announcements). |
+| **Baterai penuh** | Baterai terisi penuh, saat **Panjang respons** > **Umumkan saat baterai penuh** disetel ke **Putar suara**. Lihat [](#verbosity-announcements). |
 | **Menu lingkaran** | Item-item menu lingkaran, berupa delapan nada. |
 | **Penampil braille terhubung**, **Penampil braille terputus**, **Perintah braille gagal**, **Gulir otomatis braille aktif**, **Gulir otomatis braille nonaktif**, dan **Keyboard braille dikalibrasi** | Penampil braille dan keyboard braille. Lihat [](#braille). |
 | **Suara kontrol: tombol** hingga **Suara kontrol: item hierarki** | Suara kontrol, satu untuk setiap jenis kontrol. Lihat [](#sound-control-sounds). |
@@ -85,13 +84,12 @@ Suara **Tindakan tersedia** diputar untuk item yang memiliki tindakan dari aplik
 
 Suara ini tidak memiliki getaran bawaan. Tema suara dapat memberinya getaran.
 
-**Suara dan getaran** > **Suara Tindakan tersedia** mengatur kapan suara ini diputar:
+**Panjang respons** > **Tindakan tersedia** mengatur kapan suara ini diputar:
 
-- **Nonaktif**: suara tidak diputar.
-- **Saat item difokuskan**: setelah suara fokus. Setelan default. Getaran yang diberikan tema untuk suara ini diputar menggantikan getaran fokus.
-- **Setelah item diucapkan**: setelah deskripsi item selesai diucapkan sampai akhir. Jika Anda berpindah sebelum itu, suara tidak diputar.
-
-Agar SandFly mengucapkan "Tindakan tersedia" setelah item seperti itu, lihat [](#verbosity-items).
+- **Putar suara saat difokuskan**: setelah suara fokus. Setelan default. Getaran yang diberikan tema untuk suara ini diputar menggantikan getaran fokus.
+- **Putar suara setelah ucapan**: setelah deskripsi item selesai diucapkan sampai akhir. Jika Anda berpindah sebelum itu, suara tidak diputar. Saat ucapan nonaktif atau dibisukan oleh skrip, suara diputar setelah suara fokus.
+- **Ucapkan**: SandFly mengucapkan "Tindakan tersedia" setelah item, dan suara tidak diputar. Lihat [](#verbosity-items).
+- **Nonaktif**: suara tidak diputar dan tidak ada yang diucapkan.
 
 #### Ketukan saat menggulir {#sound-scroll-ticks}
 

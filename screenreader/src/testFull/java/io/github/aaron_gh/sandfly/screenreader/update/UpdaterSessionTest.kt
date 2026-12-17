@@ -90,13 +90,79 @@ class UpdaterSessionTest {
         userWasPrompted = true,
       )
     )
-    assertFalse(Updater.shouldHandOffToSystemInstaller(PackageInstaller.STATUS_FAILURE, null, false))
     assertFalse(
       Updater.shouldHandOffToSystemInstaller(
         PackageInstaller.STATUS_FAILURE_CONFLICT,
         "INSTALL_FAILED_UPDATE_INCOMPATIBLE",
         userWasPrompted = false,
       )
+    )
+    assertFalse(
+      Updater.shouldHandOffToSystemInstaller(
+        PackageInstaller.STATUS_FAILURE_STORAGE,
+        "INSTALL_FAILED_INSUFFICIENT_STORAGE",
+        userWasPrompted = false,
+      )
+    )
+  }
+
+  @Test
+  fun aSessionThatFailsBeforeAnyPromptGoesToTheSystemInstaller() {
+    // MIUI on Android 10: a generic failure before the prompt, whatever its message.
+    val failure = PackageInstaller.STATUS_FAILURE
+    assertTrue(Updater.shouldHandOffToSystemInstaller(failure, null, userWasPrompted = false))
+    assertTrue(
+      Updater.shouldHandOffToSystemInstaller(
+        failure,
+        "INSTALL_FAILED_INTERNAL_ERROR",
+        userWasPrompted = false,
+      )
+    )
+    // After the prompt, only a denial by the system.
+    assertFalse(Updater.shouldHandOffToSystemInstaller(failure, null, userWasPrompted = true))
+    assertFalse(
+      Updater.shouldHandOffToSystemInstaller(
+        failure,
+        "INSTALL_FAILED_INTERNAL_ERROR",
+        userWasPrompted = true,
+      )
+    )
+    assertFalse(
+      Updater.shouldHandOffToSystemInstaller(
+        PackageInstaller.STATUS_FAILURE_BLOCKED,
+        null,
+        userWasPrompted = false,
+      )
+    )
+  }
+
+  @Test
+  fun statusNoteNamesTheStatusMessageAndPrompt() {
+    assertEquals(
+      "Session 7: STATUS_FAILURE, message: INSTALL_FAILED_INTERNAL_ERROR: Permission Denied, " +
+        "before any prompt",
+      Updater.statusNote(
+        7,
+        PackageInstaller.STATUS_FAILURE,
+        "INSTALL_FAILED_INTERNAL_ERROR: Permission Denied",
+        prompted = false,
+        unattended = false,
+      ),
+    )
+    assertEquals(
+      "Session 8: STATUS_FAILURE_ABORTED, message: none, after the prompt, while idle",
+      Updater.statusNote(
+        8,
+        PackageInstaller.STATUS_FAILURE_ABORTED,
+        null,
+        prompted = true,
+        unattended = true,
+      ),
+    )
+    assertEquals("status 99", Updater.statusName(99))
+    assertEquals(
+      "STATUS_PENDING_USER_ACTION",
+      Updater.statusName(PackageInstaller.STATUS_PENDING_USER_ACTION),
     )
   }
 

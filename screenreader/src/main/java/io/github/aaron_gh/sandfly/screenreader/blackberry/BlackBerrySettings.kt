@@ -19,7 +19,9 @@ package io.github.aaron_gh.sandfly.screenreader.blackberry
 import android.content.Context
 import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.backup.SettingsBackup
+import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
 import io.github.aaron_gh.sandfly.screenreader.controlsounds.ControlSoundsSettings
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureLayout
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyboardPhones
 import io.github.aaron_gh.sandfly.screenreader.keyboard.Keymap
@@ -54,9 +56,9 @@ object BlackBerrySettings {
       put(context.getString(R.string.pref_a11y_hints_key), false)
       put(context.getString(R.string.pref_speak_container_element_positions_key), false)
       put(context.getString(R.string.pref_speak_grid_positions_key), false)
-      put(SPEAK_ACTIONS_AVAILABLE_KEY, false)
+      put(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_FOCUS)
       put(context.getString(R.string.pref_verbose_scroll_announcement_key), false)
-      put(context.getString(R.string.pref_announce_keyboard_shown_hidden_key), false)
+      put(SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.key, SoundOrSpeech.SOUND)
       put(context.getString(R.string.pref_intonation_key), true)
       put(context.getString(R.string.pref_speak_roles_key), true)
     }
@@ -67,6 +69,4 @@ object BlackBerrySettings {
     values(context, themeId, KeyboardPhones.isKeyboardPhone()).mapKeys { (key, _) ->
       SettingsBackup.profileKey(SettingsBackup.DEFAULT_PREFS, key)
     }
-
-  private const val SPEAK_ACTIONS_AVAILABLE_KEY = "pref_speak_actions_available"
 }

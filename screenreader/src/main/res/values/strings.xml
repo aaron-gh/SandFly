@@ -816,10 +816,10 @@
     <string name="title_screen_announcements_screen_on">When the screen turns on</string>
     <!-- Heading for the settings used when the phone is unlocked. [CHAR LIMIT=NONE] -->
     <string name="title_screen_announcements_unlock">When the phone is unlocked</string>
-    <!-- Switch to say "Screen off" when the screen turns off. [CHAR LIMIT=NONE] -->
-    <string name="title_pref_say_screen_off">Say \"Screen off\"</string>
-    <!-- Switch to say "Device unlocked" when the phone is unlocked. [CHAR LIMIT=NONE] -->
-    <string name="title_pref_say_device_unlocked">Say \"Device unlocked\"</string>
+    <!-- List: when the screen turns off, the Screen off sound plays, "Screen off" is spoken, or neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_screen_off_announcement">Screen off</string>
+    <!-- List: when the phone is unlocked, the Unlock sound plays, "Device unlocked" is spoken, or neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_unlock_announcement">Device unlocked</string>
     <!-- Switch to say the time when the screen turns on. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_time">Time</string>
     <!-- Choice for when the battery level is said when the screen turns on: never. [CHAR LIMIT=40] -->
@@ -1189,8 +1189,8 @@
       <item>@string/value_webview</item>
       <item>@string/item_type_other</item>
     </string-array>
-    <!-- Switch: "Actions available" is spoken after an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
-    <string name="title_pref_speak_actions_available">Speak Actions available</string>
+    <!-- List: for an item with actions of its app, such as Reply on a chat message, the Actions available sound plays, "Actions available" is spoken, or neither. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_actions_available">Actions available</string>
     <!-- Switch: the cursor position is spoken when a text field gets input focus or is activated, such as "Insertion point at end". [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_insertion_point">Speak insertion point</string>
     <!-- Spoken when the cursor of a text field is before the first character, or the field is empty. [CHAR_LIMIT=NONE] -->
@@ -2396,14 +2396,16 @@
         <item>@string/vibration_type_on_off</item>
         <item>@string/vibration_type_heavy_click</item>
     </string-array>
-    <!-- List setting: when the Actions available sound plays for an item with actions of its app. [CHAR_LIMIT=NONE] -->
-    <string name="title_pref_actions_available_sound">Actions available sound</string>
-    <!-- Actions available sound: the sound doesn't play. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_off">Off</string>
-    <!-- Actions available sound: plays with the focus sound. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_focus">When the item gets focus</string>
-    <!-- Actions available sound: plays once the item's speech ends. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_after_speech">After the item is spoken</string>
+    <!-- Actions available: the Actions available sound plays with the focus sound. [CHAR_LIMIT=NONE] -->
+    <string name="value_actions_available_sound_on_focus">Play sound on focus</string>
+    <!-- Actions available: the Actions available sound plays once the item's speech ends. [CHAR_LIMIT=NONE] -->
+    <string name="value_actions_available_sound_after_item">Play sound after speech</string>
+    <!-- Announcement lists, such as Announce full charge: the announcement's sound plays instead of speech. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_sound">Play sound</string>
+    <!-- Announcement lists, such as Announce full charge: the announcement is spoken, without its sound. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_speech">Speak</string>
+    <!-- Announcement lists, such as Announce full charge: neither the sound nor the speech. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_off">Off</string>
     <!--
       Source: Preference for whether to provide sound feedback in response to system events.
       Description: The user can check or not check this. [CHAR LIMIT=25]
@@ -3434,6 +3436,8 @@
     <string name="shortcut_toggle_braille_display">Turn braille display on or off</string>
     <!-- Label for the shortcut of announcing current time and date [CHAR LIMIT=60]-->
     <string name="shortcut_announce_current_time_and_date">Speak current date and time</string>
+    <!-- Command that says the current time without the date. [CHAR LIMIT=60] -->
+    <string name="shortcut_speak_current_time">Speak current time</string>
     <!-- Label for the shortcut of announcing battery status [CHAR LIMIT=80]-->
     <string name="shortcut_announce_battery_state">Speak battery percentage</string>
     <!-- Command that says the battery level of each connected Bluetooth device, such as headphones. [CHAR LIMIT=NONE] -->
@@ -6403,6 +6407,10 @@
     <string name="title_pref_multi_tap_timeout">Time between one-finger taps</string>
     <!-- Title of the setting for how long the finger rests at the end of a swipe before lifting, for a swipe and hold gesture. [CHAR_LIMIT=60] -->
     <string name="title_pref_swipe_hold_time">Hold time after a swipe</string>
+    <!-- Switch title: when on, a swipe and hold gesture (a swipe that ends with the finger resting) runs its command when the finger lifts, instead of when the hold time ends with the finger still down. Shown on the Gestures screen, on each gesture profile, on each app in Gestures in apps and on each rule of Gestures on items. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_swipe_hold_on_lift">Run swipe and hold after lifting</string>
+    <!-- Switch title: when on, after a gesture runs its command with the finger still down (such as a swipe and hold, or a double-tap and hold that runs a command), moving that finger starts touch exploration, which moves the focus to the item under the finger. When off, the rest of that touch does nothing, except moving in a circle menu the gesture opened. Shown on the Gestures screen, on each gesture profile, on each app in Gestures in apps and on each rule of Gestures on items. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_held_touch_explores">Explore after gestures that run before lifting</string>
     <!-- Title of the setting for how long the finger stays down on the last tap of a tap and hold gesture, such as a 2-finger double-tap and hold, before the gesture runs. [CHAR_LIMIT=60] -->
     <string name="title_pref_tap_hold_time">Tap and hold time</string>
     <!-- Choice of the Double-tap and hold setting: Android presses and holds at the focused item, and the finger then drags it. [CHAR_LIMIT=40] -->
@@ -9158,7 +9166,7 @@
     <string name="math_editor_title">Insert math</string>
     <!-- Label of the field where the user types, dictates or brailles math. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_input">Math</string>
-    <!-- Hint in the empty math field: examples of what can be typed. Translate the words; keep x^2/2 and LaTeX. [CHAR_LIMIT=NONE] -->
+    <!-- Hint in the empty math field: examples of what can be typed. Don't translate "x squared over 2": the math field reads English words only. Keep x^2/2; translate "or" and keep LaTeX. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_input_hint">x squared over 2, x^2/2 or LaTeX</string>
     <!-- Check box: the braille keyboard types braille cells, read as Nemeth Code. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_nemeth_input">Type Nemeth braille</string>

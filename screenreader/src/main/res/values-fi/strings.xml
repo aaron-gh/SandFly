@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Kun näyttö sammuu</string>
     <string name="title_screen_announcements_screen_on">Kun näyttö menee päälle</string>
     <string name="title_screen_announcements_unlock">Kun puhelimen lukitus avataan</string>
-    <string name="title_pref_say_screen_off">Sano \"Näyttö sammutettu\"</string>
-    <string name="title_pref_say_device_unlocked">Sano \"Laitteen lukitus avattu\"</string>
     <string name="title_pref_announce_time">Kellonaika</string>
     <string name="title_pref_announce_ringer_mode">Soittoäänitila</string>
     <string name="summary_pref_announce_ringer_mode">Sano, kun soittoääni on asetettu värinälle tai äänettömäksi</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Puhu luettelon tiedot</string>
     <string name="pref_speak_grid_positions_title">Puhu ruudukon ja taulukon tiedot</string>
     <string name="pref_speak_role_without_pause_title">Puhu kohteen tyyppi ilman taukoa</string>
-    <string name="title_pref_speak_actions_available">Sano ääneen Toiminnot käytettävissä</string>
     <string name="title_pref_overview">Käytä SandFlyn viimeisimpien sovellusten luetteloa</string>
     <string name="title_pref_overview_newest_last">Viimeisin sovellus alimpana</string>
     <string name="title_pref_overview_columns">Sarakkeet</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptiset tehosteet</string>
     <string name="vibration_type_pulses">Pulssit</string>
     <string name="vibration_type_on_off">Päälle ja pois</string>
-    <string name="title_pref_actions_available_sound">Toiminnot käytettävissä -ääni</string>
-    <string name="value_actions_available_sound_off">Pois päältä</string>
-    <string name="value_actions_available_sound_focus">Kun kohde kohdistetaan</string>
-    <string name="value_actions_available_sound_after_speech">Kun kohde on luettu</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

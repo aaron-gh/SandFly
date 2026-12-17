@@ -504,6 +504,8 @@
     <string name="pref_one_finger_tap_time_key" translatable="false">pref_one_finger_tap_time</string>
     <string name="pref_swipe_start_time_key" translatable="false">pref_swipe_start_time</string>
     <string name="pref_swipes_before_lift_key" translatable="false">pref_swipes_before_lift</string>
+    <string name="pref_swipe_hold_on_lift_key" translatable="false">pref_swipe_hold_on_lift</string>
+    <string name="pref_held_touch_explores_key" translatable="false">pref_held_touch_explores</string>
     <string name="pref_android_gesture_navigation_key" translatable="false">pref_android_gesture_navigation</string>
     <string name="pref_two_stroke_swipe_time_key" translatable="false">pref_two_stroke_swipe_time</string>
     <string name="pref_typing_focus_time_out_key" translatable="false">pref_typing_focus_time_out_key</string>
@@ -537,13 +539,10 @@
     <string name="pref_speak_system_window_titles_key">pref_speak_system_window_titles_key</string>
     <string name="pref_allow_frequent_content_change_announcement_key">pref_allow_frequent_content_change_announcement_key</string>
     <string name="pref_verbose_scroll_announcement_key">pref_verbose_scroll_announcement_key</string>
-    <string name="pref_announce_full_charge_key">pref_announce_full_charge</string>
     <string name="pref_announce_caller_key">pref_announce_caller</string>
     <string name="pref_announce_caller_default" translatable="false">once</string>
     <string name="pref_announce_call_length_key">pref_announce_call_length</string>
-    <string name="pref_announce_keyboard_shown_hidden_key">pref_announce_keyboard_shown_hidden</string>
     <string name="pref_keyboard_shown_interrupts_key" translatable="false">pref_keyboard_shown_interrupts</string>
-    <string name="pref_announce_browse_mode_key">pref_announce_browse_mode</string>
     <string name="pref_explore_by_touch_key">pref_explore_by_touch</string>
     <string name="pref_explore_by_touch_reflect_key">pref_explore_by_touch_reflect</string>
     <string name="pref_single_tap_key">pref_single_tap</string>
@@ -4894,6 +4893,7 @@
   <string name="shortcut_value_read_subtitles_in_focused_item" translatable="false">READ_SUBTITLES_IN_FOCUSED_ITEM</string>
   <string name="shortcut_value_report_ai_response" translatable="false">REPORT_AI_RESPONSE</string>
   <string name="shortcut_value_announce_current_time_and_date" translatable="false">ANNOUNCE_CURRENT_TIME_AND_DATE</string>
+  <string name="shortcut_value_speak_current_time" translatable="false">SPEAK_CURRENT_TIME</string>
   <string name="shortcut_value_announce_battery_state" translatable="false">ANNOUNCE_BATTERY_STATE</string>
   <string name="shortcut_value_speak_bluetooth_battery" translatable="false">SPEAK_BLUETOOTH_BATTERY</string>
   <string name="shortcut_value_say_caller" translatable="false">SAY_CALLER</string>
@@ -5320,11 +5320,8 @@
     <integer name="pref_speech_volume_min">1</integer>
     <bool name="pref_screenoff_default">false</bool>
     <bool name="pref_verbose_scroll_announcement_default">false</bool>
-    <bool name="pref_announce_full_charge_default">false</bool>
     <bool name="pref_announce_call_length_default">false</bool>
-    <bool name="pref_announce_keyboard_shown_hidden_default">true</bool>
     <bool name="pref_keyboard_shown_interrupts_default">false</bool>
-    <bool name="pref_announce_browse_mode_default">true</bool>
     <bool name="pref_proximity_default">false</bool>
     <bool name="pref_auto_update_check_default">true</bool>
     <bool name="pref_dev_builds_default">false</bool>
@@ -5364,6 +5361,8 @@
     <bool name="pref_tts_overlay_default">false</bool>
     <bool name="pref_multiple_gesture_set_default">false</bool>
     <bool name="pref_swipes_before_lift_default">false</bool>
+    <bool name="pref_swipe_hold_on_lift_default">false</bool>
+    <bool name="pref_held_touch_explores_default">true</bool>
     <bool name="pref_android_gesture_navigation_default">false</bool>
     <bool name="pref_echo_recognized_text_default">false</bool>
     <bool name="pref_reduce_window_delay_default">true</bool>
@@ -6915,15 +6914,29 @@
     <item name="web_landmark" type="id"/>
 
     <!-- Actions available sound: values match ActionsAvailable. -->
-    <string-array name="pref_actions_available_sound_entries" translatable="false">
-        <item>@string/value_actions_available_sound_off</item>
-        <item>@string/value_actions_available_sound_focus</item>
-        <item>@string/value_actions_available_sound_after_speech</item>
+    <!-- The values of ActionsAvailable's constants. -->
+    <string-array name="pref_actions_available_entries" translatable="false">
+        <item>@string/value_actions_available_sound_on_focus</item>
+        <item>@string/value_actions_available_sound_after_item</item>
+        <item>@string/value_sound_or_speech_speech</item>
+        <item>@string/value_sound_or_speech_off</item>
     </string-array>
-    <string-array name="pref_actions_available_sound_values" translatable="false">
-        <item>off</item>
+    <string-array name="pref_actions_available_values" translatable="false">
         <item>focus</item>
         <item>after_speech</item>
+        <item>speech</item>
+        <item>off</item>
+    </string-array>
+    <!-- The values of SoundOrSpeech's constants. -->
+    <string-array name="pref_sound_or_speech_entries" translatable="false">
+        <item>@string/value_sound_or_speech_sound</item>
+        <item>@string/value_sound_or_speech_speech</item>
+        <item>@string/value_sound_or_speech_off</item>
+    </string-array>
+    <string-array name="pref_sound_or_speech_values" translatable="false">
+        <item>sound</item>
+        <item>speech</item>
+        <item>off</item>
     </string-array>
 
     <!-- Talkback Context Menu preferences -->

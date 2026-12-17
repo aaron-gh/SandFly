@@ -72,6 +72,9 @@ object PassThroughTouch {
   @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.R)
   fun isSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
 
+  /** Whether one of these touches is running or about to start. */
+  @JvmStatic fun isRunning(): Boolean = holds > 0
+
   /** Whether a feature other than these touches holds the pass-through lock. */
   @JvmStatic
   fun isLockedElsewhere(service: SandFlyService): Boolean {

@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline.InterpretationReceiver;
 import io.github.aaron_gh.sandfly.screenreader.R;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.utils.SharedPreferencesUtils;
 import io.github.aaron_gh.sandfly.utils.broadcast.SameThreadBroadcastReceiver;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -132,11 +133,9 @@ public class BatteryMonitor extends SameThreadBroadcastReceiver {
     fullAnnounced = true;
     if (!wasKnown
         || pipeline == null
-        || !SharedPreferencesUtils.getBooleanPref(
-            SharedPreferencesUtils.getSharedPreferences(context),
-            context.getResources(),
-            R.string.pref_announce_full_charge_key,
-            R.bool.pref_announce_full_charge_default)) {
+        || SoundOrSpeech.FULL_CHARGE
+            .read(SharedPreferencesUtils.getSharedPreferences(context))
+            .equals(SoundOrSpeech.OFF)) {
       return;
     }
     pipeline.input(

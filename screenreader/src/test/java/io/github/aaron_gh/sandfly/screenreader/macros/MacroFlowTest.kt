@@ -141,6 +141,42 @@ class MacroFlowTest {
   }
 
   @Test
+  fun enclosingRepeatIsTheInnermostRepeatAStepIsIn() {
+    // As recorded for WhatsApp's Clear chat: the menu item and the dialog's button have one name.
+    val clearChat = Condition(listOf(Clause(ItemOnScreen("^Clear chat$", regex = true))))
+    val steps =
+      listOf(
+        Macros.Tap("More options"),
+        RepeatWhile(clearChat),
+        Macros.Tap("^Clear chat$", regex = true),
+        EndRepeat,
+        RepeatTimes(2),
+        If(keyboard),
+        RepeatWhile(locked),
+        Wait(1),
+        EndRepeat,
+        Wait(2),
+        EndIf,
+        EndRepeat,
+        Wait(3),
+      )
+    val flow = Macros.analyze(steps)
+    assertNull(flow.problem)
+    fun repeatOf(index: Int) = Macros.enclosingRepeat(steps, flow, index)
+    assertNull(repeatOf(0))
+    assertNull(repeatOf(1))
+    assertEquals(1, repeatOf(2))
+    assertNull(repeatOf(3))
+    assertEquals(4, repeatOf(5))
+    assertEquals(4, repeatOf(6))
+    assertEquals(6, repeatOf(7))
+    assertEquals(4, repeatOf(9))
+    assertEquals(4, repeatOf(10))
+    assertNull(repeatOf(11))
+    assertNull(repeatOf(12))
+  }
+
+  @Test
   fun mismatchedBlocksAreProblems() {
     fun problem(vararg steps: Macros.Step) = Macros.analyze(steps.toList()).problem
     assertEquals(Macros.Problem(0, R.string.macro_problem_no_end_if), problem(If(keyboard), Wait(1)))

@@ -1355,8 +1355,8 @@
   <string name="title_screen_announcements_screen_off">При выключении экрана</string>
   <string name="title_screen_announcements_screen_on">При включении экрана</string>
   <string name="title_screen_announcements_unlock">При разблокировке телефона</string>
-  <string name="title_pref_say_screen_off">Произносить «Экран выключен»</string>
-  <string name="title_pref_say_device_unlocked">Произносить «Устройство разблокировано»</string>
+  <string name="title_pref_screen_off_announcement">Экран выключен</string>
+  <string name="title_pref_unlock_announcement">Устройство разблокировано</string>
   <string name="title_pref_announce_time">Время</string>
   <string name="title_pref_announce_ringer_mode">Режим звонка</string>
   <string name="summary_pref_announce_ringer_mode">Сообщать о включении вибровызова или беззвучного режима</string>
@@ -2034,7 +2034,7 @@
     <string name="pref_speak_list_positions_title">Произносить сведения о списках</string>
     <string name="pref_speak_grid_positions_title">Произносить сведения о сетках и таблицах</string>
     <string name="pref_speak_role_without_pause_title">Произносить тип элемента без паузы</string>
-    <string name="title_pref_speak_actions_available">Озвучивать «Доступны действия»</string>
+    <string name="title_pref_actions_available">Доступны действия</string>
     <string name="title_pref_overview">Использовать обзор SandFly</string>
     <string name="title_pref_overview_newest_last">Последнее приложение внизу</string>
     <string name="title_pref_overview_columns">Столбцы</string>
@@ -2300,10 +2300,11 @@
     <string name="vibration_type_pulses">Импульсы</string>
     <string name="vibration_type_on_off">Включение и выключение</string>
     <string name="vibration_type_heavy_click">Тяжёлый щелчок</string>
-    <string name="title_pref_actions_available_sound">Звук «Доступны действия»</string>
-    <string name="value_actions_available_sound_off">Отключено</string>
-    <string name="value_actions_available_sound_focus">Когда элемент получает фокус</string>
-    <string name="value_actions_available_sound_after_speech">После озвучивания элемента</string>
+    <string name="value_actions_available_sound_on_focus">Воспроизводить звук при фокусе</string>
+    <string name="value_actions_available_sound_after_item">Воспроизводить звук после озвучивания</string>
+    <string name="value_sound_or_speech_sound">Воспроизводить звук</string>
+    <string name="value_sound_or_speech_speech">Произносить</string>
+    <string name="value_sound_or_speech_off">Выкл.</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

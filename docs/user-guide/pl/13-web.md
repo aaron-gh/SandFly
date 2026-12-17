@@ -96,7 +96,7 @@ Po włączeniu **Sterowanie czytaniem** > **Automatycznie zmieniaj opcję sterow
 
 ### Tryb przeglądania {#web-browse-mode}
 
-Tryb przeglądania zmienia działanie klawiszy fizycznej klawiatury i poleceń monitora brajlowskiego. Gdy jest włączony, pojedyncze klawisze służą do przechodzenia według rodzaju elementu. Na przykład H przenosi do następnego nagłówka. Gdy wyłączysz tryb, klawisze trafiają do strony. Możesz wtedy pisać w polach tekstowych lub obsługiwać elementy klawiszami strzałek. Przy zmianie usłyszysz „Tryb przeglądania włączony” lub „Tryb przeglądania wyłączony” oraz dźwięk.
+Tryb przeglądania zmienia działanie klawiszy fizycznej klawiatury i poleceń monitora brajlowskiego. Gdy jest włączony, pojedyncze klawisze służą do przechodzenia według rodzaju elementu. Na przykład H przenosi do następnego nagłówka. Gdy wyłączysz tryb, klawisze trafiają do strony. Możesz wtedy pisać w polach tekstowych lub obsługiwać elementy klawiszami strzałek. Przy zmianie usłyszysz „Tryb przeglądania włączony” lub „Tryb przeglądania wyłączony”. W opcji **Szczegółowość** > **Announce browse mode on or off** wybierz **Odtwórz dźwięk**, aby zamiast tego odtwarzać dźwięk, lub **Wyłączone**.
 
 Polecenie **Włącz lub wyłącz tryb przeglądania** znajdziesz w grupie **Strony internetowe**. Możesz je przypisać do gestu. Każda mapa klawiszy ma też skrót do zmiany trybu. Zobacz [](#keyboards).
 

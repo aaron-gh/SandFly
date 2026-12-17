@@ -17,13 +17,19 @@ package io.github.aaron_gh.sandfly.utils.preference;
 
 import android.app.ActionBar;
 import android.os.Bundle;
+import android.view.AbsSavedState;
+import androidx.annotation.NonNull;
 import androidx.fragment.app.FragmentActivity;
 import androidx.preference.PreferenceFragmentCompat;
 import io.github.aaron_gh.sandfly.utils.PreferenceSettingsUtils;
+import java.util.ArrayList;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fragment that holds the preference user interface controls. */
 public abstract class BasePreferencesFragment extends PreferenceFragmentCompat {
+  // PreferenceFragmentCompat keeps the states of its preferences under this key.
+  private static final String PREFERENCES_STATE_KEY = "android:preferences";
+
   /**
    * Gets the title which the fragment likes to show on app bar. The child class must implement this
    * function.
@@ -60,6 +66,30 @@ public abstract class BasePreferencesFragment extends PreferenceFragmentCompat {
       ActionBar actionBar = activity.getActionBar();
       if (actionBar != null) {
         actionBar.setSubtitle(subTitle);
+      }
+    }
+  }
+
+  @Override
+  public void onSaveInstanceState(@NonNull Bundle outState) {
+    super.onSaveInstanceState(outState);
+    @Nullable Bundle preferences = outState.getBundle(PREFERENCES_STATE_KEY);
+    if (preferences != null) {
+      dropEmptyStates(preferences);
+    }
+  }
+
+  /**
+   * Removes the empty states from {@code container}, the states of a screen's preferences. Every
+   * preference with a key keeps one, and the hundreds of gesture rows of Quick Tasks or an app's
+   * screen in Gestures in apps made the saved state larger than Android accepts when the activity
+   * stopped.
+   */
+  @SuppressWarnings("deprecation") // Bundle.get: the values are the preferences' own states.
+  public static void dropEmptyStates(Bundle container) {
+    for (String key : new ArrayList<>(container.keySet())) {
+      if (container.get(key) == AbsSavedState.EMPTY_STATE) {
+        container.remove(key);
       }
     }
   }
