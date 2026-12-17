@@ -1376,8 +1376,8 @@
     <string name="title_screen_announcements_screen_off">Saat layar mati</string>
     <string name="title_screen_announcements_screen_on">Saat layar aktif</string>
     <string name="title_screen_announcements_unlock">Saat kunci ponsel dibuka</string>
-    <string name="title_pref_say_screen_off">Ucapkan \"Layar mati\"</string>
-    <string name="title_pref_say_device_unlocked">Ucapkan \"Perangkat dibuka kuncinya\"</string>
+    <string name="title_pref_screen_off_announcement">Layar mati</string>
+    <string name="title_pref_unlock_announcement">Kunci perangkat dibuka</string>
     <string name="title_pref_announce_time">Waktu</string>
     <string name="title_pref_announce_ringer_mode">Mode pendering</string>
     <string name="summary_pref_announce_ringer_mode">Ucapkan saat pendering disetel ke getar atau senyap</string>
@@ -2019,7 +2019,7 @@
     <string name="pref_speak_list_positions_title">Ucapkan informasi daftar</string>
     <string name="pref_speak_grid_positions_title">Ucapkan informasi kisi dan tabel</string>
     <string name="pref_speak_role_without_pause_title">Ucapkan jenis item tanpa jeda</string>
-    <string name="title_pref_speak_actions_available">Ucapkan Tindakan tersedia</string>
+    <string name="title_pref_actions_available">Tindakan tersedia</string>
     <string name="title_pref_overview">Gunakan ringkasan SandFly</string>
     <string name="title_pref_overview_newest_last">Aplikasi terbaru di bagian bawah</string>
     <string name="title_pref_overview_columns">Kolom</string>
@@ -2256,10 +2256,11 @@
     <string name="vibration_type_effects">Efek haptik</string>
     <string name="vibration_type_pulses">Denyut</string>
     <string name="vibration_type_on_off">Hidup dan mati</string>
-    <string name="title_pref_actions_available_sound">Suara Tindakan tersedia</string>
-    <string name="value_actions_available_sound_off">Nonaktif</string>
-    <string name="value_actions_available_sound_focus">Saat item difokuskan</string>
-    <string name="value_actions_available_sound_after_speech">Setelah item diucapkan</string>
+    <string name="value_actions_available_sound_on_focus">Putar suara saat difokuskan</string>
+    <string name="value_actions_available_sound_after_item">Putar suara setelah ucapan</string>
+    <string name="value_sound_or_speech_sound">Putar suara</string>
+    <string name="value_sound_or_speech_speech">Ucapkan</string>
+    <string name="value_sound_or_speech_off">Nonaktif</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

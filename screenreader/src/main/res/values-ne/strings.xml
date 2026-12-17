@@ -1377,8 +1377,6 @@
     <string name="title_screen_announcements_screen_off">जब स्क्रिन बन्द हुन्छ</string>
     <string name="title_screen_announcements_screen_on">जब स्क्रिन अन हुन्छ</string>
     <string name="title_screen_announcements_unlock">जब फोन अनलक हुन्छ</string>
-    <string name="title_pref_say_screen_off">\"स्क्रिन अफ\" भन्नुहोस्</string>
-    <string name="title_pref_say_device_unlocked">\"उपकरण अनलक\" भन्नुहोस्</string>
     <string name="title_pref_announce_time">समय</string>
     <string name="title_pref_announce_ringer_mode">घण्टी मोड</string>
     <string name="summary_pref_announce_ringer_mode">रिङ्गर कम्पन वा मौनमा सेट हुँदा बताउँछ</string>
@@ -2020,7 +2018,6 @@
     <string name="pref_speak_list_positions_title">सूचीसम्बन्धी जानकारी बोल्नुहोस्</string>
     <string name="pref_speak_grid_positions_title">ग्रिड र तालिकासम्बन्धी जानकारी बोल्नुहोस्</string>
     <string name="pref_speak_role_without_pause_title">वस्तुको प्रकार विराम नदिई बोल्नुहोस्</string>
-    <string name="title_pref_speak_actions_available">कारबाहीहरू उपलब्ध छन् भनी बोल्नुहोस्</string>
     <string name="title_pref_overview">SandFly को स्क्रिनसम्बन्धी विवरण प्रयोग गर्नुहोस्</string>
     <string name="title_pref_overview_newest_last">सबैभन्दा पछिल्लो एप तल राख्नुहोस्</string>
     <string name="title_pref_overview_columns">स्तम्भहरू</string>
@@ -2278,10 +2275,6 @@
     <string name="vibration_type_effects">ह्याप्टिक प्रभावहरू</string>
     <string name="vibration_type_pulses">पल्सहरू</string>
     <string name="vibration_type_on_off">अन र अफ</string>
-    <string name="title_pref_actions_available_sound">कारबाहीहरू उपलब्ध छन् भन्ने ध्वनि</string>
-    <string name="value_actions_available_sound_off">अफ</string>
-    <string name="value_actions_available_sound_focus">वस्तुमा फोकस हुँदा</string>
-    <string name="value_actions_available_sound_after_speech">वस्तु बोलिसकेपछि</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

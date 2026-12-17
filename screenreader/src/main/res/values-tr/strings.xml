@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Ekran kapandığında</string>
     <string name="title_screen_announcements_screen_on">Ekran açıldığında</string>
     <string name="title_screen_announcements_unlock">Telefonun kilidi açıldığında</string>
-    <string name="title_pref_say_screen_off">\"Ekran kapalı\" de</string>
-    <string name="title_pref_say_device_unlocked">\"Cihazın kilidi açıldı\" de</string>
     <string name="title_pref_announce_time">Saat</string>
     <string name="title_pref_announce_ringer_mode">Zil modu</string>
     <string name="summary_pref_announce_ringer_mode">Zil titreşime veya sessize ayarlandığında bunu söyler</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Liste bilgilerini seslendir</string>
     <string name="pref_speak_grid_positions_title">Tablo ve ızgara bilgilerini seslendir</string>
     <string name="pref_speak_role_without_pause_title">Öğe türünü duraksamadan seslendir</string>
-    <string name="title_pref_speak_actions_available">İşlemler kullanılabilir ifadesini sesli oku</string>
     <string name="title_pref_overview">SandFly genel bakışını kullan</string>
     <string name="title_pref_overview_newest_last">En son uygulama altta</string>
     <string name="title_pref_overview_columns">Sütunlar</string>
@@ -2278,10 +2275,6 @@
     <string name="vibration_type_effects">Dokunsal efektler</string>
     <string name="vibration_type_pulses">Darbeler</string>
     <string name="vibration_type_on_off">Açık ve kapalı</string>
-    <string name="title_pref_actions_available_sound">İşlemler kullanılabilir sesi</string>
-    <string name="value_actions_available_sound_off">Kapalı</string>
-    <string name="value_actions_available_sound_focus">Öğeye odaklanıldığında</string>
-    <string name="value_actions_available_sound_after_speech">Öğe seslendirildikten sonra</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

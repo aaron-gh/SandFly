@@ -1375,8 +1375,6 @@
     <string name="title_screen_announcements_screen_off">ଯେତେବେଳେ ସ୍କ୍ରିନ୍ ବନ୍ଦ ହୋଇଯାଏ</string>
     <string name="title_screen_announcements_screen_on">ଯେତେବେଳେ ସ୍କ୍ରିନ୍ ଟର୍ନ୍ ଅନ୍ ହୁଏ</string>
     <string name="title_screen_announcements_unlock">ଯେତେବେଳେ ଫୋନ୍ ଅନଲକ୍ ହୁଏ</string>
-    <string name="title_pref_say_screen_off">\"ସ୍କ୍ରିନ୍ ଅଫ୍\" କୁହନ୍ତୁ</string>
-    <string name="title_pref_say_device_unlocked">କୁହନ୍ତୁ \"ଡିଭାଇସ୍ ଅନଲକ୍\"</string>
     <string name="title_pref_announce_time">ସମୟ</string>
     <string name="title_pref_announce_ringer_mode">ରିଙ୍ଗର୍ ମୋଡ୍</string>
     <string name="summary_pref_announce_ringer_mode">ରିଙ୍ଗର କମ୍ପନ କିମ୍ବା ନୀରବରେ ସେଟ୍ ହେଲେ କହେ</string>
@@ -2018,7 +2016,6 @@
     <string name="pref_speak_list_positions_title">ତାଲିକା ସୂଚନା ପଢ଼ି ଶୁଣାନ୍ତୁ</string>
     <string name="pref_speak_grid_positions_title">ଗ୍ରିଡ ଓ ଟେବୁଲ ସୂଚନା ପଢ଼ି ଶୁଣାନ୍ତୁ</string>
     <string name="pref_speak_role_without_pause_title">ବିରତି ବିନା ଆଇଟମ ପ୍ରକାର ପଢ଼ି ଶୁଣାନ୍ତୁ</string>
-    <string name="title_pref_speak_actions_available">କାର୍ଯ୍ୟଗୁଡ଼ିକ ଉପଲବ୍ଧ ଅଛି ବୋଲି କୁହନ୍ତୁ</string>
     <string name="title_pref_overview">SandFly ର ଓଭରଭିଉ ବ୍ୟବହାର କରନ୍ତୁ</string>
     <string name="title_pref_overview_newest_last">ସବୁଠାରୁ ନୂତନ ଆପ ତଳେ</string>
     <string name="title_pref_overview_columns">ସ୍ତମ୍ଭ</string>
@@ -2276,10 +2273,6 @@
     <string name="vibration_type_effects">ହାପ୍ଟିକ ଇଫେକ୍ଟ</string>
     <string name="vibration_type_pulses">ପଲ୍ସ</string>
     <string name="vibration_type_on_off">ଚାଲୁ ଓ ବନ୍ଦ</string>
-    <string name="title_pref_actions_available_sound">କାର୍ଯ୍ୟଗୁଡ଼ିକ ଉପଲବ୍ଧ ଅଛି ଧ୍ୱନି</string>
-    <string name="value_actions_available_sound_off">ବନ୍ଦ ଅଛି</string>
-    <string name="value_actions_available_sound_focus">ଆଇଟମରେ ଫୋକସ ହେଲେ</string>
-    <string name="value_actions_available_sound_after_speech">ଆଇଟମ କୁହାଯିବା ପରେ</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

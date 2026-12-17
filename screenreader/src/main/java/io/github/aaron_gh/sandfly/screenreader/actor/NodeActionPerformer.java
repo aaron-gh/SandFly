@@ -2,12 +2,15 @@ package io.github.aaron_gh.sandfly.screenreader.actor;
 
 import android.os.SystemClock;
 import android.view.accessibility.AccessibilityNodeInfo;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.NodeAction;
+import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.ClickFeedback;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EarlyFocusSpeech;
 import io.github.aaron_gh.sandfly.screenreader.compositor.PreparedFocusSpeech;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCache;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNode;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Performance;
@@ -121,9 +124,24 @@ public class NodeActionPerformer {
               eventId, nodeAction.actionId(), time, success, nodeActionTarget);
       if (success) {
         setNodeActionRecord(new NodeActionRecord(nodeAction.actionId(), nodeActionTarget, time));
+        playStateSound(nodeAction.actionId());
       }
     }
     return success;
+  }
+
+  /**
+   * Plays the Expanded or Collapsed sound for an item that the action expanded or collapsed, such
+   * as a notification with Expand in the actions menu. The app sends no click event for it, which
+   * would play the sound.
+   */
+  @VisibleForTesting
+  static void playStateSound(int actionId) {
+    if (actionId == AccessibilityNodeInfoCompat.ACTION_EXPAND) {
+      EventSounds.play(R.id.item_expanded);
+    } else if (actionId == AccessibilityNodeInfoCompat.ACTION_COLLAPSE) {
+      EventSounds.play(R.id.item_collapsed);
+    }
   }
 
   private void setNodeActionRecord(NodeActionRecord record) {

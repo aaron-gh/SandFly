@@ -444,6 +444,8 @@ TalkBack stops speech when a finger touches the screen. To keep speech going unt
 
 Some apps report every touch for a view as large as the window that has nothing to read, such as TikTok's video pages, where a clickable frame with no label and the feed's pager cover the page. TalkBack then reads "Page" and "Unlabelled" wherever you touch, and the Like, Comment and other buttons drawn over them can only be reached by swiping. When the item that a touch finds has nothing to read or is a pager or list, and covers at least three quarters of the app's window, SandFly focuses the smallest item at the place where the finger started that has something to read and is drawn over that view, such as the button under your finger or the video. In the page of a pager, the view can also be a layer drawn over the whole page, as on many TikTok videos, and the item under it at the finger is focused. A scrim or overlay over the content of the window, outside the pages of a pager, keeps the touch.
 
+Such a view can also read text that another item shows. On a TikTok video opened from a profile or a search, a clickable frame as large as the window holds the page, and its only text is the "Add comment..." field at its bottom, which can't be focused and lies inside the comment bar, which can. TalkBack reads "Add comment..., Edit box" when the video opens and wherever you touch. A view with no label or state of its own counts as having nothing to read when every text it reads is read by another visible item with an action, smaller than three quarters of the window: the item's own label holds the text, or the text is a field that can't be focused under the item, like TikTok's comment field. A caption or other text drawn over a photo or a tap zone stays the view's own.
+
 When a window opens and its first item is such a view, SandFly focuses the first item after it that has something to read, so TikTok no longer starts with "Unlabelled".
 
 This uses only the first item that the app reports for each touch, and the place where the finger started, so it needs gesture recognition by SandFly. A finger that slides from one button to another over such a view reads nothing new, because the app reports nothing new: lift the finger and touch again. A finger that starts on a button and slides onto the video reads the view under it, as TalkBack does.
@@ -882,10 +884,14 @@ With **Verbosity** > **Speak item type without a pause** on, SandFly joins the n
 
 ### Actions available
 
-TalkBack says that an item has actions only in its usage hint. SandFly also has:
+TalkBack says that an item has actions only in its usage hint. SandFly also has **Verbosity** > **Actions available**:
 
-- **Verbosity** > **Speak Actions available**: says "Actions available" after an item with actions of its app, with usage hints on or off. With usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions". Off by default.
-- The **Actions available** sound, two short rising tones. **Sound and vibration** > **Actions available sound** turns it **Off** or plays it **When the item gets focus**, after the focus sound, which is the default, or **After the item is spoken**. It has a switch in **Individual sounds and vibrations**, a sound theme can replace it, and a theme can give it a vibration; it has none of its own.
+- **Play sound on focus**, the default, plays the **Actions available** sound, two short rising tones, after the focus sound.
+- **Play sound after speech** plays it once the item has been spoken to the end.
+- **Speak** says "Actions available" after the item, without the sound, with usage hints on or off. With usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions".
+- **Off** plays neither.
+
+The sound has a switch in **Individual sounds and vibrations**, a sound theme can replace it, and a theme can give it a vibration; it has none of its own.
 
 Both are for items with custom actions of their app, such as Reply and Forward on a chat message. Standard Android actions, such as activating, long pressing, scrolling and expanding, don't count, so an ordinary button has neither. Keys of on-screen keyboards don't count either.
 
@@ -943,7 +949,7 @@ Some apps and keyboards have their own text-to-speech output, such as an assista
 
 ### Screen on and off announcements
 
-**Verbosity** > **Screen on and off** sets what SandFly speaks when the screen turns off, when it turns on, and when you unlock the phone. **When the screen turns off**, **When the screen turns on** and **When the phone is unlocked** each have **Time**, **Number of notifications**, **Battery** (**Off**, **Always** or **Only while charging**), **Low battery** (**Off**, or below 10% to 50%), **Hidden screen**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb** and **Airplane mode**, spoken in that order in one announcement. **When the screen turns off** also has **Say "Screen off"** and **Ringer mode**, which speaks "Ringer vibrate" or "Ringer silent"; with **Ringer and Do Not Disturb** on there, **Ringer mode** isn't spoken. **When the phone is unlocked** also has **Say "Device unlocked"**.
+**Verbosity** > **Screen on and off** sets what SandFly speaks when the screen turns off, when it turns on, and when you unlock the phone. **When the screen turns off**, **When the screen turns on** and **When the phone is unlocked** each have **Time**, **Number of notifications**, **Battery** (**Off**, **Always** or **Only while charging**), **Low battery** (**Off**, or below 10% to 50%), **Hidden screen**, **Wi-Fi**, **Mobile network**, **Ringer and Do Not Disturb** and **Airplane mode**, spoken in that order in one announcement. **When the screen turns off** also has **Screen off**, which is **Play sound** for the **Screen off** sound, **Speak** for "Screen off", or **Off**, and **Ringer mode**, which speaks "Ringer vibrate" or "Ringer silent"; with **Ringer and Do Not Disturb** on there, **Ringer mode** isn't spoken. **When the phone is unlocked** also has **Device unlocked**: **Play sound** for the **Unlock** sound, which only a sound theme provides, **Speak** for "Device unlocked", or **Off**.
 
 By default, SandFly speaks "Screen off" and the ringer mode when the screen turns off, the time and the number of notifications when it turns on, and "Device unlocked" when you unlock the phone. The number of notifications, as in "6 notifications", needs notification access and counts notifications that aren't ongoing. On a flip phone, waking the cover screen counts as the screen turning on. With face or fingerprint unlock, the phone is unlocked right after the screen turns on; items that the screen-on announcement spoke less than 5 seconds before aren't spoken again on unlock.
 
@@ -953,10 +959,10 @@ These items are separate from **Status readout**, so that **Speak status** can r
 
 In **Verbosity** > **Announcements**:
 
-- **Announce full charge**: SandFly speaks "Battery fully charged" and plays the **Full charge** sound once when the battery is full while the charger is connected, also with notification reading off. Off by default.
+- **Announce full charge**: once when the battery is full while the charger is connected, also with notification reading off, **Play sound** plays the **Full charge** sound and **Speak** says "Battery fully charged". **Off** by default.
 - **Battery level**: SandFly speaks the battery level each time it reaches a multiple of 5% or 10%, or every 15 minutes, 30 minutes or hour, charging or not, and not while the screen is off. **Off** by default. **Battery level voice** is **Notification voice**, **SandFly's voice**, the default, or a voice profile.
-- **Announce keyboard shown or hidden**: SandFly speaks when an on-screen keyboard is shown or hidden. On by default.
-- **Announce browse mode on or off**: SandFly speaks "Browse mode on" and "Browse mode off" when browse mode changes, by **Smart browse mode**, by the keyboard shortcut or command, and when Escape stops editing in web content. On by default. With it off, only the browse mode sounds play.
+- **Announce keyboard shown or hidden**: when an on-screen keyboard is shown or hidden, **Play sound** plays the **Keyboard opened** and **Keyboard closed** sounds and **Speak**, the default, says it. **Off** plays neither.
+- **Announce browse mode on or off**: when browse mode changes, by **Smart browse mode**, by the keyboard shortcut or command, and when Escape stops editing in web content, **Play sound** plays the browse mode sounds and **Speak**, the default, says "Browse mode on" or "Browse mode off". **Off** plays neither.
 - **Caller voice**: the caller of an incoming call is said in **SandFly's voice**, the default, or in a voice profile.
 - **Caller audio channel**: the caller is said at **Same as SandFly audio channel**, the default, or at the accessibility, media or ring volume, in either voice. During a call, the caller is said on **SandFly audio channel**.
 - **Announce call length**: when a phone call ends, SandFly speaks how long it lasted, from when the call was answered or dialed. Off by default.

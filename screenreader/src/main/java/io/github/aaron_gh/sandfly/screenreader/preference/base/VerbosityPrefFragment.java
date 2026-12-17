@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.FeedbackItem;
 import io.github.aaron_gh.sandfly.screenreader.individualfeedback.SoundPreview;
 import io.github.aaron_gh.sandfly.screenreader.monitor.BatteryLevelAnnouncements;
@@ -70,8 +71,10 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     // replaced.
     EmojiSpeech.migrateSuffix(preferences);
     RepeatedSymbols.migrate(preferences);
+    SoundOrSpeech.migrateAll(preferences);
     super.onCreatePreferences(savedInstanceState, rootKey);
     setupTellTimePreference();
+    setupKeyboardShownInterruptsPreference();
     setupEmojiRepeatCountPreference();
     setupSpeakUserFocusPreference();
     setupPunctuationNonePreference();
@@ -220,6 +223,21 @@ public class VerbosityPrefFragment extends SandFlyBaseFragment {
     if (apps != null) {
       apps.setEnabled(AppSpeechFilter.MODE_CHOSEN_APPS.equals(mode));
     }
+  }
+
+  /** Keyboard shown interrupts speech only applies while the keyboard announcement is spoken. */
+  private void setupKeyboardShownInterruptsPreference() {
+    Preference announcement = findPreference(SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.key);
+    Preference interrupts = findPreference(R.string.pref_keyboard_shown_interrupts_key);
+    if (!(announcement instanceof ListPreference list) || interrupts == null) {
+      return;
+    }
+    interrupts.setEnabled(SoundOrSpeech.SPEECH.equals(list.getValue()));
+    announcement.setOnPreferenceChangeListener(
+        (preference, newValue) -> {
+          interrupts.setEnabled(SoundOrSpeech.SPEECH.equals(newValue));
+          return true;
+        });
   }
 
   /**

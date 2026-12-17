@@ -48,8 +48,8 @@
   <string name="title_screen_announcements_screen_off">Przy wyłączaniu ekranu</string>
   <string name="title_screen_announcements_screen_on">Przy włączaniu ekranu</string>
   <string name="title_screen_announcements_unlock">Przy odblokowywaniu telefonu</string>
-  <string name="title_pref_say_screen_off">Odczytuj „Ekran wyłączony”</string>
-  <string name="title_pref_say_device_unlocked">Odczytuj „Urządzenie zostało odblokowane”</string>
+  <string name="title_pref_screen_off_announcement">Ekran wyłączony</string>
+  <string name="title_pref_unlock_announcement">Urządzenie odblokowane</string>
   <string name="title_pref_announce_time">Godzina</string>
   <string name="title_pref_announce_ringer_mode">Tryb dzwonka</string>
   <string name="summary_pref_announce_ringer_mode">Informuj, gdy dzwonek jest ustawiony na wibracje lub wyciszony</string>

@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Ko se zaslon izklopi</string>
     <string name="title_screen_announcements_screen_on">Ko se zaslon vklopi</string>
     <string name="title_screen_announcements_unlock">Ko se telefon odklene</string>
-    <string name="title_pref_say_screen_off">Izgovori »Zaslon izklopljen«</string>
-    <string name="title_pref_say_device_unlocked">Izgovori »Naprava odklenjena«</string>
     <string name="title_pref_announce_time">Čas</string>
     <string name="title_pref_announce_ringer_mode">Način zvonjenja</string>
     <string name="summary_pref_announce_ringer_mode">Napoved, ko je zvonjenje nastavljeno na vibriranje ali tiho</string>
@@ -2027,7 +2025,6 @@
     <string name="pref_speak_list_positions_title">Govori podatke o seznamih</string>
     <string name="pref_speak_grid_positions_title">Govori podatke o mrežah in tabelah</string>
     <string name="pref_speak_role_without_pause_title">Govori vrsto elementa brez premora</string>
-    <string name="title_pref_speak_actions_available">Izgovarjanje »Na voljo so dejanja«</string>
     <string name="title_pref_overview">Uporabi pregled SandFly</string>
     <string name="title_pref_overview_newest_last">Najnovejša aplikacija na dnu</string>
     <string name="title_pref_overview_columns">Stolpci</string>
@@ -2289,10 +2286,6 @@
     <string name="vibration_type_effects">Haptični učinki</string>
     <string name="vibration_type_pulses">Impulzi</string>
     <string name="vibration_type_on_off">Samo vklop in izklop</string>
-    <string name="title_pref_actions_available_sound">Zvok »Na voljo so dejanja«</string>
-    <string name="value_actions_available_sound_off">Izklopljeno</string>
-    <string name="value_actions_available_sound_focus">Ko element dobi fokus</string>
-    <string name="value_actions_available_sound_after_speech">Ko je element izgovorjen</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

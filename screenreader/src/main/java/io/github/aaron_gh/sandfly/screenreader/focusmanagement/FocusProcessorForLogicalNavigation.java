@@ -398,6 +398,13 @@ public class FocusProcessorForLogicalNavigation {
   private int navigationSerial;
   // A consumed scroll callback can still have its focus search posted for the next frame.
   private int pendingScrollSearchSerial = -1;
+  // The navigation whose covered item revealCoveredItem is waiting for, or -1, and when it started.
+  private int coveredRevealSerial = -1;
+  private long coveredRevealUptime;
+  // The target item that revealCoveredItem last showed without a covered item coming on screen,
+  // and its bounds then, so that the next swipe from the same place doesn't wait for it again.
+  private @Nullable AccessibilityNodeInfoCompat coveredRevealLeftTarget;
+  private final Rect coveredRevealLeftBounds = new Rect();
 
   private @Nullable FocusedRowReveal focusedRowReveal;
   private final PreviousListRows previousListRows = new PreviousListRows();
@@ -933,10 +940,12 @@ public class FocusProcessorForLogicalNavigation {
   /** Whether a swipe's scroll is still to focus the next item. */
   private boolean isSwipeScrollPending() {
     AutoScrollCallback callback = scrollCallback;
-    return SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
-        && ((callback != null
-                && callback.sourceAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION)
-            || pendingScrollSearchSerial == navigationSerial);
+    return (coveredRevealSerial == navigationSerial
+            && SystemClock.uptimeMillis() - coveredRevealUptime < MAX_DEFER_MS)
+        || (SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
+            && ((callback != null
+                    && callback.sourceAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION)
+                || pendingScrollSearchSerial == navigationSerial));
   }
 
   private void runDeferredNavigations() {
@@ -3517,6 +3526,15 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
+    // An item between the pivot and the target that a view of the app covers, such as a message
+    // under the compose bar of Google Messages, is left out of the tree and the search passed it.
+    // Showing the target first scrolls it partly out from under the bar.
+    if (target != null
+        && !wrapping
+        && revealCoveredItem(pivot, target, navigationAction, logicalDirection, eventId)) {
+      return true;
+    }
+
     // A plain swipe to an item that is at least partly on screen speaks it first and brings the
     // rest of it on screen after, as reading what may need scrolling waits for the app. An item
     // with text off screen, such as a row whose title is cut off at the list's edge, is described
@@ -5582,6 +5600,236 @@ public class FocusProcessorForLogicalNavigation {
     return pipeline.returnFeedback(
         eventId,
         Feedback.nodeAction(node, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId()));
+  }
+
+  /** How often {@link #revealCoveredItem} searches again while the list moves. */
+  private static final long COVERED_CHECK_MS = 32;
+
+  /** Most searches after {@link #revealCoveredItem} shows the target, about 600 ms. */
+  private static final int COVERED_CHECKS = 18;
+
+  /**
+   * Smallest gap between the pivot's item and the target's item, in dp, that {@link
+   * #revealCoveredItem} takes for a covered item. A one-line message of Google Messages is 44 dp.
+   */
+  private static final int MIN_COVERED_GAP_DP = 32;
+
+  /**
+   * Shows {@code target} on screen before focusing it when it is cut off at the far edge of its
+   * list and a gap between it and the pivot's item hides an item, see {@link #hidesItemBetween},
+   * and then focuses the item that comes on screen in the gap, or else {@code target}. Returns
+   * whether it showed the target, which leaves the focus to that.
+   *
+   * <p>Compose leaves out of the tree what a view drawn over the list covers, such as the compose
+   * bar of Google Messages: a covered item has no children, or is not in the tree at all, and the
+   * search passes it. Showing the cut-off target scrolls the list, which brings the covered item
+   * partly out from under the bar. Showing the covered item itself doesn't scroll, as it is within
+   * the list's bounds.
+   */
+  private boolean revealCoveredItem(
+      @NonNull AccessibilityNodeInfoCompat pivot,
+      @NonNull AccessibilityNodeInfoCompat target,
+      NavigationAction navigationAction,
+      @SearchDirection int logicalDirection,
+      EventId eventId) {
+    if (!navigationAction.shouldScroll
+        || navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+        || navigationAction.targetType != NavigationTarget.TARGET_DEFAULT
+        || (logicalDirection != SEARCH_FOCUS_FORWARD && logicalDirection != SEARCH_FOCUS_BACKWARD)
+        || pivot.getWindowId() != target.getWindowId()
+        || WebInterfaceUtils.supportsWebActions(target)) {
+      return false;
+    }
+    boolean forward = logicalDirection == SEARCH_FOCUS_FORWARD;
+    AccessibilityNodeInfoCompat list =
+        AccessibilityNodeInfoUtils.getMatchingAncestor(target, FILTER_AUTO_SCROLL);
+    if (list == null || !isItemList(list)) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat targetItem = itemOf(target, list);
+    @Nullable AccessibilityNodeInfoCompat pivotItem = itemOf(pivot, list);
+    if (targetItem == null || pivotItem == null || targetItem.equals(pivotItem)) {
+      return false;
+    }
+    Rect targetBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(targetItem);
+    int minGap =
+        Math.round(MIN_COVERED_GAP_DP * service.getResources().getDisplayMetrics().density);
+    if (!hidesItemBetween(
+        AccessibilityNodeInfoUtils.getNodeBoundsInScreen(pivotItem),
+        targetBounds,
+        AccessibilityNodeInfoUtils.getNodeBoundsInScreen(list),
+        forward,
+        minGap)) {
+      return false;
+    }
+    if (targetItem.equals(coveredRevealLeftTarget)
+        && targetBounds.equals(coveredRevealLeftBounds)) {
+      return false;
+    }
+    if (!showOnScreen(target, eventId)) {
+      return false;
+    }
+    LogUtils.d(TAG, "Showing the target first: an item before it may be covered.");
+    int serial = navigationSerial;
+    coveredRevealSerial = serial;
+    coveredRevealUptime = SystemClock.uptimeMillis();
+    @Nullable
+    AccessibilityNodeInfoCompat focusBefore =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    CoveredReveal reveal =
+        new CoveredReveal(
+            serial, focusBefore, list, pivot, pivotItem, target, targetItem, navigationAction,
+            eventId);
+    earlyScrollCheckHandler.postDelayed(
+        () -> focusRevealedItem(reveal, targetBounds, false, COVERED_CHECKS), COVERED_CHECK_MS);
+    return true;
+  }
+
+  /**
+   * A swipe that {@link #revealCoveredItem} showed the target of: its navigation's serial, the
+   * focus when it showed the target, and the nodes the swipe went from and to.
+   */
+  private record CoveredReveal(
+      int serial,
+      @Nullable AccessibilityNodeInfoCompat focusBefore,
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat pivotItem,
+      AccessibilityNodeInfoCompat target,
+      AccessibilityNodeInfoCompat targetItem,
+      NavigationAction navigationAction,
+      EventId eventId) {}
+
+  /**
+   * Focuses the next item after the pivot of {@code reveal} once one comes on screen between the
+   * pivot's item and the target's, searching again every {@link #COVERED_CHECK_MS} while the list
+   * moves; else, once the target stops or after {@code checksLeft} more searches, focuses the
+   * target. {@code lastBounds} are the target item's bounds at the last search, and {@code moved}
+   * whether they have changed since it was shown. Gives up if another navigation started or the
+   * focus moved.
+   */
+  private void focusRevealedItem(
+      CoveredReveal reveal, Rect lastBounds, boolean moved, int checksLeft) {
+    if (reveal.serial() != navigationSerial) {
+      endCoveredReveal(reveal.serial());
+      return;
+    }
+    AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (focus != null && !focus.equals(reveal.focusBefore())) {
+      LogUtils.d(TAG, "Covered item: focus moved elsewhere while the target was shown.");
+      endCoveredReveal(reveal.serial());
+      return;
+    }
+    if (BuildVersionUtils.isAtLeastU()) {
+      // Items left out while they were covered are read from the app.
+      service.clearCachedSubtree(reveal.list().unwrap());
+    }
+    Rect targetBounds = new Rect();
+    if (reveal.list().refresh()
+        && reveal.pivotItem().refresh()
+        && reveal.targetItem().refresh()) {
+      @Nullable AccessibilityNodeInfoCompat between = nextItemBetween(reveal);
+      if (between != null) {
+        LogUtils.d(TAG, "Covered item came on screen; focusing it.");
+        endCoveredReveal(reveal.serial());
+        setAccessibilityFocusInternal(between, reveal.navigationAction(), reveal.eventId());
+        return;
+      }
+      reveal.targetItem().getBoundsInScreen(targetBounds);
+      boolean movedNow = !targetBounds.equals(lastBounds);
+      // The list may start moving a frame or two after the action, and stops when it is done.
+      boolean waitMore = movedNow || (!moved && checksLeft > COVERED_CHECKS - 3);
+      if (waitMore && checksLeft > 0) {
+        earlyScrollCheckHandler.postDelayed(
+            () -> focusRevealedItem(reveal, targetBounds, moved || movedNow, checksLeft - 1),
+            COVERED_CHECK_MS);
+        return;
+      }
+    }
+    LogUtils.d(TAG, "No covered item came on screen; focusing the target.");
+    coveredRevealLeftTarget = reveal.targetItem();
+    coveredRevealLeftBounds.set(targetBounds);
+    endCoveredReveal(reveal.serial());
+    AccessibilityNodeInfoCompat target = reveal.target();
+    if (target.refresh() && AccessibilityNodeInfoUtils.isVisible(target)) {
+      setAccessibilityFocusInternal(target, reveal.navigationAction(), reveal.eventId());
+    } else {
+      TraversalTreeCache.clear("covered item search");
+      runNavigationAction(reveal.navigationAction(), reveal.eventId());
+    }
+  }
+
+  /**
+   * The node that a search of the list of {@code reveal} finds after its pivot, if it is in an
+   * item between the pivot's item and the target's, or else null.
+   */
+  private @Nullable AccessibilityNodeInfoCompat nextItemBetween(CoveredReveal reveal) {
+    int searchDirection = reveal.navigationAction().searchDirection;
+    TraversalStrategy strategy =
+        TraversalStrategyUtils.getTraversalStrategy(reveal.list(), focusFinder, searchDirection);
+    Filter<AccessibilityNodeInfoCompat> filter =
+        NavigationTarget.createNodeFilter(
+            reveal.navigationAction().targetType, strategy.getSpeakingNodesCache());
+    @Nullable
+    AccessibilityNodeInfoCompat next =
+        TraversalStrategyUtils.searchFocus(strategy, reveal.pivot(), searchDirection, filter);
+    if (next == null || next.equals(reveal.target())) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat item = itemOf(next, reveal.list());
+    if (item == null || item.equals(reveal.pivotItem()) || item.equals(reveal.targetItem())) {
+      return null;
+    }
+    boolean forward =
+        TraversalStrategyUtils.getLogicalDirection(
+                searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            == SEARCH_FOCUS_FORWARD;
+    return liesBetween(
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(item),
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(reveal.pivotItem()),
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(reveal.targetItem()),
+            forward)
+        ? next
+        : null;
+  }
+
+  private void endCoveredReveal(int serial) {
+    if (coveredRevealSerial == serial) {
+      coveredRevealSerial = -1;
+    }
+  }
+
+  /**
+   * Whether a target item with {@code target} bounds, which comes after a pivot item with {@code
+   * pivot} bounds going {@code forward}, or before it going back, is cut off at the far edge of a
+   * list with {@code list} bounds, with a gap of at least {@code minGap} between the two items.
+   */
+  @VisibleForTesting
+  static boolean hidesItemBetween(Rect pivot, Rect target, Rect list, boolean forward, int minGap) {
+    if (pivot.isEmpty() || target.isEmpty() || list.isEmpty()) {
+      return false;
+    }
+    return forward
+        ? target.top - pivot.bottom >= minGap && target.bottom >= list.bottom
+        : pivot.top - target.bottom >= minGap && target.top <= list.top;
+  }
+
+  /**
+   * Whether an item with {@code bounds} lies between a pivot item with {@code pivot} bounds and a
+   * target item with {@code target} bounds, which comes below the pivot going {@code forward} and
+   * above it going back.
+   */
+  @VisibleForTesting
+  static boolean liesBetween(Rect bounds, Rect pivot, Rect target, boolean forward) {
+    Rect upper = forward ? pivot : target;
+    Rect lower = forward ? target : pivot;
+    return !bounds.isEmpty()
+        && !upper.isEmpty()
+        && !lower.isEmpty()
+        && lower.top >= upper.centerY()
+        && bounds.top >= upper.centerY()
+        && bounds.bottom <= lower.centerY();
   }
 
   /**

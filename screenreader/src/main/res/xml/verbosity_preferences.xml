@@ -28,11 +28,15 @@
         android:entryValues="@array/pref_item_types_spoken_values"
         android:key="pref_item_types_spoken"
         android:title="@string/title_pref_item_types_spoken" />
-    <!-- Key matches ActionsAvailable. -->
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="false"
-        android:key="pref_speak_actions_available"
-        android:title="@string/title_pref_speak_actions_available" />
+    <!-- Key and values match ActionsAvailable. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="focus"
+        android:dialogTitle="@string/title_pref_actions_available"
+        android:entries="@array/pref_actions_available_entries"
+        android:entryValues="@array/pref_actions_available_values"
+        android:key="pref_actions_available_sound_timing"
+        android:summary="%s"
+        android:title="@string/title_pref_actions_available" />
     <!-- Key matches InsertionPoint. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="false"
@@ -170,9 +174,14 @@
         android:key="pref_list_reading"
         android:title="@string/title_list_reading"
         android:fragment="io.github.aaron_gh.sandfly.screenreader.listreading.ListReadingFragment" />
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="@bool/pref_announce_full_charge_default"
-        android:key="@string/pref_announce_full_charge_key"
+    <!-- Key and values match SoundOrSpeech.FULL_CHARGE. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="off"
+        android:dialogTitle="@string/title_pref_announce_full_charge"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_full_charge_announcement"
+        android:summary="%s"
         android:title="@string/title_pref_announce_full_charge" />
     <!-- Keys and values match BatteryLevelAnnouncements. VerbosityPrefFragment lists the voices. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
@@ -221,18 +230,28 @@
         android:defaultValue="@bool/pref_announce_call_length_default"
         android:key="@string/pref_announce_call_length_key"
         android:title="@string/title_pref_announce_call_length" />
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="@bool/pref_announce_keyboard_shown_hidden_default"
-        android:key="@string/pref_announce_keyboard_shown_hidden_key"
+    <!-- Key and values match SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_announce_keyboard_shown_hidden"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_keyboard_shown_hidden_announcement"
+        android:summary="%s"
         android:title="@string/title_pref_announce_keyboard_shown_hidden" />
+    <!-- Available while the keyboard announcement is spoken. -->
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
         android:defaultValue="@bool/pref_keyboard_shown_interrupts_default"
-        android:dependency="@string/pref_announce_keyboard_shown_hidden_key"
         android:key="@string/pref_keyboard_shown_interrupts_key"
         android:title="@string/title_pref_keyboard_shown_interrupts" />
-    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteSwitchPreference
-        android:defaultValue="@bool/pref_announce_browse_mode_default"
-        android:key="@string/pref_announce_browse_mode_key"
+    <!-- Key and values match SoundOrSpeech.BROWSE_MODE. -->
+    <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuiteListPreference
+        android:defaultValue="speech"
+        android:dialogTitle="@string/title_pref_announce_browse_mode"
+        android:entries="@array/pref_sound_or_speech_entries"
+        android:entryValues="@array/pref_sound_or_speech_values"
+        android:key="pref_browse_mode_announcement"
+        android:summary="%s"
         android:title="@string/title_pref_announce_browse_mode" />
     <io.github.aaron_gh.sandfly.material.preference.AccessibilitySuitePreference
         android:key="pref_screen_announcements"

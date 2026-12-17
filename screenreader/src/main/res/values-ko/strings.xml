@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">화면이 꺼지면</string>
     <string name="title_screen_announcements_screen_on">화면이 켜질 때</string>
     <string name="title_screen_announcements_unlock">휴대폰 잠금이 해제될 때</string>
-    <string name="title_pref_say_screen_off">\"화면 꺼짐\" 읽기</string>
-    <string name="title_pref_say_device_unlocked">\"기기 잠금 해제됨\" 읽기</string>
     <string name="title_pref_announce_time">시각</string>
     <string name="title_pref_announce_ringer_mode">벨소리 모드</string>
     <string name="summary_pref_announce_ringer_mode">벨소리가 진동 또는 무음으로 설정되어 있을 때 말하기</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">목록 정보 읽기</string>
     <string name="pref_speak_grid_positions_title">그리드 및 표 정보 읽기</string>
     <string name="pref_speak_role_without_pause_title">항목 유형을 끊지 않고 읽기</string>
-    <string name="title_pref_speak_actions_available">작업 사용 가능 읽기</string>
     <string name="title_pref_overview">SandFly 최근 앱 사용</string>
     <string name="title_pref_overview_newest_last">가장 최근 앱을 아래에 표시</string>
     <string name="title_pref_overview_columns">열</string>
@@ -2275,10 +2272,6 @@
     <string name="vibration_type_effects">햅틱 효과</string>
     <string name="vibration_type_pulses">펄스</string>
     <string name="vibration_type_on_off">켜기/끄기</string>
-    <string name="title_pref_actions_available_sound">작업 사용 가능 소리</string>
-    <string name="value_actions_available_sound_off">사용 안함</string>
-    <string name="value_actions_available_sound_focus">항목에 포커스가 이동할 때</string>
-    <string name="value_actions_available_sound_after_speech">항목을 읽은 후</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

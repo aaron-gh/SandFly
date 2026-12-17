@@ -233,7 +233,7 @@ Pintasan default untuk **Aktifkan atau nonaktifkan mode penjelajahan** adalah:
 | Peta tombol Orca | Tombol SandFly + A |
 | Peta tombol satu tombol ponsel berkeyboard | Tombol SandFly ditekan dua kali, atau Tombol SandFly + Q jika Alt menjadi tombol SandFly |
 
-SandFly memutar suara atau mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif".
+SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Announce browse mode on or off** ke **Putar suara**.
 
 Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol satu tombol ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Berpindah ke tautan berikutnya, tombol kedua** dan **Berpindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Lihat [](#keyboards-phones).
 

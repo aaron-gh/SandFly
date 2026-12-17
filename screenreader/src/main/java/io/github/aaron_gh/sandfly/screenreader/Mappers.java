@@ -50,6 +50,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.VoiceCommandM
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.EventInterpretation;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorAccessibilityHints;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusFeedbackMapper;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.FocusProcessorForTapAndTouchExploration.TypingMethod;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
@@ -262,11 +263,14 @@ public final class Mappers {
               .setFlags(
                   FeedbackItem.FLAG_NO_HISTORY
                       | FeedbackItem.FLAG_FORCE_FEEDBACK_EVEN_IF_AUDIO_PLAYBACK_ACTIVE);
-      Feedback.Part.Builder part = Feedback.Part.builder().speech(announcement, speakOptions);
-      if (((Interpretation.Power) interpretation).fullyCharged) {
-        part.sound(R.raw.full_charge);
+      if (((Interpretation.Power) interpretation).fullyCharged
+          && SoundOrSpeech.FULL_CHARGE.playsSound(
+              SharedPreferencesUtils.getSharedPreferences(context))) {
+        return Feedback.create(
+            eventId, Feedback.Part.builder().sound(R.raw.full_charge).build());
       }
-      return Feedback.create(eventId, part.build());
+      return Feedback.create(
+          eventId, Feedback.Part.builder().speech(announcement, speakOptions).build());
     } else if (interpretation instanceof Interpretation.VoiceCommand) {
       return VoiceCommandMapper.handleSpeechCommand(eventId, variables, depth);
     } else if (interpretation instanceof Interpretation.DirectionNavigation) {

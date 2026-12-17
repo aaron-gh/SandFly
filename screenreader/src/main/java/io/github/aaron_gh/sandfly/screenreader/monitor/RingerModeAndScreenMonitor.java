@@ -50,6 +50,7 @@ import io.github.aaron_gh.sandfly.screenreader.screengrid.ScreenGrid;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.controller.TelevisionNavigationController;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.notificationlist.NotificationListService;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.pause.PauseController;
@@ -367,7 +368,8 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   /** Handles when the device is unlocked. Speaks "Device unlocked" and the items chosen for it. */
   private void handleDeviceUnlocked(EventId eventId) {
     // The Unlock sound has no file of SandFly's own; it plays only when the sound theme gives it one.
-    if (!isWatch) {
+    if (!isWatch
+        && SoundOrSpeech.UNLOCKED.playsSound(SharedPreferencesUtils.getSharedPreferences(service))) {
       pipeline.returnFeedback(eventId, Feedback.part().setSound(Feedback.Sound.create(R.id.unlock)));
     }
     if (AppSpeechFilter.leavesOutReadouts()) {
@@ -381,7 +383,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       } else {
         SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
         final SpannableStringBuilder ttsText = new SpannableStringBuilder();
-        if (ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_UNLOCKED)) {
+        if (SoundOrSpeech.UNLOCKED.speaks(prefs)) {
           ttsText.append(service.getString(R.string.value_device_unlocked));
         }
         // With face or fingerprint unlock, the screen-on readout has just read some of them.
@@ -411,7 +413,12 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
     // REFERTO: Do not have any screen off message and any chime for Android Wear.
     // The screen-off sound plays in every ringer mode, at the volume of SandFly's other sounds; -1
     // for none.
-    final float soundVolume = isWatch ? -1 : 1.0f;
+    final float soundVolume =
+        isWatch
+                || !SoundOrSpeech.SCREEN_OFF.playsSound(
+                    SharedPreferencesUtils.getSharedPreferences(service))
+            ? -1
+            : 1.0f;
 
     // The rest uses the speech queue, the event queues and the status, which only the main thread
     // may use.
@@ -472,7 +479,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private SpannableStringBuilder screenOffText() {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
     final SpannableStringBuilder ttsText = new SpannableStringBuilder();
-    if (ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_SCREEN_OFF)) {
+    if (SoundOrSpeech.SCREEN_OFF.speaks(prefs)) {
       ttsText.append(service.getString(R.string.value_screen_off));
     }
     // Only announce the ringer state and the status if we're not in a call.

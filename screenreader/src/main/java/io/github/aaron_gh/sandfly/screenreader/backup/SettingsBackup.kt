@@ -33,7 +33,9 @@ import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.actor.voicecommands.NotUnderstoodPhrases
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
+import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppShortcutActions
 import io.github.aaron_gh.sandfly.screenreader.labeling.LabelBackup
@@ -721,6 +723,7 @@ object SettingsBackup {
     ScreenAnnouncementSettings.migrateBattery(SharedPreferencesUtils.getSharedPreferences(context))
     RepeatedSymbols.migrate(SharedPreferencesUtils.getSharedPreferences(context))
     TextInsideItemsSetting.migrate(SharedPreferencesUtils.getSharedPreferences(context))
+    SoundOrSpeech.migrateAll(SharedPreferencesUtils.getSharedPreferences(context))
     return true
   }
 
@@ -813,6 +816,10 @@ object SettingsBackup {
       if (TextInsideItemsSetting.OLD_SWITCH in imported) {
         TextInsideItemsSetting.migrate(main, force = true)
       }
+      for (setting in SoundOrSpeech.ALL) {
+        if (setting.oldSwitch in imported) setting.migrate(main, force = true)
+      }
+      ActionsAvailable.migrate(main)
     }
     return true
   }

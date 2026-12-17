@@ -16,7 +16,9 @@
 
 package io.github.aaron_gh.sandfly.screenreader.backup
 
+import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.monitor.ScreenAnnouncementSettings
 
@@ -34,5 +36,7 @@ internal object ReplacedSwitches {
       RepeatedSymbols.OLD_SWITCH to Replaced(RepeatedSymbols.KEY, RepeatedSymbols::oldValue),
       TextInsideItemsSetting.OLD_SWITCH to
         Replaced(TextInsideItemsSetting.KEY, TextInsideItemsSetting::oldValue),
-    )
+      ActionsAvailable.OLD_SPEAK to
+        Replaced(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable::oldValue),
+    ) + SoundOrSpeech.ALL.associate { it.oldSwitch to Replaced(it.key, it::oldValue) }
 }

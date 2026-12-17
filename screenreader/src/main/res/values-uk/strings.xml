@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Коли екран вимикається</string>
     <string name="title_screen_announcements_screen_on">Коли екран увімкнеться</string>
     <string name="title_screen_announcements_unlock">Коли телефон розблоковано</string>
-    <string name="title_pref_say_screen_off">Промовляти \"Екран вимкнено\"</string>
-    <string name="title_pref_say_device_unlocked">Промовляти \"Пристрій розблоковано\"</string>
     <string name="title_pref_announce_time">Час</string>
     <string name="title_pref_announce_ringer_mode">Режим дзвінка</string>
     <string name="summary_pref_announce_ringer_mode">Повідомляти, коли дзвінок налаштовано на вібрацію чи беззвучний режим</string>
@@ -2027,7 +2025,6 @@
     <string name="pref_speak_list_positions_title">Озвучувати відомості про список</string>
     <string name="pref_speak_grid_positions_title">Озвучувати відомості про сітку й таблицю</string>
     <string name="pref_speak_role_without_pause_title">Вимовляти тип елемента без паузи</string>
-    <string name="title_pref_speak_actions_available">Озвучувати «Доступні дії»</string>
     <string name="title_pref_overview">Використовувати огляд SandFly</string>
     <string name="title_pref_overview_newest_last">Найновіший додаток унизу</string>
     <string name="title_pref_overview_columns">Стовпці</string>
@@ -2279,10 +2276,6 @@
     <string name="vibration_type_effects">Тактильні ефекти</string>
     <string name="vibration_type_pulses">Імпульси</string>
     <string name="vibration_type_on_off">Проста вібрація</string>
-    <string name="title_pref_actions_available_sound">Звук «Доступні дії»</string>
-    <string name="value_actions_available_sound_off">Вимкнено</string>
-    <string name="value_actions_available_sound_focus">Коли елемент отримує фокус</string>
-    <string name="value_actions_available_sound_after_speech">Після озвучення елемента</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>
