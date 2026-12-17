@@ -7118,6 +7118,19 @@ public class FocusProcessorForLogicalNavigation {
         ? row : null;
   }
 
+  private void warmMissingRows(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> previous,
+      long readDeadline) {
+    if (BuildVersionUtils.isAtLeastT() && list.getChildCount() >= 4
+        && list.getChildCount() <= 24 && SystemClock.uptimeMillis() < readDeadline
+        && missingSiblings(previous, n -> service.isNodeInCache(n.unwrap()))) {
+      // A successful batch can return the requested row without its siblings. Warm those
+      // direct children in parallel before doing the same checked read in the same order.
+      WindowNodePrefetcher.warmListSiblings(list, service.getPackageName(), readDeadline);
+    }
+  }
+
   /** Allow one row to leave the screen without taking it as a failed sibling prefetch. */
   @VisibleForTesting
   static boolean missingSiblings(
@@ -7186,13 +7199,8 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
     }
-    if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)
-        && BuildVersionUtils.isAtLeastT() && list.getChildCount() >= 4
-        && list.getChildCount() <= 24 && SystemClock.uptimeMillis() < readDeadline
-        && missingSiblings(track.children, n -> service.isNodeInCache(n.unwrap()))) {
-      // A successful batch can return the requested row without its siblings. Warm those
-      // direct children in parallel before doing the same checked read in the same order.
-      WindowNodePrefetcher.warmListSiblings(list, service.getPackageName(), readDeadline);
+    if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)) {
+      warmMissingRows(list, track.children, readDeadline);
     }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
     if (children == null) {
@@ -7922,7 +7930,12 @@ public class FocusProcessorForLogicalNavigation {
           || !readScrollChildren(list, list, readDeadline)) {
         return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      children = childrenOf(list);
+      // The verification read can have the same missing siblings as the first batch.
+      warmMissingRows(list, children, readDeadline);
+      children = childrenOf(list, readDeadline);
+      if (children == null) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
+      }
       position = children.indexOf(row);
       to = position + step;
       if (position < 0 || to < 0 || to >= children.size()
