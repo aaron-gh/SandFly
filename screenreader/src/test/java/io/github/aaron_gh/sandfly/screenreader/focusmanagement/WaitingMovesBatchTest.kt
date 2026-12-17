@@ -23,12 +23,16 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.screenreader.ActorState
+import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -434,6 +438,42 @@ class WaitingMovesBatchTest {
     runWaitingMoves()
     assertEquals(listOf(items[1], items[2], items[4]), focusTargets())
     assertEquals(0, waiting())
+  }
+
+  @Test
+  fun movesQueuedAfterTouchDropsTheRestOfADrainAreBatched() {
+    val items = rows(7)
+    window(items)
+    focusedNode = items.first()
+    startScrollWait()
+    val serial = ReflectionHelpers.getField<Int>(processor, "navigationSerial")
+    ReflectionHelpers.setField(processor, "drainRecoveryQueueAt", serial)
+    repeat(3) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
+    endScrollWait()
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(16))
+    assertEquals(2, waiting())
+    assertEquals(listOf(items[1]), focusTargets())
+
+    val history = AccessibilityFocusActionHistory(org.robolectric.RuntimeEnvironment.getApplication())
+    focusedNode = items[2]
+    history.onAccessibilityFocusAction(
+      items[2], FocusActionInfo.builder().setSourceAction(FocusActionInfo.TOUCH_EXPLORATION).build(),
+      SystemClock.uptimeMillis(), null,
+    )
+    processor.setActorState(ActorState(ActorStateWritable(
+      null, null, null, null, history.reader, null, null, null, null, null, null, null, null, null,
+    )))
+    runWaitingMoves()
+    assertEquals(0, waiting())
+    assertEquals(listOf(items[1]), focusTargets())
+
+    // The navigation serial is still the same, but these are new moves.
+    startScrollWait()
+    repeat(2) { assertTrue(processor.onNavigationAction(action(), EVENT_ID_UNTRACKED)) }
+    endScrollWait()
+    runWaitingMoves()
+    assertEquals(0, waiting())
+    assertEquals(listOf(items[1], items[4]), focusTargets())
   }
 
   @Test

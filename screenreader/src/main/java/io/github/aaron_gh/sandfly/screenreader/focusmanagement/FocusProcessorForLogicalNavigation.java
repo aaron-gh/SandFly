@@ -732,7 +732,7 @@ public class FocusProcessorForLogicalNavigation {
       // Another kind of navigation came first: the swipes waiting for the list would go on from
       // where it leaves focus.
       LogUtils.d(TAG, "Dropping %d waiting swipes for another navigation.", deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
     navigationSerial++;
     return runNavigationAction(navigationAction, eventId);
@@ -963,6 +963,13 @@ public class FocusProcessorForLogicalNavigation {
   private int recoveryMovesLeft;
   private boolean drainingLastScroll;
 
+  private void clearDeferredNavigations() {
+    deferredNavigations.clear();
+    // Dropping moves need not advance the serial. Later arrivals are not part of this drain.
+    drainRecoveryQueueAt = -1;
+    recoveryMovesLeft = 0;
+  }
+
   private void runDeferredNavigations() {
     if (deferredNavigations.isEmpty()) {
       return;
@@ -975,7 +982,7 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.d(
           TAG, "Dropping %d waiting swipes: focus moved by touch or a new screen.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
       return;
     }
     boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
@@ -6742,7 +6749,7 @@ public class FocusProcessorForLogicalNavigation {
       // The waiting swipes belonged to this list. A container or window is not their starting row.
       LogUtils.d(TAG, "Dropping %d waiting swipes after a failed row restore.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
   }
 
