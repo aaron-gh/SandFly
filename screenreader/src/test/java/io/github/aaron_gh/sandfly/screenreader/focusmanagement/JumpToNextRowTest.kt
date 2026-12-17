@@ -22,6 +22,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -49,6 +50,23 @@ class JumpToNextRowTest {
     assertFalse(canCheck(other, 14, 80))
     assertFalse(canCheck(null, 14, 80))
     assertFalse(canCheck(row, 14, 5000))
+  }
+
+  @Test
+  fun aNewerMoveCanReachTheRevealedRowsChildOrItsSiblingInTheScrolledList() {
+    val list = node()
+    val row = node(list)
+    val otherList = node()
+    val reveal = ScrollActionRecord(1, null, list, ScrollActionRecord.ACTION_AUTO_SCROLL, 10,
+      ScrollActionRecord.FOCUS)
+    fun accepts(parent: AccessibilityNodeInfoCompat?) =
+      FocusProcessorForLogicalNavigation.continuesFromReveal(row, parent, reveal)
+    assertTrue(accepts(row))
+    assertTrue(accepts(list))
+    assertFalse(accepts(null))
+    assertFalse(accepts(otherList))
+    assertFalse(FocusProcessorForLogicalNavigation.continuesFromReveal(node(otherList), list, reveal))
+    assertFalse(FocusProcessorForLogicalNavigation.continuesFromReveal(row, list, null))
   }
 
   @Test

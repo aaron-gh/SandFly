@@ -1316,7 +1316,11 @@ public class FocusProcessorForLogicalNavigation {
             && latest.refresh()
             && latest.isAccessibilityFocused()
             && AccessibilityNodeInfoUtils.isVisible(latest)
-            && (recentScroll || (pivot != null && pivot.equals(latest.getParent())))) {
+            && (recentScroll
+                || (pivot != null
+                    && continuesFromReveal(
+                        pivot, latest.getParent(),
+                        focusedRowReveal == null ? null : focusedRowReveal.record)))) {
           LogUtils.d(TAG, "Continuing from the native focus set after the scroll.");
           pivot = latest;
         }
@@ -6041,6 +6045,20 @@ public class FocusProcessorForLogicalNavigation {
       int currentSerial,
       long elapsed) {
     return currentSerial == revealSerial + 2 && row.equals(pivot) && elapsed < MAX_DEFER_MS;
+  }
+
+  /** The move after exposing a row can land inside that row or on its sibling. */
+  @VisibleForTesting
+  static boolean continuesFromReveal(
+      AccessibilityNodeInfoCompat row,
+      @Nullable AccessibilityNodeInfoCompat parent,
+      @Nullable ScrollActionRecord reveal) {
+    if (row.equals(parent)) {
+      return true;
+    }
+    return reveal != null && parent != null
+        && reveal.scrolledNodeMatches(parent)
+        && parent.equals(row.getParent());
   }
 
   private boolean canJumpAfterFocusedRowReveal(
