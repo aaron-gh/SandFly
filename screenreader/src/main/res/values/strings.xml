@@ -9164,7 +9164,7 @@
     <string name="math_editor_title">Insert math</string>
     <!-- Label of the field where the user types, dictates or brailles math. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_input">Math</string>
-    <!-- Hint in the empty math field: examples of what can be typed. Translate the words; keep x^2/2 and LaTeX. [CHAR_LIMIT=NONE] -->
+    <!-- Hint in the empty math field: examples of what can be typed. Don't translate "x squared over 2": the math field reads English words only. Keep x^2/2; translate "or" and keep LaTeX. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_input_hint">x squared over 2, x^2/2 or LaTeX</string>
     <!-- Check box: the braille keyboard types braille cells, read as Nemeth Code. [CHAR_LIMIT=NONE] -->
     <string name="math_editor_nemeth_input">Type Nemeth braille</string>
