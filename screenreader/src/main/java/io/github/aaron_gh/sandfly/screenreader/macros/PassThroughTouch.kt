@@ -32,7 +32,6 @@ import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Feedback.PassThroughMode.Action.LOCK_PASS_THROUGH
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
-import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.libraries.utils.device.ScreenUtils
 import io.github.aaron_gh.sandfly.libraries.utils.log.LogUtils
@@ -62,12 +61,6 @@ object PassThroughTouch {
    * far beside it, then back. Far less than the touch slop, so apps take it as a touch held still.
    */
   const val NUDGE_PX = 1f
-
-  /** How often [afterLift] looks again for the finger to lift. */
-  const val LIFT_POLL_MS = 50L
-
-  /** How long [afterLift] waits for the finger to lift before it gives up. */
-  const val MAX_LIFT_WAIT_MS = 10_000L
 
   private val main = Handler(Looper.getMainLooper())
 
@@ -167,47 +160,6 @@ object PassThroughTouch {
       PASS_THROUGH_WAIT_MS,
     )
     return true
-  }
-
-  /**
-   * Whether a finger is on the screen. Before Android 13, which has no gesture detection to tell,
-   * always false.
-   */
-  @JvmStatic
-  fun isFingerDown(): Boolean =
-    Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && TouchInteractionMonitor.isFingerDown()
-
-  /**
-   * Calls [then] with true once [fingerDown] is false, at once when it already is and otherwise
-   * looking every [LIFT_POLL_MS] through [handler]; or with false when [stopped] turns true first or
-   * a finger is still down after [MAX_LIFT_WAIT_MS]. A touch dispatched while the finger of a hold
-   * gesture is still down lands inside that touch, where touch exploration takes it instead of the
-   * app.
-   */
-  internal fun afterLift(
-    handler: Handler = main,
-    fingerDown: () -> Boolean = ::isFingerDown,
-    stopped: () -> Boolean,
-    then: (Boolean) -> Unit,
-  ) {
-    if (!fingerDown()) return then(!stopped())
-    val deadline = SystemClock.uptimeMillis() + MAX_LIFT_WAIT_MS
-    handler.postDelayed(
-      object : Runnable {
-        override fun run() {
-          when {
-            stopped() -> then(false)
-            !fingerDown() -> then(true)
-            SystemClock.uptimeMillis() >= deadline -> {
-              LogUtils.w(TAG, "Touch not made: a finger stayed on the screen")
-              then(false)
-            }
-            else -> handler.postDelayed(this, LIFT_POLL_MS)
-          }
-        }
-      },
-      LIFT_POLL_MS,
-    )
   }
 
   /** Takes the pass-through lock over the whole screen for a touch, or shares it. */
