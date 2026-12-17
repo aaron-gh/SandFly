@@ -183,7 +183,7 @@ object TileCommands {
     Thread({
         val tiles =
           try {
-            SystemTiles.read()?.takeIf { it.isNotEmpty() }
+            SystemTiles.read(context)?.takeIf { it.isNotEmpty() }
           } catch (e: Throwable) {
             null
           }
