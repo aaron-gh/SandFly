@@ -424,6 +424,7 @@
   <string name="shortcut_toggle_braille_display">Включение или отключение дисплея Брайля</string>
   <string name="shortcut_announce_current_time_and_date">Произнести текущую дату и время</string>
   <string name="shortcut_announce_battery_state">Произнести уровень заряда батареи (в процентах)</string>
+  <string name="shortcut_speak_current_time">Произнести текущее время</string>
   <string name="shortcut_announce_current_title">Произнести название окна</string>
   <string name="shortcut_speech_pitch_increase">Повысить тон голоса</string>
   <string name="shortcut_speech_pitch_decrease">Понизить тон голоса</string>
@@ -1863,6 +1864,7 @@
     <string name="wallpaper_image_failed">Не удается использовать это изображение</string>
     <string name="title_pref_swipe_hold_time">Время удержания после свайпа</string>
     <string name="shortcut_touch_click_action">Активировать нажатием</string>
+    <string name="title_pref_swipe_hold_on_lift">Выполнять свайп с удержанием после отрыва пальца</string>
     <string name="title_pref_shortcut_up_and_hold">Вверх с удержанием</string>
     <string name="title_pref_shortcut_down_and_hold">Вниз с удержанием</string>
     <string name="title_pref_shortcut_left_and_hold">Влево с удержанием</string>
