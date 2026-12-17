@@ -6271,9 +6271,9 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
-   * Showing a clipped row and moving into one of its controls can finish before the focus event
-   * for that control arrives. Only the next move can still start from the row in this sequence.
-   * Check the control with the app before using it, just as after a normal list scroll.
+   * A move from a newly revealed row to one of its controls or to a sibling can finish before
+   * the focus event arrives. Only the next move can still start from the revealed row here.
+   * Check the new focus with the app before using it, just as after a normal list scroll.
    */
   private boolean mayStillReportRevealedRow(
       NavigationAction action, @Nullable AccessibilityNodeInfoCompat pivot) {
