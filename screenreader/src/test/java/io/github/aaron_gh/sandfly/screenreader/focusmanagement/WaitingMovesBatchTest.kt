@@ -219,6 +219,78 @@ class WaitingMovesBatchTest {
     assertEquals(0, waiting())
   }
 
+  /** The app returns the first row, but the batch leaves two siblings out of the cache. */
+  @org.robolectric.annotation.Implements(android.accessibilityservice.AccessibilityService::class)
+  class PartialCache : org.robolectric.shadows.ShadowAccessibilityService() {
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun clearCachedSubtree(node: AccessibilityNodeInfo) = true
+
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun isNodeInCache(node: AccessibilityNodeInfo) = node.text !in setOf("Row 2", "Row 3")
+  }
+
+  @org.robolectric.annotation.Implements(AccessibilityNodeInfo::class)
+  class BatchRead : org.robolectric.shadows.ShadowAccessibilityNodeInfo() {
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? {
+      if (flags == 0) reads[index] = SystemClock.uptimeMillis()
+      return getChild(index)
+    }
+
+    companion object {
+      val reads = java.util.concurrent.ConcurrentHashMap<Int, Long>()
+    }
+  }
+
+  @Suppress("DEPRECATION")
+  @Test
+  @Config(shadows = [PartialCache::class, BatchRead::class])
+  fun aScrollFrameReadsMissingSiblingsBeforeFocusingTheNextRow() {
+    val items = rows(5)
+    val root = window(items)
+    val list = root.children.single()
+    list.unwrap().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      packageName = "app"
+      setBoundsInScreen(Rect(0, 300, 200, 700))
+      collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(10, 1, false)
+    }
+    shadowOf(list.unwrap()).setRefreshReturnValue(true)
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.forEachIndexed { index, item ->
+      item.unwrap().collectionItemInfo =
+        AccessibilityNodeInfo.CollectionItemInfo.obtain(index, 1, 0, 1, false, false)
+      item.unwrap().setBoundsInParent(Rect(0, 0, 200, 100))
+      shadowOf(item.unwrap()).setRefreshReturnValue(true)
+      if (index < 4) shadowOf(list.unwrap()).addChild(item.unwrap())
+    }
+    val pivot = items[3]
+    focusedNode = pivot
+    pivot.isAccessibilityFocused = true
+    list.children.removeAt(4)
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    assertEquals(1, scrolls().size)
+    val page = scrolls().single().nodeCompat()!!
+    val before = page.childCount
+    items.forEachIndexed { i, item ->
+      item.setBoundsInScreen(Rect(0, 200 + i * 100, 200, 300 + i * 100))
+    }
+    shadowOf(list.unwrap()).addChild(items.last().unwrap())
+    if (page.unwrap() !== list.unwrap() && page.childCount == before) {
+      shadowOf(page.unwrap()).addChild(items.last().unwrap())
+    }
+    list.add(items.last())
+    BatchRead.reads.clear()
+    val start = SystemClock.uptimeMillis()
+    runWaitingMoves()
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
+    val deadline = FocusProcessorForLogicalNavigation.itemReadDeadline(start, true)
+    for (index in 2..3) assertTrue(BatchRead.reads.getValue(index) in start until deadline)
+  }
+
   @Test
   fun waitingMovesBackFocusOnlyTheLastItem() {
     val rows = rows(6)
