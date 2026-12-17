@@ -42,6 +42,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TraversalTreeCach
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo;
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader;
 import io.github.aaron_gh.sandfly.screenreader.notifications.Outcome;
+import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
@@ -400,6 +401,10 @@ public class EventFilter {
                       .getPackageName()
                       .contentEquals(String.valueOf(event.getPackageName()))))) {
         LogUtils.d(TAG, "Leaving a notification of %s to the listener", event.getPackageName());
+        if (notification != null && Notification.CATEGORY_CALL.equals(notification.category)) {
+          ReportNotes.calls.add(
+              "Call notification of " + event.getPackageName() + " left to the listener");
+        }
         return;
       }
       boolean isCall =
@@ -425,18 +430,23 @@ public class EventFilter {
       // Do Not Disturb silences calls it doesn't let through. Toasts still answer what the user
       // just did.
       if (isCall && dnd && !NotificationReader.callAllowedDuringDnd(event, notification)) {
-        LogUtils.d(TAG, "Do not announce call: DND is enabled");
+        if (isIncomingCall) {
+          callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_DND);
+        } else {
+          LogUtils.d(TAG, "Do not announce call: DND is enabled");
+        }
         return;
       }
       if (isIncomingCall && !callerAnnouncer.announcesIncomingCalls()) {
-        LogUtils.d(TAG, "Do not announce call: Announce caller is off");
+        callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_OFF);
         return;
       }
       if (isIncomingCall && !callerAnnouncer.onIncomingCallAnnounced()) {
-        LogUtils.d(TAG, "Do not announce call: announced the number of times chosen");
+        callerAnnouncer.noteNotAnnounced(CallerAnnouncer.NOT_ANNOUNCED_COUNT);
         return;
       }
       if (isIncomingCall) {
+        callerAnnouncer.noteAnnounced();
         NotificationReader.noteCall(event, notification);
       } else if (!isCall && (notification != null)) {
         NotificationReader.playOwnNotificationSound(event, notification, dnd);
