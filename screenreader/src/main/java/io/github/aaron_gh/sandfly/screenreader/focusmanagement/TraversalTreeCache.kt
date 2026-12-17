@@ -414,8 +414,10 @@ object TraversalTreeCache {
    *
    * The content change that removes a node usually throws the saved order away as well — an ad slot
    * collapsing sends a content change of the undefined type, which is structural here — so a fresh
-   * order is built when there is none. That build is on the swiping thread, but it happens only on
-   * the rare path where the focused node disappeared, and a swipe would have built an order anyway.
+   * order is built when there is none. That build is on the swiping thread, so the window's nodes
+   * are read first in one request, as a swipe reads them before building its order: read one at a
+   * time, they took about a quarter of a second in a banking app's list, whose content changes
+   * can take the focused item away between swipes.
    */
   @JvmStatic
   @JvmOverloads
@@ -429,7 +431,11 @@ object TraversalTreeCache {
     }
     val order =
       strategy?.takeIf { root == this.root }
-        ?: runCatching { OrderedTraversalStrategy(root) }.getOrNull()
+        ?: runCatching {
+            ownPackage?.let { WindowNodePrefetcher.prefetchWindow(root, it) }
+            OrderedTraversalStrategy(root)
+          }
+          .getOrNull()
         ?: return null
     val bounds = Rect()
     val away = scrolledAwayBounds
