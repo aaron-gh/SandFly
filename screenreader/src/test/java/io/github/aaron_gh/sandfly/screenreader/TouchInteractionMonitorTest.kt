@@ -20,8 +20,10 @@ import android.accessibilityservice.AccessibilityGestureEvent
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP
 import android.accessibilityservice.AccessibilityService.GESTURE_DOUBLE_TAP_AND_HOLD
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_DOWN
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_LEFT
 import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_RIGHT
+import android.accessibilityservice.AccessibilityService.GESTURE_SWIPE_UP
 import android.accessibilityservice.TouchInteractionController
 import android.accessibilityservice.TouchInteractionController.STATE_CLEAR
 import android.accessibilityservice.TouchInteractionController.STATE_DELEGATING
@@ -1412,6 +1414,41 @@ class TouchInteractionMonitorTest {
     runUntil(700)
 
     assertEquals(listOf(GESTURE_DOUBLE_TAP), service.gestures)
+    assertEquals(listOf<Thread>(), reporter.requests)
+  }
+
+  /** A one-finger swipe from (160, [fromY]) to (160, [toY]), starting at [timeMs]. */
+  private fun verticalSwipeAt(fromY: Float, toY: Float, timeMs: Long) {
+    stateChangeAt(STATE_TOUCH_INTERACTING, timeMs)
+    touchAt(ACTION_DOWN, 160f, fromY, timeMs)
+    for (step in 1..6) {
+      touchAt(ACTION_MOVE, 160f, fromY + (toY - fromY) * step / 6, timeMs + 15 * step)
+    }
+    touchAt(ACTION_UP, 160f, toY, timeMs + 100)
+    stateChangeAt(STATE_CLEAR, timeMs + 120)
+  }
+
+  @Test
+  fun eachSwipeWithinTheFocusedItemStartsTheDoubleTapTimeAgainAfterContentScrolled() {
+    SharedPreferencesUtils.getSharedPreferences(service)
+      .edit()
+      .putString(service.getString(R.string.pref_double_tap_after_swipe_time_key), "2000")
+      .commit()
+    singleTapToActivateAfterASwipe()
+    // Content scrolled, such as to show the focused item, so single taps forget where it is.
+    monitor.onContentMoved()
+    verticalSwipeAt(600f, 900f, 1000)
+    runUntil(2000)
+    verticalSwipeAt(900f, 600f, 2000)
+    runUntil(3000)
+    stateChangeAt(STATE_TOUCH_INTERACTING, 3000)
+    touchAt(ACTION_DOWN, 160f, 200f, 3000)
+    touchAt(ACTION_UP, 160f, 200f, 3050)
+    touchAt(ACTION_DOWN, 160f, 200f, 3150)
+    touchAt(ACTION_UP, 160f, 200f, 3200)
+    runUntil(3700)
+
+    assertEquals(listOf(GESTURE_SWIPE_DOWN, GESTURE_SWIPE_UP, GESTURE_DOUBLE_TAP), service.gestures)
     assertEquals(listOf<Thread>(), reporter.requests)
   }
 
