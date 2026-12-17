@@ -25,6 +25,7 @@ import androidx.annotation.WorkerThread
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 import io.github.aaron_gh.sandfly.screenreader.commands.RemovedCommands
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.RepeatedSymbols
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.TextInsideItemsSetting
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.ItemGestures
@@ -426,6 +427,7 @@ object SyncParts {
         ScreenAnnouncementSettings.migrateBattery(prefs)
         RepeatedSymbols.migrate(prefs)
         TextInsideItemsSetting.migrate(prefs)
+        SoundOrSpeech.migrateAll(prefs)
       }
     }
   }

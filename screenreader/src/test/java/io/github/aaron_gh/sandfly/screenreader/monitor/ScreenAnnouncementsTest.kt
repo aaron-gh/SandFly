@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.monitor
 
 import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech
 import io.github.aaron_gh.sandfly.screenreader.status.StatusItem
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
@@ -50,11 +51,9 @@ class ScreenAnnouncementsTest {
   @Test
   fun byDefaultSandFlySaysWhatItAlwaysHas() {
     val prefs = FakeSharedPreferences()
-    assertTrue(ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_SCREEN_OFF))
     assertTrue(
       ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SCREEN_OFF_RINGER)
     )
-    assertTrue(ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_UNLOCKED))
     assertTrue(
       ScreenAnnouncementSettings.isOn(
         prefs,
@@ -70,8 +69,10 @@ class ScreenAnnouncementsTest {
   @Test
   fun aSwitchTurnedOffIsRead() {
     val prefs = FakeSharedPreferences()
-    prefs.edit().putBoolean(ScreenAnnouncementSettings.SAY_SCREEN_OFF, false).apply()
-    assertFalse(ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SAY_SCREEN_OFF))
+    prefs.edit().putBoolean(ScreenAnnouncementSettings.SCREEN_OFF_RINGER, false).apply()
+    assertFalse(
+      ScreenAnnouncementSettings.isOn(prefs, ScreenAnnouncementSettings.SCREEN_OFF_RINGER)
+    )
   }
 
   @Test
@@ -352,12 +353,12 @@ class ScreenAnnouncementsTest {
     assertEquals(onTitles, itemKeys(ScreenEvent.UNLOCK).map { unlock.getValue(it) })
     // Plus the event's own switches.
     assertEquals(
-      setOf(ScreenAnnouncementSettings.SAY_SCREEN_OFF, ScreenAnnouncementSettings.SCREEN_OFF_RINGER),
+      setOf(SoundOrSpeech.SCREEN_OFF.key, ScreenAnnouncementSettings.SCREEN_OFF_RINGER),
       off.keys - itemKeys(ScreenEvent.SCREEN_OFF).toSet(),
     )
     assertEquals(emptySet<String>(), on.keys - itemKeys(ScreenEvent.SCREEN_ON).toSet())
     assertEquals(
-      setOf(ScreenAnnouncementSettings.SAY_UNLOCKED),
+      setOf(SoundOrSpeech.UNLOCKED.key),
       unlock.keys - itemKeys(ScreenEvent.UNLOCK).toSet(),
     )
   }

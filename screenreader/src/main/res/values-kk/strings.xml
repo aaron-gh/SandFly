@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Экран өшкенде</string>
     <string name="title_screen_announcements_screen_on">Экран қосылғанда</string>
     <string name="title_screen_announcements_unlock">Телефон құлпы ашылған кезде</string>
-    <string name="title_pref_say_screen_off">\"Экран өшірулі\" деп айту</string>
-    <string name="title_pref_say_device_unlocked">\"Құрылғы құлпы ашылды\" деп айту</string>
     <string name="title_pref_announce_time">Уақыт</string>
     <string name="title_pref_announce_ringer_mode">Қоңырау режимі</string>
     <string name="summary_pref_announce_ringer_mode">Қоңырау діріл немесе дыбыссыз күйге қойылғанда айту</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Тізім туралы ақпаратты айту</string>
     <string name="pref_speak_grid_positions_title">Тор және кесте туралы ақпаратты айту</string>
     <string name="pref_speak_role_without_pause_title">Элемент түрін кідіртпей айту</string>
-    <string name="title_pref_speak_actions_available">«Әрекеттер қолжетімді» деп айту</string>
     <string name="title_pref_overview">SandFly шолуын пайдалану</string>
     <string name="title_pref_overview_newest_last">Соңғы қолданба төменде</string>
     <string name="title_pref_overview_columns">Бағандар</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Хаптикалық әсерлер</string>
     <string name="vibration_type_pulses">Импульстер</string>
     <string name="vibration_type_on_off">Қосу және өшіру</string>
-    <string name="title_pref_actions_available_sound">«Әрекеттер қолжетімді» дыбысы</string>
-    <string name="value_actions_available_sound_off">Өшірулі</string>
-    <string name="value_actions_available_sound_focus">Элементке назар аударылғанда</string>
-    <string name="value_actions_available_sound_after_speech">Элемент айтылғаннан кейін</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

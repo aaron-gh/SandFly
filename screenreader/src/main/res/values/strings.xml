@@ -816,10 +816,10 @@
     <string name="title_screen_announcements_screen_on">When the screen turns on</string>
     <!-- Heading for the settings used when the phone is unlocked. [CHAR LIMIT=NONE] -->
     <string name="title_screen_announcements_unlock">When the phone is unlocked</string>
-    <!-- Switch to say "Screen off" when the screen turns off. [CHAR LIMIT=NONE] -->
-    <string name="title_pref_say_screen_off">Say \"Screen off\"</string>
-    <!-- Switch to say "Device unlocked" when the phone is unlocked. [CHAR LIMIT=NONE] -->
-    <string name="title_pref_say_device_unlocked">Say \"Device unlocked\"</string>
+    <!-- List: when the screen turns off, the Screen off sound plays, "Screen off" is spoken, or neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_screen_off_announcement">Screen off</string>
+    <!-- List: when the phone is unlocked, the Unlock sound plays, "Device unlocked" is spoken, or neither. [CHAR LIMIT=NONE] -->
+    <string name="title_pref_unlock_announcement">Device unlocked</string>
     <!-- Switch to say the time when the screen turns on. [CHAR LIMIT=NONE] -->
     <string name="title_pref_announce_time">Time</string>
     <!-- Choice for when the battery level is said when the screen turns on: never. [CHAR LIMIT=40] -->
@@ -1189,8 +1189,8 @@
       <item>@string/value_webview</item>
       <item>@string/item_type_other</item>
     </string-array>
-    <!-- Switch: "Actions available" is spoken after an item with actions of its app, such as Reply on a chat message. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
-    <string name="title_pref_speak_actions_available">Speak Actions available</string>
+    <!-- List: for an item with actions of its app, such as Reply on a chat message, the Actions available sound plays, "Actions available" is spoken, or neither. Keep "Actions available" as in value_actions_available. [CHAR_LIMIT=NONE] -->
+    <string name="title_pref_actions_available">Actions available</string>
     <!-- Switch: the cursor position is spoken when a text field gets input focus or is activated, such as "Insertion point at end". [CHAR_LIMIT=NONE] -->
     <string name="title_pref_speak_insertion_point">Speak insertion point</string>
     <!-- Spoken when the cursor of a text field is before the first character, or the field is empty. [CHAR_LIMIT=NONE] -->
@@ -2396,14 +2396,16 @@
         <item>@string/vibration_type_on_off</item>
         <item>@string/vibration_type_heavy_click</item>
     </string-array>
-    <!-- List setting: when the Actions available sound plays for an item with actions of its app. [CHAR_LIMIT=NONE] -->
-    <string name="title_pref_actions_available_sound">Actions available sound</string>
-    <!-- Actions available sound: the sound doesn't play. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_off">Off</string>
-    <!-- Actions available sound: plays with the focus sound. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_focus">When the item gets focus</string>
-    <!-- Actions available sound: plays once the item's speech ends. [CHAR_LIMIT=NONE] -->
-    <string name="value_actions_available_sound_after_speech">After the item is spoken</string>
+    <!-- Actions available: the Actions available sound plays with the focus sound. [CHAR_LIMIT=NONE] -->
+    <string name="value_actions_available_sound_on_focus">Play sound on focus</string>
+    <!-- Actions available: the Actions available sound plays once the item's speech ends. [CHAR_LIMIT=NONE] -->
+    <string name="value_actions_available_sound_after_item">Play sound after speech</string>
+    <!-- Announcement lists, such as Announce full charge: the announcement's sound plays instead of speech. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_sound">Play sound</string>
+    <!-- Announcement lists, such as Announce full charge: the announcement is spoken, without its sound. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_speech">Speak</string>
+    <!-- Announcement lists, such as Announce full charge: neither the sound nor the speech. [CHAR_LIMIT=NONE] -->
+    <string name="value_sound_or_speech_off">Off</string>
     <!--
       Source: Preference for whether to provide sound feedback in response to system events.
       Description: The user can check or not check this. [CHAR LIMIT=25]

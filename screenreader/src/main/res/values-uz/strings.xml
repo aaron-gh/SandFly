@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Ekran oʻchganda</string>
     <string name="title_screen_announcements_screen_on">Ekran yoqilganda</string>
     <string name="title_screen_announcements_unlock">Telefon qulfdan chiqarilganda</string>
-    <string name="title_pref_say_screen_off">“Ekran oʻchirildi” deb aytish</string>
-    <string name="title_pref_say_device_unlocked">“Qurilma qulfdan chiqarildi” deb aytish</string>
     <string name="title_pref_announce_time">Vaqt</string>
     <string name="title_pref_announce_ringer_mode">Qoʻngʻiroq rejimi</string>
     <string name="summary_pref_announce_ringer_mode">Qoʻngʻiroq tebranish yoki ovozsiz rejimga qoʻyilganda aytish</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Roʻyxat haqidagi maʼlumotni aytish</string>
     <string name="pref_speak_grid_positions_title">Setka va jadval haqidagi maʼlumotni aytish</string>
     <string name="pref_speak_role_without_pause_title">Element turini pauzasiz aytish</string>
-    <string name="title_pref_speak_actions_available">“Amallar mavjud” aytilsin</string>
     <string name="title_pref_overview">SandFly umumiy koʻrinishidan foydalanish</string>
     <string name="title_pref_overview_newest_last">Eng yangi ilova pastda</string>
     <string name="title_pref_overview_columns">Ustunlar</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptik effektlar</string>
     <string name="vibration_type_pulses">Impulslar</string>
     <string name="vibration_type_on_off">Yoqish va oʻchirish</string>
-    <string name="title_pref_actions_available_sound">“Amallar mavjud” ovozi</string>
-    <string name="value_actions_available_sound_off">Oʻchiq</string>
-    <string name="value_actions_available_sound_focus">Element fokusga olinganda</string>
-    <string name="value_actions_available_sound_after_speech">Element aytilgandan keyin</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

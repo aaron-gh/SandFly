@@ -20,6 +20,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import io.github.aaron_gh.sandfly.screenreader.directtouch.FakeSharedPreferences
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -95,25 +96,54 @@ class ActionsAvailableTest {
   }
 
   @Test
-  fun bothSettingsKeepTheDefaultBehaviour() {
+  fun theSoundPlaysOnFocusByDefault() {
     val prefs = FakeSharedPreferences()
+    assertTrue(ActionsAvailable.isSoundOn(prefs))
     assertFalse(ActionsAvailable.isSpoken(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
-    prefs
-      .edit()
-      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
-      .putBoolean(ActionsAvailable.PREF_SPEAK, true)
-      .apply()
-    assertTrue(ActionsAvailable.isSoundAfterSpeech(prefs))
-    assertTrue(ActionsAvailable.isSpoken(prefs))
   }
 
   @Test
-  fun soundIsOnUntilTurnedOff() {
+  fun speechReplacesTheSound() {
     val prefs = FakeSharedPreferences()
-    assertTrue(ActionsAvailable.isSoundOn(prefs))
+    prefs.edit().putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.SPEECH).apply()
+    assertTrue(ActionsAvailable.isSpoken(prefs))
+    assertFalse(ActionsAvailable.isSoundOn(prefs))
+  }
+
+  @Test
+  fun offPlaysNothing() {
+    val prefs = FakeSharedPreferences()
     prefs.edit().putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_OFF).apply()
     assertFalse(ActionsAvailable.isSoundOn(prefs))
     assertFalse(ActionsAvailable.isSoundAfterSpeech(prefs))
+    assertFalse(ActionsAvailable.isSpoken(prefs))
+  }
+
+  @Test
+  fun theOldSpeakSwitchBecomesSpeech() {
+    val prefs = FakeSharedPreferences()
+    prefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
+      .putBoolean(ActionsAvailable.OLD_SPEAK, true)
+      .apply()
+    assertTrue(ActionsAvailable.isSpoken(prefs))
+    ActionsAvailable.migrate(prefs)
+    assertFalse(prefs.contains(ActionsAvailable.OLD_SPEAK))
+    assertEquals(ActionsAvailable.SPEECH, ActionsAvailable.read(prefs))
+  }
+
+  @Test
+  fun theOldSpeakSwitchOffKeepsTheTiming() {
+    val prefs = FakeSharedPreferences()
+    prefs
+      .edit()
+      .putString(ActionsAvailable.PREF_SOUND_TIMING, ActionsAvailable.TIMING_AFTER_SPEECH)
+      .putBoolean(ActionsAvailable.OLD_SPEAK, false)
+      .apply()
+    ActionsAvailable.migrate(prefs)
+    assertFalse(prefs.contains(ActionsAvailable.OLD_SPEAK))
+    assertEquals(ActionsAvailable.TIMING_AFTER_SPEECH, ActionsAvailable.read(prefs))
   }
 }

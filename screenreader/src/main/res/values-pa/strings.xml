@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">ਜਦੋਂ ਸਕ੍ਰੀਨ ਬੰਦ ਹੋ ਜਾਂਦੀ ਹੈ</string>
     <string name="title_screen_announcements_screen_on">ਜਦੋਂ ਸਕ੍ਰੀਨ ਚਾਲੂ ਹੁੰਦੀ ਹੈ</string>
     <string name="title_screen_announcements_unlock">ਜਦੋਂ ਫ਼ੋਨ ਅਨਲੌਕ ਹੁੰਦਾ ਹੈ</string>
-    <string name="title_pref_say_screen_off">\"ਸਕ੍ਰੀਨ ਬੰਦ\" ਕਹੋ</string>
-    <string name="title_pref_say_device_unlocked">\"ਡਿਵਾਈਸ ਅਨਲੌਕ\" ਕਹੋ</string>
     <string name="title_pref_announce_time">ਸਮਾਂ</string>
     <string name="title_pref_announce_ringer_mode">ਰਿੰਗਰ ਮੋਡ</string>
     <string name="summary_pref_announce_ringer_mode">ਜਦੋਂ ਰਿੰਗਰ ਵਾਈਬ੍ਰੇਟ ਜਾਂ ਸਾਈਲੈਂਟ \'ਤੇ ਸੈੱਟ ਹੁੰਦਾ ਹੈ ਤਾਂ ਦੱਸਦਾ ਹੈ</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">ਸੂਚੀ ਦੀ ਜਾਣਕਾਰੀ ਬੋਲੋ</string>
     <string name="pref_speak_grid_positions_title">ਗ੍ਰਿਡ ਅਤੇ ਸਾਰਣੀ ਦੀ ਜਾਣਕਾਰੀ ਬੋਲੋ</string>
     <string name="pref_speak_role_without_pause_title">ਆਈਟਮ ਦੀ ਕਿਸਮ ਬਿਨਾਂ ਵਿਰਾਮ ਦੇ ਬੋਲੋ</string>
-    <string name="title_pref_speak_actions_available">ਕਾਰਵਾਈਆਂ ਉਪਲਬਧ ਹਨ ਬੋਲੋ</string>
     <string name="title_pref_overview">SandFly ਦੀ ਰੂਪ-ਰੇਖਾ ਵਰਤੋ</string>
     <string name="title_pref_overview_newest_last">ਸਭ ਤੋਂ ਨਵੀਂ ਐਪ ਹੇਠਾਂ</string>
     <string name="title_pref_overview_columns">ਕਾਲਮ</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">ਹੈਪਟਿਕ ਪ੍ਰਭਾਵ</string>
     <string name="vibration_type_pulses">ਪਲਸਾਂ</string>
     <string name="vibration_type_on_off">ਸਿਰਫ਼ ਚਾਲੂ ਅਤੇ ਬੰਦ</string>
-    <string name="title_pref_actions_available_sound">ਕਾਰਵਾਈਆਂ ਉਪਲਬਧ ਹਨ ਦੀ ਆਵਾਜ਼</string>
-    <string name="value_actions_available_sound_off">ਬੰਦ ਹੈ</string>
-    <string name="value_actions_available_sound_focus">ਜਦੋਂ ਆਈਟਮ \'ਤੇ ਫੋਕਸ ਹੁੰਦਾ ਹੈ</string>
-    <string name="value_actions_available_sound_after_speech">ਆਈਟਮ ਬੋਲੇ ਜਾਣ ਤੋਂ ਬਾਅਦ</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

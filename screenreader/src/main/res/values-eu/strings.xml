@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Pantaila itzaltzean</string>
     <string name="title_screen_announcements_screen_on">Pantaila piztean</string>
     <string name="title_screen_announcements_unlock">Telefonoa desblokeatzean</string>
-    <string name="title_pref_say_screen_off">Esan \"Pantaila itzalita dago\"</string>
-    <string name="title_pref_say_device_unlocked">Esan \"Gailua desblokeatu da\"</string>
     <string name="title_pref_announce_time">Ordua</string>
     <string name="title_pref_announce_ringer_mode">Tonu-jotzailearen modua</string>
     <string name="summary_pref_announce_ringer_mode">Esan tonu-jotzailea dardara moduan edo isilik dagoenean</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Esan zerrenden informazioa</string>
     <string name="pref_speak_grid_positions_title">Esan sareten eta taulen informazioa</string>
     <string name="pref_speak_role_without_pause_title">Esan elementu-mota etenaldirik gabe</string>
-    <string name="title_pref_speak_actions_available">Irakurri ozen Ekintzak erabilgarri daude</string>
     <string name="title_pref_overview">Erabili SandFly-ren ikuspegi orokorra</string>
     <string name="title_pref_overview_newest_last">Azken aplikazioa behean</string>
     <string name="title_pref_overview_columns">Zutabeak</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Efektu haptikoak</string>
     <string name="vibration_type_pulses">Pultsuak</string>
     <string name="vibration_type_on_off">Piztu eta itzali</string>
-    <string name="title_pref_actions_available_sound">Ekintzak erabilgarri daude adierazteko soinua</string>
-    <string name="value_actions_available_sound_off">Desaktibatuta</string>
-    <string name="value_actions_available_sound_focus">Elementua fokuratzen denean</string>
-    <string name="value_actions_available_sound_after_speech">Elementua irakurri ondoren</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

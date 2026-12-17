@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Quando lo schermo si spegne</string>
     <string name="title_screen_announcements_screen_on">Quando lo schermo si accende</string>
     <string name="title_screen_announcements_unlock">Quando il telefono viene sbloccato</string>
-    <string name="title_pref_say_screen_off">Leggi \"Schermo spento\"</string>
-    <string name="title_pref_say_device_unlocked">Leggi \"Dispositivo sbloccato\"</string>
     <string name="title_pref_announce_time">Ora</string>
     <string name="title_pref_announce_ringer_mode">Modalità suoneria</string>
     <string name="summary_pref_announce_ringer_mode">Annunciare quando la suoneria è impostata su vibrazione o silenziosa</string>
@@ -2023,7 +2021,6 @@
     <string name="pref_speak_list_positions_title">Pronuncia informazioni sulle liste</string>
     <string name="pref_speak_grid_positions_title">Pronuncia informazioni su griglie e tabelle</string>
     <string name="pref_speak_role_without_pause_title">Pronuncia il tipo di elemento senza pausa</string>
-    <string name="title_pref_speak_actions_available">Leggi Azioni disponibili</string>
     <string name="title_pref_overview">Usa la panoramica di SandFly</string>
     <string name="title_pref_overview_newest_last">App più recente in basso</string>
     <string name="title_pref_overview_columns">Colonne</string>
@@ -2282,10 +2279,6 @@
     <string name="vibration_type_effects">Effetti aptici</string>
     <string name="vibration_type_pulses">Impulsi</string>
     <string name="vibration_type_on_off">Solo accesa o spenta</string>
-    <string name="title_pref_actions_available_sound">Suono Azioni disponibili</string>
-    <string name="value_actions_available_sound_off">Disattivato</string>
-    <string name="value_actions_available_sound_focus">Quando l\'elemento diventa attivo</string>
-    <string name="value_actions_available_sound_after_speech">Dopo la lettura dell\'elemento</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

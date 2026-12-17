@@ -1376,8 +1376,6 @@
     <string name="title_screen_announcements_screen_off">Apabila skrin dimatikan</string>
     <string name="title_screen_announcements_screen_on">Apabila skrin dihidupkan</string>
     <string name="title_screen_announcements_unlock">Apabila telefon dibuka kunci</string>
-    <string name="title_pref_say_screen_off">Sebut \"Skrin dimatikan\"</string>
-    <string name="title_pref_say_device_unlocked">Sebut \"Peranti dibuka kunci\"</string>
     <string name="title_pref_announce_time">Masa</string>
     <string name="title_pref_announce_ringer_mode">Mod dering</string>
     <string name="summary_pref_announce_ringer_mode">Sebut apabila dering ditetapkan kepada bergetar atau senyap</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Tuturkan maklumat senarai</string>
     <string name="pref_speak_grid_positions_title">Tuturkan maklumat grid dan jadual</string>
     <string name="pref_speak_role_without_pause_title">Tuturkan jenis item tanpa jeda</string>
-    <string name="title_pref_speak_actions_available">Sebut Tindakan tersedia</string>
     <string name="title_pref_overview">Gunakan ikhtisar SandFly</string>
     <string name="title_pref_overview_newest_last">Apl terbaharu di bawah</string>
     <string name="title_pref_overview_columns">Lajur</string>
@@ -2275,10 +2272,6 @@
     <string name="vibration_type_effects">Kesan haptik</string>
     <string name="vibration_type_pulses">Denyutan</string>
     <string name="vibration_type_on_off">Hidup dan mati</string>
-    <string name="title_pref_actions_available_sound">Bunyi Tindakan tersedia</string>
-    <string name="value_actions_available_sound_off">Mati</string>
-    <string name="value_actions_available_sound_focus">Apabila item difokuskan</string>
-    <string name="value_actions_available_sound_after_speech">Selepas item disebut</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

@@ -191,7 +191,7 @@ Domyślne skróty polecenia **Włącz lub wyłącz tryb przeglądania** zależą
 | **Mapa klawiszy Orca** | Modyfikator SandFly + A |
 | **Klawiatura telefonu: pojedyncze klawisze** | Dwa naciśnięcia modyfikatora SandFly; modyfikator SandFly + Q, gdy modyfikatorem SandFly jest Alt |
 
-SandFly odtworzy dźwięk lub odczyta „Tryb przeglądania włączony” albo „Tryb przeglądania wyłączony”.
+SandFly odczyta „Tryb przeglądania włączony” albo „Tryb przeglądania wyłączony”. Aby zamiast tego odtwarzać dźwięk, w opcji **Szczegółowość** > **Announce browse mode on or off** wybierz **Odtwórz dźwięk**.
 
 W mapach telefonu z klawiaturą polecenia wymagające trybu przeglądania w pozostałych mapach działają także bez niego. W mapie pojedynczych klawiszy telefonu tryb przeglądania zmienia działanie liter: B, C, D, I, K, L, R, T, U, V, X i cyfry od 1 do 6 przenoszą tak jak w trybie przeglądania mapy SandFly, a H, F, E i G przechodzą do nagłówka, kontrolki, pola edycji i grafiki w trybie przeglądania i poza nim. Modyfikator SandFly z jedną z tych liter uruchamia skrót spoza trybu przeglądania, np. modyfikator SandFly + B przenosi na dół ekranu, a modyfikator SandFly + K przechodzi według opcji sterowania czytaniem. K i Shift + K w trybie przeglądania to na ekranie **Skróty klawiszowe** polecenia **Przejdź do następnego linku — drugi skrót** i **Przejdź do poprzedniego linku — drugi skrót**. Zobacz [](#keyboards-phones).
 
