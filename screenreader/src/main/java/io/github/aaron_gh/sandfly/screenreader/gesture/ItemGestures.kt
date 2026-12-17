@@ -43,10 +43,13 @@ object ItemGestures {
 
   private const val SWIPE_HOLD_ON_LIFT = "swipeHoldOnLift"
 
+  private const val HELD_TOUCH_EXPLORES = "heldTouchExplores"
+
   /**
    * A rule: its [gestures] run their commands while [condition] is met. A rule without tests
    * applies nowhere. [swipeHoldOnLift] is whether its swipe and hold gestures run after the finger
-   * lifts, or null to follow Default.
+   * lifts, and [heldTouchExplores] whether the rest of the touch explores after its gestures that
+   * run before lifting; null follows Default.
    */
   data class Rule(
     val id: String,
@@ -54,6 +57,7 @@ object ItemGestures {
     val condition: Macros.Condition,
     val gestures: Map<String, String> = emptyMap(),
     val swipeHoldOnLift: Boolean? = null,
+    val heldTouchExplores: Boolean? = null,
   )
 
   /** What the prefilled condition of a rule for an item is made from. */
@@ -102,6 +106,14 @@ object ItemGestures {
    */
   @JvmStatic
   fun swipeHoldOnLift(gestureKey: String?): Boolean? = ruleFor(gestureKey)?.swipeHoldOnLift
+
+  /**
+   * Whether the rest of the touch explores after the gesture of preference key [gestureKey] when it
+   * runs before lifting, as the rule that gives the gesture its command has it, or null when no
+   * rule gives it one or the rule doesn't say.
+   */
+  @JvmStatic
+  fun heldTouchExplores(gestureKey: String?): Boolean? = ruleFor(gestureKey)?.heldTouchExplores
 
   /** The rule that gives the gesture of [gestureKey] its command on the focused item, or null. */
   private fun ruleFor(gestureKey: String?): Rule? {
@@ -213,6 +225,7 @@ object ItemGestures {
             Macros.Condition(condition.clauses.filter { isAllowed(it.test) }),
             gestures.keys().asSequence().associateWith { gestures.getString(it) },
             if (item.has(SWIPE_HOLD_ON_LIFT)) item.optBoolean(SWIPE_HOLD_ON_LIFT) else null,
+            if (item.has(HELD_TOUCH_EXPLORES)) item.optBoolean(HELD_TOUCH_EXPLORES) else null,
           )
         }
         .distinctBy { it.id }
@@ -234,6 +247,7 @@ object ItemGestures {
           .put("condition", Macros.conditionToJson(rule.condition))
           .put("gestures", gestures)
       rule.swipeHoldOnLift?.let { json.put(SWIPE_HOLD_ON_LIFT, it) }
+      rule.heldTouchExplores?.let { json.put(HELD_TOUCH_EXPLORES, it) }
       array.put(json)
     }
     return array.toString()

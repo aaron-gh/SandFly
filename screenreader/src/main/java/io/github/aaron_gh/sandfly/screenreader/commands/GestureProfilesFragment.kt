@@ -177,6 +177,11 @@ class GestureProfileFragment : NotificationCodeFragment(R.string.title_pref_gest
           update { it.copy(swipeHoldOnLift = value) }
         }
       )
+      screen.addPreference(
+        HeldTouchExploresSwitch.create(context, profile.heldTouchExplores) { value ->
+          update { it.copy(heldTouchExplores = value) }
+        }
+      )
     }
 
     // The categories and rows of the Gestures screen, with the list of commands it opens.

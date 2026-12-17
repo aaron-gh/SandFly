@@ -128,6 +128,11 @@ class ItemGestureRuleFragment : GestureCommandsFragment(R.string.title_pref_item
           update { it.copy(swipeHoldOnLift = value) }
         }
       )
+      screen.addPreference(
+        HeldTouchExploresSwitch.create(requireContext(), rule.heldTouchExplores) { value ->
+          update { it.copy(heldTouchExplores = value) }
+        }
+      )
     }
     addGestures(screen.category(R.string.command_gestures), rule.gestures) { gestures ->
       update { it.copy(gestures = gestures) }
