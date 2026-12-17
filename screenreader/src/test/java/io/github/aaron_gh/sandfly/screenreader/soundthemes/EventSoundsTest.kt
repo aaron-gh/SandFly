@@ -37,6 +37,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
+import org.robolectric.util.ReflectionHelpers.ClassParameter
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
@@ -289,6 +291,85 @@ class EventSoundsTest {
       EventSoundsMonitor.kindOf("android.inputmethodservice.SoftInputWindow"),
     )
   }
+
+  @Test
+  fun popupWindowsAreToldByTheirTitle() {
+    assertTrue(EventSoundsMonitor.isPopupTitle("Popup Window", null))
+    assertTrue(EventSoundsMonitor.isPopupTitle("نافذة منبثقة", "نافذة منبثقة"))
+    assertTrue(EventSoundsMonitor.isPopupTitle("Popup Window", "نافذة منبثقة"))
+    assertFalse(EventSoundsMonitor.isPopupTitle("Settings", "Popup Window"))
+    assertFalse(EventSoundsMonitor.isPopupTitle(null, "Popup Window"))
+    assertFalse(EventSoundsMonitor.isPopupTitle("", ""))
+  }
+
+  @Test
+  fun aPopupWindowPlaysOpenedWhenAddedAndClosedWhenRemoved() {
+    EventSounds.setPlayer { played += it }
+    EventSounds.update(
+      mapOf("popup_opened" to "/sounds/open.wav", "popup_closed" to "/sounds/close.wav"),
+      soundFeedbackOn = true,
+    )
+    val titles = mapOf(7 to "Popup Window", 8 to "Settings", 9 to "Popup Window")
+    val packages = mapOf(7 to "com.android.settings", 9 to "com.example.keyboard")
+    val monitor = EventSoundsMonitor(context, { titles[it] }, { packages[it] })
+    val resolver = context.contentResolver
+    Settings.Secure.putString(
+      resolver,
+      Settings.Secure.DEFAULT_INPUT_METHOD,
+      "com.example.keyboard/.Ime",
+    )
+    try {
+      // The window state event of a pop-up window names only its root view's class.
+      monitor.onAccessibilityEvent(windowStateChanged(7, "android.widget.FrameLayout"), null)
+      assertEquals(emptyList<Int>(), played)
+      monitor.onAccessibilityEvent(windowsChanged(7, AccessibilityEvent.WINDOWS_CHANGE_ADDED), null)
+      assertEquals(listOf(R.id.popup_opened), played)
+      // Another window, and a pop-up of the keyboard, play nothing.
+      monitor.onAccessibilityEvent(windowsChanged(8, AccessibilityEvent.WINDOWS_CHANGE_ADDED), null)
+      monitor.onAccessibilityEvent(windowsChanged(9, AccessibilityEvent.WINDOWS_CHANGE_ADDED), null)
+      monitor.onAccessibilityEvent(windowsChanged(8, AccessibilityEvent.WINDOWS_CHANGE_REMOVED), null)
+      assertEquals(listOf(R.id.popup_opened), played)
+      monitor.onAccessibilityEvent(windowsChanged(7, AccessibilityEvent.WINDOWS_CHANGE_REMOVED), null)
+      assertEquals(listOf(R.id.popup_opened, R.id.popup_closed), played)
+    } finally {
+      Settings.Secure.putString(resolver, Settings.Secure.DEFAULT_INPUT_METHOD, null)
+    }
+  }
+
+  @Test
+  fun popupWindowsPlayNothingWithoutPopupSounds() {
+    EventSounds.setPlayer { played += it }
+    EventSounds.update(mapOf("dialog_opened" to "/sounds/dialog.wav"), soundFeedbackOn = true)
+    var looked = false
+    val monitor =
+      EventSoundsMonitor(
+        context,
+        {
+          looked = true
+          "Popup Window"
+        },
+        { null },
+      )
+    monitor.onAccessibilityEvent(windowsChanged(7, AccessibilityEvent.WINDOWS_CHANGE_ADDED), null)
+    assertFalse(looked)
+    assertEquals(emptyList<Int>(), played)
+  }
+
+  private fun windowStateChanged(windowId: Int, className: String): AccessibilityEvent =
+    AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED).apply {
+      this.className = className
+      ReflectionHelpers.setField(this, "mSourceWindowId", windowId)
+    }
+
+  private fun windowsChanged(windowId: Int, changes: Int): AccessibilityEvent =
+    AccessibilityEvent.obtain(AccessibilityEvent.TYPE_WINDOWS_CHANGED).apply {
+      ReflectionHelpers.setField(this, "mSourceWindowId", windowId)
+      ReflectionHelpers.callInstanceMethod<Any>(
+        this,
+        "setWindowChanges",
+        ClassParameter.from(Int::class.javaPrimitiveType, changes),
+      )
+    }
 
   private fun passwordEvent(
     addedCount: Int,
