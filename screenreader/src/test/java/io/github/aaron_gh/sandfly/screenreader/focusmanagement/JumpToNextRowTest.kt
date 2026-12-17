@@ -255,6 +255,35 @@ class JumpToNextRowTest {
     assertEquals(3, reads)
   }
 
+  @Test
+  fun reusesBoundsOnlyForTheSameVisibleDirectRowInACompleteColumn() {
+    val list = numberedList()
+    val pivot = numberedRow(list, 8, 0).apply { text = "Row" }
+    val next = numberedRow(list, 9, 40)
+    val fresh = AccessibilityNodeInfoCompat.obtain(pivot)
+    val rows = listOf(fresh, next)
+    fun same() = FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, true)
+    assertTrue(same() === fresh)
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, false))
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, listOf(fresh), pivot, true))
+    fresh.isVisibleToUser = false
+    assertNull(same())
+    fresh.isVisibleToUser = true
+    fresh.isHeading = true
+    assertNull(same())
+    fresh.isHeading = false
+    fresh.text = "Replacement"
+    assertNull(same())
+    fresh.text = "Row"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertNull(same())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    assertTrue(same() === fresh)
+    fresh.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+    assertNull(same())
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,

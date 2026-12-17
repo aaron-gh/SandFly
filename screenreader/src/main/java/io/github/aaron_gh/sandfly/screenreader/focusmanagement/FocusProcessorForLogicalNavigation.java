@@ -7085,6 +7085,39 @@ public class FocusProcessorForLogicalNavigation {
     return children;
   }
 
+  /** A direct item for which this frame already read the same row of a single column. */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat rowFromBatch(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivot,
+      boolean below) {
+    if (children.size() != list.getChildCount() || !isIndexedRecyclerList(list)) {
+      return null;
+    }
+    int index = children.indexOf(pivot);
+    int to = index + (below ? 1 : -1);
+    if (index < 0 || to < 0 || to >= children.size()) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat row = children.get(index);
+    if (pivot.isHeading() || row.isHeading() || !row.isVisibleToUser()
+        || !sameLabel(pivot, row) || hasExplicitRowOrder(list)
+        || hasExplicitRowOrder(row) || LocalTraversalOrder.isCompose(row)
+        || WebInterfaceUtils.supportsWebActions(row)) {
+      return null;
+    }
+    CollectionItemInfoCompat a = pivot.getCollectionItemInfo();
+    CollectionItemInfoCompat b = row.getCollectionItemInfo();
+    return a != null && b != null && a.getRowIndex() >= 0
+            && a.getRowIndex() == b.getRowIndex()
+            && a.getRowIndex() < list.getCollectionInfo().getRowCount()
+            && a.getRowSpan() == 1 && b.getRowSpan() == 1
+            && a.getColumnIndex() == 0 && b.getColumnIndex() == 0
+            && a.getColumnSpan() == 1 && b.getColumnSpan() == 1
+        ? row : null;
+  }
+
   /** Allow one row to leave the screen without taking it as a failed sibling prefetch. */
   @VisibleForTesting
   static boolean missingSiblings(
@@ -7172,8 +7205,16 @@ public class FocusProcessorForLogicalNavigation {
     // pivot's item then leaves room past it in the list.
     Rect itemBounds = null;
     if (track.pivotItem != null) {
-      AccessibilityNodeInfoCompat item = AccessibilityNodeInfoCompat.obtain(track.pivotItem);
-      if (item.refresh() && item.isVisibleToUser()) {
+      // Compare bounds from the same layout. Refreshing only the pivot here can put it a
+      // frame ahead of its neighbors. The fast path still refreshes the item before use.
+      AccessibilityNodeInfoCompat row =
+          cleared && itemsRead && track.pivotItem.equals(track.callback.pivot)
+                  && canLookInTwoRows(track, track.callback.sourceAction)
+              ? rowFromBatch(list, children, track.pivotItem, track.itemsComeBelow)
+              : null;
+      AccessibilityNodeInfoCompat item =
+          row != null ? row : AccessibilityNodeInfoCompat.obtain(track.pivotItem);
+      if (row != null || (item.refresh() && item.isVisibleToUser())) {
         itemBounds = new Rect();
         item.getBoundsInScreen(itemBounds);
       }
