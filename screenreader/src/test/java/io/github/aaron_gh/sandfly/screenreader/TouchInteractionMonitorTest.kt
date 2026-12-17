@@ -1960,4 +1960,25 @@ class TouchInteractionMonitorTest {
       Scripts.captureNext(null)
     }
   }
+
+  @Test
+  fun swipesOfAnyLengthAreSwipes_swipeAndHoldAndOtherGesturesAreNot() {
+    for (id in listOf(
+      GESTURE_SWIPE_UP,
+      AccessibilityService.GESTURE_SWIPE_DOWN_AND_RIGHT,
+      GestureManifold.GESTURE_SWIPE_UP_AND_DOWN_AND_UP,
+      GestureManifold.GESTURE_SWIPE_RIGHT_AND_LEFT_AND_RIGHT,
+    )) {
+      assertEquals("$id", true, TouchInteractionMonitor.isOneFingerSwipeOfAnyLength(id))
+    }
+    for (id in listOf(
+      GestureManifold.GESTURE_SWIPE_UP_AND_HOLD,
+      GestureManifold.GESTURE_SWIPE_RIGHT_AND_DOWN_AND_HOLD,
+      GESTURE_DOUBLE_TAP_AND_HOLD,
+      GestureManifold.GESTURE_2_FINGER_TRIPLE_TAP_1_FINGER_SWIPE_RIGHT,
+      GestureManifold.GESTURE_SWIPE_UP_LIFT_SWIPE_UP,
+    )) {
+      assertEquals("$id", false, TouchInteractionMonitor.isOneFingerSwipeOfAnyLength(id))
+    }
+  }
 }

@@ -2452,8 +2452,13 @@ public class TouchInteractionMonitor
     // A gesture recognized from events that corner taps hand back ended in the past, with the
     // finger as those events left it.
     boolean followHeld = fingerDown && !replayingCornerTaps;
-    // Before the command runs and clear() forgets the app of this interaction.
-    boolean explores = followHeld && isHeldTouchExplores(gestureEvent.getGestureId());
+    // Before the command runs and clear() forgets the app of this interaction. A swipe that ran
+    // before lifting never explores: the finger is still moving from the swipe, and exploring would
+    // take focus from where the swipe's command put it.
+    boolean explores =
+        followHeld
+            && !isOneFingerSwipeOfAnyLength(gestureEvent.getGestureId())
+            && isHeldTouchExplores(gestureEvent.getGestureId());
     // A one-finger swipe may wait for the second swipe of a two-stroke swipe, which this may be.
     if (!twoStrokeSwipes.offer(gestureEvent)) {
       postGesture(gestureEvent);
@@ -2472,7 +2477,8 @@ public class TouchInteractionMonitor
    * Passes the rest of a touch that performed a gesture before lifting to the circle menu, which
    * the gesture may have opened, so that the user can slide straight to an item. The menu follows
    * the middle of the fingers that are down. Without a circle menu, the touch explores on its first
-   * move when {@link HeldTouchExplores} is on, and otherwise does nothing.
+   * move when {@link HeldTouchExplores} is on and the gesture wasn't a swipe, and otherwise does
+   * nothing.
    */
   private void followHeldTouch(MotionEvent event) {
     int action = event.getActionMasked();
@@ -4001,6 +4007,17 @@ public class TouchInteractionMonitor
   static boolean isOneFingerSwipe(int gestureId) {
     return gestureId >= AccessibilityService.GESTURE_SWIPE_UP
         && gestureId <= AccessibilityService.GESTURE_SWIPE_DOWN_AND_RIGHT;
+  }
+
+  /**
+   * Whether [gestureId] is a one-finger swipe in one, two or three directions, which a swipe and
+   * hold isn't.
+   */
+  @VisibleForTesting
+  static boolean isOneFingerSwipeOfAnyLength(int gestureId) {
+    return isOneFingerSwipe(gestureId)
+        || (gestureId <= GestureManifold.GESTURE_SWIPE_UP_AND_DOWN_AND_UP
+            && gestureId >= GestureManifold.GESTURE_SWIPE_RIGHT_AND_LEFT_AND_RIGHT);
   }
 
   /** Runs a gesture on the main thread of the service. */
