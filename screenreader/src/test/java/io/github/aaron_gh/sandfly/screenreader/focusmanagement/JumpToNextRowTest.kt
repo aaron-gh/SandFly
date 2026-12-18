@@ -39,6 +39,49 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class JumpToNextRowTest {
   @Test
+  fun onlyAFreshVisibleMatchCanSupplyTheClippedRowBounds() {
+    val list = node()
+    val pivot = node(list)
+    val next = node(list)
+    val fresh = AccessibilityNodeInfoCompat.obtain(pivot)
+    fresh.setBoundsInScreen(Rect(0, 0, 100, 50))
+    fun match(vararg rows: AccessibilityNodeInfoCompat) =
+      FocusProcessorForLogicalNavigation.visibleRowInFrame(list, rows.toList(), pivot)
+    assertTrue(fresh === match(fresh, next))
+    assertNull(match(fresh))
+    assertNull(match(node(), next))
+    fresh.isVisibleToUser = false
+    assertNull(match(fresh, next))
+    fresh.isVisibleToUser = true
+    fresh.className = "android.view.ViewGroup"
+    assertNull(match(fresh, next))
+  }
+
+  @Test
+  fun parentReadsOnlyApplyToSmallPositionableViewsOutsideTheReader() {
+    val list = node()
+    fun eligible() = FocusProcessorForLogicalNavigation.canReadFromRow(list, "reader")
+    list.unwrap().packageName = "other"
+    node(list)
+    assertFalse(eligible())
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertTrue(eligible())
+    list.unwrap().packageName = "reader"
+    assertFalse(eligible())
+    list.unwrap().packageName = "other"
+    repeat(11) { node(list) }
+    assertTrue(eligible())
+    node(list)
+    assertFalse(eligible())
+    val horizontal = node()
+    horizontal.unwrap().packageName = "other"
+    node(horizontal)
+    horizontal.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    horizontal.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    assertFalse(FocusProcessorForLogicalNavigation.canReadFromRow(horizontal, "reader"))
+  }
+
+  @Test
   fun onlyTheRevealedRowCanBeStaleAfterMovingToItsControl() {
     val row = node()
     val other = node()
