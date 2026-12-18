@@ -44,6 +44,7 @@ import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS
 import java.time.Duration
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -192,6 +193,18 @@ class WaitingMovesBatchTest {
       .setTarget(target)
       .setShouldScroll(true)
       .build()
+
+  @Test
+  fun recoverAVisibleControlOnlyWhenSwipingToTheNextItem() {
+    fun eligible(move: NavigationAction, mode: Int = InputModeTracker.INPUT_MODE_TOUCH) =
+      FocusProcessorForLogicalNavigation.canRecoverVisibleControl(
+        NavigationAction.Builder.copy(move).setInputMode(mode).build()
+      )
+    assertTrue(eligible(action()))
+    assertFalse(eligible(action(SEARCH_FOCUS_BACKWARD)))
+    assertFalse(eligible(action(target = NavigationTarget.TARGET_HEADING)))
+    assertFalse(eligible(action(), InputModeTracker.INPUT_MODE_KEYBOARD))
+  }
 
   private fun focusTargets(): List<AccessibilityNodeInfoCompat> =
     feedback.flatMap { it.failovers() }.mapNotNull { it.focus()?.target() }
