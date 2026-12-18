@@ -152,7 +152,7 @@ class GeminiActorTimeoutTest {
 
   /** Runs the main thread past the progress tones' time limit for Gemini. */
   private fun waitPastTimeLimit() =
-    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(36))
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(54))
 
   /** Runs the main thread until [done], while images are compressed on their own thread. */
   private fun waitFor(done: () -> Boolean) {
@@ -295,7 +295,7 @@ class GeminiActorTimeoutTest {
   @Test
   fun anotherAiService_isWaitedForAsLongAsItsFirstAttempt() {
     val prefs = SharedPreferencesUtils.getSharedPreferences(context)
-    assertEquals(35_000L, GeminiActor.keepWaitingTimeMs(context))
+    assertEquals(53_000L, GeminiActor.keepWaitingTimeMs(context))
     AiProvider.CLAUDE.setApiKey(prefs, "key")
     AiProvider.CLAUDE.setModel(prefs, "claude-model")
     AiProvider.setActive(prefs, AiProvider.CLAUDE)

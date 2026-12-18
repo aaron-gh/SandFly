@@ -243,7 +243,7 @@ object OnDeviceAiSettings {
   /** How long to wait for an answer, in seconds, that the user can pick from. */
   val TIMEOUT_CHOICES_SECONDS = listOf(60, 120, 180, 300, 600)
 
-  /** The cloud gives up after 35 seconds, which a model on the phone often cannot meet. */
+  /** Gemini is waited for 53 seconds, which a model on the phone often cannot meet. */
   const val DEFAULT_TIMEOUT_SECONDS = 180
 
   fun timeoutSeconds(prefs: SharedPreferences): Int =

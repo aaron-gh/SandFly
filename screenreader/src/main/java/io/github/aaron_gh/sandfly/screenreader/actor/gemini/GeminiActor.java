@@ -184,8 +184,8 @@ public class GeminiActor {
 
   private static final String TAG = "GeminiActor";
 
-  /** How long to wait for Gemini, whose requests end on their own within 32 s. */
-  private static final long KEEP_WAITING_TIME_MS = SECONDS.toMillis(35);
+  /** How long to wait for Gemini, whose requests end on their own within 50 s. */
+  private static final long KEEP_WAITING_TIME_MS = SECONDS.toMillis(53);
 
   /**
    * How long to wait for another AI service or SandFly Pro, whose first attempt ends on its own
