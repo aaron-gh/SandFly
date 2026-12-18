@@ -142,7 +142,7 @@ To see what an item has in each field and which item types it is, use **Inspect 
 - **Call**: calls a phone number.
 - **Send message**: writes a message to a phone number.
 - **Open camera**: for a photo or a video.
-- **Press keys**: presses keys, such as `tab enter`. Needs Shizuku. See [](#updates).
+- **Press keys**: presses keys, such as `tab enter`. Needs Shizuku. See [](#updates-shizuku).
 - **Show message**: shows a dialog with a text, and waits until you close it.
 - **Set value**: keeps a text as a value with a name.
 - **Fetch link**: keeps the text at an https address as a value.

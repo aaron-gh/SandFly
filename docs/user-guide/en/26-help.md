@@ -2,7 +2,7 @@
 
 **Help & feedback** in the SandFly settings has:
 
-- **User guide**: this guide. See [](#getting-started-user-guide).
+- **User guide**: this guide. Not shown on watches. See [](#getting-started-user-guide).
 - **SandFly tutorial**: the interactive tutorial. See [](#help-tutorial).
 - **Practice gestures**: the gesture practice lesson of the tutorial. See [](#help-tutorial).
 - **Keyboard practice**: turns on keyboard practice. SandFly says each key pressed and its command, and runs nothing. Available while SandFly is on; not shown on watches. See [](#keyboards-practice).
@@ -65,8 +65,11 @@ A report always includes the fields you filled in and the version and build numb
 - The last crash and the last time SandFly turned off, and times that SandFly stopped responding for a moment.
 - The accessibility services that are on, and the last volume key and Enter key presses.
 - The last announcements, notifications, toasts and window names that apps sent, with the app that sent each and the start of its text.
-- The windows on the screen each time Report a problem was opened from the SandFly menu or by its command, with the number of items in the windows of apps, not their text.
+- The windows on the screen each time **Send feedback** was opened from the SandFly menu or by its command, with the number of items in the windows of apps, not their text.
 - Where focus moved after Back, the time taken to check the **Show in Actions only when** conditions of macros, what plays and records audio, and typing from the Gboard popup of alternative characters.
+- SandFly's battery use, and how the last SandFly processes ended.
+- Each activation and long press of the focused item, moves through text with reading controls, text changes in edit fields and the speech after them, typing, keys pressed in keyboard shortcut dialogs, touches of edge menus, touches that ended late, and what settings search fields did.
+- What SandFly spoke while the screen was off, incoming call notifications and caller announcements, and each update check, download and install.
 - The logs of the other SandFly processes, such as on-device AI.
 
 To report a problem soon after it happens, open **Send feedback** before you do anything else, so that the log still has it.
@@ -111,7 +114,7 @@ The log is read when you choose **Share log**, and SandFly says "Preparing log" 
 - **Version code**: the version of SandFly and its version code. On Android 11 and earlier, the version is shown under the title of the screen instead.
 - **Diagnosis mode**: off by default. A four-finger tap writes the screen contents to the system log. While the mode is on, **Display speech output**, **Echo recognized speech**, **Enable node tree debugging** and **Enable debug log overlay** work as if they are on, and they and **Log output level** can't be changed. SandFly shows a confirmation dialog.
 - **Display speech output**: off by default. Shows the text that SandFly speaks on the screen.
-- **Handle gestures in SandFly**: on by default. SandFly recognizes gestures itself instead of leaving it to Android. Many SandFly gesture features need it. Turn SandFly off and on again after you change it. Not shown on TVs.
+- **Handle gestures in SandFly**: on by default. SandFly recognizes gestures itself instead of leaving it to Android. Many SandFly gesture features need it. Turn SandFly off and on again after you change it. Requires Android 13 or later. Not shown on TVs.
 - **Ignore on-device AI memory limits**: off by default. Lists every on-device AI model, also models that need more memory than the device has, and loads a model without checking for free memory. See [](#descriptions).
 - **Echo recognized speech**: off by default. SandFly speaks the text that it recognized from a voice command. See [](#voice-commands).
 - **Enable performance statistics**: off by default. SandFly collects timing statistics, which the **Print performance statistics** command writes to the system log. Uses more memory and power. SandFly shows a confirmation dialog.
@@ -120,5 +123,6 @@ The log is read when you choose **Share log**, and SandFly says "Preparing log" 
 - **Enable debug log overlay**: off by default. Shows the log of SandFly on the screen.
 - **Log output level**: how much SandFly writes to the system log, from **NONE** to **VERBOSE**. The default is **ERROR**. Verbose logging, which can put personal information in the log, needs confirmation.
 - **Filter accessibility event logging**: the types of accessibility events that SandFly writes to the system log.
+- **Compile with ART profile**: compiles SandFly with its ART (Android Runtime) profile, and says "Compiled with ART profile" or "Could not compile with ART profile". SandFly also does this once for each new build. Shown only with Shizuku or root. See [](#updates-shizuku).
 
 To inspect a single item, and to copy the details of an item or the tree of the screen, use the commands described in [](#scripts).

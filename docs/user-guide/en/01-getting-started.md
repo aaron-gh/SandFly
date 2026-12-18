@@ -28,6 +28,20 @@ SandFly installs as a separate app, with settings of its own, next to any other 
 
 Note: On Android 13 and later, Android can block accessibility services that were installed from a browser or file manager. If SandFly can't be turned on in the accessibility settings, open the app info for SandFly in the Android settings, open the **More** menu, and choose **Allow restricted settings**. The names of these items can be different on some phones.
 
+#### Install from a computer {#getting-started-install-computer}
+
+The page [sandfly.dev/install](https://sandfly.dev/install) installs SandFly over a USB cable from Chrome or Edge on a computer, or from Chrome on another Android phone with a USB OTG adapter. It needs **USB debugging** on in **Developer options** on the phone; the page lists the steps. The page has these options:
+
+- **Install SandFly**, with **Stable release** or **Development build**. On by default.
+- **Remove a newer installed version**: needed to change from a development build to the stable release. It deletes the settings and downloaded files of SandFly; to keep the settings, export them first. See [](#profiles-export).
+- **Grant adb permissions**: grants the permissions that Android gives only through adb, such as changing secure settings. On by default. See [](#updates-adb).
+- **Turn on SandFly and turn off other screen readers**.
+- **Appear installed from Google Play**. See [](#updates-play-installer).
+- **Volume keys shortcut**: **Unchanged**, the default, **SandFly**, or **Shortcut Menu**, which installs Shortcut Menu, a menu that turns screen readers on and off.
+- **Turn off USB debugging** and **Turn off Developer options** when the install is finished. On by default.
+
+Choose **Connect and install**, then allow USB debugging on the phone.
+
 ### Turn on SandFly {#getting-started-turn-on}
 
 Turn off any other screen reader before you turn on SandFly. Two screen readers that are on at the same time both read the screen and both handle gestures.
@@ -126,7 +140,7 @@ To open the SandFly settings, do one of the following:
 - Choose **SandFly settings** in the SandFly menu.
 - In the Android settings, go to **Accessibility** > **SandFly** > **Settings**.
 
-The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, SandFly menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, SandFly Pro, Scripts, Custom labels, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
+The main settings screen lists the settings screens: Speech, Verbosity, Sound and vibration, Audio output, Touch, Gestures, Keyboard shortcuts, Volume keys, Commands, Reading controls, SandFly menu, Custom menus, Macros, Voice commands, Navigation, Typing, Braille, Display, Notifications, Translation, Image and screen descriptions, AI services, SandFly Pro, Remote control, NVDA Remote, Scripts, Custom labels, Place markers, Screen grid, Quick settings, Overview, Pause and turn off, Settings profiles, Back up and restore, Updates and installation, Shizuku and root, Help & feedback and Developer settings. Some screens are not shown on watches and TVs, or on devices that lack the hardware a feature needs.
 
 **Android accessibility settings**, after **Shizuku and root**, opens **Accessibility** in the Android settings. Back returns to the SandFly settings.
 
