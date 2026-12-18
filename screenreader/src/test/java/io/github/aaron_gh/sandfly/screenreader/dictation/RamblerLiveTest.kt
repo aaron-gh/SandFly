@@ -235,4 +235,20 @@ class RamblerLiveTest {
     waitFor { result != "not yet" }
     assertNull(result)
   }
+
+  @Test
+  fun setupCompleteRecordsWorkingKeyForPreferredKey() {
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.clearAll()
+    val now = System.currentTimeMillis()
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.noteQuotaFailure(
+      "gemini", "old-key", "gemini-3.5-transcribe-live", "Too Many Requests", now)
+    FakeLiveApi().use { api ->
+      dictate(api)
+    }
+    assertEquals(
+      "key",
+      io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.preferredKey(
+        "gemini", listOf("old-key", "key"), "gemini-3.5-transcribe-live", now + 20_000L))
+    io.github.aaron_gh.sandfly.screenreader.actor.gemini.ApiKeyPool.clearAll()
+  }
 }

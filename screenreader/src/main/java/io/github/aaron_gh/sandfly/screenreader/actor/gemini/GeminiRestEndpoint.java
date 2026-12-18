@@ -138,7 +138,7 @@ public class GeminiRestEndpoint implements GeminiEndpoint {
     if (AiUse.DESCRIPTIONS.provider(prefs) == AiProvider.NONE) {
       return "";
     }
-    return GeminiApiKey.effectiveKey(prefs, builtInApiKey);
+    return String.join("\n", GeminiApiKey.effectiveKeys(prefs, builtInApiKey));
   }
 
   /** The address of each model to ask, in order, read each time like the key. */

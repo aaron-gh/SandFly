@@ -40,11 +40,12 @@ import org.json.JSONObject
 internal object DictationRequests {
   private const val INTERACTIONS_URL = "https://generativelanguage.googleapis.com/v1beta/interactions"
   private const val GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/"
-  private const val RAMBLER_MODEL = "gemini-3.5-transcribe"
+  const val RAMBLER_MODEL = "gemini-3.5-transcribe"
   private const val API_KEY_HEADER = "x-goog-api-key"
   private const val CONNECT_TIMEOUT_MS = 15_000
   private const val READ_TIMEOUT_MS = 120_000
   private const val MAX_ANSWER_BYTES = 1024 * 1024
+  private const val MAX_ERROR_BYTES = 8 * 1024
   private const val AUDIO_PLACEHOLDER = "<audio>"
 
   /** Models that rejected the thinking setting, and are asked without one from then on. */
@@ -242,7 +243,7 @@ internal object DictationRequests {
       headers.forEach { (name, value) -> connection.setRequestProperty(name, value) }
       connection.outputStream.use(writeBody)
       val code = connection.responseCode
-      if (code != HttpURLConnection.HTTP_OK) throw HttpException(code)
+      if (code != HttpURLConnection.HTTP_OK) throw HttpException(code, readBoundedError(connection.errorStream))
       val answer = connection.inputStream.use { input -> readLimited(input) }
       return try {
         JSONObject(String(answer, Charsets.UTF_8))
@@ -273,6 +274,24 @@ internal object DictationRequests {
     return out.toByteArray()
   }
 
-  /** The service answered with HTTP status [code]. */
-  class HttpException(val code: Int) : IOException("HTTP $code")
+  private fun readBoundedError(input: InputStream?): String {
+    if (input == null) return ""
+    return try {
+      input.use { stream ->
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(1024)
+        while (out.size() < MAX_ERROR_BYTES) {
+          val read = stream.read(buffer, 0, minOf(buffer.size, MAX_ERROR_BYTES - out.size()))
+          if (read < 0) break
+          out.write(buffer, 0, read)
+        }
+        String(out.toByteArray(), Charsets.UTF_8)
+      }
+    } catch (_: IOException) {
+      ""
+    }
+  }
+
+  /** The service answered with HTTP status [code] and bounded [errorBody]. */
+  class HttpException(val code: Int, val errorBody: String = "") : IOException("HTTP $code")
 }
