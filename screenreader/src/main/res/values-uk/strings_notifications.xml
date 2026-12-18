@@ -115,7 +115,7 @@
     <string name="notification_summary_daily_title">Щоденне читання сповіщень</string>
     <string name="notification_summary_time_title">Час</string>
     <string name="notification_summary_newest_first_title">Спочатку найновіші</string>
-    <string name="notification_summary_name_title">Ваше ім\'я</string>
+    <string name="notification_summary_name_title">Ваше ім’я</string>
     <string name="notification_summary_gap_title">Пауза між сповіщеннями</string>
     <string name="notification_summary_needs_sandfly">Увімкніть SandFly, щоб прочитати сповіщення</string>
     <string name="notification_summary_no_access">Доступ до сповіщень вимкнено</string>
@@ -426,4 +426,5 @@
     <string name="notification_stream_notification">Гучність сповіщень</string>
     <string name="notification_stream_alarm">Гучність будильника</string>
     <string name="notification_history_tile_label">Історія сповіщень</string>
+    <string name="notification_summary_lock_screen_title">Читати сповіщення на заблокованому екрані, коли він вмикається</string>
 </resources>
