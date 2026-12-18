@@ -260,7 +260,7 @@
         <item quantity="other">%1$d bagian</item>
     </plurals>
     <string name="script_builder_read_add">Tambahkan bagian</string>
-    <string name="script_builder_read_own">Teks item itu sendiri</string>
+    <string name="script_builder_read_own">Teks milik item</string>
     <string name="script_builder_read_place">Item %1$s di dalamnya</string>
     <string name="script_builder_read_text_before">Teks sebelum bagian ini</string>
     <string name="script_builder_read_above">Jika kosong, gunakan item di atasnya</string>

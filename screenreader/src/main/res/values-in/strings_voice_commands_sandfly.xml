@@ -286,8 +286,8 @@
     <string name="voice_commands_help_text_field_title">Teks di kolom teks</string>
     <string name="voice_commands_help_text_field_description">Pindahkan kursor, serta pilih, salin, potong, atau hapus teks sebanyak sejumlah kata, kalimat, dan lainnya</string>
     <string name="voice_commands_help_text_field_units">Frasa ini berlaku untuk kolom teks yang memiliki fokus input. JUMLAH SATUAN adalah angka, seperti 3 atau lima, dan salah satu dari: <xliff:g id="units" example="word, words, line, lines">%1$s</xliff:g>. SATUAN adalah salah satu dari: <xliff:g id="unit" example="word, line, text">%2$s</xliff:g>.</string>
-    <string name="voice_commands_help_text_next_description">Memindahkan kursor maju sebanyak satuan tersebut, seperti “3 kata berikutnya”</string>
-    <string name="voice_commands_help_text_previous_description">Memindahkan kursor mundur sebanyak satuan tersebut, seperti “lima kata ke kiri”</string>
+    <string name="voice_commands_help_text_next_description">Memindahkan kursor maju sebanyak satuan yang disebut, seperti “3 kata berikutnya”</string>
+    <string name="voice_commands_help_text_previous_description">Memindahkan kursor mundur sebanyak satuan yang disebut, seperti “lima kata ke kiri”</string>
     <string name="voice_commands_help_text_start_description">Memindahkan kursor ke awal satuan, atau ke awal teks</string>
     <string name="voice_commands_help_text_end_description">Memindahkan kursor ke akhir satuan, atau ke akhir teks</string>
     <string name="voice_commands_help_text_move_description">TARGET adalah salah satu frasa di atas, seperti “pindahkan kursor lima kata ke kiri” atau “pindah ke akhir baris”</string>
@@ -300,8 +300,8 @@
     <string name="voice_commands_help_more_title">Aplikasi, panggilan, pesan, dan lainnya</string>
     <string name="voice_commands_help_more_description">Buka aplikasi, jalankan perintah, telepon, kirim pesan, deskripsikan layar, dan rangkai perintah</string>
     <string name="voice_commands_help_open_description">Membuka aplikasi</string>
-    <string name="voice_commands_help_run_description">Menjalankan perintah, makro, atau perintah skrip dengan nama tersebut</string>
-    <string name="voice_commands_help_tap_description">Mengaktifkan item di layar dengan nama tersebut</string>
+    <string name="voice_commands_help_run_description">Menjalankan perintah, makro, atau perintah skrip dengan nama yang diucapkan</string>
+    <string name="voice_commands_help_tap_description">Mengaktifkan item di layar dengan nama yang diucapkan</string>
     <string name="voice_commands_help_call_description">Menelepon kontak atau nomor telepon</string>
     <string name="voice_commands_help_message_description">Menulis pesan dan membacakannya; mengucapkan ya akan mengirimnya</string>
     <string name="voice_commands_help_describe_screen_description">Mendeskripsikan layar</string>

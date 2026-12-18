@@ -11,7 +11,7 @@
     <string name="gesture_trainer_close">Tutup</string>
     <string name="gesture_trainer_no_detection">Uji ketepatan gerakan memerlukan Android 13 atau yang lebih baru.</string>
     <string name="gesture_trainer_left_out_swipes_before_lift">Gerakan bolak-balik dan gerakan berbentuk sudut tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> aktif.</string>
-    <string name="gesture_trainer_left_out_two_finger_swipes">Geseran dua jari tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> nonaktif, sehingga geseran tersebut menggulir aplikasi.</string>
+    <string name="gesture_trainer_left_out_two_finger_swipes">Geseran dua jari tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> nonaktif, sehingga geseran dua jari menggulir aplikasi.</string>
     <string name="gesture_trainer_exercise_heading">Latihan <xliff:g id="number">%1$d</xliff:g> dari <xliff:g id="count">%2$d</xliff:g>: <xliff:g id="gesture">%3$s</xliff:g></string>
     <string name="gesture_trainer_start">Mulai</string>
     <string name="gesture_trainer_skip">Lewati latihan ini</string>
@@ -274,7 +274,7 @@
     <string name="gesture_trainer_tip_shake_too_light">Goyangkan lebih kuat dan lebih cepat.</string>
     <string name="gesture_trainer_tip_shake_too_few_swings">Goyangkan lebih cepat, bolak-balik setidaknya dua kali ke setiap arah, tanpa berhenti di antaranya.</string>
     <string name="gesture_trainer_measure_shake_strength">gerakan terkuat <xliff:g id="strength">%1$.1f</xliff:g></string>
-    <string name="gesture_trainer_advice_shake_sensitivity">Goyangan lemah. <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mendeteksi goyangan yang lebih lemah, dan dapat salah mengira ponsel yang sedang dibawa sebagai goyangan.</string>
+    <string name="gesture_trainer_advice_shake_sensitivity">Goyangan Anda lemah. Nilai <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mendeteksi goyangan lebih lemah, dan dapat mengira gerakan membawa ponsel sebagai goyangan.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Geseran kedua dimulai terlambat. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama memberi lebih banyak waktu untuk geseran kedua, tetapi geseran tunggal menunggu lebih lama sebelum dijalankan.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> aktif.</string>
     <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> nonaktif: geseran dua jari menggulir aplikasi, dan gosokan biasanya juga menggulir. Jika setelan ini aktif, geseran dua jari menjalankan perintah SandFly, bukan menggulir.</string>

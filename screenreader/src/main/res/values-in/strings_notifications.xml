@@ -10,7 +10,7 @@
     <string name="notification_headphones_only_with">Hanya dengan headphone</string>
     <string name="notification_headphones_always">Baca dengan atau tanpa headphone</string>
     <string name="notification_queue_skip">Jangan bacakan yang baru</string>
-    <string name="notification_queue_interrupt">Sela notifikasi itu</string>
+    <string name="notification_queue_interrupt">Sela notifikasi yang sedang dibaca</string>
     <string name="notification_queue_queue">Baca setelahnya</string>
     <string name="notification_url_omit">Lewati</string>
     <string name="notification_url_replace">Ucapkan teks pengganti tautan</string>
@@ -87,7 +87,7 @@
     <string name="notification_honour_silent_title">Tidak dalam mode senyap</string>
     <string name="notification_honour_vibrate_title">Tidak dalam mode getar</string>
     <string name="notification_skip_in_car_title">Tidak dalam mode mobil</string>
-    <string name="notification_skip_in_car_summary">Seperti dengan Android Auto, yang membacakan notifikasi sendiri</string>
+    <string name="notification_skip_in_car_summary">Seperti Android Auto, yang membacakan notifikasi tanpa SandFly</string>
     <string name="notification_category_quiet_hours">Jam tenang</string>
     <string name="notification_quiet_hours_title">Jam tenang</string>
     <string name="notification_quiet_start_title">Mulai</string>

@@ -42,7 +42,7 @@
   <string name="learn_more">Pelajari lebih lanjut</string>
   <string name="title_pref_capital_letters">Huruf kapital</string>
   <string name="capital_letters_nothing">Jangan lakukan apa pun</string>
-  <string name="capital_letters_speak_capital">Ucapkan \"huruf kapital\"</string>
+  <string name="capital_letters_speak_capital">Ucapkan \"huruf besar\"</string>
   <string name="capital_letters_change_pitch">Ubah tinggi nada</string>
   <string name="capital_letters_sound_feedback">Putar suara</string>
   <string name="title_pref_a11y_hints">Ucapkan petunjuk penggunaan</string>
@@ -110,9 +110,9 @@
   <string name="three_finger_gestures_title">3 jari</string>
   <string name="four_finger_gestures_title">4 jari</string>
   <string name="pref_verbosity_preset_title">Pilih preset</string>
-  <string name="pref_verbosity_preset_entry_high">Panjang</string>
+  <string name="pref_verbosity_preset_entry_high">Tinggi</string>
   <string name="pref_verbosity_preset_entry_custom">Khusus</string>
-  <string name="pref_verbosity_preset_entry_low">Pendek</string>
+  <string name="pref_verbosity_preset_entry_low">Rendah</string>
   <string name="pref_verbosity_category_preset_settings_title">Detail panjang respons</string>
   <string name="pref_verbosity_preset_change">Panjang respons %1$s kini aktif.</string>
   <string name="pref_gesture_set_entry_0">0</string>
@@ -496,7 +496,7 @@
   <string name="summary_copy_last_spoken_phrase">Salin frasa terakhir yang dibacakan SandFly ke papan klip agar Anda dapat menempelkan teks itu</string>
   <string name="summary_spell_last_spoken_phrase">Eja setiap huruf dari frasa terakhir yang dibacakan SandFly</string>
   <string name="summary_repeat_last_spoken_phrase">Dengarkan kembali frasa terakhir yang dibacakan SandFly</string>
-  <string name="summary_perform_screen_search">Masukkan istilah penelusuran untuk menemukan teks tersebut di layar</string>
+  <string name="summary_perform_screen_search">Masukkan istilah penelusuran untuk menemukannya di layar</string>
   <string name="summary_voice_commands">Kontrol SandFly dengan suara Anda</string>
   <string name="summary_show_hide_screen">Sembunyikan tampilan agar layar tidak terlihat oleh orang lain di tempat umum. Setelah menyembunyikan layar, kembalikan layar ke kondisi normal.</string>
   <string name="summary_control_speak_time">Atur apakah waktu diucapkan saat Anda menyalakan layar</string>
@@ -687,7 +687,7 @@
   <string name="label_dialog_edit_hint">Teks label</string>
   <string name="label_import">Impor label khusus</string>
   <string name="label_import_dialog_title">Impor label khusus ke SandFly</string>
-  <string name="label_import_dialog_message">Jika sudah ada label dengan nama yang sama, pilih apakah Anda ingin mengganti atau melewati label yang sudah ada tersebut</string>
+  <string name="label_import_dialog_message">Pilih apakah label yang sudah ada akan diganti atau dilewati jika terjadi konflik</string>
   <string name="label_import_dialog_skip">Lewati</string>
   <string name="label_import_dialog_override">Ganti</string>
   <string name="label_export_empty">Tidak ada yang dapat diekspor. Anda belum menambahkan label</string>
@@ -699,7 +699,7 @@
   <string name="label_choose_app_to_import">Pilih aplikasi untuk mengimpor label:</string>
   <string name="label_choose_app_to_export">Pilih aplikasi untuk mengekspor label:</string>
   <string name="dialog_title_dim_screen">Sembunyikan layar?</string>
-  <string name="dialog_message_dim_screen">Tindakan ini akan menonaktifkan layar untuk meningkatkan privasi. Beberapa konten mungkin masih ditampilkan, seperti pesan untuk mengaktifkan kembali layar, atau menu untuk fitur aksesibilitas seperti SandFly.</string>
+  <string name="dialog_message_dim_screen">Tindakan ini menonaktifkan layar agar privasi lebih terjaga. Beberapa konten mungkin masih ditampilkan, seperti pesan cara mengaktifkan kembali layar, atau menu fitur aksesibilitas seperti SandFly.</string>
   <string name="button_disable_all_events">Nonaktifkan semua</string>
   <string name="button_enable_all_events">Aktifkan semua</string>
   <string name="dialog_title_disable_exploration">Nonaktifkan fitur Jelajahi dengan sentuhan?</string>
@@ -707,7 +707,7 @@
   <string name="dialog_title_enable_tree_debug">Aktifkan Debug Pohon Node?</string>
   <string name="dialog_message_enable_tree_debug">Yakin ingin mengaktifkan debug pohon node?\n\nDebug pohon node menampilkan konten layar ke log perangkat sehingga dapat dibaca oleh aplikasi lain.</string>
   <string name="dialog_title_enable_tree_debug_gesture">Tetapkan ulang gerakan ketuk tiga kali dengan 4 jari?</string>
-  <string name="dialog_message_enable_tree_debug_gesture">Jika Anda mengonfirmasi, gerakan ketuk tiga kali dengan 4 jari akan ditetapkan untuk mencetak pohon node.\n\nJika Anda membatalkan, debug pohon node tetap diaktifkan tetapi tanpa gerakan, dan Anda perlu menetapkannya di setelan gerakan.\n\nSaat debug pohon node dinonaktifkan, tindakan gerakan sebelumnya (jika ada) tidak akan dipulihkan.</string>
+  <string name="dialog_message_enable_tree_debug_gesture">Dengan mengonfirmasi, gerakan ketuk tiga kali dengan 4 jari akan ditetapkan untuk mencetak pohon node.\n\nJika Anda membatalkan, debug pohon node tetap diaktifkan tetapi tanpa gerakan, dan Anda perlu menetapkannya di setelan gerakan.\n\nSaat debug pohon node dinonaktifkan, tindakan yang sebelumnya memakai gerakan ini tidak akan dipulihkan.</string>
   <string name="dialog_title_enable_performance_stats">Aktifkan Statistik Performa?</string>
   <string name="dialog_message_enable_performance_stats">Yakin ingin mengaktifkan statistik performa?\n\nStatistik performa mungkin mengonsumsi memori dan daya yang lebih besar.</string>
   <string name="dialog_title_extend_log_level">Aktifkan log terperinci?</string>
@@ -774,7 +774,7 @@
   <string name="title_pref_touch_focus_latency">Penundaan fokus</string>
   <string name="message_pref_touch_focus_latency">Penundaan yang lebih singkat membuat SandFly berbicara lebih cepat setelah Anda menyentuh layar</string>
   <string name="message_pref_typing_method_prefix">Untuk penundaan terendah saat mengetik, pilih \"Tahan jari untuk memilih tombol, lalu angkat\"</string>
-  <string name="message_pref_typing_method_postfix">Anda juga dapat menggunakan ketuk terpisah untuk mengetik kapan saja. Untuk melakukannya, tahan satu jari untuk memilih tombol, lalu gunakan jari lainnya untuk mengetuk layar.</string>
+  <string name="message_pref_typing_method_postfix">Anda juga dapat mengetik dengan ketuk terpisah kapan saja. Caranya, tahan satu jari untuk memilih tombol, lalu ketuk layar dengan jari lain.</string>
   <string name="title_pref_sandfly_speech_rate">Kecepatan bicara</string>
   <string name="title_pref_selector_adjustable_widget_slider">Sesuaikan penggeser</string>
   <string name="title_pref_selector_typo_granularity">Periksa tata bahasa</string>
@@ -884,7 +884,7 @@
   <string name="new_gesture_notification_title">Gerakan baru di SandFly</string>
   <string name="new_gesture_notification_content">Ketuk untuk mempelajari cara menggunakan SandFly lebih cepat dengan gerakan baru.</string>
   <string name="dump_node_tree_description">Pohon node telah dicetak ke log.</string>
-  <string name="report_gesture_description">Berikut adalah gerakan yang baru-baru ini dilakukan. Laporkan mana gerakan yang salah dan mana yang benar.</string>
+  <string name="report_gesture_description">Berikut gerakan yang baru dilakukan. Laporkan gerakan mana yang salah dan gerakan apa yang Anda maksud.</string>
   <string name="update_welcome_sandfly_16.1">Pembaruan SandFly ini memperkenalkan dukungan untuk fitur Deskripsikan layar dalam lebih banyak bahasa dan peningkatan kualitas lainnya yang mempermudah penggunaan SandFly.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly &gt; Fitur-fitur baru di SandFly.</string>
   <string name="update_welcome_sandfly_16.1_tts">Pembaruan SandFly ini memperkenalkan dukungan untuk fitur Deskripsikan layar dalam lebih banyak bahasa dan peningkatan kualitas lainnya yang mempermudah penggunaan SandFly.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly, lalu Fitur-fitur baru di SandFly.</string>
   <string name="shortcut_for_dictation_title">Pintasan untuk dikte</string>
@@ -910,21 +910,21 @@
 &lt;br&gt;
 &lt;br&gt;Warna dapat memercik, meriah seperti pesta,
 &lt;br&gt;Dari &lt;font color=\"#db372d\"&gt;merah menyala&lt;/font&gt; hingga &lt;font color=\"#128937\"&gt;hijau daun&lt;/font&gt; yang bersahaja.</string>
-  <string name="update_welcome_sandfly_16.2">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan untuk pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lainnya untuk mempermudah penggunaan SandFly.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly &gt; Fitur-fitur baru di SandFly.</string>
-  <string name="update_welcome_sandfly_16.2_tts">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan untuk pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lainnya untuk mempermudah penggunaan SandFly.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly, lalu Fitur-fitur baru di SandFly.</string>
+  <string name="update_welcome_sandfly_16.2">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lain agar SandFly lebih mudah digunakan.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly &gt; Fitur-fitur baru di SandFly.</string>
+  <string name="update_welcome_sandfly_16.2_tts">Pembaruan SandFly ini memperkenalkan \"Peta tombol yang ditingkatkan\" baru untuk keyboard fisik, dukungan pengumuman pemformatan teks, dan tata letak setelan yang didesain ulang, beserta peningkatan lain agar SandFly lebih mudah digunakan.\n\nAnda akan mempelajari lebih lanjut perubahan ini di beberapa layar berikutnya.\n\nAnda dapat meninjau informasi ini nanti di setelan SandFly, lalu Fitur-fitur baru di SandFly.</string>
   <string name="new_settings_layout_title">Tata letak setelan baru</string>
   <string name="new_settings_layout_text">Pengelompokan setelan telah diperbarui agar fitur lebih mudah ditemukan. Kategori setelan baru juga tersedia, seperti setelan keyboard.</string>
   <string name="split_tap_everywhere_title">Ketuk terpisah di mana saja</string>
-  <string name="split_tap_everywhere_text">Anda kini dapat menggunakan ketuk terpisah di mana saja untuk mengaktifkan item, bahkan di luar keyboard. Untuk menggunakannya, jelajahi layar dengan satu jari, lalu tanpa mengangkat jari pertama, ketuk layar dengan jari lain untuk mengaktifkan item yang saat ini difokuskan.</string>
+  <string name="split_tap_everywhere_text">Anda kini dapat menggunakan ketuk terpisah di mana saja untuk mengaktifkan item, bahkan di luar keyboard. Caranya, jelajahi layar dengan satu jari. Tanpa mengangkat jari pertama, ketuk layar dengan jari lain untuk mengaktifkan item yang sedang difokuskan.</string>
   <string name="keyboard_enhanced_keymap_title">Keyboard: Peta tombol yang ditingkatkan</string>
-  <string name="keyboard_enhanced_keymap_text">SandFly kini memiliki \"Peta tombol yang ditingkatkan\" untuk keyboard fisik, yang menampilkan beragam perintah dan pintasan baru. Peningkatan ini mencakup \"mode penjelajahan\" untuk navigasi web yang lebih efisien, menyederhanakan navigasi dan interaksi untuk pengguna SandFly yang mengandalkan keyboard fisik. Anda dapat beralih ke \"Peta tombol yang ditingkatkan\" di <xliff:g id="settings_path">%1$s</xliff:g>.\n\nJika Anda menggunakan penampil braille, Anda juga dapat menggunakan pintasan mode penjelajahan baru untuk menelusuri konten langsung dari penampil braille Anda. Beberapa pintasan penampil braille diubah untuk mengakomodasi perubahan ini. Anda dapat melihat daftar semua pintasan penampil braille di <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
+  <string name="keyboard_enhanced_keymap_text">SandFly kini memiliki \"Peta tombol yang ditingkatkan\" untuk keyboard fisik, dengan beragam perintah dan pintasan baru. Peningkatan ini mencakup \"mode penjelajahan\" agar navigasi web lebih efisien, serta mempermudah navigasi dan interaksi bagi pengguna SandFly yang mengandalkan keyboard fisik. Anda dapat beralih ke \"Peta tombol yang ditingkatkan\" di <xliff:g id="settings_path">%1$s</xliff:g>.\n\nJika memakai penampil braille, Anda juga dapat menelusuri konten langsung dari penampil dengan pintasan mode penjelajahan baru. Beberapa pintasan penampil braille diubah karena perubahan ini. Anda dapat melihat daftar semua pintasan penampil braille di <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
   <string name="keyboard_shortcuts_link">Setelan SandFly &gt; Pintasan keyboard</string>
   <string name="keyboard_shortcuts_link_tts">Setelan SandFly, lalu Pintasan keyboard</string>
   <string name="braille_display_settings_link">Setelan penampil braille</string>
   <string name="keyboard_smart_browse_mode_title">Keyboard: Mode penjelajahan cerdas</string>
   <string name="keyboard_smart_browse_mode_text">Mode penjelajahan cerdas SandFly menonaktifkan mode penjelajahan di kolom teks untuk membantu Anda mengetik dengan keyboard fisik saat menjelajahi web. Kemudian, fitur ini akan diaktifkan kembali saat Anda beralih ke elemen web selain kolom teks sehingga Anda dapat terus menjelajah dengan efisien. Anda dapat mengaktifkan atau menonaktifkan \"Mode penjelajahan cerdas\" di <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="keyboard_tutorial_title">Tutorial keyboard</string>
-  <string name="keyboard_tutorial_text">SandFly kini menyertakan Tutorial Keyboard yang dirancang untuk membantu Anda mempelajari pintasan keyboard dan perintah untuk Peta tombol yang ditingkatkan saat menggunakan keyboard fisik. Untuk mengakses tutorial, buka: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
+  <string name="keyboard_tutorial_text">SandFly kini menyertakan Tutorial Keyboard. Tutorial ini membantu Anda mempelajari pintasan keyboard dan perintah Peta tombol yang ditingkatkan saat menggunakan keyboard fisik. Tutorial ada di: <xliff:g id="settings_path">%1$s</xliff:g>.</string>
   <string name="tutorial_entry_point_title">Tutorial</string>
   <string name="welcome_to_sandfly_title">Selamat datang di SandFly</string>
   <string name="sandfly_is_on">SandFly aktif</string>
@@ -1013,11 +1013,11 @@
   <string name="typo_correction_text_supported_but_not_english_pre_r">Anda dapat menggunakan pemeriksaan tata bahasa untuk memeriksa ejaan atau tata bahasa dalam kolom teks.\n\nUntuk mencobanya, fokuskan pada kolom teks di bawah dan ketikkan kata yang salah eja. Setelah fokus, geser ke bawah, lalu ke atas hingga Anda menemukan \"Periksa tata bahasa\".</string>
   <string name="typo_correction_editbox_hint">Ketik di sini</string>
   <string name="read_by_character_title">Membaca menurut karakter, kata, atau paragraf</string>
-  <string name="read_by_character_text">Anda mungkin terkadang ingin mendengarkan teks dibacakan karakter demi karakter.\n\nUntuk melakukannya, geser ke kanan menggunakan 3 jari hingga Anda mendengar \"<xliff:g example="characters">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk memindahkan fokus navigasi ke belakang per karakter. Geser ke bawah untuk memindahkan fokus navigasi ke depan per karakter.\n\nCoba sekarang. Saat menggeser ke kanan menggunakan 3 jari, Anda juga dapat memilih untuk membaca menurut kata atau paragraf.</string>
-  <string name="read_by_character_text_pre_r">Anda mungkin terkadang ingin mendengarkan teks dibacakan karakter demi karakter.\n\nUntuk melakukannya, geser ke bawah lalu ke atas hingga Anda mendengar \"<xliff:g example="characters">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk memindahkan fokus navigasi ke belakang per karakter. Geser ke bawah untuk memindahkan fokus navigasi ke depan per karakter.\n\nCoba sekarang. Saat menggeser ke bawah lalu ke atas, Anda juga dapat memilih untuk membaca menurut kata atau paragraf.</string>
+  <string name="read_by_character_text">Anda mungkin terkadang ingin mendengarkan teks dibacakan karakter demi karakter.\n\nCaranya, geser ke kanan menggunakan 3 jari hingga Anda mendengar \"<xliff:g example="characters">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk memindahkan fokus navigasi ke belakang per karakter. Geser ke bawah untuk memindahkan fokus navigasi ke depan per karakter.\n\nCoba sekarang. Saat menggeser ke kanan menggunakan 3 jari, Anda juga dapat memilih membaca per kata atau paragraf.</string>
+  <string name="read_by_character_text_pre_r">Anda mungkin terkadang ingin mendengarkan teks dibacakan karakter demi karakter.\n\nCaranya, geser ke bawah lalu ke atas hingga Anda mendengar \"<xliff:g example="characters">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk memindahkan fokus navigasi ke belakang per karakter. Geser ke bawah untuk memindahkan fokus navigasi ke depan per karakter.\n\nCoba sekarang. Saat menggeser ke bawah lalu ke atas, Anda juga dapat memilih membaca per kata atau paragraf.</string>
   <string name="jump_between_controls_title">Berpindah antarkontrol</string>
-  <string name="jump_between_controls_text">Kontrol adalah item yang dapat Anda gunakan untuk berinteraksi, seperti tombol, kotak centang, dan kolom teks.\n\nDi halaman tertentu, Anda mungkin ingin berpindah antarkontrol untuk menemukan tindakan dengan cepat, seperti tombol berikutnya.\n\nUntuk melakukannya, geser ke kanan menggunakan 3 jari hingga Anda mendengar \"<xliff:g example="controls">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk menuju kontrol sebelumnya di halaman. Geser ke bawah untuk menuju kontrol berikutnya di halaman.\n\nCoba sekarang. Beralih ke kontrol dan temukan tombol berikutnya.</string>
-  <string name="jump_between_controls_text_pre_r">Kontrol adalah item yang dapat Anda gunakan untuk berinteraksi, seperti tombol, kotak centang, dan kolom teks.\n\nDi halaman tertentu, Anda mungkin ingin berpindah antarkontrol untuk menemukan tindakan dengan cepat, seperti tombol berikutnya.\n\nUntuk melakukannya, geser ke bawah lalu ke atas hingga Anda mendengar \"<xliff:g example="controls">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk menuju kontrol sebelumnya di halaman. Geser ke bawah untuk menuju kontrol berikutnya di halaman.\n\nCoba sekarang. Beralihlah ke kontrol dan temukan tombol berikutnya.</string>
+  <string name="jump_between_controls_text">Kontrol adalah item interaktif, seperti tombol, kotak centang, dan kolom teks.\n\nDi halaman tertentu, Anda mungkin ingin berpindah antarkontrol untuk menemukan tindakan dengan cepat, seperti tombol berikutnya.\n\nCaranya, geser ke kanan menggunakan 3 jari hingga Anda mendengar \"<xliff:g example="controls">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk menuju kontrol sebelumnya di halaman. Geser ke bawah untuk menuju kontrol berikutnya di halaman.\n\nCoba sekarang. Beralih ke kontrol dan temukan tombol berikutnya.</string>
+  <string name="jump_between_controls_text_pre_r">Kontrol adalah item interaktif, seperti tombol, kotak centang, dan kolom teks.\n\nDi halaman tertentu, Anda mungkin ingin berpindah antarkontrol untuk menemukan tindakan dengan cepat, seperti tombol berikutnya.\n\nCaranya, geser ke bawah lalu ke atas hingga Anda mendengar \"<xliff:g example="controls">%1$s</xliff:g>\". Setelah itu, geser ke atas untuk menuju kontrol sebelumnya di halaman. Geser ke bawah untuk menuju kontrol berikutnya di halaman.\n\nCoba sekarang. Beralih ke kontrol dan temukan tombol berikutnya.</string>
   <string name="jump_between_links_title">Berpindah antartautan</string>
   <string name="jump_between_links_text">Anda juga dapat berpindah antartautan di suatu halaman.\n\nUntuk mencobanya sekarang, geser ke kanan menggunakan 3 jari hingga Anda mendengar \"<xliff:g example="links">%1$s</xliff:g>\". Setelah itu, geser ke bawah untuk menemukan tautan bernama \"Tautan 5\". Selama di tutorial, mengetuk dua kali tautan ini tidak akan menghasilkan tindakan apa pun.\n\nGeser ke kanan untuk menemukan tombol berikutnya dan buka halaman berikutnya.</string>
   <string name="jump_between_links_text_pre_r">Anda juga dapat berpindah antartautan di suatu halaman.\n\nUntuk mencobanya sekarang, geser ke bawah lalu ke atas hingga Anda mendengar \"<xliff:g example="links">%1$s</xliff:g>\". Setelah itu, geser ke bawah untuk menemukan tautan bernama \"Tautan 5\". Selama di tutorial, mengetuk dua kali tautan ini tidak akan menghasilkan tindakan apa pun.\n\nGeser ke kanan untuk menemukan tombol berikutnya dan buka halaman berikutnya.</string>
@@ -1039,7 +1039,7 @@
   <string name="find_next_button_text">Geser ke kanan untuk menemukan tombol berikutnya.</string>
   <string name="container_find_finish_button_text">Anda telah keluar dari daftar penampung. Anda dapat menambahkan penampung ke kontrol pembacaan kapan saja untuk mendapatkan akses yang lebih mudah.\n\nGeser ke kanan untuk menemukan tombol selesai.</string>
   <string name="jump_between_container_title">Berpindah antarpenampung</string>
-  <string name="jump_between_containers_text">Untuk keluar dari penampung, seperti daftar atau kisi, geser ke kiri atau kanan dengan 4 jari. Fitur ini berguna saat Anda ingin keluar dari daftar item yang panjang.\n\nUntuk mencobanya sekarang, geser ke kanan untuk masuk ke daftar. Kemudian, geser ke kanan dengan 4 jari untuk pindah ke penampung berikutnya.</string>
+  <string name="jump_between_containers_text">Untuk keluar dari penampung, seperti daftar atau kisi, geser ke kiri atau kanan dengan 4 jari. Cara ini berguna saat Anda ingin keluar dari daftar item yang panjang.\n\nCoba sekarang: geser ke kanan untuk masuk ke daftar. Kemudian, geser ke kanan dengan 4 jari untuk pindah ke penampung berikutnya.</string>
   <string name="jump_between_containers_text_pre_r">Keluar dari penampung, seperti daftar atau kisi, berguna saat Anda ingin keluar dari daftar item yang panjang.\n\nUntuk mencobanya sekarang, geser ke bawah lalu ke atas hingga Anda mendengar \"%1$s\". Kemudian, geser ke bawah untuk pindah ke penampung berikutnya.</string>
   <string name="container_tem_title">Item penampung</string>
   <string name="container_item_subtext">Untuk pindah ke penampung berikutnya, geser ke kanan dengan 4 jari</string>
@@ -1048,10 +1048,10 @@
   <string name="container_item_exit_subtext_pre_r">Untuk keluar dari penampung ini, geser ke bawah</string>
   <string name="voice_commands_title">Perintah suara</string>
   <string name="voice_commands_text">Anda dapat menggunakan suara Anda untuk mengontrol SandFly dengan cepat.\n\nMisalnya, ucapkan perintah untuk mengubah navigasi, berpindah ke judul berikutnya, menyalin teks, dan lainnya.\n\nUntuk mencobanya sekarang, geser ke kanan lalu ke atas.</string>
-  <string name="using_screen_search_title">Menggunakan fitur cari cepat</string>
-  <string name="using_screen_search_text">Fitur cari cepat memungkinkan Anda mencari konten tertentu di layar.\n\nUntuk mencobanya, buka menu SandFly dengan mengetuk menggunakan 3 jari, lalu temukan “cari cepat” di menu. Ketik kata kunci, seperti “berikutnya”, untuk menemukan item dengan teks tersebut di layar.\n\nCoba telusuri “berikutnya” sekarang untuk menemukan tombol berikutnya.</string>
-  <string name="screen_search_navigation_title">Menavigasi dengan fitur cari cepat</string>
-  <string name="screen_search_navigation_text">Setelah memilih satu hasil cari cepat, Anda dapat berpindah dengan cepat ke hasil lainnya.\n\nUntuk melakukannya, gunakan kontrol pembacaan dengan menggeser ke kiri atau kanan menggunakan 3 jari, lalu temukan item bernama cari cepat.\n\nMari coba sekarang. Di bawah ini ada 3 tombol yang semuanya berisi tulisan “tindakan”. Telusuri “tindakan” menggunakan fitur cari cepat, lalu gunakan kontrol pembacaan cari cepat untuk berpindah di antara ketiga tombol tersebut.</string>
+  <string name="using_screen_search_title">Menggunakan fitur penelusuran layar</string>
+  <string name="using_screen_search_text">Fitur penelusuran layar memungkinkan Anda mencari konten tertentu di layar.\n\nUntuk mencobanya, buka menu SandFly dengan mengetuk menggunakan 3 jari, lalu temukan “cari cepat” di menu. Ketik kata kunci, seperti “berikutnya”, untuk menemukan item yang memuat kata kunci itu di layar.\n\nCoba telusuri “berikutnya” sekarang untuk menemukan tombol berikutnya.</string>
+  <string name="screen_search_navigation_title">Menavigasi dengan fitur penelusuran layar</string>
+  <string name="screen_search_navigation_text">Setelah memilih satu hasil penelusuran layar, Anda dapat berpindah dengan cepat ke hasil lainnya.\n\nUntuk melakukannya, gunakan kontrol pembacaan dengan menggeser ke kiri atau kanan menggunakan 3 jari, lalu temukan item bernama cari cepat.\n\nMari coba sekarang. Di bawah ini ada 3 tombol yang semuanya berisi tulisan “tindakan”. Telusuri “tindakan” menggunakan fitur penelusuran layar, lalu gunakan kontrol pembacaan cari cepat untuk berpindah di antara ketiga tombol tersebut.</string>
   <string name="screen_search_action_button_1_text">Tindakan 1</string>
   <string name="screen_search_action_button_2_text">Tindakan 2</string>
   <string name="screen_search_action_button_3_text">Tindakan 3</string>
@@ -1084,8 +1084,8 @@
   <string name="practice_gestures_title">Berlatih gerakan</string>
   <string name="practice_keyboard_gestures_title">Berlatih pintasan keyboard</string>
   <string name="pref_gesture_set_key_title">Rangkaian gerakan</string>
-  <string name="practice_gestures_text">Coba gerakan SandFly apa pun di layar ini untuk mendengarkan apa yang dilakukan gerakan tersebut.\n\nKetuk layar menggunakan 2 jari. Terus berlatih dengan mengetuk sekali, dua kali, atau tiga kali menggunakan 2, 3, atau 4 jari.\n\nAnda juga dapat mengetuk dua kali lalu menahan dengan 2, 3, atau 4 jari.</string>
-  <string name="practice_gestures_text_pre_r">Coba gerakan SandFly apa pun di layar ini untuk mendengarkan apa yang dilakukan gerakan tersebut.\n\nCoba gerakan apa pun yang terdiri dari dua geseran yang membentuk sudut siku-siku. Misalnya, geser ke bawah lalu ke kanan, tanpa mengangkat jari di antaranya.</string>
+  <string name="practice_gestures_text">Coba gerakan SandFly apa pun di layar ini, lalu dengarkan fungsinya.\n\nKetuk layar menggunakan 2 jari. Terus berlatih dengan mengetuk sekali, dua kali, atau tiga kali menggunakan 2, 3, atau 4 jari.\n\nAnda juga dapat mengetuk dua kali lalu menahan dengan 2, 3, atau 4 jari.</string>
+  <string name="practice_gestures_text_pre_r">Coba gerakan SandFly apa pun di layar ini, lalu dengarkan fungsinya.\n\nCoba gerakan apa pun berupa dua geseran yang membentuk sudut siku-siku. Misalnya, geser ke bawah lalu ke kanan, tanpa mengangkat jari di antaranya.</string>
   <string name="practice_keyboard_gestures_text">Tekan tombol atau kombinasi tombol keyboard fisik untuk mendengar fungsinya. Tekan Ctrl + W, atau Escape untuk keluar.\n\nAnda juga dapat berlatih melakukan gerakan SandFly di sini.</string>
   <string name="button_1">Tombol 1</string>
   <string name="button_2">Tombol 2</string>
@@ -1308,7 +1308,7 @@
     <string name="title_pref_tts_engine">Mesin text-to-speech</string>
     <string name="title_pref_system_tts_settings">Setelan text-to-speech sistem</string>
     <string name="title_selector_vertical_navigation">Navigasi vertikal</string>
-    <string name="summary_selector_vertical_navigation">Pindah ke item di bawah atau di atas, melewati item lain pada baris tersebut</string>
+    <string name="summary_selector_vertical_navigation">Pindah ke item di bawah atau di atas, melewati item lain di baris yang sama</string>
     <string name="title_selector_switch_tts_engine">Mesin ucapan</string>
     <string name="summary_selector_switch_tts_engine">Beralih antarmesin ucapan yang terinstal</string>
     <string name="title_selector_voice_profile">Profil suara</string>
@@ -1396,7 +1396,7 @@
     <string name="action_copy_command">Salin perintah</string>
     <string name="command_copied">Perintah disalin</string>
     <string name="title_pref_speech_control">Izinkan aplikasi lain berbicara</string>
-    <string name="summary_pref_speech_control">Aplikasi yang Anda izinkan dapat mengucapkan teks dengan suara SandFly Anda. Saat perangkat terkunci, hanya aplikasi yang juga Anda izinkan saat terkunci yang dapat berbicara.</string>
+    <string name="summary_pref_speech_control">Aplikasi yang Anda izinkan dapat mengucapkan teks dengan suara SandFly Anda. Saat perangkat terkunci, aplikasi hanya dapat berbicara jika juga Anda izinkan saat terkunci.</string>
     <string name="title_pref_speech_control_sound">Putar suara sebelum aplikasi lain berbicara</string>
     <string name="speech_control_apps_category">Aplikasi</string>
     <string name="speech_control_no_apps">Belum ada aplikasi yang terhubung.</string>
@@ -1906,7 +1906,7 @@
   <string name="value_hold_to_cancel_off">Nonaktif</string>
   <string name="value_hold_to_cancel_3000">3 detik</string>
   <string name="title_pref_tap_to_activate">Ketuk untuk mengaktifkan</string>
-  <string name="summary_pref_tap_to_activate">Ketukan yang diangkat sebelum item di bawahnya difokuskan mengaktifkan item tersebut.</string>
+  <string name="summary_pref_tap_to_activate">Jika Anda mengangkat jari sebelum item di bawahnya difokuskan, ketukan mengaktifkan item tersebut.</string>
     <string name="title_selector_ai_actions">Tindakan AI</string>
     <string name="ai_actions_hint">Geser ke atas atau ke bawah untuk memilih tindakan, lalu ketuk dua kali untuk menjalankannya</string>
     <string name="title_pref_ai_actions_included">Tindakan AI yang disertakan</string>
@@ -2737,14 +2737,14 @@
     </plurals>
     <string name="network_notification_channel">Permintaan jaringan</string>
     <string name="network_notification_title">Permintaan jaringan</string>
-    <string name="title_pref_category_own_speech">Aplikasi dengan ucapan sendiri</string>
+    <string name="title_pref_category_own_speech">Aplikasi dengan ucapan bawaan</string>
     <string name="title_pref_speak_user_focus">Ucapkan hanya fokus yang dipindahkan pengguna</string>
     <string name="speak_user_focus_off">Nonaktif</string>
     <string name="speak_user_focus_all_apps">Di semua aplikasi</string>
     <string name="speak_user_focus_chosen_apps">Di aplikasi yang dipilih</string>
     <string name="title_pref_speak_user_focus_apps">Aplikasi yang dipilih</string>
     <string name="title_pref_speak_user_focus_assistant_audio">Ucapkan hanya fokus yang dipindahkan pengguna saat asisten atau panggilan memutar audio</string>
-    <string name="title_pref_keyboards_with_own_speech">Keyboard dengan ucapan sendiri</string>
+    <string name="title_pref_keyboards_with_own_speech">Keyboard dengan ucapan bawaan</string>
     <string name="template_speak_user_focus_changed">Ucapkan hanya fokus yang dipindahkan pengguna: <xliff:g id="choice" example="In all apps">%1$s</xliff:g></string>
     <string name="macro_add_to_home_screen">Tambahkan ke layar utama</string>
     <string name="macro_shortcut_unsupported">Peluncur tidak mendukung pintasan layar utama</string>
@@ -3235,7 +3235,7 @@
     <string name="directory_version_removed">Versi <xliff:g id="version" example="1.2">%1$s</xliff:g> dihapus oleh SandFly: <xliff:g id="reason" example="It doesn\'t work.">%2$s</xliff:g></string>
   <string name="list_reading_no_list">Tidak berada di daftar</string>
   <string name="permission_keyboard_input_label">mengambil tombol dari SandFly</string>
-  <string name="permission_keyboard_input_description">Mengizinkan aplikasi untuk mengambil alih tombol dari SandFly, juga saat aplikasi tidak berada di depan. Anda dapat menonaktifkannya untuk aplikasi itu di setelan SandFly.</string>
+  <string name="permission_keyboard_input_description">Mengizinkan aplikasi mengambil alih tombol dari SandFly, juga saat aplikasi tidak berada di depan. Anda dapat menonaktifkan izin ini untuk aplikasi tersebut di setelan SandFly.</string>
   <string name="permission_braille_display_access_label">memakai penampil braille Anda melalui SandFly</string>
   <string name="permission_braille_display_access_description">Mengizinkan aplikasi meminta untuk memakai penampil braille yang terhubung ke SandFly. SandFly meminta persetujuan Anda sebelum aplikasi dapat memakai penampil braille.</string>
   <string name="title_pref_category_keymap_behavior">Perilaku peta tombol</string>
@@ -4188,7 +4188,7 @@
     <string name="nvda_remote_mode_controlled">Komputer mengontrol ponsel ini</string>
     <string name="nvda_remote_mode_controls">Ponsel ini mengontrol komputer</string>
     <string name="title_pref_nvda_remote_connect_on_start">Hubungkan saat SandFly dimulai</string>
-    <string name="nvda_remote_privacy">Server relai dapat membaca ucapan, tombol, dan teks papan klip yang melewati server tersebut.</string>
+    <string name="nvda_remote_privacy">Server relai dapat membaca ucapan, tombol, dan teks papan klip yang diteruskannya.</string>
     <string name="shortcut_nvda_remote_connect">Hubungkan atau putuskan NVDA Remote</string>
     <string name="shortcut_nvda_remote_switch">Alihkan input NVDA Remote antara ponsel dan komputer</string>
   <string name="title_pref_number_voice">Suara angka</string>

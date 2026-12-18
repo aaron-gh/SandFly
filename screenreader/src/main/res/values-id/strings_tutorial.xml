@@ -126,7 +126,7 @@
     <string name="sandfly_tutorial_typing_title">Mengetik</string>
     <string name="sandfly_tutorial_typing_type">Ketik kata <xliff:g id="word" example="cat">%1$s</xliff:g>.</string>
     <string name="sandfly_tutorial_typing_word">kucing</string>
-    <string name="sandfly_tutorial_welcome_intro">Tutorial ini mengajarkan gerakan SandFly. Setiap pelajaran memberikan instruksi, menunggu hingga Anda melakukannya dengan gerakan Anda sendiri, lalu memberikan instruksi berikutnya. Instruksi adalah item pertama setelah nama pelajaran. Daftar isi mencantumkan setiap pelajaran, dan tutorial dibuka kembali di pelajaran terakhir Anda.</string>
+    <string name="sandfly_tutorial_welcome_intro">Tutorial ini mengajarkan gerakan SandFly. Setiap pelajaran memberikan instruksi, menunggu sampai Anda menjalankan instruksi dengan gerakan, lalu memberikan instruksi berikutnya. Instruksi adalah item pertama setelah nama pelajaran. Daftar isi mencantumkan setiap pelajaran, dan tutorial dibuka kembali di pelajaran terakhir Anda.</string>
     <string name="sandfly_tutorial_welcome_start"><xliff:g id="gesture" example="Double-tap">%1$s</xliff:g> di mana saja di layar untuk memulai.</string>
     <string name="sandfly_tutorial_welcome_title">Selamat datang</string>
 </resources>

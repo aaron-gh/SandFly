@@ -30,7 +30,7 @@
     <string name="sandfly_keyboard_tutorial_typing_intro">Mengaktifkan kolom teks memungkinkan Anda mengetik di dalamnya.</string>
     <string name="sandfly_keyboard_tutorial_typing_open">Pindah ke kolom <xliff:g id="field" example="Nama">%2$s</xliff:g>. Tekan <xliff:g id="keys" example="Meta + Spasi">%1$s</xliff:g> untuk mulai mengetik.</string>
     <string name="sandfly_keyboard_tutorial_typing_delete">Hapus huruf terakhir dengan Backspace.</string>
-    <string name="sandfly_keyboard_tutorial_system_intro">Android memiliki pintasan keyboard sendiri dengan tombol Meta. Pintasan ini berfungsi di setiap layar. Di pelajaran ini, tutorial mengucapkan fungsi setiap pintasan, bukan menjalankannya.</string>
+    <string name="sandfly_keyboard_tutorial_system_intro">Android memiliki pintasan keyboard bawaan dengan tombol Meta. Pintasan ini berfungsi di setiap layar. Di pelajaran ini, tutorial mengucapkan fungsi setiap pintasan, bukan menjalankannya.</string>
     <string name="sandfly_keyboard_tutorial_system_back">Tekan <xliff:g id="keys" example="Meta + Esc">%1$s</xliff:g> untuk kembali.</string>
     <string name="sandfly_keyboard_tutorial_system_home">Tekan <xliff:g id="keys" example="Meta + H">%1$s</xliff:g> untuk membuka Layar utama.</string>
     <string name="sandfly_keyboard_tutorial_system_overview">Tekan <xliff:g id="keys" example="Meta + Tab">%1$s</xliff:g> untuk menampilkan aplikasi terbaru. Alt + Tab beralih antaraplikasi.</string>

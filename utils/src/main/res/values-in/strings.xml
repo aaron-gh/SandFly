@@ -3,7 +3,7 @@
   <string name="untitled_window">tanpa judul</string>
   <string name="template_shorten_text">%1$d karakter, dari %2$s sampai %3$s</string>
   <string name="template_text_copied">%1$s disalin</string>
-  <string name="template_capital_letter">huruf kapital <xliff:g id="uppercase_character">%1$s</xliff:g></string>
+  <string name="template_capital_letter">huruf besar <xliff:g id="uppercase_character">%1$s</xliff:g></string>
   <string name="character_collapse_template">\u0020%1$d %2$s</string>
   <string name="template_current_tts_engine">Menggunakan %1$s</string>
   <string name="granularity_default">Default</string>
@@ -124,7 +124,7 @@
     <string name="math_with_above">%1$s dengan %2$s di atas</string>
     <string name="math_with_below">%1$s dengan %2$s di bawah</string>
     <string name="math_function_of">%1$s dari %2$s</string>
-    <string name="math_capital">%1$s kapital</string>
+    <string name="math_capital">huruf besar %1$s</string>
     <string name="math_negative">negatif</string>
     <string name="math_matrix">matriks %1$d kali %2$d</string>
     <string name="math_determinant">determinan %1$d kali %2$d</string>

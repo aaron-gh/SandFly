@@ -14,11 +14,11 @@
     <string name="new_features_0_8_0_blackberry_heading">Mode BlackBerry</string>
     <string name="new_features_0_8_0_blackberry">Gerakan, tombol, dan suara yang mirip dengan BlackBerry 10 Screen Reader. Buka Setelan, Profil setelan, Mode BlackBerry, atau gunakan perintah Aktifkan atau nonaktifkan mode BlackBerry.</string>
     <string name="new_features_0_8_0_keyboard_practice_heading">Latihan keyboard</string>
-    <string name="new_features_0_8_0_keyboard_practice">SandFly mengucapkan setiap tombol yang Anda tekan dan perintah yang dijalankannya, tanpa menjalankannya. Buka Setelan, Bantuan &amp; masukan, Latihan keyboard, atau tekan Tombol SandFly + K di Peta tombol VoiceOver. Tekan tombol itu lagi, Kembali, atau Escape untuk berhenti.</string>
+    <string name="new_features_0_8_0_keyboard_practice">SandFly mengucapkan setiap tombol yang Anda tekan dan perintahnya, tanpa menjalankan perintah tersebut. Buka Setelan, Bantuan &amp; masukan, Latihan keyboard, atau tekan Tombol SandFly + K di Peta tombol VoiceOver. Untuk berhenti, tekan lagi Tombol SandFly + K, atau tekan Kembali atau Escape.</string>
     <string name="new_features_0_8_0_suggestions_heading">Koreksi otomatis dan Saran kata</string>
     <string name="new_features_0_8_0_suggestions">Keyboard SandFly dapat mengoreksi kata yang salah eja dan mencantumkan saran untuk kata yang Anda ketik. Panah Atas dan Panah Bawah berpindah di antara saran, dan Enter mengetik salah satunya. Buka Setelan, Mengetik, Keyboard fisik. Keduanya nonaktif secara default.</string>
     <string name="new_features_0_8_0_password_heading">Ucapkan karakter sandi</string>
-    <string name="new_features_0_8_0_password">Dengan Keyboard SandFly, SandFly mengucapkan karakter yang diketik di kolom sandi. Buka Setelan, Mengetik, Keyboard fisik, Ucapkan karakter sandi. Perintah Eja kolom sandi, di Setelan, Perintah, Pengeditan teks, mengeja teks kolom tersebut.</string>
+    <string name="new_features_0_8_0_password">Dengan Keyboard SandFly, SandFly mengucapkan karakter yang diketik di kolom sandi. Buka Setelan, Mengetik, Keyboard fisik, Ucapkan karakter sandi. Perintah Eja kolom sandi, di Setelan, Perintah, Pengeditan teks, mengeja teks di kolom sandi.</string>
     <string name="new_features_0_8_0_send_key_heading">Tombol kirim</string>
     <string name="new_features_0_8_0_send_key">Di ponsel berkeyboard, tombol kirim menekan tombol Kirim di aplikasi pesan.</string>
     <string name="new_features_0_8_0_browse_mode_heading">Penelusuran cepat dan mode penjelajahan</string>
@@ -40,7 +40,7 @@
     <string name="new_features_0_8_0_search_commands_heading">Telusuri perintah</string>
     <string name="new_features_0_8_0_search_commands">Kolom penelusuran di bagian atas Setelan, Perintah mencantumkan perintah yang cocok dengan kata yang Anda ketik. Layar setiap perintah memiliki Lakukan gerakan, Jalankan perintah, dan Tambahkan ke menu SandFly.</string>
     <string name="new_features_0_8_0_help_heading">Bantuan</string>
-    <string name="new_features_0_8_0_help">Bantuan, di bilah aplikasi layar setelan, membuka bagian panduan pengguna tentang layar tersebut.</string>
+    <string name="new_features_0_8_0_help">Bantuan, di bilah aplikasi layar setelan, membuka bagian panduan pengguna tentang layar yang sedang dibuka.</string>
     <string name="new_features_0_8_0_script_code_heading">Kode skrip</string>
     <string name="new_features_0_8_0_script_code">Di halaman skrip, Lihat kode menampilkan kode dan Edit kode mengubahnya. Untuk menginstal skrip dari kode, buka Setelan, Skrip, Skrip baru dari kode.</string>
     <string name="new_features_0_8_0_ai_service_heading">Kontrol pembacaan Layanan AI</string>

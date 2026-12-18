@@ -332,7 +332,7 @@
     <string name="external_display_channel">Penampil braille dari aplikasi lain</string>
     <string name="external_display_ask_title">Izinkan <xliff:g id="app" example="Notetaker">%1$s</xliff:g> menjadi penampil braille untuk SandFly?</string>
     <string name="external_display_ask_text">SandFly tidak akan memakai aplikasi ini sebelum Anda mengizinkannya.</string>
-    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> akan dapat membaca semua yang ditampilkan SandFly dalam braille, yang bisa berupa apa saja di layar, termasuk pesan dan apa yang Anda ketik. Aplikasi ini juga akan dapat mengontrol perangkat Anda seperti yang Anda lakukan dengan penampil braille: mengetik, membuka aplikasi, dan menjalankan perintah SandFly apa pun. Hanya izinkan aplikasi yang Anda percayai.</string>
+    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> akan dapat membaca semua yang ditampilkan SandFly dalam braille. Isinya bisa apa saja di layar, termasuk pesan dan ketikan Anda. Aplikasi ini juga akan dapat mengontrol perangkat Anda seperti Anda mengontrolnya dengan penampil braille: mengetik, membuka aplikasi, dan menjalankan perintah SandFly apa pun. Hanya izinkan aplikasi yang Anda percayai.</string>
     <string name="external_display_allow">Izinkan</string>
     <string name="external_display_deny">Jangan izinkan</string>
     <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> adalah penampil braille Anda</string>
@@ -348,11 +348,11 @@
   <string name="display_access_channel">Aplikasi yang memakai penampil braille</string>
   <string name="display_access_ask_title">Izinkan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille Anda?</string>
   <string name="display_access_ask_text">SandFly tetap memakai penampil braille sampai Anda mengizinkan aplikasi ini.</string>
-  <string name="display_access_warning">Selama <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille, aplikasi akan menerima setiap tombol yang ditekan di penampil, termasuk apa yang Anda ketik, dan menampilkan apa pun yang dipilih di sel. Selama itu SandFly tidak memakai penampil. Izinkan hanya aplikasi yang Anda percayai.</string>
+  <string name="display_access_warning">Selama <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille, aplikasi ini menerima setiap tombol yang ditekan di penampil, termasuk ketikan Anda, dan menentukan apa yang tampil di sel. SandFly tidak memakai penampil selama aplikasi ini memakainya. Hanya izinkan aplikasi yang Anda percayai.</string>
   <string name="display_access_allow">Izinkan</string>
   <string name="display_access_deny">Jangan izinkan</string>
   <string name="display_access_apps_title">Aplikasi yang memakai penampil braille</string>
-  <string name="display_access_apps_summary">Aplikasi yang Anda izinkan dapat memakai penampil braille dengan BRLTTY miliknya sendiri. Selama ada aplikasi yang memakainya, SandFly tidak memakai penampil, dan aplikasi itu menerima setiap tombol yang ditekan di penampil.</string>
+  <string name="display_access_apps_summary">Aplikasi yang Anda izinkan dapat memakai penampil braille dengan BRLTTY milik aplikasi. Selama satu aplikasi memakai penampil, SandFly tidak memakainya, dan aplikasi tersebut menerima setiap tombol yang ditekan di penampil.</string>
   <string name="display_access_apps_none">Tidak ada aplikasi yang dapat memakai penampil braille.</string>
     <string name="pref_bd_math_code_title">Kode braille matematika</string>
     <string name="pref_bd_latex_as_math_title">Tampilkan LaTeX sebagai matematika</string>

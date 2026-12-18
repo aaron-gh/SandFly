@@ -109,7 +109,7 @@
     <string name="directory_notification_response_restored">SandFly memulihkan tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
     <string name="directory_notification_response_support_edited">SandFly mengedit tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
     <string name="directory_notification_response_revision_deleted">SandFly menghapus versi sebelumnya dari tanggapan Anda untuk ulasan tentang <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
-    <string name="directory_review_error_own">Unggahan Anda sendiri tidak dapat diulas.</string>
+    <string name="directory_review_error_own">Anda tidak dapat mengulas unggahan milik Anda.</string>
     <string name="directory_review_error_owner">Hanya pengunggah yang dapat menanggapi.</string>
     <string name="directory_review_error_removed">SandFly sudah menghapus ini. Ini tidak dapat diubah.</string>
     <string name="directory_review_error_text">Paling banyak 2000 karakter.</string>
