@@ -149,6 +149,65 @@ class SwipeAndHoldTest {
   }
 
   @Test
+  fun withRunAfterLifting_movingOnAfterTheHold_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold + 50)
+    move(-2f, 0f)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_movingOnAfterALongRest_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(1_000L)
+    move(0f, 2f)
+    move(2f, 0f)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_movingOnAfterARestWithoutMoves_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    waitMs(hold + 50)
+    move(0f, -2f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_rightThenPauseShorterThanTheHoldThenLeft_isRightThenLeft() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold - 100)
+    move(-2f, 0f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT_AND_LEFT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_leftThenUpThenRestThenMove_isTheAngleHold() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(-2f, 0f)
+    move(0f, -2f)
+    rest(hold + 50)
+    move(2f, 0f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_LEFT_UP), completed)
+  }
+
+  @Test
   fun swipeRightThenRest_isRightAndHoldBeforeTheLift() {
     send(MotionEvent.ACTION_DOWN)
     move(2f, 0f)
