@@ -34,6 +34,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionInfo
+import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActionRecord
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
@@ -67,6 +68,7 @@ import org.robolectric.util.ReflectionHelpers
 class WaitingMovesBatchTest {
   private lateinit var processor: FocusProcessorForLogicalNavigation
   private val feedback = ArrayList<Feedback>()
+  private val focusRecords = mutableListOf<FocusActionRecord>()
   private var nextId = 1L
   private var failedFocus: ((AccessibilityNodeInfoCompat) -> Unit)? = null
   private var focusedNode: AccessibilityNodeInfoCompat? = null
@@ -174,6 +176,8 @@ class WaitingMovesBatchTest {
 
   @After
   fun tearDown() {
+    // Let path reads finish before Robolectric changes the node shadow for the next test.
+    focusRecords.forEach { it.nodePathDescription }
     ReflectionHelpers.setStaticField(
       FocusProcessorForLogicalNavigation::class.java, "lastScrollEventUptime", previousScroll
     )
@@ -361,10 +365,10 @@ class WaitingMovesBatchTest {
   class SectionRows : ShadowAccessibilityNodeInfo() {
     @Implementation(minSdk = 33)
     protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? {
-      // The scroll frame requests the first child on the main thread. A full traversal also
-      // reads it on a prefetch worker. Warming missing siblings uses flags = 0.
+      // Count only subtree reads by WindowNodePrefetcher.Walk. A worker fetching just
+      // siblings for the focus path can still be running when the scroll frame starts.
       if (
-        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS != 0 &&
+        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID != 0 &&
           Looper.myLooper() != Looper.getMainLooper()
       ) {
         fullReads.incrementAndGet()
@@ -449,6 +453,64 @@ class WaitingMovesBatchTest {
   @Config(shadows = [ClearListCache::class, SectionRows::class])
   fun swipeAcrossSectionReadsTheListIfRowElevenFollowsTheHeading() {
     swipeAcrossSection(fromHeading = false, lowerIndex = 11, fullReads = 1)
+  }
+
+  @Suppress("DEPRECATION")
+  private fun swipeAcrossUnindexedRows(inset: Boolean, fullReads: Int) {
+    val items = rows(5)
+    val root = window(items.take(4))
+    val list = root.children.single()
+    list.className = "android.view.View"
+    list.packageName = "app"
+    list.unwrap().addAction(AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    list.setBoundsInScreen(Rect(0, 200, 200, 700))
+    shadowOf(list.unwrap()).setRefreshReturnValue(true)
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.forEachIndexed { index, item ->
+      item.packageName = "app"
+      val part = Node("android.view.View")
+      item.add(part)
+      shadowOf(item.unwrap()).addChild(part.unwrap())
+      shadowOf(item.unwrap()).setRefreshReturnValue(true)
+      if (index < 4) shadowOf(list.unwrap()).addChild(item.unwrap())
+    }
+    focusedNode = items[3]
+    items[3].isAccessibilityFocused = true
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    val clock = shadowOf(Looper.getMainLooper())
+    clock.idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    val page = scrolls().single().nodeCompat()!!
+    items.forEachIndexed { index, item ->
+      val left = if (index == 1 && inset) 20 else 0
+      val top = 200 + index * 100
+      item.setBoundsInScreen(Rect(left, top, 200, top + 100))
+      item.unwrap().setBoundsInParent(Rect(0, 0, 200 - left, 100))
+      item.children.single().setBoundsInScreen(Rect(20, top, 180, top + 100))
+    }
+    list.add(items.last())
+    shadowOf(list.unwrap()).addChild(items.last().unwrap())
+    if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
+    SectionRows.fullReads.set(0)
+    scrollEvent()
+    clock.idleFor(Duration.ofMillis(16))
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
+    // Counting getChild(0) calls from the prefetch worker. Two row reads on the
+    // short path, or the list itself and all five rows on the ordinary path.
+    assertEquals(fullReads, SectionRows.fullReads.get())
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun swipeInASingleColumnCanReadOnlyTheTwoUnnumberedRows() {
+    swipeAcrossUnindexedRows(inset = false, fullReads = 2)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun swipeUsesTheWholeListWhenAnUnnumberedRowIsInset() {
+    swipeAcrossUnindexedRows(inset = true, fullReads = 6)
   }
 
   /** Robolectric implements getChild(index) but not the overload used for a batch read. */
@@ -909,6 +971,7 @@ class WaitingMovesBatchTest {
       history.onAccessibilityFocusAction(
         expected, focus.focusActionInfo()!!, SystemClock.uptimeMillis(), null,
       )
+      history.reader.lastFocusActionRecord?.let { focusRecords.add(it) }
     }
 
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
