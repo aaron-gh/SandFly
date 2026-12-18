@@ -125,6 +125,10 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
   // Tracks made to get the fast path back since a track last had it, and when the last was made.
   private var regainAttempts = 0
   private var lastRegainAt = 0L
+  // Tracks made to leave the outputs a ringtone or alarm shared with accessibility audio, since a
+  // track last played on one output, and when the last was made. Guarded by [lock].
+  private var sharedOutputAttempts = 0
+  private var lastSharedOutputAt = 0L
 
   init {
     sampleRate =
@@ -913,6 +917,52 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
     if (output != null) {
       pauseAndFlush(output)
       regainFastPathIfDue(output)
+      ROUTES.execute { leaveSharedOutputs() }
+    }
+  }
+
+  /**
+   * Makes a new track while nothing plays if the track plays on several outputs at once while
+   * Android routes this audio to one output. While a ringtone or alarm plays, such as the sound of
+   * switching the ringer mode to Sound, Android routes accessibility audio to the speaker and the
+   * headphones together. A track made or restored then stays on both outputs after the sound ends.
+   * Runs on [ROUTES], as it asks Android for the outputs.
+   */
+  private fun leaveSharedOutputs() {
+    val am = audioManager ?: return
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || released || broken) return
+    val output = track ?: return
+    val shared =
+      try {
+        playsOnSharedOutputs(
+          output.routedDevice?.type,
+          am.getAudioDevicesForAttributes(attributes).size,
+          normalMode,
+          detour != null,
+        )
+      } catch (e: RuntimeException) {
+        return
+      }
+    synchronized(lock) {
+      if (output !== track || thread != null || released || broken) return
+      if (!shared) {
+        sharedOutputAttempts = 0
+        return
+      }
+      val now = SystemClock.uptimeMillis()
+      if (now - lastSharedOutputAt < regainDelayMs(sharedOutputAttempts)) return
+      sharedOutputAttempts++
+      lastSharedOutputAt = now
+      LogUtils.d(
+        TAG,
+        "Track plays on several outputs while Android routes its audio to one, making a new one" +
+          " (attempt %d)",
+        sharedOutputAttempts,
+      )
+      output.release()
+      primed = false
+      track = createTrack()
+      if (track == null) giveUp()
     }
   }
 
@@ -1417,6 +1467,21 @@ class LowLatencyAudio private constructor(context: Context, private val attribut
           // While other audio plays on the media output, One UI routes accessibility audio there
           // too, and back to the earpiece when it stops.
           (detoured && ours == mediaOutput))
+
+    /**
+     * Whether a track is left on several outputs at once: Android reports no single output it plays
+     * on ([routed] null), as for the speaker and headphones together, while it routes the track's
+     * audio to one output ([androidOutputs]), in [normal] audio mode, and the track is not sent to
+     * an output of SandFly's choice ([detoured]).
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun playsOnSharedOutputs(
+      routed: Int?,
+      androidOutputs: Int,
+      normal: Boolean,
+      detoured: Boolean,
+    ): Boolean = normal && !detoured && routed == null && androidOutputs == 1
 
     /**
      * Whether accessibility audio ([ours]) or the track itself ([routed]) plays on a Wi-Fi display.
