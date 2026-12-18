@@ -20,11 +20,11 @@ Setelan untuk developer dan untuk mencari masalah ada di **Setelan developer**. 
 
 **Bantuan & masukan** > **Berlatih gerakan** membuka **Latihan gerakan**. Di sana, SandFly menyebutkan nama setiap gerakan yang Anda lakukan dan perintah yang ditetapkan padanya, tanpa menjalankan perintah tersebut. Untuk keluar, pindah ke **Akhiri latihan** lalu aktifkan.
 
-Perintah **Buka tutorial** dan **Berlatih gerakan** membuka pelajaran yang sama. **Berlatih gerakan** tidak ditampilkan di jam tangan dan TV, yang memiliki tutorial tersendiri. Di TV yang tidak memiliki tutorial, **Tutorial SandFly** bernama **Bantuan**. Lihat [](#devices).
+Perintah **Buka tutorial** dan **Berlatih gerakan** membuka pelajaran yang sama. **Berlatih gerakan** tidak ditampilkan di jam tangan dan TV, karena keduanya memiliki tutorial khusus. Di TV yang tidak memiliki tutorial, **Tutorial SandFly** bernama **Bantuan**. Lihat [](#devices).
 
 ### Kirim masukan {#help-feedback}
 
-**Kirim masukan** mengirimkan laporan masalah atau saran kepada pengembang SandFly tanpa memerlukan akun. Pengembang dapat membalas, dan balasannya masuk langsung ke SandFly. Untuk membukanya, buka **Bantuan & masukan** > **Kirim masukan**, atau pilih **Kirim masukan** di menu SandFly.
+**Kirim masukan** mengirimkan laporan masalah atau saran kepada pengembang SandFly tanpa memerlukan akun. Pengembang dapat membalas, dan balasannya masuk langsung ke SandFly. Buka layar ini melalui **Bantuan & masukan** > **Kirim masukan**, atau pilih **Kirim masukan** di menu SandFly.
 
 Layar **Kirim masukan** memiliki:
 
@@ -48,7 +48,7 @@ Layar **Kirim masukan** memiliki:
    - **Sertakan log SandFly**: nonaktif secara default. Lihat [](#help-feedback-contents).
 4. Pilih **Kirim**.
 
-SandFly akan mengucapkan "Masukan terkirim." dan laporan berpindah ke **Kotak masuk**. Jika laporan tidak dapat dikirim, SandFly menyebutkan alasannya, seperti "Masukan tidak terkirim. Periksa koneksi internet.", dan laporan tetap tersimpan sebagai draf.
+SandFly mengucapkan "Masukan terkirim." dan laporan berpindah ke **Kotak masuk**. Jika laporan tidak dapat dikirim, SandFly menyebutkan alasannya, seperti "Masukan tidak terkirim. Periksa koneksi internet.", dan laporan tetap tersimpan sebagai draf.
 
 Apa yang Anda ketik disimpan sebagai draf sampai Anda mengirimnya. **Hapus draf** menghapus draf tersebut. Alamat email dan kedua tombol beralih **Sertakan** tetap disimpan untuk laporan berikutnya.
 
@@ -60,7 +60,7 @@ Laporan selalu menyertakan kolom yang Anda isi serta versi dan nomor build SandF
 
 **Sertakan log SandFly** menambahkan log terbaru SandFly yang membantu pengembang menemukan penyebab masalah. Log ini dapat berisi teks dari layar. Isinya mencakup:
 
-- Log SandFly sejak saat Anda membuka **Kirim masukan**, agar masalah yang ingin Anda laporkan masih tercatat di dalamnya. Dalam layar terpisah, log dibaca saat Anda memilih **Kirim**, sehingga Anda dapat memicu masalah di aplikasi satunya terlebih dahulu.
+- Log SandFly sejak saat Anda membuka **Kirim masukan**, agar masalah yang ingin Anda laporkan masih tercatat di dalamnya. Dalam layar terpisah, log dibaca saat Anda memilih **Kirim**, sehingga Anda dapat memicu masalah di aplikasi lainnya terlebih dahulu.
 - Gerakan terakhir yang dikenali SandFly, dan percobaan terakhir di uji ketepatan gerakan, dengan tempat setiap jari menyentuh dan diangkat, lamanya di layar, dan area kontak terbesarnya.
 - Crash terakhir dan waktu terakhir SandFly nonaktif, serta saat-saat SandFly sempat berhenti merespons.
 - Layanan aksesibilitas yang aktif serta penekanan tombol volume dan tombol Enter terakhir.
@@ -72,7 +72,7 @@ Laporan selalu menyertakan kolom yang Anda isi serta versi dan nomor build SandF
 - Apa yang diucapkan SandFly saat layar mati, notifikasi panggilan masuk dan pengumuman penelepon, serta setiap pemeriksaan, unduhan, dan penginstalan pembaruan.
 - Log dari proses SandFly lain, seperti AI di perangkat.
 
-Untuk melaporkan masalah segera setelah terjadi, buka **Kirim masukan** sebelum melakukan hal lain agar log masih menyimpannya.
+Untuk melaporkan masalah segera setelah terjadi, buka **Kirim masukan** sebelum melakukan hal lain agar masalah masih tercatat di log.
 
 #### Balasan dan status {#help-feedback-inbox}
 
@@ -82,9 +82,9 @@ Untuk melaporkan masalah segera setelah terjadi, buka **Kirim masukan** sebelum 
 - **Ditutup, selesai**.
 - **Ditutup, tidak direncanakan**.
 - **Ditutup, duplikat**.
-- **Dihapus**: laporan sudah tidak ada lagi di server laporan.
+- **Dihapus**: laporan sudah tidak ada di server laporan.
 
-Pilih laporan untuk membukanya. Laporan menampilkan **Status**, **Masukan Anda**, dan **Pesan**. **Pesan** berisi balasan dari pengembang dan balasan Anda sendiri, masing-masing disertai pengirim dan waktunya. Untuk membalas:
+Pilih laporan untuk membukanya. Laporan menampilkan **Status**, **Masukan Anda**, dan **Pesan**. **Pesan** berisi balasan dari pengembang dan dari Anda, masing-masing disertai pengirim dan waktunya. Untuk membalas:
 
 1. Pilih **Balasan Anda** lalu ketik balasan.
 2. Pilih **Kirim balasan**.
@@ -95,11 +95,11 @@ Selama SandFly aktif, SandFly memeriksa balasan dan perubahan status setiap jam,
 
 #### Melaporkan respons AI {#help-feedback-ai-response}
 
-Perintah **Laporkan respons AI** membuka laporan baru yang sudah terisi teks terakhir dari model AI, seperti deskripsi gambar atau layar, hasil pengenalan langsung, atau hasil tugas agen. Gunakan perintah ini untuk melaporkan respons yang salah atau menyinggung. SandFly hanya menyimpan respons terakhir sampai SandFly berhenti. Jika belum ada respons AI, SandFly akan memberi tahu. Tetapkan perintah ini ke gerakan atau tombol di **Perintah**. Lihat [](#commands) dan [](#descriptions).
+Perintah **Laporkan respons AI** membuka laporan baru yang sudah terisi teks terakhir dari model AI, seperti deskripsi gambar atau layar, hasil pengenalan langsung, atau hasil tugas agen. Gunakan perintah ini untuk melaporkan respons yang salah atau menyinggung. SandFly hanya menyimpan respons terakhir sampai SandFly berhenti. SandFly memberi tahu jika belum ada respons AI. Tetapkan perintah ini ke gerakan atau tombol di **Perintah**. Lihat [](#commands) dan [](#descriptions).
 
 ### Bagikan log {#help-share-log}
 
-**Bantuan & masukan** > **Bagikan log** menulis log yang ditambahkan **Sertakan log SandFly** ke laporan ke dalam file teks, lalu membuka sheet berbagi Android dengan file tersebut. Gunakan fitur ini untuk mengirim log kepada orang selain pengembang SandFly, seperti penulis skrip, dengan aplikasi pesan atau email. File diawali dengan versi dan nomor build SandFly, versi Android, dan perangkat.
+**Bantuan & masukan** > **Bagikan log** menyimpan ke file teks log yang sama dengan log dari **Sertakan log SandFly**, lalu membuka sheet berbagi Android dengan file tersebut. Gunakan fitur ini untuk mengirim log kepada orang selain pengembang SandFly, seperti penulis skrip, dengan aplikasi pesan atau email. File diawali dengan versi dan nomor build SandFly, versi Android, dan perangkat.
 
 Log dibaca saat Anda memilih **Bagikan log**, dan SandFly mengucapkan "Menyiapkan log" selama membacanya. Pada kali pertama, sebuah dialog memberi tahu bahwa log dapat berisi teks dari layar dan teks yang diketik; pilih **Bagikan** untuk melanjutkan. SandFly hanya menyimpan file log terbaru.
 
@@ -109,15 +109,15 @@ Log dibaca saat Anda memilih **Bagikan log**, dan SandFly mengucapkan "Menyiapka
 
 ### Setelan developer {#help-developer}
 
-**Setelan developer** berisi setelan untuk menemukan masalah dan untuk pengembangan. Sebagian setelan menuliskan konten layar ke log sistem yang dapat dibaca aplikasi lain yang memiliki akses log. Biarkan nonaktif kecuali Anda membutuhkannya.
+**Setelan developer** berisi setelan untuk menemukan masalah dan untuk pengembangan. Sebagian setelan menuliskan konten layar ke log sistem, dan aplikasi lain dengan akses log dapat membacanya. Biarkan nonaktif kecuali Anda membutuhkannya.
 
-- **Kode versi**: versi SandFly beserta kode versinya. Pada Android 11 dan yang lebih lama, versi ditampilkan di bawah judul layar sebagai gantinya.
+- **Kode versi**: versi SandFly beserta kode versinya. Pada Android 11 dan lebih lama, versi ditampilkan di bawah judul layar sebagai gantinya.
 - **Mode diagnosis**: nonaktif secara default. Ketukan empat jari menuliskan konten layar ke log sistem. Selama mode ini aktif, **Tampilkan output ucapan**, **Ulangi ucapan yang dikenali**, **Aktifkan debug pohon node**, dan **Aktifkan overlay log debug** bekerja seolah aktif, serta keempatnya dan **Tingkat output log** tidak dapat diubah. SandFly menampilkan dialog konfirmasi.
 - **Tampilkan output ucapan**: nonaktif secara default. Menampilkan teks yang diucapkan SandFly di layar.
-- **Kelola gerakan di SandFly**: aktif secara default. SandFly mengenali gerakan sendiri alih-alih menyerahkannya ke Android. Banyak fitur gerakan SandFly memerlukan opsi ini. Nonaktifkan lalu aktifkan kembali SandFly setelah mengubahnya. Memerlukan Android 13 atau yang lebih baru. Tidak ditampilkan di TV.
+- **Kelola gerakan di SandFly**: aktif secara default. Gerakan dikenali oleh SandFly, bukan diserahkan ke Android. Banyak fitur gerakan SandFly memerlukan opsi ini. Nonaktifkan lalu aktifkan kembali SandFly setelah mengubahnya. Memerlukan Android 13 atau lebih baru. Tidak ditampilkan di TV.
 - **Abaikan batas memori AI di perangkat**: nonaktif secara default. Menampilkan semua model AI di perangkat, termasuk model yang memerlukan memori lebih besar dari kapasitas perangkat, dan memuat model tanpa memeriksa sisa memori. Lihat [](#descriptions).
 - **Ulangi ucapan yang dikenali**: nonaktif secara default. SandFly mengucapkan teks yang dikenali dari perintah suara. Lihat [](#voice-commands).
-- **Aktifkan statistik performa**: nonaktif secara default. SandFly mengumpulkan statistik waktu, yang ditulis ke log sistem oleh perintah **Cetak statistik performa**. Menggunakan lebih banyak memori dan daya. SandFly menampilkan dialog konfirmasi.
+- **Aktifkan statistik performa**: nonaktif secara default. SandFly mengumpulkan statistik waktu. Perintah **Cetak statistik performa** menulis statistik ini ke log sistem. Menggunakan lebih banyak memori dan daya. SandFly menampilkan dialog konfirmasi.
 - **Jelajahi dengan sentuhan**: aktif secara default. Menonaktifkan setelan ini membuat SandFly berhenti membaca item yang Anda sentuh dan berhenti menangani gerakan. SandFly menampilkan dialog konfirmasi. Tidak ditampilkan di TV.
 - **Aktifkan debug pohon node**: nonaktif secara default. Perintah **Cetak pohon node** menuliskan pohon item di layar ke log sistem. Saat Anda mengaktifkannya, dialog menawarkan untuk menetapkan **Cetak pohon node** ke ketuk tiga kali dengan empat jari. Di TV, tombol pencarian di remote mencetak pohon tersebut.
 - **Aktifkan overlay log debug**: nonaktif secara default. Menampilkan log SandFly di layar.

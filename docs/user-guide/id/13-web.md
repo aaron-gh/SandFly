@@ -12,15 +12,15 @@ Untuk berpindah per item, kontrol pembacaan, dan pembacaan berkelanjutan, lihat 
 
 SandFly menentukan item berikutnya dan sebelumnya dari item-item halaman, sesuai urutan di halaman. SandFly hanya meminta item berikutnya dari halaman bila diperlukan. Dengan begitu, item pada halaman yang baru dibuka tidak terlewat.
 
-Saat fokus berpindah ke item di luar bagian halaman yang terlihat, SandFly menggulir item tersebut hingga terlihat.
+Saat fokus berpindah ke item di luar bagian halaman yang terlihat, SandFly menggulir halaman hingga item terlihat.
 
-Anda mungkin menggulir halaman sendiri, dengan dua jari atau dengan perintah gulir, sampai item yang difokuskan keluar dari tampilan. Dalam hal ini, SandFly memindahkan fokus ke item pertama yang terlihat, atau ke item terakhir yang terlihat jika Anda menggulir mundur. Jika halaman berubah atau dimuat ulang dan item yang difokuskan menghilang, SandFly memfokuskan item yang kini berada di posisi tersebut.
+Saat Anda menggulir halaman, dengan dua jari atau perintah gulir, hingga item yang difokuskan keluar dari tampilan, SandFly memindahkan fokus ke item pertama yang terlihat. Jika Anda menggulir mundur, fokus pindah ke item terakhir yang terlihat. Jika halaman berubah atau dimuat ulang dan item yang difokuskan menghilang, SandFly memfokuskan item yang kini menempati posisi item lama.
 
 Cara pembacaan beberapa elemen:
 
 - Penunjuk, seperti navigasi atau utama, dibacakan berdasarkan jenis dan namanya, bukan seluruh isinya.
 - Kotak centang dan tombol pilihan dibacakan bersama labelnya.
-- Beberapa halaman memindahkan fokus ke elemen seperti postingan, misalnya Mastodon dengan tombol J dan K. Dalam hal ini, SandFly membacakan teks tautan di dalam elemen itu, seperti penulis, waktu, dan tagar, tetapi tidak membacakan tombol-tombolnya. Spasi di antara tautan tidak dibacakan.
+- Beberapa halaman memindahkan fokus ke elemen seperti postingan, misalnya Mastodon dengan tombol J dan K. SandFly lalu membacakan teks tautan di dalam elemen yang difokuskan, seperti penulis, waktu, dan tagar, tetapi tidak membacakan tombolnya. Spasi di antara tautan tidak dibacakan.
 - Persamaan dalam MathML adalah satu item yang dibacakan sebagai matematika, seperti "x kuadrat ditambah 1 sama dengan 0, matematika". Untuk menjelajahi bagian-bagiannya, gunakan **Jelajahi matematika**. Lihat [](#reading-math).
 - Diagram yang titik-titiknya diberi label nilainya, seperti diagram Highcharts, dapat dibaca titik demi titik dengan **Jelajahi diagram**. Lihat [](#reading-charts).
 
@@ -28,7 +28,7 @@ Catatan: Beberapa mesin ucapan, seperti Gryphon, hanya dapat berhenti di antara 
 
 ### Berpindah menurut elemen {#web-elements}
 
-Untuk berpindah menurut satu jenis elemen, pilih kontrol pembacaannya, lalu geser ke bawah untuk elemen berikutnya dan geser ke atas untuk elemen sebelumnya. Jika tidak ada lagi elemen jenis tersebut, SandFly membacakan pesan seperti "Tidak ada judul berikutnya".
+Untuk berpindah menurut satu jenis elemen, pilih kontrol pembacaannya, lalu geser ke bawah ke elemen berikutnya atau geser ke atas ke elemen sebelumnya. Jika elemen jenis ini sudah habis, SandFly membacakan pesan seperti "Tidak ada judul berikutnya".
 
 Kontrol pembacaan berikut aktif secara default:
 
@@ -57,11 +57,11 @@ Untuk menambahkan kontrol pembacaan, lihat [](#commands). Untuk memilih kontrol 
 
 Anda juga dapat berpindah menurut elemen tanpa mengubah kontrol pembacaan. Caranya, tetapkan gerakan ke perintah di kategori **Navigasi menurut elemen**, seperti **Judul berikutnya**, **Judul sebelumnya**, dan **Judul 1 berikutnya**. Lihat [](#gestures). Pada keyboard fisik, setiap elemen memiliki pintasan keyboard. Lihat [](#keyboards).
 
-Perintah **Navigasi**, yang dapat Anda tambahkan ke menu SandFly, mencantumkan jenis navigasi yang dapat dipilih, seperti karakter, judul, atau penunjuk. Saat perintah ini ada di menu SandFly, **Edit opsi navigasi** muncul tepat di bawahnya pada layar **Menu SandFly**. Gunakan item itu untuk memilih jenis navigasi yang ditampilkan. Lihat [](#commands).
+Perintah **Navigasi**, yang dapat Anda tambahkan ke menu SandFly, mencantumkan jenis navigasi yang dapat dipilih, seperti karakter, judul, atau penunjuk. Saat perintah ini ada di menu SandFly, **Edit opsi navigasi** muncul tepat di bawahnya pada layar **Menu SandFly** dan memilih jenis navigasi yang ditampilkan. Lihat [](#commands).
 
 #### Elemen di aplikasi {#web-elements-in-apps}
 
-Setiap kontrol pembacaan elemen, gerakan, dan pintasan keyboard juga berfungsi di aplikasi. Dengan begitu, satu set perintah dapat digunakan di halaman web maupun di aplikasi. Di aplikasi, elemen-elemen tersebut adalah:
+Setiap kontrol pembacaan elemen, gerakan, dan pintasan keyboard juga berfungsi di aplikasi. Dengan begitu, satu set perintah dapat digunakan di halaman web maupun di aplikasi. Arti setiap elemen di aplikasi:
 
 | Elemen | Di aplikasi |
 | --- | --- |
@@ -82,11 +82,11 @@ Setiap kontrol pembacaan elemen, gerakan, dan pintasan keyboard juga berfungsi d
 | Tautan yang telah dikunjungi | Tidak ada. Aplikasi tidak melaporkan tautan yang telah dikunjungi, sehingga SandFly membacakan "Tidak ada tautan yang dikunjungi berikutnya". |
 | Tautan yang belum dikunjungi | Semua tautan. |
 
-Jika elemen berikutnya berada di luar layar, SandFly menggulir daftar yang memuat elemen tersebut, hingga 10 kali.
+Jika elemen berikutnya berada di luar layar, SandFly menggulir daftar yang memuat elemen berikutnya, hingga 10 kali.
 
 **Kontrol pembacaan** > **Tautan dan Kontrol hanya di konten web**, yang nonaktif secara default, menghapus kontrol pembacaan **Tautan** dan **Kontrol** dari daftar saat Anda berada di luar konten web. Gerakan dan pintasan keyboard tetap berfungsi di mana saja.
 
-Beberapa aplikasi tidak melaporkan elemennya. Jika pengenalan layar SandFly Pro menambahkan elemen tersebut, SandFly membacanya, menemukannya lewat sentuhan, dan menavigasinya seperti item aplikasi lainnya. Lihat [](#pro).
+Beberapa aplikasi tidak melaporkan elemennya. Jika pengenalan layar SandFly Pro menambahkan elemen yang hilang ini, SandFly membacanya, menemukannya lewat sentuhan, dan menavigasinya seperti item aplikasi lainnya. Lihat [](#pro).
 
 ### Tabel di halaman web {#web-tables}
 
@@ -96,7 +96,7 @@ Keyboard fisik memiliki lebih banyak perintah tabel di kategori **Tabel**, seper
 
 ### Tindakan di halaman web {#web-actions}
 
-Jika **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis** aktif, SandFly memilih kontrol pembacaan **Tindakan** saat fokus berpindah ke item yang memiliki tindakan. Di halaman web, SandFly hanya memilihnya pada item yang memiliki tindakannya sendiri, bukan pada teks atau tautan di dalam teks. Dengan begitu, kontrol pembacaan yang Anda pilih, seperti **Judul**, tetap terpilih saat Anda membaca. Pada item berikutnya yang tidak memiliki tindakan, SandFly kembali memilih kontrol pembacaan sebelumnya. Jika **Tindakan** dipilih secara otomatis tetapi item yang difokuskan tidak memiliki tindakan, geser ke atas atau ke bawah memakai kontrol pembacaan yang tadi digantikan.
+Jika **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis** aktif, SandFly memilih kontrol pembacaan **Tindakan** saat fokus berpindah ke item yang memiliki tindakan. Di halaman web, SandFly hanya memilih kontrol pembacaan ini pada item yang langsung memiliki tindakan, bukan pada teks atau tautan di dalam teks. Dengan begitu, kontrol pembacaan yang Anda pilih, seperti **Judul**, tetap terpilih saat Anda membaca. Pada item berikutnya yang tidak memiliki tindakan, SandFly kembali memilih kontrol pembacaan sebelumnya. Jika **Tindakan** dipilih secara otomatis tetapi item yang difokuskan tidak memiliki tindakan, geser ke atas atau ke bawah memakai kontrol pembacaan yang tadi digantikan.
 
 ### Mode penjelajahan {#web-browse-mode}
 
@@ -108,7 +108,7 @@ Dalam mode penjelajahan, tombol penelusuran cepat bersama huruf atau angka berpi
 
 Setelan berikut berada di layar **Navigasi**:
 
-- **Mode penjelajahan cerdas**: mengaktifkan atau menonaktifkan mode penjelajahan untuk item yang difokuskan. Aktif secara default. SandFly mengaktifkan mode penjelajahan saat fokus berpindah ke item di konten web. SandFly menonaktifkannya di kolom teks dan di kontrol yang menggunakan tombol panah, seperti penggeser, kotak daftar, bilah menu, menu, tampilan pohon, kisi, kotak kombinasi, dan tombol putar. Jika perintah keyboard memindahkan fokus SandFly ke salah satu item tersebut, fokus input juga berpindah ke sana. Jika **Pintasan keyboard** > **Perilaku peta tombol** > **Mulai mengedit kolom teks** disetel ke **Saat Tab atau diaktifkan** atau **Saat diaktifkan**, atau selama navigasi tombol panah aktif, kolom teks yang dicapai dengan keyboard tidak mendapat fokus input, dan mode penjelajahan tetap aktif hingga Anda mengaktifkan kolom itu atau mengetik di dalamnya; lihat [](#keyboards-text-field-editing). Jika Anda menonaktifkan mode penjelajahan sendiri di konten web, memindahkan fokus di dalam konten web tidak akan mengaktifkannya kembali. Mode penjelajahan juga dinonaktifkan saat fokus input berpindah ke kolom teks atau penggeser di aplikasi.
+- **Mode penjelajahan cerdas**: mengaktifkan atau menonaktifkan mode penjelajahan untuk item yang difokuskan. Aktif secara default. SandFly mengaktifkan mode penjelajahan saat fokus berpindah ke item di konten web. SandFly menonaktifkannya di kolom teks dan di kontrol yang menggunakan tombol panah, seperti penggeser, kotak daftar, bilah menu, menu, tampilan pohon, kisi, kotak kombinasi, dan tombol putar. Jika perintah keyboard memindahkan fokus SandFly ke salah satu kontrol ini, fokus input juga berpindah ke sana. Jika **Pintasan keyboard** > **Perilaku peta tombol** > **Mulai mengedit kolom teks** disetel ke **Saat Tab atau diaktifkan** atau **Saat diaktifkan**, atau selama navigasi tombol panah aktif, kolom teks yang dicapai dengan keyboard tidak mendapat fokus input, dan mode penjelajahan tetap aktif hingga Anda mengaktifkan kolom itu atau mengetik di dalamnya; lihat [](#keyboards-text-field-editing). Jika Anda menonaktifkan mode penjelajahan secara manual di konten web, perpindahan fokus di dalam konten web tidak mengaktifkannya kembali. Mode penjelajahan juga dinonaktifkan saat fokus input berpindah ke kolom teks atau penggeser di aplikasi.
 - **Ingat mode penjelajahan di setiap aplikasi**: SandFly mengingat status mode penjelajahan terakhir yang Anda atur di setiap aplikasi, aktif atau nonaktif. Di aplikasi yang belum pernah Anda ubah statusnya, mode penjelajahan nonaktif, kecuali **Mode penjelajahan cerdas** mengaktifkannya di konten web. Nonaktif secara default.
 
 ### Daftar elemen dan alamat {#web-lists}
@@ -121,7 +121,7 @@ Dengan keyboard fisik, perintah berikut di kategori **Web** mencantumkan elemen 
 - **Tampilkan daftar kontrol**
 - **Tampilkan daftar tabel**
 
-Setiap perintah membuka penelusuran layar dengan daftar satu jenis elemen. Pilih elemen untuk memindahkan fokus ke elemen tersebut. Di luar konten web, daftar tautan berisi setiap tautan dalam teks sebuah item, seperti tautan dalam pesan chat, yang dicantumkan menurut teksnya. Memilih salah satunya akan memindahkan fokus ke item tersebut dan membuka tautannya. Item yang seluruh teksnya berupa satu tautan dicantumkan sebagai item itu sendiri. Saat keyboard fisik terhubung, penelusuran layar juga memiliki tombol **Semua**, **Judul**, **Penunjuk**, **Tautan**, **Kontrol**, dan **Tabel**. Setiap tombol menampilkan satu jenis elemen. Lihat [](#reading-search).
+Setiap perintah membuka penelusuran layar dengan daftar satu jenis elemen. Pilih elemen untuk memfokuskannya. Di luar konten web, daftar tautan berisi setiap tautan dalam teks sebuah item, seperti tautan dalam pesan chat, yang dicantumkan menurut teksnya. Memilih tautan memindahkan fokus ke item yang memuatnya dan membuka tautan. Item yang seluruh teksnya berupa satu tautan dicantumkan sebagai item, bukan sebagai tautan. Saat keyboard fisik terhubung, penelusuran layar juga memiliki tombol **Semua**, **Judul**, **Penunjuk**, **Tautan**, **Kontrol**, dan **Tabel**. Setiap tombol menampilkan satu jenis elemen. Lihat [](#reading-search).
 
 **Ucapkan URL** membacakan alamat tautan yang difokuskan, dan **Ucapkan URL halaman** membacakan alamat halaman. Keduanya adalah perintah keyboard. Lihat [](#keyboards).
 
@@ -132,4 +132,4 @@ Untuk menemukan alamat web, alamat email, dan nomor telepon yang tertulis dalam 
 - **Navigasi** > **Mode penjelajahan cerdas** dan **Ingat mode penjelajahan di setiap aplikasi**: lihat [](#web-browse-mode).
 - **Kontrol pembacaan** > **Tautan dan Kontrol hanya di konten web**: lihat [](#web-elements-in-apps).
 - **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis**: lihat [](#web-actions).
-- Profil setelan dapat digunakan secara otomatis saat fokus berada di konten web, misalnya untuk menyetel kecepatan bicara berbeda untuk halaman web. Lihat [](#profiles).
+- Profil setelan dapat digunakan secara otomatis saat fokus berada di konten web, misalnya agar halaman web dibaca dengan kecepatan bicara berbeda. Lihat [](#profiles).

@@ -1,10 +1,10 @@
 ## Jam tangan dan TV {#devices}
 
-SandFly berjalan di jam tangan Wear OS serta di Android TV dan Google TV. Bab ini menjelaskan perbedaan SandFly pada perangkat-perangkat tersebut dibandingkan di ponsel. Semua hal lain di panduan ini juga berlaku di sana, kecuali fitur yang memerlukan layar sentuh, ponsel, atau perangkat keras yang tidak dimiliki perangkat tersebut.
+SandFly berjalan di jam tangan Wear OS serta di Android TV dan Google TV. Bab ini menjelaskan perbedaan SandFly di perangkat ini dibandingkan di ponsel. Bagian lain panduan juga berlaku di jam tangan dan TV, kecuali fitur yang memerlukan layar sentuh, ponsel, atau perangkat keras yang tidak dimiliki perangkat tersebut.
 
 ### Jam tangan Wear OS {#devices-watch}
 
-Jam tangan memiliki build SandFly tersendiri, yaitu `sandfly-wear.apk`. Build ini memiliki setelan yang sama seperti di ponsel, kecuali setelan untuk fitur yang tidak didukung jam tangan.
+Jam tangan memiliki build SandFly khusus, yaitu `sandfly-wear.apk`. Build ini memiliki setelan yang sama seperti di ponsel, kecuali setelan untuk fitur yang tidak didukung jam tangan.
 
 #### Menginstal SandFly di jam tangan {#devices-watch-install}
 
@@ -21,7 +21,7 @@ Anda menginstal `sandfly-wear.apk` dari komputer menggunakan adb.
 
 5. Di jam tangan, aktifkan SandFly di setelan aksesibilitas.
 
-Untuk membuka setelan SandFly di jam tangan, buka **SandFly** di daftar aplikasi jam tangan. Saat pertama kali SandFly diaktifkan, tutorial jam tangan akan terbuka.
+Untuk membuka setelan SandFly di jam tangan, buka **SandFly** di daftar aplikasi jam tangan. Saat pertama kali SandFly diaktifkan, tutorial jam tangan terbuka.
 
 #### Gerakan di jam tangan {#devices-watch-gestures}
 
@@ -52,13 +52,13 @@ Di jam tangan:
 - **Panduan pengguna**, **Uji ketepatan gerakan**, **Latihan keyboard**, dan **Bagikan log** tidak ada di **Bantuan & masukan**, dan layar setelan tidak memiliki tombol **Bantuan**.
 - **Riwayat versi** dan **Kebijakan privasi** menampilkan alamat halaman jika jam tangan tidak memiliki browser.
 
-Fitur-fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
+Fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
 
 Untuk notifikasi di jam tangan Samsung, lihat [](#notifications).
 
 #### Pembaruan di jam tangan {#devices-watch-updates}
 
-Jam tangan memperbarui ke build baru untuk jam tangan, seperti dijelaskan di [](#updates). Jam tangan mengunduh pembaruan melalui Wi-Fi-nya sendiri jika Wi-Fi tersedia, bukan melalui ponsel, dan menampilkan progresnya di notifikasi. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati selama pengunduhan, ketuk notifikasi **Pembaruan SandFly telah diunduh**.
+Jam tangan memperbarui ke build baru untuk jam tangan, seperti dijelaskan di [](#updates). Jam tangan mengunduh pembaruan melalui Wi-Fi jam tangan bila tersedia, bukan melalui ponsel, dan menampilkan progresnya di notifikasi. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati selama pengunduhan, ketuk notifikasi **Pembaruan SandFly telah diunduh**.
 
 ### Android TV {#devices-tv}
 
@@ -76,7 +76,7 @@ File `sandfly.apk` yang sama dengan versi ponsel dapat diinstal di Android TV da
 
 4. Di TV, aktifkan SandFly di setelan aksesibilitas. Pada sebagian besar TV, lokasinya di **Setelan** > **Preferensi Perangkat** > **Aksesibilitas**.
 
-Pada banyak TV, menekan dan menahan tombol Kembali dan Bawah di remote secara bersamaan selama 3 detik akan mengaktifkan atau menonaktifkan SandFly. Ini adalah pintasan aksesibilitas TV, yang juga dapat Anda atur di setelan TV.
+Pada banyak TV, menekan dan menahan tombol Kembali dan Bawah di remote secara bersamaan selama 3 detik mengaktifkan atau menonaktifkan SandFly. Ini adalah pintasan aksesibilitas TV, yang juga dapat Anda atur di setelan TV.
 
 Untuk membuka setelan SandFly, pilih **Setelan SandFly** di daftar aplikasi pada layar utama TV.
 
@@ -98,6 +98,6 @@ Di TV:
 
 - Setelan untuk fitur yang memerlukan layar sentuh atau ponsel tidak ditampilkan. Contohnya **Gerakan**, **Berlatih gerakan**, **Uji ketepatan gerakan**, **Sentuhan langsung**, **Kisi layar**, **Pembacaan status**, **Gunakan aplikasi terbaru SandFly**, **Gunakan daftar notifikasi SandFly**, **Speaker saat jauh dari telinga**, dan **Deskripsi gambar dan layar**. Layar setelan **Menu SandFly** dan **Kontrol pembacaan** juga tidak ditampilkan.
 - Fitur menjeda SandFly tidak tersedia, dan **Lanjutkan SandFly** tidak ditampilkan. Lihat [](#pause).
-- **Bantuan & masukan** > **Tutorial SandFly** membuka tutorial TV jika TV memilikinya. Jika tidak, item tersebut bernama **Bantuan**.
+- **Bantuan & masukan** > **Tutorial SandFly** membuka tutorial TV jika TV memilikinya. Di TV tanpa tutorial, item ini bernama **Bantuan**.
 - **Fitur-fitur baru di SandFly** tidak ditampilkan.
 - TV sering kali tidak menampilkan notifikasi, sehingga notifikasi pembaruan mungkin tidak muncul. Untuk memperbarui, buka **Update dan penginstalan** > **Periksa pembaruan**. Lihat [](#updates-check).

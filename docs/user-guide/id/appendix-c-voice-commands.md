@@ -1,10 +1,10 @@
 ## Perintah suara {#appendix-voice-commands}
 
-Daftar ini berisi frasa bahasa Indonesia yang diterima SandFly sebagai perintah suara. Kata dengan huruf kapital mewakili kata yang Anda ucapkan sebagai penggantinya, seperti nama atau teks. Kata di dalam tanda kurung bersifat opsional, dan garis miring memisahkan kata yang dapat saling menggantikan: "deskripsikan (gambar/foto) (ini)" berarti "deskripsikan gambar", "deskripsikan foto", "deskripsikan gambar ini", atau "deskripsikan foto ini". Huruf besar/kecil dan tanda baca yang ditambahkan oleh pengenal ucapan tidak berpengaruh. Untuk cara memulai perintah suara, merangkai perintah, dan membuat frasa Anda sendiri, lihat [](#voice-commands).
+Daftar ini berisi frasa bahasa Indonesia yang diterima SandFly sebagai perintah suara. Kata berhuruf kapital adalah tempat Anda mengucapkan isi sebenarnya, seperti nama atau teks. Kata di dalam tanda kurung bersifat opsional, dan garis miring memisahkan kata yang dapat saling menggantikan: "deskripsikan (gambar/foto) (ini)" berarti "deskripsikan gambar", "deskripsikan foto", "deskripsikan gambar ini", atau "deskripsikan foto ini". Huruf besar/kecil dan tanda baca yang ditambahkan pengenal ucapan tidak berpengaruh. Untuk cara memulai perintah suara, merangkai perintah, dan membuat frasa kustom, lihat [](#voice-commands).
 
-Selain frasa-frasa ini, Anda dapat mengucapkan nama perintah apa pun sebagaimana ditampilkan di layar **Perintah**, seperti "Baca dari atas", "Item berikutnya", atau "Deskripsikan gambar", termasuk nama makro, menu kustom, dan perintah skrip. Nama aplikasi membuka aplikasi tersebut, kecuali jika ada perintah dengan nama itu. Perintah suara kustom diprioritaskan di atas semua frasa di sini. Lihat [](#voice-commands-phrases).
+Selain frasa ini, Anda dapat mengucapkan nama perintah apa pun sebagaimana ditampilkan di layar **Perintah**, seperti "Baca dari atas", "Item berikutnya", atau "Deskripsikan gambar", termasuk nama makro, menu kustom, dan perintah skrip. Mengucapkan nama aplikasi membuka aplikasi tersebut, kecuali ada perintah dengan nama yang sama. Perintah suara kustom diprioritaskan di atas semua frasa di sini. Lihat [](#voice-commands-phrases).
 
-Beberapa frasa dikenali di bagian mana pun dari ucapan Anda: frasa tersebut ditandai dengan "frasa yang mengandung". Misalnya, "ke paling atas" mengandung "atas" dan berpindah ke item pertama.
+Beberapa frasa dikenali di bagian mana pun dari ucapan Anda: frasa seperti ini ditandai dengan "frasa yang mengandung". Misalnya, "ke paling atas" mengandung "atas" dan berpindah ke item pertama.
 
 ### Navigasi {#appendix-voice-commands-navigation}
 
@@ -18,7 +18,7 @@ Beberapa frasa dikenali di bagian mana pun dari ucapan Anda: frasa tersebut dita
 | Frasa yang mengandung "terakhir" atau "bawah" | Berpindah ke item terakhir di layar. |
 | "Cari TEKS", atau "telusuri TEKS" | Berpindah ke item pertama di layar yang menyertakan teks tersebut. |
 | "Cari" | Berpindah ke item berikutnya yang menyertakan teks dari pencarian terakhir. |
-| "Telusuri layar", atau "telusuri di layar" | Membuka pencarian layar. |
+| "Telusuri layar", atau "telusuri di layar" | Membuka penelusuran layar. |
 | "Tindakan", atau "tindakan kustom" | Membuka menu **Tindakan** untuk item yang difokuskan. |
 
 ### Kontrol pembacaan {#appendix-voice-commands-reading-controls}
@@ -54,10 +54,10 @@ Frasa ini berlaku pada kolom teks yang difokuskan.
 | "Pilih semua" | Memilih semua teks. |
 | "Pilih", atau "mulai memilih", "mulai pemilihan", atau "mulai mode pemilihan" | Memulai mode pemilihan. |
 | "Selesai memilih", atau "selesaikan pemilihan", "selesaikan mode pemilihan", atau "berhenti memilih" | Mengakhiri mode pemilihan. |
-| Frasa yang mengandung "salin" | Menyalin teks yang dipilih. Jika kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
-| Frasa yang mengandung "potong" | Memotong teks yang dipilih. Jika kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
+| Frasa yang mengandung "salin" | Menyalin teks yang dipilih. Saat kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
+| Frasa yang mengandung "potong" | Memotong teks yang dipilih. Saat kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
 | Frasa yang mengandung "tempel" | Menempelkan isi papan klip. |
-| Frasa yang mengandung "hapus" | Menghapus teks yang dipilih. Jika kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
+| Frasa yang mengandung "hapus" | Menghapus teks yang dipilih. Saat kolom teks difokuskan, lihat [](#appendix-voice-commands-text). |
 
 ### Teks di kolom teks {#appendix-voice-commands-text}
 
@@ -76,7 +76,7 @@ Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH 
 | "Salin", atau "copy", diikuti salah satu frasa di atas | Menyalin teks dari kursor, seperti "salin kalimat sebelumnya". |
 | "Potong", atau "cut", diikuti salah satu frasa di atas | Memotong teks dari kursor, seperti "potong ke akhir paragraf". |
 | "Hapus", atau "buang", diikuti salah satu frasa di atas | Menghapus teks dari kursor, seperti "hapus 5 kata terakhir". |
-| "Pilih TEKS", atau "sorot TEKS" atau "blok TEKS" | Memilih teks di kolom. Jika tidak ada, mengaktifkan item di layar dengan teks tersebut. |
+| "Pilih TEKS", atau "sorot TEKS" atau "blok TEKS" | Memilih teks di kolom. Jika teks tidak ada di kolom, mengaktifkan item di layar yang memuat teks tersebut. |
 | "Salin TEKS", atau "copy TEKS" | Menyalin teks di kolom. |
 | "Potong TEKS", atau "cut TEKS" | Memotong teks di kolom. |
 | "Hapus TEKS", atau "buang TEKS" | Menghapus teks di kolom. |
@@ -121,7 +121,7 @@ Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input. JUMLAH 
 | "Jalankan PERINTAH", atau "lakukan PERINTAH" | Menjalankan perintah, makro, atau perintah skrip dengan nama tersebut. |
 | "Jalankan makro NAMA" | Menjalankan makro tersebut. |
 | "Tunggu", atau "tunggu sebentar" | Menunggu 1 detik. |
-| "Tunggu ANGKA detik" | Menunggu sejumlah detik tersebut, hingga 60 detik. |
+| "Tunggu ANGKA detik" | Menunggu selama ANGKA detik, paling lama 60 detik. |
 
 ### Panggilan dan pesan {#appendix-voice-commands-calls}
 
@@ -136,7 +136,7 @@ NAMA adalah nama kontak atau nomor telepon. APLIKASI adalah nama aplikasi perpes
 | "Kirim pesan APLIKASI ke NAMA" | Merekam teks, lalu menulis pesan di aplikasi tersebut. |
 | "Jawab panggilan", "Akhiri panggilan", atau "Ucapkan penelepon" | Menjalankan perintah dengan nama tersebut: menjawab panggilan masuk, menolak panggilan masuk atau mengakhiri panggilan yang sedang berlangsung, atau mengucapkan nama penelepon panggilan masuk. |
 
-SandFly mengucapkan "Kirim ke NAMA: TEKS?", atau "Kirim ke NAMA?" untuk deskripsi. Ucapkan "ya", "iya", "yap", "kirim", "kirim saja", "oke", "ok", "baik", "tentu", atau "lakukan" untuk menekan **Kirim**. Jawaban lain akan membiarkan pesan tidak terkirim, dan SandFly mengucapkan "Pesan tidak dikirim".
+SandFly mengucapkan "Kirim ke NAMA: TEKS?", atau "Kirim ke NAMA?" untuk deskripsi. Ucapkan "ya", "iya", "yap", "kirim", "kirim saja", "oke", "ok", "baik", "tentu", atau "lakukan" untuk menekan **Kirim**. Dengan jawaban lain, pesan tidak dikirim, dan SandFly mengucapkan "Pesan tidak dikirim".
 
 ### Deskripsi {#appendix-voice-commands-descriptions}
 
