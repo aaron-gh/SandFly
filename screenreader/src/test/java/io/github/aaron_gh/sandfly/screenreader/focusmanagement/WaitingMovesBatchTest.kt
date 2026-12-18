@@ -361,10 +361,10 @@ class WaitingMovesBatchTest {
   class SectionRows : ShadowAccessibilityNodeInfo() {
     @Implementation(minSdk = 33)
     protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? {
-      // The scroll frame requests the first child on the main thread. A full traversal also
-      // reads it on a prefetch worker. Warming missing siblings uses flags = 0.
+      // Count only subtree reads by WindowNodePrefetcher.Walk. A worker fetching just
+      // siblings for the focus path can still be running when the scroll frame starts.
       if (
-        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS != 0 &&
+        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID != 0 &&
           Looper.myLooper() != Looper.getMainLooper()
       ) {
         fullReads.incrementAndGet()
