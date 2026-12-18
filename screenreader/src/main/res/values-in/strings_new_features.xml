@@ -35,8 +35,8 @@
     <string name="new_features_0_8_0_mute_key">Di ponsel dengan tombol bisukan, seperti Zinwa Q25, tahan tombol bisukan di kolom teks untuk mendikte. Buka Setelan, Tombol volume.</string>
     <string name="new_features_0_8_0_calls_heading">Jawab panggilan dan Akhiri panggilan</string>
     <string name="new_features_0_8_0_calls">Kedua perintah juga berlaku untuk panggilan dari aplikasi seperti WhatsApp. Akhiri panggilan menolak atau mengakhiri panggilan. Kedua perintah ini ada di Setelan, Perintah, Tindakan sistem.</string>
-    <string name="new_features_0_8_0_tiles_heading">Kotak aplikasi dan Kotak sistem</string>
-    <string name="new_features_0_8_0_tiles">Kategori perintah yang mengaktifkan kotak setelan cepat. Buka Setelan, Perintah.</string>
+    <string name="new_features_0_8_0_tiles_heading">Ubin aplikasi dan Ubin sistem</string>
+    <string name="new_features_0_8_0_tiles">Kategori perintah yang mengaktifkan ubin setelan cepat. Buka Setelan, Perintah.</string>
     <string name="new_features_0_8_0_search_commands_heading">Telusuri perintah</string>
     <string name="new_features_0_8_0_search_commands">Kolom penelusuran di bagian atas Setelan, Perintah mencantumkan perintah yang cocok dengan kata yang Anda ketik. Layar setiap perintah memiliki Lakukan gerakan, Jalankan perintah, dan Tambahkan ke menu SandFly.</string>
     <string name="new_features_0_8_0_help_heading">Bantuan</string>

@@ -58,7 +58,7 @@
     <string name="commands_category_navigation_setting">Setelan navigasi</string>
     <string name="keycombo_menu_navigate_next_by_setting">Berikutnya menurut setelan navigasi</string>
     <string name="keycombo_menu_navigate_previous_by_setting">Sebelumnya menurut setelan navigasi</string>
-    <string name="title_pref_overview_screen">Ringkasan</string>
+    <string name="title_pref_overview_screen">Aplikasi terbaru</string>
     <string name="title_pref_custom_menus">Menu kustom</string>
     <string name="commands_category_setting_values">Nilai setelan</string>
     <string name="command_next_value"><xliff:g id="setting" example="Punctuation">%1$s</xliff:g>: nilai berikutnya</string>
@@ -81,7 +81,7 @@
     <string name="menu_reset">Reset ke default</string>
     <string name="menu_reset_confirm">Reset menu SandFly ke item dan urutan default?</string>
     <string name="menu_assign">Gerakan dan pintasan keyboard</string>
-    <string name="shortcut_app_gestures_for_app">Atur gerakan aplikasi saat ini</string>
+    <string name="shortcut_app_gestures_for_app">Gerakan untuk aplikasi ini</string>
     <string name="shortcut_add_macro_for_app">Tambahkan makro untuk aplikasi ini</string>
     <string name="title_pref_shizuku_root_screen">Shizuku dan root</string>
     <string name="title_pref_use_root">Gunakan root sebagai pengganti Shizuku</string>

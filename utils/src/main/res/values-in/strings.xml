@@ -561,7 +561,7 @@
     <string name="math_fraktur">%1$s fraktur</string>
     <string name="math_dot_product">dot</string>
     <string name="math_cross_product">cross</string>
-    <string name="math_magnitude">besar vektor %1$s</string>
+    <string name="math_magnitude">panjang vektor %1$s</string>
     <string name="math_per">per</string>
     <string name="math_yields">menghasilkan</string>
     <string name="math_equilibrium">setimbang dengan</string>

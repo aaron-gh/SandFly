@@ -100,8 +100,8 @@
     <string name="notification_skip_prefix_summary">Seperti nama grup dalam chat</string>
     <string name="notification_prefix_memory_title">Ingat awal selama</string>
     <string name="notification_access_summary">Diperlukan untuk berhenti membacakan notifikasi yang ditutup dan untuk ringkasan</string>
-    <string name="notification_shake_title">Kocok untuk berhenti</string>
-    <string name="notification_shake_strength_title">Kekuatan guncangan</string>
+    <string name="notification_shake_title">Goyangkan untuk berhenti</string>
+    <string name="notification_shake_strength_title">Kekuatan goyangan</string>
     <string name="notification_wave_title">Lambaikan tangan untuk berhenti</string>
     <string name="notification_wave_summary">Menggerakkan tangan di atas sensor jarak</string>
     <string name="notification_pocket_title">Mode saku</string>
@@ -389,7 +389,7 @@
         <item>@string/notification_shake_2</item>
         <item>@string/notification_shake_3</item>
     </string-array>
-    <string name="notification_clock_voice_notifications">Suara notifikasi</string>
+    <string name="notification_clock_voice_notifications">Suara pembaca notifikasi</string>
     <string name="notification_exact_alarms_title">Aktifkan Alarm dan pengingat</string>
     <string name="shortcut_toggle_time_announcements">Pengumuman waktu aktif atau nonaktif</string>
     <string name="notification_clock_now_on">Pengumuman waktu aktif</string>
