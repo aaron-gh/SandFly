@@ -327,6 +327,7 @@ public class InputFocusInterpreter
       // Selected items can report a scroll-induced selection late, just like input focus.
       // Keep navigation that already placed focus after this event was generated.
       if (selectionSuperseded(event, selectedNode)) {
+        LogUtils.d(TAG, "Ignore TYPE_VIEW_SELECTED event superseded by a swipe in the same list.");
         return;
       }
       targetViewChangeListener.onViewTargeted(eventId, event, selectedNode);
