@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">Ничего</string>
     <string name="value_locked_touch_sound">Звук</string>
     <string name="value_locked_touch_vibration">Вибрация</string>
+    <string name="value_lock_touch_proximity_in_call">Пока датчик приближения закрыт во время звонка</string>
 </resources>

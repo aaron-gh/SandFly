@@ -177,4 +177,6 @@
     <string name="bk_gesture_previous_field_suggestion">اقتراح الإكمال التلقائي السابق</string>
     <string name="bk_gesture_next_field_suggestion">اقتراح الإكمال التلقائي التالي</string>
     <string name="bk_gesture_choose_field_suggestion">اختيار اقتراح الإكمال التلقائي</string>
+    <!-- Title of the setting and screen that list the liblouis braille tables that the user imported from files, and of the group of these tables when adding a braille language. [CHAR_LIMIT=NONE] -->
+    <string name="braille_imported_tables_title">الجداول المستورَدة</string>
 </resources>

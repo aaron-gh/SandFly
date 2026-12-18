@@ -39,8 +39,8 @@
     <item quantity="other">%1$s содержит %2$d элемента</item>
   </plurals>
   <string name="template_node_error_with_error_message">Ошибка. %1$s</string>
-  <string name="value_gridview">Сетка.</string>
-  <string name="value_listview">Список.</string>
+  <string name="value_gridview">Сетка</string>
+  <string name="value_listview">Список</string>
   <string name="value_tabwidget">Панель вкладок.</string>
   <string name="value_spinner">Раскрывающееся меню</string>
   <string name="value_checkbox">Флажок</string>

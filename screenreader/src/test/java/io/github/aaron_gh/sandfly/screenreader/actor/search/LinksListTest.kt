@@ -22,6 +22,7 @@ import android.text.style.ClickableSpan
 import android.text.style.URLSpan
 import android.view.View
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -86,5 +87,34 @@ class LinksListTest {
     val links =
       SearchScreenNodeStrategy.linksToList(text("A  B link", " " to Span(), "link" to Span()))
     assertEquals(listOf("link"), links.map { it.label.toString() })
+  }
+
+  @Test
+  fun linksInTheTextAreListedWhenTheDescriptionHasNone() {
+    // A Nekogram message: the description repeats the text, and only the text keeps the links
+    // (report 1111).
+    val value = "Download: Pixeldrain\nFlash guide: XDA\nFirmware: GitHub"
+    val message = text(value, "Pixeldrain" to Span(), "XDA" to Span(), "GitHub" to Span())
+
+    val withLinks = SearchScreenNodeStrategy.textWithLinks(SpannableString(value), message)
+
+    assertSame(message, withLinks)
+    assertEquals(
+      listOf("Pixeldrain", "XDA", "GitHub"),
+      SearchScreenNodeStrategy.linksToList(withLinks).map { it.label.toString() },
+    )
+  }
+
+  @Test
+  fun linksInTheDescriptionComeFirst() {
+    val description = text("Open the site", "site" to Span())
+    val text = text("Read more", "more" to Span())
+    assertSame(description, SearchScreenNodeStrategy.textWithLinks(description, text))
+  }
+
+  @Test
+  fun anItemWithoutLinksHasNoTextWithLinks() {
+    assertNull(SearchScreenNodeStrategy.textWithLinks("Message", "Message"))
+    assertNull(SearchScreenNodeStrategy.textWithLinks(null, null))
   }
 }

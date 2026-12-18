@@ -26,6 +26,7 @@ Grup **Getaran** di **Suara dan getaran** memiliki setelan berikut. Pada perangk
   - **Efek haptik**: efek terkomposisi seperti klik dan ketukan halus, pada Android 11 dan lebih baru dengan motor getar yang mendukungnya.
   - **Denyut**: getaran dengan kekuatan bervariasi, pada motor getar yang dapat mengatur kekuatan.
   - **Hidup dan mati**: motor getar menyala dan mati pada kekuatan penuh. Setiap motor getar mendukung jenis ini.
+  - **Klik kuat**: setiap getaran diputar sebagai klik kuat bawaan Android, menggantikan polanya. Getaran yang nonaktif tetap nonaktif. **Kekuatan getaran** tidak berlaku. Pada Android 10 dan lebih baru.
 
 Jika getaran terasa lemah dengan **Efek haptik**, pilih **Denyut** lalu naikkan **Kekuatan getaran**.
 
@@ -53,16 +54,18 @@ Berikut daftar suara sesuai nama yang ditampilkan di **Suara dan getaran satu pe
 | **Gerakan tepi bawah**, **Gerakan tepi tengah**, dan **Gerakan tepi atas** | Tahap-tahap gerakan tepi. Tidak tersedia di jam tangan. |
 | **Kursor dipindahkan** | Berpindah per karakter, kata, baris, atau paragraf memindahkan kursor di kolom teks yang sedang Anda edit. |
 | **Pindah ke baris berikutnya** dan **Pindah ke baris sebelumnya** | Geseran memindahkan fokus ke item di baris bawah atau atasnya. |
+| **Kembali ke awal** | Geseran melewati item terakhir ke item pertama, atau melewati item pertama ke item terakhir. Lihat [](#reading-wrap). |
 | **Tugas agen dimulai**, **Tugas agen selesai**, **Pertanyaan agen**, **Agen berhenti pada tindakan sensitif**, dan **Tugas agen gagal** | Agen SandFly Pro. Hanya di versi dengan SandFly Pro. Lihat [](#pro). |
 | **Salah eja** | Kata yang salah eja. |
 | **Tautan** | Tautan di dalam teks. |
 | **Teks berformat** | Teks berformat, seperti tebal. |
 | **Emoji** | Setelah emoji, saat **Panjang respons** > **Setelah nama emoji** disetel ke **Putar suara**. Tidak ada getaran bawaan; tema suara dapat memberinya getaran. Lihat [](#verbosity-emoji). |
-| **Layar mati** dan **Layar menyala** | Layar mati atau menyala. **Layar mati** diputar saat **Panjang respons** > **Layar aktif dan mati** > **Layar mati** disetel ke **Putar suara**. Lihat [](#verbosity-screen-on-off). |
+| **Layar mati** dan **Layar menyala** | Layar mati atau menyala, dalam semua mode pendering. **Layar mati** diputar saat **Panjang respons** > **Layar aktif dan mati** > **Layar mati** disetel ke **Putar suara**. **Layar menyala** diputar saat layar menyala, sebelum kunci ponsel dibuka. Tidak tersedia di jam tangan. Lihat [](#verbosity-screen-on-off). |
+| **Buka kunci** | Kunci ponsel dibuka, saat **Panjang respons** > **Layar aktif dan mati** > **Kunci perangkat dibuka** disetel ke **Putar suara**. Tidak ada suara atau getaran bawaan; tema suara dapat memberinya keduanya. Tidak tersedia di jam tangan. |
 | **Layar disembunyikan** dan **Layar ditampilkan** | Layar disembunyikan, atau ditampilkan kembali. Lihat [](#display). |
 | **Memuat** | Deskripsi atau hasil lain sedang dimuat. |
 | **Model AI di perangkat sedang dimuat** | Model AI di perangkat sedang dimuat. |
-| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif, saat **Panjang respons** > **Announce browse mode on or off** disetel ke **Putar suara**. Lihat [](#web). |
+| **Mode penjelajahan aktif** dan **Mode penjelajahan nonaktif** | Mode penjelajahan aktif atau nonaktif, saat **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** disetel ke **Putar suara**. Lihat [](#web). |
 | **Keyboard dibuka** dan **Keyboard ditutup** | Keyboard di layar terbuka atau tertutup, saat **Panjang respons** > **Umumkan saat keyboard muncul atau disembunyikan** disetel ke **Putar suara**. |
 | **Notifikasi SandFly** | SandFly mengirim notifikasi pada saluran notifikasi tanpa suara. |
 | **Baterai penuh** | Baterai terisi penuh, saat **Panjang respons** > **Umumkan saat baterai penuh** disetel ke **Putar suara**. Lihat [](#verbosity-announcements). |
@@ -77,6 +80,7 @@ SandFly tidak memutar suara saat gerakan dimulai atau berakhir. Sebagai gantinya
 - **Kontrol pembacaan berikutnya** dan **Kontrol pembacaan sebelumnya** diputar saat Anda memilih kontrol pembacaan lain dengan gerakan, menu lingkaran, pintasan keyboard, atau keyboard braille.
 - Suara gerakan tepi diputar saat jari menyentuh tepi tempat gerakan tepi dimulai (**Gerakan tepi bawah**, berupa ketukan rendah), saat gerakan mencapai tahap pertama (**Gerakan tepi tengah**), dan saat mencapai tahap kedua (**Gerakan tepi atas**). Menggeser kembali ke belakang memutar suara tahap yang dituju jari. Mengangkat jari tidak memutar suara apa pun. Untuk gerakan tepi, lihat [](#gestures).
 - **Pindah ke baris berikutnya** diputar saat geseran maju memindahkan fokus ke item pada baris di bawah item yang difokuskan, dan **Pindah ke baris sebelumnya** saat geseran mundur memindahkan fokus ke item pada baris di atasnya. Setiap item daftar merupakan satu baris tersendiri. Item yang berdampingan, seperti ikon di layar utama atau sel dalam tabel, berada pada baris yang sama. Suara ini diputar bersamaan dengan suara fokus, dan getarannya menggantikan getaran fokus. Suara ini tidak diputar saat fokus berpindah ke jendela lain.
+- **Kembali ke awal** diputar saat geseran, atau perpindahan per judul, tautan, atau kontrol, melewati item terakhir ke item pertama atau melewati item pertama ke item terakhir, saat **Navigasi** > **Kembali ke awal** aktif. Suara ini diputar bersamaan dengan suara fokus sebagai pengganti **Pindah ke baris berikutnya**, dan getarannya menggantikan getaran fokus. Suara ini tidak diputar saat halaman web kembali ke awal dengan sendirinya.
 
 #### Suara Tindakan tersedia {#sound-actions-available}
 
@@ -126,7 +130,7 @@ File tema berbentuk file ZIP. Untuk menginstalnya, gunakan salah satu cara berik
 
 - **Dari file**: pilih file tema melalui pemilih file sistem.
 - **Dari tautan**: masukkan atau tempel tautan ke file tema, atau ke repositori GitHub yang berisi tema, lalu pilih **Instal**. Tautan harus diawali `https`.
-- **Direktori SandFly**: tema yang diunggah pengguna SandFly. Pilih sebuah tema, lalu **Instal**, **Ulasan** (lihat [](#scripts-directory-reviews)), atau **Laporkan** untuk mengirim alasan ke developer SandFly. **Telusuri** mencari tema menurut nama, penulis, pengunggah, atau deskripsi. Masuk ke akun, unggahan, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory).
+- **Direktori SandFly**: tema yang diunggah pengguna SandFly. Pilih sebuah tema, lalu **Instal**, **Ulasan** (lihat [](#scripts-directory-reviews)), atau **Laporkan** untuk mengirim alasan ke developer SandFly. **Telusuri** mencari tema menurut nama, penulis, atau pengunggah. **Kategori**, **Urutkan menurut**, masuk ke akun, unggahan, kategori unggahan, **Unggahan Anda**, dan **Notifikasi ulasan** bekerja seperti pada skrip; lihat [](#scripts-directory).
 - **Dari sebuah sumber**: daftar repositori di GitHub, GitLab, Codeberg, Gitea, atau Bitbucket. Pilih **Tambahkan sumber** dan masukkan alamat repositori, seperti `github.com/owner/repository`. Pilih sumber untuk melihat daftar file temanya, lalu pilih file tema untuk menginstalnya. Daftar ini diawali dengan repositori tema SandFly. **Hapus sumber** menghapus sumber dari daftar. Tema yang sudah diinstal dari sumber itu tetap terinstal.
 - Buka file tema dengan SandFly dari pengelola file atau unduhan browser, atau bagikan file tema atau tautan ke SandFly dari aplikasi lain, lalu pilih **Instal tema suara**.
 
@@ -170,9 +174,20 @@ Anda dapat mengganti suara mana pun dari sebuah tema dengan file suara lain. Unt
    - **Tanpa suara**: tidak memutar suara untuk peristiwa tersebut.
    - **Gunakan suara SandFly**: kembali ke suara bawaan.
 
-Ringkasan setiap suara menampilkan **Suara SandFly**, **Suara tema**, atau **Tanpa suara**. Tindakan yang sama tersedia di menu tindakan setiap suara, yaitu **Dengarkan**, **Setel ke tanpa suara**, **Gunakan suara SandFly**, dan **Pilih file suara**. **Gunakan suara SandFly untuk semua** menghapus semua suara tema dan memakai suara bawaan.
+Ringkasan setiap suara menampilkan **Suara SandFly**, **Suara tema**, atau **Tanpa suara**. **Buka kunci**, yang tidak memiliki suara bawaan, menampilkan **Tanpa suara** hingga Anda memilih file untuknya. Tindakan yang sama tersedia di menu tindakan setiap suara, yaitu **Dengarkan**, **Setel ke tanpa suara**, **Gunakan suara SandFly**, dan **Pilih file suara**. **Gunakan suara SandFly untuk semua** menghapus semua suara tema dan memakai suara bawaan.
 
 Daftar suara ini juga memuat suara yang tidak ada di **Suara dan getaran satu per satu**: **Perubahan volume**, yang diputar pada setiap langkah perubahan volume saat **Umpan balik perubahan volume** disetel ke nada (lihat [](#buttons)), dan suara pengetikan keyboard braille, yang diputar saat **Suara pengetikan** aktif di setelan keyboard braille (lihat [](#braille)).
+
+#### Suara untuk peristiwa lainnya {#sound-themes-event-sounds}
+
+Di bawah suara bawaan, **Suara** mencantumkan peristiwa yang tidak memiliki suara bawaan. Peristiwa ini hanya memutar suara yang Anda pilih atau yang diberikan tema, sehingga tidak ada yang berubah hingga Anda memilih suaranya. Ringkasannya menampilkan **Tanpa suara** atau **Suara tema**. **Tanpa suara** menghapus suaranya. Peristiwa ini tidak memiliki getaran dan tidak memiliki tombol beralih di **Suara dan getaran satu per satu**.
+
+- **Mengetik**: **Karakter diketik**, **Huruf kapital diketik**, **Spasi diketik**, **Baris baru diketik**, **Karakter diketik di kolom sandi**, dan **Karakter dihapus**. Suara ini diputar untuk setiap keyboard, baik di layar maupun fisik, kecuali keyboard braille, yang memiliki suara pengetikannya sendiri. Kata yang diganti oleh keyboard, seperti koreksi atau saran, tidak memutar suara pengetikan.
+- **Pengeditan teks**: **Teks dihapus**, saat lebih dari satu karakter dihapus sekaligus, serta **Teks dipotong**, **Teks disalin**, dan **Teks ditempel**, untuk perintah **Potong**, **Salin**, dan **Tempel** SandFly.
+- **Berpindah dalam teks**: **Pindah per karakter**, **Pindah per kata**, **Pindah per baris**, dan **Pindah per paragraf**. Di kolom teks yang sedang diedit, suara ini diputar sebagai pengganti **Kursor dipindahkan**.
+- **Item yang difokuskan**: **Judul**, **Teks tebal** dan **Teks miring** (teks yang memiliki bagian tebal atau miring), **Item nonaktif**, **Dicentang** dan **Tidak dicentang** (kotak centang dan tombol pilihan), **Tombol beralih aktif** dan **Tombol beralih nonaktif** (tombol beralih dan tombol pengalih), serta **Item pertama dalam daftar** dan **Item terakhir dalam daftar**. Suara ini diputar bersamaan dengan suara fokus. **Dicentang**, **Tidak dicentang**, **Tombol beralih aktif**, dan **Tombol beralih nonaktif** juga diputar saat klik mengubah statusnya. Item terakhir dalam daftar hanya dihitung jika aplikasi memberikan jumlah itemnya.
+- **Perubahan layar**: **Dialog terbuka**, **Pop-up terbuka** dan **Pop-up tertutup**, untuk menu pop-up, daftar tarik-turun, dan opsi aplikasi di layar utama, **Diluaskan** dan **Diciutkan**, saat klik meluaskan atau menciutkan item, serta **Progres selesai**, saat bilah progres yang diikuti SandFly mencapai 100%. **Pop-up tertutup** hanya diputar untuk pop-up yang berada di jendelanya sendiri.
+- **SandFly**: **SandFly aktif** dan **SandFly nonaktif**, **Ucapan aktif** dan **Ucapan nonaktif** (perintah **Aktifkan atau nonaktifkan ucapan**), **Sentuhan langsung aktif** dan **Sentuhan langsung nonaktif**, **Terjemahan otomatis aktif** dan **Terjemahan otomatis nonaktif** (kontrol pembacaan **Terjemahan otomatis**), serta **Ucapan diterjemahkan**, saat terjemahan otomatis menerjemahkan ucapan atau notifikasi.
 
 #### Memilih suara dari folder {#sound-themes-folder}
 
@@ -243,12 +258,14 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 **Output audio** di setelan SandFly memiliki setelan berikut:
 
 - **Perangkat output audio**: tempat ucapan dan suara diputar. Lihat [](#sound-output-device).
-- **Speaker ponsel dengan perangkat ini**: perangkat output yang memindahkan audio SandFly ke speaker ponsel saat terhubung. Lihat [](#sound-speaker-devices).
+- **Ubah output dengan perangkat ini**: perangkat output yang memindahkan audio SandFly ke output lain saat terhubung. Lihat [](#sound-speaker-devices).
+- **Output dengan perangkat ini**: tempat audio SandFly diputar saat salah satu perangkat output tersebut terhubung. Lihat [](#sound-speaker-devices).
 - **Speaker saat jauh dari telinga**: mengalihkan panggilan antara lubang suara dan speaker. Lihat [](#sound-calls).
 - **Pertahankan ucapan di ponsel saat mentransmisikan layar**: lihat [](#sound-casting).
 - **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
 - **Saluran audio SandFly**: volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
 - **Pengecilan volume audio**: lihat [](#sound-ducking).
+- **Jaga perangkat Bluetooth tetap aktif** dan **Tingkat derau untuk menjaga tetap aktif**: lihat [](#sound-bluetooth-keep-awake).
 - **Audio latensi rendah**: lihat [](#sound-low-latency).
 
 ### Memilih perangkat output audio {#sound-output-device}
@@ -265,11 +282,19 @@ Pilihan tetap tersimpan saat perangkat tersambung atau terputus dan saat aplikas
 
 Kontrol pembacaan **Perangkat output audio** mengubah setelan ini dengan geser ke atas atau ke bawah. Lihat [](#sound-reading-controls).
 
-### Memutar di speaker ponsel dengan perangkat tertentu {#sound-speaker-devices}
+### Mengubah output dengan perangkat tertentu {#sound-speaker-devices}
 
-**Output audio** > **Speaker ponsel dengan perangkat ini** mencantumkan output Bluetooth, berkabel, dan USB yang sedang terhubung sekarang maupun yang pernah terhubung sebelumnya saat SandFly aktif. Saat perangkat yang Anda centang terhubung, SandFly memutar ucapan dan suara di speaker ponsel, apa pun pilihan pada **Perangkat output audio**. Misalnya, centang speaker Bluetooth agar ucapan tetap terdengar di ponsel sementara musik diputar di speaker, dan biarkan earbud tidak dicentang agar ucapan tetap masuk ke earbud.
+**Output audio** > **Ubah output dengan perangkat ini** mencantumkan output Bluetooth, berkabel, dan USB yang sedang terhubung sekarang maupun yang pernah terhubung sebelumnya saat SandFly aktif. Saat perangkat yang Anda centang terhubung, SandFly memutar ucapan dan suara di output yang disetel pada **Output dengan perangkat ini**, apa pun pilihan pada **Perangkat output audio**. Misalnya, centang speaker Bluetooth agar ucapan tetap terdengar di ponsel sementara musik diputar di speaker, dan biarkan earbud tidak dicentang agar ucapan tetap masuk ke earbud.
 
 Perangkat dicantumkan berdasarkan namanya, sehingga dua perangkat dengan nama yang sama menjadi satu pilihan. Sebelum ada perangkat yang terhubung, setelan menampilkan "Belum ada perangkat Bluetooth atau kabel yang terhubung".
+
+**Output audio** > **Output dengan perangkat ini** mengatur tempat ucapan dan suara diputar saat perangkat yang dicentang terhubung:
+
+- **Speaker ponsel**: default.
+- **Headphone berkabel**: headphone berkabel atau USB, atau perangkat audio USB. Misalnya, centang speaker Bluetooth lalu pilih **Headphone berkabel** agar ucapan terdengar di earphone berkabel sementara musik diputar di speaker.
+- Perangkat terhubung berdasarkan namanya. Daftar ini menampilkan perangkat yang sedang terhubung saat ini, kecuali perangkat yang dicentang dan perangkat berkabel.
+
+Saat output yang dipilih tidak terhubung, ucapan dan suara diputar di speaker ponsel. Perangkat Bluetooth yang Anda pilih menerima audio melalui perutean Android, sama seperti pada **Perangkat output audio**. Setelan ini tidak tersedia hingga ada perangkat yang dicentang di **Ubah output dengan perangkat ini**.
 
 ### Memilih saluran audio SandFly {#sound-speech-volume}
 
@@ -286,6 +311,8 @@ Saat ucapan tidak menggunakan volume aksesibilitas, Android memutar suara aksesi
 
 Kontrol pembacaan **Saluran audio SandFly** beralih di antara volume-volume ini, dan kontrol pembacaan **Volume aksesibilitas** mengubah volume aksesibilitas. Lihat [](#sound-reading-controls).
 
+Perintah **Ucapan di speaker telinga**, di kategori perintah **Ucapan**, mengubah **Saluran audio SandFly** ke **Volume panggilan, speaker telinga**, lalu kembali ke volume yang dipilih sebelumnya, atau ke **Volume aksesibilitas** jika volume tersebut tidak diketahui. SandFly mengumumkan volume tujuan peralihan. Perintah ini tidak memiliki gerakan secara default; lihat [](#gestures-change). Perintah ini hanya mengubah tempat ucapan dan suara SandFly diputar, bukan audio aplikasi lain.
+
 ### Mengecilkan audio lain saat SandFly berbicara {#sound-ducking}
 
 **Output audio** > **Pengecilan volume audio** mengecilkan volume audio lain, seperti musik, saat SandFly berbicara. Setelan ini aktif secara default. Kontrol pembacaan **Pengecilan volume audio** dan perintah **Pengecilan volume audio**, di grup perintah **Ucapan**, mengaktifkan dan menonaktifkannya.
@@ -299,6 +326,20 @@ Audio lain tetap pada volumenya saat ucapan SandFly diputar di output lain, misa
 - Ucapan menggunakan jalur cepat di Android 11 dan lebih baru. Di versi lebih lama, hanya suara yang menggunakannya.
 - Ucapan diputar dengan cara biasa selama panggilan, sesaat setelah panggilan dimulai atau berakhir, saat aplikasi merekam dengan mikrofon, serta pada mesin ucapan yang memutar audionya sendiri.
 - Melanjutkan ucapan dari tengah kata setelah jeda memerlukan **Audio latensi rendah**. Lihat [](#speech-pause). Jika nonaktif, efek ucapan hanya berfungsi pada perangkat yang mendukungnya sebagai efek audio. Lihat [](#voice-effects).
+
+### Menjaga perangkat Bluetooth tetap aktif {#sound-bluetooth-keep-awake}
+
+Beberapa headphone dan speaker Bluetooth mematikan audionya setelah beberapa saat tanpa suara, sehingga awal ucapan berikutnya terpotong selama audionya menyala kembali. **Output audio** > **Jaga perangkat Bluetooth tetap aktif** memutar trek yang hampir senyap saat ucapan SandFly diputar di perangkat Bluetooth, sehingga audio perangkat tetap menyala:
+
+- **Nonaktif**: default.
+- **30 detik**, **1 menit**, **5 menit**, atau **15 menit**: trek diputar selama waktu tersebut setelah ucapan atau suara SandFly terakhir. Ucapan atau suara berikutnya memulainya lagi.
+- **Selalu saat terhubung**: trek diputar sepanjang waktu selama audio SandFly diarahkan ke perangkat Bluetooth yang terhubung.
+
+Trek diputar sebagai audio media, pada volume media. Trek berhenti saat media dipindahkan ke output lain, selama panggilan, dan saat aplikasi merekam dengan mikrofon. Trek ini tidak mengecilkan audio lain. SandFly tidak menganggapnya sebagai media yang sedang diputar: kondisi **Pemutaran media** pada aturan, **Saat media diputar** untuk notifikasi, dan tombol volume berfungsi seperti tanpa trek ini. Android dan aplikasi lain menganggapnya sebagai media yang sedang diputar, sehingga saat layar mati, tombol volume mengubah volume media selama trek diputar.
+
+**Output audio** > **Tingkat derau untuk menjaga tetap aktif** menentukan apa yang diputar trek: **Senyap**, default, atau derau pelan pada -90 hingga -50 dBFS. Beberapa perangkat menganggap audio yang sangat pelan sebagai senyap dan tetap mematikan audionya. Untuk perangkat seperti itu, pilih tingkat yang lebih tinggi. Mulailah dari -90 dBFS dan pilih tingkat berikutnya hingga ucapan terdengar dari awal. Setelan ini ditampilkan selama **Jaga perangkat Bluetooth tetap aktif** tidak **Nonaktif**.
+
+Selama trek diputar, ponsel menjaga koneksi audionya ke perangkat tetap terbuka. Headphone yang terhubung ke dua perangkat sekaligus tetap terhubung ke ponsel dan mungkin tidak beralih ke audio dari perangkat lainnya. Koneksi yang terbuka ini menggunakan lebih banyak baterai di ponsel dan di perangkat, terutama dengan **Selalu saat terhubung**.
 
 ### Mempertahankan ucapan di ponsel saat mentransmisikan layar {#sound-casting}
 
@@ -317,7 +358,7 @@ Setelan ini memerlukan izin yang tidak diberikan Android kepada pembaca layar. H
 
 SandFly menggunakan sensor kedekatan untuk mendeteksi ponsel di dekat telinga Anda.
 
-**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**.
+**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**. Perintah ini tidak berfungsi di semua perangkat.
 
 ### Kontrol pembacaan untuk suara dan volume {#sound-reading-controls}
 
@@ -329,3 +370,5 @@ Kontrol pembacaan berikut mengubah setelan suara dan volume dengan geser ke atas
 - **Volume aksesibilitas**: menaikkan atau menurunkan volume aksesibilitas.
 - **Volume media**, **Volume panggilan**, **Volume dering**, **Volume notifikasi**, dan **Volume alarm**: menaikkan atau menurunkan masing-masing volume satu langkah dan mengucapkan nilai volume barunya. Mengubah volume dering atau notifikasi ke atau dari mode senyap memerlukan **Akses Jangan Ganggu**.
 - **Mode suara**: menyetel pendering ke suara, getar, atau bisu. Mengaktifkan atau menonaktifkan mode bisu memerlukan **Akses Jangan Ganggu**.
+
+Perintah **Aktifkan atau nonaktifkan Jangan Ganggu**, di **Tindakan sistem**, mengaktifkan atau menonaktifkan Jangan Ganggu dan mengucapkan "Jangan Ganggu aktif" atau "Jangan Ganggu nonaktif". Perintah ini tidak memiliki gerakan secara default. Perintah ini memerlukan **Akses Jangan Ganggu**. Tanpa akses tersebut, SandFly membuka setelan untuk memberikannya. Lihat [](#commands).

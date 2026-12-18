@@ -359,4 +359,12 @@
     <string name="display_access_apps_title">Приложения, использующие дисплей Брайля</string>
     <string name="display_access_apps_summary">Разрешённые вами приложения могут использовать дисплей Брайля со своим BRLTTY. Пока одно из них это делает, SandFly дисплеем не пользуется, а приложение получает каждую нажатую на нём клавишу.</string>
     <string name="display_access_apps_none">Ни одно приложение не может использовать дисплей Брайля.</string>
+    <string name="pref_bd_following_items_title">Показывать следующие элементы на многострочных дисплеях</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Изображение выбранного элемента</string>
+    <string name="pref_bd_graphic_area_text_title">Текст</string>
+    <string name="pref_bd_graphic_area_title">Графическая область Dot Pad</string>
+    <string name="pref_bd_latex_as_math_title">Показывать LaTeX как математику</string>
+    <string name="pref_bd_math_code_nemeth_title">Немет</string>
+    <string name="pref_bd_math_code_title">Брайлевский код для математики</string>
+    <string name="pref_bd_math_code_ueb_title">Технический UEB</string>
 </resources>

@@ -114,4 +114,27 @@ class LowLatencyAudioRouteTest {
       )
     )
   }
+
+  @Test
+  fun afterRingtoneOnSpeakerAndHeadphones_leavesSharedOutputs() {
+    assertTrue(LowLatencyAudio.playsOnSharedOutputs(null, 1, true, false))
+  }
+
+  @Test
+  fun whileRingtoneSharesOutputs_staysOnThem() {
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(null, 2, true, false))
+  }
+
+  @Test
+  fun onOneOutput_staysThere() {
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(TYPE_BLUETOOTH_A2DP, 1, true, false))
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(TYPE_BUILTIN_SPEAKER, 2, true, false))
+  }
+
+  @Test
+  fun inCallOrSentToMediaOrNoOutputReported_staysWhereItIs() {
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(null, 1, false, false))
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(null, 1, true, true))
+    assertFalse(LowLatencyAudio.playsOnSharedOutputs(null, 0, true, false))
+  }
 }

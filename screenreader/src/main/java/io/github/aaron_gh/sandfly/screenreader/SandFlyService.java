@@ -360,6 +360,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportInbox;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.StallLog;
 import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
+import io.github.aaron_gh.sandfly.screenreader.report.TypingNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TurnOffLog;
 import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
@@ -1674,6 +1675,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     Performance perf = Performance.getInstance();
     EventId eventId = perf.onEventReceived(event);
+    TypingNotes.onEvent(event, eventId);
     int eventType = event.getEventType();
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
         && SettingsProfiles.watchesFocus()) {
@@ -3672,6 +3674,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             FeatureFlagReader.catchIndexOutOfBounds(this),
             "TALKBACK",
             FeatureFlagReader.hasLocalCacheCapability(this));
+    speechController.setSpeechListener(TypingNotes.speechListener);
 
     if (FeatureFlagReader.enableAggressiveChunking(this)) {
       FeedbackProcessingUtils.enableAggressiveChunking();
@@ -4502,6 +4505,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             FeatureFlagReader.cacheAndDropFrequentEvents(this),
             FeatureFlagReader.readLineWhenMoveToAdjacentLineByUpDownKey(this));
     textEventInterpreter.setMoveEventObserver(TextMoveNotes.observer);
+    textEventInterpreter.setTextChangeObserver(TypingNotes.observer);
     // Event-interpreters are chained: textEventInterpreter -> hintEventInterpreter
     textEventInterpreter.addListener(hintEventInterpreter);
     hintEventInterpreter.setTypoHintOn(globalVariables::isTypoHintOn);

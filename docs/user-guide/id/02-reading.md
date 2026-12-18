@@ -10,7 +10,7 @@ Fokus SandFly adalah item yang dibacakan dan ditindaklanjuti oleh SandFly. Sebua
 
 Fokus SandFly terpisah dari fokus masukan, yaitu item yang menerima ketikan dari keyboard. Kolom teks, dan sebagian konten web, dapat memiliki fokus masukan sementara fokus SandFly berada di tempat lain.
 
-Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun yang ditampilkan aplikasi. Aplikasi menentukan bagaimana layarnya dibagi menjadi item. Saat sebuah item berisi teks lain di dalamnya, SandFly membacakan semuanya sebagai satu item, kecuali jika **Navigasi** > **Fokuskan teks di dalam item secara terpisah** disetel ke pilihan selain **Nonaktif**. Lihat [](#reading-navigation-settings).
+Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun yang ditampilkan aplikasi. Aplikasi menentukan bagaimana layarnya dibagi menjadi item. Saat sebuah item berisi teks lain di dalamnya, SandFly membacakan semuanya sebagai satu item, kecuali jika **Navigasi** > **Fokuskan teks di dalam item secara terpisah** disetel ke pilihan selain **Nonaktif**. Tombol tanpa label di dalam sebuah item dilewati, kecuali jika **Navigasi** > **Fokuskan tombol tanpa label di dalam item** aktif. Lihat [](#reading-navigation-settings).
 
 ### Jelajahi dengan sentuhan {#reading-explore}
 
@@ -41,25 +41,27 @@ Untuk menetapkan gerakan atau pintasan keyboard ke suatu perintah, lihat [](#com
 
 #### Kembali ke awal {#reading-wrap}
 
-Dengan **Navigasi** > **Lanjutkan dari ujung lain** aktif (setelan default), geseran melewati item terakhir akan pindah ke item pertama, dan geseran melewati item pertama akan pindah ke item terakhir.
+Dengan **Navigasi** > **Kembali ke awal** aktif (setelan default), geseran melewati item terakhir akan pindah ke item pertama, dan geseran melewati item pertama akan pindah ke item terakhir. Item tersebut dibacakan dengan suara **Kembali ke awal**. Lihat [](#sound-navigation-sounds).
 
-- **Navigasi** > **Berhenti di item terakhir sebelum kembali ke awal**: Geseran pertama melewati item terakhir atau pertama berhenti di sana dengan suara ujung, dan baru geseran berikutnya yang kembali ke awal atau akhir. Aktif secara default. Setelan ini tidak berpengaruh saat **Lanjutkan dari ujung lain** nonaktif.
-- Saat **Lanjutkan dari ujung lain** nonaktif, setiap geseran atau penekanan tombol melewati item pertama atau terakhir membacakan ulang item tersebut disertai suara ujung. Berpindah menurut judul, tautan, atau kontrol di aplikasi juga berhenti di ujung. Halaman web mungkin masih kembali ke awal dengan sendirinya.
+- **Navigasi** > **Berhenti di item terakhir sebelum kembali ke awal**: Geseran pertama melewati item terakhir atau pertama berhenti di sana dengan suara ujung, dan baru geseran berikutnya yang kembali ke awal atau akhir. Aktif secara default. Setelan ini tidak berpengaruh saat **Kembali ke awal** nonaktif.
+- Saat **Kembali ke awal** nonaktif, setiap geseran atau penekanan tombol melewati item pertama atau terakhir membacakan ulang item tersebut disertai suara ujung. Berpindah menurut judul, tautan, atau kontrol di aplikasi juga berhenti di ujung. Halaman web mungkin masih kembali ke awal dengan sendirinya.
 
-**Lanjutkan dari ujung lain** juga merupakan kontrol pembacaan yang dapat Anda tambahkan di layar **Kontrol pembacaan** untuk mengaktifkan atau menonaktifkan kembali ke awal dengan geseran ke atas atau ke bawah. Lihat [](#reading-controls).
+**Kembali ke awal** juga merupakan kontrol pembacaan yang dapat Anda tambahkan di layar **Kontrol pembacaan** untuk mengaktifkan atau menonaktifkan kembali ke awal dengan geseran ke atas atau ke bawah. Lihat [](#reading-controls).
 
-**Navigasi** > **Kembali ke awal di kontrol pembacaan** mengatur apakah kontrol pembacaan yang berisi daftar nilai berputar dari nilai terakhir kembali ke nilai pertama. Contohnya **Mesin ucapan**, **Perangkat output audio**, **Tindakan**, **Alamat dan nomor**, dan **Mode suara**. Saat nonaktif, menggeser melewati nilai pertama atau terakhir membacakan ulang nilai tersebut dengan suara ujung. Selama belum Anda ubah, setelan ini mengikuti **Lanjutkan dari ujung lain**. Setelah Anda mengaturnya, item dan nilai dapat berperilaku berbeda.
+**Navigasi** > **Kembali ke awal di kontrol pembacaan** mengatur apakah kontrol pembacaan yang berisi daftar nilai berputar dari nilai terakhir kembali ke nilai pertama. Contohnya **Mesin ucapan**, **Perangkat output audio**, **Tindakan**, **Alamat dan nomor**, dan **Mode suara**. Saat nonaktif, menggeser melewati nilai pertama atau terakhir membacakan ulang nilai tersebut dengan suara ujung. Selama belum Anda ubah, setelan ini mengikuti **Kembali ke awal**. Setelah Anda mengaturnya, item dan nilai dapat berperilaku berbeda.
 
 ### Mengaktifkan item {#reading-activate}
 
 - Untuk mengaktifkan item yang difokuskan, ketuk dua kali di mana saja di layar. Ini adalah perintah **Aktifkan**.
 - Untuk menyentuh lama item yang difokuskan, sama seperti sentuh lama tanpa SandFly, ketuk dua kali lalu tahan. Ini adalah perintah **Sentuh lama**.
 
+Ketuk dua kali lalu tahan akan menahan sentuhan pada item selama jari Anda tetap menempel di layar. **Sentuh lama** yang dijalankan dari gerakan lain, tombol, atau menu akan melakukan klik lama pada item, kecuali pada item di aplikasi layar utama. Di sana, perintah ini menahan sentuhan pada item selama waktu sentuh lama, sehingga tindakan cepat aplikasi tetap terbuka.
+
 Saat kontrol pembacaan **Tindakan** dipilih, ketukan dua kali menjalankan tindakan yang dipilih di dalamnya. Lihat [](#reading-controls).
 
 Saat **Mengetik** > **Ketuk dua kali memindahkan kursor ke awal atau akhir** aktif, ketuk dua kali pada kolom teks yang sedang Anda ketik memindahkan kursor ke awal atau akhir teks. Lihat [](#typing-double-tap-cursor).
 
-**Aktifkan** melakukan hal yang sama seperti ketuk dua kali dalam semua kasus ini, apa pun gerakan, perintah suara, perintah braille, atau skrip yang menjalankannya.
+**Aktifkan** melakukan hal yang sama seperti ketuk dua kali dalam semua kasus ini, apa pun gerakan, pintasan keyboard, perintah suara, penampil braille, atau skrip yang menjalankannya.
 
 **Aktifkan dengan ketukan**, perintah tanpa gerakan secara default, mengetuk bagian tengah item yang difokuskan di layar, berguna untuk item yang hanya merespons jari di layar. Perintah ini memerlukan Android 11 atau yang lebih baru. Di versi yang lebih lama, item diaktifkan seperti biasa.
 
@@ -74,6 +76,7 @@ Kontrol pembacaan menentukan apa yang terjadi saat Anda menggeser ke atas atau k
 - Untuk memilih kontrol pembacaan pertama dari daftar yang digunakan, tetapkan gerakan atau pintasan keyboard ke **Kontrol pembacaan pertama**. Secara default, perintah ini tidak memiliki gerakan atau pintasan.
 - Untuk berpindah menurut kontrol pembacaan yang dipilih, geser ke bawah untuk maju dan geser ke atas untuk mundur. Keduanya adalah perintah **Turunkan atau majukan kontrol pembacaan** dan **Naikkan atau mundurkan kontrol pembacaan**.
 - Pada kontrol pembacaan yang mengubah nilai, seperti **Sesuaikan penggeser**, **Sesuaikan nilai**, dan **Kecepatan bicara**, arah geseran menentukan perubahannya, apa pun perintah yang dijalankan geseran tersebut: geseran ke atas atau ke kanan menaikkan nilai, sedangkan geseran ke bawah atau ke kiri menurunkannya. Ini berlaku untuk geseran lurus dengan satu hingga empat jari. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menaikkan nilai dan geseran ke kanan menurunkannya. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menaikkan nilai dan **Turunkan atau majukan kontrol pembacaan** menurunkannya.
+- Kontrol pembacaan **Gulir** juga mengikuti arah geseran lurus: geseran ke atas atau ke kanan menggulir maju, sedangkan geseran ke bawah atau ke kiri menggulir mundur. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menggulir maju dan geseran ke kanan menggulir mundur. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menggulir maju dan **Turunkan atau majukan kontrol pembacaan** menggulir mundur.
 
 SandFly membacakan nama setiap kontrol pembacaan saat Anda memilihnya. Menggeser ke kanan dan ke kiri tetap berpindah antar-item apa pun kontrol pembacaan yang dipilih, kecuali saat menggunakan **Baris dan kolom** di dalam tabel.
 
@@ -93,7 +96,7 @@ Kontrol pembacaan berikut berpindah menyusuri teks pada item yang difokuskan, la
 - **Kalimat**: per kalimat. Kalimat berakhir pada tanda baca akhir kalimat, termasuk tanda baca bahasa Tionghoa 。！？, dan pada akhir baris. Di halaman web, kalimat yang berlanjut ke item lain, seperti tautan di dalamnya, dibacakan per bagian. Tidak ada dalam daftar secara default, dan tidak tersedia dalam mode pemilihan. Perintah **Kalimat berikutnya** dan **Kalimat sebelumnya**, di kategori **Navigasi menurut teks**, berpindah per kalimat tanpa kontrol pembacaan.
 - **Paragraf**: per paragraf.
 
-Di kolom teks yang sedang diedit, kontrol pembacaan ini menggerakkan kursor, dan geseran tetap berada di dalam kolom. Untuk mengedit teks, lihat [](#typing).
+Di kolom teks yang sedang diedit, kontrol pembacaan ini menggerakkan kursor, dan geseran tetap berada di dalam kolom. Untuk mengedit teks, lihat [](#typing). Gerakan dari profil gerakan, seperti **Navigasi menurut teks**, juga tetap berada di dalam teks item yang difokuskan. Lihat [](#gestures-profiles).
 
 SandFly juga dapat berpindah menyusuri teks yang digambar sendiri oleh aplikasi dan tidak dapat dijelajahi pembaca layar lain, seperti pesan di Telegram. Dalam teks tersebut, baris berakhir di jeda baris.
 
@@ -125,7 +128,7 @@ Anda dapat menetapkan gerakan atau pintasan keyboard untuk berpindah ke karakter
 - **Langkah penggeser**: **Sesuai setelan aplikasi** (default; penggeser Android standar bergeser 5% dari rentangnya), **1%**, atau **Langkah terkecil dari rentang**: 1 pada penggeser bilangan bulat, 1% pada penggeser lainnya. **1%** dan **Langkah terkecil dari rentang** berlaku untuk penggeser yang nilainya dapat disetel SandFly; penggeser lainnya memakai langkah dari aplikasi.
 - **Lewati langkah yang tidak mengubah nilai**: setelah langkah yang membuat nilai yang diucapkan tetap sama, SandFly terus melangkah ke arah yang sama sampai nilainya berubah, penggeser mencapai ujung rentangnya, atau sudah 200 langkah. Sentuhan atau perpindahan fokus menghentikannya. Nonaktif secara default.
 
-**Masukkan nilai**, di tindakan penggeser yang nilainya dapat disetel SandFly, membuka kolom untuk nilai di antara nilai terendah dan tertinggi yang ditampilkan. Pada penggeser dari 0 sampai 1 yang diucapkan sebagai persentase, kolom ini menerima persentasenya, seperti 30 atau 12,5.
+**Masukkan nilai**, di tindakan penggeser yang nilainya dapat disetel SandFly, membuka kolom untuk nilai di antara nilai terendah dan tertinggi yang ditampilkan. Pada penggeser yang diucapkan sebagai persentase, seperti penggeser volume yang diucapkan sebagai 30%, kolom ini menampilkan persentase tersebut dan menerima persentase dari 0 sampai 100, seperti 30 atau 12,5.
 
 ### Membaca terus-menerus {#reading-continuous}
 
@@ -145,7 +148,7 @@ Saat SandFly membaca terus-menerus:
 
 Saat pertama kali Anda memulai pembacaan terus-menerus, SandFly menampilkan **Cara kerja pembacaan berkelanjutan**. Untuk menampilkannya setiap kali, pilih **Selalu tampilkan pesan ini**.
 
-SandFly menjaga layar tetap menyala saat membaca.
+SandFly menjaga layar tetap menyala saat membaca. Lihat [](#speech-stop).
 
 ### Menggulir {#reading-scroll}
 
@@ -155,9 +158,13 @@ Saat item berikutnya berada di luar layar, geseran ke kanan dan ke kiri mengguli
 - Untuk menggulir mundur, geser ke kiri lalu ke kanan. Ini adalah **Gulir mundur**. Di bagian atas daftar, **Gulir mundur** menarik daftar ke bawah. Di sebagian besar aplikasi, tarikan ini menyegarkan daftar. Tarikan memerlukan Android 13 atau yang lebih baru.
 - Untuk menggulir aplikasi secara langsung, seret dua jari di layar, seperti saat Anda menyeret satu jari tanpa SandFly.
 
-Di tata letak gerakan default, geseran dua jari diteruskan ke aplikasi, lalu aplikasi menggulir isinya. Jika **Gerakan** > **SandFly menangani geser dua jari** aktif, seperti pada tata letak gerakan VoiceOver, geseran dua jari menjalankan perintah sebagai gantinya: secara default **Gulir ke atas**, **Gulir ke bawah**, **Gulir ke kiri**, dan **Gulir ke kanan**, yang menggerakkan konten searah geseran. Jika tidak ada item di layar yang dapat digulir ke samping, **Gulir ke kiri** dan **Gulir ke kanan** mengirim geseran satu jari ke pager di sekitar item yang difokuskan, seperti tab folder di Solid Explorer. Keempat perintah ini memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan.
+Di tata letak gerakan default, geseran dua jari diteruskan ke aplikasi, lalu aplikasi menggulir isinya. Jika **Gerakan** > **SandFly menangani geser dua jari** aktif, seperti pada tata letak gerakan VoiceOver, geseran dua jari menjalankan perintah sebagai gantinya: secara default **Gulir ke atas**, **Gulir ke bawah**, **Gulir ke kiri**, dan **Gulir ke kanan**, yang menggerakkan konten searah geseran. Perintah ini mengubah penggeser, pemilih angka, pemilih tanggal, dan pemilih waktu hanya saat item tersebut difokuskan. Jika tidak ada item di layar yang dapat digulir ke samping, **Gulir ke kiri** dan **Gulir ke kanan** mengirim geseran satu jari ke pager di sekitar item yang difokuskan, seperti tab folder di Solid Explorer. Keempat perintah ini memerlukan Android 11 atau yang lebih baru, dan tidak tersedia di jam tangan.
 
 Di tampilan PDF yang tidak menyediakan tindakan gulir, seperti penampil PDF Google Drive dan aplikasi lain yang memakai pustaka penampil PDF Android, **Gulir maju**, **Gulir mundur**, **Gulir ke atas**, **Gulir ke bawah**, **Gulir ke kiri**, dan **Gulir ke kanan** mengirim geseran satu jari di atas tampilan PDF: ke atas untuk **Gulir maju** dan **Gulir ke atas**, ke bawah untuk **Gulir mundur** dan **Gulir ke bawah**, serta ke kiri atau ke kanan untuk **Gulir ke kiri** dan **Gulir ke kanan**. Geseran melintasi sebagian besar tampilan, sehingga dokumen bergeser hampir satu layar. Memerlukan Android 13 atau yang lebih baru.
+
+Jika daftar yang bergulir ke atas dan ke bawah tidak bergerak untuk **Gulir maju** atau **Gulir mundur**, SandFly mengirim geseran ke atas atau ke bawah di atas daftar sebagai gantinya, seperti yang dilakukan kontrol pembacaan **Gulir**. Hal ini tidak dilakukan di layar utama atau layar kunci, dan memerlukan Android 13 atau yang lebih baru.
+
+Di ponsel, jika guliran dua jari memindahkan item yang difokuskan keluar dari tampilan, SandFly dapat memindahkan fokus ke item yang terlihat di daftar yang sama. Saat Anda menjalankan **Gulir maju** atau **Gulir mundur** dari item daftar, fokus ikut berpindah bersama daftar.
 
 Jika tidak ada yang dapat digulir ke arah tersebut di layar, seperti di akhir daftar, **Gulir maju**, **Gulir mundur**, dan keempat perintah ini memutar suara **Tindakan selesai atau sudah di akhir**. Di bagian atas daftar, **Gulir mundur** dan **Gulir ke bawah** menarik daftar ke bawah sebagai gantinya, tanpa suara. Dari penampil braille, **Gulir maju** dan **Gulir mundur** memutar suara **Perintah braille gagal** sebagai gantinya.
 
@@ -165,6 +172,7 @@ Perintah berikut, di kategori **Gulir**, tidak memiliki gerakan secara default:
 
 - **Gulir ke paling atas** dan **Gulir ke paling bawah** menggulir daftar yang difokuskan ke awal atau akhirnya, halaman demi halaman, lalu memfokuskan item pertama atau terakhirnya. Sentuhan, gerakan, atau penekanan tombol akan menghentikannya. Tidak tersedia di jam tangan.
 - **Segarkan** menggulir daftar ke bagian atas lalu menariknya ke bawah. Memerlukan Android 13 atau yang lebih baru.
+- **Perbesar** dan **Perkecil** merenggangkan atau mencubitkan dua jari pada item yang difokuskan, atau di tengah layar jika tidak ada fokus, seperti pada peta, foto, dan sebagian layar utama. Jari bergerak di sepanjang sisi item yang lebih panjang, berjarak setidaknya 3 cm dan tetap di dalam layar. Perintah ini memerlukan Android 11 atau yang lebih baru.
 
 Saat Anda menggulir dengan dua jari, SandFly memutar suara gulir dan getaran ringan untuk setiap item yang terlewati. Nada suara gulir semakin tinggi dari bagian atas daftar ke bagian bawah. Saat SandFly sendiri menggulir untuk mencapai item berikutnya, tidak ada suara. Untuk setelan suara dan getaran, lihat [](#sound).
 
@@ -218,6 +226,15 @@ Perintah **Baca item baru dalam daftar ini**, di kategori **Membaca**, melakukan
 - Baris yang muncul karena Anda menggulir daftar tidak dibacakan.
 
 **Panjang respons** > **Baca item baru dalam daftar** mencantumkan daftar yang item barunya dibacakan, dengan nama aplikasi setiap daftar. Ketuk dua kali sebuah daftar lalu pilih **Hapus**, atau gunakan **Hapus** di **Tindakan**-nya, untuk berhenti membacakan item barunya. **Hapus semua daftar**, di bagian akhir, menghapus semua daftar.
+
+#### Memantau item yang difokuskan {#reading-monitor-item}
+
+Perintah **Aktifkan atau nonaktifkan pemantauan item yang difokuskan**, di kategori **Membaca**, memantau item yang difokuskan, seperti bilah progres atau teks status. SandFly mengucapkan **Pemantauan item aktif**, dan sejak saat itu membacakan teks item tersebut setiap kali berubah, juga setelah fokus pindah ke item lain. Jalankan perintah ini lagi untuk berhenti. SandFly mengucapkan **Pemantauan item nonaktif**. Secara default, perintah ini tidak memiliki gerakan atau pintasan keyboard. Lihat [](#gestures-change).
+
+- SandFly membacakan teks, deskripsi konten, dan deskripsi status item tersebut serta item di dalamnya, seperti persentase bilah progres.
+- Perubahan dibacakan setelah ucapan yang sedang berlangsung, paling banyak dua kali setiap detik. Jika teks berubah lagi sebelum dibacakan, hanya teks terbaru yang dibacakan.
+- Hanya satu item yang dipantau dalam satu waktu. Jika item atau jendelanya tidak lagi ada di layar, pemantauan berhenti dan SandFly mengucapkan **Item yang dipantau hilang. Pemantauan item nonaktif**. Pemantauan juga berhenti saat SandFly dijeda.
+- Jika tidak ada item yang difokuskan, perintah ini mengucapkan **Tidak ada item yang difokuskan**.
 
 ### Jendela, penampung, dan item di bawah {#reading-windows}
 
@@ -309,6 +326,84 @@ Kontrol pembacaan **Alamat dan nomor** mencantumkan alamat web, alamat email, no
 
 Nomor telepon ditemukan oleh pengklasifikasi teks Android, yang juga mendeteksi tanggal, waktu, alamat jalan, dan nomor penerbangan. Digit dalam semua itu, serta digit yang menempel pada kata, nama pengguna, waktu, atau jumlah, tidak dicantumkan sebagai kode. Angka lain sepanjang 4 hingga 8 digit, seperti tahun dalam judul berita, dicantumkan sebagai kode. Teks dipindai saat Anda menggeser kontrol pembacaan atau membuka menu SandFly, yang dapat memakan waktu hingga satu detik. Di Android 8, dan saat pengklasifikasi teks tidak merespons dalam satu detik, hanya alamat web dan email yang dicantumkan.
 
+### Matematika {#reading-math}
+
+SandFly membacakan matematika di aplikasi apa pun:
+
+- **Persamaan di halaman web**: MathML di Chrome, WebView, dan aplikasi yang menampilkan halaman web, termasuk halaman MathJax dan KaTeX. Sebuah persamaan adalah satu item, dibacakan sebagai matematika dan diikuti "matematika", seperti "x kuadrat ditambah 1 sama dengan 0, matematika".
+- **LaTeX dalam teks**: LaTeX di antara tanda `$`, tanda `$$`, `\(` dan `\)`, atau `\[` dan `\]`, atau dalam lingkungan seperti `\begin{equation}`, dalam teks item apa pun, seperti jawaban obrolan AI. **Panjang respons** > **Baca LaTeX sebagai matematika** menonaktifkan fitur ini. Berpindah per karakter di kolom teks membacakan karakternya.
+
+Notasi sains juga dibacakan:
+
+- **Kimia**, dari `\ce{…}` LaTeX: "2 H 2 ditambah O 2 menghasilkan 2 H 2 O", muatan seperti "S O 4 2 minus", wujud zat seperti "larutan", dan panah kesetimbangan.
+- **Satuan** setelah angka, dari `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, atau teks yang diketik seperti 9.8 m/s²: "9,8 meter per detik kuadrat".
+- **Vektor**: huruf tebal ("v tebal"), panah ("vektor v"), topi ("i topi"), "dot" dan "cross" di antara vektor, serta "besar dari" di antara garis tegak.
+- **Fisika**: turunan, seperti "turunan y terhadap x" dan "turunan parsial kedua f terhadap x", `\dv`, `\pdv`, `\abs`, `\norm`, dan `\braket` dari paket physics, notasi Dirac ("bra psi", "ket psi"), serta nuklida ("C 14, nomor atom 6").
+- **Biologi**: sekuens DNA, RNA, dan protein dalam teks, sepanjang 12 basa atau 20 asam amino atau lebih. Lihat [](#reading-math-explore).
+
+Bagian pendek dibacakan dalam bentuk singkat, seperti "x kuadrat", "a per b", dan "akar kuadrat x". Bagian yang lebih panjang diakhiri dengan "akhir pecahan", "akhir akar", "akhir pangkat", "akhir subskrip", atau "akhir nilai mutlak". Matriks dibacakan baris demi baris, seperti "matriks 2 kali 2; baris 1; a, b; baris 2; c, d"; matriks yang lebih besar, atau yang entrinya lebih panjang, menyebutkan kolom setiap entri. Fungsi yang didefinisikan per kasus dibacakan sebagai "2 kasus; kasus 1; x jika x lebih besar dari atau sama dengan 0; kasus 2; …". Di penampil braille, persamaan dan LaTeX ditampilkan dalam **Kode braille matematika**. Penampil braille hanya memiliki satu baris, sehingga matriks ditampilkan baris demi baris, setiap baris di antara kurung besar. Dalam UEB, baris dipisahkan oleh titik 4-5-6 dan spasi. Lihat [](#braille-displays-settings).
+
+#### Menjelajahi matematika {#reading-math-explore}
+
+**Jelajahi matematika** berpindah di antara bagian-bagian persamaan dalam item yang difokuskan, seperti MathCAT di NVDA. Pilih **Matematika dan sains** > **Jelajahi matematika** di menu SandFly, atau gunakan perintah **Jelajahi matematika** dari grup **Membaca** di **Perintah**. SandFly mengucapkan "Penjelajah matematika" dan bagian pertama.
+
+- Geser ke kanan atau ke kiri: bagian berikutnya atau sebelumnya pada tingkat yang sama, seperti suku berikutnya dari sebuah penjumlahan. Setelah bagian terakhir dari pecahan, akar, atau bagian lain, penjelajah keluar dari bagian itu dan berlanjut, seperti "keluar dari pembilang, di penyebut, 2".
+- Geser ke bawah: masuk ke bagian saat ini, seperti "di pembilang, x ditambah 1". Angka atau nama yang terdiri dari beberapa karakter, seperti 365 atau sin, dimasuki karakter demi karakter.
+- Geser ke atas: kembali keluar ke bagian yang melingkupinya.
+- Ketuk dua kali: membacakan seluruh persamaan.
+
+Sebuah bagian dibacakan beserta tempatnya saat Anda masuk ke dalamnya: "di pembilang", "di penyebut", "di basis", "di pangkat", "di subskrip", "di radikan", "di indeks", "di batas bawah", "di batas atas", "di bawah" atau "di atas", serta "di baris" dan "di kolom" dalam matriks. Di kedua ujung persamaan, SandFly mengucapkan "awal matematika" atau "akhir matematika"; pada bagian yang tidak berisi apa pun di dalamnya, "sudah diperbesar sepenuhnya"; dan pada seluruh persamaan, "sudah diperkecil sepenuhnya". Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah.
+
+Di penampil braille, seluruh persamaan ditampilkan dalam **Kode braille matematika** selama Anda menjelajah, dengan titik 7 dan 8 di bawah sel pertama dan terakhir dari bagian saat ini.
+
+Dengan keyboard fisik, seperti MathCAT di NVDA:
+
+- Panah Kanan dan Panah Kiri: bagian berikutnya atau sebelumnya.
+- Panah Bawah: masuk ke bagian saat ini. Panah Atas: kembali keluar.
+- Home dan End: bagian pertama atau terakhir pada tingkat yang sama.
+- Enter: lokasi bagian tersebut, seperti "di pembilang, x".
+- Spasi: membacakan bagian saat ini lagi.
+- Shift+Spasi: sama seperti ketuk dua kali.
+- Escape: mengakhiri penjelajah.
+
+Hanya tombol-tombol ini tanpa Ctrl, Alt, atau tombol SandFly yang diambil alih; pintasan keyboard tetap berfungsi seperti biasa. Dengan penampil braille:
+
+- Item berikutnya dan item sebelumnya: bagian berikutnya atau sebelumnya.
+- Baris berikutnya dan baris sebelumnya: masuk ke bagian saat ini, atau kembali keluar.
+- Atas dan bawah: bagian pertama atau terakhir pada tingkat yang sama.
+- Aktifkan (titik 8 secara default): sama seperti ketuk dua kali.
+- Tekan lama (Spasi dengan titik 8 secara default): lokasi bagian tersebut.
+- Tombol routing: berpindah ke bagian persamaan di bawahnya.
+- Kembali: mengakhiri penjelajah.
+
+Menggeser tampilan berpindah di sepanjang persamaan. Gerakan, tombol, atau perintah penampil lainnya mengakhiri penjelajah, lalu menjalankan fungsinya. Tombol dan perintah yang sama juga berpindah di dalam grafik dan sekuens, yang titik atau kodon saat ini ditampilkan di penampil dalam bentuk kata.
+
+Pada item yang berisi sekuens DNA, RNA, atau protein dan tidak berisi matematika, **Matematika dan sains** memiliki **Jelajahi sekuens**: geser ke kanan atau ke kiri berpindah kodon demi kodon, seperti "kodon 1, A T G, metionin", atau asam amino demi asam amino dalam protein; geser ke bawah masuk ke dalam kodon basa demi basa, dan ketuk dua kali memberikan jenis, panjang, jumlah kodon, dan kandungan GC.
+
+Pada item yang berisi teks, penjelajah membacakan LaTeX di dalamnya, atau jika tidak ada, bagian teks yang berisi simbol matematika, seperti x² + 2x + 1 = 0, tanpa kata-kata di sekitarnya.
+
+#### Menyalin matematika {#reading-math-copy}
+
+**Matematika dan sains** di menu SandFly juga memiliki **Salin sebagai LaTeX**, **Salin sebagai braille Nemeth**, dan **Salin sebagai teks biasa**, seperti x² + √2. Item **Matematika dan sains** muncul jika item yang difokuskan berisi matematika atau sekuens. Untuk menulis matematika, lihat [](#typing-math).
+
+### Grafik {#reading-charts}
+
+**Jelajahi grafik** berpindah di antara data sebuah grafik. Pilih **Matematika dan sains** > **Jelajahi grafik** di menu SandFly, atau gunakan perintah **Jelajahi grafik** dari grup **Membaca** di **Perintah**. SandFly menemukan data di:
+
+- tabel angka, dengan label di kolom pertama dan satu seri di setiap kolom angka;
+- grafik yang batang, titik, atau irisannya diberi label nilainya, seperti yang dilakukan pustaka grafik aksesibel seperti Highcharts di halaman web;
+- daftar nilai berlabel dalam teks, seperti "Jan: 32, Feb: 40, Mar: 28";
+- deskripsi item yang dinamai sebagai grafik, dengan nilai dalam daftar seperti "Terjaga 19%, REM 6%, Ringan 50%, Nyenyak 23%", seperti di Samsung Health;
+- grafik yang digambar sebagai gambar, atau item aplikasi yang deskripsinya diawali "Chart" atau yang ID sumber dayanya menyebut grafik, tanpa data dalam deskripsinya: dibaca oleh layanan AI untuk deskripsi gambar, jika AI di perangkat merespons atau **Deskripsikan gambar** boleh mengirim gambar ke layanan tersebut. SandFly memutar nada progres selama menunggu.
+
+SandFly mengucapkan "Penjelajah grafik" dan isi grafik: jenisnya, judulnya, jumlah batang, titik, atau irisan, nilai terendah dan tertinggi beserta labelnya, dan apakah nilainya naik, turun, atau tidak menunjukkan tren yang jelas; untuk diagram lingkaran, irisan terbesar dan porsinya. Lalu:
+
+- Geser ke kanan atau ke kiri: titik berikutnya atau sebelumnya, seperti "Feb, 40", dengan nada yang tingginya naik sesuai nilainya, dari 220 Hz untuk nilai terendah grafik hingga 1760 Hz untuk nilai tertinggi. Pada grafik garis, perubahan dari titik sebelumnya menyusul, seperti "naik 8"; pada diagram lingkaran, porsi irisan, seperti "25 persen".
+- Geser ke bawah atau ke atas: seri berikutnya atau sebelumnya, pada titik yang sama, seperti "seri 2 dari 3, Osaka".
+- Ketuk dua kali: memutar seri sebagai nada, satu untuk setiap titik, sebagai grafik audio.
+
+Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah. Item **Matematika dan sains** menawarkan **Jelajahi grafik** jika item yang difokuskan berisi data grafik, merupakan gambar yang dinamai sebagai grafik, seperti "Grafik batang penjualan", atau merupakan grafik suatu aplikasi, seperti "Chart, Blood oxygen"; perintahnya mencoba gambar apa pun.
+
 ### Menyalin teks dari layar {#reading-copy-text}
 
 **Salin teks dari layar**, perintah di kategori **Pengeditan teks** tanpa gerakan secara default, membuka jendela yang menampilkan teks di layar sebagai daftar kotak centang.
@@ -328,9 +423,9 @@ Jendela ini menampung paling banyak 1.000 bagian. Jika teks lebih panjang, SandF
 
 Layar **Navigasi** di setelan SandFly memiliki setelan berikut:
 
-- **Lanjutkan dari ujung lain**: Menggeser melewati item terakhir pindah ke item pertama, dan melewati item pertama pindah ke item terakhir. Aktif secara default. Lihat [](#reading-wrap).
+- **Kembali ke awal**: Menggeser melewati item terakhir pindah ke item pertama, dan melewati item pertama pindah ke item terakhir. Aktif secara default. Lihat [](#reading-wrap).
 - **Berhenti di item terakhir sebelum kembali ke awal**: Geseran pertama melewati ujung berhenti di sana. Geseran berikutnya baru kembali ke awal atau akhir. Aktif secara default.
-- **Kembali ke awal di kontrol pembacaan**: Nilai kontrol pembacaan berputar dari nilai terakhir kembali ke nilai pertama. Mengikuti **Lanjutkan dari ujung lain** hingga Anda mengubahnya.
+- **Kembali ke awal di kontrol pembacaan**: Nilai kontrol pembacaan berputar dari nilai terakhir kembali ke nilai pertama. Mengikuti **Kembali ke awal** hingga Anda mengubahnya.
 - **Pindah dari bilah status dan bilah navigasi ke jendela lain**: Geseran melewati ujung bilah sistem berpindah ke aplikasi. Nonaktif secara default. Lihat [](#reading-windows).
 - **Pindahkan fokus ke jendela baru**: Fokus pindah ke jendela yang terbuka. Aktif secara default. Lihat [](#reading-screen-changes).
 - **Ucapkan item sebelum digulir hingga terlihat**: Item yang sebagian berada di luar layar dibacakan sebelum daftar digulir. Nonaktif secara default. Lihat [](#reading-scroll-swipes).
@@ -340,8 +435,10 @@ Layar **Navigasi** di setelan SandFly memiliki setelan berikut:
   - **Nonaktif**, default-nya: item dibacakan sebagai satu kesatuan.
   - **Hanya teks yang tidak ada di label item**: potongan teks atau status mendapat fokusnya sendiri hanya jika item belum mengucapkannya, seperti saat aplikasi memberi item label yang tidak memuat teks yang ditampilkan di dalamnya. Huruf besar kecil, tanda baca, dan spasi diabaikan saat membandingkan. Item tetap mendapat fokusnya.
   - **Selalu**: setiap potongan teks dan setiap status mendapat fokusnya sendiri. Item itu sendiri tetap mendapat fokus hanya jika memiliki teks, status, atau tindakannya sendiri.
+- **Fokuskan tombol tanpa label di dalam item**: tombol tanpa label di dalam item lain, seperti gambar tanpa label yang dibuat aplikasi dapat diklik di dalam baris yang dapat diklik, mendapat fokusnya sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Tombol ini dibacakan seperti tombol tanpa label lainnya, dan dapat diberi label khusus. Lihat [](#scripts-labels). Nonaktif secara default. Tombol berlabel di dalam item selalu mendapat fokusnya sendiri.
 - **Beralih ke navigasi tabel dalam tabel**: **Baris dan kolom** dipilih saat fokus memasuki tabel. Nonaktif secara default. Lihat [](#reading-tables).
 - **Mode penjelajahan cerdas** dan **Ingat mode penjelajahan di setiap aplikasi**: Lihat [](#web).
+- **Langkah penggeser** dan **Lewati langkah yang tidak mengubah nilai**, di bawah **Penggeser**: Lihat [](#reading-sliders).
 - **Bacakan kutipan balasan Telegram bersama pesannya**, di bawah **Aplikasi**: Lihat [](#reading-telegram).
 
 #### Telegram {#reading-telegram}

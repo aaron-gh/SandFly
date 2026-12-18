@@ -276,4 +276,5 @@
     <string name="script_builder_rule_for_item_choice">Setiap item seperti item yang diperiksa</string>
     <string name="script_builder_steps">Langkah</string>
     <string name="script_builder_setting_command">Perintah</string>
+    <string name="script_builder_recording_item_not_pressed">Item dalam aturan tidak ditekan. Penekanan sebelumnya tidak direkam.</string>
 </resources>
