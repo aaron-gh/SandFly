@@ -353,4 +353,20 @@
     <string name="bd_turn_braille_on_screen_overlay_off">تم إيقاف عرض مخرجات برايل على الشاشة</string>
     <string name="pref_secondary_output_code_title">جدول برايل الثانوي</string>
     <string name="pref_secondary_output_code_none">لا شيء</string>
+    <!-- Title of the setting that chooses the braille code for math on a braille display. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_title">رمز برايل للرياضيات</string>
+    <!-- Title of the switch that shows LaTeX in items, such as $x^2$ in a message, as math braille instead of its characters. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_latex_as_math_title">عرض LaTeX بصيغة رياضيات</string>
+    <!-- Math braille code: Nemeth Code. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <!-- Math braille code: Unified English Braille technical notation. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_math_code_ueb_title">الترميز التقني UEB</string>
+    <!-- Title of the switch that shows the items after the focused one on the other rows of a multi-line braille display, such as a Canute or Monarch. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_following_items_title">عرض العناصر التالية على الشاشات متعددة الأسطر</string>
+    <!-- Title of the setting that chooses what the pin graphic area of a Dot Pad braille display shows. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_title">منطقة الرسوم في Dot Pad</string>
+    <!-- Dot Pad graphic area: braille text, the lines after the braille line. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_text_title">نص</string>
+    <!-- Dot Pad graphic area: a tactile picture of the focused item, made from the screen. [CHAR_LIMIT=NONE] -->
+    <string name="pref_bd_graphic_area_focused_image_title">صورة العنصر المحدّد</string>
 </resources>
