@@ -27,7 +27,7 @@
     <string name="gesture_trainer_direction_right">праворуч</string>
     <string name="gesture_trainer_how_swipe">Торкніться екрана <xliff:g id="fingers">%1$s</xliff:g> і, не чекаючи, проведіть <xliff:g id="direction">%2$s</xliff:g> по прямій приблизно на 2–3 см, потім підніміть. Починайте рух одразу: палець, що спершу лежить нерухомо, запускає дослідження дотиком.</string>
     <string name="gesture_trainer_how_swipe_multi">Покладіть пальці разом, в одну мить, і рухайте їх усі в один бік. Кожен палець має весь час рухатися <xliff:g id="direction">%1$s</xliff:g>, тож тримайте лінію прямою.</string>
-    <string name="gesture_trainer_how_back_and_forth">Торкніться екрана одним пальцем і проведіть <xliff:g id="first">%1$s</xliff:g> приблизно на 2 см, потім, не відриваючи, поверніться прямо <xliff:g id="second">%2$s</xliff:g> приблизно на 2 см і підніміть палець. Зробіть це одним швидким плавним рухом.</string>
+    <string name="gesture_trainer_how_back_and_forth">Торкніться екрана одним пальцем і проведіть <xliff:g id="first">%1$s</xliff:g> приблизно на 2 см, потім, не відриваючи, проведіть прямо назад, <xliff:g id="second">%2$s</xliff:g>, приблизно на 2 см і підніміть палець. Зробіть це одним швидким плавним рухом.</string>
     <string name="gesture_trainer_how_angle">Торкніться екрана <xliff:g id="fingers">%1$s</xliff:g> і проведіть <xliff:g id="first">%2$s</xliff:g> приблизно на 2 см, потім, не відриваючи, різко поверніть і проведіть <xliff:g id="second">%3$s</xliff:g> приблизно на 2 см, і підніміть. Поворот має бути гострим кутом, як літера L, а не дугою.</string>
     <string name="gesture_trainer_taps_1">один раз</string>
     <string name="gesture_trainer_taps_2">двічі</string>
@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Потирання</string>
     <string name="gesture_trainer_try_gesture">Спробувати жест</string>
     <string name="gesture_trainer_advice_tap_hold">Пальці піднімаються надто рано під час останнього дотику. Коротше значення параметра «<xliff:g id="setting">%1$s</xliff:g>» дозволяє коротше утримання.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Пальці торкнулися обох половин екрана.</string>
+    <string name="gesture_trainer_group_hold_zones">Утримання в половині чи чверті, потім жест</string>
+    <string name="gesture_trainer_zone_top_half">у верхній половині</string>
+    <string name="gesture_trainer_zone_bottom_half">у нижній половині</string>
+    <string name="gesture_trainer_zone_left_half">у лівій половині</string>
+    <string name="gesture_trainer_zone_right_half">у правій половині</string>
+    <string name="gesture_trainer_zone_top_left_quarter">у верхній лівій чверті</string>
+    <string name="gesture_trainer_zone_top_right_quarter">у верхній правій чверті</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">у нижній лівій чверті</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">у нижній правій чверті</string>
+    <string name="gesture_trainer_how_hold_start">Утримуйте один палець на екрані нерухомо, подалі від країв. Щонайменше через <xliff:g id="ms">%1$d</xliff:g> мс, не піднімаючи його, виконайте решту жесту іншими пальцями.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Утримуйте один палець <xliff:g id="zone">%1$s</xliff:g> екрана нерухомо, подалі від країв. Щонайменше через <xliff:g id="ms">%2$d</xliff:g> мс, не піднімаючи його, виконайте решту жесту іншими пальцями.</string>
+    <string name="gesture_trainer_how_hold_end">Утримуваний палець піднімайте останнім.</string>
+    <string name="gesture_trainer_how_hold_swipe">Торкніться екрана <xliff:g id="fingers">%1$s</xliff:g> і проведіть <xliff:g id="direction">%2$s</xliff:g> по прямій щонайменше на <xliff:g id="mm">%3$d</xliff:g> мм, потім підніміть.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Торкніться екрана <xliff:g id="fingers">%1$s</xliff:g> і проведіть <xliff:g id="first">%2$s</xliff:g> приблизно на 2 см, потім, не відриваючи, проведіть прямо назад, <xliff:g id="second">%3$s</xliff:g>, приблизно на 2 см і підніміть.</string>
+    <string name="gesture_trainer_how_hold_edge">Покладіть один палець не далі ніж <xliff:g id="edge_width">%2$d</xliff:g> мм від <xliff:g id="edge">%1$s</xliff:g> і проведіть <xliff:g id="direction">%3$s</xliff:g> усередину екрана щонайменше на <xliff:g id="mm">%4$d</xliff:g> мм, потім підніміть.</string>
+    <string name="gesture_trainer_how_hold_along">Покладіть один палець не далі ніж <xliff:g id="edge_width">%2$d</xliff:g> мм від <xliff:g id="edge">%1$s</xliff:g> і проведіть уздовж нього <xliff:g id="direction">%3$s</xliff:g> щонайменше на <xliff:g id="mm">%4$d</xliff:g> мм, потім підніміть.</string>
+    <string name="gesture_trainer_how_hold_corner">Торкніться <xliff:g id="taps">%1$s</xliff:g> одним пальцем у <xliff:g id="corner">%2$s</xliff:g> куті екрана, не далі ніж <xliff:g id="size">%3$d</xliff:g> мм від обох країв, і швидко підніміть.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Інші пальці торкнулися через <xliff:g id="ms">%1$d</xliff:g> мс після утримуваного, а утримуваний палець має спершу лежати щонайменше <xliff:g id="limit">%2$d</xliff:g> мс.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Покладіть перший палець і зачекайте мить, перш ніж інші пальці торкнуться екрана.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Утримуваний палець піднявся раніше, ніж інші пальці завершили жест.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Тримайте перший палець на екрані, доки інші пальці не виконають увесь жест і не піднімуться.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Пальців, крім утримуваного: <xliff:g id="fingers">%1$d</xliff:g> замість <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Утримуваний палець був <xliff:g id="zone">%1$s</xliff:g>, а в цій вправі його тримають <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Кладіть утримуваний палець далеко всередину половини чи чверті, яку називає вправа, подалі від середини екрана.</string>
+    <string name="gesture_trainer_measure_hold_first">утримуваний палець лежав <xliff:g id="ms">%1$d</xliff:g> мс до інших</string>
 </resources>
