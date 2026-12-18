@@ -111,6 +111,39 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun evenAnAxislessPlainViewWithPositionScrollingDoesNotRetry() {
+    val list = node()
+    node(list)
+    node(list)
+    fun eligible() = FocusProcessorForLogicalNavigation.canRetryListRead(list, 5)
+    assertFalse(eligible())
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertFalse(eligible())
+  }
+
+  @Test
+  fun aCheapFrameCanRetryASmallListButNotAGridOrAWebPage() {
+    val list = node().apply { unwrap().className = "android.widget.ListView" }
+    fun eligible(elapsed: Long) = FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed)
+    node(list)
+    assertFalse(eligible(1))
+    node(list)
+    assertTrue(eligible(16))
+    assertFalse(eligible(17))
+    list.unwrap().className = "android.widget.GridView"
+    assertFalse(eligible(2))
+    list.unwrap().className = "android.webkit.WebView"
+    assertFalse(eligible(2))
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    assertFalse(eligible(2))
+    list.unwrap().className = "android.widget.ListView"
+    repeat(10) { node(list) }
+    assertTrue(eligible(5))
+    node(list)
+    assertFalse(eligible(5))
+  }
+
+  @Test
   fun letsTheParentExposeTheBottomOfAClippedList() {
     val list = node()
     list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"

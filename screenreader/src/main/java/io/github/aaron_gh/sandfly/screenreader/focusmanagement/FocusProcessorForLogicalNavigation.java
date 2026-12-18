@@ -7242,6 +7242,9 @@ public class FocusProcessorForLogicalNavigation {
     /** A read of the whole list took longer than {@link #TRACK_READ_MS} while it moved. */
     boolean listReadTooSlow;
 
+    /** A small list got one more chance on a later frame that read its children quickly. */
+    boolean retriedListRead;
+
     /** Whether the two rows have already been reread after inconsistent bounds. */
     boolean rereadTwoRows;
 
@@ -7501,6 +7504,15 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + TRACK_READ_MS;
   }
 
+  /** Allow one retry only for a small ListView with most of the budget left. */
+  @VisibleForTesting
+  static boolean canRetryListRead(AccessibilityNodeInfoCompat list, long elapsed) {
+    return elapsed <= FRAME_MS
+        && TextUtils.equals("android.widget.ListView", list.getClassName())
+        && list.getChildCount() >= 2
+        && list.getChildCount() <= 12;
+  }
+
   /**
    * Focuses the next item as soon as the scroll of {@code track} shows it, while the list still
    * moves. Reads only the list each frame, and its items when they change. Returns whether it
@@ -7669,7 +7681,18 @@ public class FocusProcessorForLogicalNavigation {
     }
     if (next == null) {
       if (track.listReadTooSlow) {
-        return false;
+        if (track.retriedListRead || !cleared || !itemsRead || twoRows != null
+            || !list.equals(track.itemParent) || sourceAction.inputMode != INPUT_MODE_TOUCH
+            || !isMoveToNextOrPreviousItem(sourceAction)
+            || TextUtils.isEmpty(list.getPackageName())
+            || TextUtils.equals(service.getPackageName(), list.getPackageName())
+            || !canRetryListRead(list, SystemClock.uptimeMillis() - frameStart)) {
+          return false;
+        }
+        // A single cheap frame can precede the scroll's stop by hundreds of milliseconds.
+        // Reuse this check and its original deadline. Do not schedule an extra check.
+        track.retriedListRead = true;
+        LogUtils.d(TAG, "While scrolling: the items came back quickly; retrying the list once.");
       }
       boolean listRead = true;
       if (twoRows != null && twoRows.prefetched()) {
@@ -7685,10 +7708,10 @@ public class FocusProcessorForLogicalNavigation {
       }
       if (!listRead) {
         // The search would read the rest one request and one app frame at a time, hundreds of
-        // milliseconds in Lawnchair's app drawer. Leave the whole list to the list's stop.
+        // milliseconds in Lawnchair's app drawer. Only a small list on a fast frame may retry.
         track.listReadTooSlow = true;
         LogUtils.d(
-            TAG, "While scrolling: the list could not be read in time; waiting for it to stop.");
+            TAG, "While scrolling: the list could not be read in time.");
         return false;
       }
       // Prefetch can span frames; use the list's current child IDs for the reading order.
