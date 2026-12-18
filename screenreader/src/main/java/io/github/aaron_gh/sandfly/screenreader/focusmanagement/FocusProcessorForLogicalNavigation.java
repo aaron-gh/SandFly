@@ -732,7 +732,7 @@ public class FocusProcessorForLogicalNavigation {
       // Another kind of navigation came first: the swipes waiting for the list would go on from
       // where it leaves focus.
       LogUtils.d(TAG, "Dropping %d waiting swipes for another navigation.", deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
     navigationSerial++;
     return runNavigationAction(navigationAction, eventId);
@@ -891,6 +891,13 @@ public class FocusProcessorForLogicalNavigation {
     if (lastQueued != null && goesForward(lastQueued.first) != goesForward(navigationAction)) {
       // A swipe back after a waiting swipe takes that swipe back.
       deferredNavigations.pollLast();
+      if (navigationSerial == drainRecoveryQueueAt && recoveryMovesLeft > deferredNavigations.size()) {
+        // A cancelled move must not give a new arrival its place in the snapshot.
+        recoveryMovesLeft--;
+        if (recoveryMovesLeft == 0) {
+          drainRecoveryQueueAt = -1;
+        }
+      }
       LogUtils.d(TAG, "A swipe the other way takes back the last waiting swipe.");
       return true;
     }
@@ -948,6 +955,21 @@ public class FocusProcessorForLogicalNavigation {
                 || pendingScrollSearchSerial == navigationSerial));
   }
 
+  // Only the swipe whose page was recovered can use its special follow-up page.
+  private int recoveredPageAt = -1;
+  // Snapshot the queue only when the scroll finishes. The last of those moves may scroll
+  // once more. Snapshot its waiters too, but don't extend this to later pages of the list.
+  private int drainRecoveryQueueAt = -1;
+  private int recoveryMovesLeft;
+  private boolean drainingLastScroll;
+
+  private void clearDeferredNavigations() {
+    deferredNavigations.clear();
+    // Dropping moves need not advance the serial. Later arrivals are not part of this drain.
+    drainRecoveryQueueAt = -1;
+    recoveryMovesLeft = 0;
+  }
+
   private void runDeferredNavigations() {
     if (deferredNavigations.isEmpty()) {
       return;
@@ -960,13 +982,24 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.d(
           TAG, "Dropping %d waiting swipes: focus moved by touch or a new screen.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
       return;
+    }
+    boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
+    if (afterRecovery && recoveryMovesLeft == 0) {
+      recoveryMovesLeft = deferredNavigations.size();
+      drainingLastScroll = navigationSerial != recoveredPageAt;
     }
     Pair<NavigationAction, EventId> next = deferredNavigations.poll();
     LogUtils.d(TAG, "Running a swipe that waited for the list.");
     navigationSerial++;
-    runNavigationAction(next.first, next.second, /* batchWaiting= */ true);
+    runNavigationAction(next.first, next.second, /* batchWaiting= */ !afterRecovery);
+    if (afterRecovery) {
+      recoveryMovesLeft--;
+      if (recoveryMovesLeft > 0 || (!drainingLastScroll && isSwipeScrollPending())) {
+        drainRecoveryQueueAt = navigationSerial;
+      }
+    }
     if (!deferredNavigations.isEmpty()) {
       earlyScrollCheckHandler.postDelayed(this::runDeferredNavigations, FRAME_MS);
     }
@@ -6716,7 +6749,7 @@ public class FocusProcessorForLogicalNavigation {
       // The waiting swipes belonged to this list. A container or window is not their starting row.
       LogUtils.d(TAG, "Dropping %d waiting swipes after a failed row restore.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
   }
 
@@ -6810,6 +6843,10 @@ public class FocusProcessorForLogicalNavigation {
             && isPlainVerticalScrollView(scrollable);
     @Nullable NativeScrollFinish finish =
         watchScrollViewEnd ? nativeScrollFinish(scrollable, pivot, contentUp) : null;
+    // The next scroll callback resets lastScrollWasJump. Check the original swipe first.
+    boolean finishRecoveredPage = lastScrollWasJump
+        && followsPageRecovery(navigationAction.autoScrollAttempt, navigationSerial,
+            recoveredPageAt, list, swipePivotRow);
     // Use SCROLL_TIMEOUT_LONG_MS since auto scroll may find some scrollable containers that request
     // a longer time to finish the scrolling action(like home screen), a short timeout will make
     // TalkBack detects the scroll action always fail, even through it's actually success.
@@ -6901,7 +6938,12 @@ public class FocusProcessorForLogicalNavigation {
                 && Role.getRole(scrollable) != Role.ROLE_PAGER;
         track.quietAtStart = scrollStartedQuiet;
         track.actionCountAtStart = scrollActionCount;
-        if (watchItems) {
+        if (watchItems && finishRecoveredPage) {
+          // A tall pivot can still hide the next row after positioning. During the follow-up
+          // page, focusing the first row as it appears lets waiting swipes leave the list
+          // before the rows below it are visible. Use the existing scroll-event check instead.
+          track.finishRecoveredPage = true;
+        } else if (watchItems) {
           track.watchItems(pivot, contentUp);
           if (watchScrollViewEnd) {
             track.scrollViewEnd = new ScrollViewEnd(scrollable, lastAutoScrollUptime, contentUp);
@@ -7142,6 +7184,9 @@ public class FocusProcessorForLogicalNavigation {
 
     /** Whether the list's items are watched for the next item. */
     boolean watchItems;
+
+    /** Only the follow-up page of a swipe recovered by positioning waits on events alone. */
+    boolean finishRecoveredPage;
 
     /** The exact end of a vertical ScrollView, if its scroll event reports it. */
     @Nullable ScrollViewEnd scrollViewEnd;
@@ -8489,8 +8534,8 @@ public class FocusProcessorForLogicalNavigation {
     }
     long uptime = SystemClock.uptimeMillis();
     long elapsed = uptime - lastAutoScrollUptime;
-    if (track.watchItems) {
-      if (focusNextItemIfShown(track, elapsed)) {
+    if (track.watchItems || track.finishRecoveredPage) {
+      if (track.watchItems && focusNextItemIfShown(track, elapsed)) {
         if (scrollViewEnd != null) {
           scrollViewEnd.stopWatching();
         }
@@ -9507,6 +9552,11 @@ public class FocusProcessorForLogicalNavigation {
       // Timed from when the app answered the action, which a busy app takes long to do.
       long now = SystemClock.uptimeMillis();
       long start = Math.min(scrollActionReturnedUptime, now);
+      // For a numbered list the first no-movement check can already verify that more rows
+      // follow. Waiting for the unnumbered-list timeout can fill the queue of waiting swipes.
+      if (recoverUnmovedForwardPage(callback, list, pivot, elapsed, now - start)) {
+        return true;
+      }
       long wait = Math.max(MIN_UNSCROLLED_CHECK_MS, start + UNSCROLLED_LIST_MS - now);
       earlyScrollCheckHandler.postDelayed(
           () -> moveOnIfListStillUnscrolled(callback, scrollable), wait);
@@ -9648,6 +9698,89 @@ public class FocusProcessorForLogicalNavigation {
         SystemClock.uptimeMillis() - lastAutoScrollUptime);
     trackedCallback = null;
     onAutoScrollFailed(scrollable);
+  }
+
+  @VisibleForTesting
+  static boolean followsPageRecovery(
+      int attempt, int serial, int recovery, AccessibilityNodeInfoCompat list, @Nullable ListRow from) {
+    return attempt == 1 && serial == recovery && from != null && list.equals(from.list());
+  }
+
+  private boolean recoverUnmovedForwardPage(
+      AutoScrollCallback callback, AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot, long elapsed, long sinceAnswer) {
+    NavigationAction action = callback.sourceAction;
+    if (callback.isJump || action.autoScrollAttempt != 0 || action.inputMode != INPUT_MODE_TOUCH
+        || !isMoveToNextOrPreviousItem(action) || action.searchDirection != SEARCH_FOCUS_FORWARD
+        || !unchangedPage(elapsed, sinceAnswer, scrollEventCount - scrollStartEventCount,
+            pivot, pivotBoundsAtScrollStart)
+        || focusMovedElsewhereSince(lastAutoScrollUptime)
+        || ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)
+        || !canRecoverForwardPage(list, pivot, swipePivotRow)) {
+      return false;
+    }
+    // Keep the pivot on screen. The usual search after a position change can then find
+    // an unnumbered heading between that row and the next numbered one.
+    trackedCallback = null;
+    if (jumpToRow(list, pivot, 1, action, EVENT_ID_UNTRACKED)) {
+      scrollCallback.isRecoveryJump = true;
+      recoveredPageAt = navigationSerial;
+      drainRecoveryQueueAt = navigationSerial;
+      recoveryMovesLeft = 0;
+      LogUtils.d(TAG, "Unmoved forward page: revealing the second row to continue from focus.");
+    } else {
+      // The rejected position request already cleared scrollCallback.
+      callback.onAutoScrollFailed(list);
+    }
+    return true;
+  }
+
+  @VisibleForTesting
+  static boolean unchangedPage(
+      long elapsed, long sinceAnswer, int events, AccessibilityNodeInfoCompat pivot, Rect start) {
+    if (elapsed < NO_MOVE_WAIT_MS || sinceAnswer < MIN_UNSCROLLED_CHECK_MS || events != 0
+        || !pivot.isAccessibilityFocused() || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    return now.equals(start);
+  }
+
+  /**
+   * At the start of a list clipped by its parent, a page forward can be accepted without
+   * moving. Position the second row at the top only if it precedes the still focused row.
+   * Positioning the next row instead could scroll the remaining items under the parent.
+   */
+  @VisibleForTesting
+  static boolean canRecoverForwardPage(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot, @Nullable ListRow from) {
+    if (from == null || !list.equals(from.list()) || from.row() <= 1 || from.span() != 1
+        || !isIndexedRecyclerList(list) || from.row() >= list.getCollectionInfo().getRowCount() - 1
+        || !AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_FORWARD.getId())
+        || AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_BACKWARD.getId())
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
+        || hasExplicitRowOrder(list) || list.getChildCount() < 3) {
+      return false;
+    }
+    Rect viewport = new Rect();
+    list.getBoundsInScreen(viewport);
+    if (!hasClippedListViewport(list, viewport) || !isSimpleIndexedRow(pivot, from.row())
+        || !list.equals(pivot.getParent()) || hasPartsTakingFocus(pivot, pivot)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat second = list.getChild(1);
+    if (second == null || !isSimpleIndexedRow(second, 1)) {
+      return false;
+    }
+    Rect anchor = new Rect();
+    Rect current = new Rect();
+    second.getBoundsInScreen(anchor);
+    pivot.getBoundsInScreen(current);
+    return !anchor.isEmpty() && viewport.contains(anchor) && anchor.top > viewport.top
+        && !current.isEmpty() && viewport.contains(current) && anchor.bottom <= current.top;
   }
 
   /**
@@ -10243,11 +10376,16 @@ public class FocusProcessorForLogicalNavigation {
               EARLY_SCROLL_RETRY_MS);
           return;
         }
-        // A jump that changed nothing may send no scroll event at all, and waiting for the failure
-        // timeout would move focus out of the list. Continue, so that a page scroll follows.
         if (!callback.isJump) {
           return;
         }
+        // A recovery jump already followed a page that did not move. Finish that failed
+        // scroll instead of requesting the same page again.
+        if (callback.isRecoveryJump) {
+          onAutoScrollFailed(scrollable);
+          return;
+        }
+        // An ordinary jump can still fall back to a page scroll.
         LogUtils.d(TAG, "checkScrollEarly: the jump left the focused item where it was.");
       }
     }
@@ -11864,8 +12002,10 @@ public class FocusProcessorForLogicalNavigation {
 
     private boolean assumeScrollSuccess;
 
-    /** Whether the scroll was a jump to a row, which keeps searching with a page scroll. */
+    /** Whether the scroll was a jump to a row. */
     private boolean isJump;
+    /** Whether this jump follows a forward page that already failed to move the list. */
+    private boolean isRecoveryJump;
     private boolean verifyingTextRow;
     private @Nullable PreviousRowJump previousRowJump;
     private boolean requestedPreviousRowReveal;
