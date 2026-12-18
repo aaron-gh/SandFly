@@ -354,6 +354,100 @@ class WaitingMovesBatchTest {
     assertEquals(2, scrolls().size)
   }
 
+  @Implements(AccessibilityNodeInfo::class)
+  class SectionRows : ShadowAccessibilityNodeInfo() {
+    @Implementation(minSdk = 33)
+    protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? {
+      // The scroll frame requests the first child on the main thread. A full traversal also
+      // reads it on a prefetch worker. Warming missing siblings uses flags = 0.
+      if (
+        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_SIBLINGS != 0 &&
+          Looper.myLooper() != Looper.getMainLooper()
+      ) {
+        fullReads.incrementAndGet()
+      }
+      return getChild(index)
+    }
+
+    companion object {
+      val fullReads = java.util.concurrent.atomic.AtomicInteger()
+    }
+  }
+
+  @Suppress("DEPRECATION")
+  private fun swipeAcrossSection(fromHeading: Boolean, lowerIndex: Int, fullReads: Int) {
+    val title = Node("android.widget.TextView").apply {
+      text = "Section"
+      isHeading = true
+    }
+    val items = rows(5).toMutableList().apply { add(4, title) }
+    val pivot = if (fromHeading) 4 else 3
+    val root = window(items.take(pivot + 1))
+    val list = root.children.single()
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    list.packageName = "app"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(20, 1, false)
+    list.setBoundsInScreen(Rect(0, 300, 200, 700))
+    shadowOf(list.unwrap()).setRefreshReturnValue(true)
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    fun placeRows(last: Int) {
+      items.forEachIndexed { index, item ->
+        val top = 600 + (index - last) * 100
+        val inset = if (item == title) 20 else 0
+        item.setBoundsInScreen(Rect(inset, top, 200 - inset, top + 100))
+        item.unwrap().setBoundsInParent(Rect(0, 0, 200 - 2 * inset, 100))
+      }
+    }
+    placeRows(pivot)
+    items.forEachIndexed { index, item ->
+      if (item != title) {
+        val number = if (index == 5) lowerIndex else 5 + index
+        item.unwrap().collectionItemInfo =
+          AccessibilityNodeInfo.CollectionItemInfo.obtain(number, 1, 0, 1, false, false)
+      }
+      shadowOf(item.unwrap()).setRefreshReturnValue(true)
+      if (index <= pivot) shadowOf(list.unwrap()).addChild(item.unwrap())
+    }
+    focusedNode = items[pivot]
+    items[pivot].isAccessibilityFocused = true
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    val clock = shadowOf(Looper.getMainLooper())
+    clock.idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    val page = scrolls().single().nodeCompat()!!
+    placeRows(items.lastIndex)
+    for (index in pivot + 1..items.lastIndex) {
+      val item = items[index]
+      list.add(item)
+      shadowOf(list.unwrap()).addChild(item.unwrap())
+      if (page.childCount == index) shadowOf(page.unwrap()).addChild(item.unwrap())
+    }
+    SectionRows.fullReads.set(0)
+    scrollEvent()
+    clock.idleFor(Duration.ofMillis(16))
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(items[pivot + 1]), focusTargets())
+    assertEquals(fullReads, SectionRows.fullReads.get())
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun swipeAcrossSectionFocusesTheHeadingFromRowEightWithoutReadingTheList() {
+    swipeAcrossSection(fromHeading = false, lowerIndex = 10, fullReads = 0)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun swipeAcrossSectionFocusesRowTenFromTheHeadingWithoutReadingTheList() {
+    swipeAcrossSection(fromHeading = true, lowerIndex = 10, fullReads = 0)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun swipeAcrossSectionReadsTheListIfRowElevenFollowsTheHeading() {
+    swipeAcrossSection(fromHeading = false, lowerIndex = 11, fullReads = 1)
+  }
+
   /** Robolectric implements getChild(index) but not the overload used for a batch read. */
   @Implements(AccessibilityNodeInfo::class)
   class ListNodes : ShadowAccessibilityNodeInfo() {
