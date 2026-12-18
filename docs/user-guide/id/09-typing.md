@@ -10,7 +10,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan SandFly. Layar ini 
 
 - **Gema keyboard**: apa yang dibacakan SandFly saat Anda mengetik dengan setiap jenis keyboard. Lihat [](#typing-keyboard-echo).
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
-- **Keyboard virtual**: **Metode pengetikan** (dengan **Pengetikan di papan PIN**), **Geser dari tombol ke tombol dengan setiap metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah jeda sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
+- **Keyboard virtual**: **Metode pengetikan** (dengan **Pengetikan di papan PIN**), **Geser dari tombol ke tombol dengan setiap metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah penundaan sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
 - **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Gerakan keyboard tulisan tangan**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
@@ -44,9 +44,9 @@ Di Android 13 dan yang lebih baru, memilih **Tahan jari untuk memilih tombol, la
 
 #### Menyentuh lama tombol {#typing-touch-and-hold}
 
-**Mengetik** > **Penundaan sentuh lama saat mengetik** mengatur berapa lama Anda menahan jari pada sebuah tombol sebelum SandFly menekannya lama, misalnya untuk membuka karakter alternatif dari tombol tersebut. Pilihannya adalah 0,5, 1, 2, 3, dan 5 detik. Defaultnya adalah 3 detik. Setelan ini tidak tersedia dengan metode pengetikan **Tahan jari untuk memilih tombol, lalu ketuk dua kali**.
+**Mengetik** > **Penundaan sentuh lama saat mengetik** mengatur berapa lama Anda menahan jari pada sebuah tombol sebelum SandFly menekannya lama, misalnya untuk membuka karakter alternatif dari tombol tersebut. Pilihannya adalah 0,5, 1, 2, 3, dan 5 detik. Nilai default adalah 3 detik. Setelan ini tidak tersedia dengan metode pengetikan **Tahan jari untuk memilih tombol, lalu ketuk dua kali**.
 
-Saat **Mengetik** > **Tahan tombol tetap ditekan setelah jeda sentuh lama** aktif, SandFly menekan tombol ke bawah pada akhir jeda dan meneruskan sisa sentuhan ke keyboard, seperti yang dilakukan ketuk dua kali lalu tahan. Keyboard kemudian menangani sentuhan itu sebagai sentuhan lama miliknya sendiri, seperti tombol Delete yang berulang saat ditahan. Ini berlaku untuk metode angkat untuk mengetik, pada semua keyboard kecuali Gboard dan Pixelboard. Tombol Gboard dan Pixelboard disentuh lama, sehingga membuka pop-up karakter alternatif. Setelan ini nonaktif secara default.
+Saat **Mengetik** > **Tahan tombol tetap ditekan setelah penundaan sentuh lama** aktif, SandFly menekan tombol ke bawah pada akhir jeda dan meneruskan sisa sentuhan ke keyboard, seperti yang dilakukan ketuk dua kali lalu tahan. Keyboard kemudian menangani sentuhan itu sebagai sentuhan lama miliknya sendiri, seperti tombol Delete yang berulang saat ditahan. Ini berlaku untuk metode angkat untuk mengetik, pada semua keyboard kecuali Gboard dan Pixelboard. Tombol Gboard dan Pixelboard disentuh lama, sehingga membuka pop-up karakter alternatif. Setelan ini nonaktif secara default.
 
 #### Karakter alternatif di Gboard {#typing-gboard-alternatives}
 
@@ -62,7 +62,7 @@ Gboard dan Pixelboard versi sebelum 18.8 memutar umpan balik tombol hanya saat t
 
 #### Mengubah penundaan fokus pengetikan {#typing-focus-delay}
 
-**Mengetik** > **Penundaan fokus pengetikan** mengatur seberapa cepat SandFly membacakan tombol setelah Anda menyentuh keyboard: **Tanpa penundaan (0,01 detik)**, 0,025, 0,05, 0,1, 0,15, 0,2, 0,25, atau 0,3 detik. Defaultnya adalah 0,3 detik. Jeda yang lebih singkat membacakan tombol lebih cepat. Saat sebuah tombol difokuskan, geseran yang mulai bergerak setelah penundaan menjadi eksplorasi sentuhan, sehingga penundaan tersingkat ditujukan untuk mengetik tanpa geseran. Setelan ini tersedia di Android 13 dan yang lebih baru.
+**Mengetik** > **Penundaan fokus pengetikan** mengatur seberapa cepat SandFly membacakan tombol setelah Anda menyentuh keyboard: **Tanpa penundaan (0,01 detik)**, 0,025, 0,05, 0,1, 0,15, 0,2, 0,25, atau 0,3 detik. Nilai default adalah 0,3 detik. Jeda yang lebih singkat membacakan tombol lebih cepat. Saat sebuah tombol difokuskan, geseran yang mulai bergerak setelah penundaan menjadi eksplorasi sentuhan, sehingga penundaan tersingkat ditujukan untuk mengetik tanpa geseran. Setelan ini tersedia di Android 13 dan yang lebih baru.
 
 Anda juga dapat mengubah jeda ini saat mengetik menggunakan kontrol pembacaan **Penundaan fokus pengetikan**, di grup **Sentuhan** pada **Kontrol pembacaan**. Lihat [](#commands).
 
@@ -201,7 +201,7 @@ Dalam daftar-daftar ini, tindakan **Mulai pemilihan** dan **Akhiri pemilihan** p
 
 Pengeditan terperinci membuka teks dari kolom teks yang difokuskan, atau dari item berfokus mana pun yang memiliki teks, di layarnya sendiri yang dibagi menjadi beberapa bagian. Untuk membukanya, pilih **Pengeditan terperinci** pada tindakan kolom teks, atau jalankan perintah **Pengeditan terperinci** dari grup **Pengeditan teks** pada **Perintah**. Kolom sandi tidak dapat dibuka.
 
-- **Bagi berdasarkan** memilih bagiannya: **Karakter**, **Kata**, **Kalimat**, **Baris**, atau **Paragraf**. Defaultnya adalah **Kata**, dan SandFly menyimpan pilihan terakhir Anda.
+- **Bagi berdasarkan** memilih bagiannya: **Karakter**, **Kata**, **Kalimat**, **Baris**, atau **Paragraf**. Nilai default adalah **Kata**, dan SandFly menyimpan pilihan terakhir Anda.
 - Ketuk dua kali sebuah bagian untuk mengeditnya. Mengosongkannya akan menghapusnya.
 - Tindakan untuk sebuah bagian adalah **Pilih**, **Sisipkan sebelum**, **Sisipkan setelah**, dan **Hapus**. Ketuk dua kali lalu tahan sebuah bagian untuk membukanya dalam dialog. **Mulai pemilihan** dan **Akhiri pemilihan** memilih setiap bagian di antara dua bagian.
 - Spasi, tab, dan jeda baris di antara bagian menjadi bagian tersendiri, seperti "2 spasi" atau "Baris baru", dan baris kosong dibacakan sebagai "Baris kosong". Satu spasi di antara dua kata atau kalimat, dan satu baris kosong di antara dua paragraf, bukan bagian tersendiri; keduanya dihapus bersama bagian sebelumnya.
@@ -253,15 +253,15 @@ Di ponsel yang memiliki tombol bisukan, seperti Zinwa Q25, tahan tombol bisukan 
 
 Buka **Mengetik** > **Dikte** > **Pengenalan ucapan**, lalu pilih salah satu opsi berikut:
 
-- **Otomatis**: setelan default. SandFly menggunakan pengenalan ucapan Google di perangkat jika terinstal dan mendukung bahasa ponsel. Jika tidak, SandFly menggunakan Rambler jika ada kunci API Gemini dan Rambler mendukung bahasanya. Jika tidak, SandFly menggunakan GigaAM untuk bahasa Rusia jika model GigaAM sudah diunduh. Jika tidak, SandFly menggunakan Parakeet untuk bahasa-bahasanya jika model Parakeet sudah diunduh. Jika tidak, SandFly menggunakan Whisper jika model sudah diunduh. Jika semuanya tidak tersedia, SandFly menggunakan pengenalan ucapan Android. Layar menampilkan mana yang sedang digunakan, seperti "Otomatis: Rambler".
+- **Otomatis**: setelan default. SandFly menggunakan pengenalan ucapan Google di perangkat jika terinstal dan mendukung bahasa ponsel. Jika tidak, SandFly menggunakan Rambler jika ada kunci API Gemini dan Rambler mendukung bahasa tersebut. Jika tidak, SandFly menggunakan GigaAM untuk bahasa Rusia jika model GigaAM sudah diunduh. Jika tidak, SandFly menggunakan Parakeet untuk bahasa yang didukung Parakeet jika model Parakeet sudah diunduh. Jika tidak, SandFly menggunakan Whisper jika model sudah diunduh. Jika semuanya tidak tersedia, SandFly menggunakan pengenalan ucapan Android. Layar menampilkan mana yang sedang digunakan, seperti "Otomatis: Rambler".
 - **Pengenalan ucapan Google di perangkat**: pengenal dari aplikasi Speech Recognition & Synthesis, dengan paket bahasa luringnya, dalam bahasa ponsel. Di Android 13 dan yang lebih baru, ini menambahkan tanda baca dan huruf kapital saat **Tanda baca otomatis** aktif. Jika bahasa ponsel tidak memiliki paket bahasa, baris **Unduh** (bahasa) **untuk pengenalan di perangkat** membuka layar unduhan Speech Recognition & Synthesis.
 - **Rambler (Gemini API)**: model Gemini 3.5 Transcribe, melalui kunci API Gemini yang diatur di layanan AI. Model ini menghapus kata pengisi, menyelesaikan koreksi diri, serta memformat tanda baca, angka, dan daftar. Lihat [](#descriptions) untuk kunci API Gemini.
 - **Whisper**: pengenalan di ponsel, menggunakan model Whisper yang diunduh. Lihat [](#typing-whisper-models).
 - **Pengenalan ucapan Android**: layanan pengenalan ucapan yang dipilih di setelan Android.
 - **GigaAM (Rusia)**: pengenalan bahasa Rusia di ponsel, dengan model GigaAM yang sudah diunduh. Dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-gigaam-models).
-- **Parakeet (25 bahasa)**: pengenalan 25 bahasa Eropa di ponsel, dengan model Parakeet yang sudah diunduh. Hanya ditampilkan di ponsel dengan prosesor ARM 64-bit dan memori 6 GB atau lebih. Parakeet mendeteksi bahasa mana yang diucapkan di antara bahasa-bahasanya. Parakeet digunakan jika bahasa keyboard atau ponsel termasuk bahasanya; dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-parakeet-models).
+- **Parakeet (25 bahasa)**: pengenalan 25 bahasa Eropa di ponsel, dengan model Parakeet yang sudah diunduh. Hanya ditampilkan di ponsel dengan prosesor ARM 64-bit dan memori 6 GB atau lebih. Parakeet mendeteksi bahasa mana yang diucapkan di antara bahasa yang didukungnya. Parakeet digunakan jika bahasa keyboard atau ponsel termasuk salah satunya; dikte dalam bahasa lain memakai cara berikutnya dalam urutan **Otomatis**. Lihat [](#typing-parakeet-models).
 
-Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte, dan dapat memutar suara mulainya setiap kali. Pengenalan ucapan Google di perangkat, serta pengenalan ucapan Android jika layanan Google yang dipilih di setelan Android, terus berjalan melewati jeda di Android 13 dan yang lebih baru, dan mulai lagi setiap lima menit; di versi sebelumnya, keduanya mulai lagi setelah setiap jeda. Jika pengenal ucapan terus berhenti seketika tanpa teks apa pun, dikte berhenti. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Parakeet untuk bahasa-bahasanya jika model Parakeet sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
+Jika pilihan Anda tidak dapat digunakan, SandFly beralih ke pilihan berikutnya dengan urutan yang sama seperti **Otomatis**. Pengenalan ucapan Android mulai lagi setelah setiap jeda hingga Anda menghentikan dikte, dan dapat memutar suara mulai setiap kali. Pengenalan ucapan Google di perangkat, serta pengenalan ucapan Android jika layanan Google yang dipilih di setelan Android, terus berjalan melewati jeda di Android 13 dan yang lebih baru, dan mulai lagi setiap lima menit; di versi sebelumnya, keduanya mulai lagi setelah setiap jeda. Jika pengenal ucapan terus berhenti seketika tanpa teks apa pun, dikte berhenti. Jika Rambler tidak merespons, rekaman akan ditranskripsikan di ponsel: bahasa Rusia dengan GigaAM jika model GigaAM sudah diunduh, atau dengan Parakeet untuk bahasa yang didukung Parakeet jika model Parakeet sudah diunduh, atau dengan Whisper jika ada model yang diunduh.
 
 **Dikte** mengenali bahasa keyboard, seperti bahasa yang dipilih di Gboard, jika berbeda dari bahasa ponsel. Jika **Bahasa dikte** dipilih, bahasa keyboard yang tidak termasuk di dalamnya tidak digunakan: **Dikte** mengenali bahasa ponsel, atau, jika bahasa ponsel juga tidak termasuk dan hanya satu bahasa yang dipilih, bahasa tersebut. Pengenalan ucapan Google di perangkat kemudian memerlukan paket bahasa untuk bahasa keyboard; tanpa paket itu, cara pengenalan ucapan berikutnya dalam urutan **Otomatis** yang digunakan. Perintah suara dan input suara lainnya menggunakan bahasa ponsel.
 
@@ -320,7 +320,7 @@ Di **Mengetik** > **Dikte**:
 
 - **Tanda baca otomatis**: pengenalan ucapan Google menambahkan tanda baca dan huruf kapital. Aktif secara default. Ditampilkan di Android 13 atau yang lebih baru jika pengenalan ucapan Google terinstal.
 - **Blokir kata-kata kasar**: pengenalan ucapan Google menyensor kata-kata kasar. Aktif secara default. Ditampilkan bersama **Tanda baca otomatis**.
-- **Berhenti otomatis setelah hening**: menghentikan perekaman setelah 1, 2, 3, 5, 10, 15, atau 30 detik, atau 1 menit tanpa ucapan. Defaultnya adalah **Nonaktif**.
+- **Berhenti otomatis setelah hening**: menghentikan perekaman setelah 1, 2, 3, 5, 10, 15, atau 30 detik, atau 1 menit tanpa ucapan. Nilai default adalah **Nonaktif**.
 - **Ucapkan teks yang didiktekan**: membacakan teks setelah SandFly mengetiknya, kecuali di kolom sandi. Nonaktif secara default.
 - **Biarkan model pengenalan tetap dimuat**: berapa lama model Whisper, GigaAM, atau Parakeet dan model AI di perangkat tetap berada di memori setelah digunakan: **Keluarkan dari memori setelah digunakan** (default), 5, 15, atau 30 menit, atau **Sampai SandFly berhenti**. Model yang tetap dimuat mulai lebih cepat tetapi menggunakan memori.
 - **Server unduhan model**: tempat model diunduh, **Hugging Face** (default) atau **hf-mirror.com**.
@@ -343,7 +343,7 @@ Tulisan tangan dikenali di ponsel oleh Google ML Kit, dalam bahasa ponsel. Pada 
 
 Tulis satu huruf, beberapa huruf, atau satu kata utuh di mana saja di layar. Goresan yang berurutan dalam waktu tunggu merupakan satu tulisan, yang kemudian diketik dan dibacakan. Titik, seperti pada huruf i, dihitung sebagai goresan.
 
-**Mengetik** > **Tunggu setelah menulis** mengatur waktu tunggu, dari 0,2 hingga 1 detik. Defaultnya adalah 0,6 detik. Waktu tunggu yang lebih singkat mengetik lebih cepat, tetapi setiap goresan dari huruf bergoresan ganda, seperti H, harus dimulai dalam batas waktu tersebut. Setelan ini juga berlaku untuk perintah **Tulis huruf kontrol pembacaan** dan **Tulis nama aplikasi untuk membukanya**. Lihat [](#commands).
+**Mengetik** > **Tunggu setelah menulis** mengatur waktu tunggu, dari 0,2 hingga 1 detik. Nilai default adalah 0,6 detik. Waktu tunggu yang lebih singkat mengetik lebih cepat, tetapi setiap goresan dari huruf bergoresan ganda, seperti H, harus dimulai dalam batas waktu tersebut. Setelan ini juga berlaku untuk perintah **Tulis huruf kontrol pembacaan** dan **Tulis nama aplikasi untuk membukanya**. Lihat [](#commands).
 
 Satu jari menulis. Gerakan dengan dua hingga empat jari menjalankan tindakan. Inilah gerakan default; untuk mengubahnya, lihat [](#typing-handwriting-gestures).
 

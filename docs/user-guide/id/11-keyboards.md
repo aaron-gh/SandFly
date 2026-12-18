@@ -27,11 +27,11 @@ Untuk memilih tombol SandFly, lihat [](#keyboards-choose-sandfly-key).
 
 Peta tombol adalah kumpulan pintasan keyboard. SandFly memiliki peta tombol berikut:
 
-- **Peta tombol SandFly**: peta tombol default. Tombol SandFly-nya adalah Meta, Insert, atau Insert Numpad, dengan Meta sebagai default.
-- **Peta tombol VoiceOver**: perintah keyboard VoiceOver di iPhone, dengan tombol SandFly sebagai tombol VO. Tombol SandFly-nya adalah Ctrl + Alt, Insert, atau Insert Numpad, dengan Ctrl + Alt sebagai default. Meta menggantikan Command. Dalam mode penjelajahan, tombol tunggal bergerak seperti Navigasi Cepat satu tombol di VoiceOver.
-- **Peta tombol NVDA**: tata letak laptop dari NVDA yang tidak memerlukan papan angka, dengan tombol SandFly sebagai tombol NVDA. Tombol SandFly-nya adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
-- **Peta tombol JAWS**: kombinasi tombol desktop JAWS, ditambah tombol laptop JAWS untuk klik dan kursor. Tombol SandFly berperan sebagai tombol JAWS. Tombol SandFly-nya adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
-- **Peta tombol Orca**: tata letak laptop dari Orca, dengan tombol SandFly sebagai pengubah Orca. Tombol SandFly-nya adalah Insert, Insert Numpad, Meta, atau Alt, dengan Insert sebagai default.
+- **Peta tombol SandFly**: peta tombol default. Tombol SandFly untuk peta ini adalah Meta, Insert, atau Insert Numpad, dengan Meta sebagai default.
+- **Peta tombol VoiceOver**: perintah keyboard VoiceOver di iPhone, dengan tombol SandFly sebagai tombol VO. Tombol SandFly untuk peta ini adalah Ctrl + Alt, Insert, atau Insert Numpad, dengan Ctrl + Alt sebagai default. Meta menggantikan Command. Dalam mode penjelajahan, tombol tunggal bergerak seperti Navigasi Cepat satu tombol di VoiceOver.
+- **Peta tombol NVDA**: tata letak laptop dari NVDA yang tidak memerlukan papan angka, dengan tombol SandFly sebagai tombol NVDA. Tombol SandFly untuk peta ini adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
+- **Peta tombol JAWS**: kombinasi tombol desktop JAWS, ditambah tombol laptop JAWS untuk klik dan kursor. Tombol SandFly berperan sebagai tombol JAWS. Tombol SandFly untuk peta ini adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
+- **Peta tombol Orca**: tata letak laptop dari Orca, dengan tombol SandFly sebagai pengubah Orca. Tombol SandFly untuk peta ini adalah Insert, Insert Numpad, Meta, atau Alt, dengan Insert sebagai default.
 - **Peta tombol ponsel berkeyboard**, **Peta tombol tunggal ponsel berkeyboard**, dan **Peta tombol satu tangan ponsel berkeyboard**: untuk ponsel dengan keyboard bawaan yang tidak memiliki tombol Ctrl, Meta, atau panah. Lihat [](#keyboards-phones).
 - **Peta tombol BlackBerry**: tombol yang mirip dengan tombol BlackBerry 10 Screen Reader, untuk ponsel berkeyboard. Mode BlackBerry memilih peta tombol ini di ponsel berkeyboard. Lihat [](#keyboards-phones) dan [](#profiles-blackberry-mode).
 - Peta tombol yang Anda buat sendiri. Lihat [](#keyboards-custom-keymaps).
@@ -46,7 +46,7 @@ Pada ponsel berkeyboard, peta tombol ponsel berkeyboard adalah peta tombol defau
 2. Pilih **Pilih peta tombol**.
 3. Pilih sebuah peta tombol.
 
-SandFly mengumumkan peta tombol yang kini aktif. Setiap peta tombol menyimpan pintasannya sendiri, tombol SandFly-nya sendiri, setelan **Perilaku peta tombol**-nya sendiri, dan setelan navigasi tombol panahnya sendiri, sehingga perubahan pada satu peta tombol tidak mengubah peta tombol lain.
+SandFly mengumumkan peta tombol yang kini aktif. Setiap peta tombol menyimpan pintasan, tombol SandFly, setelan **Perilaku peta tombol**, dan setelan navigasi tombol panah sendiri, sehingga perubahan pada satu peta tombol tidak mengubah peta tombol lain.
 
 #### Memilih tombol SandFly {#keyboards-choose-sandfly-key}
 
@@ -58,7 +58,7 @@ SandFly mengumumkan peta tombol yang kini aktif. Setiap peta tombol menyimpan pi
 
 #### Peta tombol kustom {#keyboards-custom-keymaps}
 
-Anda dapat membuat peta tombol sendiri. Peta tombol baru dibuat sebagai salinan peta tombol yang sedang digunakan, lengkap dengan pintasan, tombol SandFly, dan setelan **Perilaku peta tombol**-nya. Contohnya, tombol panah yang berpindah seperti pada Peta tombol NVDA.
+Anda dapat membuat peta tombol sendiri. Peta tombol baru dibuat sebagai salinan peta tombol yang sedang digunakan, lengkap dengan pintasan, tombol SandFly, dan setelan **Perilaku peta tombol** milik peta itu. Contohnya, tombol panah yang berpindah seperti pada Peta tombol NVDA.
 
 Untuk membuat peta tombol:
 
@@ -76,7 +76,7 @@ Saat peta tombol buatan Anda sedang digunakan, **Pintasan keyboard** juga memili
 
 #### Mengekspor dan mengimpor peta tombol {#keyboards-keymap-files}
 
-- **Ekspor ke file**: menyimpan peta tombol yang sedang digunakan, beserta pintasan dan tombol SandFly-nya, ke file yang Anda pilih.
+- **Ekspor ke file**: menyimpan peta tombol yang sedang digunakan, beserta pintasan dan tombol SandFly peta itu, ke file yang Anda pilih.
 - **Impor dari file**: menambahkan peta tombol dari sebuah file.
 - **Unggah ke direktori SandFly**: mengunggah peta tombol yang sedang digunakan, beserta makro yang dijalankan pintasannya.
 - **Direktori SandFly**: peta tombol yang diunggah pengguna SandFly.
@@ -128,7 +128,7 @@ Di setiap peta tombol, pintasan dapat berupa tombol apa saja, dengan atau tanpa 
 
 **Mulai mengedit kolom teks** memiliki nilai berikut:
 
-- **Saat dicapai**: memindahkan fokus SandFly ke kolom teks dengan keyboard memberinya fokus input, sehingga Anda dapat langsung mengetik di sana, dan tombol panah diteruskan ke kolom itu. Di konten web, mode penjelajahan nonaktif selama **Navigasi** > **Mode penjelajahan cerdas** aktif. Ini adalah default Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Selama navigasi tombol panah aktif, nilai ini bekerja seperti **Saat diaktifkan**.
+- **Saat difokuskan**: memindahkan fokus SandFly ke kolom teks dengan keyboard memberinya fokus input, sehingga Anda dapat langsung mengetik di sana, dan tombol panah diteruskan ke kolom itu. Di konten web, mode penjelajahan nonaktif selama **Navigasi** > **Mode penjelajahan cerdas** aktif. Ini adalah default Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Selama navigasi tombol panah aktif, nilai ini bekerja seperti **Saat diaktifkan**.
 - **Saat Tab atau diaktifkan**: tombol panah, huruf mode penjelajahan, seperti E untuk kolom edit berikutnya, dan perpindahan lain membacakan kolom teks tanpa memberinya fokus input, lalu berpindah melewatinya. Tab dan Shift + Tab, jika keduanya merupakan pintasan, memberi fokus input ke kolom teks yang dicapainya, dan pengeditan dimulai, seperti di NVDA. Ini adalah default peta tombol yang Panah Kanan atau Panah Kiri saja, tanpa Tombol SandFly, berpindah ke item berikutnya atau sebelumnya.
 - **Saat diaktifkan**: perpindahan, termasuk Tab dan Shift + Tab, membacakan kolom teks lalu berpindah melewatinya. Ini adalah default peta tombol ponsel berkeyboard dan BlackBerry.
 
@@ -153,7 +153,7 @@ Kontrol yang tombolnya berpindah di dalamnya, seperti penggeser, dan di konten w
 Di dalam dialog:
 
 - Backspace menghapus pintasan, sehingga perintah tidak memiliki pintasan. **Hapus** melakukan hal yang sama.
-- Ctrl + Backspace menetapkan kembali pintasan default, di peta tombol yang **Pintasan dua tombol berurutan**-nya aktif.
+- Ctrl + Backspace menetapkan kembali pintasan default, di peta tombol dengan **Pintasan dua tombol berurutan** aktif.
 - Escape, atau **Batal**, menutup dialog tanpa perubahan.
 - **Rekam Enter, Backspace, dan Esc**, nonaktif setiap kali dialog dibuka: selama aktif, tombol-tombol ini direkam sebagai bagian dari pintasan, sendiri atau bersama tombol lain, seperti Enter saja di peta tombol buatan Anda, atau Ctrl + Backspace. Sebagai gantinya, pilih **Simpan**, **Hapus**, atau **Batal**, atau tekan Kembali untuk menutup dialog.
 
@@ -163,7 +163,7 @@ Pintasan untuk **Aktifkan atau nonaktifkan mode penjelajahan** juga dapat berupa
 
 #### Pintasan dua tombol berurutan {#keyboards-sequences}
 
-Pada peta tombol yang **Perilaku peta tombol** > **Pintasan dua tombol berurutan**-nya aktif, yang secara default adalah Peta tombol SandFly dan VoiceOver, pintasan dapat berupa Tombol SandFly + R atau Tombol SandFly + O diikuti tombol ketiga, seperti Tombol SandFly + O, lalu H. Tekan tombol ketiga dalam 3 detik, dengan atau tanpa tombol SandFly. Tombol ketiga tidak boleh berupa Escape, Backspace, Enter, atau tombol pengubah.
+Pada peta tombol dengan **Perilaku peta tombol** > **Pintasan dua tombol berurutan** aktif, yang secara default adalah Peta tombol SandFly dan VoiceOver, pintasan dapat berupa Tombol SandFly + R atau Tombol SandFly + O diikuti tombol ketiga, seperti Tombol SandFly + O, lalu H. Tekan tombol ketiga dalam 3 detik, dengan atau tanpa tombol SandFly. Tombol ketiga tidak boleh berupa Escape, Backspace, Enter, atau tombol pengubah.
 
 Untuk merekam pintasan seperti ini, tekan Tombol SandFly + R atau Tombol SandFly + O, lalu tombol ketiga.
 
@@ -173,11 +173,11 @@ Pilih **Hanya saat mengedit** di dialog pintasan untuk pintasan yang hanya beker
 
 #### Pintasan yang hanya bekerja dalam mode penjelajahan {#keyboards-in-browse-mode}
 
-Pada peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya bukan **Hanya dalam mode penjelajahan**, pilih **Hanya dalam mode penjelajahan** di dialog pintasan untuk pintasan yang hanya bekerja dalam mode penjelajahan. Pintasan semacam ini berupa satu tombol yang ditekan tanpa tombol SandFly, sekali atau ditahan. Dalam mode penjelajahan, pintasan ini didahulukan daripada pintasan lain dengan tombol yang sama tanpa **Hanya dalam mode penjelajahan**. Pintasan lain itu kemudian dijalankan dengan menekan tombol SandFly bersama tombol tersebut. Di luar mode penjelajahan, tombol bekerja seperti biasa, seolah tidak ada pintasan. Pintasan ini ditampilkan dengan keterangan "dalam mode penjelajahan" setelah tombolnya, seperti "B dalam mode penjelajahan" atau "B ditahan dalam mode penjelajahan".
+Pada peta tombol dengan **Perilaku peta tombol** > **Tombol tanpa tombol SandFly** tidak disetel ke **Hanya dalam mode penjelajahan**, pilih **Hanya dalam mode penjelajahan** di dialog pintasan untuk pintasan yang hanya bekerja dalam mode penjelajahan. Pintasan semacam ini berupa satu tombol yang ditekan tanpa tombol SandFly, sekali atau ditahan. Dalam mode penjelajahan, pintasan ini didahulukan daripada pintasan lain dengan tombol yang sama tanpa **Hanya dalam mode penjelajahan**. Pintasan lain itu kemudian dijalankan dengan menekan tombol SandFly bersama tombol tersebut. Di luar mode penjelajahan, tombol bekerja seperti biasa, seolah tidak ada pintasan. Pintasan ini ditampilkan dengan keterangan "dalam mode penjelajahan" setelah tombolnya, seperti "B dalam mode penjelajahan" atau "B ditahan dalam mode penjelajahan".
 
 #### Tekan dua kali dan tombol ditahan {#keyboards-presses}
 
-Pada peta tombol yang **Perilaku peta tombol** > **Tekan dua kali dan tombol ditahan**-nya aktif, yang secara default adalah peta tombol ponsel berkeyboard dan BlackBerry, pintasan juga dapat berupa:
+Pada peta tombol dengan **Perilaku peta tombol** > **Tekan dua kali dan tombol ditahan** aktif, yang secara default adalah peta tombol ponsel berkeyboard dan BlackBerry, pintasan juga dapat berupa:
 
 - Tombol pengubah yang ditekan tanpa tombol lain, seperti Sym saja atau Shift + Sym. Penekanan seperti ini diteruskan ke aplikasi, kecuali jika ditetapkan sebagai pintasan.
 - Tombol, atau tombol pengubah, yang ditekan dua kali dengan cepat, seperti Alt dua kali. Tekanan pertama diteruskan ke aplikasi seperti biasa, sedangkan tekanan kedua menjalankan pintasan.
@@ -203,7 +203,7 @@ Layar yang sama memuat gerakan untuk setiap aplikasi. Untuk gerakan di aplikasi,
 
 ### Menemukan pintasan keyboard {#keyboards-shortcut-list}
 
-**Tampilkan daftar pintasan keyboard** membuka daftar semua perintah beserta pintasannya. Anda dapat menelusuri daftar ini. Pintasan defaultnya adalah Tombol SandFly + Shift + / di Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Di Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, pintasannya Tombol SandFly + Q, dan di Peta tombol tunggal ponsel berkeyboard dan Peta tombol satu tangan ponsel berkeyboard, pintasannya Q.
+**Tampilkan daftar pintasan keyboard** membuka daftar semua perintah beserta pintasannya. Anda dapat menelusuri daftar ini. Pintasan default adalah Tombol SandFly + Shift + / di Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Di Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, pintasannya Tombol SandFly + Q, dan di Peta tombol tunggal ponsel berkeyboard dan Peta tombol satu tangan ponsel berkeyboard, pintasannya Q.
 
 Kolom **Telusuri** di **Pintasan keyboard** mencari perintah berdasarkan nama atau tombolnya di setelan. Untuk pintasan default setiap peta tombol, lihat [](#appendix-keyboard-shortcuts).
 
@@ -258,7 +258,7 @@ Pintasan default untuk **Aktifkan atau nonaktifkan mode penjelajahan** adalah:
 
 SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** ke **Putar suara**.
 
-Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol tunggal ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Berpindah ke tautan berikutnya, tombol kedua** dan **Berpindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Peta tombol satu tangan ponsel berkeyboard memiliki huruf yang sama, yang ditahan alih-alih Shift + huruf untuk berpindah mundur, seperti B ditahan untuk tombol sebelumnya. Untuk menjalankan pintasan sebuah huruf di luar mode penjelajahan, nonaktifkan mode penjelajahan. Lihat [](#keyboards-phones).
+Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol tunggal ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Pindah ke tautan berikutnya, tombol kedua** dan **Pindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Peta tombol satu tangan ponsel berkeyboard memiliki huruf yang sama, yang ditahan alih-alih Shift + huruf untuk berpindah mundur, seperti B ditahan untuk tombol sebelumnya. Untuk menjalankan pintasan sebuah huruf di luar mode penjelajahan, nonaktifkan mode penjelajahan. Lihat [](#keyboards-phones).
 
 Dua setelan di **Navigasi** mengatur kapan mode penjelajahan aktif:
 
@@ -294,7 +294,7 @@ Saat navigasi tombol panah aktif, tombol panah menjalankan perintah tanpa tombol
 
 Panah Bawah + Panah Kanan, Panah Bawah + Panah Kiri, Ctrl + Panah Kiri, dan Ctrl + Panah Kanan tidak memiliki perintah secara default.
 
-Untuk mengaktifkan atau menonaktifkan navigasi tombol panah, tekan Panah Kiri dan Panah Kanan secara bersamaan, atau aktifkan atau nonaktifkan **Pintasan keyboard** > **Navigasi tombol panah** > **Navigasi tombol panah**. **Aktifkan atau nonaktifkan navigasi tombol panah** juga merupakan perintah yang dapat Anda tetapkan ke gerakan. Navigasi tombol panah nonaktif secara default. Pengecualiannya adalah peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya **Tombol ponsel berkeyboard**, seperti peta tombol ponsel berkeyboard. Di sana, fitur ini aktif untuk tombol panah yang dikirim trackpad, seperti trackpad pada Zinwa Q25.
+Untuk mengaktifkan atau menonaktifkan navigasi tombol panah, tekan Panah Kiri dan Panah Kanan secara bersamaan, atau aktifkan atau nonaktifkan **Pintasan keyboard** > **Navigasi tombol panah** > **Navigasi tombol panah**. **Aktifkan atau nonaktifkan navigasi tombol panah** juga merupakan perintah yang dapat Anda tetapkan ke gerakan. Navigasi tombol panah nonaktif secara default. Pengecualiannya adalah peta tombol dengan **Perilaku peta tombol** > **Tombol tanpa tombol SandFly** disetel ke **Tombol ponsel berkeyboard**, seperti peta tombol ponsel berkeyboard. Di sana, fitur ini aktif untuk tombol panah yang dikirim trackpad, seperti trackpad pada Zinwa Q25.
 
 Untuk mengubah perintah suatu tombol panah:
 
@@ -310,7 +310,7 @@ Setiap peta tombol memiliki perintah tombol panah dan tombol beralihnya sendiri.
 
 ### Navigasi desktop {#keyboards-desktop}
 
-Pada Peta tombol NVDA, JAWS, dan Orca, peta tombol yang disalin darinya, dan peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya **Navigasi desktop**:
+Pada Peta tombol NVDA, JAWS, dan Orca, peta tombol yang disalin darinya, dan peta tombol dengan **Perilaku peta tombol** > **Tombol tanpa tombol SandFly** disetel ke **Navigasi desktop**:
 
 - Panah Bawah dan Panah Atas berpindah ke item berikutnya dan sebelumnya. Panah Kiri dan Panah Kanan berpindah per karakter, dan bersama Ctrl berpindah per kata. Ctrl + Home dan Ctrl + End berpindah ke item pertama dan terakhir. Pintasan ini adalah default Peta tombol NVDA, JAWS, dan Orca.
 - Tab dan Shift + Tab berpindah ke item berikutnya atau sebelumnya yang dapat menerima fokus input. Di konten web, keduanya dimulai dari fokus SandFly jika berbeda dari fokus input. Jika keduanya berada di item web yang sama, halaman menangani Tab dan Shift + Tab sesuai urutan tab halaman itu sendiri. Jika **Mulai mengedit kolom teks** disetel ke **Saat diaktifkan**, Anda dapat membaca melewati kolom teks lalu menekan Enter untuk mengeditnya. Lihat [](#keyboards-text-field-editing).
@@ -320,7 +320,7 @@ Pada Peta tombol NVDA, JAWS, dan Orca, peta tombol yang disalin darinya, dan pet
 
 Dalam mode penjelajahan, huruf tunggal berpindah menurut elemen, seperti navigasi satu huruf di NVDA, tombol navigasi cepat di JAWS, dan navigasi struktural di Orca.
 
-Ctrl + Panah Bawah dan Ctrl + Panah Atas berpindah ke paragraf berikutnya dan sebelumnya. Di Peta tombol NVDA, P dan Shift + P juga melakukannya dalam mode penjelajahan. Keduanya tercantum sebagai **Berpindah ke paragraf berikutnya, tombol kedua** dan **Berpindah ke paragraf sebelumnya, tombol kedua** di **Pintasan keyboard**, tempat Anda dapat mengubahnya atau menetapkannya di peta tombol lain.
+Ctrl + Panah Bawah dan Ctrl + Panah Atas berpindah ke paragraf berikutnya dan sebelumnya. Di Peta tombol NVDA, P dan Shift + P juga melakukannya dalam mode penjelajahan. Keduanya tercantum sebagai **Pindah ke paragraf berikutnya, tombol kedua** dan **Pindah ke paragraf sebelumnya, tombol kedua** di **Pintasan keyboard**, tempat Anda dapat mengubahnya atau menetapkannya di peta tombol lain.
 
 #### Navigasi objek {#keyboards-object-navigation}
 
@@ -365,7 +365,7 @@ Beberapa aplikasi menggunakan tombol yang juga digunakan SandFly. Perintah-perin
 - **Teruskan tombol tanpa tombol SandFly ke aplikasi ini**: aplikasi yang tampil menerima setiap tombol yang ditekan tanpa tombol SandFly, seperti tombol panah dan huruf mode penjelajahan, hingga Anda menjalankan perintah ini lagi di aplikasi tersebut. SandFly mengucapkan "Meneruskan tombol ke" atau "Tidak meneruskan tombol ke" diikuti nama aplikasi, dan mengingat pilihan ini untuk setiap aplikasi. Saat kursor tinjauan aktif, kursor tinjauan tetap mengambil tombol-tombolnya.
 - **Aktifkan atau nonaktifkan input keyboard SandFly**: setiap tombol diteruskan ke Android, termasuk pintasan dengan tombol SandFly, hingga Anda menekan pintasan perintah ini lagi. SandFly mengucapkan "Input keyboard SandFly nonaktif" atau "Input keyboard SandFly aktif". Input keyboard aktif kembali saat SandFly dimulai ulang.
 
-Pintasan default-nya adalah:
+Pintasan default adalah:
 
 | Peta tombol | Melewati sistem | Teruskan tombol tanpa tombol SandFly ke aplikasi ini | Aktifkan atau nonaktifkan input keyboard SandFly |
 | --- | --- | --- | --- |
@@ -404,7 +404,7 @@ Untuk API-nya, lihat [](#api-keyboard-input).
 - Tahan tombolnya: sentuhan dimulai dan tetap ditahan selama Anda menahan tombol. Sentuhan dilepas saat Anda melepas tombol terakhir dari pintasan, seperti V. Tombol SandFly boleh dilepas lebih dulu. SandFly tidak mengucapkan apa pun.
 - Tekan dan lepas tombolnya dalam setengah detik: sentuhan tetap ditahan meskipun tombol sudah dilepas. SandFly mengucapkan "Sentuhan ditahan". Untuk melepasnya, tekan pintasan itu lagi, Kembali, atau Escape. SandFly mengucapkan "Sentuhan dilepas".
 
-Pintasan default-nya adalah Tombol SandFly + V pada Peta tombol ponsel berkeyboard, Peta tombol tunggal ponsel berkeyboard, dan Peta tombol BlackBerry, serta V pada Peta tombol satu tangan ponsel berkeyboard. Peta tombol lain tidak memiliki pintasan default untuk perintah ini. Selama sentuhan ditahan, tombol lain bekerja seperti biasa, dan sentuhan di seluruh layar diteruskan langsung ke aplikasi. Sentuhan dilepas setelah 10 menit, saat item tidak lagi ada di layar, atau saat SandFly dijeda. Sentuhan lain yang dikirim ke layar, seperti **Aktifkan dengan ketukan**, membatalkannya.
+Pintasan default adalah Tombol SandFly + V pada Peta tombol ponsel berkeyboard, Peta tombol tunggal ponsel berkeyboard, dan Peta tombol BlackBerry, serta V pada Peta tombol satu tangan ponsel berkeyboard. Peta tombol lain tidak memiliki pintasan default untuk perintah ini. Selama sentuhan ditahan, tombol lain bekerja seperti biasa, dan sentuhan di seluruh layar diteruskan langsung ke aplikasi. Sentuhan dilepas setelah 10 menit, saat item tidak lagi ada di layar, atau saat SandFly dijeda. Sentuhan lain yang dikirim ke layar, seperti **Aktifkan dengan ketukan**, membatalkannya.
 
 Perintah ini berada di kategori **Aktivasi**, sehingga Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly. Jika dijalankan dengan cara itu, sentuhan tetap ditahan sampai Anda menjalankan perintah itu lagi atau menekan Kembali atau Escape. Perintah ini memerlukan Android 11 atau yang lebih baru. Pada versi sebelumnya, dan saat item tidak ada di layar, SandFly mengucapkan "Tidak tersedia". Jika tidak ada item yang memiliki fokus, SandFly mengucapkan "Tidak ada item yang difokuskan".
 
@@ -417,7 +417,7 @@ Ponsel berkeyboard adalah ponsel dengan keyboard bawaan yang memiliki huruf, Shi
 - **Peta tombol tunggal ponsel berkeyboard**: tombol tunggal menjalankan perintah, seperti Spasi untuk item berikutnya dan Shift + Spasi untuk item sebelumnya, H untuk judul berikutnya, serta J, L, I, dan K untuk kontrol pembacaan. Tombol tunggal bekerja di luar kolom teks yang sedang diedit. Tombol SandFly bersama tombol-tombol ini melakukan hal yang sama di mana saja, termasuk di kolom teks. Misalnya, Tombol SandFly + Spasi berpindah keluar dari kolom teks. Shift + Z mengunci atau membuka kunci sentuhan. Tombol SandFly yang ditekan dua kali mengaktifkan atau menonaktifkan mode penjelajahan. Dalam mode penjelajahan, huruf berpindah menurut elemen seperti di Peta tombol SandFly, misalnya B ke tombol berikutnya dan K ke tautan berikutnya. Tombol SandFly bersama huruf menjalankan pintasan huruf itu di luar mode penjelajahan, misalnya Tombol SandFly + T untuk bagian atas layar. Lihat [](#keyboards-browse-mode).
 - **Peta tombol satu tangan ponsel berkeyboard**: untuk menggunakan ponsel dengan satu tangan. Setiap pintasan berupa satu tombol: ditekan, ditekan dua kali, atau ditahan selama setengah detik, tidak pernah dua tombol bersamaan. Tombolnya sama dengan tombol Peta tombol tunggal ponsel berkeyboard, dan tombol yang ditahan melakukan apa yang dilakukan Shift bersama tombol itu di sana, seperti H untuk judul berikutnya dan H ditahan untuk judul sebelumnya, Del untuk Kembali dan Del ditahan untuk Layar utama, serta Enter ditahan untuk sentuh lama. Spasi berpindah ke item berikutnya. Tombol SandFly yang ditekan dua kali berpindah ke item sebelumnya di mana saja, termasuk di kolom teks, sehingga berpindah keluar dari kolom teks. Jika Alt menjadi tombol SandFly, Spasi ditahan yang berpindah ke item sebelumnya. Tombol SandFly yang ditahan mengaktifkan atau menonaktifkan mode penjelajahan. Z ditahan mengunci atau membuka kunci sentuhan. Hanya **Aktifkan atau nonaktifkan input keyboard SandFly**, Tombol SandFly + P, dan perintah keyboard SandFly di kolom teks yang memerlukan dua tombol. Tombol tunggal dan tombol yang ditahan bekerja di luar kolom teks yang sedang diedit.
 
-Pada keempat peta tombol, dan pada peta tombol lain yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya **Tombol ponsel berkeyboard**:
+Pada keempat peta tombol, dan pada peta tombol lain dengan **Perilaku peta tombol** > **Tombol tanpa tombol SandFly** disetel ke **Tombol ponsel berkeyboard**:
 
 - Jika Anda menekan Enter setelah fokus SandFly berpindah ke suatu item, Enter mengaktifkan item tersebut. Setelah Anda mengetik, Enter diteruskan ke aplikasi sehingga dapat mengirim pesan. Jika fokus SandFly berada di kolom teks yang sedang diedit, Enter diteruskan ke aplikasi. Pada kolom teks yang baru dituju fokus SandFly, Enter mengaktifkan kolom tersebut, bahkan jika kolom itu sudah memiliki fokus input.
 - Perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan.
@@ -584,7 +584,7 @@ Keyboard SandFly dapat mengoreksi kata yang Anda ketik dan menyarankan kata untu
 **Ucapkan saran**: saat Anda mengetik kata, keyboard mengucapkan dengan nada lebih rendah koreksi yang akan diketik Spasi, seperti "receive, koreksi", atau jika tidak ada, saran kata pertama, seperti "keyboard" untuk "keyboa". Lanjutkan mengetik untuk mempertahankan kata, tekan Panah Bawah untuk saran lain, atau Spasi untuk mengambil koreksi. Tombol berikutnya menghentikan ucapan ini. Pilih kapan saran diucapkan:
 
 - **Segera**: setelah setiap tombol, tepat setelah gema keyboard untuk tombol tersebut, atau langsung jika gema keyboard nonaktif.
-- 0,25 hingga 3 detik: saat Anda berhenti mengetik di dalam kata selama waktu tersebut. Default-nya adalah 1 detik.
+- 0,25 hingga 3 detik: saat Anda berhenti mengetik di dalam kata selama waktu tersebut. Nilai default adalah 1 detik.
 - **Nonaktif**: tidak pernah.
 
 Setelan ini berlaku saat **Koreksi otomatis** atau **Saran kata** aktif.
@@ -641,3 +641,102 @@ Kolom teks bawaan Android memberikan teksnya kepada Keyboard SandFly, demikian p
 - **Mengetik** > **Gema keyboard** > **Keyboard fisik** mengatur apa yang diucapkan SandFly saat Anda mengetik di keyboard fisik. Lihat [](#typing).
 - Setiap tombol pada keyboard fisik menghentikan ucapan, kecuali tombol pengubah seperti Shift, Caps Lock, Num Lock, Scroll Lock, dan tombol volume. **Ucapan** > **Hentikan ucapan saat mengetik** mengatur kapan karakter yang diketik menghentikan ucapan, dan **Ucapan** > **Hentikan ucapan saat menekan Enter** mengatur apakah Enter menghentikannya. Ctrl yang ditekan sendirian menjeda atau melanjutkan ucapan. Lihat [](#speech-stop).
 - Jika keyboard fisik terhubung saat SandFly pertama kali dimulai, yang terbuka adalah tutorial keyboard, bukan tutorial gerakan sentuh. Saat Anda membuka tutorial di lain waktu dengan keyboard terhubung ke perangkat berlayar sentuh, SandFly menawarkan **Tutorial gerakan sentuh** dan **Tutorial keyboard**. Lihat [](#getting-started).
+
+### NVDA Remote {#keyboards-nvda-remote}
+
+NVDA Remote menghubungkan SandFly ke NVDA di komputer Windows melalui server relai NVDA Remote, sama seperti Remote Access NVDA dan add-on NVDA Remote. NVDA di komputer dapat mengontrol ponsel, atau ponsel dapat mengontrol komputer. Setelannya ada di **NVDA Remote** pada setelan utama SandFly.
+
+NVDA Remote bekerja antara ponsel ini dan NVDA. Fitur ini tidak menghubungkan dua ponsel; untuk itu, lihat [](#pro-remote).
+
+#### Menghubungkan ke komputer {#keyboards-nvda-remote-connect}
+
+1. Di komputer, hubungkan Remote Access NVDA atau add-on NVDA Remote ke server relai dengan sebuah kata sandi saluran. Untuk mengontrol ponsel dari komputer, pilih mode yang mengontrol komputer lain. Untuk mengontrol komputer dari ponsel, pilih mode yang mengizinkan komputer dikontrol.
+2. Di ponsel, buka **NVDA Remote**.
+3. Setel **Server relai** dan **Port** ke server dan port yang digunakan NVDA.
+4. Setel **Kata sandi saluran** ke kata sandi yang digunakan NVDA.
+5. Setel **Mode** ke **Komputer mengontrol ponsel ini** atau **Ponsel ini mengontrol komputer**.
+6. Pilih **Hubungkan**.
+
+SandFly mengucapkan "Terhubung ke NVDA Remote", lalu "Komputer terhubung" saat NVDA berada di saluran. Selama NVDA Remote berjalan, sebuah notifikasi menampilkan statusnya, dengan tombol **Putuskan koneksi**. Untuk mengakhiri sesi, pilih **Putuskan koneksi** di notifikasi atau di **NVDA Remote**.
+
+Komputer yang menjalankan servernya sendiri di NVDA berfungsi dengan cara yang sama: setel **Server relai** ke alamat komputer tersebut dan **Port** ke port servernya.
+
+Perintah **Hubungkan atau putuskan NVDA Remote** dan **Alihkan input NVDA Remote antara ponsel dan komputer** ada di kategori **SandFly** pada **Perintah**. Keduanya tidak memiliki gerakan atau tombol secara default. Lihat [](#commands).
+
+#### Setelan NVDA Remote {#keyboards-nvda-remote-settings}
+
+- **Hubungkan**: menghubungkan dengan setelan di bawah. Selama NVDA Remote berjalan, item ini menjadi **Putuskan koneksi**.
+- **Server relai**: nama host atau alamat server relai. Nilai default adalah `nvdaremote.com`.
+- **Port**: port server relai. Nilai default adalah 6837.
+- **Kata sandi saluran**: kata sandi saluran, sama seperti di NVDA. Kata sandi hanya disimpan di ponsel ini: setelan yang diekspor, sinkronisasi setelan, dan profil setelan tidak menyertakannya.
+- **Mode**: **Komputer mengontrol ponsel ini** atau **Ponsel ini mengontrol komputer**.
+- **Hubungkan saat SandFly dimulai**: menghubungkan saat SandFly dimulai, jika kata sandi saluran sudah disetel.
+
+Perubahan berlaku saat NVDA Remote terhubung berikutnya.
+
+#### Keamanan {#keyboards-nvda-remote-security}
+
+SandFly terhubung ke server relai dengan TLS. Jika Android memercayai sertifikat server untuk namanya, SandFly terhubung. Jika tidak, SandFly tidak mengirim apa pun dan menampilkan **Sertifikat tidak tepercaya** beserta sidik jari SHA-256 sertifikat tersebut. **Percayai dan hubungkan** menyimpan sidik jari untuk server dan port itu, lalu menghubungkan. Koneksi berikutnya ke server itu langsung terhubung selama sertifikatnya memiliki sidik jari yang sama; sertifikat yang berbeda menampilkan dialog itu lagi.
+
+Server relai dapat membaca apa yang diteruskannya: ucapan, tombol, dan teks papan klip sampai ke server sebagai teks biasa. Gunakan server relai yang Anda percayai.
+
+Saat koneksi terputus, SandFly menghubungkan lagi, mula-mula setelah 1 detik dan kemudian hingga 5 menit, serta segera saat ponsel berganti jaringan. Kesalahan dari server relai mengakhiri sesi. Kesalahan yang dikirim klien lain melalui server tidak mengakhirinya.
+
+#### Komputer mengontrol ponsel ini {#keyboards-nvda-remote-controlled}
+
+Saat NVDA mengirim tombolnya ke ponsel, setiap tombol berfungsi seperti tombol keyboard di ponsel. Pintasan keyboard SandFly berfungsi dengan peta tombol yang dipilih di **Pintasan keyboard**. Tombol yang tidak digunakan SandFly masuk ke kolom teks yang memiliki fokus input:
+
+- Di Android 13 dan yang lebih baru, setiap tombol masuk ke kolom teks, sehingga tombol panah, Backspace, Delete, Enter, dan pintasan seperti Ctrl+A berfungsi di sana.
+- Di Android 12 dan versi sebelumnya, hanya karakter, Backspace, Delete, dan Enter yang berfungsi di kolom teks.
+- Di luar kolom teks, Enter mengaktifkan item yang difokuskan SandFly, dan Escape kembali.
+
+Karakter diketik seperti pada keyboard AS.
+
+Yang diucapkan SandFly dikirim ke NVDA, yang mengucapkannya dengan suaranya sendiri. SandFly tetap berbicara di ponsel juga. Teks papan klip yang dikirim NVDA menggantikan isi papan klip ponsel, dan SandFly mengucapkan "Papan klip diisi dari komputer".
+
+Tombol dari NVDA hanya menjalankan sebagian perintah SandFly. Sebuah perintah dianggap dijalankan dari NVDA jika tombol dari NVDA yang menjalankannya, atau jika perintah berjalan dalam 2 detik setelah tombol dari NVDA dan sejak itu tidak ada yang menyentuh ponsel atau menggunakan keyboard ponsel, seperti item menu yang diaktifkan dengan Enter. NVDA dapat menjalankan:
+
+- Perintah di kategori **Navigasi**, **Setelan navigasi**, **Navigasi objek**, **Tinjauan layar**, **Geseran pada item**, **Aktivasi**, **Gulir**, **Navigasi menurut teks**, **Navigasi menurut elemen**, **Tabel**, **Web**, **Membaca**, **Pengeditan teks**, **Tindakan sistem**, **Media dan volume**, dan **Notifikasi**, kecuali perintah di dalamnya yang mengubah setelan, menerjemahkan, merekam audio, memulai perintah suara, mengunci layar, memulai ulang atau mematikan ponsel, atau membuka tombol aksesibilitas, pembesaran, atau inversi warna.
+- **Jeda atau lanjutkan ucapan**.
+
+Perintah lainnya ditolak, dan SandFly mengucapkan "Tidak tersedia dari NVDA Remote": perintah yang mengubah setelan SandFly, skrip, makro, menu kustom, profil gerakan, profil setelan, dan profil suara, kotak Setelan Cepat, pintasan aplikasi dan perintah lain yang menggunakan Shizuku, deskripsi, braille, perintah developer, menjeda dan menonaktifkan SandFly, serta perintah NVDA Remote. Skrip tidak menerima tombol dari NVDA.
+
+#### Ponsel ini mengontrol komputer {#keyboards-nvda-remote-controls}
+
+Saat komputer berada di saluran, input dikirim ke komputer. Tombol keyboard yang terhubung ke ponsel dikirim ke NVDA sebagai tombol keyboard Windows, sehingga perintah keyboard NVDA berfungsi, dengan tombol NVDA yang disetel di komputer. Tombol ponsel itu sendiri, seperti tombol volume, Kembali, Layar utama, dan tombol daya, tetap di ponsel.
+
+Perintah berikut, dari gerakan, tombol, atau penampil braille, mengirim tombol ke komputer:
+
+| Perintah | Tombol |
+| --- | --- |
+| **Item berikutnya** | Panah Bawah |
+| **Item sebelumnya** | Panah Atas |
+| **Berikutnya menurut setelan navigasi** | Panah Kanan |
+| **Sebelumnya menurut setelan navigasi** | Panah Kiri |
+| **Penampung berikutnya** | Tab |
+| **Penampung sebelumnya** | Shift+Tab |
+| **Aktifkan** | Enter |
+| **Sentuh lama** | Applications |
+| **Kembali** | Escape |
+| **Layar utama** | Windows |
+| **Gulir maju** | Page Down |
+| **Gulir mundur** | Page Up |
+| **Fokus pada item pertama di layar** | Ctrl+Home |
+| **Fokus pada item terakhir di layar** | Ctrl+End |
+| **Jeda atau lanjutkan ucapan** | Ctrl |
+
+Perintah lain berjalan di ponsel, begitu juga perintah yang dijalankan skrip dan makro.
+
+Apa yang diucapkan NVDA juga diucapkan SandFly. Jika NVDA mengganti bahasa, SandFly mengucapkan bagian itu dalam bahasa tersebut, jika mesin ucapan memiliki suara untuk bahasa itu. Teks yang dieja NVDA dieja per karakter. Bunyi bip NVDA, seperti bip bilah progres, diputar di ponsel.
+
+**Alihkan input NVDA Remote antara ponsel dan komputer** menahan tombol dan gerakan di ponsel, atau mengirimnya lagi ke komputer. Tombol yang sedang ditahan di komputer dilepaskan saat input beralih ke ponsel. Pintasan keyboard perintah NVDA Remote tetap di ponsel, begitu juga tombol SandFly jika salah satu pintasan tersebut menggunakannya.
+
+#### Batasan {#keyboards-nvda-remote-limitations}
+
+- NVDA Remote dan kontrol jarak jauh SandFly Pro tidak berjalan bersamaan. NVDA Remote tidak terhubung selama kontrol jarak jauh, dan terputus saat kontrol jarak jauh dimulai.
+- Braille tidak dikirim: teks penampil braille NVDA tidak sampai ke ponsel, dan teks braille SandFly tidak sampai ke NVDA.
+- Suara dan getaran SandFly tidak dikirim ke NVDA. File suara NVDA, seperti suara mode penjelajahan, tidak diputar di ponsel.
+- Sentuhan di layar ponsel tidak dikirim ke komputer.
+- Menjeda ucapan di komputer menghentikan ucapan di ponsel.
+- Ctrl+Alt+Delete dari NVDA tidak melakukan apa pun di ponsel.
+- Ponsel tidak menjalankan server relai sendiri.

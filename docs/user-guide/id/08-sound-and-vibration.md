@@ -9,7 +9,7 @@ Untuk mesin ucapan, suara, kecepatan bicara, volume ucapan, dan efek ucapan, lih
 Grup **Suara** di **Suara dan getaran** memiliki setelan berikut:
 
 - **Respons suara**: memutar suara SandFly. Aktif secara default. Jika nonaktif, getaran tetap berfungsi.
-- **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Defaultnya adalah 50 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat.
+- **Volume respons suara**: volume suara SandFly, dari 5 hingga 100 persen dengan kelipatan 5. Nilai default adalah 50 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat.
 - **Tema suara**: membuka tema suara terinstal, suara kontrol, dan audio 3D. Lihat [](#sound-themes).
 
 Pintasan keyboard **Aktifkan atau nonaktifkan respons suara (earcon)** mengaktifkan atau menonaktifkan **Respons suara**. Lihat [](#appendix-keyboard-shortcuts).
@@ -21,7 +21,7 @@ Untuk menonaktifkan satu suara saja dan membiarkan sisanya aktif, lihat [](#soun
 Grup **Getaran** di **Suara dan getaran** memiliki setelan berikut. Pada perangkat tanpa motor getar, grup ini tidak ditampilkan.
 
 - **Respons getar**: memutar getaran SandFly. Aktif secara default. Jika nonaktif, suara tetap diputar.
-- **Kekuatan getaran**: seberapa kuat getarannya, dari 1 hingga 200 persen. Defaultnya adalah 100 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat. Setelan ini hanya ditampilkan pada perangkat yang motor getarnya dapat mengatur kekuatan.
+- **Kekuatan getaran**: seberapa kuat getarannya, dari 1 hingga 200 persen. Nilai default adalah 100 persen. Aktifkan penggeser untuk memasukkan persentase yang tepat. Setelan ini hanya ditampilkan pada perangkat yang motor getarnya dapat mengatur kekuatan.
 - **Jenis getaran**: cara getaran diputar. Daftar hanya menampilkan jenis yang didukung motor getar perangkat, dan setelan disembunyikan jika hanya ada satu jenis yang tersedia. Hingga Anda memilih jenisnya, SandFly menggunakan jenis pertama dalam daftar.
   - **Efek haptik**: efek terkomposisi seperti klik dan ketukan halus, pada Android 11 dan lebih baru dengan motor getar yang mendukungnya.
   - **Denyut**: getaran dengan kekuatan bervariasi, pada motor getar yang dapat mengatur kekuatan.
@@ -251,7 +251,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Dengan headphone**: default. Audio 3D diputar saat audio SandFly dikirim ke headphone berkabel atau USB, headset atau headphone Bluetooth, atau alat bantu dengar. Di Android 13 dan lebih baru, SandFly memeriksa tujuan pemutaran audionya, sehingga speaker Bluetooth atau sistem mobil yang terhubung tetapi tidak memutar audio SandFly tidak dihitung. Di versi lebih lama, semua headphone yang terhubung dihitung.
 - **Selalu**: audio 3D juga diputar di speaker ponsel.
 - **Tidak pernah, hanya kiri dan kanan**: suara hanya berpindah antara kiri dan kanan.
-- **Dengan headphone, tanpa headphone di tengah**: audio 3D saat memakai headphone, seperti **Dengan headphone**. Di speaker ponsel dan output lainnya, suara diputar dari tengah, tanpa berpindah antara kiri dan kanan.
+- **Dengan headphone, di tengah jika tanpa headphone**: audio 3D saat memakai headphone, seperti **Dengan headphone**. Di speaker ponsel dan output lainnya, suara diputar dari tengah, tanpa berpindah antara kiri dan kanan.
 
 ### Setelan output audio {#sound-audio-output}
 
@@ -260,7 +260,7 @@ Suara kontrol diputar dari posisi kontrol di layar: dari sebelah kiri untuk kont
 - **Perangkat output audio**: tempat ucapan dan suara diputar. Lihat [](#sound-output-device).
 - **Ubah output dengan perangkat ini**: perangkat output yang memindahkan audio SandFly ke output lain saat terhubung. Lihat [](#sound-speaker-devices).
 - **Output dengan perangkat ini**: tempat audio SandFly diputar saat salah satu perangkat output tersebut terhubung. Lihat [](#sound-speaker-devices).
-- **Speaker saat jauh dari telinga**: mengalihkan panggilan antara lubang suara dan speaker. Lihat [](#sound-calls).
+- **Speaker saat jauh dari telinga**: mengalihkan panggilan antara speaker telinga dan speaker. Lihat [](#sound-calls).
 - **Pertahankan ucapan di ponsel saat mentransmisikan layar**: lihat [](#sound-casting).
 - **Reset audio aksesibilitas setelah panggilan**: lihat [](#sound-calls).
 - **Saluran audio SandFly**: volume yang digunakan oleh ucapan dan suara. Lihat [](#sound-speech-volume).
@@ -303,7 +303,7 @@ Saat output yang dipilih tidak terhubung, ucapan dan suara diputar di speaker po
 - **Volume aksesibilitas**: default.
 - **Volume media**.
 - **Volume dering**: ucapan diputar sebagai nada dering. Ucapan tetap di ponsel saat media ditransmisikan ke perangkat lain, dapat diputar di speaker ponsel saat headphone terhubung, dan menjadi senyap saat pendering disetel senyap.
-- **Volume panggilan, speaker telinga**: ucapan diputar seperti panggilan, melalui lubang suara saat tidak ada headset yang terhubung.
+- **Volume panggilan, speaker telinga**: ucapan diputar seperti panggilan, melalui speaker telinga saat tidak ada headset yang terhubung.
 
 Saat **Perangkat output audio** mengirim audio ke speaker ponsel atau ke perangkat berkabel, USB, atau alat bantu dengar, ucapan menggunakan volume aksesibilitas.
 
@@ -349,7 +349,7 @@ Selama trek diputar, ponsel menjaga koneksi audionya ke perangkat tetap terbuka.
 
 **Output audio** memiliki dua setelan untuk panggilan.
 
-**Speaker saat jauh dari telinga** mengalihkan panggilan ke speaker saat Anda menjauhkan ponsel dari telinga, dan kembali ke lubang suara saat Anda mendekatkannya lagi ke telinga. Setelan ini nonaktif secara default dan memerlukan Android 12 atau lebih baru. Fitur ini hanya bekerja saat SandFly aktif dan tidak dijeda, dan hanya memindahkan panggilan antara lubang suara dan speaker: headset Bluetooth dan berkabel tetap digunakan. Panggilan yang dimulai saat ponsel jauh dari telinga langsung dialihkan ke speaker.
+**Speaker saat jauh dari telinga** mengalihkan panggilan ke speaker saat Anda menjauhkan ponsel dari telinga, dan kembali ke speaker telinga saat Anda mendekatkannya lagi ke telinga. Setelan ini nonaktif secara default dan memerlukan Android 12 atau lebih baru. Fitur ini hanya bekerja saat SandFly aktif dan tidak dijeda, dan hanya memindahkan panggilan antara speaker telinga dan speaker: headset Bluetooth dan berkabel tetap digunakan. Panggilan yang dimulai saat ponsel jauh dari telinga langsung dialihkan ke speaker.
 
 Setelan ini memerlukan izin yang tidak diberikan Android kepada pembaca layar. Hingga izin diberikan, ringkasannya menampilkan perintah untuk memberikannya. Untuk memberikan izin, lakukan salah satu langkah berikut:
 
@@ -358,7 +358,7 @@ Setelan ini memerlukan izin yang tidak diberikan Android kepada pembaca layar. H
 
 SandFly menggunakan sensor kedekatan untuk mendeteksi ponsel di dekat telinga Anda.
 
-**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari lubang suara saat Android membiarkan audio aksesibilitas tertinggal di lubang suara setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**. Perintah ini tidak berfungsi di semua perangkat.
+**Reset audio aksesibilitas setelah panggilan** mengembalikan audio SandFly dari speaker telinga saat Android membiarkan audio aksesibilitas tertinggal di speaker telinga setelah panggilan berakhir, seperti panggilan di aplikasi perpesanan. Setelan ini nonaktif secara default, memerlukan Android 13 atau lebih baru, dan dijalankan melalui Shizuku atau root. Mengaktifkannya akan meminta Shizuku mengizinkan SandFly. Tanpa Shizuku, ringkasannya menampilkan perintah adb untuk menyetel ulang audio satu kali. Untuk menyalinnya, buka menu tindakan pada setelan ini, lalu pilih **Salin perintah**. Perintah ini tidak berfungsi di semua perangkat.
 
 ### Kontrol pembacaan untuk suara dan volume {#sound-reading-controls}
 

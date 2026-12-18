@@ -13,7 +13,7 @@ SandFly menampilkan dialog **Gunakan perintah suara untuk mengontrol SandFly** y
 
 Perintah suara memerlukan izin mikrofon. SandFly merekam menggunakan pengenal ucapan yang dipilih di **Mengetik** > **Dikte**. Lihat [](#typing).
 
-Perintah suara tidak tersedia saat layar terkunci atau selama penyiapan perangkat. Jika layar terkunci, SandFly memberi tahu hal itu dan menyebutkan gerakan untuk membuka menu SandFly.
+Perintah suara tidak tersedia saat layar terkunci atau selama penyiapan perangkat. Jika layar terkunci, SandFly memberitahukan bahwa layar terkunci dan menyebutkan gerakan untuk membuka menu SandFly.
 
 Untuk melihat daftar perintah, ucapkan "Bantuan" atau "Apa yang bisa saya ucapkan". SandFly membuka **Ringkasan perintah suara**.
 
@@ -37,7 +37,7 @@ Jika SandFly tidak memahami perintah, SandFly mengucapkan "Tidak dapat mengenali
 
 - **Membuka aplikasi**: "buka", "jalankan", "mulai", atau "beralih ke", diikuti nama aplikasi. SandFly memilih aplikasi yang namanya sama persis. Jika tidak ada, SandFly memilih aplikasi yang namanya diawali teks itu, lalu aplikasi yang namanya memuat salah satu kata dari teks itu. Jika tidak ada aplikasi yang cocok, atau beberapa aplikasi sama cocoknya, SandFly menjalankan perintah dengan nama tersebut, seperti "buka notifikasi". Jika perintah seperti itu juga tidak ada, perintah suara tidak dipahami.
 - **Mengaktifkan item di layar**: "ketuk", "ketuk dua kali", "klik", "tekan", "aktifkan", atau "pilih", diikuti teks item. SandFly mengaktifkan item pertama yang seluruh teksnya sama. Jika tidak ada, SandFly mengaktifkan item pertama yang teksnya memuat teks tersebut. Jika item seperti itu juga tidak ada, SandFly mengucapkan "Tidak ditemukan" diikuti teks tersebut. "Tekan enter" menjalankan **Baris baru** sebagai gantinya. "Pilih" diikuti teks yang ada di kolom teks yang difokuskan memilih teks tersebut sebagai gantinya. Lihat [](#voice-commands-text).
-- **Ketik teks**: "ketik", "tulis", atau "masukkan", diikuti teksnya. SandFly mengetikkannya di kolom teks yang difokuskan dan mengucapkan teks yang diketik, kecuali di kolom sandi.
+- **Ketik teks**: "ketik", "tulis", atau "masukkan", diikuti teks. SandFly mengetikkannya di kolom teks yang difokuskan dan mengucapkan teks yang diketik, kecuali di kolom sandi.
 - **Menjalankan perintah**: "jalankan" atau "lakukan" diikuti nama perintah, atau "jalankan makro" diikuti nama makro, seperti "jalankan makro pagi".
 - **Tunggu**: "tunggu", "tunggu sebentar", atau "tunggu" diikuti jumlah detik dan "detik", hingga 60 detik. Gunakan di antara perintah dalam satu rangkaian.
 
@@ -50,20 +50,20 @@ Frasa berikut berlaku pada teks di kolom teks yang memiliki fokus input.
 - **Memilih, menyalin, memotong, atau menghapus**: "pilih", "sorot", "blok", "salin", "copy", "potong", "cut", "hapus", atau "buang", diikuti salah satu frasa di atas, seperti "hapus lima kata berikutnya", "salin 2 kalimat sebelumnya", "pilih baris berikutnya", "hapus kata terakhir", atau "hapus ke akhir baris". SandFly mengucapkan "Teks yang dipilih:" diikuti teks yang dipilih, teks yang disalin diikuti "disalin", teks yang dipotong diikuti "dipotong", atau teks yang dihapus diikuti "dihapus". Menyalin tidak memindahkan kursor.
 - **Memilih, menyalin, memotong, atau menghapus teks tertentu**: "pilih", "salin", "potong", atau "hapus", diikuti teks di kolom, seperti "pilih buaya". SandFly mencari teks yang paling dekat dengan kursor, dengan mengabaikan huruf besar-kecil dan tanda baca di antara katanya, lalu menjalankan tindakan pada teks tersebut. Jika kolom tidak berisi teks itu, SandFly mengucapkan "Tidak ditemukan" diikuti teks tersebut.
 
-Angkanya 1 hingga 20 dalam bentuk kata, atau berupa digit. Tanpa angka, frasa berlaku untuk satu unit, seperti "pilih kata sebelumnya". Kata, kalimat, baris, atau paragraf tempat kursor berada dihitung sebagai yang pertama, mulai dari kursor. Kata dihitung tanpa tanda baca. Baris berakhir pada jeda baris. Menghapus seluruh kata, kalimat, baris, atau paragraf juga menghapus spasi atau jeda baris yang tersisa. Jika tidak ada lagi yang dapat dilewati, SandFly mengucapkan "Awal kolom" atau "Akhir kolom".
+Angka yang dapat dipakai adalah 1 hingga 20, dalam bentuk kata atau digit. Tanpa angka, frasa berlaku untuk satu unit, seperti "pilih kata sebelumnya". Kata, kalimat, baris, atau paragraf tempat kursor berada dihitung sebagai yang pertama, mulai dari kursor. Kata dihitung tanpa tanda baca. Baris berakhir pada jeda baris. Menghapus seluruh kata, kalimat, baris, atau paragraf juga menghapus spasi atau jeda baris yang tersisa. Jika tidak ada lagi yang dapat dilewati, SandFly mengucapkan "Awal kolom" atau "Akhir kolom".
 
 Nama perintah didahulukan: "Kata berikutnya" dan "Karakter sebelumnya" menjalankan perintah tersebut. Lihat [](#voice-commands-phrases).
 
-Jika tidak ada kolom teks yang memiliki fokus input, "pilih" diikuti teks mengaktifkan item dengan teks tersebut, dan frasa lainnya dibaca sebagai perintah suara bawaan. "Pilih" diikuti teks juga mengaktifkan item jika kolom teks yang difokuskan adalah kolom sandi atau tidak berisi teks tersebut. Untuk frasa lainnya, di kolom sandi, SandFly mengucapkan "Tidak tersedia di kolom sandi".
+Jika tidak ada kolom teks yang memiliki fokus input, "pilih" diikuti teks mengaktifkan item dengan teks tersebut, dan frasa lainnya dicocokkan dengan perintah suara bawaan. "Pilih" diikuti teks juga mengaktifkan item jika kolom teks yang difokuskan adalah kolom sandi atau tidak berisi teks tersebut. Untuk frasa lainnya, di kolom sandi, SandFly mengucapkan "Tidak tersedia di kolom sandi".
 
 #### Panggilan dan pesan {#voice-commands-calls}
 
 - **Telepon**: "telepon", "hubungi", "panggil", "telepon ke", atau "lakukan panggilan ke", diikuti nama kontak atau nomor telepon. SandFly mengucapkan "Menelepon" diikuti nama tersebut, lalu memulai panggilan. Pada penggunaan pertama, SandFly meminta izin untuk melakukan panggilan telepon. Ucapkan perintah lagi setelah Anda mengizinkannya. Tanpa izin tersebut, aplikasi telepon terbuka dengan nomor tersebut.
-- **Mengirim pesan**: seperti "kirim pesan ke Sam yang berbunyi saya sedang di jalan", "SMS Sam saya sedang di jalan", "kirim pesan ke Sam lewat WhatsApp yang berbunyi halo", atau "beri tahu Sam lewat Signal halo". Tanpa isi teks, SandFly mengucapkan "Pesan untuk" diikuti nama tersebut, lalu merekam teksnya.
+- **Mengirim pesan**: seperti "kirim pesan ke Sam yang berbunyi saya sedang di jalan", "SMS Sam saya sedang di jalan", "kirim pesan ke Sam lewat WhatsApp yang berbunyi halo", atau "beri tahu Sam lewat Signal halo". Tanpa isi teks, SandFly mengucapkan "Pesan untuk" diikuti nama tersebut, lalu merekam isi pesan.
 
 Untuk nama kontak, SandFly memerlukan izin membaca kontak dan memintanya pada penggunaan pertama. Jika ada beberapa kontak dengan nama tersebut, SandFly mengucapkan "Ada lebih dari satu kontak bernama" diikuti nama lengkap mereka. Ucapkan nama lengkap kontak yang Anda maksud. Jika tidak ada kontak dengan nama tersebut, SandFly mengucapkan "Tidak ada kontak bernama" diikuti nama tersebut.
 
-Pesan dikirim melalui aplikasi SMS default kecuali Anda menyebutkan nama aplikasi. Untuk SMS atau WhatsApp, SandFly membuka percakapan berisi teks tersebut, mengucapkan "Kirim ke" diikuti nama dan teksnya, lalu merekam jawaban Anda. Jika Anda mengucapkan "ya", "kirim", "oke", atau "tentu", SandFly menekan **Kirim** lalu mengucapkan "Kirim ditekan". Jika jawaban Anda lain, atau Anda tidak menjawab, pesan tetap belum terkirim di aplikasi, dan SandFly mengucapkan "Pesan tidak dikirim". Untuk aplikasi lain, layar berbagi aplikasi terbuka dengan teks tersebut, lalu Anda memilih percakapannya.
+Pesan dikirim melalui aplikasi SMS default kecuali Anda menyebutkan nama aplikasi. Untuk SMS atau WhatsApp, SandFly membuka percakapan berisi teks tersebut, mengucapkan "Kirim ke" diikuti nama dan teksnya, lalu merekam jawaban Anda. Jika Anda mengucapkan "ya", "kirim", "oke", atau "tentu", SandFly menekan **Kirim** lalu mengucapkan "Kirim ditekan". Jika jawaban Anda lain, atau Anda tidak menjawab, pesan tetap belum terkirim di aplikasi, dan SandFly mengucapkan "Pesan tidak dikirim". Untuk aplikasi lain, layar berbagi aplikasi terbuka dengan teks tersebut, tempat Anda memilih percakapan.
 
 #### Deskripsi {#voice-commands-describe}
 
@@ -125,7 +125,7 @@ Perintah suara kustom adalah frasa yang menjalankan suatu perintah. Perintah sua
 1. Di setelan SandFly, pilih **Perintah suara**.
 2. Di bawah **Perintah suara kustom**, pilih **Tambahkan perintah suara**.
 3. Masukkan frasa, hingga 200 karakter.
-4. Pilih kategori, lalu perintahnya.
+4. Pilih kategori, lalu pilih perintah.
 
 Pilih perintah suara kustom untuk **Ubah frasa**, **Ubah perintah**, dan **Hapus**. Dua perintah suara kustom tidak boleh memiliki frasa yang sama.
 
@@ -140,13 +140,13 @@ SandFly menghitung perintah suara yang tidak dipahaminya. Frasa yang tidak dipah
 Untuk menjadikan frasa yang tercantum sebagai perintah suara kustom:
 
 1. Di setelan SandFly, pilih **Perintah suara**.
-2. Di bawah **Frasa yang tidak dipahami**, pilih frasanya.
+2. Di bawah **Frasa yang tidak dipahami**, pilih frasa.
 3. Pilih **Tambahkan perintah suara**.
-4. Pilih kategori, lalu perintahnya.
+4. Pilih kategori, lalu pilih perintah.
 
 Frasa itu dihapus dari daftar. **Hapus** menghapus frasa dari daftar tanpa membuat perintah suara.
 
-Frasa dihitung dengan cara yang sama seperti perintah suara kustom dicocokkan: huruf besar kecil, tanda baca, dan kata seperti "tolong" di awal atau akhir tidak berpengaruh. Hanya perintah suara utuh yang dihitung, bukan bagian dari rangkaian perintah. Yang tidak dihitung:
+Frasa dihitung dengan cara yang sama seperti perintah suara kustom dicocokkan: huruf besar-kecil, tanda baca, dan kata seperti "tolong" di awal atau akhir tidak berpengaruh. Hanya perintah suara utuh yang dihitung, bukan bagian dari rangkaian perintah. Yang tidak dihitung:
 
 - Perintah suara yang diucapkan saat kolom sandi memiliki fokus input.
 - Frasa yang diawali "ketik", "tulis", atau "masukkan".
@@ -155,8 +155,8 @@ Frasa dihitung dengan cara yang sama seperti perintah suara kustom dicocokkan: h
 
 Hitungan dilupakan 7 hari setelah frasa itu terakhir kali tidak dipahami, dan frasa yang tercantum setelah 30 hari. SandFly menyimpan hingga 50 frasa. Frasa disimpan di perangkat dan tidak masuk ke file setelan atau profil setelan.
 
-**Simpan frasa yang tidak dipahami** mengaktifkan dan menonaktifkan penghitungan. Aktif secara default. Menonaktifkannya menghapus hitungan dan daftarnya.
+**Simpan frasa yang tidak dipahami** mengaktifkan dan menonaktifkan penghitungan. Aktif secara default. Menonaktifkan setelan ini akan menghapus hitungan dan daftar frasa.
 
 ### Bahasa {#voice-commands-languages}
 
-Perintah suara menggunakan bahasa perangkat. Frasa perintah suara bawaan, pola frasa, dan kata penghubungnya ikut diterjemahkan bersama SandFly. Nama perintah dikenali dalam bahasa yang ditampilkan SandFly. Frasa di [](#appendix-voice-commands) adalah frasa dalam bahasa Inggris.
+Perintah suara menggunakan bahasa perangkat. Frasa perintah suara bawaan, pola frasa, dan kata penghubung ikut diterjemahkan bersama SandFly. Nama perintah dikenali dalam bahasa yang ditampilkan SandFly. Frasa di [](#appendix-voice-commands) adalah frasa dalam bahasa Inggris.

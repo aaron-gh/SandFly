@@ -28,17 +28,19 @@ Beberapa mesin memutar audionya sendiri, seperti mesin yang meneruskan teks ke m
 
 Penggeser di grup **Suara** mengatur ucapan **Default SandFly**. Penggeser ini hanya tersedia saat SandFly aktif.
 
-- **Kecepatan bicara**: dari 10% hingga 600%. Defaultnya adalah 100%.
-- **Tinggi nada ucapan**: dari 20% hingga 200%. Defaultnya adalah 100%.
-- **Volume ucapan**: dari 1 hingga 100. Defaultnya adalah 100.
+- **Kecepatan bicara**: dari 10% hingga 600%. Nilai default adalah 100%.
+- **Tinggi nada ucapan**: dari 20% hingga 200%. Nilai default adalah 100%.
+- **Volume ucapan**: dari 1 hingga 100. Nilai default adalah 100.
 
 **Besar perubahan kecepatan bicara**, di bawah **Kecepatan bicara**, mengatur seberapa besar kecepatan berubah setiap kali Anda mengubahnya dengan penggeser **Kecepatan bicara** di layar ini dan di profil suara, kontrol pembacaan **Kecepatan bicara**, serta perintah kecepatan bicara. **10% dari kecepatan**, yang merupakan default, mengubah kecepatan yang sedang digunakan sebesar sepersepuluhnya. **1%**, **2%**, **5%**, **10%**, dan **20%** berpindah ke kelipatan berikutnya dari langkah tersebut, misalnya dari 133% ke 135% dengan **5%**.
 
+**Penguat kecepatan bicara**, di bawah **Besar perubahan kecepatan bicara**, membuat ucapan 1,25 hingga 6 kali lebih cepat dari kecepatan bicara, dengan tinggi nada yang sama. Nilai default adalah **Nonaktif**. Dengan **Output audio** > **Audio latensi rendah** aktif, SandFly mempercepat audio mesin saat memutarnya, paling cepat 6 kali kecepatan mesin. Ucapan yang diputar dengan cara biasa, seperti selama panggilan, saat mikrofon sedang digunakan, atau saat **Audio latensi rendah** nonaktif, dikirim ke mesin dengan kecepatan bicara dikali penguat, hingga kecepatan tertinggi mesin: 400% untuk mesin ucapan Google dan 600% untuk mesin lainnya.
+
 Pada Android 11 dan versi lebih baru, saat mesin **Default SandFly** adalah mesin ucapan Google, **Pertahankan model suara Google yang lebih baru** meminta Google menyintesis ucapan dengan kecepatan hingga dua kali kecepatan normal dan dengan tinggi nada normal. SandFly menerapkan kecepatan dan tinggi nada yang dipilih saat pemutaran. Tombol beralih ini nonaktif secara default, sehingga Google menerima kecepatan dan tinggi nada yang dipilih secara langsung. Jika tombol beralih ini aktif, SandFly memutar ucapan Google meskipun **Audio latensi rendah** nonaktif.
 
-**Reset setelan ucapan**, di bawah **Volume ucapan**, mengatur kecepatan bicara, tinggi nada, dan volume ke 100% serta suara yang digunakan ke **Default SandFly**, setelah konfirmasi. Ini tidak mengubah profil suara, suara menurut bahasa, atau mesin, bahasa, dan suara ucapan.
+**Reset setelan ucapan**, di bawah **Volume ucapan**, mengatur kecepatan bicara, tinggi nada, dan volume ke 100%, menonaktifkan **Penguat kecepatan bicara**, dan mengatur suara yang digunakan ke **Default SandFly**, setelah konfirmasi. Ini tidak mengubah profil suara, suara menurut bahasa, atau mesin, bahasa, dan suara ucapan.
 
-Saat profil suara sedang digunakan, item **Profil suara** menampilkan "Digunakan:" diikuti nama profilnya, dan penggeser ini tidak mengubah suara profil tersebut. Dalam keadaan ini, mengubah kecepatan atau tinggi nada melalui perintah atau kontrol pembacaan akan mengubah profil yang sedang digunakan. Lihat [](#speech-voice-profiles).
+Saat profil suara sedang digunakan, item **Profil suara** menampilkan "Digunakan:" diikuti nama profil, dan penggeser ini tidak mengubah suara profil tersebut. Dalam keadaan ini, mengubah kecepatan atau tinggi nada melalui perintah atau kontrol pembacaan akan mengubah profil yang sedang digunakan. Lihat [](#speech-voice-profiles).
 
 Anda juga dapat mengubah ucapan tanpa membuka setelan:
 
@@ -57,9 +59,9 @@ Setelah perangkat dinyalakan, hingga Anda membuka kuncinya untuk pertama kali, A
 - **Mesin text-to-speech**: salah satu mesin yang dapat berjalan sebelum pembukaan kunci pertama.
 - **Kecepatan bicara**: dari 10% hingga 600%.
 - **Tinggi nada ucapan**: dari 20% hingga 200%.
-- **Volume ucapan**: dari 25% hingga 100%.
+- **Volume ucapan**: dari 1% hingga 100%.
 
-Setiap setelan diawali dengan **Sama seperti** dan nama setelan di layar **Ucapan**, seperti **Sama seperti Kecepatan bicara**. Itu adalah default-nya, dan menggunakan setelan di layar **Ucapan** atau setelan profil suara yang sedang digunakan. Pilihan lainnya berlaku menggantikan setelan profil suara yang sedang digunakan. Efek ucapan sama seperti setelah pembukaan kunci pertama.
+Setiap setelan diawali dengan **Sama seperti** dan nama setelan di layar **Ucapan**, seperti **Sama seperti Kecepatan bicara**. Itu adalah nilai default, dan menggunakan setelan di layar **Ucapan** atau setelan profil suara yang sedang digunakan. Pilihan lainnya berlaku menggantikan setelan profil suara yang sedang digunakan. Efek ucapan sama seperti setelah pembukaan kunci pertama.
 
 Saat Anda membuka kunci perangkat, SandFly beralih ke mesin, kecepatan, tinggi nada, dan volume yang biasa. Perintah dan kontrol pembacaan kecepatan bicara dan tinggi nada mengubah setelan yang biasa, bukan setelan ini.
 
@@ -67,13 +69,13 @@ Saat Anda membuka kunci perangkat, SandFly beralih ke mesin, kecepatan, tinggi n
 
 Perintah **Ulangi frasa yang terakhir diucapkan lebih lambat**, di grup perintah **Membaca**, mengucapkan kembali frasa terakhir satu kali lebih lambat dengan suara yang sama. Kecepatan bicara tidak berubah, sehingga item berikutnya tetap diucapkan dengan kecepatan biasa.
 
-**Ucapan** > **Ulangi lebih lambat sebesar** menentukan seberapa banyak lebih lambat: 5%, 10%, 15%, 20%, 25%, 30%, 40%, atau 50%. Defaultnya adalah 15%.
+**Ucapan** > **Ulangi lebih lambat sebesar** menentukan seberapa banyak lebih lambat: 5%, 10%, 15%, 20%, 25%, 30%, 40%, atau 50%. Nilai default adalah 15%.
 
 Untuk menggunakan perintah ini, tetapkan ke gerakan atau pintasan keyboard, atau tambahkan ke menu. Lihat [](#commands).
 
 ### Kecepatan bicara saat mengeja {#speech-spelling-rate}
 
-**Ucapan** > **Kecepatan bicara saat mengeja**, di grup **Suara**, menyetel kecepatan **Eja frasa yang terakhir diucapkan** dan **Eja kolom sandi**, sebagai persentase dari kecepatan bicara: 25%, 50%, 60%, 70%, 80%, 90%, 100%, 125%, 150%, atau 200%. Defaultnya adalah 100%. Membaca per karakter tidak berubah.
+**Ucapan** > **Kecepatan bicara saat mengeja**, di grup **Suara**, menyetel kecepatan **Eja frasa yang terakhir diucapkan** dan **Eja kolom sandi**, sebagai persentase dari kecepatan bicara: 25%, 50%, 60%, 70%, 80%, 90%, 100%, 125%, 150%, atau 200%. Nilai default adalah 100%. Membaca per karakter tidak berubah.
 
 ### Profil suara {#speech-voice-profiles}
 
@@ -98,7 +100,7 @@ Untuk mengubah profil, buka **Ucapan** > **Profil suara** dan pilih profilnya.
 - **Nama**: mengganti nama profil.
 - **Mesin text-to-speech**: mesin untuk profil tersebut. Mesin yang tidak lagi terinstal akan ditampilkan dengan keterangan "tidak terinstal".
 - **Bahasa** dan **Suara**: sama seperti di layar **Ucapan**, khusus untuk profil ini.
-- **Volume ucapan**, **Kecepatan bicara**, dan **Tinggi nada ucapan**: sama seperti di layar **Ucapan**, khusus untuk profil ini.
+- **Volume ucapan**, **Kecepatan bicara**, **Penguat kecepatan bicara**, dan **Tinggi nada ucapan**: sama seperti di layar **Ucapan**, khusus untuk profil ini.
 - **Putar sampel**: mengucapkan kalimat contoh dengan mesin, suara, volume, kecepatan, tinggi nada, dan efek ucapan yang diatur di sini, dalam bahasa profil jika SandFly memiliki kalimat tersebut dalam bahasa itu. "Sampel tidak diputar" berarti mesin tidak dapat dimulai atau mengembalikan error.
 - **Efek ucapan**: efek ucapan untuk profil ini. Lihat [](#voice-effects). Tidak tersedia di jam tangan.
 - **Kirim teks panjang per kalimat**: sama seperti di layar **Ucapan**, khusus untuk profil ini. Lihat [](#speech-pronunciation).
@@ -130,7 +132,7 @@ Di layar **Profil suara**:
 Dua setelan di grup **Suara** mengubah cara emoji terdengar:
 
 - **Suara emoji**: **Sama dengan ucapan** (default), atau profil suara tertentu untuk mengucapkan emoji.
-- **Kecepatan bicara emoji**: kecepatan pengucapan emoji sebagai persentase dari kecepatan bicara, dari 50% hingga 300%. Defaultnya adalah 100%.
+- **Kecepatan bicara emoji**: kecepatan pengucapan emoji sebagai persentase dari kecepatan bicara, dari 50% hingga 300%. Nilai default adalah 100%.
 
 Keduanya berlaku baik saat mesin ucapan membaca emoji secara langsung maupun saat SandFly menggantinya dengan namanya. Apakah emoji dibaca dan bagaimana caranya diatur di **Panjang respons** > **Emoji**. Lihat [](#verbosity-emoji).
 
@@ -142,7 +144,7 @@ Jika profil suara dipilih, setiap angka dalam teks yang diucapkan dengan suara l
 
 ### Suara respons perintah dan pengeditan teks {#speech-command-feedback}
 
-**Ucapan** > **Suara untuk respons perintah dan pengeditan teks** menyetel suara yang mengucapkan hasil sebuah perintah atau pengeditan teks. Ini mencakup jawaban perintah, seperti waktu dan tanggal, tingkat baterai, status dan judul jendela, serta hasil salin, potong, dan tempel. Ini tidak mencakup perintah suara, pertanyaan dan jawaban AI, atau ucapan makro. **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
+**Ucapan** > **Suara untuk respons perintah dan pengeditan teks** menyetel suara yang mengucapkan hasil sebuah perintah atau pengeditan teks. Ini mencakup jawaban perintah, seperti waktu dan tanggal, tingkat baterai, status dan judul jendela, serta hasil salin, potong, dan tempel. Ini tidak mencakup perintah suara, pertanyaan dan jawaban AI, atau ucapan makro. **Suara SandFly**, default, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
 
 Ucapan yang nonaktif atau dibisukan, filter ucapan dan penulisan ulang oleh skrip, kamus pengucapan, serta riwayat ucapan berlaku seperti pada ucapan lainnya, sehingga **Ulangi frasa yang terakhir diucapkan** juga mengulangi teks ini. Sentuhan, gerakan, atau tombol yang menghentikan ucapan SandFly juga menghentikan suara ini, dan hanya apa yang diucapkannya. Selama profil itu membacakan notifikasi, suara SandFly sendiri yang mengucapkan teksnya, agar notifikasi tidak terpotong. Perintah yang menyalin, menempel, atau memilih teks tidak menghentikan notifikasi yang sedang dibacakan profil suara, tidak seperti gerakan dan pintasan lainnya, sehingga notifikasi terus dibacakan.
 
@@ -154,7 +156,7 @@ Jika mesin profil suara tidak mulai dalam 2 detik, suara SandFly sendiri yang me
 
 ### Suara pop-up {#speech-popups}
 
-**Ucapan** > **Suara untuk pop-up** menyetel suara yang mengucapkan pop-up, pesan singkat yang ditampilkan Android dan aplikasi di atas layar selama beberapa detik, seperti "Tekan kembali sekali lagi untuk keluar". **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
+**Ucapan** > **Suara untuk pop-up** menyetel suara yang mengucapkan pop-up, pesan singkat yang ditampilkan Android dan aplikasi di atas layar selama beberapa detik, seperti "Tekan kembali sekali lagi untuk keluar". **Suara SandFly**, default, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles).
 
 Setelan ini bekerja seperti **Suara untuk respons perintah dan pengeditan teks**: ucapan yang nonaktif atau dibisukan, filter ucapan, kamus, dan riwayat ucapan berlaku, sentuhan atau gerakan yang menghentikan ucapan SandFly juga menghentikan suara ini, dan notifikasi yang dibacakan dengan profil yang sama tetap berlanjut.
 
@@ -164,7 +166,7 @@ Setelan ini bekerja seperti **Suara untuk respons perintah dan pengeditan teks**
 
 ### Suara gema keyboard {#speech-keyboard-echo}
 
-**Ucapan** > **Suara untuk gema keyboard** menyetel suara yang mengucapkan apa yang Anda ketik dan hapus dengan keyboard di layar, keyboard fisik, keyboard braille, dan keyboard tulisan tangan, serta dengan penampil braille. **Suara SandFly**, default-nya, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles). Apa yang diucapkan saat Anda mengetik diatur di **Mengetik** > **Gema keyboard**. Lihat [](#typing-keyboard-echo).
+**Ucapan** > **Suara untuk gema keyboard** menyetel suara yang mengucapkan apa yang Anda ketik dan hapus dengan keyboard di layar, keyboard fisik, keyboard braille, dan keyboard tulisan tangan, serta dengan penampil braille. **Suara SandFly**, default, mengucapkannya seperti biasa. Profil suara mengucapkannya dengan suara profil itu. Lihat [](#speech-voice-profiles). Apa yang diucapkan saat Anda mengetik diatur di **Mengetik** > **Gema keyboard**. Lihat [](#typing-keyboard-echo).
 
 Tombol berikutnya menyela suara ini. Selama profil itu membacakan notifikasi, suara SandFly sendiri yang mengucapkan teksnya.
 
@@ -176,7 +178,7 @@ Layar **Efek ucapan** berisi:
 
 - **Gunakan efek ucapan**: mengaktifkan atau menonaktifkan equalizer dan efek tanpa mengubahnya. Aktif secara default.
 - **Output**: **Semua output**, **Speaker ponsel**, **Headphone berkabel**, **Bluetooth**, lalu setiap perangkat Bluetooth menurut namanya: perangkat yang sedang terhubung dan perangkat yang efeknya disimpan. Setelan di bawahnya adalah setelan untuk output atau perangkat yang dipilih. Output dan perangkat tempat ucapan sedang diputar ditandai "sedang digunakan". Layar dibuka dengan perangkat atau output yang sedang digunakan jika memiliki efek terpisah, dan jika tidak, dengan **Semua output**.
-- **Efek terpisah untuk output ini**: ditampilkan untuk setiap pilihan kecuali **Semua output**. Jika aktif, output atau perangkat menggunakan preset, efek, dan pitanya sendiri, yang awalnya sama dengan yang digunakannya sebelumnya. Jika nonaktif, output menggunakan setelan **Semua output**, dan perangkat Bluetooth menggunakan setelan **Bluetooth**. Setelannya sendiri tetap disimpan. Nonaktif secara default.
+- **Efek terpisah untuk output ini**: ditampilkan untuk setiap pilihan kecuali **Semua output**. Jika aktif, output atau perangkat menggunakan preset, efek, dan pita sendiri, yang awalnya sama dengan yang digunakan sebelumnya. Jika nonaktif, output menggunakan setelan **Semua output**, dan perangkat Bluetooth menggunakan setelan **Bluetooth**. Setelannya sendiri tetap disimpan. Nonaktif secara default.
 - **Preset**: **Datar**, **Kejernihan**, **Penguat bass**, **Kurangi bass**, **Penguat treble**, **Kurangi treble**, **Hangat**, **Kurangi kekasaran**, **Kurangi desis**, **Speaker kecil**, atau **Bass dalam**, diikuti preset tersimpan Anda. Preset menyetel pita dan efek. Pita dimulai dalam posisi datar dan efek dalam keadaan nonaktif. Mengubah satu pita atau satu efek akan menyetel **Preset** ke **Kustom**.
 - **Simpan sebagai preset**: menyimpan pita dan efek sebagai preset dengan nama tertentu. Preset tersimpan ditampilkan untuk **Default SandFly** dan untuk setiap profil suara. Anda dapat menyimpan hingga 50 preset.
 - **Preset tersimpan**: mengganti nama atau menghapus preset tersimpan. Menghapus preset tidak mengubah efek ucapan yang disetel ke preset tersebut.
@@ -202,7 +204,7 @@ Saat aplikasi menandai teks dengan bahasa lain, SandFly mengganti suara ke bahas
 
 Jika pergantian dinonaktifkan, SandFly membaca teks dengan suara yang sedang digunakan tanpa jeda di sekitarnya.
 
-SandFly mencari suara mesin untuk setiap bahasa di latar belakang, dan menyimpannya untuk saat SandFly dimulai berikutnya, sampai mesin ucapan diperbarui. Saat mesin dimulai, SandFly mencari suara untuk bahasa di **Suara menurut bahasa**, bahasa perangkat, dan bahasa keyboard yang diaktifkan, serta memeriksa ulang suara yang tersimpan. Untuk bahasa lain, suaranya dicari saat teks dalam bahasa tersebut dibaca pertama kali. Sampai suara ditemukan, yang dapat memakan waktu beberapa detik, dan untuk bahasa yang tidak memiliki suara di mesin, teks dibaca dengan suara yang sedang digunakan.
+SandFly mencari suara mesin untuk setiap bahasa di latar belakang, dan menyimpan hasilnya untuk saat SandFly dimulai berikutnya, sampai mesin ucapan diperbarui. Saat mesin dimulai, SandFly mencari suara untuk bahasa di **Suara menurut bahasa**, bahasa perangkat, dan bahasa keyboard yang diaktifkan, serta memeriksa ulang suara yang tersimpan. Untuk bahasa lain, suaranya dicari saat teks dalam bahasa tersebut dibaca pertama kali. Sampai suara ditemukan, yang dapat memakan waktu beberapa detik, dan untuk bahasa yang tidak memiliki suara di mesin, teks dibaca dengan suara yang sedang digunakan.
 
 Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. Di aplikasi yang disetel ke bahasa aplikasinya sendiri, teks yang tidak ditandai aplikasi dibaca dalam bahasa aplikasi tersebut, kecuali jika bahasa lain terdeteksi di dalamnya. Teks dalam aksara yang tidak digunakan oleh bahasa Anda mana pun dibaca dalam bahasa yang hurufnya digunakan, seperti bahasa Ukraina untuk aksara Sirilik dengan є, ї, atau ґ, dan jika tidak, dalam bahasa yang paling sering ditulis dengan aksara tersebut, seperti bahasa Rusia untuk aksara Sirilik. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat untuk potongan teks yang berisi sedikitnya 12 huruf. Jika kata-kata dalam potongan seperti itu tidak dikenali sebagai salah satu bahasa Anda, potongan tersebut dibaca dalam salah satu bahasa Anda yang huruf khasnya digunakan di dalamnya, jika hanya ada satu bahasa seperti itu.
 
@@ -231,11 +233,11 @@ Kontrol pembacaan **Bahasa lisan** dan perintah **Ubah bahasa lisan** mengubah b
 
 Grup **Pengucapan** berisi:
 
-- **Gunakan perubahan tinggi nada**: mengucapkan huruf yang dihapus dengan nada suara lebih tinggi. Aktif secara default.
+- **Gunakan perubahan tinggi nada**: mengucapkan teks yang dihapus dengan nada lebih rendah, bukan mengucapkan "dihapus" setelahnya. Aktif secara default.
 - **Ucapkan huruf secara fonetik saat meninjau**: untuk huruf yang Anda telusuri atau pilih per karakter, dan teks yang dieja.
 - **Ucapkan huruf secara fonetik saat mengetik**: untuk tombol keyboard dan huruf yang Anda ketik atau hapus.
 - **Kirim teks panjang per kalimat**: untuk mesin ucapan yang lambat berhenti, seperti Gryphon, agar geseran langsung menghentikan pembacaan teks panjang. Banyak mesin memberi jeda lebih lama di antara kalimat yang dikirim terpisah, jadi biarkan nonaktif jika mesin Anda berhenti dengan cepat. Nonaktif secara default.
-- **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian barisnya. Nonaktif secara default.
+- **Baca pemisah baris sebagai spasi**: membaca teks tanpa jeda pada pergantian baris. Nonaktif secara default.
 - **Gunakan kamus ucapan**, **Kamus ucapan**, dan **Kamus simbol**: lihat [](#speech-dictionary).
 
 Kedua setelan huruf fonetik masing-masing memiliki empat pilihan:
@@ -261,7 +263,7 @@ Untuk menambahkan entri:
 6. Pilih **Hanya kata utuh** (aktif secara default) agar hanya cocok dengan kata utuh, dan **Ekspresi reguler** untuk mencocokkan ekspresi reguler. Lihat [](#speech-regular-expressions).
 7. Pilih **Oke**.
 
-Layar ini mencantumkan **Semua aplikasi**, lalu setiap aplikasi yang memiliki entri, menurut nama, beserta jumlah entrinya. Pilih salah satunya untuk membuka entrinya. **Tambahkan pengganti** di layar tersebut menambahkan entri untuk aplikasi itu, atau untuk **Semua aplikasi**.
+Layar ini mencantumkan **Semua aplikasi**, lalu setiap aplikasi yang memiliki entri, menurut nama, beserta jumlah entrinya. Pilih salah satunya untuk membuka entri aplikasi itu. **Tambahkan pengganti** di layar tersebut menambahkan entri untuk aplikasi itu, atau untuk **Semua aplikasi**.
 
 Pilih sebuah entri untuk **Edit**, **Pilih aplikasi**, dan **Hapus**. **Pilih aplikasi** membatasi entri hanya untuk satu aplikasi, atau **Semua aplikasi**. Entri untuk satu aplikasi berlaku saat jendela aplikasi tersebut adalah jendela terakhir yang ditampilkan. Entri diterapkan sesuai urutan penambahannya, apa pun aplikasinya.
 
@@ -388,6 +390,6 @@ Grup perintah **Ucapan**, antara lain, berisi: **Jeda atau lanjutkan ucapan**, *
 
 Grup **Membaca** berisi **Ulangi frasa yang terakhir diucapkan**, **Ulangi frasa yang terakhir diucapkan lebih lambat**, **Eja frasa yang terakhir diucapkan**, dan **Histori ucapan**.
 
-Kontrol pembacaan ucapan mencakup **Kecepatan bicara**, **Bahasa lisan**, **Mesin ucapan**, **Profil suara**, **Efek ucapan**, dan pita-pita equalizer. Hanya **Kecepatan bicara** yang ada di kontrol pembacaan secara default. Kontrol pembacaan **Saluran audio SandFly** dan **Perangkat output audio** dijelaskan di [](#sound-reading-controls). Grup **Ucapan** di **Kontrol pembacaan** juga berisi **Ucapkan tanda baca dan simbol**, **Emoji**, dan **Ucapkan pemformatan teks** (lihat [](#verbosity-text)), **Terjemahan otomatis** (lihat [](#translation)), serta **Ucapkan hanya fokus yang dipindahkan pengguna** (lihat [](#verbosity-own-speech)).
+Kontrol pembacaan ucapan mencakup **Kecepatan bicara**, **Penguat kecepatan bicara**, **Bahasa lisan**, **Mesin ucapan**, **Profil suara**, **Efek ucapan**, dan pita-pita equalizer. Hanya **Kecepatan bicara** yang ada di kontrol pembacaan secara default. Kontrol pembacaan **Saluran audio SandFly** dan **Perangkat output audio** dijelaskan di [](#sound-reading-controls). Grup **Ucapan** di **Kontrol pembacaan** juga berisi **Ucapkan tanda baca dan simbol**, **Emoji**, dan **Ucapkan pemformatan teks** (lihat [](#verbosity-text)), **Terjemahan otomatis** (lihat [](#translation)), serta **Ucapkan hanya fokus yang dipindahkan pengguna** (lihat [](#verbosity-own-speech)).
 
 Untuk menetapkan perintah ke gerakan dan pintasan keyboard, serta menambahkan kontrol pembacaan, lihat [](#commands).

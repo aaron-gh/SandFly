@@ -17,16 +17,16 @@ Profil dapat menyimpan setelan utama SandFly, setelan keyboard braille, dan sete
 
 ### Mode BlackBerry {#profiles-blackberry-mode}
 
-**Mode BlackBerry**, di bagian bawah **Profil setelan**, membuat SandFly bekerja mirip dengan BlackBerry 10 Screen Reader. Gerakan, tombol, dan suaranya kemungkinan akan terasa asing jika Anda belum pernah menggunakan BlackBerry 10. Mengaktifkannya akan membuka dialog **Aktifkan mode BlackBerry?**. Pilih **Aktifkan** untuk mengonfirmasi. Pada kali pertama, SandFly membuat profil setelan, **Mode BlackBerry**, dan langsung menggunakannya. Profil ini mengatur:
+**Mode BlackBerry**, di bagian bawah **Profil setelan**, membuat SandFly bekerja mirip dengan BlackBerry 10 Screen Reader. Gerakan, tombol, dan suara mode ini kemungkinan akan terasa asing jika Anda belum pernah menggunakan BlackBerry 10. Mengaktifkan setelan ini akan membuka dialog **Aktifkan mode BlackBerry?**. Pilih **Aktifkan** untuk mengonfirmasi. Pada kali pertama, SandFly membuat profil setelan, **Mode BlackBerry**, dan langsung menggunakannya. Profil ini mengatur:
 
 - **Gerakan** > **Tata letak gerakan** ke **Gerakan BlackBerry**, dengan **SandFly menangani geser dua jari** aktif. Lihat [](#gestures-layout).
 - Pada ponsel berkeyboard, **Peta tombol BlackBerry**. Lihat [](#keyboards-phones).
 - Tema suara **BlackBerry**, yang diinstal oleh SandFly. Tema ini berisi suara SandFly, bukan suara BlackBerry 10: tanpa suara saat fokus berpindah, dan dengan suara untuk perubahan layar, klik, pengguliran, akhir daftar, error, serta keyboard yang ditampilkan atau disembunyikan. **Suara dan getaran kontrol** nonaktif. Lihat [](#sound).
 - SandFly tidak mengucapkan petunjuk penggunaan, posisi dalam daftar dan kisi, tindakan yang tersedia, atau pengumuman saat keyboard ditampilkan dan disembunyikan. Jenis kontrol tetap diucapkan, dan perubahan nada tetap aktif.
 
-Setelan lainnya tetap seperti semula. Untuk mengubah apa yang diatur Mode BlackBerry, ubah setelan profil **Mode BlackBerry**. Lihat [](#profiles-change-settings). Menonaktifkan Mode BlackBerry akan menghentikan penggunaan profil tersebut, dan mengaktifkannya lagi akan menggunakan profil beserta perubahan Anda. Untuk memulai lagi dari setelan default, hapus profil tersebut. **Aktifkan atau nonaktifkan mode BlackBerry**, di bawah **SandFly** pada layar **Perintah**, melakukan hal yang sama dari gerakan atau tombol, dan juga membuka dialog tersebut sebelum mengaktifkannya.
+Setelan lainnya tetap seperti semula. Untuk mengubah apa yang diatur mode BlackBerry, ubah setelan profil **Mode BlackBerry**. Lihat [](#profiles-change-settings). Menonaktifkan mode BlackBerry akan menghentikan penggunaan profil tersebut, dan mengaktifkannya lagi akan menggunakan profil beserta perubahan Anda. Untuk memulai lagi dari setelan default, hapus profil tersebut. **Aktifkan atau nonaktifkan mode BlackBerry**, di bawah **SandFly** pada layar **Perintah**, melakukan hal yang sama dari gerakan atau tombol, dan juga membuka dialog tersebut sebelum mengaktifkannya.
 
-Mode BlackBerry digunakan di semua tempat, seperti **Gunakan sekarang** menggunakan profil, sehingga menggantikan profil lain yang digunakan dengan cara itu.
+Mode BlackBerry digunakan di semua tempat, sama seperti profil yang digunakan dengan **Gunakan sekarang**, sehingga menggantikan profil lain yang digunakan dengan cara itu.
 
 ### Menambahkan profil setelan {#profiles-add}
 
@@ -38,18 +38,18 @@ Profil baru belum mengatur setelan apa pun. Untuk menambahkan setelan ke dalamny
 
 ### Mengubah setelan profil {#profiles-change-settings}
 
-1. Buka **Profil setelan** lalu pilih profilnya.
+1. Buka **Profil setelan** lalu pilih profil.
 2. Pilih **Ubah setelan**.
 
 SandFly mengucapkan "Perubahan masuk ke <nama>" dan membuka setelan SandFly dengan profil tersebut diterapkan. Setiap setelan yang Anda ubah akan masuk ke profil ini. Saat Anda kembali ke layar profil atau ke **Profil setelan**, atau membuka aplikasi lain, SandFly akan mengucapkan "Perubahan disimpan ke <nama>".
 
 Jika profil yang sedang digunakan mengatur suatu setelan, perubahan pada setelan itu juga disimpan ke profil tersebut, misalnya kecepatan bicara yang diubah dengan kontrol pembacaan. Setelan lain yang Anda ubah berlaku tanpa profil.
 
-Untuk melihat setelan dalam sebuah profil, buka layar profil tersebut. **Setelan dalam profil ini** mencantumkan setiap setelan berdasarkan judul dan letaknya di setelan SandFly. Untuk menghapus setelan dari profil, pilih setelan tersebut, lalu pilih **Hapus**. Setelan itu kemudian kembali ke nilainya tanpa profil.
+Untuk melihat setelan dalam sebuah profil, buka layar profil tersebut. **Setelan dalam profil ini** mencantumkan setiap setelan berdasarkan judul dan letaknya di setelan SandFly. Untuk menghapus setelan dari profil, pilih setelan tersebut, lalu pilih **Hapus**. Setelan itu kemudian kembali ke nilai tanpa profil.
 
 ### Menggunakan profil sekarang {#profiles-use}
 
-1. Buka **Profil setelan** lalu pilih profilnya.
+1. Buka **Profil setelan** lalu pilih profil.
 2. Pilih **Gunakan sekarang**.
 
 Profil digunakan di semua tempat, termasuk di setelan SandFly. Untuk berhenti menggunakannya, pilih **Berhenti menggunakan** di layar yang sama.
@@ -69,8 +69,8 @@ Di layar profil:
 - **Gunakan otomatis** > **Pembacaan berkelanjutan**: menggunakan profil selama pembacaan berkelanjutan, seperti Baca dari atas.
 - **Gunakan otomatis** > **Pengeditan teks**: menggunakan profil saat fokus berada di kolom teks, atau di keyboard yang mengetik di dalamnya.
 - **Gunakan otomatis** > **Mode pemilihan teks**: menggunakan profil saat mode pemilihan aktif. Lihat [](#typing-select-text).
-- **Aplikasi** > **Tambahkan aplikasi**: menggunakan profil saat aplikasi yang Anda pilih ditampilkan. Untuk menghapus aplikasi, pilih aplikasinya, lalu pilih **Hapus**.
-- **Keyboard** > **Tambahkan keyboard**: menggunakan profil saat keyboard yang Anda pilih ditampilkan. Daftarnya memuat keyboard yang diaktifkan di setelan Android. Untuk menghapus keyboard, pilih keyboardnya, lalu pilih **Hapus**.
+- **Aplikasi** > **Tambahkan aplikasi**: menggunakan profil saat aplikasi yang Anda pilih ditampilkan. Untuk menghapus aplikasi, pilih aplikasi tersebut, lalu pilih **Hapus**.
+- **Keyboard** > **Tambahkan keyboard**: menggunakan profil saat keyboard yang Anda pilih ditampilkan. Daftar ini memuat keyboard yang diaktifkan di setelan Android. Untuk menghapus keyboard, pilih keyboard tersebut, lalu pilih **Hapus**.
 
 Profil yang digunakan secara otomatis tidak digunakan di setelan SandFly, agar setelan SandFly menampilkan setelan Anda tanpa profil tersebut. Profil juga tidak digunakan saat SandFly nonaktif.
 
@@ -174,7 +174,7 @@ Makro, profil gerakan, peta tombol, serta gerakan dan pintasan keyboard sebuah a
 
 Untuk mengunggah item:
 
-1. Buka layarnya: sebuah makro, profil gerakan, aplikasi di **Gerakan di aplikasi** atau **Pintasan keyboard di aplikasi**, atau **Pintasan keyboard** dengan peta tombol yang sedang digunakan.
+1. Buka layar item tersebut: sebuah makro, profil gerakan, aplikasi di **Gerakan di aplikasi** atau **Pintasan keyboard di aplikasi**, atau **Pintasan keyboard** dengan peta tombol yang sedang digunakan.
 2. Pilih **Unggah ke direktori SandFly**.
 3. Ketik **Deskripsi**, atau biarkan kosong, lalu pilih **Oke**.
 4. Baca pesan tentang hak untuk menyebarkan, lalu pilih **Setuju dan unggah**.

@@ -155,7 +155,7 @@ Lebar yang jika digabungkan menutupi seluruh lebar atau seluruh tinggi keyboard 
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
 - **Kode braille matematika**: **Nemeth** atau **UEB teknis**, untuk persamaan dan LaTeX di penampil braille. **Nemeth** secara default jika bahasa perangkat adalah Inggris (Amerika Serikat), selain itu **UEB teknis**. Lihat [](#reading-math).
-- **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default. Jika nonaktif, karakter LaTeX-nya yang ditampilkan. Defaultnya adalah tidak singkat.
+- **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default. Jika nonaktif, karakter LaTeX-nya yang ditampilkan. Nilai default adalah tidak singkat.
 
 Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly mengaktifkan atau menonaktifkan braille singkat seperti saat terakhir Anda menggunakan bahasa itu, lalu mengumumkan bahasa dan tingkatnya. Jika Anda memiliki profil suara dalam bahasa tersebut, ucapan beralih ke profil pertama untuk bahasa itu. Jika tidak ada, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
 
@@ -166,7 +166,7 @@ Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu g
 
 SandFly mengompilasi setiap tabel dengan liblouis sebelum mengimpor filenya, dan tidak mengimpor satu pun jika sebuah tabel menyertakan file yang tidak ada atau tidak dapat dikompilasi. Tabel baru yang diimpor ditambahkan ke **Bahasa**. Untuk menambahkannya lagi setelah Anda menghapusnya, pilih **Tambahkan bahasa** > **Tabel yang diimpor**. Mengimpor file dengan nama yang sama dengan file yang sudah diimpor akan menggantinya. Ukuran satu file paling besar 4 MB, dan totalnya paling banyak 30 tabel, 200 file, dan 32 MB. Tabel yang memerlukan lebih dari 2 menit untuk dikompilasi oleh liblouis tidak diimpor. Tabel yang besar dapat memerlukan satu menit atau lebih untuk dikompilasi saat pertama kali digunakan oleh keyboard braille atau penampil braille setelah SandFly dimulai. Untuk menghapus tabel atau file, pilih tabel atau file tersebut, lalu pilih **Hapus**.
 
-Tabel diberi nama sesuai baris `#-display-name:`-nya, atau jika tidak ada, sesuai nama filenya. Tabel dengan `#+dots: 8` menggunakan keyboard delapan titik, tabel dengan `#+contraction: full` atau `#+contraction: partial` diketik sebagai braille singkat, dan tabel dengan `#+language:` mengubah bahasa suara dan keyboard seperti tabel lainnya. Tabel yang diimpor tidak termasuk dalam cadangan setelan.
+Tabel diberi nama sesuai baris `#-display-name:`, atau jika tidak ada, sesuai nama file tanpa ekstensi. Tabel dengan `#+dots: 8` menggunakan keyboard delapan titik, tabel dengan `#+contraction: full` atau `#+contraction: partial` diketik sebagai braille singkat, dan tabel dengan `#+language:` mengubah bahasa suara dan keyboard seperti tabel lainnya. Tabel yang diimpor tidak termasuk dalam cadangan setelan.
 
 #### Karakter braille kustom {#braille-keyboard-custom-characters}
 
@@ -357,7 +357,7 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
 - **Elemen braille**: singkatan yang ditampilkan penampil braille untuk elemen di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
-- **Latihan perintah penampil braille**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
+- **Practice braille display commands**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
 
 Grup **Umum** berisi:
 
@@ -365,7 +365,7 @@ Grup **Umum** berisi:
 - **Sembunyikan keyboard virtual**: menyembunyikan keyboard di layar lainnya saat penampil braille terhubung. Keyboard braille tetap menampilkan bilahnya, karena ketikan dari penampil braille masuk ke kolom teks melalui keyboard ini. Nonaktif secara default.
 - **Tampilkan item berikutnya di penampil multibaris** dan **Area grafis Dot Pad**: lihat [](#braille-displays-multi-line).
 - **Gulir otomatis**: memajukan tampilan dengan kecepatan tertentu. Tekan Spasi dengan titik 1, 2, 4, 5, dan 6 untuk mengaktifkan atau menonaktifkannya. Tekan Spasi dengan titik 4 untuk memperpanjang durasi, atau dengan titik 1 untuk memperpendeknya. **Sesuaikan durasi tampilan secara otomatis** mengubah durasi sesuai panjang teks, dan **Durasi tampilan default** mengatur durasinya.
-- **Tampilkan teks pada penampil braille**: menampilkan teks (subtitle) video dan media lainnya.
+- **Tampilkan subtitel pada penampil braille**: menampilkan teks (subtitle) video dan media lainnya.
 - **Penampil dari aplikasi lain**: lihat [](#braille-displays-other-apps).
 - **Aplikasi yang memakai penampil braille**: lihat [](#braille-display-for-apps).
 - **Setelan lanjutan**: **Balik tombol geser ke atas dan geser ke bawah**, **Tampilkan output braille di layar**, **Durasi pesan** (**Pendek**, **Sedang**, atau **Panjang**), **Kursor berkedip setiap** (dari **Tidak pernah** hingga 2 detik, dengan default 0,75 detik), **Tampilkan kursor pada item yang tidak dapat diedit** (aktif secara default), **Tampilkan pesan perangkat**, yang menampilkan pesan seperti notifikasi dan panggilan masuk pada penampil braille, dan **Simpan pesan perangkat**, yang menyimpan daftar pesan tersebut. Buka daftar itu dengan Spasi dan titik 1, 3, 4, 5, 7, dan 8.

@@ -4,7 +4,7 @@
 
 ### Mengubah indikator fokus {#display-focus-indicator}
 
-Indikator fokus adalah bingkai yang digambar SandFly di sekeliling item yang memiliki fokus aksesibilitas. Setelannya berada di **Tampilan** > **Indikator fokus**, pada Android 12 dan versi lebih baru:
+Indikator fokus adalah bingkai yang digambar SandFly di sekeliling item yang memiliki fokus aksesibilitas. Setelannya berada di **Tampilan** > **Indikator fokus**, pada Android 12 dan yang lebih baru:
 
 - **Tampilkan indikator fokus**: menggambar bingkai. Aktif secara default.
 - **Batas tebal**: menggambar bingkai yang lebih lebar.
@@ -14,7 +14,7 @@ Perintah **Tampilkan indikator fokus**, di kelompok perintah **SandFly**, mengak
 
 ### Mematikan animasi {#display-animations}
 
-**Tampilan** > **Matikan animasi** mematikan animasi jendela di seluruh ponsel, sehingga SandFly dapat membacakan layar baru lebih cepat. Setelan ini aktif secara default. SandFly mematikan animasi di Android 13 dan versi lebih baru, lalu mengembalikannya seperti semula saat Anda menonaktifkan setelan ini atau menonaktifkan SandFly.
+**Tampilan** > **Matikan animasi** mematikan animasi jendela di seluruh ponsel, sehingga SandFly dapat membacakan layar baru lebih cepat. Setelan ini aktif secara default. SandFly mematikan animasi di Android 13 dan yang lebih baru, lalu mengembalikannya seperti semula saat Anda menonaktifkan setelan ini atau menonaktifkan SandFly.
 
 ### Menyembunyikan layar {#display-hide-screen}
 
@@ -22,11 +22,11 @@ Fitur sembunyikan layar membuat tampilan layar menjadi hitam, termasuk bilah nav
 
 Untuk menyembunyikan layar:
 
-1. Buka Menu SandFly. Lihat [](#commands).
+1. Buka menu SandFly. Lihat [](#commands).
 2. Pilih **Sembunyikan atau tampilkan layar**.
 3. Di dialog **Sembunyikan layar?**, pilih **Oke**.
 
-SandFly mengucapkan "Layar disembunyikan" dan memutar suara. Untuk menampilkan layar kembali, pilih **Sembunyikan atau tampilkan layar** di Menu SandFly lagi. SandFly mengucapkan "Menampilkan layar".
+SandFly mengucapkan "Layar disembunyikan" dan memutar suara. Untuk menampilkan layar kembali, pilih **Sembunyikan atau tampilkan layar** di menu SandFly lagi. SandFly mengucapkan "Menampilkan layar".
 
 Anda juga dapat menyembunyikan dan menampilkan layar dengan:
 
@@ -43,7 +43,7 @@ Untuk mengubah suara saat menyembunyikan dan menampilkan layar, lihat [](#sound)
 
 ### Membiarkan layar tetap menyala {#display-keep-screen-on}
 
-Perintah **Biarkan layar menyala atau izinkan waktu tunggu layar**, di kelompok perintah **SandFly**, mencegah layar mati setelah waktu tunggu layar Android, lalu mengaktifkan waktu tunggu itu lagi. SandFly mengucapkan "Layar tetap menyala" atau "Waktu tunggu layar diizinkan". Tetapkan perintah ini ke gerakan, pintasan keyboard, tekanan tombol volume, Tugas Cepat, atau Menu SandFly; lihat [](#commands).
+Perintah **Biarkan layar menyala atau izinkan waktu tunggu layar**, di kelompok perintah **SandFly**, mencegah layar mati setelah waktu tunggu layar Android, lalu mengaktifkan waktu tunggu itu lagi. SandFly mengucapkan "Layar tetap menyala" atau "Waktu tunggu layar diizinkan". Tetapkan perintah ini ke gerakan, pintasan keyboard, tekanan tombol volume, Tugas Cepat, atau menu SandFly; lihat [](#commands).
 
 Selama layar dibiarkan menyala, tombol daya tetap mematikan layar. Di layar kunci, layar mati sesuai waktu tunggu seperti biasa; setelah Anda membuka kunci perangkat, layar kembali dibiarkan menyala, sampai Anda menjalankan perintah itu lagi, menjeda SandFly, atau mematikan SandFly. Tidak memerlukan izin.
 
@@ -76,7 +76,7 @@ Dengan Shizuku atau root, ringkasan SandFly mencantumkan aplikasi terbaru dari s
 Setelan lainnya di **Ringkasan** adalah:
 
 - **Aplikasi terbaru di bagian bawah**: menempatkan aplikasi terbaru di bagian paling akhir, dan membuka daftar yang sudah digulir ke paling bawah. Nonaktif secara default.
-- **Kolom**: 1 menampilkan daftar. 2, 3, atau 4 menampilkan kisi dengan jumlah kolom tersebut. Default-nya adalah 1.
+- **Kolom**: 1 menampilkan daftar. 2, 3, atau 4 menampilkan kisi dengan jumlah kolom tersebut. Nilai default adalah 1.
 
 Setelan ini tidak tersedia di TV.
 
@@ -96,7 +96,7 @@ Di dalam ringkasan:
 
 Jalankan perintah **Ringkasan** lagi saat ringkasan sedang terbuka untuk beralih ke aplikasi sebelumnya. Perintah **Ringkasan sistem** membuka ringkasan sistem meskipun **Gunakan ringkasan SandFly** aktif.
 
-#### Beralih antar-aplikasi terbaru {#display-switch-apps}
+#### Beralih antaraplikasi terbaru {#display-switch-apps}
 
 Perintah berikut berada di **Tindakan sistem**, belum ditetapkan secara default. Lihat [](#commands).
 
@@ -124,7 +124,7 @@ Layar SandFly, seperti setelan SandFly, dikeluarkan dari daftar aplikasi terbaru
 
 Untuk membuka dua aplikasi dalam layar terpisah, gunakan **Layar terpisah** di menu Tindakan milik aplikasi pada ringkasan SandFly. Lihat [](#display-overview-use).
 
-Saat layar terpisah ditampilkan, Menu SandFly memiliki item **Layar terpisah**, berisi **Pindah ke pemisah** serta tindakan pemisah seperti ukurannya dan menukar posisi aplikasi. Perintah **Layar terpisah**, di **Tindakan sistem**, membuka menu yang sama, dan mengucapkan "Tidak dalam layar terpisah" saat layar terpisah tidak aktif. Dalam layar terpisah, tombol Kembali dan tombol yang diketikkan dikirim ke aplikasi tempat terakhir kali Anda memindahkan fokus.
+Saat layar terpisah ditampilkan, menu SandFly memiliki item **Layar terpisah**, berisi **Pindah ke pemisah** serta tindakan pemisah seperti ukurannya dan menukar posisi aplikasi. Perintah **Layar terpisah**, di **Tindakan sistem**, membuka menu yang sama, dan mengucapkan "Tidak dalam layar terpisah" saat layar terpisah tidak aktif. Dalam layar terpisah, tombol Kembali dan tombol yang diketikkan dikirim ke aplikasi tempat terakhir kali Anda memindahkan fokus.
 
 ### Panel setelan cepat SandFly {#display-quick-settings}
 
@@ -147,20 +147,20 @@ Perintah **Setelan cepat sistem** membuka setelan cepat sistem meskipun **Gunaka
 
 Android hanya mengizinkan sistem dan shell mengubah beberapa setelan tertentu. Saat Shizuku berjalan, SandFly dapat mengaktifkan dan menonaktifkan sendiri Wi-Fi, Bluetooth, data seluler, hotspot, mode pesawat, lokasi, NFC, penghemat baterai, tema gelap, penghemat data, serta akses mikrofon dan kamera, dan memberi dirinya sendiri izin yang diperlukan untuk kontrol lainnya. Tanpa Shizuku, tombol beralih ini akan membuka halaman setelan Android terkait. Lihat [](#updates).
 
-SandFly mengaktifkan kotak aplikasi dan kotak sistem di setelan cepat sistem: SandFly membuka setelan cepat sistem, mengaktifkan kotak tersebut, menutupnya tanpa membacakannya, lalu menyebutkan status baru kotak itu. Tanpa Shizuku, kotak hanya berfungsi jika ada di setelan cepat sistem, dan SandFly mengucapkan "<nama> tidak ada dalam setelan cepat sistem" jika tidak dapat menemukan kotaknya. Saat Shizuku berjalan, SandFly terlebih dahulu menambahkan kotak aplikasi ke setelan cepat sistem jika belum ada di sana, dan mengaktifkannya melalui Shizuku jika kotak tersebut tidak ditemukan di sana.
+SandFly mengaktifkan kotak aplikasi dan kotak sistem di setelan cepat sistem: SandFly membuka setelan cepat sistem, mengaktifkan kotak tersebut, menutup setelan cepat tanpa membacakannya, lalu menyebutkan status baru kotak itu. Tanpa Shizuku, kotak hanya berfungsi jika ada di setelan cepat sistem, dan SandFly mengucapkan "<nama> tidak ada dalam setelan cepat sistem" jika tidak dapat menemukan kotaknya. Saat Shizuku berjalan, SandFly terlebih dahulu menambahkan kotak aplikasi ke setelan cepat sistem jika belum ada di sana, dan mengaktifkannya melalui Shizuku jika kotak tersebut tidak ditemukan di sana.
 
 #### Memilih item yang ditampilkan di panel {#display-quick-settings-edit}
 
 Buka **Setelan cepat** > **Panel setelan cepat**, atau pilih **Edit** di dalam panel. Layar ini mencantumkan item-item di panel, masing-masing beserta baris dan kolomnya.
 
-- **Tambahkan kontrol**: mencantumkan kontrol SandFly yang belum ada di panel: Wi-Fi, Bluetooth, data seluler, hotspot, mode pesawat, penghemat data, Jangan Ganggu, modus suara, senter, kecerahan senter, lokasi, putar otomatis, penghemat baterai, tema gelap, Cahaya Malam, Ekstra redup, inversi warna, koreksi warna, NFC, akses mikrofon, akses kamera, kecerahan, kecerahan adaptif, batas waktu layar, ukuran font, ukuran tampilan, media, output media, volume media, volume panggilan, volume dering, volume notifikasi, volume alarm, volume aksesibilitas, volume sistem, alarm berikutnya, baterai, Setelan, dan menu daya. Kontrol yang tidak dimiliki ponsel tidak dicantumkan.
+- **Tambahkan kontrol**: mencantumkan kontrol SandFly yang belum ada di panel: Wi-Fi, Bluetooth, data seluler, hotspot, mode pesawat, penghemat data, Jangan Ganggu, mode suara, senter, kecerahan senter, lokasi, putar otomatis, penghemat baterai, tema gelap, Cahaya Malam, Ekstra redup, inversi warna, koreksi warna, NFC, akses mikrofon, akses kamera, kecerahan, kecerahan adaptif, batas waktu layar, ukuran font, ukuran tampilan, media, output media, volume media, volume panggilan, volume dering, volume notifikasi, volume alarm, volume aksesibilitas, volume sistem, alarm berikutnya, baterai, Setelan, dan menu daya. Kontrol yang tidak dimiliki ponsel tidak dicantumkan.
 - **Tambahkan kotak aplikasi**: mencantumkan kotak setelan cepat yang disediakan aplikasi terinstal.
 - **Tambahkan kotak sistem**: mencantumkan kotak dari setelan cepat sistem. Kotak sistem yang sudah memiliki kontrol SandFly, seperti Hotspot, ditambahkan sebagai kontrol tersebut. Jika Shizuku berjalan, SandFly memberi dirinya sendiri akses DUMP dan akses penggunaan, lalu membaca daftarnya dari sistem. Jika tidak, SandFly mencarinya di setelan cepat sistem, yang memerlukan beberapa detik.
-- **Jumlah kolom**: jumlah kolom dalam kisi, dari 1 hingga 4. Default-nya adalah 2.
+- **Jumlah kolom**: jumlah kolom dalam kisi, dari 1 hingga 4. Nilai default adalah 2.
 
 Untuk memindahkan atau menghapus item, ketuk dua kali item tersebut, atau gunakan tindakannya:
 
 - **Pindahkan**: mencantumkan sel-sel kisi. Item akan menempati sel yang Anda pilih, dan item di antaranya bergeser satu sel untuk memberi ruang. SandFly menyebutkan berapa banyak item yang berpindah.
 - **Hapus**: menghapus item dari panel.
 
-Secara default, panel berisi Wi-Fi, Bluetooth, data seluler, mode pesawat, Jangan Ganggu, modus suara, senter, lokasi, putar otomatis, penghemat baterai, kecerahan, volume media, volume dering, volume aksesibilitas, media, dan baterai.
+Secara default, panel berisi Wi-Fi, Bluetooth, data seluler, mode pesawat, Jangan Ganggu, mode suara, senter, lokasi, putar otomatis, penghemat baterai, kecerahan, volume media, volume dering, volume aksesibilitas, media, dan baterai.

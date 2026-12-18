@@ -35,7 +35,7 @@ Nonaktifkan pembaca layar lain sebelum Anda mengaktifkan SandFly. Dua pembaca la
 1. Buka aplikasi **Setelan** Android.
 2. Buka **Aksesibilitas**. Di beberapa ponsel, SandFly berada di subbagian seperti **Aplikasi terinstal** atau **Aplikasi yang didownload**.
 3. Pilih **SandFly**.
-4. Aktifkan tombol beralihnya, lalu konfirmasi.
+4. Aktifkan tombol beralih, lalu konfirmasi.
 
 SandFly mengucapkan "SandFly aktif". Pada saat pertama kali, SandFly membuka dialog tata letak gerakan dan tutorial. Lihat [](#getting-started-first-start).
 
@@ -52,7 +52,7 @@ Saat pertama kali SandFly diaktifkan, layar berikut terbuka secara berurutan:
 
 Jika Anda sebelumnya menggunakan versi SandFly yang lebih lama, SandFly akan membuka halaman tentang fitur baru dari pembaruan tersebut, bukan tutorial. Lihat [](#getting-started-new-features).
 
-Jika Backtalk Aaron terinstal, SandFly terlebih dahulu menyalin setelan dan label khususnya. Lihat [](#getting-started-backtalk).
+Jika Backtalk Aaron terinstal, SandFly terlebih dahulu menyalin setelan dan label khusus Backtalk Aaron. Lihat [](#getting-started-backtalk).
 
 #### Memilih tata letak gerakan {#getting-started-gesture-layout}
 
@@ -71,19 +71,19 @@ Tutorial SandFly mengajarkan gerakan dasar melalui pelajaran yang Anda praktikka
 
 Tutorial ini memiliki 16 pelajaran dalam lima bab:
 
-- **Dasar-dasar**: Selamat datang, Jelajahi dengan sentuhan, Berpindah antar-item, Mengaktifkan item, Menjeda ucapan.
+- **Dasar-dasar**: Selamat datang, Jelajahi dengan sentuhan, Berpindah antaritem, Mengaktifkan item, Menjeda ucapan.
 - **Membaca**: Kontrol pembacaan, Judul, Membaca terus-menerus.
 - **Kontrol dan teks**: Menggulir daftar, Penggeser, Tindakan, Mengetik.
 - **Berpindah-pindah**: Kembali, Layar utama, dan notifikasi, Menu SandFly, Perintah yang berguna.
 - **Latihan**: Latihan gerakan.
 
-Setiap pelajaran memberikan satu instruksi, menunggu sampai Anda melakukannya dengan gerakan Anda sendiri, lalu memberikan instruksi berikutnya. Instruksi adalah item pertama setelah nama pelajaran. SandFly mengucapkan setiap instruksi, juga saat audio lain sedang diputar. Jika tidak ada gerakan atau sentuhan selama 25 detik, SandFly mengulanginya, paling banyak tiga kali. Instruksi menyebutkan gerakan yang ditetapkan untuk setiap tindakan di setelan gerakan Anda. Jika suatu tindakan tidak memiliki gerakan, langkah tersebut memberi tahu Anda, dan **Lewati langkah** melanjutkan tanpa langkah itu.
+Setiap pelajaran memberikan satu instruksi, menunggu sampai Anda melakukannya dengan gerakan Anda sendiri, lalu memberikan instruksi berikutnya. Instruksi adalah item pertama setelah nama pelajaran. SandFly mengucapkan setiap instruksi, juga saat audio lain sedang diputar. Jika tidak ada gerakan atau sentuhan selama 25 detik, SandFly mengulang instruksi itu, paling banyak tiga kali. Instruksi menyebutkan gerakan yang ditetapkan untuk setiap tindakan di setelan gerakan Anda. Jika suatu tindakan tidak memiliki gerakan, langkah tersebut memberi tahu Anda, dan **Lewati langkah** melanjutkan tanpa langkah itu.
 
 Saat suatu pelajaran selesai, SandFly menyebutkan gerakan mana yang memulai pelajaran berikutnya dan memindahkan fokus ke **Pelajaran berikutnya**, diikuti nama pelajaran tersebut. Pelajaran terakhir memiliki **Selesaikan tutorial**.
 
 Di dalam pelajaran, gerakan yang biasanya membuat Anda keluar dari tutorial, seperti Kembali, Layar utama, aplikasi terbaru, dan notifikasi, tidak keluar dari tutorial. SandFly mengucapkan apa yang akan dilakukan gerakan tersebut. Menonaktifkan ucapan dan menjeda SandFly bekerja dengan cara yang sama. Kembali tetap menutup keyboard dan menu. Untuk memilih pelajaran lain atau keluar dari tutorial, gunakan **Daftar isi**, yang mencantumkan semua pelajaran, menunjukkan mana yang sudah selesai, dan membuka pelajaran mana pun. **Tutup tutorial** di dalam **Daftar isi** menutup tutorial.
 
-Tutorial terbuka kembali pada pelajaran yang sedang Anda ikuti, atau pada pelajaran berikutnya jika pelajaran tersebut sudah selesai.
+Tutorial hanya terbuka dengan sendirinya saat SandFly pertama kali dimulai. Saat dibuka lagi, tutorial dimulai pada pelajaran yang sedang Anda ikuti, atau pada pelajaran berikutnya jika pelajaran itu sudah selesai.
 
 Di **Latihan gerakan**, setiap gerakan mengucapkan nama gerakan dan perintah yang ditetapkan padanya, tanpa menjalankan perintah tersebut. Berpindah ke item berikutnya dan sebelumnya serta mengaktifkan tetap berfungsi agar Anda dapat mencapai **Akhiri latihan**. Untuk membuka pelajaran ini secara langsung, gunakan **Bantuan & masukan** > **Berlatih gerakan**, atau **Berlatih gerakan** di bagian atas layar **Gerakan**.
 
@@ -110,7 +110,7 @@ Berikut adalah gerakan dari tata letak SandFly. Tata letak VoiceOver menetapkan 
 - **Hentikan ucapan**: Ketuk dengan dua jari. Ketuk lagi dengan dua jari untuk melanjutkan. Ketuk dua kali dengan tiga jari untuk menonaktifkan atau mengaktifkan ucapan.
 - **Kontrol pembacaan**: Geser ke bawah dengan tiga jari, atau putar dua jari searah jarum jam di layar, untuk memilih kontrol pembacaan berikutnya, seperti **Kata**, **Judul**, atau **Kecepatan bicara**. Geser ke atas dengan tiga jari, atau putar dua jari berlawanan arah jarum jam, untuk kontrol pembacaan sebelumnya. Lalu geser ke bawah atau ke atas untuk berpindah menurut item yang dipilih atau mengubah setelan yang dipilih. Lihat [](#reading).
 - **Menu SandFly**: Ketuk dengan tiga jari, geser ke atas lalu ke kanan, atau geser ke bawah lalu ke kanan. Lihat [](#commands).
-- **Kembali**: Geser ke bawah lalu ke kiri, atau usap bolak-balik dengan dua jari.
+- **Kembali**: Geser ke bawah lalu ke kiri, atau gosok dengan dua jari.
 - **Layar utama**: Geser ke atas lalu ke kiri, atau geser ke atas dari tepi bawah.
 - **Aplikasi terbaru**: Geser ke kiri lalu ke atas.
 - **Notifikasi**: Geser ke kanan lalu ke bawah.
@@ -139,7 +139,7 @@ Kolom **Telusuri** di bagian atas layar setelan utama mencari setelan dan perint
 
 Selagi Anda mengetik, daftar di bawah kolom menampilkan hasil sebagai ganti layar setelan, dan SandFly mengucapkan jumlah hasil yang ditemukan. Tombol **Telusuri** pada keyboard menutup keyboard. Kosongkan kolom untuk melihat layar setelan lagi.
 
-Setiap hasil memuat semua kata yang Anda ketik di judul atau deskripsinya, termasuk di dalam sebuah kata. Huruf besar/kecil dan aksen diabaikan. Setiap hasil menampilkan judulnya serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**. Saat kembali ke layar setelan utama, fokus berada pada hasil yang Anda pilih.
+Setiap hasil memuat semua kata yang Anda ketik di judul atau deskripsinya, termasuk di dalam sebuah kata. Huruf besar/kecil dan aksen diabaikan. Hasil dengan judul yang paling cocok muncul lebih dulu: judul yang sama persis dengan yang Anda ketik, judul yang diawali teks itu, judul yang memuat setiap kata sebagai kata utuh, lalu judul yang memuat setiap kata di dalam sebuah kata, lalu hasil yang kata-katanya ada di deskripsi. Kata dengan empat huruf atau lebih juga ditemukan meskipun salah ketik, seperti satu huruf yang salah, hilang, berlebih, atau tertukar (dua huruf pada kata dengan delapan huruf atau lebih); hasil ini muncul paling akhir. Setiap hasil menampilkan judulnya serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**. Saat kembali ke layar setelan utama, fokus berada pada hasil yang Anda pilih.
 
 **Gerakan**, **Pintasan keyboard**, **Perintah**, daftar perintah untuk sebuah gerakan, dan daftar **Tambahkan perintah** pada menu memiliki kolom **Telusuri** sendiri, yang cara kerjanya sama. Di **Gerakan** dan **Pintasan keyboard**, kolom ini mencari gerakan atau pintasan berdasarkan namanya atau perintah yang ditetapkan padanya.
 

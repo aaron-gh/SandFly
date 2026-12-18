@@ -23,10 +23,10 @@ Secara default, SandFly hanya menawarkan rilis stabil. Untuk mendapatkan build p
 SandFly menampilkan "Memeriksa pembaruan", lalu salah satu dari berikut ini:
 
 - "SandFly sudah versi terbaru".
-- Dialog **SandFly build** *nomor* **tersedia**, berisi perubahan di build baru. Untuk rilis stabil, perubahannya berupa catatan rilis. Untuk build pengembangan, berupa perubahan sejak build yang terinstal. Pilih **Instal** untuk menginstalnya, atau **Batal**.
+- Dialog **SandFly build** *nomor* **tersedia**, berisi perubahan di build baru. Untuk rilis stabil, perubahannya berupa catatan rilis. Untuk build pengembangan, perubahannya berupa perubahan sejak build yang terinstal. Pilih **Instal** untuk menginstalnya, atau **Batal**.
 - "Tidak dapat memeriksa pembaruan", saat GitHub tidak dapat dijangkau. Coba lagi nanti.
 
-Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggunya dan mencoba lagi, hingga satu menit.
+Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggu build itu dan mencoba lagi selama paling lama satu menit.
 
 ### Pemeriksaan pembaruan otomatis {#updates-automatic}
 
@@ -78,7 +78,7 @@ Untuk mengembalikan catatan penginstal sebagai instalasi biasa, jalankan `adb in
 
 #### Menyiapkan Shizuku {#updates-shizuku-setup}
 
-1. Instal Shizuku dan jalankan, sesuai petunjuk di aplikasi Shizuku. Pada Android 11 dan lebih baru, Shizuku dapat dijalankan dengan debugging nirkabel tanpa komputer. Pada perangkat yang di-root, Shizuku juga dapat dijalankan dengan root.
+1. Instal Shizuku dan jalankan, sesuai petunjuk di aplikasi Shizuku. Pada Android 11 dan yang lebih baru, Shizuku dapat dijalankan dengan debugging nirkabel tanpa komputer. Pada perangkat yang di-root, Shizuku juga dapat dijalankan dengan root.
 2. Aktifkan SandFly, atau nonaktifkan lalu aktifkan kembali jika sudah aktif.
 3. Saat SandFly dimulai ketika Shizuku sedang berjalan, Shizuku menampilkan dialog untuk mengizinkan SandFly. Pilih izinkan.
 
@@ -95,8 +95,8 @@ Tanpa Shizuku atau root, fitur-fitur berikut tidak tersedia atau bekerja secara 
 - **Output audio** > **Reset audio aksesibilitas setelah panggilan** hanya bekerja melalui Shizuku atau root. Memerlukan Android 13 atau lebih baru. Lihat [](#sound).
 - **Tombol volume** > **Pintasan tombol volume saat layar mati** hanya bekerja melalui Shizuku, bukan root. Lihat [](#buttons).
 - **Ringkasan** > **Gunakan ringkasan SandFly** membaca aplikasi terbaru dari sistem, dan menutup aplikasi, melalui Shizuku atau root. Tanpa keduanya, ringkasan SandFly, **Aplikasi sebelumnya**, dan **Aplikasi berikutnya** memakai aplikasi yang muncul di depan sejak SandFly dimulai. Alt+Tab dan membuka aplikasi di layar terpisah juga memerlukan Shizuku atau root. Lihat [](#display).
-- Tombol beralih pada panel setelan cepat SandFly, seperti Wi-Fi, Bluetooth, data seluler, dan mode pesawat, serta kontrol kecerahan, putar otomatis, cahaya malam, redup ekstra, warna, dan ukuran tampilan. Tanpa Shizuku atau root, beberapa tombol beralih akan membuka setelan sistem. Lihat [](#display).
-- Riwayat papan klip hanya dapat menambahkan teks yang disalin di aplikasi lain melalui Shizuku atau root, dengan **Tambahkan salinan dari aplikasi lain** di riwayat. Lihat [](#typing).
+- Tombol beralih pada panel setelan cepat SandFly, seperti Wi-Fi, Bluetooth, data seluler, dan mode pesawat, serta kontrol kecerahan, putar otomatis, Cahaya Malam, Ekstra redup, warna, dan ukuran tampilan. Tanpa Shizuku atau root, beberapa tombol beralih akan membuka setelan sistem. Lihat [](#display).
+- Riwayat papan klip hanya dapat menambahkan teks yang disalin di aplikasi lain melalui Shizuku atau root, dengan **Tambahkan salinan dari aplikasi lain** di **Setelan** riwayat papan klip. Lihat [](#typing).
 - Gboard memutar umpan balik tombolnya sendiri, seperti **Bergetar saat tombol ditekan**, saat Anda menjelajahi tombolnya. Fitur ini hanya bekerja melalui Shizuku atau root. Lihat [](#typing).
 - Perintah yang menjalankan pintasan aksesibilitas milik layanan aksesibilitas lain. Lihat [](#commands).
 - Perintah **Kotak aplikasi** dan **Kotak sistem**, serta **Tambahkan kotak sistem** di setelan panel setelan cepat. Tanpa Shizuku atau root, kotak hanya berfungsi jika ada di setelan cepat sistem, dan **Tambahkan kotak sistem** mencari kotak di setelan cepat sistem. Lihat [](#commands-categories) dan [](#display-quick-settings).

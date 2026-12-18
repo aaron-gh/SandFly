@@ -16,12 +16,12 @@ Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun 
 
 Sentuh layar dan gerakkan jari Anda. SandFly memfokuskan dan membacakan item di bawah jari Anda. Saat jari Anda bergerak di atas bagian layar yang kosong, SandFly memutar suara.
 
-SandFly menunggu sebentar setelah Anda menyentuh layar, untuk membedakan gerakan dari sentuhan, sebelum memfokuskan item di bawah jari Anda. Untuk mengubah waktu tunggu ini, buka **Sentuhan** > **Penundaan fokus**. Nilai default-nya adalah 0,1 detik. Setelan sentuhan dijelaskan di [](#touch).
+SandFly menunggu sebentar setelah Anda menyentuh layar, untuk membedakan gerakan dari sentuhan, sebelum memfokuskan item di bawah jari Anda. Untuk mengubah waktu tunggu ini, buka **Sentuhan** > **Penundaan fokus**. Nilai default adalah 0,1 detik. Setelan sentuhan dijelaskan di [](#touch).
 
 - Menyentuh area di antara ikon-ikon layar utama tidak membacakan halaman, seperti "Layar utama 1 dari 2". Menggeser tetap dapat mencapainya.
-- Jendela picture-in-picture, seperti video yang diputar di atas layar utama, diperlakukan sebagai satu item yang dinamai sesuai aplikasinya diikuti "picture in picture". Kontrol di dalam jendela tersebut menjadi tindakan pada item itu. Sentuhan tetap dapat mencapai setiap kontrol.
+- Jendela picture-in-picture, seperti video yang diputar di atas layar utama, diperlakukan sebagai satu item yang diberi nama aplikasi, diikuti "picture in picture". Kontrol di dalam jendela tersebut menjadi tindakan pada item itu. Sentuhan tetap dapat mencapai setiap kontrol.
 
-### Berpindah antar-item {#reading-move}
+### Berpindah antaritem {#reading-move}
 
 - Untuk pindah ke item berikutnya, geser ke kanan.
 - Untuk pindah ke item sebelumnya, geser ke kiri.
@@ -69,7 +69,7 @@ Untuk mengaktifkan item dengan mengangkat jari atau dengan satu ketukan, lihat [
 
 ### Kontrol pembacaan {#reading-controls}
 
-Kontrol pembacaan menentukan apa yang terjadi saat Anda menggeser ke atas atau ke bawah. Sebagian besar kontrol pembacaan berpindah berdasarkan jenis item atau bagian teks, seperti **Judul** atau **Kata**. Lainnya mengubah suatu setelan, seperti **Kecepatan bicara**.
+Kontrol pembacaan menentukan apa yang terjadi saat Anda menggeser ke atas atau ke bawah. Sebagian besar kontrol pembacaan berpindah berdasarkan jenis item atau bagian teks, seperti **Judul** atau **Kata**. Sebagian lagi mengubah setelan, seperti **Kecepatan bicara**.
 
 - Untuk memilih kontrol pembacaan berikutnya, geser ke bawah lalu ke atas, geser ke kanan atau ke bawah dengan tiga jari, atau putar searah jarum jam dengan dua jari.
 - Untuk memilih kontrol pembacaan sebelumnya, geser ke atas lalu ke bawah, geser ke kiri atau ke atas dengan tiga jari, atau putar berlawanan arah jarum jam dengan dua jari.
@@ -78,7 +78,7 @@ Kontrol pembacaan menentukan apa yang terjadi saat Anda menggeser ke atas atau k
 - Pada kontrol pembacaan yang mengubah nilai, seperti **Sesuaikan penggeser**, **Sesuaikan nilai**, dan **Kecepatan bicara**, arah geseran menentukan perubahannya, apa pun perintah yang dijalankan geseran tersebut: geseran ke atas atau ke kanan menaikkan nilai, sedangkan geseran ke bawah atau ke kiri menurunkannya. Ini berlaku untuk geseran lurus dengan satu hingga empat jari. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menaikkan nilai dan geseran ke kanan menurunkannya. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menaikkan nilai dan **Turunkan atau majukan kontrol pembacaan** menurunkannya.
 - Kontrol pembacaan **Gulir** juga mengikuti arah geseran lurus: geseran ke atas atau ke kanan menggulir maju, sedangkan geseran ke bawah atau ke kiri menggulir mundur. Dengan bahasa yang ditulis dari kanan ke kiri, geseran ke kiri menggulir maju dan geseran ke kanan menggulir mundur. Dengan gerakan lain, pintasan keyboard, dan perintah penampil braille, **Naikkan atau mundurkan kontrol pembacaan** menggulir maju dan **Turunkan atau majukan kontrol pembacaan** menggulir mundur.
 
-SandFly membacakan nama setiap kontrol pembacaan saat Anda memilihnya. Menggeser ke kanan dan ke kiri tetap berpindah antar-item apa pun kontrol pembacaan yang dipilih, kecuali saat menggunakan **Baris dan kolom** di dalam tabel.
+SandFly membacakan nama setiap kontrol pembacaan saat Anda memilihnya. Menggeser ke kanan dan ke kiri tetap berpindah antaritem apa pun kontrol pembacaan yang dipilih, kecuali saat menggunakan **Baris dan kolom** di dalam tabel.
 
 Kontrol pembacaan yang hanya cocok untuk item tertentu, seperti **Tindakan** pada item yang memiliki tindakan atau **Baris dan kolom** di dalam tabel, hanya muncul di daftar pada tempat yang sesuai. **Kontrol pembacaan** > **Ubah kontrol pembacaan secara otomatis**, yang aktif secara default, otomatis memilih kontrol pembacaan tersebut saat fokus berpindah ke item yang menggunakannya, seperti **Tindakan**, **Sesuaikan penggeser**, **Sesuaikan nilai**, atau **Periksa tata bahasa**. Saat fokus meninggalkan item itu, SandFly kembali memilih kontrol pembacaan sebelumnya. Nonaktifkan agar kontrol pembacaan yang Anda pilih tetap dipertahankan. Di dalam tabel, **Baris dan kolom** dipilih secara otomatis seperti ini hanya jika **Navigasi** > **Beralih ke navigasi tabel dalam tabel** aktif.
 
@@ -136,7 +136,7 @@ SandFly dapat membacakan setiap item satu per satu dan menggulir daftar sambil m
 
 - **Baca dari atas**: membaca mulai dari item pertama di layar.
 - **Baca dari item yang difokuskan**: membaca mulai dari item yang difokuskan. Perintah ini ada di menu SandFly secara default.
-- **Baca dari item yang difokuskan menurut kontrol pembacaan**: membaca mulai dari item yang difokuskan, lalu hanya membacakan item yang sesuai dengan kontrol pembacaan yang dipilih, misalnya setiap judul atau setiap tautan. Kontrol pembacaan yang tidak berpindah antar-item sejenis akan membacakan semua item.
+- **Baca dari item yang difokuskan menurut kontrol pembacaan**: membaca mulai dari item yang difokuskan, lalu hanya membacakan item yang sesuai dengan kontrol pembacaan yang dipilih, misalnya setiap judul atau setiap tautan. Kontrol pembacaan yang tidak berpindah antaritem sejenis akan membacakan semua item.
 
 Perintah-perintah ini berada di kategori perintah **Membaca** dan tidak memiliki gerakan secara default. Anda dapat menjalankannya dari menu SandFly yang dibuka dengan ketukan tiga jari, atau menetapkannya ke gerakan maupun pintasan keyboard. Lihat [](#commands).
 
@@ -170,9 +170,9 @@ Jika tidak ada yang dapat digulir ke arah tersebut di layar, seperti di akhir da
 
 Perintah berikut, di kategori **Gulir**, tidak memiliki gerakan secara default:
 
-- **Gulir ke paling atas** dan **Gulir ke paling bawah** menggulir daftar yang difokuskan ke awal atau akhirnya, halaman demi halaman, lalu memfokuskan item pertama atau terakhirnya. Sentuhan, gerakan, atau penekanan tombol akan menghentikannya. Tidak tersedia di jam tangan.
+- **Gulir ke paling atas** dan **Gulir ke paling bawah** menggulir daftar yang difokuskan ke awal atau akhir daftar, halaman demi halaman, lalu memfokuskan item pertama atau terakhir. Sentuhan, gerakan, atau penekanan tombol akan menghentikannya. Tidak tersedia di jam tangan.
 - **Segarkan** menggulir daftar ke bagian atas lalu menariknya ke bawah. Memerlukan Android 13 atau yang lebih baru.
-- **Perbesar** dan **Perkecil** merenggangkan atau mencubitkan dua jari pada item yang difokuskan, atau di tengah layar jika tidak ada fokus, seperti pada peta, foto, dan sebagian layar utama. Jari bergerak di sepanjang sisi item yang lebih panjang, berjarak setidaknya 3 cm dan tetap di dalam layar. Perintah ini memerlukan Android 11 atau yang lebih baru.
+- **Perbesar** dan **Perkecil** merentangkan atau menjepit dua jari pada item yang difokuskan, atau di tengah layar jika tidak ada fokus, seperti pada peta, foto, dan sebagian layar utama. Jari bergerak di sepanjang sisi item yang lebih panjang, berjarak setidaknya 3 cm dan tetap di dalam layar. Perintah ini memerlukan Android 11 atau yang lebih baru.
 
 Saat Anda menggulir dengan dua jari, SandFly memutar suara gulir dan getaran ringan untuk setiap item yang terlewati. Nada suara gulir semakin tinggi dari bagian atas daftar ke bagian bawah. Saat SandFly sendiri menggulir untuk mencapai item berikutnya, tidak ada suara. Untuk setelan suara dan getaran, lihat [](#sound).
 
@@ -203,7 +203,7 @@ Kontrol pembacaan **Baris** dan **Kolom** hanya berpindah per baris atau hanya p
 
 **Navigasi** > **Beralih ke navigasi tabel dalam tabel**, yang nonaktif secara default, memilih **Baris dan kolom** saat fokus memasuki tabel.
 
-Kontrol pembacaan tabel hanya muncul dalam daftar saat berada di dalam tabel. Di Google Sheets, SandFly memperlakukan kisi sel sebagai tabel, sehingga kontrol pembacaan dan perintah tabel berpindah antar-sel, dan tindakan pada sebuah sel mencakup **Edit sel** dan **Sisipkan rumus**.
+Kontrol pembacaan tabel hanya muncul dalam daftar saat berada di dalam tabel. Di Google Sheets, SandFly memperlakukan kisi sel sebagai tabel, sehingga kontrol pembacaan dan perintah tabel berpindah antarsel, dan tindakan pada sebuah sel mencakup **Edit sel** dan **Sisipkan rumus**.
 
 Apakah SandFly membacakan nomor baris dan kolom serta header kolom bersama setiap sel diatur oleh **Panjang respons** > **Ucapkan nomor baris dan kolom** dan **Baca header kolom**. Lihat [](#verbosity). Perintah keyboard yang membacakan header baris dan kolom dijelaskan di [](#keyboards).
 
@@ -214,18 +214,18 @@ SandFly dapat membacakan item yang ditambahkan aplikasi ke sebuah daftar selagi 
 1. Pindahkan fokus ke sebuah item di daftar itu.
 2. Buka Menu SandFly lalu pilih **Baca item baru dalam daftar ini**.
 
-SandFly lalu membacakan setiap item yang ditambahkan ke daftar itu setiap kali aplikasinya menampilkan daftar tersebut, juga setelah aplikasi atau ponsel dimulai ulang. Untuk berhenti, pilih **Berhenti membaca item baru dalam daftar ini** di Menu SandFly pada sebuah item di daftar itu.
+SandFly lalu membacakan setiap item yang ditambahkan ke daftar itu setiap kali aplikasi menampilkan daftar tersebut, juga setelah aplikasi atau ponsel dimulai ulang. Untuk berhenti, pilih **Berhenti membaca item baru dalam daftar ini** di Menu SandFly pada sebuah item di daftar itu.
 
 Item ini ada di Menu SandFly hanya jika item yang difokuskan berada di dalam daftar atau merupakan daftar. Untuk mengeluarkannya dari menu, hapus item ini di **Menu SandFly**. Lihat [](#commands-edit-menu).
 
-Perintah **Baca item baru dalam daftar ini**, di kategori **Membaca**, melakukan hal yang sama untuk daftar item yang difokuskan: mengaktifkan pembacaan item baru daftar itu, atau menonaktifkannya jika item barunya sudah dibacakan. Di luar daftar, perintah ini mengucapkan **Tidak berada di daftar**. Secara default, perintah ini tidak memiliki gerakan atau pintasan keyboard.
+Perintah **Baca item baru dalam daftar ini**, di kategori **Membaca**, melakukan hal yang sama untuk daftar item yang difokuskan: mengaktifkan pembacaan item baru daftar itu, atau menonaktifkannya jika item baru daftar itu sudah dibacakan. Di luar daftar, perintah ini mengucapkan **Tidak berada di daftar**. Secara default, perintah ini tidak memiliki gerakan atau pintasan keyboard.
 
 - Item baru dibacakan setelah ucapan yang sedang berlangsung, satu per satu dan paling banyak dua item setiap detik. Jika item yang datang lebih banyak daripada yang dapat dibacakan SandFly, item terlama yang menunggu dilewati, sehingga paling banyak lima item yang menunggu.
 - Memindahkan fokus atau ucapan lain yang Anda picu akan menghentikan item yang sedang dibacakan; item baru berikutnya dibacakan setelahnya.
 - SandFly membandingkan baris di layar dengan baris sebelumnya. Daftar yang menambahkan item di akhir maupun di atas sama-sama berfungsi. Item yang teksnya berubah, seperti penghitung hadiah, tidak dibacakan lagi.
 - Baris yang muncul karena Anda menggulir daftar tidak dibacakan.
 
-**Panjang respons** > **Baca item baru dalam daftar** mencantumkan daftar yang item barunya dibacakan, dengan nama aplikasi setiap daftar. Ketuk dua kali sebuah daftar lalu pilih **Hapus**, atau gunakan **Hapus** di **Tindakan**-nya, untuk berhenti membacakan item barunya. **Hapus semua daftar**, di bagian akhir, menghapus semua daftar.
+**Panjang respons** > **Baca item baru dalam daftar** mencantumkan daftar yang item barunya dibacakan, dengan nama aplikasi setiap daftar. Untuk berhenti membacakan item baru sebuah daftar, ketuk dua kali daftar itu lalu pilih **Hapus**, atau gunakan **Hapus** di **Tindakan** daftar itu. **Hapus semua daftar**, di bagian akhir, menghapus semua daftar.
 
 #### Memantau item yang difokuskan {#reading-monitor-item}
 
@@ -251,7 +251,7 @@ Perintah **Pindah ke item di bawah** dan **Pindah ke item di atas** melakukan pe
 
 #### Penanda tempat {#reading-place-markers}
 
-Penanda tempat menandai item di layar yang ingin Anda datangi lagi, seperti judul di halaman web, kolom pesan di chat, atau satu pesan. Setiap layar aplikasi memiliki penandanya sendiri, bernomor 1 sampai 10. Layar adalah activity aplikasi, sehingga di beberapa aplikasi, seperti WhatsApp, semua chat berbagi satu set berisi 10 penanda. Di halaman web dalam browser, setiap halaman memiliki penandanya sendiri.
+Penanda tempat menandai item di layar yang ingin Anda datangi lagi, seperti judul di halaman web, kolom pesan di chat, atau satu pesan. Setiap layar aplikasi memiliki penanda sendiri, bernomor 1 sampai 10. Layar adalah activity aplikasi, sehingga di beberapa aplikasi, seperti WhatsApp, semua chat berbagi satu set berisi 10 penanda. Di halaman web dalam browser, setiap halaman memiliki penanda sendiri.
 
 Perintahnya ada di kategori **Penanda tempat**. Secara default, tidak ada yang memiliki gerakan atau pintasan keyboard.
 
@@ -271,11 +271,11 @@ Penanda menyimpan teks item yang ditandainya, tetapi tidak menyimpan apa yang di
 
 #### Mengelola penanda tempat {#reading-place-markers-manage}
 
-**Penanda tempat**, di setelan SandFly, mencantumkan layar yang memiliki penanda. Perintah **Kelola penanda tempat**, di kategori **Penanda tempat**, membuka daftar yang sama dengan layar tempat perintah dijalankan di urutan pertama, dengan nama **Layar ini**. Layar lainnya menyusul, dimulai dari yang paling baru digunakan. Setiap layar menampilkan nama aplikasinya, nama layarnya, dan jumlah penandanya. Nama layar adalah judul jendelanya, atau judul halaman di browser, saat penanda terakhir kali dipasang di layar itu. Jika tidak ada judul, namanya adalah nama layar aplikasi, seperti **Conversation**, atau **Halaman** di browser.
+**Penanda tempat**, di setelan SandFly, mencantumkan layar yang memiliki penanda. Perintah **Kelola penanda tempat**, di kategori **Penanda tempat**, membuka daftar yang sama dengan layar tempat perintah dijalankan di urutan pertama, dengan nama **Layar ini**. Layar lainnya menyusul, dimulai dari yang paling baru digunakan. Setiap layar menampilkan nama aplikasi, nama layar, dan jumlah penanda. Nama layar adalah judul jendela, atau judul halaman di browser, saat penanda terakhir kali dipasang di layar itu. Jika tidak ada judul, namanya adalah nama layar aplikasi, seperti **Conversation**, atau **Halaman** di browser.
 
-- Ketuk dua kali sebuah layar untuk mencantumkan penandanya, dengan nomor dan teks setiap penanda. Penanda pada item tanpa teks menampilkan perannya, seperti **Tombol**.
+- Ketuk dua kali sebuah layar untuk mencantumkan penanda di layar itu, dengan nomor dan teks setiap penanda. Penanda pada item tanpa teks menampilkan perannya, seperti **Tombol**.
 - Ketuk dua kali sebuah penanda lalu pilih **Hapus penanda** untuk menghapusnya. **Hapus penanda** juga ada di **Tindakan** setiap penanda.
-- **Hapus semua penanda di layar ini** menghapus penanda sebuah layar, setelah Anda mengonfirmasi jika penandanya lebih dari satu. Perintah ini ada di akhir daftar penanda layar itu dan di **Tindakan** setiap layar dalam daftar.
+- **Hapus semua penanda di layar ini** menghapus penanda sebuah layar, setelah Anda mengonfirmasi jika penanda lebih dari satu. Perintah ini ada di akhir daftar penanda layar itu dan di **Tindakan** setiap layar dalam daftar.
 - **Hapus semua penanda**, di akhir daftar, menghapus penanda di setiap layar setelah Anda mengonfirmasi.
 
 Daftar ini tidak dapat dibuka saat ponsel terkunci.
@@ -335,7 +335,7 @@ SandFly membacakan matematika di aplikasi apa pun:
 
 Notasi sains juga dibacakan:
 
-- **Kimia**, dari `\ce{…}` LaTeX: "2 H 2 ditambah O 2 menghasilkan 2 H 2 O", muatan seperti "S O 4 2 minus", wujud zat seperti "larutan", dan panah kesetimbangan.
+- **Kimia**, dari `\ce{…}` LaTeX: "2 H 2 plus O 2 menghasilkan 2 H 2 O", muatan seperti "S O 4 2 minus", wujud zat seperti "larutan", dan panah kesetimbangan.
 - **Satuan** setelah angka, dari `\SI{…}{…}`, `\qty`, `\si`, `\unit`, `\mathrm{m/s^2}`, atau teks yang diketik seperti 9.8 m/s²: "9,8 meter per detik kuadrat".
 - **Vektor**: huruf tebal ("v tebal"), panah ("vektor v"), topi ("i topi"), "dot" dan "cross" di antara vektor, serta "besar dari" di antara garis tegak.
 - **Fisika**: turunan, seperti "turunan y terhadap x" dan "turunan parsial kedua f terhadap x", `\dv`, `\pdv`, `\abs`, `\norm`, dan `\braket` dari paket physics, notasi Dirac ("bra psi", "ket psi"), serta nuklida ("C 14, nomor atom 6").
@@ -348,7 +348,7 @@ Bagian pendek dibacakan dalam bentuk singkat, seperti "x kuadrat", "a per b", da
 **Jelajahi matematika** berpindah di antara bagian-bagian persamaan dalam item yang difokuskan, seperti MathCAT di NVDA. Pilih **Matematika dan sains** > **Jelajahi matematika** di menu SandFly, atau gunakan perintah **Jelajahi matematika** dari grup **Membaca** di **Perintah**. SandFly mengucapkan "Penjelajah matematika" dan bagian pertama.
 
 - Geser ke kanan atau ke kiri: bagian berikutnya atau sebelumnya pada tingkat yang sama, seperti suku berikutnya dari sebuah penjumlahan. Setelah bagian terakhir dari pecahan, akar, atau bagian lain, penjelajah keluar dari bagian itu dan berlanjut, seperti "keluar dari pembilang, di penyebut, 2".
-- Geser ke bawah: masuk ke bagian saat ini, seperti "di pembilang, x ditambah 1". Angka atau nama yang terdiri dari beberapa karakter, seperti 365 atau sin, dimasuki karakter demi karakter.
+- Geser ke bawah: masuk ke bagian saat ini, seperti "di pembilang, x plus 1". Angka atau nama yang terdiri dari beberapa karakter, seperti 365 atau sin, dimasuki karakter demi karakter.
 - Geser ke atas: kembali keluar ke bagian yang melingkupinya.
 - Ketuk dua kali: membacakan seluruh persamaan.
 
@@ -376,7 +376,7 @@ Hanya tombol-tombol ini tanpa Ctrl, Alt, atau tombol SandFly yang diambil alih; 
 - Tombol routing: berpindah ke bagian persamaan di bawahnya.
 - Kembali: mengakhiri penjelajah.
 
-Menggeser tampilan berpindah di sepanjang persamaan. Gerakan, tombol, atau perintah penampil lainnya mengakhiri penjelajah, lalu menjalankan fungsinya. Tombol dan perintah yang sama juga berpindah di dalam grafik dan sekuens, yang titik atau kodon saat ini ditampilkan di penampil dalam bentuk kata.
+Menggeser tampilan berpindah di sepanjang persamaan. Gerakan, tombol, atau perintah penampil lainnya mengakhiri penjelajah, lalu menjalankan fungsinya. Tombol dan perintah yang sama juga berpindah di dalam diagram dan sekuens, yang titik atau kodon saat ini ditampilkan di penampil dalam bentuk kata.
 
 Pada item yang berisi sekuens DNA, RNA, atau protein dan tidak berisi matematika, **Matematika dan sains** memiliki **Jelajahi sekuens**: geser ke kanan atau ke kiri berpindah kodon demi kodon, seperti "kodon 1, A T G, metionin", atau asam amino demi asam amino dalam protein; geser ke bawah masuk ke dalam kodon basa demi basa, dan ketuk dua kali memberikan jenis, panjang, jumlah kodon, dan kandungan GC.
 
@@ -386,23 +386,23 @@ Pada item yang berisi teks, penjelajah membacakan LaTeX di dalamnya, atau jika t
 
 **Matematika dan sains** di menu SandFly juga memiliki **Salin sebagai LaTeX**, **Salin sebagai braille Nemeth**, dan **Salin sebagai teks biasa**, seperti x² + √2. Item **Matematika dan sains** muncul jika item yang difokuskan berisi matematika atau sekuens. Untuk menulis matematika, lihat [](#typing-math).
 
-### Grafik {#reading-charts}
+### Diagram {#reading-charts}
 
-**Jelajahi grafik** berpindah di antara data sebuah grafik. Pilih **Matematika dan sains** > **Jelajahi grafik** di menu SandFly, atau gunakan perintah **Jelajahi grafik** dari grup **Membaca** di **Perintah**. SandFly menemukan data di:
+**Jelajahi diagram** berpindah di antara data sebuah diagram. Pilih **Matematika dan sains** > **Jelajahi diagram** di menu SandFly, atau gunakan perintah **Jelajahi diagram** dari grup **Membaca** di **Perintah**. SandFly menemukan data di:
 
 - tabel angka, dengan label di kolom pertama dan satu seri di setiap kolom angka;
-- grafik yang batang, titik, atau irisannya diberi label nilainya, seperti yang dilakukan pustaka grafik aksesibel seperti Highcharts di halaman web;
+- diagram yang batang, titik, atau juringnya diberi label nilainya, seperti yang dilakukan pustaka diagram aksesibel seperti Highcharts di halaman web;
 - daftar nilai berlabel dalam teks, seperti "Jan: 32, Feb: 40, Mar: 28";
-- deskripsi item yang dinamai sebagai grafik, dengan nilai dalam daftar seperti "Terjaga 19%, REM 6%, Ringan 50%, Nyenyak 23%", seperti di Samsung Health;
-- grafik yang digambar sebagai gambar, atau item aplikasi yang deskripsinya diawali "Chart" atau yang ID sumber dayanya menyebut grafik, tanpa data dalam deskripsinya: dibaca oleh layanan AI untuk deskripsi gambar, jika AI di perangkat merespons atau **Deskripsikan gambar** boleh mengirim gambar ke layanan tersebut. SandFly memutar nada progres selama menunggu.
+- deskripsi item yang dinamai sebagai diagram, dengan nilai dalam daftar seperti "Terjaga 19%, REM 6%, Ringan 50%, Nyenyak 23%", seperti di Samsung Health;
+- diagram yang digambar sebagai gambar, atau item aplikasi yang deskripsinya diawali "Chart" atau yang ID sumber dayanya menyebut diagram, tanpa data dalam deskripsinya: dibaca oleh layanan AI untuk deskripsi gambar, jika AI di perangkat merespons atau **Deskripsikan gambar** boleh mengirim gambar ke layanan tersebut. SandFly memutar nada progres selama menunggu.
 
-SandFly mengucapkan "Penjelajah grafik" dan isi grafik: jenisnya, judulnya, jumlah batang, titik, atau irisan, nilai terendah dan tertinggi beserta labelnya, dan apakah nilainya naik, turun, atau tidak menunjukkan tren yang jelas; untuk diagram lingkaran, irisan terbesar dan porsinya. Lalu:
+SandFly mengucapkan "Penjelajah diagram" dan isi diagram: jenisnya, judulnya, jumlah batang, titik, atau juring, nilai terendah dan tertinggi beserta labelnya, dan apakah nilainya naik, turun, atau tidak menunjukkan tren yang jelas; untuk diagram lingkaran, juring terbesar dan porsinya. Lalu:
 
-- Geser ke kanan atau ke kiri: titik berikutnya atau sebelumnya, seperti "Feb, 40", dengan nada yang tingginya naik sesuai nilainya, dari 220 Hz untuk nilai terendah grafik hingga 1760 Hz untuk nilai tertinggi. Pada grafik garis, perubahan dari titik sebelumnya menyusul, seperti "naik 8"; pada diagram lingkaran, porsi irisan, seperti "25 persen".
+- Geser ke kanan atau ke kiri: titik berikutnya atau sebelumnya, seperti "Feb, 40", dengan nada yang tingginya naik sesuai nilainya, dari 220 Hz untuk nilai terendah diagram hingga 1760 Hz untuk nilai tertinggi. Pada diagram garis, perubahan dari titik sebelumnya menyusul, seperti "naik 8"; pada diagram lingkaran, porsi juring, seperti "25 persen".
 - Geser ke bawah atau ke atas: seri berikutnya atau sebelumnya, pada titik yang sama, seperti "seri 2 dari 3, Osaka".
 - Ketuk dua kali: memutar seri sebagai nada, satu untuk setiap titik, sebagai grafik audio.
 
-Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah. Item **Matematika dan sains** menawarkan **Jelajahi grafik** jika item yang difokuskan berisi data grafik, merupakan gambar yang dinamai sebagai grafik, seperti "Grafik batang penjualan", atau merupakan grafik suatu aplikasi, seperti "Chart, Blood oxygen"; perintahnya mencoba gambar apa pun.
+Gerakan lain apa pun, atau memindahkan fokus ke item lain, mengakhiri penjelajah. Item **Matematika dan sains** menawarkan **Jelajahi diagram** jika item yang difokuskan berisi data diagram, merupakan gambar yang dinamai sebagai diagram, seperti "Diagram batang penjualan", atau merupakan diagram suatu aplikasi, seperti "Chart, Blood oxygen"; perintahnya mencoba gambar apa pun.
 
 ### Menyalin teks dari layar {#reading-copy-text}
 
@@ -431,11 +431,11 @@ Layar **Navigasi** di setelan SandFly memiliki setelan berikut:
 - **Ucapkan item sebelum digulir hingga terlihat**: Item yang sebagian berada di luar layar dibacakan sebelum daftar digulir. Nonaktif secara default. Lihat [](#reading-scroll-swipes).
 - **Gulir lebih awal ke item berikutnya**: Daftar digulir lebih awal selagi item terakhir di layar dibacakan. Aktif secara default.
 - **Ucapkan item berikutnya saat menggulir**: Item berikutnya dibacakan segera setelah muncul di layar. Aktif secara default.
-- **Fokuskan teks di dalam item secara terpisah**: teks dan status mana di dalam sebuah item yang mendapat fokusnya sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Mengaktifkan potongan teks di dalam sebuah item akan mengaktifkan item itu. Perintah **Fokuskan teks di dalam item secara terpisah**, di kategori **Navigasi**, berpindah di antara pilihan dan membacakan pilihan yang dipilih.
-  - **Nonaktif**, default-nya: item dibacakan sebagai satu kesatuan.
-  - **Hanya teks yang tidak ada di label item**: potongan teks atau status mendapat fokusnya sendiri hanya jika item belum mengucapkannya, seperti saat aplikasi memberi item label yang tidak memuat teks yang ditampilkan di dalamnya. Huruf besar kecil, tanda baca, dan spasi diabaikan saat membandingkan. Item tetap mendapat fokusnya.
-  - **Selalu**: setiap potongan teks dan setiap status mendapat fokusnya sendiri. Item itu sendiri tetap mendapat fokus hanya jika memiliki teks, status, atau tindakannya sendiri.
-- **Fokuskan tombol tanpa label di dalam item**: tombol tanpa label di dalam item lain, seperti gambar tanpa label yang dibuat aplikasi dapat diklik di dalam baris yang dapat diklik, mendapat fokusnya sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Tombol ini dibacakan seperti tombol tanpa label lainnya, dan dapat diberi label khusus. Lihat [](#scripts-labels). Nonaktif secara default. Tombol berlabel di dalam item selalu mendapat fokusnya sendiri.
+- **Fokuskan teks di dalam item secara terpisah**: teks dan status mana di dalam sebuah item yang mendapat fokus sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Mengaktifkan potongan teks di dalam sebuah item akan mengaktifkan item itu. Perintah **Fokuskan teks di dalam item secara terpisah**, di kategori **Navigasi**, berpindah di antara pilihan dan membacakan pilihan yang dipilih.
+  - **Nonaktif**, default: item dibacakan sebagai satu kesatuan.
+  - **Hanya teks yang tidak ada di label item**: potongan teks atau status mendapat fokus sendiri hanya jika item belum mengucapkannya, seperti saat aplikasi memberi item label yang tidak memuat teks yang ditampilkan di dalamnya. Huruf besar kecil, tanda baca, dan spasi diabaikan saat membandingkan. Item itu sendiri tetap mendapat fokus.
+  - **Selalu**: setiap potongan teks dan setiap status mendapat fokus sendiri. Item itu sendiri tetap mendapat fokus hanya jika memiliki teks, status, atau tindakannya sendiri.
+- **Fokuskan tombol tanpa label di dalam item**: tombol tanpa label di dalam item lain, seperti gambar tanpa label yang dibuat aplikasi dapat diklik di dalam baris yang dapat diklik, mendapat fokus sendiri, sehingga Anda dapat menjangkaunya dengan geseran dan sentuhan. Tombol ini dibacakan seperti tombol tanpa label lainnya, dan dapat diberi label khusus. Lihat [](#scripts-labels). Nonaktif secara default. Tombol berlabel di dalam item selalu mendapat fokus sendiri.
 - **Beralih ke navigasi tabel dalam tabel**: **Baris dan kolom** dipilih saat fokus memasuki tabel. Nonaktif secara default. Lihat [](#reading-tables).
 - **Mode penjelajahan cerdas** dan **Ingat mode penjelajahan di setiap aplikasi**: Lihat [](#web).
 - **Langkah penggeser** dan **Lewati langkah yang tidak mengubah nilai**, di bawah **Penggeser**: Lihat [](#reading-sliders).
@@ -443,7 +443,7 @@ Layar **Navigasi** di setelan SandFly memiliki setelan berikut:
 
 #### Telegram {#reading-telegram}
 
-Di Telegram dan aplikasi turunannya, seperti Nekogram:
+Di Telegram dan aplikasi turunan Telegram, seperti Nekogram:
 
 - Dengan **Navigasi** > **Bacakan kutipan balasan Telegram bersama pesannya** aktif (setelan default), SandFly membacakan kutipan pesan yang dibalas bersama pesan balasannya, setelah waktu, sebagai "membalas" diikuti pengirim dan teksnya. Kutipan tidak mendapat fokus tersendiri. Untuk melihat pesan yang dikutip, gunakan **Buka pesan yang dikutip** di tindakan pesan. Nonaktifkan setelan ini agar kutipan menjadi item tersendiri. Saat setelan ini nonaktif, **Buka pesan yang dikutip** tidak tersedia.
 - Tombol Bagikan di samping setiap pesan dalam saluran tidak difokuskan saat Anda menggeser atau menyentuh layar. Tombol ini berada di tindakan pesan, dengan nama yang diberikan Telegram, seperti **Bagikan**.
