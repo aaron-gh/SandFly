@@ -182,6 +182,77 @@ class JumpToNextRowTest {
   }
 
 
+  @Test
+  fun readsLabelsInBreadthFirstOrderAndPrefersDescriptions() {
+    val root = node()
+    val branch = node(root)
+    node(branch).text = "Grandchild"
+    val sibling = node(root).apply {
+      text = "Sibling"
+      contentDescription = "Description"
+    }
+    assertEquals("Description", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = null
+    assertEquals("Sibling", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = ""
+    assertEquals("Grandchild", FocusProcessorForLogicalNavigation.firstText(root))
+    root.text = "Parent"
+    assertEquals("Parent", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
+  @Test
+  fun theRootCountsTowardsTheTwelveLabels() {
+    val root = node()
+    val siblings = List(12) { node(root) }
+    siblings[11].text = "Thirteenth"
+    assertEquals("", FocusProcessorForLogicalNavigation.firstText(root))
+    siblings[10].text = "Twelfth"
+    assertEquals("Twelfth", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
+  @Test
+  fun onlyTwoMissingRowsSuggestAnIncompleteBatch() {
+    val rows = List(5) { node() }
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(emptyList()) { false })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { true })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { it != rows[0] })
+    var reads = 0
+    assertTrue(FocusProcessorForLogicalNavigation.missingSiblings(rows) {
+      reads++
+      it == rows[1]
+    })
+    assertEquals(3, reads)
+  }
+
+  @Test
+  fun reusesBoundsOnlyForTheSameVisibleDirectRowInACompleteColumn() {
+    val list = numberedList()
+    val pivot = numberedRow(list, 8, 0).apply { text = "Row" }
+    val next = numberedRow(list, 9, 40)
+    val fresh = AccessibilityNodeInfoCompat.obtain(pivot)
+    val rows = listOf(fresh, next)
+    fun same() = FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, true)
+    assertTrue(same() === fresh)
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, false))
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, listOf(fresh), pivot, true))
+    fresh.isVisibleToUser = false
+    assertNull(same())
+    fresh.isVisibleToUser = true
+    fresh.isHeading = true
+    assertNull(same())
+    fresh.isHeading = false
+    fresh.text = "Replacement"
+    assertNull(same())
+    fresh.text = "Row"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertNull(same())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    assertTrue(same() === fresh)
+    fresh.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+    assertNull(same())
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,
@@ -402,6 +473,26 @@ class JumpToNextRowTest {
     val item = node()
     node(item).unwrap().className = "android.widget.SeekBar"
     assertTrue(FocusProcessorForLogicalNavigation.hasPartsTakingFocus(item, item))
+  }
+
+  @Test
+  fun doesNotScrollAgainWhenFocusMovedOrTheRowWasRebound() {
+    val pivot = node().apply { text = "Original" }
+    val current = AccessibilityNodeInfoCompat.obtain(pivot)
+    fun same() = FocusProcessorForLogicalNavigation.samePivotAfterRowDetached(pivot, current)
+    assertFalse(same())
+    current.isAccessibilityFocused = true
+    assertTrue(same())
+    current.isVisibleToUser = false
+    assertFalse(same())
+    current.isVisibleToUser = true
+    current.text = "Replacement"
+    assertFalse(same())
+    val other = node().apply {
+      text = "Original"
+      isAccessibilityFocused = true
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.samePivotAfterRowDetached(pivot, other))
   }
 
   @Test
@@ -1152,6 +1243,107 @@ class JumpToNextRowTest {
     node(clickable)
     node(clickable)
     assertEquals(other, FocusProcessorForLogicalNavigation.itemParentOf(other, node()))
+  }
+
+  private fun stalledList() = listViewOpenedAt(0).also { (list, rows) ->
+    list.unwrap().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      setBoundsInScreen(Rect(0, 10, 100, 100))
+      setBoundsInParent(Rect(0, 0, 100, 100))
+      removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+    }
+    rows[0].unwrap().collectionItemInfo = null
+  }
+
+  private fun recover(
+    list: AccessibilityNodeInfoCompat,
+    pivot: AccessibilityNodeInfoCompat,
+    origin: AccessibilityNodeInfoCompat = list,
+    row: Int = 2,
+  ) = FocusProcessorForLogicalNavigation.canRecoverForwardPage(
+    list, pivot, FocusProcessorForLogicalNavigation.ListRow(origin, row, 1)
+  )
+
+  @Test
+  fun onlyTheSameSwipesFirstRetryOnTheSameListWaitsForItsPage() {
+    val list = stalledList().first
+    val from = FocusProcessorForLogicalNavigation.ListRow(list, 2, 1)
+    fun retry(attempt: Int = 1, serial: Int = 7, target: AccessibilityNodeInfoCompat = list) =
+      FocusProcessorForLogicalNavigation.followsPageRecovery(attempt, serial, 7, target, from)
+    assertTrue(retry())
+    assertFalse(retry(attempt = 0))
+    assertFalse(retry(attempt = 2))
+    assertFalse(retry(serial = 8))
+    assertFalse(retry(target = stalledList().first))
+    assertFalse(FocusProcessorForLogicalNavigation.followsPageRecovery(1, 7, 7, list, null))
+  }
+
+  @Test
+  fun recoveryRequiresAnUnmovedFocusAndTimeToStartScrollingAfterTheActionReturned() {
+    val pivot = stalledList().second[2]
+    val start = Rect().also { pivot.getBoundsInScreen(it) }
+    fun unchanged(elapsed: Long = 200, sinceAnswer: Long = 180, events: Int = 0) =
+      FocusProcessorForLogicalNavigation.unchangedPage(elapsed, sinceAnswer, events, pivot, start)
+    assertFalse(unchanged())
+    pivot.unwrap().isAccessibilityFocused = true
+    assertTrue(unchanged())
+    assertFalse(unchanged(elapsed = 160, sinceAnswer = 155))
+    assertFalse(unchanged(elapsed = 800, sinceAnswer = 20))
+    assertFalse(unchanged(events = 1))
+    pivot.unwrap().setBoundsInScreen(Rect(start).apply { offset(0, -1) })
+    assertFalse(unchanged())
+    pivot.unwrap().setBoundsInScreen(start)
+    pivot.unwrap().isVisibleToUser = false
+    assertFalse(unchanged())
+  }
+
+  @Test
+  fun recoverOnlyWhereAVisibleSecondRowCanKeepThePivotOnScreen() {
+    val (list, rows) = stalledList()
+    assertTrue(recover(list, rows[2]))
+    assertFalse(recover(list, rows[1], row = 1))
+    assertFalse(recover(list, rows[2], origin = stalledList().first))
+    assertFalse(recover(list, rows[2], row = 3))
+    rows[1].unwrap().isVisibleToUser = false
+    assertFalse(recover(list, rows[2]))
+    rows[1].unwrap().isVisibleToUser = true
+    rows[1].unwrap().setBoundsInScreen(Rect(0, 20, 100, 45))
+    assertFalse(recover(list, rows[2]))
+    rows[1].unwrap().setBoundsInScreen(Rect(0, 10, 100, 30))
+    assertFalse(recover(list, rows[2]))
+  }
+
+  @Test
+  fun noRecoveryOutsideTheStartOrWithoutAnotherPosition() {
+    val (list, rows) = stalledList()
+    fun allowed() = recover(list, rows[2])
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+    assertFalse(allowed())
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_BACKWARD)
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    assertFalse(allowed())
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_FORWARD)
+    list.unwrap().removeAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertFalse(allowed())
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertTrue(allowed())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(3, 1, false)
+    assertFalse(allowed())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(14, 2, false)
+    assertFalse(allowed())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(14, 1, false)
+    list.unwrap().setBoundsInScreen(Rect(0, 0, 100, 100))
+    assertFalse(allowed())
+  }
+
+  @Test
+  fun noRecoveryWithAnUnknownAnchorOrControlsWithinThePivot() {
+    val (list, rows) = stalledList()
+    node(rows[2]).unwrap().isClickable = true
+    assertFalse(recover(list, rows[2]))
+    val (other, items) = stalledList()
+    items[1].unwrap().collectionItemInfo = null
+    assertFalse(recover(other, items[2]))
   }
 
   @Test

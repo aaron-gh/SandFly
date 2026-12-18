@@ -65,6 +65,9 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
   companion object {
     private const val MAX_ENTRIES = 40
 
+    /** A change and its speech take two notes or more. */
+    private const val TYPING_ENTRIES = 60
+
     /**
      * Whether a list item activated before Back was kept and focused again after it, and why not.
      */
@@ -259,6 +262,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * thread: how long, and the text's numbers of characters, words and misspelled words.
      */
     @JvmField val proofreading = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each text change in another app's field and the speech queued shortly after it, see
+     * [TypingNotes].
+     */
+    @JvmField val typing = ReportNotes(TYPING_ENTRIES)
 
     // A move by the app is one note for the move and one or two for its events.
     private const val MAX_TEXT_MOVE_ENTRIES = 60

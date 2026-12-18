@@ -307,4 +307,29 @@
     <string name="gesture_trainer_try_gesture">امتحان کردن اشاره</string>
     <string name="gesture_trainer_advice_tap_hold">انگشتان در آخرین تک‌ضرب خیلی زود بلند می‌شوند. <xliff:g id="setting">%1$s</xliff:g> کوتاه‌تر نگه داشتن کوتاه‌تری را مجاز می‌کند.</string>
   <string name="gesture_trainer_finding_tap_both_halves">انگشت‌ها در هر دو نیمه صفحه ضربه زدند.</string>
+    <string name="gesture_trainer_group_hold_zones">نگه‌داشتن در یک نیمه یا ربع، سپس اشاره</string>
+    <string name="gesture_trainer_zone_top_half">نیمه بالایی</string>
+    <string name="gesture_trainer_zone_bottom_half">نیمه پایینی</string>
+    <string name="gesture_trainer_zone_left_half">نیمه چپ</string>
+    <string name="gesture_trainer_zone_right_half">نیمه راست</string>
+    <string name="gesture_trainer_zone_top_left_quarter">ربع بالا چپ</string>
+    <string name="gesture_trainer_zone_top_right_quarter">ربع بالا راست</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">ربع پایین چپ</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">ربع پایین راست</string>
+    <string name="gesture_trainer_how_hold_start">یک انگشت را دور از لبه‌ها روی صفحه نگه دارید و ثابت بمانید. پس از دست‌کم <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه، در حالی که پایین است، بقیه اشاره را با انگشتان دیگر انجام دهید.</string>
+    <string name="gesture_trainer_how_hold_start_zone">یک انگشت را در <xliff:g id="zone">%1$s</xliff:g> صفحه و دور از لبه‌ها نگه دارید و ثابت بمانید. پس از دست‌کم <xliff:g id="ms">%2$d</xliff:g> میلی‌ثانیه، در حالی که پایین است، بقیه اشاره را با انگشتان دیگر انجام دهید.</string>
+    <string name="gesture_trainer_how_hold_end">انگشت نگه‌داشته‌شده را در آخر بردارید.</string>
+    <string name="gesture_trainer_how_hold_swipe">با <xliff:g id="fingers">%1$s</xliff:g>، در یک خط مستقیم دست‌کم <xliff:g id="mm">%3$d</xliff:g> میلی‌متر به سمت <xliff:g id="direction">%2$s</xliff:g> بکشید و سپس بردارید.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">با <xliff:g id="fingers">%1$s</xliff:g>، حدود ۲ سانتی‌متر به سمت <xliff:g id="first">%2$s</xliff:g> بکشید، سپس بدون برداشتن انگشت حدود ۲ سانتی‌متر مستقیم به سمت <xliff:g id="second">%3$s</xliff:g> برگردید و بردارید.</string>
+    <string name="gesture_trainer_how_hold_edge">با یک انگشت، حداکثر از فاصله <xliff:g id="edge_width">%2$d</xliff:g> میلی‌متری <xliff:g id="edge">%1$s</xliff:g> شروع کنید و دست‌کم <xliff:g id="mm">%4$d</xliff:g> میلی‌متر به سمت <xliff:g id="direction">%3$s</xliff:g> به داخل صفحه بکشید و سپس بردارید.</string>
+    <string name="gesture_trainer_how_hold_along">با یک انگشت، حداکثر از فاصله <xliff:g id="edge_width">%2$d</xliff:g> میلی‌متری <xliff:g id="edge">%1$s</xliff:g> شروع کنید و دست‌کم <xliff:g id="mm">%4$d</xliff:g> میلی‌متر در امتداد آن به سمت <xliff:g id="direction">%3$s</xliff:g> بکشید و سپس بردارید.</string>
+    <string name="gesture_trainer_how_hold_corner">با یک انگشت <xliff:g id="taps">%1$s</xliff:g> در گوشه <xliff:g id="corner">%2$s</xliff:g> صفحه، حداکثر با فاصله <xliff:g id="size">%3$d</xliff:g> میلی‌متر از هر دو لبه ضربه بزنید و سریع بردارید.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">انگشتان دیگر <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه پس از انگشت نگه‌داشته‌شده روی صفحه قرار گرفتند، در حالی که انگشت نگه‌داشته‌شده باید دست‌کم <xliff:g id="limit">%2$d</xliff:g> میلی‌ثانیه زودتر پایین باشد.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ابتدا انگشت اول را روی صفحه بگذارید و لحظه‌ای صبر کنید تا انگشتان دیگر صفحه را لمس کنند.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">انگشت نگه‌داشته‌شده پیش از پایان اشاره توسط انگشتان دیگر برداشته شد.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">انگشت اول را روی صفحه نگه دارید تا انگشتان دیگر کل اشاره را انجام دهند و برداشته شوند.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">تعداد انگشتان غیر از انگشت نگه‌داشته‌شده: <xliff:g id="fingers">%1$d</xliff:g> به جای <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">انگشت نگه‌داشته‌شده در <xliff:g id="zone">%1$s</xliff:g> بود، در حالی که این تمرین آن را در <xliff:g id="wanted">%2$s</xliff:g> می‌خواهد.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">انگشت نگه‌داشته‌شده را کاملاً داخل نیمه یا ربعی که تمرین نام می‌برد و دور از وسط صفحه قرار دهید.</string>
+    <string name="gesture_trainer_measure_hold_first">انگشت نگه‌داشته‌شده <xliff:g id="ms">%1$d</xliff:g> میلی‌ثانیه زودتر از بقیه پایین بود</string>
 </resources>

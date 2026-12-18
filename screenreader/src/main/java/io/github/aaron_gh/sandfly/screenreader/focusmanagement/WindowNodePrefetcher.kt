@@ -324,10 +324,33 @@ object WindowNodePrefetcher {
     return true
   }
 
+  /**
+   * Warm only the siblings of child zero, which the app already returned. Never descend into
+   * their subtrees. The caller still reads the children in order and checks the result.
+   */
+  @JvmStatic
+  fun warmListSiblings(root: AccessibilityNodeInfoCompat, ownPackage: String, deadline: Long) {
+    if (
+      Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        root.packageName.isNullOrEmpty() || TextUtils.equals(root.packageName, ownPackage) ||
+        running.get() >= THREADS || root.childCount !in 4..24 ||
+        SystemClock.uptimeMillis() >= deadline
+    ) {
+      return
+    }
+    val walk = Walk(deadline, stopOnFailure = true, rowsOnly = true)
+    val raw = root.unwrap()
+    for (index in 1 until raw.childCount) {
+      walk.submit(raw, inLongItem = false, rowIndex = index)
+    }
+    walk.await()
+  }
+
   @RequiresApi(Build.VERSION_CODES.TIRAMISU)
   private class Walk(
     private val deadline: Long,
     private val stopOnFailure: Boolean = false,
+    private val rowsOnly: Boolean = false,
   ) {
     private val lock = ReentrantLock()
     private val finished = lock.newCondition()
@@ -346,7 +369,11 @@ object WindowNodePrefetcher {
             if (rowIndex < 0) {
               readChildren(node, inLongItem)
             } else if (!stopped) {
-              readChild(node, rowIndex, inLongItem)
+              if (rowsOnly) {
+                if (SystemClock.uptimeMillis() < deadline) node.getChild(rowIndex, 0)
+              } else {
+                readChild(node, rowIndex, inLongItem)
+              }
             }
           } catch (e: Throwable) {
             if (!stopOnFailure && e !is RuntimeException) throw e

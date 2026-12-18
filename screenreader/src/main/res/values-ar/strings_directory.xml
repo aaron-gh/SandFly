@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <!-- Action that chooses the order of the directory's list, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort">الفرز حسب</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name">الاسم، من أ إلى ي</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_name_descending">الاسم، من ي إلى أ</string>
+    <!-- Order of the directory's list: items first uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_added">الأحدث إضافةً</string>
+    <!-- Order of the directory's list: items whose latest version was uploaded most recently first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_updated">المحدّث مؤخراً</string>
+    <!-- Order of the directory's list: highest average rating first. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_rating">الأعلى تقييماً</string>
+    <!-- Order of the directory's list. [CHAR LIMIT=NONE] -->
+    <string name="directory_sort_downloads">الأكثر تنزيلاً</string>
+    <!-- Action that chooses the category listed, or an upload's category, and the dialog's title. [CHAR LIMIT=NONE] -->
+    <string name="directory_category">الفئة</string>
+    <!-- Title of the dialog that chooses the category of the named upload. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_of">فئة <xliff:g id="name" example="WhatsApp messages">%1$s</xliff:g></string>
+    <!-- Lists the items of every category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_all">جميع الفئات</string>
+    <!-- Items without a category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_none">بدون فئة</string>
+    <!-- A category and how many items of this kind it holds. [CHAR LIMIT=NONE] -->
+    <plurals name="directory_category_items">
+        <item quantity="zero"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، لا توجد عناصر</item>
+        <item quantity="one"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، عنصر واحد</item>
+        <item quantity="two"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، عنصران</item>
+        <item quantity="few"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="4">%2$d</xliff:g> عناصر</item>
+        <item quantity="many"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="11">%2$d</xliff:g> عنصراً</item>
+        <item quantity="other"><xliff:g id="name" example="Messaging">%1$s</xliff:g>، <xliff:g id="count" example="100">%2$d</xliff:g> عنصر</item>
+    </plurals>
+    <!-- Line in a directory item's description: its category. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_value">الفئة: <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
+    <!-- Button after an upload without a category that chooses one. [CHAR LIMIT=NONE] -->
+    <string name="directory_category_choose">اختيار فئة</string>
+    <!-- No categories exist for this kind of item. [CHAR LIMIT=NONE] -->
+    <string name="directory_no_categories">لا توجد فئات</string>
+    <!-- [CHAR LIMIT=NONE] -->
+    <string name="directory_error_category">هذه الفئة غير متاحة لهذا النوع من العناصر.</string>
+</resources>

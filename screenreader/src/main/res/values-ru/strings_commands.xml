@@ -108,4 +108,8 @@
     <string name="command_no_quick_tasks">Нет жестов быстрых задач</string>
     <string name="command_remove_quick_task">Удалить из быстрых задач</string>
     <string name="commands_category_item_swipes">Свайпы по объекту</string>
+    <string name="list_grid_columns_automatic">Автоматически</string>
+    <string name="list_show_as">Показать как</string>
+    <string name="shortcut_add_macro_for_app">Добавить макрос для этого приложения</string>
+    <string name="title_pref_gesture_order">Порядок жестов</string>
 </resources>

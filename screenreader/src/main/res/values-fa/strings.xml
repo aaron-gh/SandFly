@@ -4173,4 +4173,137 @@
   <string name="title_pref_shortcut_hold_bottom_right_quarter_corner_bottom_right_triple_tap">نگه‌داشتن در ربع پایین راست، سپس سه‌ضربه روی گوشه پایین راست</string>
   <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_clockwise">نگه‌داشتن در ربع پایین راست، سپس چرخش ساعتگرد با ۲ انگشت</string>
   <string name="title_pref_shortcut_hold_bottom_right_quarter_2finger_rotate_counterclockwise">نگه‌داشتن در ربع پایین راست، سپس چرخش پادساعتگرد با ۲ انگشت</string>
+    <string name="shortcut_toggle_tap_to_move_focus">روشن یا خاموش کردن ضربه برای جابه‌جایی فوکوس</string>
+    <string name="tap_to_move_focus_on">ضربه برای جابه‌جایی فوکوس روشن شد</string>
+    <string name="tap_to_move_focus_off">ضربه برای جابه‌جایی فوکوس خاموش شد</string>
+    <string name="tap_to_move_focus_unavailable">‏ضربه برای جابه‌جایی فوکوس به Android 13 یا بالاتر نیاز دارد</string>
+    <string name="subtitle_reading_secure_app">این برنامه از گرفتن تصویر صفحه جلوگیری می‌کند، بنابراین زیرنویس‌های آن قابل خواندن نیست</string>
+    <string name="title_pref_spelling_rate">سرعت گفتار هجی کردن</string>
+    <string name="title_pref_number_voice">صدای اعداد</string>
+    <string name="title_pref_speech_rate_boost">تقویت سرعت گفتار</string>
+    <string name="template_speech_rate_boost">%1$sx</string>
+    <string name="title_pref_keyboard_shown_interrupts">قطع گفتار هنگام نمایش صفحه‌کلید</string>
+    <string name="title_pref_latex_as_math">خواندن LaTeX به‌عنوان ریاضی</string>
+    <string name="title_pref_speak_insertion_point">خواندن نقطه درج</string>
+    <string name="value_insertion_point_at_start">نقطه درج در ابتدا</string>
+    <string name="value_insertion_point_at_end">نقطه درج در انتها</string>
+    <string name="template_insertion_point_before">نقطه درج قبل از <xliff:g id="text" example="world">%1$s</xliff:g></string>
+    <string name="template_insertion_point_at_character">نقطه درج در نویسه <xliff:g id="position" example="3">%1$d</xliff:g> از <xliff:g id="length" example="8">%2$d</xliff:g></string>
+    <string name="title_pref_save_descriptions">ذخیره توصیف‌ها</string>
+    <string name="title_pref_delete_saved_descriptions">حذف توصیف‌های ذخیره‌شده</string>
+    <string name="delete_saved_descriptions_confirm">همه توصیف‌های ذخیره‌شده حذف شوند؟</string>
+    <string name="saved_descriptions_deleted">توصیف‌های ذخیره‌شده حذف شدند</string>
+    <string name="shortcut_activate_confirm_button">کنش اصلی</string>
+    <string name="shortcut_activate_cancel_button">کنش فرعی</string>
+    <string name="no_confirm_button">کنش اصلی وجود ندارد</string>
+    <string name="no_cancel_button">کنش فرعی وجود ندارد</string>
+    <string name="shortcut_toggle_do_not_disturb">روشن یا خاموش کردن «مزاحم نشوید»</string>
+    <string name="do_not_disturb_turned_on">حالت «مزاحم نشوید» روشن شد</string>
+    <string name="do_not_disturb_turned_off">حالت «مزاحم نشوید» خاموش شد</string>
+    <string name="do_not_disturb_needs_access">برای روشن یا خاموش کردن «مزاحم نشوید»، دسترسی آن را مجاز کنید.</string>
+    <string name="shortcut_speak_current_time">خواندن زمان فعلی</string>
+    <string name="shortcut_speak_bluetooth_battery">خواندن درصد باتری بلوتوث</string>
+    <string name="bluetooth_battery_no_device">هیچ دستگاه بلوتوثی متصل نیست</string>
+    <string name="ai_models_search_hint">جستجوی مدل‌ها</string>
+    <string name="value_double_tap_and_hold_long_press_and_drag">فشار طولانی و کشیدن</string>
+    <string name="value_double_tap_and_hold_command">فرمان اختصاص‌یافته</string>
+    <string name="title_pref_bluetooth_keep_awake">بیدار نگه داشتن دستگاه‌های بلوتوث</string>
+    <string name="value_bluetooth_keep_awake_off">خاموش</string>
+    <string name="value_bluetooth_keep_awake_30_seconds">۳۰ ثانیه</string>
+    <string name="value_bluetooth_keep_awake_1_minute">۱ دقیقه</string>
+    <string name="value_bluetooth_keep_awake_always">همیشه هنگام اتصال</string>
+    <string name="title_pref_bluetooth_keep_awake_noise">سطح صدای بیدار نگه داشتن</string>
+    <string name="value_bluetooth_keep_awake_noise_silent">بی‌صدا</string>
+    <string name="title_pref_volume_keys_ignored_apps">نادیده گرفتن کلیدهای صدا در برنامه‌ها</string>
+    <string name="title_pref_volume_up_down_together">هر دو کلید افزایش و کاهش صدا با هم</string>
+    <string name="title_pref_category_volume_keys_locked">وقتی صفحه قفل است</string>
+    <string name="title_pref_text_recognition_script">خط تشخیص متن</string>
+    <string name="value_text_recognition_script_automatic">خودکار</string>
+    <string name="value_text_recognition_script_latin">لاتین</string>
+    <string name="value_text_recognition_script_devanagari">دواناگری</string>
+    <string name="value_text_recognition_script_chinese">چینی</string>
+    <string name="value_text_recognition_script_japanese">ژاپنی</string>
+    <string name="value_text_recognition_script_korean">کره‌ای</string>
+    <string name="braille_table_imported">وارد شد: <xliff:g id="files" example="my-table.ctb">%1$s</xliff:g></string>
+    <string name="braille_table_not_table">وارد نشد. <xliff:g id="file" example="notes.txt">%1$s</xliff:g> یک فایل جدول liblouis نیست.</string>
+    <string name="braille_table_too_large">وارد نشد. <xliff:g id="file" example="my-table.ctb">%2$s</xliff:g> بزرگ‌تر از <xliff:g id="megabytes" example="1">%1$d</xliff:g> مگابایت است.</string>
+    <string name="braille_table_too_many">وارد نشد. حداکثر <xliff:g id="tables" example="10">%1$d</xliff:g> جدول، <xliff:g id="files" example="50">%2$d</xliff:g> فایل و در مجموع <xliff:g id="megabytes" example="8">%3$d</xliff:g> مگابایت مجاز است.</string>
+    <string name="braille_table_not_read">وارد نشد. <xliff:g id="file" example="my-table.ctb">%1$s</xliff:g> قابل خواندن نیست.</string>
+    <string name="braille_table_missing_include">وارد نشد. <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> شامل <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g> است که وجود ندارد.</string>
+    <string name="braille_table_invalid">وارد نشد. liblouis نمی‌تواند <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> را کامپایل کند.</string>
+    <string name="braille_table_too_slow">وارد نشد. کامپایل <xliff:g id="table" example="my-table.ctb">%2$s</xliff:g> توسط liblouis بیش از <xliff:g id="seconds" example="120">%1$d</xliff:g> ثانیه طول کشید.</string>
+    <string name="braille_tables_compiling">در حال کامپایل جدول‌ها</string>
+    <string name="math_menu">ریاضی و علوم</string>
+    <string name="math_explore">کاوش ریاضی</string>
+    <string name="math_explore_sequence">کاوش دنباله</string>
+    <string name="math_copy_latex">کپی به‌صورت LaTeX</string>
+    <string name="math_copy_nemeth">کپی به‌صورت بریل نمث</string>
+    <string name="math_copy_text">کپی به‌صورت متن ساده</string>
+    <string name="math_none">عبارت ریاضی وجود ندارد</string>
+    <string name="math_explorer_started">کاوشگر ریاضی. %1$s</string>
+    <string name="math_explorer_stopped">کاوشگر ریاضی خاموش شد</string>
+    <string name="math_editor_title">درج عبارت ریاضی</string>
+    <string name="math_editor_input">ریاضی</string>
+    <string name="math_editor_input_hint">x به توان ۲ تقسیم بر ۲، x^2/2 یا LaTeX</string>
+    <string name="math_editor_nemeth_input">تایپ بریل نمث</string>
+    <string name="math_editor_write_as">نوشتن به‌صورت: %1$s</string>
+    <string name="math_editor_spoken">گفتاری</string>
+    <string name="math_editor_written">متن برای درج</string>
+    <string name="math_editor_insert">درج</string>
+    <string name="math_editor_close">بستن</string>
+    <string name="math_not_inserted">عبارت ریاضی درج نشد. در کلیپ‌بورد کپی شد.</string>
+    <string name="math_format_latex_dollars">‏LaTeX بین علامت‌های $</string>
+    <string name="math_format_latex_display">‏LaTeX بین علامت‌های $$</string>
+    <string name="math_format_latex_parens">‏LaTeX بین \\( و \\)</string>
+    <string name="math_format_latex_plain">‏LaTeX بدون جداکننده</string>
+    <string name="math_format_plain_text">متن ساده</string>
+    <string name="math_format_nemeth">بریل نمث</string>
+    <string name="math_format_ueb">بریل UEB</string>
+    <string name="math_explore_chart">کاوش نمودار</string>
+    <string name="chart_explorer_started">کاوشگر نمودار. %1$s</string>
+    <string name="chart_none">نموداری وجود ندارد</string>
+    <string name="chart_ai_unavailable">خواندن نمودار در تصویر به توصیف تصویر هوش مصنوعی نیاز دارد</string>
+    <string name="chart_ai_no_data">داده نموداری در این تصویر وجود ندارد</string>
+    <string name="direct_touch_search_hint">جستجوی برنامه‌ها</string>
+    <string name="title_pref_compile_art_profile">کامپایل با نمایه ART</string>
+    <string name="art_profile_compiled">با نمایه ART کامپایل شد</string>
+    <string name="art_profile_not_compiled">کامپایل با نمایه ART انجام نشد</string>
+    <string name="nvda_remote_title">NVDA Remote</string>
+    <string name="nvda_remote_connecting">در حال اتصال به NVDA Remote</string>
+    <string name="nvda_remote_connected">به NVDA Remote متصل شد</string>
+    <string name="nvda_remote_reconnecting">اتصال NVDA Remote قطع شد. در حال اتصال مجدد</string>
+    <string name="nvda_remote_disconnected">اتصال NVDA Remote قطع شد</string>
+    <string name="nvda_remote_computer_connected">رایانه متصل شد</string>
+    <string name="nvda_remote_computer_disconnected">رایانه قطع شد</string>
+    <string name="nvda_remote_no_key">کلید کانال تنظیم نشده است. یکی در تنظیمات NVDA Remote تنظیم کنید</string>
+    <string name="nvda_remote_other_remote">هنگام اجرای کنترل از راه دور در دسترس نیست</string>
+    <string name="nvda_remote_ended_other_remote">‏NVDA Remote قطع شد. کنترل از راه دور شروع شد</string>
+    <string name="nvda_remote_server_error">‏NVDA Remote قطع شد. خطای سرور: %1$s</string>
+    <string name="nvda_remote_version_mismatch">‏NVDA Remote قطع شد. سرور از نسخه دیگری از پروتکل استفاده می‌کند</string>
+    <string name="nvda_remote_motd">پیام سرور: %1$s</string>
+    <string name="nvda_remote_command_refused">از طریق NVDA Remote در دسترس نیست</string>
+    <string name="nvda_remote_clipboard_set">کلیپ‌بورد از رایانه تنظیم شد</string>
+    <string name="nvda_remote_input_computer">ورودی به رایانه</string>
+    <string name="nvda_remote_input_phone">ورودی به گوشی</string>
+    <string name="nvda_remote_switch_unavailable">فقط زمانی در دسترس است که این گوشی رایانه‌ای را کنترل کند</string>
+    <string name="nvda_remote_untrusted_title">گواهینامه نامعتبر</string>
+    <string name="nvda_remote_untrusted_message">اندروید به گواهینامه %1$s اعتماد ندارد.
+
+اثر انگشت SHA-256:
+%2$s
+
+فقط در صورتی متصل شوید که این اثر انگشت متعلق به سرور باشد.</string>
+    <string name="nvda_remote_trust">اعتماد و اتصال</string>
+    <string name="nvda_remote_disconnect">قطع اتصال</string>
+    <string name="nvda_remote_connect">اتصال</string>
+    <string name="title_pref_nvda_remote_host">سرور رله</string>
+    <string name="title_pref_nvda_remote_port">پورت</string>
+    <string name="title_pref_nvda_remote_key">کلید کانال</string>
+    <string name="title_pref_nvda_remote_mode">حالت</string>
+    <string name="nvda_remote_mode_controlled">رایانه این گوشی را کنترل می‌کند</string>
+    <string name="nvda_remote_mode_controls">این گوشی رایانه را کنترل می‌کند</string>
+    <string name="title_pref_nvda_remote_connect_on_start">اتصال هنگام شروع SandFly</string>
+    <string name="nvda_remote_privacy">سرور رله می‌تواند گفتار، کلیدها و متن کلیپ‌بوردی را که عبور می‌دهد بخواند.</string>
+    <string name="shortcut_nvda_remote_connect">اتصال یا قطع اتصال NVDA Remote</string>
+    <string name="shortcut_nvda_remote_switch">تغییر ورودی NVDA Remote بین گوشی و رایانه</string>
 </resources>
