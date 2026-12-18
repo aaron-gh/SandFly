@@ -14,8 +14,10 @@ Some features need notification access for SandFly, which Android settings give:
 - Stopping a notification when it is dismissed or removed.
 - Summaries of the notifications in the shade.
 - The SandFly notification list.
-- Ending the call in progress of an app, such as WhatsApp, with **End call**. See [](#commands-calls).
-- Repeating the caller of an app's call with **Verbosity** > **Announce caller**. See [](#verbosity-announcements).
+- Ending the call in progress of an app, such as WhatsApp, with **End call** or **Secondary action**. See [](#commands-calls).
+- Repeating the caller of an app's call with **Verbosity** > **Announce caller**, and saying the caller of a phone call while the phone is locked when the phone app hides the caller from screen readers. See [](#verbosity-announcements).
+- **Read lock screen notifications when the screen turns on**. See [](#notifications-summary).
+- **Number of notifications**, said when the screen turns on. See [](#verbosity-screen-on-off).
 - **Rewind** and **Fast forward** in most apps. Without notification access, these commands send the rewind or fast forward media key, which few apps take.
 
 To give notification access, select **Turn on notification access** on the **When to read**, **Stop reading** or **Summary and time** screen, and turn on SandFly in the list. The item is shown only while SandFly has no notification access. SandFly connects to notifications only while SandFly is on.
@@ -174,7 +176,7 @@ A rule has:
 - **Then**: the actions. Select an action to remove it.
 - **Delete the rule**
 
-The conditions are **Bluetooth device**, a device you choose or **Any device**, **Wired headphones**, **Wi-Fi network**, by name, **Time of day**, with **From**, **Until** and **Days**, **Screen on**, **Phone locked**, **Notification from an app**, **App in front**, **Notification contains**, a text or regular expression, **Battery below**, a percentage, **Charging**, **Landscape**, **Silent or vibrate mode**, and **Media playing**. **Bluetooth device** needs the Nearby devices permission on Android 12 and later, and **Wi-Fi network** needs the location permission; SandFly asks for them when you add the condition.
+The conditions are **Bluetooth device**, a device you choose or **Any device**, **Wired headphones**, **Wi-Fi network**, by name, **Time of day**, with **From**, **Until** and **Days**, **Screen on**, **Phone locked**, **Notification from an app**, **App in front**, **Notification contains**, a text or regular expression, **Battery below**, a percentage, **Charging**, **Landscape**, **Silent or vibrate mode**, and **Media playing**. **Bluetooth device** needs the Nearby devices permission on Android 12 and later, and **Wi-Fi network** needs the location permission; SandFly requests them when you add the condition.
 
 The actions are: don't read, read only the app name, read in full, even if private, use a speech format, read up to a number of words, read without length limits, keep emoji, keep numbers together, read first, read even in quiet hours and other times notifications are not read, and read with a voice profile.
 

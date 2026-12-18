@@ -65,8 +65,8 @@ These phrases act on the text of the text field with input focus. UNITS is a num
 
 | Say | What happens |
 | --- | --- |
-| "Next UNITS", or "to (the) next UNITS", "right (by) UNITS" or "forward (by) UNITS" | Moves the cursor forward over the units. |
-| "Previous UNITS", or "to (the) previous UNITS", "last UNITS", "left (by) UNITS", "back (by) UNITS" or "backward (by) UNITS" | Moves the cursor back over the units. |
+| "(To) (the) next UNITS", or "right (by) UNITS" or "forward (by) UNITS" | Moves the cursor forward over the units. |
+| "(To) (the) previous UNITS", or "(the) last UNITS", "left (by) UNITS", "back (by) UNITS" or "backward (by) UNITS" | Moves the cursor back over the units. |
 | "(To) (the) start of (the) UNIT", or "(to) (the) beginning of (the) UNIT" | Moves the cursor to the start of the unit. |
 | "(To) (the) end of (the) UNIT" | Moves the cursor to the end of the unit. |
 | "To (the) start", or "to (the) beginning" | Moves the cursor to the start of the text. |

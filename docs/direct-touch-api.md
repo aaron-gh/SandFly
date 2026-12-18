@@ -72,7 +72,7 @@ An `<area>` without `view` takes these attributes, all optional:
 | `top`, `bottom` | Distance from the window's top edge. |
 | `width`, `height` | Size, for an area that has only one edge on that axis, or none. |
 
-Each value is a fraction of the window's width or height, as `30%` or `0.3`, a size in dp, as `48dp`, or a size in pixels, as `120px`. Fractions above 100% count as 100%, and values can't be negative.
+Each value is a fraction of the window's width or height, as `30%` or `0.3`, a size in dp, as `48dp` or `48dip`, or a size in pixels, as `120px`. Fractions above 100% count as 100%. A rule with a negative value, or a value that isn't one of these, is skipped.
 
 Every edge is measured from the window's top left corner, not from the opposite side, and an edge that is left out is the window's own edge:
 
@@ -149,7 +149,9 @@ directTouch.setState(client, null)
 | `requestAreas(client, areas, viewIds)` | Direct touch in `areas`, rectangles in screen pixels, and on the views with the resource IDs in `viewIds`. A bare name, such as `joystick`, is a view in your package. Either array can be empty. Up to 32 of each. |
 | `stop(client)` | No direct touch for your app, even when the user turned it on or the manifest declares it, until your app makes another request or calls `reset`. |
 | `reset(client)` | Drops the request, so that the manifest declaration applies again. |
-| `setState(client, state)` | Sets the state that the declaration's rules match. `null` clears it. |
+| `setState(client, state)` | Sets the state that the declaration's rules match. `null` or an empty string clears it. |
+
+View IDs and states longer than 256 characters are ignored, as are attribute values that long in the manifest declaration.
 
 Each request replaces the one before it. Calls are one-way and return at once. They apply only while your app is in front; a request made in the background applies when your app comes to the front. Areas are limited to your app's window. Rectangles in screen pixels don't follow your layout, so send them again when it changes, or use view IDs, which SandFly looks up again as your content changes.
 

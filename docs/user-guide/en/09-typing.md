@@ -12,6 +12,7 @@ To open the typing settings, go to **Typing** in SandFly settings. The screen ha
 - **Double-tap moves cursor to start or end**. See [](#typing-double-tap-cursor).
 - **On-screen keyboard**: **Typing method** (with **PIN pad typing**), **Swipe from key to key with every typing method**, **Touch and hold delay when typing**, **Hold keys down after the touch and hold delay**, **Typing focus delay** and **Announce keyboard keys faster**. See [](#typing-on-screen-keyboard).
 - **Physical keyboard**: shown only while a physical keyboard is connected. See [](#typing-physical-keyboard).
+- **Spelling**: **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**. See [](#keyboards-word-suggestions).
 - **Other ways to type**: **Dictation**, **Handwriting keyboard**, **Wait after writing** and **Handwriting keyboard gestures**. See [](#typing-dictation) and [](#typing-handwriting).
 
 ### Type on the on-screen keyboard {#typing-on-screen-keyboard}
@@ -88,6 +89,8 @@ Each echo setting is also a reading control, a SandFly menu item and a command i
 
 The **Cycle typing echo** keyboard shortcut changes **Physical keyboard** to the next choice. See [](#appendix-keyboard-shortcuts).
 
+**Speech** > **Voice for keyboard echo** sets the voice profile that keyboard echo uses. See [](#speech-keyboard-echo).
+
 ### Move the cursor {#typing-move-cursor}
 
 When focus is on a text field, the reading controls **Characters**, **Words**, **Lines**, **Sentences** and **Paragraphs** move the cursor through the text, and SandFly reads the text it passes. With the default gestures:
@@ -140,7 +143,7 @@ By default, a three-finger double-tap and hold runs **Cut**, and a three-finger 
 
 #### Editing actions and the editing menu {#typing-editing-actions}
 
-When focus is on a text field, the **Actions** reading control and the **Actions** item of the SandFly menu include editing actions: **Move cursor to beginning**, **Move cursor to end**, **Start or end selection mode**, **Cut**, **Copy**, **Paste**, **Select all**, **Granular editing** and **Insert math**. **Granular editing** and **Insert math** aren't offered in password fields.
+When focus is on a text field, the **Actions** reading control and the **Actions** item of the SandFly menu include editing actions: **Move cursor to beginning**, **Move cursor to end**, **Cut**, **Copy**, **Paste**, **Select all**, **Granular editing**, **Insert math** and **Start or end selection mode**, which is **End selection mode** while selection mode is on. **Granular editing** and **Insert math** aren't offered in password fields.
 
 The **Editing menu** command opens a menu of **Clipboard history**, **Copy**, **Add to clipboard**, **Cut**, **Paste**, **Clear text**, **Select all** and **Start or end selection mode**.
 
@@ -161,7 +164,7 @@ The **Text editing** group of **Commands** also has:
 - **Start voice editing**: records voice commands for the text field one after another. See [](#voice-commands-editing).
 - **Switch keyboard**: changes to the next keyboard. Voice typing input methods, such as Google voice typing, are skipped. Available on Android 11 and later.
 - **Previous keyboard**: changes to the keyboard before the current one, the other way through the keyboards from **Switch keyboard**. Available on Android 11 and later.
-- **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Next keyboard language** and **Previous keyboard language**: commands of the SandFly keyboard. See [](#keyboards).
+- **Search emoji**, **Choose a symbol**, **Turn editing mode on or off**, **Spell the password field**, **Turn braille input on or off**, **Next word suggestion**, **Previous word suggestion**, **Type word suggestion**, **Next keyboard language** and **Previous keyboard language**: commands of the SandFly keyboard. See [](#keyboards).
 
 None of these commands has a gesture by default. To give one a gesture, see [](#commands).
 
@@ -382,6 +385,6 @@ The tutorial teaches the default gestures. In text fields of SandFly, only **Sel
 
 ### Physical keyboards {#typing-physical-keyboard}
 
-While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Braille input**, **Braille key presses**, **Braille keys**, **UEB contractions**, **Abbreviations**, **Auto-correct**, **Word suggestions**, **Next word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
+While a physical keyboard is connected, the **Physical keyboard** group of **Typing** has **Letter keys press keypad buttons**, **Enter sends messages**, **SandFly keyboard**, **Held keys type**, **Double-press characters**, **Double space types a period**, **Braille input**, **Braille key presses**, **Braille keys**, **UEB contractions**, **Abbreviations**, **Auto-correct**, **Word suggestions**, **Next word suggestions**, **Speak suggestion**, **Enter types the spoken suggestion**, **Word list language**, **Keyboard languages**, **Delete learned words**, **Speak password characters** and **Android physical keyboard settings**. These settings are described in [](#keyboards).
 
-The **Spelling** group of **Typing** has **Spell checker**, **Spell checker language** and **Download dictionary**, for the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard, with or without a physical keyboard. They are described in [](#keyboards-word-suggestions).
+The **Spelling** group of **Typing** has **Spell checker**, **Spell checker language**, and **Download dictionary** or **Delete dictionary**, for the SandFly keyboard, proofreading, the braille keyboard and the handwriting keyboard, with or without a physical keyboard. They are described in [](#keyboards-word-suggestions).

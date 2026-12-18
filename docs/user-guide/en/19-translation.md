@@ -50,7 +50,7 @@ The list has, in this order:
 
 **Translation service** shows what translates, with the model of an AI service when one is chosen. When you choose a service that needs an API key or an address, SandFly asks for it at once. The settings of the service are then in a category of their own on the **Translation** screen, such as **DeepL settings**:
 
-- The API key item, such as **DeepL API key**: paste the key and choose **Save**. To remove it, clear the field and choose **Save**.
+- The API key item, such as **DeepL API key**: paste the key and choose **Save**. **Get a key** opens the website of the service, where you create a key. To remove the key, clear the field and choose **Save**.
 - **Address**, for LibreTranslate: the address of the server. It must start with `https://`.
 - **Region**, for Microsoft Translator: the Azure region of your Translator resource, such as `westeurope`. Leave it empty for a global resource (**Global**).
 
@@ -98,7 +98,7 @@ The **Automatic translation** category has these settings:
 
 The last two settings are available while **Automatic translation** or **Translate notifications** is on.
 
-To turn automatic translation on and off without opening settings, use the **Automatic translation** reading control. It is off by default; turn it on in **Reading controls**. See [](#commands).
+To turn automatic translation on and off without opening settings, use the **Automatic translation** reading control. It is off by default; turn it on in **Reading controls**. The **Automatic translation** command, in the **Reading** category in **Commands**, does the same; it has no gesture by default. See [](#commands).
 
 #### How automatic translation works {#translation-automatic-details}
 

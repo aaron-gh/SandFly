@@ -22,7 +22,7 @@ Both lists show "Loading" while SandFly starts the engine to list its languages 
 
 The **Speech engine** reading control switches between the installed engines when you swipe up or down. It changes the engine of **SandFly default** and sets **Language** and **Voice** to **Default**, so it isn't available while a voice profile is in use. It isn't in the reading controls by default. To add it, go to **Reading controls**. See [](#commands).
 
-Some engines play their audio themselves, such as engines that pass text on to other engines. SandFly detects them and plays their speech the usual way instead of through **Low-latency audio**.
+Some engines play their audio themselves, such as engines that pass text on to other engines. SandFly detects them and plays their speech the usual way instead of through **Low-latency audio**. Auto TTS, Smart TTS and Easy Voice always speak the usual way.
 
 ### Change the speech rate, pitch and volume {#speech-rate}
 
@@ -46,7 +46,7 @@ You can also change speech without opening settings:
 
 - The **Speech rate** reading control, which is in the reading controls by default: swipe up or down to change the rate.
 - The **Increase speech rate**, **Decrease speech rate**, **Increase speech pitch** and **Decrease speech pitch** commands, for gestures, keyboard shortcuts and menus.
-- The **Increase speech volume**, **Decrease speech volume** and **Reset speech rate and pitch** keyboard shortcuts. See [](#appendix-keyboard-shortcuts).
+- The **Increase speech volume**, **Decrease speech volume** and **Reset speech rate and pitch** commands, in the **Speech** group of commands, which have default keyboard shortcuts. See [](#appendix-keyboard-shortcuts).
 
 To choose whether speech plays at the accessibility, media, ring or call volume, see [](#sound-speech-volume). To change the speech volume with the volume keys, see [](#buttons-speech-volume).
 
@@ -206,7 +206,7 @@ With a change turned off, SandFly reads the text in the voice in use, without pa
 
 SandFly finds the engine's voice for each language in the background, and keeps it for the next time SandFly starts, until the speech engine is updated. When the engine starts, SandFly finds the voices of the languages in **Voices by language**, the device's languages and the languages of the enabled keyboards, and checks the kept ones again. For another language, the voice is found the first time text in that language is read. Until the voice is found, which can take a few seconds, and for a language the engine has no voice for, the text is read in the voice in use.
 
-With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. In an app set to its own app language, text the app doesn't mark is read in the app's language unless another language is found in it. Text in a script that none of your languages is written in is read in the language whose letters it uses, such as Ukrainian for Cyrillic with є, ї or ґ, and otherwise in the language most often written in that script, such as Russian for Cyrillic. **Identify languages from words** uses on-device language identification, for pieces of text of at least 12 letters. Where the words of such a piece aren't identified as one of your languages, the piece is read in the one of your languages whose own letters it uses, if only one is.
+With **Switch language automatically** on, SandFly also finds the language of text that apps don't mark from its script, such as Arabic or Greek letters in English text, and from letters that only one of your languages uses. In an app set to its own app language, text the app doesn't mark is read in the app's language unless another language is found in it. Where an app marks text as a language that isn't written in the script of the text, such as Cyrillic text marked as English, SandFly finds the language as for text without a mark. Text in a script that none of your languages is written in is read in the language whose letters it uses, such as Ukrainian for Cyrillic with є, ї or ґ, and otherwise in the language most often written in that script, such as Russian for Cyrillic. **Identify languages from words** uses on-device language identification, for pieces of text of at least 12 letters. Where the words of such a piece aren't identified as one of your languages, the piece is read in the one of your languages whose own letters it uses, if only one is.
 
 The **Switch language automatically** and **Identify languages from words** commands, in the **Speech** group of commands, turn these settings on or off.
 
@@ -386,7 +386,7 @@ For developers, see [](#api-speech).
 
 ### Speech commands and reading controls {#speech-commands}
 
-The **Speech** group of commands has, among others: **Pause or resume speech**, **Turn speech on or off**, **Increase speech rate**, **Decrease speech rate**, **Increase speech pitch**, **Decrease speech pitch**, **Change spoken language**, **Switch language automatically**, **Identify languages from words**, **Choose voice profile**, **Next voice profile**, **Previous voice profile** and **Use voice effects**. Keyboard shortcuts add **Increase speech volume**, **Decrease speech volume**, **Reset speech rate and pitch** and **Open text-to-speech settings**.
+The **Speech** group of commands has, among others: **Pause or resume speech**, **Turn speech on or off**, **Increase speech rate**, **Decrease speech rate**, **Increase speech pitch**, **Decrease speech pitch**, **Change spoken language**, **Switch language automatically**, **Identify languages from words**, **Turn speech dictionary on or off**, **Speech on earpiece**, **Choose voice profile**, **Next voice profile**, **Previous voice profile**, **Use voice effects**, **Audio ducking**, **Vibration feedback**, **Increase speech volume**, **Decrease speech volume**, **Reset speech rate and pitch**, **Turn sound feedback (earcons) on or off** and **Open text-to-speech settings**.
 
 The **Reading** group has **Repeat last spoken phrase**, **Repeat last spoken phrase slower**, **Spell last spoken phrase** and **Speech history**.
 

@@ -89,7 +89,9 @@ The screen of a profile also has:
 
 ### Back up and restore settings {#profiles-backup}
 
-**Back up and restore** saves all SandFly settings and your own content to a file and replaces them with those in a file, such as to set up another phone the same way. These settings aren't on watches.
+**Back up and restore** saves all SandFly settings and your own content to a file and replaces them with those in a file, such as to set up another phone the same way. **Export settings**, **Import settings** and **Export file format reference** aren't on watches.
+
+In builds with SandFly Pro, **Back up and restore** also has **Settings sync**, which keeps settings the same on several devices. See [](#pro-sync).
 
 #### Export settings {#profiles-export}
 
@@ -113,6 +115,9 @@ It leaves out:
 - The time of the last update check.
 - Downloaded AI and speech recognition models, logs and problem reports.
 - Sound theme drafts.
+- The sign-in of the SandFly account.
+- Place markers. See [](#reading-place-markers-manage).
+- The NVDA Remote channel key and the relay certificates trusted on this phone. See [](#nvda-remote-settings).
 
 #### Import settings {#profiles-import}
 

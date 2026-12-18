@@ -1147,7 +1147,7 @@ On Samsung watches, SandFly reads a notification card as app and title, then the
 
 ## Display, overview and quick settings
 
-For these settings, see the user guide chapter [Display, overview and quick settings](docs/user-guide/en/21-display.md).
+For these settings, see the user guide chapter [Display, overview and quick settings](docs/user-guide/en/22-display.md).
 
 ### Hide screen
 
@@ -1456,6 +1456,15 @@ TalkBack's **Speak passwords** setting was removed, and Android gives screen rea
 - **Spell the password field**, in the **Text editing** category: spells the whole password field being edited with the position of each character, such as "1 capital P, 2 a, 3 at", whether or not the setting is on. Outside a password field it says "Not a password field". Its default shortcut is SandFly key + Y in the keyboard phone keymaps.
 
 The characters are kept out of the speech history, **Repeat last spoken phrase** and **Copy last spoken phrase**, and only their number is logged. In editing mode, R and C no longer say the text of a password field.
+
+### NVDA Remote
+
+TalkBack doesn't work with NVDA Remote. SandFly connects to NVDA on a Windows computer through an NVDA Remote relay server, as NVDA's Remote Access and the NVDA Remote add-on do, in **NVDA Remote** in the main settings:
+
+- **Computer controls this phone**: keys from NVDA work as the keys of a keyboard on the phone, and what SandFly speaks is sent to NVDA. Keys from NVDA run only the commands that navigate, read, activate, scroll, edit text and use the system, media and notifications; others are refused. Clipboard text from NVDA replaces the clipboard of the phone.
+- **This phone controls the computer**: the keys of keyboards connected to the phone go to NVDA as Windows keys, and navigation gestures send the matching keys, such as Down Arrow for **Next item**. SandFly speaks what NVDA speaks and plays its beeps.
+
+SandFly connects with TLS; for a certificate that Android doesn't trust, it shows the fingerprint and connects only after **Trust and connect**. The channel key stays out of backups and settings sync. Braille and SandFly sounds aren't sent. See the user guide chapter [NVDA Remote](docs/user-guide/en/20-nvda-remote.md).
 
 ## Braille keyboard
 
@@ -1907,7 +1916,7 @@ The sounds and vibrations of an utterance play at once; its words follow when th
 
 ## Scripts and other apps
 
-For scripts, see the user guide chapter [Scripts and custom labels](docs/user-guide/en/20-scripts.md) and [Writing SandFly scripts](docs/scripting.md).
+For scripts, see the user guide chapter [Scripts and custom labels](docs/user-guide/en/21-scripts.md) and [Writing SandFly scripts](docs/scripting.md).
 
 ### Lua scripts and plugins
 
@@ -1964,7 +1973,7 @@ Limitations:
 
 ## Pause and turn off
 
-For these settings, see the user guide chapter [Pause and turn off SandFly](docs/user-guide/en/23-pause-and-turn-off.md).
+For these settings, see the user guide chapter [Pause and turn off SandFly](docs/user-guide/en/24-pause-and-turn-off.md).
 
 ### Pause SandFly
 
@@ -1984,7 +1993,7 @@ SandFly recognizes gestures itself, which sets a flag on the touch screen. Andro
 
 ## Settings
 
-For the settings screens, see the user guide chapters [Get started](docs/user-guide/en/01-getting-started.md), [Settings profiles and backups](docs/user-guide/en/22-profiles-and-backup.md) and [Help and feedback](docs/user-guide/en/25-help.md).
+For the settings screens, see the user guide chapters [Get started](docs/user-guide/en/01-getting-started.md), [Settings profiles and backups](docs/user-guide/en/23-profiles-and-backup.md) and [Help and feedback](docs/user-guide/en/26-help.md).
 
 ### Layout and wording
 
@@ -2082,7 +2091,7 @@ A profile can hold the main, braille keyboard and braille display settings, incl
 
 ## Updates and installation
 
-For these settings, see the user guide chapter [Updates, Shizuku and root](docs/user-guide/en/24-updates.md).
+For these settings, see the user guide chapter [Updates, Shizuku and root](docs/user-guide/en/25-updates.md).
 
 ### Separate app
 
@@ -2112,11 +2121,11 @@ Android TV has no other way to open the settings of an accessibility service, so
 
 ### Phone-only features hidden
 
-Settings for features that need a touch screen or a phone are hidden on TVs, such as **Gestures**, **Direct touch**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**, and the **SandFly menu** and **Reading controls** screens. Pause SandFly also isn't available on TVs, as the volume keys often go to the TV or a soundbar, and there's no notification shade to resume from. TVs often don't show notifications, so that the update notification may not appear; use **Updates and installation** > **Check for updates**. See the user guide chapter [Watches and TVs](docs/user-guide/en/26-watches-and-tv.md).
+Settings for features that need a touch screen or a phone are hidden on TVs, such as **Gestures**, **Direct touch**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**, and the **SandFly menu** and **Reading controls** screens. Pause SandFly also isn't available on TVs, as the volume keys often go to the TV or a soundbar, and there's no notification shade to resume from. TVs often don't show notifications, so that the update notification may not appear; use **Updates and installation** > **Check for updates**. See the user guide chapter [Watches and TVs](docs/user-guide/en/27-watches-and-tv.md).
 
 ## Wear OS watches
 
-For watches, see the user guide chapter [Watches and TVs](docs/user-guide/en/26-watches-and-tv.md).
+For watches, see the user guide chapter [Watches and TVs](docs/user-guide/en/27-watches-and-tv.md).
 
 ### Same settings as phones
 

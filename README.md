@@ -34,12 +34,13 @@ Each item links to the chapter of the user guide that describes it.
 - **Typing.** Typing methods for the on-screen keyboard, granular editing, clipboard history, dictation on the phone with Whisper, Parakeet for 25 European languages and, for Russian, GigaAM, and a handwriting keyboard. See [Type and edit text](docs/user-guide/en/09-typing.md).
 - **Braille.** An on-screen braille keyboard with dots that follow how you hold the device, braille commands and an app launcher, and braille displays over Bluetooth, USB and HID, or from another app. See [Braille](docs/user-guide/en/10-braille.md).
 - **Physical keyboards.** SandFly, VoiceOver, NVDA, JAWS and Orca keymaps, custom keymaps, browse mode with fast search, object navigation and a review cursor, keyboard practice, keymaps for keyboard phones, and the SandFly keyboard input method with auto-correct and word suggestions. See [Physical keyboards](docs/user-guide/en/11-keyboards.md).
+- **NVDA Remote.** NVDA on a Windows computer controls the phone, or the phone controls NVDA, through an NVDA Remote relay server. See [NVDA Remote](docs/user-guide/en/20-nvda-remote.md).
 - **Notifications.** Rules for which notifications are read and how, by app, kind, time and words; repeats; schedules; and the SandFly notification list. See [Notifications](docs/user-guide/en/14-notifications.md).
 - **Image and screen descriptions.** Describe images, the screen and the camera view, and ask questions about them, with SandFly Pro, an AI service with your own key, or a model on the phone. See [Image and screen descriptions](docs/user-guide/en/17-descriptions.md).
 - **Translation.** Translate the last phrase, or translate speech and notifications automatically. See [Translation](docs/user-guide/en/19-translation.md).
-- **Scripts.** Lua scripts and a script builder change how SandFly reads and works in one app or in every app. See [Scripts and custom labels](docs/user-guide/en/20-scripts.md).
-- **Settings profiles and backups.** Sets of changed settings that apply in chosen apps, on web pages, while reading or while editing; BlackBerry mode, which works similarly to the BlackBerry 10 Screen Reader; and backups of all settings with custom labels, profiles, scripts and sound themes in one file. See [Settings profiles and backups](docs/user-guide/en/22-profiles-and-backup.md).
-- **Other tools.** Direct touch for games, touch lock, Pause SandFly, the SandFly overview of recent apps, the SandFly quick settings panel, hide screen, and SandFly as the wallpaper. See [Touch](docs/user-guide/en/04-touch.md), [Display, overview and quick settings](docs/user-guide/en/21-display.md) and [Pause and turn off SandFly](docs/user-guide/en/23-pause-and-turn-off.md).
+- **Scripts.** Lua scripts and a script builder change how SandFly reads and works in one app or in every app. See [Scripts and custom labels](docs/user-guide/en/21-scripts.md).
+- **Settings profiles and backups.** Sets of changed settings that apply in chosen apps, on web pages, while reading or while editing; BlackBerry mode, which works similarly to the BlackBerry 10 Screen Reader; and backups of all settings with custom labels, profiles, scripts and sound themes in one file. See [Settings profiles and backups](docs/user-guide/en/23-profiles-and-backup.md).
+- **Other tools.** Direct touch for games, touch lock, Pause SandFly, the SandFly overview of recent apps, the SandFly quick settings panel, hide screen, and SandFly as the wallpaper. See [Touch](docs/user-guide/en/04-touch.md), [Display, overview and quick settings](docs/user-guide/en/22-display.md) and [Pause and turn off SandFly](docs/user-guide/en/24-pause-and-turn-off.md).
 
 ## Install SandFly
 
@@ -57,7 +58,7 @@ To install SandFly on a phone or tablet:
 
 On Android 13 and later, Android can block accessibility services installed from a browser or file manager. If SandFly can't be turned on, open the app info for SandFly in the Android settings, open the **More** menu, and choose **Allow restricted settings**. The names of these items differ on some phones.
 
-To install SandFly on a watch or TV, use adb. See [Watches and TVs](docs/user-guide/en/26-watches-and-tv.md).
+To install SandFly on a watch or TV, use adb. See [Watches and TVs](docs/user-guide/en/27-watches-and-tv.md).
 
 ## Turn on SandFly
 
@@ -107,7 +108,7 @@ The update settings are in **Updates and installation**:
 - **Automatically check for updates** turns the automatic checks on or off.
 - **Development builds** also offers development builds, which are built from each change and tested less. SandFly then checks about once an hour and offers whichever build is newer. Development builds are on the [dev release](https://github.com/aaron-gh/SandFly/releases/tag/dev) page.
 
-`sandfly.apk` and `sandfly-wear.apk` each update to builds of their own kind. On a watch, updates download over Wi-Fi when it is available. See [Updates, Shizuku and root](docs/user-guide/en/24-updates.md).
+`sandfly.apk` and `sandfly-wear.apk` each update to builds of their own kind. On a watch, updates download over Wi-Fi when it is available. See [Updates, Shizuku and root](docs/user-guide/en/25-updates.md).
 
 ## SandFly Pro
 
@@ -152,11 +153,11 @@ Features that need Shizuku, root or adb:
 - Clipboard history of text copied in other apps, and the key vibration of Gboard versions before 18.8 while you explore the keyboard.
 - **Updates and installation** > **Appear installed from Google Play**.
 
-Without Shizuku, a setting that needs an adb permission shows the adb command, and its **Copy command** action copies it. See [Updates, Shizuku and root](docs/user-guide/en/24-updates.md).
+Without Shizuku, a setting that needs an adb permission shows the adb command, and its **Copy command** action copies it. See [Updates, Shizuku and root](docs/user-guide/en/25-updates.md).
 
 ## Report a problem
 
-To report a problem or suggest a feature, go to **Help & feedback** > **Send feedback** in SandFly settings, or choose **Send feedback** in the SandFly menu. No account is needed. **Include device information** and **Include SandFly log** add the Android version and device model, and the recent SandFly log. Replies from the developer arrive in SandFly. See [Help and feedback](docs/user-guide/en/25-help.md).
+To report a problem or suggest a feature, go to **Help & feedback** > **Send feedback** in SandFly settings, or choose **Send feedback** in the SandFly menu. No account is needed. **Include device information** and **Include SandFly log** add the Android version and device model, and the recent SandFly log. Replies from the developer arrive in SandFly. See [Help and feedback](docs/user-guide/en/26-help.md).
 
 You can also open an [issue on GitHub](https://github.com/aaron-gh/SandFly/issues).
 
