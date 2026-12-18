@@ -35,7 +35,7 @@ Anda juga dapat menyembunyikan dan menampilkan layar dengan:
 
 Agar dialog tidak muncul setiap kali, matikan **Selalu tampilkan peringatan ini** di dialog tersebut. SandFly kemudian hanya mengucapkan "Layar disembunyikan", tanpa petunjuk cara menampilkan layar kembali.
 
-Dengan izin **Ubah setelan sistem**, SandFly juga menurunkan kecerahan layar ke tingkat minimum saat layar disembunyikan, dan mengembalikannya saat layar ditampilkan kembali. Saat pertama kali Anda menyembunyikan layar tanpa izin tersebut, SandFly membuka layar Android untuk mengizinkannya.
+Saat layar disembunyikan, SandFly menurunkan kecerahan tampilan ke tingkat terendah.
 
 Catatan: Layar tetap tersembunyi setelah SandFly dimulai ulang. Fitur sembunyikan layar tidak tersedia saat ponsel terkunci. Sebelum Android 14, deskripsi gambar tidak tersedia saat layar disembunyikan.
 
@@ -117,6 +117,8 @@ Saat **Gunakan ringkasan SandFly** aktif dan Shizuku berjalan, Alt+Tab pada keyb
 3. Lepaskan Alt untuk beralih ke aplikasi yang disebutkan SandFly. Untuk tetap di aplikasi saat ini, tekan Escape sebelum Anda melepaskan Alt.
 
 Alt+Tab tidak tersedia jika Alt ditetapkan sebagai tombol SandFly. Lihat [](#keyboards).
+
+Layar SandFly, seperti setelan SandFly, dikeluarkan dari daftar aplikasi terbaru saat Anda membuka layar utama atau membuka aplikasi terbaru setelah menggunakan aplikasi lain. Di banyak ponsel, **Tutup semua** di aplikasi terbaru sistem mengakhiri setiap aplikasi yang ditutupnya, sehingga SandFly akan berhenti sampai Android memulainya lagi. Layar SandFly yang merupakan aplikasi terakhir yang digunakan tetap ada, begitu juga jendela yang dibuka skrip.
 
 #### Layar terpisah {#display-split-screen}
 

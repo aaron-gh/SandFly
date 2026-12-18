@@ -106,4 +106,8 @@
   <string name="item_gestures_applies_when">اعمال می‌شود وقتی</string>
   <string name="item_gestures_delete_rule">حذف قانون</string>
   <string name="item_gestures_new_name">قانون %1$d</string>
+    <string name="shortcut_add_macro_for_app">افزودن ماکرو برای این برنامه</string>
+    <string name="title_pref_gesture_order">ترتیب اشاره‌ها</string>
+    <string name="list_show_as">نمایش به‌صورت</string>
+    <string name="list_grid_columns_automatic">خودکار</string>
 </resources>

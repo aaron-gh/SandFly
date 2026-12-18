@@ -245,4 +245,10 @@
   <string name="macro_delete_folder_confirm">پوشه %1$s حذف شود؟ ماکروهای آن به بیرون از پوشه منتقل می‌شوند.</string>
   <string name="macro_silent_stop">توقف بی‌صدا هنگام پیدا نشدن یا اتمام زمان</string>
   <string name="macro_folders_full">اضافه نشد: %1$d پوشه وجود دارد</string>
+    <string name="macro_folder_menu_show_as">نمایش منو به‌صورت</string>
+    <string name="macro_folder_command">پوشه ماکرو <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">پوشه ماکرو <xliff:g id="name" example="Messages">%1$s</xliff:g>، <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">اجرا هنگام اتصال دستگاه صوتی</string>
+    <string name="macro_on_disconnect">اجرا هنگام قطع اتصال دستگاه صوتی</string>
+    <string name="macro_value_audio">دستگاه‌های صوتی متصل</string>
 </resources>

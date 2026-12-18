@@ -13,4 +13,5 @@
     <string name="value_locked_touch_nothing">هیچ</string>
     <string name="value_locked_touch_sound">صدا</string>
     <string name="value_locked_touch_vibration">لرزش</string>
+    <string name="value_lock_touch_proximity_in_call">وقتی حسگر مجاورت در حین تماس پوشیده است</string>
 </resources>

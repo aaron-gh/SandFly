@@ -89,4 +89,100 @@
   <string name="color_purple">фиолетовый</string>
     <string name="granularity_sentence">Предложения</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> эмодзи</string>
+    <string name="chart_bar">столбчатая диаграмма</string>
+    <plurals name="chart_bars">
+        <item quantity="one">%d столбец</item>
+        <item quantity="few">%d столбца</item>
+        <item quantity="many">%d столбцов</item>
+        <item quantity="other">%d столбца</item>
+    </plurals>
+    <string name="chart_chart">диаграмма</string>
+    <string name="chart_down">ниже на %1$s</string>
+    <string name="chart_end">конец ряда</string>
+    <string name="chart_first_series">первый ряд</string>
+    <string name="chart_highest">наивысшая точка: %1$s, %2$s</string>
+    <string name="chart_largest">самый большой сектор: %1$s, %2$d%%</string>
+    <string name="chart_last_series">последний ряд</string>
+    <string name="chart_line">линейная диаграмма</string>
+    <string name="chart_lowest">наименьшая точка: %1$s, %2$s</string>
+    <string name="chart_one_series">единственный ряд</string>
+    <string name="chart_percent">%1$d%%</string>
+    <string name="chart_pie">круговая диаграмма</string>
+    <string name="chart_point_of">точка %1$d из %2$d</string>
+    <plurals name="chart_points">
+        <item quantity="one">%d точка</item>
+        <item quantity="few">%d точки</item>
+        <item quantity="many">%d точек</item>
+        <item quantity="other">%d точки</item>
+    </plurals>
+    <string name="chart_scatter">точечная диаграмма</string>
+    <string name="chart_series">ряд %1$d из %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d ряд</item>
+        <item quantity="few">%d ряда</item>
+        <item quantity="many">%d рядов</item>
+        <item quantity="other">%d ряда</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d сектор</item>
+        <item quantity="few">%d сектора</item>
+        <item quantity="many">%d секторов</item>
+        <item quantity="other">%d сектора</item>
+    </plurals>
+    <string name="chart_start">начало ряда</string>
+    <string name="chart_trend_falling">падает</string>
+    <string name="chart_trend_flat">без выраженной тенденции</string>
+    <string name="chart_trend_rising">растёт</string>
+    <string name="chart_unnamed_series">ряд</string>
+    <string name="chart_up">выше на %1$s</string>
+    <string name="seq_alanine">аланин</string>
+    <string name="seq_arginine">аргинин</string>
+    <string name="seq_asparagine">аспарагин</string>
+    <string name="seq_aspartic_acid">аспарагиновая кислота</string>
+    <string name="seq_base">основание %1$d, %2$s</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d основание</item>
+        <item quantity="few">%d основания</item>
+        <item quantity="many">%d оснований</item>
+        <item quantity="other">%d основания</item>
+    </plurals>
+    <string name="seq_codon">кодон %1$d</string>
+    <plurals name="seq_codons">
+        <item quantity="one">%d кодон</item>
+        <item quantity="few">%d кодона</item>
+        <item quantity="many">%d кодонов</item>
+        <item quantity="other">%d кодона</item>
+    </plurals>
+    <string name="seq_cysteine">цистеин</string>
+    <string name="seq_dna">Последовательность ДНК</string>
+    <string name="seq_end">конец последовательности</string>
+    <string name="seq_end_of_codon">конец кодона</string>
+    <string name="seq_gc">GC-состав: %1$d%%</string>
+    <string name="seq_glutamic_acid">глутаминовая кислота</string>
+    <string name="seq_glutamine">глутамин</string>
+    <string name="seq_glycine">глицин</string>
+    <string name="seq_histidine">гистидин</string>
+    <string name="seq_isoleucine">изолейцин</string>
+    <string name="seq_leucine">лейцин</string>
+    <string name="seq_lysine">лизин</string>
+    <string name="seq_methionine">метионин</string>
+    <string name="seq_phenylalanine">фенилаланин</string>
+    <string name="seq_proline">пролин</string>
+    <string name="seq_protein">Последовательность белка</string>
+    <string name="seq_residue">остаток %1$d</string>
+    <plurals name="seq_residues">
+        <item quantity="one">%d остаток</item>
+        <item quantity="few">%d остатка</item>
+        <item quantity="many">%d остатков</item>
+        <item quantity="other">%d остатка</item>
+    </plurals>
+    <string name="seq_rna">Последовательность РНК</string>
+    <string name="seq_serine">серин</string>
+    <string name="seq_start">начало последовательности</string>
+    <string name="seq_start_of_codon">начало кодона</string>
+    <string name="seq_stop">стоп-кодон</string>
+    <string name="seq_threonine">треонин</string>
+    <string name="seq_tryptophan">триптофан</string>
+    <string name="seq_tyrosine">тирозин</string>
+    <string name="seq_valine">валин</string>
 </resources>
