@@ -236,6 +236,13 @@ public class TextEventInterpreter {
     moveEventObserver = observer;
   }
 
+  /** Told of each text change event the interpreter gets, as {@link MoveEventObserver} is. */
+  private @Nullable MoveEventObserver textChangeObserver;
+
+  public void setTextChangeObserver(@Nullable MoveEventObserver observer) {
+    textChangeObserver = observer;
+  }
+
   private static boolean isMoveEvent(AccessibilityEvent event) {
     return event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_SELECTION_CHANGED
         || event.getEventType()
@@ -276,6 +283,10 @@ public class TextEventInterpreter {
         LogUtils.d(TAG, "Drop text event: its source is not visible.");
         if (moveEventObserver != null && isMoveEvent(event)) {
           moveEventObserver.onMoveEvent(event, null, "its item is not visible");
+        }
+        if (textChangeObserver != null
+            && event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
+          textChangeObserver.onMoveEvent(event, null, "its item is not visible");
         }
         return;
       }
@@ -395,6 +406,10 @@ public class TextEventInterpreter {
         interpret(event, shouldEchoAddedText, shouldEchoInitialWords);
     if (moveEventObserver != null && isMoveEvent(event)) {
       moveEventObserver.onMoveEvent(event, interpretation, null);
+    }
+    if (textChangeObserver != null
+        && event.getEventType() == AccessibilityEvent.TYPE_VIEW_TEXT_CHANGED) {
+      textChangeObserver.onMoveEvent(event, interpretation, null);
     }
 
     filter.filterAndSendInterpretation(event, eventId, interpretation);
