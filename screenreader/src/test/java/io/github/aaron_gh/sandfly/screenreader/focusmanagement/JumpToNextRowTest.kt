@@ -22,6 +22,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -490,6 +491,32 @@ class JumpToNextRowTest {
     val known = (9..17).associateWith { 239 }
     assertEquals(10, PreviousListRows.previousViewportAnchor(17, 1966, known))
     assertEquals(9, PreviousListRows.previousViewportAnchor(9, 1966, known))
+  }
+
+  @Test
+  fun aPositionableListKeepsItsSingleTallRowAsAnItem() {
+    val list = node()
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    val tall = node(list)
+    tall.setBoundsInParent(Rect(0, 0, 100, 140))
+    val inner = node(tall)
+    val pivot = node(inner)
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      eventTime = SystemClock.uptimeMillis()
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 25
+      scrollDeltaY = -8
+      scrollDeltaX = 0
+    }
+    assertEquals(inner, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
+    try {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertEquals(list, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
+    } finally {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(null, event)
+    }
+    assertEquals(inner, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
   }
 
   @Test
