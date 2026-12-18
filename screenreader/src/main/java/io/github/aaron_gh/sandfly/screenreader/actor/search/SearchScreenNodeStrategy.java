@@ -145,13 +145,7 @@ public final class SearchScreenNodeStrategy {
           return true;
         }
 
-        CharSequence text = AccessibilityNodeInfoUtils.getNodeText(nodeCompat);
-        if (TextUtils.isEmpty(text) || !(text instanceof Spanned)) {
-          return false;
-        }
-
-        Spanned spannedText = (Spanned) text;
-        return spannedText.getSpans(0, spannedText.length(), ClickableSpan.class).length > 0;
+        return textWithLinks(nodeCompat) != null;
       }
       case TABLE -> {
         return Role.getRole(nodeCompat) == Role.ROLE_GRID;
@@ -356,7 +350,7 @@ public final class SearchScreenNodeStrategy {
     if (nodeCompat == null || WebInterfaceUtils.isWebContainer(nodeCompat)) {
       return false;
     }
-    List<LinkSpan> links = linksToList(AccessibilityNodeInfoUtils.getNodeText(nodeCompat));
+    List<LinkSpan> links = linksToList(textWithLinks(nodeCompat));
     if (links.isEmpty()) {
       return false;
     }
@@ -375,6 +369,30 @@ public final class SearchScreenNodeStrategy {
       state.addResult(new MatchedNodeInfo(node, matches, label, link.span));
     }
     return true;
+  }
+
+  /** The text of {@code node} that holds its links, or null where it has none. */
+  private static @Nullable CharSequence textWithLinks(AccessibilityNodeInfoCompat node) {
+    return textWithLinks(node.getContentDescription(), AccessibilityNodeInfoUtils.getText(node));
+  }
+
+  /**
+   * Whichever of an item's {@code contentDescription} and {@code text} has links, the description
+   * first, or null where neither has any. Android passes on clickable spans other than URL spans
+   * only in the text: a Nekogram message's description repeats its text without its links. Report
+   * 1111.
+   */
+  static @Nullable CharSequence textWithLinks(
+      @Nullable CharSequence contentDescription, @Nullable CharSequence text) {
+    if (hasLinks(contentDescription)) {
+      return contentDescription;
+    }
+    return hasLinks(text) ? text : null;
+  }
+
+  private static boolean hasLinks(@Nullable CharSequence text) {
+    return text instanceof Spanned spanned
+        && spanned.getSpans(0, spanned.length(), ClickableSpan.class).length > 0;
   }
 
   /**
