@@ -2,7 +2,7 @@
 
 SandFly membacakan notifikasi baru saat masuk. SandFly juga dapat membacakan notifikasi di panel notifikasi saat diminta atau pada waktu yang ditetapkan. **Notifikasi** di setelan SandFly mengatur notifikasi mana yang dibacakan SandFly, apa yang diucapkan, dengan suara apa, dan kapan. Layar ini juga mengaktifkan daftar notifikasi SandFly, yang dapat menggantikan panel notifikasi sistem.
 
-Panggilan masuk selalu dibacakan, apa pun setelan notifikasinya.
+Panggilan masuk selalu dibacakan, apa pun setelan notifikasinya. **Panjang respons** > **Umumkan penelepon** mengatur apakah penelepon diucapkan satu kali, dua hingga lima kali, diulang selama panggilan berdering, atau tidak diucapkan. Lihat [](#verbosity-announcements).
 
 ### Akses notifikasi {#notifications-access}
 
@@ -15,12 +15,14 @@ Beberapa fitur memerlukan akses notifikasi untuk SandFly. Akses ini diberikan me
 - Ringkasan notifikasi di panel notifikasi.
 - Daftar notifikasi SandFly.
 - Mengakhiri panggilan yang sedang berlangsung di aplikasi seperti WhatsApp dengan perintah **Akhiri panggilan**. Lihat [](#commands-calls).
+- Mengulang penelepon dari panggilan sebuah aplikasi dengan **Panjang respons** > **Umumkan penelepon**. Lihat [](#verbosity-announcements).
+- **Mundur** dan **Maju cepat** di sebagian besar aplikasi. Tanpa akses notifikasi, perintah ini mengirimkan tombol media mundur atau maju cepat, yang hanya diterima oleh sedikit aplikasi.
 
 Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar **Kapan dibaca**, **Berhenti membaca**, atau **Ringkasan dan waktu**, lalu aktifkan SandFly di daftar tersebut. Item ini hanya ditampilkan saat SandFly tidak memiliki akses notifikasi. SandFly hanya terhubung ke notifikasi saat SandFly aktif.
 
 ### Mengaktifkan atau menonaktifkan pembacaan notifikasi {#notifications-speech-on-off}
 
-**Notifikasi** > **Ucapkan notifikasi** mengaktifkan atau menonaktifkan pembacaan notifikasi baru. Setelan ini aktif secara default. Panggilan masuk tetap dibacakan meskipun setelan ini nonaktif.
+**Notifikasi** > **Ucapkan notifikasi** mengaktifkan atau menonaktifkan pembacaan notifikasi baru. Setelan ini aktif secara default. Panggilan masuk tetap dibacakan meskipun setelan ini nonaktif, sesuai setelan **Panjang respons** > **Umumkan penelepon**.
 
 Anda juga dapat mengaktifkan atau menonaktifkan pembacaan notifikasi dengan:
 
@@ -79,6 +81,7 @@ Di bawah **Notifikasi** > **Pembacaan notifikasi** > **Suara**:
 - **Suara**: membacakan notifikasi dengan salah satu profil suara Anda beserta semua setelannya, seperti mesin ucapan lain, kecepatan, dan nada suara. Default-nya adalah **Suara SandFly**.
 - **Profil suara**: membuka daftar profil suara, tempat Anda membuat dan mengubah profil. Lihat [](#speech-voice-profiles).
 - **Bacakan bersamaan dengan ucapan SandFly, dengan suara berbeda**: lihat di bawah. Nonaktif secara default.
+- **Saluran audio notifikasi**: volume yang digunakan untuk membacakan notifikasi: **Sama dengan saluran audio SandFly** (default), **Volume aksesibilitas**, **Volume media**, **Volume notifikasi**, **Volume dering**, **Volume alarm**, atau **Volume panggilan, speaker telinga**. **Sama dengan saluran audio SandFly** mengikuti **Output audio** > **Saluran audio SandFly**. Lihat [](#sound-speech-volume). Dengan volume lain, notifikasi dengan suara SandFly dibacakan melalui koneksi mesin ucapan tersendiri, setelah ucapan yang sedang berlangsung, juga saat **Bacakan bersamaan dengan ucapan SandFly, dengan suara berbeda** aktif. Ringkasan, waktu, dan tingkat baterai dengan suara notifikasi diucapkan melalui koneksi yang sama, dalam satu antrean. Ucapan notifikasi tidak dianggap sebagai audio aplikasi lain: ucapan ini tidak menghentikan atau membisukan ucapan SandFly, **Saat media diputar** tidak berlaku untuknya, dan pada volume panggilan, tombol volume tidak berfungsi seperti saat panggilan. Ucapan ini diputar di perangkat yang digunakan Android untuk volume tersebut, bukan di perangkat yang dipilih di **Output audio**, dan audio lain tidak dikecilkan selama ucapan ini diputar. Volume notifikasi, dering, dan alarm mengikuti mode senyap dan Jangan Ganggu sebagaimana Android menerapkannya pada volume tersebut. Suara sebelum notifikasi diputar dengan volume suara SandFly.
 - **Deteksi bahasa**: mengucapkan setiap notifikasi dalam bahasa penulisannya. Setelan ini memerlukan **Ucapan** > **Ganti bahasa secara otomatis**. Lihat [](#speech-languages). Nonaktif secara default.
 - **Suara sebelum notifikasi**: memutar suara sebelum setiap notifikasi. Nonaktif secara default.
 
@@ -207,6 +210,7 @@ Semua kecuali **Mode saku** dan **Juga ketika notifikasi ditutup di jam tangan**
 - **Aktifkan akses notifikasi**: ringkasan memerlukan akses ini. Hanya ditampilkan saat SandFly tidak memiliki akses notifikasi.
 - **Baca notifikasi sekarang**: membacakan notifikasi di panel notifikasi. SandFly harus aktif.
 - **Baca notifikasi setiap hari**: membacakannya setiap hari pada **Waktu**, 08:00 secara default.
+- **Bacakan notifikasi layar kunci saat layar menyala**: saat layar menyala ketika ponsel terkunci, membacakan notifikasi yang ditampilkan layar kunci, satu kali, sesuai urutan di panel notifikasi, setelah pengumuman layar menyala. Setiap notifikasi dibacakan dengan urutan aplikasi, judul, dan teks. Notifikasi yang sedang berlangsung tidak disertakan, dan setelan **Aplikasi**, **Kata dan pengganti**, **Jenis notifikasi**, dan **Aturan** berlaku. Hanya yang ditampilkan menurut setelan layar kunci Android yang dibacakan: tidak ada yang dibacakan jika layar kunci tidak menampilkan notifikasi, notifikasi senyap tidak dibacakan jika layar kunci menyembunyikannya, dan hanya aplikasi yang dibacakan untuk notifikasi yang isinya disembunyikan, sesuai setelan **Pembacaan notifikasi pribadi**. Tidak ada yang dibacakan jika tidak ada notifikasi atau jika ponsel dibuka kuncinya lebih dulu. Sentuhan, gerakan, membuka kunci ponsel, atau layar mati akan menghentikan pembacaan. Nonaktif secara default.
 - **Yang terbaru dulu**: membacakan notifikasi terbaru lebih dulu. Nonaktif secara default.
 - **Nama Anda**: nama untuk sapaan di awal, seperti "Selamat pagi. Sam."
 - **Jeda di antara notifikasi**: dari **Nonaktif** (default) hingga 5 detik.
@@ -219,6 +223,7 @@ Di bawah **Pengumuman waktu**:
 - **Aktifkan Alarm dan pengingat**: membuka setelan Android yang memungkinkan SandFly mengucapkan waktu tepat pada waktunya. Tanpa izin ini, Android dapat menunda pengumuman. Item ini hanya ditampilkan saat **Ucapkan waktunya setiap** tidak disetel ke **Nonaktif** dan setelan Android tersebut nonaktif. SandFly juga membuka setelan Android ini saat Anda memilih interval untuk **Ucapkan waktunya setiap** atau mengaktifkan **Baca notifikasi setiap hari**, kecuali jika setelan tersebut sudah aktif.
 - **Format waktu**: teks yang diucapkan SandFly, dengan placeholder `{time}`, `{date}`, dan `{battery}` (persentase baterai). Default-nya adalah "Sekarang pukul {time}".
 - **Suara**: **Suara notifikasi** (default), **Suara SandFly**, atau profil suara.
+- **Jam tenang**: waktu tidak diucapkan secara berkala dari **Mulai** hingga **Akhir**, 22:00 dan 07:00 secara default. **Akhir** boleh lebih awal daripada **Mulai**, untuk periode yang melewati tengah malam. Waktu tetap diucapkan pada **Akhir**. Perintah yang mengucapkan waktu tidak terpengaruh. Nonaktif secara default.
 
 Ringkasan dibacakan dengan suara notifikasi.
 
@@ -238,6 +243,8 @@ Pilih notifikasi untuk tindakan berikut. Tindakan ini ditampilkan dengan nama ap
 - **Baca Chat terlebih dahulu**: menyetel aplikasi ke **Baca dulu**.
 - **Jangan bacakan notifikasi seperti ini**: menambahkan ekspresi reguler yang cocok dengan notifikasi serupa ke **Jangan bacakan notifikasi yang berisi**.
 - **Salin**: menyalin judul dan teksnya.
+
+Untuk membuka riwayat dari setelan cepat sistem, tambahkan kartu **Riwayat notifikasi**. Saat ponsel terkunci, kartu ini membuka riwayat setelah Anda membuka kunci.
 
 ### Menguji setelan {#notifications-test}
 
@@ -264,6 +271,8 @@ Di dalam daftar:
 - Setiap notifikasi memiliki tindakannya sendiri. Jika aplikasi menyediakannya, ada juga kolom balas dengan tombol **Kirim**.
 - Notifikasi media menampilkan **Diputar** atau **Dijeda**, dengan **Sebelumnya**, **Putar** atau **Jeda**, dan **Berikutnya**.
 - Notifikasi tanpa teks, seperti notifikasi cuaca dengan tata letak sendiri, dibacakan dengan teks dari tata letaknya, atau jika tidak ada, dengan teks sub, teks info, atau teks ringkasannya.
+- Notifikasi tanpa judul dan tanpa teks, yang hanya akan dibacakan sebagai nama aplikasi dan waktu, tidak dicantumkan. Notifikasi media tetap dicantumkan.
+- Notifikasi yang disembunyikan panel sistem tidak dicantumkan: notifikasi dari aplikasi yang ditangguhkan, notifikasi yang disembunyikan mode Jangan Ganggu, dan di ponsel Xiaomi, notifikasi layanan latar depan dari aplikasi sistem Xiaomi, seperti Mi Connect.
 - Teks yang lebih panjang dari sekitar 160 karakter dipotong. Tindakan **Tampilkan semua** membacakan seluruh teks, dan **Tampilkan lebih sedikit** memotongnya kembali.
 - **Tutup** menghapus satu notifikasi, dan **Hapus semua** menghapus semua notifikasi yang dapat dihapus.
 - **Setelan cepat** membuka setelan cepat.
@@ -274,7 +283,15 @@ Setelan untuk daftar ini:
 
 - **Urutkan notifikasi dari yang terbaru, tanpa grup**: setiap notifikasi menjadi item tersendiri, yang terbaru lebih dulu, dibacakan sebagai aplikasi, waktu, judul, dan teks. Nonaktif secara default.
 - **Kecualikan pemutar media dari daftar notifikasi**: mengecualikan notifikasi pemutar media. Notifikasi ini juga tidak dihitung dalam jumlah notifikasi yang dibacakan saat layar menyala. Nonaktif secara default.
-- **Detail notifikasi**: bagian notifikasi yang dibacakan di daftar, beserta urutannya: **Judul**, **Teks**, **Nama aplikasi**, **Waktu**, dan **Diputar atau dijeda**. Setiap bagian berupa kotak centang yang dicentang secara default, dan memiliki tindakan **Pindahkan ke atas** dan **Pindahkan ke bawah**.
+- **Detail notifikasi**: bagian notifikasi yang dibacakan di daftar, beserta urutannya: **Judul**, **Teks**, **Nama aplikasi**, **Waktu**, dan **Diputar atau dijeda**. Setiap bagian berupa kotak centang yang dicentang secara default, dan memiliki tindakan **Pindahkan ke atas**, **Pindahkan ke bawah**, **Pindahkan ke paling atas**, **Pindahkan ke paling bawah**, dan **Pindahkan sebelum…**.
+
+#### Konten notifikasi sensitif {#notifications-sensitive}
+
+Mulai Android 15, Android menyembunyikan teks notifikasi yang dianggapnya sensitif, seperti notifikasi berisi kode masuk, dari aplikasi yang memiliki akses notifikasi. Notifikasi seperti itu memiliki nama aplikasi sebagai judulnya dan teks "Konten notifikasi sensitif disembunyikan".
+
+SandFly mencantumkan seluruh teks notifikasi ini dari informasi yang diberikan Android kepada pembaca layar saat notifikasi masuk. Cara ini tidak berfungsi untuk notifikasi yang masuk saat ponsel terkunci, atau saat SandFly nonaktif.
+
+**Notifikasi** > **Tampilkan konten notifikasi sensitif** memungkinkan SandFly menerima seluruh teks setiap notifikasi. Mengaktifkannya akan mengizinkan app op tersebut melalui Shizuku. Lihat [](#updates-shizuku). Tanpa Shizuku, jalankan perintah yang ditampilkan setelan ini dengan adb, lalu buka kembali setelan **Notifikasi**. Menu tindakan setelan ini memiliki **Salin perintah**. Setelan ini aktif selama Android mengizinkannya, dan tidak dapat dinonaktifkan di SandFly. Setelan ini tidak ditampilkan sebelum Android 15.
 
 ### Notifikasi yang tidak diumumkan Android {#notifications-not-announced}
 

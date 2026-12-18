@@ -32,7 +32,7 @@ Peta tombol adalah kumpulan pintasan keyboard. SandFly memiliki peta tombol beri
 - **Peta tombol NVDA**: tata letak laptop dari NVDA yang tidak memerlukan papan angka, dengan tombol SandFly sebagai tombol NVDA. Tombol SandFly-nya adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
 - **Peta tombol JAWS**: kombinasi tombol desktop JAWS, ditambah tombol laptop JAWS untuk klik dan kursor. Tombol SandFly berperan sebagai tombol JAWS. Tombol SandFly-nya adalah Insert, Insert Numpad, atau Meta, dengan Insert sebagai default.
 - **Peta tombol Orca**: tata letak laptop dari Orca, dengan tombol SandFly sebagai pengubah Orca. Tombol SandFly-nya adalah Insert, Insert Numpad, Meta, atau Alt, dengan Insert sebagai default.
-- **Peta tombol ponsel berkeyboard** dan **Peta tombol tunggal ponsel berkeyboard**: untuk ponsel dengan keyboard bawaan yang tidak memiliki tombol Ctrl, Meta, atau panah. Lihat [](#keyboards-phones).
+- **Peta tombol ponsel berkeyboard**, **Peta tombol tunggal ponsel berkeyboard**, dan **Peta tombol satu tangan ponsel berkeyboard**: untuk ponsel dengan keyboard bawaan yang tidak memiliki tombol Ctrl, Meta, atau panah. Lihat [](#keyboards-phones).
 - **Peta tombol BlackBerry**: tombol yang mirip dengan tombol BlackBerry 10 Screen Reader, untuk ponsel berkeyboard. Mode BlackBerry memilih peta tombol ini di ponsel berkeyboard. Lihat [](#keyboards-phones) dan [](#profiles-blackberry-mode).
 - Peta tombol yang Anda buat sendiri. Lihat [](#keyboards-custom-keymaps).
 
@@ -78,8 +78,10 @@ Saat peta tombol buatan Anda sedang digunakan, **Pintasan keyboard** juga memili
 
 - **Ekspor ke file**: menyimpan peta tombol yang sedang digunakan, beserta pintasan dan tombol SandFly-nya, ke file yang Anda pilih.
 - **Impor dari file**: menambahkan peta tombol dari sebuah file.
+- **Unggah ke direktori SandFly**: mengunggah peta tombol yang sedang digunakan, beserta makro yang dijalankan pintasannya.
+- **Direktori SandFly**: peta tombol yang diunggah pengguna SandFly.
 
-Fitur ini tidak tersedia di jam tangan. Untuk format filenya, lihat [](#api-item-files).
+Fitur ini tidak tersedia di jam tangan. Untuk mengunggah dan menginstal, lihat [](#profiles-item-directory). Untuk format filenya, lihat [](#api-item-files).
 
 #### Mereset peta tombol {#keyboards-reset-keymap}
 
@@ -89,8 +91,8 @@ Fitur ini tidak tersedia di jam tangan. Untuk format filenya, lihat [](#api-item
 
 **Pintasan keyboard** di setelan SandFly berisi:
 
-- **Telusuri**: menemukan perintah atau tombol panah berdasarkan nama atau tombolnya, lalu membuka pintasannya.
-- **Peta tombol**: **Pilih peta tombol**, **Pilih tombol SandFly**, **Reset peta tombol**, **Lihat pintasan keyboard sistem**, **Peta tombol baru**, **Ekspor ke file**, **Impor dari file**, serta untuk peta tombol buatan Anda, **Ganti nama peta tombol** dan **Hapus peta tombol**. **Lihat pintasan keyboard sistem** membuka daftar pintasan keyboard Android dan aplikasi yang sedang digunakan.
+- **Telusuri**: kolom yang tetap berada di atas saat daftar digulir. Saat Anda mengetik, kolom ini mencantumkan perintah dan tombol panah yang nama atau tombolnya memuat setiap kata yang Anda ketik, menggantikan daftar layar, dan SandFly mengucapkan jumlah yang ditemukan. Memilih salah satunya membuka pintasannya. Kosongkan kolom untuk melihat daftar layar lagi. Lihat [](#getting-started-search).
+- **Peta tombol**: **Pilih peta tombol**, **Pilih tombol SandFly**, **Reset peta tombol**, **Lihat pintasan keyboard sistem**, **Peta tombol baru**, **Ekspor ke file**, **Unggah ke direktori SandFly**, **Direktori SandFly**, **Impor dari file**, serta untuk peta tombol buatan Anda, **Ganti nama peta tombol** dan **Hapus peta tombol**. **Lihat pintasan keyboard sistem** membuka daftar pintasan keyboard Android dan aplikasi yang sedang digunakan.
 - **Pintasan keyboard di aplikasi**: pintasan yang menjalankan perintah lain di satu aplikasi. Lihat [](#keyboards-app-shortcuts).
 - **Ctrl di aplikasi**: aplikasi yang menerima Ctrl. Lihat [](#keyboards-ctrl-in-apps).
 - **Input keyboard ke aplikasi**: aplikasi yang meminta untuk mengambil tombol. Lihat [](#keyboards-apps-take-keys).
@@ -127,7 +129,7 @@ Di setiap peta tombol, pintasan dapat berupa tombol apa saja, dengan atau tanpa 
 **Mulai mengedit kolom teks** memiliki nilai berikut:
 
 - **Saat dicapai**: memindahkan fokus SandFly ke kolom teks dengan keyboard memberinya fokus input, sehingga Anda dapat langsung mengetik di sana, dan tombol panah diteruskan ke kolom itu. Di konten web, mode penjelajahan nonaktif selama **Navigasi** > **Mode penjelajahan cerdas** aktif. Ini adalah default Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Selama navigasi tombol panah aktif, nilai ini bekerja seperti **Saat diaktifkan**.
-- **Saat Tab atau diaktifkan**: tombol panah, huruf mode penjelajahan, seperti E untuk kolom edit berikutnya, dan perpindahan lain membacakan kolom teks tanpa memberinya fokus input, lalu berpindah melewatinya. Tab dan Shift + Tab, jika keduanya merupakan pintasan, memberi fokus input ke kolom teks yang dicapainya, dan pengeditan dimulai, seperti di NVDA.
+- **Saat Tab atau diaktifkan**: tombol panah, huruf mode penjelajahan, seperti E untuk kolom edit berikutnya, dan perpindahan lain membacakan kolom teks tanpa memberinya fokus input, lalu berpindah melewatinya. Tab dan Shift + Tab, jika keduanya merupakan pintasan, memberi fokus input ke kolom teks yang dicapainya, dan pengeditan dimulai, seperti di NVDA. Ini adalah default peta tombol yang Panah Kanan atau Panah Kiri saja, tanpa Tombol SandFly, berpindah ke item berikutnya atau sebelumnya.
 - **Saat diaktifkan**: perpindahan, termasuk Tab dan Shift + Tab, membacakan kolom teks lalu berpindah melewatinya. Ini adalah default peta tombol ponsel berkeyboard dan BlackBerry.
 
 Dengan **Saat Tab atau diaktifkan** dan **Saat diaktifkan**:
@@ -136,14 +138,14 @@ Dengan **Saat Tab atau diaktifkan** dan **Saat diaktifkan**:
 - Enter, atau **Aktifkan**, pada kolom teks itu memulai pengeditan dan menonaktifkan mode penjelajahan. Mengetik di dalamnya juga memulai pengeditan.
 - Di konten web, Escape di kolom teks yang sedang diedit menghentikan pengeditan: mode penjelajahan aktif, fokus SandFly tetap di kolom itu, dan tombol berpindah dari sana. Jika kolom menampilkan daftar, seperti saran, Escape diteruskan ke halaman, yang menutup daftar; Escape berikutnya menghentikan pengeditan.
 
-Jika Tab dan Shift + Tab merupakan pintasan, seperti di **Navigasi desktop**, keduanya dimulai dari fokus SandFly, sehingga Tab berpindah ke item setelah item yang Anda baca, walaupun fokus input berada di tempat lain. Setelah item terakhir halaman web, Tab berpindah ke kontrol browser, lalu ke bagian atas halaman. Keluar dari kolom teks dengan Tab mengaktifkan mode penjelajahan lagi pada item berikutnya di konten web, selama **Mode penjelajahan cerdas** aktif. Jika Tab bukan pintasan, Tab diteruskan ke aplikasi, yang memindahkan fokus input, dan kolom teks yang dicapainya langsung dalam keadaan diedit.
+Jika Tab dan Shift + Tab merupakan pintasan, seperti di **Navigasi desktop**, keduanya dimulai dari fokus SandFly jika fokus input berada di tempat lain. Di konten web, jika fokus SandFly dan fokus input berada di item yang sama, Tab dan Shift + Tab diteruskan ke halaman, yang memindahkan fokus input sesuai urutan tab halaman itu sendiri. Setelah item terakhir halaman web, Tab berpindah ke kontrol browser, lalu ke bagian atas halaman. Keluar dari kolom teks dengan Tab mengaktifkan mode penjelajahan lagi pada item berikutnya di konten web, selama **Mode penjelajahan cerdas** aktif. Jika Tab bukan pintasan, Tab diteruskan ke aplikasi, yang memindahkan fokus input, dan kolom teks yang dicapainya langsung dalam keadaan diedit.
 
 Kontrol yang tombolnya berpindah di dalamnya, seperti penggeser, dan di konten web, grup radio, daftar tab, kotak daftar, menu, pohon, kisi, kotak kombinasi, atau tombol putar, menerima tombol panah, Home, End, Page Up, dan Page Down selama Anda berinteraksi dengannya: setelah Anda mengaktifkannya, dengan Enter, Spasi, atau **Aktifkan**, atau mencapainya dengan Tab jika Tab memulai pengeditan kolom teks. Memindahkan fokus SandFly ke tempat lain mengakhiri interaksi. Di konten web, Escape juga mengakhirinya dan mengaktifkan mode penjelajahan, kecuali jika kontrol sedang diluaskan, seperti kotak kombinasi yang terbuka, karena Escape diteruskan ke halaman.
 
 ### Mengubah pintasan keyboard {#keyboards-change-shortcut}
 
 1. Di setelan SandFly, buka **Pintasan keyboard**.
-2. Buka kategori perintah, atau pilih **Telusuri** lalu ketik namanya.
+2. Buka kategori perintah, atau ketik namanya di kolom **Telusuri**.
 3. Pilih perintah tersebut.
 4. Tekan tombol baru.
 5. Tekan Enter, atau pilih **Simpan**.
@@ -153,6 +155,7 @@ Di dalam dialog:
 - Backspace menghapus pintasan, sehingga perintah tidak memiliki pintasan. **Hapus** melakukan hal yang sama.
 - Ctrl + Backspace menetapkan kembali pintasan default, di peta tombol yang **Pintasan dua tombol berurutan**-nya aktif.
 - Escape, atau **Batal**, menutup dialog tanpa perubahan.
+- **Rekam Enter, Backspace, dan Esc**, nonaktif setiap kali dialog dibuka: selama aktif, tombol-tombol ini direkam sebagai bagian dari pintasan, sendiri atau bersama tombol lain, seperti Enter saja di peta tombol buatan Anda, atau Ctrl + Backspace. Sebagai gantinya, pilih **Simpan**, **Hapus**, atau **Batal**, atau tekan Kembali untuk menutup dialog.
 
 Jika perintah lain sudah menggunakan tombol tersebut, SandFly menampilkan "Saat ini ditetapkan ke" beserta nama perintah itu. Saat Anda menyimpan, dialog **Tombol sudah digunakan** menanyakan apakah tombol akan diambil dari perintah tersebut. Pilih **Oke** untuk menetapkannya ke perintah yang sedang Anda ubah.
 
@@ -170,7 +173,7 @@ Pilih **Hanya saat mengedit** di dialog pintasan untuk pintasan yang hanya beker
 
 #### Pintasan yang hanya bekerja dalam mode penjelajahan {#keyboards-in-browse-mode}
 
-Pada peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya bukan **Hanya dalam mode penjelajahan**, pilih **Hanya dalam mode penjelajahan** di dialog pintasan untuk pintasan yang hanya bekerja dalam mode penjelajahan. Pintasan semacam ini ditekan tanpa tombol SandFly. Dalam mode penjelajahan, pintasan ini didahulukan daripada pintasan lain dengan tombol yang sama tanpa **Hanya dalam mode penjelajahan**. Pintasan lain itu kemudian dijalankan dengan menekan tombol SandFly bersama tombol tersebut. Di luar mode penjelajahan, tombol bekerja seperti biasa, seolah tidak ada pintasan. Pintasan ini ditampilkan dengan keterangan "dalam mode penjelajahan" setelah tombolnya, seperti "B dalam mode penjelajahan".
+Pada peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya bukan **Hanya dalam mode penjelajahan**, pilih **Hanya dalam mode penjelajahan** di dialog pintasan untuk pintasan yang hanya bekerja dalam mode penjelajahan. Pintasan semacam ini berupa satu tombol yang ditekan tanpa tombol SandFly, sekali atau ditahan. Dalam mode penjelajahan, pintasan ini didahulukan daripada pintasan lain dengan tombol yang sama tanpa **Hanya dalam mode penjelajahan**. Pintasan lain itu kemudian dijalankan dengan menekan tombol SandFly bersama tombol tersebut. Di luar mode penjelajahan, tombol bekerja seperti biasa, seolah tidak ada pintasan. Pintasan ini ditampilkan dengan keterangan "dalam mode penjelajahan" setelah tombolnya, seperti "B dalam mode penjelajahan" atau "B ditahan dalam mode penjelajahan".
 
 #### Tekan dua kali dan tombol ditahan {#keyboards-presses}
 
@@ -181,7 +184,7 @@ Pada peta tombol yang **Perilaku peta tombol** > **Tekan dua kali dan tombol dit
 - Tombol pengubah yang ditahan tanpa tombol lain selama setengah detik, seperti Alt + Shift ditahan.
 - Tombol lain yang ditahan, seperti K ditahan. Saat Anda mengetik, tombol yang ditahan tetap mengetik seperti biasa.
 
-Untuk merekamnya, tekan tombol dengan cara yang sama di dialog pintasan. Pada peta tombol ini, dialog tidak merekam pintasan dua tombol berurutan, dan Enter yang ditekan sekali menyimpan pintasan sesaat kemudian, sedangkan Enter yang ditekan dua kali merekam Enter dua kali. Backspace menghapus pintasan.
+Untuk merekamnya, tekan tombol dengan cara yang sama di dialog pintasan. Pada peta tombol ini, dialog tidak merekam pintasan dua tombol berurutan, dan Enter yang ditekan sekali menyimpan pintasan sesaat kemudian, sedangkan Enter yang ditekan dua kali merekam Enter dua kali. Backspace menghapus pintasan. Jika **Rekam Enter, Backspace, dan Esc** aktif, Enter dan Backspace direkam seperti tombol lain.
 
 ### Pintasan keyboard di aplikasi {#keyboards-app-shortcuts}
 
@@ -196,15 +199,34 @@ Untuk merekamnya, tekan tombol dengan cara yang sama di dialog pintasan. Pada pe
 
 Layar yang sama memuat gerakan untuk setiap aplikasi. Untuk gerakan di aplikasi, lihat [](#gestures).
 
+**Unggah ke direktori SandFly** di layar sebuah aplikasi mengunggah gerakan dan pintasan keyboard aplikasi itu, beserta makro yang dijalankannya, dan **Direktori SandFly** mencantumkan yang diunggah pengguna SandFly. Lihat [](#profiles-item-directory).
+
 ### Menemukan pintasan keyboard {#keyboards-shortcut-list}
 
-**Tampilkan daftar pintasan keyboard** membuka daftar semua perintah beserta pintasannya. Anda dapat menelusuri daftar ini. Pintasan defaultnya adalah Tombol SandFly + Shift + / di Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Di Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, pintasannya Tombol SandFly + Q, dan di Peta tombol satu tombol ponsel berkeyboard, pintasannya Q.
+**Tampilkan daftar pintasan keyboard** membuka daftar semua perintah beserta pintasannya. Anda dapat menelusuri daftar ini. Pintasan defaultnya adalah Tombol SandFly + Shift + / di Peta tombol SandFly, VoiceOver, NVDA, JAWS, dan Orca. Di Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, pintasannya Tombol SandFly + Q, dan di Peta tombol tunggal ponsel berkeyboard dan Peta tombol satu tangan ponsel berkeyboard, pintasannya Q.
 
-**Pintasan keyboard** > **Telusuri** mencari perintah berdasarkan nama atau tombolnya di setelan. Untuk pintasan default setiap peta tombol, lihat [](#appendix-keyboard-shortcuts).
+Kolom **Telusuri** di **Pintasan keyboard** mencari perintah berdasarkan nama atau tombolnya di setelan. Untuk pintasan default setiap peta tombol, lihat [](#appendix-keyboard-shortcuts).
+
+### Membuka aplikasi dengan mengetik namanya {#keyboards-app-search}
+
+**Ketik nama aplikasi di keyboard untuk membukanya**, di grup **Tindakan sistem** pada **Perintah**, membuka pencarian aplikasi di bagian atas layar. Perintah ini tidak memiliki pintasan default. Untuk menetapkannya, lihat [](#keyboards-change-shortcut).
+
+Ketik awal nama aplikasi. SandFly mengucapkan setiap huruf dan aplikasi pertama yang namanya, atau salah satu kata dalam namanya, diawali huruf-huruf tersebut, seperti "Kalender, 1 dari 3". Huruf besar dan kecil, spasi, dan aksen tidak diperhitungkan. Huruf yang tidak cocok dengan aplikasi mana pun diabaikan, dan SandFly mengucapkan "Tidak ada aplikasi".
+
+- Tekan Panah Bawah atau Panah Atas untuk aplikasi berikutnya atau sebelumnya.
+- Tekan Backspace untuk menghapus huruf terakhir.
+- Tekan Enter untuk membuka aplikasi.
+- Tekan Escape untuk menutup pencarian aplikasi. SandFly mengucapkan "Penelusuran aplikasi ditutup".
+
+Selama pencarian aplikasi terbuka, tombol tidak diteruskan ke aplikasi di layar. Tombol yang ditekan bersama Tombol SandFly, Ctrl, Meta, atau Alt Kiri menjalankan pintasan keyboard-nya. Pencarian aplikasi ditutup saat Anda menyentuh layar, saat aplikasi lain terbuka, dan saat layar mati.
+
+Untuk pencarian aplikasi dalam braille, lihat [](#braille-commands-apps).
 
 ### Latihan keyboard {#keyboards-practice}
 
 Saat latihan keyboard aktif, SandFly mengucapkan setiap tombol yang Anda tekan beserta perintahnya, tetapi tidak menjalankan perintah apa pun. Tombol tidak diteruskan ke aplikasi. Gunakan fitur ini untuk mempelajari tombol pada keyboard dan pintasan di peta tombol Anda.
+
+Tombol dinamai dalam bahasa SandFly, seperti Spasi, Telusuri, dan Titik. Nama tombol di daftar pintasan keyboard sama. Huruf, angka, dan tombol fungsi dinamai seperti pada keyboard. Tombol yang tidak memiliki nama di SandFly diucapkan dengan namanya di Android, dalam bahasa Inggris.
 
 - Tombol diucapkan sesuai penamaannya di daftar pintasan keyboard, diikuti perintahnya, seperti "Shift Kanan + W, Ucapkan judul jendela". Tombol tanpa perintah diucapkan sendirian.
 - Tombol pengubah diucapkan saat Anda menekannya, beserta perintah untuk tombol pengubah itu jika ditekan tanpa tombol lain. Tombol SandFly yang ditekan tanpa tombol lain juga diucapkan sebagai tombol SandFly, seperti "Shift Kanan, Tombol SandFly, Item berikutnya".
@@ -231,11 +253,12 @@ Pintasan default untuk **Aktifkan atau nonaktifkan mode penjelajahan** adalah:
 | Peta tombol NVDA | Tombol SandFly + Spasi |
 | Peta tombol JAWS | Tombol SandFly + Z |
 | Peta tombol Orca | Tombol SandFly + A |
-| Peta tombol satu tombol ponsel berkeyboard | Tombol SandFly ditekan dua kali, atau Tombol SandFly + Q jika Alt menjadi tombol SandFly |
+| Peta tombol tunggal ponsel berkeyboard | Tombol SandFly ditekan dua kali, atau Tombol SandFly + Q jika Alt menjadi tombol SandFly |
+| Peta tombol satu tangan ponsel berkeyboard | Tombol SandFly ditahan |
 
-SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Announce browse mode on or off** ke **Putar suara**.
+SandFly mengucapkan "Mode penjelajahan aktif" atau "Mode penjelajahan nonaktif". Untuk memutar suara sebagai gantinya, setel **Panjang respons** > **Umumkan mode penjelajahan aktif atau nonaktif** ke **Putar suara**.
 
-Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol satu tombol ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Berpindah ke tautan berikutnya, tombol kedua** dan **Berpindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Lihat [](#keyboards-phones).
+Pada peta tombol ponsel berkeyboard, perintah yang memerlukan mode penjelajahan di peta tombol lain tetap berfungsi tanpa mode penjelajahan. Pada Peta tombol tunggal ponsel berkeyboard, mode penjelajahan mengubah fungsi huruf. B, C, D, I, K, L, R, T, U, V, X, dan tombol angka 1 sampai 6 berpindah seperti dalam mode penjelajahan Peta tombol SandFly. H, F, E, dan G berpindah per judul, kontrol, kolom teks, dan gambar, baik di dalam maupun di luar mode penjelajahan. Tombol SandFly bersama salah satu huruf ini menjalankan pintasannya di luar mode penjelajahan, seperti Tombol SandFly + B untuk bagian bawah layar dan Tombol SandFly + K untuk berpindah menurut kontrol pembacaan. K dan Shift + K dalam mode penjelajahan adalah **Berpindah ke tautan berikutnya, tombol kedua** dan **Berpindah ke tautan sebelumnya, tombol kedua** di **Pintasan keyboard**. Peta tombol satu tangan ponsel berkeyboard memiliki huruf yang sama, yang ditahan alih-alih Shift + huruf untuk berpindah mundur, seperti B ditahan untuk tombol sebelumnya. Untuk menjalankan pintasan sebuah huruf di luar mode penjelajahan, nonaktifkan mode penjelajahan. Lihat [](#keyboards-phones).
 
 Dua setelan di **Navigasi** mengatur kapan mode penjelajahan aktif:
 
@@ -290,7 +313,7 @@ Setiap peta tombol memiliki perintah tombol panah dan tombol beralihnya sendiri.
 Pada Peta tombol NVDA, JAWS, dan Orca, peta tombol yang disalin darinya, dan peta tombol yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya **Navigasi desktop**:
 
 - Panah Bawah dan Panah Atas berpindah ke item berikutnya dan sebelumnya. Panah Kiri dan Panah Kanan berpindah per karakter, dan bersama Ctrl berpindah per kata. Ctrl + Home dan Ctrl + End berpindah ke item pertama dan terakhir. Pintasan ini adalah default Peta tombol NVDA, JAWS, dan Orca.
-- Tab dan Shift + Tab memindahkan fokus input dan fokus SandFly ke item berikutnya dan sebelumnya yang dapat menerima fokus input, dimulai dari fokus SandFly. Jika **Mulai mengedit kolom teks** disetel ke **Saat diaktifkan**, kolom teks yang dicapai Tab hanya mendapat fokus SandFly. Lihat [](#keyboards-text-field-editing).
+- Tab dan Shift + Tab berpindah ke item berikutnya atau sebelumnya yang dapat menerima fokus input. Di konten web, keduanya dimulai dari fokus SandFly jika berbeda dari fokus input. Jika keduanya berada di item web yang sama, halaman menangani Tab dan Shift + Tab sesuai urutan tab halaman itu sendiri. Jika **Mulai mengedit kolom teks** disetel ke **Saat diaktifkan**, Anda dapat membaca melewati kolom teks lalu menekan Enter untuk mengeditnya. Lihat [](#keyboards-text-field-editing).
 - Enter mengeklik item dengan fokus SandFly, kecuali item itu memiliki fokus input.
 - Escape adalah Kembali.
 - Di dalam kolom teks yang sedang diedit, tombol-tombol ini diteruskan ke kolom teks.
@@ -352,7 +375,8 @@ Pintasan default-nya adalah:
 | Peta tombol JAWS | Tombol SandFly + 3 | Tombol SandFly + Shift + Z | Tombol SandFly + Shift + K |
 | Peta tombol Orca | Tombol SandFly + Backspace | Tombol SandFly + Shift + A | Tombol SandFly + Shift + ; |
 | Peta tombol ponsel berkeyboard | Tombol SandFly + P | Tombol SandFly + Shift + Q | Tombol SandFly + Shift + P |
-| Peta tombol satu tombol ponsel berkeyboard | Tombol SandFly + P | Shift + Q | Tombol SandFly + Shift + P |
+| Peta tombol tunggal ponsel berkeyboard | Tombol SandFly + P | Shift + Q | Tombol SandFly + Shift + P |
+| Peta tombol satu tangan ponsel berkeyboard | P | Q ditahan | Tombol SandFly + P |
 
 Perintah-perintah ini berada di kategori **Aktivasi**. Sebuah skrip juga dapat membuat SandFly meneruskan setiap tombol ke aplikasi skrip itu. Untuk mengakhirinya, aktifkan kembali input keyboard SandFly. Lihat [](#scripts).
 
@@ -380,7 +404,7 @@ Untuk API-nya, lihat [](#api-keyboard-input).
 - Tahan tombolnya: sentuhan dimulai dan tetap ditahan selama Anda menahan tombol. Sentuhan dilepas saat Anda melepas tombol terakhir dari pintasan, seperti V. Tombol SandFly boleh dilepas lebih dulu. SandFly tidak mengucapkan apa pun.
 - Tekan dan lepas tombolnya dalam setengah detik: sentuhan tetap ditahan meskipun tombol sudah dilepas. SandFly mengucapkan "Sentuhan ditahan". Untuk melepasnya, tekan pintasan itu lagi, Kembali, atau Escape. SandFly mengucapkan "Sentuhan dilepas".
 
-Pintasan default-nya adalah Tombol SandFly + V pada peta tombol ponsel berkeyboard. Peta tombol lain tidak memiliki pintasan default untuk perintah ini. Selama sentuhan ditahan, tombol lain bekerja seperti biasa, dan sentuhan di seluruh layar diteruskan langsung ke aplikasi. Sentuhan dilepas setelah 10 menit, saat item tidak lagi ada di layar, atau saat SandFly dijeda. Sentuhan lain yang dikirim ke layar, seperti **Aktifkan dengan ketukan**, membatalkannya.
+Pintasan default-nya adalah Tombol SandFly + V pada Peta tombol ponsel berkeyboard, Peta tombol tunggal ponsel berkeyboard, dan Peta tombol BlackBerry, serta V pada Peta tombol satu tangan ponsel berkeyboard. Peta tombol lain tidak memiliki pintasan default untuk perintah ini. Selama sentuhan ditahan, tombol lain bekerja seperti biasa, dan sentuhan di seluruh layar diteruskan langsung ke aplikasi. Sentuhan dilepas setelah 10 menit, saat item tidak lagi ada di layar, atau saat SandFly dijeda. Sentuhan lain yang dikirim ke layar, seperti **Aktifkan dengan ketukan**, membatalkannya.
 
 Perintah ini berada di kategori **Aktivasi**, sehingga Anda juga dapat menetapkannya ke gerakan atau menambahkannya ke menu SandFly. Jika dijalankan dengan cara itu, sentuhan tetap ditahan sampai Anda menjalankan perintah itu lagi atau menekan Kembali atau Escape. Perintah ini memerlukan Android 11 atau yang lebih baru. Pada versi sebelumnya, dan saat item tidak ada di layar, SandFly mengucapkan "Tidak tersedia". Jika tidak ada item yang memiliki fokus, SandFly mengucapkan "Tidak ada item yang difokuskan".
 
@@ -391,6 +415,7 @@ Ponsel berkeyboard adalah ponsel dengan keyboard bawaan yang memiliki huruf, Shi
 - **Peta tombol ponsel berkeyboard**: pintasan yang paling sering dipakai adalah penekanan tombol yang tidak digunakan untuk mengetik. Pintasan ini bekerja di mana saja, termasuk di kolom teks. Tombol SandFly yang ditekan tanpa tombol lain berpindah ke item berikutnya, dan Shift + Tombol SandFly ke item sebelumnya. Enter mengaktifkan item yang baru dituju fokus SandFly. Alt yang ditekan dua kali memutar atau menjeda media dan menjawab panggilan. Alt + Shift yang ditahan memilih kontrol pembacaan berikutnya. Pintasan lainnya adalah Tombol SandFly dengan huruf, seperti Tombol SandFly + J, I, dan K untuk kontrol pembacaan, serta T dan B untuk bagian atas dan bawah layar.
 - **Peta tombol BlackBerry**: Peta tombol ponsel berkeyboard dengan tombol yang mirip dengan tombol BlackBerry 10 Screen Reader untuk keyboard eksternal, dengan tombol SandFly menggantikan Ctrl. Tombol SandFly + A membaca dari atas, dan Tombol SandFly + Shift + A dari item yang difokuskan. Tombol SandFly + Enter mengucapkan item yang difokuskan. Tombol SandFly + S menjeda ucapan, dan Tombol SandFly + Shift + S menyembunyikan atau menampilkan layar. Tombol SandFly + . mengucapkan judul layar. Tombol SandFly + Shift + T memulai Tugas cepat. Lihat [](#gestures-quick-tasks). Tombol panah, seperti dari trackpad Zinwa Q25, berpindah menurut setelan navigasi dengan Kanan dan Kiri, serta memilih setelan navigasi berikutnya dan sebelumnya dengan Atas dan Bawah. Pintasan Peta tombol ponsel berkeyboard yang sebelumnya memakai tombol-tombol tersebut dipindahkan: sentuh lama ke Tombol SandFly + Shift + Enter, **Telusuri di layar** ke Tombol SandFly + Shift + Spasi, **Buka setelan SandFly** ke Tombol SandFly + Shift + O, dan **Deskripsikan gambar** ke Tombol SandFly + Z.
 - **Peta tombol tunggal ponsel berkeyboard**: tombol tunggal menjalankan perintah, seperti Spasi untuk item berikutnya dan Shift + Spasi untuk item sebelumnya, H untuk judul berikutnya, serta J, L, I, dan K untuk kontrol pembacaan. Tombol tunggal bekerja di luar kolom teks yang sedang diedit. Tombol SandFly bersama tombol-tombol ini melakukan hal yang sama di mana saja, termasuk di kolom teks. Misalnya, Tombol SandFly + Spasi berpindah keluar dari kolom teks. Shift + Z mengunci atau membuka kunci sentuhan. Tombol SandFly yang ditekan dua kali mengaktifkan atau menonaktifkan mode penjelajahan. Dalam mode penjelajahan, huruf berpindah menurut elemen seperti di Peta tombol SandFly, misalnya B ke tombol berikutnya dan K ke tautan berikutnya. Tombol SandFly bersama huruf menjalankan pintasan huruf itu di luar mode penjelajahan, misalnya Tombol SandFly + T untuk bagian atas layar. Lihat [](#keyboards-browse-mode).
+- **Peta tombol satu tangan ponsel berkeyboard**: untuk menggunakan ponsel dengan satu tangan. Setiap pintasan berupa satu tombol: ditekan, ditekan dua kali, atau ditahan selama setengah detik, tidak pernah dua tombol bersamaan. Tombolnya sama dengan tombol Peta tombol tunggal ponsel berkeyboard, dan tombol yang ditahan melakukan apa yang dilakukan Shift bersama tombol itu di sana, seperti H untuk judul berikutnya dan H ditahan untuk judul sebelumnya, Del untuk Kembali dan Del ditahan untuk Layar utama, serta Enter ditahan untuk sentuh lama. Spasi berpindah ke item berikutnya. Tombol SandFly yang ditekan dua kali berpindah ke item sebelumnya di mana saja, termasuk di kolom teks, sehingga berpindah keluar dari kolom teks. Jika Alt menjadi tombol SandFly, Spasi ditahan yang berpindah ke item sebelumnya. Tombol SandFly yang ditahan mengaktifkan atau menonaktifkan mode penjelajahan. Z ditahan mengunci atau membuka kunci sentuhan. Hanya **Aktifkan atau nonaktifkan input keyboard SandFly**, Tombol SandFly + P, dan perintah keyboard SandFly di kolom teks yang memerlukan dua tombol. Tombol tunggal dan tombol yang ditahan bekerja di luar kolom teks yang sedang diedit.
 
 Pada keempat peta tombol, dan pada peta tombol lain yang **Perilaku peta tombol** > **Tombol tanpa tombol SandFly**-nya **Tombol ponsel berkeyboard**:
 
@@ -399,8 +424,8 @@ Pada keempat peta tombol, dan pada peta tombol lain yang **Perilaku peta tombol*
 - Navigasi tombol panah aktif secara default. Pada keempat peta tombol, **Mulai mengedit kolom teks** secara default adalah **Saat diaktifkan**. Penekanan trackpad yang mengirim Enter, seperti pada Zinwa Q25, mengaktifkan item.
 - Jika Alt menjadi tombol SandFly, Alt dengan huruf tetap mengetikkan angka atau simbolnya di dalam kolom teks yang sedang diedit.
 - Pintasan dengan Sym, Fn, atau Ctrl juga berfungsi di dalam kolom teks.
-- Tombol SandFly + L mengunci atau membuka kunci sentuhan pada Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, dan Shift + Z pada Peta tombol satu tombol ponsel berkeyboard. Lihat [](#touch).
-- Tombol SandFly + V menahan sentuhan pada item yang difokuskan, seperti tombol pesan suara di aplikasi perpesanan. Lihat [](#keyboards-touch-hold).
+- Tombol SandFly + L mengunci atau membuka kunci sentuhan pada Peta tombol ponsel berkeyboard dan Peta tombol BlackBerry, Shift + Z pada Peta tombol tunggal ponsel berkeyboard, dan Z ditahan pada Peta tombol satu tangan ponsel berkeyboard. Lihat [](#touch).
+- Tombol SandFly + V, dan V pada Peta tombol satu tangan ponsel berkeyboard, menahan sentuhan pada item yang difokuskan, seperti tombol pesan suara di aplikasi perpesanan. Lihat [](#keyboards-touch-hold).
 - Tombol SandFly + Y mengeja kolom sandi yang sedang diedit, dan Tombol SandFly + C mengaktifkan atau menonaktifkan mode pengeditan. Jika Alt adalah Tombol SandFly, pintasannya adalah Tombol SandFly + Shift + Spasi dan Tombol SandFly + Shift + Enter. Lihat [](#keyboards-passwords) dan [](#keyboards-editing-mode).
 
 Untuk daftar lengkap pintasan, lihat [](#appendix-keyboard-shortcuts).
@@ -428,7 +453,8 @@ Jika Sym menjadi tombol SandFly, lapisan simbol keyboard tidak tersedia dari Sym
 - **Spasi dua kali mengetikkan titik**: dengan Keyboard SandFly, Spasi yang ditekan dua kali setelah sebuah kata mengetikkan titik dan spasi. Nonaktif secara default.
 - **Input braille**, **Penekanan tombol braille**, dan **Tombol braille**: dengan Keyboard SandFly, enam tombol mengetikkan sel braille. **Input braille** nonaktif secara default. Lihat [](#keyboards-braille-input).
 - **Kontraksi UEB** dan **Singkatan**: dengan Keyboard SandFly, Spasi atau Enter setelah singkatan mengetikkan teks yang diwakilinya, seperti today untuk td. **Kontraksi UEB** nonaktif secara default. Lihat [](#keyboards-abbreviations).
-- **Koreksi otomatis**, **Saran kata**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly. **Koreksi otomatis** dan **Saran kata** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
+- **Koreksi otomatis**, **Saran kata**, **Prediksi kata berikutnya**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, dan **Hapus kata yang dipelajari**: koreksi dan saran untuk kata yang sedang diketik dengan Keyboard SandFly, serta kata yang mungkin muncul berikutnya. **Koreksi otomatis**, **Saran kata**, dan **Prediksi kata berikutnya** nonaktif secara default. Lihat [](#keyboards-word-suggestions).
+- **Bahasa keyboard**: bahasa-bahasa yang dapat dialihkan dengan Ctrl + Spasi saat menggunakan Keyboard SandFly. Secara default tidak ada. Lihat [](#keyboards-languages).
 - **Ucapkan karakter sandi**: dengan Keyboard SandFly, di kolom sandi, SandFly mengucapkan setiap karakter yang diketik, dihapus, atau dilewati, alih-alih "butir". Nonaktif secara default. Lihat [](#keyboards-passwords).
 - **Setelan keyboard fisik Android**: membuka setelan keyboard fisik Android, seperti tata letak keyboard.
 
@@ -445,6 +471,7 @@ Keyboard SandFly adalah metode input untuk keyboard fisik. Keyboard ini tidak me
 - Pencarian emoji dan daftar simbol.
 - Mode pengeditan, tempat tombol tunggal memindahkan kursor serta memilih, menyalin, memotong, dan menempel.
 - Koreksi otomatis dan saran kata.
+- Beberapa bahasa, yang dapat dialihkan dengan Ctrl + Spasi.
 - Karakter di kolom sandi, yang oleh Android hanya diberikan kepada pembaca layar sebagai butir.
 
 Keyboard SandFly tidak tersedia di jam tangan dan TV.
@@ -552,6 +579,7 @@ Keyboard SandFly dapat mengoreksi kata yang Anda ketik dan menyarankan kata untu
 
 - **Koreksi otomatis**: saat Anda mengetik Spasi, tanda baca, atau Enter setelah kata yang salah eja, koreksinya menggantikan kata tersebut, dan SandFly mengucapkannya, seperti "receive, dikoreksi". Kata yang diawali huruf kapital di tengah kalimat, kata dengan huruf kapital setelah huruf pertama, dan kata yang diketik seluruhnya dengan huruf kapital dibiarkan seperti yang diketik. Kata yang ejaannya benar, seperti gestures dan swipes, dibiarkan seperti yang diketik. Dalam bahasa Inggris, i, im, dan dont menjadi I, I'm, dan don't.
 - **Saran kata**: saat Anda mengetik kata, Panah Atas dan Panah Bawah berpindah di antara koreksi dan kata yang lebih panjang yang diawali teks yang Anda ketik, seperti "keyboard, 1 dari 8" untuk "keyb". Di Zinwa Q25, trackpad mengirim tombol-tombol ini. Enter, atau klik trackpad, mengetikkan saran disertai spasi; Spasi atau tanda baca mengetikkannya diikuti karakter tersebut. Kembali atau Escape menutup daftar dan mempertahankan kata seperti yang diketik. Tombol lain menutup daftar dan menjalankan fungsinya, sehingga Backspace menghapus huruf dan huruf diketik. Saat tidak ada kata yang sedang diketik, setelah Spasi, tanda baca, atau perpindahan kursor, Panah Atas dan Panah Bawah berpindah di dalam teks seperti sebelumnya.
+- **Prediksi kata berikutnya**: setelah sebuah kata dan spasi, atau di awal kalimat, perintah **Saran kata berikutnya**, **Saran kata sebelumnya**, dan **Ketik saran kata**, serta kontrol pembacaan **Saran kata**, menelusuri kata yang paling mungkin muncul berikutnya, seperti "kasih" setelah "terima". **Ketik saran kata** mengetikkan kata tersebut dengan spasi. Di sana, Panah Atas dan Panah Bawah tetap berpindah di dalam teks. Fitur ini berlaku saat **Saran kata** aktif, dan memerlukan model konteks bahasa tersebut, yang disertakan dalam kamus yang diunduh: setel **Mengetik** > **Ejaan** > **Pemeriksa ejaan** ke **Kamus yang diunduh** lalu pilih **Unduh kamus**. Model konteks tetap ada setelah Anda memilih pemeriksa ejaan lain. Tanpa model ini, SandFly mengucapkan "Tidak ada saran".
 
 **Ucapkan saran**: saat Anda mengetik kata, keyboard mengucapkan dengan nada lebih rendah koreksi yang akan diketik Spasi, seperti "receive, koreksi", atau jika tidak ada, saran kata pertama, seperti "keyboard" untuk "keyboa". Lanjutkan mengetik untuk mempertahankan kata, tekan Panah Bawah untuk saran lain, atau Spasi untuk mengambil koreksi. Tombol berikutnya menghentikan ucapan ini. Pilih kapan saran diucapkan:
 
@@ -575,7 +603,19 @@ Kata yang Anda ketik dan pilih mendapat peringkat lebih tinggi dalam saran. Kata
 
 Koreksi otomatis dan saran kata tidak digunakan di kolom sandi, alamat email, alamat web, dan angka, maupun di kolom yang ditandai tanpa saran.
 
+Keyboard braille memiliki saran kata dari daftar kata yang sama, dengan setelannya sendiri; lihat [](#braille-keyboard-suggestions).
+
 Tanpa tombol panah, gunakan perintah **Saran kata berikutnya**, **Saran kata sebelumnya**, dan **Ketik saran kata**, di kategori **Pengeditan teks**. Perintah ini tidak memiliki pintasan default: tetapkan di **Pintasan keyboard**, tempat **Hanya saat mengedit** mempertahankan tombol untuk mengetik di tempat lain, atau tetapkan ke gerakan. **Ketik saran kata** mengetikkan saran yang terakhir diucapkan, atau saran pertama untuk kata yang diketik. Dengan sentuhan, tambahkan kontrol pembacaan **Saran kata**, di grup **Tindakan untuk item saat ini** pada **Kontrol pembacaan**: saat kata sedang diketik, geser ke atas atau ke bawah untuk berpindah di antara saran, lalu ketuk dua kali untuk mengetikkan saran yang diucapkan SandFly. Kontrol pembacaan ini nonaktif secara default dan memerlukan Android 11 atau yang lebih baru.
+
+#### Bahasa keyboard {#keyboards-languages}
+
+Untuk mengetik dalam lebih dari satu bahasa dengan Keyboard SandFly, centang dua bahasa atau lebih di **Mengetik** > **Keyboard fisik** > **Bahasa keyboard**. Bahasa yang tersedia adalah bahasa daftar kata.
+
+Saat Keyboard SandFly mengetik di kolom teks, Ctrl + Spasi beralih ke bahasa berikutnya, dan Ctrl + Shift + Spasi ke bahasa sebelumnya. SandFly mengucapkan nama bahasanya, seperti "Español". Bahasa tersebut menjadi **Bahasa daftar kata**, sehingga koreksi otomatis dan saran kata menggunakan kata-katanya, begitu pula pemeriksa ejaan selama **Bahasa pemeriksa ejaan** disetel ke **Bahasa daftar kata**.
+
+Di Android 14 dan yang lebih baru, Keyboard SandFly memiliki satu entri untuk setiap bahasa ini di pengalih keyboard Android, dan tata letak keyboard fisik berubah sesuai bahasanya. **Bahasa daftar kata** yang tidak dicentang berubah menjadi bahasa pertama yang dicentang. Untuk keyboard yang tidak memiliki tata letak sendiri, Android memilih tata letak bahasa tersebut, seperti Spanyol untuk Español. Untuk memilih tata letak lain, buka **Mengetik** > **Keyboard fisik** > **Setelan keyboard fisik Android**, pilih keyboard, lalu pilih tata letak untuk setiap bahasa Keyboard SandFly. Memilih bahasa Keyboard SandFly di pengalih keyboard Android juga mengubah bahasanya. Di versi Android sebelumnya, tata letak yang disetel di setelan Android tetap sama untuk setiap bahasa.
+
+Jika kurang dari dua bahasa yang dicentang, saat keyboard lain digunakan, dan di aplikasi yang ada di **Pintasan keyboard** > **Ctrl di aplikasi**, Ctrl + Spasi diteruskan ke aplikasi dan Android seperti sebelumnya. Pintasan Ctrl + Spasi di peta tombol Anda lebih diutamakan, dan jika Ctrl adalah Tombol SandFly, Ctrl + Spasi menjadi pintasan Tombol SandFly. Perintah **Bahasa keyboard berikutnya** dan **Bahasa keyboard sebelumnya**, di kategori **Pengeditan teks**, melakukan hal yang sama seperti Ctrl + Spasi dan Ctrl + Shift + Spasi. Perintah ini tidak memiliki pintasan default: tetapkan di **Pintasan keyboard**, atau tetapkan ke gerakan. Perintah ini berfungsi selama Keyboard SandFly menjadi keyboard yang digunakan, juga di luar kolom teks.
 
 #### Kolom sandi {#keyboards-passwords}
 

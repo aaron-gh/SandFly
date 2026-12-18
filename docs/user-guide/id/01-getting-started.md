@@ -132,15 +132,16 @@ Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons,
 
 #### Menelusuri setelan {#getting-started-search}
 
-**Telusuri**, di bagian atas layar setelan utama, mencari setelan dan perintah di setiap layar setelan.
+Kolom **Telusuri** di bagian atas layar setelan utama mencari setelan dan perintah di setiap layar setelan. Kolom ini tetap di tempatnya selagi daftar digulir.
 
-1. Pilih **Telusuri**.
-2. Ketik satu kata atau lebih, lalu cari.
-3. Pilih salah satu hasil.
+1. Ketuk dua kali **Telusuri** lalu ketik satu kata atau lebih.
+2. Pilih salah satu hasil.
 
-Setiap hasil memuat semua kata yang Anda ketik di judul atau deskripsinya, termasuk di dalam sebuah kata. Huruf besar/kecil dan aksen diabaikan. Setiap hasil menampilkan judulnya serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**.
+Selagi Anda mengetik, daftar di bawah kolom menampilkan hasil sebagai ganti layar setelan, dan SandFly mengucapkan jumlah hasil yang ditemukan. Tombol **Telusuri** pada keyboard menutup keyboard. Kosongkan kolom untuk melihat layar setelan lagi.
 
-Layar **Gerakan** dan **Pintasan keyboard** memiliki **Telusuri** sendiri, yang mencari gerakan atau pintasan berdasarkan namanya atau perintah yang ditetapkan padanya.
+Setiap hasil memuat semua kata yang Anda ketik di judul atau deskripsinya, termasuk di dalam sebuah kata. Huruf besar/kecil dan aksen diabaikan. Setiap hasil menampilkan judulnya serta layar dan kategori yang mengarah ke sana, seperti **Ucapan** > **Menghentikan ucapan**. Memilih suatu setelan akan membuka layarnya dengan setelan tersebut difokuskan. Memilih suatu perintah akan membukanya di **Perintah**. Saat kembali ke layar setelan utama, fokus berada pada hasil yang Anda pilih.
+
+**Gerakan**, **Pintasan keyboard**, **Perintah**, daftar perintah untuk sebuah gerakan, dan daftar **Tambahkan perintah** pada menu memiliki kolom **Telusuri** sendiri, yang cara kerjanya sama. Di **Gerakan** dan **Pintasan keyboard**, kolom ini mencari gerakan atau pintasan berdasarkan namanya atau perintah yang ditetapkan padanya.
 
 ### Panduan pengguna {#getting-started-user-guide}
 

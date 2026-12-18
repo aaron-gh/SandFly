@@ -234,4 +234,13 @@
     <string name="macro_value_clipboard">Papan klip</string>
     <string name="macro_do_ask_ai">Tanya AI</string>
     <string name="macro_silent_stop">Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis</string>
+    <string name="macro_add_folder">Tambahkan folder</string>
+    <string name="macro_folders">Folder</string>
+    <string name="macro_folder">Folder</string>
+    <string name="macro_no_folder">Tanpa folder</string>
+    <string name="macro_delete_folder">Hapus folder</string>
+    <string name="macro_delete_folder_confirm">Hapus folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makro di dalamnya akan dipindahkan keluar dari folder.</string>
+    <string name="macro_folders_full">Tidak ditambahkan: sudah ada <xliff:g id="count" example="1000">%1$d</xliff:g> folder</string>
+    <string name="macro_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
 </resources>
