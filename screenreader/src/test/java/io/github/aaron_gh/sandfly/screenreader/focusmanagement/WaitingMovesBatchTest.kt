@@ -456,7 +456,7 @@ class WaitingMovesBatchTest {
   }
 
   @Suppress("DEPRECATION")
-  private fun swipeAcrossUnindexedRows(inset: Boolean, fullReads: Int) {
+  private fun swipeAcrossUnindexedRows(inset: Boolean, fullReads: Int, changed: Boolean = false) {
     val items = rows(5)
     val root = window(items.take(4))
     val list = root.children.single()
@@ -492,6 +492,7 @@ class WaitingMovesBatchTest {
     list.add(items.last())
     shadowOf(list.unwrap()).addChild(items.last().unwrap())
     if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
+    if (changed) items[3].text = "Replacement"
     SectionRows.fullReads.set(0)
     scrollEvent()
     clock.idleFor(Duration.ofMillis(16))
@@ -505,6 +506,12 @@ class WaitingMovesBatchTest {
   @Config(shadows = [ClearListCache::class, SectionRows::class])
   fun swipeInASingleColumnCanReadOnlyTheTwoUnnumberedRows() {
     swipeAcrossUnindexedRows(inset = false, fullReads = 2)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, SectionRows::class])
+  fun changedStartingRowUsesTheOrdinaryListSearch() {
+    swipeAcrossUnindexedRows(inset = false, fullReads = 6, changed = true)
   }
 
   @Test

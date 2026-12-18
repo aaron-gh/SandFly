@@ -7682,6 +7682,11 @@ public class FocusProcessorForLogicalNavigation {
       }
       track.rejectedTwoRows = twoRows.decision() == TwoRowDecision.SKIP_FOR_SCROLL;
       next = twoRows.target();
+      if (unindexed && !twoRows.prefetched() && next == null) {
+        // Declining the shortcut must leave this list on its usual per-row read.
+        // A non-null result below is for the RecyclerView or an actual two-row read.
+        twoRows = null;
+      }
     }
     if (next == null) {
       if (track.listReadTooSlow) {
