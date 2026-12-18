@@ -67,6 +67,7 @@ class WaitingMovesBatchTest {
   private lateinit var processor: FocusProcessorForLogicalNavigation
   private val feedback = ArrayList<Feedback>()
   private var nextId = 1L
+  private var failedFocus: ((AccessibilityNodeInfoCompat) -> Unit)? = null
   private var focusedNode: AccessibilityNodeInfoCompat? = null
   private val previousScroll = FocusProcessorForLogicalNavigation.lastScrollEventUptime()
 
@@ -157,7 +158,13 @@ class WaitingMovesBatchTest {
               feedback.add(it)
               it.failovers()
                 .firstNotNullOfOrNull { part -> part.focus()?.target() }
-                ?.let { target -> focusedNode = target }
+                ?.let { target ->
+                  failedFocus?.let {
+                    it(target)
+                    return@FeedbackReturner false
+                  }
+                  focusedNode = target
+                }
               true
             }
           )
@@ -655,6 +662,77 @@ class WaitingMovesBatchTest {
     assertEquals(listOf<AccessibilityNodeInfoCompat>(rows[3]), focusTargets())
     assertEquals(1, scrolls().size)
     assertEquals(1, waiting())
+  }
+
+  @org.robolectric.annotation.Implements(android.accessibilityservice.AccessibilityService::class)
+  class ClearListCache : org.robolectric.shadows.ShadowAccessibilityService() {
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun clearCachedSubtree(node: AccessibilityNodeInfo) = true
+  }
+
+  /** Local order uses the two-argument overload, which Robolectric does not shadow. */
+  @org.robolectric.annotation.Implements(AccessibilityNodeInfo::class)
+  class LocalRows : org.robolectric.shadows.ShadowAccessibilityNodeInfo() {
+    @org.robolectric.annotation.Implementation(minSdk = 33)
+    protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? = getChild(index)
+  }
+
+  private fun swipeToDepartingRow(focusMoves: Boolean) {
+    val items = rows(4)
+    val root = window(items)
+    val list = root.children.single()
+    val departing = items[0]
+    val pivot = items[1]
+    list.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(50, 1, false)
+    list.setBoundsInScreen(Rect(0, 399, 200, 700))
+    departing.setBoundsInScreen(Rect(0, 399, 200, 400))
+    (listOf(root, list) + items).forEach {
+      ReflectionHelpers.setField(it.unwrap(), "mWindowId", 42)
+      shadowOf(it.unwrap()).setRefreshReturnValue(true)
+    }
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.forEach { shadowOf(list.unwrap()).addChild(it.unwrap()) }
+    focusedNode = pivot
+    pivot.isAccessibilityFocused = true
+    failedFocus = { target ->
+      assertEquals(departing, target)
+      shadowOf(target.unwrap()).setRefreshReturnValue(false)
+      departing.isVisibleToUser = false
+      pivot.setBoundsInScreen(Rect(0, 399, 200, 499))
+      if (focusMoves) {
+        pivot.isAccessibilityFocused = false
+        focusedNode = items[2]
+      }
+    }
+    val swipe =
+      NavigationAction.Builder.copy(action(SEARCH_FOCUS_BACKWARD))
+        .setInputMode(InputModeTracker.INPUT_MODE_TOUCH)
+        .build()
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED)
+    assertEquals(listOf<AccessibilityNodeInfoCompat>(departing), focusTargets())
+    if (focusMoves) {
+      assertTrue(scrolls().isEmpty())
+    } else {
+      val scroll = scrolls().single()
+      assertEquals(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, scroll.nodeAction())
+      assertEquals(list, scroll.nodeCompat())
+      val callback = ReflectionHelpers.getField<Any>(processor, "scrollCallback")
+      assertEquals(pivot, ReflectionHelpers.getField<AccessibilityNodeInfoCompat>(callback, "pivot"))
+    }
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, LocalRows::class])
+  fun scrollsOnceFromThePivotIfThePreviousRowDisappearsDuringFocus() {
+    swipeToDepartingRow(focusMoves = false)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, LocalRows::class])
+  fun doesNotScrollIfFocusMovedAsThePreviousRowDisappeared() {
+    swipeToDepartingRow(focusMoves = true)
   }
 
   @Test
