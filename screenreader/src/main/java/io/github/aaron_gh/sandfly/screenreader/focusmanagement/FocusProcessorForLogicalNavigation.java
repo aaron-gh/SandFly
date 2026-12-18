@@ -1650,8 +1650,11 @@ public class FocusProcessorForLogicalNavigation {
       return null;
     }
     AccessibilityNodeInfoCompat last = lastFocusedNode();
+    boolean previousItem = navigationAction.inputMode == INPUT_MODE_TOUCH
+        && navigationAction.searchDirection == SEARCH_FOCUS_BACKWARD
+        && isMoveToNextOrPreviousItem(navigationAction);
     AccessibilityNodeInfoCompat nearest =
-        TraversalTreeCache.pivotAfterRemoval(root, goesForward(navigationAction), last);
+        TraversalTreeCache.pivotAfterRemoval(root, goesForward(navigationAction), last, previousItem);
     // A scroll event can cover movement that already happened before the last focus. If
     // extrapolating its place led outside this moving list, prefer that same visible control.
     if (last != null && canRecoverVisibleControl(navigationAction)

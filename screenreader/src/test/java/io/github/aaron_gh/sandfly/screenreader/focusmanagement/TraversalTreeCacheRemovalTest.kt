@@ -23,7 +23,9 @@ import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -93,6 +95,84 @@ class TraversalTreeCacheRemovalTest {
     TraversalTreeCache.shutdown()
     TraversalTreeCache.clear("test")
     WindowNodePrefetcher.onEvent(-1, AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED, 0)
+  }
+
+  private fun rowAtTop(): Node {
+    val row = node().apply {
+      className = "android.view.ViewGroup"
+      isFocusable = true
+      setBoundsInScreen(Rect(8, 24, 95, 55))
+    }
+    val list = node().apply {
+      className = "android.view.View"
+      isScrollable = true
+      addAction(AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD)
+      addAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION)
+      setBoundsInScreen(Rect(0, 24, 100, 100))
+    }
+    root = node().add(list.add(row.add(node("Message"))))
+    TraversalTreeCache.rememberPivot(row)
+    return row
+  }
+
+  // The fake keeps its children outside the platform node. Copy them as well.
+  private fun snapshot(row: Node) =
+    Node(AccessibilityNodeInfo.obtain(row.unwrap())).also { it.kids.addAll(row.kids) }
+
+  @Test
+  fun backwardFromAnUnlabelledRowStillAtTheTopUsesTheRowNotTheList() {
+    val row = rowAtTop()
+    val lost = snapshot(row)
+    assertEquals(row, TraversalTreeCache.pivotAfterRemoval(root, false, lost, true))
+  }
+
+  @Test
+  fun aReusedIdWithDifferentBoundsDoesNotRecoverTheRow() {
+    val row = rowAtTop()
+    val lost = snapshot(row)
+    row.setBoundsInScreen(Rect(8, 24, 95, 40))
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, lost, true))
+  }
+
+  @Test
+  fun aDifferentRowAtTheSamePlaceDoesNotMatch() {
+    val old = rowAtTop()
+    val row = rowAtTop()
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, old, true))
+  }
+
+  @Test
+  fun aNodeThatGainedALabelDoesNotMatch() {
+    val row = rowAtTop()
+    val lost = snapshot(row)
+    row.contentDescription = "Another item"
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, lost, true))
+  }
+
+  @Test
+  fun losingFocusDoesNotChangeTheForwardFallback() {
+    val row = rowAtTop()
+    assertNotEquals(row, TraversalTreeCache.pivotAfterRemoval(root, true, row, true))
+  }
+
+  @Test
+  fun unlabelledNodesAtTheTopOfANonListStillUseTheFirstNode() {
+    val row = rowAtTop()
+    row.parent!!.isScrollable = false
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, row, true))
+  }
+
+  @Test
+  fun ordinaryRecoveryStillStartsFromTheList() {
+    val row = rowAtTop()
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, snapshot(row)))
+  }
+
+  @Test
+  fun aListWithoutAPositionActionKeepsTheOldSearch() {
+    val row = rowAtTop()
+    row.parent!!.removeAction(AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION)
+    assertEquals(row.parent, TraversalTreeCache.pivotAfterRemoval(root, false, snapshot(row), true))
   }
 
   @Test
