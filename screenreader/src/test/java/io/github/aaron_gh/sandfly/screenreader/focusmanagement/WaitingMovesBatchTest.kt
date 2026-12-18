@@ -630,6 +630,98 @@ class WaitingMovesBatchTest {
     for (index in 2..3) assertTrue(BatchRead.reads.getValue(index) in start until deadline)
   }
 
+  @Implements(android.accessibilityservice.AccessibilityService::class)
+  class TimedListReads : org.robolectric.shadows.ShadowAccessibilityService() {
+    @Implementation(minSdk = 33)
+    protected fun clearCachedSubtree(node: AccessibilityNodeInfo): Boolean {
+      if (node.className == "android.widget.ListView") onClear?.invoke()
+      return true
+    }
+
+    companion object {
+      var onClear: (() -> Unit)? = null
+    }
+  }
+
+  @Suppress("DEPRECATION")
+  private fun swipeWithSlowListReads(misses: Int) {
+    val items = rows(5)
+    val root = window(items.take(4))
+    val list = root.children.single()
+    list.packageName = "app"
+    list.setBoundsInScreen(Rect(0, 300, 200, 700))
+    shadowOf(list.unwrap()).setRefreshReturnValue(true)
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.take(4).forEach { shadowOf(list.unwrap()).addChild(it.unwrap()) }
+    items.forEach { shadowOf(it.unwrap()).setRefreshReturnValue(true) }
+    focusedNode = items[3]
+    items[3].isAccessibilityFocused = true
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    val clock = shadowOf(Looper.getMainLooper())
+    clock.idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    val page = scrolls().single().nodeCompat()!!
+    items.forEachIndexed { index, item ->
+      // The next row is inset, so the single full-width row shortcut cannot answer the swipe.
+      val left = if (index == 4) 40 else 0
+      item.setBoundsInScreen(Rect(left, 200 + index * 100, 200, 300 + index * 100))
+    }
+    list.add(items.last())
+    shadowOf(list.unwrap()).addChild(items.last().unwrap())
+    if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
+
+    var reads = 0
+    fun frame() {
+      scrollEvent()
+      var clears = 0
+      TimedListReads.onClear = {
+        // The first clear refreshes the direct children. The second starts readListAgain.
+        clears++
+        if (clears == 2) {
+          reads++
+          // Advance Robolectric's clock past the whole-list deadline before prefetch starts.
+          if (reads <= misses) SystemClock.sleep(51)
+        }
+      }
+      try {
+        clock.idleFor(Duration.ofMillis(16))
+      } finally {
+        TimedListReads.onClear = null
+      }
+      assertTrue("The list was still being tracked", clears > 0)
+    }
+    frame()
+    assertEquals(1, reads)
+    assertTrue(focusTargets().isEmpty())
+    frame()
+    assertEquals(2, reads)
+    if (misses == 1) {
+      assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
+    } else {
+      repeat(5) {
+        frame()
+        assertEquals("No further retry while scrolling", 2, reads)
+        assertTrue(focusTargets().isEmpty())
+      }
+      // Once the events stop, the ordinary end-of-scroll search can finish the move.
+      clock.idleFor(Duration.ofSeconds(1))
+      assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
+    }
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun swipeRetriesASlowListReadOnTheNextFastFrame() {
+    swipeWithSlowListReads(misses = 1)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun swipeDoesNotReadTheWholeListAgainAfterTwoSlowReads() {
+    swipeWithSlowListReads(misses = 2)
+  }
+
   @Test
   fun waitingMovesBackFocusOnlyTheLastItem() {
     val rows = rows(6)
