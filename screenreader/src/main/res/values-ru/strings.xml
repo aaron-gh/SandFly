@@ -1865,6 +1865,7 @@
     <string name="title_pref_swipe_hold_time">Время удержания после свайпа</string>
     <string name="shortcut_touch_click_action">Активировать нажатием</string>
     <string name="title_pref_swipe_hold_on_lift">Выполнять свайп с удержанием после отрыва пальца</string>
+    <string name="title_pref_held_touch_explores">Изучать экран после жестов, выполняемых до отрыва пальца</string>
     <string name="title_pref_shortcut_up_and_hold">Вверх с удержанием</string>
     <string name="title_pref_shortcut_down_and_hold">Вниз с удержанием</string>
     <string name="title_pref_shortcut_left_and_hold">Влево с удержанием</string>
