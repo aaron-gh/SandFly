@@ -69,10 +69,17 @@ class AiProviderFragment : SandFlyBaseFragment() {
         }
       )
     }
+    val keys = provider.apiKeys(prefs)
+    val keySummary =
+      when {
+        keys.size > 1 -> resources.getQuantityString(R.plurals.ai_provider_keys_set, keys.size, keys.size)
+        keys.isNotEmpty() -> getString(R.string.ai_provider_set)
+        else -> getString(R.string.ai_provider_not_set)
+      }
     screen.addPreference(
       row(
         getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)),
-        getString(if (provider.apiKey(prefs).isEmpty()) R.string.ai_provider_not_set else R.string.ai_provider_set),
+        keySummary,
       ) {
         askKey()
       }
@@ -131,21 +138,14 @@ class AiProviderFragment : SandFlyBaseFragment() {
   }
 
   private fun askKey() {
-    // A visible password field, so that the key is not learned by the keyboard or offered as a
-    // suggestion, but can still be read back after pasting it.
-    val key =
-      field(
-        R.string.gemini_api_key_hint,
-        provider.apiKey(prefs),
-        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD,
-      )
+    val editor = ApiKeyBoxes.create(requireContext(), provider.apiKeys(prefs))
     val dialog =
       AlertDialog.Builder(requireContext())
         .setTitle(getString(R.string.title_pref_gemini_api_key_of, getString(provider.label)))
         .setMessage(getString(R.string.ai_provider_key_message, getString(provider.label)))
-        .setView(padded(key))
+        .setView(editor.view)
         .setPositiveButton(R.string.gemini_api_key_save) { _, _ ->
-          provider.setApiKey(prefs, key.text.toString())
+          provider.setApiKeys(prefs, editor.keys())
           AiProvider.afterSetUpChanged(prefs, provider)
           build()
         }
