@@ -20,4 +20,5 @@
     <string name="update_ready_title">به‌روزرسانی SandFly بارگیری شد</string>
     <string name="update_ready_text">برای نصب ضربه بزنید.</string>
     <string name="update_download_failed">بارگیری به‌روزرسانی ناموفق بود</string>
+    <string name="title_pref_auto_install_updates">نصب خودکار به‌روزرسانی‌ها</string>
 </resources>

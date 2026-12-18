@@ -66,4 +66,6 @@
     <string name="individual_sound_full_charge">شارژ کامل</string>
     <string name="individual_sound_emoji">اموجی</string>
   <string name="individual_sound_unlock">باز کردن قفل</string>
+    <string name="individual_vibration_braille_space_or_cursor">صفحه‌کلید بریل: فاصله یا جابه‌جایی مکان‌نما</string>
+    <string name="individual_vibration_braille_delete">صفحه‌کلید بریل: حذف یک نویسه</string>
 </resources>
