@@ -234,7 +234,7 @@ Tombol dinamai dalam bahasa SandFly, seperti Spasi, Telusuri, dan Titik. Nama to
 - Saat navigasi tombol panah aktif, tombol panah diucapkan beserta perintah navigasi tombol panahnya.
 - Tombol yang ditahan diucapkan sekali.
 
-Untuk mengaktifkan latihan keyboard, pilih **Pintasan keyboard** > **Latihan keyboard** atau **Bantuan & masukan** > **Latihan keyboard**, atau tekan pintasan **Aktifkan atau nonaktifkan latihan keyboard**: Tombol SandFly + K di Peta tombol VoiceOver, Tombol SandFly + 1 di Peta tombol NVDA dan JAWS, Tombol SandFly + H di Peta tombol Orca, dan Tombol SandFly + Shift + K di peta tombol ponsel berkeyboard. Peta tombol SandFly tidak memiliki pintasan default. SandFly mengucapkan "Latihan keyboard aktif".
+Untuk mengaktifkan latihan keyboard, pilih **Pintasan keyboard** > **Latihan keyboard** atau **Bantuan & masukan** > **Latihan keyboard**, atau tekan pintasan **Aktifkan atau nonaktifkan latihan keyboard**: Tombol SandFly + K di Peta tombol VoiceOver, Tombol SandFly + 1 di Peta tombol NVDA dan JAWS, Tombol SandFly + H di Peta tombol Orca, Tombol SandFly + Shift + K di Peta tombol ponsel berkeyboard, Peta tombol tunggal ponsel berkeyboard, dan Peta tombol BlackBerry, serta K ditahan di Peta tombol satu tangan ponsel berkeyboard. Peta tombol SandFly tidak memiliki pintasan default. SandFly mengucapkan "Latihan keyboard aktif".
 
 Untuk menonaktifkannya, tekan pintasan itu lagi, Kembali, atau Escape. SandFly mengucapkan "Latihan keyboard nonaktif". Latihan keyboard juga nonaktif saat SandFly dimulai ulang atau ditangguhkan.
 
@@ -619,7 +619,7 @@ Jika kurang dari dua bahasa yang dicentang, saat keyboard lain digunakan, dan di
 
 #### Kolom sandi {#keyboards-passwords}
 
-Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, sehingga SandFly mengucapkan "butir" untuk setiap karakter. Keyboard SandFly dapat membaca teks dari kolom tempatnya mengetik, sehingga SandFly dapat mengucapkan karakternya dengan dua cara.
+Untuk teks di kolom sandi, Android hanya memberikan butir kepada pembaca layar, sehingga SandFly mengucapkan "butir" untuk setiap karakter yang diketik. Jika suara **Karakter diketik di kolom sandi** disetel dan suara aktif, suara itulah yang diputar, kecuali dengan keyboard braille. Lihat [](#sound-themes-event-sounds). Keyboard SandFly dapat membaca teks dari kolom tempatnya mengetik, sehingga SandFly dapat mengucapkan karakternya dengan dua cara.
 
 **Mengetik** > **Keyboard fisik** > **Ucapkan karakter sandi**, nonaktif secara default: di kolom sandi yang sedang diedit dengan Keyboard SandFly, SandFly mengucapkan:
 
@@ -640,103 +640,5 @@ Kolom teks bawaan Android memberikan teksnya kepada Keyboard SandFly, demikian p
 
 - **Mengetik** > **Gema keyboard** > **Keyboard fisik** mengatur apa yang diucapkan SandFly saat Anda mengetik di keyboard fisik. Lihat [](#typing).
 - Setiap tombol pada keyboard fisik menghentikan ucapan, kecuali tombol pengubah seperti Shift, Caps Lock, Num Lock, Scroll Lock, dan tombol volume. **Ucapan** > **Hentikan ucapan saat mengetik** mengatur kapan karakter yang diketik menghentikan ucapan, dan **Ucapan** > **Hentikan ucapan saat menekan Enter** mengatur apakah Enter menghentikannya. Ctrl yang ditekan sendirian menjeda atau melanjutkan ucapan. Lihat [](#speech-stop).
+- Backspace pada keyboard fisik memutar suara **Tindakan selesai atau sudah di akhir** saat kolom teks kosong atau kursor berada di awal teks.
 - Jika keyboard fisik terhubung saat SandFly pertama kali dimulai, yang terbuka adalah tutorial keyboard, bukan tutorial gerakan sentuh. Saat Anda membuka tutorial di lain waktu dengan keyboard terhubung ke perangkat berlayar sentuh, SandFly menawarkan **Tutorial gerakan sentuh** dan **Tutorial keyboard**. Lihat [](#getting-started).
-
-### NVDA Remote {#keyboards-nvda-remote}
-
-NVDA Remote menghubungkan SandFly ke NVDA di komputer Windows melalui server relai NVDA Remote, sama seperti Remote Access NVDA dan add-on NVDA Remote. NVDA di komputer dapat mengontrol ponsel, atau ponsel dapat mengontrol komputer. Setelannya ada di **NVDA Remote** pada setelan utama SandFly.
-
-NVDA Remote bekerja antara ponsel ini dan NVDA. Fitur ini tidak menghubungkan dua ponsel; untuk itu, lihat [](#pro-remote).
-
-#### Menghubungkan ke komputer {#keyboards-nvda-remote-connect}
-
-1. Di komputer, hubungkan Remote Access NVDA atau add-on NVDA Remote ke server relai dengan sebuah kata sandi saluran. Untuk mengontrol ponsel dari komputer, pilih mode yang mengontrol komputer lain. Untuk mengontrol komputer dari ponsel, pilih mode yang mengizinkan komputer dikontrol.
-2. Di ponsel, buka **NVDA Remote**.
-3. Setel **Server relai** dan **Port** ke server dan port yang digunakan NVDA.
-4. Setel **Kata sandi saluran** ke kata sandi yang digunakan NVDA.
-5. Setel **Mode** ke **Komputer mengontrol ponsel ini** atau **Ponsel ini mengontrol komputer**.
-6. Pilih **Hubungkan**.
-
-SandFly mengucapkan "Terhubung ke NVDA Remote", lalu "Komputer terhubung" saat NVDA berada di saluran. Selama NVDA Remote berjalan, sebuah notifikasi menampilkan statusnya, dengan tombol **Putuskan koneksi**. Untuk mengakhiri sesi, pilih **Putuskan koneksi** di notifikasi atau di **NVDA Remote**.
-
-Komputer yang menjalankan servernya sendiri di NVDA berfungsi dengan cara yang sama: setel **Server relai** ke alamat komputer tersebut dan **Port** ke port servernya.
-
-Perintah **Hubungkan atau putuskan NVDA Remote** dan **Alihkan input NVDA Remote antara ponsel dan komputer** ada di kategori **SandFly** pada **Perintah**. Keduanya tidak memiliki gerakan atau tombol secara default. Lihat [](#commands).
-
-#### Setelan NVDA Remote {#keyboards-nvda-remote-settings}
-
-- **Hubungkan**: menghubungkan dengan setelan di bawah. Selama NVDA Remote berjalan, item ini menjadi **Putuskan koneksi**.
-- **Server relai**: nama host atau alamat server relai. Nilai default adalah `nvdaremote.com`.
-- **Port**: port server relai. Nilai default adalah 6837.
-- **Kata sandi saluran**: kata sandi saluran, sama seperti di NVDA. Kata sandi hanya disimpan di ponsel ini: setelan yang diekspor, sinkronisasi setelan, dan profil setelan tidak menyertakannya.
-- **Mode**: **Komputer mengontrol ponsel ini** atau **Ponsel ini mengontrol komputer**.
-- **Hubungkan saat SandFly dimulai**: menghubungkan saat SandFly dimulai, jika kata sandi saluran sudah disetel.
-
-Perubahan berlaku saat NVDA Remote terhubung berikutnya.
-
-#### Keamanan {#keyboards-nvda-remote-security}
-
-SandFly terhubung ke server relai dengan TLS. Jika Android memercayai sertifikat server untuk namanya, SandFly terhubung. Jika tidak, SandFly tidak mengirim apa pun dan menampilkan **Sertifikat tidak tepercaya** beserta sidik jari SHA-256 sertifikat tersebut. **Percayai dan hubungkan** menyimpan sidik jari untuk server dan port itu, lalu menghubungkan. Koneksi berikutnya ke server itu langsung terhubung selama sertifikatnya memiliki sidik jari yang sama; sertifikat yang berbeda menampilkan dialog itu lagi.
-
-Server relai dapat membaca apa yang diteruskannya: ucapan, tombol, dan teks papan klip sampai ke server sebagai teks biasa. Gunakan server relai yang Anda percayai.
-
-Saat koneksi terputus, SandFly menghubungkan lagi, mula-mula setelah 1 detik dan kemudian hingga 5 menit, serta segera saat ponsel berganti jaringan. Kesalahan dari server relai mengakhiri sesi. Kesalahan yang dikirim klien lain melalui server tidak mengakhirinya.
-
-#### Komputer mengontrol ponsel ini {#keyboards-nvda-remote-controlled}
-
-Saat NVDA mengirim tombolnya ke ponsel, setiap tombol berfungsi seperti tombol keyboard di ponsel. Pintasan keyboard SandFly berfungsi dengan peta tombol yang dipilih di **Pintasan keyboard**. Tombol yang tidak digunakan SandFly masuk ke kolom teks yang memiliki fokus input:
-
-- Di Android 13 dan yang lebih baru, setiap tombol masuk ke kolom teks, sehingga tombol panah, Backspace, Delete, Enter, dan pintasan seperti Ctrl+A berfungsi di sana.
-- Di Android 12 dan versi sebelumnya, hanya karakter, Backspace, Delete, dan Enter yang berfungsi di kolom teks.
-- Di luar kolom teks, Enter mengaktifkan item yang difokuskan SandFly, dan Escape kembali.
-
-Karakter diketik seperti pada keyboard AS.
-
-Yang diucapkan SandFly dikirim ke NVDA, yang mengucapkannya dengan suaranya sendiri. SandFly tetap berbicara di ponsel juga. Teks papan klip yang dikirim NVDA menggantikan isi papan klip ponsel, dan SandFly mengucapkan "Papan klip diisi dari komputer".
-
-Tombol dari NVDA hanya menjalankan sebagian perintah SandFly. Sebuah perintah dianggap dijalankan dari NVDA jika tombol dari NVDA yang menjalankannya, atau jika perintah berjalan dalam 2 detik setelah tombol dari NVDA dan sejak itu tidak ada yang menyentuh ponsel atau menggunakan keyboard ponsel, seperti item menu yang diaktifkan dengan Enter. NVDA dapat menjalankan:
-
-- Perintah di kategori **Navigasi**, **Setelan navigasi**, **Navigasi objek**, **Tinjauan layar**, **Geseran pada item**, **Aktivasi**, **Gulir**, **Navigasi menurut teks**, **Navigasi menurut elemen**, **Tabel**, **Web**, **Membaca**, **Pengeditan teks**, **Tindakan sistem**, **Media dan volume**, dan **Notifikasi**, kecuali perintah di dalamnya yang mengubah setelan, menerjemahkan, merekam audio, memulai perintah suara, mengunci layar, memulai ulang atau mematikan ponsel, atau membuka tombol aksesibilitas, pembesaran, atau inversi warna.
-- **Jeda atau lanjutkan ucapan**.
-
-Perintah lainnya ditolak, dan SandFly mengucapkan "Tidak tersedia dari NVDA Remote": perintah yang mengubah setelan SandFly, skrip, makro, menu kustom, profil gerakan, profil setelan, dan profil suara, kotak Setelan Cepat, pintasan aplikasi dan perintah lain yang menggunakan Shizuku, deskripsi, braille, perintah developer, menjeda dan menonaktifkan SandFly, serta perintah NVDA Remote. Skrip tidak menerima tombol dari NVDA.
-
-#### Ponsel ini mengontrol komputer {#keyboards-nvda-remote-controls}
-
-Saat komputer berada di saluran, input dikirim ke komputer. Tombol keyboard yang terhubung ke ponsel dikirim ke NVDA sebagai tombol keyboard Windows, sehingga perintah keyboard NVDA berfungsi, dengan tombol NVDA yang disetel di komputer. Tombol ponsel itu sendiri, seperti tombol volume, Kembali, Layar utama, dan tombol daya, tetap di ponsel.
-
-Perintah berikut, dari gerakan, tombol, atau penampil braille, mengirim tombol ke komputer:
-
-| Perintah | Tombol |
-| --- | --- |
-| **Item berikutnya** | Panah Bawah |
-| **Item sebelumnya** | Panah Atas |
-| **Berikutnya menurut setelan navigasi** | Panah Kanan |
-| **Sebelumnya menurut setelan navigasi** | Panah Kiri |
-| **Penampung berikutnya** | Tab |
-| **Penampung sebelumnya** | Shift+Tab |
-| **Aktifkan** | Enter |
-| **Sentuh lama** | Applications |
-| **Kembali** | Escape |
-| **Layar utama** | Windows |
-| **Gulir maju** | Page Down |
-| **Gulir mundur** | Page Up |
-| **Fokus pada item pertama di layar** | Ctrl+Home |
-| **Fokus pada item terakhir di layar** | Ctrl+End |
-| **Jeda atau lanjutkan ucapan** | Ctrl |
-
-Perintah lain berjalan di ponsel, begitu juga perintah yang dijalankan skrip dan makro.
-
-Apa yang diucapkan NVDA juga diucapkan SandFly. Jika NVDA mengganti bahasa, SandFly mengucapkan bagian itu dalam bahasa tersebut, jika mesin ucapan memiliki suara untuk bahasa itu. Teks yang dieja NVDA dieja per karakter. Bunyi bip NVDA, seperti bip bilah progres, diputar di ponsel.
-
-**Alihkan input NVDA Remote antara ponsel dan komputer** menahan tombol dan gerakan di ponsel, atau mengirimnya lagi ke komputer. Tombol yang sedang ditahan di komputer dilepaskan saat input beralih ke ponsel. Pintasan keyboard perintah NVDA Remote tetap di ponsel, begitu juga tombol SandFly jika salah satu pintasan tersebut menggunakannya.
-
-#### Batasan {#keyboards-nvda-remote-limitations}
-
-- NVDA Remote dan kontrol jarak jauh SandFly Pro tidak berjalan bersamaan. NVDA Remote tidak terhubung selama kontrol jarak jauh, dan terputus saat kontrol jarak jauh dimulai.
-- Braille tidak dikirim: teks penampil braille NVDA tidak sampai ke ponsel, dan teks braille SandFly tidak sampai ke NVDA.
-- Suara dan getaran SandFly tidak dikirim ke NVDA. File suara NVDA, seperti suara mode penjelajahan, tidak diputar di ponsel.
-- Sentuhan di layar ponsel tidak dikirim ke komputer.
-- Menjeda ucapan di komputer menghentikan ucapan di ponsel.
-- Ctrl+Alt+Delete dari NVDA tidak melakukan apa pun di ponsel.
-- Ponsel tidak menjalankan server relai sendiri.

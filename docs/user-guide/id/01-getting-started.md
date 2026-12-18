@@ -28,6 +28,20 @@ SandFly terinstal sebagai aplikasi terpisah dengan setelannya sendiri, berdampin
 
 Catatan: Di Android 13 dan yang lebih baru, Android dapat memblokir layanan aksesibilitas yang diinstal dari browser atau pengelola file. Jika SandFly tidak dapat diaktifkan di setelan aksesibilitas, buka info aplikasi untuk SandFly di setelan Android, buka menu **Lainnya**, lalu pilih **Izinkan setelan yang dibatasi**. Nama item ini bisa berbeda di beberapa ponsel.
 
+#### Menginstal dari komputer {#getting-started-install-computer}
+
+Halaman [sandfly.dev/install](https://sandfly.dev/install) menginstal SandFly melalui kabel USB dari Chrome atau Edge di komputer, atau dari Chrome di ponsel Android lain dengan adaptor USB OTG. Halaman ini memerlukan **Proses debug USB** yang aktif di **Opsi developer** ponsel; langkah-langkahnya tercantum di halaman tersebut. Halaman ini memiliki opsi berikut (namanya berbahasa Inggris):
+
+- **Install SandFly**, dengan **Stable release** (rilis stabil) atau **Development build** (build pengembangan). Aktif secara default.
+- **Remove a newer installed version**: diperlukan untuk beralih dari build pengembangan ke rilis stabil. Opsi ini menghapus setelan dan file unduhan SandFly; untuk menyimpan setelan, ekspor setelan terlebih dahulu. Lihat [](#profiles-export).
+- **Grant adb permissions**: memberikan izin yang hanya dapat diberikan Android melalui adb, seperti mengubah setelan aman. Aktif secara default. Lihat [](#updates-adb).
+- **Turn on SandFly and turn off other screen readers**: mengaktifkan SandFly dan menonaktifkan pembaca layar lain.
+- **Appear installed from Google Play**: sama dengan setelan **Tampak terinstal dari Google Play**. Lihat [](#updates-play-installer).
+- **Volume keys shortcut**: **Unchanged** (tidak diubah, default), **SandFly**, atau **Shortcut Menu**, yang menginstal Shortcut Menu, menu untuk mengaktifkan dan menonaktifkan pembaca layar.
+- **Turn off USB debugging** dan **Turn off Developer options** setelah penginstalan selesai. Aktif secara default.
+
+Pilih **Connect and install**, lalu izinkan proses debug USB di ponsel.
+
 ### Mengaktifkan SandFly {#getting-started-turn-on}
 
 Nonaktifkan pembaca layar lain sebelum Anda mengaktifkan SandFly. Dua pembaca layar yang aktif bersamaan akan sama-sama membacakan layar dan sama-sama menangani gerakan.
@@ -126,7 +140,7 @@ Untuk membuka setelan SandFly, lakukan salah satu langkah berikut:
 - Pilih **Setelan SandFly** di menu SandFly.
 - Di setelan Android, buka **Aksesibilitas** > **SandFly** > **Setelan**.
 
-Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu SandFly, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, SandFly Pro, Skrip, Label khusus, Setelan cepat, Ringkasan, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
+Layar setelan utama mencantumkan layar setelan berikut: Ucapan, Panjang respons, Suara dan getaran, Output audio, Sentuhan, Gerakan, Pintasan keyboard, Tombol volume, Perintah, Kontrol pembacaan, Menu SandFly, Menu kustom, Makro, Perintah suara, Navigasi, Mengetik, Braille, Tampilan, Notifikasi, Terjemahan, Deskripsi gambar dan layar, Layanan AI, SandFly Pro, Remote control, NVDA Remote, Skrip, Label khusus, Penanda tempat, Kisi layar, Setelan cepat, Aplikasi terbaru, Jeda dan nonaktifkan, Profil setelan, Cadangkan dan pulihkan, Update dan penginstalan, Shizuku dan root, Bantuan & masukan, dan Setelan developer. Beberapa layar tidak ditampilkan di jam tangan dan TV, atau di perangkat yang tidak memiliki perangkat keras yang diperlukan fitur tersebut.
 
 **Setelan aksesibilitas Android**, setelah **Shizuku dan root**, membuka **Aksesibilitas** di setelan Android. Kembali akan membawa Anda ke setelan SandFly.
 

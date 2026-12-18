@@ -50,7 +50,7 @@ Daftar ini berisi, sesuai urutan berikut:
 
 **Layanan terjemahan** menampilkan mesin penerjemah yang dipilih, beserta model layanan AI jika layanan AI dipilih. Saat Anda memilih layanan yang memerlukan kunci API atau alamat, SandFly langsung memintanya. Setelan layanan tersebut kemudian muncul dalam kategorinya sendiri di layar **Terjemahan**, misalnya **Setelan DeepL**:
 
-- Item kunci API, seperti **Kunci API DeepL**: tempel kunci lalu pilih **Simpan**. Untuk menghapusnya, kosongkan kolom lalu pilih **Simpan**.
+- Item kunci API, seperti **Kunci API DeepL**: tempel kunci lalu pilih **Simpan**. **Dapatkan kunci** membuka situs web layanan tersebut, tempat Anda membuat kunci. Untuk menghapus kunci, kosongkan kolom lalu pilih **Simpan**.
 - **Alamat**, untuk LibreTranslate: alamat server. Harus diawali dengan `https://`.
 - **Wilayah**, untuk Microsoft Translator: region Azure dari resource Translator Anda, seperti `westeurope`. Biarkan kosong untuk resource global (**Global**).
 
@@ -98,7 +98,7 @@ Kategori **Terjemahan otomatis** memiliki setelan berikut:
 
 Dua setelan terakhir tersedia saat **Terjemahan otomatis** atau **Terjemahkan notifikasi** aktif.
 
-Untuk mengaktifkan dan menonaktifkan terjemahan otomatis tanpa membuka setelan, gunakan kontrol pembacaan **Terjemahan otomatis**. Kontrol ini nonaktif secara default. Aktifkan di **Kontrol pembacaan**. Lihat [](#commands).
+Untuk mengaktifkan dan menonaktifkan terjemahan otomatis tanpa membuka setelan, gunakan kontrol pembacaan **Terjemahan otomatis**. Kontrol ini nonaktif secara default. Aktifkan di **Kontrol pembacaan**. Perintah **Terjemahan otomatis**, di kategori **Membaca** pada **Perintah**, melakukan hal yang sama; perintah ini tidak memiliki gerakan secara default. Lihat [](#commands).
 
 #### Cara kerja terjemahan otomatis {#translation-automatic-details}
 

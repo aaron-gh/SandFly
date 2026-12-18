@@ -1,6 +1,6 @@
-## Tampilan, ringkasan, dan setelan cepat {#display}
+## Tampilan, aplikasi terbaru, dan setelan cepat {#display}
 
-**Tampilan** di setelan SandFly mengatur indikator fokus, animasi layar, dan wallpaper SandFly. Bab ini juga membahas cara menyembunyikan layar, kecerahan layar, ringkasan aplikasi terbaru SandFly (**Ringkasan**), layar terpisah, dan panel setelan cepat SandFly (**Setelan cepat**).
+**Tampilan** di setelan SandFly mengatur indikator fokus, animasi layar, dan wallpaper SandFly. Bab ini juga membahas cara menyembunyikan layar, kecerahan layar, daftar aplikasi terbaru SandFly (**Aplikasi terbaru**), layar terpisah, dan panel setelan cepat SandFly (**Setelan cepat**).
 
 ### Mengubah indikator fokus {#display-focus-indicator}
 
@@ -37,7 +37,7 @@ Agar dialog tidak muncul setiap kali, matikan **Selalu tampilkan peringatan ini*
 
 Saat layar disembunyikan, SandFly menurunkan kecerahan tampilan ke tingkat terendah.
 
-Catatan: Layar tetap tersembunyi setelah SandFly dimulai ulang. Fitur sembunyikan layar tidak tersedia saat ponsel terkunci. Sebelum Android 14, deskripsi gambar tidak tersedia saat layar disembunyikan.
+Catatan: Layar tetap tersembunyi setelah SandFly dimulai ulang, kecuali jika SandFly dinonaktifkan kurang dari 10 detik setelah menyembunyikan layar: saat dimulai berikutnya, SandFly menonaktifkan fitur sembunyikan layar dan mengucapkan "Sembunyikan layar nonaktif. SandFly dinonaktifkan tepat setelah layar disembunyikan." Fitur sembunyikan layar tidak tersedia saat ponsel terkunci. Sebelum Android 14, deskripsi gambar tidak tersedia saat layar disembunyikan.
 
 Untuk mengubah suara saat menyembunyikan dan menampilkan layar, lihat [](#sound). Agar SandFly mengucapkan "Layar disembunyikan" saat layar menyala, lihat [](#verbosity).
 
@@ -67,34 +67,34 @@ Selama SandFly menjadi wallpaper, setelan tersebut menampilkan "SandFly adalah w
 
 Setelan ini hanya tersedia di ponsel dan tablet.
 
-### Ringkasan SandFly {#display-overview}
+### Aplikasi terbaru SandFly {#display-overview}
 
-Ringkasan SandFly menampilkan daftar aplikasi terbaru dalam satu kolom atau kisi yang dibacakan SandFly secara berurutan. Ringkasan ini terbuka menggantikan ringkasan sistem saat Anda mengaktifkan **Ringkasan** > **Gunakan ringkasan SandFly**. Setelan ini nonaktif secara default.
+Aplikasi terbaru SandFly menampilkan daftar aplikasi terbaru dalam satu kolom atau kisi yang dibacakan SandFly secara berurutan. Daftar ini terbuka menggantikan aplikasi terbaru sistem saat Anda mengaktifkan **Aplikasi terbaru** > **Gunakan aplikasi terbaru SandFly**. Setelan ini nonaktif secara default.
 
-Dengan Shizuku atau root, ringkasan SandFly mencantumkan aplikasi terbaru dari sistem. Lihat [](#updates). Tanpa keduanya, ringkasan mencantumkan 20 aplikasi terakhir yang muncul di depan sejak SandFly dimulai, dan membuka aplikasi yang Anda pilih. Aplikasi yang tidak memiliki ikon di layar utama tidak ada di daftar ini, dan aplikasi di profil kerja terbuka di profil pribadi. SandFly menyimpan daftar ini di perangkat, hanya di memori, dan menghapusnya saat Anda mematikan SandFly. Selama daftar berisi kurang dari dua aplikasi, ringkasan sistem yang terbuka, dan SandFly mengucapkan "Shizuku tidak berjalan" atau "Shizuku tidak mengizinkan SandFly". Di layar kunci, ringkasan sistem yang terbuka.
+Dengan Shizuku atau root, aplikasi terbaru SandFly mencantumkan aplikasi terbaru dari sistem. Lihat [](#updates). Tanpa keduanya, daftar ini mencantumkan 20 aplikasi terakhir yang muncul di depan sejak SandFly dimulai, dan membuka aplikasi yang Anda pilih. Aplikasi yang tidak memiliki ikon di layar utama tidak ada di daftar ini, dan aplikasi di profil kerja terbuka di profil pribadi. SandFly menyimpan daftar ini di perangkat, hanya di memori, dan menghapusnya saat Anda mematikan SandFly. Selama daftar berisi kurang dari dua aplikasi, aplikasi terbaru sistem yang terbuka, dan SandFly mengucapkan "Shizuku tidak berjalan" atau "Shizuku tidak mengizinkan SandFly". Di layar kunci, aplikasi terbaru sistem yang terbuka.
 
-Setelan lainnya di **Ringkasan** adalah:
+Setelan lainnya di **Aplikasi terbaru** adalah:
 
 - **Aplikasi terbaru di bagian bawah**: menempatkan aplikasi terbaru di bagian paling akhir, dan membuka daftar yang sudah digulir ke paling bawah. Nonaktif secara default.
 - **Kolom**: 1 menampilkan daftar. 2, 3, atau 4 menampilkan kisi dengan jumlah kolom tersebut. Nilai default adalah 1.
 
 Setelan ini tidak tersedia di TV.
 
-#### Menggunakan ringkasan {#display-overview-use}
+#### Menggunakan aplikasi terbaru {#display-overview-use}
 
-Saat **Gunakan ringkasan SandFly** aktif, perintah **Ringkasan**, di **Tindakan sistem**, membuka ringkasan SandFly alih-alih ringkasan sistem. Ringkasan SandFly juga terbuka di atas ringkasan sistem saat Anda membuka ringkasan sistem melalui gerakan navigasi atau tombol Aplikasi Terbaru.
+Saat **Gunakan aplikasi terbaru SandFly** aktif, perintah **Aplikasi terbaru**, di **Tindakan sistem**, membuka aplikasi terbaru SandFly alih-alih aplikasi terbaru sistem. Aplikasi terbaru SandFly juga terbuka di atas aplikasi terbaru sistem saat Anda membuka aplikasi terbaru sistem melalui gerakan navigasi atau tombol Aplikasi Terbaru.
 
-Di dalam ringkasan:
+Di dalam daftar aplikasi terbaru:
 
 - Ketuk dua kali sebuah aplikasi untuk beralih ke aplikasi tersebut.
-- Buka menu Tindakan pada sebuah aplikasi untuk **Tutup**, **Layar terpisah**, dan **Info aplikasi**. **Layar terpisah** menampilkan aplikasi tersebut dalam layar terpisah di samping aplikasi asal saat ringkasan dibuka. **Info aplikasi** membuka halaman Info aplikasi Android dari aplikasi tersebut.
+- Buka menu Tindakan pada sebuah aplikasi untuk **Tutup**, **Layar terpisah**, dan **Info aplikasi**. **Layar terpisah** menampilkan aplikasi tersebut dalam layar terpisah di samping aplikasi asal saat daftar aplikasi terbaru dibuka. **Info aplikasi** membuka halaman Info aplikasi Android dari aplikasi tersebut.
 - Pada keyboard fisik, tekan Delete untuk menutup aplikasi yang difokuskan.
 - **Tutup semua**, di kiri bawah, menutup semua aplikasi terbaru.
-- **Ringkasan sistem**, di kanan bawah, membuka ringkasan sistem.
+- **Aplikasi terbaru sistem**, di kanan bawah, membuka aplikasi terbaru sistem.
 
 **Tutup**, **Layar terpisah**, tombol Delete, dan **Tutup semua** memerlukan Shizuku atau root.
 
-Jalankan perintah **Ringkasan** lagi saat ringkasan sedang terbuka untuk beralih ke aplikasi sebelumnya. Perintah **Ringkasan sistem** membuka ringkasan sistem meskipun **Gunakan ringkasan SandFly** aktif.
+Jalankan perintah **Aplikasi terbaru** lagi saat daftar aplikasi terbaru sedang terbuka untuk beralih ke aplikasi sebelumnya. Perintah **Aplikasi terbaru sistem** membuka aplikasi terbaru sistem meskipun **Gunakan aplikasi terbaru SandFly** aktif.
 
 #### Beralih antaraplikasi terbaru {#display-switch-apps}
 
@@ -106,11 +106,11 @@ Perintah berikut berada di **Tindakan sistem**, belum ditetapkan secara default.
 
 Urutan aplikasi tetap sama sampai Anda membuka layar utama atau membuka aplikasi dengan cara lain. Aplikasi di depan lalu menjadi aplikasi paling baru.
 
-Tanpa Shizuku atau root, perintah ini memakai daftar aplikasi yang dijelaskan di [](#display-overview). Jika daftar itu tidak memiliki aplikasi sebelumnya, seperti setelah SandFly dimulai, **Aplikasi sebelumnya** dan **Buka aplikasi terakhir** membuka ringkasan sistem dan beralih ke aplikasi sebelumnya dari sana.
+Tanpa Shizuku atau root, perintah ini memakai daftar aplikasi yang dijelaskan di [](#display-overview). Jika daftar itu tidak memiliki aplikasi sebelumnya, seperti setelah SandFly dimulai, **Aplikasi sebelumnya** dan **Buka aplikasi terakhir** membuka aplikasi terbaru sistem dan beralih ke aplikasi sebelumnya dari sana.
 
 **Aplikasi sebelumnya** bernama **Aplikasi lebih lama** di beberapa versi, dan **Aplikasi berikutnya** bernama **Aplikasi lebih baru**. Gerakan, pintasan keyboard, dan perintah suara yang memakai nama ini tetap berfungsi.
 
-Saat **Gunakan ringkasan SandFly** aktif dan Shizuku berjalan, Alt+Tab pada keyboard fisik dapat beralih aplikasi tanpa membuka jendela:
+Saat **Gunakan aplikasi terbaru SandFly** aktif dan Shizuku berjalan, Alt+Tab pada keyboard fisik dapat beralih aplikasi tanpa membuka jendela:
 
 1. Tahan Alt lalu tekan Tab. SandFly menyebutkan nama aplikasi sebelum aplikasi saat ini.
 2. Tekan Tab lagi untuk berpindah ke aplikasi yang lebih lama, atau Shift+Tab untuk mundur kembali.
@@ -118,11 +118,11 @@ Saat **Gunakan ringkasan SandFly** aktif dan Shizuku berjalan, Alt+Tab pada keyb
 
 Alt+Tab tidak tersedia jika Alt ditetapkan sebagai tombol SandFly. Lihat [](#keyboards).
 
-Layar SandFly, seperti setelan SandFly, dikeluarkan dari daftar aplikasi terbaru saat Anda membuka layar utama atau membuka aplikasi terbaru setelah menggunakan aplikasi lain. Di banyak ponsel, **Tutup semua** di aplikasi terbaru sistem mengakhiri setiap aplikasi yang ditutupnya, sehingga SandFly akan berhenti sampai Android memulainya lagi. Layar SandFly yang merupakan aplikasi terakhir yang digunakan tetap ada, begitu juga jendela yang dibuka skrip.
+Layar SandFly, seperti setelan SandFly, dikeluarkan dari daftar aplikasi terbaru saat Anda membuka layar utama setelah menggunakan aplikasi lain. Di banyak ponsel, **Tutup semua** di aplikasi terbaru sistem mengakhiri setiap aplikasi yang ditutupnya, sehingga SandFly akan berhenti sampai Android memulainya lagi. Layar SandFly yang merupakan aplikasi terakhir yang digunakan tetap ada, begitu juga jendela yang dibuka skrip dan layar untuk mengedit teks, seperti balasan untuk notifikasi. Tidak berlaku di jam tangan dan TV.
 
 #### Layar terpisah {#display-split-screen}
 
-Untuk membuka dua aplikasi dalam layar terpisah, gunakan **Layar terpisah** di menu Tindakan milik aplikasi pada ringkasan SandFly. Lihat [](#display-overview-use).
+Untuk membuka dua aplikasi dalam layar terpisah, gunakan **Layar terpisah** di menu Tindakan milik aplikasi pada aplikasi terbaru SandFly. Lihat [](#display-overview-use).
 
 Saat layar terpisah ditampilkan, menu SandFly memiliki item **Layar terpisah**, berisi **Pindah ke pemisah** serta tindakan pemisah seperti ukurannya dan menukar posisi aplikasi. Perintah **Layar terpisah**, di **Tindakan sistem**, membuka menu yang sama, dan mengucapkan "Tidak dalam layar terpisah" saat layar terpisah tidak aktif. Dalam layar terpisah, tombol Kembali dan tombol yang diketikkan dikirim ke aplikasi tempat terakhir kali Anda memindahkan fokus.
 
@@ -147,15 +147,15 @@ Perintah **Setelan cepat sistem** membuka setelan cepat sistem meskipun **Gunaka
 
 Android hanya mengizinkan sistem dan shell mengubah beberapa setelan tertentu. Saat Shizuku berjalan, SandFly dapat mengaktifkan dan menonaktifkan sendiri Wi-Fi, Bluetooth, data seluler, hotspot, mode pesawat, lokasi, NFC, penghemat baterai, tema gelap, penghemat data, serta akses mikrofon dan kamera, dan memberi dirinya sendiri izin yang diperlukan untuk kontrol lainnya. Tanpa Shizuku, tombol beralih ini akan membuka halaman setelan Android terkait. Lihat [](#updates).
 
-SandFly mengaktifkan kotak aplikasi dan kotak sistem di setelan cepat sistem: SandFly membuka setelan cepat sistem, mengaktifkan kotak tersebut, menutup setelan cepat tanpa membacakannya, lalu menyebutkan status baru kotak itu. Tanpa Shizuku, kotak hanya berfungsi jika ada di setelan cepat sistem, dan SandFly mengucapkan "<nama> tidak ada dalam setelan cepat sistem" jika tidak dapat menemukan kotaknya. Saat Shizuku berjalan, SandFly terlebih dahulu menambahkan kotak aplikasi ke setelan cepat sistem jika belum ada di sana, dan mengaktifkannya melalui Shizuku jika kotak tersebut tidak ditemukan di sana.
+SandFly mengaktifkan ubin aplikasi dan ubin sistem di setelan cepat sistem: SandFly membuka setelan cepat sistem, mengaktifkan ubin tersebut, menutup setelan cepat tanpa membacakannya, lalu menyebutkan status baru ubin itu. Tanpa Shizuku, ubin hanya berfungsi jika ada di setelan cepat sistem, dan SandFly mengucapkan "<nama> tidak ada dalam setelan cepat sistem" jika tidak dapat menemukan kotaknya. Saat Shizuku berjalan, SandFly terlebih dahulu menambahkan ubin aplikasi ke setelan cepat sistem jika belum ada di sana, dan mengaktifkannya melalui Shizuku jika ubin tersebut tidak ditemukan di sana.
 
 #### Memilih item yang ditampilkan di panel {#display-quick-settings-edit}
 
 Buka **Setelan cepat** > **Panel setelan cepat**, atau pilih **Edit** di dalam panel. Layar ini mencantumkan item-item di panel, masing-masing beserta baris dan kolomnya.
 
 - **Tambahkan kontrol**: mencantumkan kontrol SandFly yang belum ada di panel: Wi-Fi, Bluetooth, data seluler, hotspot, mode pesawat, penghemat data, Jangan Ganggu, mode suara, senter, kecerahan senter, lokasi, putar otomatis, penghemat baterai, tema gelap, Cahaya Malam, Ekstra redup, inversi warna, koreksi warna, NFC, akses mikrofon, akses kamera, kecerahan, kecerahan adaptif, batas waktu layar, ukuran font, ukuran tampilan, media, output media, volume media, volume panggilan, volume dering, volume notifikasi, volume alarm, volume aksesibilitas, volume sistem, alarm berikutnya, baterai, Setelan, dan menu daya. Kontrol yang tidak dimiliki ponsel tidak dicantumkan.
-- **Tambahkan kotak aplikasi**: mencantumkan kotak setelan cepat yang disediakan aplikasi terinstal.
-- **Tambahkan kotak sistem**: mencantumkan kotak dari setelan cepat sistem. Kotak sistem yang sudah memiliki kontrol SandFly, seperti Hotspot, ditambahkan sebagai kontrol tersebut. Jika Shizuku berjalan, SandFly memberi dirinya sendiri akses DUMP dan akses penggunaan, lalu membaca daftarnya dari sistem. Jika tidak, SandFly mencarinya di setelan cepat sistem, yang memerlukan beberapa detik.
+- **Tambahkan ubin aplikasi**: mencantumkan ubin setelan cepat yang disediakan aplikasi terinstal.
+- **Tambahkan ubin sistem**: mencantumkan ubin dari setelan cepat sistem. Ubin sistem yang sudah memiliki kontrol SandFly, seperti Hotspot, ditambahkan sebagai kontrol tersebut. Jika Shizuku berjalan, SandFly memberi dirinya sendiri akses DUMP dan akses penggunaan, lalu membaca daftarnya dari sistem. Jika tidak, SandFly mencarinya di setelan cepat sistem, yang memerlukan beberapa detik.
 - **Jumlah kolom**: jumlah kolom dalam kisi, dari 1 hingga 4. Nilai default adalah 2.
 
 Untuk memindahkan atau menghapus item, ketuk dua kali item tersebut, atau gunakan tindakannya:

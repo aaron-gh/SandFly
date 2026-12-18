@@ -22,7 +22,7 @@ Kedua daftar menampilkan "Memuat" selama SandFly memulai mesin untuk mencantumka
 
 Kontrol pembacaan **Mesin ucapan** beralih di antara mesin yang terinstal saat Anda menggeser ke atas atau ke bawah. Kontrol ini mengubah mesin **Default SandFly** serta menyetel **Bahasa** dan **Suara** ke **Default**, sehingga tidak tersedia saat profil suara sedang digunakan. Kontrol ini tidak ada di kontrol pembacaan secara default. Untuk menambahkannya, buka **Kontrol pembacaan**. Lihat [](#commands).
 
-Beberapa mesin memutar audionya sendiri, seperti mesin yang meneruskan teks ke mesin lain. SandFly mendeteksinya dan memutar ucapannya dengan cara biasa, bukan melalui **Audio latensi rendah**.
+Beberapa mesin memutar audionya sendiri, seperti mesin yang meneruskan teks ke mesin lain. SandFly mendeteksinya dan memutar ucapannya dengan cara biasa, bukan melalui **Audio latensi rendah**. Auto TTS, Smart TTS, dan Easy Voice selalu berbicara dengan cara biasa.
 
 ### Mengubah kecepatan bicara, tinggi nada, dan volume {#speech-rate}
 
@@ -46,7 +46,7 @@ Anda juga dapat mengubah ucapan tanpa membuka setelan:
 
 - Kontrol pembacaan **Kecepatan bicara**, yang ada di kontrol pembacaan secara default: geser ke atas atau ke bawah untuk mengubah kecepatan.
 - Perintah **Tambah kecepatan bicara**, **Kurangi kecepatan bicara**, **Naikkan tinggi nada ucapan**, dan **Turunkan tinggi nada ucapan**, untuk gerakan, pintasan keyboard, dan menu.
-- Pintasan keyboard **Naikkan volume ucapan**, **Turunkan volume ucapan**, dan **Kecepatan bicara dan tinggi nada disetel ulang**. Lihat [](#appendix-keyboard-shortcuts).
+- Perintah **Naikkan volume ucapan**, **Turunkan volume ucapan**, dan **Setel ulang kecepatan bicara dan tinggi nada**, di grup perintah **Ucapan**, yang memiliki pintasan keyboard default. Lihat [](#appendix-keyboard-shortcuts).
 
 Untuk memilih apakah ucapan diputar dengan volume aksesibilitas, media, dering, atau panggilan, lihat [](#sound-speech-volume). Untuk mengubah volume ucapan dengan tombol volume, lihat [](#buttons-speech-volume).
 
@@ -206,7 +206,7 @@ Jika pergantian dinonaktifkan, SandFly membaca teks dengan suara yang sedang dig
 
 SandFly mencari suara mesin untuk setiap bahasa di latar belakang, dan menyimpan hasilnya untuk saat SandFly dimulai berikutnya, sampai mesin ucapan diperbarui. Saat mesin dimulai, SandFly mencari suara untuk bahasa di **Suara menurut bahasa**, bahasa perangkat, dan bahasa keyboard yang diaktifkan, serta memeriksa ulang suara yang tersimpan. Untuk bahasa lain, suaranya dicari saat teks dalam bahasa tersebut dibaca pertama kali. Sampai suara ditemukan, yang dapat memakan waktu beberapa detik, dan untuk bahasa yang tidak memiliki suara di mesin, teks dibaca dengan suara yang sedang digunakan.
 
-Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. Di aplikasi yang disetel ke bahasa aplikasinya sendiri, teks yang tidak ditandai aplikasi dibaca dalam bahasa aplikasi tersebut, kecuali jika bahasa lain terdeteksi di dalamnya. Teks dalam aksara yang tidak digunakan oleh bahasa Anda mana pun dibaca dalam bahasa yang hurufnya digunakan, seperti bahasa Ukraina untuk aksara Sirilik dengan є, ї, atau ґ, dan jika tidak, dalam bahasa yang paling sering ditulis dengan aksara tersebut, seperti bahasa Rusia untuk aksara Sirilik. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat untuk potongan teks yang berisi sedikitnya 12 huruf. Jika kata-kata dalam potongan seperti itu tidak dikenali sebagai salah satu bahasa Anda, potongan tersebut dibaca dalam salah satu bahasa Anda yang huruf khasnya digunakan di dalamnya, jika hanya ada satu bahasa seperti itu.
+Dengan **Ganti bahasa secara otomatis** aktif, SandFly juga mendeteksi bahasa teks yang tidak ditandai aplikasi berdasarkan aksaranya, seperti huruf Arab atau Yunani dalam teks bahasa Inggris, serta berdasarkan huruf yang hanya digunakan oleh salah satu bahasa Anda. Di aplikasi yang disetel ke bahasa aplikasinya sendiri, teks yang tidak ditandai aplikasi dibaca dalam bahasa aplikasi tersebut, kecuali jika bahasa lain terdeteksi di dalamnya. Jika aplikasi menandai teks sebagai bahasa yang tidak ditulis dengan aksara teks tersebut, seperti teks Sirilik yang ditandai sebagai bahasa Inggris, SandFly mendeteksi bahasanya seperti pada teks tanpa tanda. Teks dalam aksara yang tidak digunakan oleh bahasa Anda mana pun dibaca dalam bahasa yang hurufnya digunakan, seperti bahasa Ukraina untuk aksara Sirilik dengan є, ї, atau ґ, dan jika tidak, dalam bahasa yang paling sering ditulis dengan aksara tersebut, seperti bahasa Rusia untuk aksara Sirilik. **Kenali bahasa dari kata** menggunakan pengenalan bahasa di perangkat untuk potongan teks yang berisi sedikitnya 12 huruf. Jika kata-kata dalam potongan seperti itu tidak dikenali sebagai salah satu bahasa Anda, potongan tersebut dibaca dalam salah satu bahasa Anda yang huruf khasnya digunakan di dalamnya, jika hanya ada satu bahasa seperti itu.
 
 Perintah **Ganti bahasa secara otomatis** dan **Kenali bahasa dari kata**, di grup perintah **Ucapan**, mengaktifkan atau menonaktifkan setelan ini.
 
@@ -346,7 +346,7 @@ Grup **Menghentikan ucapan** mengatur hal yang menghentikan ucapan:
 - **Hentikan ucapan saat menyentuh layar**: aktif secara default. Jika nonaktif, gerakan yang menjalankan perintah akan menghentikan ucapan, kecuali perintah yang menyesuaikan ucapan atau audio. Ketuk dua kali menghentikan ucapan saat ketukan kedua menyentuh layar. Lihat [](#touch-speech).
 - **Hentikan ucapan saat mengetik**: kapan karakter yang diketik pada keyboard fisik menghentikan ucapan. **Selalu** (default), **Di kolom teks**, atau **Pada gema keyboard**, yaitu hanya saat gema keyboard mengucapkan karakter tersebut atau kata yang diakhirinya. Tidak tersedia di jam tangan.
 - **Hentikan ucapan saat menekan Enter**: menekan Enter pada keyboard fisik menghentikan ucapan. Aktif secara default. Tidak tersedia di jam tangan.
-- **Tutupi sensor kedekatan untuk menghentikan ucapan**: menutupi sensor kedekatan akan menghentikan ucapan. Nonaktif secara default. Tidak ditampilkan di TV atau perangkat tanpa sensor kedekatan.
+- **Tutupi sensor jarak untuk menghentikan ucapan**: menutupi sensor jarak akan menghentikan ucapan. Nonaktif secara default. Tidak ditampilkan di TV atau perangkat tanpa sensor jarak.
 - **Senyap saat merekam**: saat sebuah aplikasi merekam tanpa headphone terhubung, SandFly hanya berbicara dalam 2 detik setelah sentuhan, gerakan, penekanan tombol, atau input braille, dan diam untuk ucapan lain seperti notifikasi agar tidak ikut terekam. Nonaktif secara default.
 
 Pada keyboard fisik, setiap tombol kecuali tombol pengubah, tombol pengunci (lock), dan tombol volume akan menghentikan ucapan, demikian juga semua pintasan dengan Ctrl, Alt, atau Meta. Karakter yang diketik dan tombol Enter mengikuti setelan di atas. Spasi di luar kolom teks selalu menghentikan ucapan.
@@ -386,7 +386,7 @@ Untuk developer, lihat [](#api-speech).
 
 ### Perintah ucapan dan kontrol pembacaan {#speech-commands}
 
-Grup perintah **Ucapan**, antara lain, berisi: **Jeda atau lanjutkan ucapan**, **Aktifkan atau nonaktifkan ucapan**, **Tambah kecepatan bicara**, **Kurangi kecepatan bicara**, **Naikkan tinggi nada ucapan**, **Turunkan tinggi nada ucapan**, **Ubah bahasa lisan**, **Ganti bahasa secara otomatis**, **Kenali bahasa dari kata**, **Pilih profil suara**, **Profil suara berikutnya**, **Profil suara sebelumnya**, dan **Gunakan efek ucapan**. Pintasan keyboard menambahkan **Naikkan volume ucapan**, **Turunkan volume ucapan**, **Kecepatan bicara dan tinggi nada disetel ulang**, dan **Buka setelan text-to-speech**.
+Grup perintah **Ucapan**, antara lain, berisi: **Jeda atau lanjutkan ucapan**, **Aktifkan atau nonaktifkan ucapan**, **Tambah kecepatan bicara**, **Kurangi kecepatan bicara**, **Naikkan tinggi nada ucapan**, **Turunkan tinggi nada ucapan**, **Ubah bahasa lisan**, **Ganti bahasa secara otomatis**, **Kenali bahasa dari kata**, **Aktifkan atau nonaktifkan kamus ucapan**, **Ucapan di speaker telinga**, **Pilih profil suara**, **Profil suara berikutnya**, **Profil suara sebelumnya**, **Gunakan efek ucapan**, **Pengecilan volume audio**, **Respons getar**, **Naikkan volume ucapan**, **Turunkan volume ucapan**, **Setel ulang kecepatan bicara dan tinggi nada**, **Aktifkan atau nonaktifkan respons suara (earcon)**, dan **Buka setelan text-to-speech**.
 
 Grup **Membaca** berisi **Ulangi frasa yang terakhir diucapkan**, **Ulangi frasa yang terakhir diucapkan lebih lambat**, **Eja frasa yang terakhir diucapkan**, dan **Histori ucapan**.
 

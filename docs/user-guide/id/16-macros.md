@@ -142,7 +142,7 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 - **Telepon**: menelepon nomor telepon.
 - **Kirim pesan**: menulis pesan ke nomor telepon.
 - **Buka kamera**: untuk foto atau video.
-- **Tekan tombol**: menekan tombol keyboard, seperti `tab enter`. Memerlukan Shizuku. Lihat [](#updates).
+- **Tekan tombol**: menekan tombol keyboard, seperti `tab enter`. Memerlukan Shizuku. Lihat [](#updates-shizuku).
 - **Tampilkan pesan**: menampilkan dialog berisi teks, dan menunggu hingga Anda menutupnya.
 - **Setel nilai**: menyimpan teks sebagai nilai dengan sebuah nama.
 - **Ambil isi tautan**: mengambil teks dari alamat https dan menyimpannya sebagai nilai.
@@ -213,7 +213,7 @@ Untuk merekam makro baru:
 
 Untuk merekam langkah ke dalam makro yang sudah ada, pilih **Rekam langkah** di layar makro tersebut. SandFly kembali ke aplikasi yang terbuka sebelum setelan, atau membuka aplikasi milik makro tersebut, lalu mulai merekam. Langkah masuk ke posisi yang sama dengan tempat **Tambahkan langkah** menambahkan langkah.
 
-SandFly merekam ketukan dan sentuhan lama pada item (langsung dengan jari atau melalui SandFly), pengguliran, teks yang diketik, aplikasi yang dibuka dari peluncur, serta perintah **Kembali**, **Layar utama**, **Ringkasan**, **Notifikasi**, **Setelan Cepat**, **Semua aplikasi**, **Pilih semua**, **Salin**, **Potong**, dan **Tempel**. Perintah notifikasi, Setelan Cepat, ringkasan, atau semua aplikasi yang Anda gunakan di akhir untuk menghentikan perekaman tidak ikut direkam. Teks yang diketik di kolom sandi dan tindakan di layar SandFly tidak direkam.
+SandFly merekam ketukan dan sentuhan lama pada item (langsung dengan jari atau melalui SandFly), pengguliran, teks yang diketik, aplikasi yang dibuka dari peluncur, serta perintah **Kembali**, **Layar utama**, **Aplikasi terbaru**, **Notifikasi**, **Setelan Cepat**, **Semua aplikasi**, **Pilih semua**, **Salin**, **Potong**, dan **Tempel**. Perintah notifikasi, Setelan Cepat, aplikasi terbaru, atau semua aplikasi yang Anda gunakan di akhir untuk menghentikan perekaman tidak ikut direkam. Teks yang diketik di kolom sandi dan tindakan di layar SandFly tidak direkam.
 
 Langkah yang direkam juga menangkap maksud tindakan Anda:
 

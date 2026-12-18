@@ -12,6 +12,8 @@ Fokus SandFly terpisah dari fokus masukan, yaitu item yang menerima ketikan dari
 
 Sebuah item dapat berupa tombol, baris teks, baris daftar, gambar, atau apa pun yang ditampilkan aplikasi. Aplikasi menentukan bagaimana layarnya dibagi menjadi item. Saat sebuah item berisi teks lain di dalamnya, SandFly membacakan semuanya sebagai satu item, kecuali jika **Navigasi** > **Fokuskan teks di dalam item secara terpisah** disetel ke pilihan selain **Nonaktif**. Tombol tanpa label di dalam sebuah item dilewati, kecuali jika **Navigasi** > **Fokuskan tombol tanpa label di dalam item** aktif. Lihat [](#reading-navigation-settings).
 
+Item yang lebih tinggi dari layar, memuat judul, dan tidak memiliki teks, status, atau tindakan sendiri, seperti jawaban panjang di ChatGPT, dibacakan sebagai dokumen: judul dan paragraf di dalamnya mendapat fokus sesuai urutannya di item tersebut. Mengaktifkan sebuah paragraf akan mengaktifkan item tersebut.
+
 ### Jelajahi dengan sentuhan {#reading-explore}
 
 Sentuh layar dan gerakkan jari Anda. SandFly memfokuskan dan membacakan item di bawah jari Anda. Saat jari Anda bergerak di atas bagian layar yang kosong, SandFly memutar suara.
@@ -105,7 +107,7 @@ SandFly juga dapat berpindah menyusuri teks yang digambar sendiri oleh aplikasi 
 Kontrol pembacaan berikut berpindah ke item berikutnya atau sebelumnya dari satu jenis tertentu. Geser ke bawah untuk berikutnya dan geser ke atas untuk sebelumnya.
 
 - **Navigasi default**: per item, sama seperti menggeser ke kanan dan ke kiri. Tidak ada dalam daftar secara default.
-- **Judul**, **Tautan**, dan **Kontrol**: judul, tautan, dan item yang dapat digunakan, seperti tombol dan kolom teks. Ketiganya berfungsi di aplikasi maupun halaman web.
+- **Judul**, **Tautan**, dan **Kontrol**: judul, tautan, dan item yang dapat digunakan, seperti tombol dan kolom teks. Ketiganya berfungsi di aplikasi maupun halaman web. Dengan **Tautan**, geser ke bawah dari item yang memiliki tautan akan berpindah ke tautan pertama di item itu sebelum ke item-item sesudahnya.
 - **Jendela**: jendela lain di layar, seperti kontrol volume atau bilah navigasi. Tidak ada dalam daftar secara default.
 - **Penampung**: keluar dari penampung saat ini ke penampung berikutnya atau sebelumnya. Penampung mencakup daftar, kisi, tampilan gulir, bilah alat, bilah tab, bilah navigasi, bilah penelusuran, dan panel. Bilah di dalam bilah, seperti bilah penelusuran di dalam bilah alat, dihitung sebagai satu. Mundur memindahkan fokus ke awal penampung sebelumnya, kecuali di halaman web. Tidak ada dalam daftar secara default.
 - **Navigasi vertikal**: item di bawah atau di atas. Lihat [](#reading-vertical).

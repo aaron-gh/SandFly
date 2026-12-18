@@ -89,7 +89,9 @@ Layar profil juga memiliki:
 
 ### Mencadangkan dan memulihkan setelan {#profiles-backup}
 
-**Cadangkan dan pulihkan** menyimpan semua setelan SandFly dan konten Anda sendiri ke sebuah file serta menggantinya dengan isi dari sebuah file, misalnya untuk menyiapkan ponsel lain dengan cara yang sama. Setelan ini tidak tersedia di jam tangan.
+**Cadangkan dan pulihkan** menyimpan semua setelan SandFly dan konten Anda sendiri ke sebuah file serta menggantinya dengan isi dari sebuah file, misalnya untuk menyiapkan ponsel lain dengan cara yang sama. **Ekspor setelan**, **Impor setelan**, dan **Referensi format file ekspor** tidak tersedia di jam tangan.
+
+Pada build dengan SandFly Pro, **Cadangkan dan pulihkan** juga memiliki **Settings sync**, yang menjaga setelan tetap sama di beberapa perangkat. Lihat [](#pro-sync).
 
 #### Mengekspor setelan {#profiles-export}
 
@@ -113,6 +115,9 @@ File ini tidak menyertakan:
 - Waktu pemeriksaan pembaruan terakhir.
 - Model AI dan pengenalan ucapan yang diunduh, log, dan laporan masalah.
 - Draf tema suara.
+- Info masuk akun SandFly.
+- Penanda tempat. Lihat [](#reading-place-markers-manage).
+- Kata sandi saluran NVDA Remote dan sertifikat relai yang dipercayai di ponsel ini. Lihat [](#nvda-remote-settings).
 
 #### Mengimpor setelan {#profiles-import}
 

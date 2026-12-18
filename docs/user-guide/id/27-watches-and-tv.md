@@ -11,8 +11,8 @@ Jam tangan memiliki build SandFly tersendiri, yaitu `sandfly-wear.apk`. Build in
 Anda menginstal `sandfly-wear.apk` dari komputer menggunakan adb.
 
 1. Unduh `sandfly-wear.apk` dari [rilis terbaru](https://github.com/aaron-gh/SandFly/releases/latest) ke komputer.
-2. Di jam tangan, aktifkan opsi developer, lalu aktifkan **ADB debugging** dan debugging nirkabel. Langkahnya bergantung pada jam tangan. Pada sebagian besar jam tangan, ketuk nomor build di setelan **Tentang** tujuh kali untuk memunculkan opsi developer.
-3. Di komputer, hubungkan ke jam tangan dengan `adb connect` diikuti alamat yang ditampilkan setelan debugging nirkabel jam tangan. Beberapa jam tangan perlu dipasangkan terlebih dahulu dengan `adb pair`.
+2. Di jam tangan, aktifkan **Opsi developer**, lalu aktifkan **Proses debug ADB** dan **Proses debug nirkabel**. Langkahnya bergantung pada jam tangan. Pada sebagian besar jam tangan, ketuk nomor build di setelan **Tentang** tujuh kali untuk memunculkan opsi developer.
+3. Di komputer, hubungkan ke jam tangan dengan `adb connect` diikuti alamat yang ditampilkan setelan **Proses debug nirkabel** jam tangan. Beberapa jam tangan perlu dipasangkan terlebih dahulu dengan `adb pair`.
 4. Jalankan:
 
    ```
@@ -48,17 +48,17 @@ Di jam tangan:
 - Menu SandFly dapat digulir agar setiap item dapat dijangkau. **Deskripsikan layar** tidak ada di menu secara default. Item untuk menonaktifkan SandFly bernama **Nonaktifkan**. Lihat [](#commands).
 - **Fitur-fitur baru di SandFly** bernama **Yang baru**.
 - Fitur menjeda SandFly tidak tersedia, dan **Lanjutkan SandFly** tidak ditampilkan. Lihat [](#pause).
-- **Berlatih gerakan** tidak ada di **Bantuan & masukan**. Gunakan **Berlatih gerakan** di bagian atas **Gerakan**, yang membuka latihan gerakan dari tutorial jam tangan.
-- **Uji ketepatan gerakan** dan **Latihan keyboard** tidak ada di **Bantuan & masukan**.
+- **Berlatih gerakan** tidak ditampilkan di **Bantuan & masukan** maupun **Gerakan**.
+- **Panduan pengguna**, **Uji ketepatan gerakan**, **Latihan keyboard**, dan **Bagikan log** tidak ada di **Bantuan & masukan**, dan layar setelan tidak memiliki tombol **Bantuan**.
 - **Riwayat versi** dan **Kebijakan privasi** menampilkan alamat halaman jika jam tangan tidak memiliki browser.
 
-Fitur-fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, sentuhan langsung, ketuk belakang, goyang, setelan gerakan tepi dan sudut, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
+Fitur-fitur berikut tidak tersedia di jam tangan, dan setelannya tidak ditampilkan: skrip, makro, menu kustom, kontrol pembacaan kustom, perintah suara, penanda tempat, kisi layar, NVDA Remote, sentuhan langsung, **Ketuk dua kali mengetuk layar**, ketuk belakang, goyang, setelan gerakan tepi dan sudut, gerakan **Tahan, lalu lakukan gerakan** dan **Ketuk, lalu geser**, keyboard braille, keyboard tulisan tangan, keyboard SandFly, AI di perangkat, **Gunakan SandFly sebagai wallpaper**, **Speaker saat jauh dari telinga**, **Reset audio aksesibilitas setelah panggilan**, **Pintasan tombol volume saat layar mati**, dan **Tampilkan petunjuk untuk menonaktifkan SandFly**.
 
 Untuk notifikasi di jam tangan Samsung, lihat [](#notifications).
 
 #### Pembaruan di jam tangan {#devices-watch-updates}
 
-Jam tangan memperbarui ke build baru `sandfly-wear.apk`, seperti dijelaskan di [](#updates). Jam tangan mengunduh pembaruan melalui Wi-Fi-nya sendiri jika Wi-Fi tersedia, bukan melalui ponsel, dan menampilkan progresnya di notifikasi. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati selama pengunduhan, ketuk notifikasi **Pembaruan SandFly telah diunduh**.
+Jam tangan memperbarui ke build baru untuk jam tangan, seperti dijelaskan di [](#updates). Jam tangan mengunduh pembaruan melalui Wi-Fi-nya sendiri jika Wi-Fi tersedia, bukan melalui ponsel, dan menampilkan progresnya di notifikasi. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati selama pengunduhan, ketuk notifikasi **Pembaruan SandFly telah diunduh**.
 
 ### Android TV {#devices-tv}
 
@@ -66,7 +66,7 @@ File `sandfly.apk` yang sama dengan versi ponsel dapat diinstal di Android TV da
 
 #### Menginstal SandFly di TV {#devices-tv-install}
 
-1. Di TV, aktifkan opsi developer dan debugging jaringan. Langkahnya bergantung pada TV.
+1. Di TV, aktifkan **Opsi developer** dan **Proses debug jaringan**. Langkahnya bergantung pada TV.
 2. Di komputer pada jaringan yang sama, hubungkan ke TV dengan `adb connect` diikuti alamat IP TV.
 3. Unduh `sandfly.apk` dari [rilis terbaru](https://github.com/aaron-gh/SandFly/releases/latest) lalu jalankan:
 
@@ -96,7 +96,8 @@ SandFly tidak menangani tombol panah dan tombol Pilih saat keyboard di layar sed
 
 Di TV:
 
-- Setelan untuk fitur yang memerlukan layar sentuh atau ponsel tidak ditampilkan. Contohnya **Gerakan**, **Uji ketepatan gerakan**, **Sentuhan langsung**, **Pembacaan status**, **Gunakan ringkasan SandFly**, **Gunakan daftar notifikasi SandFly**, **Speaker saat jauh dari telinga**, dan **Deskripsi gambar dan layar**. Layar setelan **Menu SandFly** dan **Kontrol pembacaan** juga tidak ditampilkan.
+- Setelan untuk fitur yang memerlukan layar sentuh atau ponsel tidak ditampilkan. Contohnya **Gerakan**, **Berlatih gerakan**, **Uji ketepatan gerakan**, **Sentuhan langsung**, **Kisi layar**, **Pembacaan status**, **Gunakan aplikasi terbaru SandFly**, **Gunakan daftar notifikasi SandFly**, **Speaker saat jauh dari telinga**, dan **Deskripsi gambar dan layar**. Layar setelan **Menu SandFly** dan **Kontrol pembacaan** juga tidak ditampilkan.
 - Fitur menjeda SandFly tidak tersedia, dan **Lanjutkan SandFly** tidak ditampilkan. Lihat [](#pause).
-- Item pertama di **Bantuan & masukan** membuka tutorial TV jika TV memilikinya. Jika tidak, item tersebut bernama **Bantuan**.
+- **Bantuan & masukan** > **Tutorial SandFly** membuka tutorial TV jika TV memilikinya. Jika tidak, item tersebut bernama **Bantuan**.
+- **Fitur-fitur baru di SandFly** tidak ditampilkan.
 - TV sering kali tidak menampilkan notifikasi, sehingga notifikasi pembaruan mungkin tidak muncul. Untuk memperbarui, buka **Update dan penginstalan** > **Periksa pembaruan**. Lihat [](#updates-check).

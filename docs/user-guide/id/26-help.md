@@ -2,7 +2,7 @@
 
 **Bantuan & masukan** di setelan SandFly berisi:
 
-- **Panduan pengguna**: panduan ini. Lihat [](#getting-started-user-guide).
+- **Panduan pengguna**: panduan ini. Tidak ditampilkan di jam tangan. Lihat [](#getting-started-user-guide).
 - **Tutorial SandFly**: tutorial interaktif. Lihat [](#help-tutorial).
 - **Berlatih gerakan**: pelajaran latihan gerakan dari tutorial. Lihat [](#help-tutorial).
 - **Latihan keyboard**: mengaktifkan latihan keyboard. SandFly mengucapkan setiap tombol yang ditekan beserta perintahnya, tanpa menjalankan apa pun. Tersedia saat SandFly aktif; tidak ditampilkan di jam tangan. Lihat [](#keyboards-practice).
@@ -65,8 +65,11 @@ Laporan selalu menyertakan kolom yang Anda isi serta versi dan nomor build SandF
 - Crash terakhir dan waktu terakhir SandFly nonaktif, serta saat-saat SandFly sempat berhenti merespons.
 - Layanan aksesibilitas yang aktif serta penekanan tombol volume dan tombol Enter terakhir.
 - Pengumuman, notifikasi, toast, dan nama jendela terakhir yang dikirim aplikasi, masing-masing dengan aplikasi pengirimnya dan awal teksnya.
-- Jendela di layar setiap kali laporan masalah dibuka dari menu SandFly atau dengan perintahnya, beserta jumlah item di jendela aplikasi, bukan teksnya.
+- Jendela di layar setiap kali **Kirim masukan** dibuka dari menu SandFly atau dengan perintahnya, beserta jumlah item di jendela aplikasi, bukan teksnya.
 - Ke mana fokus berpindah setelah Kembali, waktu yang diperlukan untuk memeriksa kondisi **Tampilkan di Tindakan hanya jika** pada makro, apa yang memutar dan merekam audio, serta pengetikan dari pop-up karakter alternatif Gboard.
+- Penggunaan baterai SandFly, dan cara proses SandFly terakhir berakhir.
+- Setiap aktivasi dan sentuh lama pada item yang difokuskan, perpindahan dalam teks dengan kontrol pembacaan, perubahan teks di kolom edit beserta ucapan setelahnya, pengetikan, tombol yang ditekan di dialog pintasan keyboard, sentuhan pada menu tepi, sentuhan yang terlambat berakhir, dan apa yang dilakukan kolom penelusuran setelan.
+- Apa yang diucapkan SandFly saat layar mati, notifikasi panggilan masuk dan pengumuman penelepon, serta setiap pemeriksaan, unduhan, dan penginstalan pembaruan.
 - Log dari proses SandFly lain, seperti AI di perangkat.
 
 Untuk melaporkan masalah segera setelah terjadi, buka **Kirim masukan** sebelum melakukan hal lain agar log masih menyimpannya.
@@ -111,7 +114,7 @@ Log dibaca saat Anda memilih **Bagikan log**, dan SandFly mengucapkan "Menyiapka
 - **Kode versi**: versi SandFly beserta kode versinya. Pada Android 11 dan yang lebih lama, versi ditampilkan di bawah judul layar sebagai gantinya.
 - **Mode diagnosis**: nonaktif secara default. Ketukan empat jari menuliskan konten layar ke log sistem. Selama mode ini aktif, **Tampilkan output ucapan**, **Ulangi ucapan yang dikenali**, **Aktifkan debug pohon node**, dan **Aktifkan overlay log debug** bekerja seolah aktif, serta keempatnya dan **Tingkat output log** tidak dapat diubah. SandFly menampilkan dialog konfirmasi.
 - **Tampilkan output ucapan**: nonaktif secara default. Menampilkan teks yang diucapkan SandFly di layar.
-- **Kelola gerakan di SandFly**: aktif secara default. SandFly mengenali gerakan sendiri alih-alih menyerahkannya ke Android. Banyak fitur gerakan SandFly memerlukan opsi ini. Nonaktifkan lalu aktifkan kembali SandFly setelah mengubahnya. Tidak ditampilkan di TV.
+- **Kelola gerakan di SandFly**: aktif secara default. SandFly mengenali gerakan sendiri alih-alih menyerahkannya ke Android. Banyak fitur gerakan SandFly memerlukan opsi ini. Nonaktifkan lalu aktifkan kembali SandFly setelah mengubahnya. Memerlukan Android 13 atau yang lebih baru. Tidak ditampilkan di TV.
 - **Abaikan batas memori AI di perangkat**: nonaktif secara default. Menampilkan semua model AI di perangkat, termasuk model yang memerlukan memori lebih besar dari kapasitas perangkat, dan memuat model tanpa memeriksa sisa memori. Lihat [](#descriptions).
 - **Ulangi ucapan yang dikenali**: nonaktif secara default. SandFly mengucapkan teks yang dikenali dari perintah suara. Lihat [](#voice-commands).
 - **Aktifkan statistik performa**: nonaktif secara default. SandFly mengumpulkan statistik waktu, yang ditulis ke log sistem oleh perintah **Cetak statistik performa**. Menggunakan lebih banyak memori dan daya. SandFly menampilkan dialog konfirmasi.
@@ -120,5 +123,6 @@ Log dibaca saat Anda memilih **Bagikan log**, dan SandFly mengucapkan "Menyiapka
 - **Aktifkan overlay log debug**: nonaktif secara default. Menampilkan log SandFly di layar.
 - **Tingkat output log**: seberapa banyak informasi yang ditulis SandFly ke log sistem, dari **NONE** hingga **VERBOSE**. Nilai default adalah **ERROR**. Pencatatan verbose, yang dapat memasukkan informasi pribadi ke dalam log, memerlukan konfirmasi.
 - **Filter pencatatan log peristiwa aksesibilitas**: jenis peristiwa aksesibilitas yang ditulis SandFly ke log sistem.
+- **Kompilasi dengan profil ART**: mengompilasi SandFly dengan profil ART (Android Runtime)-nya, lalu mengucapkan "Dikompilasi dengan profil ART" atau "Tidak dapat mengompilasi dengan profil ART". SandFly juga melakukannya sekali untuk setiap build baru. Hanya ditampilkan jika Shizuku atau root tersedia. Lihat [](#updates-shizuku).
 
 Untuk memeriksa satu item, serta menyalin detail item atau pohon layar, gunakan perintah yang dijelaskan di [](#scripts).

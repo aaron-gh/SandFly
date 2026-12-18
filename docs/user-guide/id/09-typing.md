@@ -12,6 +12,7 @@ Untuk membuka setelan mengetik, buka **Mengetik** di setelan SandFly. Layar ini 
 - **Ketuk dua kali memindahkan kursor ke awal atau akhir**. Lihat [](#typing-double-tap-cursor).
 - **Keyboard virtual**: **Metode pengetikan** (dengan **Pengetikan di papan PIN**), **Geser dari tombol ke tombol dengan setiap metode pengetikan**, **Penundaan sentuh lama saat mengetik**, **Tahan tombol tetap ditekan setelah penundaan sentuh lama**, **Penundaan fokus pengetikan**, dan **Bacakan tombol keyboard lebih cepat**. Lihat [](#typing-on-screen-keyboard).
 - **Keyboard fisik**: hanya ditampilkan saat keyboard fisik terhubung. Lihat [](#typing-physical-keyboard).
+- **Ejaan**: **Pemeriksa ejaan**, **Bahasa pemeriksa ejaan**, dan **Unduh kamus** atau **Hapus kamus**. Lihat [](#keyboards-word-suggestions).
 - **Cara lain untuk mengetik**: **Dikte**, **Keyboard tulisan tangan**, **Tunggu setelah menulis**, dan **Gerakan keyboard tulisan tangan**. Lihat [](#typing-dictation) dan [](#typing-handwriting).
 
 ### Mengetik di keyboard di layar {#typing-on-screen-keyboard}
@@ -88,6 +89,8 @@ Setiap setelan gema juga merupakan kontrol pembacaan, item Menu SandFly, dan per
 
 Pintasan keyboard **Ganti mode gema pengetikan** mengubah **Keyboard fisik** ke pilihan berikutnya. Lihat [](#appendix-keyboard-shortcuts).
 
+**Ucapan** > **Suara untuk gema keyboard** menyetel profil suara yang digunakan gema keyboard. Lihat [](#speech-keyboard-echo).
+
 ### Memindahkan kursor {#typing-move-cursor}
 
 Saat fokus berada di kolom teks, kontrol pembacaan **Karakter**, **Kata**, **Baris**, **Kalimat**, dan **Paragraf** memindahkan kursor melewati teks, dan SandFly membacakan teks yang dilewati. Dengan gerakan default:
@@ -140,7 +143,7 @@ Secara default, ketuk dua kali lalu tahan dengan tiga jari menjalankan **Potong*
 
 #### Tindakan pengeditan dan menu pengeditan {#typing-editing-actions}
 
-Saat fokus berada di kolom teks, kontrol pembacaan **Tindakan** dan item **Tindakan** di Menu SandFly menyertakan tindakan pengeditan: **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Mulai atau akhiri mode pemilihan**, **Potong**, **Salin**, **Tempel**, **Pilih semua**, **Pengeditan terperinci**, dan **Sisipkan matematika**. **Pengeditan terperinci** dan **Sisipkan matematika** tidak ditawarkan di kolom sandi.
+Saat fokus berada di kolom teks, kontrol pembacaan **Tindakan** dan item **Tindakan** di Menu SandFly menyertakan tindakan pengeditan: **Pindahkan kursor ke awal**, **Pindahkan kursor ke akhir**, **Potong**, **Salin**, **Tempel**, **Pilih semua**, **Pengeditan terperinci**, **Sisipkan matematika**, dan **Mulai atau akhiri mode pemilihan**, yang menjadi **Akhiri mode pemilihan** selama mode pemilihan aktif. **Pengeditan terperinci** dan **Sisipkan matematika** tidak ditawarkan di kolom sandi.
 
 Perintah **Menu pengeditan** membuka menu berisi **Histori papan klip**, **Salin**, **Tambahkan ke papan klip**, **Potong**, **Tempel**, **Hapus teks**, **Pilih semua**, dan **Mulai atau akhiri mode pemilihan**.
 
@@ -161,7 +164,7 @@ Grup **Pengeditan teks** pada **Perintah** juga memiliki:
 - **Mulai pengeditan suara**: merekam perintah suara untuk kolom teks satu per satu. Lihat [](#voice-commands-editing).
 - **Ganti keyboard**: beralih ke keyboard berikutnya. Metode input ketikan suara, seperti Google voice typing, dilewati. Tersedia di Android 11 dan yang lebih baru.
 - **Keyboard sebelumnya**: beralih ke keyboard sebelum keyboard saat ini, kebalikan arah dari **Ganti keyboard**. Tersedia di Android 11 dan yang lebih baru.
-- **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Saran kata berikutnya**, **Saran kata sebelumnya**, **Ketik saran kata**, **Bahasa keyboard berikutnya**, dan **Bahasa keyboard sebelumnya**: perintah dari Keyboard SandFly. Lihat [](#keyboards).
+- **Telusuri emoji**, **Pilih simbol**, **Aktifkan atau nonaktifkan mode pengeditan**, **Eja kolom sandi**, **Aktifkan atau nonaktifkan input braille**, **Saran kata berikutnya**, **Saran kata sebelumnya**, **Ketik saran kata**, **Bahasa keyboard berikutnya**, dan **Bahasa keyboard sebelumnya**: perintah dari Keyboard SandFly. Lihat [](#keyboards).
 
 Tidak satu pun perintah ini memiliki gerakan secara default. Untuk menetapkan gerakan, lihat [](#commands).
 
@@ -382,6 +385,6 @@ Tutorial mengajarkan gerakan default. Di kolom teks SandFly, hanya **Pilih semua
 
 ### Keyboard fisik {#typing-physical-keyboard}
 
-Saat keyboard fisik terhubung, grup **Keyboard fisik** di **Mengetik** berisi **Tombol huruf menekan tombol keypad**, **Enter mengirim pesan**, **Keyboard SandFly**, **Ketikan tombol yang ditahan**, **Karakter saat tombol ditekan dua kali**, **Spasi dua kali mengetikkan titik**, **Input braille**, **Penekanan tombol braille**, **Tombol braille**, **Kontraksi UEB**, **Singkatan**, **Koreksi otomatis**, **Saran kata**, **Prediksi kata berikutnya**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, **Hapus kata yang dipelajari**, **Ucapkan karakter sandi**, dan **Setelan keyboard fisik Android**. Setelan-setelan ini dijelaskan di [](#keyboards).
+Saat keyboard fisik terhubung, grup **Keyboard fisik** di **Mengetik** berisi **Tombol huruf menekan tombol keypad**, **Enter mengirim pesan**, **Keyboard SandFly**, **Ketikan tombol yang ditahan**, **Karakter saat tombol ditekan dua kali**, **Spasi dua kali mengetikkan titik**, **Input braille**, **Penekanan tombol braille**, **Tombol braille**, **Kontraksi UEB**, **Singkatan**, **Koreksi otomatis**, **Saran kata**, **Prediksi kata berikutnya**, **Ucapkan saran**, **Enter mengetik saran yang diucapkan**, **Bahasa daftar kata**, **Bahasa keyboard**, **Hapus kata yang dipelajari**, **Ucapkan karakter sandi**, dan **Setelan keyboard fisik Android**. Setelan-setelan ini dijelaskan di [](#keyboards).
 
-Grup **Ejaan** di **Mengetik** berisi **Pemeriksa ejaan**, **Bahasa pemeriksa ejaan**, dan **Unduh kamus**, untuk keyboard SandFly, pemeriksaan tata bahasa, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. Setelan ini dijelaskan di [](#keyboards-word-suggestions).
+Grup **Ejaan** di **Mengetik** berisi **Pemeriksa ejaan**, **Bahasa pemeriksa ejaan**, dan **Unduh kamus** atau **Hapus kamus**, untuk keyboard SandFly, pemeriksaan tata bahasa, keyboard braille, dan keyboard tulisan tangan, dengan atau tanpa keyboard fisik. Setelan ini dijelaskan di [](#keyboards-word-suggestions).

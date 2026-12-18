@@ -12,6 +12,8 @@ Untuk berpindah per item, kontrol pembacaan, dan pembacaan berkelanjutan, lihat 
 
 SandFly menentukan item berikutnya dan sebelumnya dari item-item halaman, sesuai urutan di halaman. SandFly hanya meminta item berikutnya dari halaman bila diperlukan. Dengan begitu, item pada halaman yang baru dibuka tidak terlewat.
 
+Saat fokus berpindah ke item di luar bagian halaman yang terlihat, SandFly menggulir item tersebut hingga terlihat.
+
 Anda mungkin menggulir halaman sendiri, dengan dua jari atau dengan perintah gulir, sampai item yang difokuskan keluar dari tampilan. Dalam hal ini, SandFly memindahkan fokus ke item pertama yang terlihat, atau ke item terakhir yang terlihat jika Anda menggulir mundur. Jika halaman berubah atau dimuat ulang dan item yang difokuskan menghilang, SandFly memfokuskan item yang kini berada di posisi tersebut.
 
 Cara pembacaan beberapa elemen:
@@ -19,6 +21,8 @@ Cara pembacaan beberapa elemen:
 - Penunjuk, seperti navigasi atau utama, dibacakan berdasarkan jenis dan namanya, bukan seluruh isinya.
 - Kotak centang dan tombol pilihan dibacakan bersama labelnya.
 - Beberapa halaman memindahkan fokus ke elemen seperti postingan, misalnya Mastodon dengan tombol J dan K. Dalam hal ini, SandFly membacakan teks tautan di dalam elemen itu, seperti penulis, waktu, dan tagar, tetapi tidak membacakan tombol-tombolnya. Spasi di antara tautan tidak dibacakan.
+- Persamaan dalam MathML adalah satu item yang dibacakan sebagai matematika, seperti "x kuadrat ditambah 1 sama dengan 0, matematika". Untuk menjelajahi bagian-bagiannya, gunakan **Jelajahi matematika**. Lihat [](#reading-math).
+- Diagram yang titik-titiknya diberi label nilainya, seperti diagram Highcharts, dapat dibaca titik demi titik dengan **Jelajahi diagram**. Lihat [](#reading-charts).
 
 Catatan: Beberapa mesin ucapan, seperti Gryphon, hanya dapat berhenti di antara potongan teks yang diterimanya. Jika ucapan item berikutnya terlambat dimulai setelah Anda menggeser dari paragraf panjang, aktifkan **Ucapan** > **Kirim teks panjang per kalimat**. Lihat [](#speech-pronunciation).
 
@@ -104,7 +108,7 @@ Dalam mode penjelajahan, tombol penelusuran cepat bersama huruf atau angka berpi
 
 Setelan berikut berada di layar **Navigasi**:
 
-- **Mode penjelajahan cerdas**: mengaktifkan atau menonaktifkan mode penjelajahan untuk item yang difokuskan. Aktif secara default. SandFly mengaktifkan mode penjelajahan saat fokus berpindah ke item di konten web. SandFly menonaktifkannya di kolom teks dan di kontrol yang menggunakan tombol panah, seperti penggeser, kotak daftar, bilah menu, menu, tampilan pohon, kisi, kotak kombinasi, dan tombol putar. Jika perintah keyboard memindahkan fokus SandFly ke salah satu item tersebut, fokus input juga berpindah ke sana. Jika Anda menonaktifkan mode penjelajahan sendiri di konten web, memindahkan fokus di dalam konten web tidak akan mengaktifkannya kembali. Mode penjelajahan juga dinonaktifkan saat fokus input berpindah ke kolom teks atau penggeser di aplikasi.
+- **Mode penjelajahan cerdas**: mengaktifkan atau menonaktifkan mode penjelajahan untuk item yang difokuskan. Aktif secara default. SandFly mengaktifkan mode penjelajahan saat fokus berpindah ke item di konten web. SandFly menonaktifkannya di kolom teks dan di kontrol yang menggunakan tombol panah, seperti penggeser, kotak daftar, bilah menu, menu, tampilan pohon, kisi, kotak kombinasi, dan tombol putar. Jika perintah keyboard memindahkan fokus SandFly ke salah satu item tersebut, fokus input juga berpindah ke sana. Jika **Pintasan keyboard** > **Perilaku peta tombol** > **Mulai mengedit kolom teks** disetel ke **Saat Tab atau diaktifkan** atau **Saat diaktifkan**, atau selama navigasi tombol panah aktif, kolom teks yang dicapai dengan keyboard tidak mendapat fokus input, dan mode penjelajahan tetap aktif hingga Anda mengaktifkan kolom itu atau mengetik di dalamnya; lihat [](#keyboards-text-field-editing). Jika Anda menonaktifkan mode penjelajahan sendiri di konten web, memindahkan fokus di dalam konten web tidak akan mengaktifkannya kembali. Mode penjelajahan juga dinonaktifkan saat fokus input berpindah ke kolom teks atau penggeser di aplikasi.
 - **Ingat mode penjelajahan di setiap aplikasi**: SandFly mengingat status mode penjelajahan terakhir yang Anda atur di setiap aplikasi, aktif atau nonaktif. Di aplikasi yang belum pernah Anda ubah statusnya, mode penjelajahan nonaktif, kecuali **Mode penjelajahan cerdas** mengaktifkannya di konten web. Nonaktif secara default.
 
 ### Daftar elemen dan alamat {#web-lists}

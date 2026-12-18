@@ -14,8 +14,10 @@ Beberapa fitur memerlukan akses notifikasi untuk SandFly. Akses ini diberikan me
 - Menghentikan pembacaan notifikasi saat notifikasi itu ditutup atau dihapus.
 - Ringkasan notifikasi di panel notifikasi.
 - Daftar notifikasi SandFly.
-- Mengakhiri panggilan yang sedang berlangsung di aplikasi seperti WhatsApp dengan perintah **Akhiri panggilan**. Lihat [](#commands-calls).
-- Mengulang penelepon dari panggilan sebuah aplikasi dengan **Panjang respons** > **Umumkan penelepon**. Lihat [](#verbosity-announcements).
+- Mengakhiri panggilan yang sedang berlangsung di aplikasi seperti WhatsApp dengan perintah **Akhiri panggilan** atau **Tindakan sekunder**. Lihat [](#commands-calls).
+- Mengulang penelepon dari panggilan sebuah aplikasi dengan **Panjang respons** > **Umumkan penelepon**, dan mengucapkan penelepon panggilan telepon saat ponsel terkunci jika aplikasi telepon menyembunyikan penelepon dari pembaca layar. Lihat [](#verbosity-announcements).
+- **Bacakan notifikasi layar kunci saat layar menyala**. Lihat [](#notifications-summary).
+- **Jumlah notifikasi**, yang diucapkan saat layar menyala. Lihat [](#verbosity-screen-on-off).
 - **Mundur** dan **Maju cepat** di sebagian besar aplikasi. Tanpa akses notifikasi, perintah ini mengirimkan tombol media mundur atau maju cepat, yang hanya diterima oleh sedikit aplikasi.
 
 Untuk memberikan akses notifikasi, pilih **Aktifkan akses notifikasi** di layar **Kapan dibaca**, **Berhenti membaca**, atau **Ringkasan dan waktu**, lalu aktifkan SandFly di daftar tersebut. Item ini hanya ditampilkan saat SandFly tidak memiliki akses notifikasi. SandFly hanya terhubung ke notifikasi saat SandFly aktif.
@@ -74,7 +76,7 @@ Di bawah **Waktu pembacaan**:
 
 Untuk setelan suara di layar ini, lihat [](#notifications-voice).
 
-### Suara notifikasi {#notifications-voice}
+### Suara pembaca notifikasi {#notifications-voice}
 
 Di bawah **Notifikasi** > **Pembacaan notifikasi** > **Suara**:
 
@@ -195,7 +197,7 @@ SandFly juga hanya membacakan notifikasi satu kali jika aplikasi mengirimnya lag
 
 **Notifikasi** > **Berhenti membaca** mengatur hal yang menghentikan pembacaan notifikasi:
 
-- **Kocok untuk berhenti**: goyangkan ponsel. **Kekuatan guncangan**: **Lembut**, **Sedang** (default), atau **Kuat**.
+- **Goyangkan untuk berhenti**: goyangkan ponsel. **Kekuatan goyangan**: **Lembut**, **Sedang** (default), atau **Kuat**.
 - **Lambaikan tangan untuk berhenti**: gerakkan tangan di atas sensor jarak. **Mode saku** aktif secara default. Jika sensor sudah tertutup saat pembacaan dimulai, misalnya karena ponsel ada di dalam saku, setelan ini mencegah sensor menghentikan pembacaan.
 - **Tekan kedua tombol volume**
 - **Berhenti saat ditutup**: menghentikan notifikasi saat Anda menutupnya. **Juga ketika notifikasi ditutup di jam tangan** aktif secara default, dan juga menghentikan notifikasi saat Anda menutupnya di jam tangan yang terhubung.
@@ -222,7 +224,7 @@ Di bawah **Pengumuman waktu**:
 - **Ucapkan waktu setiap**: **Nonaktif** (default), 15 menit, 30 menit, 1 jam, atau 3 jam.
 - **Aktifkan Alarm dan pengingat**: membuka setelan Android yang memungkinkan SandFly mengucapkan waktu dengan tepat. Tanpa izin ini, Android dapat menunda pengumuman. Item ini hanya ditampilkan saat **Ucapkan waktu setiap** tidak disetel ke **Nonaktif** dan setelan Android tersebut nonaktif. SandFly juga membuka setelan Android ini saat Anda memilih interval untuk **Ucapkan waktu setiap** atau mengaktifkan **Baca notifikasi setiap hari**, kecuali jika setelan tersebut sudah aktif.
 - **Format waktu**: teks yang diucapkan SandFly, dengan placeholder `{time}`, `{date}`, dan `{battery}` (persentase baterai). Default-nya adalah "Sekarang pukul {time}".
-- **Suara**: **Suara notifikasi** (default), **Suara SandFly**, atau profil suara.
+- **Suara**: **Suara pembaca notifikasi** (default), **Suara SandFly**, atau profil suara.
 - **Jam tenang**: waktu tidak diucapkan secara berkala dari **Mulai** hingga **Akhir**, 22:00 dan 07:00 secara default. **Akhir** boleh lebih awal daripada **Mulai**, untuk periode yang melewati tengah malam. Waktu tetap diucapkan pada **Akhir**. Perintah yang mengucapkan waktu tidak terpengaruh. Nonaktif secara default.
 
 Ringkasan dibacakan dengan suara notifikasi.

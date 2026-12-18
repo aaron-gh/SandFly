@@ -26,7 +26,7 @@ Dengan **Sentuhan** > **Satu ketukan untuk mengaktifkan** aktif, satu ketukan pa
 Dengan angkat untuk mengaktifkan, mengangkat jari setelah menyentuh item akan mengaktifkannya, seperti saat mengangkat jari mengetik tombol pada keyboard di layar. **Sentuhan** > **Angkat untuk mengaktifkan** memiliki tiga pilihan:
 
 - **Nonaktif**: setelan default.
-- **Hanya di bilah navigasi**: hanya tombol Kembali, Layar utama, dan Ringkasan.
+- **Hanya di bilah navigasi**: hanya tombol Kembali, Layar utama, dan Aplikasi terbaru.
 - **Seluruh layar**: setiap item.
 
 **Angkat untuk mengaktifkan** juga merupakan kontrol pembacaan, yang nonaktif secara default, sehingga Anda dapat mengubahnya dengan geseran ke atas atau ke bawah. Lihat [](#commands).
@@ -117,6 +117,8 @@ Layar **Sentuhan langsung** memiliki:
 - **Bergetar saat sentuhan langsung berubah**: nonaktif secara default.
 - **Cadangkan setelan** dan **Pulihkan setelan**: menyimpan setelan sentuhan langsung ke file dan memuatnya kembali, misalnya di perangkat lain.
 - **Aplikasi**: daftar aplikasi dan keyboard di layar, masing-masing dengan kotak centang.
+
+**Telusuri aplikasi**, di bagian atas layar, menggantikan daftar layar dengan aplikasi yang namanya, atau salah satu kata berikutnya dalam nama itu, diawali teks yang Anda ketik, masing-masing dengan kotak centang dan tindakannya.
 
 Perintah **Aktifkan atau nonaktifkan sentuhan langsung untuk aplikasi ini** menambahkan aplikasi yang sedang di depan ke daftar atau menghapusnya, serta mengaktifkan **Sentuhan langsung** saat mengaktifkan suatu aplikasi. Tetapkan perintah ini ke penekanan tombol volume agar pendamping yang melihat dapat menggunakan aplikasi yang tidak bekerja dengan SandFly sementara SandFly tetap berbicara, dan Anda dapat menonaktifkan sentuhan langsung tanpa menyentuh layar. Jika SandFly atau panel notifikasi sedang berada di depan, SandFly mengucapkan "Tidak ada aplikasi untuk sentuhan langsung".
 

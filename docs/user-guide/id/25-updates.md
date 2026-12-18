@@ -1,6 +1,6 @@
 ## Pembaruan, Shizuku, dan root {#updates}
 
-SandFly memperbarui dirinya sendiri dari rilis SandFly di GitHub. Setelan untuk pembaruan ada di **Update dan penginstalan**.
+SandFly memperbarui dirinya sendiri dari build SandFly di sandfly.dev, atau dari rilis SandFly di GitHub jika sandfly.dev tidak dapat dijangkau. Setelan untuk pembaruan ada di **Update dan penginstalan**.
 
 Beberapa fitur memerlukan izin yang hanya diberikan Android melalui adb (Android Debug Bridge). SandFly dapat memperolehnya melalui Shizuku, atau melalui root pada perangkat yang di-root. Setelan untuk root ada di **Shizuku dan root**.
 
@@ -24,7 +24,7 @@ SandFly menampilkan "Memeriksa pembaruan", lalu salah satu dari berikut ini:
 
 - "SandFly sudah versi terbaru".
 - Dialog **SandFly build** *nomor* **tersedia**, berisi perubahan di build baru. Untuk rilis stabil, perubahannya berupa catatan rilis. Untuk build pengembangan, perubahannya berupa perubahan sejak build yang terinstal. Pilih **Instal** untuk menginstalnya, atau **Batal**.
-- "Tidak dapat memeriksa pembaruan", saat GitHub tidak dapat dijangkau. Coba lagi nanti.
+- "Tidak dapat memeriksa pembaruan", saat sandfly.dev maupun GitHub tidak dapat dijangkau. Coba lagi nanti.
 
 Saat build pengembangan baru sedang dipublikasikan, pemeriksaan menunggu build itu dan mencoba lagi selama paling lama satu menit.
 
@@ -36,16 +36,22 @@ Notifikasi ini memerlukan izin agar SandFly dapat menampilkan notifikasi. Jika n
 
 Nonaktifkan **Periksa pembaruan secara otomatis** untuk hanya memeriksa dengan **Periksa pembaruan**.
 
+### Menginstal pembaruan secara otomatis {#updates-auto-install}
+
+**Update dan penginstalan** > **Instal pembaruan secara otomatis** mengunduh dan menginstal build baru tanpa notifikasi **Pembaruan SandFly tersedia**. Setelan ini nonaktif secara default. Saat SandFly menyala, SandFly memeriksa build baru paling sering sekali sejam selagi perangkat sedang diisi daya dan tidak digunakan, dengan layar mati dan terhubung ke jaringan tanpa kuota seperti Wi-Fi, lalu menginstalnya selama layar tetap mati. **Build pengembangan** berlaku seperti pada pemeriksaan lainnya.
+
+Build hanya diinstal dengan cara ini jika Android menginstalnya tanpa dialog penginstalan: di Android 12 dan yang lebih baru setelah SandFly pernah menginstal salah satu pembaruannya sendiri, atau saat **Tampak terinstal dari Google Play** aktif dan Shizuku berjalan. Jika tidak, SandFly menampilkan notifikasi **Pembaruan SandFly tersedia**, seperti setelah pemeriksaan otomatis.
+
 ### Menginstal pembaruan {#updates-install}
 
 1. Ketuk notifikasi **Pembaruan SandFly tersedia**, atau pilih **Instal** pada dialog **Periksa pembaruan**.
 2. Pada kali pertama, Android membuka setelan yang mengizinkan SandFly menginstal aplikasi, dan SandFly menampilkan "Izinkan SandFly menginstal aplikasi, lalu coba perbarui lagi". Aktifkan setelan tersebut, kembali, dan ulangi langkah 1.
 3. SandFly menampilkan "Mengunduh pembaruan" dan progres unduhan di notifikasi: persentase, serta sisa waktu setelah beberapa detik, seperti "40%, 1 menit 20 detik tersisa".
-4. Setelah unduhan selesai, dialog penginstalan Android terbuka. Pilih **Perbarui** atau **Instal**.
+4. Setelah unduhan selesai, dialog penginstalan Android terbuka. Pilih **Perbarui** atau **Instal**. Di Android 12 dan yang lebih baru, setelah SandFly pernah menginstal salah satu pembaruannya sendiri, pembaruan berikutnya terinstal tanpa dialog ini.
 
 SandFly akan dimulai ulang dengan build baru dan setelan yang sama. Jika dialog penginstalan tidak terbuka, misalnya karena layar mati saat mengunduh, ketuk notifikasi **Pembaruan SandFly telah diunduh**. Notifikasi ini hilang setelah 10 menit.
 
-SandFly hanya menginstal build SandFly yang ditandatangani dengan kunci SandFly. Jika file yang diunduh bukan build resmi, SandFly menampilkan "Unduhan bukan build dari aplikasi ini, sehingga tidak diinstal". Jika koneksi terputus, SandFly mencoba ulang hingga lima kali dan melanjutkan unduhan dari titik berhenti. Jika unduhan tetap gagal, SandFly menampilkan "Tidak dapat mengunduh pembaruan". Menginstal ulang build yang sama sebelum SandFly dimulai ulang akan melanjutkan unduhan tersebut.
+SandFly mengunduh APK untuk prosesor perangkat dari dl.sandfly.dev, lalu memeriksanya dengan checksum SHA-256 yang tercantum di sandfly.dev; unduhan yang tidak cocok akan dihapus. Jika sandfly.dev tidak memiliki APK untuk perangkat tersebut, SandFly mengunduh APK dari GitHub yang dapat berjalan di semua perangkat. SandFly hanya menginstal build SandFly yang ditandatangani dengan kunci SandFly. Jika file yang diunduh bukan build resmi, SandFly menampilkan "Unduhan bukan build dari aplikasi ini, sehingga tidak diinstal". Jika koneksi terputus, SandFly mencoba ulang hingga lima kali dan melanjutkan unduhan dari titik berhenti. Jika unduhan tetap gagal, SandFly menampilkan "Tidak dapat mengunduh pembaruan". Menginstal ulang build yang sama sebelum SandFly dimulai ulang akan melanjutkan unduhan tersebut.
 
 Build SandFly yang Anda kompilasi sendiri ditandatangani dengan kunci yang berbeda. Android tidak dapat menginstal rilis SandFly di atas build tersebut, begitu pula sebaliknya. Hapus instalan salah satunya sebelum menginstal yang lain.
 
@@ -61,6 +67,7 @@ Selama setelan ini aktif:
 
 - SandFly menginstal pembaruan melalui Shizuku agar Google Play tetap tercatat sebagai penginstal. Jika gagal, SandFly menginstal pembaruan menggunakan dialog penginstalan Android.
 - Jika ada sesuatu yang mencatat penginstal lain, misalnya pembaruan yang diinstal saat Shizuku tidak berjalan, SandFly mencatat ulang Google Play saat Shizuku kembali mengizinkan SandFly. Sampai saat itu, setelan menampilkan "Aktif, tetapi Google Play belum tercatat sebagai penginstal. SandFly akan mengaturnya saat Shizuku tersedia."
+- Di beberapa ponsel, Android mencatat penginstal lain meskipun SandFly sudah menginstal ulang dirinya melalui Shizuku. Setelan kemudian menampilkan "Aktif, tetapi Android tidak mencatat Google Play sebagai penginstal saat SandFly menginstal ulang dirinya melalui Shizuku." SandFly mencoba lagi pada build berikutnya.
 
 Menonaktifkan setelan ini mengembalikan catatan penginstal ke nilai sebelumnya.
 
@@ -78,13 +85,13 @@ Untuk mengembalikan catatan penginstal sebagai instalasi biasa, jalankan `adb in
 
 #### Menyiapkan Shizuku {#updates-shizuku-setup}
 
-1. Instal Shizuku dan jalankan, sesuai petunjuk di aplikasi Shizuku. Pada Android 11 dan yang lebih baru, Shizuku dapat dijalankan dengan debugging nirkabel tanpa komputer. Pada perangkat yang di-root, Shizuku juga dapat dijalankan dengan root.
-2. Aktifkan SandFly, atau nonaktifkan lalu aktifkan kembali jika sudah aktif.
-3. Saat SandFly dimulai ketika Shizuku sedang berjalan, Shizuku menampilkan dialog untuk mengizinkan SandFly. Pilih izinkan.
+1. Instal Shizuku dan jalankan, sesuai petunjuk di aplikasi Shizuku. Pada Android 11 dan yang lebih baru, Shizuku dapat dijalankan dengan **Proses debug nirkabel** tanpa komputer. Pada perangkat yang di-root, Shizuku juga dapat dijalankan dengan root.
+2. Aktifkan SandFly, jika masih nonaktif.
+3. Saat Shizuku berjalan selagi SandFly aktif, Shizuku menampilkan dialog untuk mengizinkan SandFly. Pilih izinkan.
 
 SandFly hanya meminta izin ke Shizuku satu kali secara otomatis. Setelah itu, dialog Shizuku terbuka saat Anda mengaktifkan fitur yang memerlukan Shizuku. Jika Anda sempat menolak SandFly dan memilih untuk tidak ditanya lagi, izinkan SandFly melalui aplikasi Shizuku.
 
-Shizuku yang dijalankan lewat debugging nirkabel atau adb akan berhenti saat perangkat dimulai ulang. Jalankan kembali di aplikasi Shizuku.
+Shizuku yang dijalankan lewat **Proses debug nirkabel** atau adb akan berhenti saat perangkat dimulai ulang. Jalankan kembali di aplikasi Shizuku.
 
 #### Fitur yang menggunakan Shizuku atau root {#updates-shizuku-features}
 
@@ -94,15 +101,20 @@ Tanpa Shizuku atau root, fitur-fitur berikut tidak tersedia atau bekerja secara 
 - **Output audio** > **Speaker saat jauh dari telinga** memerlukan izin untuk mengelola panggilan. Memerlukan Android 12 atau lebih baru. Lihat [](#sound).
 - **Output audio** > **Reset audio aksesibilitas setelah panggilan** hanya bekerja melalui Shizuku atau root. Memerlukan Android 13 atau lebih baru. Lihat [](#sound).
 - **Tombol volume** > **Pintasan tombol volume saat layar mati** hanya bekerja melalui Shizuku, bukan root. Lihat [](#buttons).
-- **Ringkasan** > **Gunakan ringkasan SandFly** membaca aplikasi terbaru dari sistem, dan menutup aplikasi, melalui Shizuku atau root. Tanpa keduanya, ringkasan SandFly, **Aplikasi sebelumnya**, dan **Aplikasi berikutnya** memakai aplikasi yang muncul di depan sejak SandFly dimulai. Alt+Tab dan membuka aplikasi di layar terpisah juga memerlukan Shizuku atau root. Lihat [](#display).
+- **Aplikasi terbaru** > **Gunakan aplikasi terbaru SandFly** membaca aplikasi terbaru dari sistem, dan menutup aplikasi, melalui Shizuku atau root. Tanpa keduanya, aplikasi terbaru SandFly, **Aplikasi sebelumnya**, dan **Aplikasi berikutnya** memakai aplikasi yang muncul di depan sejak SandFly dimulai. Alt+Tab dan membuka aplikasi di layar terpisah juga memerlukan Shizuku atau root. Lihat [](#display).
 - Tombol beralih pada panel setelan cepat SandFly, seperti Wi-Fi, Bluetooth, data seluler, dan mode pesawat, serta kontrol kecerahan, putar otomatis, Cahaya Malam, Ekstra redup, warna, dan ukuran tampilan. Tanpa Shizuku atau root, beberapa tombol beralih akan membuka setelan sistem. Lihat [](#display).
 - Riwayat papan klip hanya dapat menambahkan teks yang disalin di aplikasi lain melalui Shizuku atau root, dengan **Tambahkan salinan dari aplikasi lain** di **Setelan** riwayat papan klip. Lihat [](#typing).
 - Gboard memutar umpan balik tombolnya sendiri, seperti **Bergetar saat tombol ditekan**, saat Anda menjelajahi tombolnya. Fitur ini hanya bekerja melalui Shizuku atau root. Lihat [](#typing).
 - Perintah yang menjalankan pintasan aksesibilitas milik layanan aksesibilitas lain. Lihat [](#commands).
-- Perintah **Kotak aplikasi** dan **Kotak sistem**, serta **Tambahkan kotak sistem** di setelan panel setelan cepat. Tanpa Shizuku atau root, kotak hanya berfungsi jika ada di setelan cepat sistem, dan **Tambahkan kotak sistem** mencari kotak di setelan cepat sistem. Lihat [](#commands-categories) dan [](#display-quick-settings).
+- Perintah **Ubin aplikasi** dan **Ubin sistem**, serta **Tambahkan ubin sistem** di setelan panel setelan cepat. Tanpa Shizuku atau root, ubin hanya berfungsi jika ada di setelan cepat sistem, dan **Tambahkan ubin sistem** mencari ubin di setelan cepat sistem. Lihat [](#commands-categories) dan [](#display-quick-settings).
 - Pintasan aplikasi yang ditambahkan aplikasi saat berjalan, dan pintasan yang hanya boleh dibuka oleh aplikasi layar utama, hanya dicantumkan melalui Shizuku atau root. Lihat [](#gestures-app-shortcuts).
 - Skrip dan makro yang menekan tombol atau mengetik teks saat tidak ada kolom teks, serta langkah makro yang mengubah kontrol setelan cepat di atas. Lihat [](#scripts) dan [](#macros).
+- **Notifikasi** > **Tampilkan konten notifikasi sensitif**. Memerlukan Android 15 atau yang lebih baru. Lihat [](#notifications-sensitive).
+- Perintah **Mulai ulang ponsel** dan **Matikan ponsel**. Tanpa Shizuku atau root, perintah ini membuka menu daya. Lihat [](#commands-categories).
+- Mode sentuh pada kontrol jarak jauh SandFly Pro hanya mengirim sentuhan ke layar ponsel yang dikontrol, beserta seluruh audio dan mikrofonnya, jika Shizuku atau root tersedia di ponsel tersebut. Lihat [](#pro-remote).
+- Agen SandFly Pro hanya dapat mengetik di aplikasi tanpa kolom teks, dan menekan tombol selain Kembali, Layar utama, dan Enter, melalui Shizuku. Lihat [](#pro-agent-limits).
 - **Update dan penginstalan** > **Tampak terinstal dari Google Play**. Lihat [](#updates-play-installer).
+- **Setelan developer** > **Kompilasi dengan profil ART**. Lihat [](#help-developer).
 
 Saat SandFly dimulai dengan Shizuku atau root diizinkan, SandFly memberikan kepada dirinya sendiri izin yang dibutuhkan oleh fitur-fitur yang telah Anda aktifkan.
 
@@ -124,6 +136,12 @@ Perintah-perintah tersebut adalah:
   adb shell appops set io.github.aaron_gh.sandfly MANAGE_ONGOING_CALLS allow
   ```
 
+- Untuk **Tampilkan konten notifikasi sensitif**:
+
+  ```
+  adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
+  ```
+
 - Untuk memindahkan pintasan aksesibilitas dari Backtalk Aaron. Lihat [](#getting-started-backtalk).
 
   ```
@@ -136,6 +154,6 @@ Perintah-perintah tersebut adalah:
 
 Pada perangkat yang di-root, SandFly dapat menjalankan perintahnya dengan root alih-alih Shizuku. Aktifkan **Shizuku dan root** > **Gunakan root sebagai pengganti Shizuku**. Setelan ini nonaktif secara default.
 
-SandFly kemudian menjalankan perintah melalui `su` sebagai pengguna shell, yaitu pengguna yang dipakai adb dan Shizuku. Pengelola root di perangkat, seperti Magisk atau KernelSU, menampilkan dialog untuk memberikan akses root ke SandFly. Fitur yang memerlukan Shizuku akan menggunakan root saat setelan ini aktif, kecuali **Pintasan tombol volume saat layar mati**, yang tidak ditampilkan dalam mode root. Jika `su` tidak memberikan akses root, ringkasan dan layar terpisah akan mengucapkan "Tidak ada akses root".
+SandFly kemudian menjalankan perintah melalui `su` sebagai pengguna shell, yaitu pengguna yang dipakai adb dan Shizuku. Pengelola root di perangkat, seperti Magisk atau KernelSU, menampilkan dialog untuk memberikan akses root ke SandFly. Fitur yang memerlukan Shizuku akan menggunakan root saat setelan ini aktif, kecuali **Pintasan tombol volume saat layar mati**, yang tidak ditampilkan dalam mode root. Jika `su` tidak memberikan akses root, aplikasi terbaru dan layar terpisah akan mengucapkan "Tidak ada akses root".
 
 Catatan: Jika `su` pada perangkat tidak dapat menjalankan perintah sebagai pengguna shell, SandFly menjalankannya sebagai root. Menambahkan salinan dari aplikasi lain ke riwayat papan klip dan tombol beralih hotspot tidak akan berfungsi dalam kondisi tersebut.

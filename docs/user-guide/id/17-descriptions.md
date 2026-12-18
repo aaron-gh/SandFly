@@ -64,6 +64,8 @@ Jika deskripsi mendetail tidak dapat dibuat, SandFly membacakan teks dalam gamba
 
 Agar deskripsi dibacakan lantang tanpa membuka jendela, jalankan **Ucapkan deskripsi gambar** sebagai gantinya.
 
+Dengan layanan AI atau SandFly Pro, **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Deskripsikan layar**, dan **Ucapkan deskripsi layar** membacakan deskripsi kalimat demi kalimat saat deskripsi tersebut diterima. Jendela terbuka saat teks pertama tiba dan terisi seiring datangnya sisa deskripsi; teks dan ikon yang dikenali di ponsel ditambahkan di akhir. Geseran atau perintah yang menghentikan ucapan akan menghentikan sisa kalimat, tetapi jendela tetap menerima seluruh deskripsi, dan seluruh deskripsi tetap disimpan. Jawaban atas pertanyaan, Pengenalan langsung, dan AI di perangkat memberikan seluruh jawaban sekaligus.
+
 Saat **Simpan deskripsi** aktif, SandFly menyimpan setiap deskripsi di ponsel. Saat Anda menjalankan **Deskripsikan gambar**, **Ucapkan deskripsi gambar**, **Deskripsikan layar**, atau **Ucapkan deskripsi layar** lagi pada gambar atau layar yang persis sama, SandFly langsung menampilkan atau mengucapkan deskripsi tersimpan, tanpa mengirim permintaan ke layanan AI, SandFly Pro, atau model di perangkat. Gambar dianggap sama hanya jika setiap pikselnya sama, sehingga gambar yang sama yang ditampilkan dengan ukuran lain, atau layar yang berubah selain pada bilah status dan bilah navigasi, mendapatkan deskripsi baru. Deskripsi tersimpan hanya diberikan selama **Bahasa jawaban AI** sama dengan saat deskripsi itu dibuat.
 
 Untuk mendapatkan deskripsi baru sebagai pengganti deskripsi tersimpan, jalankan perintah itu lagi dalam 2 menit. Deskripsi baru menggantikan deskripsi tersimpan. SandFly menyimpan hingga 2.000 deskripsi. Jika lebih dari itu, SandFly menghapus deskripsi yang paling jarang digunakan lebih dulu. Pertanyaan tentang gambar atau layar selalu dikirim.
@@ -130,7 +132,7 @@ Perintah berikut berada dalam kategori **Deskripsi gambar dan layar** di **Perin
 - **Bagikan gambar item yang difokuskan** dan **Bagikan screenshot**: mengambil screenshot item yang difokuskan atau seluruh layar, lalu membuka sheet berbagi Android agar screenshot itu dapat dikirim ke aplikasi lain. Memerlukan Android 11 atau yang lebih baru. Jendela aman tampil hitam di screenshot.
 - **Laporkan respons AI**: membuka laporan masalah berisi teks terakhir yang diberikan model AI, seperti deskripsi atau jawaban. Lihat [](#help).
 
-Dengan SandFly Pro, kategori ini juga memuat perintah pengenalan layar. Lihat [](#pro-screen-recognition).
+Dengan SandFly Pro, kategori ini juga memuat perintah SandFly Pro: perintah pengenalan layar, **Jelajahi layar**, **Jelajahi gambar**, **Ketik tugas agen AI**, **Buat skrip dengan SandFly Pro**, dan perintah kontrol jarak jauh. **Mulai atau hentikan tugas agen AI** ada di kategori **SandFly**. Lihat [](#pro).
 
 Kategori **Pengenalan langsung** memiliki perintah untuk setiap mode Pengenalan langsung, seperti **Pengenalan langsung: Pemandangan**, serta **Hentikan Pengenalan langsung**. Lihat [](#descriptions-live-recognition).
 
@@ -190,6 +192,8 @@ Layar ini memiliki item berikut:
 2. Untuk **Layanan lainnya**, pilih **Alamat** lalu masukkan alamat layanan yang memiliki API obrolan kompatibel OpenAI dan menerima input gambar. Alamat harus diawali dengan `https://`.
 3. Pilih item kunci API, seperti **Kunci API Claude**. Jika layanan menyediakannya, pilih **Dapatkan kunci** untuk membuka situs web layanan tersebut dan membuat kunci. Tempel kunci lalu pilih **Simpan**.
 4. Pilih item model, seperti **Model Claude**. SandFly mengambil daftar model untuk kunci Anda. Pilih salah satu model, atau pilih **Masukkan nama model** lalu ketik namanya. Jika daftar tidak dapat diambil, SandFly menjelaskan alasannya dan membuka kolom untuk nama model.
+
+Kolom **Telusuri model** di atas daftar, di sini dan di **Setelan Gemini**, hanya menampilkan model yang nama atau ID-nya memuat setiap kata yang Anda ketik, dan SandFly mengucapkan jumlah model yang ditemukan. **Otomatis**, **Tidak ada**, dan **Masukkan nama model** hanya tercantum selama kolom kosong.
 
 Daftar ini hanya menampilkan model yang menjawab permintaan chat dan, jika layanan menyebutkan model mana yang menerima gambar, model yang menerima gambar. Model untuk ucapan, transkripsi, pembuatan gambar, embedding, dan moderasi tidak dicantumkan. Model yang sedang digunakan selalu dicantumkan. Untuk memakai model yang tidak tercantum, pilih **Masukkan nama model**.
 

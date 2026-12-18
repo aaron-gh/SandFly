@@ -5,7 +5,7 @@ SandFly menyediakan tiga fitur braille. Keyboard braille di layar untuk mengetik
 Untuk membuka setelan braille, buka **Braille** di setelan SandFly. Layar ini berisi:
 
 - **Penampil braille**: lihat [](#braille-displays).
-- **Keyboard braille**: lihat [](#braille-keyboard). Jika perangkat tidak dapat melacak lima jari atau lebih secara bersamaan, item ini tidak tersedia, dengan ringkasan "Perangkat Anda tidak mendukung keyboard braille".
+- **Keyboard braille**: lihat [](#braille-keyboard). Jika perangkat tidak dapat melacak lima jari atau lebih secara bersamaan, item ini tidak tersedia, dengan ringkasan "Perangkat Anda tidak mendukung keyboard braille", kecuali jika penampil braille terhubung.
 - **Perintah braille**: lihat [](#braille-commands).
 - **Kamus braille** dan **Kamus simbol**: lihat [](#braille-dictionaries).
 
@@ -23,7 +23,7 @@ Keyboard braille adalah metode input bernama **Keyboard braille SandFly**. Keybo
 
 Setelah keyboard diaktifkan, item pertama berubah menjadi **Cara menggunakan keyboard braille**. Item ini menjelaskan langkah 3.
 
-Perintah **Ganti ke keyboard braille**, di grup **Braille** pada **Perintah**, beralih ke keyboard braille dari keyboard mana pun. Secara default, perintah ini dijalankan dengan ketuk dua kali lalu tahan menggunakan dua jari. Perintah ini memerlukan Android 11 atau yang lebih baru. Lihat [](#commands).
+Perintah **Ganti ke keyboard braille**, di grup **Braille** pada **Perintah**, beralih ke keyboard braille dari keyboard mana pun. Di Android 13 dan yang lebih baru, perintah ini terlebih dahulu mengaktifkan keyboard braille jika keyboard itu nonaktif. Secara default, perintah ini dijalankan dengan ketuk dua kali lalu tahan menggunakan dua jari. Perintah ini memerlukan Android 11 atau yang lebih baru. Lihat [](#commands).
 
 Saat keyboard pertama kali dibuka, sebuah tutorial akan dimulai. Untuk membuka keyboard tanpa tutorial, pilih **Lewati tutorial** di halaman pertama.
 
@@ -153,9 +153,7 @@ Lebar yang jika digabungkan menutupi seluruh lebar atau seluruh tinggi keyboard 
 
 - **Bahasa**: tabel braille yang dapat digunakan keyboard dan penampil braille. Pilih **Tambahkan bahasa** untuk menambahkan tabel baru. Braille Jepang memerlukan kamus sekitar 15 MB, yang diunduh SandFly saat Anda menambahkan bahasa tersebut. **Rumania** adalah braille 6 titik tidak singkat: titik 46 huruf kapital, titik 56 kata kapital, titik 3456 tanda angka, titik 2356 tanda kurung, dan tanda UEB untuk operator. **Braille Komputer 8 titik Bahasa Rumania** menggunakan satu sel 8 titik per karakter. **Indonesia** mengikuti standar braille Indonesia, dengan Tusing sebagai braille singkat: titik 6 huruf kapital, titik 3456 tanda angka, titik 2 pemisah ribuan, dan titik 46 koma desimal. **Afrikaans** mengikuti Unified Braille Code Afrika Selatan: braille tidak singkat adalah UEB tingkat 1, dan braille singkat memiliki singkatan bahasa Afrikaans. **Georgia** adalah braille 6 titik tidak singkat dengan titik 3456 sebagai tanda angka. **Tambahkan bahasa** > **Braille Unicode**, di akhir daftar, berisi **Braille Unicode** dan **Braille Unicode 8 titik**, yang mengetikkan setiap sel sebagai karakter braille Unicode-nya, seperti ⠞ untuk titik 2, 3, 4, dan 5. Spasi diketik sebagai sel braille kosong U+2800, yang diucapkan SandFly sebagai "sel braille kosong". Tabel ini hanya untuk mengetik dan tidak tersedia sebagai pilihan **Bahasa pembacaan pilihan** pada penampil braille.
 - **Bahasa pengetikan pilihan**: tabel yang digunakan keyboard saat pertama dibuka.
-- **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
-- **Kode braille matematika**: **Nemeth** atau **UEB teknis**, untuk persamaan dan LaTeX di penampil braille. **Nemeth** secara default jika bahasa perangkat adalah Inggris (Amerika Serikat), selain itu **UEB teknis**. Lihat [](#reading-math).
-- **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default. Jika nonaktif, karakter LaTeX-nya yang ditampilkan. Nilai default adalah tidak singkat.
+- **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**. Nilai default adalah tidak singkat.
 
 Untuk beralih ke bahasa berikutnya saat mengetik, tahan titik 4, 5, dan 6 lalu geser ke bawah. SandFly mengaktifkan atau menonaktifkan braille singkat seperti saat terakhir Anda menggunakan bahasa itu, lalu mengumumkan bahasa dan tingkatnya. Jika Anda memiliki profil suara dalam bahasa tersebut, ucapan beralih ke profil pertama untuk bahasa itu. Jika tidak ada, ucapan kembali ke **Default SandFly**. Braille Unicode tetap menggunakan suara yang sedang dipakai. Lihat [](#speech).
 
@@ -233,7 +231,7 @@ Di **Braille** > **Keyboard braille**:
 - **Kembali ke keyboard sebelumnya**: saat Anda menyembunyikan keyboard braille dengan **Sembunyikan keyboard**, atau meninggalkan kolom teksnya, SandFly kembali ke keyboard yang Anda pakai sebelumnya. **Beralih ke keyboard berikutnya** juga kembali ke keyboard itu. Kirim teks, mematikan layar, dan memutar layar tidak mengganti keyboard. Buka lagi keyboard braille dengan **Ganti ke keyboard braille**. Setelan ini tidak berlaku saat penampil braille tersambung. Nonaktif secara default.
 - **Awali kalimat dengan huruf kapital**: mengetikkan huruf pertama kalimat sebagai huruf kapital, di awal kolom, setelah baris baru, dan setelah titik, tanda tanya, atau tanda seru yang diikuti spasi. Setelan ini tidak mengubah kolom sandi, alamat email, alamat web, atau angka. Nonaktif secara default.
 
-Keyboard braille menggunakan efek getaran yang sama dengan bagian SandFly lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
+Keyboard braille menggunakan efek getaran yang sama dengan bagian SandFly lainnya. Saat Anda mengirim teks, perangkat bergetar seperti saat menutup atau mengganti keyboard. Menghapus karakter memiliki getaran tersendiri. Saat Anda menghapus di kolom kosong, perangkat bergetar lembut lalu memudar.
 
 Saat keyboard braille ditampilkan, gerakan hanya menjalankan perintah yang tidak membuka jendela, seperti navigasi, kontrol pembacaan, dan **Dikte**. Dengan begitu, tidak ada jendela yang menutupi keyboard. Perintah braille tetap dapat terbuka di atas keyboard. Lihat [](#braille-commands).
 
@@ -270,7 +268,7 @@ Sel defaultnya adalah:
 | Titik 1 2 4 | **Temukan teks** |
 | Titik 1 2 4 6 | **Temukan teks berikutnya** |
 | Titik 1 3 4 5 | **Temukan teks sebelumnya** |
-| Titik 1 2 3 5 | **Ringkasan** |
+| Titik 1 2 3 5 | **Aplikasi terbaru** |
 | Titik 1 2 3 4 5 | **Setelan Cepat** |
 | Titik 2 3 4 5 | **Fokus pada item pertama di layar** |
 | Titik 1 5 | **Fokus pada item terakhir di layar** |
@@ -340,7 +338,7 @@ Penampil braille EuroBraille didukung, termasuk b.note, b.note 2, b.book, dan b.
 
 SandFly menggunakan setiap baris pada penampil braille yang memiliki beberapa baris sel.
 
-- **Canute 360** (USB) dan penampil braille dengan beberapa baris yang menggunakan standar braille HID, seperti Monarch: baris teratas adalah baris braille. Baris-baris di bawahnya menampilkan sisa item, lalu item-item setelahnya di layar, masing-masing dimulai di baris baru. Menggeser tampilan berpindah per halaman. Saat sisa item sudah ditampilkan, menggeser ke bawah berpindah ke item pertama yang tidak ditampilkan sepenuhnya di halaman. Pada Canute, tombol di sebelah kiri sebuah baris berpindah ke item di baris itu, dan tombol baris teratas mengaktifkan item. Back dan Forward menggeser tampilan, Menu mengaktifkan item, dan Menu dengan Back atau Forward berpindah ke item sebelumnya atau berikutnya. Help membuka bantuan penampil braille, dan Help dengan Back, Menu, atau Forward kembali, membuka Layar utama, atau membuka Menu SandFly. Kursor tidak berkedip pada Canute, karena barisnya diperbarui dengan lambat.
+- **Canute 360** (USB) dan penampil braille dengan beberapa baris yang menggunakan standar braille HID, seperti Monarch: baris teratas adalah baris braille. Baris-baris di bawahnya menampilkan sisa item, lalu item-item setelahnya di layar, masing-masing dimulai di baris baru. Menggeser tampilan berpindah per halaman. Saat sisa item sudah ditampilkan, menggeser ke bawah berpindah ke item pertama yang tidak ditampilkan sepenuhnya di halaman. Pada Canute, tombol di sebelah kiri sebuah baris berpindah ke item di baris itu, dan tombol baris teratas mengaktifkan item. Back dan Forward menggeser tampilan, Menu mengaktifkan item, Menu dengan Back atau Forward berpindah ke item sebelumnya atau berikutnya, dan Refresh dengan Back atau Forward berpindah ke bagian atas atau bawah halaman. Help membuka bantuan penampil braille, dan Help dengan Back, Menu, atau Forward kembali, membuka Layar utama, atau membuka Menu SandFly. Kursor tidak berkedip pada Canute, karena barisnya diperbarui dengan lambat.
 - **Dot Pad** (USB atau Bluetooth): baris teks braille adalah baris braille. **Area grafis Dot Pad** mengatur apa yang ditampilkan area pin di atasnya: **Teks**, yaitu sisa item dan item-item setelahnya dalam 7 baris braille, atau **Gambar item yang difokuskan**, yaitu gambar taktil dari item yang difokuskan yang diambil dari layar. Dot Pad terhubung melalui Bluetooth tanpa perlu disandingkan. Tombol gesernya menggeser tampilan. Dari empat tombol fungsinya, F1 dan F4 berpindah ke item sebelumnya dan berikutnya, F2 dan F3 menggeser tampilan, F1 dengan F4 mengaktifkan item, dan F2 dengan F3 kembali.
 
 **Tampilkan item berikutnya di penampil multibaris** mengatur apakah item-item setelah item yang difokuskan ditampilkan. Jika setelan ini nonaktif, baris lainnya hanya menampilkan sisa item. Aktif secara default.
@@ -355,8 +353,10 @@ Di **Braille** > **Penampil braille**, grup **Bahasa dan perintah** berisi:
 - **Bahasa pembacaan pilihan** dan **Bahasa pengetikan pilihan**: tabel untuk teks yang ditampilkan pada penampil braille dan untuk pengetikan di atasnya. Saat Anda mengetik dalam braille Unicode, penampil braille menampilkan teks kolom dalam bahasa pembacaan.
 - **Tabel braille sekunder**: tabel kedua, dari **Bahasa**, untuk karakter yang tidak didefinisikan oleh tabel bahasa pembacaan, seperti karakter Tionghoa dalam teks bahasa Inggris. Huruf lain dari aksara yang sama dalam kata yang memuat karakter tersebut, seperti kata Yunani yang beraksen, juga ditampilkan dengan tabel ini. Kolom teks, pengetikan, dan keyboard braille hanya menggunakan bahasa pembacaan dan bahasa pengetikan. **Tidak ada** secara default.
 - **Tingkat braille pilihan**: **Braille singkat** atau **Braille tidak singkat**.
+- **Kode braille matematika**: **Nemeth** atau **UEB teknis**, untuk persamaan dan LaTeX di penampil braille. **Nemeth** secara default jika bahasa perangkat adalah Inggris (Amerika Serikat), selain itu **UEB teknis**. Lihat [](#reading-math). Untuk menjelajahi persamaan dengan tombol penampil braille, lihat [](#reading-math-explore).
+- **Tampilkan LaTeX sebagai matematika**: menampilkan LaTeX di item yang bukan kolom teks sebagai braille matematika, yaitu Nemeth di antara indikator pembuka dan penutup Nemeth Code. Aktif secara default; jika nonaktif, karakter LaTeX yang ditampilkan.
 - **Perintah penampil braille**: tombol untuk setiap perintah. Lihat [](#braille-displays-keys).
-- **Elemen braille**: singkatan yang ditampilkan penampil braille untuk elemen di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
+- **Elemen braille**: singkatan yang ditampilkan penampil braille untuk item di layar, seperti "btn" untuk tombol atau "lnk" untuk tautan.
 - **Practice braille display commands**: saat penampil braille terhubung, tekan sebuah tombol untuk mendengar perintahnya.
 
 Grup **Umum** berisi:
@@ -365,7 +365,6 @@ Grup **Umum** berisi:
 - **Sembunyikan keyboard virtual**: menyembunyikan keyboard di layar lainnya saat penampil braille terhubung. Keyboard braille tetap menampilkan bilahnya, karena ketikan dari penampil braille masuk ke kolom teks melalui keyboard ini. Nonaktif secara default.
 - **Tampilkan item berikutnya di penampil multibaris** dan **Area grafis Dot Pad**: lihat [](#braille-displays-multi-line).
 - **Gulir otomatis**: memajukan tampilan dengan kecepatan tertentu. Tekan Spasi dengan titik 1, 2, 4, 5, dan 6 untuk mengaktifkan atau menonaktifkannya. Tekan Spasi dengan titik 4 untuk memperpanjang durasi, atau dengan titik 1 untuk memperpendeknya. **Sesuaikan durasi tampilan secara otomatis** mengubah durasi sesuai panjang teks, dan **Durasi tampilan default** mengatur durasinya.
-- **Tampilkan subtitel pada penampil braille**: menampilkan teks (subtitle) video dan media lainnya.
 - **Penampil dari aplikasi lain**: lihat [](#braille-displays-other-apps).
 - **Aplikasi yang memakai penampil braille**: lihat [](#braille-display-for-apps).
 - **Setelan lanjutan**: **Balik tombol geser ke atas dan geser ke bawah**, **Tampilkan output braille di layar**, **Durasi pesan** (**Pendek**, **Sedang**, atau **Panjang**), **Kursor berkedip setiap** (dari **Tidak pernah** hingga 2 detik, dengan default 0,75 detik), **Tampilkan kursor pada item yang tidak dapat diedit** (aktif secara default), **Tampilkan pesan perangkat**, yang menampilkan pesan seperti notifikasi dan panggilan masuk pada penampil braille, dan **Simpan pesan perangkat**, yang menyimpan daftar pesan tersebut. Buka daftar itu dengan Spasi dan titik 1, 3, 4, 5, 7, dan 8.
