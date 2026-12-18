@@ -256,4 +256,8 @@
 
     <string name="macro_app_folder_command">Папка макросов <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
     <string name="macro_folder_command">Папка макросов <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_folder_menu_show_as">Показать меню как</string>
+    <string name="macro_on_connect">Выполнять при подключении аудиоустройства</string>
+    <string name="macro_on_disconnect">Выполнять при отключении аудиоустройства</string>
+    <string name="macro_value_audio">Подключённые аудиоустройства</string>
 </resources>

@@ -66,4 +66,6 @@
     <string name="individual_sound_full_charge">Полная зарядка</string>
     <string name="individual_sound_emoji">Эмодзи</string>
     <string name="individual_sound_unlock">Разблокировка</string>
+    <string name="individual_vibration_braille_delete">Брайлевская клавиатура: удаление символа</string>
+    <string name="individual_vibration_braille_space_or_cursor">Брайлевская клавиатура: пробел или перемещение курсора</string>
 </resources>
