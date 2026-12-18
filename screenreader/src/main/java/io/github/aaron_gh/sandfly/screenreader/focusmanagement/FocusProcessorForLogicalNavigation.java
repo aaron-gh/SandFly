@@ -6280,6 +6280,15 @@ public class FocusProcessorForLogicalNavigation {
   /** Receives scroll events already attributed to their action by the scroll interpreter. */
   public static void onFocusedRowRevealScroll(ScrollActionRecord record, int deltaX, int deltaY) {
     FocusProcessorForLogicalNavigation processor = current;
+    // A view can reuse the first row's ID at the other end of the list. Its
+    // change in bounds can then have the opposite sign to the actual scroll.
+    if (processor != null && processor.trackedCallback != null
+        && processor.trackedCallback == processor.scrollCallback
+        && record.autoScrolledTime >= processor.lastAutoScrollUptime
+        && record.scrolledNodeMatches(processor.listAtScrollStart)
+        && deltaX == 0 && deltaY != DELTA_UNDEFINED && deltaY != 0) {
+      processor.trackedCallback.listDeltaY = deltaY;
+    }
     FocusedRowReveal reveal = processor == null ? null : processor.focusedRowReveal;
     if (reveal == null || reveal.record != record || !reveal.valid) {
       return;
@@ -7504,8 +7513,8 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + TRACK_READ_MS;
   }
 
-  // Scroll deltas can also come from a different list in this window. Require movement of a
-  // row that belonged to this list at the start of this scroll. No refresh or extra frame.
+  // Prefer movement attributed to this action. Before any such event arrives,
+  // use the bounds already read from this list, never a window-wide delta.
   private int positionableShift(ScrollTrack track,
       List<AccessibilityNodeInfoCompat> children) {
     if (children.size() < 2 || children.size() > 12
@@ -7515,6 +7524,9 @@ public class FocusProcessorForLogicalNavigation {
         || scrollActionCount != track.actionCountAtStart
         || !AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(track.itemParent)) {
       return 0;
+    }
+    if (track.callback.listDeltaY != 0) {
+      return track.callback.listDeltaY;
     }
     Rect now = new Rect();
     for (AccessibilityNodeInfoCompat row : children) {
@@ -12352,6 +12364,9 @@ public class FocusProcessorForLogicalNavigation {
     private final FocusProcessorForLogicalNavigation parent;
     private final NavigationAction sourceAction;
     private final AccessibilityNodeInfoCompat pivot;
+
+    // The last vertical movement attributed to this scroll of this list.
+    private int listDeltaY;
 
     private boolean assumeScrollSuccess;
 

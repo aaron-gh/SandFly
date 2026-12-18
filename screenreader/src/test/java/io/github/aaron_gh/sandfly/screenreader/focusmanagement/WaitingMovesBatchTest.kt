@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
+import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import java.time.Duration
@@ -743,7 +744,12 @@ class WaitingMovesBatchTest {
   }
 
   @Suppress("DEPRECATION")
-  private fun swipeWithSlowListReads(misses: Int, positionable: Boolean = false) {
+  private fun swipeWithSlowListReads(
+    misses: Int,
+    positionable: Boolean = false,
+    recycled: Boolean = false,
+    otherSource: Boolean = false,
+  ) {
     val items = rows(5)
     val root = window(items.take(4))
     val list = root.children.single()
@@ -774,9 +780,24 @@ class WaitingMovesBatchTest {
     shadowOf(list.unwrap()).addChild(items.last().unwrap())
     if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
 
+    if (recycled) {
+      // The node at the first position is now at the bottom. Its bounds suggest
+      // a scroll in the opposite direction to the one reported by the list.
+      items.first().setBoundsInScreen(Rect(0, 620, 200, 700))
+    }
     var reads = 0
     fun frame() {
       scrollEvent()
+      if (recycled) {
+        FocusProcessorForLogicalNavigation.onFocusedRowRevealScroll(
+          ScrollActionRecord(
+            7, null, if (otherSource) root else list, ScrollActionRecord.ACTION_AUTO_SCROLL,
+            SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS,
+          ),
+          0,
+          100,
+        )
+      }
       var clears = 0
       TimedListReads.onClear = {
         // The first clear refreshes the direct children. The second starts the list read.
@@ -801,6 +822,11 @@ class WaitingMovesBatchTest {
     assertEquals(1, reads)
     assertTrue(focusTargets().isEmpty())
     frame()
+    if (otherSource) {
+      assertEquals(1, reads)
+      assertTrue(focusTargets().isEmpty())
+      return
+    }
     assertEquals(2, reads)
     if (misses == 1) {
       assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
@@ -838,6 +864,18 @@ class WaitingMovesBatchTest {
   @Config(shadows = [TimedListReads::class, LocalRows::class])
   fun aPositionableViewDoesNotGetASecondRetry() {
     swipeWithSlowListReads(misses = 2, positionable = true)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun useThisScrollsDirectionWhenTheFirstRowIdWasRecycled() {
+    swipeWithSlowListReads(misses = 1, positionable = true, recycled = true)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun anotherListsEventCannotOverrideTheRowsDirection() {
+    swipeWithSlowListReads(misses = 1, positionable = true, recycled = true, otherSource = true)
   }
 
   @Test
