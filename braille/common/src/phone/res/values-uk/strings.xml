@@ -175,4 +175,6 @@
     <string name="bk_gesture_previous_field_suggestion">Попередня пропозиція автозаповнення</string>
     <string name="bk_gesture_next_field_suggestion">Наступна пропозиція автозаповнення</string>
     <string name="bk_gesture_choose_field_suggestion">Вибрати пропозицію автозаповнення</string>
+  <string name="code_user_facing_name_georgian">Грузинська</string>
+  <string name="braille_imported_tables_title">Імпортовані таблиці</string>
 </resources>

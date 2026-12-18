@@ -333,20 +333,37 @@
   <string name="popup_message_history_consent_dialog_msg">Деякі повідомлення, зокрема сповіщення й сигнали будильника, зберігатимуться в SandFly. Це налаштування можна будь-коли змінити.</string>
   <string name="popup_message_history_consent_dialog_positive_btn">Увімкнути</string>
   <string name="popup_message_history_consent_dialog_negative_btn">Ні, дякую</string>
-    <string name="external_display_channel">Брайлівські дисплеї з інших програм</string>
+  <string name="external_display_channel">Брайлівські дисплеї з інших додатків</string>
     <string name="external_display_ask_title">Дозволити <xliff:g id="app" example="Notetaker">%1$s</xliff:g> бути брайлівським дисплеєм для SandFly?</string>
     <string name="external_display_ask_text">SandFly не використовуватиме його, доки ви не дозволите.</string>
-    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> зможе читати все, що SandFly показує шрифтом Брайля, а це може бути будь-що на екрані, зокрема повідомлення й те, що ви вводите. Програма також зможе керувати пристроєм так само, як ви за допомогою брайлівського дисплея: вводити текст, відкривати програми й виконувати будь-які команди SandFly. Дозволяйте це лише програмам, яким довіряєте.</string>
+  <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> зможе читати все, що SandFly показує шрифтом Брайля, а це може бути будь-що на екрані, зокрема повідомлення й те, що ви вводите. Додаток також зможе керувати пристроєм так само, як ви за допомогою брайлівського дисплея: вводити текст, відкривати додатки й виконувати будь-які команди SandFly. Дозволяйте це лише додаткам, яким довіряєте.</string>
     <string name="external_display_allow">Дозволити</string>
     <string name="external_display_deny">Не дозволяти</string>
-    <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> – ваш брайлівський дисплей</string>
+  <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> — ваш брайлівський дисплей</string>
     <string name="external_display_in_use_text">Поки SandFly використовує його, <xliff:g id="app" example="Notetaker">%1$s</xliff:g> може читати екран і керувати пристроєм.</string>
-    <string name="external_displays_title">Дисплеї з інших програм</string>
-    <string name="external_displays_summary">Програми, які ви дозволите, можуть бути брайлівськими дисплеями для SandFly. Програма, яка є брайлівським дисплеєм, може читати екран і керувати пристроєм.</string>
-    <string name="external_displays_none">Жодна програма не може бути брайлівським дисплеєм.</string>
+  <string name="external_displays_title">Дисплеї з інших додатків</string>
+  <string name="external_displays_summary">Додатки, яким ви це дозволите, можуть бути брайлівськими дисплеями для SandFly. Додаток, який є брайлівським дисплеєм, може читати екран і керувати пристроєм.</string>
+  <string name="external_displays_none">Жоден додаток не може бути брайлівським дисплеєм.</string>
     <string name="bd_preference_hide_screen_keyboard_title">Приховувати екранну клавіатуру</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Брайлівський вивід на екрані ввімкнено</string>
     <string name="bd_turn_braille_on_screen_overlay_off">Брайлівський вивід на екрані вимкнено</string>
     <string name="pref_secondary_output_code_title">Додаткова таблиця Брайля</string>
     <string name="pref_secondary_output_code_none">Немає</string>
+  <string name="display_access_channel">Додатки, які використовують брайлівський дисплей</string>
+  <string name="display_access_ask_title">Дозволити <xliff:g id="app" example="LinDeck">%1$s</xliff:g> використовувати ваш брайлівський дисплей?</string>
+  <string name="display_access_ask_text">SandFly використовуватиме дисплей, доки ви не дозволите.</string>
+  <string name="display_access_warning">Поки брайлівським дисплеєм користується <xliff:g id="app" example="LinDeck">%1$s</xliff:g>, цей додаток отримує кожне натискання клавіші на дисплеї, зокрема те, що ви вводите, і показує на клітинках те, що сам вибирає. SandFly тоді не використовує дисплей. Дозволяйте це лише додаткам, яким довіряєте.</string>
+  <string name="display_access_allow">Дозволити</string>
+  <string name="display_access_deny">Не дозволяти</string>
+  <string name="display_access_apps_title">Додатки, які використовують брайлівський дисплей</string>
+  <string name="display_access_apps_summary">Додатки, яким ви це дозволите, можуть використовувати брайлівський дисплей через власний BRLTTY. Поки один із них це робить, SandFly не використовує дисплей, а додаток отримує кожне натискання клавіші на ньому.</string>
+  <string name="display_access_apps_none">Жоден додаток не може використовувати брайлівський дисплей.</string>
+  <string name="pref_bd_math_code_title">Математичний код Брайля</string>
+  <string name="pref_bd_latex_as_math_title">Показувати LaTeX як математичні формули</string>
+  <string name="pref_bd_math_code_nemeth_title">Код Немета</string>
+  <string name="pref_bd_math_code_ueb_title">Технічна нотація UEB</string>
+  <string name="pref_bd_following_items_title">Показувати наступні елементи на багаторядкових дисплеях</string>
+  <string name="pref_bd_graphic_area_title">Графічна область Dot Pad</string>
+  <string name="pref_bd_graphic_area_text_title">Текст</string>
+  <string name="pref_bd_graphic_area_focused_image_title">Зображення елемента у фокусі</string>
 </resources>

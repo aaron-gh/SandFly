@@ -1056,10 +1056,10 @@
   <string name="screen_search_action_button_3_text">Дія 3</string>
   <string name="making_calls_title">Здійснення й отримання викликів</string>
   <string name="making_calls_text">За допомогою додатка Телефон на головному екрані ви можете дзвонити рідним, друзям або компаніям.\n\nЩоб відповісти на вхідний виклик, ви можете двічі торкнутися екрана двома пальцями.</string>
-  <string name="making_calls_tips">Ви також можете попpосити Google Асистента зателефонувати на певний номер або певній особі зі списку контактів</string>
+  <string name="making_calls_tips">Ви також можете попросити Google Асистента зателефонувати на певний номер або певній особі зі списку контактів</string>
   <string name="sending_messages_title">Надсилання повідомлень</string>
   <string name="sending_messages_text">Щоб надіслати повідомлення, на головному екрані знайдіть додаток для обміну повідомленнями</string>
-  <string name="sending_message_tips">Ви також можете попpосити Google Асистента надіслати повідомлення контакту або на певний номер</string>
+  <string name="sending_message_tips">Ви також можете попросити Google Асистента надіслати повідомлення контакту або на певний номер</string>
   <string name="reading_web_emails_title">Читання веб-сайтів і електронних листів</string>
   <string name="reading_web_emails_text">У режимі читання ви можете зручніше переглядати й слухати довгий контент, а також переходити між об’єктами на екрані. Ви також можете налаштовувати розмір шрифту й контраст, озвучувати текст тощо.</string>
   <string name="get_the_app_button">Завантажити додаток</string>
@@ -3408,4 +3408,78 @@
     <string name="shortcut_return_from_marker">Повернутися від позначки</string>
     <string name="place_marker_no_return_position">Немає позиції для повернення на цьому екрані</string>
     <string name="place_marker_return_position_not_found">Позицію для повернення не знайдено</string>
+  <string name="list_reading_no_list">Не в списку</string>
+  <string name="shortcut_toggle_item_monitoring">Увімкнути або вимкнути стеження за елементом у фокусі</string>
+  <string name="item_monitoring_on">Стеження за елементом увімкнено</string>
+  <string name="item_monitoring_off">Стеження за елементом вимкнено</string>
+  <string name="item_monitoring_item_gone">Відстежуваний елемент зник. Стеження за елементом вимкнено</string>
+  <string name="shortcut_toggle_tap_to_move_focus">Увімкнути або вимкнути переміщення фокусу дотиком</string>
+  <string name="tap_to_move_focus_on">Переміщення фокусу дотиком увімкнено</string>
+  <string name="tap_to_move_focus_off">Переміщення фокусу дотиком вимкнено</string>
+  <string name="tap_to_move_focus_unavailable">Для переміщення фокусу дотиком потрібен Android 13 або новішої версії</string>
+  <string name="title_read_text_in_image">Прочитати текст на зображенні</string>
+  <string name="title_read_text_on_screen">Прочитати текст на екрані</string>
+  <string name="read_text_none">Текст не знайдено</string>
+  <string name="title_read_subtitles">Читати субтитри</string>
+  <string name="title_read_subtitles_in_focused_item">Читати субтитри в елементі у фокусі</string>
+  <string name="subtitle_reading_on">Читання субтитрів увімкнено</string>
+  <string name="subtitle_reading_off">Читання субтитрів вимкнено</string>
+  <string name="subtitle_reading_secure_app">Цей додаток блокує знімки екрана, тому його субтитри неможливо прочитати</string>
+  <string name="screenshot_screen_hidden">Неможливо зробити знімок екрана, поки екран приховано</string>
+  <string name="title_pref_google_newer_voice_model">Зберігати новішу модель голосу Google</string>
+  <string name="title_pref_spelling_rate">Темп читання по буквах</string>
+  <string name="title_pref_number_voice">Голос для чисел</string>
+  <string name="title_pref_speech_rate_boost">Прискорення мовлення</string>
+  <string name="template_speech_rate_boost">%1$sx</string>
+  <string name="shortcut_toggle_speech_earpiece">Мовлення через розмовний динамік</string>
+  <string name="speech_dictionary_all_engines">Усі синтезатори</string>
+  <plurals name="speech_dictionary_entry_count">
+    <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> запис</item>
+    <item quantity="few"><xliff:g id="count" example="2">%d</xliff:g> записи</item>
+    <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> записів</item>
+    <item quantity="other"><xliff:g id="count" example="12">%d</xliff:g> запису</item>
+  </plurals>
+  <string name="battery_level_at_chosen_levels">На вибраних рівнях</string>
+  <string name="title_pref_battery_levels">Оголошувати рівні заряду</string>
+  <string name="title_pref_before_unlock_speech">До першого розблокування</string>
+  <string name="value_same_as_setting">Як у налаштуванні «<xliff:g id="setting" example="Speech rate">%1$s</xliff:g>»</string>
+  <string name="title_pref_keyboard_shown_interrupts">Показ клавіатури перериває мовлення</string>
+  <string name="title_pref_announce_browse_mode">Оголошувати ввімкнення або вимкнення режиму перегляду</string>
+  <string name="title_pref_screen_off_announcement">Екран вимкнено</string>
+  <string name="title_pref_unlock_announcement">Пристрій розблоковано</string>
+  <string name="permission_keyboard_input_label">отримувати натискання клавіш від SandFly</string>
+  <string name="permission_keyboard_input_description">Дозволяє додатку отримувати натискання клавіш від SandFly, навіть коли додаток не на передньому плані. Це можна вимкнути для додатка в налаштуваннях SandFly.</string>
+  <string name="permission_braille_display_access_label">використовувати ваш брайлівський дисплей через SandFly</string>
+  <string name="permission_braille_display_access_description">Дозволяє додатку запитувати доступ до брайлівського дисплея, до якого підключено SandFly. SandFly запитує вас, перш ніж додаток зможе ним користуватися.</string>
+  <string name="title_pref_latex_as_math">Читати LaTeX як математичні формули</string>
+  <string name="title_pref_actions_available">Доступні дії</string>
+  <string name="title_pref_speak_insertion_point">Озвучувати точку вставлення</string>
+  <string name="value_insertion_point_at_start">Точка вставлення на початку</string>
+  <string name="value_insertion_point_at_end">Точка вставлення в кінці</string>
+  <string name="template_insertion_point_before">Точка вставлення перед: <xliff:g id="text" example="world">%1$s</xliff:g></string>
+  <string name="template_insertion_point_at_character">Точка вставлення на символі <xliff:g id="position" example="3">%1$d</xliff:g> з <xliff:g id="length" example="8">%2$d</xliff:g></string>
+  <string name="message_focus_delay_single_tap_after_swipe">Коли вибрано «%1$s», вмикаються налаштування «Активація одним дотиком» і «Подвійний дотик після змаху»: дотик до елемента у фокусі або поруч із ним виконує команду подвійного дотику, як і подвійний дотик будь-де після проведення пальцем. Два швидкі дотики в іншому місці залишаються двома окремими дотиками.</string>
+  <string name="title_pref_notification_sensitive_content">Показувати конфіденційний вміст сповіщень</string>
+  <string name="hold_gestures_title">Утримання, потім жест</string>
+  <string name="hold_gestures_top_half_title">Утримання у верхній половині, потім жест</string>
+  <string name="hold_gestures_bottom_half_title">Утримання в нижній половині, потім жест</string>
+  <string name="hold_gestures_left_half_title">Утримання в лівій половині, потім жест</string>
+  <string name="hold_gestures_right_half_title">Утримання в правій половині, потім жест</string>
+  <string name="hold_gestures_top_left_quarter_title">Утримання у верхній лівій чверті, потім жест</string>
+  <string name="hold_gestures_top_right_quarter_title">Утримання у верхній правій чверті, потім жест</string>
+  <string name="hold_gestures_bottom_left_quarter_title">Утримання в нижній лівій чверті, потім жест</string>
+  <string name="hold_gestures_bottom_right_quarter_title">Утримання в нижній правій чверті, потім жест</string>
+  <string name="title_pref_category_keymap_behavior">Поведінка прив’язки клавіш</string>
+  <string name="title_pref_text_field_editing">Початок редагування текстових полів</string>
+  <string name="text_field_editing_on_reaching">Після переходу до поля</string>
+  <string name="text_field_editing_on_tab_or_activation">Після Tab або активації</string>
+  <string name="text_field_editing_on_activation">Після активації</string>
+  <string name="title_pref_keys_without_sandfly_key">Комбінації без клавіші SandFly</string>
+  <string name="keys_without_sandfly_key_outside_editing">Поза текстовими полями, що редагуються</string>
+  <string name="keys_without_sandfly_key_desktop">Навігація як на комп’ютері</string>
+  <string name="keys_without_sandfly_key_keyboard_phone">Клавіші телефона з клавіатурою</string>
+  <string name="title_pref_key_sequences">Комбінації з двох клавіш поспіль</string>
+  <string name="title_pref_key_presses">Подвійні натискання й утримання клавіш</string>
+  <string name="keymap_behavior_default">За умовчанням (<xliff:g id="value" example="On activation">%1$s</xliff:g>)</string>
+  <string name="keymap_behavior_each_keymap">За умовчанням для кожної прив’язки</string>
 </resources>
