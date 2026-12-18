@@ -167,6 +167,7 @@
     <string name="item_details_types">Tipos de elemento</string>
     <string name="item_details_inside">Elementos que contiene</string>
     <string name="item_details_script">Detalles para scripts</string>
+    <string name="item_details_properties">Propiedades</string>
     <string name="item_details_app">App</string>
     <string name="script_permission_system">Ir atrás o a la pantalla principal, abrir notificaciones, ver la lista de apps, abrir apps, la configuración y vínculos, enviar intents a apps, cambiar el volumen, el modo de timbre y la configuración del dispositivo, como Wi-Fi y la linterna, controlar contenido multimedia, establecer temporizadores y alarmas, e iniciar llamadas y mensajes</string>
     <string name="script_from_code">Ingresado en SandFly.</string>

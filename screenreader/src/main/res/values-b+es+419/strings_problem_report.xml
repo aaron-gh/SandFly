@@ -15,6 +15,8 @@
     <string name="title_pref_problem_report_send">Enviar</string>
     <string name="summary_pref_problem_report_sending">Enviando</string>
     <string name="problem_report_missing_fields">Ingresa un título y una descripción.</string>
+    <string name="problem_report_missing_title">Ingresa un título.</string>
+    <string name="problem_report_missing_description">Ingresa una descripción.</string>
     <string name="problem_report_invalid_email">Ingresa una dirección de correo electrónico válida.</string>
     <string name="problem_report_sent">Comentarios enviados.</string>
     <string name="problem_report_rate_limited">Se enviaron demasiados comentarios. Vuelve a intentarlo más tarde.</string>
@@ -83,4 +85,8 @@
     <string name="report_notification_reply">Respuesta a <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Política de Privacidad</string>
+    <string name="title_pref_share_log">Compartir registro</string>
+    <string name="share_log_note">El registro puede contener texto de la pantalla y texto que escribiste.</string>
+    <string name="share_log_preparing">Preparando el registro</string>
+    <string name="share_log_failed">No se compartió el registro.</string>
 </resources>
