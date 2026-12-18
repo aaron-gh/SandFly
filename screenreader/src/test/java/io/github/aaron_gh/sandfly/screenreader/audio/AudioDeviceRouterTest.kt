@@ -20,6 +20,7 @@ import android.content.Context
 import android.content.Intent
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
+import android.media.MediaRecorder
 import android.os.Looper
 import android.os.PowerManager
 import io.github.aaron_gh.sandfly.screenreader.R
@@ -177,6 +178,85 @@ class AudioDeviceRouterTest {
     // No longer told about speech.
     OwnAudio.noteAudio()
     assertFalse(router.isKeepAlivePlaying())
+  }
+
+  private fun recording(vararg sessions: Int) {
+    audio.setActiveRecordingConfigurations(
+      sessions.map {
+        audio.createActiveRecordingConfiguration(it, MediaRecorder.AudioSource.VOICE_RECOGNITION, "")
+      },
+      true,
+    )
+    idle(0)
+  }
+
+  @Test
+  fun ownRecording_keepsRouting() {
+    val router = wiredRouter()
+    AudioDeviceRouter.noteOwnRecording(4_201)
+    recording(4_201)
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+    recording()
+    assertTrue(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun otherAppsVoiceInput_stepsAsideUntilItEnds() {
+    val router = wiredRouter()
+    AudioDeviceRouter.noteOwnRecording(4_202)
+    recording(4_202, 4_203)
+    assertFalse(router.isKeepAlivePlaying())
+    recording()
+    assertTrue(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun afterVoiceInput_runsAtOnceWithoutOtherAppsVoiceInput() {
+    val router = wiredRouter()
+    AudioDeviceRouter.noteOwnRecording(4_204)
+    recording(4_204)
+    var ran = 0
+    router.afterVoiceInput(500) { ran++ }
+    assertEquals(1, ran)
+    idle(1_000)
+    assertEquals(1, ran)
+  }
+
+  @Test
+  fun afterVoiceInput_waitsUntilRoutingIsSetUpAgain() {
+    val router = wiredRouter()
+    recording(4_205)
+    var keepAliveWhenRun: Boolean? = null
+    var ran = 0
+    router.afterVoiceInput(500) {
+      ran++
+      keepAliveWhenRun = router.isKeepAlivePlaying()
+    }
+    idle(100)
+    assertEquals(0, ran)
+    recording()
+    assertEquals(0, ran)
+    idle(AudioDeviceRouter.ROUTE_SETTLE_MS)
+    assertEquals(1, ran)
+    assertEquals(true, keepAliveWhenRun)
+    idle(1_000)
+    assertEquals(1, ran)
+  }
+
+  @Test
+  fun afterVoiceInput_runsAfterTheTimeoutWhileVoiceInputGoesOn() {
+    val router = wiredRouter()
+    recording(4_206)
+    var ran = 0
+    router.afterVoiceInput(500) { ran++ }
+    idle(499)
+    assertEquals(0, ran)
+    idle(1)
+    assertEquals(1, ran)
+    recording()
+    idle(1_000)
+    assertEquals(1, ran)
   }
 
   @Test

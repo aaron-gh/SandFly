@@ -39,6 +39,7 @@ import io.github.aaron_gh.sandfly.screenreader.actor.gemini.GeminiModel
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.local.LocalModelManager
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.DefaultProgressToneProvider
 import io.github.aaron_gh.sandfly.screenreader.actor.gemini.progress.ProgressTonePlayer
+import io.github.aaron_gh.sandfly.screenreader.audio.AudioDeviceRouter
 import io.github.aaron_gh.sandfly.screenreader.dictation.DictationSettings.Recognition
 import io.github.aaron_gh.sandfly.screenreader.permission.PermissionUtils
 import io.github.aaron_gh.sandfly.screenreader.report.AiResponseReport
@@ -54,6 +55,7 @@ import java.io.IOException
 import java.net.SocketTimeoutException
 import java.util.Locale
 import java.util.concurrent.Executors
+import java.util.concurrent.RejectedExecutionException
 
 /**
  * Dictate: types what the user says into the focused text field. The gesture starts recording and
@@ -85,6 +87,9 @@ class AiDictation(
    */
   private val correctors =
     Executors.newCachedThreadPool { Thread(it, "dictation-correction").apply { isDaemon = true } }
+  /** Stops recordings: releasing the microphone takes a while. */
+  private val stopper =
+    Executors.newSingleThreadExecutor { Thread(it, "dictation-stop").apply { isDaemon = true } }
   private val tones =
     ProgressTonePlayer(
       DefaultProgressToneProvider(),
@@ -138,6 +143,8 @@ class AiDictation(
   @Volatile private var transcriber: SpeechTranscriber? = null
   /** The Rambler live transcription session of the dictation being recorded, if any. */
   private var live: RamblerLive? = null
+  /** The stop chime while it waits for Audio output routing, or null. */
+  private var pendingChime: Runnable? = null
   /** Counts dictations, so that the result of one that was given up on is ignored. */
   private var generation = 0
   /** Types the recognized text when the correction takes too long, or null when none waits. */
@@ -270,7 +277,7 @@ class AiDictation(
     giveUp?.let { handler.removeCallbacks(it) }
     continuous?.cancel()
     continuous = null
-    capture?.stop()
+    capture?.let { stopCapture(it) }
     capture = null
     live?.cancel()
     live = null
@@ -280,10 +287,39 @@ class AiDictation(
     listenSession = false
   }
 
-  /** Plays the stop chime, unless [listen] for voice editing heard no speech. */
+  /**
+   * Plays the stop chime, unless [listen] for voice editing heard no speech. While Audio output
+   * routing steps aside for another app's recording, such as Google's speech recognition, the chime
+   * waits until routing is set up again, or it would move to another output while it plays.
+   */
   private fun stopChime() {
     if (listenSession && !speechHeard) return
-    pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
+    val chime =
+      object : Runnable {
+        override fun run() {
+          if (pendingChime !== this) return
+          pendingChime = null
+          pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(R.raw.chime_down))
+        }
+      }
+    pendingChime = chime
+    AudioDeviceRouter.instance?.afterVoiceInput(STOP_CHIME_WAIT_MS, chime) ?: chime.run()
+  }
+
+  /**
+   * Stops [recorder] on [stopper], and gives [then] what it recorded on the main thread, once the
+   * microphone is released.
+   */
+  private fun stopCapture(recorder: AudioCapture, then: ((ByteArray) -> Unit)? = null) {
+    val stop = Runnable {
+      val pcm = recorder.stop()
+      if (then != null) handler.post { then(pcm) }
+    }
+    try {
+      stopper.execute(stop)
+    } catch (e: RejectedExecutionException) {
+      stop.run()
+    }
   }
 
   /** Whether a dictation or [listen] is recording, or recognizing what it recorded. */
@@ -330,6 +366,8 @@ class AiDictation(
 
   /** Starts recording for [used]. Returns false when it can't. */
   private fun startRecording(used: Recognition): Boolean {
+    // The last stop chime plays before the start chime, and isn't recorded.
+    pendingChime?.run()
     recognition = used
     // Silence counts from the start too, so that recording stops when nothing is said.
     recordingStartedAt = SystemClock.elapsedRealtime()
@@ -415,7 +453,6 @@ class AiDictation(
 
   private fun stopRecording() {
     handler.removeCallbacks(autoStop)
-    // Counted before the stop chime, which the recording can pick up.
     val spoken = speechTenths >= MIN_SPEECH_TENTHS
     val speech = capture?.speechRange()
     val levels = capture?.levels()
@@ -431,21 +468,40 @@ class AiDictation(
     )
     phase = Phase.WORKING
     pipeline.returnFeedback(EVENT_ID_UNTRACKED, Feedback.speech(UNSILENCE))
-    stopChime()
     continuous?.let {
       continuous = null
       it.stop()
+      stopChime()
       return
     }
-    val pcm = capture?.stop() ?: ByteArray(0)
+    val recorder = capture
     capture = null
+    val request = ++generation
+    if (recorder == null) {
+      stopChime()
+      recordingStopped(request, ByteArray(0), spoken, speech)
+      return
+    }
+    // The stop chime plays once the microphone is released: until then it would play on the output
+    // used while recording.
+    stopCapture(recorder) { pcm ->
+      if (request != generation) return@stopCapture
+      stopChime()
+      recordingStopped(request, pcm, spoken, speech)
+    }
+  }
+
+  /**
+   * Recognizes [pcm], recorded for dictation [request]. [spoken] is whether it had any speech in
+   * it, and [speech] the bytes it was in.
+   */
+  private fun recordingStopped(request: Int, pcm: ByteArray, spoken: Boolean, speech: IntRange?) {
     if (!AudioCapture.hasSpeechLength(pcm)) {
       live?.cancel()
       live = null
       recognized("", cleaned = false)
       return
     }
-    val request = ++generation
     val used = recognition
     val locale = spokenLanguage()
     tones.play(/* playTone= */ true, /* delayPlayTone= */ true)
@@ -775,8 +831,9 @@ class AiDictation(
     giveUp?.let { handler.removeCallbacks(it) }
     continuous?.cancel()
     continuous = null
-    capture?.stop()
+    capture?.let { stopCapture(it) }
     capture = null
+    pendingChime = null
     live?.cancel()
     live = null
     transcriber?.cancel()
@@ -788,6 +845,7 @@ class AiDictation(
     finish()
     worker.shutdown()
     correctors.shutdown()
+    stopper.shutdown()
     if (SandflyDictation.instance === this) SandflyDictation.instance = null
   }
 
@@ -875,6 +933,8 @@ class AiDictation(
     const val LISTEN_NOTHING_SAID_MS = 8_000L
     /** Sound this soon after recording starts is the start chime, not speech. */
     private const val CHIME_MS = 600L
+    /** How long the stop chime waits at most for Audio output routing to be set up again. */
+    private const val STOP_CHIME_WAIT_MS = 500L
     /** Tenths of a second of speech a recording needs before it is transcribed on the phone. */
     private const val MIN_SPEECH_TENTHS = 2
     /**
