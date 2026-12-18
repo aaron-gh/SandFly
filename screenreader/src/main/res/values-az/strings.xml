@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">Ekran deaktiv olduqda</string>
     <string name="title_screen_announcements_screen_on">Ekran aktiv olduqda</string>
     <string name="title_screen_announcements_unlock">Telefonun kilidi açıldıqda</string>
-    <string name="title_pref_say_screen_off">\"Ekran deaktiv\" səsləndirin</string>
-    <string name="title_pref_say_device_unlocked">\"Cihaz kilidi açıldı\" səsləndirin</string>
     <string name="title_pref_announce_time">Vaxt</string>
     <string name="title_pref_announce_ringer_mode">Zəng rejimi</string>
     <string name="summary_pref_announce_ringer_mode">Zəng rejimi vibrasiya və ya səssiz olduqda səsləndirin</string>
@@ -2019,7 +2017,6 @@
     <string name="pref_speak_list_positions_title">Siyahı məlumatını de</string>
     <string name="pref_speak_grid_positions_title">Cədvəl və şəbəkə məlumatını de</string>
     <string name="pref_speak_role_without_pause_title">Element növünü fasiləsiz de</string>
-    <string name="title_pref_speak_actions_available">Əməliyyatlar əlçatandır ifadəsini səsləndirin</string>
     <string name="title_pref_overview">SandFly icmalından istifadə et</string>
     <string name="title_pref_overview_newest_last">Ən son tətbiq aşağıda</string>
     <string name="title_pref_overview_columns">Sütunlar</string>
@@ -2278,10 +2275,6 @@
     <string name="vibration_type_effects">Haptik effektlər</string>
     <string name="vibration_type_pulses">İmpulslar</string>
     <string name="vibration_type_on_off">Aktiv və deaktiv</string>
-    <string name="title_pref_actions_available_sound">Əməliyyatlar əlçatandır səsi</string>
-    <string name="value_actions_available_sound_off">Deaktiv</string>
-    <string name="value_actions_available_sound_focus">Element fokuslandıqda</string>
-    <string name="value_actions_available_sound_after_speech">Element səsləndirildikdən sonra</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

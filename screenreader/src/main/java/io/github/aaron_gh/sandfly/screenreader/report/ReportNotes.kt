@@ -65,6 +65,9 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
   companion object {
     private const val MAX_ENTRIES = 40
 
+    /** A change and its speech take two notes or more. */
+    private const val TYPING_ENTRIES = 60
+
     /**
      * Whether a list item activated before Back was kept and focused again after it, and why not.
      */
@@ -260,6 +263,12 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      */
     @JvmField val proofreading = ReportNotes(MAX_ENTRIES)
 
+    /**
+     * Each text change in another app's field and the speech queued shortly after it, see
+     * [TypingNotes].
+     */
+    @JvmField val typing = ReportNotes(TYPING_ENTRIES)
+
     // A move by the app is one note for the move and one or two for its events.
     private const val MAX_TEXT_MOVE_ENTRIES = 60
 
@@ -284,6 +293,14 @@ class ReportNotes(@get:VisibleForTesting internal val maxEntries: Int) {
      * the system installer. Logcat may drop these lines before a report reads it.
      */
     @JvmField val updates = ReportNotes(MAX_ENTRIES)
+
+    /**
+     * Each call notification, without its text: whether it is an incoming call, whether the caller
+     * was announced and why not, the volume the caller was said at and how the speech ended, and
+     * each call state change. SandFly's debug lines are left out of the log unless debug logging is
+     * on, and the log of a report sent after a call often no longer reaches back to the call.
+     */
+    @JvmField val calls = ReportNotes(MAX_ENTRIES)
 
     /**
      * A [shortcutDialog] note for the key down of [keyName] with [metaState], from SandFly's

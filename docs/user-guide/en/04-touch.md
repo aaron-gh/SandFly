@@ -118,6 +118,8 @@ The **Direct touch** screen has:
 - **Back up settings** and **Restore settings**: save the direct touch settings to a file and load them, such as on another device.
 - **Apps**: the apps and on-screen keyboards, each with a check box.
 
+**Search apps**, at the top of the screen, lists the apps whose names, or a later word in them, start with the text you type, each with its check box and actions, in place of the screen's list.
+
 The **Turn direct touch on or off for this app** command adds the app in front to the list or removes it, and turns on **Direct touch** when it turns an app on. Assign it to a volume key press, so that a sighted helper can use an app that doesn't work with SandFly while SandFly keeps speaking, and you can turn direct touch off without touching the screen. With SandFly or the notification shade in front, SandFly says "No app for direct touch".
 
 To turn direct touch off and on again without leaving the app, add the **Direct touch** tile to quick settings.

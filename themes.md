@@ -177,19 +177,19 @@ play is left out when the theme is installed, and SandFly says so.
 | `hyperlink` | Link |
 | `formatting` | Formatted text |
 | `emoji` | Emoji, after an emoji name, with **Verbosity** > **After emoji names** set to **Play a sound** |
-| `screen_off` | Screen off |
+| `screen_off` | Screen off, with Screen off set to Play sound |
 | `screen_on` | Screen on |
-| `unlock` | The phone is unlocked. SandFly has no sound or vibration of its own for it |
+| `unlock` | The phone is unlocked, with Device unlocked set to Play sound. SandFly has no sound or vibration of its own for it |
 | `screen_hidden` | The screen is hidden |
 | `screen_shown` | The hidden screen is shown again |
 | `loading` | Loading |
 | `model_loading` | The on-device AI model loading |
-| `browse_mode_on_v4_2` | Browse mode on |
-| `browse_mode_off_v4_2` | Browse mode off |
-| `keyboard_opened` | An on-screen keyboard opens |
-| `keyboard_closed` | An on-screen keyboard closes |
+| `browse_mode_on_v4_2` | Browse mode on, with Announce browse mode on or off set to Play sound |
+| `browse_mode_off_v4_2` | Browse mode off, with Announce browse mode on or off set to Play sound |
+| `keyboard_opened` | An on-screen keyboard opens, with Announce keyboard shown or hidden set to Play sound |
+| `keyboard_closed` | An on-screen keyboard closes, with Announce keyboard shown or hidden set to Play sound |
 | `sandfly_notification` | SandFly posts a notification on a notification channel without a sound |
-| `full_charge` | The battery is fully charged, with Announce full charge on |
+| `full_charge` | The battery is fully charged, with Announce full charge set to Play sound |
 | `radial_menu` | Circle menu (all eight notes play this one sound) |
 | `display_connected` | Braille display connected |
 | `display_disconnected` | Braille display disconnected |
@@ -308,9 +308,9 @@ of the focus vibration.
 item with custom actions of its app, which have a label and an ID
 that isn't one of Android's, such as Reply and Forward on a chat message. Android's actions, such as
 click, long click, scroll, expand and dismiss, don't count, and neither do keys of on-screen
-keyboards. **Sound and vibration** > **Actions available sound** turns it **Off** or sets when it plays: **When the
-item gets focus**, after the focus sound, with its vibration in place of the focus vibration, or
-**After the item is spoken**.
+keyboards. **Verbosity** > **Actions available** sets when it plays: **Play sound on focus**, after
+the focus sound, with its vibration in place of the focus vibration, or **Play sound after
+speech**. **Speak** and **Off** don't play it.
 
 `emoji` has no vibration of SandFly's own either; a theme can give it one. It plays after each
 emoji, or after emoji next to each other, while **Verbosity** > **After emoji names** is **Play a

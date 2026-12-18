@@ -13,7 +13,7 @@ De groep **Items** bepaalt wat SandFly over elk item zegt:
 - **Gebruikstips uitspreken**: zegt, na het beschrijven van een item, hoe je het gebruikt, zoals "Dubbeltik om te activeren". Standaard aan.
 - **Elementtype uitspreken**: zegt het type van een item, zoals "Knop" of "Keuzevakje". Standaard aan.
 - **Itemtype uitspreken zonder pauze**: voegt de naam en het type van een item samen met een spatie in plaats van een pauze. Standaard uit.
-- **Acties beschikbaar uitspreken**: zegt "Acties beschikbaar" na een item met acties van de app, zoals Beantwoorden bij een chatbericht. Werkt met **Gebruikstips uitspreken** aan of uit; met gebruikstips aan geeft de tip dan alleen het gebaar dat de acties toont, zoals "Gebruik tik met 2 vingers om acties te bekijken". Standaard uit. Voor de items waarvoor dit geldt en het geluid **Acties beschikbaar**, zie [](#sound-actions-available).
+- **Acties beschikbaar**: voor een item met acties van de app, zoals Beantwoorden bij een chatbericht: **Geluid afspelen bij focus**, de standaardwaarde, **Geluid afspelen na spraak**, **Uitspreken** of **Uit**. **Uitspreken** zegt "Acties beschikbaar" na het item, zonder het geluid. Werkt met **Gebruikstips uitspreken** aan of uit; met gebruikstips aan geeft de tip dan alleen het gebaar dat de acties toont, zoals "Gebruik tik met 2 vingers om acties te bekijken". Zie [](#sound-actions-available).
 - **Lijstinformatie uitspreken**: zegt lijstposities en lijstdetails. Standaard aan.
 - **Raster- en tabelinformatie uitspreken**: zegt rijen en kolommen in rasters, tabellen en pagineringen die in rijen en kolommen zijn ingedeeld, zoals een map op een startscherm. Standaard aan. De instellingen van **Tabellen** gelden alleen terwijl dit aan staat. Zie [](#verbosity-tables).
 - **Volgorde van itemgegevens**: de volgorde van de naam, het type en de status van een item. Zie [](#verbosity-item-order).
@@ -89,11 +89,11 @@ De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 
 - **Vensternamen**: wanneer SandFly de naam van een venster zegt. **Altijd** zegt deze wanneer een venster opent en wanneer focus er vanuit een ander venster naartoe gaat, voordat het eerste item wordt genoemd. **Altijd, onderbroken door het eerste item**, de standaardwaarde, doet hetzelfde, maar het eerste item met focus in een nieuw venster stopt de naam. **Alleen als er een venster opengaat** zegt de naam niet wanneer focus naar een venster gaat. **Nooit** zegt geen vensternamen.
 - **Aantal lijstitems altijd uitspreken**: zegt welke items zichtbaar zijn na elke scroll. Standaard uit. Met dit uit, zegt SandFly geen lijstpositie wanneer een lijst scrolt.
-- **Volledig opgeladen batterij melden**: zegt "Batterij volledig opgeladen" en speelt eenmaal het geluid **Volledig opgeladen** af wanneer de batterij vol is terwijl de oplader is aangesloten. Standaard uit.
+- **Volledig opgeladen batterij melden**: eenmaal wanneer de batterij vol is terwijl de oplader is aangesloten, speelt **Geluid afspelen** het geluid **Volledig opgeladen** af en zegt **Uitspreken** "Batterij volledig opgeladen". Standaard **Uit**.
 - **Batterijniveau**: zegt het batterijniveau, of de batterij nu oplaadt of niet, elke keer dat het een veelvoud van 5% of 10% bereikt, of elke 15 minuten, 30 minuten of uur. Er wordt niets gezegd terwijl het scherm uit is: een niveau dat is bereikt of een interval dat is verstreken terwijl het scherm uit was, wordt gezegd wanneer het scherm aangaat. Standaard uit.
 - **Stem voor batterijniveau**: de stem voor **Batterijniveau**: **Stem voor meldingen**, **SandFly's stem**, de standaardwaarde, of een stemprofiel. Zie [](#notifications-voice).
 - **Gespreksduur melden**: wanneer een telefoongesprek eindigt, zegt hoelang het duurde, vanaf het moment dat het gesprek werd opgenomen of gebeld. Gesprekken die niet zijn opgenomen worden niet aangekondigd. Standaard uit.
-- **Melden wanneer het toetsenbord wordt getoond of verborgen**: standaard aan.
+- **Melden wanneer het toetsenbord wordt getoond of verborgen**: **Geluid afspelen** speelt de geluiden **Toetsenbord geopend** en **Toetsenbord gesloten** af; **Uitspreken**, de standaardwaarde, zegt de naam van het toetsenbord met "wordt getoond", of "toetsenbord verborgen".
 - **Scherm aan en uit**: wat SandFly zegt wanneer het scherm uit- of aangaat en wanneer de telefoon wordt ontgrendeld. Zie [](#verbosity-screen-on-off).
 - **Tijdnotatie**: **Tijdsindeling van apparaat gebruiken**, de standaardwaarde, **12-uurs** of **24-uurs**, voor de tijd die SandFly zegt.
 - **Seconden in de tijd opnemen**: standaard uit.
@@ -104,9 +104,9 @@ De groep **Aankondigingen** bepaalt wat SandFly zegt wanneer er iets verandert:
 
 **Uitgebreidheidsniveau** > **Scherm aan en uit** heeft drie groepen: **Wanneer het scherm wordt uitgeschakeld**, **Wanneer het scherm wordt ingeschakeld**, en **Wanneer de telefoon wordt ontgrendeld**. Op een flip-telefoon telt het wekken van het buitenscherm als het aangaan van het scherm, en het daarna direct openen van de telefoon zegt dit niet opnieuw. Elke groep heeft dezelfde items, behalve de eerste items:
 
-- **'Scherm uit' uitspreken**: alleen in **Wanneer het scherm wordt uitgeschakeld**. Standaard aan.
+- **Scherm uit**: alleen in **Wanneer het scherm wordt uitgeschakeld**. **Geluid afspelen** speelt het geluid **Scherm uit** af; **Uitspreken**, de standaardwaarde, zegt "Scherm uit".
 - **Belmodus**: alleen in **Wanneer het scherm wordt uitgeschakeld**. Zegt wanneer de beltoon op trillen of stil staat. Standaard aan.
-- **'Apparaat ontgrendeld' uitspreken**: alleen in **Wanneer de telefoon wordt ontgrendeld**. Standaard aan.
+- **Apparaat ontgrendeld**: alleen in **Wanneer de telefoon wordt ontgrendeld**. **Geluid afspelen** speelt het geluid **Unlock** af, dat alleen een geluidsthema levert; **Uitspreken**, de standaardwaarde, zegt "Apparaat ontgrendeld".
 - **Tijd**: standaard aan wanneer het scherm aangaat, uit voor de andere twee.
 - **Aantal meldingen**: standaard aan wanneer het scherm aangaat, uit voor de andere twee.
 - **Batterij**: **Uit**, de standaardwaarde, **Altijd**, of **Alleen tijdens opladen**.

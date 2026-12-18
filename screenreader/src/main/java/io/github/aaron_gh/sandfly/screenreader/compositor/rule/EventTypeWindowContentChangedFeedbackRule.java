@@ -40,7 +40,9 @@ import static io.github.aaron_gh.sandfly.utils.output.SpeechController.UTTERANCE
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.accessibility.AccessibilityEvent;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+import com.google.common.collect.ImmutableList;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityEventFeedbackUtils;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
@@ -52,6 +54,7 @@ import io.github.aaron_gh.sandfly.screenreader.compositor.WindowContentChangeAnn
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.RoleDescriptionExtractor;
 import io.github.aaron_gh.sandfly.screenreader.compositor.roledescription.TreeNodesDescription;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds;
 import io.github.aaron_gh.sandfly.utils.AccessibilityEventUtils;
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils;
 import io.github.aaron_gh.sandfly.utils.Role;
@@ -194,6 +197,7 @@ public final class EventTypeWindowContentChangedFeedbackRule {
         WindowContentChangeAnnouncementFilter.noteChangeSaid(node, ttsOutput);
       }
     }
+    int stateSound = stateSound(event, node, ttsOutput);
     boolean forcedFeedback = true;
     // List the event type that shouldn't be announced when microphone or SSB is active.
     if (TextUtils.isEmpty(ttsOutput)
@@ -234,9 +238,27 @@ public final class EventTypeWindowContentChangedFeedbackRule {
                 event, node, globalVariables.getPreferredLocaleByNode(node)))
         .setEarconRate(EarconFeedbackUtils.getProgressBarChangeEarconRate(event, node))
         .setEarconVolume(EarconFeedbackUtils.getProgressBarChangeEarconVolume(event, node))
-        // The only sound here is the progress bar tone, which, as in TalkBack, does not vibrate.
+        .setExtraEarcons(stateSound == -1 ? ImmutableList.of() : ImmutableList.of(stateSound))
+        // The progress bar tone, as in TalkBack, and a state's sound have no vibration.
         .setEarconVibrates(false)
         .build();
+  }
+
+  /**
+   * The sound of the new state that {@code ttsOutput} says for a change of the state description of
+   * a switch or checkbox, {@code node}: switched on or off, or checked or not, if the theme gives it
+   * a sound, or -1. Apps such as quick settings tiles take their new state after the click event,
+   * and report it only with this change.
+   */
+  @VisibleForTesting
+  static int stateSound(
+      AccessibilityEvent event, AccessibilityNodeInfoCompat node, CharSequence ttsOutput) {
+    if (TextUtils.isEmpty(ttsOutput)
+        || (event.getContentChangeTypes() & CONTENT_CHANGE_TYPE_STATE_DESCRIPTION) == 0
+        || !node.isCheckable()) {
+      return -1;
+    }
+    return EventSounds.clickStateSound(node, node);
   }
 
   // This function determines whether our AccessibilityEvent was issued by a version of Chrome

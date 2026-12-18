@@ -398,6 +398,13 @@ public class FocusProcessorForLogicalNavigation {
   private int navigationSerial;
   // A consumed scroll callback can still have its focus search posted for the next frame.
   private int pendingScrollSearchSerial = -1;
+  // The navigation whose covered item revealCoveredItem is waiting for, or -1, and when it started.
+  private int coveredRevealSerial = -1;
+  private long coveredRevealUptime;
+  // The target item that revealCoveredItem last showed without a covered item coming on screen,
+  // and its bounds then, so that the next swipe from the same place doesn't wait for it again.
+  private @Nullable AccessibilityNodeInfoCompat coveredRevealLeftTarget;
+  private final Rect coveredRevealLeftBounds = new Rect();
 
   private @Nullable FocusedRowReveal focusedRowReveal;
   private final PreviousListRows previousListRows = new PreviousListRows();
@@ -725,8 +732,9 @@ public class FocusProcessorForLogicalNavigation {
       // Another kind of navigation came first: the swipes waiting for the list would go on from
       // where it leaves focus.
       LogUtils.d(TAG, "Dropping %d waiting swipes for another navigation.", deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
+    endOneEventCheck();
     navigationSerial++;
     return runNavigationAction(navigationAction, eventId);
   }
@@ -884,6 +892,13 @@ public class FocusProcessorForLogicalNavigation {
     if (lastQueued != null && goesForward(lastQueued.first) != goesForward(navigationAction)) {
       // A swipe back after a waiting swipe takes that swipe back.
       deferredNavigations.pollLast();
+      if (navigationSerial == drainRecoveryQueueAt && recoveryMovesLeft > deferredNavigations.size()) {
+        // A cancelled move must not give a new arrival its place in the snapshot.
+        recoveryMovesLeft--;
+        if (recoveryMovesLeft == 0) {
+          drainRecoveryQueueAt = -1;
+        }
+      }
       LogUtils.d(TAG, "A swipe the other way takes back the last waiting swipe.");
       return true;
     }
@@ -933,10 +948,27 @@ public class FocusProcessorForLogicalNavigation {
   /** Whether a swipe's scroll is still to focus the next item. */
   private boolean isSwipeScrollPending() {
     AutoScrollCallback callback = scrollCallback;
-    return SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
-        && ((callback != null
-                && callback.sourceAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION)
-            || pendingScrollSearchSerial == navigationSerial);
+    return (coveredRevealSerial == navigationSerial
+            && SystemClock.uptimeMillis() - coveredRevealUptime < MAX_DEFER_MS)
+        || (SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
+            && ((callback != null
+                    && callback.sourceAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION)
+                || pendingScrollSearchSerial == navigationSerial));
+  }
+
+  // Only the swipe whose page was recovered can use its special follow-up page.
+  private int recoveredPageAt = -1;
+  // Snapshot the queue only when the scroll finishes. The last of those moves may scroll
+  // once more. Snapshot its waiters too, but don't extend this to later pages of the list.
+  private int drainRecoveryQueueAt = -1;
+  private int recoveryMovesLeft;
+  private boolean drainingLastScroll;
+
+  private void clearDeferredNavigations() {
+    deferredNavigations.clear();
+    // Dropping moves need not advance the serial. Later arrivals are not part of this drain.
+    drainRecoveryQueueAt = -1;
+    recoveryMovesLeft = 0;
   }
 
   private void runDeferredNavigations() {
@@ -951,13 +983,25 @@ public class FocusProcessorForLogicalNavigation {
       LogUtils.d(
           TAG, "Dropping %d waiting swipes: focus moved by touch or a new screen.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
       return;
+    }
+    boolean afterRecovery = navigationSerial == drainRecoveryQueueAt;
+    if (afterRecovery && recoveryMovesLeft == 0) {
+      recoveryMovesLeft = deferredNavigations.size();
+      drainingLastScroll = navigationSerial != recoveredPageAt;
     }
     Pair<NavigationAction, EventId> next = deferredNavigations.poll();
     LogUtils.d(TAG, "Running a swipe that waited for the list.");
+    endOneEventCheck();
     navigationSerial++;
-    runNavigationAction(next.first, next.second, /* batchWaiting= */ true);
+    runNavigationAction(next.first, next.second, /* batchWaiting= */ !afterRecovery);
+    if (afterRecovery) {
+      recoveryMovesLeft--;
+      if (recoveryMovesLeft > 0 || (!drainingLastScroll && isSwipeScrollPending())) {
+        drainRecoveryQueueAt = navigationSerial;
+      }
+    }
     if (!deferredNavigations.isEmpty()) {
       earlyScrollCheckHandler.postDelayed(this::runDeferredNavigations, FRAME_MS);
     }
@@ -3513,6 +3557,15 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
 
+    // An item between the pivot and the target that a view of the app covers, such as a message
+    // under the compose bar of Google Messages, is left out of the tree and the search passed it.
+    // Showing the target first scrolls it partly out from under the bar.
+    if (target != null
+        && !wrapping
+        && revealCoveredItem(pivot, target, navigationAction, logicalDirection, eventId)) {
+      return true;
+    }
+
     // A plain swipe to an item that is at least partly on screen speaks it first and brings the
     // rest of it on screen after, as reading what may need scrolling waits for the app. An item
     // with text off screen, such as a row whose title is cut off at the list's edge, is described
@@ -3588,6 +3641,14 @@ public class FocusProcessorForLogicalNavigation {
                 eventId);
         if (focused && revealAfterFocus) {
           revealAfterFocus(target, navigationAction, traversalStrategy, rootNode, eventId);
+        }
+        if (!focused && revealAfterFocus && !usedSavedTree && localOrder != null
+            && traversalStrategy == localOrder && !readingWindowAgain && !htmlActionFailed
+            && !ignoreDescendantsOfPivot && scrollCallback == null
+            && navigationAction.inputMode == INPUT_MODE_TOUCH && navigationAction.autoScrollAttempt == 0
+            && isMoveToNextOrPreviousItem(navigationAction) && !ScreenElements.isShowing()
+            && scrollAfterRowDetached(pivot, target, navigationAction, logicalDirection, eventId)) {
+          return true;
         }
         if (!focused && usedSavedTree) {
           // The app might have removed the target before its change event reached us, so try
@@ -5168,6 +5229,7 @@ public class FocusProcessorForLogicalNavigation {
       AccessibilityNodeInfoCompat scrollableNode,
       AccessibilityNodeInfoCompat nodeToFocus,
       EventId eventId) {
+    endOneEventCheck();
     return pipeline.returnFeedback(
         eventId, Feedback.scrollEnsureOnScreen(scrollableNode, nodeToFocus));
   }
@@ -5575,9 +5637,240 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   private boolean showOnScreen(AccessibilityNodeInfoCompat node, EventId eventId) {
+    endOneEventCheck();
     return pipeline.returnFeedback(
         eventId,
         Feedback.nodeAction(node, AccessibilityActionCompat.ACTION_SHOW_ON_SCREEN.getId()));
+  }
+
+  /** How often {@link #revealCoveredItem} searches again while the list moves. */
+  private static final long COVERED_CHECK_MS = 32;
+
+  /** Most searches after {@link #revealCoveredItem} shows the target, about 600 ms. */
+  private static final int COVERED_CHECKS = 18;
+
+  /**
+   * Smallest gap between the pivot's item and the target's item, in dp, that {@link
+   * #revealCoveredItem} takes for a covered item. A one-line message of Google Messages is 44 dp.
+   */
+  private static final int MIN_COVERED_GAP_DP = 32;
+
+  /**
+   * Shows {@code target} on screen before focusing it when it is cut off at the far edge of its
+   * list and a gap between it and the pivot's item hides an item, see {@link #hidesItemBetween},
+   * and then focuses the item that comes on screen in the gap, or else {@code target}. Returns
+   * whether it showed the target, which leaves the focus to that.
+   *
+   * <p>Compose leaves out of the tree what a view drawn over the list covers, such as the compose
+   * bar of Google Messages: a covered item has no children, or is not in the tree at all, and the
+   * search passes it. Showing the cut-off target scrolls the list, which brings the covered item
+   * partly out from under the bar. Showing the covered item itself doesn't scroll, as it is within
+   * the list's bounds.
+   */
+  private boolean revealCoveredItem(
+      @NonNull AccessibilityNodeInfoCompat pivot,
+      @NonNull AccessibilityNodeInfoCompat target,
+      NavigationAction navigationAction,
+      @SearchDirection int logicalDirection,
+      EventId eventId) {
+    if (!navigationAction.shouldScroll
+        || navigationAction.actionType != NavigationAction.DIRECTIONAL_NAVIGATION
+        || navigationAction.targetType != NavigationTarget.TARGET_DEFAULT
+        || (logicalDirection != SEARCH_FOCUS_FORWARD && logicalDirection != SEARCH_FOCUS_BACKWARD)
+        || pivot.getWindowId() != target.getWindowId()
+        || WebInterfaceUtils.supportsWebActions(target)) {
+      return false;
+    }
+    boolean forward = logicalDirection == SEARCH_FOCUS_FORWARD;
+    AccessibilityNodeInfoCompat list =
+        AccessibilityNodeInfoUtils.getMatchingAncestor(target, FILTER_AUTO_SCROLL);
+    if (list == null || !isItemList(list)) {
+      return false;
+    }
+    @Nullable AccessibilityNodeInfoCompat targetItem = itemOf(target, list);
+    @Nullable AccessibilityNodeInfoCompat pivotItem = itemOf(pivot, list);
+    if (targetItem == null || pivotItem == null || targetItem.equals(pivotItem)) {
+      return false;
+    }
+    Rect targetBounds = AccessibilityNodeInfoUtils.getNodeBoundsInScreen(targetItem);
+    int minGap =
+        Math.round(MIN_COVERED_GAP_DP * service.getResources().getDisplayMetrics().density);
+    if (!hidesItemBetween(
+        AccessibilityNodeInfoUtils.getNodeBoundsInScreen(pivotItem),
+        targetBounds,
+        AccessibilityNodeInfoUtils.getNodeBoundsInScreen(list),
+        forward,
+        minGap)) {
+      return false;
+    }
+    if (targetItem.equals(coveredRevealLeftTarget)
+        && targetBounds.equals(coveredRevealLeftBounds)) {
+      return false;
+    }
+    if (!showOnScreen(target, eventId)) {
+      return false;
+    }
+    LogUtils.d(TAG, "Showing the target first: an item before it may be covered.");
+    int serial = navigationSerial;
+    coveredRevealSerial = serial;
+    coveredRevealUptime = SystemClock.uptimeMillis();
+    @Nullable
+    AccessibilityNodeInfoCompat focusBefore =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    CoveredReveal reveal =
+        new CoveredReveal(
+            serial, focusBefore, list, pivot, pivotItem, target, targetItem, navigationAction,
+            eventId);
+    earlyScrollCheckHandler.postDelayed(
+        () -> focusRevealedItem(reveal, targetBounds, false, COVERED_CHECKS), COVERED_CHECK_MS);
+    return true;
+  }
+
+  /**
+   * A swipe that {@link #revealCoveredItem} showed the target of: its navigation's serial, the
+   * focus when it showed the target, and the nodes the swipe went from and to.
+   */
+  private record CoveredReveal(
+      int serial,
+      @Nullable AccessibilityNodeInfoCompat focusBefore,
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat pivotItem,
+      AccessibilityNodeInfoCompat target,
+      AccessibilityNodeInfoCompat targetItem,
+      NavigationAction navigationAction,
+      EventId eventId) {}
+
+  /**
+   * Focuses the next item after the pivot of {@code reveal} once one comes on screen between the
+   * pivot's item and the target's, searching again every {@link #COVERED_CHECK_MS} while the list
+   * moves; else, once the target stops or after {@code checksLeft} more searches, focuses the
+   * target. {@code lastBounds} are the target item's bounds at the last search, and {@code moved}
+   * whether they have changed since it was shown. Gives up if another navigation started or the
+   * focus moved.
+   */
+  private void focusRevealedItem(
+      CoveredReveal reveal, Rect lastBounds, boolean moved, int checksLeft) {
+    if (reveal.serial() != navigationSerial) {
+      endCoveredReveal(reveal.serial());
+      return;
+    }
+    AccessibilityNodeInfoCompat focus =
+        accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
+    if (focus != null && !focus.equals(reveal.focusBefore())) {
+      LogUtils.d(TAG, "Covered item: focus moved elsewhere while the target was shown.");
+      endCoveredReveal(reveal.serial());
+      return;
+    }
+    if (BuildVersionUtils.isAtLeastU()) {
+      // Items left out while they were covered are read from the app.
+      service.clearCachedSubtree(reveal.list().unwrap());
+    }
+    Rect targetBounds = new Rect();
+    if (reveal.list().refresh()
+        && reveal.pivotItem().refresh()
+        && reveal.targetItem().refresh()) {
+      @Nullable AccessibilityNodeInfoCompat between = nextItemBetween(reveal);
+      if (between != null) {
+        LogUtils.d(TAG, "Covered item came on screen; focusing it.");
+        endCoveredReveal(reveal.serial());
+        setAccessibilityFocusInternal(between, reveal.navigationAction(), reveal.eventId());
+        return;
+      }
+      reveal.targetItem().getBoundsInScreen(targetBounds);
+      boolean movedNow = !targetBounds.equals(lastBounds);
+      // The list may start moving a frame or two after the action, and stops when it is done.
+      boolean waitMore = movedNow || (!moved && checksLeft > COVERED_CHECKS - 3);
+      if (waitMore && checksLeft > 0) {
+        earlyScrollCheckHandler.postDelayed(
+            () -> focusRevealedItem(reveal, targetBounds, moved || movedNow, checksLeft - 1),
+            COVERED_CHECK_MS);
+        return;
+      }
+    }
+    LogUtils.d(TAG, "No covered item came on screen; focusing the target.");
+    coveredRevealLeftTarget = reveal.targetItem();
+    coveredRevealLeftBounds.set(targetBounds);
+    endCoveredReveal(reveal.serial());
+    AccessibilityNodeInfoCompat target = reveal.target();
+    if (target.refresh() && AccessibilityNodeInfoUtils.isVisible(target)) {
+      setAccessibilityFocusInternal(target, reveal.navigationAction(), reveal.eventId());
+    } else {
+      TraversalTreeCache.clear("covered item search");
+      runNavigationAction(reveal.navigationAction(), reveal.eventId());
+    }
+  }
+
+  /**
+   * The node that a search of the list of {@code reveal} finds after its pivot, if it is in an
+   * item between the pivot's item and the target's, or else null.
+   */
+  private @Nullable AccessibilityNodeInfoCompat nextItemBetween(CoveredReveal reveal) {
+    int searchDirection = reveal.navigationAction().searchDirection;
+    TraversalStrategy strategy =
+        TraversalStrategyUtils.getTraversalStrategy(reveal.list(), focusFinder, searchDirection);
+    Filter<AccessibilityNodeInfoCompat> filter =
+        NavigationTarget.createNodeFilter(
+            reveal.navigationAction().targetType, strategy.getSpeakingNodesCache());
+    @Nullable
+    AccessibilityNodeInfoCompat next =
+        TraversalStrategyUtils.searchFocus(strategy, reveal.pivot(), searchDirection, filter);
+    if (next == null || next.equals(reveal.target())) {
+      return null;
+    }
+    @Nullable AccessibilityNodeInfoCompat item = itemOf(next, reveal.list());
+    if (item == null || item.equals(reveal.pivotItem()) || item.equals(reveal.targetItem())) {
+      return null;
+    }
+    boolean forward =
+        TraversalStrategyUtils.getLogicalDirection(
+                searchDirection, WindowUtils.isScreenLayoutRTL(service))
+            == SEARCH_FOCUS_FORWARD;
+    return liesBetween(
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(item),
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(reveal.pivotItem()),
+            AccessibilityNodeInfoUtils.getNodeBoundsInScreen(reveal.targetItem()),
+            forward)
+        ? next
+        : null;
+  }
+
+  private void endCoveredReveal(int serial) {
+    if (coveredRevealSerial == serial) {
+      coveredRevealSerial = -1;
+    }
+  }
+
+  /**
+   * Whether a target item with {@code target} bounds, which comes after a pivot item with {@code
+   * pivot} bounds going {@code forward}, or before it going back, is cut off at the far edge of a
+   * list with {@code list} bounds, with a gap of at least {@code minGap} between the two items.
+   */
+  @VisibleForTesting
+  static boolean hidesItemBetween(Rect pivot, Rect target, Rect list, boolean forward, int minGap) {
+    if (pivot.isEmpty() || target.isEmpty() || list.isEmpty()) {
+      return false;
+    }
+    return forward
+        ? target.top - pivot.bottom >= minGap && target.bottom >= list.bottom
+        : pivot.top - target.bottom >= minGap && target.top <= list.top;
+  }
+
+  /**
+   * Whether an item with {@code bounds} lies between a pivot item with {@code pivot} bounds and a
+   * target item with {@code target} bounds, which comes below the pivot going {@code forward} and
+   * above it going back.
+   */
+  @VisibleForTesting
+  static boolean liesBetween(Rect bounds, Rect pivot, Rect target, boolean forward) {
+    Rect upper = forward ? pivot : target;
+    Rect lower = forward ? target : pivot;
+    return !bounds.isEmpty()
+        && !upper.isEmpty()
+        && !lower.isEmpty()
+        && lower.top >= upper.centerY()
+        && bounds.top >= upper.centerY()
+        && bounds.bottom <= lower.centerY();
   }
 
   /**
@@ -6468,7 +6761,7 @@ public class FocusProcessorForLogicalNavigation {
       // The waiting swipes belonged to this list. A container or window is not their starting row.
       LogUtils.d(TAG, "Dropping %d waiting swipes after a failed row restore.",
           deferredNavigations.size());
-      deferredNavigations.clear();
+      clearDeferredNavigations();
     }
   }
 
@@ -6562,6 +6855,10 @@ public class FocusProcessorForLogicalNavigation {
             && isPlainVerticalScrollView(scrollable);
     @Nullable NativeScrollFinish finish =
         watchScrollViewEnd ? nativeScrollFinish(scrollable, pivot, contentUp) : null;
+    // The next scroll callback resets lastScrollWasJump. Check the original swipe first.
+    boolean finishRecoveredPage = lastScrollWasJump
+        && followsPageRecovery(navigationAction.autoScrollAttempt, navigationSerial,
+            recoveredPageAt, list, swipePivotRow);
     // Use SCROLL_TIMEOUT_LONG_MS since auto scroll may find some scrollable containers that request
     // a longer time to finish the scrolling action(like home screen), a short timeout will make
     // TalkBack detects the scroll action always fail, even through it's actually success.
@@ -6653,7 +6950,12 @@ public class FocusProcessorForLogicalNavigation {
                 && Role.getRole(scrollable) != Role.ROLE_PAGER;
         track.quietAtStart = scrollStartedQuiet;
         track.actionCountAtStart = scrollActionCount;
-        if (watchItems) {
+        if (watchItems && finishRecoveredPage) {
+          // A tall pivot can still hide the next row after positioning. During the follow-up
+          // page, focusing the first row as it appears lets waiting swipes leave the list
+          // before the rows below it are visible. Use the existing scroll-event check instead.
+          track.finishRecoveredPage = true;
+        } else if (watchItems) {
           track.watchItems(pivot, contentUp);
           if (watchScrollViewEnd) {
             track.scrollViewEnd = new ScrollViewEnd(scrollable, lastAutoScrollUptime, contentUp);
@@ -6895,6 +7197,9 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the list's items are watched for the next item. */
     boolean watchItems;
 
+    /** Only the follow-up page of a swipe recovered by positioning waits on events alone. */
+    boolean finishRecoveredPage;
+
     /** The exact end of a vertical ScrollView, if its scroll event reports it. */
     @Nullable ScrollViewEnd scrollViewEnd;
 
@@ -7085,6 +7390,69 @@ public class FocusProcessorForLogicalNavigation {
     return children;
   }
 
+  /** A direct item for which this frame already read the same row of a single column. */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat rowFromBatch(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivot,
+      boolean below) {
+    if (children.size() != list.getChildCount() || !isIndexedRecyclerList(list)) {
+      return null;
+    }
+    int index = children.indexOf(pivot);
+    int to = index + (below ? 1 : -1);
+    if (index < 0 || to < 0 || to >= children.size()) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat row = children.get(index);
+    if (pivot.isHeading() || row.isHeading() || !row.isVisibleToUser()
+        || !sameLabel(pivot, row) || hasExplicitRowOrder(list)
+        || hasExplicitRowOrder(row) || LocalTraversalOrder.isCompose(row)
+        || WebInterfaceUtils.supportsWebActions(row)) {
+      return null;
+    }
+    CollectionItemInfoCompat a = pivot.getCollectionItemInfo();
+    CollectionItemInfoCompat b = row.getCollectionItemInfo();
+    return a != null && b != null && a.getRowIndex() >= 0
+            && a.getRowIndex() == b.getRowIndex()
+            && a.getRowIndex() < list.getCollectionInfo().getRowCount()
+            && a.getRowSpan() == 1 && b.getRowSpan() == 1
+            && a.getColumnIndex() == 0 && b.getColumnIndex() == 0
+            && a.getColumnSpan() == 1 && b.getColumnSpan() == 1
+        ? row : null;
+  }
+
+  private void warmMissingRows(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> previous,
+      long readDeadline) {
+    if (BuildVersionUtils.isAtLeastT() && list.getChildCount() >= 4
+        && list.getChildCount() <= 24 && SystemClock.uptimeMillis() < readDeadline
+        && missingSiblings(previous, n -> service.isNodeInCache(n.unwrap()))) {
+      // A successful batch can return the requested row without its siblings. Warm those
+      // direct children in parallel before doing the same checked read in the same order.
+      WindowNodePrefetcher.warmListSiblings(list, service.getPackageName(), readDeadline);
+    }
+  }
+
+  /** Allow one row to leave the screen without taking it as a failed sibling prefetch. */
+  @VisibleForTesting
+  static boolean missingSiblings(
+      List<AccessibilityNodeInfoCompat> rows,
+      java.util.function.Predicate<AccessibilityNodeInfoCompat> cached) {
+    boolean missing = false;
+    for (AccessibilityNodeInfoCompat row : rows) {
+      if (!cached.test(row)) {
+        if (missing) {
+          return true;
+        }
+        missing = true;
+      }
+    }
+    return false;
+  }
+
   /**
    * When a frame of a followed scroll that started at {@code frameStart} stops reading the list's
    * items, and the two rows when {@code rowSearch}.
@@ -7136,6 +7504,9 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
     }
+    if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)) {
+      warmMissingRows(list, track.children, readDeadline);
+    }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
     if (children == null) {
       LogUtils.d(TAG, "While scrolling: reading the items took too long; reading them again.");
@@ -7147,8 +7518,16 @@ public class FocusProcessorForLogicalNavigation {
     // pivot's item then leaves room past it in the list.
     Rect itemBounds = null;
     if (track.pivotItem != null) {
-      AccessibilityNodeInfoCompat item = AccessibilityNodeInfoCompat.obtain(track.pivotItem);
-      if (item.refresh() && item.isVisibleToUser()) {
+      // Compare bounds from the same layout. Refreshing only the pivot here can put it a
+      // frame ahead of its neighbors. The fast path still refreshes the item before use.
+      AccessibilityNodeInfoCompat row =
+          cleared && itemsRead && track.pivotItem.equals(track.callback.pivot)
+                  && canLookInTwoRows(track, track.callback.sourceAction)
+              ? rowFromBatch(list, children, track.pivotItem, track.itemsComeBelow)
+              : null;
+      AccessibilityNodeInfoCompat item =
+          row != null ? row : AccessibilityNodeInfoCompat.obtain(track.pivotItem);
+      if (row != null || (item.refresh() && item.isVisibleToUser())) {
         itemBounds = new Rect();
         item.getBoundsInScreen(itemBounds);
       }
@@ -7519,25 +7898,45 @@ public class FocusProcessorForLogicalNavigation {
   /** Most nodes read for {@link #firstText}. */
   private static final int MAX_FIRST_TEXT_NODES = 12;
 
-  /** The first content description or text in {@code node} or the nodes in it, or "". */
-  private static String firstText(AccessibilityNodeInfoCompat node) {
-    ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
-    queue.add(node);
-    for (int read = 0; !queue.isEmpty() && read < MAX_FIRST_TEXT_NODES; read++) {
-      AccessibilityNodeInfoCompat next = queue.poll();
-      CharSequence text =
-          next.getContentDescription() != null ? next.getContentDescription() : next.getText();
-      if (!TextUtils.isEmpty(text)) {
-        return text.toString();
-      }
-      for (int i = 0; i < next.getChildCount(); i++) {
-        AccessibilityNodeInfoCompat child = next.getChild(i);
-        if (child != null) {
-          queue.add(child);
+  /**
+   * The first description or text, in breadth-first order. Check a child as it is read. Reading
+   * all its siblings before checking the first label can cost one app frame per sibling.
+   */
+  @VisibleForTesting
+  static String firstText(AccessibilityNodeInfoCompat node) {
+    CharSequence text = labelOf(node);
+    if (!TextUtils.isEmpty(text)) {
+      return text.toString();
+    }
+    ArrayDeque<AccessibilityNodeInfoCompat> parents = new ArrayDeque<>();
+    parents.add(node);
+    int read = 1;
+    while (!parents.isEmpty()) {
+      AccessibilityNodeInfoCompat parent = parents.remove();
+      int count = parent.getChildCount();
+      for (int i = 0; i < count; i++) {
+        AccessibilityNodeInfoCompat child = parent.getChild(i);
+        if (child == null) {
+          continue;
+        }
+        text = labelOf(child);
+        if (!TextUtils.isEmpty(text)) {
+          return text.toString();
+        }
+        if (++read == MAX_FIRST_TEXT_NODES) {
+          return "";
+        }
+        if (child.getChildCount() > 0) {
+          parents.add(child);
         }
       }
     }
     return "";
+  }
+
+  private static @Nullable CharSequence labelOf(AccessibilityNodeInfoCompat node) {
+    CharSequence description = node.getContentDescription();
+    return description != null ? description : node.getText();
   }
 
   /** Children of lists seen pinned while their list scrolled, such as sticky headers. */
@@ -7820,7 +8219,12 @@ public class FocusProcessorForLogicalNavigation {
           || !readScrollChildren(list, list, readDeadline)) {
         return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      children = childrenOf(list);
+      // The verification read can have the same missing siblings as the first batch.
+      warmMissingRows(list, children, readDeadline);
+      children = childrenOf(list, readDeadline);
+      if (children == null) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
+      }
       position = children.indexOf(row);
       to = position + step;
       if (position < 0 || to < 0 || to >= children.size()
@@ -8241,8 +8645,8 @@ public class FocusProcessorForLogicalNavigation {
     }
     long uptime = SystemClock.uptimeMillis();
     long elapsed = uptime - lastAutoScrollUptime;
-    if (track.watchItems) {
-      if (focusNextItemIfShown(track, elapsed)) {
+    if (track.watchItems || track.finishRecoveredPage) {
+      if (track.watchItems && focusNextItemIfShown(track, elapsed)) {
         if (scrollViewEnd != null) {
           scrollViewEnd.stopWatching();
         }
@@ -8555,6 +8959,27 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * Checks the last page scroll of a list known to scroll in one event for the last time as a
+   * navigation starts or the list is scrolled to show an item, once {@link #oneEventScroll} can
+   * tell whether the page sent one event: the page then counts as stopped, as when the list is
+   * learned, and later scroll events aren't counted for it. Showing whole the item that a swipe
+   * focuses scrolls the list a little, and its event took George's payment list off these lists
+   * before its next page. Until it can tell, the next scroll's start checks the page.
+   */
+  private void endOneEventCheck() {
+    if (!scrollOfOneEventList
+        || oneEventScrollList == null
+        || oneEventScroll(
+                scrollEventCount - scrollStartEventCount,
+                SystemClock.uptimeMillis() - lastScrollEventUptime)
+            == null) {
+      return;
+    }
+    checkOneEventScroll();
+    oneEventScrollList = null;
+  }
+
+  /**
    * Takes the list of the last auto scroll off the lists known to scroll in one event if that
    * scroll, counted as stopped after its first event, has sent more than one.
    */
@@ -8726,6 +9151,53 @@ public class FocusProcessorForLogicalNavigation {
   private static boolean isEmpty(Rect bounds, AccessibilityNodeInfoCompat node) {
     node.getBoundsInScreen(bounds);
     return bounds.isEmpty();
+  }
+
+  /**
+   * A swipe back during a scroll can find the last visible strip of a row just before it leaves
+   * the list. If the focus action failed and the app no longer has that row, check whether the
+   * original pivot now ends the list. Never repeat the move if focus has already moved.
+   */
+  private boolean scrollAfterRowDetached(
+      AccessibilityNodeInfoCompat pivot,
+      AccessibilityNodeInfoCompat target,
+      NavigationAction action,
+      @SearchDirection int direction,
+      EventId eventId) {
+    if (!BuildVersionUtils.isAtLeastT() || target.getChildCount() != 0
+        || target.getWindowId() != pivot.getWindowId() || target.equals(pivot)
+        || LocalTraversalOrder.isCompose(target) || WebInterfaceUtils.supportsWebActions(target)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat list = pivot.getParent();
+    if (list == null || !list.isScrollable()
+        || !TextUtils.equals(list.getClassName(), RecyclerView.class.getName())
+        || !list.equals(target.getParent())) {
+      return false;
+    }
+    Rect viewport = new Rect();
+    Rect edge = new Rect();
+    list.getBoundsInScreen(viewport);
+    target.getBoundsInScreen(edge);
+    if (!endsListOnScreen(edge, viewport, direction == SEARCH_FOCUS_FORWARD)
+        || AccessibilityNodeInfoCompat.obtain(target).refresh()) {
+      return false;
+    }
+    TraversalTreeCache.forgetWindow(pivot.getWindowId());
+    if (!service.clearCachedSubtree(list.unwrap())) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat current = AccessibilityNodeInfoCompat.obtain(pivot);
+    return current.refresh() && samePivotAfterRowDetached(pivot, current)
+        && list.equals(current.getParent())
+        && scrollFromListEndAtOnce(current, action, direction, eventId);
+  }
+
+  @VisibleForTesting
+  static boolean samePivotAfterRowDetached(
+      AccessibilityNodeInfoCompat pivot, AccessibilityNodeInfoCompat current) {
+    return pivot.equals(current) && current.isAccessibilityFocused() && current.isVisibleToUser()
+        && sameLabel(current, pivot);
   }
 
   /**
@@ -9259,6 +9731,11 @@ public class FocusProcessorForLogicalNavigation {
       // Timed from when the app answered the action, which a busy app takes long to do.
       long now = SystemClock.uptimeMillis();
       long start = Math.min(scrollActionReturnedUptime, now);
+      // For a numbered list the first no-movement check can already verify that more rows
+      // follow. Waiting for the unnumbered-list timeout can fill the queue of waiting swipes.
+      if (recoverUnmovedForwardPage(callback, list, pivot, elapsed, now - start)) {
+        return true;
+      }
       long wait = Math.max(MIN_UNSCROLLED_CHECK_MS, start + UNSCROLLED_LIST_MS - now);
       earlyScrollCheckHandler.postDelayed(
           () -> moveOnIfListStillUnscrolled(callback, scrollable), wait);
@@ -9400,6 +9877,89 @@ public class FocusProcessorForLogicalNavigation {
         SystemClock.uptimeMillis() - lastAutoScrollUptime);
     trackedCallback = null;
     onAutoScrollFailed(scrollable);
+  }
+
+  @VisibleForTesting
+  static boolean followsPageRecovery(
+      int attempt, int serial, int recovery, AccessibilityNodeInfoCompat list, @Nullable ListRow from) {
+    return attempt == 1 && serial == recovery && from != null && list.equals(from.list());
+  }
+
+  private boolean recoverUnmovedForwardPage(
+      AutoScrollCallback callback, AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot, long elapsed, long sinceAnswer) {
+    NavigationAction action = callback.sourceAction;
+    if (callback.isJump || action.autoScrollAttempt != 0 || action.inputMode != INPUT_MODE_TOUCH
+        || !isMoveToNextOrPreviousItem(action) || action.searchDirection != SEARCH_FOCUS_FORWARD
+        || !unchangedPage(elapsed, sinceAnswer, scrollEventCount - scrollStartEventCount,
+            pivot, pivotBoundsAtScrollStart)
+        || focusMovedElsewhereSince(lastAutoScrollUptime)
+        || ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)
+        || !canRecoverForwardPage(list, pivot, swipePivotRow)) {
+      return false;
+    }
+    // Keep the pivot on screen. The usual search after a position change can then find
+    // an unnumbered heading between that row and the next numbered one.
+    trackedCallback = null;
+    if (jumpToRow(list, pivot, 1, action, EVENT_ID_UNTRACKED)) {
+      scrollCallback.isRecoveryJump = true;
+      recoveredPageAt = navigationSerial;
+      drainRecoveryQueueAt = navigationSerial;
+      recoveryMovesLeft = 0;
+      LogUtils.d(TAG, "Unmoved forward page: revealing the second row to continue from focus.");
+    } else {
+      // The rejected position request already cleared scrollCallback.
+      callback.onAutoScrollFailed(list);
+    }
+    return true;
+  }
+
+  @VisibleForTesting
+  static boolean unchangedPage(
+      long elapsed, long sinceAnswer, int events, AccessibilityNodeInfoCompat pivot, Rect start) {
+    if (elapsed < NO_MOVE_WAIT_MS || sinceAnswer < MIN_UNSCROLLED_CHECK_MS || events != 0
+        || !pivot.isAccessibilityFocused() || !AccessibilityNodeInfoUtils.isVisible(pivot)) {
+      return false;
+    }
+    Rect now = new Rect();
+    pivot.getBoundsInScreen(now);
+    return now.equals(start);
+  }
+
+  /**
+   * At the start of a list clipped by its parent, a page forward can be accepted without
+   * moving. Position the second row at the top only if it precedes the still focused row.
+   * Positioning the next row instead could scroll the remaining items under the parent.
+   */
+  @VisibleForTesting
+  static boolean canRecoverForwardPage(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat pivot, @Nullable ListRow from) {
+    if (from == null || !list.equals(from.list()) || from.row() <= 1 || from.span() != 1
+        || !isIndexedRecyclerList(list) || from.row() >= list.getCollectionInfo().getRowCount() - 1
+        || !AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_FORWARD.getId())
+        || AccessibilityNodeInfoUtils.supportsAction(list, ACTION_SCROLL_BACKWARD.getId())
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        || !VerticalNavigation.scrollsVertically(list) || scrollsSideways(list)
+        || hasExplicitRowOrder(list) || list.getChildCount() < 3) {
+      return false;
+    }
+    Rect viewport = new Rect();
+    list.getBoundsInScreen(viewport);
+    if (!hasClippedListViewport(list, viewport) || !isSimpleIndexedRow(pivot, from.row())
+        || !list.equals(pivot.getParent()) || hasPartsTakingFocus(pivot, pivot)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat second = list.getChild(1);
+    if (second == null || !isSimpleIndexedRow(second, 1)) {
+      return false;
+    }
+    Rect anchor = new Rect();
+    Rect current = new Rect();
+    second.getBoundsInScreen(anchor);
+    pivot.getBoundsInScreen(current);
+    return !anchor.isEmpty() && viewport.contains(anchor) && anchor.top > viewport.top
+        && !current.isEmpty() && viewport.contains(current) && anchor.bottom <= current.top;
   }
 
   /**
@@ -9995,11 +10555,16 @@ public class FocusProcessorForLogicalNavigation {
               EARLY_SCROLL_RETRY_MS);
           return;
         }
-        // A jump that changed nothing may send no scroll event at all, and waiting for the failure
-        // timeout would move focus out of the list. Continue, so that a page scroll follows.
         if (!callback.isJump) {
           return;
         }
+        // A recovery jump already followed a page that did not move. Finish that failed
+        // scroll instead of requesting the same page again.
+        if (callback.isRecoveryJump) {
+          onAutoScrollFailed(scrollable);
+          return;
+        }
+        // An ordinary jump can still fall back to a page scroll.
         LogUtils.d(TAG, "checkScrollEarly: the jump left the focused item where it was.");
       }
     }
@@ -11616,8 +12181,10 @@ public class FocusProcessorForLogicalNavigation {
 
     private boolean assumeScrollSuccess;
 
-    /** Whether the scroll was a jump to a row, which keeps searching with a page scroll. */
+    /** Whether the scroll was a jump to a row. */
     private boolean isJump;
+    /** Whether this jump follows a forward page that already failed to move the list. */
+    private boolean isRecoveryJump;
     private boolean verifyingTextRow;
     private @Nullable PreviousRowJump previousRowJump;
     private boolean requestedPreviousRowReveal;

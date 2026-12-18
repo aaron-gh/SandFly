@@ -13,7 +13,7 @@ W grupie **Elementy** wybierzesz, jakie informacje SandFly podaje o każdym elem
 - **Odczytuj wskazówki użytkowania** odczytuje po opisie elementu podpowiedź obsługi, np. „Kliknij dwukrotnie, aby aktywować”. Domyślnie opcja jest włączona.
 - **Odczytuj typ elementu** podaje jego typ, np. „Przycisk” lub „Pole wyboru”. Domyślnie opcja jest włączona.
 - **Odczytywanie typu elementu bez pauzy** odczytuje nazwę i typ ze spacją między nimi, bez dodatkowej pauzy. Domyślnie opcja jest wyłączona.
-- **Odczytuj „Dostępne czynności”** odczytuje „Dostępne czynności” przy elemencie z czynnościami aplikacji, np. z odpowiedzią na wiadomość. Działa niezależnie od ustawienia **Odczytuj wskazówki użytkowania**. Jeśli wskazówki są włączone, podają tylko gest otwierający czynności, np. stuknięcie dwoma palcami. Domyślnie opcja jest wyłączona. O obsługiwanych elementach i dźwięku **Dostępne czynności** przeczytasz w [](#sound-actions-available).
+- **Dostępne czynności** dotyczy elementu z czynnościami aplikacji, np. z odpowiedzią na wiadomość. Możesz wybrać **Odtwórz dźwięk przy fokusie** (domyślnie), **Odtwórz dźwięk po odczytaniu**, **Odczytuj** lub **Wyłączone**. **Odczytuj** odczytuje „Dostępne czynności” po elemencie, bez dźwięku. Działa niezależnie od ustawienia **Odczytuj wskazówki użytkowania**. Jeśli wskazówki są włączone, podają tylko gest otwierający czynności, np. stuknięcie dwoma palcami. Zobacz [](#sound-actions-available).
 - **Odczytywanie informacji o listach** podaje pozycję na liście i szczegóły listy. Domyślnie opcja jest włączona.
 - **Odczytywanie informacji o siatkach i tabelach** podaje wiersze i kolumny w siatkach, tabelach i widokach stron ułożonych w wierszach i kolumnach, np. w folderze na ekranie głównym. Domyślnie opcja jest włączona. Tylko wtedy działają ustawienia z grupy **Tabele**. Zobacz [](#verbosity-tables).
 - **Kolejność odczytywania informacji o elemencie** ustawia kolejność odczytywania nazwy, typu i stanu elementu. Zobacz [](#verbosity-item-order).
@@ -86,11 +86,11 @@ W grupie **Komunikaty** wybierzesz, co SandFly mówi, gdy na urządzeniu coś si
 
 - W opcji **Nazwy okien** wartość **Zawsze** podaje nazwę przy otwarciu okna i po przeniesieniu fokusu z innego okna, przed odczytaniem pierwszego elementu. Domyślne **Zawsze, do rozpoczęcia odczytu pierwszego elementu** działa tak samo, ale odczyt pierwszego elementu nowego okna przerywa nazwę. **Tylko wtedy, gdy okno się otworzy** podaje nazwę przy otwarciu. **Nigdy** pomija nazwy.
 - **Zawsze odczytuj liczbę elementów z listy** podaje widoczne pozycje po każdym przewinięciu. Domyślnie opcja jest wyłączona. Wtedy SandFly nie podaje pozycji listy podczas przewijania.
-- **Informuj o pełnym naładowaniu** raz mówi, że bateria jest pełna, i odtwarza dźwięk **Pełne naładowanie**, jeśli ładowarka jest podłączona. Domyślnie opcja jest wyłączona.
+- W opcji **Informuj o pełnym naładowaniu** wartość **Odtwórz dźwięk** raz odtwarza dźwięk **Pełne naładowanie**, a **Odczytuj** raz mówi „Bateria w pełni naładowana”, gdy bateria jest pełna, a ładowarka jest podłączona. Domyślnie wybrane jest **Wyłączone**.
 - **Poziom baterii** odczytuje stan baterii podczas ładowania i poza nim. Możesz wybrać odczyt przy osiągnięciu wielokrotności 5% lub 10% albo co 15 minut, 30 minut lub godzinę. Przy wygaszonym ekranie odczyt jest pomijany. Domyślnie opcja jest wyłączona.
 - W opcji **Głos ogłaszania poziomu baterii** wybierz **Głos powiadomień**, **Głos SandFly** (domyślnie) lub jeden z profili głosowych. Zobacz [](#notifications-voice).
 - **Odczytuj czas trwania połączenia** podaje długość połączenia po jego zakończeniu, liczoną od odebrania lub wybrania numeru. Połączenia nieodebrane są pomijane. Domyślnie opcja jest wyłączona.
-- **Informowanie o pokazaniu lub ukryciu klawiatury** jest domyślnie włączone.
+- W opcji **Informowanie o pokazaniu lub ukryciu klawiatury** wartość **Odtwórz dźwięk** odtwarza dźwięki **Wyświetlenie klawiatury** i **Ukrycie klawiatury**, a **Odczytuj** (domyślnie) odczytuje „Pokazuję okno” z nazwą klawiatury lub „klawiatura ukryta”.
 - **Włączanie i wyłączanie ekranu** określa komunikaty przy wygaszaniu, wybudzaniu i odblokowaniu. Zobacz [](#verbosity-screen-on-off).
 - W opcji **Format godziny** wybierz **Użyj formatu godziny urządzenia** (domyślnie), **12-godzinny** lub **24-godzinny**.
 - **Odczytuj godzinę z sekundami** jest domyślnie wyłączone.
@@ -101,9 +101,9 @@ W grupie **Komunikaty** wybierzesz, co SandFly mówi, gdy na urządzeniu coś si
 
 W menu **Szczegółowość** > **Włączanie i wyłączanie ekranu** są trzy grupy. To **Przy wyłączaniu ekranu**, **Przy włączaniu ekranu** i **Przy odblokowywaniu telefonu**. W składanym telefonie wybudzenie zewnętrznego ekranu liczy się jako włączenie ekranu. Jeśli od razu otworzysz telefon, komunikat nie będzie powtórzony. Grupy mają te same ustawienia poza pierwszymi trzema.
 
-- **Odczytuj „Ekran wyłączony”** jest dostępne tylko w grupie **Przy wyłączaniu ekranu**. Domyślnie opcja jest włączona.
+- **Ekran wyłączony** jest dostępny tylko w grupie **Przy wyłączaniu ekranu**. **Odtwórz dźwięk** odtwarza dźwięk **Ekran wyłączony**, a **Odczytuj** (domyślnie) odczytuje „Ekran wyłączony”.
 - **Tryb dzwonka** jest dostępny tylko w grupie **Przy wyłączaniu ekranu**. Podaje, czy włączono wibracje lub tryb cichy. Domyślnie opcja jest włączona.
-- **Odczytuj „Urządzenie zostało odblokowane”** jest dostępne tylko w grupie **Przy odblokowywaniu telefonu**. Domyślnie opcja jest włączona.
+- **Urządzenie odblokowane** jest dostępne tylko w grupie **Przy odblokowywaniu telefonu**. **Odtwórz dźwięk** odtwarza dźwięk **Odblokowanie**, który zapewnia tylko temat dźwiękowy, a **Odczytuj** (domyślnie) odczytuje „Urządzenie zostało odblokowane”.
 - **Godzina** jest domyślnie włączona przy włączaniu ekranu i wyłączona w dwóch pozostałych grupach.
 - **Liczba powiadomień** jest domyślnie włączona przy włączaniu ekranu i wyłączona w dwóch pozostałych grupach.
 - W ustawieniu **Bateria** wybierz **Wyłączone** (domyślnie), **Zawsze** albo **Tylko podczas ładowania**.

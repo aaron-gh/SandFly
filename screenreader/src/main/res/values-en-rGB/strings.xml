@@ -1362,8 +1362,6 @@
     <string name="title_screen_announcements_screen_off">When the screen turns off</string>
     <string name="title_screen_announcements_screen_on">When the screen turns on</string>
     <string name="title_screen_announcements_unlock">When the phone is unlocked</string>
-    <string name="title_pref_say_screen_off">Say \'Screen off\'</string>
-    <string name="title_pref_say_device_unlocked">Say \'Device unlocked\'</string>
     <string name="title_pref_announce_time">Time</string>
     <string name="title_pref_announce_ringer_mode">Ringer mode</string>
     <string name="summary_pref_announce_ringer_mode">Say when the ringer is set to vibrate or silent</string>
@@ -2027,7 +2025,6 @@
     <string name="pref_speak_list_positions_title">Speak list information</string>
     <string name="pref_speak_grid_positions_title">Speak grid and table information</string>
     <string name="pref_speak_role_without_pause_title">Speak item type without a pause</string>
-    <string name="title_pref_speak_actions_available">Speak Actions available</string>
     <string name="title_pref_overview">Use SandFly\'s overview</string>
     <string name="title_pref_overview_newest_last">Most recent app at the bottom</string>
     <string name="title_pref_overview_columns">Columns</string>
@@ -2277,10 +2274,6 @@
     <string name="vibration_type_effects">Haptic effects</string>
     <string name="vibration_type_pulses">Pulses</string>
     <string name="vibration_type_on_off">On and off</string>
-    <string name="title_pref_actions_available_sound">Actions available sound</string>
-    <string name="value_actions_available_sound_off">Off</string>
-    <string name="value_actions_available_sound_focus">When the item gets focus</string>
-    <string name="value_actions_available_sound_after_speech">After the item is spoken</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

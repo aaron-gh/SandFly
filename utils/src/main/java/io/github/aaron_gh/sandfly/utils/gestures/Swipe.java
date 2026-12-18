@@ -102,6 +102,9 @@ class Swipe extends GestureMatcher {
   private long restStartTime;
   // Whether a rest after a matching stroke has outlasted the time a swipe may pause.
   private boolean resting;
+  // With swipe and hold after lifting, whether the finger rested for the hold time at the end of a
+  // matching stroke and then moved on: the lift reports the swipe and hold wherever it lifts.
+  private boolean heldUntilLift;
   // Reports the swipe and hold when the finger has rested for the hold time without lifting.
   private final Handler handler;
   private final Runnable holdTimeout = this::onHoldTimeout;
@@ -231,6 +234,7 @@ class Swipe extends GestureMatcher {
     restY = Float.NaN;
     restStartTime = 0;
     resting = false;
+    heldUntilLift = false;
     cancelHoldTimeout();
     strokeBuffer.clear();
     super.clear();
@@ -269,12 +273,38 @@ class Swipe extends GestureMatcher {
 
   @Override
   protected void onMove(EventId eventId, MotionEvent event) {
+    if (heldUntilLift) {
+      return;
+    }
+    if (holdAssigned
+        && getState() == STATE_GESTURE_STARTED
+        && configProvider.swipeHoldRunsOnLift(holdGestureId)
+        && leavesRestAfterHold(event)) {
+      // The swipe and hold is made: moving on before the lift is no other gesture and explores
+      // nothing, as with the command run at the end of the hold time.
+      gestureMotionEventLog(VERBOSE, "Held, waiting for the lift.");
+      heldUntilLift = true;
+      return;
+    }
     trackMove(eventId, event);
-    if (holdAssigned && getState() == STATE_GESTURE_STARTED) {
+    // With swipe and hold after lifting, the lift reports it; see onUp.
+    if (holdAssigned
+        && getState() == STATE_GESTURE_STARTED
+        && !configProvider.swipeHoldRunsOnLift(holdGestureId)) {
       noteHoldMove(eventId, event);
     } else {
       cancelHoldTimeout();
     }
+  }
+
+  /**
+   * Whether {@code event} moves the finger on from a rest that lasted the hold time at the end of a
+   * stroke matching this swipe.
+   */
+  private boolean leavesRestAfterHold(MotionEvent event) {
+    return Math.hypot(event.getX() - restX, event.getY() - restY) >= touchSlop
+        && event.getEventTime() - restStartTime >= GestureConfiguration.getSwipeHoldTimeMs()
+        && strokeMatches(strokeWith(restX, restY));
   }
 
   private void trackMove(EventId eventId, MotionEvent event) {
@@ -382,6 +412,11 @@ class Swipe extends GestureMatcher {
       }
     }
 
+    if (heldUntilLift) {
+      gestureMotionEventLog(VERBOSE, "Completed with a hold.");
+      completeGestureAs(holdGestureId, eventId, event);
+      return;
+    }
     final float x = event.getX();
     final float y = event.getY();
     final float dX = Math.abs(x - previousGestureX);

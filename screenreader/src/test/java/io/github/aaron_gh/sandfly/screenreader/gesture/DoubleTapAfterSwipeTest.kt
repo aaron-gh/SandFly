@@ -100,6 +100,24 @@ class DoubleTapAfterSwipeTest {
   }
 
   @Test
+  fun each_swipe_starts_the_time_limit_again_for_the_focused_item() {
+    taps.configure(enabled = true, limitMs = 2000)
+    focus(FocusActionInfo.LOGICAL_NAVIGATION, time = 1000)
+    // The caller no longer knows the focused item, as after content scrolled.
+    taps.onSwipe(null, 2000)
+    taps.onSwipe(null, 3000)
+    assertTrue(taps.waits(5000))
+    assertFalse(taps.waits(5001))
+  }
+
+  @Test
+  fun a_swipe_after_a_touch_makes_taps_wait_without_the_callers_item() {
+    focus(FocusActionInfo.TOUCH_EXPLORATION)
+    taps.onSwipe(null, 2000)
+    assertTrue(taps.waits(2500))
+  }
+
+  @Test
   fun focus_moved_soon_after_a_swipe_counts_as_the_swipes() {
     taps.onSwipe(null, 2000)
     focus(FocusActionInfo.UNKNOWN, "heading", time = 2400)

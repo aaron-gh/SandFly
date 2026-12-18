@@ -12,6 +12,8 @@ For moving by item, reading controls and continuous reading, see [](#reading). K
 
 SandFly takes the next and previous items from the items of the page, in page order, and requests the next item from the page only where needed, so that items of a page that has just opened aren't skipped.
 
+When focus moves to an item outside the visible part of the page, SandFly scrolls it into view.
+
 When you scroll a page yourself, with two fingers or with a scroll command, and the focused item scrolls out of view, SandFly moves focus to the first item in view, or to the last item in view when you scroll back. When a page changes or reloads and the focused item disappears, SandFly focuses the item now at its place.
 
 How some elements are read:
@@ -19,6 +21,8 @@ How some elements are read:
 - A landmark, such as navigation or main, is read by its type and name, not with all of its contents.
 - Check boxes and radio buttons are read with their labels.
 - When a page moves focus to an element such as a post, as Mastodon does with the J and K keys, SandFly reads the text of the links in it, such as the author, the time and the hashtags, but not its buttons. Spaces between links aren't read.
+- An equation in MathML is one item, read as math, such as "x squared plus 1 equals 0, math". To move through its parts, use **Explore math**. See [](#reading-math).
+- A chart whose points are labelled with their values, as Highcharts charts are, can be read point by point with **Explore chart**. See [](#reading-charts).
 
 Note: Some speech engines, such as Gryphon, stop only between the pieces of text they receive. If speech of the next item starts late after you swipe away from a long paragraph, turn on **Speech** > **Send long text a sentence at a time**. See [](#speech-pronunciation).
 
@@ -96,7 +100,7 @@ With **Reading controls** > **Change reading control automatically** on, SandFly
 
 ### Browse mode {#web-browse-mode}
 
-Browse mode changes what the keys of a physical keyboard and the commands of a braille display do. With browse mode on, single keys move by element, such as H for the next heading, instead of going to the page. With browse mode off, keys go to the page, for typing in text fields and for controls that use the arrow keys. SandFly reads "Browse mode on" or "Browse mode off" and plays a sound when it changes. **Verbosity** > **Announce browse mode on or off** turns off the announcements; the sounds still play.
+Browse mode changes what the keys of a physical keyboard and the commands of a braille display do. With browse mode on, single keys move by element, such as H for the next heading, instead of going to the page. With browse mode off, keys go to the page, for typing in text fields and for controls that use the arrow keys. SandFly says "Browse mode on" or "Browse mode off" when it changes. **Verbosity** > **Announce browse mode on or off** sets **Play sound** to play a sound instead, or **Off**.
 
 To turn browse mode on or off, use the command **Turn browse mode on or off**, in the **Web** category, which you can assign to a gesture. Each keymap also has a keyboard shortcut for it. See [](#keyboards).
 
@@ -104,7 +108,7 @@ In browse mode, the fast search key with a letter or digit moves to the next ite
 
 These settings are on the **Navigation** screen:
 
-- **Smart browse mode**: turns browse mode on or off for the focused item. On by default. SandFly turns browse mode on when focus moves onto an item in web content, and off on text fields and on controls that use the arrow keys, such as sliders, list boxes, menu bars, menus, tree views, grids, combo boxes and spin buttons. When a keyboard command moves SandFly focus to one of these items, input focus moves there too. When you turn browse mode off yourself in web content, moving focus within the web content doesn't turn it back on. Browse mode is also turned off when input focus moves to a text field or slider in an app.
+- **Smart browse mode**: turns browse mode on or off for the focused item. On by default. SandFly turns browse mode on when focus moves onto an item in web content, and off on text fields and on controls that use the arrow keys, such as sliders, list boxes, menu bars, menus, tree views, grids, combo boxes and spin buttons. When a keyboard command moves SandFly focus to one of these items, input focus moves there too. Where **Keyboard shortcuts** > **Keymap behavior** > **Start editing text fields** is **On Tab or activation** or **On activation**, or while arrow key navigation is on, a text field reached with the keyboard doesn't get input focus, and browse mode stays on until you activate the field or type into it; see [](#keyboards-text-field-editing). When you turn browse mode off yourself in web content, moving focus within the web content doesn't turn it back on. Browse mode is also turned off when input focus moves to a text field or slider in an app.
 - **Remember browse mode in each app**: SandFly keeps browse mode as you last turned it on or off in each app. In an app where you haven't turned it on or off, browse mode is off, unless **Smart browse mode** turns it on in web content. Off by default.
 
 ### Lists of elements and addresses {#web-lists}

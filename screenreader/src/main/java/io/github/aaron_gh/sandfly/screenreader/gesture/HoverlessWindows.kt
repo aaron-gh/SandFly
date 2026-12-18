@@ -26,6 +26,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Filter
+import io.github.aaron_gh.sandfly.utils.LynxCards
 import io.github.aaron_gh.sandfly.utils.Role
 import io.github.aaron_gh.sandfly.utils.WebInterfaceUtils
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
@@ -303,13 +304,11 @@ object HoverlessWindows {
 
   /**
    * Returns the root of [focusable]'s window if [focusable] is a silent cover: a view with nothing
-   * to speak, or a pager or list read only as its role, such as "Page", covering most of an app
-   * window that holds the finger's start position. Otherwise null.
+   * to speak, a pager or list read only as its role, such as "Page", or a view that reads only text
+   * that other items show, covering most of an app window that holds the finger's start position.
+   * Otherwise null.
    */
   private fun isSilentCover(focusable: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
-    if (!focusable.isScrollable && AccessibilityNodeInfoUtils.isSpeakingNode(focusable, null)) {
-      return null
-    }
     val window = AccessibilityNodeInfoUtils.getWindow(focusable) ?: return null
     if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
       return null
@@ -322,13 +321,122 @@ object HoverlessWindows {
     ) {
       return null
     }
+    if (
+      !focusable.isScrollable &&
+        AccessibilityNodeInfoUtils.isSpeakingNode(focusable, null) &&
+        !speaksOnlyTextOfOtherItems(focusable, windowBounds)
+    ) {
+      return null
+    }
     return window.root
   }
 
   /**
-   * Whether [node] is a silent cover of its window: a view with nothing to speak, or a pager or
-   * list read only as its role, covering most of an app window. TikTok's first item in its window
-   * is such a frame, read as "Unlabelled" whenever the app opens.
+   * Whether [cover] reads only text that other items read: it has no label or state of its own,
+   * and each text it reads, from visible descendants with no focus of their own, is read by a
+   * visible item with a focus of its own that is smaller than most of [windowBounds]. Touching that
+   * item reads the text, so the cover itself has nothing to say.
+   *
+   * An item reads a text when its own text or content description holds it. A text field that
+   * can't be focused, under the bounds of such an item, is read by that item too: it only shows
+   * what the item opens, like TikTok's "Add comment..." field under its comment bar. Any other text,
+   * a state, a check state or a card label that the cover reads, or text not found within
+   * [MAX_READ_NODES] nodes, counts as the cover's own.
+   *
+   * TikTok's video page opened from a profile or a search has a clickable frame as large as the
+   * window around the feed's page, whose only text is the "Add comment..." field at its bottom. The
+   * field can't be focused, and the comment bar drawn over it can, though the bar has no text of
+   * its own. The frame was read as "Add comment..., Edit box" when the video opened and for every
+   * touch on the video.
+   */
+  @VisibleForTesting
+  @JvmStatic
+  fun speaksOnlyTextOfOtherItems(cover: AccessibilityNodeInfoCompat, windowBounds: Rect): Boolean {
+    if (readsSomethingOfItsOwn(cover) || hasLabel(cover)) {
+      return false
+    }
+    val queue = ArrayDeque<AccessibilityNodeInfoCompat>()
+    for (i in 0 until cover.childCount) {
+      cover.getChild(i)?.let(queue::add)
+    }
+    val items = ArrayList<Pair<Rect, String>>()
+    val texts = ArrayList<AccessibilityNodeInfoCompat>()
+    var read = 0
+    while (queue.isNotEmpty()) {
+      if (++read > MAX_READ_NODES) {
+        return false
+      }
+      val node = queue.removeFirst()
+      // The cover doesn't read what can't be seen, as in AccessibilityNodeInfoUtils.isSpeakingNode.
+      if (!AccessibilityNodeInfoUtils.isVisible(node)) {
+        continue
+      }
+      // An item of its own reads its own text; the cover doesn't read it.
+      if (AccessibilityNodeInfoUtils.takesFocusWhenVisible(node)) {
+        val bounds = Rect().also(node::getBoundsInScreen)
+        // A view as large as the window, such as TikTok's "Video", isn't where any text is shown.
+        if (!coversMostOf(bounds, windowBounds)) {
+          items.add(bounds to "${node.text ?: ""}\n${node.contentDescription ?: ""}")
+        }
+        continue
+      }
+      if (readsSomethingOfItsOwn(node)) {
+        return false
+      }
+      if (hasLabel(node)) {
+        texts.add(node)
+      }
+      for (i in 0 until node.childCount) {
+        node.getChild(i)?.let(queue::add)
+      }
+    }
+    if (texts.isEmpty()) {
+      return false
+    }
+    val readByItems = texts.all { text -> items.any { item -> itemReads(item, text) } }
+    if (readByItems) {
+      LogUtils.v(TAG, "The cover reads only text that other items read: %s", cover)
+    }
+    return readByItems
+  }
+
+  /** Whether [node] has text, a content description or a hint, which a view that reads it says. */
+  private fun hasLabel(node: AccessibilityNodeInfoCompat): Boolean =
+    !TextUtils.isEmpty(node.text) ||
+      !TextUtils.isEmpty(node.contentDescription) ||
+      !TextUtils.isEmpty(node.hintText)
+
+  /**
+   * Whether [node] has a state, a check state, a range or a card label, which a view that reads it
+   * says, as AccessibilityNodeInfoUtils.isSpeakingNode counts it.
+   */
+  private fun readsSomethingOfItsOwn(node: AccessibilityNodeInfoCompat): Boolean =
+    !TextUtils.isEmpty(node.stateDescription) ||
+      node.isCheckable ||
+      node.rangeInfo != null ||
+      LynxCards.label(node) != null
+
+  /**
+   * Whether the item with [item]'s bounds and label reads [text]: its label holds each of the text's
+   * text, content description and hint, or [text] is a text field that can't be focused under the
+   * item's bounds.
+   */
+  private fun itemReads(item: Pair<Rect, String>, text: AccessibilityNodeInfoCompat): Boolean {
+    val (bounds, label) = item
+    val parts = listOf(text.text, text.contentDescription, text.hintText).filterNot(TextUtils::isEmpty)
+    if (parts.all { label.contains(it.toString()) }) {
+      return true
+    }
+    return Role.getRole(text) == Role.ROLE_EDIT_TEXT &&
+      !text.isFocusable &&
+      bounds.contains(Rect().also(text::getBoundsInScreen))
+  }
+
+  /**
+   * Whether [node] is a silent cover of its window: a view with nothing to speak, a pager or list
+   * read only as its role, or a view that reads only text that other items show, covering most of
+   * an app window. TikTok's first item in its window is such a frame, read as "Unlabelled" whenever
+   * the app opens.
    */
   @JvmStatic
   fun coversWindowSilently(node: AccessibilityNodeInfoCompat): Boolean {
@@ -336,16 +444,18 @@ object HoverlessWindows {
     // silent.
     val readOnlyAsRole =
       node.isScrollable && TextUtils.isEmpty(node.text) && TextUtils.isEmpty(node.contentDescription)
-    if (!readOnlyAsRole && AccessibilityNodeInfoUtils.isSpeakingNode(node, null)) {
-      return false
-    }
     val window = AccessibilityNodeInfoUtils.getWindow(node) ?: return false
     if (window.type != AccessibilityWindowInfo.TYPE_APPLICATION) {
       return false
     }
     val windowBounds = Rect().also(window::getBoundsInScreen)
     val nodeBounds = Rect().also(node::getBoundsInScreen)
-    return coversMostOf(nodeBounds, windowBounds)
+    if (!coversMostOf(nodeBounds, windowBounds)) {
+      return false
+    }
+    return readOnlyAsRole ||
+      !AccessibilityNodeInfoUtils.isSpeakingNode(node, null) ||
+      speaksOnlyTextOfOtherItems(node, windowBounds)
   }
 
   /**

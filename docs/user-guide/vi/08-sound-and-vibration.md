@@ -11,7 +11,6 @@ Nhóm **Âm thanh** của **Âm thanh và kiểu rung** có các chế độ cà
 - **Phản hồi bằng âm thanh**: phát âm thanh SandFly. Bật theo mặc định. Khi tùy chọn này tắt, rung vẫn phát.
 - **Âm lượng phản hồi bằng âm thanh**: âm lượng của âm thanh, từ 5 đến 100 phần trăm theo bước 5. Mặc định là 50 phần trăm.
 - **Chủ đề âm thanh**: mở các chủ đề âm thanh đã cài đặt, âm thanh chế độ điều khiển và âm thanh 3D. Xem [](#sound-themes).
-- **Âm thanh Có thao tác**: thời điểm phát âm thanh **Có thao tác**: **Tắt**, **Khi mục được tập trung** (mặc định) hoặc **Sau khi đọc mục**. Xem [](#sound-actions-available).
 
 Phím tắt **Bật hoặc tắt tính năng phản hồi bằng âm thanh (âm báo)** bật hoặc tắt **Phản hồi bằng âm thanh**. Xem [](#appendix-keyboard-shortcuts).
 
@@ -59,14 +58,14 @@ Các âm thanh, theo tên hiển thị trong **Âm thanh và rung riêng lẻ** 
 | **Đường liên kết** | Một đường liên kết trong văn bản. |
 | **Văn bản được định dạng** | Văn bản được định dạng, chẳng hạn như in đậm. |
 | **Biểu tượng cảm xúc** | Sau một biểu tượng cảm xúc, khi **Độ chi tiết** > **Sau tên biểu tượng cảm xúc** được đặt thành **Phát âm thanh**. Không có rung tích hợp; chủ đề âm thanh có thể thêm rung. Xem [](#verbosity-emoji). |
-| **Màn hình tắt** và **Màn hình bật** | Màn hình tắt hoặc bật. |
+| **Màn hình tắt** và **Màn hình bật** | Màn hình tắt hoặc bật. **Màn hình tắt** phát khi **Độ chi tiết** > **Bật và tắt màn hình** > **Màn hình tắt** được đặt thành **Phát âm thanh**. Xem [](#verbosity-screen-on-off). |
 | **Đã ẩn màn hình** và **Đã hiện màn hình** | Màn hình bị ẩn, hoặc hiển thị lại. Xem [](#display). |
 | **Đang tải** | Nội dung mô tả hoặc kết quả khác đang tải. |
 | **Đang tải mô hình AI trên thiết bị** | Mô hình AI trên thiết bị đang tải. |
-| **Bật chế độ duyệt** và **Tắt chế độ duyệt** | Chế độ duyệt web bật hoặc tắt. Xem [](#web). |
-| **Bàn phím đã mở** và **Bàn phím đã đóng** | Bàn phím ảo mở hoặc đóng. |
+| **Bật chế độ duyệt** và **Tắt chế độ duyệt** | Chế độ duyệt web bật hoặc tắt, khi **Độ chi tiết** > **Announce browse mode on or off** được đặt thành **Phát âm thanh**. Xem [](#web). |
+| **Bàn phím đã mở** và **Bàn phím đã đóng** | Bàn phím ảo mở hoặc đóng, khi **Độ chi tiết** > **Thông báo khi bàn phím hiện hoặc ẩn** được đặt thành **Phát âm thanh**. |
 | **Thông báo của SandFly** | SandFly đăng thông báo trên một kênh thông báo không có âm thanh. |
-| **Đã sạc đầy** | Pin đã sạc đầy, khi **Thông báo khi sạc đầy** bật. Xem [](#verbosity-announcements). |
+| **Đã sạc đầy** | Pin đã sạc đầy, khi **Độ chi tiết** > **Thông báo khi sạc đầy** được đặt thành **Phát âm thanh**. Xem [](#verbosity-announcements). |
 | **Trình đơn hình tròn** | Các mục của trình đơn hình tròn, tám nốt nhạc. |
 | **Đã kết nối màn hình chữ nổi**, **Đã ngắt kết nối màn hình chữ nổi**, **Lệnh chữ nổi không thành công**, **Bật tự động cuộn chữ nổi**, **Tắt tự động cuộn chữ nổi** và **Đã hiệu chỉnh bàn phím chữ nổi** | Màn hình chữ nổi và bàn phím chữ nổi. Xem [](#braille). |
 | **Âm thanh chế độ điều khiển: nút** đến **Âm thanh chế độ điều khiển: mục dạng cây** | Âm thanh chế độ điều khiển, mỗi loại chế độ điều khiển một âm thanh. Xem [](#sound-control-sounds). |
@@ -85,13 +84,12 @@ SandFly không phát âm thanh khi cử chỉ bắt đầu hoặc kết thúc. T
 
 Âm thanh này không có rung tích hợp; chủ đề âm thanh có thể thêm rung.
 
-**Âm thanh và kiểu rung** > **Âm thanh Có thao tác** đặt thời điểm phát:
+**Độ chi tiết** > **Có thao tác** đặt thời điểm phát:
 
-- **Tắt**: âm thanh không phát.
-- **Khi mục được tập trung**: sau âm thanh tiêu điểm. Tùy chọn mặc định. Rung do chủ đề thêm vào phát thay cho rung tiêu điểm.
-- **Sau khi đọc mục**: khi nội dung mô tả của mục đã được đọc đến hết. Nếu bạn di chuyển tiếp trước đó, âm thanh không phát. Khi lời nói tắt hoặc bị tập lệnh tắt tiếng, âm thanh phát sau âm thanh tiêu điểm.
-
-Để SandFly đọc "Có thao tác" sau các mục như vậy, xem [](#verbosity-items).
+- **Phát âm thanh khi mục được tập trung**: sau âm thanh tiêu điểm. Tùy chọn mặc định. Rung do chủ đề thêm vào phát thay cho rung tiêu điểm.
+- **Phát âm thanh sau khi đọc mục**: khi nội dung mô tả của mục đã được đọc đến hết. Nếu bạn di chuyển tiếp trước đó, âm thanh không phát. Khi lời nói tắt hoặc bị tập lệnh tắt tiếng, âm thanh phát sau âm thanh tiêu điểm.
+- **Đọc**: SandFly đọc "Có thao tác" sau mục, và âm thanh không phát. Xem [](#verbosity-items).
+- **Tắt**: không phát âm thanh và không đọc.
 
 #### Tiếng tích khi cuộn {#sound-scroll-ticks}
 

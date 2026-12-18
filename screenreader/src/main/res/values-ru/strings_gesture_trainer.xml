@@ -307,4 +307,29 @@
     <string name="gesture_trainer_try_gesture">Попробовать жест</string>
     <string name="gesture_trainer_advice_tap_hold">Пальцы отрываются слишком рано при последнем касании. Меньшее значение параметра «<xliff:g id="setting">%1$s</xliff:g>» допускает более короткое удержание.</string>
     <string name="gesture_trainer_finding_tap_both_halves">Пальцы нажали в обеих половинах экрана.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Удерживаемый палец оторвался раньше, чем остальные завершили жест.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Остальные пальцы коснулись экрана через <xliff:g id="ms">%1$d</xliff:g> мс после удерживаемого, а он должен лежать не менее <xliff:g id="limit">%2$d</xliff:g> мс до них.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Пальцев кроме удерживаемого: <xliff:g id="fingers">%1$d</xliff:g> вместо <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Удерживаемый палец был в <xliff:g id="zone">%1$s</xliff:g>, а в этом упражнении его нужно держать в <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_group_hold_zones">Удержание в половине или четверти, затем жест</string>
+    <string name="gesture_trainer_how_hold_along">Начните не далее <xliff:g id="edge_width">%2$d</xliff:g> мм <xliff:g id="edge">%1$s</xliff:g>, коснитесь экрана одним пальцем и ведите его <xliff:g id="direction">%3$s</xliff:g> вдоль края не менее <xliff:g id="mm">%4$d</xliff:g> мм, затем оторвите.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Коснитесь экрана <xliff:g id="fingers">%1$s</xliff:g> и проведите <xliff:g id="first">%2$s</xliff:g> примерно на 2 см, затем, не отрывая, ведите прямо обратно <xliff:g id="second">%3$s</xliff:g> примерно на 2 см и оторвите.</string>
+    <string name="gesture_trainer_how_hold_corner">Коснитесь <xliff:g id="taps">%1$s</xliff:g> одним пальцем в <xliff:g id="corner">%2$s</xliff:g> углу экрана, не далее <xliff:g id="size">%3$d</xliff:g> мм от обоих краёв, и быстро оторвите.</string>
+    <string name="gesture_trainer_how_hold_edge">Начните не далее <xliff:g id="edge_width">%2$d</xliff:g> мм <xliff:g id="edge">%1$s</xliff:g>, коснитесь экрана одним пальцем и ведите его <xliff:g id="direction">%3$s</xliff:g> в сторону центра экрана не менее <xliff:g id="mm">%4$d</xliff:g> мм, затем оторвите.</string>
+    <string name="gesture_trainer_how_hold_end">Удерживаемый палец отнимайте последним.</string>
+    <string name="gesture_trainer_how_hold_start">Удерживайте один палец на экране, подальше от краёв, не двигая им. Минимум через <xliff:g id="ms">%1$d</xliff:g> мс, не отрывая его, выполните остальную часть жеста другими пальцами.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Удерживайте один палец в <xliff:g id="zone">%1$s</xliff:g> экрана, подальше от краёв, не двигая им. Минимум через <xliff:g id="ms">%2$d</xliff:g> мс, не отрывая его, выполните остальную часть жеста другими пальцами.</string>
+    <string name="gesture_trainer_how_hold_swipe">Коснитесь экрана <xliff:g id="fingers">%1$s</xliff:g> и проведите <xliff:g id="direction">%2$s</xliff:g> по прямой не менее <xliff:g id="mm">%3$d</xliff:g> мм, затем оторвите.</string>
+    <string name="gesture_trainer_measure_hold_first">удерживаемый палец опустился на <xliff:g id="ms">%1$d</xliff:g> мс раньше остальных</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Держите первый палец на экране, пока остальные не выполнят жест целиком и не оторвутся.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Опустите первый палец и немного подождите, прежде чем остальные коснутся экрана.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Опускайте удерживаемый палец глубоко в ту половину или четверть, которую называет упражнение, подальше от середины экрана.</string>
+    <string name="gesture_trainer_zone_bottom_half">нижней половине</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">левой нижней четверти</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">правой нижней четверти</string>
+    <string name="gesture_trainer_zone_left_half">левой половине</string>
+    <string name="gesture_trainer_zone_right_half">правой половине</string>
+    <string name="gesture_trainer_zone_top_half">верхней половине</string>
+    <string name="gesture_trainer_zone_top_left_quarter">левой верхней четверти</string>
+    <string name="gesture_trainer_zone_top_right_quarter">правой верхней четверти</string>
 </resources>

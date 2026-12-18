@@ -11,9 +11,8 @@ The **Sounds** group of **Sound and vibration** has these settings:
 - **Sound feedback**: plays the SandFly sounds. On by default. With it off, vibrations still play.
 - **Sound feedback volume**: the volume of the sounds, from 5 to 100 percent in steps of 5. The default is 50 percent. Activate the slider to enter an exact percentage.
 - **Sound themes**: opens the installed sound themes, control sounds and 3D audio. See [](#sound-themes).
-- **Actions available sound**: when the **Actions available** sound plays: **Off**, **When the item gets focus**, the default, or **After the item is spoken**. See [](#sound-actions-available).
 
-The **Turn sound feedback (earcons) on or off** keyboard shortcut turns **Sound feedback** on or off. See [](#appendix-keyboard-shortcuts).
+The **Turn sound feedback (earcons) on or off** command, in the **Speech** group of commands, turns **Sound feedback** on or off. It has a default keyboard shortcut. See [](#appendix-keyboard-shortcuts).
 
 To turn off a single sound and keep the rest, see [](#sound-individual).
 
@@ -31,6 +30,8 @@ The **Vibration** group of **Sound and vibration** has these settings. On device
 
 If vibrations feel weak with **Haptic effects**, choose **Pulses** and raise **Vibration strength**.
 
+SandFly vibrations play as accessibility vibrations, so the touch feedback vibration intensity in Android settings also changes their strength.
+
 The **Vibration feedback** command, in the **Speech** group of commands, turns **Vibration feedback** on or off. See [](#commands).
 
 ### Sounds and vibrations {#sound-events}
@@ -45,7 +46,7 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Focus on an actionable item** | Focus moves to an item that you can activate. |
 | **Actions available** | Focus moves to an item with actions of its app, such as Reply on a chat message. See [](#sound-actions-available). |
 | **Touching an empty area** | Your finger touches a part of the screen with no item. |
-| **Click** | An item is activated. |
+| **Click** | An item is activated. Keys of on-screen keyboards play no click sound or vibration. |
 | **Long press** | An item is touched and held. |
 | **Scroll** | A list scrolls. |
 | **Entering a list** and **Leaving a list** | Focus moves into or out of a list. |
@@ -61,15 +62,15 @@ The sounds, by the names shown in **Individual sounds and vibrations** and in th
 | **Link** | A link in text. |
 | **Formatted text** | Formatted text, such as bold. |
 | **Emoji** | After an emoji, with **Verbosity** > **After emoji names** set to **Play a sound**. No built-in vibration; a sound theme can give it one. See [](#verbosity-emoji). |
-| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. |
-| **Unlock** | The phone is unlocked. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
+| **Screen off** and **Screen on** | The screen turns off or on, in every ringer mode. **Screen off** plays with **Verbosity** > **Screen on and off** > **Screen off** set to **Play sound**. **Screen on** plays when the screen turns on, before the phone is unlocked. Not on watches. See [](#verbosity-screen-on-off). |
+| **Unlock** | The phone is unlocked, with **Verbosity** > **Screen on and off** > **Device unlocked** set to **Play sound**. No built-in sound or vibration; a sound theme can give it both. Not on watches. |
 | **Screen hidden** and **Screen shown** | The screen is hidden, or shown again. See [](#display). |
 | **Loading** | A description or other result is loading. |
 | **On-device AI model loading** | The on-device AI model is loading. |
-| **Browse mode on** and **Browse mode off** | Browse mode turns on or off. See [](#web). |
-| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes. |
+| **Browse mode on** and **Browse mode off** | Browse mode turns on or off, with **Verbosity** > **Announce browse mode on or off** set to **Play sound**. See [](#web). |
+| **Keyboard opened** and **Keyboard closed** | An on-screen keyboard opens or closes, with **Verbosity** > **Announce keyboard shown or hidden** set to **Play sound**. |
 | **SandFly notification** | SandFly posts a notification on a notification channel without a sound. |
-| **Full charge** | The battery is fully charged, with **Announce full charge** on. See [](#verbosity-announcements). |
+| **Full charge** | The battery is fully charged, with **Verbosity** > **Announce full charge** set to **Play sound**. See [](#verbosity-announcements). |
 | **Circle menu** | The items of the circle menu, eight notes. |
 | **Braille display connected**, **Braille display disconnected**, **Braille command failed**, **Braille auto scroll on**, **Braille auto scroll off** and **Braille keyboard calibrated** | Braille displays and the braille keyboard. See [](#braille). |
 | **Control sound: button** to **Control sound: tree item** | Control sounds, one for each kind of control. See [](#sound-control-sounds). |
@@ -89,13 +90,12 @@ The **Actions available** sound plays for an item with actions of its app beyond
 
 The sound has no built-in vibration; a sound theme can give it one.
 
-**Sound and vibration** > **Actions available sound** sets when it plays:
+**Verbosity** > **Actions available** sets when it plays:
 
-- **Off**: the sound doesn't play.
-- **When the item gets focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
-- **After the item is spoken**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play. While speech is off or muted by a script, it plays after the focus sound.
-
-To have SandFly say "Actions available" after such items, see [](#verbosity-items).
+- **Play sound on focus**: after the focus sound. The default. A vibration that the theme gives it plays in place of the focus vibration.
+- **Play sound after speech**: once the description of the item has been spoken to the end. If you move on before then, it doesn't play. While speech is off or muted by a script, it plays after the focus sound.
+- **Speak**: SandFly says "Actions available" after the item, and the sound doesn't play. See [](#verbosity-items).
+- **Off**: neither.
 
 #### Ticks while scrolling {#sound-scroll-ticks}
 
@@ -184,11 +184,11 @@ The sound list also has sounds that **Individual sounds and vibrations** doesn't
 
 Below the built-in sounds, **Sounds** lists events that have no built-in sound. They play only a sound that you choose or that a theme gives them, so nothing changes until you choose one. Their summary shows **No sound** or **Theme sound**. **No sound** removes the sound. They have no vibration and no switch in **Individual sounds and vibrations**.
 
-- **Typing**: **Character typed**, **Capital letter typed**, **Space typed**, **New line typed**, **Character typed in a password field** and **Character deleted**. They play for every keyboard, on-screen or physical, except the braille keyboard, which has its own typing sounds. A word that a keyboard replaces, such as a correction or a suggestion, plays no typing sound.
+- **Typing**: **Character typed**, **Capital letter typed**, **Space typed**, **New line typed**, **Character typed in a password field** and **Character deleted**. They play for every keyboard, on-screen or physical, except the braille keyboard, which has its own typing sounds. A word that a keyboard replaces, such as a correction or a suggestion, plays no typing sound. While **Character typed in a password field** plays, SandFly doesn't say "bullet" for each character typed in a password field.
 - **Text editing**: **Text deleted**, for more than one character deleted at once; **Text cut**, **Text copied** and **Text pasted**, for the **Cut**, **Copy** and **Paste** commands of SandFly.
 - **Moving through text**: **Move by character**, **Move by word**, **Move by line** and **Move by paragraph**. In a text field being edited, the sound plays in place of **Insertion point moved**.
-- **Focused item**: **Heading**, **Bold text** and **Italic text** (text with a bold or italic part), **Disabled item**, **Checked** and **Not checked** (checkboxes and radio buttons), **Switch on** and **Switch off** (switches and toggle buttons), and **First item in a list** and **Last item in a list**. They play with the focus sound. **Checked**, **Not checked**, **Switch on** and **Switch off** also play when a click changes the state. The last item of a list counts only when the app gives the number of items.
-- **Screen changes**: **Dialog opened**; **Pop-up opened** and **Pop-up closed**, for pop-up menus, drop-down lists and the options of an app on the home screen; **Expanded** and **Collapsed**, when a click expands or collapses an item; **Progress complete**, when a progress bar that SandFly follows reaches 100%. **Pop-up closed** plays only for a pop-up in a window of its own.
+- **Focused item**: **Heading**, **Bold text** and **Italic text** (text with a bold or italic part), **Disabled item**, **Checked** and **Not checked** (checkboxes and radio buttons), **Switch on** and **Switch off** (switches and toggle buttons), and **First item in a list** and **Last item in a list**. They play with the focus sound. **Checked**, **Not checked**, **Switch on** and **Switch off** also play when a click changes the state, and when a quick settings tile reports its new state after the click. The last item of a list counts only when the app gives the number of items.
+- **Screen changes**: **Dialog opened**; **Pop-up opened** and **Pop-up closed**, for pop-up menus, drop-down lists and the options of an app on the home screen; **Expanded** and **Collapsed**, when a click expands or collapses an item; **Progress complete**, when a progress bar that SandFly follows reaches 100%. **Pop-up closed** plays only for a pop-up in a window of its own. Pop-ups of the on-screen keyboard play neither.
 - **SandFly**: **SandFly on** and **SandFly off**, **Speech on** and **Speech off** (the **Turn speech on or off** command), **Direct touch on** and **Direct touch off**, **Automatic translation on** and **Automatic translation off** (the **Automatic translation** reading control), and **Speech translated**, when automatic translation translates speech or a notification.
 
 #### Choose sounds from a folder {#sound-themes-folder}
@@ -326,7 +326,7 @@ Other audio keeps its volume while SandFly speech plays on another output, such 
 **Audio output** > **Low-latency audio** plays SandFly sounds and speech through the fastest audio path of the device, so they start sooner. It's on by default on phones and tablets and off by default on watches. If speech or sounds break up or sound wrong, turn it off.
 
 - Speech uses the fast path on Android 11 and later. On earlier versions, only sounds use it.
-- Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio.
+- Speech plays the usual way during calls, shortly after a call starts or ends, while an app records with the microphone, and with speech engines that play their own audio. While a call rings, speech uses the fast path, which keeps it off the earpiece.
 - Resuming speech mid-word after a pause needs **Low-latency audio**. See [](#speech-pause). With it off, voice effects work only where the device supports them as an audio effect. See [](#voice-effects).
 
 ### Keep Bluetooth devices awake {#sound-bluetooth-keep-awake}

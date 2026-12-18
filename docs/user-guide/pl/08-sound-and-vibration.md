@@ -11,7 +11,6 @@ W grupie **Dźwięki** na ekranie **Dźwięk i wibracje** znajdziesz poniższe u
 - **Sygnał dźwiękowy** włącza dźwięki SandFly. Jest domyślnie włączony. Po wyłączeniu nadal działają wibracje.
 - **Głośność sygnału dźwiękowego** pozwala ustawić od 5% do 100%, co pięć punktów procentowych. Domyślna wartość to 50%.
 - **Tematy dźwiękowe** otwierają listę zainstalowanych tematów, ustawienia dźwięków kontrolek i dźwięku przestrzennego. Zobacz [](#sound-themes).
-- **Dźwięk „Dostępne czynności”** określa, kiedy słychać dźwięk **Dostępne czynności**. Możesz wybrać **Wyłączony**, **Po ustawieniu fokusu na elemencie** (domyślnie) lub **Po odczytaniu elementu**. Zobacz [](#sound-actions-available).
 
 Skrót klawiszowy **Włącz lub wyłącz sygnał dźwiękowy (ikony audio)** przełącza opcję **Sygnał dźwiękowy**. Zobacz [](#appendix-keyboard-shortcuts).
 
@@ -59,14 +58,14 @@ Poniższe nazwy znajdziesz w ustawieniach **Poszczególne dźwięki i wibracje**
 | **Link** | W tekście jest link. |
 | **Sformatowany tekst** | Tekst ma formatowanie, np. pogrubienie. |
 | **Emoji** | Po emoji, gdy w opcji **Szczegółowość** > **Po nazwach emoji** wybrano **Odtwórz dźwięk**. Brak wbudowanej wibracji. Temat dźwiękowy może ją dodać. Zobacz [](#verbosity-emoji). |
-| **Ekran wyłączony** i **Ekran włączony** | Ekran się wyłącza lub włącza. |
+| **Ekran wyłączony** i **Ekran włączony** | Ekran się wyłącza lub włącza. **Ekran wyłączony** słychać, gdy w opcji **Szczegółowość** > **Włączanie i wyłączanie ekranu** > **Ekran wyłączony** wybrano **Odtwórz dźwięk**. Zobacz [](#verbosity-screen-on-off). |
 | **Ekran ukryty** i **Ekran widoczny** | Ekran zostaje ukryty lub ponownie pokazany. Zobacz [](#display). |
 | **Wczytywanie** | Trwa wczytywanie opisu lub innego wyniku. |
 | **Ładowanie modelu AI na urządzeniu** | Trwa wczytywanie lokalnego modelu AI. |
-| **Tryb przeglądania włączony** i **Tryb przeglądania wyłączony** | Włączasz lub wyłączasz tryb przeglądania. Zobacz [](#web). |
-| **Wyświetlenie klawiatury** i **Ukrycie klawiatury** | Klawiatura ekranowa się otwiera lub zamyka. |
+| **Tryb przeglądania włączony** i **Tryb przeglądania wyłączony** | Włączasz lub wyłączasz tryb przeglądania, a w opcji **Szczegółowość** > **Announce browse mode on or off** wybrano **Odtwórz dźwięk**. Zobacz [](#web). |
+| **Wyświetlenie klawiatury** i **Ukrycie klawiatury** | Klawiatura ekranowa się otwiera lub zamyka, a w opcji **Szczegółowość** > **Informowanie o pokazaniu lub ukryciu klawiatury** wybrano **Odtwórz dźwięk**. |
 | **Powiadomienie SandFly** | SandFly publikuje powiadomienie w kategorii bez przypisanego dźwięku. |
-| **Pełne naładowanie** | Bateria jest w pełni naładowana i włączono **Informuj o pełnym naładowaniu**. Zobacz [](#verbosity-announcements). |
+| **Pełne naładowanie** | Bateria jest w pełni naładowana, a w opcji **Szczegółowość** > **Informuj o pełnym naładowaniu** wybrano **Odtwórz dźwięk**. Zobacz [](#verbosity-announcements). |
 | **Menu kołowe** | Wybierasz jedną z pozycji menu kołowego, sygnalizowanych ośmioma dźwiękami. |
 | **Monitor brajlowski połączony**, **Monitor brajlowski odłączony**, **Polecenie brajlowskie nie powiodło się**, **Automatyczne przewijanie brajla włączone**, **Automatyczne przewijanie brajla wyłączone** i **Klawiatura brajlowska skalibrowana** | Zdarzenia monitora i klawiatury brajlowskiej. Zobacz [](#braille). |
 | Od **Dźwięk kontrolki: przycisk** po **Dźwięk kontrolki: element drzewa** | Dźwięki poszczególnych typów kontrolek. Zobacz [](#sound-control-sounds). |
@@ -85,13 +84,12 @@ Dźwięk **Dostępne czynności** sygnalizuje, że poza zwykłą obsługą eleme
 
 SandFly domyślnie nie wibruje przy tym dźwięku. Temat dźwiękowy może dodać wibrację.
 
-Opcja **Dźwięk i wibracje** > **Dźwięk „Dostępne czynności”** określa, kiedy odtworzyć dźwięk.
+Opcja **Szczegółowość** > **Dostępne czynności** określa, kiedy odtworzyć dźwięk.
 
-- **Wyłączony** pomija ten dźwięk.
-- **Po ustawieniu fokusu na elemencie** odtwarza sygnał po dźwięku fokusu. To ustawienie domyślne. Jeśli temat nadaje mu wibrację, zastępuje ona wibrację fokusu.
-- **Po odczytaniu elementu** odtwarza sygnał po przeczytaniu pełnego opisu. Jeśli przejdziesz dalej wcześniej, sygnału nie będzie.
-
-Aby SandFly odczytywał słowa „Dostępne czynności”, zobacz [](#verbosity-items).
+- **Odtwórz dźwięk przy fokusie** odtwarza sygnał po dźwięku fokusu. To ustawienie domyślne. Jeśli temat nadaje mu wibrację, zastępuje ona wibrację fokusu.
+- **Odtwórz dźwięk po odczytaniu** odtwarza sygnał po przeczytaniu pełnego opisu. Jeśli przejdziesz dalej wcześniej, sygnału nie będzie. Gdy mowa jest wyłączona lub wyciszona przez skrypt, sygnał gra po dźwięku fokusu.
+- **Odczytuj**: SandFly odczytuje „Dostępne czynności” po elemencie, a dźwięk nie gra. Zobacz [](#verbosity-items).
+- **Wyłączone** pomija dźwięk i komunikat.
 
 #### Krótkie sygnały podczas przewijania {#sound-scroll-ticks}
 

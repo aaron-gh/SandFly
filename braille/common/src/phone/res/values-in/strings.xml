@@ -173,4 +173,5 @@
   <string name="reverse_slate_and_stylus">Mode reglet dan stilus terbalik</string>
   <string name="reverse_slate_and_stylus_detail">Pegang perangkat tegak menghadap Anda, titik 1 2 3 di kiri dan 4 5 6 di kanan (mode reglet dan stilus terbalik)</string>
   <string name="braille_cell_no_dots">Tidak ada titik</string>
+  <string name="code_user_facing_name_georgian">Georgia</string>
 </resources>

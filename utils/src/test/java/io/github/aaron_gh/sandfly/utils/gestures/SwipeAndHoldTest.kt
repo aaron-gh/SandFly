@@ -42,9 +42,12 @@ class SwipeAndHoldTest {
   private val pixelsPerCm = context.resources.displayMetrics.xdpi / 2.54f
   private val completed = mutableListOf<Int>()
   private var assigned = true
+  private var onLift = false
   private val config =
     object : GestureConfigProvider {
       override fun isGestureAssigned(gestureId: Int) = assigned
+
+      override fun swipeHoldRunsOnLift(holdGestureId: Int) = onLift
     }
   private val manifold by lazy {
     GestureManifold(
@@ -122,6 +125,86 @@ class SwipeAndHoldTest {
     rest(1_000L)
     send(MotionEvent.ACTION_UP)
     assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_aRestWaitsForTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold + 200)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_aShortRestIsTheSwipe() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold / 4)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(false, completed.contains(HOLD_RIGHT))
+  }
+
+  @Test
+  fun withRunAfterLifting_movingOnAfterTheHold_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold + 50)
+    move(-2f, 0f)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_movingOnAfterALongRest_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(1_000L)
+    move(0f, 2f)
+    move(2f, 0f)
+    assertEquals(emptyList<Int>(), completed)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_movingOnAfterARestWithoutMoves_isTheHoldAtTheLift() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    waitMs(hold + 50)
+    move(0f, -2f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_RIGHT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_rightThenPauseShorterThanTheHoldThenLeft_isRightThenLeft() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(2f, 0f)
+    rest(hold - 100)
+    move(-2f, 0f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(GESTURE_SWIPE_RIGHT_AND_LEFT), completed)
+  }
+
+  @Test
+  fun withRunAfterLifting_leftThenUpThenRestThenMove_isTheAngleHold() {
+    onLift = true
+    send(MotionEvent.ACTION_DOWN)
+    move(-2f, 0f)
+    move(0f, -2f)
+    rest(hold + 50)
+    move(2f, 0f)
+    send(MotionEvent.ACTION_UP)
+    assertEquals(listOf(HOLD_LEFT_UP), completed)
   }
 
   @Test

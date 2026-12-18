@@ -1377,8 +1377,6 @@
     <string name="title_screen_announcements_screen_off">เมื่อหน้าจอดับลง</string>
     <string name="title_screen_announcements_screen_on">เมื่อหน้าจอเปิดขึ้น</string>
     <string name="title_screen_announcements_unlock">เมื่อโทรศัพท์ถูกปลดล็อค</string>
-    <string name="title_pref_say_screen_off">พูดว่า \"หน้าจอปิดอยู่\"</string>
-    <string name="title_pref_say_device_unlocked">พูดว่า \"ปลดล็อคอุปกรณ์แล้ว\"</string>
     <string name="title_pref_announce_time">เวลา</string>
     <string name="title_pref_announce_ringer_mode">โหมดเสียงเรียกเข้า</string>
     <string name="summary_pref_announce_ringer_mode">พูดเมื่อตั้งค่าเสียงเรียกเข้าเป็นสั่นหรือปิดเสียง</string>
@@ -2020,7 +2018,6 @@
     <string name="pref_speak_list_positions_title">พูดข้อมูลรายการ</string>
     <string name="pref_speak_grid_positions_title">พูดข้อมูลตารางกริดและตาราง</string>
     <string name="pref_speak_role_without_pause_title">พูดประเภทรายการโดยไม่หยุดเว้นช่วง</string>
-    <string name="title_pref_speak_actions_available">พูดว่าการดำเนินการใช้งานได้</string>
     <string name="title_pref_overview">ใช้ภาพรวมของ SandFly</string>
     <string name="title_pref_overview_newest_last">แอปล่าสุดอยู่ด้านล่าง</string>
     <string name="title_pref_overview_columns">คอลัมน์</string>
@@ -2276,10 +2273,6 @@
     <string name="vibration_type_effects">เอฟเฟกต์ระบบสัมผัส</string>
     <string name="vibration_type_pulses">การสั่นเป็นจังหวะ</string>
     <string name="vibration_type_on_off">การสั่นแบบเปิดปิด</string>
-    <string name="title_pref_actions_available_sound">เสียงการดำเนินการใช้งานได้</string>
-    <string name="value_actions_available_sound_off">ปิด</string>
-    <string name="value_actions_available_sound_focus">เมื่อโฟกัสที่รายการ</string>
-    <string name="value_actions_available_sound_after_speech">หลังจากพูดรายการแล้ว</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

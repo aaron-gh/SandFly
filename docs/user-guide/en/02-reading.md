@@ -12,6 +12,8 @@ SandFly focus is separate from input focus, the item that receives typing from a
 
 An item can be a button, a line of text, a list row, a picture or anything else an app shows. Apps decide how their screens are divided into items. When an item contains other text, SandFly reads it all as one item, unless **Navigation** > **Focus text inside items separately** is set to a choice other than **Off**. Buttons without a label inside an item are skipped unless **Navigation** > **Focus unlabeled buttons inside items** is on. See [](#reading-navigation-settings).
 
+An item that is taller than the screen, holds headings, and has no text, state or actions of its own, such as a long answer in ChatGPT, is read as a document: its headings and paragraphs get focus in the order they are in the item. Activating a paragraph activates the item.
+
 ### Explore by touch {#reading-explore}
 
 Touch the screen and move your finger. SandFly focuses and reads the item under your finger. When your finger moves over an empty part of the screen, SandFly plays a sound.
@@ -105,7 +107,7 @@ SandFly also moves through text that an app draws itself and doesn't let screen 
 These reading controls move to the next or previous item of one kind. Swipe down for the next one and swipe up for the previous one.
 
 - **Default navigation**: one item at a time, as swiping right and left does. Not in the list by default.
-- **Headings**, **Links** and **Controls**: headings, links, and items that you can use, such as buttons and text fields. These work in apps and on web pages.
+- **Headings**, **Links** and **Controls**: headings, links, and items that you can use, such as buttons and text fields. These work in apps and on web pages. With **Links**, a swipe down from an item that has links moves to its first link before the items after it.
 - **Windows**: other windows on the screen, such as the volume controls or the navigation bar. Not in the list by default.
 - **Containers**: out of the current container to the next or previous one. Containers are lists, grids, scroll views, toolbars, tab bars, navigation bars, search bars and panes. A bar inside a bar, such as a search bar in a toolbar, counts as one. Going back moves to the start of the previous container, except on web pages. Not in the list by default.
 - **Vertical navigation**: the item below or above. See [](#reading-vertical).

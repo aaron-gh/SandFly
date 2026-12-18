@@ -16,8 +16,10 @@
 
 package io.github.aaron_gh.sandfly.screenreader.quicksettings
 
+import android.service.quicksettings.Tile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -81,6 +83,42 @@ class SystemTilesTest {
     val tiles = SystemTiles.parse(dump)
     assertEquals("Speedy", tiles["Wifi"]?.secondaryLabel)
     assertNull(tiles["bt"]?.secondaryLabel)
+  }
+
+  @Test
+  fun takesWirelessDebuggingStateFromItsSetting() {
+    // One UI's dump keeps the tile on after adb_wifi_enabled changes to 0.
+    val spec = "custom(com.android.settings/.development.qstile.DevelopmentTiles\$WirelessDebugging)"
+    val tiles =
+      mapOf(
+        spec to TileState(spec, "Wireless debugging", null, Tile.STATE_ACTIVE, isSwitch = true),
+        "wifi" to TileState("wifi", "Wi-Fi", null, Tile.STATE_ACTIVE, isSwitch = true),
+      )
+    val read = mutableListOf<String>()
+    val off = SystemTiles.withSettings(tiles) { read += it; 0 }
+    assertEquals(listOf("adb_wifi_enabled"), read)
+    assertEquals(Tile.STATE_INACTIVE, off[spec]?.state)
+    assertEquals("Wireless debugging", off[spec]?.label)
+    assertEquals(Tile.STATE_ACTIVE, off["wifi"]?.state)
+    assertEquals(listOf(spec, "wifi"), off.keys.toList())
+
+    val inactive = tiles + (spec to tiles.getValue(spec).copy(state = Tile.STATE_INACTIVE))
+    assertEquals(Tile.STATE_ACTIVE, SystemTiles.withSettings(inactive) { 1 }[spec]?.state)
+  }
+
+  @Test
+  fun keepsDumpStateWhenSettingCannotBeReadOrTileIsUnavailable() {
+    val spec = "custom(com.android.settings/.development.qstile.DevelopmentTiles\$ForceRTL)"
+    val active = mapOf(spec to TileState(spec, "Force RTL layout", null, Tile.STATE_ACTIVE, isSwitch = true))
+    assertEquals(Tile.STATE_ACTIVE, SystemTiles.withSettings(active) { null }[spec]?.state)
+    val unavailable = mapOf(spec to active.getValue(spec).copy(state = Tile.STATE_UNAVAILABLE))
+    assertEquals(Tile.STATE_UNAVAILABLE, SystemTiles.withSettings(unavailable) { 1 }[spec]?.state)
+  }
+
+  @Test
+  fun readsNoSettingsWithoutSettingTiles() {
+    val tiles = mapOf("wifi" to TileState("wifi", "Wi-Fi", null, Tile.STATE_ACTIVE, isSwitch = true))
+    assertSame(tiles, SystemTiles.withSettings(tiles) { throw AssertionError("read $it") })
   }
 
   @Test

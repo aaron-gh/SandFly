@@ -35,6 +35,9 @@ class DoubleTapAfterSwipe {
   private var item: Any? = null
   private var focusedTime = NONE
 
+  // The item that focus events last reported focused, whatever moved focus there.
+  private var focused: Any? = null
+
   // Whether the last tap waits for its second tap.
   private var firstTapWaits = false
 
@@ -45,12 +48,16 @@ class DoubleTapAfterSwipe {
   fun configure(enabled: Boolean, limitMs: Long) {
     this.enabled = enabled
     this.limitMs = limitMs
-    if (!enabled) stop()
+    if (!enabled) {
+      stop()
+      focused = null
+    }
   }
 
   /** Notes that [node] took focus at [time], from [source], a [FocusActionInfo.SourceAction]. */
   fun onFocused(source: Int, node: Any?, time: Long) {
     if (!enabled) return
+    focused = node
     when (source) {
       FocusActionInfo.LOGICAL_NAVIGATION,
       FocusActionInfo.COMMAND -> {
@@ -70,14 +77,16 @@ class DoubleTapAfterSwipe {
   }
 
   /**
-   * Notes that a one-finger swipe ran at [time] with [focused] focused, or null. The swipe may move
-   * within the focused item, such as by word or line, without focusing another item.
+   * Notes that a one-finger swipe ran at [time] with [focusedItem] focused, or null if unknown. The
+   * swipe may move within the focused item, such as by word or line, without focusing another item.
+   * Each swipe starts the time limit again.
    */
-  fun onSwipe(focused: Any?, time: Long) {
+  fun onSwipe(focusedItem: Any?, time: Long) {
     if (!enabled) return
     swipeTime = time
-    if (focused != null) {
-      item = focused
+    val node = focused ?: focusedItem ?: item
+    if (node != null) {
+      item = node
       focusedTime = time
     }
   }

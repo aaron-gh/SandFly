@@ -25,12 +25,16 @@ import android.view.KeyEvent
  * The keys NVDA on a computer holds down on this phone: turns its key messages into Android key
  * events, with the modifiers held and Caps Lock, and repeats of a held key. At most [MAX_HELD]
  * keys are held; a key pressed beyond that releases the one held longest.
+ *
+ * As Android's input dispatcher does for a physical keyboard, Meta+Backspace becomes Back and
+ * Meta+Enter becomes Home, without Meta, from the down to the up.
  */
 class RemoteKeyState(private val clock: () -> Long = SystemClock::uptimeMillis) {
   /** A key event, and the character it types on a US keyboard for a down. */
   data class Key(val event: KeyEvent, val typed: Char?)
 
-  private class Held(val downTime: Long, var repeats: Int)
+  /** A held key: [keyCode] is what its events carry, which Meta [replaced] for Back and Home. */
+  private class Held(val keyCode: Int, val replaced: Boolean, val downTime: Long, var repeats: Int)
 
   private val held = LinkedHashMap<Int, Held>()
   private var capsLock = false
@@ -46,29 +50,25 @@ class RemoteKeyState(private val clock: () -> Long = SystemClock::uptimeMillis) 
     val now = clock()
     val out = ArrayList<Key>(2)
     if (message.pressed) {
-      val current = held[keyCode]
-      val repeats: Int
-      val downTime: Long
+      var current = held[keyCode]
       if (current != null) {
         current.repeats++
-        repeats = current.repeats
-        downTime = current.downTime
       } else {
         if (held.size >= MAX_HELD) {
           val oldest = held.keys.first()
-          out += Key(up(oldest, held.remove(oldest)!!.downTime, now), null)
+          out += Key(up(held.remove(oldest)!!, now), null)
         }
-        held[keyCode] = Held(now, 0)
-        repeats = 0
-        downTime = now
+        val sent = replacement(keyCode, metaState())
+        current = Held(sent, sent != keyCode, now, 0)
+        held[keyCode] = current
         if (keyCode == KeyEvent.KEYCODE_CAPS_LOCK) capsLock = !capsLock
       }
-      val meta = metaState() or numLockOf(message)
-      val event = event(downTime, now, KeyEvent.ACTION_DOWN, keyCode, repeats, meta)
-      out += Key(event, WindowsKeys.typedChar(keyCode, meta))
+      val meta = metaOf(current) or numLockOf(message)
+      val event = event(current.downTime, now, KeyEvent.ACTION_DOWN, current.keyCode, current.repeats, meta)
+      out += Key(event, WindowsKeys.typedChar(current.keyCode, meta))
     } else {
       val current = held.remove(keyCode) ?: return emptyList()
-      out += Key(event(current.downTime, now, KeyEvent.ACTION_UP, keyCode, 0, metaState() or numLockOf(message)), null)
+      out += Key(event(current.downTime, now, KeyEvent.ACTION_UP, current.keyCode, 0, metaOf(current) or numLockOf(message)), null)
     }
     return out
   }
@@ -80,7 +80,7 @@ class RemoteKeyState(private val clock: () -> Long = SystemClock::uptimeMillis) 
     val ups = ArrayList<KeyEvent>(order.size)
     for (keyCode in order) {
       val current = held.remove(keyCode) ?: continue
-      ups += up(keyCode, current.downTime, now)
+      ups += up(current, now)
     }
     return ups
   }
@@ -88,10 +88,12 @@ class RemoteKeyState(private val clock: () -> Long = SystemClock::uptimeMillis) 
   val heldCount: Int
     get() = held.size
 
-  private fun up(keyCode: Int, downTime: Long, now: Long): KeyEvent {
-    held.remove(keyCode)
-    return event(downTime, now, KeyEvent.ACTION_UP, keyCode, 0, metaState())
-  }
+  private fun up(key: Held, now: Long): KeyEvent =
+    event(key.downTime, now, KeyEvent.ACTION_UP, key.keyCode, 0, metaOf(key))
+
+  /** The modifiers held, without Meta for a key that Meta replaced. */
+  private fun metaOf(key: Held): Int =
+    if (key.replaced) metaState() and META_ANY.inv() else metaState()
 
   private fun metaState(): Int {
     var meta = 0
@@ -127,5 +129,16 @@ class RemoteKeyState(private val clock: () -> Long = SystemClock::uptimeMillis) 
 
   companion object {
     const val MAX_HELD = 16
+
+    private const val META_ANY = KeyEvent.META_META_ON or KeyEvent.META_META_LEFT_ON or KeyEvent.META_META_RIGHT_ON
+
+    /** Back for Meta+Backspace and Home for Meta+Enter, as on a physical keyboard; else [keyCode]. */
+    private fun replacement(keyCode: Int, metaState: Int): Int =
+      when {
+        metaState and KeyEvent.META_META_ON == 0 -> keyCode
+        keyCode == KeyEvent.KEYCODE_DEL -> KeyEvent.KEYCODE_BACK
+        keyCode == KeyEvent.KEYCODE_ENTER -> KeyEvent.KEYCODE_HOME
+        else -> keyCode
+      }
   }
 }

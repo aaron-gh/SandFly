@@ -202,7 +202,7 @@ Phím tắt mặc định của **Bật hoặc tắt chế độ duyệt web** l
 | Sơ đồ phím đơn cho điện thoại bàn phím | Nhấn phím SandFly hai lần; phím SandFly + Q khi Alt là phím SandFly |
 | Sơ đồ phím một tay cho điện thoại bàn phím | Giữ phím SandFly |
 
-SandFly phát âm thanh hoặc đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt".
+SandFly đọc "Chế độ duyệt web đang bật" hoặc "Chế độ duyệt web đang tắt". Để phát âm thanh thay vào đó, đặt **Độ chi tiết** > **Announce browse mode on or off** thành **Phát âm thanh**.
 
 Trong các sơ đồ cho điện thoại có bàn phím, những lệnh cần chế độ duyệt web trong các sơ đồ bàn phím khác hoạt động mà không cần chế độ này. Trong sơ đồ phím đơn cho điện thoại bàn phím, chế độ duyệt web thay đổi chức năng của các chữ cái: B, C, D, I, K, L, R, T, U, V, X và các phím số từ 1 đến 6 di chuyển như trong chế độ duyệt web của sơ đồ bàn phím SandFly, còn H, F, E và G di chuyển theo tiêu đề, thành phần điều khiển, trường chỉnh sửa và hình ảnh cả trong và ngoài chế độ duyệt web. Phím SandFly cùng một trong các chữ cái này chạy phím tắt của chữ cái đó bên ngoài chế độ duyệt web, chẳng hạn như phím SandFly + B để đến cuối màn hình và phím SandFly + K để di chuyển theo chế độ điều khiển chức năng đọc. K và Shift + K trong chế độ duyệt web là **Chuyển đến liên kết tiếp theo, phím thứ hai** và **Chuyển về liên kết trước, phím thứ hai** trong **Phím tắt**. Sơ đồ phím một tay cho điện thoại bàn phím có cùng các chữ cái, được giữ thay vì Shift + chữ cái để di chuyển ngược lại, chẳng hạn như giữ B để đến nút trước; để chạy phím tắt của một chữ cái bên ngoài chế độ duyệt web, hãy tắt chế độ duyệt web. Xem [](#keyboards-phones).
 

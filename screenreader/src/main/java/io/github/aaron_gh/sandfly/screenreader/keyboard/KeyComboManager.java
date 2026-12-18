@@ -56,6 +56,7 @@ import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics;
 import io.github.aaron_gh.sandfly.screenreader.analytics.SandFlyAnalytics.BrowseModeLogTrigger;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ListMenuManager;
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.ProcessorPhoneticLetters;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.AccessibilityFocusMonitor;
 import io.github.aaron_gh.sandfly.screenreader.math.MathExplorer;
@@ -2056,17 +2057,17 @@ public class KeyComboManager
   }
 
   /**
-   * The feedback of browse mode turning on or off: its sound, and {@code announcement} while
-   * Announce browse mode on or off is on.
+   * The feedback of browse mode turning on or off, by Announce browse mode on or off: its sound,
+   * {@code announcement} or nothing.
    */
   static Feedback.Part.Builder browseModeFeedback(
       Context context, int soundResId, CharSequence announcement, SpeakOptions speakOptions) {
-    Feedback.Part.Builder feedback = Feedback.part().sound(soundResId);
-    if (SharedPreferencesUtils.getBooleanPref(
-        SharedPreferencesUtils.getSharedPreferences(context),
-        context.getResources(),
-        R.string.pref_announce_browse_mode_key,
-        R.bool.pref_announce_browse_mode_default)) {
+    Feedback.Part.Builder feedback = Feedback.part();
+    String mode =
+        SoundOrSpeech.BROWSE_MODE.read(SharedPreferencesUtils.getSharedPreferences(context));
+    if (mode.equals(SoundOrSpeech.SOUND)) {
+      feedback.sound(soundResId);
+    } else if (mode.equals(SoundOrSpeech.SPEECH)) {
       feedback.speech(announcement, speakOptions);
     }
     return feedback;

@@ -194,7 +194,7 @@ De standaardsneltoets van **Browsemodus aan- of uitzetten** is:
 | Orca-keymap | SandFly-toets + A |
 | Enkeltoets-keymap voor toetsenbordtelefoons | SandFly-toets twee keer indrukken; SandFly-toets + Q met Alt als SandFly-toets |
 
-SandFly speelt een geluid af of zegt "Browsemodus aan" of "Browsemodus uit".
+SandFly zegt "Browsemodus aan" of "Browsemodus uit". Om in plaats daarvan een geluid af te spelen, stel je **Uitgebreidheidsniveau** > **Announce browse mode on or off** in op **Geluid afspelen**.
 
 In de toetsenbordtelefoon-keymaps werken de opdrachten die in andere keymaps de browsemodus nodig hebben, ook zonder die modus. In de enkeltoets-keymap voor toetsenbordtelefoons verandert de browsemodus wat letters doen: B, C, D, I, K, L, R, T, U, V, X en de cijfertoetsen 1 tot 6 bewegen zoals in de browsemodus van de SandFly-keymap, en H, F, E en G bewegen per kop, bedieningselement, bewerkingsveld en afbeelding, in en buiten de browsemodus. De SandFly-toets met een van deze letters voert de sneltoets uit die de letter buiten de browsemodus heeft, zoals SandFly-toets + B voor de onderkant van het scherm en SandFly-toets + K om op de leesinstelling te bewegen. K en Shift + K in de browsemodus zijn **Naar volgende link gaan, tweede toets** en **Naar vorige link gaan, tweede toets** in **Sneltoetsen**. Zie [](#keyboards-phones).
 

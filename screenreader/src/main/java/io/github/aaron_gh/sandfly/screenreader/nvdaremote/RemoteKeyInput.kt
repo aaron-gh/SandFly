@@ -29,7 +29,12 @@ import io.github.aaron_gh.sandfly.screenreader.SandFlyService
 /**
  * Gives keys from NVDA that SandFly didn't take to the focused input: on Android 13 and later
  * through the input connection of the field with input focus, otherwise by setting its text. With
- * no text field, Enter activates the item with SandFly focus and Escape goes back.
+ * no text field, Enter activates the item with SandFly focus.
+ *
+ * Back and Home, which [RemoteKeyState] makes of Meta+Backspace and Meta+Enter, go back and home,
+ * as on a physical keyboard. So does Escape, and Alt+Escape goes home, except where an input
+ * connection belongs to an input that isn't a text field, such as a terminal, which gets Escape.
+ * Text fields don't take Escape, and the input connection doesn't tell whether a key was used.
  */
 @MainThread
 internal class RemoteKeyInput(private val service: SandFlyService) {
@@ -38,6 +43,7 @@ internal class RemoteKeyInput(private val service: SandFlyService) {
 
   fun deliver(event: KeyEvent, typed: Char?) {
     try {
+      if (toGlobalAction(event)) return
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && toConnection(event, typed)) return
       if (event.action == KeyEvent.ACTION_UP) return
       val field = service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable }
@@ -50,6 +56,26 @@ internal class RemoteKeyInput(private val service: SandFlyService) {
       // The field or window went away while the key was given to it.
       LogUtils.w(TAG, "Key not delivered: %s", e)
     }
+  }
+
+  /**
+   * Performs the global action for the down of Back, Home or Escape, once for a held key. Returns
+   * false for other keys, ups, and Escape that goes to the input connection.
+   */
+  private fun toGlobalAction(event: KeyEvent): Boolean {
+    if (event.action != KeyEvent.ACTION_DOWN) return false
+    val escapeToConnection =
+      event.keyCode == KeyEvent.KEYCODE_ESCAPE &&
+        if (event.repeatCount > 0) {
+          event.keyCode in connectionKeys
+        } else {
+          Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            service.inputMethod?.currentInputConnection != null &&
+            service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.isEditable != true
+        }
+    val action = globalAction(event.keyCode, event.metaState, escapeToConnection) ?: return false
+    if (event.repeatCount == 0) service.performGlobalAction(action)
+    return true
   }
 
   /** Forgets keys given to the input connection, when their ups won't come. */
@@ -125,18 +151,33 @@ internal class RemoteKeyInput(private val service: SandFlyService) {
     }
   }
 
-  /** Enter activates the item with SandFly focus; Escape goes back. */
+  /** Enter activates the item with SandFly focus. */
   private fun act(event: KeyEvent) {
     when (event.keyCode) {
       KeyEvent.KEYCODE_ENTER,
       KeyEvent.KEYCODE_NUMPAD_ENTER ->
         service.findFocus(AccessibilityNodeInfo.FOCUS_ACCESSIBILITY)?.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-      KeyEvent.KEYCODE_ESCAPE,
-      KeyEvent.KEYCODE_BACK -> service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
     }
   }
 
-  private companion object {
-    const val TAG = "NvdaRemoteKeyInput"
+  internal companion object {
+    private const val TAG = "NvdaRemoteKeyInput"
+
+    /**
+     * The global action for [keyCode] with [metaState], or null for a key the input gets: Back and
+     * Home, and Escape unless [escapeToConnection]: Alt+Escape goes home, other Escape back.
+     */
+    fun globalAction(keyCode: Int, metaState: Int, escapeToConnection: Boolean): Int? =
+      when (keyCode) {
+        KeyEvent.KEYCODE_BACK -> AccessibilityService.GLOBAL_ACTION_BACK
+        KeyEvent.KEYCODE_HOME -> AccessibilityService.GLOBAL_ACTION_HOME
+        KeyEvent.KEYCODE_ESCAPE ->
+          when {
+            escapeToConnection -> null
+            metaState and KeyEvent.META_ALT_ON != 0 -> AccessibilityService.GLOBAL_ACTION_HOME
+            else -> AccessibilityService.GLOBAL_ACTION_BACK
+          }
+        else -> null
+      }
   }
 }

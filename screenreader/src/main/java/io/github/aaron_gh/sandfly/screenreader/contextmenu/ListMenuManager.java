@@ -823,6 +823,11 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
    * Moves the circle menu's focus with fingers that were still down when it opened, as after a
    * double tap and hold. Does nothing if the menu is not open.
    */
+  /** Returns whether the circle menu is open. */
+  public boolean isCircleMenuShowing() {
+    return radialMenu.isShowing();
+  }
+
   public void followHeldTouch(float x, float y, boolean lifted) {
     if (radialMenu.isShowing()) {
       radialMenu.followHeldTouch(x, y, lifted);

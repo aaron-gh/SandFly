@@ -48,17 +48,17 @@ On watches:
 - The SandFly menu scrolls, so that every item can be reached. **Describe screen** isn't in the menu by default. The item that turns off SandFly is named **Turn off**. See [](#commands).
 - **New features in SandFly** is named **What's new**.
 - Pause SandFly isn't available, and **Resume SandFly** isn't shown. See [](#pause).
-- **Practice gestures** isn't in **Help & feedback**. Use **Practice gestures** at the top of **Gestures**, which opens the gesture practice of the watch tutorial.
-- **Gesture trainer** and **Keyboard practice** aren't in **Help & feedback**.
+- **Practice gestures** isn't shown in **Help & feedback** or **Gestures**.
+- **User guide**, **Gesture trainer**, **Keyboard practice** and **Share log** aren't in **Help & feedback**, and settings screens have no **Help** button.
 - **Version history** and **Privacy policy** show the address of the page when the watch has no browser.
 
-These features aren't available on watches, and their settings aren't shown: scripts, macros, custom menus, custom reading controls, voice commands, direct touch, back tap, shake, edge and corner gesture settings, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
+These features aren't available on watches, and their settings aren't shown: scripts, macros, custom menus, custom reading controls, voice commands, place markers, the screen grid, NVDA Remote, direct touch, **Double tap taps the screen**, back tap, shake, edge and corner gesture settings, **Hold, then gesture** and **Tap, then swipe** gestures, the braille keyboard, the handwriting keyboard, the SandFly keyboard, on-device AI, **Use SandFly as the wallpaper**, **Speaker when away from your ear**, **Reset accessibility audio after calls**, **Volume key shortcuts with the screen off**, and **Show instructions for turning off SandFly**.
 
 For notifications on Samsung watches, see [](#notifications).
 
 #### Updates on watches {#devices-watch-updates}
 
-A watch updates to new builds of `sandfly-wear.apk`, as described in [](#updates). The watch downloads the update over its own Wi-Fi when Wi-Fi is available, not through the phone, and shows the progress in a notification. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **SandFly update downloaded**.
+A watch updates to new builds for watches, as described in [](#updates). The watch downloads the update over its own Wi-Fi when Wi-Fi is available, not through the phone, and shows the progress in a notification. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **SandFly update downloaded**.
 
 ### Android TV {#devices-tv}
 
@@ -96,7 +96,8 @@ SandFly doesn't handle the arrow and select buttons while the on-screen keyboard
 
 On TVs:
 
-- Settings for features that need a touch screen or a phone aren't shown, such as **Gestures**, **Gesture trainer**, **Direct touch**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**. The **SandFly menu** and **Reading controls** settings screens aren't shown either.
+- Settings for features that need a touch screen or a phone aren't shown, such as **Gestures**, **Practice gestures**, **Gesture trainer**, **Direct touch**, **Screen grid**, **Status readout**, **Use SandFly's overview**, **Use SandFly's notification list**, **Speaker when away from your ear** and **Image and screen descriptions**. The **SandFly menu** and **Reading controls** settings screens aren't shown either.
 - Pause SandFly isn't available, and **Resume SandFly** isn't shown. See [](#pause).
-- The first item in **Help & feedback** opens the TV tutorial where the TV has one. Otherwise it is named **Help**.
+- **Help & feedback** > **SandFly tutorial** opens the TV tutorial where the TV has one. Otherwise the item is named **Help**.
+- **New features in SandFly** isn't shown.
 - TVs often don't show notifications, so the update notification may not appear. To update, go to **Updates and installation** > **Check for updates**. See [](#updates-check).

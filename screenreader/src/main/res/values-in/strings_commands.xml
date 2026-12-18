@@ -99,4 +99,11 @@
     <string name="command_choose_quick_task">Pilih gerakan Tugas Cepat</string>
     <string name="command_no_quick_tasks">Tidak ada gerakan Tugas Cepat</string>
     <string name="command_remove_quick_task">Hapus dari Tugas Cepat</string>
+    <string name="commands_category_item_swipes">Geseran pada item</string>
+    <string name="title_pref_item_gestures">Gerakan pada item</string>
+    <string name="shortcut_item_gestures_for_item">Gerakan untuk item ini</string>
+    <string name="item_gestures_add_rule">Tambahkan aturan</string>
+    <string name="item_gestures_applies_when">Berlaku saat</string>
+    <string name="item_gestures_delete_rule">Hapus aturan</string>
+    <string name="item_gestures_new_name">Aturan <xliff:g id="number" example="2">%1$d</xliff:g></string>
 </resources>

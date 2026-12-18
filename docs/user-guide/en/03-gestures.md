@@ -14,7 +14,7 @@ Recognition by SandFly is controlled by **Developer settings** > **Handle gestur
 
 ### Taps {#gestures-taps}
 
-- **One finger**: double-tap activates the focused item, and double-tap and hold touches and holds it. These gestures can't be changed. **Triple-tap** and **Quadruple-tap**, in the **1 finger** category, do nothing by default and work anywhere on the screen. They aren't on watches.
+- **One finger**: double-tap activates the focused item, and double-tap and hold touches and holds it; see **Double-tap and hold** in [](#gestures-timing). These gestures can't be changed. **Triple-tap** and **Quadruple-tap**, in the **1 finger** category, do nothing by default and work anywhere on the screen. They aren't on watches.
 - **Two, three and four fingers**: a tap, double-tap and triple-tap with each number of fingers, and double-tap and hold. Two and three fingers also have triple-tap and hold, and three fingers have tap and hold and a quadruple-tap.
 - **Two fingers at the top and bottom**: **Double-tap with 2 fingers, top and bottom** is a separate gesture. While it has a command, a two-finger double-tap with one finger in the top third of the screen and the other in the bottom third runs it instead of **Double-tap with 2 fingers**. Top and bottom are the ends of the device held upright: on a phone, the earpiece end and the charging port end, also when the screen is turned sideways.
 - **Four fingers on half of the screen**: **Tap with 4 fingers on top half** and **Tap with 4 fingers on bottom half** are separate gestures. While one of them has a command, a four-finger tap with all four fingers on that half runs it instead of **Tap with 4 fingers**. A four-finger tap with fingers on both halves is **Tap with 4 fingers**.
@@ -45,7 +45,11 @@ A three-part swipe moves one finger in three directions without lifting it, each
 
 #### Swipe and hold {#gestures-swipe-and-hold}
 
-Each one-finger swipe, back-and-forth swipe and angle swipe has a version that ends with the finger resting on the screen, such as **Swipe right and hold** or **Swipe left then up and hold**. Swipe, then keep the finger still: the command runs when the hold time ends, before you lift the finger. Lifting sooner makes the ordinary swipe.
+Each one-finger swipe, back-and-forth swipe and angle swipe has a version that ends with the finger resting on the screen, such as **Swipe right and hold** or **Swipe left then up and hold**. Swipe, then keep the finger still: the command runs when the hold time ends, before you lift the finger. Lifting sooner makes the ordinary swipe. After the command runs, with **Explore after gestures that run before lifting** on, moving the same finger explores the screen, such as the app the command opened, and with **Lift to activate** lifting activates the item under it; when the command opened the circle menu, the finger moves in the menu instead.
+
+**Run swipe and hold after lifting** runs the command when you lift the finger after the hold time instead, and the finger explores nothing before it lifts. Moving the finger after the hold time doesn't change the gesture. The switch is on the **Gestures** screen, and on each gesture profile, each app in **Gestures in apps** and each rule of **Gestures on items**, where it starts as the **Gestures** screen has it. A swipe and hold follows the switch of the profile, app or rule that gives it its command; for a command from the **Gestures** screen or a script, the gesture profile in use decides. It is off by default.
+
+**Explore after gestures that run before lifting** applies to every gesture other than a swipe that runs its command while the finger is still down, such as a swipe and hold or a double-tap and hold set to **Assigned command**. With it on, moving the finger after the command runs explores the screen. A swipe that runs before you lift, such as with **Recognize swipes before lifting**, never explores with the rest of the touch. With it off, the rest of the touch does nothing until you lift the finger. When the command opened the circle menu, the finger moves in the menu either way. The switch is on the same screens as **Run swipe and hold after lifting** and follows the same order. It's on by default.
 
 A pause shorter than the hold time where an angle or back-and-forth swipe turns stays part of that swipe. A longer pause is the swipe and hold of the first direction, when that has a command.
 
@@ -182,7 +186,7 @@ A hold gesture is one finger held on the screen while other fingers tap or swipe
 - Edges: a swipe in from each edge, and a swipe along each edge, such as **Hold, then swipe up from the bottom edge** and **Hold, then swipe down along the right edge**. The swipe starts within the edge zone; see [](#gestures-edge-settings).
 - Corners: a tap, double-tap and triple-tap in each corner, such as **Hold, then tap top left corner**. The corner size is that of corner gestures.
 
-They do nothing by default. SandFly recognizes them only while one of them has a command, and only when the held finger has been down for about 0.3 seconds before the next finger lands, away from the keyboard. The gesture runs when its fingers lift. While the other fingers are down, and after a gesture runs until the held finger moves about 1 cm, the held finger doesn't move accessibility focus, and lifting it activates nothing.
+They do nothing by default. SandFly recognizes them only while one of them has a command, and only when the held finger has been down, away from the keyboard and without a swipe, for **Time between one-finger taps** plus 0.05 seconds, 0.3 seconds by default, before the next finger lands. The gesture runs when its fingers lift. While the other fingers are down, and after a gesture runs until the held finger moves about 1 cm, the held finger doesn't move accessibility focus, and lifting it activates nothing.
 
 Each of these gestures can also have a command for the finger held in one half or quarter of the screen, in the categories **Hold in top half, then gesture**, **Hold in bottom half, then gesture**, **Hold in left half, then gesture**, **Hold in right half, then gesture**, **Hold in top left quarter, then gesture**, **Hold in top right quarter, then gesture**, **Hold in bottom left quarter, then gesture** and **Hold in bottom right quarter, then gesture**, such as **Hold in top half, then swipe right with 1 finger**. Where the held finger is when the other fingers land decides. The command of its quarter runs first; without one, the command of its top or bottom half, then of its left or right half, then the command of **Hold, then gesture**.
 
@@ -285,12 +289,14 @@ On the lock screen and the home screen, the scroll commands send swipes, whateve
 - **Time between one-finger taps**: how long SandFly waits for a further tap before it decides that a one-finger tap gesture is finished, from 0.1 to 2 seconds. The default is 0.25 seconds. A shorter time makes one-finger double-taps respond faster, but a slow double-tap can then count as two taps. With a longer time, two taps on an item within that time activate it, and corner taps and multi-finger single taps wait longer. With a time longer than 0.3 seconds, a single tap focuses the item under the finger 0.25 seconds after the finger lifts, and a second tap within the time still activates that item. Taps with two or more fingers always allow at least 0.25 seconds between taps.
 - **Longest one-finger tap**: how long the finger can stay down on each tap of a one-finger double-tap, triple-tap or double-tap and hold: **System default**, 0.15, 0.2 or 0.25 seconds. The default, **System default**, is Android's tap timeout, 0.1 seconds on most phones. A tap that stays down longer is no tap, so a double-tap with it does nothing. Choose a longer time if the gesture trainer says the finger stays down too long on a tap. With a longer time, a finger held still starts touch exploration only after that time, except on the keyboard.
 - **Hold time after a swipe**: how long the finger rests after a swipe for a swipe and hold gesture, from 0.1 to 0.5 seconds. The default is 0.25 seconds. See [](#gestures-swipe-and-hold).
+- **Run swipe and hold after lifting**: swipe and hold gestures run when the finger lifts instead of when the hold time ends. Off by default. See [](#gestures-swipe-and-hold).
+- **Explore after gestures that run before lifting**: moving the finger after a gesture runs before the lift explores the screen. On by default. See [](#gestures-swipe-and-hold).
 - **Tap and hold time**: how long the last tap of a tap and hold gesture, such as the one-finger double-tap and hold that touches and holds the focused item, **Double-tap and hold with 2 fingers** or a double-tap and hold in a corner, stays down before the gesture runs, from 0.2 to 2 seconds. The default, **System default**, is Android's touch and hold delay. Holds with 2, 3 or 4 fingers last at least 0.25, 0.35 or 0.45 seconds. Holding 2 fingers for 5 seconds to turn SandFly off isn't changed.
 - **Double-tap and hold**: what a one-finger double-tap and hold does. **Long press and drag**, the default, holds a touch on the focused item for as long as the finger stays down, so moving the finger drags the item. **Assigned command** runs the gesture's command, **Touch and hold**, which long-presses the item without a drag. While remote control passes input to the other phone in commands or screen mode, a double-tap and hold always runs the command.
 - **Gesture start time**: how long a one-finger swipe can take to move its first centimeter, or 8.5 mm on watches, before the touch becomes touch exploration, from 0.15 to 2 seconds. The default is 0.15 seconds. Choose a longer time if slow swipes start touch exploration.
 - **Time between two-stroke swipes**: how long after a swipe the second swipe of a two-stroke swipe can start: **Off**, 0.25, 0.5, 1, 1.5 or 2 seconds. The default is **Off**, which turns two-stroke swipes off and hides their categories. See [](#gestures-two-stroke).
 
-These settings need gesture recognition by SandFly; see [](#gestures-recognition). **Hold time after a swipe**, **Tap and hold time**, **Double-tap and hold** and **Time between two-stroke swipes** aren't on watches.
+These settings need gesture recognition by SandFly; see [](#gestures-recognition). **Hold time after a swipe**, **Run swipe and hold after lifting**, **Explore after gestures that run before lifting**, **Tap and hold time**, **Double-tap and hold** and **Time between two-stroke swipes** aren't on watches.
 
 #### Recognize swipes before lifting {#gestures-swipes-before-lift}
 
@@ -337,7 +343,7 @@ To add gestures for an app:
 2. Choose **Add app**, and choose the app.
 3. Change the gestures you want, as on the **Gestures** screen. The gestures are in the categories of the **Gestures** screen, collapsed each time the screen opens. **Perform gesture**, at the top of the screen of the app, opens the list of commands of the gesture you make; see [](#gestures-perform).
 
-Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
+Each gesture on the screen of the app is **Default** at first, and runs its command on the **Gestures** screen. A gesture set to a command runs that command in the app; **Unassigned** makes it do nothing in the app. The list of commands has **Default** first, which takes the gesture out of the app. The screen of the app also has **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** for its gestures; see [](#gestures-swipe-and-hold). Under **Keyboard shortcuts**, **Add keyboard shortcut** records keys for the app in the same way; see [](#keyboards). **Remove app** removes all the gestures and keyboard shortcuts of the app, after you confirm when there is more than one.
 
 The **Gestures for this app** command opens the screen of the app in front, so you can add a gesture while you use the app.
 
@@ -367,15 +373,16 @@ The screen of a rule has:
 
 - **Applies when**: the condition. Its tests can be **Focused item**, **Focus is inside an item**, **App in front**, **Keyboard shown** and **Screen locked**, and are added and changed as in macros. See [](#macros-conditions). A rule without tests applies nowhere.
 - **Rename**, **Move up**, **Move down** and **Delete rule**.
+- **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** for the gestures of the rule. See [](#gestures-swipe-and-hold).
 - **Gestures**: **Add gesture**, and each gesture of the rule with its command. Activate a gesture for **Choose command** and **Remove**.
 
-When more than one rule for the focused item has a gesture, the rule higher in the list decides. To find the resource IDs of an item and of the items around it, use **Inspect focused item**; see [](#macros-inspect). To limit a rule for a button of the navigation bar to the navigation bar, add **Focus is inside an item** with the resource ID of the bar, in **Match in** > **Resource ID**.
+There can be up to 100 rules. When more than one rule for the focused item has a gesture, the rule higher in the list decides. To find the resource IDs of an item and of the items around it, use **Inspect focused item**; see [](#macros-inspect). To limit a rule for a button of the navigation bar to the navigation bar, add **Focus is inside an item** with the resource ID of the bar, in **Match in** > **Resource ID**.
 
 ### Gesture profiles {#gestures-profiles}
 
 A gesture profile is a set of gestures that run other commands while the profile is in use. **Default** is no profile.
 
-SandFly comes with two gesture profiles, **Navigate by text** and **Object navigation**. You can change or delete them; SandFly doesn't add deleted ones again.
+SandFly comes with two gesture profiles, **Navigate by text** and **Object navigation**, except on watches and TVs. You can change or delete them; SandFly doesn't add deleted ones again. Both have **Recognize swipes before lifting** turned off.
 
 | Gesture | Navigate by text | Object navigation |
 | --- | --- | --- |
@@ -398,7 +405,7 @@ To add a gesture profile:
 
 Each gesture in a profile is **Default** at first, and runs what it runs without the profile: its command on the **Gestures** screen, in **Gestures in apps**, in **Gestures on items** or in a script. A gesture set to a command runs that command, by default before scripts, gestures on items and gestures in apps; see [](#gestures-order). The list of commands has **Default** first.
 
-The **Gesture profiles** screen also has **SandFly directory**, with gesture profiles that SandFly users uploaded. The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting** switch, which follows the **Gestures** screen until you change it.
+The **Gesture profiles** screen also has **Import from file**, **Export to file**, which saves all profiles, and **SandFly directory**, with gesture profiles that SandFly users uploaded. See [](#profiles-item-files). The screen of a profile also has **Rename**, **Move up**, **Move down**, **Export to file**, **Upload to the SandFly directory** and **Delete gesture profile**, and its own **Recognize swipes before lifting**, **Run swipe and hold after lifting** and **Explore after gestures that run before lifting** switches, which follow the **Gestures** screen until you change them.
 
 To change the profile in use:
 

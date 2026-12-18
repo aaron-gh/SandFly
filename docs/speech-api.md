@@ -29,7 +29,7 @@ Declare SandFly's permission in your manifest:
 <uses-permission android:name="io.github.aaron_gh.sandfly.permission.SPEAK" />
 ```
 
-SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
+SandFly takes broadcasts only from apps whose manifest declares the permission. It checks the manifest, not whether Android granted the permission: Android grants it only if SandFly was installed before your app was installed or last updated.
 
 On Android 11 and later, also make SandFly visible to your app:
 
@@ -80,11 +80,11 @@ speech.stop()
 | `stop()` | Stops anything other apps are saying. |
 | `setTypingSpoken(spoken)` | For keyboards, see below. |
 
-Both calls are one-way, so they return at once.
+All three calls are one-way, so they return at once.
 
 ## Keyboards
 
-The app that is the current keyboard speaks as SandFly's own keyboard echo does. It needs no permission from the user and isn't listed in **Let other apps speak**. It has no rate limit or sound, still speaks while the device is locked, and with `interrupt` it stops all speech, SandFly's own included. Without `interrupt`, its speech waits for what is being said. Only the service gives this; broadcasts from a keyboard are handled as from any other app.
+The app that is the current keyboard speaks as SandFly's own keyboard echo does. It needs no permission from the user and isn't listed in **Let other apps speak**. It has no rate limit or sound, still speaks while the device is locked, and with `interrupt` it stops all speech, SandFly's own included. Without `interrupt`, its speech waits for what is being said. This applies to `speak` and to an `io.github.aaron_gh.sandfly.action.SPEAK` broadcast from the current keyboard. `stop()` and `STOP_SPEECH` from a keyboard are handled as from any other app.
 
 A keyboard that says what is typed with it calls `setTypingSpoken(true)` when it opens, so that SandFly doesn't speak that typing too, and `setTypingSpoken(false)` when it stops speaking typing. SandFly then leaves out what it would say about the on-screen keyboard's changes to the field: typed, deleted and replaced text, and cursor moves and selections. It still speaks its own text navigation and editing, and typing and cursor keys on a physical keyboard or braille display. When the user switches to another keyboard, SandFly echoes typing again; the keyboard calls `setTypingSpoken(true)` again the next time it is the current keyboard.
 

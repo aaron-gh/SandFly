@@ -82,6 +82,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.soundthemes.ThemeSoundsFragment" to "sound-themes-replace",
       "$SANDFLY.scripting.SoundThemeSourcesFragment" to "sound-themes-install",
       "$SANDFLY.scripting.SoundThemeSourceFragment" to "sound-themes-install",
+      "$SANDFLY.scripting.ThemeDirectoryFragment" to "sound-themes-install",
       "$SANDFLY.individualfeedback.IndividualFeedbackFragment" to "sound-individual",
       "$SANDFLY.preference.base.AudioOutputFragment" to "sound-audio-output",
       // Touch.
@@ -172,6 +173,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$BRAILLE.brailledisplay.settings.KeyBindingsCommandActivity\$KeyBindingsCommandFragment" to "braille-displays-keys",
       "$BRAILLE.brailledisplay.settings.ScreenReaderCommandKeysActivity\$ScreenReaderCommandKeysFragment" to "braille-displays-keys",
       "$BRAILLE.brailledisplay.settings.ExternalDisplaysActivity\$ExternalDisplaysFragment" to "braille-displays-other-apps",
+      "$BRAILLE.brailledisplay.settings.DisplayAccessAppsActivity\$DisplayAccessAppsFragment" to "braille-display-for-apps",
       // Display, quick settings, overview.
       "$SANDFLY.preference.base.DisplayFragment" to "display",
       "$SANDFLY.preference.base.FocusIndicatorPrefFragment" to "display-focus-indicator",
@@ -204,6 +206,8 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.actor.gemini.local.OnDeviceAiFragment" to "descriptions-on-device",
       "$SANDFLY.actor.gemini.local.ManageModelsFragment" to "descriptions-on-device-settings",
       "$SANDFLY.textrecognition.TextRecognitionModelsFragment" to "descriptions-text-models",
+      // NVDA Remote.
+      "$SANDFLY.nvdaremote.NvdaRemoteFragment" to "nvda-remote",
       // Scripts and custom labels.
       "$SANDFLY.scripting.ScriptsFragment" to "scripts",
       "$SANDFLY.scripting.ScriptSourcesFragment" to "scripts-sources",
@@ -219,6 +223,7 @@ object SettingsGuideSections : SettingsHelp.Provider {
       "$SANDFLY.scripting.ScriptReadFragment" to "scripts-builder-rules",
       "$SANDFLY.scripting.ScriptBuiltCommandFragment" to "scripts-builder-commands",
       "$SANDFLY.scripting.ScriptSpeechChangeFragment" to "scripts-builder-speech",
+      "$SANDFLY.scripting.ScriptDirectoryFragment" to "scripts-directory",
       "$SANDFLY.scripting.DirectoryUploadsFragment" to "scripts-directory",
       "$SANDFLY.scripting.DirectoryReviewsFragment" to "scripts-directory-reviews",
       "$SANDFLY.scripting.DirectoryReviewFragment" to "scripts-directory-reviews",

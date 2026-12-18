@@ -1,6 +1,6 @@
 ## Updates, Shizuku and root {#updates}
 
-SandFly updates itself from the SandFly releases on GitHub. The settings for updates are in **Updates and installation**.
+SandFly updates itself from the SandFly builds on sandfly.dev, or from the SandFly releases on GitHub when sandfly.dev can't be reached. The settings for updates are in **Updates and installation**.
 
 Some features need permissions that Android grants only through adb, the Android Debug Bridge. SandFly can get them through Shizuku, or through root on a rooted device. The setting for root is in **Shizuku and root**.
 
@@ -24,7 +24,7 @@ SandFly shows "Checking for updates", then one of these:
 
 - "SandFly is up to date".
 - A dialog **SandFly build** *number* **is available**, with the changes in the new build. For a stable release, the changes are the release notes. For a development build, they are the changes since the installed build. Choose **Install** to install it, or **Cancel**.
-- "Could not check for updates", when GitHub can't be reached. Try again later.
+- "Could not check for updates", when neither sandfly.dev nor GitHub can be reached. Try again later.
 
 While a new development build is being published, the check waits for it and tries again, for up to a minute.
 
@@ -36,16 +36,22 @@ The notification needs permission for SandFly to show notifications. If notifica
 
 Turn off **Automatically check for updates** to check only with **Check for updates**.
 
+### Install updates automatically {#updates-auto-install}
+
+**Updates and installation** > **Install updates automatically** downloads and installs new builds without the **SandFly update available** notification. It is off by default. While SandFly is on, it checks for a new build at most once an hour while the device is charging and idle, with the screen off and on an unmetered network such as Wi-Fi, and installs it while the screen stays off. **Development builds** applies as for the other checks.
+
+A build installs this way only when Android installs it without the install prompt: on Android 12 and later after SandFly has installed one of its own updates, or with **Appear installed from Google Play** on and Shizuku running. Otherwise SandFly shows the **SandFly update available** notification, as after an automatic check.
+
 ### Install an update {#updates-install}
 
 1. Tap the **SandFly update available** notification, or choose **Install** in the dialog of **Check for updates**.
 2. The first time, Android opens the setting that allows SandFly to install apps, and SandFly shows "Allow SandFly to install apps, then try the update again". Turn on the setting, go back, and repeat step 1.
 3. SandFly shows "Downloading update" and the progress of the download in a notification: the percentage, and after a few seconds the time left, such as "40%, 1 minute, 20 seconds left".
-4. When the download is complete, the Android install prompt opens. Choose **Update** or **Install**.
+4. When the download is complete, the Android install prompt opens. Choose **Update** or **Install**. On Android 12 and later, once SandFly has installed one of its own updates, later updates install without the prompt.
 
 SandFly restarts with the new build, with the same settings. If the install prompt doesn't open, such as when the screen turned off during the download, tap the notification **SandFly update downloaded**. The notification goes away after 10 minutes.
 
-SandFly installs only builds of SandFly signed with the SandFly key. If the download is something else, SandFly shows "The download is not a build of this app, so it was not installed". When the connection drops, SandFly retries up to five times, and continues the download where it stopped. If the download still fails, SandFly shows "Could not download the update". Installing the same build again, before SandFly restarts, continues the download.
+SandFly downloads the APK for the processor of the device from dl.sandfly.dev, and checks it against the SHA-256 checksum that sandfly.dev lists; a download that doesn't match is deleted. When sandfly.dev has no APK for the device, SandFly downloads the APK from GitHub that runs on every device. SandFly installs only builds of SandFly signed with the SandFly key. If the download is something else, SandFly shows "The download is not a build of this app, so it was not installed". When the connection drops, SandFly retries up to five times, and continues the download where it stopped. If the download still fails, SandFly shows "Could not download the update". Installing the same build again, before SandFly restarts, continues the download.
 
 A build of SandFly that you build yourself is signed with another key. Android doesn't install a SandFly release over it, or the other way around. Uninstall one before you install the other.
 
@@ -61,6 +67,7 @@ While the setting is on:
 
 - SandFly installs updates through Shizuku, so that Google Play stays the recorded installer. If that fails, SandFly installs the update with the Android install prompt.
 - If something records another installer, such as an update installed while Shizuku wasn't running, SandFly records Google Play again the next time Shizuku allows SandFly. Until then, the setting shows "On, but Google Play isn't recorded as the installer yet. SandFly sets it when Shizuku is available."
+- On some phones, Android records another installer even after SandFly installs itself again through Shizuku. The setting then shows "On, but Android didn't record Google Play as the installer when SandFly reinstalled itself through Shizuku." SandFly tries again with the next build.
 
 Turning the setting off records the installer that SandFly had before.
 
@@ -79,8 +86,8 @@ To record the installer as a normal install again, run `adb install -r sandfly.a
 #### Set up Shizuku {#updates-shizuku-setup}
 
 1. Install Shizuku and start it, as the Shizuku app describes. On Android 11 and later, Shizuku can start with wireless debugging, without a computer. On a rooted device, Shizuku can also start with root.
-2. Turn on SandFly, or turn it off and on again if it is on.
-3. When SandFly starts with Shizuku running, Shizuku shows a dialog to allow SandFly. Choose to allow it.
+2. Turn on SandFly, if it is off.
+3. When Shizuku is running while SandFly is on, Shizuku shows a dialog to allow SandFly. Choose to allow it.
 
 SandFly requests Shizuku access only once by itself. After that, the Shizuku dialog opens when you turn on a feature that needs Shizuku. If you chose to deny SandFly and not ask again, allow SandFly in the Shizuku app.
 
@@ -102,7 +109,12 @@ Without Shizuku or root, these features are unavailable or work in a limited way
 - The **App tiles** and **System tiles** commands, and **Add system tile** in the quick settings panel settings. Without Shizuku or root, a tile works only if it is in the system quick settings, and **Add system tile** looks through the system quick settings to find the tiles. See [](#commands-categories) and [](#display-quick-settings).
 - App shortcuts that an app adds while it runs, and shortcuts that only the home screen app may open, are listed only through Shizuku or root. See [](#gestures-app-shortcuts).
 - Scripts and macros that press keys, or type text where there is no text field, and macro steps that change the quick settings controls listed above. See [](#scripts) and [](#macros).
+- **Notifications** > **Show sensitive notification content**. Requires Android 15 or later. See [](#notifications-sensitive).
+- The **Restart phone** and **Power off phone** commands. Without Shizuku or root, they open the power menu. See [](#commands-categories).
+- Touch mode of SandFly Pro remote control sends touches to the screen of the controlled phone, with all of its audio and the microphone, only with Shizuku or root on that phone. See [](#pro-remote).
+- The SandFly Pro agent types in apps without a text field, and presses keys other than Back, Home and Enter, only through Shizuku. See [](#pro-agent-limits).
 - **Updates and installation** > **Appear installed from Google Play**. See [](#updates-play-installer).
+- **Developer settings** > **Compile with ART profile**. See [](#help-developer).
 
 When SandFly starts with Shizuku or root allowed, it grants itself the permissions that the features you have turned on need.
 
@@ -122,6 +134,12 @@ The commands are:
 
   ```
   adb shell appops set io.github.aaron_gh.sandfly MANAGE_ONGOING_CALLS allow
+  ```
+
+- For **Show sensitive notification content**:
+
+  ```
+  adb shell appops set io.github.aaron_gh.sandfly RECEIVE_SENSITIVE_NOTIFICATIONS allow
   ```
 
 - For moving accessibility shortcuts from Backtalk Aaron. See [](#getting-started-backtalk).

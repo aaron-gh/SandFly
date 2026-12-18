@@ -22,8 +22,10 @@ import android.text.TextUtils
 import android.view.accessibility.AccessibilityEvent
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import com.google.common.collect.ImmutableList
+import io.github.aaron_gh.sandfly.screenreader.R
 import io.github.aaron_gh.sandfly.screenreader.compositor.rule.EventTypeViewClickedFeedbackRule
 import io.github.aaron_gh.sandfly.screenreader.scripting.Scripts
+import io.github.aaron_gh.sandfly.screenreader.soundthemes.EventSounds
 import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EventId
 
@@ -52,9 +54,18 @@ class ClickFeedback(
     // Read after the cues, since a child that isn't cached waits for the app.
     val items = itemsWithState(target)
     val before = items?.let { stateOf(it) }
+    // A button that expands an item above it, such as the expand button of a notification.
+    val expander = if (items == null) expandableAncestor(target) else null
+    val expandedBefore = expander?.let { expandedState(it) }
     val start = SystemClock.uptimeMillis()
     val success = click()
     val sent = SENT.add(start, SystemClock.uptimeMillis(), target.packageName?.toString())
+    if (success && expander != null && expander.refresh()) {
+      val sound = expandSound(expandedBefore, expandedState(expander))
+      if (sound != -1 && !Scripts.isSilenced(target)) {
+        EventSounds.play(sound)
+      }
+    }
     if (!success || items == null) {
       return success
     }
@@ -104,7 +115,8 @@ class ClickFeedback(
       builder.setEarcon(-1).setSecondEarcon(-1).setExtraEarcons(ImmutableList.of()).setHaptic(-1)
     }
     if (said) {
-      builder.setTtsOutput(java.util.Optional.of(""))
+      // The state's sound played with it.
+      builder.setTtsOutput(java.util.Optional.of("")).setExtraEarcons(ImmutableList.of())
     }
     return builder.build()
   }
@@ -158,6 +170,20 @@ class ClickFeedback(
     AccessibilityNodeFeedbackUtils.getNodeStateDescription(node, context, globalVariables)
       .toString()
 
+  /**
+   * A copy of the nearest of the first [MAX_ANCESTORS] ancestors of [node] that can be expanded or
+   * collapsed, or null.
+   */
+  private fun expandableAncestor(node: AccessibilityNodeInfoCompat): AccessibilityNodeInfoCompat? {
+    var ancestor = node.parent
+    for (i in 0 until MAX_ANCESTORS) {
+      if (ancestor == null) return null
+      if (expandedState(ancestor) != null) return copy(ancestor)
+      ancestor = ancestor.parent
+    }
+    return null
+  }
+
   private fun hasState(node: AccessibilityNodeInfoCompat): Boolean =
     node.isCheckable ||
       AccessibilityNodeInfoUtils.isExpandable(node) ||
@@ -170,6 +196,31 @@ class ClickFeedback(
   companion object {
     // Each child not in the cache waits for the app before the click.
     private const val MAX_CHILDREN = 8
+    // The expand button of a notification is a few levels below the notification.
+    private const val MAX_ANCESTORS = 8
+
+    /**
+     * Whether [node] is expanded, as its Expand or Collapse action tells, or null if it has neither
+     * or both.
+     */
+    @JvmStatic
+    fun expandedState(node: AccessibilityNodeInfoCompat): Boolean? {
+      val expandable = AccessibilityNodeInfoUtils.isExpandable(node)
+      val collapsible = AccessibilityNodeInfoUtils.isCollapsible(node)
+      return if (expandable == collapsible) null else collapsible
+    }
+
+    /**
+     * The Expanded or Collapsed sound for an item that a click changed from [before] to [after], as
+     * [expandedState] gives them, if the theme gives it a sound, or -1.
+     */
+    @JvmStatic
+    fun expandSound(before: Boolean?, after: Boolean?): Int =
+      when {
+        before == null || after == null || before == after -> -1
+        after -> EventSounds.ifSet(R.id.item_expanded)
+        else -> EventSounds.ifSet(R.id.item_collapsed)
+      }
 
     private val SENT = SentClicks(SystemClock::uptimeMillis)
 

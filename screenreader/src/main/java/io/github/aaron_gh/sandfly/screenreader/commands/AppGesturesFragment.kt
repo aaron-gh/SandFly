@@ -30,6 +30,7 @@ import io.github.aaron_gh.sandfly.screenreader.backup.ItemFileLauncher
 import io.github.aaron_gh.sandfly.screenreader.backup.ItemFiles
 import io.github.aaron_gh.sandfly.screenreader.gesture.AppGestures
 import io.github.aaron_gh.sandfly.screenreader.gesture.GestureProfiles
+import io.github.aaron_gh.sandfly.screenreader.gesture.SwipesBeforeLift
 import io.github.aaron_gh.sandfly.screenreader.keyboard.KeyComboModel
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationCodeFragment
 import io.github.aaron_gh.sandfly.screenreader.notifications.NotificationReader
@@ -121,6 +122,26 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
     screen.action(getString(R.string.command_perform_gesture)) {
       PerformGesture.chooseRow(this) { AppGestures.rowGestureKey(it.key) }
     }.isEnabled = PerformGesture.isAvailable()
+    if (SwipesBeforeLift.isSupported()) {
+      screen.addPreference(
+        SwipeHoldOnLiftSwitch.create(requireContext(), app?.swipeHoldOnLift) { value ->
+          val all = AppGestures.read(prefs)
+          val changed =
+            all[packageName]?.copy(swipeHoldOnLift = value)
+              ?: AppGestures.App(getTitle().toString(), emptyMap(), swipeHoldOnLift = value)
+          AppGestures.write(prefs, all + (packageName to changed))
+        }
+      )
+      screen.addPreference(
+        HeldTouchExploresSwitch.create(requireContext(), app?.heldTouchExplores) { value ->
+          val all = AppGestures.read(prefs)
+          val changed =
+            all[packageName]?.copy(heldTouchExplores = value)
+              ?: AppGestures.App(getTitle().toString(), emptyMap(), heldTouchExplores = value)
+          AppGestures.write(prefs, all + (packageName to changed))
+        }
+      )
+    }
     // The categories and rows of the Gestures screen, with the list of commands it opens.
     for (category in categories) {
       addCategory(screen, category)
@@ -223,7 +244,10 @@ class AppGestureFragment : GestureCommandsFragment(R.string.title_pref_app_gestu
   ) {
     val all = AppGestures.read(prefs)
     val name = all[packageName]?.name ?: NotificationReader.appName(requireContext(), packageName)
-    AppGestures.write(prefs, all + (packageName to AppGestures.App(name, gestures, keys)))
+    val changed =
+      all[packageName]?.copy(name = name, gestures = gestures, keys = keys)
+        ?: AppGestures.App(name, gestures, keys)
+    AppGestures.write(prefs, all + (packageName to changed))
     rebuild()
   }
 

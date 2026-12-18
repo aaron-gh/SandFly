@@ -204,6 +204,7 @@ import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyIgnoredAp
 import io.github.aaron_gh.sandfly.screenreader.eventprocessor.VolumeKeyPresses;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.AppSpeechFilter;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.ScreenFeedbackManager;
+import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.SoundOrSpeech;
 import io.github.aaron_gh.sandfly.screenreader.feedbackpolicy.WindowNamesSetting;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.flags.Flags;
@@ -359,6 +360,7 @@ import io.github.aaron_gh.sandfly.screenreader.report.ReportInbox;
 import io.github.aaron_gh.sandfly.screenreader.report.ReportNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.StallLog;
 import io.github.aaron_gh.sandfly.screenreader.report.TextMoveNotes;
+import io.github.aaron_gh.sandfly.screenreader.report.TypingNotes;
 import io.github.aaron_gh.sandfly.screenreader.report.TurnOffLog;
 import io.github.aaron_gh.sandfly.screenreader.report.EnterKeyLog;
 import io.github.aaron_gh.sandfly.screenreader.report.VolumeKeyLog;
@@ -1673,6 +1675,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     }
     Performance perf = Performance.getInstance();
     EventId eventId = perf.onEventReceived(event);
+    TypingNotes.onEvent(event, eventId);
     int eventType = event.getEventType();
     if (eventType == AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
         && SettingsProfiles.watchesFocus()) {
@@ -3671,6 +3674,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             FeatureFlagReader.catchIndexOutOfBounds(this),
             "TALKBACK",
             FeatureFlagReader.hasLocalCacheCapability(this));
+    speechController.setSpeechListener(TypingNotes.speechListener);
 
     if (FeatureFlagReader.enableAggressiveChunking(this)) {
       FeedbackProcessingUtils.enableAggressiveChunking();
@@ -4501,6 +4505,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             FeatureFlagReader.cacheAndDropFrequentEvents(this),
             FeatureFlagReader.readLineWhenMoveToAdjacentLineByUpDownKey(this));
     textEventInterpreter.setMoveEventObserver(TextMoveNotes.observer);
+    textEventInterpreter.setTextChangeObserver(TypingNotes.observer);
     // Event-interpreters are chained: textEventInterpreter -> hintEventInterpreter
     textEventInterpreter.addListener(hintEventInterpreter);
     hintEventInterpreter.setTypoHintOn(globalVariables::isTypoHintOn);
@@ -4544,7 +4549,10 @@ public class SandFlyService extends AccessibilityServiceCompat
                     .returnFeedback(EVENT_ID_UNTRACKED, Feedback.sound(soundResId));
                 return Unit.INSTANCE;
               },
-              () -> isServiceActive() && !PauseController.isPaused());
+              () ->
+                  isServiceActive()
+                      && !PauseController.isPaused()
+                      && SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.playsSound(prefs));
       windowEventInterpreter.addListener(keyboardWindowSounds);
       keyboardHoverWindows = new KeyboardHover.WindowHandler(this);
       windowEventInterpreter.addListener(keyboardHoverWindows);
@@ -5110,6 +5118,8 @@ public class SandFlyService extends AccessibilityServiceCompat
     TextInsideItemsSetting.migrate(prefs);
     // The battery switch for when the screen turns on became a list with Only while charging.
     ScreenAnnouncementSettings.migrateBattery(prefs);
+    // Switches for announcements that also played a sound became lists of sound, speech or off.
+    SoundOrSpeech.migrateAll(prefs);
     // Speak dictated text became on by default.
     DictationSettings.migrateSpeakTextDefault(prefs);
     // Verbosity's switch for notifications with the screen off became the Notifications one.
@@ -5742,9 +5752,7 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.bool.pref_window_names_on_app_change_default));
     AppSpeechFilter.load(this, prefs);
     ScreenFeedbackManager.setKeyboardShownOrHiddenSpoken(
-        getBooleanPref(
-            R.string.pref_announce_keyboard_shown_hidden_key,
-            R.bool.pref_announce_keyboard_shown_hidden_default));
+        SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.speaks(prefs));
     ScreenFeedbackManager.setKeyboardShownInterrupts(
         getBooleanPref(
             R.string.pref_keyboard_shown_interrupts_key,

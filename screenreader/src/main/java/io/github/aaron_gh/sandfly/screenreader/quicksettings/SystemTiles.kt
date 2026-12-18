@@ -22,6 +22,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.provider.Settings
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.content.edit
@@ -136,7 +137,7 @@ object SystemTiles {
     Thread({
         val tiles =
           try {
-            fromDump(read())
+            fromDump(read(context))
           } catch (e: Throwable) {
             LogUtils.w(TAG, "Cannot read the system's tiles: %s", e)
             null
@@ -189,19 +190,53 @@ object SystemTiles {
   private fun isAppTile(spec: String): Boolean = spec.startsWith("custom(")
 
   /**
-   * Reads the tiles from SystemUI's dump, by spec. Runs `dumpsys`, so it must not run on the main
-   * thread. Returns null if the dump can't be read.
+   * Reads the tiles from SystemUI's dump, by spec, with the states of [GLOBAL_SETTING_TILES] taken
+   * from their settings. Runs `dumpsys`, so it must not run on the main thread. Returns null if the
+   * dump can't be read.
    */
-  fun read(): Map<String, TileState>? {
+  fun read(context: Context): Map<String, TileState>? {
     val text =
       Dumpsys.run("activity", "service", "com.android.systemui/.SystemUIService", "QSTileHost")
         ?: return null
-    return parse(text).also { tiles ->
-      if (tiles.isEmpty()) {
-        LogUtils.w(TAG, "No tiles in SystemUI's dump: %s", text.take(200))
-      } else {
-        LogUtils.d(TAG, "Read %d tiles from SystemUI's dump", tiles.size)
-      }
+    val tiles = parse(text)
+    if (tiles.isEmpty()) {
+      LogUtils.w(TAG, "No tiles in SystemUI's dump: %s", text.take(200))
+      return tiles
+    }
+    LogUtils.d(TAG, "Read %d tiles from SystemUI's dump", tiles.size)
+    val resolver = context.contentResolver
+    return withSettings(tiles) { name ->
+      runCatching { Settings.Global.getInt(resolver, name) }.getOrNull()
+    }
+  }
+
+  /**
+   * App tiles whose state is a Settings.Global value, by spec. SystemUI updates an app's tile only
+   * while the system's quick settings are open, so its dump keeps an old state after the setting
+   * changes; One UI keeps Wireless debugging on after it is turned off.
+   */
+  internal val GLOBAL_SETTING_TILES =
+    mapOf(
+      "custom(com.android.settings/.development.qstile.DevelopmentTiles\$WirelessDebugging)" to
+        "adb_wifi_enabled",
+      "custom(com.android.settings/.development.qstile.DevelopmentTiles\$ForceRTL)" to
+        "debug.force_rtl",
+    )
+
+  /**
+   * [tiles] with the state of each of [GLOBAL_SETTING_TILES] that is on or off taken from its
+   * setting, which [readGlobal] reads, or null when it can't. Unavailable tiles stay unavailable.
+   */
+  internal fun withSettings(
+    tiles: Map<String, TileState>,
+    readGlobal: (String) -> Int?,
+  ): Map<String, TileState> {
+    if (GLOBAL_SETTING_TILES.keys.none { it in tiles }) return tiles
+    return tiles.mapValues { (spec, tile) ->
+      val name = GLOBAL_SETTING_TILES[spec] ?: return@mapValues tile
+      if (tile.state != Tile.STATE_ACTIVE && tile.state != Tile.STATE_INACTIVE) return@mapValues tile
+      val value = readGlobal(name) ?: return@mapValues tile
+      tile.copy(state = if (value != 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE)
     }
   }
 

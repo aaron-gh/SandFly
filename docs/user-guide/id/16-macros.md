@@ -20,12 +20,48 @@ Untuk membuat langkah dengan cara melakukannya sendiri, lihat [](#macros-record)
 Layar **Makro** memiliki:
 
 - **Tambahkan makro**: membuat makro untuk semua aplikasi.
+- **Tambahkan folder**: membuat folder untuk makro dan membukanya. Lihat [](#macros-folders).
 - **Tambahkan aplikasi**: memilih aplikasi dan membuka daftar makronya, tempat **Tambahkan makro** membuat makro yang hanya berjalan di aplikasi tersebut.
 - **Impor dari file** dan **Ekspor ke file**: membaca makro dari file, atau menyimpan semua makro ke file. Pada daftar milik suatu aplikasi, **Ekspor ke file** menyimpan makro aplikasi tersebut. Lihat [](#api-item-files).
-- **Semua aplikasi**: makro yang berjalan di semua aplikasi.
+- **Direktori SandFly**: makro yang diunggah pengguna SandFly. Lihat [](#profiles-item-directory).
+- **Folder**: folder makro untuk semua aplikasi, beserta jumlah makro di setiap folder.
+- **Semua aplikasi**: makro untuk semua aplikasi yang tidak berada dalam folder.
 - **Aplikasi**: setiap aplikasi yang memiliki makro, beserta jumlah makronya. Pilih aplikasi untuk membuka daftarnya.
 
+Daftar milik suatu aplikasi memiliki **Tambahkan makro**, **Tambahkan folder**, **Ekspor ke file**, folder makro aplikasi tersebut, dan makronya yang tidak berada dalam folder.
+
 Makro juga disimpan dalam cadangan setelan. Lihat [](#profiles).
+
+#### Folder {#macros-folders}
+
+Folder mengelompokkan makro dalam sebuah daftar. Makro untuk semua aplikasi dan makro setiap aplikasi memiliki foldernya sendiri. Gerakan, pintasan keyboard, perintah suara, menu, dan pintasan layar utama tetap menjalankan makro di dalam folder seperti sebelumnya. Folder juga merupakan perintah, yang membuka menu berisi makro di dalamnya. Lihat [](#macros-folder-command).
+
+Untuk memasukkan makro ke folder, pilih **Folder** di layar makro, lalu pilih foldernya. **Tanpa folder** mengeluarkan makro dari foldernya, dan **Tambahkan folder** membuat folder lalu memasukkan makro ke dalamnya. Mengubah **Aplikasi** sebuah makro akan mengeluarkannya dari foldernya.
+
+Layar sebuah folder memiliki:
+
+- **Tambahkan makro**: membuat makro di dalam folder.
+- **Ekspor ke file**: menyimpan makro di dalam folder. Lihat [](#api-item-files).
+- **Gerakan dan pintasan keyboard**: gerakan, pintasan keyboard, dan menu yang membuka menu folder. Lihat [](#macros-folder-command).
+- **Ganti nama**: mengganti nama folder. Mengganti namanya menjadi nama folder lain di daftar yang sama akan memindahkan makronya ke folder tersebut, dan gerakan, tombol, serta menu folder yang diganti namanya akan dihapus.
+- **Hapus folder**: menghapus folder setelah Anda mengonfirmasi. Makronya tidak dihapus, tetapi dikeluarkan dari folder. Gerakan, tombol, dan menu yang membuka folder tersebut akan dihapus.
+- Makro di dalam folder.
+
+Folder disimpan dalam file item, cadangan setelan, dan Sinkronisasi setelan. Makro yang diimpor dari file tanpa folder tetap berada di folder makro yang digantikannya. Unggahan ke direktori SandFly tidak menyertakan folder.
+
+#### Menjalankan makro dari folder {#macros-folder-command}
+
+Setiap folder adalah perintah di kategori **Makro**: **Folder makro** dan nama foldernya, dan untuk folder sebuah aplikasi, diikuti nama aplikasinya. Perintah ini membuka menu berisi makro di dalam folder, sesuai urutannya di layar folder. Memilih sebuah makro akan menjalankannya. Folder tanpa makro mengucapkan "Tidak ada item menu."
+
+Untuk menetapkan gerakan atau pintasan keyboard ke sebuah folder:
+
+1. Di setelan SandFly, pilih **Makro**, lalu pilih foldernya. Untuk folder sebuah aplikasi, pilih aplikasinya terlebih dahulu.
+2. Pilih **Gerakan dan pintasan keyboard**.
+3. Pilih **Tambahkan gerakan**, atau pilih **Pintasan keyboard**. Lihat [](#commands-assign).
+
+Di layar yang sama, **Tambahkan ke menu SandFly** dan **Tambahkan ke menu tepi** menambahkan folder ke sebuah menu. Di menu SandFly dan di menu kustom, folder merupakan submenu berisi makronya. Folder juga ada di kategori **Makro** pada **Perintah**, serta pada daftar perintah menu, kontrol pembacaan kustom, dan perintah suara.
+
+Menu ini mencantumkan makro di dalam folder saat dibuka, sehingga makro yang ditambahkan ke folder kemudian juga ada di dalamnya. Mengganti nama folder tetap mempertahankan gerakan, tombol, dan menunya.
 
 ### Layar makro {#macros-macro-screen}
 
@@ -36,15 +72,17 @@ Layar sebuah makro memiliki:
 - **Rekam langkah**: merekam langkah di posisi yang sama dengan tempat **Tambahkan langkah** menambahkan langkah. Lihat [](#macros-record).
 - **Jalankan hanya jika**: kondisi yang harus terpenuhi agar makro berjalan. **Selalu** secara default. Jika kondisi tidak terpenuhi, makro tidak melakukan apa pun, dan **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Jalankan hanya jika: tidak terpenuhi". Lihat [](#macros-conditions).
 - **Aplikasi**: aplikasi tempat makro berjalan, atau **Semua aplikasi** (default). Makro dengan aplikasi tertentu hanya berjalan saat aplikasi tersebut sedang tampil. Di tempat lain, **Jalankan sekarang** mengucapkan "Makro tidak dijalankan. Hanya berjalan di" diikuti nama aplikasi tersebut.
+- **Folder**: folder tempat makro dicantumkan, atau **Tanpa folder**. Lihat [](#macros-folders).
+- **Jalankan saat perangkat audio terhubung** dan **Jalankan saat perangkat audio terputus**: menjalankan makro saat perangkat audio terhubung atau terputus: **Perangkat apa pun**, **Perangkat Bluetooth**, **Headphone berkabel**, yang mencakup perangkat audio USB, atau satu perangkat tertentu berdasarkan namanya. Daftar ini menyebutkan perangkat yang sedang terhubung dan yang pernah terhubung sebelumnya. **Nonaktif** secara default. Lihat [](#macros-audio-devices).
 - **Tampilkan di Tindakan**: mencantumkan makro di menu **Tindakan** dan di kontrol pembacaan **Tindakan** untuk setiap item di aplikasinya, setelah tindakan milik aplikasi. Untuk makro **Semua aplikasi**, makro dicantumkan di setiap aplikasi. Memilih makro di sana akan menjalankannya. Nonaktif secara default.
 - **Tampilkan di Tindakan hanya jika**: ditampilkan saat **Tampilkan di Tindakan** aktif. Ini adalah kondisi yang harus terpenuhi pada item yang difokuskan agar makro dicantumkan. Jika ada kondisi, makro dihitung sebagai tindakan item untuk **Ubah kontrol pembacaan secara otomatis**, sehingga kontrol pembacaan **Tindakan** dipilih pada item tersebut. Jika tidak ada kondisi, hal ini tidak terjadi.
 - **Berhenti tanpa suara saat Tidak ditemukan atau Waktu habis**: makro berhenti tanpa ucapan saat item suatu langkah tidak ditemukan atau **Tunggu sampai** kehabisan waktu. Nonaktif secara default.
 - **Langkah**: daftar langkah secara berurutan. Langkah di dalam blok **Jika** atau perulangan ditampilkan menjorok ke dalam.
 - **Gerakan dan pintasan keyboard**: gerakan, tombol panah, sel braille, dan pintasan keyboard yang menjalankan makro.
 - **Tambahkan ke layar utama**: menambahkan pintasan layar utama yang menjalankan makro di layar mana pun Anda membukanya. Mengganti nama makro juga mengganti nama pintasannya. Menghapus makro akan menonaktifkan pintasannya. Tidak semua peluncur mendukung pintasan.
-- **Ganti nama**, **Ekspor ke file**, dan **Hapus makro**.
+- **Ganti nama**, **Ekspor ke file**, **Unggah ke direktori SandFly**, dan **Hapus makro**. Unggahan menyertakan makro yang dijalankan oleh makro tersebut. Lihat [](#profiles-item-directory).
 
-Pilih langkah untuk tindakan berikut, yang juga tersedia sebagai tindakan aksesibilitas pada langkah tersebut: **Edit**, **Tambahkan langkah setelah**, **Pindahkan ke atas**, **Pindahkan ke bawah**, dan **Hapus**. Menghapus **Jika** atau perulangan juga menghapus langkah **Jika tidak, jika**, **Jika tidak**, dan langkah penutupnya, tetapi langkah di dalamnya tetap dipertahankan. Satu makro memiliki maksimal 200 langkah.
+Pilih langkah untuk tindakan berikut, yang juga tersedia sebagai tindakan aksesibilitas pada langkah tersebut: **Edit**, **Tambahkan langkah setelah**, **Pindahkan ke atas**, **Pindahkan ke bawah**, **Pindahkan ke paling atas**, **Pindahkan ke paling bawah**, **Pindahkan sebelum…**, dan **Hapus**. **Pindahkan sebelum…** mencantumkan langkah lainnya dan memindahkan langkah tepat sebelum langkah yang Anda pilih. Menghapus **Jika** atau perulangan juga menghapus langkah **Jika tidak, jika**, **Jika tidak**, dan langkah penutupnya, tetapi langkah di dalamnya tetap dipertahankan. Satu makro memiliki maksimal 200 langkah.
 
 Jika blok makro tidak berpasangan, seperti **Jika** tanpa **Akhir jika**, layar menampilkan langkah dan masalahnya di bawah **Langkah**, dan makro tidak dijalankan.
 
@@ -76,7 +114,7 @@ Jika suatu langkah gagal, SandFly mengucapkan "Makro dihentikan. Gagal:" diikuti
 Langkah dan pengujian yang mencari item memiliki kolom berikut:
 
 - **Teks item**: teks yang dicari.
-- **Ekspresi reguler**: memperlakukan **Teks item** sebagai ekspresi reguler, yang dicocokkan di bagian mana pun dari teks tanpa membedakan huruf besar/kecil. Grup berulang tidak boleh berisi pengulangan atau `|`, seperti `(a+)+`.
+- **Ekspresi reguler**: memperlakukan **Teks item** sebagai ekspresi reguler, yang dicocokkan di bagian mana pun dari teks tanpa membedakan huruf besar/kecil. Grup berulang tidak boleh berisi pengulangan atau `|`, seperti `(a+)+`. Lihat [](#speech-regular-expressions).
 - **Cocokkan di**: tempat pencarian. **Teks apa pun** (default), atau hanya **Teks**, **Deskripsi**, **Petunjuk**, **Status**, **Tooltip**, atau **ID sumber daya**. ID sumber daya cocok dengan atau tanpa nama paketnya, sehingga `send` cocok dengan `com.example:id/send`.
 - **Jenis item**, kecuali di **Fokus ada di dalam item**: **Jenis apa pun** (default), atau hanya item yang **Dapat diklik**, **Dapat disentuh lama**, **Dapat diedit**, **Dapat digulir**, **Dapat disesuaikan**, **Dapat dicentang**, **Dicentang**, **Dipilih**, **Judul**, atau **Diaktifkan**. Dengan **Dapat diklik**, **Ketuk item** mengetuk tombol, bukan judul yang memiliki teks yang sama. Pada pengujian, jenis item ditanyakan setelah teks.
 
@@ -108,7 +146,7 @@ Untuk melihat isi setiap kolom suatu item dan jenis item yang dimilikinya, gunak
 
 Nama nilai menggunakan huruf, angka, titik, tanda hubung, dan garis bawah. Nilai tetap tersimpan dari satu kali jalan ke kali berikutnya, dan dipakai bersama oleh semua makro Anda.
 
-Teks pada **Ucapkan teks**, **Ketik teks**, dan langkah-langkah di atas dapat memuat nilai sebagai `{name}`. Teks tersebut juga dapat memuat nilai berikut, yang tersedia setiap kali makro berjalan: `{item}` (teks item yang difokuskan), `{clipboard}`, `{time}`, `{date}`, `{battery}` (level baterai), serta `{device.wifi}` dan sejenisnya (status setelan perangkat).
+Teks pada **Ucapkan teks**, **Ketik teks**, dan langkah-langkah di atas dapat memuat nilai sebagai `{name}`. Teks tersebut juga dapat memuat nilai berikut, yang tersedia setiap kali makro berjalan: `{item}` (teks item yang difokuskan), `{clipboard}`, `{time}`, `{date}`, `{battery}` (level baterai), `{audio}` (nama perangkat audio yang terhubung, seperti headphone Bluetooth, dipisahkan koma), serta `{device.wifi}` dan sejenisnya (status setelan perangkat).
 
 Untuk menambahkan nilai ke sebuah teks, pilih **Sisipkan nilai** di bawah kolom teks, lalu nilainya. Nilai yang disimpan langkah-langkah Anda dicantumkan lebih dulu. SandFly mengetik nama nilai itu di posisi kursor, di dalam kurung kurawal. Sebuah teks dapat berisi hingga 10.000 karakter, begitu juga sebuah nilai.
 
@@ -126,14 +164,14 @@ Jenis pengujian yang tersedia:
 - **Aplikasi di depan**: suatu aplikasi sedang tampil di depan.
 - **Keyboard ditampilkan**: keyboard di layar sedang ditampilkan.
 - **Layar terkunci**: layar kunci sedang ditampilkan.
-- **Nilai**: suatu nilai memuat teks tertentu. Jika **Berisi** kosong, pengujian ini memeriksa apakah nilai tersebut sudah disetel. Dengan **Ekspresi reguler**, teks tersebut adalah ekspresi reguler.
+- **Nilai**: suatu nilai memuat teks tertentu. Jika **Berisi** kosong, pengujian ini memeriksa apakah nilai tersebut sudah disetel. Namanya juga dapat berupa salah satu nilai yang tersedia setiap kali makro berjalan, tanpa kurung kurawal, seperti `battery`, `audio`, atau `device.bluetooth`. Setelan perangkat yang berupa tombol beralih bernilai `on` atau `off`, sehingga `device.bluetooth` menunjukkan apakah Bluetooth aktif, bukan apakah ada perangkat yang terhubung. `audio` disetel selama ada perangkat audio yang terhubung. Dengan **Ekspresi reguler**, teks tersebut adalah ekspresi reguler, yang dicari di bagian mana pun dari nilai tanpa membedakan huruf besar/kecil. Lihat [](#speech-regular-expressions).
 
 Saat kondisi sudah memiliki pengujian, **Tambahkan pengujian** terlebih dahulu menanyakan **Gabungkan dengan "dan"** atau **Gabungkan dengan "atau"**. Pilih pengujian untuk tindakan berikut:
 
 - **Edit**.
 - **Ubah ke**: membalik pengujian, seperti **Keyboard disembunyikan**, **Layar tidak terkunci**, **Tidak ada item di layar**, atau **Aplikasi tidak di depan**.
 - **Gabungkan dengan "dan"** atau **Gabungkan dengan "atau"**, untuk pengujian setelah yang pertama.
-- **Pindahkan ke atas**, **Pindahkan ke bawah**, dan **Hapus**.
+- **Pindahkan ke atas**, **Pindahkan ke bawah**, **Pindahkan ke paling atas**, **Pindahkan ke paling bawah**, **Pindahkan sebelum…**, dan **Hapus**.
 
 "Dan" didahulukan daripada "atau". Artinya, kondisi terpenuhi jika semua pengujian dalam salah satu kelompok yang dipisahkan oleh "atau" terpenuhi. Satu kondisi memiliki maksimal 20 pengujian.
 
@@ -189,9 +227,29 @@ Langkah yang direkam mencari item berdasarkan seluruh teksnya, dalam bentuk eksp
 - Menu atau kontrol pembacaan **Tindakan**, jika **Tampilkan di Tindakan** aktif.
 - Pintasan layar utama, dengan **Tambahkan ke layar utama**.
 - Perintah suara: ucapkan nama makro, atau "jalankan makro" diikuti namanya. Perintah suara kustom juga dapat menjalankannya. Lihat [](#voice-commands).
+- Perangkat audio yang terhubung atau terputus, dengan **Jalankan saat perangkat audio terhubung** atau **Jalankan saat perangkat audio terputus**. Lihat [](#macros-audio-devices).
 - **Jalankan sekarang** di layar makro.
 
+Di kategori **Makro** pada daftar perintah, seperti saat Anda menambahkan gerakan atau pintasan keyboard, makro dicantumkan menurut folder dan aplikasi, dengan urutan berikut:
+
+- Setiap folder makro untuk semua aplikasi, dengan nama **Folder makro** diikuti nama foldernya.
+- **Semua aplikasi**: makro untuk semua aplikasi yang tidak berada di dalam folder.
+- Untuk setiap aplikasi: setiap foldernya, dengan nama **Folder makro** diikuti nama folder dan nama aplikasinya, lalu aplikasi itu sendiri, berisi makronya yang tidak berada di dalam folder.
+- **Makro**: perintah folder, **Hentikan makro**, dan **Rekam makro**.
+
 Memulai makro akan menghentikan makro lain yang sedang berjalan. Perintah **Hentikan makro** menghentikan makro yang sedang berjalan. Saat makro dihapus, makro itu juga dihapus dari gerakan, tombol, dan menu yang menjalankannya.
+
+### Menjalankan makro saat perangkat audio terhubung {#macros-audio-devices}
+
+Untuk menjalankan makro saat headphone terhubung, misalnya makro dengan langkah **Ucapkan teks** yang mengucapkan `{battery}` dan langkah yang menjalankan perintah **Baca notifikasi**:
+
+1. Buka makro.
+2. Pilih **Jalankan saat perangkat audio terhubung**.
+3. Pilih **Perangkat apa pun**, **Perangkat Bluetooth**, **Headphone berkabel**, atau nama perangkatnya.
+
+Makro berjalan sekitar 1,5 detik setelah perangkat terhubung, baik saat layar menyala maupun mati, dan juga saat ponsel terkunci. Perangkat yang terputus lalu terhubung lagi dalam rentang waktu itu tidak menjalankannya. Makro tidak berjalan untuk perangkat yang sudah terhubung saat SandFly dimulai, saat SandFly dijeda, atau saat makro lain sedang berjalan. **Jalankan hanya jika** dan **Aplikasi** tetap berlaku. Jika satu perangkat menjalankan beberapa makro, makro-makro itu berjalan satu per satu.
+
+Makro yang dijalankan dengan cara ini memiliki nilai berikut: `{audio.device}` (nama perangkat), `{audio.type}` (`bluetooth` atau `wired`), dan `{audio.connected}` (`on` saat perangkat terhubung, dan `off` saat terputus).
 
 ### Memeriksa item untuk makro {#macros-inspect}
 
@@ -201,6 +259,7 @@ Memulai makro akan menghentikan makro lain yang sedang berjalan. Perintah **Hent
 - **Jenis item**: jenis item yang dimiliki item tersebut, seperti **Dapat diklik** atau **Judul**.
 - **Item di dalamnya**: teks dari item-item yang ada di dalamnya.
 - **Detail skrip**: ID sumber daya, peran, kelas, dan detail lain yang digunakan skrip.
+- **Properti**: status, seperti dicentang, dapat difokuskan, atau sandi; tindakan, beserta label yang diberikan aplikasi; baris dan kolom dalam daftar atau tabel; batas di layar; jenis dan judul jendela; jumlah item yang langsung berada di dalamnya; dan kedalaman, yaitu jumlah item yang membungkus item tersebut.
 - **Aplikasi**: aplikasi, aktivitas, dan jendela.
 
 Aktifkan suatu baris untuk menyalin nilainya. **Salin semua** menyalin semua detail sebagai teks. Pada versi build dengan dukungan skrip, **Tambahkan aturan untuk item ini** membuka pembuat skrip dengan item tersebut. Lihat [](#scripts).

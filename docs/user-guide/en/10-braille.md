@@ -5,7 +5,7 @@ SandFly has an on-screen braille keyboard for typing in six-dot or eight-dot bra
 To open the braille settings, go to **Braille** in SandFly settings. The screen has:
 
 - **Braille display**: see [](#braille-displays).
-- **Braille keyboard**: see [](#braille-keyboard). If the device can't track five or more fingers at once, the item is unavailable, with the summary "Your device doesn’t support braille keyboard".
+- **Braille keyboard**: see [](#braille-keyboard). If the device can't track five or more fingers at once, the item is unavailable, with the summary "Your device doesn’t support braille keyboard", unless a braille display is connected.
 - **Braille commands**: see [](#braille-commands).
 - **Braille dictionary** and **Symbol dictionary**: see [](#braille-dictionaries).
 
@@ -23,7 +23,7 @@ The braille keyboard is an input method, **SandFly braille keyboard**, that cove
 
 Once the keyboard is turned on, the first item is **How to use braille keyboard**, which shows step 3.
 
-The **Switch to braille keyboard** command, in the **Braille** group of **Commands**, changes to the braille keyboard from any keyboard. By default, a two-finger double-tap and hold runs it. It requires Android 11 or later. See [](#commands).
+The **Switch to braille keyboard** command, in the **Braille** group of **Commands**, changes to the braille keyboard from any keyboard. On Android 13 and later, it turns on the braille keyboard first if it is off. By default, a two-finger double-tap and hold runs it. It requires Android 11 or later. See [](#commands).
 
 The first time the keyboard opens, a tutorial starts. To open the keyboard without it, choose **Skip tutorial** on the first page.
 
@@ -153,9 +153,7 @@ Widths that together cover the whole width or the whole height of the keyboard a
 
 - **Languages**: the braille tables that the keyboard and braille displays can use. Choose **Add a language** to add one. Japanese braille needs a dictionary of about 15 MB, which SandFly downloads when you add the language. **Romanian** is 6-dot uncontracted braille: dots 46 capital letter, dots 56 capital word, dots 3456 number sign, dots 2356 parentheses, and UEB signs for operators; **Romanian 8-dot Computer Braille** uses one 8-dot cell per character. **Indonesian** follows the Indonesian standard, with Tusing as its contracted braille: dot 6 capital letter, dots 3456 number sign, dot 2 thousands separator and dots 46 decimal comma. **Afrikaans** follows the Unified Braille Code of South Africa: uncontracted braille is UEB grade 1, and contracted braille has the Afrikaans contractions. **Georgian** is 6-dot uncontracted braille with dots 3456 number sign. **Add a language** > **Unicode Braille**, at the end of the list, has **Unicode Braille** and **Unicode 8-dot Braille**, which type each cell as its Unicode braille character, such as ⠞ for dots 2, 3, 4 and 5; a space is the blank braille cell U+2800, which SandFly speaks as "blank braille cell". They are for typing only and aren't choices for **Preferred reading language** on braille displays.
 - **Preferred typing language**: the table that the keyboard starts with.
-- **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**.
-- **Math braille code**: **Nemeth** or **UEB technical**, for equations and LaTeX on the display. **Nemeth** by default when the device language is English (United States), else **UEB technical**. See [](#reading-math).
-- **Show LaTeX as math**: shows LaTeX in items that aren't text fields as math braille, Nemeth between the opening and closing Nemeth Code indicators. On by default; off shows the LaTeX characters. The default is uncontracted.
+- **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**. The default is uncontracted.
 
 To change to the next language while you type, hold dots 4, 5 and 6 and swipe down. SandFly turns contracted braille on or off as it was when you last used that language, and announces the language and the grade. Speech changes to your first voice profile in that language, if you have one, and back to **SandFly default** when the new language has none. Unicode braille keeps the voice in use. See [](#speech).
 
@@ -233,7 +231,7 @@ In **Braille** > **Braille keyboard**:
 - **Return to the previous keyboard**: when you hide the braille keyboard with **Hide keyboard**, or leave its text field, SandFly changes back to the keyboard you used before it. **Switch to next keyboard** changes back to it too. Submit text, turning the screen off and rotating the screen don't change the keyboard. Open the braille keyboard again with **Switch to braille keyboard**. It doesn't apply while a braille display is connected. Off by default.
 - **Capitalize sentences**: types the first letter of a sentence as a capital, at the start of a field, after a new line, and after a full stop, question mark or exclamation mark followed by a space. It doesn't change password, email address, web address or number fields. Off by default.
 
-The braille keyboard uses the same vibration effects as the rest of SandFly. Submitting text vibrates as closing or switching the keyboard does. Deleting in an empty field plays a soft vibration that fades out.
+The braille keyboard uses the same vibration effects as the rest of SandFly. Submitting text vibrates as closing or switching the keyboard does. Deleting a character has a vibration of its own. Deleting in an empty field plays a soft vibration that fades out.
 
 While the braille keyboard is shown, gestures run only commands that open no window, such as navigation, reading controls and **Dictate**, so that no window opens over the keyboard. Braille commands still open over it. See [](#braille-commands).
 
@@ -340,7 +338,7 @@ EuroBraille displays are supported, including the b.note, b.note 2, b.book and b
 
 SandFly uses every row of a display with several rows of cells.
 
-- **Canute 360** (USB) and displays with several rows that use the HID braille standard, such as the Monarch: the top row is the braille line. The rows under it show the rest of the item, then the items after it on the screen, each starting on a new row. Panning moves by a page. When the rest of the item is shown, panning down moves to the first item that the page doesn't show in full. On a Canute, the key to the left of a row moves to the item on that row; the key of the top row activates the item. Back and Forward pan, Menu activates, and Menu with Back or Forward moves to the previous or next item. Help opens braille display help, and Help with Back, Menu or Forward goes back, goes to the Home screen or opens the SandFly menu. The cursor doesn't blink on a Canute, since its rows refresh slowly.
+- **Canute 360** (USB) and displays with several rows that use the HID braille standard, such as the Monarch: the top row is the braille line. The rows under it show the rest of the item, then the items after it on the screen, each starting on a new row. Panning moves by a page. When the rest of the item is shown, panning down moves to the first item that the page doesn't show in full. On a Canute, the key to the left of a row moves to the item on that row; the key of the top row activates the item. Back and Forward pan, Menu activates, Menu with Back or Forward moves to the previous or next item, and Refresh with Back or Forward moves to the top or bottom of the page. Help opens braille display help, and Help with Back, Menu or Forward goes back, goes to the Home screen or opens the SandFly menu. The cursor doesn't blink on a Canute, since its rows refresh slowly.
 - **Dot Pad** (USB or Bluetooth): the braille text line is the braille line. **Dot Pad graphic area** sets what the pin area above it shows: **Text**, the rest of the item and the items after it in 7 rows of braille, or **Picture of focused item**, a tactile picture of the focused item taken from the screen. A Dot Pad connects over Bluetooth without pairing. Its panning keys pan. Of its four function keys, F1 and F4 move to the previous and next item, F2 and F3 pan, F1 with F4 activates, and F2 with F3 goes back.
 
 **Show following items on multi-line displays** turns off the items after the focused one, so that the other rows show only the rest of the item. On by default.
@@ -355,6 +353,8 @@ In **Braille** > **Braille display**, the **Languages and commands** group has:
 - **Preferred reading language** and **Preferred typing language**: the tables for text shown on the display and for typing on it. While you type in Unicode braille, the display shows the text of the field in the reading language.
 - **Secondary braille table**: a second table, from **Languages**, for characters that the table of the reading language doesn't define, such as Chinese characters in English text. The other letters of the same script in a word with such a character, such as an accented Greek word, are shown in it too. Text fields, typing and the braille keyboard use the reading and typing languages alone. **None** by default.
 - **Preferred braille grade**: **Contracted braille** or **Uncontracted braille**.
+- **Math braille code**: **Nemeth** or **UEB technical**, for equations and LaTeX on the display. **Nemeth** by default when the device language is English (United States), else **UEB technical**. See [](#reading-math). To move through an equation with the keys of the display, see [](#reading-math-explore).
+- **Show LaTeX as math**: shows LaTeX in items that aren't text fields as math braille, Nemeth between the opening and closing Nemeth Code indicators. On by default; off shows the LaTeX characters.
 - **Braille display commands**: the keys of each command. See [](#braille-displays-keys).
 - **Braille elements**: the abbreviations that the display shows for elements on the screen, such as "btn" for a button or "lnk" for a link.
 - **Practice braille display commands**: with a display connected, press a key to hear its command.
@@ -365,7 +365,6 @@ The **General** group has:
 - **Hide the on-screen keyboard**: keeps other on-screen keyboards hidden while a braille display is connected. The braille keyboard still shows its strip, since typing on the display goes into text fields through it. Off by default.
 - **Show following items on multi-line displays** and **Dot Pad graphic area**: see [](#braille-displays-multi-line).
 - **Auto-scroll**: advances the display at a set speed. Press Space with dots 1, 2, 4, 5 and 6 to turn it on or off, and dot 4 or dot 1 to make the duration longer or shorter. **Automatically adjust display duration** changes the duration with the length of the text, and **Default display duration** sets it.
-- **Show captions on braille display**: shows captions of videos and other media.
 - **Displays from other apps**: see [](#braille-displays-other-apps).
 - **Apps that use the braille display**: see [](#braille-display-for-apps).
 - **Advanced settings**: **Reverse pan up and pan down buttons**, **Show braille output on screen**, **Message duration** (**Short**, **Medium** or **Long**), **Cursor blinks every** (from **Never** to 2 seconds; the default is 0.75 seconds), **Show cursor on non-editable items** (on by default), **Show device messages**, which shows messages such as notifications and incoming calls on the display, and **Save device messages**, which keeps a list of them to open with Space and dots 1, 3, 4, 5, 7 and 8.

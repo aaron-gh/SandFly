@@ -1373,8 +1373,6 @@
     <string name="title_screen_announcements_screen_off">画面がオフになるとき</string>
     <string name="title_screen_announcements_screen_on">画面がオンになるとき</string>
     <string name="title_screen_announcements_unlock">電話機のロックが解除されたとき</string>
-    <string name="title_pref_say_screen_off">「画面オフ」と読み上げる</string>
-    <string name="title_pref_say_device_unlocked">「デバイスのロックが解除されました」と読み上げる</string>
     <string name="title_pref_announce_time">時刻</string>
     <string name="title_pref_announce_ringer_mode">着信音モード</string>
     <string name="summary_pref_announce_ringer_mode">着信音がバイブレーションまたはサイレントに設定されたときに読み上げる</string>
@@ -2016,7 +2014,6 @@
     <string name="pref_speak_list_positions_title">リスト情報を読み上げる</string>
     <string name="pref_speak_grid_positions_title">グリッドと表の情報を読み上げる</string>
     <string name="pref_speak_role_without_pause_title">項目の種類を間を空けずに読み上げる</string>
-    <string name="title_pref_speak_actions_available">「操作を使用できます」を読み上げる</string>
     <string name="title_pref_overview">SandFly の概要を使用</string>
     <string name="title_pref_overview_newest_last">最新のアプリを下に表示</string>
     <string name="title_pref_overview_columns">列数</string>
@@ -2273,10 +2270,6 @@
     <string name="vibration_type_effects">触覚エフェクト</string>
     <string name="vibration_type_pulses">パルス</string>
     <string name="vibration_type_on_off">オン / オフのみ</string>
-    <string name="title_pref_actions_available_sound">「操作を使用できます」のサウンド</string>
-    <string name="value_actions_available_sound_off">オフ</string>
-    <string name="value_actions_available_sound_focus">項目にフォーカスしたとき</string>
-    <string name="value_actions_available_sound_after_speech">項目の読み上げ後</string>
     <string-array name="pref_vibration_type_entries">
         <item>@string/vibration_type_effects</item>
         <item>@string/vibration_type_pulses</item>

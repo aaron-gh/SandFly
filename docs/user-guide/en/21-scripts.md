@@ -113,7 +113,7 @@ Importing a script that is already installed updates it, and keeps its data and 
 
 ### Update scripts {#scripts-updates}
 
-SandFly checks the installed scripts for newer versions in their sources once a day. To check now, go to **Scripts** > **Check for updates**.
+With **Update scripts automatically** on, SandFly checks the installed scripts for newer versions in their sources once a day. To check now, go to **Scripts** > **Check for updates**.
 
 With **Update scripts automatically** on, SandFly installs a newer version without asking when it has the same author, needs no new permissions, is made for this version of SandFly, and comes from the source of the script. A newer version from the SandFly repository or the SandFly directory installs without asking only if SandFly signed it, and then may have another author.
 
@@ -174,7 +174,7 @@ The permissions are:
 - **Read and change spoken notifications**
 - **See all activity in every app, including typing**
 - **Show dialogs over any app**: a script can also open windows of its own, with the name of the script in the recent apps.
-- **Read, change and delete files in shared storage**: the first time that you use a part of the script that needs it, SandFly asks to open Android settings, where you turn on All files access for SandFly. Scripts that run Java code get this access too, and SandFly lists them. The folders of apps are left out. Needs Android 11 or later; not in the Google Play build.
+- **Read, change and delete files in shared storage**: the first time that you use a part of the script that needs it, a dialog says "This script needs All files access for SandFly." Select **Open settings**, then turn on All files access for SandFly in Android settings. Scripts that run Java code get this access too, and the dialog lists them. The folders of apps are left out. Requires Android 11 or later.
 - **Run Java code with all of SandFly's access, in every app**: no other permission limits a script with this permission.
 
 Allow the permissions for the internet, the clipboard, passwords, system actions, notifications, all activity, dialogs, shared storage and Java code only for scripts from people you trust.

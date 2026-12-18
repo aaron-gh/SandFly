@@ -64,6 +64,8 @@ When no detailed description can be made, SandFly reads the text in the image an
 
 To have the description read aloud without the window, run **Speak image description** instead.
 
+With an AI service or SandFly Pro, **Describe image**, **Speak image description**, **Describe screen** and **Speak screen description** read the description sentence by sentence as it arrives. The window opens at the first text and fills in as the rest arrives; the text and icons recognized on the phone are added at the end. A swipe or a command that stops speech stops the rest of the sentences, but the window still gets the whole description, and the whole description is saved. Answers to questions, Live recognition and on-device AI give the whole answer at once.
+
 With **Save descriptions** on, SandFly keeps each description on the phone. When you run **Describe image**, **Speak image description**, **Describe screen** or **Speak screen description** again on exactly the same image or screen, SandFly shows or says the saved description at once, without sending a request to the AI service, SandFly Pro or the on-device model. An image counts as the same only when every pixel is the same, so the same picture shown at another size, or a screen where anything other than the status bar and the navigation bar changed, gets a new description. A saved description is given only while **Language of AI answers** is the same as when it was made.
 
 To get a new description instead of a saved one, run the command again within 2 minutes. The new description replaces the saved one. SandFly keeps up to 2,000 descriptions; when there are more, it deletes the least used ones first. Questions about an image or the screen are always sent.
@@ -130,7 +132,7 @@ These commands are in the **Image and screen descriptions** category in **Comman
 - **Share image of focused item** and **Share screenshot**: take a screenshot of the focused item or the whole screen and open the Android share sheet with it, to send it to another app. Needs Android 11 or later. Secure windows are black in the screenshot.
 - **Report AI response**: opens a problem report with the last text an AI model gave, such as a description or an answer. See [](#help).
 
-With SandFly Pro, the category also has the screen recognition commands. See [](#pro-screen-recognition).
+With SandFly Pro, the category also has the SandFly Pro commands: the screen recognition commands, **Explore screen**, **Explore image**, **Type AI agent task**, **Build a script with SandFly Pro** and the remote control commands. **Start or stop AI agent task** is in the **SandFly** category. See [](#pro).
 
 The **Live recognition** category has a command for each Live recognition mode, such as **Live recognition: Scenes**, and **Stop Live recognition**. See [](#descriptions-live-recognition).
 
@@ -190,6 +192,8 @@ The screen has these items:
 2. For **Other service**, choose **Address** and enter the address of a service with an OpenAI-compatible chat API and image input. The address must start with `https://`.
 3. Choose the API key item, such as **Claude API key**. Choose **Get a key** to open the website of the service and create a key, where the service offers one. Each API key item takes several keys, one per box. When a key reaches its usage limit, SandFly uses the next key; a key whose daily limit is reached is used again after midnight Pacific time. Choose **Save**.
 4. Choose the model item, such as **Claude model**. SandFly gets the list of models for your key. Choose a model, or choose **Enter a model name** and type it. When the list can't be fetched, SandFly shows why and opens a field for the model name.
+
+The **Search models** field above the list, here and in **Gemini settings**, shows only the models whose name or ID contains every word you type, and SandFly says how many are found. **Automatic**, **None** and **Enter a model name** are listed only while the field is empty.
 
 The list shows only models that answer chat requests and, where the service says which models take images, those that take images. Models for speech, transcription, image generation, embeddings and moderation aren't listed. The model in use is always listed. To use a model that isn't listed, choose **Enter a model name**.
 

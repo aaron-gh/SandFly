@@ -10,6 +10,8 @@ A display can read everything SandFly shows, which can be anything on the screen
 - An app can also open the warning itself (see below).
 - **Displays from other apps** in SandFly's braille display settings lists every app that can be a display, and the user can allow or stop allowing each one there. Allowing one there shows the warning too.
 
+If the signing certificate of your app changes, the user has to allow the app again.
+
 While a display from an app is in use, SandFly shows a notification that says which app it is. SandFly doesn't limit what an allowed display sends or how quickly.
 
 ## Your app's manifest
@@ -31,7 +33,7 @@ Declare the permission, which only lets your app ask to be a display, and provid
 </application>
 ```
 
-SandFly checks that your manifest declares the permission, not whether Android granted it: Android grants it only if SandFly was installed before your app was installed or last updated.
+SandFly uses only services that require `BIND_BRAILLE_DISPLAY`, from apps whose manifest declares `BRAILLE_DISPLAY`. It checks the manifest, not whether Android granted the permission: Android grants it only if SandFly was installed before your app was installed or last updated.
 
 On Android 11 and later, also make SandFly visible to your app, so that you can reach it:
 
@@ -87,7 +89,7 @@ class DisplayService : Service() {
 
 | `IBrailleDisplayHost` method | What it does |
 | --- | --- |
-| `start(name, cellCount)` | The display is ready, with this name and number of text cells. Use 0 for a display that only has keys. Call it again if either changes. |
+| `start(name, cellCount)` | The display is ready, with this name and number of text cells, at most 1000. Use 0 for a display that only has keys. Call it again if either changes. |
 | `stop()` | The display can't be used any more, for example because its hardware went away. Call `start` when it's back. |
 | `brailleKeys(dots, space)` | Braille keys pressed together, with bit 0 for dot 1 up to bit 7 for dot 8, and whether the space bar was one of them. They run the same command as on any other braille display, and otherwise type. Send `brailleKeys(0, true)` for the space bar alone. |
 | `command(name, argument)` | Runs a braille display command for one of your other keys. `name` is the name of a command in SandFly's `BrailleInputEvent` without its `CMD_` prefix, such as `NAV_ITEM_NEXT`, `NAV_PAN_DOWN`, `ACTIVATE_CURRENT` or `GLOBAL_BACK`. For `ROUTE`, `argument` is the cell, counting from 0; otherwise it's 0. |

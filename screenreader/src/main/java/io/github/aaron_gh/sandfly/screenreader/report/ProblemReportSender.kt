@@ -402,9 +402,9 @@ object ProblemReportSender {
    * the focused item, macro Actions condition checks, speech that apps caused by themselves, audio
    * changes, Rewind and Fast forward commands, typing from Gboard's popup, passthrough region
    * changes, edge menu touches, short main thread stalls, send button presses, screen-off speech,
-   * keys pressed in keyboard shortcut dialogs, gesture trainer tries, moves through text with reading controls, what settings search fields
-   * did, slow proofreading checks, the windows on the screen when Report a problem was opened and
-   * the steps of updates, then the last gesture lines, and then the ends of the logs of SandFly's
+   * keys pressed in keyboard shortcut dialogs, gesture trainer tries, moves through text with reading controls, text changes in fields and
+   * the speech after them, what settings search fields did, slow proofreading checks, the windows on the screen when Report a problem was opened and
+   * the steps of updates and call notifications, then the last gesture lines, and then the ends of the logs of SandFly's
    * other processes, such as the one that runs on-device AI.
    */
   @WorkerThread
@@ -432,11 +432,13 @@ object ProblemReportSender {
     val shortcutDialog = ReportNotes.shortcutDialog.read()
     val gestureTrainer = ReportNotes.gestureTrainer.read()
     val textMoves = ReportNotes.textMoves.read()
+    val typing = ReportNotes.typing.read()
     val searchField = ReportNotes.searchField.read()
     val proofreading = ReportNotes.proofreading.read()
     val windows = ReportNotes.windows.read()
     val lateInput = ReportNotes.lateInput.read()
     val updates = ReportNotes.updates.read()
+    val calls = ReportNotes.calls.read()
     val others = snapshot?.others ?: otherProcessLogs(context)
     val log = snapshot?.main ?: readLog(Process.myPid(), LOG_LINES, MAIN_LOG_PRIORITY)
     val gestures = snapshot?.gestures ?: readGestureLog(Process.myPid()).orEmpty()
@@ -466,10 +468,12 @@ object ProblemReportSender {
         "Keyboard shortcut dialog log" to shortcutDialog,
         "Gesture trainer log" to gestureTrainer,
         "Text navigation log" to textMoves,
+        "Typing log" to typing,
         "Settings search field log" to searchField,
         "Slow proofreading log" to proofreading,
         "Windows log" to windows,
         "Update log" to updates,
+        "Call log" to calls,
       )
     if (sections.all { it.second == null } && others.isEmpty() && gestures.isEmpty()) {
       return log
