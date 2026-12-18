@@ -148,6 +148,77 @@ class JumpToNextRowTest {
   }
 
 
+  @Test
+  fun readsLabelsInBreadthFirstOrderAndPrefersDescriptions() {
+    val root = node()
+    val branch = node(root)
+    node(branch).text = "Grandchild"
+    val sibling = node(root).apply {
+      text = "Sibling"
+      contentDescription = "Description"
+    }
+    assertEquals("Description", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = null
+    assertEquals("Sibling", FocusProcessorForLogicalNavigation.firstText(root))
+    sibling.contentDescription = ""
+    assertEquals("Grandchild", FocusProcessorForLogicalNavigation.firstText(root))
+    root.text = "Parent"
+    assertEquals("Parent", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
+  @Test
+  fun theRootCountsTowardsTheTwelveLabels() {
+    val root = node()
+    val siblings = List(12) { node(root) }
+    siblings[11].text = "Thirteenth"
+    assertEquals("", FocusProcessorForLogicalNavigation.firstText(root))
+    siblings[10].text = "Twelfth"
+    assertEquals("Twelfth", FocusProcessorForLogicalNavigation.firstText(root))
+  }
+
+  @Test
+  fun onlyTwoMissingRowsSuggestAnIncompleteBatch() {
+    val rows = List(5) { node() }
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(emptyList()) { false })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { true })
+    assertFalse(FocusProcessorForLogicalNavigation.missingSiblings(rows) { it != rows[0] })
+    var reads = 0
+    assertTrue(FocusProcessorForLogicalNavigation.missingSiblings(rows) {
+      reads++
+      it == rows[1]
+    })
+    assertEquals(3, reads)
+  }
+
+  @Test
+  fun reusesBoundsOnlyForTheSameVisibleDirectRowInACompleteColumn() {
+    val list = numberedList()
+    val pivot = numberedRow(list, 8, 0).apply { text = "Row" }
+    val next = numberedRow(list, 9, 40)
+    val fresh = AccessibilityNodeInfoCompat.obtain(pivot)
+    val rows = listOf(fresh, next)
+    fun same() = FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, true)
+    assertTrue(same() === fresh)
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, rows, pivot, false))
+    assertNull(FocusProcessorForLogicalNavigation.rowFromBatch(list, listOf(fresh), pivot, true))
+    fresh.isVisibleToUser = false
+    assertNull(same())
+    fresh.isVisibleToUser = true
+    fresh.isHeading = true
+    assertNull(same())
+    fresh.isHeading = false
+    fresh.text = "Replacement"
+    assertNull(same())
+    fresh.text = "Row"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 2, false)
+    assertNull(same())
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo(20, 1, false)
+    assertTrue(same() === fresh)
+    fresh.unwrap().collectionItemInfo =
+      AccessibilityNodeInfo.CollectionItemInfo.obtain(10, 1, 0, 1, false)
+    assertNull(same())
+  }
+
   private fun numberedRow(
     list: AccessibilityNodeInfoCompat,
     index: Int,

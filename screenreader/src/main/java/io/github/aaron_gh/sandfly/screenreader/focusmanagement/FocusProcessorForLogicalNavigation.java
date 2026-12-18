@@ -7378,6 +7378,69 @@ public class FocusProcessorForLogicalNavigation {
     return children;
   }
 
+  /** A direct item for which this frame already read the same row of a single column. */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat rowFromBatch(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivot,
+      boolean below) {
+    if (children.size() != list.getChildCount() || !isIndexedRecyclerList(list)) {
+      return null;
+    }
+    int index = children.indexOf(pivot);
+    int to = index + (below ? 1 : -1);
+    if (index < 0 || to < 0 || to >= children.size()) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat row = children.get(index);
+    if (pivot.isHeading() || row.isHeading() || !row.isVisibleToUser()
+        || !sameLabel(pivot, row) || hasExplicitRowOrder(list)
+        || hasExplicitRowOrder(row) || LocalTraversalOrder.isCompose(row)
+        || WebInterfaceUtils.supportsWebActions(row)) {
+      return null;
+    }
+    CollectionItemInfoCompat a = pivot.getCollectionItemInfo();
+    CollectionItemInfoCompat b = row.getCollectionItemInfo();
+    return a != null && b != null && a.getRowIndex() >= 0
+            && a.getRowIndex() == b.getRowIndex()
+            && a.getRowIndex() < list.getCollectionInfo().getRowCount()
+            && a.getRowSpan() == 1 && b.getRowSpan() == 1
+            && a.getColumnIndex() == 0 && b.getColumnIndex() == 0
+            && a.getColumnSpan() == 1 && b.getColumnSpan() == 1
+        ? row : null;
+  }
+
+  private void warmMissingRows(
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> previous,
+      long readDeadline) {
+    if (BuildVersionUtils.isAtLeastT() && list.getChildCount() >= 4
+        && list.getChildCount() <= 24 && SystemClock.uptimeMillis() < readDeadline
+        && missingSiblings(previous, n -> service.isNodeInCache(n.unwrap()))) {
+      // A successful batch can return the requested row without its siblings. Warm those
+      // direct children in parallel before doing the same checked read in the same order.
+      WindowNodePrefetcher.warmListSiblings(list, service.getPackageName(), readDeadline);
+    }
+  }
+
+  /** Allow one row to leave the screen without taking it as a failed sibling prefetch. */
+  @VisibleForTesting
+  static boolean missingSiblings(
+      List<AccessibilityNodeInfoCompat> rows,
+      java.util.function.Predicate<AccessibilityNodeInfoCompat> cached) {
+    boolean missing = false;
+    for (AccessibilityNodeInfoCompat row : rows) {
+      if (!cached.test(row)) {
+        if (missing) {
+          return true;
+        }
+        missing = true;
+      }
+    }
+    return false;
+  }
+
   /**
    * When a frame of a followed scroll that started at {@code frameStart} stops reading the list's
    * items, and the two rows when {@code rowSearch}.
@@ -7429,6 +7492,9 @@ public class FocusProcessorForLogicalNavigation {
         return false;
       }
     }
+    if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)) {
+      warmMissingRows(list, track.children, readDeadline);
+    }
     List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
     if (children == null) {
       LogUtils.d(TAG, "While scrolling: reading the items took too long; reading them again.");
@@ -7440,8 +7506,16 @@ public class FocusProcessorForLogicalNavigation {
     // pivot's item then leaves room past it in the list.
     Rect itemBounds = null;
     if (track.pivotItem != null) {
-      AccessibilityNodeInfoCompat item = AccessibilityNodeInfoCompat.obtain(track.pivotItem);
-      if (item.refresh() && item.isVisibleToUser()) {
+      // Compare bounds from the same layout. Refreshing only the pivot here can put it a
+      // frame ahead of its neighbors. The fast path still refreshes the item before use.
+      AccessibilityNodeInfoCompat row =
+          cleared && itemsRead && track.pivotItem.equals(track.callback.pivot)
+                  && canLookInTwoRows(track, track.callback.sourceAction)
+              ? rowFromBatch(list, children, track.pivotItem, track.itemsComeBelow)
+              : null;
+      AccessibilityNodeInfoCompat item =
+          row != null ? row : AccessibilityNodeInfoCompat.obtain(track.pivotItem);
+      if (row != null || (item.refresh() && item.isVisibleToUser())) {
         itemBounds = new Rect();
         item.getBoundsInScreen(itemBounds);
       }
@@ -7812,25 +7886,45 @@ public class FocusProcessorForLogicalNavigation {
   /** Most nodes read for {@link #firstText}. */
   private static final int MAX_FIRST_TEXT_NODES = 12;
 
-  /** The first content description or text in {@code node} or the nodes in it, or "". */
-  private static String firstText(AccessibilityNodeInfoCompat node) {
-    ArrayDeque<AccessibilityNodeInfoCompat> queue = new ArrayDeque<>();
-    queue.add(node);
-    for (int read = 0; !queue.isEmpty() && read < MAX_FIRST_TEXT_NODES; read++) {
-      AccessibilityNodeInfoCompat next = queue.poll();
-      CharSequence text =
-          next.getContentDescription() != null ? next.getContentDescription() : next.getText();
-      if (!TextUtils.isEmpty(text)) {
-        return text.toString();
-      }
-      for (int i = 0; i < next.getChildCount(); i++) {
-        AccessibilityNodeInfoCompat child = next.getChild(i);
-        if (child != null) {
-          queue.add(child);
+  /**
+   * The first description or text, in breadth-first order. Check a child as it is read. Reading
+   * all its siblings before checking the first label can cost one app frame per sibling.
+   */
+  @VisibleForTesting
+  static String firstText(AccessibilityNodeInfoCompat node) {
+    CharSequence text = labelOf(node);
+    if (!TextUtils.isEmpty(text)) {
+      return text.toString();
+    }
+    ArrayDeque<AccessibilityNodeInfoCompat> parents = new ArrayDeque<>();
+    parents.add(node);
+    int read = 1;
+    while (!parents.isEmpty()) {
+      AccessibilityNodeInfoCompat parent = parents.remove();
+      int count = parent.getChildCount();
+      for (int i = 0; i < count; i++) {
+        AccessibilityNodeInfoCompat child = parent.getChild(i);
+        if (child == null) {
+          continue;
+        }
+        text = labelOf(child);
+        if (!TextUtils.isEmpty(text)) {
+          return text.toString();
+        }
+        if (++read == MAX_FIRST_TEXT_NODES) {
+          return "";
+        }
+        if (child.getChildCount() > 0) {
+          parents.add(child);
         }
       }
     }
     return "";
+  }
+
+  private static @Nullable CharSequence labelOf(AccessibilityNodeInfoCompat node) {
+    CharSequence description = node.getContentDescription();
+    return description != null ? description : node.getText();
   }
 
   /** Children of lists seen pinned while their list scrolled, such as sticky headers. */
@@ -8113,7 +8207,12 @@ public class FocusProcessorForLogicalNavigation {
           || !readScrollChildren(list, list, readDeadline)) {
         return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
       }
-      children = childrenOf(list);
+      // The verification read can have the same missing siblings as the first batch.
+      warmMissingRows(list, children, readDeadline);
+      children = childrenOf(list, readDeadline);
+      if (children == null) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null);
+      }
       position = children.indexOf(row);
       to = position + step;
       if (position < 0 || to < 0 || to >= children.size()
