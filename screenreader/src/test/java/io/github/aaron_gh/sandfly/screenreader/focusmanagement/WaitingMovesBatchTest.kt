@@ -731,7 +731,9 @@ class WaitingMovesBatchTest {
   class TimedListReads : org.robolectric.shadows.ShadowAccessibilityService() {
     @Implementation(minSdk = 33)
     protected fun clearCachedSubtree(node: AccessibilityNodeInfo): Boolean {
-      if (node.className == "android.widget.ListView") onClear?.invoke()
+      if (node.className == "android.widget.ListView" || node.className == "android.view.View") {
+        onClear?.invoke()
+      }
       return true
     }
 
@@ -741,10 +743,14 @@ class WaitingMovesBatchTest {
   }
 
   @Suppress("DEPRECATION")
-  private fun swipeWithSlowListReads(misses: Int) {
+  private fun swipeWithSlowListReads(misses: Int, positionable: Boolean = false) {
     val items = rows(5)
     val root = window(items.take(4))
     val list = root.children.single()
+    if (positionable) {
+      list.unwrap().className = "android.view.View"
+      list.unwrap().addAction(AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    }
     list.packageName = "app"
     list.setBoundsInScreen(Rect(0, 300, 200, 700))
     shadowOf(list.unwrap()).setRefreshReturnValue(true)
@@ -773,7 +779,7 @@ class WaitingMovesBatchTest {
       scrollEvent()
       var clears = 0
       TimedListReads.onClear = {
-        // The first clear refreshes the direct children. The second starts readListAgain.
+        // The first clear refreshes the direct children. The second starts the list read.
         clears++
         if (clears == 2) {
           reads++
@@ -787,6 +793,9 @@ class WaitingMovesBatchTest {
         TimedListReads.onClear = null
       }
       assertTrue("The list was still being tracked", clears > 0)
+      if (positionable && reads == 2 && misses == 2) {
+        assertTrue("Do not start a second prefetch on the retry", clears <= 2)
+      }
     }
     frame()
     assertEquals(1, reads)
@@ -817,6 +826,18 @@ class WaitingMovesBatchTest {
   @Config(shadows = [TimedListReads::class, LocalRows::class])
   fun swipeDoesNotReadTheWholeListAgainAfterTwoSlowReads() {
     swipeWithSlowListReads(misses = 2)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun swipeInAPositionableViewCanRecoverBeforeTheListStops() {
+    swipeWithSlowListReads(misses = 1, positionable = true)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, LocalRows::class])
+  fun aPositionableViewDoesNotGetASecondRetry() {
+    swipeWithSlowListReads(misses = 2, positionable = true)
   }
 
   @Test
