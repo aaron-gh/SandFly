@@ -28,6 +28,7 @@ import io.github.aaron_gh.sandfly.screenreader.ActorStateWritable
 import io.github.aaron_gh.sandfly.screenreader.Feedback
 import io.github.aaron_gh.sandfly.screenreader.Pipeline
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService
+import io.github.aaron_gh.sandfly.screenreader.actor.AutoScrollActor
 import io.github.aaron_gh.sandfly.screenreader.compositor.Compositor
 import io.github.aaron_gh.sandfly.screenreader.compositor.GlobalVariables
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.NavigationAction
@@ -176,6 +177,8 @@ class WaitingMovesBatchTest {
     ReflectionHelpers.setStaticField(
       FocusProcessorForLogicalNavigation::class.java, "lastScrollEventUptime", previousScroll
     )
+    // clear() keeps the window root. A later test can reuse the same window and node IDs.
+    focusedNode?.let { TraversalTreeCache.forgetWindow(it.windowId) }
     TraversalTreeCache.clear("test")
   }
 
@@ -668,6 +671,101 @@ class WaitingMovesBatchTest {
   class ClearListCache : org.robolectric.shadows.ShadowAccessibilityService() {
     @org.robolectric.annotation.Implementation(minSdk = 33)
     protected fun clearCachedSubtree(node: AccessibilityNodeInfo) = true
+  }
+
+  /** Android keeps reporting the revealed row while the app confirms each new focus action. */
+  @Suppress("DEPRECATION")
+  private fun swipesAfterReveal(withControl: Boolean) {
+    val items = rows(6)
+    val root = window(items)
+    val list = root.children.single()
+    val row = items.first()
+    list.className = "androidx.recyclerview.widget.RecyclerView"
+    list.unwrap().collectionInfo = AccessibilityNodeInfo.CollectionInfo.obtain(50, 1, false)
+    list.setBoundsInScreen(Rect(0, 340, 200, 1000))
+    row.setBoundsInScreen(Rect(0, 340, 200, 400))
+    row.unwrap().setBoundsInParent(Rect(0, 0, 200, 100))
+    (listOf(root, list) + items).forEach {
+      ReflectionHelpers.setField(it.unwrap(), "mWindowId", 42)
+      shadowOf(it.unwrap()).setRefreshReturnValue(true)
+    }
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.forEach { shadowOf(list.unwrap()).addChild(it.unwrap()) }
+    val history = AccessibilityFocusActionHistory(org.robolectric.RuntimeEnvironment.getApplication())
+    val scroller = AutoScrollActor().apply { setPipeline(Pipeline.FeedbackReturner { true }) }
+    processor.setActorState(ActorState(ActorStateWritable(
+      null, null, null, scroller.stateReader, history.reader, null, null, null, null, null, null,
+      null, null, null,
+    )))
+    processor.setPipeline(Pipeline.FeedbackReturner { message ->
+      feedback.add(message)
+      message.failovers().firstNotNullOfOrNull { it.scroll() }?.let { scroll ->
+        scroll.nodeToMoveOnScreen()?.let {
+          scroller.ensureOnScreen(
+            scroll.userAction(), scroll.nodeCompat()!!, it, scroll.source(), scroll.timeout(),
+            EVENT_ID_UNTRACKED,
+          )
+        }
+      }
+      true
+    })
+    var confirmed = items[1]
+    fun swipe(direction: Int, expected: Node) {
+      val request = NavigationAction.Builder.copy(action(direction))
+        .setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+      val before = focusTargets().size
+      assertTrue(processor.onNavigationAction(request, EVENT_ID_UNTRACKED))
+      assertEquals(listOf(expected), focusTargets().drop(before))
+      val focus = feedback.flatMap { it.failovers() }.mapNotNull { it.focus() }.last()
+      confirmed.isAccessibilityFocused = false
+      confirmed = expected
+      confirmed.isAccessibilityFocused = true
+      history.onAccessibilityFocusAction(
+        expected, focus.focusActionInfo()!!, SystemClock.uptimeMillis(), null,
+      )
+    }
+
+    shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+    focusedNode = confirmed
+    confirmed.isAccessibilityFocused = true
+    swipe(SEARCH_FOCUS_BACKWARD, row)
+    assertEquals(row, scrolls().single().nodeToMoveOnScreen())
+    // Keep the monitor's answer fixed. Only the focus action history advances with each swipe.
+    focusedNode = row
+    items.forEachIndexed { index, item ->
+      item.setBoundsInScreen(Rect(0, 340 + 100 * index, 200, 440 + 100 * index))
+    }
+    if (withControl) {
+      val control = rows(1).single().apply {
+        text = "Control"
+        setBoundsInScreen(Rect(20, 350, 180, 400))
+        ReflectionHelpers.setField(unwrap(), "mWindowId", 42)
+        shadowOf(unwrap()).setRefreshReturnValue(true)
+      }
+      row.add(control)
+      shadowOf(row.unwrap()).addChild(control.unwrap())
+      TraversalTreeCache.clear("control appeared with the revealed row")
+      swipe(SEARCH_FOCUS_FORWARD, control)
+      swipe(SEARCH_FOCUS_FORWARD, items[1])
+      swipe(SEARCH_FOCUS_FORWARD, control)
+    } else {
+      swipe(SEARCH_FOCUS_FORWARD, items[1])
+      swipe(SEARCH_FOCUS_FORWARD, items[2])
+      swipe(SEARCH_FOCUS_FORWARD, items[3])
+      swipe(SEARCH_FOCUS_FORWARD, items[1])
+    }
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun swipesUseTheConfirmedSiblingForOneExtraMoveThenUseTheReportedRow() {
+    swipesAfterReveal(withControl = false)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun swipesUseAControlOfTheRevealedRowOnlyOnTheNextMove() {
+    swipesAfterReveal(withControl = true)
   }
 
   /** Local order uses the two-argument overload, which Robolectric does not shadow. */
