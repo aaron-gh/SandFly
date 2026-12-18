@@ -4331,4 +4331,107 @@
   <string name="nvda_remote_privacy">Сервер-ретранслятор може читати мовлення, натискання клавіш і текст буфера обміну, які він передає.</string>
   <string name="shortcut_nvda_remote_connect">Підключити або від’єднати NVDA Remote</string>
   <string name="shortcut_nvda_remote_switch">Перемкнути введення NVDA Remote між телефоном і комп’ютером</string>
+  <string name="value_double_tap_and_hold_long_press_and_drag">Довге натискання й перетягування</string>
+  <string name="value_double_tap_and_hold_command">Призначена команда</string>
+  <string name="title_pref_edge_menu_halves">Розділити на верхню й нижню половини</string>
+  <string name="edge_menu_top_half">Верхня половина</string>
+  <string name="edge_menu_bottom_half">Нижня половина</string>
+  <string name="value_distance_2mm">0,2 см</string>
+  <string name="value_distance_3mm">0,3 см</string>
+  <string name="title_pref_bluetooth_keep_awake">Не давати пристроям Bluetooth засинати</string>
+  <string name="value_bluetooth_keep_awake_off">Вимкнено</string>
+  <string name="value_bluetooth_keep_awake_30_seconds">30 секунд</string>
+  <string name="value_bluetooth_keep_awake_1_minute">1 хвилина</string>
+  <string name="value_bluetooth_keep_awake_always">Завжди, поки підключено</string>
+  <string name="title_pref_bluetooth_keep_awake_noise">Рівень шуму проти засинання</string>
+  <string name="value_bluetooth_keep_awake_noise_silent">Тиша</string>
+  <string name="title_pref_volume_keys_ignored_apps">Ігнорувати клавіші гучності в додатках</string>
+  <string name="title_pref_volume_up_long_press_touching">Довге натискання клавіші збільшення гучності під час дотику до екрана</string>
+  <string name="title_pref_volume_down_long_press_touching">Довге натискання клавіші зменшення гучності під час дотику до екрана</string>
+  <string name="title_pref_volume_up_down_together">Одночасне натискання клавіш збільшення й зменшення гучності</string>
+  <string name="title_pref_category_volume_keys_locked">Коли екран заблоковано</string>
+  <string-array name="pref_sandfly_keyboard_braille_presses_entries">
+    <item>Клавіші разом</item>
+    <item>По одній клавіші</item>
+  </string-array>
+  <string-array name="pref_sandfly_keyboard_braille_keys_entries">
+    <item>Розкладка Перкінса: F D S J K L</item>
+    <item>Ліва рука: Q W E A S D</item>
+    <item>Права рука: Y U I H J K</item>
+  </string-array>
+  <string name="title_pref_sandfly_keyboard_next_words">Пропозиції наступного слова</string>
+  <string name="title_pref_sandfly_keyboard_languages">Мови клавіатури</string>
+  <string name="shortcut_next_keyboard_language">Наступна мова клавіатури</string>
+  <string name="shortcut_previous_keyboard_language">Попередня мова клавіатури</string>
+  <string name="sandfly_keyboard_fewer_languages">Вибрано менше двох мов клавіатури</string>
+  <string name="action_move_to_top">Перемістити на початок</string>
+  <string name="action_move_to_bottom">Перемістити в кінець</string>
+  <string name="action_move_before">Перемістити перед…</string>
+  <string name="focus_text_inside_items_not_in_label">Лише текст, якого немає в мітці елемента</string>
+  <string name="focus_text_inside_items_now_not_in_label">Окреме фокусування тексту всередині елементів: лише текст, якого немає в мітці елемента</string>
+  <string name="title_pref_focus_unlabeled_buttons_inside_items">Фокусувати кнопки без міток усередині елементів</string>
+  <string name="dictation_recognition_parakeet">Parakeet (25 мов)</string>
+  <string name="dictation_parakeet_needs_model">Parakeet, потрібна завантажена модель</string>
+  <string name="title_pref_parakeet_models">Моделі Parakeet (25 мов)</string>
+  <string name="settings_profile_selection_mode">Режим виділення тексту</string>
+  <string name="title_pref_ctrl_to_apps">Ctrl у додатках</string>
+  <string name="summary_pref_ctrl_to_apps">Додатки, які отримують окреме натискання Ctrl, як-от додатки віддаленого робочого стола</string>
+  <string name="shortcut_toggle_ctrl_to_app">Ctrl у цьому додатку</string>
+  <string name="ctrl_to_app_on">Ctrl передається додатку</string>
+  <string name="ctrl_to_app_off">Ctrl лише призупиняє мовлення</string>
+  <string name="title_pref_keyboard_input_apps">Клавіатурне введення для додатків</string>
+  <string name="keyboard_input_apps_none">Жоден установлений додаток не запитує дозволу отримувати натискання клавіш</string>
+  <string name="keyboard_input_to_app">Клавіатурне введення передається додатку <xliff:g id="app" example="Portputer">%1$s</xliff:g></string>
+  <string name="title_pref_text_recognition_script">Писемність для розпізнавання тексту</string>
+  <string name="value_text_recognition_script_automatic">Автоматично</string>
+  <string name="value_text_recognition_script_latin">Латиниця</string>
+  <string name="value_text_recognition_script_devanagari">Деванагарі</string>
+  <string name="value_text_recognition_script_chinese">Китайська</string>
+  <string name="value_text_recognition_script_japanese">Японська</string>
+  <string name="value_text_recognition_script_korean">Корейська</string>
+  <string name="title_pref_text_recognition_models">Моделі розпізнавання тексту</string>
+  <string name="text_recognition_model_missing">Немає моделі розпізнавання тексту для мови: <xliff:g id="language" example="Arabic">%1$s</xliff:g>. Завантажте її в розділі «Описи зображень і екрана», «Моделі розпізнавання тексту».</string>
+  <string name="screen_grid_title">Сітка екрана</string>
+  <string name="title_pref_screen_grid_rows">Рядки</string>
+  <string name="saved_points_title">Збережені точки</string>
+  <string name="screen_grid_name_point">Назвати цю точку</string>
+  <string name="screen_grid_point_saved">Точку «<xliff:g id="name" example="Play">%1$s</xliff:g>» збережено</string>
+  <string name="screen_grid_points_full">Не збережено: найбільша кількість точок для додатка — <xliff:g id="count" example="100">%1$d</xliff:g></string>
+  <string name="saved_points_none">У цьому додатку немає збережених точок</string>
+  <string name="screen_grid_no_app">Немає додатка для сітки екрана</string>
+  <string name="screen_grid_closed">Сітку екрана закрито</string>
+  <string name="screen_grid_tap_failed">Дотик не виконано</string>
+  <string name="saved_points_empty">Немає збережених точок</string>
+  <string name="saved_point_tapped">Виконано дотик: <xliff:g id="name" example="Play">%1$s</xliff:g></string>
+  <string name="braille_table_imported">Імпортовано: <xliff:g id="files" example="my-table.ctb">%1$s</xliff:g></string>
+  <string name="braille_table_not_table">Не імпортовано. <xliff:g id="file" example="notes.txt">%1$s</xliff:g> не є файлом таблиці liblouis.</string>
+  <string name="braille_table_too_large">Не імпортовано. Файл <xliff:g id="file" example="my-table.ctb">%2$s</xliff:g> більший за <xliff:g id="megabytes" example="1">%1$d</xliff:g> МБ.</string>
+  <string name="braille_table_too_many">Не імпортовано. Дозволено щонайбільше: таблиць — <xliff:g id="tables" example="10">%1$d</xliff:g>, файлів — <xliff:g id="files" example="50">%2$d</xliff:g>, загалом <xliff:g id="megabytes" example="8">%3$d</xliff:g> МБ.</string>
+  <string name="braille_table_not_read">Не імпортовано. Не вдається прочитати <xliff:g id="file" example="my-table.ctb">%1$s</xliff:g>.</string>
+  <string name="braille_table_missing_include">Не імпортовано. <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g> підключає файл <xliff:g id="file" example="my-chars.cti">%2$s</xliff:g>, якого немає.</string>
+  <string name="braille_table_invalid">Не імпортовано. liblouis не може скомпілювати <xliff:g id="table" example="my-table.ctb">%1$s</xliff:g>.</string>
+  <string name="braille_table_too_slow">Не імпортовано. liblouis компілював <xliff:g id="table" example="my-table.ctb">%2$s</xliff:g> довше, ніж дозволено (секунд: <xliff:g id="seconds" example="120">%1$d</xliff:g>).</string>
+  <string name="braille_tables_compiling">Компіляція таблиць</string>
+  <string name="math_menu">Математика й природничі науки</string>
+  <string name="math_explore">Дослідити формулу</string>
+  <string name="math_explore_sequence">Дослідити послідовність</string>
+  <string name="math_copy_latex">Копіювати як LaTeX</string>
+  <string name="math_copy_nemeth">Копіювати як код Немета</string>
+  <string name="math_copy_text">Копіювати як звичайний текст</string>
+  <string name="math_none">Немає формули</string>
+  <string name="math_explorer_started">Дослідження формули. %1$s</string>
+  <string name="math_explorer_stopped">Дослідження формули завершено</string>
+  <string name="math_editor_title">Вставити формулу</string>
+  <string name="math_editor_input">Формула</string>
+  <string name="math_editor_input_hint">x squared over 2, x^2/2 або LaTeX</string>
+  <string name="math_editor_nemeth_input">Вводити кодом Немета</string>
+  <string name="math_editor_write_as">Записати як: %1$s</string>
+  <string name="math_editor_spoken">Як читається</string>
+  <string name="math_editor_written">Текст для вставлення</string>
+  <string name="math_editor_insert">Вставити</string>
+  <string name="math_editor_close">Закрити</string>
+  <string name="math_not_inserted">Формулу не вставлено. Її скопійовано в буфер обміну.</string>
+  <string name="math_format_latex_dollars">LaTeX між знаками $</string>
+  <string name="math_format_latex_display">LaTeX між знаками $$</string>
+  <string name="math_format_latex_parens">LaTeX між \\( і \\)</string>
 </resources>
