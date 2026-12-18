@@ -28,7 +28,7 @@
     <string name="new_features_0_8_0_voice_editing_heading">Mulai pengeditan suara</string>
     <string name="new_features_0_8_0_voice_editing">Perintah ini merekam perintah suara untuk kolom teks yang difokuskan satu per satu, seperti \"pilih semua\", \"salin\", atau \"ketik\" dan sebuah teks. Ucapkan \"berhenti mengedit\" untuk mengakhiri. Perintah ini ada di Setelan, Perintah, Pengeditan teks.</string>
     <string name="new_features_0_8_0_voice_text_heading">Perintah suara untuk teks</string>
-    <string name="new_features_0_8_0_voice_text">Pindahkan kursor, pilih, salin, potong, dan hapus per karakter, kata, kalimat, baris, atau paragraf, seperti \"hapus lima kata berikutnya\" atau \"ke akhir baris\". Frasa-frasanya ada di Panduan pengguna, Lampiran C.</string>
+    <string name="new_features_0_8_0_voice_text">Pindahkan kursor, pilih, salin, potong, dan hapus per karakter, kata, kalimat, baris, atau paragraf, seperti \"hapus lima kata berikutnya\" atau \"ke akhir baris\". Daftar frasa ada di Panduan pengguna, Lampiran C.</string>
     <string name="new_features_0_8_0_text_commands_heading">Baris baru, Kalimat berikutnya, dan Kalimat sebelumnya</string>
     <string name="new_features_0_8_0_text_commands">Baris baru mengetik baris baru, atau menjalankan tindakan kolom satu baris. Kalimat berikutnya dan Kalimat sebelumnya ada di Setelan, Perintah, Navigasi menurut teks.</string>
     <string name="new_features_0_8_0_mute_key_heading">Tombol bisukan</string>
@@ -42,13 +42,13 @@
     <string name="new_features_0_8_0_help_heading">Bantuan</string>
     <string name="new_features_0_8_0_help">Bantuan, di bilah aplikasi layar setelan, membuka bagian panduan pengguna tentang layar tersebut.</string>
     <string name="new_features_0_8_0_script_code_heading">Kode skrip</string>
-    <string name="new_features_0_8_0_script_code">Di halaman skrip, Lihat kode menampilkan kode dan Edit kode mengubahnya. Untuk memasang skrip dari kode, buka Setelan, Skrip, Skrip baru dari kode.</string>
+    <string name="new_features_0_8_0_script_code">Di halaman skrip, Lihat kode menampilkan kode dan Edit kode mengubahnya. Untuk menginstal skrip dari kode, buka Setelan, Skrip, Skrip baru dari kode.</string>
     <string name="new_features_0_8_0_ai_service_heading">Kontrol pembacaan Layanan AI</string>
     <string name="new_features_0_8_0_ai_service">Geser ke atas atau ke bawah untuk beralih di antara layanan AI yang sudah disiapkan. Tambahkan di Setelan, Kontrol pembacaan.</string>
     <string name="new_features_0_8_0_actions_sound_heading">Tindakan tersedia</string>
     <string name="new_features_0_8_0_actions_sound">Suara diputar untuk item dengan tindakan tambahan, seperti Balas pada pesan chat. Buka Setelan, Suara dan getaran, Suara Tindakan tersedia.</string>
     <string name="new_features_0_8_0_sound_themes_heading">Tema suara</string>
-    <string name="new_features_0_8_0_sound_themes">Untuk mengganti suara, Pilih dari folder mencantumkan file suara dalam folder dan memutar file yang difokuskan. Audio 3D memiliki pilihan Dengan headphone, tanpa headphone di tengah. Buka Setelan, Suara dan getaran, Tema suara.</string>
+    <string name="new_features_0_8_0_sound_themes">Untuk mengganti suara, Pilih dari folder menampilkan daftar file suara di sebuah folder dan memutar file yang difokuskan. Audio 3D memiliki pilihan Dengan headphone, di tengah jika tanpa headphone. Buka Setelan, Suara dan getaran, Tema suara.</string>
     <string name="new_features_0_8_0_speech_rate_heading">Besar perubahan kecepatan bicara dan Putar sampel</string>
     <string name="new_features_0_8_0_speech_rate">Besar perubahan kecepatan bicara menentukan seberapa banyak kecepatan bicara berubah setiap kali. Buka Setelan, Ucapan, Besar perubahan kecepatan bicara. Setiap profil suara memiliki Putar sampel.</string>
     <string name="new_features_0_8_0_media_playback_heading">Ucapkan saat media diputar</string>

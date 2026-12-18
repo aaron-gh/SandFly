@@ -14,7 +14,7 @@
     <string name="notification_queue_queue">Baca setelahnya</string>
     <string name="notification_url_omit">Lewati</string>
     <string name="notification_url_replace">Ucapkan teks pengganti tautan</string>
-    <string name="notification_url_domain">Bacakan situsnya saja</string>
+    <string name="notification_url_domain">Bacakan nama situs saja</string>
     <string name="notification_url_full">Bacakan seluruh tautan</string>
     <string name="notification_category_title">Notifikasi</string>
     <string name="notification_reading_title">Pembacaan notifikasi</string>
@@ -87,7 +87,7 @@
     <string name="notification_honour_silent_title">Tidak dalam mode senyap</string>
     <string name="notification_honour_vibrate_title">Tidak dalam mode getar</string>
     <string name="notification_skip_in_car_title">Tidak dalam mode mobil</string>
-    <string name="notification_skip_in_car_summary">Seperti dengan Android Auto, yang membacanya sendiri</string>
+    <string name="notification_skip_in_car_summary">Seperti dengan Android Auto, yang membacakan notifikasi sendiri</string>
     <string name="notification_category_quiet_hours">Jam tenang</string>
     <string name="notification_quiet_hours_title">Jam tenang</string>
     <string name="notification_quiet_start_title">Mulai</string>
@@ -125,7 +125,7 @@
     <string name="notification_summary_greeting_name"><xliff:g id="greeting" example="Good morning.">%1$s</xliff:g> <xliff:g id="name" example="Sam">%2$s</xliff:g>.</string>
     <string name="notification_summary_item_format">{app}, {title}, {text}</string>
     <string name="notification_category_clock">Pengumuman waktu</string>
-    <string name="notification_clock_interval_title">Ucapkan waktunya setiap</string>
+    <string name="notification_clock_interval_title">Ucapkan waktu setiap</string>
     <string name="notification_clock_format_title">Format waktu</string>
     <string name="notification_clock_format_message">Placeholder: {time}, {date} dan {battery} (persentase baterai).</string>
     <string name="notification_clock_format_default">Sekarang pukul {time}</string>
@@ -133,7 +133,7 @@
     <string name="notification_apps_category">Aplikasi</string>
     <string name="notification_apps_loading">Memuat aplikasi</string>
     <string name="notification_app_mode_title">Notifikasi</string>
-    <string name="notification_app_mode_default">Seperti aplikasi lainnya</string>
+    <string name="notification_app_mode_default">Ikuti setelan Aplikasi lain</string>
     <string name="notification_app_mode_read">Baca</string>
     <string name="notification_app_mode_private">Hanya nama aplikasi</string>
     <string name="notification_app_mode_priority">Baca dulu</string>
@@ -226,7 +226,7 @@
     <string name="notification_rule_or">" atau "</string>
     <string name="notification_rule_summary"><xliff:g id="conditions" example="When the screen is on">%1$s</xliff:g>: <xliff:g id="actions" example="don\'t read">%2$s</xliff:g></string>
     <string name="notification_template_headphones">Hanya dengan headphone</string>
-    <string name="notification_template_night">Senyap di malam hari</string>
+    <string name="notification_template_night">Senyap pada malam hari</string>
     <string name="notification_template_screen_off">Hanya dengan layar mati</string>
     <string name="notification_template_locked_private">Hanya nama aplikasi saat ponsel terkunci</string>
     <string name="notification_template_short_on_battery">Singkat saat tidak mengisi daya</string>
@@ -260,7 +260,7 @@
     <string name="notification_cond_wired_not">Headphone berkabel tidak terhubung</string>
     <string name="notification_cond_battery_below">Baterai di bawah <xliff:g id="percent" example="20">%1$d</xliff:g> persen</string>
     <string name="notification_cond_battery_below_not">Baterai berada pada <xliff:g id="percent" example="20">%1$d</xliff:g> persen atau lebih</string>
-    <string name="notification_cond_charging">Ponsel sedang diisi dayanya</string>
+    <string name="notification_cond_charging">Ponsel sedang mengisi daya</string>
     <string name="notification_cond_charging_not">Ponsel tidak mengisi daya</string>
     <string name="notification_cond_locked">Ponsel terkunci</string>
     <string name="notification_cond_locked_not">Ponsel tidak terkunci</string>
@@ -346,8 +346,8 @@
         <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> karakter</item>
     </plurals>
     <plurals name="notification_digits">
-        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> angka</item>
-        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> angka</item>
+        <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> digit</item>
+        <item quantity="other"><xliff:g id="count" example="5">%d</xliff:g> digit</item>
     </plurals>
     <plurals name="notification_summary_count">
         <item quantity="one">Anda memiliki <xliff:g id="count" example="1">%d</xliff:g> notifikasi.</item>

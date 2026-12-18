@@ -12,10 +12,10 @@
     <string name="item_file_nothing_imported">Tidak ada yang diimpor</string>
     <string name="item_file_imported">Diimpor: <xliff:g id="items" example="2 macros, 1 gesture profile">%1$s</xliff:g></string>
     <string name="item_file_left_out">Dilewati:</string>
-    <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, item <xliff:g id="number" example="3">%2$d</xliff:g>: tidak dibaca</string>
+    <string name="item_file_problem_not_read"><xliff:g id="kind" example="Macros">%1$s</xliff:g>, item <xliff:g id="number" example="3">%2$d</xliff:g>: tidak terbaca</string>
     <string name="item_file_problem_command"><xliff:g id="item" example="Open mail">%1$s</xliff:g>: perintah tidak dikenal <xliff:g id="command" example="READ_ALL">%2$s</xliff:g></string>
     <string name="item_file_problem_gesture"><xliff:g id="item" example="Reading">%1$s</xliff:g>: gerakan tidak dikenal <xliff:g id="gesture" example="pref_shortcut_spin">%2$s</xliff:g></string>
-    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tombol tidak dipahami: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
+    <string name="item_file_problem_keys"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tombol tidak dikenali: <xliff:g id="keys" example="SandFly+Foo">%2$s</xliff:g></string>
     <string name="item_file_problem_keys_taken"><xliff:g id="item" example="My keymap">%1$s</xliff:g>: tombol sudah digunakan: <xliff:g id="keys" example="SandFly+H">%2$s</xliff:g></string>
     <string name="item_file_problem_setting"><xliff:g id="item" example="Reading">%1$s</xliff:g>: setelan <xliff:g id="key" example="pref_vibration">%2$s</xliff:g> tidak dikenal, tidak boleh ada di profil, atau jenis nilainya salah</string>
     <string name="item_file_problem_regex"><xliff:g id="dictionary" example="Speech dictionary">%1$s</xliff:g>: ekspresi reguler ditolak: <xliff:g id="expression" example="(a+)+">%2$s</xliff:g></string>

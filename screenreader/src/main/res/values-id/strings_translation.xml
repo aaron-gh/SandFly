@@ -26,7 +26,7 @@
     <string name="translation_detect">Deteksi bahasa</string>
     <string name="translation_device_language">Bahasa perangkat (<xliff:g id="language" example="English">%1$s</xliff:g>)</string>
     <plurals name="translation_download_all_failed">
-        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bahasa tidak diunduh</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> bahasa gagal diunduh</item>
     </plurals>
     <plurals name="translation_download_all_message">
         <item quantity="other"><xliff:g id="count" example="57">%1$d</xliff:g> bahasa, sekitar <xliff:g id="size" example="1.7 GB">%2$s</xliff:g>.</item>
@@ -35,7 +35,7 @@
     <string name="translation_download_all_stop">Berhenti</string>
     <string name="translation_download_all_stop_title">Berhenti mengunduh bahasa?</string>
     <string name="translation_download_done"><xliff:g id="language" example="German">%1$s</xliff:g> telah diunduh</string>
-    <string name="translation_download_failed"><xliff:g id="language" example="German">%1$s</xliff:g> tidak diunduh</string>
+    <string name="translation_download_failed"><xliff:g id="language" example="German">%1$s</xliff:g> gagal diunduh</string>
     <string name="translation_download_message">Sekitar 30 MB.</string>
     <string name="translation_download_title">Unduh <xliff:g id="language" example="German">%1$s</xliff:g>?</string>
     <string name="translation_downloading">Mengunduh <xliff:g id="languages" example="German and English">%1$s</xliff:g> untuk terjemahan di perangkat</string>
@@ -43,7 +43,7 @@
     <string name="translation_error_api_key"><xliff:g id="service" example="DeepL">%1$s</xliff:g> tidak menerima kunci API.</string>
     <string name="translation_error_connection"><xliff:g id="service" example="DeepL">%1$s</xliff:g> tidak dapat dihubungi.</string>
     <string name="translation_error_details"><xliff:g id="service" example="DeepL">%1$s</xliff:g> tidak dapat menerjemahkan teks: <xliff:g id="details" example="Wrong endpoint">%2$s</xliff:g></string>
-    <string name="translation_error_detection_downloading">Deteksi bahasa sedang diunduh. Coba lagi sebentar lagi.</string>
+    <string name="translation_error_detection_downloading">Deteksi bahasa sedang diunduh. Tunggu sebentar, lalu coba lagi.</string>
     <string name="translation_error_download">Bahasa untuk terjemahan di perangkat tidak dapat diunduh.</string>
     <string name="translation_error_downloading">Bahasa untuk terjemahan di perangkat masih diunduh</string>
     <string name="translation_error_language">Terjemahan <xliff:g id="service" example="On-device">%1$s</xliff:g> tidak mendukung <xliff:g id="language" example="Klingon">%2$s</xliff:g>.</string>
@@ -68,5 +68,6 @@
     <string name="translation_service_not_set_up"><xliff:g id="service" example="DeepL">%1$s</xliff:g>, belum disiapkan</string>
     <string name="translation_swapped">Dari <xliff:g id="source" example="German">%1$s</xliff:g> ke <xliff:g id="target" example="English">%2$s</xliff:g></string>
     <string name="translation_title">Terjemahan</string>
+    <string name="translation_service_ml_kit">Di perangkat (ML Kit)</string>
     <string name="translation_untranslated_none">Tidak ada</string>
 </resources>

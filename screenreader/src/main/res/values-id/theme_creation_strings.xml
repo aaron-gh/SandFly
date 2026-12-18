@@ -12,5 +12,5 @@
     <string name="theme_create_discard_title">Buang tema ini?</string>
     <string name="theme_create_discard">Buang</string>
     <string name="theme_create_keep_editing">Lanjutkan mengedit</string>
-    <string name="theme_create_draft_missing">Drafnya sudah tidak ada lagi.</string>
+    <string name="theme_create_draft_missing">Draf sudah tidak ada lagi.</string>
 </resources>

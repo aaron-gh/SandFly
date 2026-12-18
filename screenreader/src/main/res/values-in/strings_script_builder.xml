@@ -167,7 +167,7 @@
     <string name="script_builder_when_scroll">Saat daftar digulir</string>
     <string name="script_builder_when_selection">Saat kursor berpindah</string>
     <string name="script_builder_when_click">Saat item diklik</string>
-    <string name="script_builder_when_long_click">Saat item diklik lama</string>
+    <string name="script_builder_when_long_click">Saat item disentuh lama</string>
     <string name="script_builder_when_input_focus">Saat kolom teks mendapat fokus input</string>
     <string name="script_builder_when_every">Setiap sejumlah menit</string>
     <string name="script_builder_when_daily">Setiap hari pada waktu tertentu</string>
@@ -272,8 +272,13 @@
     <string name="script_ai_ask_changes">Minta perubahan</string>
     <string name="script_ai_discard">Buang</string>
     <string name="script_builder_rule_for">Aturan untuk</string>
-    <string name="script_builder_rule_for_row">Setiap baris seperti baris tempatnya berada</string>
+    <string name="script_builder_rule_for_row">Setiap baris seperti baris tempat item yang diperiksa berada</string>
     <string name="script_builder_rule_for_item_choice">Setiap item seperti item yang diperiksa</string>
+    <string name="script_builder_when_audio_connect">Saat perangkat audio terhubung</string>
+    <string name="script_builder_when_audio_disconnect">Saat perangkat audio terputus</string>
+    <string name="script_builder_when_audio_connect_value">Saat perangkat audio terhubung: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Saat perangkat audio terputus: %1$s</string>
+    <string name="script_builder_device_name">Nama perangkat</string>
     <string name="script_builder_steps">Langkah</string>
     <string name="script_builder_setting_command">Perintah</string>
     <string name="script_builder_recording_item_not_pressed">Item dalam aturan tidak ditekan. Penekanan sebelumnya tidak direkam.</string>

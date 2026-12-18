@@ -130,7 +130,7 @@
     <string name="directory_sort">Urutkan menurut</string>
     <string name="directory_sort_name">Nama, A ke Z</string>
     <string name="directory_sort_name_descending">Nama, Z ke A</string>
-    <string name="directory_sort_added">Terbaru ditambahkan</string>
+    <string name="directory_sort_added">Terakhir ditambahkan</string>
     <string name="directory_sort_updated">Terakhir diperbarui</string>
     <string name="directory_sort_rating">Penilaian tertinggi</string>
     <string name="directory_sort_downloads">Paling banyak diunduh</string>
