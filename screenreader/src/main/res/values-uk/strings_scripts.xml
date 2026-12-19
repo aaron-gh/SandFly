@@ -189,4 +189,5 @@
     <string name="script_permission_files">Читання, зміна й видалення файлів у спільному сховищі</string>
     <string name="script_files_access">Цей скрипт потребує «Доступ до всіх файлів» для SandFly.</string>
     <string name="script_files_access_java">Скрипти, що виконують код Java, також отримують цей доступ: <xliff:g id="scripts" example="Notes, Timer">%1$s</xliff:g></string>
+    <string name="item_details_properties">Властивості</string>
 </resources>

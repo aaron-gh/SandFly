@@ -76,7 +76,7 @@
   <string name="code_user_facing_name_malayalam_indian">Шрифт Брайля (малаялам ‒ Індія)</string>
   <string name="code_user_facing_name_marathi_indian">Шрифт Брайля (маратхі ‒ Індія)</string>
   <string name="code_user_facing_name_nepali">Непальська</string>
-  <string name="code_user_facing_name_dutch_nl">Шрифт Брайля (нідерл. – Нідерланди)</string>
+  <string name="code_user_facing_name_dutch_nl">Нідерландська (Нідерланди)</string>
   <string name="code_user_facing_name_dutch_comp8">8-крапк. код шрифту Брайля (нідерланд.)</string>
   <string name="code_user_facing_name_norwegian">норвезька</string>
   <string name="code_user_facing_name_norwegian_8_no">8-крапковий шрифт Брайля (Норвегія)</string>
@@ -175,4 +175,6 @@
     <string name="bk_gesture_previous_field_suggestion">Попередня пропозиція автозаповнення</string>
     <string name="bk_gesture_next_field_suggestion">Наступна пропозиція автозаповнення</string>
     <string name="bk_gesture_choose_field_suggestion">Вибрати пропозицію автозаповнення</string>
+  <string name="code_user_facing_name_georgian">Грузинська</string>
+  <string name="braille_imported_tables_title">Імпортовані таблиці</string>
 </resources>

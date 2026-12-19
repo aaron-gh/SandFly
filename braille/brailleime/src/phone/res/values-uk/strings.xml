@@ -30,9 +30,9 @@
   <string name="how_to_use_braille_keyboard">Як користуватися брайлівською клавіатурою</string>
   <string name="use_brailleime_pref_dialog_case_ime_enabled">Щоб використовувати брайлівську клавіатуру, відкрийте звичайну клавіатуру, а тоді натисніть значок %1$s (зазвичай він розташований у правому нижньому куті). Виберіть \"%2$s\".</string>
   <string name="use_brailleime_pref_dialog_case_ime_disabled_settings">1. Натисніть \"Налаштування\" нижче. На наступному екрані ввімкніть опцію \"%1$s\".\n\n2. Відкрийте звичайну клавіатуру, а тоді натисніть \"Змінити метод введення\" %2$s (зазвичай цей значок розташований у правому нижньому куті).\n\n3. Виберіть \"%1$s\".</string>
-  <string name="use_brailleime_pref_dialog_case_ime_enabled_gboard">Якщо у вас немає варіанту вибору клавіатури, спробуйте встановити %s – клавіатуру Google.</string>
+  <string name="use_brailleime_pref_dialog_case_ime_enabled_gboard">Якщо у вас немає варіанту вибору клавіатури, спробуйте встановити %s — клавіатуру Google.</string>
   <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on">1. Увімкніть брайлівську клавіатуру нижче.\n\n2. Відкрийте звичайну клавіатуру, а тоді натисніть \"Змінити метод введення\" %2$s (зазвичай цей значок розташований у правому нижньому куті).\n\n3. Виберіть \"%1$s\".</string>
-  <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on_gboard">Якщо неможливо змінити клавіатуру, спробуйте встановити %s – клавіатуру Google.</string>
+  <string name="use_brailleime_pref_dialog_case_ime_disabled_turn_on_gboard">Якщо неможливо змінити клавіатуру, спробуйте встановити %s — клавіатуру Google.</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_settings">Налаштування</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_turn_on">Увімкнути</string>
   <string name="use_brailleime_pref_button_case_ime_disabled_turn_on_announcement">Увімкнути брайлівську клавіатуру</string>
@@ -265,4 +265,13 @@
         <item quantity="many">%d пропозицій автозаповнення</item>
         <item quantity="other">%d пропозиції автозаповнення</item>
     </plurals>
+  <string name="title_pref_braille_word_suggestions">Пропозиції слів</string>
+  <string name="title_pref_braille_next_word_suggestions">Пропозиції наступного слова</string>
+  <string name="title_pref_ignored_edges">Ігноровані краї</string>
+  <string name="title_pref_ignored_edge_top">Верхній край</string>
+  <string name="title_pref_ignored_edge_bottom">Нижній край</string>
+  <string name="title_pref_ignored_edge_left">Лівий край</string>
+  <string name="title_pref_ignored_edge_right">Правий край</string>
+  <string name="value_ignored_edge_off">Вимкнено</string>
+  <string name="value_ignored_edge_cm"><xliff:g id="centimeters" example="0.5">%1$s</xliff:g> см</string>
 </resources>

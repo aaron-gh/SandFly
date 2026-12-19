@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_problem_report">Надіслати відгук</string>
-    <string name="title_pref_problem_report_type">Тип зворотного зв\'язку</string>
+    <string name="title_pref_problem_report_type">Тип зворотного зв’язку</string>
     <string name="title_pref_problem_report_area">Розділ</string>
     <string name="title_pref_problem_report_title">Назва</string>
     <string name="title_pref_problem_report_app">Програма, у якій це відбувається</string>
@@ -84,4 +84,10 @@
     <string name="report_notification_reply">Відповідь на <xliff:g id="title" example="Focus skips a row">%1$s</xliff:g></string>
     <string name="report_notification_status"><xliff:g id="title" example="Focus skips a row">%1$s</xliff:g>: <xliff:g id="status" example="Closed, completed">%2$s</xliff:g></string>
     <string name="title_pref_privacy_policy">Політика конфіденційності</string>
+    <string name="title_pref_share_log">Поділитися журналом</string>
+    <string name="share_log_note">Журнал може містити текст з екрана та введений текст.</string>
+    <string name="share_log_preparing">Підготовка журналу</string>
+    <string name="share_log_failed">Не вдалося поділитися журналом.</string>
+    <string name="problem_report_missing_title">Введіть назву.</string>
+    <string name="problem_report_missing_description">Введіть опис.</string>
 </resources>

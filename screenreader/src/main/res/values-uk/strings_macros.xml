@@ -229,4 +229,19 @@
     <string name="macro_list_on_screen">Список на екрані</string>
     <string name="macro_insert_value">Вставити значення</string>
     <string name="macro_value_clipboard">Буфер обміну</string>
+    <string name="macro_do_ask_ai">Запитати ШІ</string>
+    <string name="macro_add_folder">Додати папку</string>
+    <string name="macro_folders">Папки</string>
+    <string name="macro_folder">Папка</string>
+    <string name="macro_no_folder">Без папки</string>
+    <string name="macro_delete_folder">Видалити папку</string>
+    <string name="macro_folder_menu_show_as">Показувати меню як</string>
+    <string name="macro_delete_folder_confirm">Видалити папку «<xliff:g id="name" example="Messages">%1$s</xliff:g>»? Її макроси залишаться, але вже поза папкою.</string>
+    <string name="macro_silent_stop">Зупиняти мовчки в разі «Не знайдено» чи «Час очікування вичерпано»</string>
+    <string name="macro_folders_full">Не додано: максимальна кількість папок — <xliff:g id="count" example="1000">%1$d</xliff:g></string>
+    <string name="macro_folder_command">Папка макросів «<xliff:g id="name" example="Messages">%1$s</xliff:g>»</string>
+    <string name="macro_app_folder_command">Папка макросів «<xliff:g id="name" example="Messages">%1$s</xliff:g>», <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Запускати, коли аудіопристрій підключається</string>
+    <string name="macro_on_disconnect">Запускати, коли аудіопристрій відключається</string>
+    <string name="macro_value_audio">Підключені аудіопристрої</string>
 </resources>
