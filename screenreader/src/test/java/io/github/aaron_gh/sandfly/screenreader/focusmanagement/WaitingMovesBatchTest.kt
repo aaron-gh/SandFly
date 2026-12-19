@@ -44,6 +44,9 @@ import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_BACKWARD
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy.SEARCH_FOCUS_FORWARD
 import java.time.Duration
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -56,6 +59,7 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.Implementation
 import org.robolectric.annotation.Implements
+import org.robolectric.annotation.RealObject
 import org.robolectric.shadows.ShadowAccessibilityNodeInfo
 import org.robolectric.util.ReflectionHelpers
 
@@ -364,21 +368,25 @@ class WaitingMovesBatchTest {
 
   @Implements(AccessibilityNodeInfo::class)
   class SectionRows : ShadowAccessibilityNodeInfo() {
+    @RealObject private lateinit var node: AccessibilityNodeInfo
+
     @Implementation(minSdk = 33)
     protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? {
       // Count only subtree reads by WindowNodePrefetcher.Walk. A worker fetching just
       // siblings for the focus path can still be running when the scroll frame starts.
       if (
-        index == 0 && flags and AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID != 0 &&
+        flags and AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_HYBRID != 0 &&
           Looper.myLooper() != Looper.getMainLooper()
       ) {
-        fullReads.incrementAndGet()
+        if (index == 0) fullReads.incrementAndGet()
+        onSubtreeRead?.invoke(node, index)
       }
       return getChild(index)
     }
 
     companion object {
       val fullReads = java.util.concurrent.atomic.AtomicInteger()
+      @Volatile var onSubtreeRead: ((AccessibilityNodeInfo, Int) -> Unit)? = null
     }
   }
 
@@ -495,12 +503,31 @@ class WaitingMovesBatchTest {
     if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
     if (changed) items[3].text = "Replacement"
     SectionRows.fullReads.set(0)
-    scrollEvent()
-    clock.idleFor(Duration.ofMillis(16))
+    val secondRowRequested = CountDownLatch(1)
+    val independentRowReads = AtomicBoolean()
+    if (changed) {
+      // The positionable-list fallback submits each direct row independently. Hold the
+      // first request until the second arrives. A whole-list walk reads them in sequence.
+      SectionRows.onSubtreeRead = { node, index ->
+        if (node == list.unwrap()) {
+          if (index == 0) independentRowReads.set(secondRowRequested.await(2, TimeUnit.SECONDS))
+          if (index == 1) secondRowRequested.countDown()
+        }
+      }
+    }
+    try {
+      scrollEvent()
+      clock.idleFor(Duration.ofMillis(16))
+    } finally {
+      SectionRows.onSubtreeRead = null
+    }
     assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
     // Counting getChild(0) calls from the prefetch worker. Two row reads on the
     // short path, or the list itself and all five rows on the ordinary path.
     assertEquals(fullReads, SectionRows.fullReads.get())
+    if (changed) {
+      assertTrue("The fallback must submit the direct rows independently", independentRowReads.get())
+    }
   }
 
   @Test
