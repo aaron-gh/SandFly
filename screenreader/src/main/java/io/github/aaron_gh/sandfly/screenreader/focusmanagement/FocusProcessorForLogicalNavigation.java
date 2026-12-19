@@ -7344,6 +7344,11 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static AccessibilityNodeInfoCompat itemParentOf(
       AccessibilityNodeInfoCompat scrollable, AccessibilityNodeInfoCompat pivot) {
+    // The row may consist of several nested layouts. Follow its siblings, not the contents
+    // of the current row, which disappear as it scrolls off screen.
+    if (scrollable.getChildCount() == 1 && AccessibilityNodeInfoUtils.hasSingleTallRow(scrollable)) {
+      return scrollable;
+    }
     AccessibilityNodeInfoCompat parent = scrollable;
     for (int depth = 0; depth < MAX_ITEM_DEPTH && parent.getChildCount() == 1; depth++) {
       AccessibilityNodeInfoCompat child = parent.getChild(0);
