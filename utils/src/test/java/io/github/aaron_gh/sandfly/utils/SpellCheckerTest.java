@@ -24,6 +24,7 @@ import static org.junit.Assert.assertTrue;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.style.SuggestionSpan;
 import android.view.inputmethod.InputMethodSubtype;
@@ -89,12 +90,132 @@ public class SpellCheckerTest {
     SpellChecker.resetSessionUnavailable();
     SpellChecker.shutdown();
     FakeTextServices.listeners.clear();
+    FakeTextServices.locales.clear();
+    FakeTextServices.noLanguageSessions = false;
+    SpellChecker.setLocalChecker(null);
+  }
+
+  /** A local checker that doesn't answer, with {@code language} chosen. */
+  private static SpellChecker.LocalChecker choosing(Locale language) {
+    return new SpellChecker.LocalChecker() {
+      @Override
+      public List<SpellChecker.Misspelling> check(CharSequence text) {
+        return null;
+      }
+
+      @Override
+      public Locale language() {
+        return language;
+      }
+    };
+  }
+
+  /** Report #1123: checks were in the keyboard's language whatever language was chosen. */
+  @Test
+  @Config(shadows = {FakeTextServices.class, FakeSession.class})
+  public void checksAreInTheChosenLanguage() {
+    Context context = RuntimeEnvironment.getApplication();
+    SpellChecker.setLocalChecker(choosing(Locale.UK));
+
+    SpellChecker.checkInBackground(context, "a wrd", () -> {});
+
+    assertEquals(ImmutableList.of(Locale.UK), FakeTextServices.locales);
+  }
+
+  @Test
+  @Config(shadows = {FakeTextServices.class, FakeSession.class})
+  public void withoutAChosenLanguage_checksAreInTheSpellCheckerSettingsLanguage() {
+    Context context = RuntimeEnvironment.getApplication();
+
+    SpellChecker.checkInBackground(context, "a wrd", () -> {});
+
+    // Robolectric has no keyboard subtype, so the spell checker settings' language is asked for.
+    assertEquals(1, FakeTextServices.locales.size());
+    assertNull(FakeTextServices.locales.get(0));
+  }
+
+  @Test
+  @Config(shadows = {FakeTextServices.class, FakeSession.class})
+  public void aChosenLanguageTheSpellCheckerLacks_isNotReplacedByTheSettingsLanguage() {
+    Context context = RuntimeEnvironment.getApplication();
+    FakeTextServices.noLanguageSessions = true;
+    SpellChecker.setLocalChecker(choosing(Locale.UK));
+
+    SpellChecker.checkInBackground(context, "a wrd", () -> {});
+
+    assertEquals(ImmutableList.of(Locale.UK), FakeTextServices.locales);
+    assertFalse(SpellChecker.isChecking("a wrd"));
+  }
+
+  /** The app's misspelled words, in the language of its spell checker, where one is chosen. */
+  @Test
+  public void appMisspellingsAreLeftOutWhereALanguageIsChosen() {
+    Context context = RuntimeEnvironment.getApplication();
+    SpannableString text = new SpannableString("un cuvant wrd");
+    text.setSpan(
+        new SuggestionSpan(context, new String[] {"cuvânt"}, SuggestionSpan.FLAG_MISSPELLED),
+        3,
+        9,
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    text.setSpan(
+        new SuggestionSpan(context, new String[] {"word"}, SuggestionSpan.FLAG_AUTO_CORRECTION),
+        10,
+        13,
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    SentenceSuggestionsInfo info =
+        new SentenceSuggestionsInfo(new SuggestionsInfo[] {typo()}, new int[] {10}, new int[] {3});
+
+    Spanned chosen =
+        (Spanned)
+            SpellChecker.wrapSuggestionSpansForAllMisspelledWords(
+                context, text, ImmutableList.of(info), /* languageChosen= */ true);
+    SuggestionSpan[] chosenSpans = spans(chosen);
+    assertEquals(1, chosenSpans.length);
+    assertEquals(10, chosen.getSpanStart(chosenSpans[0]));
+
+    Spanned notChosen =
+        (Spanned)
+            SpellChecker.wrapSuggestionSpansForAllMisspelledWords(
+                context, text, ImmutableList.of(info));
+    assertEquals(2, spans(notChosen).length);
+  }
+
+  @Test
+  public void localChecks_leaveOutAppMisspellingsWhereALanguageIsChosen() {
+    Context context = RuntimeEnvironment.getApplication();
+    SpannableString text = new SpannableString("un cuvant");
+    text.setSpan(
+        new SuggestionSpan(context, new String[] {"cuvânt"}, SuggestionSpan.FLAG_MISSPELLED),
+        3,
+        9,
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    SpellChecker.setLocalChecker(
+        new SpellChecker.LocalChecker() {
+          @Override
+          public List<SpellChecker.Misspelling> check(CharSequence checked) {
+            return ImmutableList.of();
+          }
+
+          @Override
+          public Locale language() {
+            return Locale.UK;
+          }
+        });
+
+    assertEquals(0, spans(SpellChecker.getTextWithSuggestionSpans(context, text)).length);
+
+    SpellChecker.setLocalChecker(checked -> ImmutableList.of());
+    assertEquals(1, spans(SpellChecker.getTextWithSuggestionSpans(context, text)).length);
   }
 
   /** A spell checker service that answers when {@link #answer} is called. */
   @Implements(TextServicesManager.class)
   public static class FakeTextServices {
     static final List<SpellCheckerSessionListener> listeners = new ArrayList<>();
+    /** The language of each session asked for, null for the spell checker settings'. */
+    static final List<Locale> locales = new ArrayList<>();
+    /** Whether a session in a given language can't be created, as without such a subtype. */
+    static boolean noLanguageSessions;
 
     @Implementation
     protected SpellCheckerSession newSpellCheckerSession(
@@ -102,6 +223,10 @@ public class SpellCheckerTest {
         Locale locale,
         SpellCheckerSessionListener listener,
         boolean referToSpellCheckerLanguageSettings) {
+      locales.add(referToSpellCheckerLanguageSettings ? null : locale);
+      if (noLanguageSessions && !referToSpellCheckerLanguageSettings) {
+        return null;
+      }
       listeners.add(listener);
       return Shadow.newInstanceOf(SpellCheckerSession.class);
     }
