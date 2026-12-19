@@ -285,4 +285,9 @@
     <string name="script_builder_setting_command">Comando</string>
     <string name="script_builder_steps">Etapas</string>
     <string name="script_builder_recording_item_not_pressed">O item da regra não foi pressionado. Os toques antes dele não são gravados.</string>
+    <string name="script_builder_when_audio_connect">Quando um dispositivo de áudio é conectado</string>
+    <string name="script_builder_when_audio_disconnect">Quando um dispositivo de áudio é desconectado</string>
+    <string name="script_builder_when_audio_connect_value">Quando um dispositivo de áudio é conectado: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Quando um dispositivo de áudio é desconectado: %1$s</string>
+    <string name="script_builder_device_name">Nome do dispositivo</string>
 </resources>
