@@ -252,6 +252,23 @@ class SpeechDictionaryTest {
     }
   }
 
+  /** Report #1139: a word added again for the same apps was accepted as a second entry. */
+  @Test
+  fun anEntryForTheSameTextAppAndEngine_isADuplicate() {
+    val entries = listOf(entry("مرحبا", "أهلا"), entry("Lol", "laughing out loud", app = "app"))
+
+    assertTrue(SpeechDictionary.hasDuplicate(entries, -1, entry("مرحبا", "سلام")))
+    assertTrue(SpeechDictionary.hasDuplicate(entries, -1, entry("lol", "lots of love", app = "app")))
+    // Another app, all apps, another engine, or an expression is another entry.
+    assertFalse(SpeechDictionary.hasDuplicate(entries, -1, entry("مرحبا", "أهلا", app = "app")))
+    assertFalse(SpeechDictionary.hasDuplicate(entries, -1, entry("lol", "laughing out loud")))
+    assertFalse(SpeechDictionary.hasDuplicate(entries, -1, entry("مرحبا", "أهلا", engine = GOOGLE)))
+    assertFalse(SpeechDictionary.hasDuplicate(entries, -1, entry("مرحبا", "أهلا", regex = true)))
+    // An entry edited keeps its own text.
+    assertFalse(SpeechDictionary.hasDuplicate(entries, 0, entry("مرحبا", "سلام")))
+    assertTrue(SpeechDictionary.hasDuplicate(entries, 1, entry("مرحبا", "سلام")))
+  }
+
   private companion object {
     const val ESPEAK = "com.reecedunn.espeak"
     const val GOOGLE = "com.google.android.tts"

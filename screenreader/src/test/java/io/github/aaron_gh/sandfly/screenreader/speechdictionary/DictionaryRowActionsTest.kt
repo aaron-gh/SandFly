@@ -318,6 +318,34 @@ class DictionaryRowActionsTest {
     assertEquals(listOf("colou?r"), SpeechDictionary.read(prefs).map { it.replacement.find })
   }
 
+  /** Report #1139: a word added again for all apps was saved as a second entry. */
+  @Test
+  fun addDialogRefusesTextThatAlreadyHasAnEntry() {
+    SpeechDictionary.write(prefs, listOf(entry("word", "first"), entry("other", "x").copy(app = "com.z", appName = "Zeta")))
+    open(SpeechDictionaryFragment::class.java, "")
+    row(context.getString(R.string.notification_add_replacement)).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val dialog = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    views(dialog.window!!.decorView).filterIsInstance<android.widget.EditText>().first().setText("Word")
+    dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val reopened = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    val field = views(reopened.window!!.decorView).filterIsInstance<android.widget.EditText>().first()
+    assertEquals(context.getString(R.string.speech_dictionary_entry_exists), field.error?.toString())
+    assertEquals(listOf("word", "other"), SpeechDictionary.read(prefs).map { it.replacement.find })
+    reopened.dismiss()
+
+    // The same text for another app is another entry.
+    open(SpeechDictionaryFragment::class.java, "com.z", "Zeta")
+    row(context.getString(R.string.notification_add_replacement)).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    val forApp = org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.appcompat.app.AlertDialog
+    views(forApp.window!!.decorView).filterIsInstance<android.widget.EditText>().first().setText("word")
+    forApp.getButton(android.content.DialogInterface.BUTTON_POSITIVE).performClick()
+    shadowOf(Looper.getMainLooper()).idle()
+    assertEquals(listOf("", "com.z", "com.z"), SpeechDictionary.read(prefs).map { it.app })
+  }
+
   @Test
   fun symbolRowsOfferEditChooseAppAndRemove() {
     SymbolDictionary.write(prefs, listOf(entry("#", "hash")))
