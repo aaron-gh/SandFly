@@ -437,6 +437,16 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     }
   }
 
+  /**
+   * Shows the screen while SandFly is being turned off. Unlike {@link #suspend()}, this keeps
+   * {@link #PREF_HIDDEN_UNCONFIRMED}, so that the next start finds a turn-off that came right after
+   * the screen was hidden, and says nothing.
+   */
+  public void suspendForTurnOff() {
+    stopFeedback = true;
+    suspend();
+  }
+
   public void suspend() {
     makeScreenBright();
     if (dimScreenDialog != null) {

@@ -5256,7 +5256,9 @@ public class SandFlyService extends AccessibilityServiceCompat
       inputMethodMonitor.onSuspendInfrastructure();
     }
 
-    dimScreenController.suspend();
+    // Turning off: a plain suspend would clear the mark that turns Hide screen off at the next
+    // start when the phone turned SandFly off right after the screen was hidden.
+    dimScreenController.suspendForTurnOff();
 
     interruptAllFeedback(/* stopTtsSpeechCompletely */ false);
 
