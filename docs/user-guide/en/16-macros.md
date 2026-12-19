@@ -235,7 +235,7 @@ Recorded steps find items by their whole text, as a regular expression. Edit the
 - An audio device that connects or disconnects, with **Run when an audio device connects** or **Run when an audio device disconnects**. See [](#macros-audio-devices).
 - **Run now** on the macro screen.
 
-In the **Macros** category of command lists, such as when you add a gesture or keyboard shortcut, the macros are listed by folder and app, in this order:
+In the **Macros** category of command lists, such as when you add a gesture, keyboard shortcut or braille display keys, the macros are listed by folder and app, in this order:
 
 - Each folder of the macros for all apps, named **Macro folder** and the name of the folder.
 - **All apps**: the macros for all apps that aren't in a folder.

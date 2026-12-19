@@ -20,15 +20,25 @@ import android.content.Context
 import io.github.aaron_gh.sandfly.braille.interfaces.ScreenReaderCommands
 import io.github.aaron_gh.sandfly.screenreader.commands.Commands
 
-/** The commands of the Commands screen, for braille display keys to run. */
+/**
+ * The commands of the Commands screen, for braille display keys to run, with the groups that other
+ * command lists show, such as the folders and apps of Macros.
+ */
 object BrailleDisplayCommands : ScreenReaderCommands {
   override fun categories(context: Context): List<ScreenReaderCommands.Category> =
-    Commands.categories(context).map { category ->
-      ScreenReaderCommands.Category(
-        context.getString(category.titleRes),
-        category.commands.map { ScreenReaderCommands.Command(it.value, it.label) },
-      )
-    }
+    Commands.categories(context).map { category(context.getString(it.titleRes), it) }
+
+  internal fun category(title: String, category: Commands.Category): ScreenReaderCommands.Category =
+    ScreenReaderCommands.Category(
+      title,
+      category.commands.map { ScreenReaderCommands.Command(it.value, it.label) },
+      category.groups.map { part ->
+        ScreenReaderCommands.Group(
+          part.group.title,
+          part.commands.map { ScreenReaderCommands.Command(it.value, it.labelInGroup) },
+        )
+      },
+    )
 
   override fun label(context: Context, value: String): String? = Commands.label(context, value)
 }
