@@ -306,4 +306,39 @@
     <string name="gesture_trainer_kind_scrub">الفرك</string>
     <string name="gesture_trainer_try_gesture">تجربة الإيماءة</string>
     <string name="gesture_trainer_advice_tap_hold">تُرفع الأصابع بسرعة كبيرة في النقرة الأخيرة. تسمح قيمة أقصر لـ«<xliff:g id="setting">%1$s</xliff:g>» بضغط أقصر.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">نقرت الأصابع في نصفي الشاشة معاً.</string>
+    <!-- Hold gestures: one finger held on the screen while other fingers tap or swipe. -->
+    <!-- Group of the gesture trainer with one exercise for each half and quarter of the screen that the finger of a hold gesture can be held in. [CHAR_LIMIT=60] -->
+    <string name="gesture_trainer_group_hold_zones">الضغط المطوّل في نصف أو ربع، ثم الإيماءة</string>
+    <!-- Halves and quarters of the screen, as in "in the top half of the screen". -->
+    <string name="gesture_trainer_zone_top_half">النصف العلوي</string>
+    <string name="gesture_trainer_zone_bottom_half">النصف السفلي</string>
+    <string name="gesture_trainer_zone_left_half">النصف الأيسر</string>
+    <string name="gesture_trainer_zone_right_half">النصف الأيمن</string>
+    <string name="gesture_trainer_zone_top_left_quarter">الربع العلوي الأيسر</string>
+    <string name="gesture_trainer_zone_top_right_quarter">الربع العلوي الأيمن</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">الربع السفلي الأيسر</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">الربع السفلي الأيمن</string>
+    <!-- Start of the description of a hold gesture with the finger held anywhere. %1$d is how long the finger is held, at least, before the other fingers land. -->
+    <string name="gesture_trainer_how_hold_start">أبقِ إصبعاً واحداً على الشاشة بعيداً عن الحواف دون تحريكه. بعد <xliff:g id="ms">%1$d</xliff:g> مللي ثانية على الأقل، ومع بقائه ملامساً للشاشة، نفّذ بقية الإيماءة بأصابع أخرى.</string>
+    <!-- Start of the description of a hold gesture with the finger held in a half or quarter of the screen. %1$s is the half or quarter, such as "top half". %2$d is how long the finger is held, at least, before the other fingers land. -->
+    <string name="gesture_trainer_how_hold_start_zone">أبقِ إصبعاً واحداً في <xliff:g id="zone">%1$s</xliff:g> من الشاشة بعيداً عن الحواف دون تحريكه. بعد <xliff:g id="ms">%2$d</xliff:g> مللي ثانية على الأقل، ومع بقائه ملامساً للشاشة، نفّذ بقية الإيماءة بأصابع أخرى.</string>
+    <string name="gesture_trainer_how_hold_end">ارفع الإصبع المثبّت أخيراً.</string>
+    <!-- %1$s is the fingers, such as "one finger". %2$s is the direction, such as "right". %3$d is the shortest swipe in mm. -->
+    <string name="gesture_trainer_how_hold_swipe">باستخدام <xliff:g id="fingers">%1$s</xliff:g>، مرّر <xliff:g id="direction">%2$s</xliff:g> في خط مستقيم لمسافة لا تقل عن <xliff:g id="mm">%3$d</xliff:g> مم، ثم ارفع.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">باستخدام <xliff:g id="fingers">%1$s</xliff:g>، مرّر <xliff:g id="first">%2$s</xliff:g> لنحو 2 سم، ثم من دون رفع عُد مباشرةً <xliff:g id="second">%3$s</xliff:g> لنحو 2 سم، ثم ارفع.</string>
+    <!-- %1$s is the edge, such as "the top edge". %2$d is the edge width in mm. %3$s is the direction. %4$d is the shortest swipe in mm. -->
+    <string name="gesture_trainer_how_hold_edge">بإصبع واحد، ابدأ على مسافة لا تتجاوز <xliff:g id="edge_width">%2$d</xliff:g> مم من <xliff:g id="edge">%1$s</xliff:g> ومرّر <xliff:g id="direction">%3$s</xliff:g> نحو داخل الشاشة لمسافة لا تقل عن <xliff:g id="mm">%4$d</xliff:g> مم، ثم ارفع.</string>
+    <string name="gesture_trainer_how_hold_along">بإصبع واحد، ابدأ على مسافة لا تتجاوز <xliff:g id="edge_width">%2$d</xliff:g> مم من <xliff:g id="edge">%1$s</xliff:g> ومرّر <xliff:g id="direction">%3$s</xliff:g> بموازاتها لمسافة لا تقل عن <xliff:g id="mm">%4$d</xliff:g> مم، ثم ارفع.</string>
+    <!-- %1$s is how many times, such as "twice". %2$s is the corner, such as "top left". %3$d is the corner size in mm. -->
+    <string name="gesture_trainer_how_hold_corner">انقر <xliff:g id="taps">%1$s</xliff:g> بإصبع واحد في الزاوية <xliff:g id="corner">%2$s</xliff:g> من الشاشة على مسافة لا تتجاوز <xliff:g id="size">%3$d</xliff:g> مم من كلتا الحافتين، ثم ارفع بسرعة.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">لمست الأصابع الأخرى الشاشة بعد <xliff:g id="ms">%1$d</xliff:g> مللي ثانية من الإصبع المثبّت، ويجب أن يبقى الإصبع المثبّت على الشاشة لمدة <xliff:g id="limit">%2$d</xliff:g> مللي ثانية على الأقل أولاً.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">ضع الإصبع الأول وانتظر لحظة قبل أن تلمس الأصابع الأخرى الشاشة.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">رُفع الإصبع المثبّت قبل أن تنهي الأصابع الأخرى الإيماءة.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">أبقِ الإصبع الأول على الشاشة حتى تنهي الأصابع الأخرى الإيماءة بالكامل ثم تُرفع.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">عدد الأصابع غير المثبّت: <xliff:g id="fingers">%1$d</xliff:g> بدلاً من <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <!-- %1$s is the half or quarter the finger was in, %2$s the one of the exercise, such as "top half". -->
+    <string name="gesture_trainer_finding_hold_wrong_zone">كان الإصبع المثبّت في <xliff:g id="zone">%1$s</xliff:g>، بينما يتطلب هذا التمرين تثبيته في <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">ضع الإصبع المثبّت جيداً داخل النصف أو الربع المذكور في التمرين، بعيداً عن منتصف الشاشة.</string>
+    <string name="gesture_trainer_measure_hold_first">الإصبع المثبّت على الشاشة قبل الأصابع الأخرى بـ <xliff:g id="ms">%1$d</xliff:g> مللي ثانية</string>
 </resources>
