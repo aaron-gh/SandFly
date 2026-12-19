@@ -517,18 +517,35 @@ object MacroRecorder {
   /**
    * What a step finds [node] by, of those [labelOf] would choose from, that finds [node] first, as
    * the step does when it runs on this screen: such as a switch's description, when the row's
-   * title has the same text. Null when none of them does.
+   * title has the same text. A number in it, such as the size in "Clear chat (1.8 MB)", matches any
+   * number when no other item on screen then has the text. Null when none of them finds [node].
    */
   private fun labelFinding(service: SandFlyService, node: AccessibilityNodeInfoCompat): Pair<String, Macros.Field?>? {
     val target = pressTarget(node.unwrap())
     return try {
-      labelChoices(node).firstOrNull { (label, field) ->
-        MacroRunner.firstItem(service, label, regex = true, field = field)?.let { pressTarget(it) == target } == true
-      }
+      val found =
+        labelChoices(node).firstOrNull { (label, field) ->
+          MacroRunner.firstItem(service, label, regex = true, field = field)?.let { pressTarget(it) == target } == true
+        } ?: return null
+      anyNumber(service, found, target) ?: found
     } catch (e: RuntimeException) {
       LogUtils.w(TAG, "Cannot read the windows: %s", e)
       null
     }
+  }
+
+  /**
+   * [found] with any number matching, when the only item on screen with that text is [target],
+   * the item pressed; else null. A resource ID keeps its numbers.
+   */
+  private fun anyNumber(service: SandFlyService, found: Pair<String, Macros.Field?>, target: AccessibilityNodeInfo): Pair<String, Macros.Field?>? {
+    val (label, field) = found
+    if (field == Macros.Field.RESOURCE_ID) return null
+    val general = MacroRecording.anyNumber(label) ?: return null
+    val items = MacroRunner.itemsWith(service, general, regex = true, field = field, max = MAX_SAME_TEXT)
+    if (items.size >= MAX_SAME_TEXT) return null
+    val pressed = items.map(::pressTarget).distinct()
+    return if (pressed.size == 1 && pressed[0] == target) general to field else null
   }
 
   /** The item a step presses for [node]: it, or the nearest item around it that can be pressed. */
@@ -743,6 +760,8 @@ object MacroRecorder {
   private const val MAX_CHECKED_LABELS = 40
   private const val MAX_LABEL_NODES = 40
   private const val MAX_LABEL_CHARS = 60
+  /** The most items with the text of a step with any number that can all be the item pressed. */
+  private const val MAX_SAME_TEXT = 20
   private const val MAX_LEVELS = 30
   /** How far up from an item the item a step presses is looked for, as MacroRunner does. */
   private const val PRESS_LEVELS = 6
