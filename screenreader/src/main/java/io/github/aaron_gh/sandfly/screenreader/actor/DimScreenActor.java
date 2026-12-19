@@ -25,6 +25,7 @@ import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
+import android.graphics.Insets;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
 import android.os.Build;
@@ -40,6 +41,8 @@ import android.view.WindowManager.LayoutParams;
 import android.view.WindowMetrics;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
+import androidx.core.view.WindowInsetsCompat;
+import com.google.common.collect.ImmutableSet;
 import io.github.aaron_gh.sandfly.screenreader.DimmingOverlayView;
 import io.github.aaron_gh.sandfly.screenreader.Feedback;
 import io.github.aaron_gh.sandfly.screenreader.Feedback.Part;
@@ -62,6 +65,7 @@ import io.github.aaron_gh.sandfly.utils.output.FeedbackItem;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController;
 import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions;
 import io.github.aaron_gh.sandfly.utils.widget.DialogUtils;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 /** Manages UI and state related to dimming the screen */
@@ -122,6 +126,30 @@ public class DimScreenActor implements OnConfigurationChangedListener {
   @VisibleForTesting static final String PREF_HIDDEN_UNCONFIRMED = "hide_screen_unconfirmed";
 
   @VisibleForTesting static final long HIDDEN_CONFIRM_MS = 10_000;
+
+  /**
+   * Phone makers whose phones turn SandFly off about 2 seconds after the curtain appears, while
+   * TalkBack's curtain stays on (reports #561, #918, #962, #1144).
+   */
+  private static final ImmutableSet<String> TALKBACK_WINDOW_MAKERS =
+      ImmutableSet.of("oneplus", "oppo", "realme");
+
+  /**
+   * On those phones the curtain uses TalkBack's window: opaque, laid out as TalkBack lays it out,
+   * and one row of pixels short of the display, as an opaque window that fills the display stops
+   * the windows behind it from keeping the screen on.
+   */
+  private static final boolean TALKBACK_WINDOW =
+      usesTalkBackWindow(Build.MANUFACTURER, Build.BRAND);
+
+  @VisibleForTesting
+  static boolean usesTalkBackWindow(@Nullable String manufacturer, @Nullable String brand) {
+    return isTalkBackWindowMaker(manufacturer) || isTalkBackWindowMaker(brand);
+  }
+
+  private static boolean isTalkBackWindowMaker(@Nullable String name) {
+    return name != null && TALKBACK_WINDOW_MAKERS.contains(name.trim().toLowerCase(Locale.ROOT));
+  }
 
   private final Handler confirmHandler = new Handler(Looper.getMainLooper());
   private final Runnable confirmHidden = () -> clearHiddenUnconfirmed();
@@ -301,28 +329,31 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       viewParams.flags |= LayoutParams.FLAG_NOT_TOUCHABLE;
       viewParams.flags |= LayoutParams.FLAG_FULLSCREEN;
       viewParams.flags |= LayoutParams.FLAG_LAYOUT_NO_LIMITS;
-      viewParams.flags |= LayoutParams.FLAG_LAYOUT_IN_SCREEN;
-      // Without a gravity the curtain is centred in a frame that leaves out the navigation bar, so
-      // half the bar's height stayed uncovered at the bottom.
-      viewParams.gravity = Gravity.TOP | Gravity.START;
-      viewParams.x = 0;
-      viewParams.y = 0;
-      // Cover the camera cutout too, so the status bar doesn't show beside it.
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        // Lay out over the status and navigation bars.
-        viewParams.setFitInsetsTypes(0);
-        viewParams.setFitInsetsSides(0);
-        viewParams.layoutInDisplayCutoutMode = LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
-      } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        viewParams.layoutInDisplayCutoutMode =
-            LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+      if (!TALKBACK_WINDOW) {
+        viewParams.flags |= LayoutParams.FLAG_LAYOUT_IN_SCREEN;
+        // Without a gravity the curtain is centred in a frame that leaves out the navigation bar,
+        // so half the bar's height stayed uncovered at the bottom.
+        viewParams.gravity = Gravity.TOP | Gravity.START;
+        viewParams.x = 0;
+        viewParams.y = 0;
+        // Cover the camera cutout too, so the status bar doesn't show beside it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+          // Lay out over the status and navigation bars.
+          viewParams.setFitInsetsTypes(0);
+          viewParams.setFitInsetsSides(0);
+          viewParams.layoutInDisplayCutoutMode =
+              LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+          viewParams.layoutInDisplayCutoutMode =
+              LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        }
       }
       viewParams.flags &= ~LayoutParams.FLAG_TURN_SCREEN_ON;
       viewParams.flags &= ~LayoutParams.FLAG_KEEP_SCREEN_ON;
       // Not OPAQUE: the window manager ignores FLAG_KEEP_SCREEN_ON on windows behind an opaque
       // window that fills the display, so a video under the curtain would no longer keep the screen
       // on. A translucent window is never counted as filling it. The view still draws black.
-      viewParams.format = PixelFormat.TRANSLUCENT;
+      viewParams.format = TALKBACK_WINDOW ? PixelFormat.OPAQUE : PixelFormat.TRANSLUCENT;
 
       view = new DimmingOverlayView(service);
       view.setTimerLimit(INSTRUCTION_VISIBLE_SECONDS);
@@ -348,6 +379,11 @@ public class DimScreenActor implements OnConfigurationChangedListener {
       // bounds already include the cutout. Adding its height as well covered the pixel left below.
       width = windowMetrics.getBounds().width();
       height = windowMetrics.getBounds().height();
+      if (TALKBACK_WINDOW) {
+        Insets cutoutInsets =
+            windowMetrics.getWindowInsets().getInsets(WindowInsetsCompat.Type.displayCutout());
+        height += cutoutInsets.top + cutoutInsets.bottom;
+      }
     } else {
       Point point = new Point();
       windowManager.getDefaultDisplay().getRealSize(point);
@@ -360,6 +396,9 @@ public class DimScreenActor implements OnConfigurationChangedListener {
     // the screen on. TalkBack left the bottom row of pixels uncovered for this, which showed as a
     // lit line at the bottom of the hidden screen. The curtain is translucent, so the window
     // manager never counts it as covering the display, and it fills the whole display.
+    if (TALKBACK_WINDOW) {
+      height -= 1;
+    }
 
     viewParams.width = width;
     viewParams.height = height;
