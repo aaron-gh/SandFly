@@ -16,12 +16,15 @@
 
 package io.github.aaron_gh.sandfly.screenreader.clipboard
 
+import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.os.PersistableBundle
 import org.robolectric.RuntimeEnvironment
 import io.github.aaron_gh.sandfly.utils.ClipboardHistory
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -29,6 +32,7 @@ import org.json.JSONArray
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.util.ReflectionHelpers
 
 /** Checks what the clipboard history keeps, and what Add to clipboard puts on the clipboard. */
 @RunWith(RobolectricTestRunner::class)
@@ -41,6 +45,8 @@ class ClipboardHistoryTest {
   fun clear() {
     ClipboardHistory.setLimits(context, ClipboardHistory.DEFAULT_MAX_ENTRIES, 0)
     ClipboardHistory.clear(context)
+    // Forget what an earlier test put back.
+    ReflectionHelpers.setStaticField(ClipboardHistory::class.java, "putBack", null)
   }
 
   private fun historyFile() = context.getSharedPreferences("clipboard_history", Context.MODE_PRIVATE)
@@ -48,6 +54,15 @@ class ClipboardHistoryTest {
   /** Sets when each entry, newest first, was copied, as stored in the history's file. */
   private fun setTimes(vararg times: Long) {
     historyFile().edit().putString("times", JSONArray(times.toList()).toString()).commit()
+  }
+
+  /**
+   * Reads the clipboard on SandFly's own screens as a new clip: Robolectric gives every clip the
+   * same time, which the history takes for a clip it has read already.
+   */
+  private fun recordNewClip() {
+    ReflectionHelpers.setStaticField(ClipboardHistory::class.java, "readClipTime", -1L)
+    ClipboardHistory.recordClipboard(context)
   }
 
   private fun clip(): String? =
@@ -60,6 +75,98 @@ class ClipboardHistoryTest {
     ClipboardHistory.copy(context, "one")
     assertEquals(listOf("one", "two"), ClipboardHistory.entries(context))
     assertEquals("one", clip())
+  }
+
+  @Test
+  fun aClipPutBackForAScriptStaysOutOfTheHistory() {
+    ClipboardHistory.copy(context, "one")
+    assertTrue(ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back")))
+    assertEquals("put back", clip())
+    val description =
+      context.getSystemService(ClipboardManager::class.java).primaryClipDescription!!
+    assertTrue(description.extras!!.getBoolean(ClipboardHistory.EXTRA_UNRECORDED))
+    // Read on SandFly's own screens, it is the clipboard's text, but isn't added.
+    recordNewClip()
+    assertEquals(listOf("one"), ClipboardHistory.entries(context))
+    // A clip an app puts there afterwards is added, as before.
+    context
+      .getSystemService(ClipboardManager::class.java)
+      .setPrimaryClip(ClipData.newPlainText(null, "copied in an app"))
+    recordNewClip()
+    assertEquals(listOf("copied in an app", "one"), ClipboardHistory.entries(context))
+  }
+
+  private fun sensitive(text: String) =
+    ClipData.newPlainText(null, text).apply {
+      description.extras =
+        PersistableBundle().apply { putBoolean(ClipboardHistory.EXTRA_IS_SENSITIVE, true) }
+    }
+
+  @Test
+  fun aClipPutBackKeepsItsOtherExtras() {
+    ClipboardHistory.putUnrecorded(context, sensitive("secret"))
+    val extras =
+      context.getSystemService(ClipboardManager::class.java).primaryClipDescription!!.extras!!
+    assertTrue(extras.getBoolean(ClipboardHistory.EXTRA_IS_SENSITIVE))
+    assertTrue(extras.getBoolean(ClipboardHistory.EXTRA_UNRECORDED))
+  }
+
+  @Test
+  fun aClipPutBackIsTheCurrentTextUntilANewClipIsRecorded() {
+    // A script's copy, which Shizuku added, and the clip it put back after.
+    ClipboardHistory.record(context, "answer")
+    ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back"))
+    assertEquals("put back", ClipboardHistory.current(context))
+    // Add to clipboard adds to the clip put back, not to the newest entry.
+    assertEquals("put back\nadded", ClipboardHistory.append(context, "added"))
+    ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back"))
+    ClipboardHistory.record(context, "copied in an app")
+    assertEquals("copied in an app", ClipboardHistory.current(context))
+  }
+
+  @Test
+  fun aClipPutBackBeforeSandFlyStartedAgainStaysTheCurrentText() {
+    ClipboardHistory.copy(context, "copied")
+    ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back"))
+    ReflectionHelpers.setStaticField(ClipboardHistory::class.java, "putBack", null)
+    recordNewClip()
+    assertEquals("put back", ClipboardHistory.current(context))
+    assertEquals(listOf("copied"), ClipboardHistory.entries(context))
+  }
+
+  @Test
+  fun aPasswordFoundOnTheClipboardReplacesAClipPutBack() {
+    ClipboardHistory.copy(context, "copied")
+    ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back"))
+    context.getSystemService(ClipboardManager::class.java).setPrimaryClip(sensitive("secret"))
+    recordNewClip()
+    assertEquals("copied", ClipboardHistory.current(context))
+    assertEquals(listOf("copied"), ClipboardHistory.entries(context))
+  }
+
+  @Test
+  fun aClipCopiedWhileAClipIsPutBackIsTheCurrentText() {
+    val clipboard = context.getSystemService(ClipboardManager::class.java)
+    // Robolectric calls the listener while the clip is put, as a copy told of meanwhile would come.
+    val listener =
+      ClipboardManager.OnPrimaryClipChangedListener {
+        ClipboardHistory.record(context, "copied meanwhile")
+      }
+    clipboard.addPrimaryClipChangedListener(listener)
+    ClipboardHistory.putUnrecorded(context, ClipData.newPlainText(null, "put back"))
+    clipboard.removePrimaryClipChangedListener(listener)
+    assertEquals("copied meanwhile", ClipboardHistory.current(context))
+  }
+
+  @Test
+  fun anEmptyClipboardOrAPasswordPutBackHasNoCurrentText() {
+    ClipboardHistory.record(context, "answer")
+    ClipboardHistory.putUnrecorded(context, null)
+    assertNull(clip())
+    assertNull(ClipboardHistory.current(context))
+    ClipboardHistory.putUnrecorded(context, sensitive("secret"))
+    assertNull(ClipboardHistory.current(context))
+    assertEquals(listOf("answer"), ClipboardHistory.entries(context))
   }
 
   @Test
