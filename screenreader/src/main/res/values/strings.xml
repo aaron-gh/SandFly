@@ -541,6 +541,8 @@
     <string name="speech_dictionary_all_apps">All apps</string>
     <!-- First choice of Text-to-speech engine when editing a speech dictionary entry: the entry is used with every speech engine. [CHAR LIMIT=40] -->
     <string name="speech_dictionary_all_engines">All engines</string>
+    <!-- Error in the dialog of a speech, braille or symbol dictionary entry: another entry finds the same text in the same app and with the same speech engine. [CHAR LIMIT=NONE] -->
+    <string name="speech_dictionary_entry_exists">This text already has an entry</string>
     <!-- Summary of All apps or of an app on the speech, braille or symbol dictionary screen: how many entries it has. [CHAR LIMIT=NONE] -->
     <plurals name="speech_dictionary_entry_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entry</item>
