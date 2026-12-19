@@ -698,6 +698,7 @@ public class BrailleIme extends InputMethodService {
     cancelRestoreAfterSystem();
     instance = null;
     mainHandler.removeCallbacks(returnToPreviousKeyboardAfterFinishInput);
+    escapeReminder.cancelTimer();
     if (sandFlyForBrailleIme != null) {
       sandFlyForBrailleIme.setBrailleImeForSandFly(null);
     }
@@ -2632,7 +2633,10 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean shouldAnnounce() {
-          return keyboardView.isViewContainerCreated() && tutorialState == NONE;
+          // A reminder spoken as the keyboard closes completes after onDestroy.
+          return keyboardView != null
+              && keyboardView.isViewContainerCreated()
+              && tutorialState == NONE;
         }
       };
 
