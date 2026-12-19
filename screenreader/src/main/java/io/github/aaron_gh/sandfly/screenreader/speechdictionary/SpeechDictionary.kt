@@ -275,6 +275,17 @@ object SpeechDictionary {
   }
 
   /**
+   * Whether [entries] has an entry, other than the one at [index], that finds what [entry] finds in
+   * the same app and with the same speech engine. Of two such entries, only the first changes text.
+   */
+  internal fun hasDuplicate(entries: List<DictionaryEntry>, index: Int, entry: DictionaryEntry): Boolean {
+    val key = findKey(entry)
+    return entries.withIndex().any { (i, other) ->
+      i != index && other.app == entry.app && other.engine == entry.engine && findKey(other) == key
+    }
+  }
+
+  /**
    * What [entry] finds: its regular expression as written, or its text in any case, as text is
    * found in any case.
    */

@@ -11,6 +11,9 @@
     <string name="gemini_model_automatic">Automático</string>
     <string name="summary_pref_gemini_model_automatic">Automático: Gemini Flash, luego Flash-Lite cuando Flash está ocupado</string>
     <string name="summary_pref_gemini_model_chosen"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g>, luego Flash-Lite cuando esté ocupado</string>
+    <string name="summary_pref_gemini_model_no_fallback">Automático: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Modelo de respaldo de Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Automático: Gemini Flash-Lite</string>
     <string name="gemini_model_loading">Obteniendo los modelos…</string>
     <string name="gemini_model_list_failed">No se pudieron obtener los modelos: <xliff:g id="reason" example="HTTP 403">%1$s</xliff:g></string>
     <string name="gemini_model_needs_key">Configura primero una clave de API de Gemini</string>
@@ -22,6 +25,8 @@
     <string name="ai_service_error_quota">Se ha alcanzado el límite de uso del servicio de IA. Vuelve a intentarlo más tarde.</string>
     <string name="ai_service_error_busy">El servicio de IA está ocupado en este momento. Inténtalo de nuevo en un momento.</string>
     <string name="ai_service_error_timeout">El servicio de IA ha tardado demasiado en responder. Inténtalo de nuevo.</string>
+    <string name="ai_service_error_with_code">El servicio de IA no pudo responder, error <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <string name="ai_service_error_with_details">El servicio de IA no pudo responder, error <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
     <string name="ai_provider_gemini">Gemini</string>
     <string name="ai_provider_claude">Claude</string>
     <string name="ai_provider_openai">OpenAI (ChatGPT)</string>
@@ -35,6 +40,8 @@
     <string name="ai_provider_other">Otro servicio</string>
     <string name="title_pref_category_ai_services">Servicios de IA</string>
     <string name="title_pref_ai_provider">Servicio de IA</string>
+    <string name="title_pref_ai_answer_language">Idioma de las respuestas de IA</string>
+    <string name="ai_answer_language_source">Idioma de la pregunta o del texto</string>
     <string name="title_ai_provider_settings">Configuración de <xliff:g id="service" example="Claude">%1$s</xliff:g></string>
     <string name="ai_provider_chosen_not_ready"><xliff:g id="service" example="Claude">%1$s</xliff:g>, no configurado</string>
     <string name="ai_provider_in_use">En uso</string>

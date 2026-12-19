@@ -11,7 +11,7 @@
     <string name="gesture_trainer_close">Tutup</string>
     <string name="gesture_trainer_no_detection">Uji ketepatan gerakan memerlukan Android 13 atau yang lebih baru.</string>
     <string name="gesture_trainer_left_out_swipes_before_lift">Gerakan bolak-balik dan gerakan berbentuk sudut tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> aktif.</string>
-    <string name="gesture_trainer_left_out_two_finger_swipes">Geseran dua jari tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> nonaktif, sehingga geseran tersebut menggulir aplikasi.</string>
+    <string name="gesture_trainer_left_out_two_finger_swipes">Geseran dua jari tidak disertakan: <xliff:g id="setting">%1$s</xliff:g> nonaktif, sehingga geseran dua jari menggulir aplikasi.</string>
     <string name="gesture_trainer_exercise_heading">Latihan <xliff:g id="number">%1$d</xliff:g> dari <xliff:g id="count">%2$d</xliff:g>: <xliff:g id="gesture">%3$s</xliff:g></string>
     <string name="gesture_trainer_start">Mulai</string>
     <string name="gesture_trainer_skip">Lewati latihan ini</string>
@@ -25,7 +25,7 @@
     <string name="gesture_trainer_direction_down">ke bawah</string>
     <string name="gesture_trainer_direction_left">ke kiri</string>
     <string name="gesture_trainer_direction_right">ke kanan</string>
-    <string name="gesture_trainer_how_swipe">Sentuh layar dengan <xliff:g id="fingers">%1$s</xliff:g> dan langsung geser <xliff:g id="direction">%2$s</xliff:g> dalam garis lurus sejauh sekitar 2 hingga 3 cm, lalu angkat. Mulailah bergerak seketika: jari yang diam lebih dulu akan memulai eksplorasi sentuhan.</string>
+    <string name="gesture_trainer_how_swipe">Sentuh layar dengan <xliff:g id="fingers">%1$s</xliff:g> dan langsung geser <xliff:g id="direction">%2$s</xliff:g> dalam garis lurus sejauh sekitar 2 hingga 3 cm, lalu angkat. Mulailah bergerak seketika: jari yang diam lebih dulu akan memulai penjelajahan dengan sentuhan.</string>
     <string name="gesture_trainer_how_swipe_multi">Letakkan semua jari pada saat yang sama, lalu gerakkan semuanya ke arah yang sama. Setiap jari harus terus bergerak <xliff:g id="direction">%1$s</xliff:g>, jadi jaga garis tetap lurus.</string>
     <string name="gesture_trainer_how_back_and_forth">Sentuh layar dengan satu jari dan geser <xliff:g id="first">%1$s</xliff:g> sejauh sekitar 2 cm. Tanpa mengangkat jari, langsung kembali lurus <xliff:g id="second">%2$s</xliff:g> sejauh sekitar 2 cm, lalu angkat. Lakukan dalam satu gerakan cepat dan mulus.</string>
     <string name="gesture_trainer_how_angle">Sentuh layar dengan <xliff:g id="fingers">%1$s</xliff:g> dan geser <xliff:g id="first">%2$s</xliff:g> sejauh sekitar 2 cm. Tanpa mengangkat jari, berbelok tajam dan geser <xliff:g id="second">%3$s</xliff:g> sejauh sekitar 2 cm, lalu angkat. Buat belokan berupa sudut tajam seperti huruf L, bukan lengkungan.</string>
@@ -40,8 +40,8 @@
     <string name="gesture_trainer_how_taps_hold">Ketuk <xliff:g id="taps">%1$s</xliff:g> dengan <xliff:g id="fingers">%2$s</xliff:g>, dan pada ketukan terakhir biarkan jari-jari tetap diam di layar selama setidaknya <xliff:g id="hold">%3$d</xliff:g> ms.</string>
     <string name="gesture_trainer_how_three_finger_hand">Gunakan ibu jari, jari telunjuk, dan jari tengah.</string>
     <string name="gesture_trainer_how_four_finger_pinch_hand">Letakkan jari telunjuk dan jari tengah berdampingan, lalu ibu jari dan jari manis di kedua sisinya, beberapa sentimeter jauhnya. Lalu satukan keempat ujung jari ke satu titik.</string>
-    <string name="gesture_trainer_how_pinch">Letakkan <xliff:g id="fingers">%1$d</xliff:g> jari di layar, saling berjauhan. Lalu dekatkan jari-jari lurus satu sama lain setidaknya 1 cm, seperti memungut sesuatu, dan angkat dari layar. Gerakkan jarinya saja, bukan seluruh tangan, dan jangan membentuk lengkungan.</string>
-    <string name="gesture_trainer_how_spread">Letakkan <xliff:g id="fingers">%1$d</xliff:g> jari di layar, saling berdekatan. Lalu jauhkan jari-jari lurus satu sama lain setidaknya 1 cm, dan angkat dari layar. Gerakkan jarinya saja, bukan seluruh tangan, dan jangan membentuk lengkungan.</string>
+    <string name="gesture_trainer_how_pinch">Letakkan <xliff:g id="fingers">%1$d</xliff:g> jari di layar, saling berjauhan. Lalu dekatkan jari-jari lurus satu sama lain setidaknya 1 cm, seperti memungut sesuatu, dan angkat dari layar. Gerakkan jari saja, bukan seluruh tangan, dan jangan membentuk lengkungan.</string>
+    <string name="gesture_trainer_how_spread">Letakkan <xliff:g id="fingers">%1$d</xliff:g> jari di layar, saling berdekatan. Lalu jauhkan jari-jari lurus satu sama lain setidaknya 1 cm, dan angkat dari layar. Gerakkan jari saja, bukan seluruh tangan, dan jangan membentuk lengkungan.</string>
     <string name="gesture_trainer_clockwise">searah jarum jam</string>
     <string name="gesture_trainer_counterclockwise">berlawanan arah jarum jam</string>
     <string name="gesture_trainer_how_rotate">Letakkan dua jari di layar, berjarak sekitar 2 hingga 3 cm, lalu putar keduanya <xliff:g id="way">%1$s</xliff:g> pada titik tengah di antara keduanya, seperti memutar kenop, sekitar seperempat putaran. Lalu angkat.</string>
@@ -99,14 +99,14 @@
     <string name="gesture_trainer_finding_fingers_landed_apart">Jari-jari mendarat dengan selisih <xliff:g id="ms">%1$d</xliff:g> ms, sedangkan batasnya paling lama <xliff:g id="limit">%2$d</xliff:g> ms.</string>
     <string name="gesture_trainer_finding_finger_lifted_early">Satu jari terangkat sebelum semua jari diletakkan.</string>
     <string name="gesture_trainer_finding_fingers_lifted_apart">Jari-jari terangkat dengan selisih <xliff:g id="ms">%1$d</xliff:g> ms, sedangkan batasnya paling lama <xliff:g id="limit">%2$d</xliff:g> ms.</string>
-    <string name="gesture_trainer_finding_became_exploration">Jari terlalu lama diam atau bergerak terlalu lambat di awal, sehingga sentuhan menjadi eksplorasi sentuhan.</string>
+    <string name="gesture_trainer_finding_became_exploration">Jari terlalu lama diam atau bergerak terlalu lambat di awal, sehingga sentuhan dianggap sebagai penjelajahan dengan sentuhan.</string>
     <string name="gesture_trainer_finding_slow_start">Sentimeter pertama memerlukan <xliff:g id="ms">%1$d</xliff:g> ms, sedangkan batasnya paling lama <xliff:g id="limit">%2$d</xliff:g> ms.</string>
     <string name="gesture_trainer_finding_paused">Jari melambat selama <xliff:g id="ms">%1$d</xliff:g> ms, sedangkan setiap sentimeter boleh memakan waktu paling lama <xliff:g id="limit">%2$d</xliff:g> ms.</string>
     <string name="gesture_trainer_finding_too_short">Gerakan hanya <xliff:g id="mm">%1$.0f</xliff:g> mm, dan harus setidaknya <xliff:g id="limit">%2$.0f</xliff:g> mm.</string>
     <string name="gesture_trainer_finding_wrong_direction_one_finger">Jari mulai bergerak <xliff:g id="direction">%1$s</xliff:g>.</string>
     <string name="gesture_trainer_finding_wrong_direction">Jari-jari mulai bergerak <xliff:g id="direction">%1$s</xliff:g>.</string>
-    <string name="gesture_trainer_finding_off_line">Jalurnya menyimpang <xliff:g id="degrees">%1$.0f</xliff:g> derajat dari garis lurus, sedangkan batasnya paling banyak <xliff:g id="limit">%2$.0f</xliff:g> derajat.</string>
-    <string name="gesture_trainer_finding_curved">Jalurnya terbagi menjadi <xliff:g id="parts">%1$d</xliff:g> bagian, bukan <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_off_line">Jalur gerakan menyimpang <xliff:g id="degrees">%1$.0f</xliff:g> derajat dari garis lurus, sedangkan batasnya paling banyak <xliff:g id="limit">%2$.0f</xliff:g> derajat.</string>
+    <string name="gesture_trainer_finding_curved">Jalur gerakan terbagi menjadi <xliff:g id="parts">%1$d</xliff:g> bagian, bukan <xliff:g id="wanted">%2$d</xliff:g>.</string>
     <string name="gesture_trainer_finding_turn_missing">Belokan tidak ditemukan.</string>
     <string name="gesture_trainer_finding_second_part_wrong">Setelah belokan, jari bergerak <xliff:g id="direction">%1$s</xliff:g>.</string>
     <string name="gesture_trainer_finding_tap_moved">Jari bergeser <xliff:g id="mm">%1$.1f</xliff:g> mm selama ketukan, sedangkan batasnya paling jauh <xliff:g id="limit">%2$.1f</xliff:g> mm.</string>
@@ -260,8 +260,8 @@
     <string name="gesture_trainer_how_shake">Pegang ponsel dengan mantap dan goyangkan dengan cepat bolak-balik, seperti mengibaskan tetesan air: setidaknya dua kali ke setiap arah, semuanya dalam sekitar dua pertiga detik. Lalu diamkan ponsel.</string>
     <string name="gesture_trainer_how_two_stroke">Geser <xliff:g id="first">%1$s</xliff:g> dengan satu jari, sekitar 2 cm, lalu angkat. Lalu segera, dalam <xliff:g id="time">%3$d</xliff:g> ms, geser <xliff:g id="second">%2$s</xliff:g> dengan satu jari, sekitar 2 cm, lalu angkat.</string>
     <string name="gesture_trainer_how_three_part">Sentuh layar dengan satu jari dan, tanpa mengangkat, geser <xliff:g id="first">%1$s</xliff:g>, lalu berbelok tajam dan geser <xliff:g id="second">%2$s</xliff:g>, lalu berbelok tajam lagi dan geser <xliff:g id="third">%3$s</xliff:g>, setiap bagian sekitar 2 cm, lalu angkat. Lakukan dalam satu gerakan cepat dan mulus dengan sudut tajam, bukan lengkungan.</string>
-    <string name="gesture_trainer_how_taps_top_and_bottom">Letakkan satu jari di sepertiga atas layar dan jari lainnya di sepertiga bawah, misalnya ibu jari di bawah dan jari telunjuk di atas.</string>
-    <string name="gesture_trainer_finding_tap_not_top_and_bottom">Kedua jari tidak berada satu di sepertiga atas layar dan satu lagi di sepertiga bawah.</string>
+    <string name="gesture_trainer_how_taps_top_and_bottom">Letakkan satu jari di sepertiga layar pada salah satu ujung perangkat dan jari lainnya di sepertiga layar pada ujung yang lain. Pada ponsel, ujungnya adalah ujung speaker telinga dan ujung port pengisian daya, juga saat layar dimiringkan.</string>
+    <string name="gesture_trainer_finding_tap_not_top_and_bottom">Kedua jari tidak berada masing-masing di sepertiga layar pada setiap ujung perangkat.</string>
     <string name="gesture_trainer_finding_second_stroke_missing">Tidak ada geseran kedua.</string>
     <string name="gesture_trainer_finding_second_stroke_late">Geseran kedua dimulai <xliff:g id="ms">%1$d</xliff:g> ms setelah yang pertama, sedangkan batasnya paling lama <xliff:g id="limit">%2$d</xliff:g> ms.</string>
     <string name="gesture_trainer_finding_first_stroke_wrong_direction">Geseran pertama bergerak <xliff:g id="direction">%1$s</xliff:g>.</string>
@@ -274,7 +274,7 @@
     <string name="gesture_trainer_tip_shake_too_light">Goyangkan lebih kuat dan lebih cepat.</string>
     <string name="gesture_trainer_tip_shake_too_few_swings">Goyangkan lebih cepat, bolak-balik setidaknya dua kali ke setiap arah, tanpa berhenti di antaranya.</string>
     <string name="gesture_trainer_measure_shake_strength">gerakan terkuat <xliff:g id="strength">%1$.1f</xliff:g></string>
-    <string name="gesture_trainer_advice_shake_sensitivity">Goyangan lemah. <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mendeteksi goyangan yang lebih lemah, dan dapat salah mengira ponsel yang sedang dibawa sebagai goyangan.</string>
+    <string name="gesture_trainer_advice_shake_sensitivity">Goyangan Anda lemah. Nilai <xliff:g id="setting">%1$s</xliff:g> yang lebih tinggi mendeteksi goyangan lebih lemah, dan dapat mengira gerakan membawa ponsel sebagai goyangan.</string>
     <string name="gesture_trainer_advice_two_stroke_time">Geseran kedua dimulai terlambat. <xliff:g id="setting">%1$s</xliff:g> yang lebih lama memberi lebih banyak waktu untuk geseran kedua, tetapi geseran tunggal menunggu lebih lama sebelum dijalankan.</string>
     <string name="gesture_trainer_scrub_two_finger_on"><xliff:g id="setting">%1$s</xliff:g> aktif.</string>
     <string name="gesture_trainer_scrub_two_finger_off"><xliff:g id="setting">%1$s</xliff:g> nonaktif: geseran dua jari menggulir aplikasi, dan gosokan biasanya juga menggulir. Jika setelan ini aktif, geseran dua jari menjalankan perintah SandFly, bukan menggulir.</string>
@@ -304,6 +304,31 @@
     <string name="gesture_trainer_kind_spread">Rentangan</string>
     <string name="gesture_trainer_kind_rotate">Putaran</string>
     <string name="gesture_trainer_kind_scrub">Gosokan</string>
+    <string name="gesture_trainer_group_hold_zones">Tahan di separuh atau seperempat layar, lalu lakukan gerakan</string>
+    <string name="gesture_trainer_zone_top_half">separuh atas</string>
+    <string name="gesture_trainer_zone_bottom_half">separuh bawah</string>
+    <string name="gesture_trainer_zone_left_half">separuh kiri</string>
+    <string name="gesture_trainer_zone_right_half">separuh kanan</string>
+    <string name="gesture_trainer_zone_top_left_quarter">seperempat kiri atas</string>
+    <string name="gesture_trainer_zone_top_right_quarter">seperempat kanan atas</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">seperempat kiri bawah</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">seperempat kanan bawah</string>
+    <string name="gesture_trainer_how_hold_start">Tahan satu jari di layar, jauh dari tepi, dan biarkan tetap diam. Setelah setidaknya <xliff:g id="ms">%1$d</xliff:g> ms, selagi jari itu tetap menempel, lakukan sisa gerakan dengan jari lain.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Tahan satu jari di <xliff:g id="zone">%1$s</xliff:g> layar, jauh dari tepi, dan biarkan tetap diam. Setelah setidaknya <xliff:g id="ms">%2$d</xliff:g> ms, selagi jari itu tetap menempel, lakukan sisa gerakan dengan jari lain.</string>
+    <string name="gesture_trainer_how_hold_end">Angkat jari yang ditahan paling akhir.</string>
+    <string name="gesture_trainer_how_hold_swipe">Dengan <xliff:g id="fingers">%1$s</xliff:g>, geser <xliff:g id="direction">%2$s</xliff:g> dalam garis lurus sejauh setidaknya <xliff:g id="mm">%3$d</xliff:g> mm, lalu angkat.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Dengan <xliff:g id="fingers">%1$s</xliff:g>, geser <xliff:g id="first">%2$s</xliff:g> sejauh sekitar 2 cm. Tanpa mengangkat jari, langsung kembali lurus <xliff:g id="second">%3$s</xliff:g> sejauh sekitar 2 cm, lalu angkat.</string>
+    <string name="gesture_trainer_how_hold_edge">Dengan satu jari, mulai paling jauh <xliff:g id="edge_width">%2$d</xliff:g> mm dari <xliff:g id="edge">%1$s</xliff:g> dan geser <xliff:g id="direction">%3$s</xliff:g> ke dalam layar sejauh setidaknya <xliff:g id="mm">%4$d</xliff:g> mm, lalu angkat.</string>
+    <string name="gesture_trainer_how_hold_along">Dengan satu jari, mulai paling jauh <xliff:g id="edge_width">%2$d</xliff:g> mm dari <xliff:g id="edge">%1$s</xliff:g> dan geser <xliff:g id="direction">%3$s</xliff:g> di sepanjang tepi itu sejauh setidaknya <xliff:g id="mm">%4$d</xliff:g> mm, lalu angkat.</string>
+    <string name="gesture_trainer_how_hold_corner">Ketuk <xliff:g id="taps">%1$s</xliff:g> dengan satu jari di sudut <xliff:g id="corner">%2$s</xliff:g> layar, tidak lebih dari <xliff:g id="size">%3$d</xliff:g> mm dari kedua tepi, lalu angkat dengan cepat.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Jari lain mendarat <xliff:g id="ms">%1$d</xliff:g> ms setelah jari yang ditahan, padahal jari yang ditahan harus menempel setidaknya <xliff:g id="limit">%2$d</xliff:g> ms lebih dulu.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Letakkan jari pertama, lalu tunggu sebentar sebelum jari lain menyentuh layar.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">Jari yang ditahan terangkat sebelum jari lain menyelesaikan gerakan.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Biarkan jari pertama tetap di layar sampai jari lain selesai melakukan seluruh gerakan dan terangkat.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Jari selain jari yang ditahan: <xliff:g id="fingers">%1$d</xliff:g>, bukan <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">Jari yang ditahan berada di <xliff:g id="zone">%1$s</xliff:g>, padahal dalam latihan ini jari ditahan di <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Letakkan jari yang ditahan benar-benar di dalam separuh atau seperempat layar yang disebutkan latihan, jauh dari tengah layar.</string>
+    <string name="gesture_trainer_measure_hold_first">satu jari ditahan <xliff:g id="ms">%1$d</xliff:g> ms sebelum jari lainnya</string>
     <string name="gesture_trainer_try_gesture">Coba gerakan</string>
     <string name="gesture_trainer_advice_tap_hold">Jari terangkat terlalu cepat pada ketukan terakhir. <xliff:g id="setting">%1$s</xliff:g> yang lebih pendek memungkinkan waktu tahan yang lebih singkat.</string>
     <string name="gesture_trainer_finding_tap_both_halves">Jari-jari mengetuk di kedua separuh layar.</string>

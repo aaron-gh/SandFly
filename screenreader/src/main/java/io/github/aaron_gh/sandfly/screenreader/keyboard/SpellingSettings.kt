@@ -50,6 +50,21 @@ object SpellingSettings {
     return Checker.entries.firstOrNull { it.value == value } ?: Checker.SYSTEM
   }
 
+  /**
+   * The language chosen for spell checking: the Spell checker language, else the Word list
+   * language, where one is set rather than following the system's; null where neither is or Spell
+   * checker is Off. Proofreading checks in it in place of the keyboard's language.
+   */
+  @JvmStatic
+  fun chosenLanguage(context: Context, prefs: SharedPreferences): WordLanguage? {
+    if (checker(context, prefs) == Checker.OFF) return null
+    val spell =
+      prefs.getString(context.getString(R.string.pref_sandfly_keyboard_spell_language_key), null)
+    val list =
+      prefs.getString(context.getString(R.string.pref_sandfly_keyboard_word_language_key), null)
+    return WordLanguage.fromCode(spell) ?: WordLanguage.fromCode(list)
+  }
+
   /** The Spell checker language: the setting's, else the [wordListLanguage]. */
   @JvmStatic
   fun language(context: Context, prefs: SharedPreferences): WordLanguage? {

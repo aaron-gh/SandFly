@@ -68,7 +68,7 @@
   <string name="bd_commands_bindings_category_basic_controls_title">Kontrol dasar</string>
   <string name="bd_commands_bindings_category_basic_controls_summary">Geser dan aktifkan</string>
   <string name="bd_commands_bindings_category_navigation_title">Navigasi</string>
-  <string name="bd_commands_bindings_category_navigation_summary">Berpindah antar-item</string>
+  <string name="bd_commands_bindings_category_navigation_summary">Berpindah antaritem</string>
   <string name="bd_commands_bindings_category_system_actions_title">Tindakan sistem</string>
   <string name="bd_commands_bindings_category_system_actions_summary">Kembali, layar utama, notifikasi, dan lainnya</string>
   <string name="bd_commands_bindings_category_sandfly_features_title">Fitur SandFly</string>
@@ -78,7 +78,7 @@
   <string name="bd_commands_bindings_category_text_editing_title">Pengeditan teks</string>
   <string name="bd_commands_bindings_category_text_editing_summary">Memindahkan kursor dan menghapus teks</string>
   <string name="bd_commands_bindings_category_web_navigation_title">Navigasi web</string>
-  <string name="bd_commands_bindings_category_web_navigation_summary">Pintasan untuk berpindah antar-konten web seperti judul</string>
+  <string name="bd_commands_bindings_category_web_navigation_summary">Pintasan untuk berpindah antarkonten web, seperti judul</string>
   <string name="bd_key_bindings_sandfly_commands">Perintah SandFly</string>
   <string name="bd_key_bindings_reset_all">Reset semua tombol</string>
   <string name="bd_key_bindings_no_keys">Tidak ada tombol</string>
@@ -89,27 +89,27 @@
   <string name="bd_key_bindings_move_keys">Pindahkan tombol ini dari <xliff:g id="old_command" example="Back">%1$s</xliff:g> ke <xliff:g id="new_command" example="Home">%2$s</xliff:g>?</string>
   <string name="bd_key_bindings_connect_display">Hubungkan penampil braille untuk mengubah tombol.</string>
   <string name="bd_preference_key_braille_elements_title">Elemen braille</string>
-  <string name="bd_preference_key_braille_elements_summary">Pelajari cara elemen di layar ditampilkan di penampil braille Anda</string>
-  <string name="bd_braille_elements_instructions">Elemen di layar diwakili oleh simbol singkatan berikut di penampil braille Anda</string>
+  <string name="bd_preference_key_braille_elements_summary">Pelajari cara item di layar ditampilkan di penampil braille Anda</string>
+  <string name="bd_braille_elements_instructions">Item di layar diwakili oleh simbol singkatan berikut di penampil braille Anda</string>
   <string name="bd_braille_elements_category_interacting_with_screen">Berinteraksi dengan layar</string>
   <string name="bd_braille_elements_category_reading">Membaca</string>
   <string name="bd_braille_elements_category_tables">Tabel</string>
   <string name="bd_braille_elements_btn">• btn mewakili tombol</string>
   <string name="bd_braille_elements_lnk">• lnk mewakili tautan</string>
   <string name="bd_braille_elements_drbtn">• drbtn mewakili tombol dropdown</string>
-  <string name="bd_braille_elements_clickable">• ⠿⠄ mewakili elemen yang dapat Anda aktifkan</string>
-  <string name="bd_braille_elements_longClickable">• ⠿⠤ mewakili elemen yang dapat Anda sentuh lama</string>
+  <string name="bd_braille_elements_clickable">• ⠿⠄ mewakili item yang dapat Anda aktifkan</string>
+  <string name="bd_braille_elements_longClickable">• ⠿⠤ mewakili item yang dapat Anda sentuh lama</string>
   <string name="bd_braille_elements_edt">• edt mewakili kolom teks yang dapat diedit</string>
   <string name="bd_braille_elements_mln">• mln mewakili kolom teks dengan beberapa baris</string>
   <string name="bd_braille_elements_checked">• () atau (x) mewakili kotak centang atau tombol pilihan</string>
   <string name="bd_braille_elements_checked_content_description">Tanda kurung atau x dalam tanda kurung menunjukkan kotak centang atau tombol pilihan</string>
-  <string name="bd_braille_elements_sel">• sel mewakili elemen yang dipilih</string>
+  <string name="bd_braille_elements_sel">• sel mewakili item yang dipilih</string>
   <string name="bd_braille_elements_gra">• gra mewakili grafis</string>
   <string name="bd_braille_elements_hdg">• hdg mewakili judul</string>
   <string name="bd_braille_elements_h1_to_h6">• h%1$s hingga h%2$s mewakili judul %1$s hingga judul %2$s</string>
-  <string name="bd_braille_elements_expanded">• - mewakili elemen diperluas</string>
-  <string name="bd_braille_elements_expanded_content_description">Tanda minus mewakili elemen diperluas</string>
-  <string name="bd_braille_elements_collapsed">• + mewakili elemen diciutkan</string>
+  <string name="bd_braille_elements_expanded">• - mewakili item yang diperluas</string>
+  <string name="bd_braille_elements_expanded_content_description">Tanda minus mewakili item yang diperluas</string>
+  <string name="bd_braille_elements_collapsed">• + mewakili item yang diciutkan</string>
   <string name="bd_braille_elements_new_line">• ⠫⠇ mewakili baris baru</string>
   <string name="bd_braille_elements_in_progress">• ⠣⠿⠜ menunjukkan pemuatan</string>
   <string name="bd_braille_elements_lst">• lst mewakili daftar</string>
@@ -117,7 +117,7 @@
   <string name="bd_braille_elements_rbtn">• rbtn mewakili tombol pilihan</string>
   <string name="bd_braille_elements_vlnk">• vlnk mewakili tautan yang dikunjungi</string>
   <string name="bd_braille_elements_tbl">• tbl mewakili tabel</string>
-  <string name="bd_braille_elements_grd">• grd menunjukkan petak</string>
+  <string name="bd_braille_elements_grd">• grd menunjukkan kisi</string>
   <string name="bd_braille_elements_row">• [r1] menunjukkan baris 1</string>
   <string name="bd_braille_elements_column">• [c1] menunjukkan kolom 1</string>
   <string name="bd_braille_elements_row_column_count">• [grd 2r 1c] menunjukkan tabel dengan 2 baris dan 1 kolom</string>
@@ -159,7 +159,7 @@
   <string name="bd_preference_popup_announcement_summary">Tampilkan pesan perangkat, seperti notifikasi aplikasi dan panggilan masuk, di penampil braille</string>
   <string name="bd_preference_popup_announcement_history_title">Simpan pesan perangkat</string>
   <string name="bd_preference_popup_announcement_history_summary">Tekan spasi dan titik 1, 3, 4, 5, 7, 8 untuk mendapatkan daftar panggilan terbaru, notifikasi aplikasi, dan lainnya</string>
-  <string name="bd_preference_caption_title">Tampilkan teks pada penampil braille</string>
+  <string name="bd_preference_caption_title">Tampilkan subtitel pada penampil braille</string>
   <string name="bd_preference_caption_summary">Untuk video dan media lainnya</string>
   <string name="bd_bt_connection_with_device_failed_message">Tidak dapat terhubung ke %s. Coba lagi.</string>
   <string name="bd_bt_connection_failed_message">Tidak dapat terhubung ke penampil braille. Coba lagi.</string>
@@ -220,8 +220,8 @@
   <string name="bd_cmd_increase_auto_scroll_duration">Tambah durasi tampilan</string>
   <string name="bd_cmd_decrease_auto_scroll_duration">Kurangi durasi tampilan</string>
   <string name="bd_cmd_show_popup_message_history">Tampilkan pesan perangkat terbaru</string>
-  <string name="bd_cmd_captions_show_or_hide">Tampilkan atau sembunyikan teks</string>
-  <string name="bd_cmd_captions_end">Langsung ke bagian akhir teks</string>
+  <string name="bd_cmd_captions_show_or_hide">Tampilkan atau sembunyikan subtitel</string>
+  <string name="bd_cmd_captions_end">Langsung ke bagian akhir subtitel</string>
   <string name="bd_cmd_global_back">Kembali</string>
   <string name="bd_cmd_global_home">Buka layar utama</string>
   <string name="bd_cmd_global_notifications">Buka notifikasi</string>
@@ -258,8 +258,8 @@
   <string name="bd_cmd_del_word">Hapus kata</string>
   <string name="bd_cmd_key_enter">Aktifkan tombol Enter saat mengedit teks</string>
   <string name="bd_cmd_browse_mode">Masuk atau keluar dari mode penjelajahan</string>
-  <string name="bd_cmd_next_landmark">Penunjuk ARIA Berikutnya</string>
-  <string name="bd_cmd_previous_landmark">Penunjuk ARIA Sebelumnya</string>
+  <string name="bd_cmd_next_landmark">Penunjuk ARIA berikutnya</string>
+  <string name="bd_cmd_previous_landmark">Penunjuk ARIA sebelumnya</string>
   <string name="bd_cmd_next_graphic">Gambar berikutnya</string>
   <string name="bd_cmd_previous_graphic">Gambar sebelumnya</string>
   <string name="bd_cmd_next_list">Daftar berikutnya</string>
@@ -298,7 +298,7 @@
   <string name="bd_cmd_subcategory_title_select">Memilih</string>
   <string name="bd_cmd_subcategory_title_edit">Mengedit</string>
   <string name="bd_cmd_subcategory_title_switch_keyboard">Beralih keyboard</string>
-  <string name="bd_cmd_subcategory_title_captions">Teks</string>
+  <string name="bd_cmd_subcategory_title_captions">Subtitel</string>
   <string name="bd_cmd_subcategory_editing_description">Perintah ini hanya tersedia saat mengedit teks</string>
   <string name="bd_cmd_subcategory_title_content">Konten</string>
   <string name="bd_cmd_subcategory_title_headings">Judul</string>
@@ -310,9 +310,9 @@
   <string name="bd_turn_off_bd_confirm_dialog_positive_button">Nonaktifkan</string>
   <string name="bd_notify_navigation_commands_unavailable_dialog_title">Beberapa perintah tidak tersedia</string>
   <string name="bd_notify_navigation_commands_unavailable_dialog_message">Perintah untuk navigasi, setelan braille, dan beberapa fitur SandFly tidak tersedia saat mengetik atau mengedit.\n\nUntuk menggunakan perintah ini, tutup keyboard terlebih dahulu.</string>
-  <string name="bd_caption_tutorial_dialog_title">Teks pada penampil braille</string>
-  <string name="bd_caption_tutorial_dialog_message">Untuk menampilkan atau menyembunyikan teks di video ini, tekan spasi dan titik 1, 4, 7, 8.\n\nUntuk otomatis menampilkan teks di media yang didukung, aktifkan Tampilkan teks pada penampil braille di Setelan.</string>
-  <string name="bd_caption_tutorial_dialog_checkbox">Selalu tampilkan pesan ini saat teks tersedia</string>
+  <string name="bd_caption_tutorial_dialog_title">Subtitel pada penampil braille</string>
+  <string name="bd_caption_tutorial_dialog_message">Untuk menampilkan atau menyembunyikan subtitel di video ini, tekan spasi dan titik 1, 4, 7, 8.\n\nUntuk otomatis menampilkan subtitel di media yang didukung, aktifkan Tampilkan subtitel pada penampil braille di Setelan.</string>
+  <string name="bd_caption_tutorial_dialog_checkbox">Selalu tampilkan pesan ini saat subtitel tersedia</string>
   <string name="bd_usb_connect_dialog_title">Penampil braille terhubung ke USB</string>
   <string name="bd_usb_connect_dialog_message">Baterai %s mengisi daya penampil braille.\n\nJika perlu beralih ke Bluetooth, putuskan koneksi USB atau hub USB dan buka setelan SandFly &gt; Penampil braille.</string>
   <string name="bd_device">ponsel</string>
@@ -331,12 +331,12 @@
   <string name="popup_message_history_consent_dialog_negative_btn">Lain kali</string>
     <string name="external_display_channel">Penampil braille dari aplikasi lain</string>
     <string name="external_display_ask_title">Izinkan <xliff:g id="app" example="Notetaker">%1$s</xliff:g> menjadi penampil braille untuk SandFly?</string>
-    <string name="external_display_ask_text">SandFly tidak akan menggunakannya sampai Anda mengizinkannya.</string>
-    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> akan dapat membaca semua yang ditampilkan SandFly dalam braille, yang bisa berupa apa saja di layar, termasuk pesan dan apa yang Anda ketik. Aplikasi ini juga akan dapat mengontrol perangkat Anda seperti yang Anda lakukan dengan penampil braille: mengetik, membuka aplikasi, dan menjalankan perintah SandFly apa pun. Hanya izinkan aplikasi yang Anda percayai.</string>
+    <string name="external_display_ask_text">SandFly tidak akan memakai aplikasi ini sebelum Anda mengizinkannya.</string>
+    <string name="external_display_warning"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> akan dapat membaca semua yang ditampilkan SandFly dalam braille. Isinya bisa apa saja di layar, termasuk pesan dan ketikan Anda. Aplikasi ini juga akan dapat mengontrol perangkat Anda seperti Anda mengontrolnya dengan penampil braille: mengetik, membuka aplikasi, dan menjalankan perintah SandFly apa pun. Hanya izinkan aplikasi yang Anda percayai.</string>
     <string name="external_display_allow">Izinkan</string>
     <string name="external_display_deny">Jangan izinkan</string>
     <string name="external_display_in_use_title"><xliff:g id="app" example="Notetaker">%1$s</xliff:g> adalah penampil braille Anda</string>
-    <string name="external_display_in_use_text">Saat SandFly menggunakannya, <xliff:g id="app" example="Notetaker">%1$s</xliff:g> dapat membaca layar dan mengontrol perangkat.</string>
+    <string name="external_display_in_use_text">Selama dipakai SandFly, <xliff:g id="app" example="Notetaker">%1$s</xliff:g> dapat membaca layar dan mengontrol perangkat.</string>
     <string name="external_displays_title">Penampil dari aplikasi lain</string>
     <string name="external_displays_summary">Aplikasi yang Anda izinkan dapat menjadi penampil braille untuk SandFly. Aplikasi yang menjadi penampil braille dapat membaca layar dan mengontrol perangkat.</string>
     <string name="external_displays_none">Tidak ada aplikasi yang dapat menjadi penampil braille.</string>
@@ -347,11 +347,19 @@
     <string name="pref_secondary_output_code_none">Tidak ada</string>
   <string name="display_access_channel">Aplikasi yang memakai penampil braille</string>
   <string name="display_access_ask_title">Izinkan <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille Anda?</string>
-  <string name="display_access_ask_text">SandFly tetap memakai penampil sampai Anda mengizinkannya.</string>
-  <string name="display_access_warning">Selama <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille, aplikasi akan menerima setiap tombol yang ditekan di penampil, termasuk apa yang Anda ketik, dan menampilkan apa pun yang dipilih di sel. Selama itu SandFly tidak memakai penampil. Izinkan hanya aplikasi yang Anda percayai.</string>
+  <string name="display_access_ask_text">SandFly tetap memakai penampil braille sampai Anda mengizinkan aplikasi ini.</string>
+  <string name="display_access_warning">Selama <xliff:g id="app" example="LinDeck">%1$s</xliff:g> memakai penampil braille, aplikasi ini menerima setiap tombol yang ditekan di penampil, termasuk ketikan Anda, dan menentukan apa yang tampil di sel. SandFly tidak memakai penampil selama aplikasi ini memakainya. Hanya izinkan aplikasi yang Anda percayai.</string>
   <string name="display_access_allow">Izinkan</string>
   <string name="display_access_deny">Jangan izinkan</string>
   <string name="display_access_apps_title">Aplikasi yang memakai penampil braille</string>
-  <string name="display_access_apps_summary">Aplikasi yang Anda izinkan dapat memakai penampil braille dengan BRLTTY miliknya sendiri. Selama ada aplikasi yang memakainya, SandFly tidak memakai penampil, dan aplikasi itu menerima setiap tombol yang ditekan di penampil.</string>
+  <string name="display_access_apps_summary">Aplikasi yang Anda izinkan dapat memakai penampil braille dengan BRLTTY milik aplikasi. Selama satu aplikasi memakai penampil, SandFly tidak memakainya, dan aplikasi tersebut menerima setiap tombol yang ditekan di penampil.</string>
   <string name="display_access_apps_none">Tidak ada aplikasi yang dapat memakai penampil braille.</string>
+    <string name="pref_bd_math_code_title">Kode braille matematika</string>
+    <string name="pref_bd_latex_as_math_title">Tampilkan LaTeX sebagai matematika</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB teknis</string>
+    <string name="pref_bd_following_items_title">Tampilkan item berikutnya di penampil multibaris</string>
+    <string name="pref_bd_graphic_area_title">Area grafis Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Teks</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Gambar item yang difokuskan</string>
 </resources>

@@ -22,6 +22,7 @@ import android.view.View
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -38,6 +39,49 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class JumpToNextRowTest {
+  @Test
+  fun onlyAFreshVisibleMatchCanSupplyTheClippedRowBounds() {
+    val list = node()
+    val pivot = node(list)
+    val next = node(list)
+    val fresh = AccessibilityNodeInfoCompat.obtain(pivot)
+    fresh.setBoundsInScreen(Rect(0, 0, 100, 50))
+    fun match(vararg rows: AccessibilityNodeInfoCompat) =
+      FocusProcessorForLogicalNavigation.visibleRowInFrame(list, rows.toList(), pivot)
+    assertTrue(fresh === match(fresh, next))
+    assertNull(match(fresh))
+    assertNull(match(node(), next))
+    fresh.isVisibleToUser = false
+    assertNull(match(fresh, next))
+    fresh.isVisibleToUser = true
+    fresh.className = "android.view.ViewGroup"
+    assertNull(match(fresh, next))
+  }
+
+  @Test
+  fun parentReadsOnlyApplyToSmallPositionableViewsOutsideTheReader() {
+    val list = node()
+    fun eligible() = FocusProcessorForLogicalNavigation.canReadFromRow(list, "reader")
+    list.unwrap().packageName = "other"
+    node(list)
+    assertFalse(eligible())
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertTrue(eligible())
+    list.unwrap().packageName = "reader"
+    assertFalse(eligible())
+    list.unwrap().packageName = "other"
+    repeat(11) { node(list) }
+    assertTrue(eligible())
+    node(list)
+    assertFalse(eligible())
+    val horizontal = node()
+    horizontal.unwrap().packageName = "other"
+    node(horizontal)
+    horizontal.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    horizontal.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT)
+    assertFalse(FocusProcessorForLogicalNavigation.canReadFromRow(horizontal, "reader"))
+  }
+
   @Test
   fun onlyTheRevealedRowCanBeStaleAfterMovingToItsControl() {
     val row = node()
@@ -111,20 +155,44 @@ class JumpToNextRowTest {
   }
 
   @Test
-  fun evenAnAxislessPlainViewWithPositionScrollingDoesNotRetry() {
+  fun aPositionableViewNeedsACompleteFrameAndVerticalMotionInTheSwipeDirection() {
     val list = node()
     node(list)
     node(list)
-    fun eligible() = FocusProcessorForLogicalNavigation.canRetryListRead(list, 5)
-    assertFalse(eligible())
+    fun eligible(dy: Int, below: Boolean = true, read: Int = 2, elapsed: Long = 5) =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed, read, dy, below)
+    assertFalse(eligible(100))
     list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertFalse(eligible(0))
+    assertFalse(eligible(-100))
+    assertFalse(eligible(100, below = false))
+    assertFalse(eligible(100, read = 1))
+    assertFalse(eligible(100, elapsed = 17))
+    assertTrue(eligible(100, elapsed = 16))
+    assertTrue(eligible(-100, below = false))
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT)
+    assertFalse(eligible(100))
+  }
+
+  @Test
+  fun aPositionableViewAlsoHasToStaySmall() {
+    val list = node()
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    fun eligible() =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, 4, list.childCount, 100, true)
+    node(list)
+    assertFalse(eligible())
+    repeat(11) { node(list) }
+    assertTrue(eligible())
+    node(list)
     assertFalse(eligible())
   }
 
   @Test
   fun aCheapFrameCanRetryASmallListButNotAGridOrAWebPage() {
     val list = node().apply { unwrap().className = "android.widget.ListView" }
-    fun eligible(elapsed: Long) = FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed)
+    fun eligible(elapsed: Long) =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed, 0, 0, false)
     node(list)
     assertFalse(eligible(1))
     node(list)
@@ -514,6 +582,32 @@ class JumpToNextRowTest {
     val known = (9..17).associateWith { 239 }
     assertEquals(10, PreviousListRows.previousViewportAnchor(17, 1966, known))
     assertEquals(9, PreviousListRows.previousViewportAnchor(9, 1966, known))
+  }
+
+  @Test
+  fun aPositionableListKeepsItsSingleTallRowAsAnItem() {
+    val list = node()
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    val tall = node(list)
+    tall.setBoundsInParent(Rect(0, 0, 100, 140))
+    val inner = node(tall)
+    val pivot = node(inner)
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      eventTime = SystemClock.uptimeMillis()
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 25
+      scrollDeltaY = -8
+      scrollDeltaX = 0
+    }
+    assertEquals(inner, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
+    try {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertEquals(list, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
+    } finally {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(null, event)
+    }
+    assertEquals(inner, FocusProcessorForLogicalNavigation.itemParentOf(list, pivot))
   }
 
   @Test

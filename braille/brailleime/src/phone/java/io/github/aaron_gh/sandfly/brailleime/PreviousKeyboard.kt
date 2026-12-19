@@ -33,6 +33,14 @@ object PreviousKeyboard {
   ): Boolean = settingOn && !brailleDisplayConnected && otherKeyboardEnabled && stillCurrent
 
   /**
+   * Whether the change to the previous keyboard left the braille keyboard: [reported] for what the
+   * system returned, and [stillCurrent] while the braille keyboard is still the current keyboard
+   * after it. The system reports a change when the keyboard it takes as the previous one is the
+   * braille keyboard with an earlier subtype, and then only changes the subtype.
+   */
+  fun returned(reported: Boolean, stillCurrent: Boolean): Boolean = reported && !stillCurrent
+
+  /**
    * Whether [currentImeId], the current keyboard as Android stores it, such as
    * "com.example/.Keyboard", is the keyboard with [packageName] and [className].
    */

@@ -258,6 +258,7 @@
     <string name="script_builder_save">Guardar</string>
     <string name="script_builder_record_again">Volver a grabar</string>
     <string name="script_builder_nothing_recorded">No se grabaron pasos</string>
+    <string name="script_builder_recording_item_not_pressed">No se presionó el elemento de la regla. No se graban las pulsaciones anteriores a él.</string>
     <string name="script_builder_step_click_item">Presionar el elemento</string>
     <string name="script_builder_step_long_click_item">Mantener presionado el elemento</string>
     <string name="script_builder_step_click_in_item">Presionar %1$s en el elemento</string>
@@ -287,5 +288,10 @@
     <string name="script_builder_rule_for">Regla para</string>
     <string name="script_builder_rule_for_row">Cada fila como la que lo contiene</string>
     <string name="script_builder_rule_for_item_choice">Cada elemento como el elemento inspeccionado</string>
+    <string name="script_builder_when_audio_connect">Cuando se conecta un dispositivo de audio</string>
+    <string name="script_builder_when_audio_disconnect">Cuando se desconecta un dispositivo de audio</string>
+    <string name="script_builder_when_audio_connect_value">Cuando se conecta un dispositivo de audio: %1$s</string>
+    <string name="script_builder_when_audio_disconnect_value">Cuando se desconecta un dispositivo de audio: %1$s</string>
+    <string name="script_builder_device_name">Nombre del dispositivo</string>
     <string name="script_builder_setting_command">Comando</string>
 </resources>

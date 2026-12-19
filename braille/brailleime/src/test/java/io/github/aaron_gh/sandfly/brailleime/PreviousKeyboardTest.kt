@@ -42,6 +42,15 @@ class PreviousKeyboardTest {
   }
 
   @Test
+  fun returnsOnlyWhenTheBrailleKeyboardIsNoLongerCurrent() {
+    assertTrue(PreviousKeyboard.returned(reported = true, stillCurrent = false))
+    // The system's previous keyboard was the braille keyboard with another subtype.
+    assertFalse(PreviousKeyboard.returned(reported = true, stillCurrent = true))
+    assertFalse(PreviousKeyboard.returned(reported = false, stillCurrent = true))
+    assertFalse(PreviousKeyboard.returned(reported = false, stillCurrent = false))
+  }
+
+  @Test
   fun fullAndShortClassNamesAreTheSameKeyboard() {
     assertTrue(PreviousKeyboard.isCurrent("$pkg/$cls", pkg, cls))
     assertTrue(PreviousKeyboard.isCurrent("$pkg/.Ime", pkg, "$pkg.Ime"))

@@ -21,6 +21,7 @@ import static io.github.aaron_gh.sandfly.utils.AccessibilityNodeInfoUtils.toStri
 import android.accessibilityservice.AccessibilityService;
 import android.os.Build;
 import android.os.Trace;
+import android.text.TextUtils;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.WebTreeOrder.ParentHint;
@@ -659,6 +660,33 @@ public class FocusActionRecord {
     if (deferredPath != null && deferredPath == otherRecord.deferredPath) return true;
     Deadline deadline = Deadline.afterSearchTimeLimit();
     return getAncestorIdentityPath(deadline).equals(otherRecord.getAncestorIdentityPath(deadline));
+  }
+
+  /**
+   * Whether {@code node} is the focused item drawn again as another node, as a list does when it
+   * binds its rows again: in the same window, with the same class, view ID, checked, selected and
+   * enabled state, and the same text, its descendants' included, as when it was focused.
+   */
+  public boolean isSameItemDrawnAgain(@Nullable AccessibilityNodeInfoCompat node) {
+    if (node == null
+        || node.equals(focusedNode)
+        || node.getWindowId() != focusedNode.getWindowId()
+        || !TextUtils.equals(node.getClassName(), focusedNode.getClassName())
+        || !TextUtils.equals(node.getViewIdResourceName(), focusedNode.getViewIdResourceName())
+        || node.isChecked() != focusedNode.isChecked()
+        || node.isSelected() != focusedNode.isSelected()
+        || node.isEnabled() != focusedNode.isEnabled()) {
+      return false;
+    }
+    Deadline deadline = Deadline.afterSearchTimeLimit();
+    CharSequence recorded = getAncestorIdentityPath(deadline).getEndText();
+    if (TextUtils.isEmpty(recorded)) {
+      return false;
+    }
+    CharSequence current =
+        NodeDescription.getText(
+            AccessibilityNode.takeOwnership(node), /* isPathEnd= */ true, deadline);
+    return !deadline.stopped() && TextUtils.equals(recorded, current);
   }
 
   public boolean focusedNodeEquals(AccessibilityNodeInfoCompat targetNode) {

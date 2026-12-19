@@ -445,6 +445,11 @@ public final class NodePathDescription {
     return nodeDescriptions.size();
   }
 
+  /** Returns the text of the path's end node, with its descendants' text, as it was recorded. */
+  @Nullable CharSequence getEndText() {
+    return nodeDescriptions.isEmpty() ? null : nodeDescriptions.get(0).text;
+  }
+
   ////////////////////////////////////////////////////////////////////////////////////////////////
   // Methods for finding a node matching an old tree-path
 

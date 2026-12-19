@@ -6280,6 +6280,15 @@ public class FocusProcessorForLogicalNavigation {
   /** Receives scroll events already attributed to their action by the scroll interpreter. */
   public static void onFocusedRowRevealScroll(ScrollActionRecord record, int deltaX, int deltaY) {
     FocusProcessorForLogicalNavigation processor = current;
+    // A view can reuse the first row's ID at the other end of the list. Its
+    // change in bounds can then have the opposite sign to the actual scroll.
+    if (processor != null && processor.trackedCallback != null
+        && processor.trackedCallback == processor.scrollCallback
+        && record.autoScrolledTime >= processor.lastAutoScrollUptime
+        && record.scrolledNodeMatches(processor.listAtScrollStart)
+        && deltaX == 0 && deltaY != DELTA_UNDEFINED && deltaY != 0) {
+      processor.trackedCallback.listDeltaY = deltaY;
+    }
     FocusedRowReveal reveal = processor == null ? null : processor.focusedRowReveal;
     if (reveal == null || reveal.record != record || !reveal.valid) {
       return;
@@ -7245,6 +7254,9 @@ public class FocusProcessorForLogicalNavigation {
     /** A small list got one more chance on a later frame that read its children quickly. */
     boolean retriedListRead;
 
+    /** Do not keep asking for the same missing parent on subsequent frames. */
+    boolean rowDetached;
+
     /** Whether the two rows have already been reread after inconsistent bounds. */
     boolean rereadTwoRows;
 
@@ -7332,6 +7344,11 @@ public class FocusProcessorForLogicalNavigation {
   @VisibleForTesting
   static AccessibilityNodeInfoCompat itemParentOf(
       AccessibilityNodeInfoCompat scrollable, AccessibilityNodeInfoCompat pivot) {
+    // The row may consist of several nested layouts. Follow its siblings, not the contents
+    // of the current row, which disappear as it scrolls off screen.
+    if (scrollable.getChildCount() == 1 && AccessibilityNodeInfoUtils.hasSingleTallRow(scrollable)) {
+      return scrollable;
+    }
     AccessibilityNodeInfoCompat parent = scrollable;
     for (int depth = 0; depth < MAX_ITEM_DEPTH && parent.getChildCount() == 1; depth++) {
       AccessibilityNodeInfoCompat child = parent.getChild(0);
@@ -7495,6 +7512,66 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + (rowSearch ? TRACK_ROWS_READ_MS : TRACK_READ_MS);
   }
 
+  /** Use only geometry from the complete, freshly cleared batch. Focus is checked as before. */
+  @VisibleForTesting
+  static @Nullable AccessibilityNodeInfoCompat visibleRowInFrame(
+      AccessibilityNodeInfoCompat list, List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat pivotItem) {
+    if (children.size() != list.getChildCount()) {
+      return null;
+    }
+    int index = children.indexOf(pivotItem);
+    if (index < 0 || !children.get(index).isVisibleToUser()
+        || !TextUtils.equals(children.get(index).getClassName(), pivotItem.getClassName())
+        || !TextUtils.equals(children.get(index).getPackageName(), pivotItem.getPackageName())) {
+      return null;
+    }
+    return children.get(index);
+  }
+
+  @VisibleForTesting
+  static boolean canReadFromRow(AccessibilityNodeInfoCompat list, CharSequence ownPackage) {
+    return list.getChildCount() > 0 && list.getChildCount() <= 12
+        && !TextUtils.isEmpty(list.getPackageName())
+        && !TextUtils.equals(ownPackage, list.getPackageName())
+        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        && AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId());
+  }
+
+  /**
+   * Once the subtree has been cleared, ask for the list and its rows in one request. A refresh
+   * followed by a request for the first child can use two app frames before the next row is read.
+   * If the pivot has been detached, fall back to reading the list itself for this scroll.
+   */
+  @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+  private @Nullable AccessibilityNodeInfoCompat positionableBatch(ScrollTrack track) {
+    if (track.pivotItem == null || track.rowDetached || track.sideways || track.headerToPass != null
+        || !track.itemParent.equals(track.scrollable)
+        || track.callback.sourceAction.inputMode != INPUT_MODE_TOUCH
+        || !isMoveToNextOrPreviousItem(track.callback.sourceAction)
+        || !canReadFromRow(track.scrollable, service.getPackageName())) {
+      return null;
+    }
+    try {
+      AccessibilityNodeInfo parent =
+          track.pivotItem.unwrap().getParent(
+              AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_BREADTH_FIRST
+                  | AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE);
+      if (parent != null && parent.equals(track.itemParent.unwrap()) && parent.isVisibleToUser()
+          && TextUtils.equals(parent.getPackageName(), track.itemParent.getPackageName())) {
+        AccessibilityNodeInfoCompat batch = AccessibilityNodeInfoCompat.wrap(parent);
+        if (canReadFromRow(batch, service.getPackageName())) {
+          return batch;
+        }
+      }
+    } catch (RuntimeException e) {
+      LogUtils.w(TAG, "Could not read the pivot parent in a batch.");
+    }
+    track.rowDetached = true;
+    return null;
+  }
+
   /**
    * When a frame of a followed scroll that started at {@code frameStart} stops reading the whole
    * list: that read and the search after it took 288-350 ms in Lawnchair's app drawer (#446).
@@ -7504,13 +7581,56 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + TRACK_READ_MS;
   }
 
-  /** Allow one retry only for a small ListView with most of the budget left. */
+  // Prefer movement attributed to this action. Before any such event arrives,
+  // use the bounds already read from this list, never a window-wide delta.
+  private int positionableShift(ScrollTrack track,
+      List<AccessibilityNodeInfoCompat> children) {
+    if (children.size() < 2 || children.size() > 12
+        || track.sideways || track.headerToPass != null
+        || !track.itemParent.equals(listAtScrollStart)
+        || childrenNotedForAction != track.actionCountAtStart
+        || scrollActionCount != track.actionCountAtStart
+        || !AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(track.itemParent)) {
+      return 0;
+    }
+    if (track.callback.listDeltaY != 0) {
+      return track.callback.listDeltaY;
+    }
+    Rect now = new Rect();
+    for (AccessibilityNodeInfoCompat row : children) {
+      Rect before = childrenAtScrollStart.get(row);
+      if (before == null || before.isEmpty() || !row.isVisibleToUser()) {
+        continue;
+      }
+      row.getBoundsInScreen(now);
+      if (now.isEmpty() || before.left != now.left || before.right != now.right) {
+        continue;
+      }
+      int dy = edgeShift(before.top, now.top, before.bottom, now.bottom);
+      if (dy != 0) {
+        return dy;
+      }
+    }
+    return 0;
+  }
+
+  /** Allow one retry on a fast frame of a small list. */
   @VisibleForTesting
-  static boolean canRetryListRead(AccessibilityNodeInfoCompat list, long elapsed) {
-    return elapsed <= FRAME_MS
-        && TextUtils.equals("android.widget.ListView", list.getClassName())
-        && list.getChildCount() >= 2
-        && list.getChildCount() <= 12;
+  static boolean canRetryListRead(
+      AccessibilityNodeInfoCompat list, long elapsed, int childrenRead, int deltaY, boolean below) {
+    if (elapsed > FRAME_MS || list.getChildCount() < 2 || list.getChildCount() > 12) {
+      return false;
+    }
+    if (TextUtils.equals("android.widget.ListView", list.getClassName())) {
+      return true;
+    }
+    // A plain view with position scrolling does not say which way it scrolls. Wait for
+    // vertical movement in the expected direction and a complete set of direct children.
+    return childrenRead == list.getChildCount()
+        && (below ? deltaY > 0 : deltaY < 0)
+        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        && AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId());
   }
 
   /**
@@ -7519,7 +7639,6 @@ public class FocusProcessorForLogicalNavigation {
    * focused the next item.
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
-    AccessibilityNodeInfoCompat list = track.scrollable;
     // This runs every frame while the list moves, when each request waits for the app's next frame.
     // A frame that can't read what it needs in this time looks again later, or the list's stop does.
     long frameStart = SystemClock.uptimeMillis();
@@ -7533,10 +7652,14 @@ public class FocusProcessorForLogicalNavigation {
     if (itemsRead) {
       cleared = service.clearCachedSubtree(track.itemParent.unwrap());
     }
-    if (!track.itemParent.refresh()) {
+    AccessibilityNodeInfoCompat batch =
+        cleared && BuildVersionUtils.isAtLeastT() ? positionableBatch(track) : null;
+    AccessibilityNodeInfoCompat list = batch == null ? track.scrollable : batch;
+    if (batch == null && ((track.rowDetached && SystemClock.uptimeMillis() >= readDeadline)
+        || !track.itemParent.refresh())) {
       return false;
     }
-    if (itemsRead && track.itemParent.getChildCount() > 0) {
+    if (batch == null && itemsRead && track.itemParent.getChildCount() > 0) {
       itemsRead = readScrollChildren(track.itemParent, list, readDeadline);
       if (!itemsRead) {
         // The item asked for was gone, as when the scroll detached it. Reading the items one
@@ -7549,8 +7672,9 @@ public class FocusProcessorForLogicalNavigation {
     if (cleared && itemsRead && canLookInTwoRows(track, track.callback.sourceAction)) {
       warmMissingRows(list, track.children, readDeadline);
     }
-    List<AccessibilityNodeInfoCompat> children = childrenOf(track.itemParent, readDeadline);
-    if (children == null) {
+    AccessibilityNodeInfoCompat rowParent = batch == null ? track.itemParent : batch;
+    List<AccessibilityNodeInfoCompat> children = childrenOf(rowParent, readDeadline);
+    if (children == null || (batch != null && children.size() != batch.getChildCount())) {
       LogUtils.d(TAG, "While scrolling: reading the items took too long; reading them again.");
       return false;
     }
@@ -7567,6 +7691,12 @@ public class FocusProcessorForLogicalNavigation {
                   && canLookInTwoRows(track, track.callback.sourceAction)
               ? rowFromBatch(list, children, track.pivotItem, track.itemsComeBelow)
               : null;
+      if (batch != null) {
+        row = visibleRowInFrame(batch, children, track.pivotItem);
+        if (row == null && !children.contains(track.pivotItem)) {
+          track.rowDetached = true;
+        }
+      }
       AccessibilityNodeInfoCompat item =
           row != null ? row : AccessibilityNodeInfoCompat.obtain(track.pivotItem);
       if (row != null || (item.refresh() && item.isVisibleToUser())) {
@@ -7695,7 +7825,12 @@ public class FocusProcessorForLogicalNavigation {
             || !isMoveToNextOrPreviousItem(sourceAction)
             || TextUtils.isEmpty(list.getPackageName())
             || TextUtils.equals(service.getPackageName(), list.getPackageName())
-            || !canRetryListRead(list, SystemClock.uptimeMillis() - frameStart)) {
+            || !canRetryListRead(
+                list,
+                SystemClock.uptimeMillis() - frameStart,
+                children.size(),
+                positionableShift(track, children),
+                track.itemsComeBelow)) {
           return false;
         }
         // A single cheap frame can precede the scroll's stop by hundreds of milliseconds.
@@ -7708,7 +7843,9 @@ public class FocusProcessorForLogicalNavigation {
         // These rows were read after clearing the list's cache. Keep them and wait for any
         // missing nodes only within the original scroll check's remaining budget.
         listRead = WindowNodePrefetcher.prefetch(list, service.getPackageName(), listReadDeadline);
-      } else if (twoRows != null) {
+      } else if (twoRows != null || track.retriedListRead) {
+        // Require a complete read within the original deadline. A partial warm-up can
+        // otherwise fall through to a second read or fetch missing nodes during traversal.
         listRead = readListAgain(list, listReadDeadline);
       } else if (!cleared
           || itemBounds == null
@@ -12387,6 +12524,9 @@ public class FocusProcessorForLogicalNavigation {
     private final FocusProcessorForLogicalNavigation parent;
     private final NavigationAction sourceAction;
     private final AccessibilityNodeInfoCompat pivot;
+
+    // The last vertical movement attributed to this scroll of this list.
+    private int listDeltaY;
 
     private boolean assumeScrollSuccess;
 

@@ -73,7 +73,7 @@
     <string name="report_reply_not_sent">Balasan tidak terkirim. Coba lagi nanti.</string>
     <string name="title_report_remove">Hapus dari kotak masuk</string>
     <string name="dialog_title_report_remove">Hapus masukan ini dari kotak masuk?</string>
-    <string name="dialog_message_report_remove">Balasannya tidak akan lagi sampai ke ponsel ini.</string>
+    <string name="dialog_message_report_remove">Balasan untuk masukan ini tidak akan lagi sampai ke ponsel ini.</string>
     <string name="title_report_delete_draft">Hapus draf</string>
     <string name="dialog_title_report_delete_draft">Hapus draf ini?</string>
     <string name="button_report_delete">Hapus</string>

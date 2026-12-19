@@ -277,10 +277,13 @@ abstract class DictionaryFragment(
         if (plainText) Replacement(find, replace, regex = false, wholeWord = false)
         else Replacement(find, replace, regex = checks[1], wholeWord = checks[0])
       val engine = engineChoice?.let { (choice, packages) -> packages[choice.selected] }.orEmpty()
-      save(
-        if (current == null) entries + DictionaryEntry(replacement, app, appName, engine)
-        else entries.replace(index, current.copy(replacement = replacement, app = app, appName = appName, engine = engine))
-      )
+      val entry =
+        current?.copy(replacement = replacement, app = app, appName = appName, engine = engine)
+          ?: DictionaryEntry(replacement, app, appName, engine)
+      if (SpeechDictionary.hasDuplicate(entries, index, entry)) {
+        return@askText getString(R.string.speech_dictionary_entry_exists)
+      }
+      save(if (current == null) entries + entry else entries.replace(index, entry))
       null
     }
   }

@@ -306,4 +306,30 @@
     <string name="gesture_trainer_kind_scrub">Esfregar</string>
     <string name="gesture_trainer_try_gesture">Testar gesto</string>
     <string name="gesture_trainer_advice_tap_hold">Os dedos são levantados cedo demais no último toque. Um valor menor em <xliff:g id="setting">%1$s</xliff:g> permite segurar por menos tempo.</string>
+    <string name="gesture_trainer_finding_tap_both_halves">Os dedos tocaram nas duas metades da tela.</string>
+    <string name="gesture_trainer_group_hold_zones">Segurar em uma metade ou em um quadrante e depois fazer um gesto</string>
+    <string name="gesture_trainer_zone_top_half">na metade superior</string>
+    <string name="gesture_trainer_zone_bottom_half">na metade inferior</string>
+    <string name="gesture_trainer_zone_left_half">na metade esquerda</string>
+    <string name="gesture_trainer_zone_right_half">na metade direita</string>
+    <string name="gesture_trainer_zone_top_left_quarter">no quadrante superior esquerdo</string>
+    <string name="gesture_trainer_zone_top_right_quarter">no quadrante superior direito</string>
+    <string name="gesture_trainer_zone_bottom_left_quarter">no quadrante inferior esquerdo</string>
+    <string name="gesture_trainer_zone_bottom_right_quarter">no quadrante inferior direito</string>
+    <string name="gesture_trainer_how_hold_start">Segure um dedo na tela, longe das bordas, e mantenha-o parado. Depois de pelo menos <xliff:g id="ms">%1$d</xliff:g> ms, com ele ainda apoiado, faça o restante do gesto com outros dedos.</string>
+    <string name="gesture_trainer_how_hold_start_zone">Segure um dedo <xliff:g id="zone">%1$s</xliff:g> da tela, longe das bordas, e mantenha-o parado. Depois de pelo menos <xliff:g id="ms">%2$d</xliff:g> ms, com ele ainda apoiado, faça o restante do gesto com outros dedos.</string>
+    <string name="gesture_trainer_how_hold_end">Levante por último o dedo que está segurando.</string>
+    <string name="gesture_trainer_how_hold_swipe">Com <xliff:g id="fingers">%1$s</xliff:g>, deslize <xliff:g id="direction">%2$s</xliff:g> em linha reta por pelo menos <xliff:g id="mm">%3$d</xliff:g> mm e levante.</string>
+    <string name="gesture_trainer_how_hold_back_and_forth">Com <xliff:g id="fingers">%1$s</xliff:g>, deslize <xliff:g id="first">%2$s</xliff:g> por cerca de 2 cm, depois, sem levantar, volte em linha reta <xliff:g id="second">%3$s</xliff:g> por cerca de 2 cm e levante.</string>
+    <string name="gesture_trainer_how_hold_edge">Com um dedo, comece a no máximo <xliff:g id="edge_width">%2$d</xliff:g> mm <xliff:g id="edge">%1$s</xliff:g> e deslize <xliff:g id="direction">%3$s</xliff:g> para dentro da tela por pelo menos <xliff:g id="mm">%4$d</xliff:g> mm, depois levante.</string>
+    <string name="gesture_trainer_how_hold_along">Com um dedo, comece a no máximo <xliff:g id="edge_width">%2$d</xliff:g> mm <xliff:g id="edge">%1$s</xliff:g> e deslize <xliff:g id="direction">%3$s</xliff:g> ao longo dela por pelo menos <xliff:g id="mm">%4$d</xliff:g> mm, depois levante.</string>
+    <string name="gesture_trainer_how_hold_corner">Toque <xliff:g id="taps">%1$s</xliff:g> com um dedo no canto <xliff:g id="corner">%2$s</xliff:g> da tela, a no máximo <xliff:g id="size">%3$d</xliff:g> mm das duas bordas, e levante rapidamente.</string>
+    <string name="gesture_trainer_finding_hold_start_too_soon">Os outros dedos tocaram <xliff:g id="ms">%1$d</xliff:g> ms depois do dedo que segura, e o dedo que segura precisa estar apoiado por pelo menos <xliff:g id="limit">%2$d</xliff:g> ms antes.</string>
+    <string name="gesture_trainer_tip_hold_start_too_soon">Apoie o primeiro dedo e espere um instante antes de os outros dedos tocarem a tela.</string>
+    <string name="gesture_trainer_finding_hold_lifted_early">O dedo que segura foi levantado antes de os outros dedos terminarem o gesto.</string>
+    <string name="gesture_trainer_tip_hold_lifted_early">Mantenha o primeiro dedo na tela até os outros dedos fazerem o gesto inteiro e levantarem.</string>
+    <string name="gesture_trainer_finding_hold_wrong_finger_count">Dedos além do que segura: <xliff:g id="fingers">%1$d</xliff:g> em vez de <xliff:g id="wanted">%2$d</xliff:g>.</string>
+    <string name="gesture_trainer_finding_hold_wrong_zone">O dedo que segura estava <xliff:g id="zone">%1$s</xliff:g>, e este exercício pede que ele fique <xliff:g id="wanted">%2$s</xliff:g>.</string>
+    <string name="gesture_trainer_tip_hold_wrong_zone">Apoie o dedo que segura bem dentro da metade ou do quadrante indicado no exercício, longe do meio da tela.</string>
+    <string name="gesture_trainer_measure_hold_first">dedo que segura apoiado <xliff:g id="ms">%1$d</xliff:g> ms antes dos outros</string>
 </resources>
