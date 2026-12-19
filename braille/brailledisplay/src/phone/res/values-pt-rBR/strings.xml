@@ -345,4 +345,21 @@
     <string name="bd_turn_braille_on_screen_overlay_off">Saída de braile na tela desativada</string>
     <string name="pref_secondary_output_code_title">Tabela braille secundária</string>
     <string name="pref_secondary_output_code_none">Nenhuma</string>
+    <string name="display_access_channel">Apps que usam a linha braille</string>
+    <string name="display_access_ask_title">Permitir que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> use sua linha braille?</string>
+    <string name="display_access_ask_text">O SandFly mantém a linha até você permitir.</string>
+    <string name="display_access_warning">Enquanto <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa a linha braille, ele recebe todas as teclas pressionadas nela, inclusive o que você digita, e mostra nas células o que escolher. Nesse período, o SandFly não usa a linha. Permita apenas apps em que você confia.</string>
+    <string name="display_access_allow">Permitir</string>
+    <string name="display_access_deny">Não permitir</string>
+    <string name="display_access_apps_title">Apps que usam a linha braille</string>
+    <string name="display_access_apps_summary">Apps que você permite podem usar a linha braille com um BRLTTY próprio. Enquanto um deles a usa, o SandFly não usa a linha, e o app recebe todas as teclas pressionadas nela.</string>
+    <string name="display_access_apps_none">Nenhum app pode usar a linha braille.</string>
+    <string name="pref_bd_math_code_title">Código braille matemático</string>
+    <string name="pref_bd_latex_as_math_title">Mostrar LaTeX como matemática</string>
+    <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+    <string name="pref_bd_math_code_ueb_title">UEB técnico</string>
+    <string name="pref_bd_following_items_title">Mostrar os itens seguintes em linhas braille de várias linhas</string>
+    <string name="pref_bd_graphic_area_title">Área gráfica do Dot Pad</string>
+    <string name="pref_bd_graphic_area_text_title">Texto</string>
+    <string name="pref_bd_graphic_area_focused_image_title">Imagem do item em foco</string>
 </resources>

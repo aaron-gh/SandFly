@@ -189,11 +189,11 @@
     <string name="macro_act_long_press">Sentuh lama</string>
     <string name="macro_act_scroll_forward">Gulir maju</string>
     <string name="macro_act_scroll_backward">Gulir mundur</string>
-    <string name="macro_step_act_value">%1$s: %2$s</string>
-    <string name="macro_step_act_times_value">%1$s: %2$s, %3$d kali</string>
+    <string name="macro_step_act_value"><xliff:g id="act" example="Long-press">%1$s</xliff:g>: <xliff:g id="label" example="Send">%2$s</xliff:g></string>
+    <string name="macro_step_act_times_value"><xliff:g id="act" example="Scroll forward">%1$s</xliff:g>: <xliff:g id="label" example="Seek bar">%2$s</xliff:g>, <xliff:g id="times" example="5">%3$d</xliff:g> kali</string>
     <string name="macro_test_focus_inside">Fokus ada di dalam item</string>
-    <string name="macro_test_focus_inside_value">Fokus di dalam: %1$s</string>
-    <string name="macro_test_not_focus_inside_value">Fokus tidak di dalam: %1$s</string>
+    <string name="macro_test_focus_inside_value">Fokus di dalam: <xliff:g id="item" example="watch_player">%1$s</xliff:g></string>
+    <string name="macro_test_not_focus_inside_value">Fokus tidak di dalam: <xliff:g id="item" example="watch_player">%1$s</xliff:g></string>
     <string name="macro_step_tap_position">Ketuk di posisi</string>
     <string name="macro_step_tap_position_value">Ketuk di <xliff:g id="x" example="540">%1$d</xliff:g>, <xliff:g id="y" example="1200">%2$d</xliff:g></string>
     <string name="macro_tap_x">X, piksel dari kiri</string>
@@ -203,7 +203,7 @@
     <string name="macro_step_touch_hold">Sentuh lama item</string>
     <string name="macro_step_touch_hold_value">Sentuh lama <xliff:g id="label" example="Voice message">%1$s</xliff:g> selama <xliff:g id="seconds" example="1.5">%2$s</xliff:g> detik</string>
     <string name="macro_step_touch_hold_slide_value">Sentuh lama <xliff:g id="label" example="Voice message">%1$s</xliff:g> selama <xliff:g id="seconds" example="1">%2$s</xliff:g> detik. <xliff:g id="slide" example="Slide up">%3$s</xliff:g> <xliff:g id="distance" example="100">%4$d</xliff:g> dp</string>
-    <string name="macro_hold_seconds">Detik untuk menahan</string>
+    <string name="macro_hold_seconds">Lama menahan (detik)</string>
     <string name="macro_slide">Sebelum jari diangkat</string>
     <string name="macro_slide_none">Angkat di tempat</string>
     <string name="macro_slide_up">Geser ke atas</string>
@@ -239,8 +239,12 @@
     <string name="macro_folder">Folder</string>
     <string name="macro_no_folder">Tanpa folder</string>
     <string name="macro_delete_folder">Hapus folder</string>
+    <string name="macro_folder_menu_show_as">Tampilkan menu sebagai</string>
     <string name="macro_delete_folder_confirm">Hapus folder <xliff:g id="name" example="Messages">%1$s</xliff:g>? Makro di dalamnya akan dipindahkan keluar dari folder.</string>
     <string name="macro_folders_full">Tidak ditambahkan: sudah ada <xliff:g id="count" example="1000">%1$d</xliff:g> folder</string>
     <string name="macro_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
     <string name="macro_app_folder_command">Folder makro <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Jalankan saat perangkat audio terhubung</string>
+    <string name="macro_on_disconnect">Jalankan saat perangkat audio terputus</string>
+    <string name="macro_value_audio">Perangkat audio yang terhubung</string>
 </resources>

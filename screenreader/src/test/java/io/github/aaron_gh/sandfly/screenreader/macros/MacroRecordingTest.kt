@@ -258,6 +258,34 @@ class MacroRecordingTest {
   }
 
   @Test
+  fun anyNumber_matchesOtherSizesCountsAndTimes() {
+    val size = MacroRecording.anyNumber(MacroRecording.wholeText("Clear chat (1.8 MB)"))!!
+    val pattern = Macros.compilePattern(size)!!
+    for (text in listOf("Clear chat (1.8 MB)", "Clear chat (980 KB)", "Clear chat (0 B)", "Clear chat (1,2 Mo)", "Clear chat (12 MB)")) {
+      assertEquals(text, true, pattern.matcher(text).find())
+    }
+    assertEquals(false, pattern.matcher("Clear chat").find())
+    assertEquals(false, pattern.matcher("Clear all chats (1.8 MB)").find())
+
+    val count = Macros.compilePattern(MacroRecording.anyNumber(MacroRecording.wholeText("Unread messages, 12"))!!)!!
+    assertEquals(true, count.matcher("Unread messages, 3").find())
+    val time = Macros.compilePattern(MacroRecording.anyNumber(MacroRecording.wholeText("Alarm 7:30"))!!)!!
+    assertEquals(true, time.matcher("Alarm 10:05").find())
+    val prefix = Macros.compilePattern(MacroRecording.anyNumber(MacroRecording.wholeText("3 new messages from", prefix = true))!!)!!
+    assertEquals(true, prefix.matcher("25 new messages from Anna").find())
+  }
+
+  @Test
+  fun anyNumber_keepsLabelsWithoutNumbersOrWithNumbersOnly() {
+    assertNull(MacroRecording.anyNumber(MacroRecording.wholeText("Clear chat")))
+    assertNull(MacroRecording.anyNumber(MacroRecording.wholeText("12")))
+    assertNull(MacroRecording.anyNumber(MacroRecording.wholeText("1.8 MB")))
+    // Digits in a word are part of the word.
+    assertNull(MacroRecording.anyNumber(MacroRecording.wholeText("Play mp3")))
+    assertEquals("^Track \\d[\\d.,]*$", MacroRecording.anyNumber(MacroRecording.wholeText("Track 07")))
+  }
+
+  @Test
   fun regexLabels_keptInSteps() {
     val steps =
       MacroRecording.steps(

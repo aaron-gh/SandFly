@@ -62,17 +62,37 @@ class AudioDeviceRouterTest {
 
   private fun idle(ms: Long) = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(ms))
 
+  /** An output of [type]. */
+  private fun output(type: Int): AudioDeviceInfo {
+    val device = AudioDeviceInfoBuilder.newBuilder().setType(type).build()
+    // The builder leaves the role out; 2 is AudioPort.ROLE_SINK.
+    ReflectionHelpers.setField(ReflectionHelpers.getField<Any>(device, "mPort"), "mRole", 2)
+    return device
+  }
+
   /** A router with wired headphones connected and chosen as Audio output, the screen on. */
   private fun wiredRouter(): AudioDeviceRouter {
-    val jack =
-      AudioDeviceInfoBuilder.newBuilder().setType(AudioDeviceInfo.TYPE_WIRED_HEADPHONES).build()
-    // The builder leaves the role out; 2 is AudioPort.ROLE_SINK.
-    ReflectionHelpers.setField(ReflectionHelpers.getField<Any>(jack, "mPort"), "mRole", 2)
+    val jack = output(AudioDeviceInfo.TYPE_WIRED_HEADPHONES)
     audio.setOutputDevices(listOf(jack))
     audio.setAvailableCommunicationDevices(listOf(jack))
+    return startRouter(AudioTarget.VALUE_WIRED)
+  }
+
+  /**
+   * A router with a Bluetooth speaker connected and Phone speaker chosen as Audio output, the
+   * screen on.
+   */
+  private fun speakerRouter(): AudioDeviceRouter {
+    val speaker = output(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
+    audio.setOutputDevices(listOf(speaker, output(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)))
+    audio.setAvailableCommunicationDevices(listOf(speaker))
+    return startRouter(AudioTarget.VALUE_SPEAKER)
+  }
+
+  private fun startRouter(target: String): AudioDeviceRouter {
     prefs
       .edit()
-      .putString(context.getString(R.string.pref_audio_output_device_key), AudioTarget.VALUE_WIRED)
+      .putString(context.getString(R.string.pref_audio_output_device_key), target)
       .commit()
     power.setIsInteractive(true)
     return AudioDeviceRouter(context).also {
@@ -165,6 +185,54 @@ class AudioDeviceRouterTest {
     screen(on = true)
     assertTrue(router.isKeepAlivePlaying())
     assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+  }
+
+  @Test
+  fun screenOff_phoneSpeakerWithBluetoothConnected_keepsRouting() {
+    val router = speakerRouter()
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, audioManager.communicationDevice?.type)
+
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS * 3)
+    // Stopping would play the start of the next speech, such as on waking the phone, on the
+    // Bluetooth speaker.
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, audioManager.communicationDevice?.type)
+  }
+
+  @Test
+  fun screenOff_wiredWithBluetoothConnected_keepsRouting() {
+    val router = wiredRouter()
+    audio.addOutputDevice(output(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP), true)
+    idle(0)
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS * 3)
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+  }
+
+  @Test
+  fun stoppedRouting_otherOutputConnects_setsRoutingUpAgain() {
+    val router = wiredRouter()
+    screen(on = false)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS + 100)
+    assertFalse(router.isKeepAlivePlaying())
+
+    audio.addOutputDevice(output(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP), true)
+    idle(0)
+    assertTrue(router.isKeepAlivePlaying())
+    assertEquals(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, audioManager.communicationDevice?.type)
+    idle(AudioDeviceRouter.SCREEN_OFF_IDLE_MS * 3)
+    assertTrue(router.isKeepAlivePlaying())
+  }
+
+  @Test
+  fun stoppingMovesAudio_forThePhoneSpeakerOrWithAnotherOutput() {
+    assertTrue(AudioDeviceRouter.stoppingMovesAudio(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, 1))
+    assertTrue(AudioDeviceRouter.stoppingMovesAudio(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, 1))
+    assertFalse(AudioDeviceRouter.stoppingMovesAudio(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, 0))
+    assertFalse(AudioDeviceRouter.stoppingMovesAudio(AudioDeviceInfo.TYPE_USB_HEADSET, 0))
   }
 
   @Test

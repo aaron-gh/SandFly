@@ -21,8 +21,8 @@
   <string name="code_user_facing_name_ca_catalan">Katala</string>
   <string name="code_user_facing_name_catonese">Kanton</string>
   <string name="code_user_facing_name_chinese_china_common">China Umum (China)</string>
-  <string name="code_user_facing_name_chinese_china_current_with_tones">China Saat Ini Dengan Nada (China)</string>
-  <string name="code_user_facing_name_chinese_china_current_without_tones">China Saat Ini Tanpa Nada (China)</string>
+  <string name="code_user_facing_name_chinese_china_current_with_tones">China Saat Ini dengan Nada (China)</string>
+  <string name="code_user_facing_name_chinese_china_current_without_tones">China Saat Ini tanpa Nada (China)</string>
   <string name="code_user_facing_name_chinese_china_two_cells">China Dua Sel (China)</string>
   <string name="code_user_facing_name_chinese_taiwan">China (Taiwan)</string>
   <string name="code_user_facing_name_central_kurdish">Kurdi Tengah</string>
@@ -67,7 +67,7 @@
   <string name="japanese_dictionary_failed">Gagal mengunduh kamus</string>
   <string name="code_user_facing_name_kannada">Kannada</string>
   <string name="code_user_facing_name_khmer">Khmer</string>
-  <string name="code_user_facing_name_korean_2006">Bahasa Korea 2006</string>
+  <string name="code_user_facing_name_korean_2006">Korea 2006</string>
   <string name="code_user_facing_name_lithuanian">Lituania</string>
   <string name="code_user_facing_name_lithuanian_8">Braille 8 titik Bahasa Lituania</string>
   <string name="code_user_facing_name_latvian">Latvia</string>
@@ -115,6 +115,7 @@
   <string name="auto_detect">Sesuaikan dengan cara Anda memegang perangkat</string>
   <string name="braille_languages_title">Bahasa</string>
   <string name="braille_add_a_language_preference_title">Tambahkan bahasa</string>
+    <string name="braille_imported_tables_title">Tabel yang diimpor</string>
   <string name="icon_delete">Hapus</string>
   <string name="bk_gesture_add_space">Tambahkan spasi</string>
   <string name="bk_gesture_delete">Hapus</string>

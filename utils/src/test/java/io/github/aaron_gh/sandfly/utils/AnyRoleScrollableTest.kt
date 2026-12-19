@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.utils
 
 import android.graphics.Rect
+import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
@@ -231,6 +232,94 @@ class AnyRoleScrollableTest {
     assertEquals(list, findAnyRole(top, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
     assertEquals(list, findAnyRole(bottom, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
     assertTrue(AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list))
+  }
+
+  @Test
+  fun aBriefMismatchRequiresAnAlmostFullHeightRow() {
+    val row = positioned(Rect(0, 1, 100, 100))
+    row.setBoundsInParent(Rect(0, 0, 100, 152))
+    val list = stackedView(row)
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      eventTime = android.os.SystemClock.uptimeMillis()
+      fromIndex = 5
+      toIndex = 6
+      itemCount = 20
+      scrollDeltaY = 48
+      scrollDeltaX = 0
+    }
+    try {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertTrue(filter.accept(list))
+      io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter.resetNavigation()
+      assertFalse(filter.accept(list))
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      val off = positioned(Rect(0, -22, 100, -1)).apply { isVisibleToUser = false }
+      list.add(off)
+      assertTrue(filter.accept(list))
+      off.setBoundsInScreen(Rect(0, 5, 100, 15))
+      off.isVisibleToUser = true
+      assertFalse(filter.accept(list))
+      off.isVisibleToUser = false
+      row.setBoundsInScreen(Rect(0, 3, 100, 100))
+      assertFalse(filter.accept(list))
+      row.setBoundsInScreen(Rect(0, 1, 100, 100))
+      event.eventTime = android.os.SystemClock.uptimeMillis() - 1500
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertFalse(filter.accept(list))
+      event.eventTime = android.os.SystemClock.uptimeMillis()
+      event.scrollDeltaX = 2
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertFalse(filter.accept(list))
+    } finally {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(null, event)
+    }
+  }
+
+  @Test
+  fun aSingleTallRowNeedsAVerticalScrollOfThatList() {
+    val child = positioned(Rect(0, 0, 100, 98))
+    child.setBoundsInParent(Rect(0, 0, 100, 140))
+    val list = stackedView(child)
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      eventTime = android.os.SystemClock.uptimeMillis()
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 10
+      scrollDeltaY = 12
+      scrollDeltaX = 0
+    }
+    try {
+      assertFalse(filter.accept(list))
+      event.scrollDeltaY = -1
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertFalse(filter.accept(list))
+      event.scrollDeltaY = 12
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertTrue(filter.accept(list))
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+      assertFalse(filter.accept(stackedView(positioned(Rect(0, 0, 100, 98)).apply {
+        setBoundsInParent(Rect(0, 0, 100, 140))
+      })))
+      child.setBoundsInParent(Rect(0, 0, 100, 100))
+      assertFalse(filter.accept(list))
+      child.setBoundsInParent(Rect(0, 0, 100, 140))
+      event.scrollDeltaY = -30
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertTrue(filter.accept(list))
+      event.scrollDeltaX = 2
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertFalse(filter.accept(list))
+      event.scrollDeltaX = 0
+      event.toIndex = 6
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(list.unwrap(), event)
+      assertFalse(filter.accept(list))
+    } finally {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(null, event)
+    }
+    assertFalse(filter.accept(list))
   }
 
   @Test

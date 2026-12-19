@@ -66,7 +66,8 @@ import java.util.function.BooleanSupplier
  *
  * With the screen off, the track and the routing stop [SCREEN_OFF_IDLE_MS] after the screen turns
  * off or SandFly's last speech or sound, and are set up again before the next one, which
- * [OwnAudio] reports.
+ * [OwnAudio] reports. Not while stopping them would move SandFly's audio to another output, see
+ * [stoppingMovesAudio].
  */
 class AudioDeviceRouter @JvmOverloads constructor(
   private val context: Context,
@@ -404,9 +405,16 @@ class AudioDeviceRouter @JvmOverloads constructor(
       return
     }
     if (isParked) {
-      // The next speech or sound sets the routing up again.
-      if (getTargetAudioDevice() == null) stopKeepAlive()
-      return
+      val device = getTargetAudioDevice()
+      if (device == null) {
+        stopKeepAlive()
+        return
+      }
+      // The next speech or sound sets the routing up again, unless another output connected
+      // meanwhile would take its start.
+      if (!stoppingMovesAudio(am, device)) return
+      Log.i(TAG, "Screen off: another output is connected, setting up routing again")
+      parked = false
     }
 
     Log.i(TAG, "Applying audio routing for target: $currentTarget")
@@ -509,12 +517,28 @@ class AudioDeviceRouter @JvmOverloads constructor(
   private fun parkIfIdle() {
     if (isScreenOn || stepsAside || keepAliveTrack == null) return
     if (speechPlaying?.asBoolean == true || OwnPlayback.counts().isNotEmpty()) return
+    val am = audioManager ?: return
+    val device = getTargetAudioDevice()
+    if (device != null && stoppingMovesAudio(am, device)) return
     mainHandler.removeCallbacks(reassertionRunnable)
     parked = true
     releaseKeepAlive()
-    audioManager?.let { clearDeviceRouting(it) }
+    clearDeviceRouting(am)
     Log.i(TAG, "Screen off: keep-alive track and routing stopped until the next speech or sound")
   }
+
+  /**
+   * Whether stopping the routing to [target] would move SandFly's audio to another output. Setting
+   * the routing up again takes Android about 200 ms, so the start of the next speech or sound, such
+   * as on waking the phone, played on the other output, such as a Bluetooth speaker, before moving.
+   */
+  private fun stoppingMovesAudio(am: AudioManager, target: AudioDeviceInfo): Boolean =
+    stoppingMovesAudio(
+      target.type,
+      am.getDevices(AudioManager.GET_DEVICES_OUTPUTS).count {
+        isExternalDevice(it) && !(it.type == target.type && it.id == target.id)
+      },
+    )
 
   private fun ensureRoutingInternal(force: Boolean) {
     if (currentTarget == AudioTarget.SystemDefault) return
@@ -1074,6 +1098,18 @@ class AudioDeviceRouter @JvmOverloads constructor(
      * raises the volume of the output it moved accessibility audio to over about 130 ms.
      */
     @VisibleForTesting const val ROUTE_SETTLE_MS = 150L
+
+    /**
+     * Whether stopping the routing to an output of [targetType] moves SandFly's audio elsewhere,
+     * with [otherExternalOutputs] external outputs connected besides it: always for the phone
+     * speaker, which is routed to only while an external output is connected, and otherwise
+     * while another external output is connected, which Android may route the audio to.
+     */
+    @VisibleForTesting
+    @JvmStatic
+    fun stoppingMovesAudio(targetType: Int, otherExternalOutputs: Int): Boolean =
+      targetType == AudioDeviceInfo.TYPE_BUILTIN_SPEAKER || otherExternalOutputs > 0
+
     // Gaps between re-assertion passes, covering slow Bluetooth profile switches.
     private val REASSERTION_DELAYS_MS = longArrayOf(150L, 300L, 500L, 800L, 1200L, 2000L)
     private val MEDIA_ATTRIBUTES by lazy {

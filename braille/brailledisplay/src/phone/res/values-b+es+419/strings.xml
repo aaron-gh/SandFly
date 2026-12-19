@@ -340,6 +340,23 @@
     <string name="external_displays_title">Pantallas de otras aplicaciones</string>
     <string name="external_displays_summary">Las aplicaciones que autorices pueden funcionar como pantallas braille para SandFly. Una aplicación que funcione como pantalla braille puede leer la pantalla y controlar el dispositivo.</string>
     <string name="external_displays_none">Ninguna aplicación puede funcionar como pantalla braille.</string>
+  <string name="display_access_channel">Apps que usan la pantalla braille</string>
+  <string name="display_access_ask_title">¿Permitir que <xliff:g id="app" example="LinDeck">%1$s</xliff:g> use tu pantalla braille?</string>
+  <string name="display_access_ask_text">SandFly conserva la pantalla hasta que lo permitas.</string>
+  <string name="display_access_warning">Mientras <xliff:g id="app" example="LinDeck">%1$s</xliff:g> usa la pantalla braille, recibe cada tecla que se presiona en la pantalla, incluido lo que escribes, y muestra lo que decida en las celdas. Durante ese tiempo, SandFly no usa la pantalla. Permite solo apps de confianza.</string>
+  <string name="display_access_allow">Permitir</string>
+  <string name="display_access_deny">No permitir</string>
+  <string name="display_access_apps_title">Apps que usan la pantalla braille</string>
+  <string name="display_access_apps_summary">Las apps que permitas pueden usar la pantalla braille con su propio BRLTTY. Mientras una la usa, SandFly no usa la pantalla y la app recibe cada tecla que se presiona en ella.</string>
+  <string name="display_access_apps_none">Ninguna app puede usar la pantalla braille.</string>
+  <string name="pref_bd_math_code_title">Código braille matemático</string>
+  <string name="pref_bd_latex_as_math_title">Mostrar LaTeX como matemáticas</string>
+  <string name="pref_bd_math_code_nemeth_title">Nemeth</string>
+  <string name="pref_bd_math_code_ueb_title">UEB técnico</string>
+  <string name="pref_bd_following_items_title">Mostrar los elementos siguientes en pantallas de varias líneas</string>
+  <string name="pref_bd_graphic_area_title">Área gráfica de Dot Pad</string>
+  <string name="pref_bd_graphic_area_text_title">Texto</string>
+  <string name="pref_bd_graphic_area_focused_image_title">Imagen del elemento enfocado</string>
     <string name="bd_preference_hide_screen_keyboard_title">Ocultar el teclado en pantalla</string>
     <string name="bd_turn_braille_on_screen_overlay_on">Texto en braille en pantalla activado</string>
     <string name="bd_turn_braille_on_screen_overlay_off">Texto en braille en pantalla desactivado</string>

@@ -147,6 +147,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
     pendingWebActionTime = -1;
     pendingDirectTouchTime = -1;
     completedWebNavigation.clear();
+    AccessibilityNodeInfoUtils.clearSingleRowScroll();
     latestNativeScrollPosition = null;
   }
 
@@ -526,6 +527,7 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
       case AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED:
         // Window state changes clear the cache.
         cachedPositionInfo.clear();
+        AccessibilityNodeInfoUtils.clearSingleRowScroll();
         latestNativeScrollPosition = null;
         resetWebNavigation();
         break;
@@ -630,6 +632,9 @@ public class ScrollEventInterpreter implements AccessibilityEventListener {
 
   private void processScrollEvent(AccessibilityEvent event, EventId eventId,
       AccessibilityNodeInfo source, boolean fromWebNavigation) {
+    if (event.getEventType() == TYPE_VIEW_SCROLLED) {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(fromWebNavigation ? null : source, event);
+    }
     boolean mediaScroll = isAutomaticMediaScrollEvent(event, source);
     if (Build.VERSION.SDK_INT >= VERSION_CODES.UPSIDE_DOWN_CAKE
         && source != null
