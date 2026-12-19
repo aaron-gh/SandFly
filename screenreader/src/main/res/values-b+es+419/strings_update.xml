@@ -5,6 +5,7 @@
     <string name="title_pref_auto_update_check">Buscar actualizaciones automáticamente</string>
     <string name="summary_pref_auto_update_check">Busca una vez al día y muestra una notificación cuando hay una compilación nueva disponible</string>
     <string name="title_pref_dev_builds">Compilaciones de desarrollo</string>
+    <string name="title_pref_auto_install_updates">Instalar actualizaciones automáticamente</string>
     <string name="update_notification_title">Actualización de SandFly disponible</string>
     <string name="update_notification_text">Compilación <xliff:g id="build" example="97">%1$d</xliff:g>. Presiona para instalar.</string>
     <string name="update_dialog_title">La compilación <xliff:g id="build" example="97">%1$d</xliff:g> de SandFly está disponible</string>

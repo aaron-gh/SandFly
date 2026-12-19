@@ -7,6 +7,13 @@
     <string name="title_pref_app_gestures">Gestos en apps</string>
     <string name="app_gestures_add_app">Agregar app</string>
     <string name="app_gestures_remove_app">Quitar app</string>
+    <string name="title_pref_item_gestures">Gestos en elementos</string>
+    <string name="title_pref_gesture_order">Orden de los gestos</string>
+    <string name="shortcut_item_gestures_for_item">Gestos para este elemento</string>
+    <string name="item_gestures_add_rule">Agregar regla</string>
+    <string name="item_gestures_applies_when">Se aplica cuando</string>
+    <string name="item_gestures_delete_rule">Eliminar regla</string>
+    <string name="item_gestures_new_name">Regla <xliff:g id="number" example="2">%1$d</xliff:g></string>
     <string name="app_gestures_choose_command">Elegir comando</string>
     <string name="title_pref_app_keyboard_shortcuts">Combinaciones de teclas en apps</string>
     <string name="app_keys_add">Agregar combinación de teclas</string>
@@ -20,6 +27,7 @@
     <string name="command_replace">Reemplazar</string>
     <string name="command_replace_gesture"><xliff:g id="gesture" example="Swipe up then right">%1$s</xliff:g> ejecuta <xliff:g id="old_command" example="Read from top">%2$s</xliff:g>. ¿Usarlo para <xliff:g id="new_command" example="Describe image">%3$s</xliff:g>?</string>
     <string name="commands_category_activation">Activación</string>
+    <string name="commands_category_item_swipes">Deslizamientos en el elemento</string>
     <string name="commands_category_media">Multimedia y volumen</string>
     <string name="commands_category_sandfly">SandFly</string>
     <string name="commands_category_scrolling">Desplazamiento</string>
@@ -69,6 +77,8 @@
     <string name="menu_add_reading_control">Agregar control de lectura</string>
     <string name="menu_add_submenu">Agregar submenú</string>
     <string name="menu_add_menu">Agregar menú</string>
+    <string name="list_show_as">Mostrar como</string>
+    <string name="list_grid_columns_automatic">Automático</string>
     <string name="menu_name">Nombre</string>
     <string name="menu_open">Abrir</string>
     <string name="menu_move_to">Mover a</string>
@@ -80,6 +90,7 @@
     <string name="menu_reset_confirm">¿Restablecer el menú de SandFly a sus elementos y orden predeterminados?</string>
     <string name="menu_assign">Gestos y combinación de teclas</string>
     <string name="shortcut_app_gestures_for_app">Gestos de esta app</string>
+    <string name="shortcut_add_macro_for_app">Agregar macro para esta app</string>
     <string name="title_pref_shizuku_root_screen">Shizuku y root</string>
     <string name="title_pref_use_root">Usar root en lugar de Shizuku</string>
     <string name="command_perform_gesture">Realizar gesto</string>
