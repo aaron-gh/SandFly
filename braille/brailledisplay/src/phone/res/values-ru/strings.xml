@@ -367,4 +367,10 @@
     <string name="pref_bd_math_code_nemeth_title">Немет</string>
     <string name="pref_bd_math_code_title">Брайлевский код для математики</string>
     <string name="pref_bd_math_code_ueb_title">Технический UEB</string>
+  <string name="bd_preference_key_learning_mode_title">Практика команд дисплея Брайля</string>
+  <string name="bd_preference_key_learning_mode_summary_active">Изучайте команды, доступные на вашем дисплее Брайля</string>
+  <string name="bd_preference_key_learning_mode_summary_inactive">Подключите дисплей Брайля, чтобы изучать команды</string>
+  <string name="bd_learning_mode_instructions">Нажмите клавишу дисплея Брайля, чтобы узнать её действие. Чтобы выйти, нажмите Ctrl+W или Escape.</string>
+  <string name="bd_learning_mode_outro_message">Остановка режима обучения</string>
+  <string name="bd_learning_mode_no_display_found">Дисплей не найден, режим обучения остановлен. Подключите дисплей Брайля и снова запустите режим обучения.</string>
 </resources>

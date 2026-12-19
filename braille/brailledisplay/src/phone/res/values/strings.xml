@@ -290,23 +290,23 @@
   <!-- Braille Learning Mode -->
   <!-- Label for the Braille learning mode preference title. Also displays as title of activity. [CHAR_LIMIT=40] -->
   <!-- TODO: Update the string after approval. -->
-  <string name="bd_preference_key_learning_mode_title" translatable="false">Practice braille display commands</string>
+  <string name="bd_preference_key_learning_mode_title">Practice braille display commands</string>
   <!-- Label for the Braille learning mode preference summary when the user has a device connected. [CHAR_LIMIT=100] -->
   <!-- TODO: Update the string after approval. -->
-  <string name="bd_preference_key_learning_mode_summary_active" translatable="false">Learn commands available on your braille display</string>
+  <string name="bd_preference_key_learning_mode_summary_active">Learn commands available on your braille display</string>
   <!-- Label for the Braille learning mode preference summary when user has no device connected. [CHAR_LIMIT=100] -->
   <!-- TODO: Update the string after approval. -->
-  <string name="bd_preference_key_learning_mode_summary_inactive" translatable="false">Connect a braille display to learn commands</string>
+  <string name="bd_preference_key_learning_mode_summary_inactive">Connect a braille display to learn commands</string>
   <!-- Label for the Braille learning mode instructions. Displayed in the learning mode activity and announced when entering learning mode. [CHAR_LIMIT=200] -->
   <!-- TODO: Update the string after approval. -->
-  <string name="bd_learning_mode_instructions" translatable="false">Press a refreshable braille key to learn its function. Press control with w or escape to exit.</string>
+  <string name="bd_learning_mode_instructions">Press a refreshable braille key to learn its function. Press control with w or escape to exit.</string>
   <!-- Announced by TalkBack when user exits learning mode. -->
   <!-- TODO: Update the string after approval. -->
-  <string name="bd_learning_mode_outro_message" translatable="false">Stopping learning mode</string>
+  <string name="bd_learning_mode_outro_message">Stopping learning mode</string>
   <!-- Announced by TalkBack when no display is found while using learning mode. -->
   <!-- TODO: Update the string after approval. -->
   <!-- TODO: Update or add string for auto-launch learning mode. -->
-  <string name="bd_learning_mode_no_display_found" translatable="false">No display found, stopping learning mode. Please connect Braille display and relaunch learning mode.</string>
+  <string name="bd_learning_mode_no_display_found">No display found, stopping learning mode. Please connect Braille display and relaunch learning mode.</string>
 
   <!-- Auto scroll -->
   <!-- Label for the auto scroll preference title. [CHAR_LIMIT=45] -->
