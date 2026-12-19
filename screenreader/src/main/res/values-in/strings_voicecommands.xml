@@ -119,7 +119,7 @@
   <string name="voice_commands_help_find_text">Cari [simpan]</string>
   <string name="voice_commands_help_find_text_description">Menemukan item pertama yang menyertakan teks \"simpan\" di layar saat ini</string>
   <string name="voice_commands_help_find_description">Ucapkan \"cari\" lagi untuk berpindah ke item berikutnya yang berisi teks \"simpan\"</string>
-  <string name="voice_commands_help_screen_search_description">Memasukkan istilah penelusuran untuk menemukan teks tersebut di layar</string>
+  <string name="voice_commands_help_screen_search_description">Memasukkan istilah penelusuran untuk menemukannya di layar</string>
   <string name="voice_commands_help_text_editing_description">Mengetik, memilih, dan menyalin teks</string>
   <string name="voice_commands_help_type_text">Ketik [Oke]</string>
   <string name="voice_commands_help_copy_description">Pilih teks sebelum menyalin</string>

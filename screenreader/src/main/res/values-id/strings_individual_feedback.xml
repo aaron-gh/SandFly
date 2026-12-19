@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="title_pref_individual_feedback">Suara dan getaran satu per satu</string>
-  <string name="summary_pref_individual_feedback">Nonaktifkan suara dan getaran satu per satu. Untuk mendengar suara atau merasakan getaran tanpa mengubah setelannya, fokuskan item tersebut, buka menu tindakan, lalu pilih Pratinjau.</string>
+  <string name="summary_pref_individual_feedback">Nonaktifkan suara dan getaran tertentu. Untuk mendengar atau merasakan salah satunya, gunakan tindakan Pratinjau pada tombol beralih suara atau getaran itu.</string>
   <string name="individual_feedback_sounds_category">Suara</string>
   <string name="individual_feedback_vibrations_category">Getaran</string>
   <string name="individual_feedback_action_preview">Pratinjau</string>
@@ -48,6 +48,8 @@
     <string name="individual_sound_screen_on">Layar menyala</string>
     <string name="individual_vibration_edge_gesture_back">Gerakan tepi bergeser kembali</string>
     <string name="individual_vibration_braille_character">Keyboard braille: mengetik karakter</string>
+    <string name="individual_vibration_braille_space_or_cursor">Keyboard braille: spasi atau memindahkan kursor</string>
+    <string name="individual_vibration_braille_delete">Keyboard braille: menghapus karakter</string>
     <string name="individual_vibration_braille_new_line">Keyboard braille: baris baru atau menghapus kata</string>
     <string name="individual_vibration_braille_hold">Keyboard braille: menahan jari</string>
     <string name="individual_vibration_braille_gesture">Keyboard braille: gerakan lain</string>

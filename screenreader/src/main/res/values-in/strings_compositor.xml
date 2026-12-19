@@ -79,7 +79,7 @@
   <string name="template_hint_clickable">%1$s untuk mengaktifkan</string>
   <string name="template_hint_clickable_keyboard">Tekan %1$s untuk mengaktifkan</string>
   <string name="template_hint_long_clickable">%1$s lalu tahan untuk menyentuh lama</string>
-  <string name="template_hint_long_clickable_keyboard">Tekan %1$s untuk menekan lama</string>
+  <string name="template_hint_long_clickable_keyboard">Tekan %1$s untuk menyentuh lama</string>
   <string name="template_hint_checkable">%1$s untuk beralih</string>
   <string name="template_hint_checkable_keyboard">Tekan %1$s untuk beralih</string>
   <string name="template_hint_adjustable_2gesture">\"%1$s\" atau \"%2$s\" untuk menyesuaikan</string>
@@ -119,14 +119,14 @@
   <string name="in_collection_role_description">Dalam %1$s</string>
   <string name="in_list_with_name">Dalam daftar %1$s</string>
   <string name="in_list">Dalam daftar</string>
-  <string name="out_of_role_description_with_name">Di luar %1$s %2$s</string>
-  <string name="out_of_role_description">Di luar %1$s</string>
-  <string name="out_of_list_with_name">Di luar daftar %1$s</string>
-  <string name="out_of_list">Di luar daftar</string>
+  <string name="out_of_role_description_with_name">Keluar dari %1$s %2$s</string>
+  <string name="out_of_role_description">Keluar dari %1$s</string>
+  <string name="out_of_list_with_name">Keluar dari daftar %1$s</string>
+  <string name="out_of_list">Keluar dari daftar</string>
   <string name="in_grid_with_name">Dalam kisi %1$s</string>
   <string name="in_grid">Dalam kisi</string>
-  <string name="out_of_grid_with_name">Di luar kisi %1$s</string>
-  <string name="out_of_grid">Di luar kisi</string>
+  <string name="out_of_grid_with_name">Keluar dari kisi %1$s</string>
+  <string name="out_of_grid">Keluar dari kisi</string>
   <string name="in_pager_with_name">Dalam pager %1$s</string>
   <string name="in_pager">Dalam pager</string>
   <string name="out_of_pager_with_name">Keluar dari pager %1$s</string>
@@ -182,7 +182,7 @@
   <string name="template_seekbar_range">%1$d%%</string>
   <string name="template_hint_menu_type_high_verbosity">%1$s tersedia, gunakan %2$s untuk melihat</string>
   <string name="template_hint_view_actions">Gunakan <xliff:g id="gesture" example="up-then-right">%1$s</xliff:g> untuk melihat tindakan</string>
-  <string name="template_hint_for_reading_control_actions_in_high_verbosity">%1$s tersedia, %2$s dan ketuk dua kali untuk mengaktifkannya</string>
+  <string name="template_hint_for_reading_control_actions_in_high_verbosity">%1$s tersedia, %2$s dan ketuk dua kali untuk mengaktifkan</string>
   <string name="hint_suggestion">Pemeriksaan tata bahasa tersedia</string>
   <string name="template_hint_edit_text_containing_typo">Pemeriksaan tata bahasa tersedia. %1$d kata salah eja. %2$s dan gunakan \"Pemeriksaan tata bahasa\" untuk melihatnya</string>
   <string name="template_hint_reading_menu_spelling_suggestion">Pemeriksaan tata bahasa tersedia. %1$s dan gunakan tindakan untuk melihatnya</string>

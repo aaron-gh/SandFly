@@ -12,13 +12,13 @@
     <string name="scripts_category_global">Plugin global</string>
     <string name="scripts_none">Tidak ada skrip yang diinstal</string>
     <string name="scripts_all_off">Nonaktifkan semua skrip</string>
-    <string name="scripts_all_off_summary">Skrip tetap terinstal dan mempertahankan tombol masing-masing. Gerakan Aktifkan atau nonaktifkan semua skrip memiliki fungsi yang sama.</string>
+    <string name="scripts_all_off_summary">Skrip tetap terinstal dan tombol beralih masing-masing tidak berubah. Gerakan Aktifkan atau nonaktifkan semua skrip memiliki fungsi yang sama.</string>
     <string name="shortcut_toggle_scripts">Aktifkan atau nonaktifkan semua skrip</string>
     <string name="scripts_now_off">Skrip nonaktif</string>
     <string name="scripts_now_on">Skrip aktif</string>
     <string name="scripts_unavailable">Skrip tidak tersedia di perangkat ini</string>
     <string name="script_add_example">Tambahkan contoh skrip</string>
-    <string name="script_add_example_summary">Mengucapkan nama setiap aplikasi yang Anda buka. Bisa Anda jadikan dasar untuk menulis skrip sendiri.</string>
+    <string name="script_add_example_summary">Mengucapkan nama setiap aplikasi yang Anda buka. Bisa menjadi titik awal skrip Anda.</string>
     <string name="script_state_on">Aktif</string>
     <string name="script_state_off">Nonaktif</string>
     <string name="script_runs_in">Berjalan di <xliff:g id="apps">%1$s</xliff:g></string>
@@ -180,7 +180,7 @@
     <string name="script_code_load_failed">Kode tidak dapat dibaca.</string>
     <string name="script_code_discard_title">Buang perubahan?</string>
     <string name="script_code_discard">Buang</string>
-    <string name="script_code_keep_editing">Lanjut mengedit</string>
+    <string name="script_code_keep_editing">Lanjutkan mengedit</string>
     <string name="script_clear_storage_confirm">Hapus data yang disimpan oleh <xliff:g id="name">%1$s</xliff:g>?</string>
     <string name="script_share">Bagikan</string>
     <string name="script_share_failed">Tidak dapat membagikan skrip</string>
