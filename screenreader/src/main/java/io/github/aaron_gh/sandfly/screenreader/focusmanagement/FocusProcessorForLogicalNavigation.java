@@ -1514,122 +1514,6 @@ public class FocusProcessorForLogicalNavigation {
     return record == null ? null : record.getFocusedNode();
   }
 
-  @VisibleForTesting
-  static boolean canRecoverVisibleControl(NavigationAction action) {
-    // Limit this to advancing through the list. A backward swipe at its top edge can
-    // legitimately move to a control above it.
-    return action.inputMode == INPUT_MODE_TOUCH
-        && action.searchDirection == SEARCH_FOCUS_FORWARD
-        && isMoveToNextOrPreviousItem(action);
-  }
-
-  private boolean recentVirtualList(int id) {
-    return listAtScrollStart != null && lastAutoScrollUptime != 0
-        && SystemClock.uptimeMillis() - lastAutoScrollUptime < MAX_DEFER_MS
-        && childrenNotedForAction == scrollActionCount
-        && id == listAtScrollStart.getWindowId()
-        && listAtScrollStart.getChildCount() > 0 && listAtScrollStart.getChildCount() <= 12
-        && !TextUtils.isEmpty(listAtScrollStart.getPackageName())
-        && !TextUtils.equals(service.getPackageName(), listAtScrollStart.getPackageName())
-        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(listAtScrollStart)
-        && AccessibilityNodeInfoUtils.supportsAction(
-            listAtScrollStart, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
-        && !TraversalTreeCache.continuesAfterScrolledAway(id);
-  }
-
-  @VisibleForTesting
-  static boolean leftListBounds(AccessibilityNodeInfoCompat old,
-      @Nullable AccessibilityNodeInfoCompat proposed, AccessibilityNodeInfoCompat list) {
-    Rect frame = new Rect();
-    Rect area = new Rect();
-    list.getBoundsInScreen(frame);
-    old.getBoundsInScreen(area);
-    if (frame.isEmpty() || area.isEmpty() || old.getWindowId() != list.getWindowId()
-        || !frame.contains(area) || !TextUtils.equals(old.getPackageName(), list.getPackageName())) {
-      return false;
-    }
-    if (proposed == null) {
-      return true;
-    }
-    proposed.getBoundsInScreen(area);
-    // A floating control may overlap the list without being one of its rows.
-    return proposed.getWindowId() == list.getWindowId()
-        && (area.isEmpty() || area.contains(frame) || !Rect.intersects(frame, area)
-            || proposed.equals(list) || (!proposed.equals(old) && itemOf(proposed, list) == null));
-  }
-
-  @VisibleForTesting
-  static boolean sameVisiblePart(
-      AccessibilityNodeInfoCompat old,
-      AccessibilityNodeInfoCompat live,
-      AccessibilityNodeInfoCompat list,
-      Map<AccessibilityNodeInfoCompat, String> originalTexts) {
-    if (!old.equals(live) || !live.isVisibleToUser() || live.isScrollable()
-        || old.isFocusable() != live.isFocusable()
-        || (!live.isFocusable() && !(live.getChildCount() == 0
-            && live.isScreenReaderFocusable() && old.isScreenReaderFocusable()))
-        || live.isEditable() || live.isPassword() || live.getWindowId() != list.getWindowId()
-        || !TextUtils.equals(old.getClassName(), live.getClassName())
-        || !TextUtils.equals(old.getPackageName(), live.getPackageName())
-        || !TextUtils.equals(old.getViewIdResourceName(), live.getViewIdResourceName())
-        || old.getChildCount() != live.getChildCount() || !sameLabel(old, live)
-        || old.isClickable() != live.isClickable()) {
-      return false;
-    }
-    Rect oldBounds = new Rect();
-    Rect bounds = new Rect();
-    Rect view = new Rect();
-    old.getBoundsInScreen(oldBounds);
-    live.getBoundsInScreen(bounds);
-    list.getBoundsInScreen(view);
-    if (bounds.isEmpty() || !view.contains(bounds)
-        || bounds.left != oldBounds.left || bounds.right != oldBounds.right) {
-      return false;
-    }
-    AccessibilityNodeInfoCompat row = itemOf(live, list);
-    if (row == null) {
-      return false;
-    }
-    // A row can reuse the same unlabelled button for a different message.
-    String original = originalTexts.get(row);
-    if (!TextUtils.isEmpty(original) && !original.equals(firstText(row))) {
-      return false;
-    }
-    return !TextUtils.isEmpty(live.getText()) || !TextUtils.isEmpty(live.getContentDescription())
-        || sameTextWrapper(old, live);
-  }
-
-  // Some virtual buttons wrap a single label. Do not recover a blank container, an
-  // item with independent controls, or a recycled button with different dimensions.
-  @SuppressWarnings("deprecation")
-  private static boolean sameTextWrapper(
-      AccessibilityNodeInfoCompat old, AccessibilityNodeInfoCompat live) {
-    if (!old.isFocusable() || !live.isClickable() || live.getChildCount() != 1
-        || !TextUtils.isEmpty(old.getText()) || !TextUtils.isEmpty(old.getContentDescription())) {
-      return false;
-    }
-    Rect previous = new Rect();
-    Rect body = new Rect();
-    old.getBoundsInParent(previous);
-    live.getBoundsInParent(body);
-    return !body.isEmpty() && previous.width() == body.width()
-        && previous.height() == body.height() && hasSimpleLabel(live, body);
-  }
-
-  @SuppressWarnings("deprecation")
-  private static boolean hasSimpleLabel(AccessibilityNodeInfoCompat pivot, Rect label) {
-    Rect whole = new Rect();
-    AccessibilityNodeInfoCompat text = pivot.getChild(0);
-    if (text == null || text.getChildCount() != 0 || text.isFocusable() || text.isClickable()
-        || text.isLongClickable() || text.isEditable() || text.isScrollable()
-        || text.isScreenReaderFocusable() || !text.isVisibleToUser()
-        || (TextUtils.isEmpty(text.getText()) && TextUtils.isEmpty(text.getContentDescription()))) {
-      return false;
-    }
-    text.getBoundsInParent(whole);
-    return whole.height() == label.height() && whole.width() == label.width();
-  }
-
   private @Nullable AccessibilityNodeInfoCompat recoverLostListPivot(
       NavigationAction navigationAction) {
     AccessibilityNodeInfoCompat root = AccessibilityServiceCompatUtils.getRootInActiveWindow(service);
@@ -1649,23 +1533,12 @@ public class FocusProcessorForLogicalNavigation {
     if (!recent) {
       return null;
     }
-    AccessibilityNodeInfoCompat last = lastFocusedNode();
     boolean previousItem = navigationAction.inputMode == INPUT_MODE_TOUCH
         && navigationAction.searchDirection == SEARCH_FOCUS_BACKWARD
         && isMoveToNextOrPreviousItem(navigationAction);
     AccessibilityNodeInfoCompat nearest =
-        TraversalTreeCache.pivotAfterRemoval(root, goesForward(navigationAction), last, previousItem);
-    // A scroll event can cover movement that already happened before the last focus. If
-    // extrapolating its place led outside this moving list, prefer that same visible control.
-    if (last != null && canRecoverVisibleControl(navigationAction)
-        && recentVirtualList(windowId) && leftListBounds(last, nearest, listAtScrollStart)) {
-      AccessibilityNodeInfoCompat live = AccessibilityNodeInfoCompat.obtain(last);
-      boolean seen = live.refresh();
-      if (seen && sameVisiblePart(last, live, listAtScrollStart, childTextsAtScrollStart)) {
-        LogUtils.d(TAG, "Pivot still in the moving list after losing focus.");
-        return live;
-      }
-    }
+        TraversalTreeCache.pivotAfterRemoval(
+            root, goesForward(navigationAction), lastFocusedNode(), previousItem);
     if (nearest == null || !nearest.refresh()) {
       return null;
     }
