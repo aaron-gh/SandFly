@@ -123,6 +123,21 @@ class MacroItemTypeTest {
     assertNull(MacroRunner.stepItemIn(roots, "Send mess", kind = Kind.HEADING))
   }
 
+  @Test
+  fun itemsWithListsEveryItemARecordedNumberMatches() {
+    val size = node("Clear chat (1.8 MB)")
+    val other = node("Clear chat")
+    val rowA = node("Item 3")
+    val rowB = node("Item 4")
+    val label = MacroRecording.anyNumber(MacroRecording.wholeText("Clear chat (1.8 MB)"))!!
+    // Only the item pressed has the text: its number can change.
+    assertEquals(listOf(size), MacroRunner.itemsWithIn(listOf(other, size, rowA), label, regex = true))
+    // Rows told apart by their numbers: the number stays.
+    val row = MacroRecording.anyNumber(MacroRecording.wholeText("Item 3"))!!
+    assertEquals(listOf(rowA, rowB), MacroRunner.itemsWithIn(listOf(size, rowA, rowB), row, regex = true))
+    assertEquals(listOf(rowA), MacroRunner.itemsWithIn(listOf(rowA, rowB), row, regex = true, max = 1))
+  }
+
   private fun node(text: String?): AccessibilityNodeInfo =
     AccessibilityNodeInfo.obtain().apply {
       this.text = text
