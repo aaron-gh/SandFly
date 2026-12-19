@@ -154,20 +154,44 @@ class JumpToNextRowTest {
   }
 
   @Test
-  fun evenAnAxislessPlainViewWithPositionScrollingDoesNotRetry() {
+  fun aPositionableViewNeedsACompleteFrameAndVerticalMotionInTheSwipeDirection() {
     val list = node()
     node(list)
     node(list)
-    fun eligible() = FocusProcessorForLogicalNavigation.canRetryListRead(list, 5)
-    assertFalse(eligible())
+    fun eligible(dy: Int, below: Boolean = true, read: Int = 2, elapsed: Long = 5) =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed, read, dy, below)
+    assertFalse(eligible(100))
     list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    assertFalse(eligible(0))
+    assertFalse(eligible(-100))
+    assertFalse(eligible(100, below = false))
+    assertFalse(eligible(100, read = 1))
+    assertFalse(eligible(100, elapsed = 17))
+    assertTrue(eligible(100, elapsed = 16))
+    assertTrue(eligible(-100, below = false))
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT)
+    assertFalse(eligible(100))
+  }
+
+  @Test
+  fun aPositionableViewAlsoHasToStaySmall() {
+    val list = node()
+    list.unwrap().addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    fun eligible() =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, 4, list.childCount, 100, true)
+    node(list)
+    assertFalse(eligible())
+    repeat(11) { node(list) }
+    assertTrue(eligible())
+    node(list)
     assertFalse(eligible())
   }
 
   @Test
   fun aCheapFrameCanRetryASmallListButNotAGridOrAWebPage() {
     val list = node().apply { unwrap().className = "android.widget.ListView" }
-    fun eligible(elapsed: Long) = FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed)
+    fun eligible(elapsed: Long) =
+      FocusProcessorForLogicalNavigation.canRetryListRead(list, elapsed, 0, 0, false)
     node(list)
     assertFalse(eligible(1))
     node(list)

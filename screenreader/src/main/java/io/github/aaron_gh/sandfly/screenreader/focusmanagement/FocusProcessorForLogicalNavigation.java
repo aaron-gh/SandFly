@@ -6280,6 +6280,15 @@ public class FocusProcessorForLogicalNavigation {
   /** Receives scroll events already attributed to their action by the scroll interpreter. */
   public static void onFocusedRowRevealScroll(ScrollActionRecord record, int deltaX, int deltaY) {
     FocusProcessorForLogicalNavigation processor = current;
+    // A view can reuse the first row's ID at the other end of the list. Its
+    // change in bounds can then have the opposite sign to the actual scroll.
+    if (processor != null && processor.trackedCallback != null
+        && processor.trackedCallback == processor.scrollCallback
+        && record.autoScrolledTime >= processor.lastAutoScrollUptime
+        && record.scrolledNodeMatches(processor.listAtScrollStart)
+        && deltaX == 0 && deltaY != DELTA_UNDEFINED && deltaY != 0) {
+      processor.trackedCallback.listDeltaY = deltaY;
+    }
     FocusedRowReveal reveal = processor == null ? null : processor.focusedRowReveal;
     if (reveal == null || reveal.record != record || !reveal.valid) {
       return;
@@ -7567,13 +7576,56 @@ public class FocusProcessorForLogicalNavigation {
     return frameStart + TRACK_READ_MS;
   }
 
-  /** Allow one retry only for a small ListView with most of the budget left. */
+  // Prefer movement attributed to this action. Before any such event arrives,
+  // use the bounds already read from this list, never a window-wide delta.
+  private int positionableShift(ScrollTrack track,
+      List<AccessibilityNodeInfoCompat> children) {
+    if (children.size() < 2 || children.size() > 12
+        || track.sideways || track.headerToPass != null
+        || !track.itemParent.equals(listAtScrollStart)
+        || childrenNotedForAction != track.actionCountAtStart
+        || scrollActionCount != track.actionCountAtStart
+        || !AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(track.itemParent)) {
+      return 0;
+    }
+    if (track.callback.listDeltaY != 0) {
+      return track.callback.listDeltaY;
+    }
+    Rect now = new Rect();
+    for (AccessibilityNodeInfoCompat row : children) {
+      Rect before = childrenAtScrollStart.get(row);
+      if (before == null || before.isEmpty() || !row.isVisibleToUser()) {
+        continue;
+      }
+      row.getBoundsInScreen(now);
+      if (now.isEmpty() || before.left != now.left || before.right != now.right) {
+        continue;
+      }
+      int dy = edgeShift(before.top, now.top, before.bottom, now.bottom);
+      if (dy != 0) {
+        return dy;
+      }
+    }
+    return 0;
+  }
+
+  /** Allow one retry on a fast frame of a small list. */
   @VisibleForTesting
-  static boolean canRetryListRead(AccessibilityNodeInfoCompat list, long elapsed) {
-    return elapsed <= FRAME_MS
-        && TextUtils.equals("android.widget.ListView", list.getClassName())
-        && list.getChildCount() >= 2
-        && list.getChildCount() <= 12;
+  static boolean canRetryListRead(
+      AccessibilityNodeInfoCompat list, long elapsed, int childrenRead, int deltaY, boolean below) {
+    if (elapsed > FRAME_MS || list.getChildCount() < 2 || list.getChildCount() > 12) {
+      return false;
+    }
+    if (TextUtils.equals("android.widget.ListView", list.getClassName())) {
+      return true;
+    }
+    // A plain view with position scrolling does not say which way it scrolls. Wait for
+    // vertical movement in the expected direction and a complete set of direct children.
+    return childrenRead == list.getChildCount()
+        && (below ? deltaY > 0 : deltaY < 0)
+        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        && AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId());
   }
 
   /**
@@ -7759,7 +7811,12 @@ public class FocusProcessorForLogicalNavigation {
             || !isMoveToNextOrPreviousItem(sourceAction)
             || TextUtils.isEmpty(list.getPackageName())
             || TextUtils.equals(service.getPackageName(), list.getPackageName())
-            || !canRetryListRead(list, SystemClock.uptimeMillis() - frameStart)) {
+            || !canRetryListRead(
+                list,
+                SystemClock.uptimeMillis() - frameStart,
+                children.size(),
+                positionableShift(track, children),
+                track.itemsComeBelow)) {
           return false;
         }
         // A single cheap frame can precede the scroll's stop by hundreds of milliseconds.
@@ -7772,7 +7829,9 @@ public class FocusProcessorForLogicalNavigation {
         // These rows were read after clearing the list's cache. Keep them and wait for any
         // missing nodes only within the original scroll check's remaining budget.
         listRead = WindowNodePrefetcher.prefetch(list, service.getPackageName(), listReadDeadline);
-      } else if (twoRows != null) {
+      } else if (twoRows != null || track.retriedListRead) {
+        // Require a complete read within the original deadline. A partial warm-up can
+        // otherwise fall through to a second read or fetch missing nodes during traversal.
         listRead = readListAgain(list, listReadDeadline);
       } else if (!cleared
           || itemBounds == null
@@ -12378,6 +12437,9 @@ public class FocusProcessorForLogicalNavigation {
     private final FocusProcessorForLogicalNavigation parent;
     private final NavigationAction sourceAction;
     private final AccessibilityNodeInfoCompat pivot;
+
+    // The last vertical movement attributed to this scroll of this list.
+    private int listDeltaY;
 
     private boolean assumeScrollSuccess;
 
