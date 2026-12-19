@@ -38,11 +38,13 @@ import java.util.List;
 
 /**
  * Lists the screen reader commands that gestures run, by category, with the braille display keys
- * assigned to them.
+ * assigned to them. A category with groups, such as the folders and apps of Macros, lists its groups
+ * first.
  */
 public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
   private static final String TAG = "ScreenReaderCommandKeysActivity";
   private static final String CATEGORY_KEY = "category";
+  private static final String GROUP_KEY = "group";
 
   @Override
   protected PreferenceFragmentCompat createPreferenceFragment() {
@@ -54,7 +56,7 @@ public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
     return TAG;
   }
 
-  /** Fragment that lists the categories, or the commands of one category. */
+  /** Fragment that lists the categories, the groups of one category, or the commands of either. */
   public static class ScreenReaderCommandKeysFragment extends PreferenceFragmentCompat {
     private Connectioneer connectioneer;
     @Nullable private BrailleDisplayProperties props;
@@ -93,7 +95,8 @@ public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
         return;
       }
       List<ScreenReaderCommands.Category> categories = commands.categories(getContext());
-      int index = getActivity().getIntent().getIntExtra(CATEGORY_KEY, -1);
+      Intent shown = getActivity().getIntent();
+      int index = shown.getIntExtra(CATEGORY_KEY, -1);
       if (index < 0 || index >= categories.size()) {
         getActivity().setTitle(R.string.bd_key_bindings_sandfly_commands);
         for (int i = 0; i < categories.size(); i++) {
@@ -108,14 +111,40 @@ public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
         return;
       }
       ScreenReaderCommands.Category category = categories.get(index);
-      getActivity().setTitle(category.title);
+      List<ScreenReaderCommands.Command> listed = category.commands;
+      String title = category.title;
+      if (!category.groups.isEmpty()) {
+        int groupIndex = shown.getIntExtra(GROUP_KEY, -1);
+        if (groupIndex < 0 || groupIndex >= category.groups.size()) {
+          getActivity().setTitle(category.title);
+          for (int i = 0; i < category.groups.size(); i++) {
+            ScreenReaderCommands.Group group = category.groups.get(i);
+            if (!hasAssignable(group.commands)) {
+              continue;
+            }
+            Preference preference = new Preference(getContext());
+            preference.setTitle(group.title);
+            Intent intent = new Intent(getContext(), ScreenReaderCommandKeysActivity.class);
+            intent.putExtra(CATEGORY_KEY, index);
+            intent.putExtra(GROUP_KEY, i);
+            intent.putExtra(PROPERTY_KEY, props);
+            preference.setIntent(intent);
+            screen.addPreference(preference);
+          }
+          return;
+        }
+        ScreenReaderCommands.Group group = category.groups.get(groupIndex);
+        listed = group.commands;
+        title = group.title;
+      }
+      getActivity().setTitle(title);
       DisplayKeys.Describer describer = new DisplayKeys.Describer(getContext(), props);
       DisplayKeyOverrides overrides = BrailleUserPreferences.readDisplayKeyOverrides(getContext());
-      for (ScreenReaderCommands.Command command : category.commands) {
-        String target = DisplayKeyOverrides.screenReaderTarget(command.value);
-        if (DisplayKeyOverrides.screenReaderValueOf(target) == null) {
+      for (ScreenReaderCommands.Command command : listed) {
+        if (!isAssignable(command)) {
           continue;
         }
+        String target = DisplayKeyOverrides.screenReaderTarget(command.value);
         String keys = describer.describeKeysFor(overrides, target);
         Preference preference = new Preference(getContext());
         preference.setTitle(
@@ -131,6 +160,22 @@ public class ScreenReaderCommandKeysActivity extends PreferencesActivity {
             });
         screen.addPreference(preference);
       }
+    }
+
+    /** Whether display keys can be assigned to {@code command}. */
+    private static boolean isAssignable(ScreenReaderCommands.Command command) {
+      return DisplayKeyOverrides.screenReaderValueOf(
+              DisplayKeyOverrides.screenReaderTarget(command.value))
+          != null;
+    }
+
+    private static boolean hasAssignable(List<ScreenReaderCommands.Command> commands) {
+      for (ScreenReaderCommands.Command command : commands) {
+        if (isAssignable(command)) {
+          return true;
+        }
+      }
+      return false;
     }
 
     private void refreshIfAdded() {
