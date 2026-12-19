@@ -655,6 +655,80 @@ class WaitingMovesBatchTest {
     assertEquals(0, waiting())
   }
 
+  @Implements(AccessibilityNodeInfo::class)
+  class ParentBatch : ShadowAccessibilityNodeInfo() {
+    @Implementation(minSdk = 33)
+    protected fun getParent(flags: Int): AccessibilityNodeInfo? {
+      if (flags and AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_BREADTH_FIRST != 0) {
+        requests.add(flags)
+        return reply
+      }
+      return getParent()
+    }
+
+    @Implementation(minSdk = 33)
+    protected fun getChild(index: Int, flags: Int): AccessibilityNodeInfo? = getChild(index)
+
+    companion object {
+      val requests = mutableListOf<Int>()
+      var reply: AccessibilityNodeInfo? = null
+    }
+  }
+
+  private fun positionableFrame(wrongParent: Boolean) {
+    val items = rows(5)
+    val root = window(items.take(4))
+    val list = root.children.single()
+    list.className = "android.view.View"
+    list.packageName = "app"
+    list.unwrap().addAction(AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+    list.setBoundsInScreen(Rect(0, 300, 200, 700))
+    shadowOf(list.unwrap()).setRefreshReturnValue(true)
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    items.take(4).forEach { shadowOf(list.unwrap()).addChild(it.unwrap()) }
+    items.forEach { shadowOf(it.unwrap()).setRefreshReturnValue(true) }
+    focusedNode = items[3]
+    items[3].isAccessibilityFocused = true
+    val swipe =
+      NavigationAction.Builder.copy(action()).setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    val clock = shadowOf(Looper.getMainLooper())
+    clock.idleFor(Duration.ofSeconds(1))
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    val page = scrolls().single().nodeCompat()!!
+    items.forEachIndexed { index, item ->
+      item.setBoundsInScreen(Rect(0, 200 + index * 100, 200, 300 + index * 100))
+    }
+    list.add(items.last())
+    shadowOf(list.unwrap()).addChild(items.last().unwrap())
+    if (page.childCount == 4) shadowOf(page.unwrap()).addChild(items.last().unwrap())
+    ParentBatch.requests.clear()
+    ParentBatch.reply = if (wrongParent) root.unwrap() else list.unwrap()
+    try {
+      scrollEvent()
+      clock.idleFor(Duration.ofMillis(16))
+      assertEquals(
+        listOf(AccessibilityNodeInfo.FLAG_PREFETCH_DESCENDANTS_BREADTH_FIRST or
+          AccessibilityNodeInfo.FLAG_PREFETCH_UNINTERRUPTIBLE),
+        ParentBatch.requests
+      )
+      assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
+    } finally {
+      ParentBatch.reply = null
+    }
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, ParentBatch::class])
+  fun swipeReadsThePositionableListThroughItsStartingRow() {
+    positionableFrame(wrongParent = false)
+  }
+
+  @Test
+  @Config(shadows = [TimedListReads::class, ParentBatch::class])
+  fun swipeFallsBackToTheListWhenTheStartingRowHasAnotherParent() {
+    positionableFrame(wrongParent = true)
+  }
+
   /** The app returns the first row, but the batch leaves two siblings out of the cache. */
   @org.robolectric.annotation.Implements(android.accessibilityservice.AccessibilityService::class)
   class PartialCache : org.robolectric.shadows.ShadowAccessibilityService() {
