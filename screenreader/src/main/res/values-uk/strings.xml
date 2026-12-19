@@ -71,8 +71,8 @@
   <string name="title_pref_category_reduce_latency_summary">Завдяки цим налаштуванням SandFly реагує швидше після дотику до екрана</string>
   <string name="reset_latency_settings_title">Скинути всі налаштування затримки</string>
   <string name="title_pref_single_tap">Активація одним дотиком</string>
-  <string name="summary_pref_single_tap">Щоб активувати виділений об’єкт, натисніть його один раз. Швидша навігація, ніж подвійний дотик.</string>
-  <string name="summary_pref_single_tap_command">Дотик до виділеного об’єкта або поруч із ним виконує команду подвійного дотику</string>
+  <string name="summary_pref_single_tap">Щоб активувати елемент у фокусі, торкніться його один раз. Швидша навігація, ніж подвійний дотик.</string>
+  <string name="summary_pref_single_tap_command">Дотик до елемента у фокусі або поруч із ним виконує команду подвійного дотику</string>
   <string name="title_pref_single_tap_distance">Відстань для одного дотику</string>
   <string name="value_single_tap_distance_on_item">На об’єкті</string>
   <string name="value_single_tap_distance_5mm">0,5 см</string>
@@ -167,12 +167,12 @@
   <string name="keycombo_menu_global_toggle_key_combo_pass_through_once">Безпосередній перехід до системи</string>
   <string name="keycombo_menu_global_speech_volume_increase">Збільшити гучність мовлення</string>
   <string name="keycombo_menu_global_speech_volume_decrease">Зменшити гучність мовлення</string>
-  <string name="keycombo_menu_global_refocus_current_node">Озвучити виділений об’єкт</string>
+  <string name="keycombo_menu_global_refocus_current_node">Озвучити елемент у фокусі</string>
   <string name="keycombo_menu_granularity_increase">Наступне налаштування навігації</string>
   <string name="keycombo_menu_granularity_decrease">Попереднє налаштування навігації</string>
   <string name="keycombo_menu_category_other">Інші дії</string>
   <string name="keycombo_menu_other_read_from_top">Читати від початку</string>
-  <string name="keycombo_menu_other_read_from_cursor_item">Читати від виділеного об’єкта</string>
+  <string name="keycombo_menu_other_read_from_cursor_item">Читати від елемента у фокусі</string>
   <string name="keycombo_menu_other_announce_column_header">Озвучити заголовок стовпця</string>
   <string name="keycombo_menu_other_announce_row_header">Озвучити заголовок рядка</string>
   <string name="keycombo_menu_other_toggle_search">Шукати пункт на екрані</string>
@@ -250,7 +250,7 @@
   <string name="keycombo_menu_web_navigate_to_next_table_bounds">Перейти в кінець таблиці</string>
   <string name="keycombo_menu_web_navigate_to_previous_table_bounds">Перейти на початок таблиці</string>
   <string name="keycombo_assign_dialog_message">Комбінація клавіш:</string>
-  <string name="keycombo_assign_dialog_navigation_reminder">Натисніть клавішу Backspace, щоб стерти ярлик, Enter – щоб зберегти елемент, або Escape – щоб скасувати дію.</string>
+  <string name="keycombo_assign_dialog_navigation_reminder">Натисніть клавішу Backspace, щоб стерти ярлик, Enter — щоб зберегти елемент, або Escape — щоб скасувати дію.</string>
   <string name="keycombo_assign_dialog_clear">Видалити ярлик</string>
   <string name="cannot_copy_feedback">Виберіть текст, який потрібно скопіювати.</string>
   <string name="cannot_paste_feedback">Виберіть текст, який потрібно вставити.</string>
@@ -265,7 +265,7 @@
   <string name="already_in_use_error_message">Призначена дія: \"%1$s\"</string>
   <string name="invalid_shortcut_message">Не вдається використати цю комбінацію клавіш. Спробуйте іншу.</string>
   <string name="keyboard_assignment_dialog_title">Комбінація клавіш для дії \"%1$s\"</string>
-  <string name="keycombo_assign_dialog_new_instruction">Щоб налаштувати нову комбінацію клавіш, натисніть %1$s + клавішу. Також можна натиснути %1$s + Ctrl або Shift + клавішу. Якщо ви використовуєте комбінацію %1$s + O або R, одразу після неї натисніть третю клавішу. Щоб видалити комбінацію клавіш, натисніть Backspace, а щоб відновити значення за умовчанням, натисніть Ctrl + Backspace. Щоб зберегти зміни, натисніть Enter, а щоб скасувати дію – Escape.</string>
+  <string name="keycombo_assign_dialog_new_instruction">Щоб налаштувати нову комбінацію клавіш, натисніть <xliff:g>%1$s</xliff:g> + клавішу. Також можна натиснути %1$s + Ctrl або Shift + клавішу. Якщо ви використовуєте комбінацію %1$s + O або R, одразу після неї натисніть третю клавішу. Щоб видалити комбінацію клавіш, натисніть Backspace, а щоб відновити значення за умовчанням, натисніть Ctrl + Backspace. Щоб зберегти зміни, натисніть Enter, а щоб скасувати дію — Escape.</string>
   <string name="keycombo_sequence_key_assignment_instruction">Якщо ви використовуєте комбінацію %1$s + O або R, потрібно натиснути третю клавішу</string>
   <string name="invalid_modifier_key_as_third_key_message">Якщо ви використовуєте комбінацію %1$s + O або R, потрібно натиснути третю клавішу. Це не може бути Esc, Backspace, Enter або клавіша-модифікатор.</string>
   <string name="keycombo_key_modifier_shift">Shift</string>
@@ -308,9 +308,9 @@
   <string name="title_pref_log_overlay">Увімкнути накладання журналів налагодження</string>
   <string name="title_pref_typing_confirmation">Метод набору тексту</string>
   <string name="title_pref_typing_long_tap_duration">Затримка натискання й утримування під час введення тексту</string>
-  <string name="title_pref_touch_explore_timeout">Затримка виділення під час введення тексту</string>
+  <string name="title_pref_touch_explore_timeout">Затримка фокусування під час введення тексту</string>
   <string name="message_pref_touch_explore_latency">Менша затримка змушує SandFly говорити швидше після того, як ви торкнетеся клавіатури.\n\nВиберіть затримку</string>
-  <string name="title_pref_touch_focus_timeout">Затримка виділення</string>
+  <string name="title_pref_touch_focus_timeout">Затримка фокусування</string>
   <string name="title_pref_sandfly_gesture_detection">Розпізнавати жести в SandFly</string>
   <string name="toast_pref_sandfly_gesture_detection">Щоб активувати це налаштування, вимкніть і знову ввімкніть SandFly.</string>
   <string name="title_pref_auto_image_captioning">Автоматичні описи</string>
@@ -323,10 +323,10 @@
   <string name="dialog_title_turn_on_image_description">Увімкніть описи зображень у налаштуваннях</string>
   <string name="dialog_message_turn_on_image_description">Ви можете повторити спробу, коли ввімкнете автоматичні або детальні описи зображень</string>
   <string name="title_pref_detailed_image_description">Детальні описи зображень</string>
-  <string name="dialog_message_on_device_ai_description">Коли ви виділите зображення в підтримуваному додатку, буде озвучено його короткий опис.\n\nЗображення обробляються на пристрої і ніколи не надсилаються на сервери Google. \n\nГенеративний ШІ – це експериментальна технологія, тому він може робити помилки. Продовжуючи, ви приймаєте <a href="https://policies.google.com/terms/generative-ai">Загальні положення й умови Google</a>.</string>
+  <string name="dialog_message_on_device_ai_description">Коли ви виділите зображення в підтримуваному додатку, буде озвучено його короткий опис.\n\nЗображення обробляються на пристрої і ніколи не надсилаються на сервери Google. \n\nГенеративний ШІ — це експериментальна технологія, тому він може робити помилки. Продовжуючи, ви приймаєте <a href="https://policies.google.com/terms/generative-ai">Загальні положення й умови Google</a>.</string>
   <string name="enable_gemini">Увімкнути</string>
   <string name="powered_by_gemini">На основі можливостей генеративного ШІ</string>
-  <string name="dialog_message_on_device_detailed_ai_promotion">Зображення обробляються на пристрої і ніколи не надсилаються на сервери Google.\n\nГенеративний ШІ – це експериментальна технологія, тому він може робити помилки. Продовжуючи, ви приймаєте %1$s.</string>
+  <string name="dialog_message_on_device_detailed_ai_promotion">Зображення обробляються на пристрої і ніколи не надсилаються на сервери Google.\n\nГенеративний ШІ — це експериментальна технологія, тому він може робити помилки. Продовжуючи, ви приймаєте <xliff:g id="Gen AI Terms of Service" example="Google\'s Terms of Service">%1$s</xliff:g>.</string>
   <string name="dialog_message_gen_ai_tos_link">Загальні положення й умови Google</string>
   <string name="message_aifeature_downloading">Триває завантаження моделі штучного інтелекту. Це може зайняти деякий час. Коли воно закінчиться, ви отримаєте сповіщення.</string>
   <string name="message_aifeature_downloading_with_progress">Завантаження ще триває. Завантажено %1$d з %2$d МБ.</string>
@@ -381,7 +381,7 @@
   <string name="shortcut_pause_or_resume_feedback">Призупинити або відновити озвучення</string>
   <string name="shortcut_toggle_voice_feedback">Увімкнути або вимкнути мовлення</string>
   <string name="shortcut_read_from_top">Читати від початку</string>
-  <string name="shortcut_read_from_current">Читати від виділеного об’єкта</string>
+  <string name="shortcut_read_from_current">Читати від елемента у фокусі</string>
   <string name="shortcut_print_node_tree">Друкувати дерево вузлів</string>
   <string name="shortcut_print_performance_stats">Друкувати статистику продуктивності</string>
   <string name="shortcut_first_in_screen">Перейти до першого елемента на екрані</string>
@@ -435,7 +435,7 @@
   <string name="shortcut_toggle_braille_on_screen_overlay">Показати або сховати шрифт Брайля на екрані для підключених брайлівських дисплеїв</string>
   <string name="shortcut_toggle_sound_feedback">Увімкнути або вимкнути звуковий відгук (сигнали)</string>
   <string name="shortcut_show_learn_mode_page">Спробувати комбінації клавіш</string>
-  <string name="shortcut_announce_phonetic_pronunciation">Озвучити літери з фонетичною вимовою для виділеного об’єкта</string>
+  <string name="shortcut_announce_phonetic_pronunciation">Озвучити літери з фонетичною вимовою для елемента у фокусі</string>
   <string name="shortcut_cycle_punctuation_verbosity">Рівень деталізації озвучення пунктуації</string>
   <string name="title_local_breakout_no_items">Немає локальних опцій.</string>
   <string name="title_web_breakout_next_section">Наступний розділ</string>
@@ -609,8 +609,8 @@
   <string name="title_pref_shortcut_2finger_2tap_hold">Два дотики й утримування двома пальцями</string>
   <string name="title_pref_shortcut_3finger_2tap_hold">Два дотики й утримування трьома пальцями</string>
   <string name="title_pref_shortcut_4finger_2tap_hold">Два дотики й утримування чотирма пальцями</string>
-  <string name="title_pref_shortcut_3finger_1tap_hold">Натискання й утримування 3 пальцями</string>
-  <string name="title_pref_shortcut_2finger_3tap_hold">Потрійний дотик і втримування двома пальцями</string>
+  <string name="title_pref_shortcut_3finger_1tap_hold">Дотик і утримування трьома пальцями</string>
+  <string name="title_pref_shortcut_2finger_3tap_hold">Три дотики й утримування двома пальцями</string>
   <string name="title_pref_shortcut_3finger_3tap_hold">Три дотики й утримування трьома пальцями</string>
   <string name="gesture_name_unknown">Невідомий жест</string>
   <string name="gesture_name_pass_through">Жест доступу до системи</string>
@@ -767,22 +767,22 @@
   <string name="title_pref_selector_verbosity">Деталізація</string>
   <string name="title_pref_selector_punctuation">Пунктуація</string>
   <string name="title_pref_selector_audio_focus">Приглушення звуків додатків</string>
-  <string name="title_pref_support_scroll_seq">Прокручувати</string>
+  <string name="title_pref_support_scroll_seq">Прокручування</string>
   <string name="title_pref_a11y_volume">Спеціальні можливості: гучність</string>
-  <string name="title_pref_touch_explore_latency">Затримка виділення під час введення тексту</string>
-  <string name="title_pref_touch_focus_latency">Затримка виділення</string>
+  <string name="title_pref_touch_explore_latency">Затримка фокусування під час введення тексту</string>
+  <string name="title_pref_touch_focus_latency">Затримка фокусування</string>
   <string name="message_pref_touch_focus_latency">Менша затримка змушує SandFly говорити швидше після того, як ви торкаєтеся екрана</string>
   <string name="message_pref_typing_method_prefix">Щоб мінімізувати затримку виділення під час введення тексту, виберіть \"Утримувати будь-яку клавішу й відпустити її\"</string>
   <string name="message_pref_typing_method_postfix">Ви також можете будь-коли почати використовувати роздільне натискання, щоб вводити текст. Для цього утримуйте один палець на будь-якій клавіші, а іншим пальцем торкніться екрана.</string>
   <string name="title_pref_sandfly_speech_rate">Темп мовлення</string>
-  <string name="title_pref_selector_adjustable_widget_slider">Налаштуйте повзунок</string>
+  <string name="title_pref_selector_adjustable_widget_slider">Регулювання повзунка</string>
   <string name="title_pref_selector_typo_granularity">Перевірка правопису</string>
   <string name="hint_no_typo_found">Помилок не знайдено.</string>
   <string name="hint_no_previous_typo_found">Попередніх помилок не знайдено. %1$s</string>
   <string name="hint_no_next_typo_found">Наступних помилок не знайдено. %1$s</string>
   <string name="hint_no_spelling_suggestion">Немає виправлень правопису.</string>
   <string name="hint_no_grammar_suggestion">Немає граматичних виправлень.</string>
-  <string name="title_pref_selector_adjustable_widget_number_picker">Виберіть значення</string>
+  <string name="title_pref_selector_adjustable_widget_number_picker">Регулювання значення</string>
   <string name="title_pref_selector_actions">Дії</string>
   <string name="title_pref_cache_keyboard_keys">Швидше озвучувати клавіші клавіатури</string>
   <string name="title_pref_sound_and_vibration">Звук і вібрація</string>
@@ -800,11 +800,11 @@
   <string name="title_all_elements_list_button">Усі</string>
   <string name="msg_matches_found">{matches,plural, =0{На цьому екрані немає збігів}=1{# збіг}one{# збіг}few{# збіги}many{# збігів}other{# збігу}}</string>
   <string name="msg_no_matches">На цьому екрані збігів немає</string>
-  <string name="dialog_title_continuous_reading_mode">Як працює читання без пауз</string>
-  <string name="dialog_message_continuous_reading_mode">Вибравши опцію \"Читати від початку\" або \"Читати від виділеного об’єкта\", ви все одно можете переходити до попереднього чи наступного об’єкта в озвучуваному тексті. Це допомагає з легкістю переходити назад або вперед у тексті.\n\nЩоб налаштувати гучність, коли SandFly озвучує текст, натискайте клавішу збільшення або зменшення гучності.</string>
+  <string name="dialog_title_continuous_reading_mode">Як працює безперервне читання</string>
+  <string name="dialog_message_continuous_reading_mode">Вибравши опцію «Читати від початку» або «Читати від елемента у фокусі», ви все одно можете переходити до попереднього чи наступного елемента в озвучуваному тексті. Це допомагає з легкістю переходити назад або вперед у тексті.\n\nЩоб налаштувати гучність, коли SandFly озвучує текст, натискайте клавішу збільшення або зменшення гучності.</string>
   <string name="always_show_this_message_label">Завжди показувати це повідомлення</string>
   <string name="dialog_title_voice_commands">Керуйте функцією SandFly за допомогою голосових команд</string>
-  <string name="dialog_message_voice_commands">Нижче перелічено кілька доступних команд.\n\n• \"Копіювати\"\n• \"Читати від виділеного об’єкта\"\n• \"Знайти [збережений об’єкт]\"\n• \"Говорити [швидше]\"\n• \"Налаштування SandFly\"\n\nСкажіть \"<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>\", щоб побачити список усіх голосових команд</string>
+  <string name="dialog_message_voice_commands">Нижче перелічено кілька доступних команд.\n\n• «Копіювати»\n• «Читати від елемента у фокусі»\n• «Знайти [зберегти]»\n• «Говорити [швидше]»\n• «Налаштування SandFly»\n\nСкажіть «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>», щоб побачити список усіх голосових команд</string>
   <string name="start_voice_command">Використовувати голосові команди</string>
   <string name="dialog_title_pass_through_mode">Використовувати системні жести замість жестів SandFly</string>
   <string name="dialog_message_pass_through_mode">Коли ви почуєте сигнал, то зможете виконати системний жест, який не підтримується в SandFly. Цей жест називається \"універсальним\".</string>
@@ -853,7 +853,7 @@
   <string name="tv_training_overview_step_title">Як працює SandFly</string>
   <string name="tv_training_overview_step_summary">SandFly — програма зчитування з екрана на основі TalkBack від Google. Вона читає вголос текст на екрані й надає голосові відгуки, тож ви можете користуватися пристроєм, не дивлячись на екран.\n\nКоли SandFly увімкнено, вибраний на екрані елемент озвучується, іноді з додатковою інформацією або контекстом.\n\nНатисніть «Вибрати», щоб продовжити. Кнопка «Вибрати» розташована в центрі кнопки навігації — великої круглої кнопки вгорі пульта дистанційного керування.</string>
   <string name="tv_training_remote_step_title">Як користуватися пультом дистанційного керування</string>
-  <string name="tv_training_remote_step_summary">За допомогою круглої кнопки зі стрілками вгорі пульта дистанційного керування переходьте між об’єктами на екрані. Щоб виділити об’єкт, натисніть посередині кнопки зі стрілками вгорі пульта дистанційного керування.\n\nУ другому рядку ліворуч розташована кнопка \"Назад\". Праворуч розміщено кнопку виклику Асистента.\n\nУ третьому рядку ліворуч ви знайдете кнопку головного екрана. Праворуч розташована кнопка вимкнення звуку.\n\nУ четвертому рядку ліворуч – кнопка швидкого виклику YouTube. Праворуч розміщено кнопку швидкого виклику Netflix.\n\nУ нижньому рядку є дві маленькі кнопки: ліва – це кнопка живлення, а права відкриває меню входів для телевізора.\n\nПраворуч на пульті розташовані кнопки гучності.\n\nНатисніть \"Вибрати\", щоб продовжити.</string>
+  <string name="tv_training_remote_step_summary">За допомогою круглої кнопки зі стрілками вгорі пульта дистанційного керування переходьте між об’єктами на екрані. Щоб виділити об’єкт, натисніть посередині кнопки зі стрілками вгорі пульта дистанційного керування.\n\nУ другому рядку ліворуч розташована кнопка «Назад». Праворуч розміщено кнопку виклику Асистента.\n\nУ третьому рядку ліворуч ви знайдете кнопку головного екрана. Праворуч розташована кнопка вимкнення звуку.\n\nУ четвертому рядку ліворуч — кнопка швидкого виклику YouTube. Праворуч розміщено кнопку швидкого виклику Netflix.\n\nУ нижньому рядку є дві маленькі кнопки: ліва — це кнопка живлення, а права відкриває меню входів для телевізора.\n\nПраворуч на пульті розташовані кнопки гучності.\n\nНатисніть «Вибрати», щоб продовжити.</string>
   <string name="tv_training_shortcut_step_title">Комбінація клавіш для виклику SandFly</string>
   <string name="tv_training_shortcut_step_summary">Щоб швидко викликати функцію SandFly, одночасно натисніть кнопки вниз і назад та утримуйте їх протягом 3 секунд. Так можна ввімкнути або вимкнути SandFly.\n\nВи також можете скористатися цією швидкою командою в налаштуваннях телевізора.\n\nНатисніть \"Вибрати\", щоб продовжити.</string>
   <string name="new_feature_in_sandfly_title">Нові функції в SandFly</string>
@@ -885,7 +885,7 @@
   <string name="dump_node_tree_description">Дерево вузлів записано в журнали.</string>
   <string name="report_gesture_description">Виберіть зі списку нещодавно використаних неправильні жести та їх очікуваний результат.</string>
   <string name="update_welcome_sandfly_16.1">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
-  <string name="update_welcome_sandfly_16.1_tts">У цьому оновленні SandFly додано підтримку функції \"Описати, що на екрані\" іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.1_tts">У цьому оновленні SandFly додано підтримку функції «Описати, що на екрані» іншими мовами й інші покращення якості, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши «Налаштування SandFly», а потім — «Нові функції в SandFly».</string>
   <string name="shortcut_for_dictation_title">Комбінація клавіш для голосового вводу</string>
   <string name="shortcut_for_dictation_content">Коли відображається клавіатура Gboard, ви можете двічі торкнутись екрана двома пальцями, щоб почати або зупинити голосовий ввід.
 &lt;br&gt;
@@ -898,19 +898,19 @@
   <string name="announcing_text_formatting_middle">Нижче наведено приклад форматованого тексту, щоб ви могли спробувати цю функцію.</string>
   <string name="announcing_text_formatting_tail">Щоб змінити спосіб озвучення форматованого тексту, виберіть %1$s.</string>
   <string name="text_formatting_options_settings_path">\"Налаштування SandFly\" &gt; \"Деталізація\" &gt; \"Опції форматування тексту\"</string>
-  <string name="text_formatting_options_settings_path_tts">\"Налаштування SandFly\", потім \"Деталізація\", а тоді – \"Опції форматування тексту\"</string>
-  <string name="announcing_text_formatiing_sample">&lt;b&gt;Жирний&lt;/b&gt; текст – гучний і піднесений,
-&lt;br&gt;А &lt;u&gt;підкреслений&lt;/u&gt; – як шепіт легесенький.&lt;br&gt;
-&lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Червоні троянди&lt;/span&gt; – колір класичний,
-&lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Блакитні фіалки&lt;/span&gt; – відтінок насичений.
-&lt;br&gt;
-&lt;br&gt;&lt;small&gt;Маленькі&lt;/small&gt;, як ледь помітні таємниці,
-&lt;br&gt;&lt;big&gt;Великі&lt;/big&gt; займають багато місця.
-&lt;br&gt;
-&lt;br&gt;Змішались відтінки в танці шаленому,
-&lt;br&gt;&lt;font color=\"#db372d\"&gt;Вогненно-червоному&lt;/font&gt; й &lt;font color=\"#128937\"&gt;яскраво-зеленому&lt;/font&gt;.</string>
+  <string name="text_formatting_options_settings_path_tts">«Налаштування SandFly», потім «Деталізація», а тоді — «Опції форматування тексту»</string>
+  <string name="announcing_text_formatiing_sample">&lt;b&gt;Жирний&lt;/b&gt; текст — гучний і піднесений,
+    &lt;br&gt;А &lt;u&gt;підкреслений&lt;/u&gt; — як шепіт легесенький.&lt;br&gt;
+    &lt;br&gt;&lt;span style=\"background-color:#f08080;\"&gt;Червоні троянди&lt;/span&gt; — колір класичний,
+    &lt;br&gt;&lt;span style=\"background-color:#a1c9ff;\"&gt;Блакитні фіалки&lt;/span&gt; — відтінок насичений.
+    &lt;br&gt;
+    &lt;br&gt;&lt;small&gt;Маленькі&lt;/small&gt;, як ледь помітні таємниці,
+    &lt;br&gt;&lt;big&gt;Великі&lt;/big&gt; займають багато місця.
+    &lt;br&gt;
+    &lt;br&gt;Змішались відтінки в танці шаленому,
+  &lt;br&gt;&lt;font color=\"#db372d\"&gt;Вогненно-червоному&lt;/font&gt; й &lt;font color=\"#128937\"&gt;яскраво-зеленому&lt;/font&gt;.</string>
   <string name="update_welcome_sandfly_16.2">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\" &gt; \"Нові функції в SandFly\".</string>
-  <string name="update_welcome_sandfly_16.2_tts">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши \"Налаштування SandFly\", а потім – \"Нові функції в SandFly\".</string>
+  <string name="update_welcome_sandfly_16.2_tts">У цьому оновленні SandFly додано нову розширену розкладку фізичних клавіатур і підтримку озвучення форматування тексту, змінено вигляд налаштувань, а також упроваджено інші покращення, щоб користуватися SandFly було зручніше.\n\nДокладніше про ці зміни ви дізнаєтеся на кількох наступних екранах.\n\nЦю інформацію можна переглянути згодом, вибравши «Налаштування SandFly», а потім — «Нові функції в SandFly».</string>
   <string name="new_settings_layout_title">Новий вигляд налаштувань</string>
   <string name="new_settings_layout_text">Оновлено групи налаштувань, щоб вам було легше знаходити потрібні функції. Також з’явилися нові категорії налаштувань, як-от налаштування клавіатури.</string>
   <string name="split_tap_everywhere_title">Роздільне натискання всюди</string>
@@ -918,7 +918,7 @@
   <string name="keyboard_enhanced_keymap_title">Клавіатура: розширена розкладка</string>
   <string name="keyboard_enhanced_keymap_text">У SandFly тепер є «Покращена розкладка клавіш» для фізичних клавіатур, що містить різноманітні нові команди та комбінації клавіш. Це покращення включає «режим перегляду» для більш ефективної веб-навігації, спрощення навігації та взаємодії для користувачів SandFly, які покладаються на фізичні клавіатури. Ви можете переключитися на «Покращену розкладку клавіш» у <xliff:g id="settings_path">%1$s</xliff:g>.\n\nЯкщо ви користуєтеся брайлівським дисплеєм, ви також можете використовувати нові ярлики режиму перегляду, щоб переходити через вміст безпосередньо з брайлівського дисплея. Деякі ярлики брайлівського дисплея були змінені відповідно до цієї зміни. Ви можете переглянути список усіх ярликів для брайлівського дисплея в <xliff:g id="braille_display_settings_path">%2$s</xliff:g>.</string>
   <string name="keyboard_shortcuts_link">\"Налаштування SandFly\" &gt; \"Комбінації клавіш\"</string>
-  <string name="keyboard_shortcuts_link_tts">\"Налаштування SandFly\", а потім – \"Комбінації клавіш\"</string>
+  <string name="keyboard_shortcuts_link_tts">«Налаштування SandFly», а потім — «Комбінації клавіш»</string>
   <string name="braille_display_settings_link">Налаштування брайлівського дисплея</string>
   <string name="keyboard_smart_browse_mode_title">Клавіатура: розумний режим перегляду</string>
   <string name="keyboard_smart_browse_mode_text">Коли ви переглядаєте вебсторінки, розумний режим перегляду SandFly вимикає режим перегляду в полі редагування, щоб ви могли вводити текст за допомогою фізичної клавіатури. Потім, коли ви на вебсайті переходите в поле, яке не можна редагувати, режим перегляду знову вмикається, щоб ви могли ефективно переглядати сторінки. Розумний режим перегляду можна ввімкнути або вимкнути, вибравши <xliff:g id="settings_path">%1$s</xliff:g>.</string>
@@ -932,7 +932,7 @@
   <string name="tap_again_to_turn_off">Ще раз натисніть, щоб вимкнути</string>
   <string name="sandfly_turn_off_description_pointer_and_touch">Функція SandFly озвучує контент на екрані й змінює спосіб навігації на пристрої. Щоб вимкнути її, виберіть \"Вимкнути SandFly\" або двічі натисніть цю опцію.</string>
   <string name="welcome_to_sandfly_text">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш у налаштуваннях SandFly &gt; Комбінація клавіш для виклику SandFly\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного елемента, проведіть пальцем праворуч; щоб перейти до попереднього елемента, проведіть пальцем ліворуч.\n\nПроведіть пальцем праворуч зараз, щоб перейти до наступної кнопки.</string>
-  <string name="welcome_to_sandfly_text_tts">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш, вибравши \"Налаштування SandFly\" &gt; \"Комбінація клавіш для виклику SandFly\".\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного об’єкта, проведіть пальцем управо, а до попереднього – уліво.\n\nПроведіть пальцем управо зараз, щоб перейти до наступної кнопки.</string>
+  <string name="welcome_to_sandfly_text_tts">Функція SandFly надає голосові підказки, щоб ви могли користуватися пристроєм, не дивлячись на екран. Вона стане в пригоді людям із порушенням зору. \n\nЩоб швидко вмикати або вимикати функцію SandFly за допомогою клавіш гучності, налаштуйте комбінацію клавіш, вибравши «Налаштування SandFly» &gt; «Комбінація клавіш для виклику SandFly».\n\nКоли функцію SandFly увімкнено, виділений на екрані об’єкт озвучується.\n\nЩоб перейти до наступного об’єкта, проведіть пальцем управо, а до попереднього — уліво.\n\nПроведіть пальцем управо зараз, щоб перейти до наступної кнопки.</string>
   <string name="welcome_to_sandfly_page_idle_announcement">Проведіть пальцем управо зараз, щоб перейти до наступної кнопки</string>
   <string name="explore_by_touch_title">Проводьте пальцем по екрану, щоб досліджувати об’єкти</string>
   <string name="explore_by_touch_text">Ви також може виділити певний об’єкт, провівши пальцем по екрану.\n\nСпробуйте зараз: торкніться екрана й проводьте пальцем до його нижнього лівого кута, доки не перейдете до кнопки \"Далі\".</string>
@@ -1015,8 +1015,8 @@
   <string name="read_by_character_text">Іноді потрібно прослухати текст по символах.\n\nЩоб це зробити, проводьте трьома пальцями праворуч, доки не почуєте \"%1$s\". Потім проведіть угору, щоб перейти до попереднього символу, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Провівши трьома пальцями праворуч, ви також можете вибрати читання по словах або абзацах.</string>
   <string name="read_by_character_text_pre_r">Іноді потрібно прослухати текст по символах.\n\nЩоб це зробити, проводьте по екрану вниз, а потім угору, доки не почуєте \"%1$s\". Потім проведіть угору, щоб перейти до попереднього символу, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Провівши трьома пальцями праворуч, ви також можете вибрати читання по словах або абзацах.</string>
   <string name="jump_between_controls_title">Перехід між елементами керування</string>
-  <string name="jump_between_controls_text">Елементи керування – це інтерактивні об\'єкти, як-от кнопки, прапорці та текстові поля.\n\nНа деяких сторінках потрібна можливість швидко перейти до потрібного елемента керування, щоб виконати певну дію (наприклад, натиснути кнопку \"Далі\").\n\nДля цього проводьте по екрану трьома пальцями праворуч, доки не почуєте \"%1$s\". Потім проведіть угору, щоб перейти до попереднього елемента керування на сторінці, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Перейдіть до елементів керування й знайдіть кнопку \"Далі\".</string>
-  <string name="jump_between_controls_text_pre_r">Елементи керування – це інтерактивні об\'єкти, як-от кнопки, прапорці та текстові поля\n\nНа деяких сторінках потрібна можливість швидко перейти до потрібного елемента керування, щоб виконати певну дію (наприклад, натиснути кнопку \"Далі\").\n\nДля цього проводьте по екрану вниз, а потім угору, доки не почуєте \"%1$s\". Потім проведіть угору, щоб перейти до попереднього елемента керування на сторінці, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Перейдіть до елементів керування й знайдіть кнопку \"Далі\".</string>
+  <string name="jump_between_controls_text">Елементи керування — це інтерактивні об’єкти, як-от кнопки, прапорці та текстові поля.\n\nНа деяких сторінках потрібна можливість швидко перейти до потрібного елемента керування, щоб виконати певну дію (наприклад, натиснути кнопку «Далі»).\n\nДля цього проводьте по екрану трьома пальцями праворуч, доки не почуєте «<xliff:g example="controls">%1$s</xliff:g>». Потім проведіть угору, щоб перейти до попереднього елемента керування на сторінці, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Перейдіть до елементів керування й знайдіть кнопку «Далі».</string>
+  <string name="jump_between_controls_text_pre_r">Елементи керування — це інтерактивні об’єкти, як-от кнопки, прапорці та текстові поля\n\nНа деяких сторінках потрібна можливість швидко перейти до потрібного елемента керування, щоб виконати певну дію (наприклад, натиснути кнопку «Далі»).\n\nДля цього проводьте по екрану вниз, а потім угору, доки не почуєте «<xliff:g example="controls">%1$s</xliff:g>». Потім проведіть угору, щоб перейти до попереднього елемента керування на сторінці, або вниз, щоб перейти до наступного.\n\nТепер спробуйте. Перейдіть до елементів керування й знайдіть кнопку «Далі».</string>
   <string name="jump_between_links_title">Переходи між посиланнями</string>
   <string name="jump_between_links_text">Ви можете також переходити між посиланнями на сторінці.\n\nЩоб спробувати це зробити, проводьте по екрану трьома пальцями праворуч, доки не почуєте \"%1$s\". Потім проводьте вниз, щоб знайти посилання під назвою \"Посилання 5\". Якщо двічі торкнутися його на сторінці цього навчального посібника, нічого не станеться.\n\nПроведіть пальцем праворуч, щоб знайти кнопку \"Далі\" й перейти на наступну сторінку.</string>
   <string name="jump_between_links_text_pre_r">Ви можете також переходити між посиланнями на сторінці.\n\nЩоб спробувати це зробити, проводьте по екрану вниз, а потім угору, доки не почуєте \"%1$s\". Потім проводьте вниз, щоб знайти посилання під назвою \"Посилання 5\". Якщо двічі торкнутися його на сторінці цього навчального посібника, нічого не станеться.\n\nПроведіть пальцем праворуч, щоб знайти кнопку \"Далі\" й перейти на наступну сторінку.</string>
@@ -1073,7 +1073,7 @@
   <string name="checking_notifications_step_one">Спочатку проведіть чотирма пальцями вниз по екрану, щоб відкрити сповіщення.</string>
   <string name="checking_notifications_step_two">Потім проводьте пальцем уліво або вправо, щоб переміщатися текстом сповіщення.</string>
   <string name="checking_notifications_text_tail">Перевірити, для яких додатків увімкнено сповіщення, можна в розділі \"Налаштування\" &gt; \"Сповіщення\".</string>
-  <string name="checking_notifications_text_tail_tts">Щоб перевірити, для яких додатків увімкнено сповіщення, виберіть \"Налаштування\", а потім – \"Сповіщення\".</string>
+  <string name="checking_notifications_text_tail_tts">Щоб перевірити, для яких додатків увімкнено сповіщення, виберіть «Налаштування», а потім — «Сповіщення».</string>
   <string name="checking_notifications_tips">Щоб переглянути історію сповіщень, проведіть двома пальцями вниз від верхнього краю екрана</string>
   <string name="image_description_playground_title">Спробуйте отримати описи зображень</string>
   <string name="image_description_playground_content_one">Виділивши зображення, відкрийте меню SandFly і виберіть опцію \"Опис зображення\".\n\nНижче наведено фотографію. Спробуйте отримати її опис.</string>
@@ -1427,7 +1427,7 @@
     <string name="pref_table_column_headers_entry_after">Після даних клітинки</string>
     <string name="pref_table_column_headers_entry_before">Перед даними клітинки</string>
     <string name="pref_table_column_headers_entry_off">Не читати</string>
-    <string name="pref_table_speak_row_column_numbers_title">Озвучення номерів рядків і стовпців</string>
+  <string name="pref_table_speak_row_column_numbers_title">Озвучувати номери рядків і стовпців</string>
     <string name="pref_table_speak_row_column_numbers_summary">Оголошення номерів рядків і стовпців для клітинок таблиці</string>
     <string name="title_pref_speak_notifications">Озвучення сповіщень</string>
     <string name="summary_pref_speak_notifications">Читати нові сповіщення вголос, коли вони надходять. Вхідні дзвінки читаються завжди.</string>
@@ -1635,11 +1635,11 @@
     <string name="title_pref_shortcut_3finger_4tap">Чотири дотики трьома пальцями</string>
   <string name="title_pref_shortcut_2finger_rotate_clockwise">Повернути двома пальцями за годинниковою стрілкою</string>
   <string name="title_pref_shortcut_2finger_rotate_counterclockwise">Повернути двома пальцями проти годинникової стрілки</string>
-    <string name="title_pref_shortcut_2finger_scrub">Потріть 2 пальцями</string>
+  <string name="title_pref_shortcut_2finger_scrub">Потирання двома пальцями</string>
     <string name="title_pref_shortcut_2finger_pinch">Зведення двох пальців</string>
     <string name="title_pref_shortcut_2finger_spread">Розведення двох пальців</string>
     <string name="title_pref_shortcut_3finger_pinch">Зведення трьох пальців</string>
-    <string name="title_pref_shortcut_3finger_spread">Розведіть 3 пальцями</string>
+  <string name="title_pref_shortcut_3finger_spread">Розведення трьох пальців</string>
     <string name="title_pref_shortcut_4finger_pinch">Зведення чотирьох пальців</string>
     <string name="title_pref_shortcut_4finger_spread">Розведення чотирьох пальців</string>
     <string name="title_pref_shortcut_edge_bottom_up">Провести пальцем угору від нижнього краю</string>
@@ -1695,7 +1695,7 @@
     <string name="value_lift_to_activate_entire_screen">Весь екран</string>
     <string name="template_lift_to_activate_changed">Підніміть, щоб активувати: <xliff:g id="mode">%1$s</xliff:g></string>
     <string name="title_pref_wrap_around">Циклічна навігація</string>
-    <string name="summary_pref_wrap_around">Проведення повз останнього елемента переходить до першого, а повз першого – до останнього. Якщо вимкнено, наприкінці відтворюється звук.</string>
+  <string name="summary_pref_wrap_around">Проведення далі за останній елемент переходить до першого, а далі за перший — до останнього. Якщо вимкнено, натомість у кінці відтворюється звук.</string>
     <string name="title_pref_fix_stuck_touch_exploration">Виправити зависання дослідження дотиком</string>
     <string name="summary_pref_fix_stuck_touch_exploration_no_dump">Без дозволу DUMP SandFly може лише сказати, що дослідження дотиком може зависнути. Щоб виправити це, запустіть: adb shell pm grant <xliff:g id="package" example="fyi.quin.backtalk">%1$s</xliff:g> android.permission.DUMP</string>
     <string name="stuck_touch_exploration_fixing">Виправлення дослідження дотиком</string>
@@ -1711,7 +1711,7 @@
     <string name="title_pref_selector_links_controls_web_only">Посилання та елементи керування лише у веб-контенті</string>
     <string name="title_pref_selector_auto_switch">Автоматично змінювати елемент керування читанням</string>
     <string name="title_pref_touch_stops_speech">Зупиняти мовлення, коли палець торкається екрана</string>
-    <string name="title_pref_focus_new_windows">Перемістити фокус до нових вікон</string>
+  <string name="title_pref_focus_new_windows">Переміщувати фокус до нових вікон</string>
     <string name="title_pref_volume_keys_adjust_sliders">Клавіші гучності регулюють повзунки</string>
     <string name="summary_pref_volume_keys_adjust_sliders">Коли повзунок має фокус, збільшення та зменшення гучності змінюють його значення замість гучності</string>
     <string name="title_pref_volume_keys_move_cursor">Клавіші гучності переміщують курсор</string>
@@ -1784,7 +1784,7 @@
     <string name="title_pref_whisper_models">Моделі Whisper</string>
     <string name="dictation_whisper_use">Використовувати</string>
     <string name="title_pref_dictation_ai_service">Сервіс ШІ для диктування</string>
-    <string name="title_pref_browse_mode_per_app">Запам\'ятовувати режим перегляду в кожній програмі</string>
+  <string name="title_pref_browse_mode_per_app">Запам’ятовувати режим перегляду в кожному додатку</string>
     <string name="title_pref_telegram_reply_quotes">Читати цитати відповідей у Telegram разом із повідомленням</string>
     <string name="title_pref_export_settings">Експорт налаштувань</string>
     <string name="title_pref_import_settings">Імпорт налаштувань</string>
@@ -2173,7 +2173,7 @@
     <string name="settings_profile_edit_saved">Зміни збережено в <xliff:g id="name" example="Messaging">%1$s</xliff:g></string>
     <string name="settings_profile_use_automatically">Використовувати автоматично</string>
     <string name="settings_profile_web">Вебвміст</string>
-    <string name="settings_profile_reading">Читання без пауз</string>
+  <string name="settings_profile_reading">Безперервне читання</string>
     <string name="settings_profile_text_editing">Редагування тексту</string>
     <string name="settings_profile_apps">Додатки</string>
     <string name="settings_profile_add_app">Додати додаток</string>
@@ -2188,7 +2188,7 @@
     <string name="shortcut_next_settings_profile">Наступний профіль налаштувань</string>
     <string name="shortcut_previous_settings_profile">Попередній профіль налаштувань</string>
     <string name="title_copy_text_from_screen">Копіювати текст з екрана</string>
-    <string name="granularity_label">Деталізація</string>
+  <string name="granularity_label">Рівень деталізації</string>
     <string name="granularity_characters">Символи</string>
     <string name="granularity_words">Слова</string>
     <string name="granularity_paragraphs">Абзаци</string>
@@ -2198,7 +2198,7 @@
     <string name="title_select_last_spoken_phrase_word_by_word">Вибрати останню озвучену фразу по словах</string>
     <string name="no_words_selected">Слова не вибрано</string>
     <string name="no_phrase_to_select">Немає фрази для вибору</string>
-    <string name="word_selection_list_cut_off">Список обрізано до <xliff:g id="count" example="1000">%1$d</xliff:g> елементів</string>
+  <string name="word_selection_list_cut_off">Список обрізано. Кількість елементів: <xliff:g id="count" example="1000">%1$d</xliff:g></string>
     <plurals name="word_selection_copied"><item quantity="one">Скопійовано <xliff:g id="count" example="5">%1$d</xliff:g> елемент</item><item quantity="few">Скопійовано <xliff:g id="count" example="5">%1$d</xliff:g> елементи</item><item quantity="many">Скопійовано <xliff:g id="count" example="5">%1$d</xliff:g> елементів</item><item quantity="other">Скопійовано <xliff:g id="count" example="5">%1$d</xliff:g> елемента</item></plurals>
     <string name="title_share_focused_image">Поділитися зображенням елемента у фокусі</string>
     <string name="title_share_screenshot">Поділитися знімком екрана</string>
@@ -2331,7 +2331,7 @@
     <string name="command_no_braille_cells">Немає клітинок Брайля</string>
     <string name="command_add_braille_cell">Додати клітинку Брайля</string>
     <string name="command_remove_braille_cell">Вилучити клітинку Брайля</string>
-    <string name="shortcut_read_from_current_by_reading_control">Читати від виділеного об’єкта за елементом керування</string>
+  <string name="shortcut_read_from_current_by_reading_control">Читати від елемента у фокусі за елементом керування читанням</string>
     <string name="confirm_button_words_default">OK\nТак\nНадіслати\nГотово\nПродовжити\nДалі\nЗберегти\nДозволити\nПрийняти\nПідтвердити\nНадіслати\nВідповісти\nОК\nВідправити</string>
     <string name="cancel_button_words_default">Скасувати\nНі\nЗакрити\nНазад\nВідхилити\nЗаборонити\nНе дозволяти\nНе зараз\nПропустити\nПізніше</string>
     <string name="title_button_command_words">Мітки кнопок</string>

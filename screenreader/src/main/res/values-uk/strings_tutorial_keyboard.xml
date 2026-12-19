@@ -8,7 +8,7 @@
     <string name="sandfly_keyboard_tutorial_chapter_web">Вебсторінки</string>
 
     <string name="sandfly_keyboard_tutorial_welcome_intro">Цей посібник навчає комбінацій клавіш SandFly. Більшість із них використовують клавішу SandFly, «<xliff:g id="key" example="Action">%1$s</xliff:g>», разом з іншими клавішами. <xliff:g id="location" example="The Action key is the Windows key, next to the left Alt key.">%2$s</xliff:g> Ctrl зупиняє мовлення. Кожен урок дає інструкцію, чекає, доки ви натиснете клавіші, які вона називає, а потім дає наступну. Інструкція — перший елемент після назви уроку. «Зміст» містить усі уроки, а посібник знову відкривається на уроці, на якому ви зупинилися.</string>
-    <string name="sandfly_keyboard_tutorial_action_key_location">Клавіша Meta – це клавіша Windows поруч із лівою клавішею Alt. На клавіатурах Apple це клавіша Command поруч із пробілом.</string>
+    <string name="sandfly_keyboard_tutorial_action_key_location">Клавіша Meta — це клавіша Windows поруч із лівою клавішею Alt. На клавіатурах Apple це клавіша Command поруч із пробілом.</string>
     <string name="sandfly_keyboard_tutorial_welcome_start"><xliff:g id="keys" example="Action + Space">%1$s</xliff:g> — почати.</string>
 
     <string name="sandfly_keyboard_tutorial_move_intro">«Наступний елемент» і «Попередній елемент» переходять між елементами на екрані в порядку читання.</string>
@@ -57,7 +57,7 @@
     <string name="sandfly_keyboard_tutorial_commands_search"><xliff:g id="keys" example="Action + Ctrl + /">%1$s</xliff:g> — шукати текст на екрані. У цьому уроці посібник замість виконання озвучує, що робить команда.</string>
 
     <string name="sandfly_keyboard_tutorial_browse_mode_title">Режим перегляду</string>
-    <string name="sandfly_keyboard_tutorial_browse_mode_intro">У режимі перегляду окремі літери переходять до наступного елемента певного типу, наприклад H – до заголовків, K – до посилань, B – до кнопок. Shift із літерою переходить назад. Режим перегляду вимикається, поки ви вводите текст у текстове поле.</string>
+    <string name="sandfly_keyboard_tutorial_browse_mode_intro">У режимі перегляду окремі літери переходять до наступного елемента певного типу, наприклад H — до заголовків, K — до посилань, B — до кнопок. Shift із літерою переходить назад. Режим перегляду вимикається, поки ви вводите текст у текстове поле.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_on"><xliff:g id="keys" example="Action twice">%1$s</xliff:g> — увімкнути режим перегляду.</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_heading"><xliff:g id="keys" example="H">%1$s</xliff:g> — перейти до наступного заголовка. Перейдіть до заголовка «<xliff:g id="heading" example="Вихідні">%2$s</xliff:g>».</string>
     <string name="sandfly_keyboard_tutorial_browse_mode_off"><xliff:g id="keys" example="Action twice">%1$s</xliff:g> — вимкнути режим перегляду.</string>
@@ -67,7 +67,7 @@
     <string name="sandfly_keyboard_tutorial_practice_step">Натисніть будь-яку комбінацію клавіш, щоб почути, що вона робить. Щоб зупинитися, активуйте кнопку «<xliff:g id="button" example="Завершити практику">%1$s</xliff:g>».</string>
     <string name="sandfly_keyboard_tutorial_ctrl_alt_key_location">Утримуйте Ctrl і Alt одночасно. Обидві клавіші розташовані внизу ліворуч на клавіатурі.</string>
     <string name="sandfly_keyboard_tutorial_insert_key_location">На більшості клавіатур клавіша «Вставити» розташована в групі з шести клавіш над клавішами зі стрілками.</string>
-    <string name="sandfly_keyboard_tutorial_numpad_insert_key_location">Insert на цифровій клавіатурі – це клавіша 0 цифрової клавіатури, коли Num Lock вимкнено.</string>
+    <string name="sandfly_keyboard_tutorial_numpad_insert_key_location">Insert на цифровій клавіатурі — це клавіша 0 цифрової клавіатури, коли Num Lock вимкнено.</string>
     <string name="sandfly_keyboard_tutorial_alt_key_location">Клавіша Alt розташована поруч із пробілом.</string>
     <string name="sandfly_keyboard_tutorial_ctrl_meta_key_location">Утримуйте Ctrl і Meta одночасно. Обидві клавіші розташовані внизу ліворуч на клавіатурі.</string>
     <string name="sandfly_keyboard_tutorial_sym_key_location">Sym — це клавіша з написом Sym на клавіатурі.</string>
