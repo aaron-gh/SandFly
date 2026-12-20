@@ -776,7 +776,11 @@ public class AccessibilityNodeInfoUtils {
         return false;
       }
       if (first != null) {
-        return first.bottom <= row.top || row.bottom <= first.top;
+        if (first.bottom <= row.top || row.bottom <= first.top) {
+          return true;
+        }
+        return count == 2 && node.getChildCount() == 2 && complete && visible != null
+            && isConfirmedTallTransition(node, visible, item, list, first, row);
       }
       first = new Rect(row);
       visible = item;
@@ -787,6 +791,37 @@ public class AccessibilityNodeInfoUtils {
             /* allowRetained= */ false);
   }
 
+
+  /** Temporarily overlapping rows can be exposed in a moving, already confirmed vertical list. */
+  @SuppressWarnings("deprecation") // The unclipped row height is reported in parent bounds.
+  private static boolean isConfirmedTallTransition(
+      AccessibilityNodeInfoCompat node, AccessibilityNodeInfoCompat firstItem,
+      AccessibilityNodeInfoCompat secondItem, Rect viewport, Rect first, Rect second) {
+    VerticalRange last = verticalRange;
+    if (firstItem.equals(secondItem) || last == null || !currentMotion(last)
+        || !matchesConfirmedViewport(last, node, viewport)) {
+      return false;
+    }
+    Rect upper = first.top < second.top ? first : second;
+    Rect lower = upper == first ? second : first;
+    // Both rows are full width and each has a visible part at its own edge. Two pages that
+    // cover the same area, or an incomplete frame, do not establish this vertical structure.
+    if (upper.top != viewport.top || lower.bottom != viewport.bottom
+        || upper.top >= lower.top || upper.bottom >= lower.bottom) {
+      return false;
+    }
+    Rect size = new Rect();
+    firstItem.getBoundsInParent(size);
+    boolean tall = size.height() > viewport.height();
+    if (!tall) {
+      secondItem.getBoundsInParent(size);
+      tall = size.height() > viewport.height();
+    }
+    if (tall) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis through overlapping tall rows.");
+    }
+    return tall;
+  }
 
   /**
    * Returns whether {@code node} is a plain android.view.View that scrolls only forward and back:

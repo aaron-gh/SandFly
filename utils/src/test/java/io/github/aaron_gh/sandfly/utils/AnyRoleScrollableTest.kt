@@ -486,6 +486,64 @@ class AnyRoleScrollableTest {
   }
 
   @Test
+  fun overlappingTallRowsCanContinueOnlyAConfirmedVerticalScroll() {
+    val first = positioned(Rect(0, 0, 100, 70)).apply {
+      setBoundsInParent(Rect(0, 0, 100, 500))
+    }
+    val second = positioned(Rect(0, 60, 100, 100)).apply {
+      setBoundsInParent(Rect(0, 0, 100, 90))
+    }
+    val list = stackedView(first)
+    val initial = AccessibilityNodeInfo.obtain(list.unwrap())
+    shadowOf(initial).addChild(first.unwrap())
+    val clock = shadowOf(Looper.getMainLooper())
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 10
+      scrollDeltaY = 48
+      scrollDeltaX = 0
+    }
+    fun note(source: AccessibilityNodeInfo) {
+      event.eventTime = SystemClock.uptimeMillis()
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(source, event)
+    }
+    try {
+      note(initial)
+      list.add(second)
+      val moving = AccessibilityNodeInfo.obtain(initial)
+      shadowOf(moving).addChild(second.unwrap())
+      event.toIndex = 6
+      note(moving)
+      assertEquals(list, findAnyRole(first, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+      assertEquals(list, findAnyRole(second, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+
+      // The exception only applies during actual vertical movement.
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(first)
+      assertNoScrollTarget(second)
+      note(moving)
+      second.setBoundsInScreen(Rect(0, 0, 100, 100))
+      assertNoScrollTarget(first)
+      second.setBoundsInScreen(Rect(10, 60, 100, 100))
+      assertNoScrollTarget(first)
+      second.setBoundsInScreen(Rect(0, 60, 100, 100))
+      first.setBoundsInParent(Rect(0, 0, 100, 90))
+      assertNoScrollTarget(first)
+      first.setBoundsInParent(Rect(0, 0, 100, 500))
+      event.scrollDeltaX = 20
+      note(moving)
+      assertNoScrollTarget(first)
+      event.scrollDeltaX = 0
+      note(moving)
+      // A multi-row event alone is insufficient even when its movement is vertical.
+      assertNoScrollTarget(first)
+    } finally {
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+    }
+  }
+
+  @Test
   fun aPositionActionDoesNotTurnPagesOrOverlappingViewsIntoRows() {
     val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
     assertFalse(filter.accept(stackedView(item())))
