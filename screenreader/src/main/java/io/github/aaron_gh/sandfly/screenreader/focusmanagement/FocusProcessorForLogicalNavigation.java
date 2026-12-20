@@ -1539,11 +1539,95 @@ public class FocusProcessorForLogicalNavigation {
     AccessibilityNodeInfoCompat nearest =
         TraversalTreeCache.pivotAfterRemoval(
             root, goesForward(navigationAction), lastFocusedNode(), previousItem);
+    AccessibilityNodeInfoCompat tall = recoverVisibleTallItem(navigationAction, nearest, windowId);
+    if (tall != null) {
+      LogUtils.d(TAG, "Continuing from the same visible tall item after focus was lost.");
+      return tall;
+    }
     if (nearest == null || !nearest.refresh()) {
       return null;
     }
     LogUtils.i(TAG, "No focus to move from; going on from the place of the last navigation.");
     return nearest;
+  }
+
+  /**
+   * A native list can continue scrolling after a tall item is focused. If it clears focus and the
+   * accumulated scroll deltas put the estimated pivot outside the list, use that same item when
+   * it still exists and has the recorded text and structure. The normal search determines what
+   * comes before or after it.
+   */
+  @SuppressWarnings("deprecation") // The unclipped item size is reported in parent bounds.
+  private @Nullable AccessibilityNodeInfoCompat recoverVisibleTallItem(
+      NavigationAction action, @Nullable AccessibilityNodeInfoCompat nearest, int windowId) {
+    AccessibilityNodeInfoCompat list = listAtScrollStart;
+    long elapsed = SystemClock.uptimeMillis() - lastAutoScrollUptime;
+    if (action.inputMode != INPUT_MODE_TOUCH || !isMoveToNextOrPreviousItem(action)
+        || actorState == null || actorState.getFocusHistory() == null
+        || list == null || list.getWindowId() != windowId
+        || lastAutoScrollUptime == 0 || elapsed < 0 || elapsed >= LOST_PIVOT_MS
+        || TraversalTreeCache.continuesAfterScrolledAway(windowId)
+        || !AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+      return null;
+    }
+    FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
+    if (record == null || record.getExtraInfo().sourceAction != FocusActionInfo.LOGICAL_NAVIGATION) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat old = record.getFocusedNode();
+    if (old.getWindowId() != windowId || !old.isFocusable() || old.isScrollable()
+        || old.isEditable() || old.isPassword() || WebInterfaceUtils.supportsWebActions(old)
+        || old.getChildCount() > 1 || !TextUtils.equals(old.getPackageName(), list.getPackageName())) {
+      return null;
+    }
+    Rect viewport = new Rect();
+    Rect oldBounds = new Rect();
+    Rect size = new Rect();
+    list.getBoundsInScreen(viewport);
+    old.getBoundsInScreen(oldBounds);
+    old.getBoundsInParent(size);
+    if (viewport.isEmpty() || oldBounds.isEmpty() || !viewport.contains(oldBounds)
+        || size.height() <= viewport.height()
+        || (nearest != null && !nearest.equals(list)
+            && AccessibilityNodeInfoUtils.hasAncestor(nearest, list))) {
+      return null;
+    }
+    AccessibilityNodeInfoCompat live = AccessibilityNodeInfoCompat.obtain(old);
+    if (!live.refresh() || !live.isVisibleToUser() || !live.isFocusable() || live.isScrollable()
+        || live.isEditable() || live.isPassword() || live.getChildCount() != old.getChildCount()
+        || live.isClickable() != old.isClickable()
+        || !TextUtils.equals(live.getPackageName(), old.getPackageName())
+        || !TextUtils.equals(live.getUniqueId(), old.getUniqueId())) {
+      return null;
+    }
+    // Limit this to text and simple text wrappers. A complex item can have several independent
+    // stops, and checking the recorded text should not read its subtree on a navigation gesture.
+    if (live.getChildCount() == 1) {
+      AccessibilityNodeInfoCompat child = live.getChild(0);
+      if (child == null || child.getChildCount() != 0 || !child.isVisibleToUser()
+          || child.isFocusable() || child.isScreenReaderFocusable() || child.isClickable()
+          || child.isLongClickable() || child.isEditable() || child.isScrollable()) {
+        return null;
+      }
+    }
+    Rect liveBounds = new Rect();
+    Rect liveSize = new Rect();
+    live.getBoundsInScreen(liveBounds);
+    live.getBoundsInParent(liveSize);
+    if (!size.equals(liveSize) || liveBounds.isEmpty() || !viewport.contains(liveBounds)
+        || oldBounds.left != liveBounds.left || oldBounds.right != liveBounds.right) {
+      return null;
+    }
+    ScrollableNodeInfo current = ScrollableNodeInfo.findAnyRoleScrollableNodeForDirection(
+        action.searchDirection, live, /* includeSelf= */ false, WindowUtils.isScreenLayoutRTL(service));
+    if (current == null || !current.getNode().equals(list)) {
+      return null;
+    }
+    Rect currentViewport = new Rect();
+    current.getNode().getBoundsInScreen(currentViewport);
+    return viewport.equals(currentViewport) && record.matchesReadyRecordedItem(live) ? live : null;
   }
 
   /**

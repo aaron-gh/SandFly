@@ -72,6 +72,7 @@ import org.robolectric.util.ReflectionHelpers
 @Config(sdk = [35])
 class WaitingMovesBatchTest {
   private lateinit var processor: FocusProcessorForLogicalNavigation
+  private lateinit var service: SandFlyService
   private val feedback = ArrayList<Feedback>()
   private val focusRecords = mutableListOf<FocusActionRecord>()
   private var nextId = 1L
@@ -139,7 +140,7 @@ class WaitingMovesBatchTest {
 
   @Before
   fun setUp() {
-    val service = Robolectric.buildService(SandFlyService::class.java).get()
+    service = Robolectric.buildService(SandFlyService::class.java).get()
     FormFactorUtils.initialize(service)
     TraversalTreeCache.clear("test")
     val monitor =
@@ -1046,6 +1047,151 @@ class WaitingMovesBatchTest {
   @Config(shadows = [TimedListReads::class, LocalRows::class])
   fun anotherListsEventCannotOverrideTheRowsDirection() {
     swipeWithSlowListReads(misses = 1, positionable = true, recycled = true, otherSource = true)
+  }
+
+  /** A large scroll delta must not move the pivot away from an unchanged visible tall item. */
+  @Suppress("DEPRECATION")
+  private fun swipeAfterTallFocusCleared(
+    forward: Boolean,
+    changedText: Boolean = false,
+    shortItem: Boolean = false,
+    differentList: Boolean = false,
+    touch: Boolean = true,
+  ) {
+    val windowId = 52
+    val top = rows(1).single().apply { setBoundsInScreen(Rect(0, 0, 200, 90)) }
+    val bottom = rows(1).single().apply { setBoundsInScreen(Rect(0, 610, 200, 700)) }
+    val tallBounds = if (forward) Rect(10, 350, 190, 600) else Rect(10, 100, 190, 350)
+    val tallSize = Rect(0, 0, 180, if (shortItem) 250 else 1800)
+    val label = Node("android.widget.TextView").apply {
+      text = "Long message"
+      setBoundsInScreen(tallBounds)
+      setBoundsInParent(tallSize)
+    }
+    val tall = Node("android.view.ViewGroup", AccessibilityAction.ACTION_CLICK).apply {
+      isFocusable = true
+      isClickable = true
+      isAccessibilityFocused = true
+      setBoundsInScreen(tallBounds)
+      setBoundsInParent(tallSize)
+      add(label)
+    }
+    val tallRow = Node("android.view.ViewGroup").apply {
+      setBoundsInScreen(if (forward) Rect(0, 350, 200, 600) else Rect(0, 100, 200, 350))
+      setBoundsInParent(Rect(0, 0, 200, tallSize.height()))
+      add(tall)
+    }
+    val neighbor = rows(1).single().apply {
+      text = "Neighbor"
+      setBoundsInScreen(if (forward) Rect(0, 100, 200, 340) else Rect(0, 360, 200, 600))
+    }
+    val list = Node("android.view.View", AccessibilityAction.ACTION_SCROLL_FORWARD,
+      AccessibilityAction.ACTION_SCROLL_BACKWARD, AccessibilityAction.ACTION_SCROLL_TO_POSITION).apply {
+      setBoundsInScreen(Rect(0, 100, 200, 600))
+      if (forward) add(neighbor, tallRow) else add(tallRow, neighbor)
+    }
+    val root = Node("android.widget.FrameLayout").apply {
+      setBoundsInScreen(Rect(0, 0, 200, 700))
+      add(top, list, bottom)
+    }
+    fun wire(node: Node) {
+      node.packageName = "app"
+      ReflectionHelpers.setField(node.unwrap(), "mWindowId", windowId)
+      shadowOf(node.unwrap()).setRefreshReturnValue(true)
+      node.children.forEach {
+        shadowOf(node.unwrap()).addChild(it.unwrap())
+        wire(it)
+      }
+    }
+    wire(root)
+    shadowOf(service).setRootInActiveWindow(root.unwrap())
+    TraversalTreeCache.put(root, io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy(root))
+    val history = AccessibilityFocusActionHistory(org.robolectric.RuntimeEnvironment.getApplication())
+    history.onAccessibilityFocusAction(
+      tall, FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build(),
+      SystemClock.uptimeMillis(), null,
+    )
+    history.reader.lastFocusActionRecord!!.let { record ->
+      record.nodePathDescription
+    }
+    val scroller = AutoScrollActor().apply { setPipeline(Pipeline.FeedbackReturner { true }) }
+    processor.setActorState(ActorState(ActorStateWritable(
+      null, null, null, scroller.stateReader, history.reader, null, null, null, null, null, null,
+      null, null, null,
+    )))
+    val oldDelta = ReflectionHelpers.getStaticField<Int>(
+      FocusProcessorForLogicalNavigation::class.java, "scrollDeltaSumY")
+    try {
+      TraversalTreeCache.rememberPivot(tall)
+      ReflectionHelpers.setStaticField(FocusProcessorForLogicalNavigation::class.java,
+        "scrollDeltaSumY", oldDelta + if (forward) 3000 else -3000)
+      val oldList = if (differentList) Node("android.view.View", AccessibilityAction.ACTION_SCROLL_FORWARD,
+        AccessibilityAction.ACTION_SCROLL_BACKWARD, AccessibilityAction.ACTION_SCROLL_TO_POSITION).apply {
+        setBoundsInScreen(Rect(0, 100, 200, 600))
+        wire(this)
+      } else list
+      ReflectionHelpers.setField(processor, "listAtScrollStart", oldList)
+      ReflectionHelpers.setField(processor, "lastAutoScrollUptime", SystemClock.uptimeMillis())
+      tall.isAccessibilityFocused = false
+      focusedNode = null
+      if (changedText) label.text = "Different message"
+      val swipe = NavigationAction.Builder.copy(action(
+        if (forward) SEARCH_FOCUS_FORWARD else SEARCH_FOCUS_BACKWARD))
+        .setUseInputFocusAsPivotIfEmpty(true)
+        .setInputMode(if (touch) InputModeTracker.INPUT_MODE_TOUCH else InputModeTracker.INPUT_MODE_KEYBOARD)
+        .build()
+      processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED)
+      if (!changedText && !shortItem && !differentList && touch) {
+        val expected = if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+          else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+        assertEquals(listOf(expected), scrolls().map { it.nodeAction() })
+        assertEquals(list, scrolls().single().nodeCompat())
+        assertTrue(focusTargets().isEmpty())
+      } else {
+        assertTrue(scrolls().isEmpty())
+      }
+    } finally {
+      ReflectionHelpers.setStaticField(FocusProcessorForLogicalNavigation::class.java,
+        "scrollDeltaSumY", oldDelta)
+      TraversalTreeCache.forgetWindow(windowId)
+      TraversalTreeCache.clear("test")
+    }
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun aForwardSwipeAfterTallFocusWasClearedContinuesFromTheSameItem() {
+    swipeAfterTallFocusCleared(forward = true)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun aBackwardSwipeAfterTallFocusWasClearedContinuesFromTheSameItem() {
+    swipeAfterTallFocusCleared(forward = false)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun aRecycledTallItemWithDifferentTextCannotRecoverThePivot() {
+    swipeAfterTallFocusCleared(forward = true, changedText = true)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun anOrdinaryShortItemDoesNotUseTallFocusRecovery() {
+    swipeAfterTallFocusCleared(forward = true, shortItem = true)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun tallFocusRecoveryCannotUseAnotherList() {
+    swipeAfterTallFocusCleared(forward = true, differentList = true)
+  }
+
+  @Test
+  @Config(shadows = [LocalRows::class, ClearListCache::class])
+  fun aKeyboardMoveDoesNotUseTheTouchTallFocusRecovery() {
+    swipeAfterTallFocusCleared(forward = true, touch = false)
   }
 
   @Test
