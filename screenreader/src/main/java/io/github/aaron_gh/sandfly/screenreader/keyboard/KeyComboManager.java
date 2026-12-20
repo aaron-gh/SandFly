@@ -1174,6 +1174,9 @@ public class KeyComboManager
    */
   private boolean onKeyEventWhileInputOff(KeyEvent event) {
     int keyCode = event.getKeyCode();
+    // The presses of the keyboard phone keymap don't see these keys: a key pressed before keyboard
+    // input went off would stay down for them, and no key pressed twice would run afterwards.
+    keyPresses.clear();
     if (event.getAction() == KeyEvent.ACTION_UP) {
       // The review cursor and arrow key navigation release the keys they took.
       @Nullable ScreenReview screenReview =
