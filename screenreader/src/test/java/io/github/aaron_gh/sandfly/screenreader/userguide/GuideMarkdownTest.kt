@@ -361,14 +361,20 @@ class GuideMarkdownTest {
   fun spanishGuideHasNoProblems() {
     val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
     val spanish = File(root, "user-guide/es")
+    val english = File(root, "user-guide/en")
+    // As in the app, the chapters are the files of en/, and a translation of an included document
+    // in es/ takes the place of the English one.
     val chapters =
-      spanish.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
-        GuideMarkdown.Chapter(it.name, it.readText(), "es")
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(spanish, it.name).readText(), "es")
       }
     assertTrue(chapters.isNotEmpty())
     val included =
       listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "reference/item-files.md")
-        .associate { it.substringAfterLast('/') to File(root, it).readText() }
+        .associate { path ->
+          val name = path.substringAfterLast('/')
+          name to (File(spanish, name).takeIf { it.isFile } ?: File(root, path)).readText()
+        }
     val sources =
       Files(included, mapOf("gestures" to "Gestos.", "keyboard-shortcuts" to "Combinaciones de teclas."))
     assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
