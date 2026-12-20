@@ -1533,9 +1533,12 @@ public class FocusProcessorForLogicalNavigation {
     if (!recent) {
       return null;
     }
+    boolean previousItem = navigationAction.inputMode == INPUT_MODE_TOUCH
+        && navigationAction.searchDirection == SEARCH_FOCUS_BACKWARD
+        && isMoveToNextOrPreviousItem(navigationAction);
     AccessibilityNodeInfoCompat nearest =
         TraversalTreeCache.pivotAfterRemoval(
-            root, goesForward(navigationAction), lastFocusedNode());
+            root, goesForward(navigationAction), lastFocusedNode(), previousItem);
     if (nearest == null || !nearest.refresh()) {
       return null;
     }
