@@ -44,7 +44,7 @@
   <string name="voice_commands_top">Arriba</string>
   <string name="voice_commands_last">Último</string>
   <string name="voice_commands_bottom">Abajo</string>
-  <string name="voice_commands_type">Tipo</string>
+  <string name="voice_commands_type">Escribe</string>
   <string name="voice_commands_input">Entrada</string>
   <string name="voice_commands_dictate">Dictar</string>
   <string name="voice_commands_write">Escribir</string>
@@ -78,9 +78,9 @@
   <string name="voice_commands_pause">Pausar</string>
   <string name="voice_commands_nevermind">Cancelar</string>
   <string name="voice_commands_shut_up">Finalizar</string>
-  <string name="voice_commands_faster">Más rápida</string>
+  <string name="voice_commands_faster">Rápido</string>
   <string name="voice_commands_increase_speech_rate">Aumentar la velocidad de habla</string>
-  <string name="voice_commands_slower">Más lenta</string>
+  <string name="voice_commands_slower">Lento</string>
   <string name="voice_commands_decrease_speech_rate">disminuir la velocidad de habla</string>
   <string name="voice_commands_no_action">Acceso directo de voz no admitido</string>
   <string name="voice_commands_no_mic_permissions">Para utilizar esta función, permite que se use el micrófono.</string>
