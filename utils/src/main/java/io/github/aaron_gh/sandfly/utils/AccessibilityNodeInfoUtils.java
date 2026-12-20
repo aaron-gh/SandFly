@@ -622,7 +622,8 @@ public class AccessibilityNodeInfoUtils {
           });
 
   /** Only the last list. This is evidence of its axis, never a target position. */
-  private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time) {}
+  private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time,
+      @Nullable Rect confirmedViewport) {}
 
   private static volatile @Nullable VerticalRange verticalRange;
 
@@ -651,8 +652,17 @@ public class AccessibilityNodeInfoUtils {
       }
       return;
     }
-    verticalRange = new VerticalRange(source, event.getFromIndex() == event.getToIndex(),
-        event.getEventTime());
+    boolean single = event.getFromIndex() == event.getToIndex();
+    Rect confirmedViewport = null;
+    if (single && source.getChildCount() == 1 && source.isScrollable()) {
+      AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.wrap(source);
+      if (isPlainViewScrollingWithoutAxis(list)
+          && supportsAction(list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+        confirmedViewport = new Rect();
+        list.getBoundsInScreen(confirmedViewport);
+      }
+    }
+    verticalRange = new VerticalRange(source, single, event.getEventTime(), confirmedViewport);
   }
 
   private static boolean currentMotion(VerticalRange last) {
@@ -664,7 +674,8 @@ public class AccessibilityNodeInfoUtils {
   @SuppressWarnings("deprecation") // Screen bounds can be clipped to the list.
   public static boolean hasSingleTallRow(AccessibilityNodeInfoCompat node) {
     VerticalRange last = verticalRange;
-    if (last == null || !last.list().equals(node.unwrap()) || !currentMotion(last)
+    if (last == null || !last.list().equals(node.unwrap())
+        || (!currentMotion(last) && last.confirmedViewport() == null)
         || node.getChildCount() != 1
         || !isPlainViewScrollingWithoutAxis(node)
         || !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
@@ -679,8 +690,10 @@ public class AccessibilityNodeInfoUtils {
   @SuppressWarnings("deprecation")
   private static boolean isTallVisibleRow(AccessibilityNodeInfoCompat node,
       @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last) {
+    boolean recent = currentMotion(last);
     if (child == null || !child.isVisibleToUser()
-        || !currentMotion(last)) {
+        || (!recent && (changing || last.confirmedViewport() == null
+            || SystemClock.uptimeMillis() < last.time()))) {
       return false;
     }
     Rect list = new Rect();
@@ -696,7 +709,16 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
     boolean covers = list.height() - row.height() <= list.height() / 100;
-    return !changing || covers;
+    if (recent) {
+      return !changing || covers;
+    }
+    // The reader can spend minutes speaking a single tall item. Its list's confirmed axis is
+    // still useful after motion stops if the same view and a viewport-filling row remain.
+    AccessibilityNodeInfoCompat previous = AccessibilityNodeInfoCompat.wrap(last.list());
+    return covers && list.equals(last.confirmedViewport())
+        && TextUtils.equals(previous.getPackageName(), node.getPackageName())
+        && TextUtils.equals(previous.getViewIdResourceName(), node.getViewIdResourceName())
+        && TextUtils.equals(previous.getUniqueId(), node.getUniqueId());
   }
 
   /**

@@ -17,6 +17,8 @@
 package io.github.aaron_gh.sandfly.utils
 
 import android.graphics.Rect
+import android.os.Looper
+import android.os.SystemClock
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityNodeInfo.AccessibilityAction
@@ -24,6 +26,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import io.github.aaron_gh.sandfly.utils.traversal.OrderedTraversalStrategy
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategy
 import io.github.aaron_gh.sandfly.utils.traversal.TraversalStrategyUtils
+import java.time.Duration
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -33,6 +36,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 
@@ -98,6 +102,11 @@ class AnyRoleScrollableTest {
       /* includeSelf= */ false,
       /* rtl= */ false,
     )
+
+  private fun assertNoScrollTarget(pivot: AccessibilityNodeInfoCompat) {
+    assertNull(findAnyRole(pivot, TraversalStrategy.SEARCH_FOCUS_FORWARD))
+    assertNull(findAnyRole(pivot, TraversalStrategy.SEARCH_FOCUS_BACKWARD))
+  }
 
   private fun findList(pivot: AccessibilityNodeInfoCompat, direction: Int) =
     ScrollableNodeInfo.findScrollableNodeForDirection(
@@ -320,6 +329,110 @@ class AnyRoleScrollableTest {
       AccessibilityNodeInfoUtils.noteSingleRowScroll(null, event)
     }
     assertFalse(filter.accept(list))
+  }
+
+  @Test
+  fun aConfirmedTallRowRemainsScrollableAfterAReadingPause() {
+    val child = positioned(Rect(0, 0, 100, 100)).apply {
+      setBoundsInParent(Rect(0, 0, 100, 500))
+    }
+    val list = stackedView(child).apply { viewIdResourceName = "app:id/messages" }
+    // The event holds its own node snapshot; the next swipe reads a new node for that view.
+    val source = AccessibilityNodeInfo.obtain(list.unwrap())
+    shadowOf(source).addChild(child.unwrap())
+    assertEquals(1, source.childCount)
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      eventTime = SystemClock.uptimeMillis()
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 10
+      scrollDeltaY = 48
+      scrollDeltaX = 0
+    }
+    val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
+    try {
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(source, event)
+      shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMinutes(2))
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+
+      // Old motion is usable only for a complete viewport-filling row of that same view.
+      child.setBoundsInScreen(Rect(0, 20, 100, 100))
+      assertNoScrollTarget(child)
+      child.setBoundsInScreen(Rect(0, 10, 100, 110))
+      list.setBoundsInScreen(Rect(0, 10, 100, 110))
+      assertNoScrollTarget(child)
+      list.setBoundsInScreen(Rect(0, 0, 100, 100))
+      child.setBoundsInScreen(Rect(0, 0, 100, 100))
+      list.viewIdResourceName = "app:id/other"
+      assertNoScrollTarget(child)
+      list.viewIdResourceName = "app:id/messages"
+      assertTrue(filter.accept(list))
+      val otherRow = positioned(Rect(0, 0, 100, 100)).apply {
+        setBoundsInParent(Rect(0, 0, 100, 500))
+      }
+      stackedView(otherRow)
+      assertNoScrollTarget(otherRow)
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+      assertNoScrollTarget(child)
+    } finally {
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+    }
+  }
+
+  @Test
+  fun anAmbiguousOrContradictoryScrollCannotKeepTheViewEligibleAfterAPause() {
+    val child = positioned(Rect(0, 0, 100, 100)).apply {
+      setBoundsInParent(Rect(0, 0, 100, 500))
+    }
+    val list = stackedView(child)
+    val source = AccessibilityNodeInfo.obtain(list.unwrap())
+    shadowOf(source).addChild(child.unwrap())
+    val clock = shadowOf(Looper.getMainLooper())
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      fromIndex = 5
+      toIndex = 6
+      itemCount = 10
+      scrollDeltaY = 48
+      scrollDeltaX = 0
+    }
+    fun note() {
+      event.eventTime = SystemClock.uptimeMillis()
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(source, event)
+    }
+    try {
+      // The former frame reported two rows. It is not lasting evidence for this single row.
+      note()
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(child)
+
+      event.toIndex = event.fromIndex
+      event.scrollDeltaY = -1
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+      note()
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(child)
+
+      event.scrollDeltaY = 48
+      note()
+      clock.idleFor(Duration.ofSeconds(2))
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+
+      // A new horizontal event invalidates even the earlier confirmed axis.
+      event.scrollDeltaX = 30
+      note()
+      assertNoScrollTarget(child)
+
+      // A new source which cannot scroll to a position must not establish retained evidence.
+      event.scrollDeltaX = 0
+      source.removeAction(AccessibilityAction.ACTION_SCROLL_TO_POSITION)
+      note()
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(child)
+    } finally {
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+    }
   }
 
   @Test
