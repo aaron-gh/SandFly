@@ -37,6 +37,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.FocusActio
 import io.github.aaron_gh.sandfly.utils.Filter
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils
 import io.github.aaron_gh.sandfly.utils.Performance.EVENT_ID_UNTRACKED
+import io.github.aaron_gh.sandfly.utils.input.ScrollEventInterpreter
 import io.github.aaron_gh.sandfly.utils.monitor.CollectionState
 import io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker
 import io.github.aaron_gh.sandfly.utils.output.ScrollActionRecord
@@ -914,6 +915,127 @@ class WaitingMovesBatchTest {
       clock.idleFor(Duration.ofSeconds(1))
       assertEquals(listOf<AccessibilityNodeInfoCompat>(items.last()), focusTargets())
     }
+  }
+
+  @Suppress("DEPRECATION")
+  private fun swipeThroughTallIndexedRow(
+    reportedRow: Int, otherList: Boolean = false, directTouch: Boolean = false,
+    lostFocus: Boolean = false, fillsViewport: Boolean = true, backward: Boolean = false,
+  ) {
+    val pivot = rows(1).single().apply {
+      className = "android.view.ViewGroup"
+      contentDescription = "Long message"
+      setBoundsInScreen(if (backward) Rect(0, 100, 200, 390) else Rect(0, 310, 200, 600))
+      setBoundsInParent(Rect(0, 0, 200, 1600))
+      setCollectionItemInfo(
+        AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(2, 1, 0, 1, false)
+      )
+      isAccessibilityFocused = true
+    }
+    val root = window(listOf(pivot))
+    val list = root.children.single().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      packageName = "app"
+      setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(10, 1, false))
+      setBoundsInScreen(Rect(0, 100, 200, 600))
+      setBoundsInParent(Rect(0, 0, 200, 500))
+    }
+    root.packageName = "app"
+    pivot.packageName = "app"
+    focusedNode = pivot
+    (listOf(root, list, pivot)).forEach { shadowOf(it.unwrap()).setRefreshReturnValue(true) }
+    shadowOf(root.unwrap()).addChild(list.unwrap())
+    shadowOf(list.unwrap()).addChild(pivot.unwrap())
+
+    val clock = shadowOf(Looper.getMainLooper())
+    clock.idleFor(Duration.ofSeconds(1))
+    val swipe = NavigationAction.Builder.copy(action(
+        if (backward) SEARCH_FOCUS_BACKWARD else SEARCH_FOCUS_FORWARD))
+      .setInputMode(InputModeTracker.INPUT_MODE_TOUCH).build()
+    assertTrue(processor.onNavigationAction(swipe, EVENT_ID_UNTRACKED))
+    val scrollAction = if (backward) AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+      else AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+    assertEquals(listOf(scrollAction), scrolls().map { it.nodeAction() })
+
+    // The row now fills the viewport, and its own scrolling reports two events in the same row.
+    pivot.setBoundsInScreen(if (fillsViewport) Rect(0, 100, 200, 600)
+      else Rect(0, 100, 200, 570))
+    val record = ScrollActionRecord(7, null, if (otherList) root else list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    fun onScroll(delta: Int) {
+      FocusProcessorForLogicalNavigation.onScrollEventReceived(
+        AccessibilityEvent(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply { scrollDeltaY = delta }
+      )
+      FocusProcessorForLogicalNavigation.onFocusedRowRevealScroll(
+        record, 0, delta, reportedRow, reportedRow, 10
+      )
+      clock.idleFor(Duration.ofMillis(20))
+    }
+    // At this point only 380 of the 500 viewport pixels have been reported. That is
+    // enough to pass the page learning size check, but the page is not complete.
+    onScroll(if (backward) -300 else 300)
+    assertEquals(1, scrolls().size)
+    val interpreter = ScrollEventInterpreter::class.java
+    val lastDirectTouch = ReflectionHelpers.getStaticField<Long>(interpreter, "lastDirectTouchUptime")
+    try {
+      if (directTouch) {
+        ReflectionHelpers.setStaticField(interpreter, "lastDirectTouchUptime", SystemClock.uptimeMillis())
+      }
+      if (lostFocus) {
+        pivot.isAccessibilityFocused = false
+      }
+      onScroll(if (backward) -80 else 80)
+    } finally {
+      ReflectionHelpers.setStaticField(interpreter, "lastDirectTouchUptime", lastDirectTouch)
+    }
+    assertTrue(focusTargets().isEmpty())
+    // The early check is still well before the usual 150 ms quiet interval.
+    val expectedPages = if (reportedRow == 2 && !otherList && !directTouch && !lostFocus
+        && fillsViewport) 2 else 1
+    assertEquals(expectedPages, scrolls().size)
+    assertEquals(0, FocusProcessorForLogicalNavigation.learnedPage(list))
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun swipeContinuesOnceItsTallIndexedRowFillsTheListAndSlows() {
+    swipeThroughTallIndexedRow(reportedRow = 2)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun aDifferentReportedRowCannotAccelerateTallRowScrolling() {
+    swipeThroughTallIndexedRow(reportedRow = 3)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun anotherListsMotionCannotAccelerateTallRowScrolling() {
+    swipeThroughTallIndexedRow(reportedRow = 2, otherList = true)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun directScrollingDoesNotAccelerateTheEarlierSwipe() {
+    swipeThroughTallIndexedRow(reportedRow = 2, directTouch = true)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun aRowThatLostFocusCannotAccelerateScrolling() {
+    swipeThroughTallIndexedRow(reportedRow = 2, lostFocus = true)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun aPartlyVisibleIndexedRowDoesNotRequestAnotherPageEarly() {
+    swipeThroughTallIndexedRow(reportedRow = 2, fillsViewport = false)
+  }
+
+  @Test
+  @Config(shadows = [ClearListCache::class, ListNodes::class])
+  fun backwardSwipeContinuesOnceItsTallIndexedRowFillsTheListAndSlows() {
+    swipeThroughTallIndexedRow(reportedRow = 2, backward = true)
   }
 
   @Test
