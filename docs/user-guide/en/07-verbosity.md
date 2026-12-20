@@ -14,7 +14,7 @@ The **Items** group sets what SandFly says about each item:
 - **Speak item type**: says the type of an item, such as "Button" or "Checkbox". On by default.
 - **Speak item type without a pause**: joins the name and the type of an item with a space instead of a pause. Off by default.
 - **Item types to speak**: the types that **Speak item type** says, such as **Button**, **Link**, **Heading** and **Tab**. The type of an item whose type is unchecked isn't spoken; its name, state and usage hint still are. **Other types** is for types that apps give items and that aren't in the list. All types are checked by default. Available while **Speak item type** is on.
-- **Actions available**: for an item with actions of its app, such as Reply on a chat message: **Play sound on focus**, the default, **Play sound after speech**, **Speak** or **Off**. **Speak** says "Actions available" after the item, without the sound. It works with **Speak usage hints** on or off; with usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions". See [](#sound-actions-available).
+- **Actions available**: for an item with actions of its app, such as Reply on a chat message: **Play sound on focus**, the default, **Play sound after speech**, **Speak** or **Off**. **Speak** says "Actions available" after the item, without the sound. With **Play sound on focus** or **Play sound after speech**, "Actions available" is also spoken when the sound doesn't play: with **Sound feedback** off, with the sound turned off in **Individual sounds and vibrations**, or when the sound theme has no file for it. It works with **Speak usage hints** on or off; with usage hints on, the hint then gives only the gesture that shows the actions, such as "Use tap with 2 fingers to view actions". See [](#sound-actions-available).
 - **Speak insertion point**: says where the cursor is when a text field gets input focus or is activated: "Insertion point at start", "Insertion point at end" or "Insertion point before" the next word or character. In a password field, the character number is said instead, such as "Insertion point at character 3 of 8". Off by default.
 - **Speak list information**: says list positions and list details. On by default.
 - **Speak grid and table information**: says rows and columns in grids, tables, and pagers laid out in rows and columns, such as a folder on a home screen. On by default. The **Tables** settings apply only while it's on. See [](#verbosity-tables).
@@ -113,6 +113,8 @@ The **Announcements** group sets what SandFly says when something changes:
 - **Include seconds when the screen turns on**: with **Include seconds in the time** on, includes the seconds in the time said when the screen turns on. On by default.
 - **Status readout**: the items of the **Speak status** command. See [](#verbosity-status-readout).
 
+With **Play sound**, the announcement is also spoken when its sound doesn't play: with **Sound feedback** off, with the sound turned off in **Individual sounds and vibrations**, or when the sound theme has no file for it.
+
 Under **Speak current date and time**, the settings of the command with that name:
 
 - **Text before the time** and **Text after the time**: text that SandFly says before and after the time and date, such as "It is". Empty by default.
@@ -134,6 +136,8 @@ Under **Speak current date and time**, the settings of the command with that nam
 - **Mobile network**: carrier, network type, and signal strength. Off by default.
 - **Ringer and Do Not Disturb**: only when the ringer is not set to ring, or Do Not Disturb is on. Off by default.
 - **Airplane mode**: only when airplane mode is on. Off by default.
+
+With **Play sound** for **Screen off** or **Device unlocked**, "Screen off" or "Device unlocked" is also spoken when the sound doesn't play: with **Sound feedback** off, with the sound turned off in **Individual sounds and vibrations**, or when the sound theme has no file for it.
 
 **Speak during media playback**, above the groups, speaks the screen-off and unlock announcements while media plays. Off by default. The screen-on announcement is always spoken during media playback.
 

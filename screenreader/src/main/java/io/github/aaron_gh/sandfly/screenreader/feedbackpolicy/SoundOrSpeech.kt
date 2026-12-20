@@ -18,11 +18,16 @@ package io.github.aaron_gh.sandfly.screenreader.feedbackpolicy
 
 import android.content.SharedPreferences
 import io.github.aaron_gh.sandfly.screenreader.compositor.ActionsAvailable
+import java.util.function.IntPredicate
 
 /**
  * An announcement that plays a sound ([SOUND]), is spoken ([SPEECH]) or is [OFF]. Each replaced
  * an on/off switch for the speech, [oldSwitch], whose on is [SPEECH]. With the switch on, the sound
  * also played; with it off, the sound played alone if [offWasSound] and otherwise nothing did.
+ *
+ * [SOUND] is also spoken when its sound doesn't play: sound feedback is off, the sound is turned off
+ * in Individual sounds and vibrations, or the sound theme has no file for it. The sound is still
+ * requested then, for its vibration.
  */
 class SoundOrSpeech
 private constructor(
@@ -39,7 +44,9 @@ private constructor(
 
   fun playsSound(prefs: SharedPreferences): Boolean = read(prefs) == SOUND
 
-  fun speaks(prefs: SharedPreferences): Boolean = read(prefs) == SPEECH
+  /** Whether the announcement is spoken: [SPEECH], or [SOUND] when [soundResId] doesn't play. */
+  fun speaks(prefs: SharedPreferences, soundResId: Int): Boolean =
+    withFallback(read(prefs), soundResId) == SPEECH
 
   /** The list's value for the old switch [on]. */
   fun oldValue(on: Boolean): String =
@@ -64,6 +71,23 @@ private constructor(
     const val SPEECH = "speech"
     const val OFF = "off"
     private val VALUES = setOf(SOUND, SPEECH, OFF)
+
+    /** Whether a sound plays, by its resource ID; null while the screen reader is off. */
+    @Volatile private var playable: IntPredicate? = null
+
+    /** Sets what tells whether a sound plays, or null when the screen reader stops. */
+    @JvmStatic
+    fun setPlayable(playable: IntPredicate?) {
+      this.playable = playable
+    }
+
+    /** Whether the sound [soundResId] plays. */
+    @JvmStatic fun soundPlays(soundResId: Int): Boolean = playable?.test(soundResId) ?: true
+
+    /** [mode], or [SPEECH] if it is [SOUND] and the sound [soundResId] doesn't play. */
+    @JvmStatic
+    fun withFallback(mode: String, soundResId: Int): String =
+      if (mode == SOUND && !soundPlays(soundResId)) SPEECH else mode
 
     /** "Battery fully charged" and the Full charge sound. */
     @JvmField

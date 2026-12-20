@@ -1255,6 +1255,7 @@ public class SandFlyService extends AccessibilityServiceCompat
     AutomaticTranslation.stop();
     WordLanguageGuesser.stop();
     EventSounds.setPlayer(null);
+    SoundOrSpeech.setPlayable(null);
 
     if (keyboardWindowSounds != null) {
       keyboardWindowSounds.shutdown();
@@ -3613,6 +3614,9 @@ public class SandFlyService extends AccessibilityServiceCompat
     accessibilityEventProcessor = new AccessibilityEventProcessor(this, displayMonitor);
     feedbackController = new FeedbackController(this);
     feedbackController.setSoundHaptics(SoundVibrations.patternIds(this));
+    // Play sound announcements are spoken when their sound doesn't play.
+    SoundOrSpeech.setPlayable(
+        soundId -> feedbackController == null || feedbackController.canPlaySound(soundId));
     // Event sounds that SandFly plays outside the compositor, such as typing and Speech off.
     EventSounds.setPlayer(
         soundId -> {
@@ -5753,8 +5757,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             R.string.pref_window_names_on_app_change_key,
             R.bool.pref_window_names_on_app_change_default));
     AppSpeechFilter.load(this, prefs);
-    ScreenFeedbackManager.setKeyboardShownOrHiddenSpoken(
-        SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.speaks(prefs));
+    ScreenFeedbackManager.setKeyboardShownOrHidden(
+        SoundOrSpeech.KEYBOARD_SHOWN_HIDDEN.read(prefs));
     ScreenFeedbackManager.setKeyboardShownInterrupts(
         getBooleanPref(
             R.string.pref_keyboard_shown_interrupts_key,
@@ -6278,7 +6282,11 @@ public class SandFlyService extends AccessibilityServiceCompat
       globalVariables.setUsageHintEnabled(speakUsageHints);
 
       // Update preferences: Speak Actions available, and when the Actions available sound plays.
-      globalVariables.setSpeakActionsAvailable(ActionsAvailable.isSpoken(prefs));
+      // Spoken also when the sound doesn't play; after the feedback controller's settings above.
+      globalVariables.setSpeakActionsAvailable(
+          ActionsAvailable.isSpoken(prefs)
+              || (ActionsAvailable.isSoundOn(prefs)
+                  && !SoundOrSpeech.soundPlays(R.raw.actions_available)));
       globalVariables.setActionsSoundOn(ActionsAvailable.isSoundOn(prefs));
       globalVariables.setActionsSoundAfterSpeech(ActionsAvailable.isSoundAfterSpeech(prefs));
 
