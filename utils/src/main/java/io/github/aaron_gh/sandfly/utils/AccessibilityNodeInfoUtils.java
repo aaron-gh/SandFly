@@ -622,7 +622,8 @@ public class AccessibilityNodeInfoUtils {
           });
 
   /** Only the last list. This is evidence of its axis, never a target position. */
-  private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time) {}
+  private record VerticalRange(AccessibilityNodeInfo list, boolean single, long time,
+      @Nullable Rect confirmedViewport) {}
 
   private static volatile @Nullable VerticalRange verticalRange;
 
@@ -651,8 +652,26 @@ public class AccessibilityNodeInfoUtils {
       }
       return;
     }
-    verticalRange = new VerticalRange(source, event.getFromIndex() == event.getToIndex(),
-        event.getEventTime());
+    boolean single = event.getFromIndex() == event.getToIndex();
+    boolean confirmsSingle = single && source.getChildCount() == 1;
+    Rect confirmedViewport = null;
+    VerticalRange previous = verticalRange;
+    boolean keep = previous != null && previous.confirmedViewport() != null
+        && previous.list().equals(source);
+    if ((confirmsSingle || keep) && source.isScrollable()) {
+      AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.wrap(source);
+      if (isPlainViewScrollingWithoutAxis(list)
+          && supportsAction(list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+        Rect viewport = new Rect();
+        list.getBoundsInScreen(viewport);
+        // A later valid vertical scroll can temporarily expose more rows. Its range does not
+        // contradict the axis already confirmed for this same list and viewport.
+        if (confirmsSingle || (keep && matchesConfirmedViewport(previous, list, viewport))) {
+          confirmedViewport = viewport;
+        }
+      }
+    }
+    verticalRange = new VerticalRange(source, single, event.getEventTime(), confirmedViewport);
   }
 
   private static boolean currentMotion(VerticalRange last) {
@@ -664,23 +683,27 @@ public class AccessibilityNodeInfoUtils {
   @SuppressWarnings("deprecation") // Screen bounds can be clipped to the list.
   public static boolean hasSingleTallRow(AccessibilityNodeInfoCompat node) {
     VerticalRange last = verticalRange;
-    if (last == null || !last.list().equals(node.unwrap()) || !currentMotion(last)
+    if (last == null || !last.list().equals(node.unwrap())
+        || (!currentMotion(last) && last.confirmedViewport() == null)
         || node.getChildCount() != 1
         || !isPlainViewScrollingWithoutAxis(node)
         || !supportsAction(node, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
       return false;
     }
     AccessibilityNodeInfoCompat child = node.getChild(0);
-    return isTallVisibleRow(node, child, !last.single(), last);
+    return isTallVisibleRow(node, child, !last.single(), last, /* allowRetained= */ true);
   }
 
   // Scroll events can still describe the preceding frame. In this case only use evidence of
   // the vertical axis, never derive a position from the older range.
   @SuppressWarnings("deprecation")
   private static boolean isTallVisibleRow(AccessibilityNodeInfoCompat node,
-      @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last) {
+      @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last,
+      boolean allowRetained) {
+    boolean recent = currentMotion(last);
     if (child == null || !child.isVisibleToUser()
-        || !currentMotion(last)) {
+        || (!recent && (!allowRetained || last.confirmedViewport() == null
+            || SystemClock.uptimeMillis() < last.time()))) {
       return false;
     }
     Rect list = new Rect();
@@ -696,7 +719,25 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
     boolean covers = list.height() - row.height() <= list.height() / 100;
-    return !changing || covers;
+    if (recent) {
+      return !changing || covers;
+    }
+    // The reader can spend minutes speaking a single tall item. Its list's confirmed axis is
+    // still useful after motion stops if the same view and a viewport-filling row remain.
+    boolean retained = covers && matchesConfirmedViewport(last, node, list);
+    if (retained && changing) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis after the visible row range changed.");
+    }
+    return retained;
+  }
+
+  private static boolean matchesConfirmedViewport(
+      VerticalRange last, AccessibilityNodeInfoCompat node, Rect viewport) {
+    AccessibilityNodeInfoCompat previous = AccessibilityNodeInfoCompat.wrap(last.list());
+    return last.list().equals(node.unwrap()) && viewport.equals(last.confirmedViewport())
+        && TextUtils.equals(previous.getPackageName(), node.getPackageName())
+        && TextUtils.equals(previous.getViewIdResourceName(), node.getViewIdResourceName())
+        && TextUtils.equals(previous.getUniqueId(), node.getUniqueId());
   }
 
   /**
@@ -735,16 +776,52 @@ public class AccessibilityNodeInfoUtils {
         return false;
       }
       if (first != null) {
-        return first.bottom <= row.top || row.bottom <= first.top;
+        if (first.bottom <= row.top || row.bottom <= first.top) {
+          return true;
+        }
+        return count == 2 && node.getChildCount() == 2 && complete && visible != null
+            && isConfirmedTallTransition(node, visible, item, list, first, row);
       }
       first = new Rect(row);
       visible = item;
     }
     VerticalRange last = verticalRange;
     return complete && visible != null && count == node.getChildCount() && last != null
-        && last.list().equals(node.unwrap()) && isTallVisibleRow(node, visible, true, last);
+        && last.list().equals(node.unwrap()) && isTallVisibleRow(node, visible, true, last,
+            /* allowRetained= */ false);
   }
 
+
+  /** Temporarily overlapping rows can be exposed in a moving, already confirmed vertical list. */
+  @SuppressWarnings("deprecation") // The unclipped row height is reported in parent bounds.
+  private static boolean isConfirmedTallTransition(
+      AccessibilityNodeInfoCompat node, AccessibilityNodeInfoCompat firstItem,
+      AccessibilityNodeInfoCompat secondItem, Rect viewport, Rect first, Rect second) {
+    VerticalRange last = verticalRange;
+    if (firstItem.equals(secondItem) || last == null || !currentMotion(last)
+        || !matchesConfirmedViewport(last, node, viewport)) {
+      return false;
+    }
+    Rect upper = first.top < second.top ? first : second;
+    Rect lower = upper == first ? second : first;
+    // Both rows are full width and each has a visible part at its own edge. Two pages that
+    // cover the same area, or an incomplete frame, do not establish this vertical structure.
+    if (upper.top != viewport.top || lower.bottom != viewport.bottom
+        || upper.top >= lower.top || upper.bottom >= lower.bottom) {
+      return false;
+    }
+    Rect size = new Rect();
+    firstItem.getBoundsInParent(size);
+    boolean tall = size.height() > viewport.height();
+    if (!tall) {
+      secondItem.getBoundsInParent(size);
+      tall = size.height() > viewport.height();
+    }
+    if (tall) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis through overlapping tall rows.");
+    }
+    return tall;
+  }
 
   /**
    * Returns whether {@code node} is a plain android.view.View that scrolls only forward and back:
