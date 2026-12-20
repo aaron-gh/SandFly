@@ -7803,14 +7803,23 @@ public class FocusProcessorForLogicalNavigation {
       }
     }
     @Nullable TwoRowResult twoRows = null;
-    if (next == null && shownItem == null && cleared && itemsRead && itemBounds != null
-        && canLookInTwoRows(track, sourceAction)) {
-      twoRows = inTwoRows(track, children, nearest, sourceAction, readDeadline);
+    boolean canTryRows =
+        next == null && shownItem == null && cleared && itemsRead && itemBounds != null;
+    // Keep the 50 ms whole-list deadline for unindexed views, including the fallback.
+    boolean unindexed = canTryRows && canUseUnindexedPair(
+        track, list, children, nearest, sourceAction, listReadDeadline);
+    if (canTryRows && (unindexed || canLookInTwoRows(track, sourceAction))) {
+      twoRows = inTwoRows(track, list, children, nearest, sourceAction, readDeadline, unindexed);
       if (twoRows.decision() == TwoRowDecision.WAIT_FOR_ROW) {
         return false;
       }
       track.rejectedTwoRows = twoRows.decision() == TwoRowDecision.SKIP_FOR_SCROLL;
       next = twoRows.target();
+      if (unindexed && !twoRows.prefetched() && next == null) {
+        // Declining the shortcut must leave this list on its usual per-row read.
+        // A non-null result below is for the RecyclerView or an actual two-row read.
+        twoRows = null;
+      }
     }
     if (next == null) {
       if (track.listReadTooSlow) {
@@ -8354,6 +8363,70 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
+  /** Check that the two rows are consecutive in both the tree and the viewport. */
+  @VisibleForTesting
+  static boolean unindexedPair(AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children, AccessibilityNodeInfoCompat row,
+      AccessibilityNodeInfoCompat other, boolean below) {
+    int index = children.indexOf(row);
+    int target = index + (below ? 1 : -1);
+    if (index < 0 || target < 0 || target >= children.size()
+        || !children.get(target).equals(other) || list.getChildCount() != children.size()
+        || row.getCollectionItemInfo() != null || other.getCollectionItemInfo() != null
+        || row.getChildCount() == 0 || other.getChildCount() == 0) {
+      return false;
+    }
+    // The pivot above is from scroll start. Check its current node as well.
+    row = children.get(index);
+    other = children.get(target);
+    if (row.getCollectionItemInfo() != null || row.getChildCount() == 0) {
+      return false;
+    }
+    Rect view = new Rect();
+    Rect area = new Rect();
+    list.getBoundsInScreen(view);
+    int previous = view.top;
+    for (AccessibilityNodeInfoCompat child : children) {
+      child.getBoundsInScreen(area);
+      if (!child.isVisibleToUser() || area.isEmpty() || area.left != view.left
+          || area.right != view.right || area.top < previous || !view.contains(area)) {
+        return false;
+      }
+      previous = area.bottom;
+    }
+    Rect a = new Rect();
+    row.getBoundsInScreen(a);
+    other.getBoundsInScreen(area);
+    return meetsItem(area, a, below, view.height());
+  }
+
+  private boolean canUseUnindexedPair(
+      ScrollTrack track,
+      AccessibilityNodeInfoCompat list,
+      List<AccessibilityNodeInfoCompat> children,
+      AccessibilityNodeInfoCompat nearest,
+      NavigationAction action,
+      long deadline) {
+    return TextUtils.equals(list.getClassName(), "android.view.View")
+        && !track.listReadTooSlow && !track.rejectedTwoRows && !track.sideways
+        && track.pivotItem != null && !track.pivotFillsList && track.headerToPass == null
+        && list.equals(track.itemParent) && list.equals(listAtScrollStart)
+        && action.inputMode == INPUT_MODE_TOUCH && isMoveToNextOrPreviousItem(action)
+        && (action.searchDirection == SEARCH_FOCUS_FORWARD
+            || action.searchDirection == SEARCH_FOCUS_BACKWARD)
+        && track.itemsComeBelow == (action.searchDirection == SEARCH_FOCUS_FORWARD)
+        && childrenNotedForAction == track.actionCountAtStart
+        && track.actionCountAtStart == scrollActionCount
+        && children.size() >= 2 && children.size() <= 12
+        && !TextUtils.isEmpty(list.getPackageName())
+        && !TextUtils.equals(service.getPackageName(), list.getPackageName())
+        && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(list)
+        && AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())
+        && SystemClock.uptimeMillis() < deadline
+        && unindexedPair(list, children, track.pivotItem, nearest, track.itemsComeBelow);
+  }
+
   private boolean canLookInTwoRows(ScrollTrack track, NavigationAction action) {
     AccessibilityNodeInfoCompat list = track.scrollable;
     return !track.rejectedTwoRows
@@ -8374,11 +8447,12 @@ public class FocusProcessorForLogicalNavigation {
    */
   private TwoRowResult inTwoRows(
       ScrollTrack track,
+      AccessibilityNodeInfoCompat list,
       List<AccessibilityNodeInfoCompat> children,
       AccessibilityNodeInfoCompat nearest,
       NavigationAction action,
-      long readDeadline) {
-    AccessibilityNodeInfoCompat list = track.scrollable;
+      long readDeadline,
+      boolean unindexed) {
     int position = children.indexOf(track.pivotItem);
     int step = track.itemsComeBelow ? 1 : -1;
     int to = position + step;
@@ -8393,7 +8467,7 @@ public class FocusProcessorForLogicalNavigation {
       return new TwoRowResult(decision, null);
     }
 
-    if (!hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)
+    if (!unindexed && !hasAdjacentRows(list, children, row, nearest, track.itemsComeBelow)
         && !(adjacent.equals(nearest) && sectionPair(list, children, position, to))) {
       if (track.rereadTwoRows || !track.itemCutAtStart || !row.equals(track.callback.pivot)
           || !canRecheckRows(list, children, row, adjacent, track.itemsComeBelow)
@@ -8442,7 +8516,7 @@ public class FocusProcessorForLogicalNavigation {
     }
     boolean prefetched =
         WindowNodePrefetcher.readRowParts(row, adjacent, service.getPackageName(), readDeadline);
-    if (SystemClock.uptimeMillis() >= readDeadline) {
+    if ((unindexed && !prefetched) || SystemClock.uptimeMillis() >= readDeadline) {
       return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null, prefetched);
     }
     AccessibilityNodeInfoCompat pivot = track.callback.pivot;
@@ -8455,6 +8529,14 @@ public class FocusProcessorForLogicalNavigation {
     if (target.equals(pivot) || !fresh.refresh() || !sameLabel(fresh, target)
         || !AccessibilityNodeInfoUtils.isVisible(fresh)) {
       return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null, prefetched);
+    }
+    if (unindexed) {
+      AccessibilityNodeInfoCompat owner = itemOf(target, list);
+      if ((!row.equals(owner) && !adjacent.equals(owner))
+          || !owner.equals(itemOf(fresh, list))) {
+        return new TwoRowResult(TwoRowDecision.USE_FULL_ORDER, null, prefetched);
+      }
+      LogUtils.d(TAG, "While scrolling: Found the next stop in unindexed rows.");
     }
     return new TwoRowResult(TwoRowDecision.SEARCH, fresh, prefetched);
   }

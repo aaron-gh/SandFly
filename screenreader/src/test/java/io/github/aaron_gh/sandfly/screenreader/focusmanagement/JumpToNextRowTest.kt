@@ -412,6 +412,30 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun completeUnindexedRowsMustBeInOrderAndCannotOverlap() {
+    val list = node()
+    val a = node(list).apply { setBoundsInScreen(Rect(0, 0, 100, 42)) }
+    val b = node(list).apply { setBoundsInScreen(Rect(0, 46, 100, 85)) }
+    val c = node(list).apply { setBoundsInScreen(Rect(0, 88, 100, 100)) }
+    node(a)
+    node(b)
+    val rows = listOf(a, b, c)
+    fun pair(below: Boolean = true) = FocusProcessorForLogicalNavigation.unindexedPair(
+      list, rows, if (below) a else b, if (below) b else a, below)
+    assertTrue(pair())
+    assertTrue(pair(false))
+    assertFalse(FocusProcessorForLogicalNavigation.unindexedPair(list, listOf(a, b), a, b, true))
+    assertFalse(FocusProcessorForLogicalNavigation.unindexedPair(list, rows, a, c, true))
+    c.setBoundsInScreen(Rect(0, 71, 100, 100))
+    assertFalse(pair())
+    c.setBoundsInScreen(Rect(0, 88, 100, 100))
+    b.setBoundsInScreen(Rect(1, 46, 100, 85))
+    assertFalse(pair())
+    b.setBoundsInScreen(Rect(0, 64, 100, 85))
+    assertFalse(pair())
+  }
+
+  @Test
   fun aGapDoesNotProveThatTwoRowsAreNeighbors() {
     val list = numberedList()
     val first = numberedRow(list, 8, 0)
