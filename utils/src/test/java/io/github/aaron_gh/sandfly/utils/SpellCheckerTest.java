@@ -168,7 +168,7 @@ public class SpellCheckerTest {
     Spanned chosen =
         (Spanned)
             SpellChecker.wrapSuggestionSpansForAllMisspelledWords(
-                context, text, ImmutableList.of(info), /* languageChosen= */ true);
+                context, text, ImmutableList.of(info), /* appMarksLeftOut= */ true);
     SuggestionSpan[] chosenSpans = spans(chosen);
     assertEquals(1, chosenSpans.length);
     assertEquals(10, chosen.getSpanStart(chosenSpans[0]));
@@ -428,6 +428,20 @@ public class SpellCheckerTest {
     assertEquals(Locale.forLanguageTag("ro-RO"), SpellChecker.localeOf(localeOnly));
     assertNull(SpellChecker.localeOf(noLanguage));
     assertNull(SpellChecker.localeOf(null));
+  }
+
+  @Test
+  public void appMarksAreLeftOutOfChecksInAnotherLanguageThanTheSystems() {
+    Locale romanian = Locale.forLanguageTag("ro-RO");
+    // The braille keyboard's table in English with the system in Romanian.
+    assertTrue(SpellChecker.leavesOutAppMarks(Locale.US, /* languageChosen= */ false, romanian));
+    assertTrue(SpellChecker.leavesOutAppMarks(Locale.US, /* languageChosen= */ true, Locale.US));
+    assertFalse(
+        SpellChecker.leavesOutAppMarks(
+            Locale.forLanguageTag("ro"), /* languageChosen= */ false, romanian));
+    assertFalse(SpellChecker.leavesOutAppMarks(Locale.UK, /* languageChosen= */ false, Locale.US));
+    assertFalse(SpellChecker.leavesOutAppMarks(null, /* languageChosen= */ false, romanian));
+    assertFalse(SpellChecker.leavesOutAppMarks(Locale.US, /* languageChosen= */ false, null));
   }
 
   private static int type(int attributes) {
