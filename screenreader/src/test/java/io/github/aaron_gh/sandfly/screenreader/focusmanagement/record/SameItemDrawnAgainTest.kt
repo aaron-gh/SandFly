@@ -117,12 +117,43 @@ class SameItemDrawnAgainTest {
   }
 
   @Test
-  fun focusedNodeItself_isNotDrawnAgain() {
+  fun noNode_isNotTheSameItem() {
+    val record = record(row("28.1", "Gurnoor Brar to Kusal Mendis, no run", list()))
+
+    assertFalse(record.isSameItemDrawnAgain(null))
+  }
+
+  /**
+   * Report 1145: the list binds the focused row's view again with the same text. The node is the
+   * one focused, but focus was taken off it.
+   */
+  @Test
+  fun sameNodeBoundAgainWithTheSameText_isTheSameItem() {
     val focused = row("28.1", "Gurnoor Brar to Kusal Mendis, no run", list())
     val record = record(focused)
 
+    assertTrue(record.isSameItemDrawnAgain(focused))
+  }
+
+  @Test
+  fun sameNodeBoundToAnotherRow_isNotTheSameItem() {
+    val focused = row("28.1", "Gurnoor Brar to Kusal Mendis, no run", list())
+    val record = record(focused)
+    focused.children[0].text = "28.2"
+    focused.children[1].text = "Gurnoor Brar to Kusal Mendis, 1 run"
+
     assertFalse(record.isSameItemDrawnAgain(focused))
-    assertFalse(record.isSameItemDrawnAgain(null))
+  }
+
+  /** The record's node is refreshed in place when focus is restored from it. */
+  @Test
+  fun sameNodeWithChangedState_isNotTheSameItem() {
+    val focused = row("Notifications", "Match updates", list())
+    val record = record(focused)
+    focused.isCheckable = true
+    focused.isChecked = true
+
+    assertFalse(record.isSameItemDrawnAgain(focused))
   }
 
   @Test
