@@ -1873,6 +1873,7 @@
   <string name="title_pref_speech_dictionary">Diccionario de voz</string>
   <string name="speech_dictionary_all_apps">Todas las apps</string>
   <string name="speech_dictionary_all_engines">Todos los motores</string>
+  <string name="speech_dictionary_entry_exists">Este texto ya tiene una entrada</string>
   <plurals name="speech_dictionary_entry_count">
     <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> entrada</item>
     <item quantity="many"><xliff:g id="count" example="12">%d</xliff:g> entradas</item>
@@ -2173,7 +2174,7 @@
     <string name="title_pref_identify_languages_from_words">Identificar idiomas por las palabras</string>
     <string name="title_pref_add_language">Agregar idioma</string>
     <string name="title_pref_remove_language">Quitar idioma</string>
-    <string name="title_pref_script_language">Escritura %1$s</string>
+    <string name="title_pref_script_language">Sistema de escritura %1$s</string>
     <string name="title_pref_screen_on_notification_count">Número de notificaciones</string>
     <plurals name="template_screen_on_notification_count">
         <item quantity="one"><xliff:g id="count" example="1">%d</xliff:g> notificación</item>
