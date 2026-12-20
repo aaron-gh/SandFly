@@ -653,13 +653,22 @@ public class AccessibilityNodeInfoUtils {
       return;
     }
     boolean single = event.getFromIndex() == event.getToIndex();
+    boolean confirmsSingle = single && source.getChildCount() == 1;
     Rect confirmedViewport = null;
-    if (single && source.getChildCount() == 1 && source.isScrollable()) {
+    VerticalRange previous = verticalRange;
+    boolean keep = previous != null && previous.confirmedViewport() != null
+        && previous.list().equals(source);
+    if ((confirmsSingle || keep) && source.isScrollable()) {
       AccessibilityNodeInfoCompat list = AccessibilityNodeInfoCompat.wrap(source);
       if (isPlainViewScrollingWithoutAxis(list)
           && supportsAction(list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
-        confirmedViewport = new Rect();
-        list.getBoundsInScreen(confirmedViewport);
+        Rect viewport = new Rect();
+        list.getBoundsInScreen(viewport);
+        // A later valid vertical scroll can temporarily expose more rows. Its range does not
+        // contradict the axis already confirmed for this same list and viewport.
+        if (confirmsSingle || (keep && matchesConfirmedViewport(previous, list, viewport))) {
+          confirmedViewport = viewport;
+        }
       }
     }
     verticalRange = new VerticalRange(source, single, event.getEventTime(), confirmedViewport);
@@ -682,17 +691,18 @@ public class AccessibilityNodeInfoUtils {
       return false;
     }
     AccessibilityNodeInfoCompat child = node.getChild(0);
-    return isTallVisibleRow(node, child, !last.single(), last);
+    return isTallVisibleRow(node, child, !last.single(), last, /* allowRetained= */ true);
   }
 
   // Scroll events can still describe the preceding frame. In this case only use evidence of
   // the vertical axis, never derive a position from the older range.
   @SuppressWarnings("deprecation")
   private static boolean isTallVisibleRow(AccessibilityNodeInfoCompat node,
-      @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last) {
+      @Nullable AccessibilityNodeInfoCompat child, boolean changing, VerticalRange last,
+      boolean allowRetained) {
     boolean recent = currentMotion(last);
     if (child == null || !child.isVisibleToUser()
-        || (!recent && (changing || last.confirmedViewport() == null
+        || (!recent && (!allowRetained || last.confirmedViewport() == null
             || SystemClock.uptimeMillis() < last.time()))) {
       return false;
     }
@@ -714,8 +724,17 @@ public class AccessibilityNodeInfoUtils {
     }
     // The reader can spend minutes speaking a single tall item. Its list's confirmed axis is
     // still useful after motion stops if the same view and a viewport-filling row remain.
+    boolean retained = covers && matchesConfirmedViewport(last, node, list);
+    if (retained && changing) {
+      LogUtils.d(TAG, "Using the confirmed vertical axis after the visible row range changed.");
+    }
+    return retained;
+  }
+
+  private static boolean matchesConfirmedViewport(
+      VerticalRange last, AccessibilityNodeInfoCompat node, Rect viewport) {
     AccessibilityNodeInfoCompat previous = AccessibilityNodeInfoCompat.wrap(last.list());
-    return covers && list.equals(last.confirmedViewport())
+    return last.list().equals(node.unwrap()) && viewport.equals(last.confirmedViewport())
         && TextUtils.equals(previous.getPackageName(), node.getPackageName())
         && TextUtils.equals(previous.getViewIdResourceName(), node.getViewIdResourceName())
         && TextUtils.equals(previous.getUniqueId(), node.getUniqueId());
@@ -764,7 +783,8 @@ public class AccessibilityNodeInfoUtils {
     }
     VerticalRange last = verticalRange;
     return complete && visible != null && count == node.getChildCount() && last != null
-        && last.list().equals(node.unwrap()) && isTallVisibleRow(node, visible, true, last);
+        && last.list().equals(node.unwrap()) && isTallVisibleRow(node, visible, true, last,
+            /* allowRetained= */ false);
   }
 
 

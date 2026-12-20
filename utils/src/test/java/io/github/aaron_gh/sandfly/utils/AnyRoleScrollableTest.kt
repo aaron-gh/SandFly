@@ -436,6 +436,56 @@ class AnyRoleScrollableTest {
   }
 
   @Test
+  fun aLaterMultiRowRangeDoesNotEraseAConfirmedVerticalAxis() {
+    val child = positioned(Rect(0, 0, 100, 100)).apply {
+      setBoundsInParent(Rect(0, 0, 100, 500))
+    }
+    val list = stackedView(child).apply { viewIdResourceName = "app:id/messages" }
+    val source = AccessibilityNodeInfo.obtain(list.unwrap())
+    shadowOf(source).addChild(child.unwrap())
+    val clock = shadowOf(Looper.getMainLooper())
+    val event = AccessibilityEvent.obtain(AccessibilityEvent.TYPE_VIEW_SCROLLED).apply {
+      fromIndex = 5
+      toIndex = 5
+      itemCount = 10
+      scrollDeltaY = 48
+      scrollDeltaX = 0
+    }
+    fun note(current: AccessibilityNodeInfo = source) {
+      event.eventTime = SystemClock.uptimeMillis()
+      AccessibilityNodeInfoUtils.noteSingleRowScroll(current, event)
+    }
+    try {
+      note()
+      clock.idleFor(Duration.ofMillis(200))
+      event.toIndex = 6
+      note()
+      // A final singleton event with an undefined delta cannot renew the motion time.
+      event.toIndex = 5
+      event.scrollDeltaY = -1
+      note()
+      clock.idleFor(Duration.ofSeconds(2))
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_FORWARD)?.node)
+      assertEquals(list, findAnyRole(child, TraversalStrategy.SEARCH_FOCUS_BACKWARD)?.node)
+
+      // A multi-row frame from an identity that replaced this view cannot inherit its proof.
+      event.toIndex = 6
+      event.scrollDeltaY = 48
+      val replacement = AccessibilityNodeInfo.obtain(source).apply {
+        viewIdResourceName = "app:id/other"
+      }
+      note(replacement)
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(child)
+      note()
+      clock.idleFor(Duration.ofSeconds(2))
+      assertNoScrollTarget(child)
+    } finally {
+      AccessibilityNodeInfoUtils.clearSingleRowScroll()
+    }
+  }
+
+  @Test
   fun aPositionActionDoesNotTurnPagesOrOverlappingViewsIntoRows() {
     val filter = AccessibilityNodeInfoUtils.FILTER_AUTO_SCROLL_ANY_ROLE
     assertFalse(filter.accept(stackedView(item())))
