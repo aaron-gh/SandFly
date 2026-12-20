@@ -668,8 +668,16 @@ public class FocusActionRecord {
    * enabled state, and the same text, its descendants' included, as when it was focused.
    */
   public boolean isSameItemDrawnAgain(@Nullable AccessibilityNodeInfoCompat node) {
+    return node != null && !node.equals(focusedNode) && matchesRecordedItem(node);
+  }
+
+  /** Checks the saved item's text without waiting for a background history capture. */
+  public boolean matchesReadyRecordedItem(@Nullable AccessibilityNodeInfoCompat node) {
+    return !isPathCapturePending() && matchesRecordedItem(node);
+  }
+
+  private boolean matchesRecordedItem(@Nullable AccessibilityNodeInfoCompat node) {
     if (node == null
-        || node.equals(focusedNode)
         || node.getWindowId() != focusedNode.getWindowId()
         || !TextUtils.equals(node.getClassName(), focusedNode.getClassName())
         || !TextUtils.equals(node.getViewIdResourceName(), focusedNode.getViewIdResourceName())

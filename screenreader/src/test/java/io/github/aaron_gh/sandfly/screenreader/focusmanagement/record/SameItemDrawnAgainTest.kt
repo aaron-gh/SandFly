@@ -151,6 +151,25 @@ class SameItemDrawnAgainTest {
   }
 
   @Test
+  fun recoveringAVisibleItemDoesNotWaitForAnUnfinishedHistoryRead() {
+    val focused = Node("Long message", "android.widget.TextView")
+    val pending = ArrayList<Runnable>()
+    val record = FocusActionRecord(
+      focused,
+      FocusActionInfo.builder().setSourceAction(FocusActionInfo.LOGICAL_NAVIGATION).build(),
+      1000,
+      java.util.concurrent.Executor { pending.add(it) },
+      null,
+    )
+    assertTrue(record.isPathCapturePending)
+    assertFalse(record.matchesReadyRecordedItem(focused))
+    pending.single().run()
+    assertTrue(record.matchesReadyRecordedItem(focused))
+    focused.text = "Different message"
+    assertFalse(record.matchesReadyRecordedItem(focused))
+  }
+
+  @Test
   fun itemWithoutText_isNeverTheSameItem() {
     val focused = Node(null, "android.widget.ImageView").apply { list().add(this) }
     val record = record(focused)
