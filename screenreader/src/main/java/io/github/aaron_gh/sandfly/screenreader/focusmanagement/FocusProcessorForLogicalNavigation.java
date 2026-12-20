@@ -4818,34 +4818,40 @@ public class FocusProcessorForLogicalNavigation {
       focusedOrReferenceNodeParent = lastScrolledNodeForNativeMacroGranularity;
     }
 
-    // If we are navigating within a scrollable container with native macro granularity, we want
-    // to make sure we have traversed the scrollable list at least once by auto-scroll before
-    // jumping to an element that is on screen but out of the scrollable container. If the target
-    // inside the scrollable view not found, it would fallback to use the target outside of the
-    // scrollable container.
-    if ((focusedOrReferenceNodeParent != null)
-        && (target != null)
-        && !AccessibilityNodeInfoUtils.hasAncestor(target, focusedOrReferenceNodeParent)) {
-      navigationAction =
-          NavigationAction.Builder.copy(navigationAction).setFallbackTarget(target).build();
-      target = null;
+    if (referenceNode == null
+        || (target != null
+            && focusedOrReferenceNodeParent != null
+            && AccessibilityNodeInfoUtils.hasAncestor(target, focusedOrReferenceNodeParent))) {
+      return false;
     }
 
-    // If we find no target on screen for native macro granularity, we do our best attempt to
-    // scroll to the next screen and place the focus on the new screen if it exists.
-    if (target == null && referenceNode != null) {
-      ScrollableNodeInfo scrollableNodeInfo =
-          ScrollableNodeInfo.findScrollableNodeForDirection(
-              navigationAction.searchDirection,
-              referenceNode,
-              /* includeSelf= */ true,
-              /* rtl= */ WindowUtils.isScreenLayoutRTL(service));
-      if (scrollableNodeInfo != null
-          && autoScroll(scrollableNodeInfo, referenceNode, navigationAction, eventId)) {
-        return true;
-      }
+    boolean rtl = WindowUtils.isScreenLayoutRTL(service);
+    ScrollableNodeInfo scrollableNodeInfo =
+        ScrollableNodeInfo.findScrollableNodeForDirection(
+            navigationAction.searchDirection, referenceNode, /* includeSelf= */ true, rtl);
+    if (scrollableNodeInfo == null && navigationAction.shouldScroll) {
+      // Some apps expose their lists without a list role. Use the same directional and vertical
+      // list checks as item navigation, once the role-based search has found no scrollable node.
+      scrollableNodeInfo =
+          ScrollableNodeInfo.findAnyRoleScrollableNodeForDirection(
+              navigationAction.searchDirection, referenceNode, /* includeSelf= */ false, rtl);
     }
-    return false;
+    if (scrollableNodeInfo == null) {
+      return false;
+    }
+
+    if (target != null) {
+      if (focusedOrReferenceNodeParent == null
+          && (!scrollableNodeInfo.isAnyRole()
+              || AccessibilityNodeInfoUtils.hasAncestor(target, scrollableNodeInfo.getNode()))) {
+        return false;
+      }
+      // Search the current list for another heading, control, etc. before leaving it for a
+      // target on screen. Keep that target for when the list cannot scroll any further.
+      navigationAction =
+          NavigationAction.Builder.copy(navigationAction).setFallbackTarget(target).build();
+    }
+    return autoScroll(scrollableNodeInfo, referenceNode, navigationAction, eventId);
   }
 
   /**
