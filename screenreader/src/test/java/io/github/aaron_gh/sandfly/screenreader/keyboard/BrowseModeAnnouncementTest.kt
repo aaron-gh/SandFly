@@ -8,6 +8,7 @@ import io.github.aaron_gh.sandfly.utils.output.SpeechController.SpeakOptions
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -18,6 +19,11 @@ import org.robolectric.annotation.Config
 @Config(sdk = [35])
 class BrowseModeAnnouncementTest {
   private val context get() = RuntimeEnvironment.getApplication()
+
+  @After
+  fun resetPlayable() {
+    SoundOrSpeech.setPlayable(null)
+  }
 
   private fun feedback() =
     KeyComboManager.browseModeFeedback(
@@ -67,5 +73,14 @@ class BrowseModeAnnouncementTest {
     val part = feedback()
     assertNull(part.speech())
     assertNotNull(part.sound())
+  }
+
+  @Test
+  fun aSoundThatDoesNotPlayIsAlsoSpoken() {
+    setAnnouncement(SoundOrSpeech.SOUND)
+    SoundOrSpeech.setPlayable { it != R.raw.browse_mode_off_v4_2 }
+    val part = feedback()
+    assertEquals("Browse mode off", part.speech()?.text().toString())
+    assertEquals(R.raw.browse_mode_off_v4_2, part.sound()?.resourceId())
   }
 }

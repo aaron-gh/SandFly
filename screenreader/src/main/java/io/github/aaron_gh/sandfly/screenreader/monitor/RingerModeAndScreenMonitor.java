@@ -383,7 +383,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
       } else {
         SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
         final SpannableStringBuilder ttsText = new SpannableStringBuilder();
-        if (SoundOrSpeech.UNLOCKED.speaks(prefs)) {
+        if (SoundOrSpeech.UNLOCKED.speaks(prefs, R.id.unlock)) {
           ttsText.append(service.getString(R.string.value_device_unlocked));
         }
         // With face or fingerprint unlock, the screen-on readout has just read some of them.
@@ -411,18 +411,8 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
 
   private void handleScreenOffInBackgroundThread(EventId eventId) {
     // REFERTO: Do not have any screen off message and any chime for Android Wear.
-    // The screen-off sound plays in every ringer mode, at the volume of SandFly's other sounds; -1
-    // for none.
-    final float soundVolume =
-        isWatch
-                || !SoundOrSpeech.SCREEN_OFF.playsSound(
-                    SharedPreferencesUtils.getSharedPreferences(service))
-            ? -1
-            : 1.0f;
-
-    // The rest uses the speech queue, the event queues and the status, which only the main thread
-    // may use.
-    final float screenOffSoundVolume = soundVolume;
+    // The rest uses the speech queue, the event queues, the status and the feedback controller,
+    // which only the main thread may use.
     mainHandler.post(
         () -> {
           if (isInteractive) {
@@ -451,11 +441,13 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
                       FeedbackItem.FLAG_NO_HISTORY
                           | overMediaFlag(SharedPreferencesUtils.getSharedPreferences(service)));
           Feedback.Part.@Nullable Builder feedback = null;
-          if (screenOffSoundVolume >= 0) {
+          // The screen-off sound plays in every ringer mode, at the volume of SandFly's other
+          // sounds.
+          if (SoundOrSpeech.SCREEN_OFF.playsSound(
+              SharedPreferencesUtils.getSharedPreferences(service))) {
             // The screen-off sound, with the speech after it.
             feedback =
-                Feedback.part()
-                    .setSound(Feedback.Sound.create(R.raw.screen_off, 1.0f, screenOffSoundVolume));
+                Feedback.part().setSound(Feedback.Sound.create(R.raw.screen_off, 1.0f, 1.0f));
             if (ttsText.length() > 0) {
               feedback.speech(ttsText, speakOptions);
             }
@@ -479,7 +471,7 @@ public class RingerModeAndScreenMonitor extends SameThreadBroadcastReceiver
   private SpannableStringBuilder screenOffText() {
     SharedPreferences prefs = SharedPreferencesUtils.getSharedPreferences(service);
     final SpannableStringBuilder ttsText = new SpannableStringBuilder();
-    if (SoundOrSpeech.SCREEN_OFF.speaks(prefs)) {
+    if (SoundOrSpeech.SCREEN_OFF.speaks(prefs, R.raw.screen_off)) {
       ttsText.append(service.getString(R.string.value_screen_off));
     }
     // Only announce the ringer state and the status if we're not in a call.
