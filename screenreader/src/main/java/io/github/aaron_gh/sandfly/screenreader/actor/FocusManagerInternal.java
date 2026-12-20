@@ -1149,8 +1149,8 @@ public class FocusManagerInternal {
       }
     }
     // A list that binds its rows again, as Cricbuzz does while its pages update, takes focus off
-    // the item and shows it as a new node at its place. Spoken again, the item would be read from
-    // the beginning in place of the speech still reading it.
+    // the item and shows it at its place, as a new node or as the same node bound once more. Spoken
+    // again, the item would be read from the beginning in place of the speech still reading it.
     if (!forceMuteFeedback
         && !firstTime
         && type.get() == FocusActionInfo.RESTORED_LAST_FOCUS

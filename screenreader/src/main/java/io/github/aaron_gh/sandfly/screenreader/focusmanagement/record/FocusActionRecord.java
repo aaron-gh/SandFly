@@ -85,6 +85,14 @@ public class FocusActionRecord {
   private final @NonNull FocusActionInfo extraInfo;
   /** Unique id for the node */
   private final String uniqueId;
+  /**
+   * The focused node's checked, selected and enabled state when it was focused. The node itself
+   * can be refreshed later, by a restore of focus from this record.
+   */
+  private final boolean focusedChecked;
+
+  private final boolean focusedSelected;
+  private final boolean focusedEnabled;
 
   private static @Nullable String compoundPackageNameAndUniqueId(
       @Nullable AccessibilityNodeInfoCompat nodeInfo) {
@@ -151,6 +159,9 @@ public class FocusActionRecord {
     this.extraInfo = extraInfo;
     this.actionTime = actionTime;
     this.uniqueId = compoundPackageNameAndUniqueId(focusedNode);
+    focusedChecked = focusedNode.isChecked();
+    focusedSelected = focusedNode.isSelected();
+    focusedEnabled = focusedNode.isEnabled();
   }
 
   /** Constructs FocusActionRecord. Used internally by {@link #copy(FocusActionRecord)}. */
@@ -161,7 +172,10 @@ public class FocusActionRecord {
       @Nullable DeferredPath deferredPath,
       @NonNull FocusActionInfo extraInfo,
       long actionTime,
-      String uniqueId) {
+      String uniqueId,
+      boolean focusedChecked,
+      boolean focusedSelected,
+      boolean focusedEnabled) {
     this.focusedNode = focusedNode;
     this.nodePathDescription = nodePathDescription == null ? null : new NodePathDescription(nodePathDescription);
     this.siblingContext = siblingContext;
@@ -169,6 +183,9 @@ public class FocusActionRecord {
     this.extraInfo = extraInfo;
     this.actionTime = actionTime;
     this.uniqueId = uniqueId;
+    this.focusedChecked = focusedChecked;
+    this.focusedSelected = focusedSelected;
+    this.focusedEnabled = focusedEnabled;
   }
 
   /** Returns an instance of the focused node. */
@@ -322,7 +339,10 @@ public class FocusActionRecord {
         record.deferredPath,
         record.extraInfo,
         record.actionTime,
-        record.uniqueId);
+        record.uniqueId,
+        record.focusedChecked,
+        record.focusedSelected,
+        record.focusedEnabled);
   }
 
   /**
@@ -663,19 +683,19 @@ public class FocusActionRecord {
   }
 
   /**
-   * Whether {@code node} is the focused item drawn again as another node, as a list does when it
-   * binds its rows again: in the same window, with the same class, view ID, checked, selected and
-   * enabled state, and the same text, its descendants' included, as when it was focused.
+   * Whether {@code node} is the focused item drawn again, as a list does when it binds its rows
+   * again, as another node or as the same node bound once more: in the same window, with the same
+   * class, view ID, checked, selected and enabled state, and the same text, its descendants'
+   * included, as when it was focused.
    */
   public boolean isSameItemDrawnAgain(@Nullable AccessibilityNodeInfoCompat node) {
     if (node == null
-        || node.equals(focusedNode)
         || node.getWindowId() != focusedNode.getWindowId()
         || !TextUtils.equals(node.getClassName(), focusedNode.getClassName())
         || !TextUtils.equals(node.getViewIdResourceName(), focusedNode.getViewIdResourceName())
-        || node.isChecked() != focusedNode.isChecked()
-        || node.isSelected() != focusedNode.isSelected()
-        || node.isEnabled() != focusedNode.isEnabled()) {
+        || node.isChecked() != focusedChecked
+        || node.isSelected() != focusedSelected
+        || node.isEnabled() != focusedEnabled) {
       return false;
     }
     Deadline deadline = Deadline.afterSearchTimeLimit();
