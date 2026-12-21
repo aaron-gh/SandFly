@@ -50,6 +50,8 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -86,6 +88,7 @@ class WaitingMovesBatchTest {
     AccessibilityNodeInfoCompat(info(className, actions)) {
     var parentNode: Node? = null
     val children = mutableListOf<Node>()
+    var childReads = 0
 
     override fun getParent(): AccessibilityNodeInfoCompat? = parentNode
 
@@ -95,7 +98,10 @@ class WaitingMovesBatchTest {
 
     override fun getChildCount(): Int = children.size
 
-    override fun getChild(index: Int): AccessibilityNodeInfoCompat? = children[index]
+    override fun getChild(index: Int): AccessibilityNodeInfoCompat? {
+      childReads++
+      return children[index]
+    }
 
     fun add(vararg nodes: Node): Node {
       nodes.forEach {
@@ -233,6 +239,292 @@ class WaitingMovesBatchTest {
 
   private fun runWaitingMoves() {
     shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(50))
+  }
+
+  @Test
+  fun impossibleFirstScrollAheadDoesNotLookForAnotherVisibleRow() {
+    for (forward in listOf(true, false)) {
+      val rows = rows(3)
+      val list = window(rows).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      val nextShown = booleanArrayOf(true)
+      val pivot = rows[1]
+
+      assertNull(processor.planScrollAhead(pivot, 48, forward, false, nextShown))
+      assertFalse(nextShown[0])
+      val firstReads = list.childReads
+      assertEquals(0, firstReads)
+
+      list.childReads = 0
+      assertNull(processor.planScrollAhead(pivot, 48, forward, true, nextShown))
+      assertTrue(nextShown[0])
+      assertTrue(list.childReads > firstReads)
+    }
+  }
+
+  @Test
+  fun impossibleFirstPageDoesNotReadTheListWhenNoNeighborIsVisible() {
+    for (forward in listOf(true, false)) {
+      val pivot = rows(1).single()
+      val list = window(listOf(pivot)).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      val nextShown = booleanArrayOf(false)
+      assertNull(processor.planScrollAhead(pivot, 48, forward, false, nextShown))
+      assertFalse(nextShown[0])
+      assertEquals(0, list.childReads)
+
+      assertNull(processor.planScrollAhead(pivot, 48, forward, true, nextShown))
+      assertFalse(nextShown[0])
+      assertTrue(list.childReads > 0)
+    }
+  }
+
+  @Test
+  fun unsafeMeasuredFirstPageSkipsOtherItemsInBothDirections() {
+    for (forward in listOf(true, false)) {
+      val rows = rows(3)
+      val list = window(rows).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      try {
+        FocusProcessorForLogicalNavigation.learnPage(list, 980, true, false)
+        assertEquals(980, FocusProcessorForLogicalNavigation.learnedPage(list))
+        val nextShown = booleanArrayOf(false)
+        list.childReads = 0
+        assertNull(processor.planScrollAhead(rows[1], 48, forward, false, nextShown))
+        assertFalse(nextShown[0])
+        assertEquals(0, list.childReads)
+
+        assertNull(processor.planScrollAhead(rows[1], 48, forward, true, nextShown))
+        assertTrue(nextShown[0])
+        assertTrue(list.childReads > 0)
+        assertEquals(980, FocusProcessorForLogicalNavigation.learnedPage(list))
+      } finally {
+        FocusProcessorForLogicalNavigation.forgetPage(list)
+      }
+    }
+  }
+
+  @Test
+  fun firstScrollAheadStillPlansASafeMeasuredPageInBothDirections() {
+    for (forward in listOf(true, false)) {
+      val rows = rows(2)
+      rows[0].setBoundsInScreen(Rect(0, 0, 200, 150))
+      rows[1].setBoundsInScreen(Rect(0, 850, 200, 1000))
+      val list = window(rows).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      try {
+        FocusProcessorForLogicalNavigation.learnPage(list, 750, true, false)
+        val nextShown = booleanArrayOf(false)
+        val pivot = if (forward) rows.last() else rows.first()
+        val plan = processor.planScrollAhead(pivot, 48, forward, false, nextShown)
+        assertEquals(list, plan?.list)
+        assertEquals(750, plan?.pagePx)
+        assertEquals(
+          if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+          else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD,
+          plan?.scrollAction,
+        )
+        assertFalse(nextShown[0])
+      } finally {
+        FocusProcessorForLogicalNavigation.forgetPage(list)
+      }
+    }
+  }
+
+  @Test
+  fun unmeasuredPageCanStillScrollAheadOfATallItem() {
+    for (forward in listOf(true, false)) {
+      val row = rows(1).single()
+      row.setBoundsInScreen(
+        if (forward) Rect(0, 800, 200, 1200) else Rect(0, -200, 200, 150)
+      )
+      val list = window(listOf(row)).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      val nextShown = booleanArrayOf(false)
+      val plan = processor.planScrollAhead(row, 48, forward, false, nextShown)
+      assertEquals(list, plan?.list)
+      assertEquals(0, plan?.pagePx)
+      assertFalse(nextShown[0])
+    }
+  }
+
+  @Test
+  fun safeFirstPageStillChecksWhetherTheNextItemIsAlreadyVisible() {
+    for (forward in listOf(true, false)) {
+      val rows = rows(3)
+      rows[0].setBoundsInScreen(Rect(0, 100, 200, 250))
+      rows[1].setBoundsInScreen(Rect(0, 300, 200, 700))
+      rows[2].setBoundsInScreen(Rect(0, 750, 200, 900))
+      val list = window(rows).children.single()
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+      try {
+        FocusProcessorForLogicalNavigation.learnPage(list, 550, true, false)
+        val nextShown = booleanArrayOf(false)
+        list.childReads = 0
+        assertNull(processor.planScrollAhead(rows[1], 48, forward, false, nextShown))
+        assertTrue(nextShown[0])
+        assertTrue(list.childReads > 0)
+      } finally {
+        FocusProcessorForLogicalNavigation.forgetPage(list)
+      }
+    }
+  }
+
+  @Test
+  fun editableAndWebFocusStillDeclineScrollAheadBeforeReadingListItems() {
+    val pivot = rows(1).single().apply { setBoundsInScreen(Rect(0, 800, 200, 1000)) }
+    val list = window(listOf(pivot)).children.single()
+    FocusProcessorForLogicalNavigation.forgetPage(list)
+    try {
+      FocusProcessorForLogicalNavigation.learnPage(list, 700, true, false)
+      val nextShown = booleanArrayOf(false)
+      assertEquals(list, processor.planScrollAhead(pivot, 48, true, false, nextShown)?.list)
+
+      pivot.isEditable = true
+      list.childReads = 0
+      assertNull(processor.planScrollAhead(pivot, 48, true, false, nextShown))
+      assertFalse(nextShown[0])
+      assertEquals(0, list.childReads)
+
+      pivot.isEditable = false
+      pivot.unwrap().addAction(AccessibilityNodeInfo.ACTION_NEXT_HTML_ELEMENT)
+      assertNull(processor.planScrollAhead(pivot, 48, true, false, nextShown))
+      assertFalse(nextShown[0])
+      assertEquals(0, list.childReads)
+    } finally {
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+    }
+  }
+
+  @Test
+  fun firstScrollAheadStillForgetsAnOverlongMeasuredPage() {
+    val row = rows(1).single()
+    row.setBoundsInScreen(Rect(0, 810, 200, 960))
+    val list = window(listOf(row)).children.single()
+    FocusProcessorForLogicalNavigation.forgetPage(list)
+    try {
+      FocusProcessorForLogicalNavigation.learnPage(list, 990, true, false)
+      list.setBoundsInScreen(Rect(0, 0, 200, 960))
+      assertEquals(990, FocusProcessorForLogicalNavigation.learnedPage(list))
+      val nextShown = booleanArrayOf(false)
+      assertNull(processor.planScrollAhead(row, 48, true, false, nextShown))
+      assertEquals(0, FocusProcessorForLogicalNavigation.learnedPage(list))
+      assertFalse(nextShown[0])
+    } finally {
+      FocusProcessorForLogicalNavigation.forgetPage(list)
+    }
+  }
+
+  /** Sends a newly focused node through the actual scroll-ahead handler. */
+  private fun scheduleScrollAhead(node: Node, forward: Boolean) {
+    ReflectionHelpers.setStaticField(
+      FocusProcessorForLogicalNavigation::class.java,
+      "lastScrollEventUptime",
+      SystemClock.uptimeMillis() - ScrollAhead.QUIET_MS,
+    )
+    ReflectionHelpers.setField(
+      processor, "lastLogicalDirection", if (forward) SEARCH_FOCUS_FORWARD else SEARCH_FOCUS_BACKWARD
+    )
+    ReflectionHelpers.setField(processor, "lastLogicalDirectionUptime", SystemClock.uptimeMillis())
+    val ahead = ReflectionHelpers.getField<ScrollAhead>(processor, "scrollAhead")
+    ReflectionHelpers.callInstanceMethod<Unit>(
+      ahead, "onFocused",
+      ReflectionHelpers.ClassParameter.from(AccessibilityNodeInfoCompat::class.java, node),
+    )
+  }
+
+  @Test
+  fun scrollAheadActuallyMovesAPageAndPreparesTheNextItemWhenItAppears() {
+    val wasEnabled = ReflectionHelpers.getStaticField<Boolean>(ScrollAhead::class.java, "enabled")
+    val oldCallback = ReflectionHelpers.getStaticField<Runnable?>(ScrollAhead::class.java, "onNextItemShown")
+    try {
+      ScrollAhead.setEnabled(true)
+      for (forward in listOf(true, false)) {
+        feedback.clear()
+        var prepared = 0
+        ScrollAhead.setOnNextItemShown { prepared++ }
+        val pivot = rows(1).single()
+        pivot.setBoundsInScreen(
+          if (forward) Rect(0, 800, 200, 1000) else Rect(0, 0, 200, 200)
+        )
+        val list = window(listOf(pivot)).children.single()
+        FocusProcessorForLogicalNavigation.forgetPage(list)
+        try {
+          FocusProcessorForLogicalNavigation.learnPage(list, 700, true, false)
+          scheduleScrollAhead(pivot, forward)
+          shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1))
+
+          val page = scrolls().single()
+          assertEquals(list, page.nodeCompat())
+          assertEquals(ScrollActionRecord.SCROLL_AHEAD, page.source())
+          assertEquals(
+            if (forward) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD
+            else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD,
+            page.nodeAction(),
+          )
+          assertEquals(0, prepared)
+
+          // The page reveals the neighbor. Another page would now carry the current focus off
+          // screen, but the follow-up check must still see and prepare the revealed neighbor.
+          pivot.setBoundsInScreen(
+            if (forward) Rect(0, 100, 200, 300) else Rect(0, 700, 200, 900)
+          )
+          val neighbor = rows(1).single().apply {
+            text = "Revealed row"
+            setBoundsInScreen(Rect(0, 400, 200, 600))
+          }
+          neighbor.parentNode = list
+          list.children.add(if (forward) list.children.size else 0, neighbor)
+          shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(250))
+
+          assertEquals(1, scrolls().size)
+          assertTrue(focusTargets().isEmpty())
+          assertEquals(1, prepared)
+        } finally {
+          ScrollAhead.cancelAll("test")
+          FocusProcessorForLogicalNavigation.forgetPage(list)
+        }
+      }
+    } finally {
+      ScrollAhead.cancelAll("test")
+      ScrollAhead.setOnNextItemShown(oldCallback)
+      ScrollAhead.setEnabled(wasEnabled)
+    }
+  }
+
+  @Test
+  fun turningOffScrollAheadOrStartingATouchCancelsTheScheduledFirstPlan() {
+    val wasEnabled = ReflectionHelpers.getStaticField<Boolean>(ScrollAhead::class.java, "enabled")
+    try {
+      for (turnOff in listOf(true, false)) {
+        ScrollAhead.setEnabled(true)
+        val pivot = rows(1).single().apply { setBoundsInScreen(Rect(0, 800, 200, 1000)) }
+        val list = window(listOf(pivot)).children.single()
+        try {
+          FocusProcessorForLogicalNavigation.learnPage(list, 700, true, false)
+          list.childReads = 0
+          scheduleScrollAhead(pivot, true)
+          if (turnOff) {
+            ScrollAhead.setEnabled(false)
+            // A new focus while the setting is off must not schedule another attempt either.
+            scheduleScrollAhead(pivot, true)
+          } else {
+            ScrollAhead.onAccessibilityEvent(
+              AccessibilityEvent.obtain(AccessibilityEvent.TYPE_TOUCH_INTERACTION_START)
+            )
+          }
+          shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(250))
+          assertEquals(0, list.childReads)
+          assertTrue(scrolls().isEmpty())
+        } finally {
+          ScrollAhead.cancelAll("test")
+          FocusProcessorForLogicalNavigation.forgetPage(list)
+        }
+      }
+    } finally {
+      ScrollAhead.cancelAll("test")
+      ScrollAhead.setEnabled(wasEnabled)
+    }
   }
 
   @Test

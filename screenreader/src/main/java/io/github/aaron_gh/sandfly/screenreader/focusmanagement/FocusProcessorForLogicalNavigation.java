@@ -473,12 +473,14 @@ public class FocusProcessorForLogicalNavigation {
   /**
    * Returns how to scroll the list of {@code focused} forward so that the next item comes on
    * screen while a part of the focused item stays, or null if it shouldn't scroll. {@code
-   * nextShown} gets whether the reason is that the next item is on screen already.
+   * nextShown} gets whether the reason is that the next item is on screen already. This is needed
+   * once {@code pageScrolled} is true, to prepare the next swipe after scrolling ahead.
    */
   @Nullable ScrollAheadPlan planScrollAhead(
       AccessibilityNodeInfoCompat focused,
       int minRemainPx,
       boolean forward,
+      boolean pageScrolled,
       boolean[] nextShown) {
     nextShown[0] = false;
     @SearchDirection
@@ -511,8 +513,21 @@ public class FocusProcessorForLogicalNavigation {
     }
     Rect itemBounds = new Rect();
     (item != null ? item : focused).getBoundsInScreen(itemBounds);
-    // Another item on screen past this one: the next swipe needn't scroll. Checked first, as it
-    // reads no more than the list's children.
+    if (!pageScrolled) {
+      // On the first attempt, a rejected page ends scrolling ahead. We only need to know
+      // that the next item appeared after a page has moved, to prepare its reading order.
+      // Leave an overlong saved page to the existing code that forgets it.
+      Rect listBounds = new Rect();
+      list.getBoundsInScreen(listBounds);
+      int page = learnedPage(list);
+      if (page <= listBounds.height()
+          && !staysAfterPage(itemBounds, listBounds, page, minRemainPx, forward)) {
+        LogUtils.d(TAG, "Scroll ahead: skip checking items before the first page; no safe page.");
+        return null;
+      }
+    }
+    // Another item on screen past this one: the next swipe needn't scroll. Check the list's
+    // children before searching its reading order.
     if (item != null && hasItemBeyond(list, item, itemBounds, forward, /* header= */ null)) {
       nextShown[0] = true;
       return null;

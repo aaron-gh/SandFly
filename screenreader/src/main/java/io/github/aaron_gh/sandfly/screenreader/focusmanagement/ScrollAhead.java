@@ -277,7 +277,7 @@ public final class ScrollAhead {
     int minRemainPx =
         Math.round(MIN_REMAIN_DP * navigationDensity());
     @Nullable ScrollAheadPlan plan =
-        navigation.planScrollAhead(node, minRemainPx, forward, nextShown);
+        navigation.planScrollAhead(node, minRemainPx, forward, pages > 0, nextShown);
     if (plan == null) {
       if (nextShown[0] && pages > 0) {
         LogUtils.d(
