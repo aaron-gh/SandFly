@@ -6372,15 +6372,30 @@ public class FocusProcessorForLogicalNavigation {
 
   /** Receives scroll events already attributed to their action by the scroll interpreter. */
   public static void onFocusedRowRevealScroll(ScrollActionRecord record, int deltaX, int deltaY) {
+    onFocusedRowRevealScroll(record, deltaX, deltaY, -1, -1, -1);
+  }
+
+  public static void onFocusedRowRevealScroll(
+      ScrollActionRecord record, int deltaX, int deltaY, int fromIndex, int toIndex, int itemCount) {
     FocusProcessorForLogicalNavigation processor = current;
     // A view can reuse the first row's ID at the other end of the list. Its
     // change in bounds can then have the opposite sign to the actual scroll.
     if (processor != null && processor.trackedCallback != null
         && processor.trackedCallback == processor.scrollCallback
         && record.autoScrolledTime >= processor.lastAutoScrollUptime
-        && record.scrolledNodeMatches(processor.listAtScrollStart)
-        && deltaX == 0 && deltaY != DELTA_UNDEFINED && deltaY != 0) {
-      processor.trackedCallback.listDeltaY = deltaY;
+        && record.scrolledNodeMatches(processor.listAtScrollStart)) {
+      if (deltaX == 0 && deltaY != DELTA_UNDEFINED && deltaY != 0) {
+        processor.trackedCallback.listDeltaY = deltaY;
+      }
+      IndexedTallRowMotion motion = processor.trackedCallback.indexedTallRowMotion;
+      if (motion != null) {
+        if (record.userAction == ScrollActionRecord.ACTION_AUTO_SCROLL
+            && ScrollActionRecord.FOCUS.equals(record.scrollSource)) {
+          motion.note(record, deltaX, deltaY, fromIndex, toIndex, itemCount);
+        } else {
+          processor.trackedCallback.indexedTallRowMotion = null;
+        }
+      }
     }
     FocusedRowReveal reveal = processor == null ? null : processor.focusedRowReveal;
     if (reveal == null || reveal.record != record || !reveal.valid) {
@@ -7338,6 +7353,9 @@ public class FocusProcessorForLogicalNavigation {
     /** Whether the pivot filled the list when the scroll started, so no new item comes soon. */
     boolean pivotFillsList;
 
+    /** The fresh list for a frame in which the initially partial indexed row now fills it. */
+    @Nullable AccessibilityNodeInfoCompat indexedTallRowFrame;
+
     /** Whether the row structure or identity ruled out the neighboring-row search. */
     boolean rejectedTwoRows;
 
@@ -7417,6 +7435,13 @@ public class FocusProcessorForLogicalNavigation {
         }
       }
       roomBefore = leavesRoomPast(itemBounds, listBounds, itemsComeBelow);
+      callback.indexedTallRowMotion = null;
+      if (BuildVersionUtils.isAtLeastT() && !pivotFillsList && headerToPass == null
+          && itemParent.equals(scrollable)
+          && pivot.equals(pivotItem) && callback.sourceAction.inputMode == INPUT_MODE_TOUCH
+          && isMoveToNextOrPreviousItem(callback.sourceAction)) {
+        callback.indexedTallRowMotion = indexedTallRowMotion(scrollable, pivot, itemsComeBelow);
+      }
       // Parts of an item cut off by the edge, such as the buttons of a card, can be added to the
       // tree only as they come on screen.
       // A row partly under a header is cut off by the header.
@@ -7732,6 +7757,7 @@ public class FocusProcessorForLogicalNavigation {
    * focused the next item.
    */
   private boolean focusNextItemIfShown(ScrollTrack track, long elapsed) {
+    track.indexedTallRowFrame = null;
     // This runs every frame while the list moves, when each request waits for the app's next frame.
     // A frame that can't read what it needs in this time looks again later, or the list's stop does.
     long frameStart = SystemClock.uptimeMillis();
@@ -7773,6 +7799,12 @@ public class FocusProcessorForLogicalNavigation {
     }
     boolean childrenChanged = !children.equals(track.children);
     track.children = children;
+    IndexedTallRowMotion motion = track.callback.indexedTallRowMotion;
+    if (motion != null && motion.slowed() && cleared && itemsRead && list.equals(track.itemParent)
+        && children.size() == 1 && children.get(0).equals(track.pivotItem)
+        && singleIndexedTallRow(rowParent, children.get(0), motion.row, motion.count)) {
+      track.indexedTallRowFrame = rowParent;
+    }
     // An item already attached off screen comes on screen without changing the children; the
     // pivot's item then leaves room past it in the list.
     Rect itemBounds = null;
@@ -9071,6 +9103,121 @@ public class FocusProcessorForLogicalNavigation {
   }
 
   /**
+   * Tracks two consecutive scroll events from the same action, both showing the same focused
+   * indexed row alone. The content must move in the direction the swipe scrolled it.
+   */
+  @VisibleForTesting
+  static final class IndexedTallRowMotion {
+    final int row;
+    final int count;
+    private final boolean below;
+    private @Nullable ScrollActionRecord scrollRecord;
+    private int previousStep;
+    private int step;
+
+    IndexedTallRowMotion(int row, int count, boolean below) {
+      this.row = row;
+      this.count = count;
+      this.below = below;
+    }
+
+    void note(ScrollActionRecord record, int deltaX, int deltaY, int fromIndex, int toIndex,
+        int itemCount) {
+      // The actor can reuse an instance ID when it retries a scroll, but creates a new record.
+      if (scrollRecord != record) {
+        scrollRecord = record;
+        step = 0;
+      }
+      previousStep = step;
+      step =
+          deltaX == 0 && deltaY != DELTA_UNDEFINED && (below ? deltaY > 0 : deltaY < 0)
+                  && fromIndex == row && toIndex == row && itemCount == count
+              ? Math.abs(deltaY) : 0;
+    }
+
+    boolean slowed() {
+      return previousStep > 0 && step > 0 && trackerSlowed(step, previousStep, true);
+    }
+  }
+
+  /** Only a direct, labeled row taller than an indexed vertical list needs these events. */
+  private static @Nullable IndexedTallRowMotion indexedTallRowMotion(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, boolean below) {
+    if (!isIndexedRecyclerList(list)) {
+      return null;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    return item != null && collection != null
+            && isTallIndexedRow(list, row, item.getRowIndex(), collection.getRowCount())
+        ? new IndexedTallRowMotion(item.getRowIndex(), collection.getRowCount(), below) : null;
+  }
+
+  @SuppressWarnings("deprecation") // Bounds in parent give the unclipped height.
+  private static boolean isTallIndexedRow(AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat row, int index, int count) {
+    if (index < 0 || index >= count || count <= 1 || !isIndexedRecyclerList(list)
+        || !row.isVisibleToUser() || row.isEditable() || row.isScrollable()
+        || (!hasText(row.getText()) && !hasText(row.getContentDescription()))) {
+      return false;
+    }
+    CollectionInfoCompat collection = list.getCollectionInfo();
+    CollectionItemInfoCompat item = row.getCollectionItemInfo();
+    if (collection == null || item == null || collection.getRowCount() != count
+        || item.getRowIndex() != index || item.getRowSpan() != 1 || item.getColumnSpan() != 1
+        || item.getColumnIndex() != 0) {
+      return false;
+    }
+    Rect view = new Rect();
+    Rect full = new Rect();
+    list.getBoundsInScreen(view);
+    row.getBoundsInParent(full);
+    return !view.isEmpty() && full.height() > view.height();
+  }
+
+  /** A complete fresh frame agrees with the scroll events and the row covers the list. */
+  @VisibleForTesting
+  static boolean singleIndexedTallRow(AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat row, int reportedRow, int reportedCount) {
+    if (list.getChildCount() != 1 || !isTallIndexedRow(list, row, reportedRow, reportedCount)
+        || hasExplicitRowOrder(row)) {
+      return false;
+    }
+    Rect view = new Rect();
+    Rect shown = new Rect();
+    list.getBoundsInScreen(view);
+    row.getBoundsInScreen(shown);
+    return shown.contains(view);
+  }
+
+  /**
+   * A row may first fill the list during this scroll. Apply the same existing slowdown check
+   * only after confirming the row is still focused and has not been recycled. The usual search
+   * then checks for every next stop, including parts of the row and other items.
+   */
+  private boolean newlyFillingIndexedRowCanSettle(ScrollTrack track) {
+    IndexedTallRowMotion motion = track.callback.indexedTallRowMotion;
+    AccessibilityNodeInfoCompat list = track.indexedTallRowFrame;
+    if (motion == null || list == null || !motion.slowed() || track.sideways
+        || !list.equals(track.scrollable) || track.actionCountAtStart != scrollActionCount
+        || !list.equals(listAtScrollStart)
+        || ScrollEventInterpreter.directTouchSince(lastAutoScrollUptime)) {
+      return false;
+    }
+    // If the original row disappeared or changed, leave the rest of the scroll to its usual checks.
+    track.callback.indexedTallRowMotion = null;
+    AccessibilityNodeInfoCompat pivot = AccessibilityNodeInfoCompat.obtain(track.callback.pivot);
+    if (!pivot.refresh() || !pivot.isAccessibilityFocused()
+        || !TextUtils.equals(track.callback.pivot.getText(), pivot.getText())
+        || !TextUtils.equals(track.callback.pivot.getContentDescription(), pivot.getContentDescription())
+        || !singleIndexedTallRow(list, pivot, motion.row, motion.count)) {
+      return false;
+    }
+    LogUtils.d(TAG, "The indexed row came to fill the list and its own scroll slowed down.");
+    return true;
+  }
+
+  /**
    * Reads the followed node again, and continues the navigation once the list has slowed down.
    * Reads one node per check and searches nothing meanwhile.
    */
@@ -9100,8 +9247,13 @@ public class FocusProcessorForLogicalNavigation {
               elapsed, events, uptime - lastScrollEventUptime, scrollOfOneEventList);
       // A pivot taller than the list shows no next item until the list stops; its scroll events
       // show it slowing down sooner than the quiet time after them.
-      if (state == LIST_MOVING && track.pivotFillsList && events > 0 && !listStillMoving()) {
-        state = LIST_STOPPED;
+      boolean continuedWhileSlowing = false;
+      if (state == LIST_MOVING && events > 0
+          && (track.pivotFillsList || track.indexedTallRowFrame != null) && !listStillMoving()) {
+        continuedWhileSlowing = !track.pivotFillsList && newlyFillingIndexedRowCanSettle(track);
+        if (track.pivotFillsList || continuedWhileSlowing) {
+          state = LIST_STOPPED;
+        }
       }
       // The event reports the exact edge, and the refreshed node can only scroll back.
       // Continue with the usual search without waiting for other scroll events to go quiet.
@@ -9125,11 +9277,15 @@ public class FocusProcessorForLogicalNavigation {
       if (deltaY == 0 && reachedScrollViewEnd) {
         deltaY = scrollViewEnd.expectedDeltaY;
       }
-      learnPage(
-          track.scrollable,
-          Math.abs(deltaY),
-          track.quietAtStart,
-          scrollActionCount != track.actionCountAtStart);
+      // A slowing row can still move a little further. Do not teach scrolling ahead a page size
+      // from an unfinished page.
+      if (!continuedWhileSlowing) {
+        learnPage(
+            track.scrollable,
+            Math.abs(deltaY),
+            track.quietAtStart,
+            scrollActionCount != track.actionCountAtStart);
+      }
       learnOneEventList(track.scrollable, events, uptime - lastScrollEventUptime, deltaY);
       LogUtils.d(
           TAG,
@@ -12620,6 +12776,8 @@ public class FocusProcessorForLogicalNavigation {
 
     // The last vertical movement attributed to this scroll of this list.
     private int listDeltaY;
+
+    private @Nullable IndexedTallRowMotion indexedTallRowMotion;
 
     private boolean assumeScrollSuccess;
 

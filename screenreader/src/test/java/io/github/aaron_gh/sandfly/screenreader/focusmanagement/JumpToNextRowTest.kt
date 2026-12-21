@@ -611,6 +611,84 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun indexedTallRowRequiresACompleteFrameAndTheCurrentReportedIndex() {
+    val list = node().apply {
+      className = "androidx.recyclerview.widget.RecyclerView"
+      setCollectionInfo(AccessibilityNodeInfoCompat.CollectionInfoCompat.obtain(10, 1, false))
+    }
+    val row = node(list).apply {
+      setCollectionItemInfo(
+        AccessibilityNodeInfoCompat.CollectionItemInfoCompat.obtain(2, 1, 0, 1, false)
+      )
+      contentDescription = "long item"
+      setBoundsInParent(Rect(0, 0, 100, 240))
+      setBoundsInScreen(Rect(0, 0, 100, 100))
+    }
+    fun eligible(index: Int = 2, count: Int = 10) =
+      FocusProcessorForLogicalNavigation.singleIndexedTallRow(list, row, index, count)
+    assertTrue(eligible())
+    assertFalse(eligible(3))
+    assertFalse(eligible(count = 9))
+    row.setBoundsInScreen(Rect(0, 0, 100, 85))
+    assertFalse(eligible())
+    row.setBoundsInScreen(Rect(10, 0, 100, 100))
+    assertFalse(eligible())
+    row.setBoundsInScreen(Rect(0, 0, 100, 100))
+    row.setBoundsInParent(Rect(0, 0, 100, 100))
+    assertFalse(eligible())
+    row.setBoundsInParent(Rect(0, 0, 100, 240))
+    row.contentDescription = null
+    assertFalse(eligible())
+    row.contentDescription = "long item"
+    node(list)
+    assertFalse(eligible())
+  }
+
+  @Test
+  fun indexedTallRowMustSlowWithinTheSameRowAndAction() {
+    val motion = FocusProcessorForLogicalNavigation.IndexedTallRowMotion(2, 10, true)
+    val list = node()
+    fun record(id: Int) = ScrollActionRecord(id, null, list,
+      ScrollActionRecord.ACTION_AUTO_SCROLL, SystemClock.uptimeMillis(), ScrollActionRecord.FOCUS)
+    val first = record(7)
+    val next = record(8)
+    fun event(delta: Int, scroll: ScrollActionRecord = first,
+      from: Int = 2, to: Int = 2, count: Int = 10) {
+      motion.note(scroll, 0, delta, from, to, count)
+    }
+    event(500)
+    assertFalse(motion.slowed())
+    event(100)
+    assertTrue(motion.slowed())
+    event(10, to = 3)
+    assertFalse(motion.slowed())
+    event(500)
+    assertFalse(motion.slowed())
+    event(40, count = 11)
+    assertFalse(motion.slowed())
+    event(400)
+    event(-30)
+    assertFalse(motion.slowed())
+    event(500)
+    event(50, scroll = next)
+    assertFalse(motion.slowed())
+    event(10, scroll = next)
+    assertTrue(motion.slowed())
+    // A continuation can reuse an instance ID. It is still a new action.
+    val retry = record(8)
+    event(2, scroll = retry)
+    assertFalse(motion.slowed())
+
+    val backward = FocusProcessorForLogicalNavigation.IndexedTallRowMotion(5, 10, false)
+    val back = record(9)
+    backward.note(back, 0, -500, 5, 5, 10)
+    backward.note(back, 0, -80, 5, 5, 10)
+    assertTrue(backward.slowed())
+    backward.note(back, 1, -8, 5, 5, 10)
+    assertFalse(backward.slowed())
+  }
+
+  @Test
   fun keepsUnknownAndOversizedRowsOutOfThePreviousViewport() {
     assertEquals(-1, PreviousListRows.previousViewportAnchor(17, 1966, mapOf(16 to 239)))
     assertEquals(-1, PreviousListRows.previousViewportAnchor(17, 1966, mapOf(17 to 1966)))
