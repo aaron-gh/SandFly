@@ -72,7 +72,7 @@ On a watch, the SandFly menu item is named **Turn off**.
 
 ### SandFly turned off by Phone Manager {#pause-phone-manager}
 
-On OPPO and realme phones with ColorOS 17, Phone Manager can turn off SandFly when a SandFly window covers the screen, such as **Hide screen**, the SandFly menu or the **Actions** menu. To add SandFly to Phone Manager's allowed list:
+On OPPO, realme and OnePlus phones, Phone Manager can turn off SandFly when a SandFly window covers the screen, such as **Hide screen**, the SandFly menu or the **Actions** menu. To add SandFly to Phone Manager's allowed list:
 
 1. Open **Phone Manager**.
 2. Go to **Viruses & risks** > **Block suspicious app activities**.
