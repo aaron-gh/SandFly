@@ -19,6 +19,7 @@ package io.github.aaron_gh.sandfly.screenreader.interpreters;
 import static android.view.accessibility.AccessibilityNodeInfo.FOCUS_INPUT;
 import static io.github.aaron_gh.sandfly.utils.monitor.InputModeTracker.INPUT_MODE_TOUCH;
 
+import android.os.SystemClock;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
@@ -76,6 +77,30 @@ public class InputFocusInterpreter
 
   public static void setLastKeyDownTime(long eventTime) {
     lastKeyDownTime = eventTime;
+  }
+
+  /** List in which SandFly selected a row to scroll it, and when, in uptime milliseconds. */
+  private static volatile @Nullable AccessibilityNodeInfoCompat ownSelectionList;
+
+  private static volatile long ownSelectionTime = 0;
+
+  /**
+   * Records that SandFly selects a row of {@code list} to scroll it. Selection events from that
+   * list for {@link #INPUT_FOCUS_ACTION_TIMEOUT} ms don't move accessibility focus.
+   */
+  public static void noteOwnSelection(AccessibilityNodeInfoCompat list) {
+    ownSelectionList = list;
+    ownSelectionTime = SystemClock.uptimeMillis();
+  }
+
+  private static boolean isOwnSelection(
+      AccessibilityEvent event, AccessibilityNodeInfoCompat selected) {
+    AccessibilityNodeInfoCompat list = ownSelectionList;
+    long timeDiff = event.getEventTime() - ownSelectionTime;
+    return list != null
+        && timeDiff >= 0L
+        && timeDiff < INPUT_FOCUS_ACTION_TIMEOUT
+        && (selected.equals(list) || AccessibilityNodeInfoUtils.hasAncestor(selected, list));
   }
 
   /** Listens to target view changes. */
@@ -326,6 +351,10 @@ public class InputFocusInterpreter
         && followsInputFocus(event)) {
       // Selected items can report a scroll-induced selection late, just like input focus.
       // Keep navigation that already placed focus after this event was generated.
+      if (isOwnSelection(event, selectedNode)) {
+        LogUtils.d(TAG, "Ignore TYPE_VIEW_SELECTED event from a row SandFly selected to scroll.");
+        return;
+      }
       if (selectionSuperseded(event, selectedNode)) {
         LogUtils.d(TAG, "Ignore TYPE_VIEW_SELECTED event superseded by a swipe in the same list.");
         return;

@@ -619,6 +619,15 @@ class Actors {
                     scroll.source(),
                     scroll.timeout(),
                     eventId);
+        case SELECT_ROW ->
+            success &=
+                scroller.selectRow(
+                    scroll.nodeCompat(),
+                    scroll.nodeToMoveOnScreen(),
+                    scroll.source(),
+                    scroll.timeout(),
+                    scroll.autoScrollAttempt(),
+                    eventId);
         default -> {
           // Do nothing.
         }

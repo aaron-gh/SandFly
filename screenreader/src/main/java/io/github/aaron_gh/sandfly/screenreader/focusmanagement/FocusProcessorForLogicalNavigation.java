@@ -92,6 +92,7 @@ import io.github.aaron_gh.sandfly.screenreader.focusmanagement.action.Navigation
 import io.github.aaron_gh.sandfly.screenreader.gesture.LauncherFling;
 import io.github.aaron_gh.sandfly.screenreader.gesture.PdfViewSwipe;
 import io.github.aaron_gh.sandfly.screenreader.gesture.SidewaysSwipe;
+import io.github.aaron_gh.sandfly.screenreader.interpreters.InputFocusInterpreter;
 import io.github.aaron_gh.sandfly.screenreader.screenelements.ScreenElements;
 import io.github.aaron_gh.sandfly.screenreader.selector.VerticalNavigation;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
@@ -6927,6 +6928,116 @@ public class FocusProcessorForLogicalNavigation {
     }
   }
 
+  /**
+   * Scrolls a ListView that keeps a selected row, as it does outside touch mode (with a hardware
+   * keyboard), by moving that selection. Such a list puts its selected row back on screen at each
+   * layout, which undoes a page scroll or a jump. Forward, selects the focused row, which the list
+   * moves to the top. Back, selects the focused row and shows the row before it.
+   *
+   * @return whether the list scrolls this way; false for other lists and for rows without
+   *     {@code ACTION_SELECT}, which scroll as usual
+   */
+  private boolean scrollBySelectingRows(
+      AccessibilityNodeInfoCompat list,
+      AccessibilityNodeInfoCompat pivot,
+      @SearchDirection int direction,
+      NavigationAction navigationAction,
+      NavigationAction supportedNavigationAction,
+      EventId eventId) {
+    if (!keepsSelectedRow(list)) {
+      return false;
+    }
+    AccessibilityNodeInfoCompat row = childHolding(list, pivot);
+    if (row == null) {
+      return false;
+    }
+    boolean forward = direction == SEARCH_FOCUS_FORWARD || direction == SEARCH_FOCUS_DOWN;
+    boolean canSelect =
+        !row.isSelected()
+            && AccessibilityNodeInfoUtils.supportsAction(
+                row, AccessibilityNodeInfoCompat.ACTION_SELECT);
+    if (forward) {
+      if (!canSelect) {
+        LogUtils.d(TAG, "The list keeps a selected row; the focused row can't be selected.");
+        return false;
+      }
+      Rect pivotBefore = new Rect();
+      pivot.getBoundsInScreen(pivotBefore);
+      long autoScrollUptimeBefore = lastAutoScrollUptime;
+      scrollCallback = new AutoScrollCallback(this, navigationAction, pivot);
+      boolean selected =
+          pipeline.returnFeedback(
+              eventId,
+              Feedback.scrollBySelectingRow(list, row, navigationAction.autoScrollAttempt));
+      if (!selected) {
+        dropFailedScrollCallback(autoScrollUptimeBefore);
+        return false;
+      }
+      LogUtils.i(
+          TAG,
+          "Selecting %s, as the list keeps a selected row at each layout.",
+          rowDescription(row));
+      AutoScrollCallback callback = scrollCallback;
+      callback.isJump = true;
+      lastScrollWasJump = true;
+      earlyScrollCheckHandler.post(
+          () -> checkScrollEarly(callback, list, pivotBefore, eventId, EARLY_JUMP_RETRIES));
+      return true;
+    }
+    CollectionItemInfoCompat info = row.getCollectionItemInfo();
+    if (info == null
+        || info.getRowIndex() <= 0
+        || !AccessibilityNodeInfoUtils.supportsAction(
+            list, AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.getId())) {
+      return false;
+    }
+    if (canSelect) {
+      // Keeps the selected row on screen while the list shows the row before this one.
+      InputFocusInterpreter.noteOwnSelection(list);
+      pipeline.returnFeedback(
+          eventId, Feedback.nodeAction(row, AccessibilityNodeInfoCompat.ACTION_SELECT));
+    }
+    LogUtils.i(
+        TAG, "The list keeps a selected row; showing the row before the selected focused row.");
+    return jumpToRow(list, pivot, info.getRowIndex() - 1, supportedNavigationAction, eventId);
+  }
+
+  /**
+   * Returns whether {@code list} is a ListView with a selected row on screen that it reports
+   * through {@code ACTION_CLEAR_SELECTION}. A ListView has one only outside touch mode.
+   */
+  @VisibleForTesting
+  static boolean keepsSelectedRow(AccessibilityNodeInfoCompat list) {
+    if (!TextUtils.equals(list.getClassName(), "android.widget.ListView")) {
+      return false;
+    }
+    int count = Math.min(list.getChildCount(), MAX_LIST_CHILDREN_CHECKED);
+    for (int i = 0; i < count; i++) {
+      AccessibilityNodeInfoCompat child = list.getChild(i);
+      if (child != null
+          && child.isSelected()
+          && AccessibilityNodeInfoUtils.supportsAction(
+              child, AccessibilityNodeInfoCompat.ACTION_CLEAR_SELECTION)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Returns the child of {@code list} that is or holds {@code node}, or null. */
+  private static @Nullable AccessibilityNodeInfoCompat childHolding(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat node) {
+    AccessibilityNodeInfoCompat item = node;
+    for (int depth = 0; item != null && depth <= MAX_ITEM_DEPTH; depth++) {
+      AccessibilityNodeInfoCompat parent = item.getParent();
+      if (list.equals(parent)) {
+        return item;
+      }
+      item = parent;
+    }
+    return null;
+  }
+
   /** Attempts to scroll based on the specified {@link NavigationAction}. */
   private boolean autoScroll(
       @NonNull ScrollableNodeInfo scrollableNodeInfo,
@@ -6953,6 +7064,13 @@ public class FocusProcessorForLogicalNavigation {
     // of that scroll, past the rows between: page it instead. For a plain ListView, a position
     // request can replace an automatic reveal of the same list.
     AccessibilityNodeInfoCompat list = scrollableNodeInfo.getNode();
+    if (navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
+        && navigationAction.targetType == NavigationTarget.TARGET_DEFAULT
+        && navigationAction.autoScrollAttempt == 0
+        && scrollBySelectingRows(
+            list, pivot, supportedDirection, navigationAction, supportedNavigationAction, eventId)) {
+      return true;
+    }
     boolean itemSwipe = navigationAction.inputMode == INPUT_MODE_TOUCH
         && isMoveToNextOrPreviousItem(navigationAction);
     if (navigationAction.actionType == NavigationAction.DIRECTIONAL_NAVIGATION
