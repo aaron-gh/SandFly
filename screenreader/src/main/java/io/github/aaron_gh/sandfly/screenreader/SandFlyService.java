@@ -6812,7 +6812,8 @@ public class SandFlyService extends AccessibilityServiceCompat
             || getString(R.string.sandfly_off_timestamp).equals(key)
             || PREF_HAS_TRAINING_FINISHED.equals(key)
             || PREF_HAS_ONBOARDING_FINISHED.equals(key)
-            || DirectTouchSettings.PREF_SEEN.equals(key)) {
+            || DirectTouchSettings.PREF_SEEN.equals(key)
+            || SelectorController.isCurrentSettingKey(this, key)) {
           return;
         }
         // Settings profiles write many settings at once, and reload them once afterwards.

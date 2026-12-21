@@ -1664,6 +1664,15 @@ public class SelectorController implements UserInputEventListener {
     return CursorGranularity.DEFAULT;
   }
 
+  /**
+   * Whether {@code key} is the preference that holds the reading control in use. It changes each
+   * time focus moves to an item that switches the reading control automatically, and no other
+   * setting is loaded from it, so a change of it needs no reload of the settings or gestures.
+   */
+  public static boolean isCurrentSettingKey(Context context, @Nullable String key) {
+    return context.getString(R.string.pref_current_selector_setting_key).equals(key);
+  }
+
   /** Gets the current setting from the preference. */
   public static Setting getCurrentSetting(Context context) {
     return getCurrentSetting(context, SharedPreferencesUtils.getSharedPreferences(context));

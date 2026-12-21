@@ -111,6 +111,7 @@ import io.github.aaron_gh.sandfly.screenreader.commands.Commands;
 import io.github.aaron_gh.sandfly.screenreader.compositor.GestureShortcutProvider;
 import io.github.aaron_gh.sandfly.screenreader.flags.FeatureFlagReader;
 import io.github.aaron_gh.sandfly.screenreader.preference.PreferencesActivityUtils;
+import io.github.aaron_gh.sandfly.screenreader.selector.SelectorController;
 import io.github.aaron_gh.sandfly.utils.FeatureSupport;
 import io.github.aaron_gh.sandfly.utils.FormFactorUtils;
 import io.github.aaron_gh.sandfly.utils.Logger;
@@ -7428,6 +7429,7 @@ public class GestureShortcutMapping implements GestureShortcutProvider {
   private final OnSharedPreferenceChangeListener sharedPreferenceChangeListener =
       (prefs, key) -> {
         if (SandFlySharedPreferencesUtils.isKeyComboPreference(key)
+            || SelectorController.isCurrentSettingKey(context, key)
             || SettingsProfiles.isWriting()) {
           return;
         }
