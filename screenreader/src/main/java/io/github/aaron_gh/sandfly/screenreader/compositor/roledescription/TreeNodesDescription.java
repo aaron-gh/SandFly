@@ -29,6 +29,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.compositor.AccessibilityNodeFeedbackUtils;
@@ -71,6 +72,12 @@ public class TreeNodesDescription {
 
   /** Whether links are read as part of the web element being described. */
   private boolean readWebLinks;
+
+  /**
+   * Whether children that aren't visible to the user are read, for a focused item that says nothing
+   * without them; see {@link #readsHiddenChildren}.
+   */
+  private boolean readHiddenChildren;
 
   public TreeNodesDescription(
       Context context,
@@ -116,6 +123,14 @@ public class TreeNodesDescription {
     }
     int descriptionOrder = globalVariables.getDescriptionOrder();
     CharSequence treeDescription = treeDescriptionWithLabel(node, event, shouldIterateChildren);
+    if (TextUtils.isEmpty(treeDescription) && readsHiddenChildren(node, event)) {
+      readHiddenChildren = true;
+      try {
+        treeDescription = treeDescriptionWithLabel(node, event, shouldIterateChildren);
+      } finally {
+        readHiddenChildren = false;
+      }
+    }
     CharSequence disabledState = AccessibilityNodeFeedbackUtils.getDisabledStateText(node, context);
     CharSequence readOnlyState = AccessibilityNodeFeedbackUtils.getReadOnlyStateText(node, context);
     CharSequence disabledStateOrReadOnlyState =
@@ -396,6 +411,7 @@ public class TreeNodesDescription {
           } else {
             boolean isVisible =
                 AccessibilityNodeInfoUtils.isVisible(childNode)
+                    || readHiddenChildren
                     || (globalVariables.isDescribingSwipeTarget() && isOffScreen(childNode))
                     || isCoveredBySystemBar(node, childNode);
             boolean isAccessibilityFocusable =
@@ -630,6 +646,26 @@ public class TreeNodesDescription {
     }
     return SystemBarCover.isCovered(
         child, parentBounds, SystemBarCover.systemBarBounds((AccessibilityService) context));
+  }
+
+  /**
+   * Whether {@code node}, which says nothing from its children that are visible, is described again
+   * with the ones that aren't: a focused item on screen whose text is all in children the app
+   * reports as not visible, such as an app row at the bottom edge of the Google Play Store's
+   * Updates list (report #1156). A swipe asks the app to scroll such an item into view before
+   * focusing it, but an app can leave it where it is, and touch scrolls nothing. Lists, grids and
+   * pagers are left out: their hidden children are other items or pages.
+   */
+  @VisibleForTesting
+  static boolean readsHiddenChildren(
+      AccessibilityNodeInfoCompat node, @Nullable AccessibilityEvent event) {
+    if (event == null
+        || event.getEventType() != AccessibilityEvent.TYPE_VIEW_ACCESSIBILITY_FOCUSED
+        || !node.isVisibleToUser()) {
+      return false;
+    }
+    int role = Role.getRole(node);
+    return role != Role.ROLE_LIST && role != Role.ROLE_GRID && role != Role.ROLE_PAGER;
   }
 
   private static boolean isOffScreen(AccessibilityNodeInfoCompat node) {
