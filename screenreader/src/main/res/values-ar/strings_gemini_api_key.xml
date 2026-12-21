@@ -60,4 +60,18 @@
     <string name="ai_provider_siliconflow">SiliconFlow</string>
     <string name="ai_service_control_none">لم يتم إعداد أي خدمة ذكاء اصطناعي</string>
     <string name="ai_service_control_one">تم إعداد خدمة ذكاء اصطناعي واحدة فقط</string>
+    <!-- Summary of the Gemini model setting on Automatic when the fallback model is not Automatic. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_model_no_fallback">تلقائي: Gemini Flash</string>
+    <!-- Title of the setting, and of its list, for the Gemini fallback model. [CHAR LIMIT=40] -->
+    <string name="title_pref_gemini_fallback_model">النموذج البديل لـ Gemini</string>
+    <!-- Summary of the Gemini fallback model setting on Automatic. [CHAR LIMIT=NONE] -->
+    <string name="summary_pref_gemini_fallback_model_automatic">تلقائي: Gemini Flash-Lite</string>
+    <!-- Spoken when the other AI service answers a request with an HTTP error that has no explanation. [CHAR LIMIT=NONE] -->
+    <string name="ai_service_error_with_code">تعذّر على خدمة الذكاء الاصطناعي الرد، الخطأ <xliff:g id="http_status" example="400">%1$d</xliff:g>.</string>
+    <!-- Spoken when the other AI service answers a request with an HTTP error and the service's explanation, which is often in English. [CHAR LIMIT=NONE] -->
+    <string name="ai_service_error_with_details">تعذّر على خدمة الذكاء الاصطناعي الرد، الخطأ <xliff:g id="http_status" example="400">%1$d</xliff:g>: <xliff:g id="details" example="This model does not support image input.">%2$s</xliff:g></string>
+    <!-- Setting in AI services: the language that AI answers, descriptions and voice command replies are written in. [CHAR LIMIT=40] -->
+    <string name="title_pref_ai_answer_language">لغة إجابات الذكاء الاصطناعي</string>
+    <!-- Choice of Language of AI answers: answers are in the language of the question, or for a description, of the text on the screen or in the image. [CHAR LIMIT=NONE] -->
+    <string name="ai_answer_language_source">لغة السؤال أو النص</string>
 </resources>
