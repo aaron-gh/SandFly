@@ -441,6 +441,26 @@ public abstract class Feedback {
                 .build());
   }
 
+  /**
+   * Selects {@code row} of {@code list}, recorded as an auto-scroll of the list: a ListView lays out
+   * again with its selected row at the top.
+   */
+  public static Part.Builder scrollBySelectingRow(
+      AccessibilityNodeInfoCompat list, AccessibilityNodeInfoCompat row, int autoScrollAttempt) {
+    return Part.builder()
+        .setScroll(
+            Scroll.builder()
+                .setAction(Action.SELECT_ROW)
+                .setNodeCompat(list)
+                .setNodeToMoveOnScreen(row)
+                .setUserAction(ScrollActionRecord.ACTION_AUTO_SCROLL)
+                .setNodeAction(AccessibilityNodeInfoCompat.ACTION_SELECT)
+                .setSource(ScrollActionRecord.FOCUS)
+                .setTimeout(ScrollTimeout.SCROLL_TIMEOUT_LONG)
+                .setAutoScrollAttempt(autoScrollAttempt)
+                .build());
+  }
+
   public static Focus.Builder focus(
       AccessibilityNodeInfoCompat target, FocusActionInfo focusActionInfo) {
     return Focus.builder()
@@ -1775,6 +1795,8 @@ public abstract class Feedback {
       SCROLL,
       CANCEL_TIMEOUT,
       ENSURE_ON_SCREEN,
+      /** Selects the row in {@link #nodeToMoveOnScreen()}, recorded as a scroll of its list. */
+      SELECT_ROW,
       RESET_SCROLL_RECORDS,
     }
 
