@@ -246,7 +246,7 @@
     <string name="notification_type_media">Відтворення медіа</string>
     <string name="notification_bluetooth_any">Будь-який пристрій</string>
     <string name="notification_wifi_hint">Назва мережі</string>
-    <string name="notification_choose_app">Виберіть програму</string>
+    <string name="notification_choose_app">Вибрати додаток</string>
     <string name="notification_time_start">Від</string>
     <string name="notification_time_end">До</string>
     <string name="notification_time_days">Дні</string>

@@ -23,7 +23,7 @@
   <string name="voice_commands_recents">Нещодавні</string>
   <string name="voice_commands_find">Знайти</string>
   <string name="voice_commands_search">Пошук</string>
-  <string name="voice_commands_search_for">Пошук за словами:</string>
+  <string name="voice_commands_search_for">Пошук за словами</string>
   <string name="voice_commands_next_heading">Наступний заголовок</string>
   <string name="voice_commands_next_control">Наступний елемент керування</string>
   <string name="voice_commands_next_link">Наступне посилання</string>
@@ -61,13 +61,13 @@
   <string name="voice_commands_paste">@android:string/paste</string>
   <string name="voice_commands_notification">Сповіщення</string>
   <string name="voice_commands_notifications">Сповіщення</string>
-  <string name="voice_commands_verbosity_parameter">Рівень деталізації: %s</string>
+  <string name="voice_commands_verbosity_parameter">Деталізація %s</string>
   <string name="voice_commands_parameter_verbosity">%s деталізація</string>
-  <string name="voice_commands_change_verbosity_to_parameter">Змінити деталізацію на \"%s\"</string>
-  <string name="voice_commands_navigation_by_parameter">Крок навігації: %s</string>
-  <string name="voice_commands_parameter_navigation">Крок навігації: %s</string>
-  <string name="voice_commands_parameter_granularity">Рівень деталізації: %s</string>
-  <string name="voice_commands_read_by_parameter">Читати по: %s</string>
+  <string name="voice_commands_change_verbosity_to_parameter">Змінити деталізацію на «%s»</string>
+  <string name="voice_commands_navigation_by_parameter">Крок навігації %s</string>
+  <string name="voice_commands_parameter_navigation">Крок навігації %s</string>
+  <string name="voice_commands_parameter_granularity">Рівень деталізації %s</string>
+  <string name="voice_commands_read_by_parameter">Читати %s</string>
   <string name="voice_commands_back">Назад</string>
   <string name="voice_commands_go_back">Повернутися</string>
   <string name="voice_commands_home">Головний екран</string>
@@ -104,7 +104,7 @@
   <string name="voice_commands_help_reading_controls_title">@string/shortcut_title_reading_control</string>
   <string name="voice_commands_help_reading_controls_description">Змінити спосіб читання контенту на цьому екрані</string>
   <string name="voice_commands_help_next">Наступний [заголовок]</string>
-  <string name="voice_commands_help_navigation">Деталізація на рівні [слово]</string>
+  <string name="voice_commands_help_navigation">Крок навігації [слова]</string>
   <string name="voice_commands_help_speech_rate">Говорити [швидше]</string>
   <string name="voice_commands_help_verbosity">[Низька] деталізація</string>
   <string name="voice_commands_help_next_description">Перейти до наступного заголовка, елемента керування, списку чи орієнтира</string>

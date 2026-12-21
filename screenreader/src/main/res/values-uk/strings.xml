@@ -6,7 +6,7 @@
   <string name="sandfly_preferences_title">Налаштування SandFly</string>
   <string name="tts_preferences_title">Синтез мовлення</string>
   <string name="language_options">Мови</string>
-  <string name="spoken_language">Мова голосових підказок</string>
+  <string name="spoken_language">Мова озвучення</string>
   <string name="actions">Дії</string>
   <string name="system_actions">Системні дії</string>
   <string name="sandfly_preferences_subtitle">Версія %1$s</string>
@@ -31,21 +31,21 @@
   <string name="title_pref_speech_volume">Гучність мовлення</string>
   <string name="title_pref_verbose_scroll_announcement">Завжди озвучувати кількість елементів списку</string>
   <string name="summary_pref_verbose_scroll_announcement">Після кожного прокручування озвучує, які елементи показано</string>
-  <string name="title_pref_cover_proximity_sensor">Зупиняти мовлення, коли прикрито датчик відстані</string>
+  <string name="title_pref_cover_proximity_sensor">Зупиняти мовлення, коли прикрито датчик наближення</string>
   <string name="title_pref_phonetic_letters">Озвучення літер із прикладами</string>
-  <string name="summary_pref_phonetic_letters">Вибираючи клавіші клавіатури або переходячи між окремими символами, ви чутимете кожну літеру з прикладом, як-от: \"г, готель\"</string>
+  <string name="summary_pref_phonetic_letters">Вибираючи клавіші клавіатури або переходячи між окремими символами, ви чутимете кожну літеру з прикладом, як-от: «г, годинник»</string>
   <string name="title_pref_punctuation">Озвучувати розділові знаки й символи</string>
   <string name="punctuation_all">Усі</string>
   <string name="punctuation_most">Більшість</string>
   <string name="punctuation_some">Деякі</string>
-  <string name="title_pref_count_repeated_symbols">Рахувати повторювані символи</string>
+  <string name="title_pref_count_repeated_symbols">Підраховувати повторювані символи</string>
   <string name="learn_more">Докладніше</string>
   <string name="title_pref_capital_letters">Великі букви</string>
   <string name="capital_letters_nothing">Нічого не робити</string>
-  <string name="capital_letters_speak_capital">Казати \"велика літера\"</string>
-  <string name="capital_letters_change_pitch">Змінювати висоту звуку</string>
+  <string name="capital_letters_speak_capital">Казати «велика літера»</string>
+  <string name="capital_letters_change_pitch">Змінювати висоту тону</string>
   <string name="capital_letters_sound_feedback">Відтворювати звуковий сигнал</string>
-  <string name="title_pref_a11y_hints">Увімкнути голосові підказки</string>
+  <string name="title_pref_a11y_hints">Озвучувати підказки щодо використання</string>
   <string name="summary_pref_a11y_hints">Після опису елемента повідомляти, як ним користуватися</string>
   <string name="pref_speak_container_element_positions_title">Озвучувати інформацію про контейнер</string>
   <string name="pref_speak_time_title">Озвучувати час</string>
@@ -164,7 +164,7 @@
   <string name="keycombo_menu_global_adjust_reading_settings_previous">Збільшити значення параметра керування читанням</string>
   <string name="keycombo_menu_global_adjust_reading_setting_next">Зменшити значення параметра керування читанням</string>
   <string name="keycombo_menu_global_hide_or_show_screen">Приховати або показати екран</string>
-  <string name="keycombo_menu_global_toggle_key_combo_pass_through_once">Безпосередній перехід до системи</string>
+  <string name="keycombo_menu_global_toggle_key_combo_pass_through_once">Передати системі наступну комбінацію клавіш</string>
   <string name="keycombo_menu_global_speech_volume_increase">Збільшити гучність мовлення</string>
   <string name="keycombo_menu_global_speech_volume_decrease">Зменшити гучність мовлення</string>
   <string name="keycombo_menu_global_refocus_current_node">Озвучити елемент у фокусі</string>
@@ -256,7 +256,7 @@
   <string name="cannot_paste_feedback">Виберіть текст, який потрібно вставити.</string>
   <string name="cannot_cut_feedback">Виділіть текст, який потрібно вирізати.</string>
   <string name="cannot_delete_feedback">Виділіть текст, який потрібно видалити.</string>
-  <string name="message_in_reset_keymap_confirm_dialog">Відновити стандартні клавіші швидкого доступу для цієї прив’язки клавіш? Цю дію не можна відмінити.</string>
+  <string name="message_in_reset_keymap_confirm_dialog">Відновити типові комбінації клавіш для цієї прив’язки клавіш? Цю дію не можна скасувати.</string>
   <string name="reset_button_in_reset_keymap_confirm_dialog">Скинути</string>
   <string name="template_keycombo_menu_browse_mode_command">%1$s у режимі перегляду</string>
   <string name="keycombo_unassigned">Не призначено</string>
@@ -385,7 +385,7 @@
   <string name="shortcut_print_node_tree">Друкувати дерево вузлів</string>
   <string name="shortcut_print_performance_stats">Друкувати статистику продуктивності</string>
   <string name="shortcut_first_in_screen">Перейти до першого елемента на екрані</string>
-  <string name="shortcut_voice_commands">Увімкнути голосові команди</string>
+  <string name="shortcut_voice_commands">Почати голосову команду</string>
   <string name="shortcut_last_in_screen">Перейти до останнього елемента на екрані</string>
   <string name="shortcut_enable_dimming">Приховати екран</string>
   <string name="shortcut_disable_dimming">Показати екран</string>
@@ -399,7 +399,7 @@
   <string name="shortcut_show_language_options">Змінити мову озвучення</string>
   <string name="shortcut_select_next_setting">Наступний елемент керування читанням</string>
   <string name="shortcut_select_previous_setting">Попередній елемент керування читанням</string>
-  <string name="shortcut_pass_through_next">Універсальний системний жест</string>
+  <string name="shortcut_pass_through_next">Передати системі наступний жест</string>
   <string name="shortcut_a11y_button">Кнопка функцій доступності</string>
   <string name="shortcut_a11y_button_long_press">Утримувати кнопку функцій доступності</string>
   <string name="shortcut_selected_setting_next_action">Перемістити елемент керування читанням униз або вперед</string>
@@ -541,7 +541,7 @@
   <string name="summary_row">Переходити між рядками в таблиці</string>
   <string name="summary_column">Переходити між стовпцями в таблиці</string>
   <string name="summary_granularity_default">Читати по одному рядку</string>
-  <string name="summary_speech_rate">Змінити швидкість мовлення SandFly</string>
+  <string name="summary_speech_rate">Змінити темп мовлення SandFly</string>
   <string name="summary_selector_menu_verbosity">Налаштувати озвучення клавіш, підказок тощо</string>
   <string name="summary_selector_menu_punctuation">Укажіть, чи потрібно озвучувати розділові знаки й символи</string>
   <string name="summary_language">Вибрати мову озвучення з-поміж доступних для синтезу мовлення</string>
@@ -577,7 +577,7 @@
   <string name="title_pref_shortcut_up_and_right">Провести пальцем угору, потім праворуч</string>
   <string name="title_pref_shortcut_right_and_down">Провести пальцем праворуч, потім униз</string>
   <string name="title_pref_shortcut_1finger_3tap">Потрійний дотик</string>
-  <string name="title_pref_shortcut_1finger_4tap">Чотири дотики</string>
+  <string name="title_pref_shortcut_1finger_4tap">Четверний дотик</string>
   <string name="title_pref_shortcut_right_and_up">Провести пальцем праворуч, потім угору</string>
   <string name="title_pref_shortcut_left_and_down">Провести пальцем ліворуч, потім униз</string>
   <string name="title_pref_shortcut_left_and_up">Провести пальцем ліворуч, потім угору</string>
@@ -625,8 +625,8 @@
   <string name="gesture_name_3finger_3tap_hold">Три дотики й утримування 3 пальцями</string>
   <string name="title_pref_shortcut_fingerprint_up">Провести вгору на сканері відбитків</string>
   <string name="title_pref_shortcut_fingerprint_down">Провести вниз на сканері відбитків</string>
-  <string name="title_pref_shortcut_fingerprint_left">Провести вліво на сканері відбитків</string>
-  <string name="title_pref_shortcut_fingerprint_right">Провести вправо на сканері відбитків</string>
+  <string name="title_pref_shortcut_fingerprint_left">Провести ліворуч на сканері відбитків</string>
+  <string name="title_pref_shortcut_fingerprint_right">Провести праворуч на сканері відбитків</string>
   <string name="title_pref_version_code">Код версії</string>
   <string name="value_type_confirmation_double_tap">Утримувати будь-яку клавішу, а потім двічі торкнутися її</string>
   <string name="value_type_confirmation_lift_to_type">Утримувати й відпустити клавішу з літерами; двічі торкнутися іншу</string>
@@ -807,7 +807,7 @@
   <string name="dialog_message_voice_commands">Нижче перелічено кілька доступних команд.\n\n• «Копіювати»\n• «Читати від елемента у фокусі»\n• «Знайти [зберегти]»\n• «Говорити [швидше]»\n• «Налаштування SandFly»\n\nСкажіть «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>», щоб побачити список усіх голосових команд</string>
   <string name="start_voice_command">Використовувати голосові команди</string>
   <string name="dialog_title_pass_through_mode">Використовувати системні жести замість жестів SandFly</string>
-  <string name="dialog_message_pass_through_mode">Коли ви почуєте сигнал, то зможете виконати системний жест, який не підтримується в SandFly. Цей жест називається \"універсальним\".</string>
+  <string name="dialog_message_pass_through_mode">Коли ви почуєте сигнал, то зможете виконати системний жест, який не підтримується в SandFly. Такий жест SandFly передає системі.</string>
   <string name="hint_pass_through_mode_on_for_keyboard_shortcuts">Натискання наступної клавіші ігнорується</string>
   <string name="screen_search_hint_type_search_screen">Пошук на екрані</string>
   <string name="screen_search_hint_type_search_headings">Пошук заголовків</string>
@@ -819,7 +819,7 @@
   <string name="sandfly_notification_channel_description">Канал сповіщень SandFly</string>
   <string name="speech_pitch_maximum">Найвища висота тону мовлення</string>
   <string name="speech_pitch_minimum">Найнижча висота тону мовлення</string>
-  <string name="reset_speech_rate_and_pitch">Скинути швидкість і тон мовлення</string>
+  <string name="reset_speech_rate_and_pitch">Скинути темп і висоту тону мовлення</string>
   <string name="punctuation_state">Озвучення пунктуації %1$s</string>
   <string name="audio_focus_state">Приглушення звуків додатків: %1$s</string>
   <string name="sound_feedback_state">Звуковий відгук %1$s</string>
@@ -897,7 +897,7 @@
   <string name="announcing_text_formatting_option2">Додайте елемент керування читанням для форматування тексту, щоб вмикати або вимикати озвучення змін у форматуванні.</string>
   <string name="announcing_text_formatting_middle">Нижче наведено приклад форматованого тексту, щоб ви могли спробувати цю функцію.</string>
   <string name="announcing_text_formatting_tail">Щоб змінити спосіб озвучення форматованого тексту, виберіть %1$s.</string>
-  <string name="text_formatting_options_settings_path">\"Налаштування SandFly\" &gt; \"Деталізація\" &gt; \"Опції форматування тексту\"</string>
+  <string name="text_formatting_options_settings_path">«Налаштування SandFly» &gt; «Деталізація» &gt; «Опції форматування тексту»</string>
   <string name="text_formatting_options_settings_path_tts">«Налаштування SandFly», потім «Деталізація», а тоді — «Опції форматування тексту»</string>
   <string name="announcing_text_formatiing_sample">&lt;b&gt;Жирний&lt;/b&gt; текст — гучний і піднесений,
     &lt;br&gt;А &lt;u&gt;підкреслений&lt;/u&gt; — як шепіт легесенький.&lt;br&gt;
@@ -1271,7 +1271,7 @@
   <string name="summary_text_formatting_selector">Укажіть, чи потрібно озвучувати, як відформатовано текст (жирний шрифт, курсив тощо)</string>
   <string name="title_text_formatting_verbosity_options">Опції форматування тексту</string>
   <string name="title_text_formatting_options">Опції форматування</string>
-  <string name="header_text_formatting_options">Сповіщення про форматування тексту</string>
+  <string name="header_text_formatting_options">Оголошення про форматування тексту</string>
   <string name="title_formatting_optoin_bold">Жирний</string>
   <string name="title_formatting_optoin_italic">Курсив</string>
   <string name="title_formatting_optoin_underline">Підкреслений</string>
@@ -1280,8 +1280,8 @@
   <string name="title_formatting_optoin_text_color_hex">Шістнадцяткове значення кольору тексту</string>
   <string name="title_formatting_optoin_text_size">Розмір тексту</string>
   <string name="title_formatting_optoin_font_family">Сімейство шрифтів</string>
-  <string name="title_text_formatting_announcement_mode">Стиль сповіщень</string>
-  <string name="title_text_formatting_announcement_mode_description">Якщо озвучення ввімкнено, ви чутимете такі оголошення, як \"початок жирного шрифту, заголовок, кінець жирного шрифту\"</string>
+  <string name="title_text_formatting_announcement_mode">Стиль оголошень</string>
+  <string name="title_text_formatting_announcement_mode_description">Якщо озвучення ввімкнено, ви чутимете такі оголошення, як «початок жирного шрифту, заголовок, кінець жирного шрифту»</string>
   <string name="pref_text_formatting_announcement_mode_speech_and_sound">Мовлення й звук</string>
   <string name="pref_text_formatting_announcement_mode_speech">Лише мовлення</string>
   <string name="pref_text_formatting_announcement_mode_sound">Лише звук</string>
@@ -1304,7 +1304,7 @@
   <string name="sandfly_speech_bubble_label">@string/sandfly_label</string>
   <string name="close_string">Закрити</string>
   <string name="sandfly_label">SandFly</string>
-    <string name="title_pref_tts_engine">Синтез мовлення</string>
+  <string name="title_pref_tts_engine">Синтезатор мовлення</string>
     <string name="title_pref_system_tts_settings">Системні налаштування синтезу мовлення</string>
     <string name="title_selector_vertical_navigation">Вертикальна навігація</string>
     <string name="summary_selector_vertical_navigation">Перехід до елемента нижче або вище, минаючи інші елементи рядка</string>
@@ -1342,7 +1342,7 @@
     <string name="voice_profile_delete_confirm">Видалити <xliff:g id="name" example="Reading">%1$s</xliff:g>?</string>
     <string name="voice_profile_delete">Видалити</string>
     <string name="summary_pref_tts_engine_default">Типовий системний</string>
-    <string name="title_pref_speech_pitch">Висота мовлення</string>
+  <string name="title_pref_speech_pitch">Висота тону мовлення</string>
     <string name="title_pref_speech_stream">Аудіоканал SandFly</string>
     <string name="summary_selector_speech_stream">Перемикання між гучністю спеціальних можливостей, медіа, дзвінка та розмови</string>
     <string name="speech_stream_accessibility">Спеціальні можливості: гучність</string>
@@ -1367,14 +1367,14 @@
     <string name="category_expanded">Розгорнутий розділ</string>
     <string name="title_pref_speak_nav_bar_buttons">Озвучення кнопок панелі навігації</string>
     <string name="template_setting_limit"><xliff:g id="limit" example="Minimum">%1$s</xliff:g>, <xliff:g id="value" example="0.15 seconds">%2$s</xliff:g></string>
-    <string name="template_battery_level">Акумулятор <xliff:g id="battery_level" example="73">%1$s</xliff:g> відсотків</string>
-    <string name="template_battery_level_unknown">Рівень заряду батареї невідомий</string>
+  <string name="template_battery_level">Рівень заряду акумулятора: <xliff:g id="battery_level" example="73">%1$s</xliff:g>%%</string>
+  <string name="template_battery_level_unknown">Рівень заряду акумулятора невідомий</string>
     <string name="value_charger_connected">Зарядний пристрій підключено</string>
-    <string name="title_pref_screen_announcements">Увімкнення і вимкнення екрана</string>
+  <string name="title_pref_screen_announcements">Увімкнення й вимкнення екрана</string>
     <string name="summary_pref_screen_announcements">Виберіть, що SandFly говорить, коли екран вимикається або вмикається, а також коли телефон розблоковано</string>
     <string name="title_pref_screen_announcements_over_media">Озвучувати під час відтворення медіа</string>
     <string name="title_screen_announcements_screen_off">Коли екран вимикається</string>
-    <string name="title_screen_announcements_screen_on">Коли екран увімкнеться</string>
+  <string name="title_screen_announcements_screen_on">Коли екран вмикається</string>
     <string name="title_screen_announcements_unlock">Коли телефон розблоковано</string>
     <string name="title_pref_announce_time">Час</string>
     <string name="title_pref_announce_ringer_mode">Режим дзвінка</string>
@@ -1392,11 +1392,11 @@
     <string name="summary_pref_speakerphone_needs_permission">Потрібен дозвіл, який Android не надає читачам екрана. Щоб надати його, виконайте цю команду через adb або Shizuku, а потім поверніться на цей екран: %1$s</string>
     <string name="action_copy_command">Копіювати команду</string>
     <string name="command_copied">Команду скопійовано</string>
-    <string name="title_pref_speech_control">Дозволити іншим програмам озвучувати текст</string>
+  <string name="title_pref_speech_control">Дозволити іншим додаткам озвучувати текст</string>
     <string name="summary_pref_speech_control">Дозволені додатки можуть промовляти текст голосом SandFly. Поки пристрій заблоковано, текст промовляють лише додатки, яким це також дозволено на заблокованому пристрої.</string>
-    <string name="title_pref_speech_control_sound">Відтворювати звук перед мовленням інших програм</string>
+  <string name="title_pref_speech_control_sound">Відтворювати звук перед мовленням інших додатків</string>
     <string name="speech_control_apps_category">Додатки</string>
-    <string name="speech_control_no_apps">Жодна програма ще не підключилася.</string>
+  <string name="speech_control_no_apps">Жоден додаток ще не підключився.</string>
     <string name="speech_control_ask_title">Дозволити <xliff:g id="app" example="Tasker">%1$s</xliff:g> говорити через SandFly?</string>
     <string name="speech_control_allow">Дозволити</string>
     <string name="speech_control_deny">Не дозволяти</string>
@@ -1406,9 +1406,9 @@
     <string name="permission_braille_display_description">Дозволяє додатку просити дозволу працювати як брайлівський дисплей для SandFly. Якщо ви дозволите це в SandFly, він зможе читати все на екрані й керувати пристроєм. SandFly спершу запитує вас.</string>
     <string name="title_pref_phonetic_letters_mode">Промовляти букви фонетично</string>
     <string name="phonetic_letters_mode_off">Вимкнено</string>
-    <string name="phonetic_letters_mode_after_letter_delay">Після літери, з паузою, наприклад «г, Галина»</string>
-    <string name="phonetic_letters_mode_after_letter_no_delay">Після літери, без паузи, наприклад «г Галина»</string>
-    <string name="phonetic_letters_mode_instead_of_letter">Замість літери, наприклад «Галина»</string>
+  <string name="phonetic_letters_mode_after_letter_delay">Після літери, з паузою, наприклад «г, годинник»</string>
+  <string name="phonetic_letters_mode_after_letter_no_delay">Після літери, без паузи, наприклад «г годинник»</string>
+  <string name="phonetic_letters_mode_instead_of_letter">Замість літери, наприклад «годинник»</string>
     <string name="title_pref_emoji_speech">Емодзі</string>
     <string name="emoji_speech_engine">Читає синтезатор мовлення</string>
     <string name="emoji_speech_names">Читає SandFly</string>
@@ -1632,7 +1632,7 @@
     <string name="title_clear_selection">Зняти виділення</string>
     <string name="title_pref_brightness">Яскравість</string>
     <string name="summary_support_change_brightness">Збільшуйте або зменшуйте яскравість екрана, навіть коли екран приховано</string>
-    <string name="title_pref_shortcut_3finger_4tap">Чотири дотики трьома пальцями</string>
+  <string name="title_pref_shortcut_3finger_4tap">Четверний дотик трьома пальцями</string>
   <string name="title_pref_shortcut_2finger_rotate_clockwise">Повернути двома пальцями за годинниковою стрілкою</string>
   <string name="title_pref_shortcut_2finger_rotate_counterclockwise">Повернути двома пальцями проти годинникової стрілки</string>
   <string name="title_pref_shortcut_2finger_scrub">Потирання двома пальцями</string>
@@ -1735,10 +1735,10 @@
     <string name="title_keyboard_echo_handwriting_keyboard">Ехо клавіатури рукописного тексту</string>
     <string name="title_keyboard_echo_braille_display">Відлуння брайлівського дисплея</string>
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
-    <string name="title_pref_interrupt_typing">Зупиняти мовлення під час вводу тексту</string>
+  <string name="title_pref_interrupt_typing">Зупиняти мовлення під час введення тексту</string>
     <string name="pref_interrupt_typing_entry_always">Завжди</string>
     <string name="pref_interrupt_typing_entry_edit_fields">У полях редагування</string>
-    <string name="pref_interrupt_typing_entry_keyboard_echo">Під час відлуння клавіатури</string>
+  <string name="pref_interrupt_typing_entry_keyboard_echo">Під час озвучення натиснених клавіш</string>
     <string name="title_pref_interrupt_enter">Зупиняти мовлення клавішею Enter</string>
     <string name="pref_node_desc_order_entry_name_state_role_pos">Назва, стан, тип</string>
     <string name="pref_node_desc_order_entry_role_state_name_pos">Тип, стан, назва</string>
@@ -1797,7 +1797,7 @@
     <string name="arrow_key_nav_on">Навігацію стрілками ввімкнено</string>
     <string name="arrow_key_nav_page_left">На сторінку ліворуч</string>
     <string name="arrow_key_nav_page_right">На сторінку праворуч</string>
-    <string name="arrow_key_nav_toggle">Перемкнути навігацію стрілками</string>
+  <string name="arrow_key_nav_toggle">Увімкнути або вимкнути навігацію стрілками</string>
     <string name="keycombo_menu_category_arrow_key_nav">Навігація стрілками</string>
     <string-array name="pref_dictation_auto_stop_entries">
         <item>Вимкнено</item>
@@ -1820,7 +1820,7 @@
     <string name="navigation_settings_link">Налаштування SandFly &gt; Навігація</string>
     <string name="navigation_settings_link_tts">«Налаштування SandFly», потім «Навігація»</string>
     <string name="shortcut_reserved_for_vibration_watch">Зарезервовано для Vibration Watch у розділі «Жести»</string>
-    <string name="speech_control_ask_text">Програма може озвучувати текст голосом SandFly. Змінити це можна в розділі «Налаштування», «Мовлення», «Дозволити іншим програмам озвучувати текст».</string>
+  <string name="speech_control_ask_text">Додаток може озвучувати текст голосом SandFly. Змінити це можна в розділі «Налаштування», «Мовлення», «Дозволити іншим додаткам озвучувати текст».</string>
     <string name="sandfly_exit_watermark_text_no_menu_gesture">SandFly увімкнено. Щоб вимкнути цю функцію, утримуйте 2 пальці на екрані протягом 5 секунд. Щоб припинити показ цього повідомлення, вимкніть параметр «Налаштування SandFly &gt; Пауза й вимкнення &gt; Відображати вказівки з вимкнення SandFly».</string>
     <string name="tutorial_link">Налаштування SandFly &gt; Довідка й відгуки &gt; Навчальний посібник SandFly</string>
     <string name="tutorial_link_tts">«Налаштування SandFly», потім «Довідка й відгуки», потім «Навчальний посібник SandFly»</string>
@@ -1960,7 +1960,7 @@
     <string name="battery_fully_charged">Акумулятор повністю заряджено</string>
     <string name="speech_control_locked_app"><xliff:g id="app" example="Tasker">%1$s</xliff:g>, коли пристрій заблоковано</string>
     <string name="speech_control_ask_locked_title">Дозволити <xliff:g id="app" example="Tasker">%1$s</xliff:g> говорити через SandFly, коли пристрій заблоковано?</string>
-    <string name="speech_control_ask_locked_text">Додаток зможе озвучувати текст голосом SandFly, коли пристрій заблоковано. Кнопка «Дозволити» працює лише на розблокованому пристрої. Змінити це можна в розділі «Налаштування», «Мовлення», «Дозволити іншим програмам озвучувати текст».</string>
+  <string name="speech_control_ask_locked_text">Додаток зможе озвучувати текст голосом SandFly, коли пристрій заблоковано. Кнопка «Дозволити» працює лише на розблокованому пристрої. Змінити це можна в розділі «Налаштування», «Мовлення», «Дозволити іншим додаткам озвучувати текст».</string>
     <string name="permission_speak_when_locked_label">говорити через SandFly, коли пристрій заблоковано</string>
     <string name="permission_speak_when_locked_description">Дозволяє додатку просити озвучити текст вашим голосом SandFly, коли пристрій заблоковано. SandFly окремо запитує вас, перш ніж додаток зможе це робити.</string>
     <string name="title_pref_category_back_tap">Дотик до задньої панелі</string>
@@ -2024,7 +2024,7 @@
     <string name="title_pref_announce_keyboard_shown_hidden">Оголошувати показ або приховання клавіатури</string>
     <string name="pref_speak_list_positions_title">Озвучувати відомості про список</string>
     <string name="pref_speak_grid_positions_title">Озвучувати відомості про сітку й таблицю</string>
-    <string name="pref_speak_role_without_pause_title">Вимовляти тип елемента без паузи</string>
+  <string name="pref_speak_role_without_pause_title">Озвучувати тип елемента без паузи</string>
     <string name="title_pref_overview">Використовувати огляд SandFly</string>
     <string name="title_pref_overview_newest_last">Найновіший додаток унизу</string>
     <string name="title_pref_overview_columns">Стовпці</string>
@@ -2069,11 +2069,11 @@
     <string name="value_keep_models_5">5 хвилин</string>
     <string name="value_keep_models_15">15 хвилин</string>
     <string name="value_keep_models_30">30 хвилин</string>
-    <string name="title_pref_speech_equalizer_save_preset">Зберегти як пресет</string>
-    <string name="title_pref_speech_equalizer_saved_presets">Збережені пресети</string>
+  <string name="title_pref_speech_equalizer_save_preset">Зберегти як набір налаштувань</string>
+  <string name="title_pref_speech_equalizer_saved_presets">Збережені набори налаштувань</string>
     <string name="speech_equalizer_preset_name">Назва</string>
-    <string name="speech_equalizer_preset_name_taken">Пресет із назвою <xliff:g id="name" example="Podcast">%1$s</xliff:g> уже існує</string>
-    <string name="speech_equalizer_presets_full">Більше пресетів зберегти не можна. Видаліть один, щоб зберегти інший.</string>
+  <string name="speech_equalizer_preset_name_taken">Набір налаштувань із назвою <xliff:g id="name" example="Podcast">%1$s</xliff:g> уже існує</string>
+  <string name="speech_equalizer_presets_full">Більше наборів налаштувань зберегти не можна. Видаліть один, щоб зберегти інший.</string>
     <string name="speech_equalizer_preset_saved"><xliff:g id="name" example="Podcast">%1$s</xliff:g> збережено</string>
     <string name="speech_equalizer_preset_rename">Перейменувати</string>
     <string name="speech_equalizer_preset_delete">Видалити</string>
@@ -2081,7 +2081,7 @@
     <string name="speech_equalizer_preset_deleted"><xliff:g id="name" example="Podcast">%1$s</xliff:g> видалено</string>
     <string name="title_pref_emoji_voice">Голос для емодзі</string>
     <string name="value_emoji_voice_same">Той самий, що для мовлення</string>
-    <string name="title_pref_emoji_rate">Швидкість мовлення для емодзі</string>
+  <string name="title_pref_emoji_rate">Темп мовлення для емодзі</string>
     <string name="title_pref_line_breaks_as_spaces">Читати розриви рядків як пробіли</string>
     <string name="title_pref_language_voices">Голоси за мовами</string>
     <string name="title_pref_identify_languages_from_words">Визначати мови за словами</string>
@@ -2131,13 +2131,13 @@
     <string name="title_pref_shortcut_corner_bottom_right_double_tap_hold">Двічі торкнутися й утримувати: нижній правий кут</string>
     <string name="title_pref_shortcut_corner_bottom_right_triple_tap_hold">Тричі торкнутися й утримувати: нижній правий кут</string>
     <string name="title_pref_swipe_start_time">Час початку жесту</string>
-    <string name="title_pref_swipes_before_lift">Розпізнавати проведення до відриву пальця</string>
+  <string name="title_pref_swipes_before_lift">Розпізнавати проведення до підняття пальця</string>
     <string name="summary_pref_swipes_before_lift">Вимикає жести вперед і назад та кутові жести.</string>
     <string name="title_pref_corner_size_mm">Розмір кута</string>
     <string name="value_corner_size_edge_width">Як ширина краю</string>
     <string name="title_pref_corner_tap_time_ms">Обмеження часу дотику в куті</string>
     <string name="value_corner_tap_time_system">Типове системне</string>
-    <string name="title_pref_edge_speak_commands">Озвучувати команду при кожному клацанні</string>
+  <string name="title_pref_edge_speak_commands">Озвучувати команду з кожним клацанням</string>
     <string-array name="pref_volume_change_feedback_entries">
         <item>@string/volume_change_feedback_off</item>
         <item>@string/volume_change_feedback_tone</item>
@@ -2321,7 +2321,7 @@
     <string name="title_pref_braille_command_profile_in_use">Поточний профіль команд Брайля</string>
     <string name="braille_commands_add">Додати команду Брайля</string>
     <string name="title_braille_commands_in_apps">Команди Брайля в додатках</string>
-    <string name="braille_commands_reset_confirm">Скинути команди Брайля до стандартних клітинок?</string>
+  <string name="braille_commands_reset_confirm">Відновити типові клітинки команд Брайля?</string>
     <string name="braille_command_profile_add">Додати профіль команд Брайля</string>
     <string name="braille_command_profile_new_name">Профіль команд Брайля <xliff:g id="number" example="2">%1$d</xliff:g></string>
     <string name="braille_command_profile_name_taken">Профіль команд Брайля з назвою <xliff:g id="name" example="Reading">%1$s</xliff:g> уже існує</string>
@@ -3054,15 +3054,15 @@
   <string name="shortcut_toggle_speech_dictionary">Увімкнути або вимкнути словник вимови</string>
   <string name="speech_dictionary_now_off">Словник вимови вимкнено</string>
   <string name="speech_dictionary_now_on">Словник вимови ввімкнено</string>
-  <string name="title_pref_selector_per_app">Запам\'ятовувати елемент керування читанням для кожного додатка</string>
+  <string name="title_pref_selector_per_app">Запам’ятовувати елемент керування читанням у кожному додатку</string>
   <string name="title_pref_speech_dictionary_on">Використовувати словник вимови</string>
   <string name="shortcut_zoom_in">Збільшити масштаб</string>
   <string name="shortcut_zoom_out">Зменшити масштаб</string>
   <string name="title_pref_reset_speech_settings">Скинути налаштування мовлення</string>
-  <string name="message_reset_speech_settings" formatted="false">Це встановлює темп, висоту й гучність мовлення на 100%, а голос, що використовується, на «Стандартний SandFly».</string>
+  <string name="message_reset_speech_settings" formatted="false">Це встановлює темп, висоту тону й гучність мовлення на 100%, а голос, що використовується, на «Стандартний SandFly».</string>
   <string name="speech_settings_reset">Налаштування мовлення скинуто</string>
-  <string name="title_pref_keyboard_echo_voice">Голос для відлуння клавіатури</string>
-  <string name="title_pref_double_tap_after_swipe">Подвійний дотик після змаху</string>
+  <string name="title_pref_keyboard_echo_voice">Голос для озвучення натиснених клавіш</string>
+  <string name="title_pref_double_tap_after_swipe">Подвійний дотик після проведення</string>
   <string name="title_pref_double_tap_after_swipe_time">Припинити очікування подвійного дотику після</string>
   <string name="overview_no_next_app">Немає наступного додатка</string>
   <string name="shortcut_next_app">Наступний додаток</string>
@@ -3362,7 +3362,7 @@
     <string name="title_pref_caller_voice">Голос для абонента</string>
     <string name="title_pref_caller_stream">Аудіоканал для абонента</string>
     <string name="caller_stream_speech">Як аудіоканал SandFly</string>
-    <string name="title_pref_command_feedback_queue">Черга відповідей на команди</string>
+  <string name="title_pref_command_feedback_queue">Ставити відгук команд у чергу</string>
     <string name="title_place_markers">Позначки</string>
     <string name="summary_selector_place_markers">Перейти до наступної або попередньої позначки на екрані</string>
     <string name="shortcut_go_to_place_marker">Перейти до позначки <xliff:g id="number" example="3">%1$d</xliff:g></string>
@@ -3458,7 +3458,7 @@
   <string name="value_insertion_point_at_end">Точка вставлення в кінці</string>
   <string name="template_insertion_point_before">Точка вставлення перед: <xliff:g id="text" example="world">%1$s</xliff:g></string>
   <string name="template_insertion_point_at_character">Точка вставлення на символі <xliff:g id="position" example="3">%1$d</xliff:g> з <xliff:g id="length" example="8">%2$d</xliff:g></string>
-  <string name="message_focus_delay_single_tap_after_swipe">Коли вибрано «%1$s», вмикаються налаштування «Активація одним дотиком» і «Подвійний дотик після змаху»: дотик до елемента у фокусі або поруч із ним виконує команду подвійного дотику, як і подвійний дотик будь-де після проведення пальцем. Два швидкі дотики в іншому місці залишаються двома окремими дотиками.</string>
+  <string name="message_focus_delay_single_tap_after_swipe">Коли вибрано «%1$s», вмикаються налаштування «Активація одним дотиком» і «Подвійний дотик після проведення»: дотик до елемента у фокусі або поруч із ним виконує команду подвійного дотику, як і подвійний дотик будь-де після проведення пальцем. Два швидкі дотики в іншому місці залишаються двома окремими дотиками.</string>
   <string name="title_pref_notification_sensitive_content">Показувати конфіденційний вміст сповіщень</string>
   <string name="hold_gestures_title">Утримання, потім жест</string>
   <string name="hold_gestures_top_half_title">Утримання у верхній половині, потім жест</string>
