@@ -99,4 +99,72 @@ class TelegramChatCellTest {
       )
     )
   }
+
+  private val row = "Group. BHP International. Muted. Received at 11:49 AM. Ronan. Hi"
+
+  @Test
+  fun theSpokenDescriptionSetAgainIsNotSpoken() {
+    // Such as when the row's chat is opened with a double tap.
+    assertTrue(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        focusEventRow = true,
+        description = row,
+        spokenDescription = StringBuilder(row),
+      )
+    )
+  }
+
+  @Test
+  fun aNewDescriptionOrAnotherRowIsSpoken() {
+    // A new message in the focused conversation.
+    assertFalse(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        focusEventRow = true,
+        description = "$row. Ronan. How are you?",
+        spokenDescription = row,
+      )
+    )
+    // Not the row whose focus event was handled last.
+    assertFalse(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        focusEventRow = false,
+        description = row,
+        spokenDescription = row,
+      )
+    )
+    // A message, or a change of more than the description.
+    assertFalse(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = false,
+        focusEventRow = true,
+        description = row,
+        spokenDescription = row,
+      )
+    )
+    assertFalse(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION or CONTENT_CHANGE_TYPE_TEXT,
+        describedOnFocus = true,
+        focusEventRow = true,
+        description = row,
+        spokenDescription = row,
+      )
+    )
+    assertFalse(
+      TelegramChatCell.repeatsSpokenDescription(
+        CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION,
+        describedOnFocus = true,
+        focusEventRow = true,
+        description = null,
+        spokenDescription = null,
+      )
+    )
+  }
 }

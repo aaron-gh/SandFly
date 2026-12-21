@@ -103,6 +103,12 @@ public class EventFilter {
    */
   private @Nullable AccessibilityNodeInfoCompat focusEventNode;
 
+  /**
+   * The description of the last focus event handled, or the new description of its node said since,
+   * for {@link TelegramChatCell#repeatsSpokenDescription}.
+   */
+  private @Nullable CharSequence focusEventDescription;
+
   /** Told when focus is spoken before the app's focus event, so that its usage hint waits for it. */
   public interface EarlyFocusHintListener {
     /** Called just before the focus of {@code node} is spoken early. */
@@ -315,8 +321,7 @@ public class EventFilter {
       LogUtils.d(TAG, "Leave description change for focus spoken early to its event: %s", event);
       return;
     }
-    if (isTelegramRowDescriptionForFocus(event)) {
-      LogUtils.d(TAG, "Drop description a Telegram chat row set for its focus event: %s", event);
+    if (dropsTelegramRowDescription(event)) {
       return;
     }
 
@@ -328,6 +333,7 @@ public class EventFilter {
         onFocusMoved(focused);
       }
       focusEventNode = focused;
+      focusEventDescription = event.getContentDescription();
     }
 
     // Update persistent state, unless the focus spoken early already did, but failed to speak.
@@ -832,21 +838,43 @@ public class EventFilter {
 
   /**
    * Whether {@code event} is a Telegram chat list row setting its description for the focus event
-   * that it sends next, see {@link TelegramChatCell#isDescriptionForFocusEvent}.
+   * that it sends next, see {@link TelegramChatCell#isDescriptionForFocusEvent}, or setting the
+   * description already said again, see {@link TelegramChatCell#repeatsSpokenDescription}.
    */
-  private boolean isTelegramRowDescriptionForFocus(AccessibilityEvent event) {
+  private boolean dropsTelegramRowDescription(AccessibilityEvent event) {
     if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED
         || !TelegramReplyQuote.isTelegram(event.getPackageName())) {
       return false;
     }
     // Asked for only now, as it is a round trip to the app.
     @Nullable AccessibilityNodeInfoCompat source = AccessibilityEventUtils.sourceCompat(event);
-    return source != null
-        && TelegramChatCell.isDescriptionForFocusEvent(
-            event.getContentChangeTypes(),
-            TelegramChatCell.isDescribedOnFocus(source),
-            source.isAccessibilityFocused(),
-            source.equals(focusEventNode));
+    if (source == null) {
+      return false;
+    }
+    int contentChangeTypes = event.getContentChangeTypes();
+    boolean describedOnFocus = TelegramChatCell.isDescribedOnFocus(source);
+    boolean accessibilityFocused = source.isAccessibilityFocused();
+    boolean focusEventRow = source.equals(focusEventNode);
+    if (TelegramChatCell.isDescriptionForFocusEvent(
+        contentChangeTypes, describedOnFocus, accessibilityFocused, focusEventRow)) {
+      LogUtils.d(TAG, "Drop description a Telegram chat row set for its focus event: %s", event);
+      return true;
+    }
+    CharSequence description = event.getContentDescription();
+    if (TelegramChatCell.repeatsSpokenDescription(
+        contentChangeTypes, describedOnFocus, focusEventRow, description, focusEventDescription)) {
+      LogUtils.d(TAG, "Drop description a Telegram chat row set again: %s", event);
+      return true;
+    }
+    if (focusEventRow
+        && accessibilityFocused
+        && contentChangeTypes == AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION
+        && !TextUtils.isEmpty(description)) {
+      // A new description, such as for a new message, is said once; the app's repeats of it are
+      // not.
+      focusEventDescription = description;
+    }
+    return false;
   }
 
   /**
