@@ -114,7 +114,7 @@
     <string name="script_binding_none">Немає</string>
     <string name="script_binding_turn_on">Увімкнути</string>
     <string name="script_binding_turn_off">Вимкнути</string>
-    <string name="script_binding_restore">Відновити налаштування за замовчуванням</string>
+    <string name="script_binding_restore">Відновити типові налаштування</string>
     <string name="script_binding_restored">Стандартні параметри відновлено</string>
     <string name="script_binding_perform">Виконайте жест або натисніть клавіші</string>
     <string name="script_binding_perform_summary">Призначення наступного жесту або клавіш, натиснутих із клавішею-модифікатором SandFly</string>

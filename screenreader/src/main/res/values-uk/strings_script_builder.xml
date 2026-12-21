@@ -138,7 +138,7 @@
     <string name="script_builder_setting_button">Кнопка</string>
     <string name="script_builder_setting_value">%1$s, у кроках як %2$s</string>
     <string name="script_builder_setting_summary">Зведення</string>
-    <string name="script_builder_setting_default">Значення за умовчанням</string>
+    <string name="script_builder_setting_default">Типове значення</string>
     <string name="script_builder_setting_options">Опції</string>
     <string name="script_builder_setting_options_help">Одна опція в рядку.</string>
     <string name="script_builder_option_one">Опція 1</string>

@@ -6,7 +6,7 @@
   <string name="template_capital_letter">велика літера %1$s</string>
   <string name="character_collapse_template"> %2$s﻿: %1$d</string>
   <string name="template_current_tts_engine">Використовується %1$s</string>
-  <string name="granularity_default">За умовчанням</string>
+  <string name="granularity_default">Типово</string>
   <string name="granularity_character">Символи</string>
   <string name="granularity_word">Слова</string>
   <string name="granularity_line">Рядки</string>

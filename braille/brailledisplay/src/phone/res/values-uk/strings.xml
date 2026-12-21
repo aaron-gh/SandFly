@@ -128,7 +128,7 @@
   <string name="bd_auto_scroll_tips">Щоб збільшити тривалість відображення, натисніть крапку 4. Щоб зменшити тривалість відображення, натисніть крапку 1.\n\nЦі команди працюють, лише коли ввімкнено автопрокручування.</string>
   <string name="bd_auto_adjust_duration_title">Автоматично коригувати час відображення</string>
   <string name="bd_auto_adjust_duration_summary">Тривалість відображення змінюється залежно від довжини тексту</string>
-  <string name="bd_auto_scroll_duration_title">Тривалість відображення за умовчанням</string>
+  <string name="bd_auto_scroll_duration_title">Типова тривалість відображення</string>
   <string name="bd_auto_scroll_duration_value_text">%s с</string>
   <string name="bd_auto_scroll_duration_unit">Секунди</string>
   <string name="bd_auto_scroll_duration_minimum">мінімальна</string>
