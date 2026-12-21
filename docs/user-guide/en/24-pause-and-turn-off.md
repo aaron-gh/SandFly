@@ -70,6 +70,17 @@ When SandFly turns off in any of these ways, it gives touch handling back to And
 
 On a watch, the SandFly menu item is named **Turn off**.
 
+### SandFly turned off by Phone Manager {#pause-phone-manager}
+
+On OPPO and realme phones with ColorOS 17, Phone Manager can turn off SandFly when a SandFly window covers the screen, such as **Hide screen**, the SandFly menu or the **Actions** menu. To add SandFly to Phone Manager's allowed list:
+
+1. Open **Phone Manager**.
+2. Go to **Viruses & risks** > **Block suspicious app activities**.
+3. Choose **More options** > **Allowed list**.
+4. Choose **SandFly**, and confirm if asked.
+
+SandFly is in that list only after Phone Manager has turned it off at least once, even when **Add apps** is missing or unavailable.
+
 ### Instructions for turning off SandFly {#pause-exit-banner}
 
 In some cases after SandFly turns on, such as when the pages about new features are closed before the last page, SandFly shows a banner at the top of the screen: "SandFly on. Hold 2 fingers on screen for 5 seconds to turn off." While the banner is shown, touch and hold the screen with two fingers for 5 seconds to turn SandFly off.
