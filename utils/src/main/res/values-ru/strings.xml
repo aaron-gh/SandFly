@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+<resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="math_role">математика</string>
     <string name="math_squared">%1$s в квадрате</string>
     <string name="math_cubed">%1$s в кубе</string>
@@ -219,379 +219,379 @@
     <string name="math_script_l">рукописная l</string>
     <string name="math_h_bar">h с чертой</string>
     <string name="math_aleph">алеф</string>
-    <plurals name="math_unit_m">
+    <plurals name="math_unit_m" tools:ignore="ImpliedQuantity">
         <item quantity="one">метр</item>
         <item quantity="few">метра</item>
         <item quantity="many">метров</item>
         <item quantity="other">метра</item>
     </plurals>
-    <plurals name="math_unit_cm">
+    <plurals name="math_unit_cm" tools:ignore="ImpliedQuantity">
         <item quantity="one">сантиметр</item>
         <item quantity="few">сантиметра</item>
         <item quantity="many">сантиметров</item>
         <item quantity="other">сантиметра</item>
     </plurals>
-    <plurals name="math_unit_mm">
+    <plurals name="math_unit_mm" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллиметр</item>
         <item quantity="few">миллиметра</item>
         <item quantity="many">миллиметров</item>
         <item quantity="other">миллиметра</item>
     </plurals>
-    <plurals name="math_unit_km">
+    <plurals name="math_unit_km" tools:ignore="ImpliedQuantity">
         <item quantity="one">километр</item>
         <item quantity="few">километра</item>
         <item quantity="many">километров</item>
         <item quantity="other">километра</item>
     </plurals>
-    <plurals name="math_unit_um">
+    <plurals name="math_unit_um" tools:ignore="ImpliedQuantity">
         <item quantity="one">микрометр</item>
         <item quantity="few">микрометра</item>
         <item quantity="many">микрометров</item>
         <item quantity="other">микрометра</item>
     </plurals>
-    <plurals name="math_unit_nm">
+    <plurals name="math_unit_nm" tools:ignore="ImpliedQuantity">
         <item quantity="one">нанометр</item>
         <item quantity="few">нанометра</item>
         <item quantity="many">нанометров</item>
         <item quantity="other">нанометра</item>
     </plurals>
-    <plurals name="math_unit_s">
+    <plurals name="math_unit_s" tools:ignore="ImpliedQuantity">
         <item quantity="one">секунда</item>
         <item quantity="few">секунды</item>
         <item quantity="many">секунд</item>
         <item quantity="other">секунды</item>
     </plurals>
-    <plurals name="math_unit_ms">
+    <plurals name="math_unit_ms" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллисекунда</item>
         <item quantity="few">миллисекунды</item>
         <item quantity="many">миллисекунд</item>
         <item quantity="other">миллисекунды</item>
     </plurals>
-    <plurals name="math_unit_us">
+    <plurals name="math_unit_us" tools:ignore="ImpliedQuantity">
         <item quantity="one">микросекунда</item>
         <item quantity="few">микросекунды</item>
         <item quantity="many">микросекунд</item>
         <item quantity="other">микросекунды</item>
     </plurals>
-    <plurals name="math_unit_ns">
+    <plurals name="math_unit_ns" tools:ignore="ImpliedQuantity">
         <item quantity="one">наносекунда</item>
         <item quantity="few">наносекунды</item>
         <item quantity="many">наносекунд</item>
         <item quantity="other">наносекунды</item>
     </plurals>
-    <plurals name="math_unit_min">
+    <plurals name="math_unit_min" tools:ignore="ImpliedQuantity">
         <item quantity="one">минута</item>
         <item quantity="few">минуты</item>
         <item quantity="many">минут</item>
         <item quantity="other">минуты</item>
     </plurals>
-    <plurals name="math_unit_h">
+    <plurals name="math_unit_h" tools:ignore="ImpliedQuantity">
         <item quantity="one">час</item>
         <item quantity="few">часа</item>
         <item quantity="many">часов</item>
         <item quantity="other">часа</item>
     </plurals>
-    <plurals name="math_unit_g">
+    <plurals name="math_unit_g" tools:ignore="ImpliedQuantity">
         <item quantity="one">грамм</item>
         <item quantity="few">грамма</item>
         <item quantity="many">граммов</item>
         <item quantity="other">грамма</item>
     </plurals>
-    <plurals name="math_unit_kg">
+    <plurals name="math_unit_kg" tools:ignore="ImpliedQuantity">
         <item quantity="one">килограмм</item>
         <item quantity="few">килограмма</item>
         <item quantity="many">килограммов</item>
         <item quantity="other">килограмма</item>
     </plurals>
-    <plurals name="math_unit_mg">
+    <plurals name="math_unit_mg" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллиграмм</item>
         <item quantity="few">миллиграмма</item>
         <item quantity="many">миллиграммов</item>
         <item quantity="other">миллиграмма</item>
     </plurals>
-    <plurals name="math_unit_ug">
+    <plurals name="math_unit_ug" tools:ignore="ImpliedQuantity">
         <item quantity="one">микрограмм</item>
         <item quantity="few">микрограмма</item>
         <item quantity="many">микрограммов</item>
         <item quantity="other">микрограмма</item>
     </plurals>
-    <plurals name="math_unit__n">
+    <plurals name="math_unit__n" tools:ignore="ImpliedQuantity">
         <item quantity="one">ньютон</item>
         <item quantity="few">ньютона</item>
         <item quantity="many">ньютонов</item>
         <item quantity="other">ньютона</item>
     </plurals>
-    <plurals name="math_unit_k_n">
+    <plurals name="math_unit_k_n" tools:ignore="ImpliedQuantity">
         <item quantity="one">килоньютон</item>
         <item quantity="few">килоньютона</item>
         <item quantity="many">килоньютонов</item>
         <item quantity="other">килоньютона</item>
     </plurals>
-    <plurals name="math_unit__j">
+    <plurals name="math_unit__j" tools:ignore="ImpliedQuantity">
         <item quantity="one">джоуль</item>
         <item quantity="few">джоуля</item>
         <item quantity="many">джоулей</item>
         <item quantity="other">джоуля</item>
     </plurals>
-    <plurals name="math_unit_k_j">
+    <plurals name="math_unit_k_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">килоджоуль</item>
         <item quantity="few">килоджоуля</item>
         <item quantity="many">килоджоулей</item>
         <item quantity="other">килоджоуля</item>
     </plurals>
-    <plurals name="math_unit__m_j">
+    <plurals name="math_unit__m_j" tools:ignore="ImpliedQuantity">
         <item quantity="one">мегаджоуль</item>
         <item quantity="few">мегаджоуля</item>
         <item quantity="many">мегаджоулей</item>
         <item quantity="other">мегаджоуля</item>
     </plurals>
-    <plurals name="math_unit__w">
+    <plurals name="math_unit__w" tools:ignore="ImpliedQuantity">
         <item quantity="one">ватт</item>
         <item quantity="few">ватта</item>
         <item quantity="many">ватт</item>
         <item quantity="other">ватта</item>
     </plurals>
-    <plurals name="math_unit_k_w">
+    <plurals name="math_unit_k_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">киловатт</item>
         <item quantity="few">киловатта</item>
         <item quantity="many">киловатт</item>
         <item quantity="other">киловатта</item>
     </plurals>
-    <plurals name="math_unit__m_w">
+    <plurals name="math_unit__m_w" tools:ignore="ImpliedQuantity">
         <item quantity="one">мегаватт</item>
         <item quantity="few">мегаватта</item>
         <item quantity="many">мегаватт</item>
         <item quantity="other">мегаватта</item>
     </plurals>
-    <plurals name="math_unit__pa">
+    <plurals name="math_unit__pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">паскаль</item>
         <item quantity="few">паскаля</item>
         <item quantity="many">паскалей</item>
         <item quantity="other">паскаля</item>
     </plurals>
-    <plurals name="math_unit_k_pa">
+    <plurals name="math_unit_k_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">килопаскаль</item>
         <item quantity="few">килопаскаля</item>
         <item quantity="many">килопаскалей</item>
         <item quantity="other">килопаскаля</item>
     </plurals>
-    <plurals name="math_unit_h_pa">
+    <plurals name="math_unit_h_pa" tools:ignore="ImpliedQuantity">
         <item quantity="one">гектопаскаль</item>
         <item quantity="few">гектопаскаля</item>
         <item quantity="many">гектопаскалей</item>
         <item quantity="other">гектопаскаля</item>
     </plurals>
-    <plurals name="math_unit__hz">
+    <plurals name="math_unit__hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">герц</item>
         <item quantity="few">герца</item>
         <item quantity="many">герц</item>
         <item quantity="other">герца</item>
     </plurals>
-    <plurals name="math_unit_k_hz">
+    <plurals name="math_unit_k_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">килогерц</item>
         <item quantity="few">килогерца</item>
         <item quantity="many">килогерц</item>
         <item quantity="other">килогерца</item>
     </plurals>
-    <plurals name="math_unit__m_hz">
+    <plurals name="math_unit__m_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">мегагерц</item>
         <item quantity="few">мегагерца</item>
         <item quantity="many">мегагерц</item>
         <item quantity="other">мегагерца</item>
     </plurals>
-    <plurals name="math_unit__g_hz">
+    <plurals name="math_unit__g_hz" tools:ignore="ImpliedQuantity">
         <item quantity="one">гигагерц</item>
         <item quantity="few">гигагерца</item>
         <item quantity="many">гигагерц</item>
         <item quantity="other">гигагерца</item>
     </plurals>
-    <plurals name="math_unit__v">
+    <plurals name="math_unit__v" tools:ignore="ImpliedQuantity">
         <item quantity="one">вольт</item>
         <item quantity="few">вольта</item>
         <item quantity="many">вольт</item>
         <item quantity="other">вольта</item>
     </plurals>
-    <plurals name="math_unit_m_v">
+    <plurals name="math_unit_m_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">милливольт</item>
         <item quantity="few">милливольта</item>
         <item quantity="many">милливольт</item>
         <item quantity="other">милливольта</item>
     </plurals>
-    <plurals name="math_unit_k_v">
+    <plurals name="math_unit_k_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">киловольт</item>
         <item quantity="few">киловольта</item>
         <item quantity="many">киловольт</item>
         <item quantity="other">киловольта</item>
     </plurals>
-    <plurals name="math_unit__a">
+    <plurals name="math_unit__a" tools:ignore="ImpliedQuantity">
         <item quantity="one">ампер</item>
         <item quantity="few">ампера</item>
         <item quantity="many">ампер</item>
         <item quantity="other">ампера</item>
     </plurals>
-    <plurals name="math_unit_m_a">
+    <plurals name="math_unit_m_a" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллиампер</item>
         <item quantity="few">миллиампера</item>
         <item quantity="many">миллиампер</item>
         <item quantity="other">миллиампера</item>
     </plurals>
-    <plurals name="math_unit_ohm">
+    <plurals name="math_unit_ohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">ом</item>
         <item quantity="few">ома</item>
         <item quantity="many">ом</item>
         <item quantity="other">ома</item>
     </plurals>
-    <plurals name="math_unit_kohm">
+    <plurals name="math_unit_kohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">килоом</item>
         <item quantity="few">килоома</item>
         <item quantity="many">килоом</item>
         <item quantity="other">килоома</item>
     </plurals>
-    <plurals name="math_unit_megohm">
+    <plurals name="math_unit_megohm" tools:ignore="ImpliedQuantity">
         <item quantity="one">мегаом</item>
         <item quantity="few">мегаома</item>
         <item quantity="many">мегаом</item>
         <item quantity="other">мегаома</item>
     </plurals>
-    <plurals name="math_unit__k">
+    <plurals name="math_unit__k" tools:ignore="ImpliedQuantity">
         <item quantity="one">кельвин</item>
         <item quantity="few">кельвина</item>
         <item quantity="many">кельвинов</item>
         <item quantity="other">кельвина</item>
     </plurals>
-    <plurals name="math_unit_degc">
+    <plurals name="math_unit_degc" tools:ignore="ImpliedQuantity">
         <item quantity="one">градус Цельсия</item>
         <item quantity="few">градуса Цельсия</item>
         <item quantity="many">градусов Цельсия</item>
         <item quantity="other">градуса Цельсия</item>
     </plurals>
-    <plurals name="math_unit_degf">
+    <plurals name="math_unit_degf" tools:ignore="ImpliedQuantity">
         <item quantity="one">градус Фаренгейта</item>
         <item quantity="few">градуса Фаренгейта</item>
         <item quantity="many">градусов Фаренгейта</item>
         <item quantity="other">градуса Фаренгейта</item>
     </plurals>
-    <plurals name="math_unit_mol">
+    <plurals name="math_unit_mol" tools:ignore="ImpliedQuantity">
         <item quantity="one">моль</item>
         <item quantity="few">моля</item>
         <item quantity="many">молей</item>
         <item quantity="other">моля</item>
     </plurals>
-    <plurals name="math_unit_mmol">
+    <plurals name="math_unit_mmol" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллимоль</item>
         <item quantity="few">миллимоля</item>
         <item quantity="many">миллимолей</item>
         <item quantity="other">миллимоля</item>
     </plurals>
-    <plurals name="math_unit__l">
+    <plurals name="math_unit__l" tools:ignore="ImpliedQuantity">
         <item quantity="one">литр</item>
         <item quantity="few">литра</item>
         <item quantity="many">литров</item>
         <item quantity="other">литра</item>
     </plurals>
-    <plurals name="math_unit_m_l">
+    <plurals name="math_unit_m_l" tools:ignore="ImpliedQuantity">
         <item quantity="one">миллилитр</item>
         <item quantity="few">миллилитра</item>
         <item quantity="many">миллилитров</item>
         <item quantity="other">миллилитра</item>
     </plurals>
-    <plurals name="math_unit_e_v">
+    <plurals name="math_unit_e_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">электронвольт</item>
         <item quantity="few">электронвольта</item>
         <item quantity="many">электронвольтов</item>
         <item quantity="other">электронвольта</item>
     </plurals>
-    <plurals name="math_unit_ke_v">
+    <plurals name="math_unit_ke_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">килоэлектронвольт</item>
         <item quantity="few">килоэлектронвольта</item>
         <item quantity="many">килоэлектронвольтов</item>
         <item quantity="other">килоэлектронвольта</item>
     </plurals>
-    <plurals name="math_unit__me_v">
+    <plurals name="math_unit__me_v" tools:ignore="ImpliedQuantity">
         <item quantity="one">мегаэлектронвольт</item>
         <item quantity="few">мегаэлектронвольта</item>
         <item quantity="many">мегаэлектронвольтов</item>
         <item quantity="other">мегаэлектронвольта</item>
     </plurals>
-    <plurals name="math_unit__c">
+    <plurals name="math_unit__c" tools:ignore="ImpliedQuantity">
         <item quantity="one">кулон</item>
         <item quantity="few">кулона</item>
         <item quantity="many">кулонов</item>
         <item quantity="other">кулона</item>
     </plurals>
-    <plurals name="math_unit__t">
+    <plurals name="math_unit__t" tools:ignore="ImpliedQuantity">
         <item quantity="one">тесла</item>
         <item quantity="few">теслы</item>
         <item quantity="many">тесл</item>
         <item quantity="other">теслы</item>
     </plurals>
-    <plurals name="math_unit_cd">
+    <plurals name="math_unit_cd" tools:ignore="ImpliedQuantity">
         <item quantity="one">кандела</item>
         <item quantity="few">канделы</item>
         <item quantity="many">кандел</item>
         <item quantity="other">канделы</item>
     </plurals>
-    <plurals name="math_unit_lb">
+    <plurals name="math_unit_lb" tools:ignore="ImpliedQuantity">
         <item quantity="one">фунт</item>
         <item quantity="few">фунта</item>
         <item quantity="many">фунтов</item>
         <item quantity="other">фунта</item>
     </plurals>
-    <plurals name="math_unit_ft">
+    <plurals name="math_unit_ft" tools:ignore="ImpliedQuantity">
         <item quantity="one">фут</item>
         <item quantity="few">фута</item>
         <item quantity="many">футов</item>
         <item quantity="other">фута</item>
     </plurals>
-    <plurals name="math_unit_in">
+    <plurals name="math_unit_in" tools:ignore="ImpliedQuantity">
         <item quantity="one">дюйм</item>
         <item quantity="few">дюйма</item>
         <item quantity="many">дюймов</item>
         <item quantity="other">дюйма</item>
     </plurals>
-    <plurals name="math_unit_mi">
+    <plurals name="math_unit_mi" tools:ignore="ImpliedQuantity">
         <item quantity="one">миля</item>
         <item quantity="few">мили</item>
         <item quantity="many">миль</item>
         <item quantity="other">мили</item>
     </plurals>
-    <plurals name="math_unit_k_wh">
+    <plurals name="math_unit_k_wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">киловатт-час</item>
         <item quantity="few">киловатт-часа</item>
         <item quantity="many">киловатт-часов</item>
         <item quantity="other">киловатт-часа</item>
     </plurals>
-    <plurals name="math_unit__wh">
+    <plurals name="math_unit__wh" tools:ignore="ImpliedQuantity">
         <item quantity="one">ватт-час</item>
         <item quantity="few">ватт-часа</item>
         <item quantity="many">ватт-часов</item>
         <item quantity="other">ватт-часа</item>
     </plurals>
-    <plurals name="math_unit_d_b">
+    <plurals name="math_unit_d_b" tools:ignore="ImpliedQuantity">
         <item quantity="one">децибел</item>
         <item quantity="few">децибела</item>
         <item quantity="many">децибелов</item>
         <item quantity="other">децибела</item>
     </plurals>
-    <plurals name="math_unit_atm">
+    <plurals name="math_unit_atm" tools:ignore="ImpliedQuantity">
         <item quantity="one">атмосфера</item>
         <item quantity="few">атмосферы</item>
         <item quantity="many">атмосфер</item>
         <item quantity="other">атмосферы</item>
     </plurals>
-    <plurals name="math_unit_bar">
+    <plurals name="math_unit_bar" tools:ignore="ImpliedQuantity">
         <item quantity="one">бар</item>
         <item quantity="few">бара</item>
         <item quantity="many">баров</item>
         <item quantity="other">бара</item>
     </plurals>
-    <plurals name="math_unit_cal">
+    <plurals name="math_unit_cal" tools:ignore="ImpliedQuantity">
         <item quantity="one">калория</item>
         <item quantity="few">калории</item>
         <item quantity="many">калорий</item>
         <item quantity="other">калории</item>
     </plurals>
-    <plurals name="math_unit_kcal">
+    <plurals name="math_unit_kcal" tools:ignore="ImpliedQuantity">
         <item quantity="one">килокалория</item>
         <item quantity="few">килокалории</item>
         <item quantity="many">килокалорий</item>
