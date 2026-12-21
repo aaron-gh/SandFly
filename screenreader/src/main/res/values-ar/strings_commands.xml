@@ -103,4 +103,28 @@
     <string name="command_choose_quick_task">اختيار إيماءة للمهام السريعة</string>
     <string name="command_no_quick_tasks">لا توجد إيماءات للمهام السريعة</string>
     <string name="command_remove_quick_task">إزالة من المهام السريعة</string>
+    <!-- Group of commands that send a swipe to the app from the focused item. [CHAR LIMIT=40] -->
+    <string name="commands_category_item_swipes">تمريرات على العنصر</string>
+    <!-- SandFly menu item and command that opens the Macros list of the app in front and asks for the name of a new macro that runs only in that app. [CHAR LIMIT=40] -->
+    <string name="shortcut_add_macro_for_app">إضافة ماكرو لهذا التطبيق</string>
+    <!-- Title of the settings screen of rules that give gestures other commands while the focused item meets a condition. [CHAR LIMIT=40] -->
+    <string name="title_pref_item_gestures">الإيماءات على العناصر</string>
+    <!-- Title of the settings screen that orders gesture profiles, scripts, Gestures on items and Gestures in apps: the first that gives a gesture a command decides what it runs. [CHAR LIMIT=40] -->
+    <string name="title_pref_gesture_order">ترتيب الإيماءات</string>
+    <!-- SandFly menu item and command that opens a rule of Gestures on items for the focused item, to give it gestures of its own. [CHAR LIMIT=40] -->
+    <string name="shortcut_item_gestures_for_item">إيماءات لهذا العنصر</string>
+    <!-- Action on the Gestures on items screen that adds a rule. [CHAR LIMIT=40] -->
+    <string name="item_gestures_add_rule">إضافة قاعدة</string>
+    <!-- Title of the condition of a rule of Gestures on items: the tests the focused item must meet for the rule's gestures to apply. [CHAR LIMIT=40] -->
+    <string name="item_gestures_applies_when">تنطبق عند</string>
+    <!-- Action on a rule's screen in Gestures on items that deletes the rule. [CHAR LIMIT=40] -->
+    <string name="item_gestures_delete_rule">حذف القاعدة</string>
+    <!-- Name of a new rule of Gestures on items, numbered. [CHAR LIMIT=40] -->
+    <string name="item_gestures_new_name">القاعدة <xliff:g id="number" example="2">%1$d</xliff:g></string>
+    <!-- Spoken when the dialog that waits for the gesture to choose closes because no gesture came in time. %1$d is the number of seconds. [CHAR LIMIT=NONE] -->
+    <string name="command_perform_gesture_timeout">لم تُلتقَط أي إيماءة خلال <xliff:g id="seconds" example="10">%1$d</xliff:g> ثوانٍ</string>
+    <!-- Setting on the SandFly menu screen, a custom menu screen and the Macros screen: whether the menu or the lists of macros show as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
+    <string name="list_show_as">عرض كـ</string>
+    <!-- Choice of the Columns setting that follows Show as Grid on the SandFly menu screen, a custom menu screen, the Macros screen and a macro folder screen: the grid has 2 columns, or 3 on screens at least 600 dp wide. The other choices are numbers. [CHAR LIMIT=40] -->
+    <string name="list_grid_columns_automatic">تلقائي</string>
 </resources>
