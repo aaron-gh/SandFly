@@ -36,7 +36,7 @@ object ShizukuClipboard {
   private const val READ_TOAST_MILLIS = 3_000L
 
   private var context: Context? = null
-  private var watching = false
+  @Volatile private var watching = false
   @Volatile private var lastRead = 0L
 
   private var readToast: Pair<Locale, Regex?>? = null
@@ -45,6 +45,8 @@ object ShizukuClipboard {
     object : IClipboardWatcher.Stub() {
       override fun onClipText(text: String?) {
         lastRead = SystemClock.uptimeMillis()
+        // A copy made before the service was told to stop.
+        if (!watching) return
         val context = context ?: return
         ClipboardHistory.record(context, text)
       }
@@ -85,6 +87,9 @@ object ShizukuClipboard {
     watching = false
     ShizukuShell.removeConnectListener(onConnected)
     ShizukuShell.release()
+    // The service goes on running while another feature holds it, such as the volume key shortcuts
+    // with the screen off.
+    ShizukuShell.tellConnected { it.watchClipboard(null) }
   }
 
   /**
