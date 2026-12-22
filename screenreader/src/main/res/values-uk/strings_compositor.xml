@@ -183,8 +183,8 @@
   <string name="template_partial_magnification_scale_changed">Часткове збільшення на %1$d%%</string>
   <string name="magnification_off">Збільшення вимкнено</string>
   <string name="template_speech_rate_change">Темп мовлення: %1$d%%</string>
-  <string name="template_accessibility_volume_change_increase">Збільшити гучність функцій доступності до %1$d%%.</string>
-  <string name="template_accessibility_volume_change_decrease">Зменшити гучність функції доступності до %1$d%%.</string>
+  <string name="template_accessibility_volume_change_increase">Збільшити гучність функцій доступності до <xliff:g id="percent">%1$d</xliff:g>%%.</string>
+  <string name="template_accessibility_volume_change_decrease">Зменшити гучність функцій доступності до <xliff:g id="percent">%1$d</xliff:g>%%.</string>
   <string name="template_touch_latency_reach_maximum">Максимум</string>
   <string name="template_touch_latency_reach_minimum">Мінімум</string>
   <string name="template_volume_change_maximum">Максимум</string>

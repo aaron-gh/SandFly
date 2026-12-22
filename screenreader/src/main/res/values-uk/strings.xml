@@ -279,7 +279,7 @@
   <string name="keycombo_key_backspace">Backspace</string>
   <string name="override_keycombo">Комбінація вже використовується</string>
   <string name="override_keycombo_message_two_params">Ви вибрали цю комбінацію клавіш для дії \"%1$s\". Скасувати та призначити цю комбінацію для дії \"%2$s\"?</string>
-  <string name="title_pref_intonation">Змінювати тон під час озвучування</string>
+  <string name="title_pref_intonation">Змінювати висоту тону</string>
   <string name="title_pref_keyboard_echo">Озвучення натиснених клавіш</string>
   <string name="pref_node_desc_order_title">Порядок відомостей про елемент</string>
   <string name="pref_time_feedback_format_title">Формат часу</string>
@@ -411,8 +411,8 @@
   <string name="shortcut_increase_volume">Збільшити гучність</string>
   <string name="shortcut_decrease_volume">Зменшити гучність</string>
   <string name="shortcut_all_apps">Усі додатки</string>
-  <string name="shortcut_braille_keyboard">Увімкнути брайлівську клавіатуру</string>
-  <string name="shortcut_braille_display_settings">До налаштувань брайлівського дисплея</string>
+  <string name="shortcut_braille_keyboard">Перейти на брайлівську клавіатуру</string>
+  <string name="shortcut_braille_display_settings">Налаштування брайлівського дисплея</string>
   <string name="shortcut_tutorial">Відкрити навчальний посібник</string>
   <string name="shortcut_control_speak_time">Озвучувати або не озвучувати час</string>
   <string name="shortcut_enable_speak_time">Озвучувати час</string>
@@ -431,7 +431,7 @@
   <string name="shortcut_speech_rate_decrease">Зменшити темп мовлення</string>
   <string name="shortcut_toggle_selection">Увімкнути або вимкнути режим виділення</string>
   <string name="shortcut_show_tutorial">Відкрити навчальний посібник</string>
-  <string name="shortcut_toggle_braille_contracted_mode">Перемикатися між скороченою (2-й рівень) і розширеною (1-й рівень) розкладкою</string>
+  <string name="shortcut_toggle_braille_contracted_mode">Перемикатися між шрифтом Брайля зі скороченнями (2-й рівень) і без скорочень (1-й рівень)</string>
   <string name="shortcut_toggle_braille_on_screen_overlay">Показати або сховати шрифт Брайля на екрані для підключених брайлівських дисплеїв</string>
   <string name="shortcut_toggle_sound_feedback">Увімкнути або вимкнути звуковий відгук (сигнали)</string>
   <string name="shortcut_show_learn_mode_page">Спробувати комбінації клавіш</string>
@@ -629,7 +629,7 @@
   <string name="title_pref_shortcut_fingerprint_right">Провести праворуч на сканері відбитків</string>
   <string name="title_pref_version_code">Код версії</string>
   <string name="value_type_confirmation_double_tap">Утримувати будь-яку клавішу, а потім двічі торкнутися її</string>
-  <string name="value_type_confirmation_lift_to_type">Утримувати й відпустити клавішу з літерами; двічі торкнутися іншу</string>
+  <string name="value_type_confirmation_lift_to_type">Утримувати клавішу з літерою й відпустити її. Для інших клавіш двічі торкнутися.</string>
   <string name="value_type_confirmation_lift_to_type_for_any_key">Утримувати будь-яку клавішу й відпустити її</string>
   <string name="value_typing_long_press_500ms">0,5 секунди</string>
   <string name="value_typing_long_press_1000ms">1 секунда</string>
@@ -1656,10 +1656,10 @@
     <string name="title_pref_shortcut_edge_right_top_long_left">Довге проведення ліворуч від правого краю, верхня половина</string>
     <string name="title_pref_shortcut_edge_right_bottom_left">Провести пальцем ліворуч від правого краю, нижня половина</string>
     <string name="title_pref_shortcut_edge_right_bottom_long_left">Довге проведення ліворуч від правого краю, нижня половина</string>
-    <string name="value_type_confirmation_lift_to_type_except_action_key">Утримуйте палець, щоб вибрати будь-яку клавішу, а потім підніміть його. Двічі торкніться для Enter, «Готово» або «Надіслати».</string>
-    <string name="value_type_confirmation_tap_to_type">Торкніться будь-якої клавіші, щоб ввести її, або утримуйте палець, щоб вибрати будь-яку клавішу, а потім підніміть</string>
-    <string name="value_type_confirmation_keyboard_without_gestures">Торкніться будь-якої клавіші або підніміть з неї палець, щоб ввести її, без жестів на клавіатурі</string>
-    <string name="value_type_confirmation_keyboard_direct_touch">Торкніться будь-якої клавіші або підніміть з неї палець, щоб ввести її, без дослідження дотиком на клавіатурі</string>
+  <string name="value_type_confirmation_lift_to_type_except_action_key">Утримувати будь-яку клавішу й відпустити її. Для Enter, «Готово» або «Надіслати» двічі торкнутися.</string>
+  <string name="value_type_confirmation_tap_to_type">Торкнутися будь-якої клавіші, щоб ввести її, або утримувати будь-яку клавішу й відпустити її</string>
+  <string name="value_type_confirmation_keyboard_without_gestures">Торкнутися будь-якої клавіші або підняти з неї палець, щоб ввести її, без жестів на клавіатурі</string>
+  <string name="value_type_confirmation_keyboard_direct_touch">Торкнутися будь-якої клавіші або підняти з неї палець, щоб ввести її, без дослідження дотиком на клавіатурі</string>
     <string name="title_pref_multi_tap_timeout">Час між натисканнями одним пальцем</string>
     <string name="value_multi_tap_timeout_100ms">0,1 секунди</string>
     <string name="value_multi_tap_timeout_150ms">0,15 секунди</string>
@@ -1729,11 +1729,11 @@
     <string name="summary_support_tablet_held_up_faces_away">Для брайлівської клавіатури на планшеті чи телефоні в розкладеному вигляді</string>
     <string name="tablet_held_up_faces_away_on">Піднятий планшет екраном від вас: увімкнено</string>
     <string name="tablet_held_up_faces_away_off">Піднятий планшет екраном від вас: вимкнено</string>
-    <string name="title_keyboard_echo_on_screen">Відлуння екранної клавіатури</string>
-    <string name="title_keyboard_echo_physical">Відлуння фізичної клавіатури</string>
-    <string name="title_keyboard_echo_braille_keyboard">Ехо брайлівської клавіатури</string>
-    <string name="title_keyboard_echo_handwriting_keyboard">Ехо клавіатури рукописного тексту</string>
-    <string name="title_keyboard_echo_braille_display">Відлуння брайлівського дисплея</string>
+  <string name="title_keyboard_echo_on_screen">Озвучення натиснених клавіш екранної клавіатури</string>
+  <string name="title_keyboard_echo_physical">Озвучення натиснених клавіш фізичної клавіатури</string>
+  <string name="title_keyboard_echo_braille_keyboard">Озвучення натиснених клавіш брайлівської клавіатури</string>
+  <string name="title_keyboard_echo_handwriting_keyboard">Озвучення натиснених клавіш рукописної клавіатури</string>
+  <string name="title_keyboard_echo_braille_display">Озвучення натиснених клавіш брайлівського дисплея</string>
     <string name="template_keyboard_echo_state"><xliff:g example="Physical keyboard echo" id="setting">%1$s</xliff:g>: <xliff:g example="Words" id="value">%2$s</xliff:g></string>
   <string name="title_pref_interrupt_typing">Зупиняти мовлення під час введення тексту</string>
     <string name="pref_interrupt_typing_entry_always">Завжди</string>
@@ -1976,7 +1976,7 @@
     <string name="shortcut_toggle_color_inversion">Увімкнути або вимкнути колірну інверсію</string>
     <string name="color_inversion_turned_on">Колірну інверсію ввімкнено</string>
     <string name="color_inversion_turned_off">Колірну інверсію вимкнено</string>
-    <string name="shortcut_dictate_or_media_control">Диктувати, відтворити або зупинити медіа</string>
+  <string name="shortcut_dictate_or_media_control">Диктувати, відтворити або призупинити медіа</string>
     <string name="title_pref_shortcut_edge_along_left_up">Провести пальцем угору вздовж лівого краю</string>
     <string name="title_pref_shortcut_edge_along_left_down">Провести пальцем униз уздовж лівого краю</string>
     <string name="title_pref_shortcut_edge_along_right_up">Провести пальцем угору вздовж правого краю</string>
@@ -2812,7 +2812,7 @@
     <string name="end_call_permission">Потрібен дозвіл на завершення викликів</string>
     <string name="keycombo_menu_navigate_next_paragraph_second_key">Перейти до наступного абзацу, друга клавіша</string>
     <string name="keycombo_menu_navigate_previous_paragraph_second_key">Перейти до попереднього абзацу, друга клавіша</string>
-    <string name="title_pref_mute_key_dictates">Утримуйте клавішу вимкнення звуку, щоб диктувати в текстових полях</string>
+  <string name="title_pref_mute_key_dictates">Утримувати клавішу вимкнення звуку для диктування в текстових полях</string>
     <string name="title_pref_mute_key_press">Натискання клавіші вимкнення звуку</string>
     <string name="keycombo_menu_navigate_next_link_second_key">Перейти до наступного посилання, друга клавіша</string>
     <string name="keycombo_menu_navigate_previous_link_second_key">Перейти до попереднього посилання, друга клавіша</string>
@@ -3040,7 +3040,7 @@
   <string name="continuous_copy_check_item">Цей елемент</string>
   <string name="continuous_copy_check_item_and_below">Цей елемент і всі нижче</string>
   <string name="continuous_copy_check_same_type">Усі елементи цього типу</string>
-  <string name="continuous_copy_check_scope">Прапорець змінює</string>
+  <string name="continuous_copy_check_scope">Що змінює прапорець</string>
   <plurals name="continuous_copy_save_characters">
         <item quantity="one">Зберегти, <xliff:g id="count" example="1">%1$s</xliff:g> символ</item>
         <item quantity="few">Зберегти, <xliff:g id="count" example="1,234">%1$s</xliff:g> символи</item>

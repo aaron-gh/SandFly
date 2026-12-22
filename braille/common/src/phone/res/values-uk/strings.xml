@@ -110,7 +110,7 @@
   <string name="code_user_facing_name_urdu">Урду</string>
   <string name="code_user_facing_name_vietnamese">В’єтнамська</string>
   <string name="code_user_facing_name_vietnamese_comp8">8-крапковий комп’ютерний код шрифту Брайля (в’єтнамська)</string>
-  <string name="screen_away">Режим \"Екран від себе\"</string>
+  <string name="screen_away">Режим «Екран від себе»</string>
   <string name="screen_away_detail">Утримуйте пристрій екраном від себе (режим \"Екран від себе\")</string>
   <string name="tabletop">Настільний режим</string>
   <string name="tabletop_detail">Покладіть пристрій на стіл (настільний режим)</string>
@@ -125,7 +125,7 @@
   <string name="bk_gesture_hide_the_keyboard">Сховати клавіатуру</string>
   <string name="bk_gesture_switch_to_next_keyboard">Вибрати наступну клавіатуру</string>
   <string name="bk_gesture_submit_text">Надіслати текст</string>
-  <string name="bk_gesture_help_and_other_options">Довідка й інші опції</string>
+  <string name="bk_gesture_help_and_other_options">Довідка й інші параметри</string>
   <string name="bk_gesture_move_to_previous_character">Перейти до попереднього символу</string>
   <string name="bk_gesture_move_to_next_character">Перейти до наступного символу</string>
   <string name="bk_gesture_move_to_previous_word">Перейти до попереднього слова</string>

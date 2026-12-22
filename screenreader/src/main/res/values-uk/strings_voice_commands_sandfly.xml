@@ -238,38 +238,55 @@
     </string-array>
     <string-array name="voice_commands_text_delete">
         <item>видали {target}</item>
-        <item>стеріть {target}</item>
+        <item>зітри {target}</item>
         <item>прибери {target}</item>
     </string-array>
     <string-array name="voice_commands_text_next">
         <item>[до] наступного {units}</item>
         <item>[до] наступних {units}</item>
+        <item>[на] наступний {units}</item>
+        <item>[на] наступне {units}</item>
+        <item>[на] наступну {units}</item>
+        <item>[на] наступні {units}</item>
         <item>вправо на {units}</item>
         <item>вперед на {units}</item>
     </string-array>
     <string-array name="voice_commands_text_previous">
         <item>[до] попереднього {units}</item>
         <item>[до] попередніх {units}</item>
+        <item>[на] попередній {units}</item>
+        <item>[на] попереднє {units}</item>
+        <item>[на] попередню {units}</item>
+        <item>[на] попередні {units}</item>
         <item>останні {units}</item>
+        <item>останній {units}</item>
+        <item>останнє {units}</item>
+        <item>останню {units}</item>
         <item>вліво на {units}</item>
         <item>назад на {units}</item>
     </string-array>
     <string-array name="voice_commands_text_start">
         <item>[на] початок {unit}</item>
+        <item>до початку {unit}</item>
         <item>[на] початок</item>
+        <item>до початку</item>
     </string-array>
     <string-array name="voice_commands_text_end">
-        <item>[в] кінець {unit}</item>
-        <item>[в] кінець</item>
+        <item>[в|у] кінець {unit}</item>
+        <item>[в|у] кінець</item>
         <item>[на] кінець {unit}</item>
         <item>[на] кінець</item>
+        <item>до кінця {unit}</item>
+        <item>до кінця</item>
     </string-array>
     <string-array name="voice_commands_text_characters">
         <item>символ</item>
         <item>символи</item>
         <item>символів</item>
         <item>символа</item>
+        <item>символу</item>
         <item>літера</item>
+        <item>літеру</item>
         <item>літери</item>
         <item>літер</item>
     </string-array>
@@ -282,7 +299,6 @@
     <string-array name="voice_commands_text_sentences">
         <item>речення</item>
         <item>речень</item>
-        <item>речення</item>
     </string-array>
     <string-array name="voice_commands_text_lines">
         <item>рядок</item>
@@ -298,9 +314,13 @@
     </string-array>
     <string-array name="voice_commands_text_whole">
         <item>текст</item>
+        <item>тексту</item>
         <item>поле</item>
+        <item>поля</item>
         <item>текстове поле</item>
+        <item>текстового поля</item>
         <item>документ</item>
+        <item>документа</item>
     </string-array>
     <string-array name="voice_commands_text_numbers">
         <item>один|одне|одну|одна|одного</item>
@@ -333,7 +353,7 @@
     <string name="voice_commands_help_text_start_description">Переміщує курсор на початок одиниці або тексту</string>
     <string name="voice_commands_help_text_end_description">Переміщує курсор у кінець одиниці або тексту</string>
     <string name="voice_commands_help_text_move_description">ЦІЛЬ — одна з фраз вище, наприклад «перемісти курсор вліво на п’ять слів» або «перейди в кінець рядка»</string>
-    <string name="voice_commands_help_text_select_description">Виділяє текст від курсора, наприклад «виділи наступних 2 слова», або текст у полі</string>
+    <string name="voice_commands_help_text_select_description">Виділяє текст від курсора, наприклад «виділи наступні 2 слова», або текст у полі</string>
     <string name="voice_commands_help_text_copy_description">Копіює текст від курсора, наприклад «скопіюй попереднє речення», або текст у полі</string>
     <string name="voice_commands_help_text_cut_description">Вирізає текст від курсора, наприклад «виріж до кінця абзацу»</string>
     <string name="voice_commands_help_text_delete_description">Видаляє текст від курсора, наприклад «видали останні 5 слів»</string>

@@ -81,7 +81,7 @@
   <string name="voice_commands_faster">Швидше</string>
   <string name="voice_commands_increase_speech_rate">Підвищити темп мовлення</string>
   <string name="voice_commands_slower">Повільніше</string>
-  <string name="voice_commands_decrease_speech_rate">знизити швидкість мовлення</string>
+  <string name="voice_commands_decrease_speech_rate">знизити темп мовлення</string>
   <string name="voice_commands_no_action">Голосова команда не підтримується</string>
   <string name="voice_commands_no_mic_permissions">Щоб скористатися цією функцією, потрібно надати дозвіл на використання мікрофона.</string>
   <string name="voice_commands_no_voice_recognition_ability">Ця функція недоступна на вашому пристрої</string>
@@ -131,10 +131,10 @@
   <string name="voice_commands_help_assistant_description">Відкрити Google Асистент</string>
   <string name="voice_commands_help_other_commands_title">Інші команди</string>
   <string name="voice_commands_help_other_commands_description">Перейти до налаштувань SandFly, приховати екран, відкрити дії, додати спеціальні мітки тощо</string>
-  <string name="voice_commands_help_label">Позначити термін [надіслати]</string>
+  <string name="voice_commands_help_label">Мітка [надіслати]</string>
   <string name="voice_commands_help_hide_screen_description">Приховувати вміст екрана від сторонніх людей у громадських місцях</string>
   <string name="voice_commands_help_show_screen_description">Повернути прихований екран до звичайного стану</string>
   <string name="voice_commands_help_actions_description">Перелічити доступні дії з цим елементом</string>
-  <string name="voice_commands_help_label_description">Додати або змінити спеціальну мітку для команди \"надіслати\"</string>
+  <string name="voice_commands_help_label_description">Додати або змінити спеціальну мітку елемента, наприклад «надіслати»</string>
   <string name="voice_commands_help_stop_description">Зупинити виконання цієї голосової команди</string>
 </resources>
