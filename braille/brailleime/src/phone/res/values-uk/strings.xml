@@ -109,16 +109,16 @@
   <string name="sandfly_off_custom_gestures_dialog_message">Функцію SandFly вимкнено. Увімкніть її, щоб змінити жести для брайлівської клавіатури.</string>
   <string name="sandfly_off_custom_gestures_dialog_positive_button">Відкрити налаштування</string>
   <string name="reset_gestures_dialog_title">Скинути всі жести?</string>
-  <string name="reset_gestures_dialog_message">Для всіх жестів для брайлівської клавіатури буде відновлено типові значення</string>
+  <string name="reset_gestures_dialog_message">Для всіх жестів брайлівської клавіатури буде відновлено типові значення</string>
   <string name="reset_gestures_dialog_positive_button">Скинути</string>
-  <string name="reset_to_default_dialog_title">Скинути дію для жесту?</string>
-  <string name="reset_to_default_dialog_message">Для дії буде відновлено жест \"%s\".\n\nЯкщо цей жест використовується для іншої дії, її буде замінено.</string>
+  <string name="reset_to_default_dialog_title">Відновити типовий жест?</string>
+  <string name="reset_to_default_dialog_message">Для дії буде відновлено жест «%s».\n\nЯкщо цей жест використовується для іншої дії, її буде замінено.</string>
   <string name="reset_to_default_dialog_positive_button">Скинути</string>
   <string name="reset_to_default_dialog_snackbar">Жест скинуто</string>
   <string name="custom_gestures_dialog_description">поточний жест</string>
-  <string name="custom_gestures_dialog_share_description">Для цієї дії використовується той самий жест, що й для дії \"%s\". Якщо змінити цей жест, він зміниться для обох дій.</string>
+  <string name="custom_gestures_dialog_share_description">Для цієї дії використовується той самий жест, що й для дії «<xliff:g id="action">%s</xliff:g>». Якщо змінити цей жест, він зміниться для обох дій.</string>
   <string name="custom_gestures_dialog_change_gesture_button">Змінити жест</string>
-  <string name="custom_gestures_dialog_reset_to_default_button">Відновити типові значення</string>
+  <string name="custom_gestures_dialog_reset_to_default_button">Відновити типовий жест</string>
   <string name="custom_gestures_dialog_remove_button">Вилучити жест</string>
   <string name="change_gestures_dialog_message_title">Як змінити жест</string>
   <string name="change_gestures_dialog_message">На наступному екрані відкриється брайлівська клавіатура, і ви не зможете використовувати жести SandFly.\n\nКоли ця клавіатура відкриється, виконайте потрібний жест або проведіть двома пальцями вниз, щоб її закрити й скасувати зміну жесту.\n\nПереглянути доступні жести\n</string>

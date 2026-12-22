@@ -10,7 +10,7 @@
     <string name="notification_channel_sandfly_paused">SandFly призупинено</string>
     <string name="dialog_title_pause_sandfly">Призупинити SandFly?</string>
     <string name="dialog_button_pause_sandfly">Пауза</string>
-    <string name="dialog_message_pause_sandfly">Коли SandFly призупинено, він не говорить і не реагує на жести, а екран працює так, ніби читач екрана не ввімкнено.</string>
+    <string name="dialog_message_pause_sandfly">Коли SandFly призупинено, він не говорить і не реагує на жести, а екран працює так, ніби жодного читача екрана не ввімкнено.</string>
     <string name="message_resume_keyguard">Щоб продовжити, торкніться сповіщення «SandFly призупинено», швидко 3 рази натисніть кнопку зменшення гучності або заблокуйте й розбудіть телефон, щоб з’явився заблокований екран.</string>
     <string name="message_resume_screen_on">Щоб продовжити, торкніться сповіщення «SandFly призупинено», швидко 3 рази натисніть кнопку зменшення гучності або вимкніть і знову ввімкніть екран.</string>
     <string name="message_resume_manual">Щоб продовжити, торкніться сповіщення «SandFly призупинено» або швидко 3 рази натисніть кнопку зменшення гучності.</string>
