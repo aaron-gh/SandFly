@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="title_pref_problem_report">Надіслати відгук</string>
-    <string name="title_pref_problem_report_type">Тип зворотного зв’язку</string>
+    <string name="title_pref_problem_report_type">Тип відгуку</string>
     <string name="title_pref_problem_report_area">Розділ</string>
     <string name="title_pref_problem_report_title">Назва</string>
-    <string name="title_pref_problem_report_app">Програма, у якій це відбувається</string>
+    <string name="title_pref_problem_report_app">Додаток, у якому це відбувається</string>
     <string name="title_pref_problem_report_description">Опис</string>
-    <string name="dialog_message_problem_report_description">Що відбувається і що ви очікували.</string>
+    <string name="dialog_message_problem_report_description">Що відбувається й чого ви очікували.</string>
     <string name="title_pref_problem_report_steps">Кроки для відтворення</string>
     <string name="title_pref_problem_report_email">Електронна пошта для відповідей</string>
     <string name="title_pref_problem_report_device">Додати інформацію про пристрій</string>
-    <string name="title_pref_problem_report_log">Включити журнал SandFly</string>
+    <string name="title_pref_problem_report_log">Додати журнал SandFly</string>
     <string name="summary_pref_problem_report_log">Може містити текст з екрана</string>
     <string name="title_pref_problem_report_send">Надіслати</string>
-    <string name="summary_pref_problem_report_sending">Відправка</string>
+    <string name="summary_pref_problem_report_sending">Надсилання</string>
     <string name="problem_report_missing_fields">Введіть назву та опис.</string>
     <string name="problem_report_invalid_email">Введіть дійсну адресу електронної пошти.</string>
     <string name="problem_report_sent">Відгук надіслано.</string>
     <string name="problem_report_rate_limited">Надіслано забагато відгуків. Повторіть спробу пізніше.</string>
-    <string name="problem_report_no_connection">Відгук не надіслано. Перевірте підключення до Інтернету.</string>
+    <string name="problem_report_no_connection">Відгук не надіслано. Перевірте підключення до інтернету.</string>
     <string name="problem_report_not_sent">Відгук не надіслано. Повторіть спробу пізніше.</string>
     <string-array name="problem_report_type_entries">
         <item>Неправильна поведінка</item>

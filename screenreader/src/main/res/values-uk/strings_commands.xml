@@ -80,7 +80,7 @@
     <string name="menu_reset_confirm">Відновити типові пункти й порядок меню SandFly?</string>
     <string name="menu_assign">Жести та комбінація клавіш</string>
     <string name="shortcut_app_gestures_for_app">Жести для цього додатка</string>
-    <string name="title_pref_shizuku_root_screen">Shizuku і root</string>
+    <string name="title_pref_shizuku_root_screen">Shizuku й root</string>
     <string name="title_pref_use_root">Використовувати root замість Shizuku</string>
     <string name="command_perform_gesture">Виконати жест</string>
     <string name="command_perform_gesture_message">Зробіть жест.</string>

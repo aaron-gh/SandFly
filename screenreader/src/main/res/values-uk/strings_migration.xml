@@ -5,7 +5,7 @@
     <string name="update_move_dialog_message">Backtalk Aaron тепер є окремим читачем екрана — SandFly — і більше не отримує оновлень. Встановіть SandFly; налаштування й спеціальні мітки буде скопійовано в нього. Потім увімкніть SandFly, і Backtalk Aaron вимкнеться.</string>
     <string name="update_move_installing">Встановлення SandFly. У нього копіюються налаштування та спеціальні мітки.</string>
     <string name="update_move_turn_on">Увімкніть SandFly. Після цього Backtalk Aaron вимкнеться.</string>
-    <string name="update_wrong_package">Завантажений файл не є збіркою цієї програми, тому його не встановлено</string>
+    <string name="update_wrong_package">Завантажений файл не є збіркою цього додатка, тому його не встановлено</string>
     <string name="migration_moved_title">Налаштування скопійовано з Backtalk Aaron</string>
     <string name="migration_moved_text">Торкніться, щоб видалити Backtalk Aaron.</string>
 </resources>

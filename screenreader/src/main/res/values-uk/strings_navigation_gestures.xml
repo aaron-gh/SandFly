@@ -29,8 +29,8 @@
   <string name="shortcut_next_edit_field">Наступне поле редагування</string>
   <string name="shortcut_previous_combobox">Попереднє поле зі списком</string>
   <string name="shortcut_next_combobox">Наступне поле зі списком</string>
-  <string name="shortcut_previous_focusable_item">Попередній елемент із фокусуванням</string>
-  <string name="shortcut_next_focusable_item">Наступний елемент із фокусуванням</string>
+  <string name="shortcut_previous_focusable_item">Попередній елемент, що може мати фокус</string>
+  <string name="shortcut_next_focusable_item">Наступний елемент, що може мати фокус</string>
   <string name="shortcut_previous_graphic">Попередній графічний об’єкт</string>
   <string name="shortcut_next_graphic">Наступний графічний об’єкт</string>
   <string name="shortcut_previous_list">Попередній список</string>

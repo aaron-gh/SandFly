@@ -79,8 +79,8 @@
   <string name="symbol_white_spade_suit">Біла піка</string>
   <string name="symbol_white_left_pointing_index">Білий вказівний палець, направлений ліворуч</string>
   <string name="symbol_white_right_pointing_index">Білий вказівний палець, направлений праворуч</string>
-  <string name="symbol_circle_left_half_black">Коло з чорною лівою половиною</string>
-  <string name="symbol_circle_right_half_black">Коло з чорною правою половиною</string>
+  <string name="symbol_circle_left_half_black">Коло із чорною лівою половиною</string>
+  <string name="symbol_circle_right_half_black">Коло із чорною правою половиною</string>
   <string name="symbol_white_square">Білий квадрат</string>
   <string name="symbol_black_square">Чорний квадрат</string>
   <string name="symbol_white_up_pointing_triangle">Білий трикутник, направлений угору</string>

@@ -19,7 +19,7 @@
     <string name="pref_on_device_ai_download">Завантажити модель (%1$s)</string>
     <string name="pref_on_device_ai_download_summary">Завантажується один раз із Hugging Face. Після цього по мережі нічого не надсилається.</string>
     <string name="pref_on_device_ai_downloading">Завантаження, %1$d%%</string>
-    <string name="pref_on_device_ai_downloading_summary">%1$s. Торкніться, щоб зупинити. Якщо почати знову, завантаження продовжиться з цього місця.</string>
+    <string name="pref_on_device_ai_downloading_summary">%1$s. Торкніться, щоб зупинити. Якщо почати знову, завантаження продовжиться із цього місця.</string>
     <string name="on_device_ai_progress_sizes">%1$s з %2$s</string>
     <string name="on_device_ai_progress_with_time">%1$s, залишилося %2$s</string>
     <string name="on_device_ai_announce_progress">Завантаження, %1$d відсотків</string>
@@ -68,7 +68,7 @@
     <string name="on_device_ai_error_storage">Не вдалося зберегти файл.</string>
     <string name="on_device_ai_error_low_space">Для цієї моделі недостатньо вільного місця.</string>
     <string name="on_device_ai_error_time_limit">Android призупинив завантаження після кількох годин у фоновому режимі. Торкніться, щоб продовжити з того місця, де воно зупинилося.</string>
-    <string name="on_device_ai_metered_title">Завантажити через мобільний Інтернет?</string>
+    <string name="on_device_ai_metered_title">Завантажити через мобільний інтернет?</string>
     <string name="on_device_ai_metered_message">Модель займає кілька гігабайт. Краще використовувати Wi-Fi.</string>
     <string name="on_device_ai_metered_download">Завантажити</string>
     <string name="on_device_ai_cancel">Скасувати</string>
