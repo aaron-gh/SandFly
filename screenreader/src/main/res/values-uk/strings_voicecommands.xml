@@ -23,7 +23,7 @@
   <string name="voice_commands_recents">Нещодавні</string>
   <string name="voice_commands_find">Знайти</string>
   <string name="voice_commands_search">Пошук</string>
-  <string name="voice_commands_search_for">Пошук за словами</string>
+  <string name="voice_commands_search_for">Шукати</string>
   <string name="voice_commands_next_heading">Наступний заголовок</string>
   <string name="voice_commands_next_control">Наступний елемент керування</string>
   <string name="voice_commands_next_link">Наступне посилання</string>
@@ -71,13 +71,13 @@
   <string name="voice_commands_back">Назад</string>
   <string name="voice_commands_go_back">Повернутися</string>
   <string name="voice_commands_home">Головний екран</string>
-  <string name="voice_commands_desktop">Комп\'ютер</string>
+  <string name="voice_commands_desktop">Робочий стіл</string>
   <string name="voice_commands_stop">Стоп</string>
   <string name="voice_commands_quit">Вийти</string>
   <string name="voice_commands_quiet">Тихо</string>
   <string name="voice_commands_pause">Пауза</string>
   <string name="voice_commands_nevermind">Скасувати</string>
-  <string name="voice_commands_shut_up">Закрити</string>
+  <string name="voice_commands_shut_up">Замовкни</string>
   <string name="voice_commands_faster">Швидше</string>
   <string name="voice_commands_increase_speech_rate">Підвищити темп мовлення</string>
   <string name="voice_commands_slower">Повільніше</string>

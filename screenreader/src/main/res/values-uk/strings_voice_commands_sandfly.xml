@@ -79,9 +79,9 @@
         <item>повідомлення</item>
     </string-array>
     <string-array name="voice_commands_send_image_description">
+        <item>надішли опис [цього] зображення для {who}</item>
         <item>надішли опис зображення {who}</item>
         <item>надішли {who} опис зображення</item>
-        <item>надішли опис [цього] зображення для {who}</item>
         <item>надішли опис картинки {who}</item>
         <item>надішли опис фото {who}</item>
         <item>надішліть опис зображення {who}</item>
@@ -110,11 +110,10 @@
         <item>надішли {who} повідомлення в {app} з текстом {text}</item>
         <item>надішли {who} повідомлення у {app} з текстом {text}</item>
         <item>надішли {who} повідомлення з текстом {text}</item>
-        <item>напиши повідомлення {who} {text}</item>
+        <item>напиши повідомлення {whoandtext}</item>
         <item>напиши {who} у {app} {text}</item>
-        <item>напиши {who} {text}</item>
         <item>повідом {who} у {app} {text}</item>
-        <item>повідом {who} {text}</item>
+        <item>повідом {whoandtext}</item>
         <item>напиши {whoandtext}</item>
         <item>надішліть повідомлення {who} з текстом {text}</item>
     </string-array>

@@ -1434,7 +1434,7 @@
     <string name="title_pref_notification_list">Використовувати список сповіщень SandFly</string>
     <string name="title_pref_notification_parts">Деталі сповіщення</string>
     <string name="title_pref_play_installer">Показувати як установлений з Google Play</string>
-    <string name="summary_pref_play_installer">Повідомляє іншим додаткам, що SandFly встановлено з Google Play. Деякі додатки, наприклад окремі банківські, вимикають служби спеціальних можливостей, установлені з інших джерел. Потрібен Shizuku; змінюється лише те, що додатки дізнаються про джерело SandFly.</string>
+  <string name="summary_pref_play_installer">Повідомляє іншим додаткам, що SandFly установлено з Google Play. Деякі додатки, наприклад окремі банківські, вимикають служби спеціальних можливостей, установлені з інших джерел. Потрібен Shizuku; змінюється лише те, що додатки дізнаються про джерело SandFly.</string>
   <string name="summary_pref_play_installer_pending">Увімкнено, але Google Play ще не зареєстровано як інсталятор. SandFly зареєструє його, коли Shizuku стане доступний.</string>
   <string name="notification_part_title">Заголовок</string>
     <string name="notification_part_text">Текст</string>
@@ -1851,7 +1851,7 @@
   <string name="keycombo_delete_keymap_button">Видалити</string>
   <string name="keycombo_assign_dialog_custom_keymap_instruction">Натисніть клавіші нової комбінації.</string>
     <string name="title_pref_sandfly_wallpaper">Використовувати SandFly як шпалери</string>
-    <string name="summary_pref_sandfly_wallpaper_set">SandFly встановлено як шпалери</string>
+  <string name="summary_pref_sandfly_wallpaper_set">SandFly установлено як шпалери</string>
     <string name="title_pref_wallpaper_image">Зображення для шпалер</string>
     <string name="sandfly_wallpaper_description">Підтримує роботу SandFly на телефонах, де режим енергозбереження зупиняє фонові додатки.</string>
   <string name="wallpaper_image_set">Зображення для шпалер встановлено</string>
