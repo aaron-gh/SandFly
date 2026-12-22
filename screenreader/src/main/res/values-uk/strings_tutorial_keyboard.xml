@@ -66,7 +66,7 @@
     <string name="sandfly_keyboard_tutorial_practice_intro">Кожна комбінація клавіш озвучує свої клавіші й команду замість її виконання. «Наступний елемент», «Попередній елемент» і активація працюють як завжди.</string>
     <string name="sandfly_keyboard_tutorial_practice_step">Натисніть будь-яку комбінацію клавіш, щоб почути, що вона робить. Щоб зупинитися, активуйте кнопку «<xliff:g id="button" example="Завершити практику">%1$s</xliff:g>».</string>
     <string name="sandfly_keyboard_tutorial_ctrl_alt_key_location">Утримуйте Ctrl і Alt одночасно. Обидві клавіші розташовані внизу ліворуч на клавіатурі.</string>
-    <string name="sandfly_keyboard_tutorial_insert_key_location">На більшості клавіатур клавіша «Вставити» розташована в групі з шести клавіш над клавішами зі стрілками.</string>
+    <string name="sandfly_keyboard_tutorial_insert_key_location">На більшості клавіатур клавіша Insert розташована в групі із шести клавіш над клавішами зі стрілками.</string>
     <string name="sandfly_keyboard_tutorial_numpad_insert_key_location">Insert на цифровій клавіатурі — це клавіша 0 цифрової клавіатури, коли Num Lock вимкнено.</string>
     <string name="sandfly_keyboard_tutorial_alt_key_location">Клавіша Alt розташована поруч із пробілом.</string>
     <string name="sandfly_keyboard_tutorial_ctrl_meta_key_location">Утримуйте Ctrl і Meta одночасно. Обидві клавіші розташовані внизу ліворуч на клавіатурі.</string>

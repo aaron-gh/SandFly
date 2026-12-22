@@ -3,7 +3,7 @@
   <string name="voice_commands_read_from_next">Читати від курсора</string>
   <string name="voice_commands_edit_options">Параметри редагування</string>
   <string name="voice_commands_what">що</string>
-  <string name="voice_commands_say">казати</string>
+  <string name="voice_commands_say">сказати</string>
   <string name="voice_commands_language">Мова</string>
   <string name="voice_commands_languages">Мови</string>
   <string name="voice_commands_custom_actions">спеціальні дії</string>
@@ -48,7 +48,7 @@
   <string name="voice_commands_input">Надиктувати</string>
   <string name="voice_commands_dictate">Диктувати</string>
   <string name="voice_commands_write">Записати</string>
-  <string name="voice_commands_Spell">Вимовити</string>
+  <string name="voice_commands_Spell">Надрукувати</string>
   <string name="voice_commands_sandfly_settings">Налаштування SandFly</string>
   <string name="voice_commands_sandfly_setting">Налаштування SandFly</string>
   <string name="voice_commands_talkback_settings">Налаштування TalkBack</string>
@@ -86,10 +86,10 @@
   <string name="voice_commands_no_mic_permissions">Щоб скористатися цією функцією, потрібно надати дозвіл на використання мікрофона.</string>
   <string name="voice_commands_no_voice_recognition_ability">Ця функція недоступна на вашому пристрої</string>
   <string name="voice_commands_error">Помилка розпізнавання голосової команди</string>
-  <string name="voice_commands_partial_result">Команду не розпізнано. Промовте \"%1$s\", щоб переглянути список усіх команд.</string>
-  <string name="voice_commands_timeout">Промовте \"%1$s\", щоб переглянути список усіх команд.</string>
+  <string name="voice_commands_partial_result">Команду не розпізнано. Промовте «<xliff:g example="Help" id="command">%1$s</xliff:g>», щоб переглянути список усіх команд.</string>
+  <string name="voice_commands_timeout">Промовте «<xliff:g example="Help" id="command">%1$s</xliff:g>», щоб переглянути список усіх команд.</string>
   <string name="voice_commands_many_requests">Повторіть спробу за кілька хвилин</string>
-  <string name="voice_commands_echo_feedback_not_recognized">\"%1$s\" не розпізнано як голосову команду.</string>
+  <string name="voice_commands_echo_feedback_not_recognized">«<xliff:g example="Nothing" id="command">%1$s</xliff:g>» не розпізнано як голосову команду.</string>
   <string name="voice_commands_label_saved">Мітку збережено</string>
   <string name="voice_commands_no_actions_feedback">Немає доступних дій</string>
   <string name="voice_commands_no_next_heading_feedback">Немає наступного заголовка</string>
@@ -97,7 +97,7 @@
   <string name="voice_commands_no_next_control_feedback">Немає наступного елемента керування</string>
   <string name="voice_commands_no_next_landmark_feedback">Немає наступного орієнтира</string>
   <string name="voice_commands_help_title">Огляд голосових команд</string>
-  <string name="voice_commands_help_description">Щоб використовувати голосові команди, проведіть пальцем по екрану вправо, а потім угору. Щоб переглянути цей список команд, промовте будь-коли \"%1$s\" або \"Що можна сказати?\".</string>
+  <string name="voice_commands_help_description">Щоб використовувати голосові команди, проведіть пальцем по екрану вправо, а потім угору. Щоб переглянути цей список команд, промовте будь-коли «<xliff:g example="Help">%1$s</xliff:g>» або «Що можна сказати?».</string>
   <string name="voice_commands_help_hint">Щоб отримати найкращі результати, промовте точну фразу з наведених на екранах нижче.</string>
   <string name="voice_command_screen_locked_hint">Голосові команди недоступні, коли екран заблоковано. Щоб скористатися натомість меню SandFly, виконайте таку дію: <xliff:g id="gesture" example="Swipe right then up">%1$s</xliff:g>.</string>
   <string name="voice_commands_during_setup_hint">Голосові команди недоступні під час налаштування.</string>

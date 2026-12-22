@@ -18,13 +18,13 @@
   <string name="granularity_web_heading">Заголовки</string>
   <string name="granularity_web_link">Посилання</string>
   <string name="granularity_web_control">Елементи керування</string>
-  <string name="granularity_web_visited_link">Натиснуті посилання</string>
-  <string name="granularity_web_unvisited_link">Ненатиснуті посилання</string>
+  <string name="granularity_web_visited_link">Відвідані посилання</string>
+  <string name="granularity_web_unvisited_link">Невідвідані посилання</string>
   <string name="granularity_web_button">Кнопки</string>
-  <string name="granularity_web_radio">Перемикачі</string>
+  <string name="granularity_web_radio">Радіокнопки</string>
   <string name="granularity_web_checkbox">Прапорці</string>
   <string name="granularity_web_editfield">Поля редагування</string>
-  <string name="granularity_web_focusable">Фокусовані об’єкти</string>
+  <string name="granularity_web_focusable">Елементи, які можуть отримати фокус</string>
   <string name="granularity_web_h1">Заголовок 1</string>
   <string name="granularity_web_h2">Заголовок 2</string>
   <string name="granularity_web_h3">Заголовок 3</string>

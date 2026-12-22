@@ -20,7 +20,7 @@
   <string name="notification_category_sys">Статус системи</string>
   <string name="notification_category_service">Сервіс</string>
   <string name="template_drawer_opened">Меню \"%1$s\"</string>
-  <string name="template_text_replaced">\"%1$s\" вставлено замість \"%2$s\"</string>
+  <string name="template_text_replaced">«<xliff:g id="new_text">%1$s</xliff:g>» вставлено замість «<xliff:g id="old_text">%2$s</xliff:g>»</string>
   <string name="template_text_removed">%1$s видалено</string>
   <string name="template_text_cut">вирізано: %1$s</string>
   <string name="template_text_pasted">вставлено: %1$s</string>
@@ -44,7 +44,7 @@
   <string name="value_tabwidget">Панель вкладок</string>
   <string name="value_spinner">Спадний список</string>
   <string name="value_checkbox">Прапорець</string>
-  <string name="value_radio_button">Перемикач</string>
+  <string name="value_radio_button">Радіокнопка</string>
   <string name="value_button">Кнопка</string>
   <string name="value_seek_bar">Повзунок</string>
   <string name="value_switch">Перемикач</string>

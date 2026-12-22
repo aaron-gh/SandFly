@@ -21,7 +21,7 @@
     <string name="keycombo_menu_review_line_end">Переглянути кінець рядка</string>
     <string name="keycombo_menu_review_click">Натиснути в позиції переглядового курсора</string>
     <string name="keycombo_menu_review_long_click">Утримати в позиції переглядового курсора</string>
-    <string name="keycombo_menu_review_move_to_focus">Перемістити переглядовий курсор до фокуса SandFly</string>
+    <string name="keycombo_menu_review_move_to_focus">Перемістити переглядовий курсор до фокусу SandFly</string>
     <string name="keycombo_menu_focus_review_cursor">Перемістити фокус SandFly до переглядового курсора</string>
     <string name="keycombo_menu_review_cursor_on">Увімкнути переглядовий курсор</string>
     <string name="keycombo_menu_review_cursor_off">Вимкнути переглядовий курсор</string>

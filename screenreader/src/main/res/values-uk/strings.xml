@@ -129,7 +129,7 @@
   <string name="keycombo_menu_select_keymap">Вибрати прив’язку клавіш</string>
   <string name="keycombo_menu_reset_keymap">Скинути налаштування прив’язки клавіш</string>
   <string name="keycombo_menu_view_system_keyboard_shortcuts">Переглянути системні комбінації клавіш</string>
-  <string name="keycombo_menu_choose_trigger_modifier">Виберіть клавішу SandFly</string>
+  <string name="keycombo_menu_choose_trigger_modifier">Вибрати клавішу SandFly</string>
   <string name="keycombo_menu_announce_new_trigger_modifier">Клавішу SandFly змінено на %1$s.</string>
   <string name="keycombo_menu_announce_active_keymap">Розкладка \"%1$s\" активна.</string>
   <string name="keycombo_menu_announce_reset_keymap">Налаштування прив’язки клавіш скинуто.</string>
@@ -233,12 +233,12 @@
   <string name="keycombo_menu_web_navigate_to_previous_table">Перейти до попередньої таблиці</string>
   <string name="keycombo_menu_web_navigate_to_next_combobox">Перейти до наступного комбінованого вікна</string>
   <string name="keycombo_menu_web_navigate_to_previous_combobox">Перейти до попереднього комбінованого вікна</string>
-  <string name="keycombo_menu_web_navigate_to_next_visited_link">Перейти до наступного натиснутого посилання</string>
-  <string name="keycombo_menu_web_navigate_to_previous_visited_link">Перейти до попереднього натиснутого посилання</string>
-  <string name="keycombo_menu_web_navigate_to_next_unvisited_link">Перейти до наступного ненатиснутого посилання</string>
-  <string name="keycombo_menu_web_navigate_to_previous_unvisited_link">Перейти до попереднього ненатиснутого посилання</string>
-  <string name="keycombo_menu_web_navigate_to_next_radio">Перейти до наступного перемикача</string>
-  <string name="keycombo_menu_web_navigate_to_previous_radio">Перейти до попереднього перемикача</string>
+  <string name="keycombo_menu_web_navigate_to_next_visited_link">Перейти до наступного відвіданого посилання</string>
+  <string name="keycombo_menu_web_navigate_to_previous_visited_link">Перейти до попереднього відвіданого посилання</string>
+  <string name="keycombo_menu_web_navigate_to_next_unvisited_link">Перейти до наступного невідвіданого посилання</string>
+  <string name="keycombo_menu_web_navigate_to_previous_unvisited_link">Перейти до попереднього невідвіданого посилання</string>
+  <string name="keycombo_menu_web_navigate_to_next_radio">Перейти до наступної радіокнопки</string>
+  <string name="keycombo_menu_web_navigate_to_previous_radio">Перейти до попередньої радіокнопки</string>
   <string name="keycombo_menu_web_navigate_to_next_row">Перейти до наступного рядка</string>
   <string name="keycombo_menu_web_navigate_to_previous_row">Перейти до попереднього рядка</string>
   <string name="keycombo_menu_web_navigate_to_next_column">Перейти до наступного стовпця</string>
@@ -262,7 +262,7 @@
   <string name="keycombo_unassigned">Не призначено</string>
   <string name="save_button_in_keycombo_assign_dialog">Зберегти</string>
   <string name="clear_button_in_keycombo_assign_dialog">Очистити</string>
-  <string name="already_in_use_error_message">Призначена дія: \"%1$s\"</string>
+  <string name="already_in_use_error_message">Призначена дія: «<xliff:g>%1$s</xliff:g>»</string>
   <string name="invalid_shortcut_message">Не вдається використати цю комбінацію клавіш. Спробуйте іншу.</string>
   <string name="keyboard_assignment_dialog_title">Комбінація клавіш для дії \"%1$s\"</string>
   <string name="keycombo_assign_dialog_new_instruction">Щоб налаштувати нову комбінацію клавіш, натисніть <xliff:g>%1$s</xliff:g> + клавішу. Також можна натиснути %1$s + Ctrl або Shift + клавішу. Якщо ви використовуєте комбінацію %1$s + O або R, одразу після неї натисніть третю клавішу. Щоб видалити комбінацію клавіш, натисніть Backspace, а щоб відновити типові значення, натисніть Ctrl + Backspace. Щоб зберегти зміни, натисніть Enter, а щоб скасувати дію — Escape.</string>
@@ -496,7 +496,7 @@
   <string name="summary_spell_last_spoken_phrase">Вимовити по буквах останню фразу, яку сказав SandFly</string>
   <string name="summary_repeat_last_spoken_phrase">Послухайте останню фразу, яку сказав SandFly</string>
   <string name="summary_perform_screen_search">Знайти на екрані текст за пошуковим запитом</string>
-  <string name="summary_voice_commands">Керувати програмою SandFly за допомогою голосових команд</string>
+  <string name="summary_voice_commands">Керувати SandFly голосом</string>
   <string name="summary_show_hide_screen">Вимкнути екран. Люди навколо не бачитимуть, що на ньому відображається. Потім його потрібно буде знову ввімкнути.</string>
   <string name="summary_control_speak_time">Укажіть, чи потрібно озвучувати час, коли ви вмикаєте екран</string>
   <string name="summary_show_keyboard_shortcuts_preferences">Відкрити список комбінацій клавіш</string>
@@ -535,7 +535,7 @@
   <string name="summary_comboboxes">Перехід між комбінованими списками, як-от спадні меню</string>
   <string name="summary_visited_links">Переходьте між посиланнями, які раніше відкривали на вебсторінках</string>
   <string name="summary_unvisited_links">Перехід між посиланнями, які ви не відкривали</string>
-  <string name="summary_radios">Перехід між перемикачами</string>
+  <string name="summary_radios">Перехід між радіокнопками</string>
   <string name="summary_search">Перехід до інших результатів пошуку на екрані</string>
   <string name="summary_row_column">Переходити між рядками й стовпцями в таблиці</string>
   <string name="summary_row">Переходити між рядками в таблиці</string>
@@ -649,7 +649,7 @@
   <string name="title_pref_sandfly_keyboard_held_keys">Введення під час утримання клавіш</string>
   <string-array name="pref_sandfly_keyboard_held_keys_entries">
     <item>Символ Alt</item>
-    <item>Велика буква</item>
+    <item>Велика літера</item>
     <item>Повторений символ</item>
   </string-array>
   <string name="shortcut_search_emoji">Шукати емодзі</string>
@@ -745,9 +745,9 @@
   <string name="display_name_list">список</string>
   <string name="display_name_table">таблиця</string>
   <string name="display_name_checkbox">прапорець</string>
-  <string name="display_name_visited_link">натиснуте посилання</string>
-  <string name="display_name_unvisited_link">ненатиснуте посилання</string>
-  <string name="display_name_radio">перемикач</string>
+  <string name="display_name_visited_link">відвідане посилання</string>
+  <string name="display_name_unvisited_link">невідвідане посилання</string>
+  <string name="display_name_radio">радіокнопка</string>
   <string name="display_name_row">рядок</string>
   <string name="display_name_column">стовпець</string>
   <string name="display_name_row_bounds">межа рядка</string>
@@ -803,7 +803,7 @@
   <string name="dialog_title_continuous_reading_mode">Як працює безперервне читання</string>
   <string name="dialog_message_continuous_reading_mode">Вибравши опцію «Читати від початку» або «Читати від елемента у фокусі», ви все одно можете переходити до попереднього чи наступного елемента в озвучуваному тексті. Це допомагає з легкістю переходити назад або вперед у тексті.\n\nЩоб налаштувати гучність, коли SandFly озвучує текст, натискайте клавішу збільшення або зменшення гучності.</string>
   <string name="always_show_this_message_label">Завжди показувати це повідомлення</string>
-  <string name="dialog_title_voice_commands">Керуйте функцією SandFly за допомогою голосових команд</string>
+  <string name="dialog_title_voice_commands">Керуйте SandFly голосовими командами</string>
   <string name="dialog_message_voice_commands">Нижче перелічено кілька доступних команд.\n\n• «Копіювати»\n• «Читати від елемента у фокусі»\n• «Знайти [зберегти]»\n• «Говорити [швидше]»\n• «Налаштування SandFly»\n\nСкажіть «<xliff:g example="help" id="voice_help_cmd">%1$s</xliff:g>», щоб побачити список усіх голосових команд</string>
   <string name="start_voice_command">Використовувати голосові команди</string>
   <string name="dialog_title_pass_through_mode">Використовувати системні жести замість жестів SandFly</string>
@@ -1292,7 +1292,7 @@
   <string name="required_state_appended">%1$s (обов’язково)</string>
   <string name="keyboard_shortcuts_no_results">Немає результатів</string>
   <string name="keyboard_shortcuts_dialog_search_hint">Пошук</string>
-  <string name="browse_mode_on_hint">Режим перегляду увімкнено</string>
+  <string name="browse_mode_on_hint">Режим перегляду ввімкнено</string>
   <string name="browse_mode_off_hint">Режим перегляду вимкнено</string>
   <string name="browse_mode_double_trigger_modifier">%1$s %1$s</string>
   <string name="title_smart_browse_mode">Розумний режим перегляду</string>
@@ -1436,9 +1436,9 @@
     <string name="title_pref_play_installer">Показувати як установлений з Google Play</string>
     <string name="summary_pref_play_installer">Повідомляє іншим додаткам, що SandFly встановлено з Google Play. Деякі додатки, наприклад окремі банківські, вимикають служби спеціальних можливостей, установлені з інших джерел. Потрібен Shizuku; змінюється лише те, що додатки дізнаються про джерело SandFly.</string>
     <string name="summary_pref_play_installer_pending">Увімкнено, але Google Play ще не зареєстровано як інсталятор. SandFly встановлює його, коли Shizuku доступний.</string>
-    <string name="notification_part_title">Назва</string>
+  <string name="notification_part_title">Заголовок</string>
     <string name="notification_part_text">Текст</string>
-    <string name="notification_part_app">Назва програми</string>
+  <string name="notification_part_app">Назва додатка</string>
     <string name="notification_part_time">Час</string>
     <string name="notification_part_playback">Відтворюється або призупинено</string>
     <string name="notification_list_title">Сповіщення</string>
@@ -1708,7 +1708,7 @@
     <string name="window_names_until_first_item">Завжди, перериваються першим елементом</string>
     <string name="window_names_window_opens">Тільки коли відкривається вікно</string>
     <string name="window_names_never">Ніколи</string>
-    <string name="title_pref_selector_links_controls_web_only">Посилання та елементи керування лише у веб-контенті</string>
+  <string name="title_pref_selector_links_controls_web_only">Посилання та елементи керування лише у вебвмісті</string>
     <string name="title_pref_selector_auto_switch">Автоматично змінювати елемент керування читанням</string>
     <string name="title_pref_touch_stops_speech">Зупиняти мовлення, коли палець торкається екрана</string>
   <string name="title_pref_focus_new_windows">Переміщувати фокус до нових вікон</string>
@@ -1832,7 +1832,7 @@
   <string name="title_pref_speech_dictionary">Словник вимови</string>
   <string name="speech_dictionary_all_apps">Усі додатки</string>
   <string name="speech_dictionary_not_said"><xliff:g id="text" example="#">%1$s</xliff:g> не вимовляється</string>
-  <string name="keycombo_key_modifier_insert">Вставити</string>
+  <string name="keycombo_key_modifier_insert">Insert</string>
   <string name="keycombo_key_modifier_numpad_insert">Insert на цифровій клавіатурі</string>
   <string name="keycombo_menu_navigate_next_paragraph">Перейти до наступного абзацу</string>
   <string name="keycombo_menu_navigate_previous_paragraph">Перейти до попереднього абзацу</string>
@@ -3140,8 +3140,8 @@
     <string name="abbreviation_enter_text">Введіть від 1 до 500 символів в одному рядку</string>
     <string name="sandfly_keyboard_expansion_undone"><xliff:g id="abbreviation" example="td">%1$s</xliff:g>, розгортання скасовано</string>
     <string name="title_pref_category_spelling">Правопис</string>
-    <string name="title_pref_sandfly_keyboard_spell_checker">Перевірка правопису</string>
-    <string name="value_spell_checker_android">Перевірка правопису Android</string>
+  <string name="title_pref_sandfly_keyboard_spell_checker">Засіб перевірки правопису</string>
+  <string name="value_spell_checker_android">Засіб перевірки правопису Android</string>
     <string name="value_spell_checker_dictionary">Завантажений словник</string>
     <string name="value_spell_checker_off">Вимкнено</string>
     <string name="title_pref_sandfly_keyboard_spell_language">Мова перевірки правопису</string>

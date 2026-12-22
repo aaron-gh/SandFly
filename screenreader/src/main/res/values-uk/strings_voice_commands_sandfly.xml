@@ -39,13 +39,6 @@
     </string-array>
     <string-array name="voice_commands_fillers_start">
         <item>будь ласка</item>
-        <item>чи можеш</item>
-        <item>чи можете</item>
-        <item>можеш</item>
-        <item>можете</item>
-        <item>я хочу</item>
-        <item>я хотів би</item>
-        <item>я хотіла б</item>
         <item>зараз</item>
     </string-array>
     <string-array name="voice_commands_fillers_end">
@@ -100,23 +93,26 @@
     </string-array>
     <string-array name="voice_commands_send_previous">
         <item>надішли це {who} у {app}</item>
+        <item>надішли це {who} в {app}</item>
         <item>надішли це {who}</item>
-        <item>надішли {who}</item>
         <item>надішли опис {who}</item>
         <item>поділись цим із {who}</item>
         <item>надішліть це {who}</item>
     </string-array>
     <string-array name="voice_commands_message">
         <item>надішли повідомлення {who} у {app} з текстом {text}</item>
-        <item>надішли повідомлення {who} у {app}: {text}</item>
+        <item>надішли повідомлення {who} в {app} з текстом {text}</item>
+        <item>надішли повідомлення {who} у {app} зі словами {text}</item>
+        <item>надішли повідомлення {who} в {app} зі словами {text}</item>
         <item>надішли повідомлення {who} з текстом {text}</item>
-        <item>надішли повідомлення {who}: {text}</item>
+        <item>надішли повідомлення {who} зі словами {text}</item>
         <item>надішли повідомлення {whoandtext}</item>
         <item>надішли {who} повідомлення в {app} з текстом {text}</item>
+        <item>надішли {who} повідомлення у {app} з текстом {text}</item>
         <item>надішли {who} повідомлення з текстом {text}</item>
+        <item>напиши повідомлення {who} {text}</item>
         <item>напиши {who} у {app} {text}</item>
         <item>напиши {who} {text}</item>
-        <item>напиши повідомлення {who} {text}</item>
         <item>повідом {who} у {app} {text}</item>
         <item>повідом {who} {text}</item>
         <item>напиши {whoandtext}</item>
@@ -166,8 +162,7 @@
     </string-array>
     <string-array name="voice_commands_type_text">
         <item>введи {text}</item>
-        <item>напиши {text}</item>
-        <item>набери {text}</item>
+        <item>надрукуй {text}</item>
         <item>введіть {text}</item>
     </string-array>
     <string-array name="voice_commands_run">
@@ -373,7 +368,7 @@
     <string name="voice_commands_help_send_previous_description">Надсилає результат попередньої команди, наприклад опис</string>
     <string name="voice_commands_help_copy_result_description">Копіює результат попередньої команди або останню озвучену фразу</string>
     <string name="voice_commands_help_wait_description">Чекає перед наступною командою</string>
-    <string name="voice_commands_help_chain">Скажіть кілька команд одну за одною, поєднавши їх одним зі слів: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Наприклад: «на головний екран потім відкрий Messages».</string>
+    <string name="voice_commands_help_chain">Скажіть кілька команд одну за одною, поєднавши їх одним зі слів: <xliff:g id="words" example="then, and then">%1$s</xliff:g>. Наприклад: «головний екран потім відкрий Messages».</string>
     <string name="voice_commands_help_placeholder_target">ЦІЛЬ</string>
     <string name="voice_commands_help_placeholder_units">ОДИНИЦІ</string>
     <string name="voice_commands_help_placeholder_unit">ОДИНИЦЯ</string>
