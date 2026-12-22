@@ -6977,6 +6977,18 @@ public class SandFlyService extends AccessibilityServiceCompat
     return true;
   }
 
+  /**
+   * Runs the command saved as {@code value}, with Copy and Add to clipboard copying {@code target}
+   * rather than the item focused now.
+   */
+  public boolean performCommandOn(String value, @Nullable AccessibilityNodeInfoCompat target) {
+    if (gestureController == null) {
+      return false;
+    }
+    gestureController.performActionOn(value, target, EVENT_ID_UNTRACKED);
+    return true;
+  }
+
   /** Runs the command saved as {@code value} for a script or macro. */
   public boolean performAutomatedCommand(String value) {
     if (gestureController == null) {

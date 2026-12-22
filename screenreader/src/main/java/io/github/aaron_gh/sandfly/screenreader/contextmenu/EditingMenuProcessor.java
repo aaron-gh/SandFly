@@ -16,10 +16,14 @@
 
 package io.github.aaron_gh.sandfly.screenreader.contextmenu;
 
+import android.content.Context;
 import android.view.Menu;
+import androidx.annotation.VisibleForTesting;
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.R;
 import io.github.aaron_gh.sandfly.screenreader.SandFlyService;
 import io.github.aaron_gh.sandfly.screenreader.contextmenu.ContextMenuItem.DeferredType;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 /** Fills the menu of text editing commands. */
 public final class EditingMenuProcessor {
@@ -38,18 +42,36 @@ public final class EditingMenuProcessor {
     },
   };
 
+  /** Runs a command, with Copy and Add to clipboard copying the given item. */
+  @VisibleForTesting
+  interface CommandRunner {
+    boolean run(String command, @Nullable AccessibilityNodeInfoCompat target);
+  }
+
   private EditingMenuProcessor() {}
 
-  public static void prepareEditingMenu(SandFlyService service, ContextMenu menu) {
+  /**
+   * Fills {@code menu}. Copy and Add to clipboard copy {@code focused}, the item focused when the
+   * menu opened: focus can be elsewhere or nowhere once the menu has closed, as on launchers that
+   * place no focus back.
+   */
+  public static void prepareEditingMenu(
+      SandFlyService service, ContextMenu menu, @Nullable AccessibilityNodeInfoCompat focused) {
+    prepareEditingMenu(service, menu, focused, service::performCommandOn);
+  }
+
+  @VisibleForTesting
+  static void prepareEditingMenu(
+      Context context,
+      ContextMenu menu,
+      @Nullable AccessibilityNodeInfoCompat focused,
+      CommandRunner runner) {
     for (int[] entry : ITEMS) {
       ContextMenuItem item =
           ContextMenu.createMenuItem(
-              service, Menu.NONE, Menu.NONE, Menu.NONE, service.getString(entry[0]));
-      String command = service.getString(entry[1]);
-      item.setOnMenuItemClickListener(
-          clicked -> {
-            return service.performCommand(command);
-          });
+              context, Menu.NONE, Menu.NONE, Menu.NONE, context.getString(entry[0]));
+      String command = context.getString(entry[1]);
+      item.setOnMenuItemClickListener(clicked -> runner.run(command, focused));
       // Runs after the menu closes, when focus is back on the edit field.
       item.setDeferredType(DeferredType.WINDOWS_STABLE);
       item.setCheckable(false);
