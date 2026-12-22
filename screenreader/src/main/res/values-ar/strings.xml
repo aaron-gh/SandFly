@@ -3463,4 +3463,52 @@
     <string name="shortcut_return_from_marker">الرجوع من العلامة</string>
     <string name="place_marker_no_return_position">لا يوجد موضع للرجوع إليه على هذه الشاشة</string>
     <string name="place_marker_return_position_not_found">لم يتم العثور على موضع الرجوع</string>
+  <!-- Screen grid & Saved points -->
+  <string name="screen_grid_title">شبكة الشاشة</string>
+<string name="title_pref_screen_grid_rows">الصفوف</string>
+<string name="saved_points_title">النقاط المحفوظة</string>
+<string name="screen_grid_name_point">تسمية هذه النقطة</string>
+<string name="screen_grid_point_saved">تم حفظ <xliff:g id="name" example="Play">%1$s</xliff:g></string>
+<string name="screen_grid_points_full">لم تُحفظ: يحتوي هذا التطبيق على <xliff:g id="count" example="100">%1$d</xliff:g> نقطة</string>
+<string name="saved_points_none">لا توجد نقاط محفوظة في هذا التطبيق</string>
+<string name="screen_grid_no_app">لا يوجد تطبيق لشبكة الشاشة</string>
+<string name="screen_grid_closed">أُغلقت شبكة الشاشة</string>
+<string name="screen_grid_tap_failed">لم تُنفَّذ النقرة</string>
+<string name="saved_points_empty">لا توجد نقاط محفوظة</string>
+<string name="saved_point_tapped">تم النقر على <xliff:g id="name" example="Play">%1$s</xliff:g></string>
+
+<!-- NVDA Remote -->
+<string name="nvda_remote_title">NVDA Remote</string>
+<string name="nvda_remote_connecting">جارٍ الاتصال بـ NVDA Remote</string>
+<string name="nvda_remote_connected">تم الاتصال بـ NVDA Remote</string>
+<string name="nvda_remote_reconnecting">فُقد الاتصال بـ NVDA Remote. جارٍ إعادة الاتصال</string>
+<string name="nvda_remote_disconnected">تم قطع الاتصال بـ NVDA Remote</string>
+<string name="nvda_remote_computer_connected">تم توصيل الحاسوب</string>
+<string name="nvda_remote_computer_disconnected">تم فصل الحاسوب</string>
+<string name="nvda_remote_no_key">لا يوجد مفتاح قناة. عيّن واحداً في إعدادات NVDA Remote</string>
+<string name="nvda_remote_other_remote">غير متاح أثناء تشغيل التحكّم عن بُعد</string>
+<string name="nvda_remote_ended_other_remote">تم قطع الاتصال بـ NVDA Remote. بدأ التحكّم عن بُعد</string>
+<string name="nvda_remote_server_error">تم قطع الاتصال بـ NVDA Remote. خطأ في الخادم: %1$s</string>
+<string name="nvda_remote_version_mismatch">تم قطع الاتصال بـ NVDA Remote. يستخدم الخادم إصداراً مختلفاً من البروتوكول</string>
+<string name="nvda_remote_motd">رسالة الخادم: %1$s</string>
+<string name="nvda_remote_command_refused">غير متاح عبر NVDA Remote</string>
+<string name="nvda_remote_clipboard_set">تم تعيين الحافظة من الحاسوب</string>
+<string name="nvda_remote_input_computer">الإدخال إلى الحاسوب</string>
+<string name="nvda_remote_input_phone">الإدخال إلى الهاتف</string>
+<string name="nvda_remote_switch_unavailable">متاح فقط عندما يتحكم هذا الهاتف بحاسوب</string>
+<string name="nvda_remote_untrusted_title">شهادة غير موثوقة</string>
+<string name="nvda_remote_untrusted_message">لا يثق Android بشهادة %1$s.\n\nبصمة SHA-256:\n%2$s\n\nاتصل فقط إذا كانت هذه هي بصمة الخادم الصحيحة.</string>
+<string name="nvda_remote_trust">الوثوق والاتصال</string>
+<string name="nvda_remote_disconnect">قطع الاتصال</string>
+<string name="nvda_remote_connect">اتصال</string>
+<string name="title_pref_nvda_remote_host">خادم الترحيل</string>
+<string name="title_pref_nvda_remote_port">المنفذ</string>
+<string name="title_pref_nvda_remote_key">مفتاح القناة</string>
+<string name="title_pref_nvda_remote_mode">الوضع</string>
+<string name="nvda_remote_mode_controlled">يتحكم الحاسوب بهذا الهاتف</string>
+<string name="nvda_remote_mode_controls">يتحكم هذا الهاتف بالحاسوب</string>
+<string name="title_pref_nvda_remote_connect_on_start">الاتصال عند بدء تشغيل SandFly</string>
+<string name="nvda_remote_privacy">يمكن لخادم الترحيل قراءة النطق والمفاتيح ونص الحافظة التي يمرّرها.</string>
+<string name="shortcut_nvda_remote_connect">الاتصال أو قطع الاتصال بـ NVDA Remote</string>
+<string name="shortcut_nvda_remote_switch">تبديل إدخال NVDA Remote بين الهاتف والحاسوب</string>
 </resources>
