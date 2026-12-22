@@ -1665,6 +1665,34 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun aListViewOutsideTouchModeKeepsItsSelectedRow() {
+    val (list, rows) = listViewOpenedAt(0)
+    assertFalse(FocusProcessorForLogicalNavigation.keepsSelectedRow(list))
+
+    rows[1].unwrap().apply {
+      isSelected = true
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_SELECTION)
+    }
+    assertTrue(FocusProcessorForLogicalNavigation.keepsSelectedRow(list))
+  }
+
+  @Test
+  fun onlyAListViewRowThatCanClearItsSelectionIsKept() {
+    val (list, rows) = listViewOpenedAt(0)
+    // A row that only shows a selected state, without the ListView's selection actions.
+    rows[1].unwrap().isSelected = true
+    assertFalse(FocusProcessorForLogicalNavigation.keepsSelectedRow(list))
+
+    val (recycler, recyclerRows) = listViewOpenedAt(0)
+    recycler.unwrap().className = "androidx.recyclerview.widget.RecyclerView"
+    recyclerRows[1].unwrap().apply {
+      isSelected = true
+      addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_CLEAR_SELECTION)
+    }
+    assertFalse(FocusProcessorForLogicalNavigation.keepsSelectedRow(recycler))
+  }
+
+  @Test
   fun aListViewOpenedOnTheCheckedRowCanJumpBackWithoutHistory() {
     val (list, rows) = listViewOpenedAt(8)
     assertEquals(7, FocusProcessorForLogicalNavigation.previousPlainListViewRow(list, rows.first()))
