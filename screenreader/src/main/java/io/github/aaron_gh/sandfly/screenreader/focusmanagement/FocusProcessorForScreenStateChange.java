@@ -17,6 +17,7 @@
 package io.github.aaron_gh.sandfly.screenreader.focusmanagement;
 
 
+import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -26,6 +27,7 @@ import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
 import io.github.aaron_gh.sandfly.screenreader.ActorState;
 import io.github.aaron_gh.sandfly.screenreader.Interpretation;
 import io.github.aaron_gh.sandfly.screenreader.Pipeline;
+import io.github.aaron_gh.sandfly.screenreader.TouchInteractionMonitor;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.interpreter.ScreenState;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory;
 import io.github.aaron_gh.sandfly.screenreader.focusmanagement.record.AccessibilityFocusActionHistory.WindowIdentifier;
@@ -163,6 +165,17 @@ public class FocusProcessorForScreenStateChange {
       if (hasValidAccessibilityFocusInWindow(currentActiveWindow)) {
         returnFocusAfterBack(screenState, currentActiveWindow, history, eventId);
         return FocusResult.FAIL_HAS_VALID_FOCUS;
+      }
+
+      // A finger that went down on the new screen is about to explore it or make a gesture there.
+      // Focus placed now would be spoken as the finger reaches an item, and touching that item
+      // would stop it and say it again.
+      long transitionStart = screenState.getScreenTransitionStartTime();
+      if (transitionStart > 0
+          && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+          && TouchInteractionMonitor.isOwnTouchSince(transitionStart)) {
+        LogUtils.d(TAG, "Initial focus left out: a touch started after the window change");
+        return FocusResult.FAIL_HAS_INTERACTION;
       }
 
       boolean forceRestoreFocus =

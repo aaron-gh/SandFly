@@ -248,6 +248,14 @@ public class TouchInteractionMonitor
   /** Whether a touch is passed to the app, such as the hold of a double-tap and hold. */
   private static volatile boolean touchPassedToApp;
 
+  /**
+   * Whether a touch that SandFly handles itself, exploring or recognizing a gesture, is in progress,
+   * and the {@link SystemClock#uptimeMillis} time at which it started.
+   */
+  private static volatile boolean ownTouchInProgress;
+
+  private static volatile long ownTouchStartUptimeMs;
+
   /** Time after a swipe's start limit for its last motion event to arrive. */
   private static final int SWIPE_START_MARGIN_MS = 10;
 
@@ -1705,6 +1713,20 @@ public class TouchInteractionMonitor
   }
 
   /**
+   * Returns whether a touch that SandFly handles itself, not passed to the app, started at or after
+   * {@code uptimeMs} and is still in progress.
+   */
+  public static boolean isOwnTouchSince(long uptimeMs) {
+    return ownTouchInProgress && ownTouchStartUptimeMs >= uptimeMs;
+  }
+
+  @VisibleForTesting
+  public static void setOwnTouchForTesting(boolean inProgress, long startUptimeMs) {
+    ownTouchInProgress = inProgress;
+    ownTouchStartUptimeMs = startUptimeMs;
+  }
+
+  /**
    * Presses down the item with accessibility focus and passes the rest of the touch to the app, as
    * the hold of a double tap and hold does, if a finger is exploring by touch now. A touch on Gboard
    * is explored here without touch exploration and is left as it is. Returns whether the item is
@@ -1766,6 +1788,10 @@ public class TouchInteractionMonitor
       ScrollEventInterpreter.clearNavigation();
     }
     touchPassedToApp = state == STATE_DELEGATING;
+    if (state == STATE_TOUCH_INTERACTING && this.state == STATE_CLEAR) {
+      ownTouchStartUptimeMs = SystemClock.uptimeMillis();
+    }
+    ownTouchInProgress = state == STATE_TOUCH_INTERACTING || state == STATE_TOUCH_EXPLORING;
     if (this.state == STATE_CLEAR) {
       // Clear on transition to a new interaction. Android ends an interaction the system double-tap
       // timeout after the finger lifts, so with a longer time between one-finger taps the next tap
