@@ -6640,7 +6640,7 @@ public class FocusProcessorForLogicalNavigation {
           AccessibilityNodeInfoCompat focus =
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
           if (focus != null && !focus.equals(callback.pivot)
-              && !fellToContainer(focus, list, callback.pivot)) {
+              && !goesOnFromScroll(focus, list, callback.pivot)) {
             scrollCallback = null;
             resetScrollRecord(eventId);
             return;
@@ -11133,7 +11133,7 @@ public class FocusProcessorForLogicalNavigation {
       AccessibilityNodeInfoCompat focus =
           accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
       if (focus != null && !focus.equals(callback.pivot) && !focus.equals(target)
-          && !fellToContainer(focus, list, callback.pivot)) {
+          && !goesOnFromScroll(focus, list, callback.pivot)) {
         scrollCallback = null;
         resetScrollRecord(eventId);
         return;
@@ -11506,7 +11506,7 @@ public class FocusProcessorForLogicalNavigation {
       scrollCallback = null;
       if (currentFocus == null
           || currentFocus.equals(autoScrollCallback.pivot)
-          || fellToContainer(currentFocus, scrolledNode, autoScrollCallback.pivot)) {
+          || goesOnFromScroll(currentFocus, scrolledNode, autoScrollCallback.pivot)) {
         // Prevent changing the focus if it has already been changed, e.g., by another actor.
         // In the onAutoScrolled method, we will assign a new scrollCallback.
         autoScrollCallback.onAutoScrolled(scrolledNode, eventId, scrollDeltaX, scrollDeltaY);
@@ -11514,6 +11514,50 @@ public class FocusProcessorForLogicalNavigation {
         LogUtils.w(TAG, "Skip onAutoScrolled because currentFocus is assigned by another actor.");
       }
     }
+  }
+
+  /**
+   * Whether the scroll from {@code pivot} still decides where focus goes, though focus is on {@code
+   * focus} rather than the pivot: focus fell to a container, see {@link #fellToContainer}, or the
+   * scrolled list moved it by itself, see {@link #movedByListOnly}.
+   */
+  private boolean goesOnFromScroll(
+      AccessibilityNodeInfoCompat focus,
+      AccessibilityNodeInfoCompat scrolledNode,
+      AccessibilityNodeInfoCompat pivot) {
+    if (fellToContainer(focus, scrolledNode, pivot)) {
+      return true;
+    }
+    if (actorState == null || actorState.getFocusHistory() == null) {
+      return false;
+    }
+    FocusActionRecord record = actorState.getFocusHistory().getLastFocusActionRecord();
+    if (movedByListOnly(
+        focus, scrolledNode, pivot, (record == null) ? null : record.getFocusedNode())) {
+      LogUtils.d(TAG, "The list moved focus to another of its items; going on from the scroll.");
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Whether {@code focus} is inside the scrolled list while the node that SandFly focused last,
+   * {@code lastFocused}, is the scroll's pivot: the list moved focus by itself. A ListView that lays
+   * out its rows again while it scrolls puts focus back by position; in WhatsApp that was a message
+   * two or three above the pivot, which a swipe from the last message then went down through again.
+   * Focus moved by touch or another command has a newer record.
+   */
+  @VisibleForTesting
+  static boolean movedByListOnly(
+      AccessibilityNodeInfoCompat focus,
+      AccessibilityNodeInfoCompat scrolledNode,
+      AccessibilityNodeInfoCompat pivot,
+      @Nullable AccessibilityNodeInfoCompat lastFocused) {
+    return lastFocused != null
+        && lastFocused.equals(pivot)
+        && !focus.equals(pivot)
+        && !focus.equals(scrolledNode)
+        && AccessibilityNodeInfoUtils.hasAncestor(focus, scrolledNode);
   }
 
   /**
@@ -11974,7 +12018,7 @@ public class FocusProcessorForLogicalNavigation {
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
           if (focus != null
               && !focus.equals(focusBeforeScroll)
-              && !fellToContainer(focus, scrolledNode, focusBeforeScroll)) {
+              && !goesOnFromScroll(focus, scrolledNode, focusBeforeScroll)) {
             return;
           }
           scrolledNode.refresh();
@@ -12700,7 +12744,7 @@ public class FocusProcessorForLogicalNavigation {
               accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ false);
           if (focus != null
               && !focus.equals(focusBeforeScroll)
-              && !fellToContainer(focus, scrolledNode, focusBeforeScroll)) {
+              && !goesOnFromScroll(focus, scrolledNode, focusBeforeScroll)) {
             return;
           }
           if (listStillMoving()) {

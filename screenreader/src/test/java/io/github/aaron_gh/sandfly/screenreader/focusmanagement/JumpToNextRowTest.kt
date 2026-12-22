@@ -790,6 +790,29 @@ class JumpToNextRowTest {
   }
 
   @Test
+  fun focusThatOnlyTheListMovedLeavesTheSwipeGoingOn() {
+    val window = node()
+    val list = node(window)
+    val earlierRow = node(list)
+    val earlierMessage = node(earlierRow)
+    val lastRow = node(list)
+    val pivot = node(lastRow)
+    val composeBar = node(window)
+    fun moved(focus: AccessibilityNodeInfoCompat, lastFocused: AccessibilityNodeInfoCompat?) =
+      FocusProcessorForLogicalNavigation.movedByListOnly(focus, list, pivot, lastFocused)
+    // WhatsApp's list put focus on an earlier message during the swipe's scroll.
+    assertTrue(moved(earlierMessage, pivot))
+    assertTrue(moved(lastRow, pivot))
+    // Focus that SandFly moved since, such as by touch, has a newer record.
+    assertFalse(moved(earlierMessage, earlierMessage))
+    assertFalse(moved(earlierMessage, null))
+    // Outside the list, on the pivot, or on the list itself: decided elsewhere.
+    assertFalse(moved(composeBar, pivot))
+    assertFalse(moved(pivot, pivot))
+    assertFalse(moved(list, pivot))
+  }
+
+  @Test
   fun pivotInsideItemDoesNotCount() {
     val item = node()
     val pivot = node(item)
