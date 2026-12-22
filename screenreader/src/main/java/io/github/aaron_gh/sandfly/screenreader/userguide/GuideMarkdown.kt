@@ -500,7 +500,9 @@ object GuideMarkdown {
           text.startsWith("Uwaga:") ||
           text.startsWith("**Uwaga:**") ||
           text.startsWith("Lưu ý:") ||
-          text.startsWith("**Lưu ý:**")
+          text.startsWith("**Lưu ý:**") ||
+          text.startsWith("Примітка:") ||
+          text.startsWith("**Примітка:**")
       ) {
         html.append("<p class=\"note\">").append(Inline.render(text, byId)).append("</p>\n")
       } else {

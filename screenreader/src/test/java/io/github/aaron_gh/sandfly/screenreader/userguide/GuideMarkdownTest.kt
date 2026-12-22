@@ -393,4 +393,22 @@ class GuideMarkdownTest {
       Files(included, mapOf("gestures" to "Жесты.", "keyboard-shortcuts" to "Быстрые клавиши."))
     assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
   }
+  /** The Ukrainian guide ships the same chapters as English, with translated API references. */
+  @Test
+  fun ukrainianGuideHasNoProblems() {
+    val root = File("../docs").takeIf { it.isDirectory } ?: File("docs")
+    val ukrainian = File(root, "user-guide/uk")
+    val english = File(root, "user-guide/en")
+    val chapters =
+      english.listFiles { file -> file.name.endsWith(".md") }.orEmpty().sortedBy { it.name }.map {
+        GuideMarkdown.Chapter(it.name, File(ukrainian, it.name).readText(), "uk")
+      }
+    assertTrue(chapters.isNotEmpty())
+    val included =
+      listOf("scripting.md", "speech-api.md", "braille-display-api.md", "direct-touch-api.md", "keyboard-input-api.md", "item-files.md")
+        .associateWith { File(ukrainian, it).readText() }
+    val sources =
+      Files(included, mapOf("gestures" to "Жести.", "keyboard-shortcuts" to "Комбінації клавіш."))
+    assertEquals(emptyList<String>(), GuideMarkdown.problems(chapters, sources))
+  }
 }

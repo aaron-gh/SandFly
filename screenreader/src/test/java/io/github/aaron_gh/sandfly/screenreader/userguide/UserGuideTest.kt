@@ -114,4 +114,20 @@ class UserGuideTest {
     assertTrue(html.contains("<p class=\"note\">Uwaga:"))
     assertTrue(Regex("<td>[^<]+</td><td>[^<]+</td>").findAll(html).count() > 200)
   }
+  @Test
+  @Config(sdk = [35], qualifiers = "uk-rUA")
+  fun buildsTheUkrainianGuideWithItsGeneratedListsAndTranslatedReferences() {
+    val context = RuntimeEnvironment.getApplication() as Context
+    FormFactorUtils.initialize(context)
+    val html = UserGuide.build(context, KeyComboManager.create(context))
+    assertTrue(html.contains("<html lang=\"uk\""))
+    assertTrue(html.contains("<title>Посібник користувача SandFly</title>"))
+    assertTrue(html.contains("<h2 id=\"getting-started\">1 Початок роботи</h2>"))
+    assertTrue(html.contains("<h3 id=\"appendix-gestures-sandfly\">A.1 "))
+    assertTrue(html.contains("<h3 id=\"appendix-keyboard-shortcuts-sandfly\">B.1 "))
+    assertTrue(html.contains("<h3 id=\"scripting-rules\">D.5 Правила</h3>"))
+    assertTrue(html.contains("href=\"#item-files-macros\""))
+    assertTrue(html.contains("<p class=\"note\">Примітка:"))
+    assertTrue(Regex("<td>[^<]+</td><td>[^<]+</td>").findAll(html).count() > 200)
+  }
 }
