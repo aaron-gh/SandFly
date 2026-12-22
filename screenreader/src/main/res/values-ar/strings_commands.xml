@@ -122,7 +122,6 @@
     <!-- Name of a new rule of Gestures on items, numbered. [CHAR LIMIT=40] -->
     <string name="item_gestures_new_name">القاعدة <xliff:g id="number" example="2">%1$d</xliff:g></string>
     <!-- Spoken when the dialog that waits for the gesture to choose closes because no gesture came in time. %1$d is the number of seconds. [CHAR LIMIT=NONE] -->
-    <string name="command_perform_gesture_timeout">لم تُلتقَط أي إيماءة خلال <xliff:g id="seconds" example="10">%1$d</xliff:g> ثوانٍ</string>
     <!-- Setting on the SandFly menu screen, a custom menu screen and the Macros screen: whether the menu or the lists of macros show as a list or as a grid. Its choices are List and Grid. [CHAR LIMIT=40] -->
     <string name="list_show_as">عرض كـ</string>
     <!-- Choice of the Columns setting that follows Show as Grid on the SandFly menu screen, a custom menu screen, the Macros screen and a macro folder screen: the grid has 2 columns, or 3 on screens at least 600 dp wide. The other choices are numbers. [CHAR LIMIT=40] -->
