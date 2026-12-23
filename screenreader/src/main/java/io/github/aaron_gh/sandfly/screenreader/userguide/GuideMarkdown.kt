@@ -501,6 +501,8 @@ object GuideMarkdown {
           text.startsWith("**Uwaga:**") ||
           text.startsWith("Lưu ý:") ||
           text.startsWith("**Lưu ý:**") ||
+          text.startsWith("Nota:") ||
+          text.startsWith("**Nota:**") ||
           text.startsWith("Примітка:") ||
           text.startsWith("**Примітка:**")
       ) {

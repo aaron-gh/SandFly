@@ -246,4 +246,10 @@
     <string name="macro_delete_folder_confirm">Excluir a pasta <xliff:g id="name" example="Messages">%1$s</xliff:g>? As macros que estão nela serão movidas para fora dela.</string>
     <string name="macro_folders_full">Pasta não adicionada: já existem <xliff:g id="count" example="1000">%1$d</xliff:g> pastas</string>
     <string name="macro_no_folder">Nenhuma pasta</string>
+    <string name="macro_folder_menu_show_as">Mostrar menu como</string>
+    <string name="macro_folder_command">Pasta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g></string>
+    <string name="macro_app_folder_command">Pasta de macros <xliff:g id="name" example="Messages">%1$s</xliff:g>, <xliff:g id="app" example="WhatsApp">%2$s</xliff:g></string>
+    <string name="macro_on_connect">Executar quando um dispositivo de áudio é conectado</string>
+    <string name="macro_on_disconnect">Executar quando um dispositivo de áudio é desconectado</string>
+    <string name="macro_value_audio">Dispositivos de áudio conectados</string>
 </resources>

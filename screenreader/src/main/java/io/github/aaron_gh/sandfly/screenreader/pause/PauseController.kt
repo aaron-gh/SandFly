@@ -109,13 +109,8 @@ class PauseController(
   private var dialog: PauseDialog? = null
   private var receiverRegistered = false
 
-  // A key-up goes where its key-down went, even when the pause changes in between. Keys held when
-  // Backtalk paused get their key-ups sent to the key combo manager, which saw their key-downs.
-  // Keys held when Backtalk resumed pass to the app, which saw theirs.
-  private val heldKeys = mutableSetOf<Int>()
-  private val keyUpsForKeyCombos = mutableSetOf<Int>()
-  private val keyUpsToPass = mutableSetOf<Int>()
-  private var keyUpToConsume = NO_KEY
+  // A key-up goes where its key-down went, even when the pause changes in between.
+  private val keyUps = KeyUpRoutes()
 
   private val receiver =
     object : BroadcastReceiver() {
@@ -166,9 +161,7 @@ class PauseController(
     // engine finishes.
     announce(R.raw.chime_down, R.string.sandfly_paused)
     pausedNow = true
-    keyUpsForKeyCombos.clear()
-    keyUpsForKeyCombos.addAll(heldKeys)
-    keyUpsToPass.clear()
+    keyUps.onPaused()
     volumePresses.reset()
     handler.removeCallbacks(resumeAfterPresses)
     handler.removeCallbacks(resumeAfterHold)
@@ -187,15 +180,9 @@ class PauseController(
     handler.removeCallbacks(resumeAfterPresses)
     handler.removeCallbacks(resumeAfterHold)
     volumePresses.reset()
-    if (heldResumeKey != NO_KEY) {
-      // Its key-down was kept from Android, so its key-up is too.
-      keyUpToConsume = heldResumeKey
-      heldResumeKey = NO_KEY
-    }
-    keyUpsForKeyCombos.clear()
-    keyUpsToPass.clear()
-    keyUpsToPass.addAll(heldKeys)
-    keyUpsToPass.remove(keyUpToConsume)
+    // The key-down of a held resume key was kept from Android, so its key-up is too.
+    keyUps.onResumed(heldResumeKey)
+    heldResumeKey = NO_KEY
     unregisterReceiver()
     notificationManager?.cancel(R.id.notification_sandfly_paused)
     // The screen changed without Backtalk seeing it.
@@ -228,11 +215,8 @@ class PauseController(
   private fun forgetVolumeKeys() {
     handler.removeCallbacks(resumeAfterHold)
     for (keyCode in listOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN)) {
-      heldKeys.remove(keyCode)
-      keyUpsToPass.remove(keyCode)
-      keyUpsForKeyCombos.remove(keyCode)
+      keyUps.forget(keyCode)
       if (heldResumeKey == keyCode) heldResumeKey = NO_KEY
-      if (keyUpToConsume == keyCode) keyUpToConsume = NO_KEY
     }
   }
 
@@ -258,29 +242,11 @@ class PauseController(
     // While paused, keys don't reach the key combo manager, which knows whether Insert is held.
     keyComboManager.trackSandFlyKey(event)
     val keyCode = event.keyCode
-    when (event.action) {
-      KeyEvent.ACTION_DOWN -> {
-        if (event.repeatCount == 0) {
-          heldKeys.add(keyCode)
-        } else if (keyCode == keyUpToConsume) {
-          return true
-        } else if (keyCode in keyUpsToPass) {
-          return false
-        }
-      }
-      KeyEvent.ACTION_UP -> {
-        heldKeys.remove(keyCode)
-        if (keyCode == keyUpToConsume) {
-          keyUpToConsume = NO_KEY
-          return true
-        }
-        if (keyUpsToPass.remove(keyCode)) {
-          return false
-        }
-        if (pausedNow && keyUpsForKeyCombos.remove(keyCode)) {
-          return keyComboManager.onKeyEvent(event, null)
-        }
-      }
+    when (keyUps.onKeyEvent(keyCode, event.action, event.repeatCount, pausedNow)) {
+      KeyUpRoutes.Route.CONSUME -> return true
+      KeyUpRoutes.Route.PASS -> return false
+      KeyUpRoutes.Route.KEY_COMBOS -> return keyComboManager.onKeyEvent(event, null)
+      null -> {}
     }
     if (!pausedNow) {
       return null
@@ -301,7 +267,7 @@ class PauseController(
         return false
       }
       if (isPauseKeyCombo(event)) {
-        keyUpToConsume = keyCode
+        keyUps.consumeKeyUp(keyCode)
         resume()
         return true
       }
@@ -557,8 +523,7 @@ class PauseController(
     private const val ACTION_RESUME = "com.google.android.accessibility.talkback.RESUME_BACKTALK"
     private const val NOTIFICATION_CHANNEL = "backtalk_paused"
 
-    /** Marks no key. Not KEYCODE_UNKNOWN, which keys that send only a scan code have. */
-    private const val NO_KEY = -1
+    private const val NO_KEY = KeyUpRoutes.NO_KEY
 
     @Volatile private var pausedNow = false
 

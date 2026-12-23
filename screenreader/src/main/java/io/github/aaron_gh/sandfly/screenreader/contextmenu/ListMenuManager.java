@@ -451,7 +451,7 @@ public class ListMenuManager implements WindowEventHandler, AccessibilityEventLi
       SplitScreenMenuProcessor.prepareSplitScreenMenu(service, pipeline, menu);
       menu.setTitle(service.getString(R.string.title_split_screen));
     } else if (menuId == EDITING) {
-      EditingMenuProcessor.prepareEditingMenu(service, menu);
+      EditingMenuProcessor.prepareEditingMenu(service, menu, currentNode);
       menu.setTitle(service.getString(R.string.title_editing_menu));
     } else if (menuId == TEXT_ENTITIES) {
       final AccessibilityNodeInfoCompat currentNode =

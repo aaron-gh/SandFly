@@ -5,6 +5,8 @@
   <string name="shortcut_title_navigate_by_heading_level">Navegación por nivel de encabezado</string>
   <string name="shortcut_previous_character">Carácter anterior</string>
   <string name="shortcut_next_character">Carácter siguiente</string>
+  <string name="shortcut_text_start">Inicio del texto</string>
+  <string name="shortcut_text_end">Final del texto</string>
   <string name="shortcut_previous_word">Palabra anterior</string>
   <string name="shortcut_next_word">Palabra siguiente</string>
   <string name="shortcut_previous_line">Línea anterior</string>

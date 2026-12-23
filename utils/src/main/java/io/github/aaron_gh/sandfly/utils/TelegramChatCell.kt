@@ -63,6 +63,27 @@ object TelegramChatCell {
       accessibilityFocused &&
       !focusEventHandled
 
+  /**
+   * Whether a content change of [contentChangeTypes], which sets [description], comes from the row
+   * whose focus event was handled last ([focusEventRow]) and repeats [spokenDescription], what its
+   * focus event or a later change of it said. The app sets the description again each time it
+   * fills in an event of the row, such as the hover events of a touch or of the tap that opens the
+   * conversation, and Android sends a content change for each.
+   */
+  @JvmStatic
+  fun repeatsSpokenDescription(
+    contentChangeTypes: Int,
+    describedOnFocus: Boolean,
+    focusEventRow: Boolean,
+    description: CharSequence?,
+    spokenDescription: CharSequence?,
+  ): Boolean =
+    contentChangeTypes == AccessibilityEvent.CONTENT_CHANGE_TYPE_CONTENT_DESCRIPTION &&
+      describedOnFocus &&
+      focusEventRow &&
+      !description.isNullOrEmpty() &&
+      description.toString() == spokenDescription?.toString()
+
   /** A row is a view group, or a check box while chats are being selected. */
   private val CLASS_NAMES = setOf("android.view.ViewGroup", "android.widget.CheckBox")
 }

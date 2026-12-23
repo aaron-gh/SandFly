@@ -266,8 +266,11 @@ public final class Mappers {
       if (((Interpretation.Power) interpretation).fullyCharged
           && SoundOrSpeech.FULL_CHARGE.playsSound(
               SharedPreferencesUtils.getSharedPreferences(context))) {
-        return Feedback.create(
-            eventId, Feedback.Part.builder().sound(R.raw.full_charge).build());
+        Feedback.Part.Builder part = Feedback.Part.builder().sound(R.raw.full_charge);
+        if (!SoundOrSpeech.soundPlays(R.raw.full_charge)) {
+          part.speech(announcement, speakOptions);
+        }
+        return Feedback.create(eventId, part.build());
       }
       return Feedback.create(
           eventId, Feedback.Part.builder().speech(announcement, speakOptions).build());

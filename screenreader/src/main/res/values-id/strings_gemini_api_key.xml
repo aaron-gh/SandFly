@@ -10,6 +10,9 @@
     <string name="gemini_model_automatic">Otomatis</string>
     <string name="summary_pref_gemini_model_automatic">Otomatis: Gemini Flash, lalu Flash-Lite saat Flash sibuk</string>
     <string name="summary_pref_gemini_model_chosen"><xliff:g id="model" example="gemini-3.6-flash">%1$s</xliff:g>, lalu Flash-Lite saat sedang sibuk</string>
+    <string name="summary_pref_gemini_model_no_fallback">Otomatis: Gemini Flash</string>
+    <string name="title_pref_gemini_fallback_model">Model cadangan Gemini</string>
+    <string name="summary_pref_gemini_fallback_model_automatic">Otomatis: Gemini Flash-Lite</string>
     <string name="gemini_model_loading">Mendapatkan model…</string>
     <string name="gemini_model_list_failed">Tidak dapat mengambil model: <xliff:g id="reason" example="HTTP 403">%1$s</xliff:g></string>
     <string name="gemini_model_needs_key">Setel kunci API Gemini terlebih dahulu</string>

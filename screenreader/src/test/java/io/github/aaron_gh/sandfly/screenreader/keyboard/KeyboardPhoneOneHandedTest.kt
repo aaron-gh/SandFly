@@ -229,6 +229,19 @@ class KeyboardPhoneOneHandedTest {
   }
 
   @Test
+  fun keyReleasedWhileKeyboardInputIsOffLeavesKeysPressedTwiceWorking() {
+    start()
+    // An app such as LinDeck takes every key while Back, pressed before, is still down.
+    key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_BACK)
+    ReflectionHelpers.setField(manager, "keyboardInputOff", true)
+    key(KeyEvent.ACTION_UP, KeyEvent.KEYCODE_BACK)
+    ReflectionHelpers.setField(manager, "keyboardInputOff", false)
+    time += 1_000
+    sandFlyKeyTwice()
+    assertEquals(value(Key.NAVIGATE_PREVIOUS_DEFAULT), last())
+  }
+
+  @Test
   fun heldLettersInBrowseModeMoveBack() {
     start()
     browseMode(true)

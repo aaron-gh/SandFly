@@ -628,8 +628,17 @@ public class BrailleIme extends InputMethodService {
       editBuffer.commit(getImeConnection());
     }
     // The system knows which keyboard was used before; without one, the next keyboard is used, as
-    // with the gesture that switches keyboards.
-    if (!switchToPreviousInputMethod()) {
+    // with the gesture that switches keyboards. The system also reports a change when the keyboard
+    // it takes as the previous one is this keyboard with its subtype of another braille table, and
+    // then only the subtype changes.
+    boolean reported = switchToPreviousInputMethod();
+    boolean stillCurrent =
+        PreviousKeyboard.INSTANCE.isCurrent(
+            KeyboardUtils.getCurrentInputMethod(this), getPackageName(), getClass().getName());
+    BrailleImeLog.i(
+        TAG,
+        "Previous keyboard: reported " + reported + ", braille keyboard current " + stillCurrent);
+    if (!PreviousKeyboard.INSTANCE.returned(reported, stillCurrent)) {
       if (interruptSpeech) {
         switchToNextInputMethod();
       } else {
@@ -689,6 +698,7 @@ public class BrailleIme extends InputMethodService {
     cancelRestoreAfterSystem();
     instance = null;
     mainHandler.removeCallbacks(returnToPreviousKeyboardAfterFinishInput);
+    escapeReminder.cancelTimer();
     if (sandFlyForBrailleIme != null) {
       sandFlyForBrailleIme.setBrailleImeForSandFly(null);
     }
@@ -1204,6 +1214,14 @@ public class BrailleIme extends InputMethodService {
       // This api doesn't tell us switch succeed or not. Assume it switch successfully.
       switchInputMethod(KeyboardUtils.getNextEnabledImeId(this));
     }
+    BrailleImeLog.i(
+        TAG,
+        "Next keyboard: Gboard "
+            + !TextUtils.isEmpty(inputMethodInfoId)
+            + ", reported "
+            + succeeded
+            + ", now "
+            + KeyboardUtils.getCurrentInputMethod(this));
     return true;
   }
 
@@ -2615,7 +2633,10 @@ public class BrailleIme extends InputMethodService {
 
         @Override
         public boolean shouldAnnounce() {
-          return keyboardView.isViewContainerCreated() && tutorialState == NONE;
+          // A reminder spoken as the keyboard closes completes after onDestroy.
+          return keyboardView != null
+              && keyboardView.isViewContainerCreated()
+              && tutorialState == NONE;
         }
       };
 

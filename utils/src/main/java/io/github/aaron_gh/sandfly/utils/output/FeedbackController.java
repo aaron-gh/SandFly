@@ -580,6 +580,17 @@ public class FeedbackController {
   }
 
   /**
+   * Whether {@link #playAuditory} plays a sound for {@code resId}: sound feedback is on, the sound
+   * is not turned off, and it has a file of the app's own or of the sound theme. Main thread only.
+   */
+  public boolean canPlaySound(int resId) {
+    return mAuditoryEnabled
+        && resId != 0
+        && !isMuted(mMutedAuditoryNames, resId)
+        && hasSound(resId);
+  }
+
+  /**
    * Returns whether {@code resId} has a sound to play: a sound of its own, or one the user chose. A
    * control sound with only a vibration in the theme has neither.
    */

@@ -1034,8 +1034,15 @@ public class FocusManagerInternal {
         && record.getExtraInfo().isSourceEnsureOnScreen()
         && sameItemRestores < MAX_SAME_ITEM_RESTORES) {
       AccessibilityNodeInfoCompat sameRoot = AccessibilityNodeInfoUtils.getRoot(lastFocus);
+      boolean rootPresent = sameRoot != null && sameRoot.refresh();
       AccessibilityNodeInfoCompat sameItem =
-          (sameRoot != null && sameRoot.refresh()) ? findSameItemNearby(sameRoot, lastFocus) : null;
+          rootPresent ? findSameItemNearby(sameRoot, lastFocus) : null;
+      if (sameItem == null
+          && rootPresent
+          && record.getExtraInfo().initialFocusType == FocusActionInfo.RESTORED_LAST_FOCUS) {
+        // A list row has no text of its own, only its children's: it is found at its place.
+        sameItem = sameItemAtRecordedPlace(sameRoot, record);
+      }
       if (sameItem != null) {
         sameItemRestores++;
         LogUtils.d(TAG, "%s: Focus returns again to the item drawn again as a new node.", subTag);
@@ -1141,6 +1148,17 @@ public class FocusManagerInternal {
         }
       }
     }
+    // A list that binds its rows again, as Cricbuzz does while its pages update, takes focus off
+    // the item and shows it at its place, as a new node or as the same node bound once more. Spoken
+    // again, the item would be read from the beginning in place of the speech still reading it.
+    if (!forceMuteFeedback
+        && !firstTime
+        && type.get() == FocusActionInfo.RESTORED_LAST_FOCUS
+        && record.isSameItemDrawnAgain(nodeToFocus)) {
+      LogUtils.d(TAG, "%s: Focus returns to the item drawn again at its place.", subTag);
+      forceMuteFeedback = true;
+      sameItemRestores++;
+    }
 
     FocusActionInfo focusActionInfo =
         FocusActionInfo.builder()
@@ -1203,6 +1221,17 @@ public class FocusManagerInternal {
   /** Forgets the item a feed's page turn focused without speaking, when the service stops. */
   public static void clearPageTurnFocus() {
     silentPageTurnFocus = null;
+  }
+
+  /**
+   * Returns the node at the place of {@code record}'s item when it is that item drawn again, or
+   * null.
+   */
+  private @Nullable AccessibilityNodeInfoCompat sameItemAtRecordedPlace(
+      AccessibilityNodeInfoCompat root, FocusActionRecord record) {
+    AccessibilityNodeInfoCompat node =
+        actorState.focusHistory.getFocusableNodeFromFocusRecord(root, focusFinder, record);
+    return record.isSameItemDrawnAgain(node) ? node : null;
   }
 
   /** Focuses {@code item}, the focused item drawn again, without speaking it again. */

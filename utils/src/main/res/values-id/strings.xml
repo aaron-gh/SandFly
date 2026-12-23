@@ -3,7 +3,7 @@
   <string name="untitled_window">tanpa judul</string>
   <string name="template_shorten_text">%1$d karakter, dari %2$s sampai %3$s</string>
   <string name="template_text_copied">%1$s disalin</string>
-  <string name="template_capital_letter">huruf besar %1$s</string>
+  <string name="template_capital_letter">huruf besar <xliff:g id="uppercase_character">%1$s</xliff:g></string>
   <string name="character_collapse_template">\u0020%1$d %2$s</string>
   <string name="template_current_tts_engine">Menggunakan %1$s</string>
   <string name="granularity_default">Default</string>
@@ -87,6 +87,580 @@
   <string name="color_cyan">sian</string>
   <string name="color_blue">biru</string>
   <string name="color_purple">ungu</string>
+    <string name="math_role">matematika</string>
+    <string name="math_squared">%1$s kuadrat</string>
+    <string name="math_cubed">%1$s pangkat tiga</string>
+    <string name="math_power">%1$s pangkat %2$s</string>
+    <string name="math_power_end">%1$s pangkat %2$s, akhir pangkat</string>
+    <string name="math_sub">%1$s subskrip %2$s</string>
+    <string name="math_sub_end">%1$s subskrip %2$s, akhir subskrip</string>
+    <string name="math_prime">%1$s aksen</string>
+    <string name="math_double_prime">%1$s dua aksen</string>
+    <string name="math_triple_prime">%1$s tiga aksen</string>
+    <string name="math_fraction_simple">%1$s per %2$s</string>
+    <string name="math_fraction">pecahan %1$s per %2$s, akhir pecahan</string>
+    <string name="math_square_root_simple">akar kuadrat %1$s</string>
+    <string name="math_square_root">akar kuadrat %1$s, akhir akar</string>
+    <string name="math_cube_root_simple">akar pangkat tiga %1$s</string>
+    <string name="math_cube_root">akar pangkat tiga %1$s, akhir akar</string>
+    <string name="math_root">akar pangkat %1$s dari %2$s, akhir akar</string>
+    <string name="math_absolute_value_simple">nilai mutlak %1$s</string>
+    <string name="math_absolute_value">nilai mutlak %1$s, akhir nilai mutlak</string>
+    <string name="math_norm">norma %1$s, akhir norma</string>
+    <string name="math_floor">lantai %1$s, akhir lantai</string>
+    <string name="math_ceiling">atap %1$s, akhir atap</string>
+    <string name="math_from_to">%1$s dari %2$s sampai %3$s</string>
+    <string name="math_lower_limit">%1$s untuk %2$s</string>
+    <string name="math_upper_limit">%1$s sampai %2$s</string>
+    <string name="math_limit_as">%1$s untuk %2$s</string>
+    <string name="math_approaches">mendekati</string>
+    <string name="math_bar">%1$s bar</string>
+    <string name="math_hat">%1$s topi</string>
+    <string name="math_vector">vektor %1$s</string>
+    <string name="math_dot_accent">%1$s titik</string>
+    <string name="math_double_dot_accent">%1$s dua titik</string>
+    <string name="math_tilde">%1$s tilde</string>
+    <string name="math_underlined">%1$s bergaris bawah</string>
+    <string name="math_with_above">%1$s dengan %2$s di atas</string>
+    <string name="math_with_below">%1$s dengan %2$s di bawah</string>
+    <string name="math_function_of">%1$s dari %2$s</string>
+    <string name="math_capital">huruf besar %1$s</string>
+    <string name="math_negative">negatif</string>
+    <string name="math_matrix">matriks %1$d kali %2$d</string>
+    <string name="math_determinant">determinan %1$d kali %2$d</string>
+    <string name="math_table">tabel %1$d kali %2$d</string>
+    <string name="math_column_matrix">matriks kolom %1$d kali %2$d</string>
+    <string name="math_row_matrix">matriks baris %1$d kali %2$d</string>
+    <plurals name="math_cases">
+        <item quantity="one">%d kasus</item>
+        <item quantity="other">%d kasus</item>
+    </plurals>
+    <string name="math_case">kasus %1$d</string>
+    <string name="math_if">jika</string>
+    <string name="math_row">baris %1$d</string>
+    <string name="math_column">kolom %1$d</string>
+    <string name="math_open_paren">kurung buka</string>
+    <string name="math_close_paren">kurung tutup</string>
+    <string name="math_open_bracket">kurung siku buka</string>
+    <string name="math_close_bracket">kurung siku tutup</string>
+    <string name="math_open_brace">kurung kurawal buka</string>
+    <string name="math_close_brace">kurung kurawal tutup</string>
+    <string name="math_open_angle">kurung sudut buka</string>
+    <string name="math_close_angle">kurung sudut tutup</string>
+    <string name="math_empty">kosong</string>
+    <string name="math_in">di %1$s</string>
+    <string name="math_out_of">keluar dari %1$s</string>
+    <string name="math_end">akhir matematika</string>
+    <string name="math_start">awal matematika</string>
+    <string name="math_zoomed_in">sudah diperbesar sepenuhnya</string>
+    <string name="math_zoomed_out">sudah diperkecil sepenuhnya</string>
+    <string name="math_numerator">pembilang</string>
+    <string name="math_denominator">penyebut</string>
+    <string name="math_base">basis</string>
+    <string name="math_exponent">pangkat</string>
+    <string name="math_subscript">subskrip</string>
+    <string name="math_radicand">radikan</string>
+    <string name="math_index">indeks</string>
+    <string name="math_lower_limit_part">batas bawah</string>
+    <string name="math_upper_limit_part">batas atas</string>
+    <string name="math_below">bawah</string>
+    <string name="math_above">atas</string>
+    <string name="math_plus">plus</string>
+    <string name="math_minus">minus</string>
+    <string name="math_times">dikali</string>
+    <string name="math_divided_by">dibagi</string>
+    <string name="math_plus_or_minus">plus minus</string>
+    <string name="math_minus_or_plus">minus plus</string>
+    <string name="math_equals">sama dengan</string>
+    <string name="math_not_equal">tidak sama dengan</string>
+    <string name="math_less_than">kurang dari</string>
+    <string name="math_greater_than">lebih dari</string>
+    <string name="math_less_or_equal">kurang dari atau sama dengan</string>
+    <string name="math_greater_or_equal">lebih dari atau sama dengan</string>
+    <string name="math_approximately">hampir sama dengan</string>
+    <string name="math_identical">identik dengan</string>
+    <string name="math_similar">sebangun dengan</string>
+    <string name="math_congruent">kongruen dengan</string>
+    <string name="math_proportional">sebanding dengan</string>
+    <string name="math_much_less">jauh lebih kecil dari</string>
+    <string name="math_much_greater">jauh lebih besar dari</string>
+    <string name="math_defined_as">didefinisikan sebagai</string>
+    <string name="math_infinity">tak hingga</string>
+    <string name="math_partial">parsial</string>
+    <string name="math_del">nabla</string>
+    <string name="math_element_of">anggota</string>
+    <string name="math_not_element_of">bukan anggota</string>
+    <string name="math_contains">memuat</string>
+    <string name="math_subset">himpunan bagian dari</string>
+    <string name="math_subset_or_equal">himpunan bagian dari atau sama dengan</string>
+    <string name="math_superset">superhimpunan dari</string>
+    <string name="math_superset_or_equal">superhimpunan dari atau sama dengan</string>
+    <string name="math_union">gabungan</string>
+    <string name="math_intersection">irisan</string>
+    <string name="math_set_minus">selisih</string>
+    <string name="math_empty_set">himpunan kosong</string>
+    <string name="math_for_all">untuk setiap</string>
+    <string name="math_there_exists">terdapat</string>
+    <string name="math_there_does_not_exist">tidak terdapat</string>
+    <string name="math_not">bukan</string>
+    <string name="math_and">dan</string>
+    <string name="math_or">atau</string>
+    <string name="math_right_arrow">panah kanan</string>
+    <string name="math_left_arrow">panah kiri</string>
+    <string name="math_left_right_arrow">panah kiri kanan</string>
+    <string name="math_implies">mengimplikasikan</string>
+    <string name="math_implied_by">diimplikasikan oleh</string>
+    <string name="math_if_and_only_if">jika dan hanya jika</string>
+    <string name="math_maps_to">dipetakan ke</string>
+    <string name="math_up_arrow">panah atas</string>
+    <string name="math_down_arrow">panah bawah</string>
+    <string name="math_ellipsis">titik titik titik</string>
+    <string name="math_vertical_ellipsis">titik-titik vertikal</string>
+    <string name="math_diagonal_ellipsis">titik-titik diagonal</string>
+    <string name="math_composed_with">komposisi</string>
+    <string name="math_degrees">derajat</string>
+    <string name="math_angle">sudut</string>
+    <string name="math_measured_angle">sudut terukur</string>
+    <string name="math_perpendicular">tegak lurus dengan</string>
+    <string name="math_parallel">sejajar dengan</string>
+    <string name="math_triangle">segitiga</string>
+    <string name="math_divides">habis membagi</string>
+    <string name="math_therefore">maka</string>
+    <string name="math_because">karena</string>
+    <string name="math_factorial">faktorial</string>
+    <string name="math_percent">persen</string>
+    <string name="math_direct_sum">jumlah langsung</string>
+    <string name="math_tensor_product">hasil kali tensor</string>
+    <string name="math_slash">per</string>
+    <string name="math_sum">sigma</string>
+    <string name="math_product">hasil kali</string>
+    <string name="math_coproduct">koproduk</string>
+    <string name="math_integral">integral</string>
+    <string name="math_double_integral">integral lipat dua</string>
+    <string name="math_triple_integral">integral lipat tiga</string>
+    <string name="math_contour_integral">integral kontur</string>
+    <string name="math_big_union">gabungan</string>
+    <string name="math_big_intersection">irisan</string>
+    <string name="math_sine">sinus</string>
+    <string name="math_cosine">kosinus</string>
+    <string name="math_tangent">tangen</string>
+    <string name="math_cotangent">kotangen</string>
+    <string name="math_secant">sekan</string>
+    <string name="math_cosecant">kosekan</string>
+    <string name="math_arcsine">arkus sinus</string>
+    <string name="math_arccosine">arkus kosinus</string>
+    <string name="math_arctangent">arkus tangen</string>
+    <string name="math_hyperbolic_sine">sinus hiperbolik</string>
+    <string name="math_hyperbolic_cosine">kosinus hiperbolik</string>
+    <string name="math_hyperbolic_tangent">tangen hiperbolik</string>
+    <string name="math_hyperbolic_cotangent">kotangen hiperbolik</string>
+    <string name="math_log">log</string>
+    <string name="math_natural_log">logaritma natural</string>
+    <string name="math_exponential">eksponensial</string>
+    <string name="math_limit">limit</string>
+    <string name="math_limit_inferior">limit inferior</string>
+    <string name="math_limit_superior">limit superior</string>
+    <string name="math_maximum">maksimum</string>
+    <string name="math_minimum">minimum</string>
+    <string name="math_supremum">supremum</string>
+    <string name="math_infimum">infimum</string>
+    <string name="math_determinant_function">determinan</string>
+    <string name="math_dimension">dimensi</string>
+    <string name="math_kernel">kernel</string>
+    <string name="math_degree_function">derajat</string>
+    <string name="math_gcd">faktor persekutuan terbesar</string>
+    <string name="math_argument">argumen</string>
+    <string name="math_probability">peluang</string>
+    <string name="math_modulo">mod</string>
+    <string name="math_alpha">alfa</string>
+    <string name="math_beta">beta</string>
+    <string name="math_gamma">gama</string>
+    <string name="math_delta">delta</string>
+    <string name="math_epsilon">epsilon</string>
+    <string name="math_zeta">zeta</string>
+    <string name="math_eta">eta</string>
+    <string name="math_theta">teta</string>
+    <string name="math_iota">iota</string>
+    <string name="math_kappa">kapa</string>
+    <string name="math_lambda">lambda</string>
+    <string name="math_mu">mu</string>
+    <string name="math_nu">nu</string>
+    <string name="math_xi">ksi</string>
+    <string name="math_omicron">omikron</string>
+    <string name="math_pi">pi</string>
+    <string name="math_rho">rho</string>
+    <string name="math_sigma">sigma</string>
+    <string name="math_tau">tau</string>
+    <string name="math_upsilon">upsilon</string>
+    <string name="math_phi">fi</string>
+    <string name="math_chi">khi</string>
+    <string name="math_psi">psi</string>
+    <string name="math_omega">omega</string>
+    <string name="math_real_numbers">himpunan bilangan real</string>
+    <string name="math_natural_numbers">himpunan bilangan asli</string>
+    <string name="math_integers">himpunan bilangan bulat</string>
+    <string name="math_rational_numbers">himpunan bilangan rasional</string>
+    <string name="math_complex_numbers">himpunan bilangan kompleks</string>
+    <string name="math_script_l">l skrip</string>
+    <string name="math_h_bar">h bar</string>
+    <string name="math_aleph">alef</string>
+    <plurals name="math_unit_m">
+        <item quantity="one">meter</item>
+        <item quantity="other">meter</item>
+    </plurals>
+    <plurals name="math_unit_cm">
+        <item quantity="one">sentimeter</item>
+        <item quantity="other">sentimeter</item>
+    </plurals>
+    <plurals name="math_unit_mm">
+        <item quantity="one">milimeter</item>
+        <item quantity="other">milimeter</item>
+    </plurals>
+    <plurals name="math_unit_km">
+        <item quantity="one">kilometer</item>
+        <item quantity="other">kilometer</item>
+    </plurals>
+    <plurals name="math_unit_um">
+        <item quantity="one">mikrometer</item>
+        <item quantity="other">mikrometer</item>
+    </plurals>
+    <plurals name="math_unit_nm">
+        <item quantity="one">nanometer</item>
+        <item quantity="other">nanometer</item>
+    </plurals>
+    <plurals name="math_unit_s">
+        <item quantity="one">detik</item>
+        <item quantity="other">detik</item>
+    </plurals>
+    <plurals name="math_unit_ms">
+        <item quantity="one">milidetik</item>
+        <item quantity="other">milidetik</item>
+    </plurals>
+    <plurals name="math_unit_us">
+        <item quantity="one">mikrodetik</item>
+        <item quantity="other">mikrodetik</item>
+    </plurals>
+    <plurals name="math_unit_ns">
+        <item quantity="one">nanodetik</item>
+        <item quantity="other">nanodetik</item>
+    </plurals>
+    <plurals name="math_unit_min">
+        <item quantity="one">menit</item>
+        <item quantity="other">menit</item>
+    </plurals>
+    <plurals name="math_unit_h">
+        <item quantity="one">jam</item>
+        <item quantity="other">jam</item>
+    </plurals>
+    <plurals name="math_unit_g">
+        <item quantity="one">gram</item>
+        <item quantity="other">gram</item>
+    </plurals>
+    <plurals name="math_unit_kg">
+        <item quantity="one">kilogram</item>
+        <item quantity="other">kilogram</item>
+    </plurals>
+    <plurals name="math_unit_mg">
+        <item quantity="one">miligram</item>
+        <item quantity="other">miligram</item>
+    </plurals>
+    <plurals name="math_unit_ug">
+        <item quantity="one">mikrogram</item>
+        <item quantity="other">mikrogram</item>
+    </plurals>
+    <plurals name="math_unit__n">
+        <item quantity="one">newton</item>
+        <item quantity="other">newton</item>
+    </plurals>
+    <plurals name="math_unit_k_n">
+        <item quantity="one">kilonewton</item>
+        <item quantity="other">kilonewton</item>
+    </plurals>
+    <plurals name="math_unit__j">
+        <item quantity="one">joule</item>
+        <item quantity="other">joule</item>
+    </plurals>
+    <plurals name="math_unit_k_j">
+        <item quantity="one">kilojoule</item>
+        <item quantity="other">kilojoule</item>
+    </plurals>
+    <plurals name="math_unit__m_j">
+        <item quantity="one">megajoule</item>
+        <item quantity="other">megajoule</item>
+    </plurals>
+    <plurals name="math_unit__w">
+        <item quantity="one">watt</item>
+        <item quantity="other">watt</item>
+    </plurals>
+    <plurals name="math_unit_k_w">
+        <item quantity="one">kilowatt</item>
+        <item quantity="other">kilowatt</item>
+    </plurals>
+    <plurals name="math_unit__m_w">
+        <item quantity="one">megawatt</item>
+        <item quantity="other">megawatt</item>
+    </plurals>
+    <plurals name="math_unit__pa">
+        <item quantity="one">pascal</item>
+        <item quantity="other">pascal</item>
+    </plurals>
+    <plurals name="math_unit_k_pa">
+        <item quantity="one">kilopascal</item>
+        <item quantity="other">kilopascal</item>
+    </plurals>
+    <plurals name="math_unit_h_pa">
+        <item quantity="one">hektopascal</item>
+        <item quantity="other">hektopascal</item>
+    </plurals>
+    <plurals name="math_unit__hz">
+        <item quantity="one">hertz</item>
+        <item quantity="other">hertz</item>
+    </plurals>
+    <plurals name="math_unit_k_hz">
+        <item quantity="one">kilohertz</item>
+        <item quantity="other">kilohertz</item>
+    </plurals>
+    <plurals name="math_unit__m_hz">
+        <item quantity="one">megahertz</item>
+        <item quantity="other">megahertz</item>
+    </plurals>
+    <plurals name="math_unit__g_hz">
+        <item quantity="one">gigahertz</item>
+        <item quantity="other">gigahertz</item>
+    </plurals>
+    <plurals name="math_unit__v">
+        <item quantity="one">volt</item>
+        <item quantity="other">volt</item>
+    </plurals>
+    <plurals name="math_unit_m_v">
+        <item quantity="one">milivolt</item>
+        <item quantity="other">milivolt</item>
+    </plurals>
+    <plurals name="math_unit_k_v">
+        <item quantity="one">kilovolt</item>
+        <item quantity="other">kilovolt</item>
+    </plurals>
+    <plurals name="math_unit__a">
+        <item quantity="one">ampere</item>
+        <item quantity="other">ampere</item>
+    </plurals>
+    <plurals name="math_unit_m_a">
+        <item quantity="one">miliampere</item>
+        <item quantity="other">miliampere</item>
+    </plurals>
+    <plurals name="math_unit_ohm">
+        <item quantity="one">ohm</item>
+        <item quantity="other">ohm</item>
+    </plurals>
+    <plurals name="math_unit_kohm">
+        <item quantity="one">kiloohm</item>
+        <item quantity="other">kiloohm</item>
+    </plurals>
+    <plurals name="math_unit_megohm">
+        <item quantity="one">megaohm</item>
+        <item quantity="other">megaohm</item>
+    </plurals>
+    <plurals name="math_unit__k">
+        <item quantity="one">kelvin</item>
+        <item quantity="other">kelvin</item>
+    </plurals>
+    <plurals name="math_unit_degc">
+        <item quantity="one">derajat Celsius</item>
+        <item quantity="other">derajat Celsius</item>
+    </plurals>
+    <plurals name="math_unit_degf">
+        <item quantity="one">derajat Fahrenheit</item>
+        <item quantity="other">derajat Fahrenheit</item>
+    </plurals>
+    <plurals name="math_unit_mol">
+        <item quantity="one">mol</item>
+        <item quantity="other">mol</item>
+    </plurals>
+    <plurals name="math_unit_mmol">
+        <item quantity="one">milimol</item>
+        <item quantity="other">milimol</item>
+    </plurals>
+    <plurals name="math_unit__l">
+        <item quantity="one">liter</item>
+        <item quantity="other">liter</item>
+    </plurals>
+    <plurals name="math_unit_m_l">
+        <item quantity="one">mililiter</item>
+        <item quantity="other">mililiter</item>
+    </plurals>
+    <plurals name="math_unit_e_v">
+        <item quantity="one">elektronvolt</item>
+        <item quantity="other">elektronvolt</item>
+    </plurals>
+    <plurals name="math_unit_ke_v">
+        <item quantity="one">kiloelektronvolt</item>
+        <item quantity="other">kiloelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__me_v">
+        <item quantity="one">megaelektronvolt</item>
+        <item quantity="other">megaelektronvolt</item>
+    </plurals>
+    <plurals name="math_unit__c">
+        <item quantity="one">coulomb</item>
+        <item quantity="other">coulomb</item>
+    </plurals>
+    <plurals name="math_unit__t">
+        <item quantity="one">tesla</item>
+        <item quantity="other">tesla</item>
+    </plurals>
+    <plurals name="math_unit_cd">
+        <item quantity="one">kandela</item>
+        <item quantity="other">kandela</item>
+    </plurals>
+    <plurals name="math_unit_lb">
+        <item quantity="one">pon</item>
+        <item quantity="other">pon</item>
+    </plurals>
+    <plurals name="math_unit_ft">
+        <item quantity="one">kaki</item>
+        <item quantity="other">kaki</item>
+    </plurals>
+    <plurals name="math_unit_in">
+        <item quantity="one">inci</item>
+        <item quantity="other">inci</item>
+    </plurals>
+    <plurals name="math_unit_mi">
+        <item quantity="one">mil</item>
+        <item quantity="other">mil</item>
+    </plurals>
+    <plurals name="math_unit_k_wh">
+        <item quantity="one">kilowatt jam</item>
+        <item quantity="other">kilowatt jam</item>
+    </plurals>
+    <plurals name="math_unit__wh">
+        <item quantity="one">watt jam</item>
+        <item quantity="other">watt jam</item>
+    </plurals>
+    <plurals name="math_unit_d_b">
+        <item quantity="one">desibel</item>
+        <item quantity="other">desibel</item>
+    </plurals>
+    <plurals name="math_unit_atm">
+        <item quantity="one">atmosfer</item>
+        <item quantity="other">atmosfer</item>
+    </plurals>
+    <plurals name="math_unit_bar">
+        <item quantity="one">bar</item>
+        <item quantity="other">bar</item>
+    </plurals>
+    <plurals name="math_unit_cal">
+        <item quantity="one">kalori</item>
+        <item quantity="other">kalori</item>
+    </plurals>
+    <plurals name="math_unit_kcal">
+        <item quantity="one">kilokalori</item>
+        <item quantity="other">kilokalori</item>
+    </plurals>
+    <string name="math_bold">%1$s tebal</string>
+    <string name="math_script">%1$s skrip</string>
+    <string name="math_fraktur">%1$s fraktur</string>
+    <string name="math_dot_product">dot</string>
+    <string name="math_cross_product">cross</string>
+    <string name="math_magnitude">panjang vektor %1$s</string>
+    <string name="math_per">per</string>
+    <string name="math_yields">menghasilkan</string>
+    <string name="math_equilibrium">setimbang dengan</string>
+    <string name="math_state_aq">larutan</string>
+    <string name="math_state_s">padat</string>
+    <string name="math_state_l">cair</string>
+    <string name="math_state_g">gas</string>
+    <string name="math_derivative">turunan %1$s terhadap %2$s</string>
+    <string name="math_second_derivative">turunan kedua %1$s terhadap %2$s</string>
+    <string name="math_partial_derivative">turunan parsial %1$s terhadap %2$s</string>
+    <string name="math_second_partial_derivative">turunan parsial kedua %1$s terhadap %2$s</string>
+    <string name="math_derivative_by">turunan terhadap %1$s dari</string>
+    <string name="math_partial_derivative_by">turunan parsial terhadap %1$s dari</string>
+    <string name="math_bra">bra %1$s</string>
+    <string name="math_ket">ket %1$s</string>
+    <string name="math_braket">bra %1$s ket %2$s</string>
+    <string name="math_nuclide">%1$s %2$s, nomor atom %3$s</string>
+    <string name="seq_alanine">alanin</string>
+    <string name="seq_arginine">arginin</string>
+    <string name="seq_asparagine">asparagin</string>
+    <string name="seq_aspartic_acid">asam aspartat</string>
+    <string name="seq_cysteine">sistein</string>
+    <string name="seq_glutamic_acid">asam glutamat</string>
+    <string name="seq_glutamine">glutamin</string>
+    <string name="seq_glycine">glisin</string>
+    <string name="seq_histidine">histidin</string>
+    <string name="seq_isoleucine">isoleusin</string>
+    <string name="seq_leucine">leusin</string>
+    <string name="seq_lysine">lisin</string>
+    <string name="seq_methionine">metionin</string>
+    <string name="seq_phenylalanine">fenilalanin</string>
+    <string name="seq_proline">prolin</string>
+    <string name="seq_serine">serin</string>
+    <string name="seq_threonine">treonin</string>
+    <string name="seq_tryptophan">triptofan</string>
+    <string name="seq_tyrosine">tirosin</string>
+    <string name="seq_valine">valin</string>
+    <string name="seq_stop">stop</string>
+    <string name="seq_dna">sekuens DNA</string>
+    <string name="seq_rna">sekuens RNA</string>
+    <string name="seq_protein">sekuens protein</string>
+    <string name="seq_gc">kandungan GC %1$d persen</string>
+    <string name="seq_codon">kodon %1$d</string>
+    <string name="seq_base">basa %1$d, %2$s</string>
+    <string name="seq_residue">residu %1$d</string>
+    <string name="seq_end">akhir sekuens</string>
+    <string name="seq_start">awal sekuens</string>
+    <string name="seq_end_of_codon">akhir kodon</string>
+    <string name="seq_start_of_codon">awal kodon</string>
+    <plurals name="seq_bases">
+        <item quantity="one">%d basa</item>
+        <item quantity="other">%d basa</item>
+    </plurals>
+    <plurals name="seq_codons">
+        <item quantity="one">%d kodon</item>
+        <item quantity="other">%d kodon</item>
+    </plurals>
+    <plurals name="seq_residues">
+        <item quantity="one">%d residu</item>
+        <item quantity="other">%d residu</item>
+    </plurals>
+    <string name="chart_bar">diagram batang</string>
+    <string name="chart_line">diagram garis</string>
+    <string name="chart_pie">diagram lingkaran</string>
+    <string name="chart_scatter">diagram pencar</string>
+    <string name="chart_chart">diagram</string>
+    <string name="chart_unnamed_series">seri</string>
+    <string name="chart_largest">terbesar %1$s, %2$d persen</string>
+    <string name="chart_lowest">terendah %1$s, %2$s</string>
+    <string name="chart_highest">tertinggi %1$s, %2$s</string>
+    <string name="chart_trend_rising">naik</string>
+    <string name="chart_trend_falling">turun</string>
+    <string name="chart_trend_flat">tidak ada tren yang jelas</string>
+    <string name="chart_percent">%1$d persen</string>
+    <string name="chart_up">naik %1$s</string>
+    <string name="chart_down">turun %1$s</string>
+    <string name="chart_end">akhir seri</string>
+    <string name="chart_start">awal seri</string>
+    <string name="chart_one_series">satu-satunya seri</string>
+    <string name="chart_last_series">seri terakhir</string>
+    <string name="chart_first_series">seri pertama</string>
+    <string name="chart_series">seri %1$d dari %2$d, %3$s</string>
+    <plurals name="chart_series_count">
+        <item quantity="one">%d seri</item>
+        <item quantity="other">%d seri</item>
+    </plurals>
+    <plurals name="chart_bars">
+        <item quantity="one">%d batang</item>
+        <item quantity="other">%d batang</item>
+    </plurals>
+    <plurals name="chart_slices">
+        <item quantity="one">%d juring</item>
+        <item quantity="other">%d juring</item>
+    </plurals>
+    <plurals name="chart_points">
+        <item quantity="one">%d titik</item>
+        <item quantity="other">%d titik</item>
+    </plurals>
+    <string name="chart_point_of">titik %1$d dari %2$d</string>
     <string name="granularity_sentence">Kalimat</string>
     <string name="template_emoji_name_suffix"><xliff:g id="name" example="grinning face">%1$s</xliff:g> emoji</string>
 </resources>

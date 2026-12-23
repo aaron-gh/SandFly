@@ -425,6 +425,7 @@ object TraversalTreeCache {
     root: AccessibilityNodeInfoCompat,
     forward: Boolean = true,
     lost: AccessibilityNodeInfoCompat? = null,
+    previousItem: Boolean = false,
   ): AccessibilityNodeInfoCompat? {
     if (lastPivotWindowId == NO_WINDOW_ID || root.windowId != lastPivotWindowId) {
       return null
@@ -487,6 +488,7 @@ object TraversalTreeCache {
       bounds,
       forward,
       lost,
+      previousItem,
     )
   }
 
@@ -505,10 +507,12 @@ object TraversalTreeCache {
     bounds: Rect,
     forward: Boolean,
     lost: AccessibilityNodeInfoCompat?,
+    previousItem: Boolean,
   ): AccessibilityNodeInfoCompat? {
     val lostLabel = lost?.let { it.contentDescription?.toString() ?: it.text?.toString() }
     var above: AccessibilityNodeInfoCompat? = null
     var atPlace: AccessibilityNodeInfoCompat? = null
+    var listAtTop: AccessibilityNodeInfoCompat? = null
     for (node in order.dumpTree()) {
       if (node.windowId != lastPivotWindowId || !node.isVisibleToUser) {
         continue
@@ -528,6 +532,28 @@ object TraversalTreeCache {
       }
       if (atPlace == null) {
         atPlace = node
+      }
+      // When focus disappears but the first row is still there, the row and its list
+      // can start at the same pixel. Starting a backward search from the list would
+      // jump out of it. A row whose children speak for it has no label to match below.
+      if (previousItem && !forward && lost != null && lostLabel.isNullOrEmpty() && bounds.top == place) {
+        if (node.isScrollable && AccessibilityNodeInfoUtils.isPlainViewScrollingWithoutAxis(node) &&
+          AccessibilityNodeInfoUtils.supportsAction(node, AccessibilityNodeInfoCompat.ACTION_SCROLL_BACKWARD) &&
+          AccessibilityNodeInfoUtils.supportsAction(
+            node, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_SCROLL_TO_POSITION.id
+          )
+        ) {
+          listAtTop = node
+        } else if (listAtTop != null && node == lost && !node.isScrollable &&
+          node.isFocusable && lost.isFocusable && node.childCount > 0 && node.childCount == lost.childCount &&
+          !node.isEditable && !node.isPassword && node.packageName == lost.packageName &&
+          node.className == lost.className && node.contentDescription.isNullOrEmpty() &&
+          node.text.isNullOrEmpty() && bounds == Rect().also { lost.getBoundsInScreen(it) } &&
+          AccessibilityNodeInfoUtils.hasAncestor(node, listAtTop)
+        ) {
+          LogUtils.d(TAG, "Using the same visible row at the top edge of its list.")
+          return node
+        }
       }
       if (lostLabel != null && lostLabel.isNotEmpty() && node != lost &&
         node.className == lost.className &&

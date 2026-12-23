@@ -2,7 +2,7 @@
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
   <string name="shortcut_title_navigate_by_text">Navigasi menurut teks</string>
   <string name="shortcut_title_navigate_by_element">Navigasi menurut elemen</string>
-  <string name="shortcut_title_navigate_by_heading_level">Navigasi menurut level judul</string>
+  <string name="shortcut_title_navigate_by_heading_level">Navigasi menurut tingkat judul</string>
   <string name="shortcut_previous_character">Karakter sebelumnya</string>
   <string name="shortcut_next_character">Karakter berikutnya</string>
   <string name="shortcut_previous_word">Kata sebelumnya</string>

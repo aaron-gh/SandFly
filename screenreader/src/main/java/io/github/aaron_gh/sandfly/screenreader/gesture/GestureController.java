@@ -280,6 +280,8 @@ public class GestureController {
   private final SelectorController selectorController;
   private final AccessibilityFocusMonitor accessibilityFocusMonitor;
   private final AccessibilityFocusInterpreter accessibilityFocusInterpreter;
+  // The item that Copy and Add to clipboard use instead of the focused one, while a menu item runs.
+  private @Nullable AccessibilityNodeInfoCompat copyTarget;
   private final GestureShortcutMapping gestureShortcutMapping;
   private final SandFlyAnalytics analytics;
   private final VolumeMonitor volumeMonitor;
@@ -457,6 +459,27 @@ public class GestureController {
 
   public void performAction(String action, EventId eventId) {
     performAction(action, eventId, /* automated= */ false);
+  }
+
+  /**
+   * Runs {@code action} as {@link #performAction} does, with Copy and Add to clipboard using
+   * {@code target}, the item focused when a menu opened, instead of the item focused now.
+   */
+  public void performActionOn(
+      String action, @Nullable AccessibilityNodeInfoCompat target, EventId eventId) {
+    copyTarget = target;
+    try {
+      performAction(action, eventId, /* automated= */ false);
+    } finally {
+      copyTarget = null;
+    }
+  }
+
+  /** The item that Copy and Add to clipboard use. */
+  private @Nullable AccessibilityNodeInfoCompat copySource() {
+    return copyTarget != null
+        ? copyTarget
+        : accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
   }
 
   /** Runs {@code action} for a script or macro, which SandFly Pro's module tells apart. */
@@ -1538,13 +1561,9 @@ public class GestureController {
       AccessibilityNodeInfoCompat node = getSelectTextFocus(/* speakIfNone= */ false);
       result = pipeline.returnFeedback(eventId, Feedback.edit(node, CLEAR_SELECTION));
     } else if (action.equals(service.getString(R.string.shortcut_value_copy))) {
-      AccessibilityNodeInfoCompat node =
-          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
-      result = pipeline.returnFeedback(eventId, Feedback.edit(node, COPY));
+      result = pipeline.returnFeedback(eventId, Feedback.edit(copySource(), COPY));
     } else if (action.equals(service.getString(R.string.shortcut_value_add_to_clipboard))) {
-      AccessibilityNodeInfoCompat node =
-          accessibilityFocusMonitor.getAccessibilityFocus(/* useInputFocusIfEmpty= */ true);
-      result = pipeline.returnFeedback(eventId, Feedback.edit(node, APPEND_COPY));
+      result = pipeline.returnFeedback(eventId, Feedback.edit(copySource(), APPEND_COPY));
     } else if (action.equals(service.getString(R.string.shortcut_value_clipboard_history))) {
       result = ClipboardHistoryOverlay.open(service);
     } else if (action.equals(service.getString(R.string.shortcut_value_cut))) {

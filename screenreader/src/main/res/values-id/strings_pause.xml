@@ -11,7 +11,7 @@
     <string name="dialog_title_pause_sandfly">Jeda SandFly?</string>
     <string name="dialog_button_pause_sandfly">Jeda</string>
     <string name="dialog_message_pause_sandfly">Saat SandFly dijeda, tidak ada ucapan, gerakan tidak diproses, dan layar berfungsi seperti tanpa pembaca layar.</string>
-    <string name="message_resume_keyguard">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_keyguard">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau kunci ponsel, lalu nyalakan layar hingga layar kunci muncul.</string>
     <string name="message_resume_screen_on">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan tombol turunkan volume 3 kali dengan cepat, atau matikan lalu nyalakan lagi layar.</string>
     <string name="message_resume_manual">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda” atau tekan tombol turunkan volume 3 kali dengan cepat.</string>
     <string name="message_resume_key_combo">Anda juga dapat menekan <xliff:g id="key_combo" example="Alt + P">%1$s</xliff:g>.</string>
@@ -21,10 +21,10 @@
     <string name="value_resume_manual">Hanya dari notifikasi atau pintasan</string>
     <string name="title_pref_resume_volume_key">Tekanan tombol volume untuk melanjutkan</string>
     <string name="value_resume_volume_key_none">Tidak ada</string>
-    <string name="message_resume_keyguard_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_keyguard_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau kunci ponsel, lalu nyalakan layar hingga layar kunci muncul.</string>
     <string name="message_resume_screen_on_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>, atau matikan lalu nyalakan lagi layar.</string>
     <string name="message_resume_manual_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda” atau tekan <xliff:g id="press" example="volume up 2 times quickly">%1$s</xliff:g>.</string>
-    <string name="message_resume_keyguard_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, atau kunci ponsel lalu nyalakan layarnya hingga layar kunci muncul.</string>
+    <string name="message_resume_keyguard_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, atau kunci ponsel, lalu nyalakan layar hingga layar kunci muncul.</string>
     <string name="message_resume_screen_on_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”, atau matikan lalu nyalakan lagi layar.</string>
     <string name="message_resume_manual_no_key">Untuk melanjutkan, ketuk notifikasi “SandFly dijeda”.</string>
     <string name="resume_press_volume_down_triple">tombol turunkan volume 3 kali dengan cepat</string>

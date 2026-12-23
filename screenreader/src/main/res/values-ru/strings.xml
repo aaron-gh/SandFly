@@ -323,7 +323,7 @@
   <string name="dialog_title_turn_on_image_description">Включите описания изображений в настройках</string>
   <string name="dialog_message_turn_on_image_description">Включите автоматические или подробные описания изображений и повторите попытку.</string>
   <string name="title_pref_detailed_image_description">Подробные описания изображений</string>
-  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google. \n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
+  <string name="dialog_message_on_device_ai_description">При переходе к изображению в поддерживаемом приложении вы услышите краткое описание.\n\nИзображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ может допускать ошибки, поскольку это экспериментальная технология. Продолжая, вы принимаете <a href="https://policies.google.com/terms/generative-ai">Условия использования Google</a>.</string>
   <string name="enable_gemini">Включить</string>
   <string name="powered_by_gemini">На базе генеративного ИИ</string>
   <string name="dialog_message_on_device_detailed_ai_promotion">Изображения обрабатываются на вашем устройстве и никогда не отправляются в Google.\n\nГенеративный ИИ – это экспериментальная технология, поэтому он может допускать ошибки. Продолжая, вы принимаете %1$s.</string>
@@ -561,7 +561,7 @@
   <string name="summary_cache_keyboard_keys">SandFly предварительно загружает данные озвучивания, чтобы уменьшить задержку при вводе текста.</string>
   <string name="summary_cache_keyboard_keys_disabled">Чтобы использовать эту функцию, включите Синтезатор речи Google.</string>
   <string name="title_pref_shortcut_up">Вверх</string>
-  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущ. руки к себе, свести 2 пальца, провести вверх</string>
+  <string name="title_pref_shortcut_up_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вверх</string>
   <string name="title_pref_shortcut_down">Вниз</string>
   <string name="title_pref_shortcut_down_xr">Повернуть ладонь неведущей руки к себе, свести 2 пальца, провести вниз</string>
   <string name="title_pref_shortcut_left">Влево</string>
@@ -690,7 +690,7 @@
   <string name="label_import_dialog_message">Укажите, нужно ли заменять существующие ярлыки в случае конфликтов.</string>
   <string name="label_import_dialog_skip">Не заменять</string>
   <string name="label_import_dialog_override">Заменять</string>
-  <string name="label_export_empty">Ярлыков нет.</string>
+  <string name="label_export_empty">Экспортировать нечего. Вы не добавляли ярлыков.</string>
   <string name="label_export_failed">Не удалось экспортировать ярлыки</string>
   <string name="label_import_failed">Не удалось импортировать ярлыки</string>
   <string name="label_import_succeeded">{count,plural, =0{Новых ярлыков нет.}=1{Обновлён # ярлык.}one{Обновлён # ярлык.}few{Обновлено # ярлыка.}many{Обновлено # ярлыков.}other{Обновлено # ярлыка.}}</string>
@@ -712,9 +712,9 @@
   <string name="dialog_message_enable_performance_stats">Включить статистику производительности?\n\nЭто может увеличить расход памяти и заряда батареи.</string>
   <string name="dialog_title_extend_log_level">Включить ведение подробных журналов?</string>
   <string name="dialog_message_extend_log_level">Ведение подробных журналов может помочь в отладке, однако есть вероятность, что личные данные появятся в буфере системного журнала.\n\nВключить ведение подробных журналов?</string>
-  <string name="dialog_ok_buggon_extend_log_level">Да, включить</string>
+  <string name="dialog_ok_buggon_extend_log_level">Да, включить подробный журнал</string>
   <string name="dialog_title_diagnosis_mode">Включить режим диагностики?</string>
-  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке.  В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы.  Обратите внимание, что этот контент может содержать личную информацию. \n\nВключить режим диагностики?</string>
+  <string name="dialog_message_diagnosis_mode">Режим диагностики помогает при отладке. В нём жест \"Нажатие четырьмя пальцами\" используется для того, чтобы скопировать контент на экране в системные журналы. Обратите внимание, что этот контент может содержать личную информацию.\n\nВключить режим диагностики?</string>
   <string name="title_request_phone_permission">Разрешить доступ к телефону?</string>
   <string name="message_request_phone_permission">Это позволит SandFly отключать некоторые подсказки во время звонка.</string>
   <string name="continue_button">Продолжить</string>
@@ -932,8 +932,8 @@
   <string name="turn_off_sandfly">Отключить SandFly</string>
   <string name="tap_again_to_turn_off">Нажмите ещё раз, чтобы отключить</string>
   <string name="sandfly_turn_off_description_pointer_and_touch">SandFly читает текст на экране вслух и меняет способ взаимодействия с интерфейсом устройства. Если эта функция вам не нужна, выберите \"Отключить SandFly\" или нажмите на неё два раза.</string>
-  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
-  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения. \n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
+  <string name="welcome_to_sandfly_text">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nСейчас проведите по экрану вправо, чтобы выбрать кнопку \"Далее\".</string>
+  <string name="welcome_to_sandfly_text_tts">Функция SandFly озвучивает текст, чтобы вы могли пользоваться устройством не глядя на экран. Она полезна для людей с нарушениями зрения.\n\nВы можете быстро включать и отключать SandFly с помощью кнопок регулировки громкости. Для этого нужно установить для них быструю команду в настройках SandFly.\n\nКогда функция включена, она озвучивает элементы интерфейса, которые вы выбираете.\n\nЧтобы перейти к следующему элементу, нужно провести по экрану вправо, а чтобы вернуться к предыдущему – влево.\n\nВыберите кнопку \"Далее\", проведя по экрану вправо.</string>
   <string name="welcome_to_sandfly_page_idle_announcement">Выберите кнопку \"Далее\", проведя по экрану вправо</string>
   <string name="explore_by_touch_title">Находите элементы, проводя пальцем по экрану</string>
   <string name="explore_by_touch_text">Вы также можете искать элементы на экране, проводя по нему пальцем.\n\nПопробуйте найти кнопку \"Далее\". Для этого проведите пальцем по экрану в сторону левого нижнего угла.</string>
@@ -1067,7 +1067,7 @@
   <string name="reading_web_emails_tips">Когда приложение \"Режим чтения\" будет установлено:\n\n1. Перейдите в \"Настройки &gt; Специальные возможности &gt; Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите режим чтения, используя команду быстрого доступа.</string>
   <string name="reading_web_emails_tips_tts">Когда приложение \"Режим чтения\" будет установлено:\n\n1. В настройках устройства выберите \"Специальные возможности\" и нажмите \"Режим чтения\".\n2. Включите быстрый доступ.\n3. Откройте любой сайт или приложение и запустите Режим чтения, используя команду быстрого доступа.</string>
   <string name="lookout_title">Как анализировать окружающие вас предметы и текст</string>
-  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте.  Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
+  <string name="lookout_text">Приложение Lookout использует камеру устройства, чтобы рассказывать вам о находящихся рядом объектах, изображениях и тексте. Так вы можете читать вывески, сортировать письма и выполнять другие действия.</string>
   <string name="lookout_tips">Lookout может работать в разных режимах в зависимости от задачи. Например, чтобы сканировать страницы текста, выберите режим \"Документы\".</string>
   <string name="checking_notifications_title">Проверка уведомлений</string>
   <string name="checking_notifications_text_head">SandFly будет сообщать вам о новых уведомлениях.</string>
@@ -1509,7 +1509,7 @@
         <item>@string/speech_stream_ring</item>
         <item>@string/speech_stream_call</item>
     </string-array>
-    <string name="category_collapsed">Свернутый раздел</string>
+    <string name="category_collapsed">Свёрнутый раздел</string>
     <string name="category_expanded">Развернутый раздел</string>
     <string name="title_pref_category_apps">Приложения</string>
     <string name="title_pref_touch_activation">Касание и активация</string>
@@ -1865,6 +1865,7 @@
     <string name="title_pref_swipe_hold_time">Время удержания после свайпа</string>
     <string name="shortcut_touch_click_action">Активировать нажатием</string>
     <string name="title_pref_swipe_hold_on_lift">Выполнять свайп с удержанием после отрыва пальца</string>
+    <string name="title_pref_held_touch_explores">Изучать экран после жестов, выполняемых до отрыва пальца</string>
     <string name="title_pref_shortcut_up_and_hold">Вверх с удержанием</string>
     <string name="title_pref_shortcut_down_and_hold">Вниз с удержанием</string>
     <string name="title_pref_shortcut_left_and_hold">Влево с удержанием</string>
