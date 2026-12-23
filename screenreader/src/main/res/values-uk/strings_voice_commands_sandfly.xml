@@ -79,52 +79,74 @@
         <item>повідомлення</item>
     </string-array>
     <string-array name="voice_commands_send_image_description">
-        <item>надішли опис [цього] зображення для {who}</item>
-        <item>надішли опис зображення {who}</item>
-        <item>надішли {who} опис зображення</item>
-        <item>надішли опис картинки {who}</item>
-        <item>надішли опис фото {who}</item>
-        <item>надішліть опис зображення {who}</item>
+        <item>надішли опис [цього] зображення для [контакту] {who}</item>
+        <item>надішли опис зображення [контакту] {who}</item>
+        <item>надішли [контакту] {who} опис зображення</item>
+        <item>надішли опис картинки [контакту] {who}</item>
+        <item>надішли опис фото [контакту] {who}</item>
+        <item>надішліть опис зображення [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_send_screen_description">
-        <item>надішли опис екрана {who}</item>
-        <item>надішли {who} опис екрана</item>
-        <item>надішліть опис екрана {who}</item>
+        <item>надішли опис екрана [контакту] {who}</item>
+        <item>надішли [контакту] {who} опис екрана</item>
+        <item>надішліть опис екрана [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_send_previous">
-        <item>надішли це {who} у {app}</item>
-        <item>надішли це {who} в {app}</item>
-        <item>надішли це {who}</item>
-        <item>надішли опис {who}</item>
+        <item>надішли це [контакту] {who} у [додатку] {app}</item>
+        <item>надішли це [контакту] {who} в [додатку] {app}</item>
+        <item>надішли це [контакту] {who} через {app}</item>
+        <item>надішли це [контакту] {who}</item>
+        <item>надішли опис [контакту] {who}</item>
         <item>поділись цим із {who}</item>
-        <item>надішліть це {who}</item>
+        <item>надішліть це [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_message">
-        <item>надішли повідомлення {who} у {app} з текстом {text}</item>
-        <item>надішли повідомлення {who} в {app} з текстом {text}</item>
-        <item>надішли повідомлення {who} у {app} зі словами {text}</item>
-        <item>надішли повідомлення {who} в {app} зі словами {text}</item>
-        <item>надішли повідомлення {who} з текстом {text}</item>
-        <item>надішли повідомлення {who} зі словами {text}</item>
-        <item>надішли повідомлення {whoandtext}</item>
-        <item>надішли {who} повідомлення в {app} з текстом {text}</item>
-        <item>надішли {who} повідомлення у {app} з текстом {text}</item>
-        <item>надішли {who} повідомлення з текстом {text}</item>
-        <item>напиши повідомлення {whoandtext}</item>
-        <item>напиши {who} у {app} {text}</item>
-        <item>повідом {who} у {app} {text}</item>
-        <item>повідом {whoandtext}</item>
-        <item>напиши {whoandtext}</item>
-        <item>надішліть повідомлення {who} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} у [додатку] {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} в [додатку] {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} через {app} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} у [додатку] {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} в [додатку] {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} через {app} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} з текстом {text}</item>
+        <item>надішли повідомлення [контакту] {who} зі словами {text}</item>
+        <item>надішли повідомлення [контакту] {who} у додатку {app} {text}</item>
+        <item>надішли повідомлення [контакту] {who} в додатку {app} {text}</item>
+        <item>надішли повідомлення [контакту] {who} у додатку {app}</item>
+        <item>надішли повідомлення [контакту] {who} в додатку {app}</item>
+        <item>надішли повідомлення через {app} [контакту] {whoandtext}</item>
+        <item>надішли повідомлення [контакту] {whoandtext}</item>
+        <item>надішли [контакту] {who} повідомлення у [додатку] {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення в [додатку] {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення через {app} з текстом {text}</item>
+        <item>надішли [контакту] {who} повідомлення з текстом {text}</item>
+        <item>напиши повідомлення [контакту] {who} у додатку {app} {text}</item>
+        <item>напиши повідомлення [контакту] {who} в додатку {app} {text}</item>
+        <item>напиши повідомлення [контакту] {who} у додатку {app}</item>
+        <item>напиши повідомлення [контакту] {who} в додатку {app}</item>
+        <item>напиши повідомлення через {app} [контакту] {whoandtext}</item>
+        <item>напиши повідомлення [контакту] {whoandtext}</item>
+        <item>напиши [контакту] {who} у додатку {app} {text}</item>
+        <item>напиши [контакту] {who} в додатку {app} {text}</item>
+        <item>напиши [контакту] {who} у додатку {app}</item>
+        <item>напиши [контакту] {who} в додатку {app}</item>
+        <item>напиши через {app} [контакту] {whoandtext}</item>
+        <item>повідом [контакт] {who} у додатку {app} {text}</item>
+        <item>повідом [контакт] {who} в додатку {app} {text}</item>
+        <item>повідом [контакт] {who} у додатку {app}</item>
+        <item>повідом [контакт] {who} в додатку {app}</item>
+        <item>повідом через {app} [контакт] {whoandtext}</item>
+        <item>повідом [контакт] {whoandtext}</item>
+        <item>напиши [контакту] {whoandtext}</item>
+        <item>надішліть повідомлення [контакту] {who} з текстом {text}</item>
     </string-array>
     <string-array name="voice_commands_call">
-        <item>зателефонуй {who}</item>
-        <item>зателефонуйте {who}</item>
-        <item>телефонуй {who}</item>
-        <item>подзвони {who}</item>
-        <item>подзвоніть {who}</item>
-        <item>набери {who}</item>
-        <item>зроби дзвінок {who}</item>
+        <item>зателефонуй [контакту] {who}</item>
+        <item>зателефонуйте [контакту] {who}</item>
+        <item>телефонуй [контакту] {who}</item>
+        <item>подзвони [контакту] {who}</item>
+        <item>подзвоніть [контакту] {who}</item>
+        <item>набери [контакт] {who}</item>
+        <item>зроби дзвінок [контакту] {who}</item>
     </string-array>
     <string-array name="voice_commands_describe_screen">
         <item>опиши екран</item>
