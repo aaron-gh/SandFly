@@ -414,6 +414,17 @@ public class TreeNodesDescription {
                     || readHiddenChildren
                     || (globalVariables.isDescribingSwipeTarget() && isOffScreen(childNode))
                     || isCoveredBySystemBar(node, childNode);
+            // A hidden control, such as the dismiss button of a collapsed Samsung notification
+            // (report #1182), is a focus stop of its own, not text of the item.
+            if (readHiddenChildren
+                && !AccessibilityNodeInfoUtils.isVisible(childNode)
+                && isControl(childNode)) {
+              if (logString != null) {
+                logString.append(
+                    String.format("\n        childNode:(%s), hiddenControl", childNode.hashCode()));
+              }
+              continue;
+            }
             boolean isAccessibilityFocusable =
                 AccessibilityNodeInfoUtils.isAccessibilityFocusable(childNode);
             if (logString != null) {
@@ -666,6 +677,18 @@ public class TreeNodesDescription {
     }
     int role = Role.getRole(node);
     return role != Role.ROLE_LIST && role != Role.ROLE_GRID && role != Role.ROLE_PAGER;
+  }
+
+  /**
+   * Whether {@code node} is a control that takes focus of its own once it is on screen, or a
+   * button. Hidden ones are left out of the hidden text of an item ({@link #readsHiddenChildren}).
+   */
+  @VisibleForTesting
+  static boolean isControl(AccessibilityNodeInfoCompat node) {
+    int role = Role.getRole(node);
+    return role == Role.ROLE_BUTTON
+        || role == Role.ROLE_IMAGE_BUTTON
+        || AccessibilityNodeInfoUtils.takesFocusWhenVisible(node);
   }
 
   private static boolean isOffScreen(AccessibilityNodeInfoCompat node) {
