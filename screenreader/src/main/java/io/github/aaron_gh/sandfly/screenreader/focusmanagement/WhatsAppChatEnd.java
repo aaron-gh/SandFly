@@ -42,6 +42,12 @@ final class WhatsAppChatEnd {
   /** The message field below the message list of an open chat. */
   static final String ENTRY_ID = "com.whatsapp:id/entry";
 
+  /**
+   * The button that scrolls a chat to its last message. WhatsApp shows it while the chat is scrolled
+   * up from its end, where a message shown whole at the bottom of the list isn't the last one.
+   */
+  static final String SCROLL_BOTTOM_ID = "com.whatsapp:id/scroll_bottom";
+
   /** How far above the bottom of the list its last message can end and count as at the end. */
   static final float END_SLACK_DP = 8;
 
@@ -67,7 +73,7 @@ final class WhatsAppChatEnd {
       return false;
     }
     AccessibilityNodeInfoCompat root = AccessibilityNodeInfoUtils.getRoot(list);
-    if (root == null) {
+    if (root == null || anyShown(root.findAccessibilityNodeInfosByViewId(SCROLL_BOTTOM_ID))) {
       return false;
     }
     List<AccessibilityNodeInfoCompat> entries = root.findAccessibilityNodeInfosByViewId(ENTRY_ID);
@@ -78,6 +84,22 @@ final class WhatsAppChatEnd {
       Rect entryBounds = new Rect();
       entry.getBoundsInScreen(entryBounds);
       if (isEntryBelowList(entryBounds, listBounds, slackPx)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /** Whether any of {@code nodes} is shown on the screen. */
+  @VisibleForTesting
+  static boolean anyShown(List<AccessibilityNodeInfoCompat> nodes) {
+    for (AccessibilityNodeInfoCompat node : nodes) {
+      if (node == null || !node.isVisibleToUser()) {
+        continue;
+      }
+      Rect bounds = new Rect();
+      node.getBoundsInScreen(bounds);
+      if (!bounds.isEmpty()) {
         return true;
       }
     }

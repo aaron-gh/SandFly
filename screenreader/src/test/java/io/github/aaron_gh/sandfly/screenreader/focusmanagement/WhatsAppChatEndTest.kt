@@ -104,6 +104,17 @@ class WhatsAppChatEndTest {
     assertFalse(WhatsAppChatEnd.isEntryBelowList(Rect(), listBounds, slack))
   }
 
+  @Test
+  fun aShownScrollToBottomButtonMeansTheChatIsScrolledUp() {
+    val button = node(null, Rect(930, 2200, 1050, 2320))
+    assertTrue(WhatsAppChatEnd.anyShown(listOf(button)))
+    val hidden = node(null, Rect(930, 2200, 1050, 2320))
+    hidden.isVisibleToUser = false
+    assertFalse(WhatsAppChatEnd.anyShown(listOf(hidden)))
+    assertFalse(WhatsAppChatEnd.anyShown(listOf(node(null, Rect()))))
+    assertFalse(WhatsAppChatEnd.anyShown(emptyList()))
+  }
+
   private fun chatList(): AccessibilityNodeInfoCompat {
     val list = node(null, listBounds)
     list.packageName = WhatsAppChatEnd.PACKAGE
