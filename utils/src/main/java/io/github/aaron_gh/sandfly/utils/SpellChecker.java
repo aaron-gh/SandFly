@@ -607,7 +607,11 @@ public class SpellChecker {
    */
   @CanIgnoreReturnValue
   public boolean perform() {
-    LogUtils.v(TAG, "Start a session for [%s]", text);
+    LogUtils.v(
+        TAG,
+        "Start a session for [%s] in %s",
+        text,
+        locale == null ? "the settings' language" : locale + (languageChosen ? ", chosen" : ""));
     if (TextUtils.isEmpty(text)) {
       LogUtils.e(TAG, "Spell checking in an empty text.");
       return false;
